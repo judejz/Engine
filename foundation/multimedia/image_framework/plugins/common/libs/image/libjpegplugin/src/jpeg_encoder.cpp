@@ -55,7 +55,7 @@ constexpr uint8_t INDEX_ONE = 1;
 constexpr uint8_t INDEX_TWO = 2;
 constexpr uint8_t SHIFT_MASK = 1;
 
-JpegDstMgr::JpegDstMgr(OutputDataStream *stream) : outputStream(stream)
+JpegDstMgr::JpegDstMgr(OutputDataStream* stream) : outputStream(stream)
 {
     init_destination = InitDstStream;
     empty_output_buffer = EmptyOutputBuffer;
@@ -77,7 +77,7 @@ JpegEncoder::JpegEncoder() : dstMgr_(nullptr)
     encodeInfo_.err->output_message = &OutputErrorMessage;
 }
 
-uint32_t JpegEncoder::StartEncode(OutputDataStream &outputStream, PlEncodeOptions &option)
+uint32_t JpegEncoder::StartEncode(OutputDataStream& outputStream, PlEncodeOptions& option)
 {
     ImageTrace imageTrace("JpegEncoder::StartEncode");
     pixelMaps_.clear();
@@ -87,7 +87,7 @@ uint32_t JpegEncoder::StartEncode(OutputDataStream &outputStream, PlEncodeOption
     return SUCCESS;
 }
 
-J_COLOR_SPACE JpegEncoder::GetEncodeFormat(PixelFormat format, int32_t &componentsNum)
+J_COLOR_SPACE JpegEncoder::GetEncodeFormat(PixelFormat format, int32_t& componentsNum)
 {
     J_COLOR_SPACE colorSpace = JCS_UNKNOWN;
     int32_t components = 0;
@@ -139,7 +139,7 @@ J_COLOR_SPACE JpegEncoder::GetEncodeFormat(PixelFormat format, int32_t &componen
     return colorSpace;
 }
 
-uint32_t JpegEncoder::AddImage(Media::PixelMap &pixelMap)
+uint32_t JpegEncoder::AddImage(Media::PixelMap& pixelMap)
 {
     ImageTrace imageTrace("JpegEncoder::AddImage");
     if (pixelMaps_.size() >= JPEG_IMAGE_NUM) {
@@ -158,7 +158,7 @@ uint32_t JpegEncoder::FinalizeEncode()
         IMAGE_LOGE("set jpeg compress struct failed:%{public}u.", errorCode);
         return errorCode;
     }
-    const uint8_t *data = pixelMaps_[0]->GetPixels();
+    const uint8_t* data = pixelMaps_[0]->GetPixels();
     if (data == nullptr) {
         IMAGE_LOGE("encode image buffer is null.");
         return ERR_IMAGE_INVALID_PARAMETER;
@@ -209,7 +209,7 @@ uint32_t JpegEncoder::SetCommonConfig()
     return SUCCESS;
 }
 
-uint32_t JpegEncoder::SequenceEncoder(const uint8_t *data)
+uint32_t JpegEncoder::SequenceEncoder(const uint8_t* data)
 {
     if (setjmp(jerr_.setjmp_buffer)) {
         IMAGE_LOGE("encode image error.");
@@ -238,9 +238,9 @@ uint32_t JpegEncoder::SequenceEncoder(const uint8_t *data)
     }
 #endif
 
-    uint8_t *base = const_cast<uint8_t *>(data);
+    uint8_t* base = const_cast<uint8_t*>(data);
     uint32_t rowStride = encodeInfo_.image_width * encodeInfo_.input_components;
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     while (encodeInfo_.next_scanline < encodeInfo_.image_height) {
         buffer = base + encodeInfo_.next_scanline * rowStride;
         jpeg_write_scanlines(&encodeInfo_, &buffer, RW_LINE_NUM);
@@ -261,19 +261,19 @@ void JpegEncoder::SetYuv420spExtraConfig()
     encodeInfo_.comp_info[INDEX_TWO].v_samp_factor = SAMPLE_FACTOR_ONE;
 }
 
-uint32_t JpegEncoder::Yuv420spEncoder(const uint8_t *data)
+uint32_t JpegEncoder::Yuv420spEncoder(const uint8_t* data)
 {
     SetYuv420spExtraConfig();
     jpeg_start_compress(&encodeInfo_, TRUE);
     JSAMPROW y[Y_SAMPLE_ROW];
     JSAMPROW u[UV_SAMPLE_ROW];
     JSAMPROW v[UV_SAMPLE_ROW];
-    JSAMPARRAY planes[COMPONENT_NUM_YUV420SP]{ y, u, v };
+    JSAMPARRAY planes[COMPONENT_NUM_YUV420SP] { y, u, v };
     uint32_t width = encodeInfo_.image_width;
     uint32_t height = encodeInfo_.image_height;
     uint32_t yPlaneSize = width * height;
-    uint8_t *yPlane = const_cast<uint8_t *>(data);
-    uint8_t *uvPlane = const_cast<uint8_t *>(data + yPlaneSize);
+    uint8_t* yPlane = const_cast<uint8_t*>(data);
+    uint8_t* uvPlane = const_cast<uint8_t*>(data + yPlaneSize);
     auto uPlane = std::make_unique<uint8_t[]>((width >> SHIFT_MASK) * UV_SAMPLE_ROW);
     if (uPlane == nullptr) {
         IMAGE_LOGE("allocate uPlane memory failed.");
@@ -300,8 +300,8 @@ uint32_t JpegEncoder::Yuv420spEncoder(const uint8_t *data)
     return SUCCESS;
 }
 
-void JpegEncoder::Deinterweave(uint8_t *uvPlane, uint8_t *uPlane, uint8_t *vPlane, uint32_t curRow, uint32_t width,
-                               uint32_t height)
+void JpegEncoder::Deinterweave(
+    uint8_t* uvPlane, uint8_t* uPlane, uint8_t* vPlane, uint32_t curRow, uint32_t width, uint32_t height)
 {
     PixelFormat pixelFormat = pixelMaps_[0]->GetPixelFormat();
     uint32_t rowNum = (height - curRow) >> SHIFT_MASK;
@@ -316,7 +316,7 @@ void JpegEncoder::Deinterweave(uint8_t *uvPlane, uint8_t *uPlane, uint8_t *vPlan
 
     for (uint32_t row = 0; row < rowNum; row++) {
         uint32_t offset = ((curRow >> SHIFT_MASK) + row) * width;
-        uint8_t *uv = uvPlane + offset;
+        uint8_t* uv = uvPlane + offset;
         uint32_t col = width >> SHIFT_MASK;
         for (uint32_t i = 0; i < col; i++) {
             uint32_t index = row * col + i;
@@ -327,32 +327,32 @@ void JpegEncoder::Deinterweave(uint8_t *uvPlane, uint8_t *uPlane, uint8_t *vPlan
     }
 }
 
-uint32_t JpegEncoder::RGBAF16Encoder(const uint8_t *data)
+uint32_t JpegEncoder::RGBAF16Encoder(const uint8_t* data)
 {
     if (setjmp(jerr_.setjmp_buffer)) {
         IMAGE_LOGE("encode image error.");
         return ERR_IMAGE_ENCODE_FAILED;
     }
     jpeg_start_compress(&encodeInfo_, TRUE);
-    uint8_t *base = const_cast<uint8_t *>(data);
+    uint8_t* base = const_cast<uint8_t*>(data);
     uint32_t rowStride = encodeInfo_.image_width * encodeInfo_.input_components;
     uint32_t orgRowStride = encodeInfo_.image_width * PIXEL_SIZE_RGBA_F16;
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     auto rowBuffer = std::make_unique<uint8_t[]>(rowStride);
     while (encodeInfo_.next_scanline < encodeInfo_.image_height) {
         buffer = base + encodeInfo_.next_scanline * orgRowStride;
-        for (uint32_t i = 0; i < rowStride;i++) {
-            float orgPlane = HalfToFloat(U8ToU16(buffer[i*2], buffer[i*2+1]));
-            rowBuffer[i] = static_cast<uint8_t>(orgPlane/MAX_HALF*ALPHA_OPAQUE);
+        for (uint32_t i = 0; i < rowStride; i++) {
+            float orgPlane = HalfToFloat(U8ToU16(buffer[i * 2], buffer[i * 2 + 1]));
+            rowBuffer[i] = static_cast<uint8_t>(orgPlane / MAX_HALF * ALPHA_OPAQUE);
         }
-        uint8_t *rowBufferPtr = rowBuffer.get();
+        uint8_t* rowBufferPtr = rowBuffer.get();
         jpeg_write_scanlines(&encodeInfo_, &rowBufferPtr, RW_LINE_NUM);
     }
     jpeg_finish_compress(&encodeInfo_);
     return SUCCESS;
 }
 
-uint32_t JpegEncoder::RGB565Encoder(const uint8_t *data)
+uint32_t JpegEncoder::RGB565Encoder(const uint8_t* data)
 {
     IMAGE_LOGD("RGB565Encoder IN.");
     if (setjmp(jerr_.setjmp_buffer)) {
@@ -362,25 +362,21 @@ uint32_t JpegEncoder::RGB565Encoder(const uint8_t *data)
 
     jpeg_start_compress(&encodeInfo_, TRUE);
 
-    uint8_t *base = const_cast<uint8_t *>(data);
+    uint8_t* base = const_cast<uint8_t*>(data);
 
     uint32_t orgRowStride = encodeInfo_.image_width * PIXEL_SIZE_RGB565;
-    uint8_t *orgRowBuffer = nullptr;
+    uint8_t* orgRowBuffer = nullptr;
 
     uint32_t outRowStride = encodeInfo_.image_width * encodeInfo_.input_components;
     auto outRowBuffer = std::make_unique<uint8_t[]>(outRowStride);
 
     while (encodeInfo_.next_scanline < encodeInfo_.image_height) {
         orgRowBuffer = base + encodeInfo_.next_scanline * orgRowStride;
-        skcms(reinterpret_cast<char*>(&outRowBuffer[0]),
-            reinterpret_cast<const char*>(orgRowBuffer),
-            encodeInfo_.image_width,
-            skcms_PixelFormat_RGB_565,
-            skcms_AlphaFormat_Unpremul,
-            skcms_PixelFormat_RGB_888,
+        skcms(reinterpret_cast<char*>(&outRowBuffer[0]), reinterpret_cast<const char*>(orgRowBuffer),
+            encodeInfo_.image_width, skcms_PixelFormat_RGB_565, skcms_AlphaFormat_Unpremul, skcms_PixelFormat_RGB_888,
             skcms_AlphaFormat_Unpremul);
 
-        uint8_t *rowBufferPtr = outRowBuffer.get();
+        uint8_t* rowBufferPtr = outRowBuffer.get();
         jpeg_write_scanlines(&encodeInfo_, &rowBufferPtr, RW_LINE_NUM);
     }
 

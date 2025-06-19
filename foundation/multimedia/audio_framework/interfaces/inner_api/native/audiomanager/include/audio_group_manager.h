@@ -36,7 +36,7 @@ public:
      * @param ringerMode Indicates the updated ringer mode value.
      * For details, refer RingerMode enum in audio_info.h
      */
-    virtual void OnRingerModeUpdated(const AudioRingerMode &ringerMode) = 0;
+    virtual void OnRingerModeUpdated(const AudioRingerMode& ringerMode) = 0;
 };
 
 class AudioManagerMicStateChangeCallback {
@@ -47,7 +47,7 @@ public:
      *
      * @param micStateChangeEvent Microphone Status Information.
      */
-    virtual void OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent) = 0;
+    virtual void OnMicStateUpdated(const MicStateChangeEvent& micStateChangeEvent) = 0;
 };
 
 class AudioGroupManager {
@@ -60,15 +60,14 @@ public:
     int32_t GetMaxVolume(AudioVolumeType volumeType);
     int32_t GetMinVolume(AudioVolumeType volumeType);
     int32_t SetMute(AudioVolumeType volumeType, bool mute);
-    int32_t IsStreamMute(AudioVolumeType volumeType, bool &isMute);
+    int32_t IsStreamMute(AudioVolumeType volumeType, bool& isMute);
     int32_t Init();
     bool IsAlived();
     int32_t GetGroupId();
-    int32_t SetRingerModeCallback(const int32_t clientId,
-        const std::shared_ptr<AudioRingerModeCallback> &callback);
+    int32_t SetRingerModeCallback(const int32_t clientId, const std::shared_ptr<AudioRingerModeCallback>& callback);
     int32_t UnsetRingerModeCallback(const int32_t clientId) const;
-    int32_t UnsetRingerModeCallback(const int32_t clientId,
-        const std::shared_ptr<AudioRingerModeCallback> &callback) const;
+    int32_t UnsetRingerModeCallback(
+        const int32_t clientId, const std::shared_ptr<AudioRingerModeCallback>& callback) const;
     int32_t SetRingerMode(AudioRingerMode ringMode) const;
     AudioRingerMode GetRingerMode() const;
     int32_t SetMicrophoneMute(bool isMute);
@@ -76,13 +75,14 @@ public:
     bool GetPersistentMicMuteState();
     bool IsMicrophoneMuteLegacy();
     bool IsMicrophoneMute();
-    int32_t SetMicStateChangeCallback(const std::shared_ptr<AudioManagerMicStateChangeCallback> &callback);
-    int32_t UnsetMicStateChangeCallback(const std::shared_ptr<AudioManagerMicStateChangeCallback> &callback);
+    int32_t SetMicStateChangeCallback(const std::shared_ptr<AudioManagerMicStateChangeCallback>& callback);
+    int32_t UnsetMicStateChangeCallback(const std::shared_ptr<AudioManagerMicStateChangeCallback>& callback);
     bool IsVolumeUnadjustable();
     int32_t AdjustVolumeByStep(VolumeAdjustType adjustType);
     int32_t AdjustSystemVolumeByStep(AudioVolumeType volumeType, VolumeAdjustType adjustType);
     float GetSystemVolumeInDb(AudioVolumeType volumeType, int32_t volumeLevel, DeviceType deviceType);
     float GetMaxAmplitude(const int32_t deviceId);
+
 private:
     int32_t groupId_;
     ConnectType connectType_ = CONNECT_TYPE_LOCAL;

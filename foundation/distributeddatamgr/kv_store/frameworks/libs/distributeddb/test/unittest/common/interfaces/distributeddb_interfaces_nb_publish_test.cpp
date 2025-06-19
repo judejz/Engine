@@ -25,65 +25,65 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    const Key NULL_KEY;
-    const int OBSERVER_SLEEP_TIME = 100;
+const Key NULL_KEY;
+const int OBSERVER_SLEEP_TIME = 100;
 
-    // define some variables to init a KvStoreDelegateManager object.
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    string g_testDir;
-    KvStoreConfig g_config;
+// define some variables to init a KvStoreDelegateManager object.
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+string g_testDir;
+KvStoreConfig g_config;
 
-    // define the g_kvNbDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
+// define the g_kvNbDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
 
-    void KvStoreNbDelegateCallback(DBStatus statusSrc, KvStoreNbDelegate *kvStoreSrc,
-        DBStatus *statusDst, KvStoreNbDelegate **kvStoreDst)
-    {
-        *statusDst = statusSrc;
-        *kvStoreDst = kvStoreSrc;
-    }
+void KvStoreNbDelegateCallback(
+    DBStatus statusSrc, KvStoreNbDelegate* kvStoreSrc, DBStatus* statusDst, KvStoreNbDelegate** kvStoreDst)
+{
+    *statusDst = statusSrc;
+    *kvStoreDst = kvStoreSrc;
+}
 
-    // the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvNbDelegateCallback = bind(&KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, &g_kvDelegateStatus, &g_kvNbDelegatePtr);
+// the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvNbDelegateCallback =
+    bind(&KvStoreNbDelegateCallback, placeholders::_1, placeholders::_2, &g_kvDelegateStatus, &g_kvNbDelegatePtr);
 
-    // define parameters for conflict callback
-    bool g_isNeedInsertEntryInCallback = false;
-    int g_conflictCallbackTimes = 0;
-    Entry g_localEntry;
-    Entry g_syncEntry;
-    bool g_isLocalLastest = false;
-    bool g_isSyncNull = false;
-    void ResetCallbackArg(bool isLocalLastest = false)
-    {
-        g_conflictCallbackTimes = 0;
-        g_localEntry.key.clear();
-        g_localEntry.value.clear();
-        g_syncEntry.key.clear();
-        g_syncEntry.value.clear();
-        g_isLocalLastest = isLocalLastest;
+// define parameters for conflict callback
+bool g_isNeedInsertEntryInCallback = false;
+int g_conflictCallbackTimes = 0;
+Entry g_localEntry;
+Entry g_syncEntry;
+bool g_isLocalLastest = false;
+bool g_isSyncNull = false;
+void ResetCallbackArg(bool isLocalLastest = false)
+{
+    g_conflictCallbackTimes = 0;
+    g_localEntry.key.clear();
+    g_localEntry.value.clear();
+    g_syncEntry.key.clear();
+    g_syncEntry.value.clear();
+    g_isLocalLastest = isLocalLastest;
+    g_isSyncNull = true;
+    g_isNeedInsertEntryInCallback = false;
+}
+
+void ConflictCallback(const Entry& local, const Entry* sync, bool isLocalLastest)
+{
+    g_conflictCallbackTimes++;
+    g_localEntry = local;
+    if (sync != nullptr) {
+        g_syncEntry = *sync;
+        g_isSyncNull = false;
+    } else {
         g_isSyncNull = true;
-        g_isNeedInsertEntryInCallback = false;
     }
-
-    void ConflictCallback(const Entry &local, const Entry *sync, bool isLocalLastest)
-    {
-        g_conflictCallbackTimes++;
-        g_localEntry = local;
-        if (sync != nullptr) {
-            g_syncEntry = *sync;
-            g_isSyncNull = false;
-        } else {
-            g_isSyncNull = true;
-        }
-        g_isLocalLastest = isLocalLastest;
-        if (g_isNeedInsertEntryInCallback) {
-            ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-            EXPECT_EQ(g_kvNbDelegatePtr->Put(KEY_1, VALUE_1), OK);
-        }
+    g_isLocalLastest = isLocalLastest;
+    if (g_isNeedInsertEntryInCallback) {
+        ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
+        EXPECT_EQ(g_kvNbDelegatePtr->Put(KEY_1, VALUE_1), OK);
     }
 }
+} // namespace
 
 class DistributedDBInterfacesNBPublishTest : public testing::Test {
 public:
@@ -117,15 +117,15 @@ void DistributedDBInterfacesNBPublishTest::SetUp(void)
 void DistributedDBInterfacesNBPublishTest::TearDown(void) {}
 
 /**
-  * @tc.name: SingleVerPublishKey001
-  * @tc.desc: Publish nonexistent key
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPublishKey001
+ * @tc.desc: Publish nonexistent key
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey001, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -204,15 +204,15 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey001, TestSize.
 }
 
 /**
-  * @tc.name: SingleVerPublishKey002
-  * @tc.desc: Publish no conflict key without deleting key from local table
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPublishKey002
+ * @tc.desc: Publish no conflict key without deleting key from local table
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey002, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey002", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -221,11 +221,11 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey002, TestSize.
     EXPECT_EQ(g_kvNbDelegatePtr->PutLocal(KEY_2, VALUE_2), OK);
     EXPECT_EQ(g_kvNbDelegatePtr->Put(KEY_2, VALUE_3), OK);
 
-    KvStoreObserverUnitTest *observerLocal = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observerLocal = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observerLocal != nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(NULL_KEY, OBSERVER_CHANGES_LOCAL_ONLY, observerLocal), OK);
 
-    KvStoreObserverUnitTest *observerSync = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observerSync = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observerSync != nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(NULL_KEY, OBSERVER_CHANGES_NATIVE, observerSync), OK);
     /**
@@ -263,7 +263,7 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey002, TestSize.
      * @tc.expected: step6. return OK.
      */
     std::this_thread::sleep_for(std::chrono::milliseconds(OBSERVER_SLEEP_TIME));
-    vector<Entry> entriesRet = {{KEY_1, VALUE_1}};
+    vector<Entry> entriesRet = { { KEY_1, VALUE_1 } };
     EXPECT_TRUE(DistributedDBToolsUnitTest::CheckObserverResult(entriesRet, observerSync->GetEntriesInserted()));
     EXPECT_EQ(observerLocal->GetCallCount(), 0UL);
 
@@ -281,15 +281,15 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey002, TestSize.
 }
 
 /**
-  * @tc.name: SingleVerPublishKey003
-  * @tc.desc: Publish no conflict key with deleting key from local table
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPublishKey003
+ * @tc.desc: Publish no conflict key with deleting key from local table
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey003, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey003", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -298,11 +298,11 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey003, TestSize.
     EXPECT_EQ(g_kvNbDelegatePtr->PutLocal(KEY_2, VALUE_2), OK);
     EXPECT_EQ(g_kvNbDelegatePtr->Put(KEY_2, VALUE_3), OK);
 
-    KvStoreObserverUnitTest *observerLocal = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observerLocal = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observerLocal != nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(NULL_KEY, OBSERVER_CHANGES_LOCAL_ONLY, observerLocal), OK);
 
-    KvStoreObserverUnitTest *observerSync = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observerSync = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observerSync != nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(NULL_KEY, OBSERVER_CHANGES_NATIVE, observerSync), OK);
     /**
@@ -339,7 +339,7 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey003, TestSize.
      * @tc.expected: step6. return OK.
      */
     std::this_thread::sleep_for(std::chrono::milliseconds(OBSERVER_SLEEP_TIME));
-    vector<Entry> entriesRet = {{KEY_1, VALUE_1}};
+    vector<Entry> entriesRet = { { KEY_1, VALUE_1 } };
     EXPECT_TRUE(DistributedDBToolsUnitTest::CheckObserverResult(entriesRet, observerSync->GetEntriesInserted()));
     EXPECT_TRUE(DistributedDBToolsUnitTest::CheckObserverResult(entriesRet, observerLocal->GetEntriesDeleted()));
 
@@ -357,15 +357,15 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey003, TestSize.
 }
 
 /**
-  * @tc.name: SingleVerPublishKey004
-  * @tc.desc: Publish conflict key and update timestamp
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPublishKey004
+ * @tc.desc: Publish conflict key and update timestamp
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey004, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey004", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -375,11 +375,11 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey004, TestSize.
     EXPECT_EQ(g_kvNbDelegatePtr->Put(KEY_2, VALUE_3), OK);
     EXPECT_EQ(g_kvNbDelegatePtr->Put(KEY_1, VALUE_4), OK);
 
-    KvStoreObserverUnitTest *observerLocal = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observerLocal = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observerLocal != nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(NULL_KEY, OBSERVER_CHANGES_LOCAL_ONLY, observerLocal), OK);
 
-    KvStoreObserverUnitTest *observerSync = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observerSync = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observerSync != nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(NULL_KEY, OBSERVER_CHANGES_NATIVE, observerSync), OK);
     /**
@@ -417,7 +417,7 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey004, TestSize.
      * @tc.expected: step6. return OK.
      */
     std::this_thread::sleep_for(std::chrono::milliseconds(OBSERVER_SLEEP_TIME));
-    vector<Entry> entriesRet = {{KEY_1, VALUE_1}};
+    vector<Entry> entriesRet = { { KEY_1, VALUE_1 } };
     EXPECT_TRUE(DistributedDBToolsUnitTest::CheckObserverResult(entriesRet, observerSync->GetEntriesUpdated()));
     EXPECT_EQ(observerLocal->GetCallCount(), 0UL);
 
@@ -435,15 +435,15 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey004, TestSize.
 }
 
 /**
-  * @tc.name: SingleVerPublishKey005
-  * @tc.desc: Publish conflict key but do not update timestamp
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPublishKey005
+ * @tc.desc: Publish conflict key but do not update timestamp
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey005, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey005", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -453,11 +453,11 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey005, TestSize.
     EXPECT_EQ(g_kvNbDelegatePtr->Put(KEY_2, VALUE_3), OK);
     EXPECT_EQ(g_kvNbDelegatePtr->Put(KEY_1, VALUE_4), OK);
 
-    KvStoreObserverUnitTest *observerLocal = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observerLocal = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observerLocal != nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(NULL_KEY, OBSERVER_CHANGES_LOCAL_ONLY, observerLocal), OK);
 
-    KvStoreObserverUnitTest *observerSync = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observerSync = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observerSync != nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(NULL_KEY, OBSERVER_CHANGES_NATIVE, observerSync), OK);
     /**
@@ -512,15 +512,15 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey005, TestSize.
 }
 
 /**
-  * @tc.name: SingleVerPublishKey006
-  * @tc.desc: Publish no conflict key and onConflict() not null
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPublishKey006
+ * @tc.desc: Publish no conflict key and onConflict() not null
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey006, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey006", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -553,15 +553,15 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey006, TestSize.
 }
 
 /**
-  * @tc.name: SingleVerPublishKey007
-  * @tc.desc: Publish conflict key and onConflict() not null
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPublishKey007
+ * @tc.desc: Publish conflict key and onConflict() not null
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey007, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey007", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -583,9 +583,9 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey007, TestSize.
      */
     EXPECT_EQ(g_conflictCallbackTimes, 1);
     EXPECT_EQ(g_isLocalLastest, false);
-    Entry entryRet = {KEY_1, VALUE_1};
+    Entry entryRet = { KEY_1, VALUE_1 };
     EXPECT_TRUE(DistributedDBToolsUnitTest::IsEntryEqual(g_localEntry, entryRet));
-    entryRet = {KEY_1, VALUE_2};
+    entryRet = { KEY_1, VALUE_2 };
     EXPECT_TRUE(DistributedDBToolsUnitTest::IsEntryEqual(g_syncEntry, entryRet));
     /**
      * @tc.steps:step3. Get value of key1 from sync table
@@ -601,15 +601,15 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey007, TestSize.
 }
 
 /**
-  * @tc.name: SingleVerPublishKey008
-  * @tc.desc: Publish conflict key and onConflict() not null, need update timestamp
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPublishKey008
+ * @tc.desc: Publish conflict key and onConflict() not null, need update timestamp
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey008, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey008", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -631,9 +631,9 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey008, TestSize.
      */
     EXPECT_EQ(g_conflictCallbackTimes, 1);
     EXPECT_EQ(g_isLocalLastest, true);
-    Entry entryRet = {KEY_1, VALUE_1};
+    Entry entryRet = { KEY_1, VALUE_1 };
     EXPECT_TRUE(DistributedDBToolsUnitTest::IsEntryEqual(g_localEntry, entryRet));
-    entryRet = {KEY_1, VALUE_2};
+    entryRet = { KEY_1, VALUE_2 };
     EXPECT_TRUE(DistributedDBToolsUnitTest::IsEntryEqual(g_syncEntry, entryRet));
     /**
      * @tc.steps:step3. Get value of key1 from sync table
@@ -649,15 +649,15 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey008, TestSize.
 }
 
 /**
-  * @tc.name: SingleVerPublishKey009
-  * @tc.desc: Publish conflict key (deleted) and onConflict() not null
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPublishKey009
+ * @tc.desc: Publish conflict key (deleted) and onConflict() not null
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey009, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey009", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -681,7 +681,7 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey009, TestSize.
     EXPECT_EQ(g_conflictCallbackTimes, 1);
     EXPECT_EQ(g_isLocalLastest, false);
     EXPECT_EQ(g_isSyncNull, true);
-    Entry entryRet = {KEY_1, VALUE_1};
+    Entry entryRet = { KEY_1, VALUE_1 };
     EXPECT_TRUE(DistributedDBToolsUnitTest::IsEntryEqual(g_localEntry, entryRet));
     /**
      * @tc.steps:step3. Get value of key1 from sync table
@@ -696,15 +696,15 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey009, TestSize.
 }
 
 /**
-  * @tc.name: SingleVerPublishKey010
-  * @tc.desc: Publish conflict key (deleted) and onConflict() not null, need update timestamp
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPublishKey010
+ * @tc.desc: Publish conflict key (deleted) and onConflict() not null, need update timestamp
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey010, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey010", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -728,7 +728,7 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey010, TestSize.
     EXPECT_EQ(g_conflictCallbackTimes, 1);
     EXPECT_EQ(g_isLocalLastest, true);
     EXPECT_EQ(g_isSyncNull, true);
-    Entry entryRet = {KEY_1, VALUE_1};
+    Entry entryRet = { KEY_1, VALUE_1 };
     EXPECT_TRUE(DistributedDBToolsUnitTest::IsEntryEqual(g_localEntry, entryRet));
     /**
      * @tc.steps:step3. Get value of key1 from sync table
@@ -743,15 +743,15 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey010, TestSize.
 }
 
 /**
-  * @tc.name: SingleVerPublishKey011
-  * @tc.desc: Publish conflict key (deleted) and onConflict() not null, put(k1,v1) in callback method
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPublishKey011
+ * @tc.desc: Publish conflict key (deleted) and onConflict() not null, put(k1,v1) in callback method
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey011, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey011", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -776,7 +776,7 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey011, TestSize.
     EXPECT_EQ(g_conflictCallbackTimes, 1);
     EXPECT_EQ(g_isLocalLastest, false);
     EXPECT_EQ(g_isSyncNull, true);
-    Entry entryRet = {KEY_1, VALUE_1};
+    Entry entryRet = { KEY_1, VALUE_1 };
     EXPECT_TRUE(DistributedDBToolsUnitTest::IsEntryEqual(g_localEntry, entryRet));
     /**
      * @tc.steps:step3. Get value of key1 from sync table
@@ -792,15 +792,15 @@ HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey011, TestSize.
 }
 
 /**
-  * @tc.name: SingleVerPublishKey012
-  * @tc.desc: Publish empty and illegal key
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: caihaoting
-  */
+ * @tc.name: SingleVerPublishKey012
+ * @tc.desc: Publish empty and illegal key
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: caihaoting
+ */
 HWTEST_F(DistributedDBInterfacesNBPublishTest, SingleVerPublishKey012, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_publish_SingleVerPublishKey012", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);

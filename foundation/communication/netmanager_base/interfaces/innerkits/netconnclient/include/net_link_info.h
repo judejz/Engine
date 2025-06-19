@@ -25,7 +25,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE NetLinkInfo final : public Parcelable {
     std::string ifaceName_;
     std::string domain_;
@@ -38,19 +38,19 @@ struct NET_SYMBOL_VISIBLE NetLinkInfo final : public Parcelable {
     HttpProxy httpProxy_;
 
     NetLinkInfo() = default;
-    NetLinkInfo(const NetLinkInfo &cap);
-    NetLinkInfo &operator=(const NetLinkInfo &cap);
+    NetLinkInfo(const NetLinkInfo& cap);
+    NetLinkInfo& operator=(const NetLinkInfo& cap);
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<NetLinkInfo> Unmarshalling(Parcel &parcel);
-    static bool Marshalling(Parcel &parcel, const sptr<NetLinkInfo> &object);
+    bool Marshalling(Parcel& parcel) const override;
+    static sptr<NetLinkInfo> Unmarshalling(Parcel& parcel);
+    static bool Marshalling(Parcel& parcel, const sptr<NetLinkInfo>& object);
     void Initialize();
-    bool HasNetAddr(const INetAddr &netAddr) const;
-    bool HasRoute(const Route &route) const;
-    std::string ToString(const std::string &tab) const;
-    std::string ToStringAddr(const std::string &tab) const;
-    std::string ToStringDns(const std::string &tab) const;
-    std::string ToStringRoute(const std::string &tab) const;
+    bool HasNetAddr(const INetAddr& netAddr) const;
+    bool HasRoute(const Route& route) const;
+    std::string ToString(const std::string& tab) const;
+    std::string ToStringAddr(const std::string& tab) const;
+    std::string ToStringDns(const std::string& tab) const;
+    std::string ToStringRoute(const std::string& tab) const;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

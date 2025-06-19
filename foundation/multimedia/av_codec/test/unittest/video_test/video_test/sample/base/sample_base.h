@@ -38,9 +38,9 @@ protected:
 
 class SampleFactory {
 public:
-    static std::shared_ptr<SampleBase> CreateSample(const SampleInfo &info);
+    static std::shared_ptr<SampleBase> CreateSample(const SampleInfo& info);
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_SAMPLE_BASE_H

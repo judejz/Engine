@@ -22,7 +22,7 @@ static bool IsASTCResource(const JSRef<JSVal>& jsValue)
     if (!jsValue->IsObject()) {
         return false;
     }
-    
+
     JSRef<JSObject> jsObj = JSRef<JSObject>::Cast(jsValue);
     if (jsObj->IsUndefined()) {
         return false;

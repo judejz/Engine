@@ -31,17 +31,9 @@
 
 namespace OHOS {
 namespace MMI {
-enum class AuthorizationStatus : int32_t {
-    UNKNOWN,
-    AUTHORIZED,
-    UNAUTHORIZED
-};
+enum class AuthorizationStatus : int32_t { UNKNOWN, AUTHORIZED, UNAUTHORIZED };
 
-enum class InjectionType : int32_t {
-    UNKNOWN,
-    KEYEVENT,
-    POINTEREVENT
-};
+enum class InjectionType : int32_t { UNKNOWN, KEYEVENT, POINTEREVENT };
 
 typedef std::function<int32_t(SessionPtr sess, NetPacket& pkt)> ServerMsgFun;
 class ServerMsgHandler final : public MsgHandler<MmiMessageId, ServerMsgFun> {
@@ -62,14 +54,14 @@ public:
     int32_t OnMarkConsumed(SessionPtr sess, int32_t eventId);
 #endif // OHOS_BUILD_ENABLE_MONITOR
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    int32_t OnSubscribeKeyEvent(IUdsServer *server, int32_t pid,
-        int32_t subscribeId, const std::shared_ptr<KeyOption> option);
-    int32_t OnUnsubscribeKeyEvent(IUdsServer *server, int32_t pid, int32_t subscribeId);
+    int32_t OnSubscribeKeyEvent(
+        IUdsServer* server, int32_t pid, int32_t subscribeId, const std::shared_ptr<KeyOption> option);
+    int32_t OnUnsubscribeKeyEvent(IUdsServer* server, int32_t pid, int32_t subscribeId);
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 
 #ifdef OHOS_BUILD_ENABLE_SWITCH
-    int32_t OnSubscribeSwitchEvent(IUdsServer *server, int32_t pid, int32_t subscribeId);
-    int32_t OnUnsubscribeSwitchEvent(IUdsServer *server, int32_t pid, int32_t subscribeId);
+    int32_t OnSubscribeSwitchEvent(IUdsServer* server, int32_t pid, int32_t subscribeId);
+    int32_t OnUnsubscribeSwitchEvent(IUdsServer* server, int32_t pid, int32_t subscribeId);
 #endif // OHOS_BUILD_ENABLE_SWITCH
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
@@ -77,7 +69,7 @@ public:
 #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_POINTER_DRAWING
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
     int32_t OnInjectKeyEvent(const std::shared_ptr<KeyEvent> keyEvent, int32_t pid, bool isNativeInject);
-    int32_t OnGetFunctionKeyState(int32_t funcKey, bool &state);
+    int32_t OnGetFunctionKeyState(int32_t funcKey, bool& state);
     int32_t OnSetFunctionKeyState(int32_t funcKey, bool enable);
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
@@ -86,12 +78,12 @@ public:
     int32_t SaveTargetWindowId(std::shared_ptr<PointerEvent> pointerEvent);
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
-    int32_t AddInputEventFilter(sptr<IEventFilter> filter, int32_t filterId, int32_t priority, uint32_t deviceTags,
-        int32_t clientPid);
+    int32_t AddInputEventFilter(
+        sptr<IEventFilter> filter, int32_t filterId, int32_t priority, uint32_t deviceTags, int32_t clientPid);
     int32_t RemoveInputEventFilter(int32_t clientPid, int32_t filterId);
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
     int32_t SetShieldStatus(int32_t shieldMode, bool isShield);
-    int32_t GetShieldStatus(int32_t shieldMode, bool &isShield);
+    int32_t GetShieldStatus(int32_t shieldMode, bool& isShield);
     int32_t OnAuthorize(bool isAuthorize);
     int32_t OnCancelInjection();
     int32_t SetPixelMapData(int32_t infoId, void* pixelMap);
@@ -100,11 +92,11 @@ protected:
     int32_t OnRegisterMsgHandler(SessionPtr sess, NetPacket& pkt);
     int32_t OnDisplayInfo(SessionPtr sess, NetPacket& pkt);
     int32_t OnWindowAreaInfo(SessionPtr sess, NetPacket& pkt);
-    int32_t OnWindowGroupInfo(SessionPtr sess, NetPacket &pkt);
+    int32_t OnWindowGroupInfo(SessionPtr sess, NetPacket& pkt);
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
     int32_t OnEnhanceConfig(SessionPtr sess, NetPacket& pkt);
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-    void SetWindowInfo(int32_t infoId, WindowInfo &info);
+    void SetWindowInfo(int32_t infoId, WindowInfo& info);
 
 private:
 #ifdef OHOS_BUILD_ENABLE_TOUCH
@@ -113,7 +105,7 @@ private:
     void LaunchAbility();
 
 private:
-    UDSServer *udsServer_ { nullptr };
+    UDSServer* udsServer_ { nullptr };
     std::map<int32_t, int32_t> targetWindowIds_;
     std::map<int32_t, AuthorizationStatus> authorizationCollection_;
     int32_t CurrentPID_ { -1 };

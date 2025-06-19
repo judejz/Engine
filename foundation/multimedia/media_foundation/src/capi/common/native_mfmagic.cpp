@@ -15,7 +15,6 @@
 
 #include "common/native_mfmagic.h"
 
-
 // ndk 接口:
 //     1. 声明在 ./interface/kits/c/*.h;
 //     2. 定义在 ./src/capi/*.cpp;
@@ -25,12 +24,11 @@
 //     2. 定义在 ./src/capi/common/native_mfmagic.cpp;
 //     3. 编译到 ./src/BUILD.gn 的 media_foundation.
 
-
 using namespace OHOS::Media;
 
 OH_AVFormat::OH_AVFormat() : MFObjectMagic(MFMagic::MFMAGIC_FORMAT) {}
 
-OH_AVFormat::OH_AVFormat(const Format &fmt) : MFObjectMagic(MFMagic::MFMAGIC_FORMAT), format_(fmt) {}
+OH_AVFormat::OH_AVFormat(const Format& fmt) : MFObjectMagic(MFMagic::MFMAGIC_FORMAT), format_(fmt) {}
 
 OH_AVFormat::~OH_AVFormat()
 {
@@ -45,32 +43,30 @@ OH_AVFormat::~OH_AVFormat()
     }
 }
 
-OH_AVMemory::OH_AVMemory(const std::shared_ptr<AVSharedMemory> &mem)
+OH_AVMemory::OH_AVMemory(const std::shared_ptr<AVSharedMemory>& mem)
     : MFObjectMagic(MFMagic::MFMAGIC_SHARED_MEMORY), memory_(mem)
-{
-}
+{}
 
 OH_AVMemory::~OH_AVMemory()
 {
     magic_ = MFMagic::MFMAGIC_UNKNOWN;
 }
 
-bool OH_AVMemory::IsEqualMemory(const std::shared_ptr<AVSharedMemory> &mem)
+bool OH_AVMemory::IsEqualMemory(const std::shared_ptr<AVSharedMemory>& mem)
 {
     return (mem == memory_) ? true : false;
 }
 
-OH_AVBuffer::OH_AVBuffer(const std::shared_ptr<OHOS::Media::AVBuffer> &buffer)
+OH_AVBuffer::OH_AVBuffer(const std::shared_ptr<OHOS::Media::AVBuffer>& buffer)
     : MFObjectMagic(MFMagic::MFMAGIC_AVBUFFER), buffer_(buffer)
-{
-}
+{}
 
 OH_AVBuffer::~OH_AVBuffer()
 {
     magic_ = MFMagic::MFMAGIC_UNKNOWN;
 }
 
-bool OH_AVBuffer::IsEqualBuffer(const std::shared_ptr<OHOS::Media::AVBuffer> &buffer)
+bool OH_AVBuffer::IsEqualBuffer(const std::shared_ptr<OHOS::Media::AVBuffer>& buffer)
 {
     return (buffer == buffer_);
 }

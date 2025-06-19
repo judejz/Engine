@@ -252,8 +252,8 @@ public:
         hasLineDash_ = isSelf;
     }
 
-    void SetStrokeDashOffset(const Dimension& offset, bool isSelf = true,
-                             const AnimationOption& option = AnimationOption())
+    void SetStrokeDashOffset(
+        const Dimension& offset, bool isSelf = true, const AnimationOption& option = AnimationOption())
     {
         strokeDashOffset_ = AnimatableDimension(offset, option);
         hasStrokeDashOffset_ = isSelf;

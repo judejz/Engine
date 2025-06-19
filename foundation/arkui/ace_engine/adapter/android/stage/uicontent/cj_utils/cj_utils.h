@@ -21,5 +21,5 @@
 namespace OHOS::Ace::Platform::CJUtils {
 void* LoadCjFrontend(bool isNewPipeline, bool isStageModel);
 bool IsCJFrontendContext(OHOS::AbilityRuntime::Platform::Context* context);
-}
+} // namespace OHOS::Ace::Platform::CJUtils
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_ANDROID_ENTRANCE_CJ_UTILS_H

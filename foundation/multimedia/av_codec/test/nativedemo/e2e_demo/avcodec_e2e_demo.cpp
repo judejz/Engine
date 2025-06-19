@@ -40,15 +40,15 @@ constexpr double DEFAULT_FRAME_RATE = 25.0;
 typedef struct FrameInfo {
     uint32_t index;
     int32_t pts;
-}FrameInfo;
+} FrameInfo;
 static list<FrameInfo> frameList;
 
-static bool FrameCompare(const FrameInfo &f1, const FrameInfo &f2)
+static bool FrameCompare(const FrameInfo& f1, const FrameInfo& f2)
 {
     return f1.pts < f2.pts;
 }
 
-static int64_t GetFileSize(const char *fileName)
+static int64_t GetFileSize(const char* fileName)
 {
     int64_t fileSize = 0;
     if (fileName != nullptr) {
@@ -60,30 +60,30 @@ static int64_t GetFileSize(const char *fileName)
     return fileSize;
 }
 
-static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)codec;
     (void)userData;
-    cout<<"error :"<<errorCode<<endl;
+    cout << "error :" << errorCode << endl;
 }
 
-static void OnDecStreamChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnDecStreamChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)codec;
     (void)format;
     (void)userData;
 }
 
-static void OnDecInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void OnDecInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    AVCodecE2EDemo *demo = static_cast<AVCodecE2EDemo*>(userData);
+    AVCodecE2EDemo* demo = static_cast<AVCodecE2EDemo*>(userData);
     OH_AVDemuxer_ReadSampleBuffer(demo->demuxer, demo->videoTrackID, buffer);
     OH_VideoDecoder_PushInputBuffer(codec, index);
 }
 
-static void sortFrame(OH_AVCodec *codec, uint32_t index, int32_t pts, uint32_t duration)
+static void sortFrame(OH_AVCodec* codec, uint32_t index, int32_t pts, uint32_t duration)
 {
-    FrameInfo info = {index, pts};
+    FrameInfo info = { index, pts };
     frameList.emplace_back(info);
     if (frameList.size() > 1) {
         frameList.sort(FrameCompare);
@@ -97,9 +97,9 @@ static void sortFrame(OH_AVCodec *codec, uint32_t index, int32_t pts, uint32_t d
     }
 }
 
-static void OnDecOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void OnDecOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    AVCodecE2EDemo *demo = static_cast<AVCodecE2EDemo*>(userData);
+    AVCodecE2EDemo* demo = static_cast<AVCodecE2EDemo*>(userData);
     OH_AVCodecBufferAttr attr;
     OH_AVBuffer_GetBufferAttr(buffer, &attr);
     if (attr.flags & AVCODEC_BUFFER_FLAGS_EOS) {
@@ -115,12 +115,12 @@ static void OnDecOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVB
     sortFrame(codec, index, attr.pts, demo->frameDuration);
 }
 
-static void OnEncStreamChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnEncStreamChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
-    cout<<"format changed"<<endl;
+    cout << "format changed" << endl;
 }
 
-static void OnEncInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void OnEncInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
     (void)codec;
     (void)index;
@@ -128,9 +128,9 @@ static void OnEncInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBu
     (void)userData;
 }
 
-static void OnEncOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void OnEncOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    AVCodecE2EDemo *demo = static_cast<AVCodecE2EDemo*>(userData);
+    AVCodecE2EDemo* demo = static_cast<AVCodecE2EDemo*>(userData);
     OH_AVCodecBufferAttr attr;
     OH_AVBuffer_GetBufferAttr(buffer, &attr);
     if (attr.flags & AVCODEC_BUFFER_FLAGS_EOS) {
@@ -142,7 +142,7 @@ static void OnEncOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVB
     OH_VideoEncoder_FreeOutputBuffer(codec, index);
 }
 
-AVCodecE2EDemo::AVCodecE2EDemo(const char *file)
+AVCodecE2EDemo::AVCodecE2EDemo(const char* file)
 {
     fd = open(file, O_RDONLY);
     outFd = open("./output.mp4", O_CREAT | O_RDWR | O_TRUNC, S_IRUSR | S_IWUSR);
@@ -161,11 +161,11 @@ AVCodecE2EDemo::AVCodecE2EDemo(const char *file)
     if (!enc || !dec) {
         cout << "create codec failed" << endl;
     }
-    OH_AVFormat *sourceFormat = OH_AVSource_GetSourceFormat(inSource);
+    OH_AVFormat* sourceFormat = OH_AVSource_GetSourceFormat(inSource);
     OH_AVFormat_GetIntValue(sourceFormat, OH_MD_KEY_TRACK_COUNT, &trackCount);
     for (int32_t index = 0; index < trackCount; index++) {
         OH_AVDemuxer_SelectTrackByID(demuxer, index);
-        OH_AVFormat *trackFormat = OH_AVSource_GetTrackFormat(inSource, index);
+        OH_AVFormat* trackFormat = OH_AVSource_GetTrackFormat(inSource, index);
         int32_t muxTrack = 0;
         OH_AVMuxer_AddTrack(muxer, &muxTrack, trackFormat);
         int32_t trackType = 0;
@@ -228,7 +228,7 @@ void AVCodecE2EDemo::Configure()
     decCallback.onNeedInputBuffer = OnDecInputBufferAvailable;
     decCallback.onNewOutputBuffer = OnDecOutputBufferAvailable;
     OH_VideoDecoder_RegisterCallback(dec, decCallback, this);
-    OHNativeWindow *window = nullptr;
+    OHNativeWindow* window = nullptr;
     OH_VideoEncoder_GetSurface(enc, &window);
     OH_VideoDecoder_SetSurface(dec, window);
     isFinish.store(false);
@@ -236,7 +236,7 @@ void AVCodecE2EDemo::Configure()
 
 void AVCodecE2EDemo::WriteAudioTrack()
 {
-    OH_AVBuffer *buffer = nullptr;
+    OH_AVBuffer* buffer = nullptr;
     buffer = OH_AVBuffer_Create(AUDIO_BUFFER_SIZE);
     while (true) {
         if (isFinish.load()) {
@@ -269,9 +269,7 @@ void AVCodecE2EDemo::WaitForEOS()
 {
     std::mutex waitMtx;
     unique_lock<mutex> lock(waitMtx);
-    waitCond.wait(lock, [this]() {
-        return isFinish.load();
-    });
+    waitCond.wait(lock, [this]() { return isFinish.load(); });
     if (audioThread) {
         audioThread->join();
     }

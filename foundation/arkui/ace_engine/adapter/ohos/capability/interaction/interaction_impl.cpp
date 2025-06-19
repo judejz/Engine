@@ -24,12 +24,12 @@
 using namespace OHOS::Msdp::DeviceStatus;
 
 namespace OHOS::Ace {
-    Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(OHOS::Ace::DragCursorStyleCore style);
-    Msdp::DeviceStatus::DragResult TranslateDragResult(DragRet dragResult);
-    Msdp::DeviceStatus::PreviewStyle TranslatePreviewStyle(const OHOS::Ace::PreviewStyle& previewStyle);
-    DragRet TranslateDragResult(Msdp::DeviceStatus::DragResult dragResult);
-    Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(OHOS::Ace::DragBehavior dragBehavior);
-    OHOS::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior);
+Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(OHOS::Ace::DragCursorStyleCore style);
+Msdp::DeviceStatus::DragResult TranslateDragResult(DragRet dragResult);
+Msdp::DeviceStatus::PreviewStyle TranslatePreviewStyle(const OHOS::Ace::PreviewStyle& previewStyle);
+DragRet TranslateDragResult(Msdp::DeviceStatus::DragResult dragResult);
+Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(OHOS::Ace::DragBehavior dragBehavior);
+OHOS::Ace::DragBehavior TranslateDragBehavior(Msdp::DeviceStatus::DragBehavior dragBehavior);
 
 InteractionInterface* InteractionInterface::GetInstance()
 {
@@ -59,31 +59,31 @@ int32_t InteractionImpl::SetMouseDragMonitorState(bool state)
     return InteractionManager::GetInstance()->SetMouseDragMonitorState(state);
 }
 
-int32_t InteractionImpl::StartDrag(const DragDataCore& dragData,
-    std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback)
+int32_t InteractionImpl::StartDrag(
+    const DragDataCore& dragData, std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback)
 {
-    std::function<void(const Msdp::DeviceStatus::DragNotifyMsg&)> callbackCore
-        = [=](const Msdp::DeviceStatus::DragNotifyMsg& dragNotifyMsg) {
-        OHOS::Ace::DragNotifyMsg msg { dragNotifyMsg.displayX, dragNotifyMsg.displayY, dragNotifyMsg.targetPid,
-            TranslateDragResult(dragNotifyMsg.result), TranslateDragBehavior(dragNotifyMsg.dragBehavior) };
-        if (callback) {
-            callback(msg);
-        }
-    };
+    std::function<void(const Msdp::DeviceStatus::DragNotifyMsg&)> callbackCore =
+        [=](const Msdp::DeviceStatus::DragNotifyMsg& dragNotifyMsg) {
+            OHOS::Ace::DragNotifyMsg msg { dragNotifyMsg.displayX, dragNotifyMsg.displayY, dragNotifyMsg.targetPid,
+                TranslateDragResult(dragNotifyMsg.result), TranslateDragBehavior(dragNotifyMsg.dragBehavior) };
+            if (callback) {
+                callback(msg);
+            }
+        };
     Msdp::DeviceStatus::DragData msdpDragData { {}, dragData.buffer, dragData.udKey, dragData.extraInfo,
-    dragData.filterInfo, dragData.sourceType, dragData.dragNum, dragData.pointerId, dragData.displayX,
-    dragData.displayY, dragData.displayId, dragData.mainWindow, dragData.hasCanceledAnimation,
-    dragData.hasCoordinateCorrected, dragData.summarys };
-    for (auto& shadowInfo: dragData.shadowInfos) {
+        dragData.filterInfo, dragData.sourceType, dragData.dragNum, dragData.pointerId, dragData.displayX,
+        dragData.displayY, dragData.displayId, dragData.mainWindow, dragData.hasCanceledAnimation,
+        dragData.hasCoordinateCorrected, dragData.summarys };
+    for (auto& shadowInfo : dragData.shadowInfos) {
         if (shadowInfo.pixelMap) {
-            msdpDragData.shadowInfos.push_back({ shadowInfo.pixelMap->GetPixelMapSharedPtr(),
-                shadowInfo.x, shadowInfo.y });
+            msdpDragData.shadowInfos.push_back(
+                { shadowInfo.pixelMap->GetPixelMapSharedPtr(), shadowInfo.x, shadowInfo.y });
         } else {
             msdpDragData.shadowInfos.push_back({ nullptr, shadowInfo.x, shadowInfo.y });
         }
     }
-    return InteractionManager::GetInstance()->StartDrag(msdpDragData,
-        std::make_shared<StartDragListenerImpl>(callbackCore));
+    return InteractionManager::GetInstance()->StartDrag(
+        msdpDragData, std::make_shared<StartDragListenerImpl>(callbackCore));
 }
 
 int32_t InteractionImpl::UpdateDragStyle(OHOS::Ace::DragCursorStyleCore style, const int32_t eventId)
@@ -97,8 +97,8 @@ int32_t InteractionImpl::UpdatePreviewStyle(const OHOS::Ace::PreviewStyle& previ
     return InteractionManager::GetInstance()->UpdatePreviewStyle(msdpPreviewStyle);
 }
 
-int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(const OHOS::Ace::PreviewStyle& previewStyle,
-    const OHOS::Ace::PreviewAnimation& animation)
+int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(
+    const OHOS::Ace::PreviewStyle& previewStyle, const OHOS::Ace::PreviewAnimation& animation)
 {
     Msdp::DeviceStatus::PreviewStyle msdpPreviewStyle = TranslatePreviewStyle(previewStyle);
     Msdp::DeviceStatus::PreviewAnimation msdpAnimation { animation.duration, animation.curveName, animation.curve };
@@ -108,7 +108,7 @@ int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(const OHOS::Ace::Previe
 int32_t InteractionImpl::StopDrag(DragDropRet result)
 {
     Msdp::DeviceStatus::DragDropResult dragDropResult { TranslateDragResult(result.result), result.hasCustomAnimation,
-    result.mainWindow, TranslateDragBehavior(result.dragBehavior) };
+        result.mainWindow, TranslateDragBehavior(result.dragBehavior) };
     return InteractionManager::GetInstance()->StopDrag(dragDropResult);
 }
 
@@ -145,8 +145,8 @@ int32_t InteractionImpl::EnterTextEditorArea(bool enable)
 
 int32_t InteractionImpl::RegisterCoordinationListener(std::function<void()> dragOutCallback)
 {
-    std::function<void(Msdp::CoordinationMessage)> callback
-        = [dragOutCallback](Msdp::CoordinationMessage dragNotifyMsg) {
+    std::function<void(Msdp::CoordinationMessage)> callback = [dragOutCallback](
+                                                                  Msdp::CoordinationMessage dragNotifyMsg) {
         if (dragOutCallback && dragNotifyMsg == Msdp::CoordinationMessage::COORDINATION_SUCCESS) {
             dragOutCallback();
         }
@@ -199,7 +199,7 @@ Msdp::DeviceStatus::DragResult TranslateDragResult(DragRet dragResult)
 Msdp::DeviceStatus::PreviewStyle TranslatePreviewStyle(const OHOS::Ace::PreviewStyle& previewStyle)
 {
     Msdp::DeviceStatus::PreviewStyle msdpPreviewStyle;
-    for (auto& previewType: previewStyle.types) {
+    for (auto& previewType : previewStyle.types) {
         switch (previewType) {
             case OHOS::Ace::PreviewType::FOREGROUND_COLOR:
                 msdpPreviewStyle.types.push_back(Msdp::DeviceStatus::PreviewType::FOREGROUND_COLOR);

@@ -41,16 +41,16 @@ std::shared_ptr<RdbStore> RdbStepResultSetGetRowTest::store = nullptr;
 
 class RdbStepResultSetGetOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
 };
 
-int RdbStepResultSetGetOpenCallback::OnCreate(RdbStore &store)
+int RdbStepResultSetGetOpenCallback::OnCreate(RdbStore& store)
 {
     return E_OK;
 }
 
-int RdbStepResultSetGetOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int RdbStepResultSetGetOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }

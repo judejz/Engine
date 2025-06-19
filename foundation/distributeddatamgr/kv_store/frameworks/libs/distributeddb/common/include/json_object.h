@@ -34,53 +34,53 @@ public:
     static uint32_t SetMaxNestDepth(uint32_t nestDepth);
 
     // Calculate nest depth when json string is legal or estimate depth by legal part from illegal json.
-    static uint32_t CalculateNestDepth(const std::string &inString, int &errCode);
-    static uint32_t CalculateNestDepth(const uint8_t *dataBegin, const uint8_t *dataEnd, int &errCode);
+    static uint32_t CalculateNestDepth(const std::string& inString, int& errCode);
+    static uint32_t CalculateNestDepth(const uint8_t* dataBegin, const uint8_t* dataEnd, int& errCode);
 
     // Support default constructor, copy constructor and copy assignment
     JsonObject() = default;
     ~JsonObject() = default;
-    JsonObject(const JsonObject &);
-    JsonObject& operator=(const JsonObject &);
+    JsonObject(const JsonObject&);
+    JsonObject& operator=(const JsonObject&);
 
-    explicit JsonObject(const Json::Value &value);
+    explicit JsonObject(const Json::Value& value);
 
     // Should be called on an invalid JsonObject, create new JsonObject if need to reparse
     // Require the type of the root to be JsonObject, otherwise parse fail
-    int Parse(const std::string &inString);
-    int Parse(const std::vector<uint8_t> &inData); // Whether ends with '\0' in vector is OK
+    int Parse(const std::string& inString);
+    int Parse(const std::vector<uint8_t>& inData); // Whether ends with '\0' in vector is OK
 
     // The end refer to the byte after the last valid byte
-    int Parse(const uint8_t *dataBegin, const uint8_t *dataEnd);
+    int Parse(const uint8_t* dataBegin, const uint8_t* dataEnd);
 
     bool IsValid() const;
 
     // Unnecessary spacing will be removed and fieldName resorted by lexicographical order
     std::string ToString() const;
 
-    bool IsFieldPathExist(const FieldPath &inPath) const;
-    int GetFieldTypeByFieldPath(const FieldPath &inPath, FieldType &outType) const;
-    int GetFieldValueByFieldPath(const FieldPath &inPath, FieldValue &outValue) const;
+    bool IsFieldPathExist(const FieldPath& inPath) const;
+    int GetFieldTypeByFieldPath(const FieldPath& inPath, FieldType& outType) const;
+    int GetFieldValueByFieldPath(const FieldPath& inPath, FieldValue& outValue) const;
 
-    int GetObjectArrayByFieldPath(const FieldPath &inPath, std::vector<JsonObject> &outArray) const;
-    int GetStringArrayByFieldPath(const FieldPath &inPath, std::vector<std::string> &outArray) const;
+    int GetObjectArrayByFieldPath(const FieldPath& inPath, std::vector<JsonObject>& outArray) const;
+    int GetStringArrayByFieldPath(const FieldPath& inPath, std::vector<std::string>& outArray) const;
 
-    int GetObjectByFieldPath(const FieldPath &inPath, JsonObject &outObj) const;
+    int GetObjectByFieldPath(const FieldPath& inPath, JsonObject& outObj) const;
 
     // An empty fieldPath indicate the root, the outSubPath should be empty before call, we will not empty it at first.
     // If inPath is of multiple path, then outSubPath is combination of result of each inPath.
-    int GetSubFieldPath(const FieldPath &inPath, std::set<FieldPath> &outSubPath) const;
-    int GetSubFieldPath(const std::set<FieldPath> &inPath, std::set<FieldPath> &outSubPath) const;
-    int GetSubFieldPathAndType(const FieldPath &inPath, std::map<FieldPath, FieldType> &outSubPathType) const;
-    int GetSubFieldPathAndType(const std::set<FieldPath> &inPath, std::map<FieldPath, FieldType> &outSubPathType) const;
+    int GetSubFieldPath(const FieldPath& inPath, std::set<FieldPath>& outSubPath) const;
+    int GetSubFieldPath(const std::set<FieldPath>& inPath, std::set<FieldPath>& outSubPath) const;
+    int GetSubFieldPathAndType(const FieldPath& inPath, std::map<FieldPath, FieldType>& outSubPathType) const;
+    int GetSubFieldPathAndType(const std::set<FieldPath>& inPath, std::map<FieldPath, FieldType>& outSubPathType) const;
 
     // If inPath not refer to an array, return error.
-    int GetArraySize(const FieldPath &inPath, uint32_t &outSize) const;
+    int GetArraySize(const FieldPath& inPath, uint32_t& outSize) const;
 
     // If inPath not refer to an array, return error. If not all members are string or array type, return error.
     // If array-type member is empty, ignore. If not all members of the array-type member are string, return error.
-    int GetArrayContentOfStringOrStringArray(const FieldPath &inPath,
-        std::vector<std::vector<std::string>> &outContent) const;
+    int GetArrayContentOfStringOrStringArray(
+        const FieldPath& inPath, std::vector<std::vector<std::string>>& outContent) const;
 
     // Can be called no matter JsonObject valid or not. Invalid turn into valid after call(insert on invalid never fail
     // if parameter is valid). An empty inPath is not allowed. LEAF_FIELD_ARRAY and INTERNAL_FIELD_OBJECT is not
@@ -89,25 +89,26 @@ public:
     // if nearest path ends with type not object, rets -E_JSON_INSERT_PATH_CONFLICT.
     // Otherwise, insert field as well as filling up intermediate field, then returns E_OK;
     // isAppend: when it's true, append inValue as path is an arrayObject if path not exist.
-    int InsertField(const FieldPath &inPath, FieldType inType, const FieldValue &inValue, bool isAppend = false);
+    int InsertField(const FieldPath& inPath, FieldType inType, const FieldValue& inValue, bool isAppend = false);
 
     // Add json object to an array field. should be called on an valid JsonObject. Never turn into invalid after call.
     // If inPath not refer to an array, return error.
-    int InsertField(const FieldPath &inPath, const JsonObject &inValue, bool isAppend = false);
+    int InsertField(const FieldPath& inPath, const JsonObject& inValue, bool isAppend = false);
 
     // Should be called on an valid JsonObject. Never turn into invalid after call. An empty inPath is not allowed.
     // If inPath not exist, returns -E_JSON_DELETE_PATH_NOT_FOUND. Otherwise, delete field from its parent returns E_OK;
-    int DeleteField(const FieldPath &inPath);
+    int DeleteField(const FieldPath& inPath);
+
 private:
 #ifndef OMIT_JSON
     // Auxiliary Method: If inPath not refer to an array, return error. If not all members are string, return error.
-    int GetStringArrayContentByJsonValue(const Json::Value &value, std::vector<std::string> &outStringArray) const;
+    int GetStringArrayContentByJsonValue(const Json::Value& value, std::vector<std::string>& outStringArray) const;
 
     // Common Type Judgement Logic
-    int GetFieldTypeByJsonValue(const Json::Value &value, FieldType &outType) const;
+    int GetFieldTypeByJsonValue(const Json::Value& value, FieldType& outType) const;
 
     // Return E_OK if JsonValueNode found at exact the path, otherwise not E_OK
-    const Json::Value &GetJsonValueByFieldPath(const FieldPath &inPath, int &errCode) const;
+    const Json::Value& GetJsonValueByFieldPath(const FieldPath& inPath, int& errCode) const;
 
     // REQUIRE: JsonObject is valid(Root value is object type).
     // If inPath empty(means root), set exact and nearest to root value and nearDepth to 0, then ret E_OK;
@@ -115,11 +116,11 @@ private:
     // to the depth of this parent JsonValue, then ret E_OK;
     // If exact path no exist, set exact to nullptr, set nearest to nearest JsonValue that can be found, set nearDepth
     // to the depth of this nearest JsonValue, then ret -E_NOT_FOUND;
-    int LocateJsonValueByFieldPath(const FieldPath &inPath, Json::Value *&exact,
-        Json::Value *&nearest, uint32_t &nearDepth);
+    int LocateJsonValueByFieldPath(
+        const FieldPath& inPath, Json::Value*& exact, Json::Value*& nearest, uint32_t& nearDepth);
 
     // create if path not exist
-    int MoveToPath(const FieldPath &inPath, Json::Value *&exact, Json::Value *&nearest);
+    int MoveToPath(const FieldPath& inPath, Json::Value*& exact, Json::Value*& nearest);
 
     static uint32_t maxNestDepth_;
 

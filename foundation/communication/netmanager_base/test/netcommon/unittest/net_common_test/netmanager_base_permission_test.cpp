@@ -65,7 +65,7 @@ HWTEST_F(NetManagerPermissionTest, CheckNetSysInternalPermissionTest001, TestSiz
 
 HWTEST_F(NetManagerPermissionTest, CheckNetSysInternalPermissionTest002, TestSize.Level1)
 {
-    auto ret = NetManagerPermission::CheckNetSysInternalPermission({"ohos.permission.MANAGE_VPN"});
+    auto ret = NetManagerPermission::CheckNetSysInternalPermission({ "ohos.permission.MANAGE_VPN" });
     EXPECT_FALSE(ret);
 }
 } // namespace NetManagerStandard

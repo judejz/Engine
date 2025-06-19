@@ -40,10 +40,10 @@ protected:
     bool SetOutputSurface(sptr<Surface>& surface) override;
     bool ConfigureDecoder() override;
 
-    static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData);
-    static void OnStreamChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData);
+    static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData);
+    static void OnStreamChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData);
 
-    OH_AVCodec *codec_ = nullptr;
+    OH_AVCodec* codec_ = nullptr;
     std::shared_ptr<OH_AVFormat> inputFmt_;
     int32_t inputStride_ = -1;
 };
@@ -52,9 +52,9 @@ struct TesterCapiOld : TesterCapi {
     explicit TesterCapiOld(const CommandOpt& opt) : TesterCapi(opt) {}
 
 private:
-    static void OnNeedInputData(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData);
+    static void OnNeedInputData(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData);
     static void OnNewOutputData(
-        OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr, void *userData);
+        OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData);
 
     bool SetCallback() override;
     void ClearAllBuffer() override;
@@ -71,8 +71,8 @@ struct TesterCapiNew : TesterCapi {
     explicit TesterCapiNew(const CommandOpt& opt) : TesterCapi(opt) {}
 
 private:
-    static void OnNeedInputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData);
-    static void OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData);
+    static void OnNeedInputBuffer(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData);
+    static void OnNewOutputBuffer(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData);
 
     bool SetCallback() override;
     void ClearAllBuffer() override;
@@ -84,5 +84,5 @@ private:
     std::list<std::pair<uint32_t, OH_AVBuffer*>> inputList_;
     std::list<std::pair<uint32_t, OH_AVBuffer*>> outputList_;
 };
-}
+} // namespace OHOS::MediaAVCodec
 #endif

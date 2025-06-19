@@ -52,8 +52,8 @@ private:
     float dividerSpacingFontScale_ = 1.0f;
     float gradientFontScale_ = 1.0f;
     std::vector<int32_t> currentOffset_;
-    void InitGradient(const float& gradientPercent, const RefPtr<FrameNode> blendNode,
-        const RefPtr<FrameNode> columnNode);
+    void InitGradient(
+        const float& gradientPercent, const RefPtr<FrameNode> blendNode, const RefPtr<FrameNode> columnNode);
     const Dimension AdjustFontSizeScale(const Dimension& fontSizeValue, double fontScale);
     bool NeedAdaptForAging();
     float ReCalcItemHeightScale(const Dimension& userSetHeight, bool isDividerSpacing = true);

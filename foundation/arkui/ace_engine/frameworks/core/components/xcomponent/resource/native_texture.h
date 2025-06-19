@@ -22,22 +22,25 @@
 namespace OHOS::Ace {
 class ACE_EXPORT NativeTexture : public XComponentResource {
     DECLARE_ACE_TYPE(NativeTexture, XComponentResource);
+
 public:
     using RefreshListener = std::function<void()>;
 
     NativeTexture(const WeakPtr<PipelineContext>& context, ErrorCallback&& onError)
-        : XComponentResource("texture", context, std::move(onError)) {}
+        : XComponentResource("texture", context, std::move(onError))
+    {}
     ~NativeTexture() override;
 
     void Create(const std::function<void(int64_t)>& onCreate, const std::string& idStr);
     void CreateTexture(const std::function<void(int64_t)>& onCreate, const std::string& idStr);
     void SetSize(int64_t textureId, int32_t textureWidth, int32_t textureHeight,
-                 const std::function<void(std::string&)>& callback = nullptr);
+        const std::function<void(std::string&)>& callback = nullptr);
 
     void SetRefreshListener(RefreshListener&& listener)
     {
         onRefreshListener_ = std::move(listener);
     }
+
 private:
     void OnRefresh(const std::string& param);
     RefreshListener onRefreshListener_;

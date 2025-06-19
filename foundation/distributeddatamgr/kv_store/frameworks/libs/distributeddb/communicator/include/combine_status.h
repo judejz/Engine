@@ -44,7 +44,7 @@ private:
     uint64_t progressId_ = 0;
     bool hasProgressFlag_ = true;
 
-    uint32_t fragmentLen_ = 0; // Indicate the length of fragment that is split from a frame except the last one
+    uint32_t fragmentLen_ = 0;     // Indicate the length of fragment that is split from a frame except the last one
     uint32_t lastFragmentLen_ = 0; // Indicate the length of the last fragment that is split from a frame
 
     uint16_t fragmentCount_ = 0;

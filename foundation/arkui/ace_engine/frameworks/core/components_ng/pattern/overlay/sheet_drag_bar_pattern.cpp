@@ -148,13 +148,11 @@ void SheetDragBarPattern::ScaleAnimation(bool isDown)
     auto context = host->GetRenderContext();
     CHECK_NULL_VOID(context);
     context->AttachNodeAnimatableProperty(property_);
-    AnimationUtils::Animate(
-        option,
-        [weak]() {
-            auto ref = weak.Upgrade();
-            CHECK_NULL_VOID(ref);
-            ref->property_->Set(1.0f);
-        });
+    AnimationUtils::Animate(option, [weak]() {
+        auto ref = weak.Upgrade();
+        CHECK_NULL_VOID(ref);
+        ref->property_->Set(1.0f);
+    });
 }
 
 void SheetDragBarPattern::StopAnimation()

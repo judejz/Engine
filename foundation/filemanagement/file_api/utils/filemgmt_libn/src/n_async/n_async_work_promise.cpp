@@ -26,17 +26,17 @@ NAsyncWorkPromise::NAsyncWorkPromise(napi_env env, NVal thisPtr) : NAsyncWork(en
     ctx_ = new NAsyncContextPromise(thisPtr);
 }
 
-static void PromiseOnExec(napi_env env, void *data)
+static void PromiseOnExec(napi_env env, void* data)
 {
-    auto ctx = static_cast<NAsyncContextPromise *>(data);
+    auto ctx = static_cast<NAsyncContextPromise*>(data);
     if (ctx != nullptr && ctx->cbExec_ != nullptr) {
         ctx->err_ = ctx->cbExec_();
     }
 }
 
-static void PromiseOnComplete(napi_env env, napi_status status, void *data)
+static void PromiseOnComplete(napi_env env, napi_status status, void* data)
 {
-    auto ctx = static_cast<NAsyncContextPromise *>(data);
+    auto ctx = static_cast<NAsyncContextPromise*>(data);
     if (ctx == nullptr) {
         return;
     }
@@ -86,7 +86,7 @@ NVal NAsyncWorkPromise::Schedule(string procedureName, NContextCBExec cbExec, NC
     }
 
     ctx_ = nullptr; // The ownership of ctx_ has been transferred
-    return {env_, result};
+    return { env_, result };
 }
 } // namespace LibN
 } // namespace FileManagement

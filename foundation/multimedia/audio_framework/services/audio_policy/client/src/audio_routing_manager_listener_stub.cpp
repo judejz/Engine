@@ -28,19 +28,15 @@ namespace AudioStandard {
 
 static const int32_t PREFERRED_DEVICE_VALID_SIZE = 128;
 
-AudioRoutingManagerListenerStub::AudioRoutingManagerListenerStub()
-{
-}
+AudioRoutingManagerListenerStub::AudioRoutingManagerListenerStub() {}
 
-AudioRoutingManagerListenerStub::~AudioRoutingManagerListenerStub()
-{
-}
+AudioRoutingManagerListenerStub::~AudioRoutingManagerListenerStub() {}
 
 int AudioRoutingManagerListenerStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
-    CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(),
-        -1, "AudioRingerModeUpdateListenerStub: ReadInterfaceToken failed");
+    CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(), -1,
+        "AudioRingerModeUpdateListenerStub: ReadInterfaceToken failed");
     switch (code) {
         case ON_DISTRIBUTED_ROUTING_ROLE_CHANGE: {
             sptr<AudioDeviceDescriptor> descriptor = AudioDeviceDescriptor::Unmarshalling(data);
@@ -63,8 +59,8 @@ int AudioRoutingManagerListenerStub::OnRemoteRequest(
     }
 }
 
-void AudioRoutingManagerListenerStub::OnDistributedRoutingRoleChange(const sptr<AudioDeviceDescriptor> descriptor,
-    const CastType type)
+void AudioRoutingManagerListenerStub::OnDistributedRoutingRoleChange(
+    const sptr<AudioDeviceDescriptor> descriptor, const CastType type)
 {
     std::shared_ptr<AudioDistributedRoutingRoleCallback> audioDistributedRoutingRoleCallback =
         audioDistributedRoutingRoleCallback_.lock();
@@ -76,19 +72,19 @@ void AudioRoutingManagerListenerStub::OnDistributedRoutingRoleChange(const sptr<
 }
 
 void AudioRoutingManagerListenerStub::SetDistributedRoutingRoleCallback(
-    const std::weak_ptr<AudioDistributedRoutingRoleCallback> &callback)
+    const std::weak_ptr<AudioDistributedRoutingRoleCallback>& callback)
 {
     audioDistributedRoutingRoleCallback_ = callback;
 }
 
-void AudioRoutingManagerListenerStub::SetAudioDeviceRefinerCallback(const std::weak_ptr<AudioDeviceRefiner> &callback)
+void AudioRoutingManagerListenerStub::SetAudioDeviceRefinerCallback(const std::weak_ptr<AudioDeviceRefiner>& callback)
 {
     audioDeviceRefinerCallback_ = callback;
     std::shared_ptr<AudioDeviceRefiner> audioDeviceRefinerCallback = audioDeviceRefinerCallback_.lock();
     CHECK_AND_RETURN_LOG(audioDeviceRefinerCallback != nullptr, "audioDeviceRefinerCallback_ is nullptr");
 }
 
-void AudioRoutingManagerListenerStub::OnAudioOutputDeviceRefinedInternal(MessageParcel &data, MessageParcel &reply)
+void AudioRoutingManagerListenerStub::OnAudioOutputDeviceRefinedInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<std::unique_ptr<AudioDeviceDescriptor>> descs;
     int32_t size = data.ReadInt32();
@@ -105,7 +101,7 @@ void AudioRoutingManagerListenerStub::OnAudioOutputDeviceRefinedInternal(Message
     if (result == SUCCESS) {
         reply.WriteInt32(result);
         reply.WriteInt32(descs.size());
-        for (auto &desc : descs) {
+        for (auto& desc : descs) {
             desc->Marshalling(reply);
         }
     } else {
@@ -113,7 +109,7 @@ void AudioRoutingManagerListenerStub::OnAudioOutputDeviceRefinedInternal(Message
     }
 }
 
-void AudioRoutingManagerListenerStub::OnAudioInputDeviceRefinedInternal(MessageParcel &data, MessageParcel &reply)
+void AudioRoutingManagerListenerStub::OnAudioInputDeviceRefinedInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<std::unique_ptr<AudioDeviceDescriptor>> descs;
     int32_t size = data.ReadInt32();
@@ -130,7 +126,7 @@ void AudioRoutingManagerListenerStub::OnAudioInputDeviceRefinedInternal(MessageP
     if (result == SUCCESS) {
         reply.WriteInt32(result);
         reply.WriteInt32(descs.size());
-        for (auto &desc : descs) {
+        for (auto& desc : descs) {
             desc->Marshalling(reply);
         }
     } else {
@@ -139,27 +135,27 @@ void AudioRoutingManagerListenerStub::OnAudioInputDeviceRefinedInternal(MessageP
 }
 
 int32_t AudioRoutingManagerListenerStub::OnAudioOutputDeviceRefined(
-    std::vector<std::unique_ptr<AudioDeviceDescriptor>> &descs, RouterType routerType, StreamUsage streamUsage,
+    std::vector<std::unique_ptr<AudioDeviceDescriptor>>& descs, RouterType routerType, StreamUsage streamUsage,
     int32_t clientUid, AudioPipeType audioPipeType)
 {
     std::shared_ptr<AudioDeviceRefiner> audioDeviceRefinerCallback = audioDeviceRefinerCallback_.lock();
-    CHECK_AND_RETURN_RET_LOG(audioDeviceRefinerCallback != nullptr,
-        ERR_CALLBACK_NOT_REGISTERED, "audioDeviceRefinerCallback_ is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        audioDeviceRefinerCallback != nullptr, ERR_CALLBACK_NOT_REGISTERED, "audioDeviceRefinerCallback_ is nullptr");
 
-    return audioDeviceRefinerCallback->OnAudioOutputDeviceRefined(descs, routerType, streamUsage, clientUid,
-        audioPipeType);
+    return audioDeviceRefinerCallback->OnAudioOutputDeviceRefined(
+        descs, routerType, streamUsage, clientUid, audioPipeType);
 }
 
 int32_t AudioRoutingManagerListenerStub::OnAudioInputDeviceRefined(
-    std::vector<std::unique_ptr<AudioDeviceDescriptor>> &descs, RouterType routerType, SourceType sourceType,
+    std::vector<std::unique_ptr<AudioDeviceDescriptor>>& descs, RouterType routerType, SourceType sourceType,
     int32_t clientUid, AudioPipeType audioPipeType)
 {
     std::shared_ptr<AudioDeviceRefiner> audioDeviceRefinerCallback = audioDeviceRefinerCallback_.lock();
-    CHECK_AND_RETURN_RET_LOG(audioDeviceRefinerCallback != nullptr, ERR_CALLBACK_NOT_REGISTERED,
-        "audioDeviceRefinerCallback_ is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        audioDeviceRefinerCallback != nullptr, ERR_CALLBACK_NOT_REGISTERED, "audioDeviceRefinerCallback_ is nullptr");
 
-    return audioDeviceRefinerCallback->OnAudioInputDeviceRefined(descs, routerType,
-        sourceType, clientUid, audioPipeType);
+    return audioDeviceRefinerCallback->OnAudioInputDeviceRefined(
+        descs, routerType, sourceType, clientUid, audioPipeType);
 }
 
 } // namespace AudioStandard

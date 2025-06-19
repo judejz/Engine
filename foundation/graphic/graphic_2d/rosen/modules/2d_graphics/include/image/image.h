@@ -245,8 +245,8 @@ public:
      * @param  releaseContext        state passed to rasterReleaseProc; or nullptr.
      * @return                       Image sharing pixmap.
      */
-    static std::shared_ptr<Image> MakeFromRaster(const Pixmap& pixmap,
-        RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext);
+    static std::shared_ptr<Image> MakeFromRaster(
+        const Pixmap& pixmap, RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext);
 
     /**
      * @brief              Create Image from ImageInfo, sharing pixels.
@@ -255,8 +255,7 @@ public:
      * @param  rowBytes    Image sharing pixels, or nullptr.
      * @return             A shared pointer to Image.
      */
-    static std::shared_ptr<Image> MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels,
-                                                 size_t rowBytes);
+    static std::shared_ptr<Image> MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels, size_t rowBytes);
 #ifdef ACE_ENABLE_GPU
     /**
      * @brief             Create YUV Image from pixelmap.
@@ -300,8 +299,8 @@ public:
      * @return              True if Image is created succeeded.
      */
     bool BuildFromTexture(GPUContext& gpuContext, const TextureInfo& info, TextureOrigin origin,
-        BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace,
-        void (*deleteFunc)(void*) = nullptr, void* cleanupHelper = nullptr);
+        BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace, void (*deleteFunc)(void*) = nullptr,
+        void* cleanupHelper = nullptr);
 
     /**
      * @brief GetBackendTexture from surface, then create Image from GPU texture associated with context.
@@ -313,8 +312,8 @@ public:
      * @param colorSpace    Range of colors, may be nullptr.
      * @return              True if Image is created succeeded.
      */
-    bool BuildFromSurface(GPUContext& gpuContext, Surface& surface, TextureOrigin origin,
-        BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace);
+    bool BuildFromSurface(GPUContext& gpuContext, Surface& surface, TextureOrigin origin, BitmapFormat bitmapFormat,
+        const std::shared_ptr<ColorSpace>& colorSpace);
 
     /**
      * @brief Returns subset of this image.
@@ -402,11 +401,9 @@ public:
      */
     bool ReadPixels(Pixmap& pixmap, int x, int y);
 
-    bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-                    int32_t srcX, int32_t srcY) const;
+    bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY) const;
 
-    bool ScalePixels(const Bitmap& bitmap, const SamplingOptions& sampling,
-        bool allowCachingHint = true) const;
+    bool ScalePixels(const Bitmap& bitmap, const SamplingOptions& sampling, bool allowCachingHint = true) const;
 
     std::shared_ptr<Data> EncodeToData(EncodedImageFormat encodedImageFormat, int quality) const;
 

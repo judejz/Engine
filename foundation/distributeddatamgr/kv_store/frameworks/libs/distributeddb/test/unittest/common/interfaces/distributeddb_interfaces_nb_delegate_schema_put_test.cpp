@@ -28,142 +28,141 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    const std::string VALID_SCHEMA_STRICT_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\","
-            "\"field_name2\":\"INTEGER, NOT NULL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
-    const std::string VALID_SCHEMA_COMPA_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\","
-            "\"field_name2\":\"INTEGER, NOT NULL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
-    const std::string VALID_SCHEMA_COMPA_WITH_SQL_KEYWORD_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"create\":\"BOOL\","
-            "\"default\":\"INTEGER, NOT NULL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[\"create\"]}";
-    // define some variables to init a KvStoreDelegateManager object.
-    KvStoreDelegateManager g_mgr("app0", "user0");
-    std::string g_testDir;
-    KvStoreConfig g_config;
-    std::string g_storeName = "schema_put_test";
+const std::string VALID_SCHEMA_STRICT_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
+                                               "\"SCHEMA_MODE\":\"STRICT\","
+                                               "\"SCHEMA_DEFINE\":{"
+                                               "\"field_name1\":\"BOOL\","
+                                               "\"field_name2\":\"INTEGER, NOT NULL\""
+                                               "},"
+                                               "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
+const std::string VALID_SCHEMA_COMPA_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
+                                              "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                              "\"SCHEMA_DEFINE\":{"
+                                              "\"field_name1\":\"BOOL\","
+                                              "\"field_name2\":\"INTEGER, NOT NULL\""
+                                              "},"
+                                              "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
+const std::string VALID_SCHEMA_COMPA_WITH_SQL_KEYWORD_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                               "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                                               "\"SCHEMA_DEFINE\":{"
+                                                               "\"create\":\"BOOL\","
+                                                               "\"default\":\"INTEGER, NOT NULL\""
+                                                               "},"
+                                                               "\"SCHEMA_INDEXES\":[\"create\"]}";
+// define some variables to init a KvStoreDelegateManager object.
+KvStoreDelegateManager g_mgr("app0", "user0");
+std::string g_testDir;
+KvStoreConfig g_config;
+std::string g_storeName = "schema_put_test";
 
-    // define the g_kvNbDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvStore = nullptr;
-    CipherPassword g_passwd;
-    KvStoreNbDelegate::Option g_strictOpt = {true, false, false, CipherType::DEFAULT, g_passwd,
-        VALID_SCHEMA_STRICT_DEFINE};
-    KvStoreNbDelegate::Option g_compOpt = {true, false, false, CipherType::DEFAULT, g_passwd,
-        VALID_SCHEMA_COMPA_DEFINE};
+// define the g_kvNbDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvStore = nullptr;
+CipherPassword g_passwd;
+KvStoreNbDelegate::Option g_strictOpt = { true, false, false, CipherType::DEFAULT, g_passwd,
+    VALID_SCHEMA_STRICT_DEFINE };
+KvStoreNbDelegate::Option g_compOpt = { true, false, false, CipherType::DEFAULT, g_passwd, VALID_SCHEMA_COMPA_DEFINE };
 
-    void KvStoreNbDelegateCallback(
-        DBStatus statusSrc, KvStoreNbDelegate* kvStoreSrc, DBStatus* statusDst, KvStoreNbDelegate** kvStoreDst)
-    {
-        *statusDst = statusSrc;
-        *kvStoreDst = kvStoreSrc;
-    }
-
-    // the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvNbDelegateCallback = std::bind(&KvStoreNbDelegateCallback, std::placeholders::_1,
-        std::placeholders::_2, &g_kvDelegateStatus, &g_kvStore);
-
-    void CheckPutSchemaData(KvStoreNbDelegate *kvStore)
-    {
-        ASSERT_NE(kvStore, nullptr);
-        Key key;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        /**
-         * @tc.steps:step1. Put one data whose value has less fields than the schema(less value is not null).
-         * @tc.expected: step1. return CONSTRAIN_VIOLATION.
-         */
-        std::string lessData = "{\"field_name1\":true}";
-        Value value(lessData.begin(), lessData.end());
-        EXPECT_EQ(g_kvStore->Put(key, value), CONSTRAIN_VIOLATION);
-
-        /**
-         * @tc.steps:step2. Put one data whose value has different type with the schema.
-         * @tc.expected: step2. return INVALID_FIELD_TYPE.
-         */
-        std::string typeDiffData = "{\"field_name1\":30,\"field_name2\":10}";
-        value.assign(typeDiffData.begin(), typeDiffData.end());
-        EXPECT_EQ(kvStore->Put(key, value), INVALID_FIELD_TYPE);
-
-        /**
-         * @tc.steps:step3. Put one data whose value has constrain violation with the schema.
-         * @tc.expected: step3. return CONSTRAIN_VIOLATION.
-         */
-        std::string constrainDiffData = "{\"field_name1\":false,\"field_name2\":null}";
-        value.assign(constrainDiffData.begin(), constrainDiffData.end());
-        EXPECT_EQ(kvStore->Put(key, value), CONSTRAIN_VIOLATION);
-
-        /**
-         * @tc.steps:step4. Put one data whose value has invalid json.
-         * @tc.expected: step4. return INVALID_FORMAT.
-         */
-        std::string invalidJsonData = "{\"field_name1\":false,\"field_name2\":10";
-        value.assign(invalidJsonData.begin(), invalidJsonData.end());
-        EXPECT_EQ(kvStore->Put(key, value), INVALID_FORMAT);
-
-        /**
-         * @tc.steps:step5. Put one data whose value is empty.
-         * @tc.expected: step5. return INVALID_FORMAT.
-         */
-        value.clear();
-        EXPECT_EQ(kvStore->Put(key, value), INVALID_FORMAT);
-
-        /**
-         * @tc.steps:step6. Put one data whose value is match with the schema.
-         * @tc.expected: step6. return INVALID_FORMAT.
-         */
-        std::string validJsonData = "{\"field_name1\":false,\"field_name2\":10}";
-        value.assign(validJsonData.begin(), validJsonData.end());
-        EXPECT_EQ(kvStore->Put(key, value), OK);
-    }
-
-    void CheckPutBatchSchemaData(KvStoreNbDelegate *kvStore)
-    {
-        ASSERT_NE(kvStore, nullptr);
-        /**
-         * @tc.steps:step1. Put the batch data, one data is invalid.
-         * @tc.expected: step1. return INVALID_FORMAT.
-         */
-        Key key;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        std::string invalidData = "{\"field_name1\":true, \"field_name2\":null}";
-        Value value(invalidData.begin(), invalidData.end());
-        std::vector<Entry> entries;
-        entries.push_back({key, value});
-
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        std::string validData = "{\"field_name1\":true, \"field_name2\":0}";
-        value.assign(validData.begin(), validData.end());
-        entries.push_back({key, value});
-
-        EXPECT_NE(kvStore->PutBatch(entries), INVALID_FORMAT);
-
-        entries.clear();
-        entries.push_back({key, value});
-
-        /**
-         * @tc.steps:step2. Put the batch data, both valid.
-         * @tc.expected: step2. return OK.
-         */
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        validData = "{\"field_name1\":null, \"field_name2\":30}";
-        value.assign(validData.begin(), validData.end());
-        entries.push_back({key, value});
-
-        EXPECT_EQ(kvStore->PutBatch(entries), OK);
-    }
+void KvStoreNbDelegateCallback(
+    DBStatus statusSrc, KvStoreNbDelegate* kvStoreSrc, DBStatus* statusDst, KvStoreNbDelegate** kvStoreDst)
+{
+    *statusDst = statusSrc;
+    *kvStoreDst = kvStoreSrc;
 }
+
+// the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvNbDelegateCallback = std::bind(
+    &KvStoreNbDelegateCallback, std::placeholders::_1, std::placeholders::_2, &g_kvDelegateStatus, &g_kvStore);
+
+void CheckPutSchemaData(KvStoreNbDelegate* kvStore)
+{
+    ASSERT_NE(kvStore, nullptr);
+    Key key;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    /**
+     * @tc.steps:step1. Put one data whose value has less fields than the schema(less value is not null).
+     * @tc.expected: step1. return CONSTRAIN_VIOLATION.
+     */
+    std::string lessData = "{\"field_name1\":true}";
+    Value value(lessData.begin(), lessData.end());
+    EXPECT_EQ(g_kvStore->Put(key, value), CONSTRAIN_VIOLATION);
+
+    /**
+     * @tc.steps:step2. Put one data whose value has different type with the schema.
+     * @tc.expected: step2. return INVALID_FIELD_TYPE.
+     */
+    std::string typeDiffData = "{\"field_name1\":30,\"field_name2\":10}";
+    value.assign(typeDiffData.begin(), typeDiffData.end());
+    EXPECT_EQ(kvStore->Put(key, value), INVALID_FIELD_TYPE);
+
+    /**
+     * @tc.steps:step3. Put one data whose value has constrain violation with the schema.
+     * @tc.expected: step3. return CONSTRAIN_VIOLATION.
+     */
+    std::string constrainDiffData = "{\"field_name1\":false,\"field_name2\":null}";
+    value.assign(constrainDiffData.begin(), constrainDiffData.end());
+    EXPECT_EQ(kvStore->Put(key, value), CONSTRAIN_VIOLATION);
+
+    /**
+     * @tc.steps:step4. Put one data whose value has invalid json.
+     * @tc.expected: step4. return INVALID_FORMAT.
+     */
+    std::string invalidJsonData = "{\"field_name1\":false,\"field_name2\":10";
+    value.assign(invalidJsonData.begin(), invalidJsonData.end());
+    EXPECT_EQ(kvStore->Put(key, value), INVALID_FORMAT);
+
+    /**
+     * @tc.steps:step5. Put one data whose value is empty.
+     * @tc.expected: step5. return INVALID_FORMAT.
+     */
+    value.clear();
+    EXPECT_EQ(kvStore->Put(key, value), INVALID_FORMAT);
+
+    /**
+     * @tc.steps:step6. Put one data whose value is match with the schema.
+     * @tc.expected: step6. return INVALID_FORMAT.
+     */
+    std::string validJsonData = "{\"field_name1\":false,\"field_name2\":10}";
+    value.assign(validJsonData.begin(), validJsonData.end());
+    EXPECT_EQ(kvStore->Put(key, value), OK);
+}
+
+void CheckPutBatchSchemaData(KvStoreNbDelegate* kvStore)
+{
+    ASSERT_NE(kvStore, nullptr);
+    /**
+     * @tc.steps:step1. Put the batch data, one data is invalid.
+     * @tc.expected: step1. return INVALID_FORMAT.
+     */
+    Key key;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    std::string invalidData = "{\"field_name1\":true, \"field_name2\":null}";
+    Value value(invalidData.begin(), invalidData.end());
+    std::vector<Entry> entries;
+    entries.push_back({ key, value });
+
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    std::string validData = "{\"field_name1\":true, \"field_name2\":0}";
+    value.assign(validData.begin(), validData.end());
+    entries.push_back({ key, value });
+
+    EXPECT_NE(kvStore->PutBatch(entries), INVALID_FORMAT);
+
+    entries.clear();
+    entries.push_back({ key, value });
+
+    /**
+     * @tc.steps:step2. Put the batch data, both valid.
+     * @tc.expected: step2. return OK.
+     */
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    validData = "{\"field_name1\":null, \"field_name2\":30}";
+    value.assign(validData.begin(), validData.end());
+    entries.push_back({ key, value });
+
+    EXPECT_EQ(kvStore->PutBatch(entries), OK);
+}
+} // namespace
 class DistributedDBInterfacesNBDelegateSchemaPutTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
@@ -200,12 +199,12 @@ void DistributedDBInterfacesNBDelegateSchemaPutTest::TearDown(void)
 }
 
 /**
-  * @tc.name: PutValueStrictSchemaCheck001
-  * @tc.desc: Check the value in the strict schema mode.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K5
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: PutValueStrictSchemaCheck001
+ * @tc.desc: Check the value in the strict schema mode.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K5
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, PutValueStrictSchemaCheck001, TestSize.Level1)
 {
     g_mgr.GetKvStore(g_storeName, g_strictOpt, g_kvNbDelegateCallback);
@@ -243,12 +242,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, PutValueStrictSchemaChe
 }
 
 /**
-  * @tc.name: PutValueReadOnlyCheck001
-  * @tc.desc: Test writing the data into the no-schema kvStore which has schema originally.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K5
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: PutValueReadOnlyCheck001
+ * @tc.desc: Test writing the data into the no-schema kvStore which has schema originally.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K5
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, PutValueCompaSchemaCheck001, TestSize.Level1)
 {
     g_mgr.GetKvStore(g_storeName, g_compOpt, g_kvNbDelegateCallback);
@@ -263,7 +262,6 @@ HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, PutValueCompaSchemaChec
     std::string moreData = "{\"field_name1\":true,\"field_name2\":10,\"field_name3\":10}";
     Value value(moreData.begin(), moreData.end());
     EXPECT_EQ(g_kvStore->Put(key, value), OK);
-
 
     /**
      * @tc.steps:step2. Put one data whose value has different fields with the schema(less value is not null).
@@ -282,12 +280,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, PutValueCompaSchemaChec
 }
 
 /**
-  * @tc.name: PutValueReadOnlyCheck001
-  * @tc.desc: Test writing the data into the no-schema kvStore which has schema originally.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K5
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: PutValueReadOnlyCheck001
+ * @tc.desc: Test writing the data into the no-schema kvStore which has schema originally.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K5
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, PutValueReadOnlyCheck001, TestSize.Level1)
 {
     /**
@@ -318,12 +316,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, PutValueReadOnlyCheck00
 }
 
 /**
-  * @tc.name: QueryDeleted001
-  * @tc.desc: Test the query in the deleted scene.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K5
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: QueryDeleted001
+ * @tc.desc: Test the query in the deleted scene.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K5
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, QueryDeleted001, TestSize.Level1)
 {
     g_mgr.GetKvStore(g_storeName, g_strictOpt, g_kvNbDelegateCallback);
@@ -351,7 +349,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, QueryDeleted001, TestSi
      * @tc.expected: step2. GetEntries return OK, and the data num is 1.
      */
     std::vector<Entry> entries;
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     Query query = Query::Select().EqualTo("$.field_name2", 1);
     EXPECT_EQ(g_kvStore->GetEntries(query, entries), OK);
     EXPECT_EQ(g_kvStore->GetEntries(query, resultSet), OK);
@@ -380,15 +378,15 @@ HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, QueryDeleted001, TestSi
 }
 
 /**
-  * @tc.name: SqliteKeyWord001
-  * @tc.desc: Test kv schema with sqlite key world.
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: lianhuix
-  */
+ * @tc.name: SqliteKeyWord001
+ * @tc.desc: Test kv schema with sqlite key world.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: lianhuix
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, SqliteKeyWord001, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = VALID_SCHEMA_COMPA_WITH_SQL_KEYWORD_DEFINE;
     g_mgr.GetKvStore(g_storeName, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvStore != nullptr);
@@ -411,12 +409,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, SqliteKeyWord001, TestS
 }
 
 /**
-  * @tc.name: ResultSetLimitTest001
-  * @tc.desc: Get result set over limit
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: lianhuix
-  */
+ * @tc.name: ResultSetLimitTest001
+ * @tc.desc: Get result set over limit
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: lianhuix
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, ResultSetLimitTest001, TestSize.Level0)
 {
     /**
@@ -442,15 +440,15 @@ HWTEST_F(DistributedDBInterfacesNBDelegateSchemaPutTest, ResultSetLimitTest001, 
      * @tc.expected: step3. In limit returns OK, else return OVER_MAX_LIMITS.
      */
     Query query = Query::Select().EqualTo("$.field_name2", 1);
-    std::vector<KvStoreResultSet *> dataResultSet;
+    std::vector<KvStoreResultSet*> dataResultSet;
     for (int i = 0; i < 8; i++) { // 8: max result set count
-        KvStoreResultSet *resultSet = nullptr;
+        KvStoreResultSet* resultSet = nullptr;
         EXPECT_EQ(g_kvStore->GetEntries(query, resultSet), OK);
         dataResultSet.push_back(resultSet);
         EXPECT_NE(resultSet, nullptr);
     }
 
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_EQ(g_kvStore->GetEntries(query, resultSet), OVER_MAX_LIMITS);
     EXPECT_EQ(resultSet, nullptr);
     if (resultSet != nullptr) {

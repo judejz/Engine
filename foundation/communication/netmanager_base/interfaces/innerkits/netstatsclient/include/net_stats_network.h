@@ -27,9 +27,9 @@ struct NET_SYMBOL_VISIBLE_NETWORK NetStatsNetwork final : public Parcelable {
     uint64_t endTime_ = 0;
     uint32_t simId_ = UINT32_MAX;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Marshalling(Parcel &parcel, const sptr<NetStatsNetwork> &object);
-    static sptr<NetStatsNetwork> Unmarshalling(Parcel &parcel);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Marshalling(Parcel& parcel, const sptr<NetStatsNetwork>& object);
+    static sptr<NetStatsNetwork> Unmarshalling(Parcel& parcel);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -31,6 +31,6 @@ struct GridInfo {
 
     bool IsValid() const;
 };
-}
-}
-#endif //IMAGE_CODEC_GRID_INFO_H
+} // namespace ImagePlugin
+} // namespace OHOS
+#endif // IMAGE_CODEC_GRID_INFO_H

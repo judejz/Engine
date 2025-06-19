@@ -36,9 +36,7 @@ public:
         dataPacker = std::make_shared<DataPacker>();
     }
 
-    void TearDown() override
-    {
-    }
+    void TearDown() override {}
 };
 
 AVBufferPtr CreateBuffer(size_t size, uint64_t offset = 0)
@@ -119,7 +117,7 @@ HWTEST_F(TestDataPacker, can_get_data_in_the_middle_of_one_buffer, TestSize.Leve
     ASSERT_EQ(curOffset, 10);
     auto bufferOut = CreateEmptyBuffer(3);
     dataPacker->GetRange(3, 2, bufferOut);
-    ASSERT_STREQ("45", (const char *)(bufferOut->GetMemory()->GetReadOnlyData()));
+    ASSERT_STREQ("45", (const char*)(bufferOut->GetMemory()->GetReadOnlyData()));
 }
 
 HWTEST_F(TestDataPacker, remove_old_data_after_second_get_range, TestSize.Level1)

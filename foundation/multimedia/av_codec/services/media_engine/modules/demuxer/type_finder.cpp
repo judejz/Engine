@@ -35,7 +35,7 @@ using namespace Plugins;
 namespace {
 std::string GetUriSuffix(const std::string& uri)
 {
-    std::string suffix {""};
+    std::string suffix { "" };
     auto const pos = uri.find_last_of('.');
     if (pos != std::string::npos) {
         suffix = uri.substr(pos + 1);
@@ -68,16 +68,8 @@ void ToLower(std::string& str)
 } // namespace
 
 TypeFinder::TypeFinder()
-    : sniffNeeded_(true),
-      uri_(),
-      mediaDataSize_(0),
-      pluginName_(),
-      plugins_(),
-      pluginRegistryChanged_(true),
-      task_(nullptr),
-      checkRange_(),
-      peekRange_(),
-      typeFound_()
+    : sniffNeeded_(true), uri_(), mediaDataSize_(0), pluginName_(), plugins_(), pluginRegistryChanged_(true),
+      task_(nullptr), checkRange_(), peekRange_(), typeFound_()
 {
     MEDIA_LOG_D("TypeFinder ctor called...");
 }
@@ -134,8 +126,9 @@ std::string TypeFinder::FindMediaType()
 Status TypeFinder::ReadAt(int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen)
 {
     if (!buffer || expectedLen == 0 || !IsOffsetValid(offset)) {
-        MEDIA_LOG_E("ReadAt failed, buffer empty: " PUBLIC_LOG_D32 ", expectedLen: " PUBLIC_LOG_ZU ", offset: "
-            PUBLIC_LOG_D64, !buffer, expectedLen, offset);
+        MEDIA_LOG_E("ReadAt failed, buffer empty: " PUBLIC_LOG_D32 ", expectedLen: " PUBLIC_LOG_ZU
+                    ", offset: " PUBLIC_LOG_D64,
+            !buffer, expectedLen, offset);
         return Status::ERROR_INVALID_PARAMETER;
     }
 
@@ -149,8 +142,8 @@ Status TypeFinder::ReadAt(int64_t offset, std::shared_ptr<Buffer>& buffer, size_
         MEDIA_LOG_E("ReadAt exceed maximum allowed try times and failed.");
         return Status::ERROR_NOT_ENOUGH_DATA;
     }
-    FALSE_LOG_MSG(peekRange_(streamID_, static_cast<uint64_t>(offset), expectedLen, buffer) == Status::OK,
-        "peekRange failed.");
+    FALSE_LOG_MSG(
+        peekRange_(streamID_, static_cast<uint64_t>(offset), expectedLen, buffer) == Status::OK, "peekRange failed.");
     return Status::OK;
 }
 
@@ -192,7 +185,7 @@ std::string TypeFinder::GuessMediaType() const
 bool TypeFinder::IsOffsetValid(int64_t offset) const
 {
     return (mediaDataSize_ == 0) || (static_cast<int64_t>(mediaDataSize_) == -1) ||
-        offset < static_cast<int64_t>(mediaDataSize_);
+           offset < static_cast<int64_t>(mediaDataSize_);
 }
 
 void TypeFinder::SortPlugins(const std::string& uriSuffix)
@@ -200,10 +193,8 @@ void TypeFinder::SortPlugins(const std::string& uriSuffix)
     if (uriSuffix.empty()) {
         return;
     }
-    std::stable_sort(
-        plugins_.begin(), plugins_.end(),
-        [&uriSuffix](const std::shared_ptr<Plugins::PluginInfo>& lhs,
-            const std::shared_ptr<Plugins::PluginInfo>& rhs) {
+    std::stable_sort(plugins_.begin(), plugins_.end(),
+        [&uriSuffix](const std::shared_ptr<Plugins::PluginInfo>& lhs, const std::shared_ptr<Plugins::PluginInfo>& rhs) {
             if (IsPluginSupportedExtension(*lhs, uriSuffix)) {
                 return (lhs->rank >= rhs->rank) || !IsPluginSupportedExtension(*rhs, uriSuffix);
             } else {

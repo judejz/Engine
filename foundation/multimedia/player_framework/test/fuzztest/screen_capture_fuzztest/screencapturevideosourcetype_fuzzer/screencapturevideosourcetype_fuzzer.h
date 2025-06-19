@@ -33,10 +33,10 @@ class ScreenCaptureVideoSourceTypeFuzzer : public TestScreenCapture {
 public:
     ScreenCaptureVideoSourceTypeFuzzer();
     ~ScreenCaptureVideoSourceTypeFuzzer();
-    bool FuzzScreenCaptureVideoSourceType(uint8_t *data, size_t size);
+    bool FuzzScreenCaptureVideoSourceType(uint8_t* data, size_t size);
     std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
-bool FuzzTestScreenCaptureVideoSourceType(uint8_t *data, size_t size);
+bool FuzzTestScreenCaptureVideoSourceType(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

@@ -37,9 +37,9 @@ struct HpsBlurParameter {
     scalar sigma { 1E-6 };
     float saturation { 1.0 };
     float brightness { 1.0 };
-    HpsBlurParameter(const Rect& s, const Rect& d, const scalar& sgm,
-        float satura, float bright)
-        : src(s), dst(d), sigma(sgm), saturation(satura), brightness(bright) {}
+    HpsBlurParameter(const Rect& s, const Rect& d, const scalar& sgm, float satura, float bright)
+        : src(s), dst(d), sigma(sgm), saturation(satura), brightness(bright)
+    {}
 };
 
 /**
@@ -84,7 +84,7 @@ class DRAWING_API SaveLayerOps {
 public:
     // How to allocate layer
     enum Flags {
-        INIT_WITH_PREVIOUS = 1 << 1,    // create with previous contents
+        INIT_WITH_PREVIOUS = 1 << 1, // create with previous contents
     };
 
     SaveLayerOps() : bounds_(nullptr), brush_(nullptr), saveLayerFlags_(0) {}
@@ -95,7 +95,8 @@ public:
      * @param saveLayerFlags How to allocate layer.
      */
     SaveLayerOps(const Rect* bounds, const Brush* brush, uint32_t saveLayerFlags = 0)
-        : bounds_(bounds), brush_(brush), saveLayerFlags_(saveLayerFlags) {}
+        : bounds_(bounds), brush_(brush), saveLayerFlags_(saveLayerFlags)
+    {}
     ~SaveLayerOps() {}
 
     /**
@@ -195,8 +196,7 @@ public:
      */
     ImageInfo GetImageInfo();
 
-    bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-        int srcX, int srcY);
+    bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int srcX, int srcY);
 
     bool ReadPixels(const Bitmap& dstBitmap, int srcX, int srcY);
 
@@ -342,8 +342,7 @@ public:
      * @param mode	    combines patch's colors with Shader if present or brush opaque color if not.
      *                  Ignored if colors is null.
      */
-    virtual void DrawPatch(const Point cubics[12], const ColorQuad colors[4],
-        const Point texCoords[4], BlendMode mode);
+    virtual void DrawPatch(const Point cubics[12], const ColorQuad colors[4], const Point texCoords[4], BlendMode mode);
 
     /**
      * @brief If brush or pen contains an Shader and vertices does not contain texCoords,
@@ -371,8 +370,8 @@ public:
      * @param filter what technique to use when sampling the image
      * @param brush  brush containing MaskFilter; or nullptr
      */
-    virtual void DrawImageNine(const Image* image, const RectI& center, const Rect& dst,
-        FilterMode filter, const Brush* brush = nullptr);
+    virtual void DrawImageNine(
+        const Image* image, const RectI& center, const Rect& dst, FilterMode filter, const Brush* brush = nullptr);
 
     /**
      * @brief Draws Image image stretched proportionally to fit into Rect dst.
@@ -393,8 +392,7 @@ public:
      * @param filter  what technique to use when sampling the image
      * @param brush   brush containing BlendMode, ColorFilter, ImageFilter, and so on; or nullptr
      */
-    virtual void DrawImageLattice(const Image* image, const Lattice& lattice, const Rect& dst,
-        FilterMode filter);
+    virtual void DrawImageLattice(const Image* image, const Lattice& lattice, const Rect& dst, FilterMode filter);
 
     // opinc calculate realdraw rect
     virtual bool OpCalculateBefore(const Matrix& matrix);
@@ -455,7 +453,7 @@ public:
      * @param blob glyphs, positions, and their paints' text size, typeface, and so on
      * @param x    horizontal offset applied to blob
      * @param y    vertical offset applied to blob
-    */
+     */
     virtual void DrawTextBlob(const TextBlob* blob, const scalar x, const scalar y);
 
     /**
@@ -470,7 +468,7 @@ public:
      * @param blob glyphs, positions, and their paints' text size, typeface, and so on
      * @param x    horizontal offset applied to blob
      * @param y    vertical offset applied to blob
-    */
+     */
     void DrawSingleCharacter(int32_t unicode, const Font& font, scalar x, scalar y);
 
     // symbol

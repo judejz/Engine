@@ -29,14 +29,13 @@ namespace Rosen {
 struct FrameBufferEntry {
     FrameBufferEntry(sptr<SurfaceBuffer> buf, sptr<SyncFence> fence, int64_t timeStamp, const Rect& damage)
         : buffer(std::move(buf)), acquireFence(std::move(fence)), acquireTime(timeStamp), damageRect(damage)
-    {
-    }
+    {}
     ~FrameBufferEntry() noexcept = default;
 
     sptr<SurfaceBuffer> buffer;
     sptr<SyncFence> acquireFence;
     int64_t acquireTime = 0;
-    Rect damageRect = {0};
+    Rect damageRect = { 0 };
 };
 
 class HdiFramebufferSurface : public RefBase {
@@ -45,10 +44,9 @@ public:
     sptr<OHOS::Surface> GetSurface();
     std::unique_ptr<FrameBufferEntry> GetFramebuffer();
     uint32_t GetBufferQueueSize();
-    int32_t ReleaseFramebuffer(
-        sptr<SurfaceBuffer> &buffer, const sptr<SyncFence> &releaseFence);
+    int32_t ReleaseFramebuffer(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& releaseFence);
     void ClearFrameBuffer();
-    void Dump(std::string &result);
+    void Dump(std::string& result);
 
 private:
     mutable std::mutex mutex_;

@@ -509,11 +509,10 @@ HWTEST_F(LazyForEachSyntaxTestNg, ForEachSyntaxMoveDataFunctionTest001, TestSize
 
     UpdateItems(lazyForEachNode, mockLazyForEachActuator);
 
-
     lazyForEachNode->MoveData(INDEX_LESS_THAN_START_INDEX, INDEX_GREATER_THAN_END_INDEX);
     EXPECT_EQ(lazyForEachNode->ids_.size(), DEFAULT_SIZE);
 
-     /**
+    /**
      * @tc.steps: step4. builder_ is null.
      */
     lazyForEachNode->builder_ = nullptr;
@@ -1317,7 +1316,6 @@ HWTEST_F(LazyForEachSyntaxTestNg, ForEachSyntaxOnDataBulkDeletedTest001, TestSiz
     auto lazyForEachNode = AceType::DynamicCast<LazyForEachNode>(ViewStackProcessor::GetInstance()->Finish());
     auto lazyForEachBuilder = AceType::DynamicCast<LazyForEachBuilder>(mockLazyForEachActuator);
 
-
     lazyForEachBuilder->OnDataBulkDeleted(INDEX_0, INDEX_0);
     for (auto iter : LAZY_FOR_EACH_NODE_IDS_INT) {
         lazyForEachBuilder->GetChildByIndex(iter.value_or(0), true);
@@ -1595,7 +1593,7 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachSyntaxOnDataReloadedTest002, TestSi
         lazyForEachBuilder->GetChildByIndex(iter.value_or(0), true);
     }
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "reload"};
+    V2::Operation operation1 = { .type = "reload" };
     DataOperations.push_back(operation1);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
     EXPECT_EQ(lazyForEachBuilder->OnGetTotalCount(), 0);
@@ -1667,7 +1665,7 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachSyntaxOnDataAddedTest002, TestSize.
         lazyForEachBuilder->GetChildByIndex(iter.value_or(0), true);
     }
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "add", .index = INDEX_0, .count = 1};
+    V2::Operation operation1 = { .type = "add", .index = INDEX_0, .count = 1 };
     DataOperations.push_back(operation1);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
     for (auto iter : LAZY_FOR_EACH_NODE_IDS_INT) {
@@ -1675,7 +1673,7 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachSyntaxOnDataAddedTest002, TestSize.
     }
     EXPECT_EQ(lazyForEachBuilder->OnGetTotalCount(), 8);
     DataOperations.clear();
-    V2::Operation operation2 = {.type = "add", .index = INDEX_0, .count = 2};
+    V2::Operation operation2 = { .type = "add", .index = INDEX_0, .count = 2 };
     DataOperations.push_back(operation2);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
     for (auto iter : LAZY_FOR_EACH_NODE_IDS_INT) {
@@ -1777,14 +1775,14 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachSyntaxOnDataDeletedTest002, TestSiz
     // init historicalTotalCount_
     lazyForEachBuilder->UpdateHistoricalTotalCount(lazyForEachBuilder->GetTotalCount());
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "delete", .index = INDEX_0, .count = 1};
+    V2::Operation operation1 = { .type = "delete", .index = INDEX_0, .count = 1 };
     DataOperations.push_back(operation1);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
     EXPECT_EQ(lazyForEachBuilder->OnGetTotalCount(), 6);
     DataOperations.clear();
     // update historicalTotalCount_
     lazyForEachBuilder->UpdateHistoricalTotalCount(lazyForEachBuilder->GetTotalCount());
-    V2::Operation operation2 = {.type = "delete", .index = INDEX_0, .count = 2};
+    V2::Operation operation2 = { .type = "delete", .index = INDEX_0, .count = 2 };
     DataOperations.push_back(operation2);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
     EXPECT_EQ(lazyForEachBuilder->OnGetTotalCount(), 4);
@@ -1812,7 +1810,6 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachSyntaxOnDataBulkDeletedTest001, Tes
         AceType::MakeRefPtr<OHOS::Ace::Framework::MockLazyForEachBuilder>();
     lazyForEach.Create(mockLazyForEachActuator);
     auto lazyForEachBuilder = AceType::DynamicCast<LazyForEachBuilder>(mockLazyForEachActuator);
-
 
     lazyForEachBuilder->OnDataBulkDeleted(INDEX_0, INDEX_0);
     for (auto iter : LAZY_FOR_EACH_NODE_IDS_INT) {
@@ -1879,7 +1876,7 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachSyntaxOnDataChangedTest002, TestSiz
         lazyForEachBuilder->GetChildByIndex(iter.value_or(0), true);
     }
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "change", .index = INDEX_0};
+    V2::Operation operation1 = { .type = "change", .index = INDEX_0 };
     DataOperations.push_back(operation1);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
     EXPECT_EQ(lazyForEachBuilder->OnGetTotalCount(), 7);
@@ -1944,7 +1941,7 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachSyntaxOnDataMovedTest002, TestSize.
         lazyForEachBuilder->GetChildByIndex(iter.value_or(0), true);
     }
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "move", .coupleIndex = std::pair(0, 2)};
+    V2::Operation operation1 = { .type = "move", .coupleIndex = std::pair(0, 2) };
     DataOperations.push_back(operation1);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
     EXPECT_EQ(lazyForEachBuilder->OnGetTotalCount(), 7);
@@ -1971,7 +1968,7 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachSyntaxOnDataExchangeTest001, TestSi
         lazyForEachBuilder->GetChildByIndex(iter.value_or(0), true);
     }
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "exchange", .coupleIndex = std::pair(1, 3)};
+    V2::Operation operation1 = { .type = "exchange", .coupleIndex = std::pair(1, 3) };
     DataOperations.push_back(operation1);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
     EXPECT_EQ(lazyForEachBuilder->OnGetTotalCount(), 7);

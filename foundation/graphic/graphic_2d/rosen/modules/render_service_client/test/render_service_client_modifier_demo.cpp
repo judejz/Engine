@@ -98,8 +98,8 @@ public:
     void Draw(RSDrawingContext& context) const override
     {
         Drawing::Bitmap bitmap;
-        bitmap.Build(100, 100, Drawing::BitmapFormat {
-            Drawing::ColorType::COLORTYPE_N32, Drawing::AlphaType::ALPHATYPE_PREMUL});
+        bitmap.Build(100, 100,
+            Drawing::BitmapFormat { Drawing::ColorType::COLORTYPE_N32, Drawing::AlphaType::ALPHATYPE_PREMUL });
         Drawing::Surface surface;
         surface.Bind(bitmap);
         auto tempCanvas = surface.GetCanvas();
@@ -144,7 +144,7 @@ public:
         Drawing::Matrix matrix;
         if (distance_) {
             matrix.PreTranslate(distance_->Get(), distance_->Get());
-            std::cout << "TransModifier GeometryEffect, distance:"<< distance_->Get() << std::endl;
+            std::cout << "TransModifier GeometryEffect, distance:" << distance_->Get() << std::endl;
         }
 
         return matrix;
@@ -159,6 +159,7 @@ public:
             distance_->Set(distance);
         }
     }
+
 private:
     std::shared_ptr<RSAnimatableProperty<float>> distance_;
 };
@@ -350,14 +351,15 @@ int main()
     protocol.SetDuration(3000);
 
     // create property animation
-    RSNode::Animate(protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() {
-        customModifier->SetAlpha(0.8);
-        customModifier->SetWidth(720);
-        customModifier->SetHeight(1280);
-        customModifier->SetBackgroundColor(Color(255, 0, 0));
-    }, []() {
-        std::cout<<"custom animation 1 finish callback"<<std::endl;
-    });
+    RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE_IN_OUT,
+        [&]() {
+            customModifier->SetAlpha(0.8);
+            customModifier->SetWidth(720);
+            customModifier->SetHeight(1280);
+            customModifier->SetBackgroundColor(Color(255, 0, 0));
+        },
+        []() { std::cout << "custom animation 1 finish callback" << std::endl; });
 
     int64_t startNum = 80825861106;
     bool hasRunningAnimation = true;
@@ -381,13 +383,14 @@ int main()
     sleep(3);
 
     // create property animation
-    RSNode::Animate(protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() {
-        nodeModifier->SetAlpha(0.2);
-        nodeModifier->SetScale(Vector2f(3.f, 3.f));
-        nodeModifier->SetColor(Color(255, 0, 255));
-    }, []() {
-        std::cout<<"custom animation 2 finish callback"<<std::endl;
-    });
+    RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE_IN_OUT,
+        [&]() {
+            nodeModifier->SetAlpha(0.2);
+            nodeModifier->SetScale(Vector2f(3.f, 3.f));
+            nodeModifier->SetColor(Color(255, 0, 255));
+        },
+        []() { std::cout << "custom animation 2 finish callback" << std::endl; });
 
     hasRunningAnimation = true;
     while (hasRunningAnimation) {

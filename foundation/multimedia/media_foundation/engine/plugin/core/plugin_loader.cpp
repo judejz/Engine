@@ -79,7 +79,7 @@ std::shared_ptr<PluginLoader> PluginLoader::CheckSymbol(void* handler, const std
         unregisterFunc = (UnregisterFunc)(::dlsym(handler, unregisterFuncName.c_str()));
 #endif
         if (registerFunc && unregisterFunc) {
-            std::shared_ptr<PluginLoader> loader(new PluginLoader(), [&] (void*) {
+            std::shared_ptr<PluginLoader> loader(new PluginLoader(), [&](void*) {
                 if (handler) {
 #if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
                     ::FreeLibrary((HMODULE)handler);

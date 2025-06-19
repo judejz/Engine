@@ -22,13 +22,14 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT PresetTypeDescriptors {
 public:
-    static PresetTypeDescriptors &GetInstance();
-    std::vector<TypeDescriptorCfg> &GetPresetTypes();
+    static PresetTypeDescriptors& GetInstance();
+    std::vector<TypeDescriptorCfg>& GetPresetTypes();
+
 private:
     PresetTypeDescriptors();
     ~PresetTypeDescriptors();
-    PresetTypeDescriptors(const PresetTypeDescriptors &obj) = delete;
-    PresetTypeDescriptors &operator=(const PresetTypeDescriptors &obj) = delete;
+    PresetTypeDescriptors(const PresetTypeDescriptors& obj) = delete;
+    PresetTypeDescriptors& operator=(const PresetTypeDescriptors& obj) = delete;
 
     void InitDescriptors();
     std::vector<TypeDescriptorCfg> typeDescriptors_;

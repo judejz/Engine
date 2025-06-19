@@ -61,130 +61,130 @@ HWTEST_F(TemplatesParserTestNg, TemplatesParserTestNg001, TestSize.Level1)
     int32_t childrenCount = 0;
     std::vector<std::tuple<std::function<std::string(void)>, double, double, int32_t, std::vector<double>>> parms = {
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "";
+         },
             size, gap, childrenCount, {} },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "abc";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "abc";
+         },
             size, gap, childrenCount, {} },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "1fr 2px 3%";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "1fr 2px 3%";
+         },
             size, gap, childrenCount, { -2, 0, 0 } },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "1fr 2px 900%";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "1fr 2px 900%";
+         },
             size, gap, childrenCount, { -2, 0, 0 } },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "auto-fill 1fr 3fr";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "auto-fill 1fr 3fr";
+         },
             size, gap, childrenCount, {} },
         { [&]() {
-            size = 200;
-            gap = 100;
-            childrenCount = 5;
-            return "0.1fr 20px 100px";
-        },
+             size = 200;
+             gap = 100;
+             childrenCount = 5;
+             return "0.1fr 20px 100px";
+         },
             size, gap, childrenCount, { -12, 0, 0 } },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "repeat";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "repeat";
+         },
             size, gap, childrenCount, {} },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "auto-fill";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "auto-fill";
+         },
             size, gap, childrenCount, {} },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "repeat(1, 100px 2px 3px 4px 5px 6px 7px 8px)";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "repeat(1, 100px 2px 3px 4px 5px 6px 7px 8px)";
+         },
             size, gap, childrenCount, { 0, 0, 0, 0, 0, 0, 0, 0 } },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "repeatabcdefghi";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "repeatabcdefghi";
+         },
             size, gap, childrenCount, {} },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "repeat(3, 100px a b c d e f g)";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "repeat(3, 100px a b c d e f g)";
+         },
             size, gap, childrenCount, {} },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "repeat auto-fill 1fr 2px 900%";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "repeat auto-fill 1fr 2px 900%";
+         },
             size, gap, childrenCount, { 0 } },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "auto-fill arepeatpx10vp10 10)2";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "auto-fill arepeatpx10vp10 10)2";
+         },
             size, gap, childrenCount, { 0 } },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "repeat(auto-fill, 2px )repeat(auto-fill, 2px )repeat(auto-fill, 2vp)";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "repeat(auto-fill, 2px )repeat(auto-fill, 2px )repeat(auto-fill, 2vp)";
+         },
             size, gap, childrenCount, { 0 } },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "repeat(auto-fill, 2px 2% 2vp 2 )";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "repeat(auto-fill, 2px 2% 2vp 2 )";
+         },
             size, gap, childrenCount, { 2, 0, 2, 2 } },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "2px 2px repeat(auto-fill, 2px 2% 2 ) 2px";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "2px 2px repeat(auto-fill, 2px 2% 2 ) 2px";
+         },
             size, gap, childrenCount, { 2, 2, 2, 0, 2, 2 } },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "(auto-fit, 2px 2)";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "(auto-fit, 2px 2)";
+         },
             size, gap, childrenCount, {} },
         { [&]() {
-            size = 200;
-            gap = 10;
-            childrenCount = 5;
-            return "repeat(auto-fit, ) 2px";
-        },
+             size = 200;
+             gap = 10;
+             childrenCount = 5;
+             return "repeat(auto-fit, ) 2px";
+         },
             size, gap, childrenCount, { 0 } }
     };
     for (auto [args, size, gap, childrenCount, rt] : parms) {

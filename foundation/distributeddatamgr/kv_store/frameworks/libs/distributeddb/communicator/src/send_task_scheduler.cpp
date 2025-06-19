@@ -22,9 +22,9 @@
 namespace DistributedDB {
 // In current parameters, the scheduler will hold 160 MB in extreme situation.
 // In actual runtime situation, the scheduler will hold no more than 100 MB.
-static constexpr uint32_t MAX_CAPACITY = 67108864; // 64 M bytes
+static constexpr uint32_t MAX_CAPACITY = 67108864;                       // 64 M bytes
 static constexpr uint32_t EXTRA_CAPACITY_FOR_NORMAL_PRIORITY = 33554432; // 32 M bytes
-static constexpr uint32_t EXTRA_CAPACITY_FOR_HIGH_PRIORITY = 67108864; // 64 M bytes
+static constexpr uint32_t EXTRA_CAPACITY_FOR_HIGH_PRIORITY = 67108864;   // 64 M bytes
 
 SendTaskScheduler::~SendTaskScheduler()
 {
@@ -37,7 +37,7 @@ void SendTaskScheduler::Initialize()
     priorityOrder_.push_back(Priority::HIGH);
     priorityOrder_.push_back(Priority::NORMAL);
     priorityOrder_.push_back(Priority::LOW);
-    for (const auto &prio : priorityOrder_) {
+    for (const auto& prio : priorityOrder_) {
         extraCapacityInByteByPrio_[prio] = 0;
         taskCountByPrio_[prio] = 0;
         taskDelayCountByPrio_[prio] = 0;
@@ -64,7 +64,7 @@ void SendTaskScheduler::Finalize()
     }
 }
 
-int SendTaskScheduler::AddSendTaskIntoSchedule(const SendTask &inTask, Priority inPrio)
+int SendTaskScheduler::AddSendTaskIntoSchedule(const SendTask& inTask, Priority inPrio)
 {
     std::lock_guard<std::mutex> overallLockGuard(overallMutex_);
     if (curTotalSizeByByte_ >= MAX_CAPACITY + extraCapacityInByteByPrio_[inPrio]) {
@@ -89,7 +89,7 @@ int SendTaskScheduler::AddSendTaskIntoSchedule(const SendTask &inTask, Priority 
     return E_OK;
 }
 
-int SendTaskScheduler::ScheduleOutSendTask(SendTask &outTask, uint32_t &totalLength)
+int SendTaskScheduler::ScheduleOutSendTask(SendTask& outTask, uint32_t& totalLength)
 {
     SendTaskInfo taskInfo;
     int errCode = ScheduleOutSendTask(outTask, taskInfo, totalLength);
@@ -100,7 +100,7 @@ int SendTaskScheduler::ScheduleOutSendTask(SendTask &outTask, uint32_t &totalLen
     return errCode;
 }
 
-int SendTaskScheduler::ScheduleOutSendTask(SendTask &outTask, SendTaskInfo &outTaskInfo, uint32_t &totalLength)
+int SendTaskScheduler::ScheduleOutSendTask(SendTask& outTask, SendTaskInfo& outTaskInfo, uint32_t& totalLength)
 {
     std::lock_guard<std::mutex> overallLockGuard(overallMutex_);
     if (curTotalSizeByTask_ == 0) {
@@ -160,7 +160,7 @@ int SendTaskScheduler::FinalizeLastScheduleTask()
     }
 
     for (auto iter = taskOrderByPrio_[lastSchedulePriority_].begin();
-        iter != taskOrderByPrio_[lastSchedulePriority_].end(); ++iter) {
+         iter != taskOrderByPrio_[lastSchedulePriority_].end(); ++iter) {
         if (*iter == lastScheduleTarget_) {
             taskOrderByPrio_[lastSchedulePriority_].erase(iter);
             break;
@@ -185,7 +185,7 @@ int SendTaskScheduler::FinalizeLastScheduleTask()
     return E_OK;
 }
 
-int SendTaskScheduler::DelayTaskByTarget(const std::string &inTarget)
+int SendTaskScheduler::DelayTaskByTarget(const std::string& inTarget)
 {
     std::lock_guard<std::mutex> overallLockGuard(overallMutex_);
     if (policyMap_.count(inTarget) == 0) {
@@ -197,7 +197,7 @@ int SendTaskScheduler::DelayTaskByTarget(const std::string &inTarget)
     }
 
     policyMap_[inTarget] = TargetPolicy::DELAY;
-    for (auto &prio : priorityOrder_) {
+    for (auto& prio : priorityOrder_) {
         size_t count = taskGroupByPrio_[prio][inTarget].size();
         taskDelayCountByPrio_[prio] += static_cast<uint32_t>(count);
         delayTaskCount_ += static_cast<uint32_t>(count);
@@ -205,7 +205,7 @@ int SendTaskScheduler::DelayTaskByTarget(const std::string &inTarget)
     return E_OK;
 }
 
-int SendTaskScheduler::NoDelayTaskByTarget(const std::string &inTarget)
+int SendTaskScheduler::NoDelayTaskByTarget(const std::string& inTarget)
 {
     std::lock_guard<std::mutex> overallLockGuard(overallMutex_);
     if (policyMap_.count(inTarget) == 0) {
@@ -217,7 +217,7 @@ int SendTaskScheduler::NoDelayTaskByTarget(const std::string &inTarget)
     }
 
     policyMap_[inTarget] = TargetPolicy::NO_DELAY;
-    for (auto &prio : priorityOrder_) {
+    for (auto& prio : priorityOrder_) {
         size_t count = taskGroupByPrio_[prio][inTarget].size();
         // Logic guarantee that former not smaller than latter
         taskDelayCountByPrio_[prio] -= static_cast<uint32_t>(count);
@@ -239,9 +239,9 @@ uint32_t SendTaskScheduler::GetNoDelayTaskCount() const
     return curTotalSizeByTask_ - delayTaskCount_;
 }
 
-int SendTaskScheduler::ScheduleDelayTask(SendTask &outTask, SendTaskInfo &outTaskInfo)
+int SendTaskScheduler::ScheduleDelayTask(SendTask& outTask, SendTaskInfo& outTaskInfo)
 {
-    for (const auto &prio : priorityOrder_) {
+    for (const auto& prio : priorityOrder_) {
         if (taskCountByPrio_[prio] == 0) {
             // No task of this priority
             continue;
@@ -257,9 +257,9 @@ int SendTaskScheduler::ScheduleDelayTask(SendTask &outTask, SendTaskInfo &outTas
     return -E_INTERNAL_ERROR;
 }
 
-int SendTaskScheduler::ScheduleNoDelayTask(SendTask &outTask, SendTaskInfo &outTaskInfo)
+int SendTaskScheduler::ScheduleNoDelayTask(SendTask& outTask, SendTaskInfo& outTaskInfo)
 {
-    for (const auto &prio : priorityOrder_) {
+    for (const auto& prio : priorityOrder_) {
         if (taskCountByPrio_[prio] == 0 || taskCountByPrio_[prio] == taskDelayCountByPrio_[prio]) {
             // No no_delay_task of this priority
             continue;
@@ -289,18 +289,18 @@ int SendTaskScheduler::ScheduleNoDelayTask(SendTask &outTask, SendTaskInfo &outT
     return -E_INTERNAL_ERROR;
 }
 
-void SendTaskScheduler::InvalidSendTask(const std::string &target)
+void SendTaskScheduler::InvalidSendTask(const std::string& target)
 {
     std::lock_guard<std::mutex> overallLockGuard(overallMutex_);
-    for (const auto &priority : priorityOrder_) {
+    for (const auto& priority : priorityOrder_) {
         if (taskCountByPrio_[priority] == 0) {
             // No task of this priority
             continue;
         }
-        for (auto &sendTask : taskGroupByPrio_[priority][target]) {
+        for (auto& sendTask : taskGroupByPrio_[priority][target]) {
             sendTask.isValid = false;
             LOGI("[Scheduler][InvalidSendTask] invalid frameId=%" PRIu32, sendTask.frameId);
         }
     }
 }
-}
+} // namespace DistributedDB

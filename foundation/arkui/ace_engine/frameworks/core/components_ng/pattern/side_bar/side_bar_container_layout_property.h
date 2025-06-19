@@ -120,8 +120,9 @@ public:
         auto maxSideBarWidth = propMaxSideBarWidth_.value_or(DEFAULT_MAX_SIDE_BAR_WIDTH);
         auto sideBarPosition = propSideBarPosition_.value_or(SideBarPosition::START);
         auto minContentWidth = propMinContentWidth_.value_or(DEFAULT_MIN_CONTENT_WIDTH);
-        json->PutExtAttr("type", type == SideBarContainerType::EMBED ?
-            "SideBarContainerType.Embed" : "SideBarContainerType.OVERLAY", filter);
+        json->PutExtAttr("type",
+            type == SideBarContainerType::EMBED ? "SideBarContainerType.Embed" : "SideBarContainerType.OVERLAY",
+            filter);
         json->PutExtAttr("showSideBar", propShowSideBar_.value_or(true) ? "true" : "false", filter);
         json->PutExtAttr("showControlButton", propShowControlButton_.value_or(true) ? "true" : "false", filter);
         json->PutExtAttr("sideBarWidth", std::to_string(sideBarWidth.Value()).c_str(), filter);

@@ -26,23 +26,17 @@ const std::string LOG_TAG_KV = "DistributedDB";
 
 class Logger {
 public:
-    enum class Level {
-        LEVEL_DEBUG,
-        LEVEL_INFO,
-        LEVEL_WARN,
-        LEVEL_ERROR,
-        LEVEL_FATAL
-    };
+    enum class Level { LEVEL_DEBUG, LEVEL_INFO, LEVEL_WARN, LEVEL_ERROR, LEVEL_FATAL };
 
     virtual ~Logger() {};
-    static Logger *GetInstance();
-    static void RegisterLogger(Logger *logger);
-    static void Log(Level level, const std::string &tag, const char *func, int line, const char *format, ...);
+    static Logger* GetInstance();
+    static void RegisterLogger(Logger* logger);
+    static void Log(Level level, const std::string& tag, const char* func, int line, const char* format, ...);
 
 private:
-    virtual void Print(Level level, const std::string &tag, const std::string &msg) = 0;
-    static void PreparePrivateLog(const char *format, std::string &outStrFormat);
-    static Logger *logHandler;
+    virtual void Print(Level level, const std::string& tag, const std::string& msg) = 0;
+    static void PreparePrivateLog(const char* format, std::string& outStrFormat);
+    static Logger* logHandler;
     static const std::string PRIVATE_TAG;
 };
 

@@ -61,6 +61,7 @@ public:
     }
 
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Index, uint32_t, PROPERTY_UPDATE_LAYOUT);
+
 private:
     ACE_DISALLOW_COPY_AND_MOVE(StepperLayoutProperty);
 };

@@ -36,57 +36,54 @@ public:
     using Date = DistributedRdb::Date;
 
     virtual ~RdbStore() {}
-    virtual int Insert(int64_t &outRowId, const std::string &table, const ValuesBucket &values) = 0;
-    virtual int BatchInsert(int64_t &outInsertNum, const std::string &table,
-        const std::vector<ValuesBucket> &values) = 0;
-    virtual int Replace(int64_t &outRowId, const std::string &table, const ValuesBucket &values) = 0;
-    virtual int InsertWithConflictResolution(
-        int64_t &outRowId, const std::string &table, const ValuesBucket &values,
+    virtual int Insert(int64_t& outRowId, const std::string& table, const ValuesBucket& values) = 0;
+    virtual int BatchInsert(
+        int64_t& outInsertNum, const std::string& table, const std::vector<ValuesBucket>& values) = 0;
+    virtual int Replace(int64_t& outRowId, const std::string& table, const ValuesBucket& values) = 0;
+    virtual int InsertWithConflictResolution(int64_t& outRowId, const std::string& table, const ValuesBucket& values,
         ConflictResolution conflictResolution = ConflictResolution::ON_CONFLICT_NONE) = 0;
-    virtual int Update(int &changedRows, const std::string &table, const ValuesBucket &values,
-        const std::string &whereClause, const std::vector<std::string> &whereArgs) = 0;
-    virtual int Update(int &changedRows, const std::string &table, const ValuesBucket &values,
-        const std::string &whereClause, const std::vector<ValueObject> &bindArgs) = 0;
-    virtual int UpdateWithConflictResolution(int &changedRows, const std::string &table, const ValuesBucket &values,
-        const std::string &whereClause, const std::vector<std::string> &whereArgs,
-        ConflictResolution conflictResolution)  = 0;
-    virtual int UpdateWithConflictResolution(int &changedRows, const std::string &table, const ValuesBucket &values,
-        const std::string &whereClause, const std::vector<ValueObject> &bindArgs,
+    virtual int Update(int& changedRows, const std::string& table, const ValuesBucket& values,
+        const std::string& whereClause, const std::vector<std::string>& whereArgs) = 0;
+    virtual int Update(int& changedRows, const std::string& table, const ValuesBucket& values,
+        const std::string& whereClause, const std::vector<ValueObject>& bindArgs) = 0;
+    virtual int UpdateWithConflictResolution(int& changedRows, const std::string& table, const ValuesBucket& values,
+        const std::string& whereClause, const std::vector<std::string>& whereArgs,
         ConflictResolution conflictResolution) = 0;
-    virtual int Delete(int &deletedRows, const std::string &table, const std::string &whereClause,
-        const std::vector<std::string> &whereArgs) = 0;
-    virtual int Delete(int &deletedRows, const std::string &table, const std::string &whereClause,
-        const std::vector<ValueObject> &bindArgs) = 0;
-    virtual std::shared_ptr<ResultSet> QueryByStep(const std::string &sql,
-        const std::vector<std::string> &sqlArgs) = 0;
-    virtual std::shared_ptr<ResultSet> QueryByStep(const std::string &sql, const std::vector<ValueObject> &args) = 0;
+    virtual int UpdateWithConflictResolution(int& changedRows, const std::string& table, const ValuesBucket& values,
+        const std::string& whereClause, const std::vector<ValueObject>& bindArgs,
+        ConflictResolution conflictResolution) = 0;
+    virtual int Delete(int& deletedRows, const std::string& table, const std::string& whereClause,
+        const std::vector<std::string>& whereArgs) = 0;
+    virtual int Delete(int& deletedRows, const std::string& table, const std::string& whereClause,
+        const std::vector<ValueObject>& bindArgs) = 0;
+    virtual std::shared_ptr<ResultSet> QueryByStep(const std::string& sql, const std::vector<std::string>& sqlArgs) = 0;
+    virtual std::shared_ptr<ResultSet> QueryByStep(const std::string& sql, const std::vector<ValueObject>& args) = 0;
     virtual std::shared_ptr<ResultSet> QueryByStep(
-        const AbsRdbPredicates &predicates, const std::vector<std::string> &columns) = 0;
-    virtual int ExecuteSql(const std::string &sql, const std::vector<ValueObject> &bindArgs = {}) = 0;
-    virtual std::pair<int32_t, ValueObject> Execute(const std::string &sql,
-        const std::vector<ValueObject> &bindArgs = {}, int64_t txId = 0) = 0;
-    virtual int ExecuteAndGetLong(int64_t &outValue, const std::string &sql,
-        const std::vector<ValueObject> &bindArgs = {}) = 0;
-    virtual int ExecuteAndGetString(std::string &outValue, const std::string &sql,
-        const std::vector<ValueObject> &bindArgs = {}) = 0;
-    virtual int ExecuteForLastInsertedRowId(int64_t &outValue, const std::string &sql,
-        const std::vector<ValueObject> &bindArgs = {}) = 0;
-    virtual int ExecuteForChangedRowCount(int64_t &outValue, const std::string &sql,
-        const std::vector<ValueObject> &bindArgs = {}) = 0;
-    virtual int Backup(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey = {}) = 0;
-    virtual int Attach(
-        const std::string &alias, const std::string &pathName, const std::vector<uint8_t> destEncryptKey)
+        const AbsRdbPredicates& predicates, const std::vector<std::string>& columns) = 0;
+    virtual int ExecuteSql(const std::string& sql, const std::vector<ValueObject>& bindArgs = {}) = 0;
+    virtual std::pair<int32_t, ValueObject> Execute(
+        const std::string& sql, const std::vector<ValueObject>& bindArgs = {}, int64_t txId = 0) = 0;
+    virtual int ExecuteAndGetLong(
+        int64_t& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs = {}) = 0;
+    virtual int ExecuteAndGetString(
+        std::string& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs = {}) = 0;
+    virtual int ExecuteForLastInsertedRowId(
+        int64_t& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs = {}) = 0;
+    virtual int ExecuteForChangedRowCount(
+        int64_t& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs = {}) = 0;
+    virtual int Backup(const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey = {}) = 0;
+    virtual int Attach(const std::string& alias, const std::string& pathName, const std::vector<uint8_t> destEncryptKey)
     {
         return E_OK;
     }
 
-    virtual int Count(int64_t &outValue, const AbsRdbPredicates &predicates) = 0;
+    virtual int Count(int64_t& outValue, const AbsRdbPredicates& predicates) = 0;
     virtual std::shared_ptr<ResultSet> Query(
-        const AbsRdbPredicates &predicates, const std::vector<std::string> &columns) = 0;
-    virtual int Update(int &changedRows, const ValuesBucket &values, const AbsRdbPredicates &predicates) = 0;
-    virtual int Delete(int &deletedRows, const AbsRdbPredicates &predicates) = 0;
+        const AbsRdbPredicates& predicates, const std::vector<std::string>& columns) = 0;
+    virtual int Update(int& changedRows, const ValuesBucket& values, const AbsRdbPredicates& predicates) = 0;
+    virtual int Delete(int& deletedRows, const AbsRdbPredicates& predicates) = 0;
 
-    virtual int GetVersion(int &version) = 0;
+    virtual int GetVersion(int& version) = 0;
     virtual int SetVersion(int version) = 0;
     virtual int BeginTransaction() = 0;
     virtual std::pair<int, int64_t> BeginTrans() = 0;
@@ -100,11 +97,11 @@ public:
     virtual bool IsOpen() const = 0;
     virtual bool IsReadOnly() const = 0;
     virtual bool IsMemoryRdb() const = 0;
-    virtual int Restore(const std::string &backupPath, const std::vector<uint8_t> &newKey = {}) = 0;
+    virtual int Restore(const std::string& backupPath, const std::vector<uint8_t>& newKey = {}) = 0;
     virtual std::pair<int32_t, int32_t> Attach(
-        const RdbStoreConfig &config, const std::string &attachName, int32_t waitTime = 2) = 0;
-    virtual std::pair<int32_t, int32_t> Detach(const std::string &attachName, int32_t waitTime = 2) = 0;
-    virtual int GetRebuilt(RebuiltType &rebuilt) = 0;
+        const RdbStoreConfig& config, const std::string& attachName, int32_t waitTime = 2) = 0;
+    virtual std::pair<int32_t, int32_t> Detach(const std::string& attachName, int32_t waitTime = 2) = 0;
+    virtual int GetRebuilt(RebuiltType& rebuilt) = 0;
     virtual int32_t GetDbType() const
     {
         return DB_SQLITE;

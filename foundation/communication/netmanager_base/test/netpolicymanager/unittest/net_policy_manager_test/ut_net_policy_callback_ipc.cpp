@@ -70,11 +70,11 @@ HWTEST_F(UtNetPolicyCallbackIpcTest, RegisterNetStatsCallbackTest001, TestSize.L
     ret = instance_->UnregisterNetPolicyCallbackAsync(nullptr);
     EXPECT_EQ(ret, NETMANAGER_ERR_PARAMETER_ERROR);
     std::for_each(g_callbackMap.begin(), g_callbackMap.end(),
-                  [this](const auto &pair) { instance_->RegisterNetPolicyCallbackAsync(pair.second); });
+        [this](const auto& pair) { instance_->RegisterNetPolicyCallbackAsync(pair.second); });
     ret = instance_->RegisterNetPolicyCallbackAsync(callback_);
     EXPECT_EQ(ret, NETMANAGER_ERR_PARAMETER_ERROR);
     std::for_each(g_callbackMap.begin(), g_callbackMap.end(),
-                  [this](const auto &pair) { instance_->UnregisterNetPolicyCallbackAsync(pair.second); });
+        [this](const auto& pair) { instance_->UnregisterNetPolicyCallbackAsync(pair.second); });
     instance_->RegisterNetPolicyCallbackAsync(callback_);
 }
 

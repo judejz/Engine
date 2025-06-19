@@ -20,7 +20,7 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
-DashRepresentationManager::DashRepresentationManager(DashRepresentationInfo *rep)
+DashRepresentationManager::DashRepresentationManager(DashRepresentationInfo* rep)
 {
     SetRepresentationInfo(rep);
 }
@@ -37,7 +37,7 @@ void DashRepresentationManager::Reset()
     Clear();
 }
 
-void DashRepresentationManager::SetRepresentationInfo(DashRepresentationInfo *rep)
+void DashRepresentationManager::SetRepresentationInfo(DashRepresentationInfo* rep)
 {
     representationInfo_ = rep;
     // if representationInfo changed, update it
@@ -107,22 +107,22 @@ void DashRepresentationManager::ParseInitSegmentBySegTmplt()
     }
 }
 
-DashUrlType *DashRepresentationManager::GetInitSegment(int32_t &flag)
+DashUrlType* DashRepresentationManager::GetInitSegment(int32_t& flag)
 {
     flag = this->segTmpltFlag_;
     return this->initSegment_;
 }
 
-DashRepresentationInfo *DashRepresentationManager::GetRepresentationInfo()
+DashRepresentationInfo* DashRepresentationManager::GetRepresentationInfo()
 {
     return this->representationInfo_;
 }
 
-DashRepresentationInfo *DashRepresentationManager::GetPreviousRepresentationInfo()
+DashRepresentationInfo* DashRepresentationManager::GetPreviousRepresentationInfo()
 {
     return this->previousRepresentationInfo_;
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

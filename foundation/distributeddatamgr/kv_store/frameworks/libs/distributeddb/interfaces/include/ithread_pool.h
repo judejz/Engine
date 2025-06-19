@@ -28,19 +28,19 @@ public:
     IThreadPool() = default;
     virtual ~IThreadPool() = default;
 
-    virtual TaskId Execute(const Task &task) = 0;
+    virtual TaskId Execute(const Task& task) = 0;
 
-    virtual TaskId Execute(const Task &task, Duration delay) = 0;
+    virtual TaskId Execute(const Task& task, Duration delay) = 0;
 
-    virtual TaskId Schedule(const Task &task, Duration interval) = 0;
+    virtual TaskId Schedule(const Task& task, Duration interval) = 0;
 
-    virtual TaskId Schedule(const Task &task, Duration delay, Duration interval) = 0;
+    virtual TaskId Schedule(const Task& task, Duration delay, Duration interval) = 0;
 
-    virtual TaskId Schedule(const Task &task, Duration delay, Duration interval, uint64_t times) = 0;
+    virtual TaskId Schedule(const Task& task, Duration delay, Duration interval, uint64_t times) = 0;
 
-    virtual bool Remove(const TaskId &taskId, bool wait) = 0;
+    virtual bool Remove(const TaskId& taskId, bool wait) = 0;
 
-    virtual TaskId Reset(const TaskId &taskId, Duration interval) = 0;
+    virtual TaskId Reset(const TaskId& taskId, Duration interval) = 0;
 };
-}
+} // namespace DistributedDB
 #endif // ITHREAD_POOL_H

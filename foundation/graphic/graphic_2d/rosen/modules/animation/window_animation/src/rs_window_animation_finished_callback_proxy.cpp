@@ -21,8 +21,7 @@ namespace OHOS {
 namespace Rosen {
 RSWindowAnimationFinishedCallbackProxy::RSWindowAnimationFinishedCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSIWindowAnimationFinishedCallback>(impl)
-{
-}
+{}
 
 bool RSWindowAnimationFinishedCallbackProxy::WriteInterfaceToken(MessageParcel& data)
 {

@@ -20,49 +20,49 @@ using namespace DistributedDB;
 using namespace std;
 
 namespace {
-    constexpr const char *TEST_FIELD_NAME = "$.test";
+constexpr const char* TEST_FIELD_NAME = "$.test";
 }
 
 namespace OHOS {
 void FuzzEqualTo(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     Query query = Query::Select().EqualTo(rawString, static_cast<int>(size));
 }
 
 void FuzzNotEqualTo(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     Query query = Query::Select().NotEqualTo(TEST_FIELD_NAME, rawString);
 }
 
 void FuzzGreaterThan(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     Query query = Query::Select().GreaterThan(rawString, static_cast<int>(QueryFuzzer::U32_AT(data)));
 }
 
 void FuzzLessThan(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     Query query = Query::Select().LessThan(TEST_FIELD_NAME, rawString);
 }
 
 void FuzzGreaterThanOrEqualTo(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     Query query = Query::Select().GreaterThanOrEqualTo(rawString, static_cast<int>(size));
 }
 
 void FuzzLessThanOrEqualTo(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     Query query = Query::Select().LessThanOrEqualTo(TEST_FIELD_NAME, rawString);
 }
 
 void FuzzOrderBy(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     (void)Query::Select().GreaterThanOrEqualTo(rawString, true);
     (void)Query::Select().GreaterThanOrEqualTo(rawString, false);
 }
@@ -74,19 +74,19 @@ void FuzzLimit(const uint8_t* data, size_t size)
 
 void FuzzLike(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     Query query = Query::Select().Like(rawString, rawString);
 }
 
 void FuzzNotLike(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     Query query = Query::Select().NotLike(TEST_FIELD_NAME, rawString);
 }
 
 void FuzzIn(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     std::vector<std::string> values;
     // 512 max size
     for (int i = 0; i < static_cast<int>(QueryFuzzer::U32_AT(data) % 512); i++) {
@@ -97,7 +97,7 @@ void FuzzIn(const uint8_t* data, size_t size)
 
 void FuzzNotIn(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     std::vector<std::string> values;
     // 512 max size
     for (int i = 0; i < static_cast<int>(size % 512); i++) {
@@ -108,10 +108,10 @@ void FuzzNotIn(const uint8_t* data, size_t size)
 
 void FuzzIsNull(const uint8_t* data, size_t size)
 {
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     Query query = Query::Select().IsNull(rawString);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -136,4 +136,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::FuzzIsNull(data, size);
     return 0;
 }
-

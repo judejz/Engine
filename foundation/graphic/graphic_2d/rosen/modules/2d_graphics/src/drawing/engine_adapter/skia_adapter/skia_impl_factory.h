@@ -89,8 +89,8 @@ public:
     static std::unique_ptr<CameraImpl> CreateCamera();
     static std::unique_ptr<RegionImpl> CreateRegion();
     static std::unique_ptr<FontImpl> CreateFont();
-    static std::unique_ptr<FontImpl> CreateFont(std::shared_ptr<Typeface> typeface,
-        scalar size, scalar scaleX, scalar skewX);
+    static std::unique_ptr<FontImpl> CreateFont(
+        std::shared_ptr<Typeface> typeface, scalar size, scalar scaleX, scalar skewX);
     static std::unique_ptr<FontImpl> CreateFont(const Font& font);
     static std::unique_ptr<TextBlobBuilderImpl> CreateTextBlobBuilder();
     static std::shared_ptr<FontMgrImpl> CreateDefaultFontMgr();

@@ -37,10 +37,10 @@ void RSScreenTest::SetUpTestCase()
 {
     mockScreenId_ = 0xFFFF;
     hdiDeviceMock_ = Mock::HdiDeviceMock::GetInstance();
-    EXPECT_CALL(*hdiDeviceMock_, SetScreenPowerStatus(mockScreenId_, _)).WillRepeatedly(
-        DoAll(SaveArg<1>(&Mock::HdiDeviceMock::powerStatusMock_), testing::Return(0)));
-    EXPECT_CALL(*hdiDeviceMock_, GetScreenPowerStatus(mockScreenId_, _)).WillRepeatedly(
-        DoAll(SetArgReferee<1>(ByRef(Mock::HdiDeviceMock::powerStatusMock_)), testing::Return(0)));
+    EXPECT_CALL(*hdiDeviceMock_, SetScreenPowerStatus(mockScreenId_, _))
+        .WillRepeatedly(DoAll(SaveArg<1>(&Mock::HdiDeviceMock::powerStatusMock_), testing::Return(0)));
+    EXPECT_CALL(*hdiDeviceMock_, GetScreenPowerStatus(mockScreenId_, _))
+        .WillRepeatedly(DoAll(SetArgReferee<1>(ByRef(Mock::HdiDeviceMock::powerStatusMock_)), testing::Return(0)));
 }
 void RSScreenTest::TearDownTestCase() {}
 void RSScreenTest::SetUp() {}
@@ -409,7 +409,7 @@ HWTEST_F(RSScreenTest, SetPixelFormat_001, testing::ext::TestSize.Level1)
 {
     ScreenId id = static_cast<uint64_t>(1000);
     auto rsScreen = std::make_unique<impl::RSScreen>(id, false, HdiOutput::CreateHdiOutput(id), nullptr);
-    ASSERT_EQ(rsScreen->SetPixelFormat(static_cast<GraphicPixelFormat>(20)), StatusCode::SUCCESS); //BGRA8888
+    ASSERT_EQ(rsScreen->SetPixelFormat(static_cast<GraphicPixelFormat>(20)), StatusCode::SUCCESS); // BGRA8888
     VirtualScreenConfigs config;
     auto virtualScreen = std::make_unique<impl::RSScreen>(config);
     ASSERT_EQ(virtualScreen->SetPixelFormat(static_cast<GraphicPixelFormat>(20)), StatusCode::SUCCESS);
@@ -439,8 +439,9 @@ HWTEST_F(RSScreenTest, SetScreenColorSpace_001, testing::ext::TestSize.Level1)
 {
     VirtualScreenConfigs config;
     auto virtualScreen = std::make_unique<impl::RSScreen>(config);
-    ASSERT_EQ(virtualScreen->SetScreenColorSpace(
-        static_cast<GraphicCM_ColorSpaceType>(1 | (2 << 8) | (3 << 16) | (1 << 21))), SUCCESS);
+    ASSERT_EQ(
+        virtualScreen->SetScreenColorSpace(static_cast<GraphicCM_ColorSpaceType>(1 | (2 << 8) | (3 << 16) | (1 << 21))),
+        SUCCESS);
 }
 
 /*
@@ -526,7 +527,7 @@ HWTEST_F(RSScreenTest, PowerStatusDump_001, testing::ext::TestSize.Level1)
     rsScreen->SetPowerStatus(status);
     std::string dumpString = "";
     rsScreen->PowerStatusDump(dumpString);
-    ASSERT_TRUE(dumpString=="powerstatus=INVALID_POWER_STATUS");
+    ASSERT_TRUE(dumpString == "powerstatus=INVALID_POWER_STATUS");
 }
 
 /*
@@ -545,11 +546,11 @@ HWTEST_F(RSScreenTest, PowerStatusDump_002, testing::ext::TestSize.Level1)
     rsScreen->SetPowerStatus(GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON_ADVANCED);
     std::string dumpString = "";
     rsScreen->PowerStatusDump(dumpString);
-    ASSERT_TRUE(dumpString=="powerstatus=POWER_STATUS_ON_ADVANCED");
+    ASSERT_TRUE(dumpString == "powerstatus=POWER_STATUS_ON_ADVANCED");
     // Set status to GRAPHIC_POWER_STATUS_OFF_ADVANCED
     rsScreen->SetPowerStatus(GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_OFF_ADVANCED);
     dumpString = "";
     rsScreen->PowerStatusDump(dumpString);
-    ASSERT_TRUE(dumpString=="powerstatus=POWER_STATUS_OFF_ADVANCED");
+    ASSERT_TRUE(dumpString == "powerstatus=POWER_STATUS_OFF_ADVANCED");
 }
 } // namespace OHOS::Rosen

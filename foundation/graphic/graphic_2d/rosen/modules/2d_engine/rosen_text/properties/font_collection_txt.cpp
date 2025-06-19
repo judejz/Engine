@@ -74,16 +74,12 @@ void FontCollectionTxt::LoadSystemFont()
     // 0x4e2d is unicode for '中'.
     std::string locale = "en";
     txtCollection->MatchFallbackFont(0x4e2d, locale);
-    txtCollection->GetMinikinFontCollectionForFamilies({"sans-serif"}, locale);
+    txtCollection->GetMinikinFontCollectionForFamilies({ "sans-serif" }, locale);
 }
 
-void FontCollectionTxt::RegisterTestFonts()
-{
-}
+void FontCollectionTxt::RegisterTestFonts() {}
 
-void FontCollectionTxt::LoadFontFromList(const uint8_t* font_data,
-                                         int length,
-                                         std::string family_name)
+void FontCollectionTxt::LoadFontFromList(const uint8_t* font_data, int length, std::string family_name)
 {
     dynamicFontManager->LoadDynamicFont(family_name, font_data, length);
     txtCollection->ClearFontFamilyCache();

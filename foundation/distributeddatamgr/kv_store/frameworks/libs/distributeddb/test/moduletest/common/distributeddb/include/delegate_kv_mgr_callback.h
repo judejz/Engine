@@ -24,20 +24,20 @@ public:
     ~DelegateKvMgrCallback() {}
 
     // Delete the copy and assign constructors
-    DelegateKvMgrCallback(const DelegateKvMgrCallback &callback) = delete;
-    DelegateKvMgrCallback& operator=(const DelegateKvMgrCallback &callback) = delete;
-    DelegateKvMgrCallback(DelegateKvMgrCallback &&callback) = delete;
-    DelegateKvMgrCallback& operator=(DelegateKvMgrCallback &&callback) = delete;
+    DelegateKvMgrCallback(const DelegateKvMgrCallback& callback) = delete;
+    DelegateKvMgrCallback& operator=(const DelegateKvMgrCallback& callback) = delete;
+    DelegateKvMgrCallback(DelegateKvMgrCallback&& callback) = delete;
+    DelegateKvMgrCallback& operator=(DelegateKvMgrCallback&& callback) = delete;
 
-    void Callback(DistributedDB::DBStatus status, DistributedDB::KvStoreDelegate *kvStoreDelegate);
+    void Callback(DistributedDB::DBStatus status, DistributedDB::KvStoreDelegate* kvStoreDelegate);
 
     DistributedDB::DBStatus GetStatus();
 
-    const DistributedDB::KvStoreDelegate *GetKvStore();
+    const DistributedDB::KvStoreDelegate* GetKvStore();
 
 private:
     DistributedDB::DBStatus status_ = DistributedDB::DBStatus::INVALID_ARGS;
-    DistributedDB::KvStoreDelegate *kvStoreDelegate_ = nullptr;
+    DistributedDB::KvStoreDelegate* kvStoreDelegate_ = nullptr;
 };
 
 #endif // DELEGATE_KV_MGR_CALLBACK_H

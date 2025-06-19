@@ -66,7 +66,7 @@ bool GEGreyShaderFilter::InitGreyAdjustmentEffect()
     if (g_greyAdjustEffect != nullptr) {
         return true;
     }
-    
+
     static std::string GreyGradationString(R"(
         uniform shader imageShader;
         uniform float coefficient1;

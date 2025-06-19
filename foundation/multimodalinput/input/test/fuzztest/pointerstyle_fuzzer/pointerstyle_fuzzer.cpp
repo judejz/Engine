@@ -22,7 +22,8 @@
 
 namespace OHOS {
 namespace MMI {
-template <class T> size_t GetObject(const uint8_t *data, size_t size, T &object)
+template<class T>
+size_t GetObject(const uint8_t* data, size_t size, T& object)
 {
     size_t objectSize = sizeof(object);
     if (objectSize > size) {
@@ -35,7 +36,7 @@ template <class T> size_t GetObject(const uint8_t *data, size_t size, T &object)
     return objectSize;
 }
 
-size_t GetString(const uint8_t *data, size_t size, char *object, size_t objectSize)
+size_t GetString(const uint8_t* data, size_t size, char* object, size_t objectSize)
 {
     if (objectSize > size) {
         return 0;
@@ -47,7 +48,7 @@ size_t GetString(const uint8_t *data, size_t size, char *object, size_t objectSi
     return objectSize;
 }
 
-void UpdateHotAreas(const uint8_t *data, size_t size, WindowInfo &windowInfo)
+void UpdateHotAreas(const uint8_t* data, size_t size, WindowInfo& windowInfo)
 {
     size_t startPos = 0;
     std::vector<Rect> defaultHotAreasInfo;
@@ -70,7 +71,7 @@ void UpdateHotAreas(const uint8_t *data, size_t size, WindowInfo &windowInfo)
     windowInfo.pointerHotAreas = pointerHotAreasInfo;
 }
 
-void UpdateDisplayInfo(const uint8_t *data, size_t size, int32_t windowId)
+void UpdateDisplayInfo(const uint8_t* data, size_t size, int32_t windowId)
 {
     DisplayGroupInfo displayGroupInfo;
     size_t startPos = 0;
@@ -110,7 +111,7 @@ void UpdateDisplayInfo(const uint8_t *data, size_t size, int32_t windowId)
     InputManager::GetInstance()->UpdateDisplayInfo(displayGroupInfo);
 }
 
-void PointerStyleFuzzTest(const uint8_t *data, size_t size)
+void PointerStyleFuzzTest(const uint8_t* data, size_t size)
 {
     int32_t windowId;
     size_t startPos = 0;
@@ -121,11 +122,11 @@ void PointerStyleFuzzTest(const uint8_t *data, size_t size)
     InputManager::GetInstance()->SetPointerStyle(windowId, pointerStyle);
     InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::MMI::PointerStyleFuzzTest(data, size);

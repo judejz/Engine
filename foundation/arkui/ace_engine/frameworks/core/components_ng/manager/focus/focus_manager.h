@@ -41,8 +41,9 @@ public:
         explicit FocusGuard(const RefPtr<FocusHub>& focushub, SwitchingStartReason reason);
         FocusGuard() = delete;
         ~FocusGuard();
-        void CreateFocusGuard(const RefPtr<FocusHub>& focushub, const RefPtr<FocusManager>& focusManager,
-            SwitchingStartReason reason);
+        void CreateFocusGuard(
+            const RefPtr<FocusHub>& focushub, const RefPtr<FocusManager>& focusManager, SwitchingStartReason reason);
+
     private:
         RefPtr<FocusManager> focusMng_;
     };

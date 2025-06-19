@@ -19,22 +19,19 @@
 
 namespace DistributedDB {
 SQLiteSingleVerContinueToken::SQLiteSingleVerContinueToken(Timestamp begin, Timestamp end)
-    : timeRanges_(MulDevTimeRanges{{"", {begin, end}}})
+    : timeRanges_(MulDevTimeRanges { { "", { begin, end } } })
 {}
 
 SQLiteSingleVerContinueToken::SQLiteSingleVerContinueToken(
-    const SyncTimeRange &timeRange, const QueryObject &queryObject)
-    : queryObject_(std::map<DeviceID, QueryObject>{{"", queryObject}}),
-      timeRanges_(MulDevTimeRanges{{"", {timeRange.beginTime, timeRange.endTime}}}),
-      deleteTimeRanges_(MulDevTimeRanges{{"", {timeRange.deleteBeginTime, timeRange.deleteEndTime}}})
+    const SyncTimeRange& timeRange, const QueryObject& queryObject)
+    : queryObject_(std::map<DeviceID, QueryObject> { { "", queryObject } }),
+      timeRanges_(MulDevTimeRanges { { "", { timeRange.beginTime, timeRange.endTime } } }),
+      deleteTimeRanges_(MulDevTimeRanges { { "", { timeRange.deleteBeginTime, timeRange.deleteEndTime } } })
 {}
 
-SQLiteSingleVerContinueToken::SQLiteSingleVerContinueToken(MulDevTimeRanges timeRanges)
-    : timeRanges_(timeRanges)
-{}
+SQLiteSingleVerContinueToken::SQLiteSingleVerContinueToken(MulDevTimeRanges timeRanges) : timeRanges_(timeRanges) {}
 
-SQLiteSingleVerContinueToken::~SQLiteSingleVerContinueToken()
-{}
+SQLiteSingleVerContinueToken::~SQLiteSingleVerContinueToken() {}
 
 bool SQLiteSingleVerContinueToken::CheckValid() const
 {
@@ -61,7 +58,7 @@ Timestamp SQLiteSingleVerContinueToken::GetDeletedEndTime() const
     return GetEndTimestamp(deleteTimeRanges_);
 }
 
-void SQLiteSingleVerContinueToken::SetNextBeginTime(const DeviceID &deviceID, Timestamp nextBeginTime)
+void SQLiteSingleVerContinueToken::SetNextBeginTime(const DeviceID& deviceID, Timestamp nextBeginTime)
 {
     RemovePrevDevAndSetBeginTime(deviceID, nextBeginTime, timeRanges_);
 }
@@ -71,7 +68,7 @@ const MulDevTimeRanges& SQLiteSingleVerContinueToken::GetTimeRanges()
     return timeRanges_;
 }
 
-void SQLiteSingleVerContinueToken::SetDeletedNextBeginTime(const DeviceID &deviceID, Timestamp nextBeginTime)
+void SQLiteSingleVerContinueToken::SetDeletedNextBeginTime(const DeviceID& deviceID, Timestamp nextBeginTime)
 {
     RemovePrevDevAndSetBeginTime(deviceID, nextBeginTime, deleteTimeRanges_);
 }
@@ -111,11 +108,11 @@ QueryObject SQLiteSingleVerContinueToken::GetQuery() const
     if (!queryObject_.empty()) {
         return queryObject_.begin()->second;
     }
-    return QueryObject{};
+    return QueryObject {};
 }
 
-void SQLiteSingleVerContinueToken::RemovePrevDevAndSetBeginTime(const DeviceID &deviceID, Timestamp nextBeginTime,
-    MulDevTimeRanges &timeRanges)
+void SQLiteSingleVerContinueToken::RemovePrevDevAndSetBeginTime(
+    const DeviceID& deviceID, Timestamp nextBeginTime, MulDevTimeRanges& timeRanges)
 {
     auto iter = timeRanges.find(deviceID);
     if (iter == timeRanges.end()) {
@@ -125,7 +122,7 @@ void SQLiteSingleVerContinueToken::RemovePrevDevAndSetBeginTime(const DeviceID &
     iter->second.first = nextBeginTime;
 }
 
-Timestamp SQLiteSingleVerContinueToken::GetBeginTimestamp(const MulDevTimeRanges &timeRanges) const
+Timestamp SQLiteSingleVerContinueToken::GetBeginTimestamp(const MulDevTimeRanges& timeRanges) const
 {
     if (timeRanges.empty()) {
         return 0;
@@ -133,7 +130,7 @@ Timestamp SQLiteSingleVerContinueToken::GetBeginTimestamp(const MulDevTimeRanges
     return timeRanges.begin()->second.first;
 }
 
-Timestamp SQLiteSingleVerContinueToken::GetEndTimestamp(const MulDevTimeRanges &timeRanges) const
+Timestamp SQLiteSingleVerContinueToken::GetEndTimestamp(const MulDevTimeRanges& timeRanges) const
 {
     if (timeRanges.empty()) {
         return static_cast<Timestamp>(INT64_MAX);
@@ -141,15 +138,15 @@ Timestamp SQLiteSingleVerContinueToken::GetEndTimestamp(const MulDevTimeRanges &
     return timeRanges.begin()->second.second;
 }
 
-std::pair<int, sqlite3_stmt *> SQLiteSingleVerContinueToken::GetCloudQueryStmt(sqlite3 *db, bool forcePush,
-    bool &stepNext, const CloudWaterType mode)
+std::pair<int, sqlite3_stmt*> SQLiteSingleVerContinueToken::GetCloudQueryStmt(
+    sqlite3* db, bool forcePush, bool& stepNext, const CloudWaterType mode)
 {
     if (queryDataStmt_ != nullptr) {
-        return {E_OK, queryDataStmt_};
+        return { E_OK, queryDataStmt_ };
     }
-    std::pair<int, sqlite3_stmt *> res;
-    int &errCode = res.first;
-    sqlite3_stmt *&stmt = res.second;
+    std::pair<int, sqlite3_stmt*> res;
+    int& errCode = res.first;
+    sqlite3_stmt*& stmt = res.second;
     SqliteQueryHelper helper = GetQuery().GetQueryHelper(errCode);
     if (errCode != E_OK) {
         return res;
@@ -176,8 +173,8 @@ void SQLiteSingleVerContinueToken::ReleaseCloudQueryStmt()
     }
 }
 
-void SQLiteSingleVerContinueToken::SetUser(const std::string &user)
+void SQLiteSingleVerContinueToken::SetUser(const std::string& user)
 {
     user_ = user;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB

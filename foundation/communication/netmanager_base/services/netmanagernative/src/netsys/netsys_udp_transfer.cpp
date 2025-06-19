@@ -26,10 +26,10 @@ struct UdpBuffer {
     int16_t event;
     AlignedSockAddr addr;
 };
-int32_t ProcUdpData(UdpBuffer udpBuffer, char *data, socklen_t &lenAddr,
-                    int64_t (*func)(int fd, char *buf, size_t len, AlignedSockAddr &addr, socklen_t &lenAddr))
+int32_t ProcUdpData(UdpBuffer udpBuffer, char* data, socklen_t& lenAddr,
+    int64_t (*func)(int fd, char* buf, size_t len, AlignedSockAddr& addr, socklen_t& lenAddr))
 {
-    char *curPos = data;
+    char* curPos = data;
     size_t leftSize = udpBuffer.size;
     int64_t length = -1;
     int retry = 0;
@@ -46,15 +46,15 @@ int32_t ProcUdpData(UdpBuffer udpBuffer, char *data, socklen_t &lenAddr,
     }
     return leftSize;
 }
-int64_t SendUdpWrapper(int32_t fd, char *buf, size_t len, AlignedSockAddr &addr, socklen_t &lenAddr)
+int64_t SendUdpWrapper(int32_t fd, char* buf, size_t len, AlignedSockAddr& addr, socklen_t& lenAddr)
 {
     (void)lenAddr;
     size_t addrLen = (addr.sa.sa_family == AF_INET) ? sizeof(sockaddr_in) : sizeof(sockaddr_in6);
-    return sendto(fd, buf, len, 0, (sockaddr *)&addr, addrLen);
+    return sendto(fd, buf, len, 0, (sockaddr*)&addr, addrLen);
 }
-int64_t RecvUdpWrapper(int32_t fd, char *buf, size_t len, AlignedSockAddr &addr, socklen_t &lenAddr)
+int64_t RecvUdpWrapper(int32_t fd, char* buf, size_t len, AlignedSockAddr& addr, socklen_t& lenAddr)
 {
-    return recvfrom(fd, buf, len, 0, (sockaddr *)&addr, &lenAddr);
+    return recvfrom(fd, buf, len, 0, (sockaddr*)&addr, &lenAddr);
 }
 } // namespace
 
@@ -65,8 +65,8 @@ bool PollUdpDataTransfer::MakeUdpNonBlock(int32_t sock)
     }
     return MakeNonBlock(sock);
 }
-int32_t PollUdpDataTransfer::PollUdpSendData(int32_t sock, char *data, size_t size, AlignedSockAddr &addr,
-                                             socklen_t &lenAddr)
+int32_t PollUdpDataTransfer::PollUdpSendData(
+    int32_t sock, char* data, size_t size, AlignedSockAddr& addr, socklen_t& lenAddr)
 {
     struct UdpBuffer udpBuffer;
     udpBuffer.size = size;
@@ -75,8 +75,8 @@ int32_t PollUdpDataTransfer::PollUdpSendData(int32_t sock, char *data, size_t si
     udpBuffer.addr = addr;
     return ProcUdpData(udpBuffer, data, lenAddr, SendUdpWrapper);
 }
-int32_t PollUdpDataTransfer::PollUdpRecvData(int32_t sock, char *data, size_t size, AlignedSockAddr &addr,
-                                             socklen_t &lenAddr)
+int32_t PollUdpDataTransfer::PollUdpRecvData(
+    int32_t sock, char* data, size_t size, AlignedSockAddr& addr, socklen_t& lenAddr)
 {
     struct UdpBuffer udpBuffer;
     udpBuffer.size = size;

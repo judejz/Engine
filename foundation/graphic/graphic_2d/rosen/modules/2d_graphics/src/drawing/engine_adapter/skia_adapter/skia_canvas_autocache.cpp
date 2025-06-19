@@ -49,8 +49,7 @@ static constexpr int32_t MAX_OPS_NUM = 8;
 static constexpr int32_t PERCENT = 100;
 static constexpr int MAX_DRAW_RECT = 32768;
 
-SkiaCanvasAutoCache::SkiaCanvasAutoCache(SkCanvas* canvas)
-    : SkiaCanvasOp(canvas)
+SkiaCanvasAutoCache::SkiaCanvasAutoCache(SkCanvas* canvas) : SkiaCanvasOp(canvas)
 {
     SkMatrix originMatrix = canvas->getTotalMatrix();
     if (!originMatrix.invert(&originMatrixInvert_)) {
@@ -90,8 +89,7 @@ bool SkiaCanvasAutoCache::OpCanCache(const SkRect& bound)
         if (unionWidth != 0 && unionHeight != 0) {
             percent_ = (totalDrawAreas_ * PERCENT) / (unionWidth * unionHeight);
         }
-        if (totalOpNums_ >= MAX_OPS_NUM ||
-            (percent_ > MAX_PERCENTAGE && totalOpNums_ > MIN_OPS_NUM)) {
+        if (totalOpNums_ >= MAX_OPS_NUM || (percent_ > MAX_PERCENTAGE && totalOpNums_ > MIN_OPS_NUM)) {
             opCanCache_ = true;
             break;
         }
@@ -210,15 +208,14 @@ void SkiaCanvasAutoCache::ShowDrawResult(const SkRect& bound)
 #ifdef OPINC_ENABLE_FEATURE_DEBUG
     std::vector<SkRect>& drawAreaRects = drawAreaRects_;
     LOGD("opinc draw result %d, canvas w%d h%d, opNum%d, percent%d, cal%d, "
-        "bound[%.2f %.2f %.2f %.2f] unionDrawArea[%.2f %.2f %.2f %.2f]"
-        "rect num %d not support %d",
-        opCanCache_, proxy()->imageInfo().width(), proxy()->imageInfo().height(),
-        totalOpNums_, percent_, calNotSupport_,
-        bound.x(), bound.y(), bound.width(), bound.height(),
-        unionDrawArea_.x(), unionDrawArea_.y(), unionDrawArea_.width(), unionDrawArea_.height(),
-        static_cast<int>(drawAreaRects.size()), static_cast<int>(debugNotSupportOps_.size()));
+         "bound[%.2f %.2f %.2f %.2f] unionDrawArea[%.2f %.2f %.2f %.2f]"
+         "rect num %d not support %d",
+        opCanCache_, proxy()->imageInfo().width(), proxy()->imageInfo().height(), totalOpNums_, percent_,
+        calNotSupport_, bound.x(), bound.y(), bound.width(), bound.height(), unionDrawArea_.x(), unionDrawArea_.y(),
+        unionDrawArea_.width(), unionDrawArea_.height(), static_cast<int>(drawAreaRects.size()),
+        static_cast<int>(debugNotSupportOps_.size()));
     for (uint32_t i = 0; i < drawAreaRects.size(); i++) {
-        SkRect &rect = drawAreaRects[i];
+        SkRect& rect = drawAreaRects[i];
         LOGD("opinc rect[%u], [%.2f %.2f %.2f %.2f]", i, rect.x(), rect.y(), rect.width(), rect.height());
     }
     int j = 0;
@@ -275,7 +272,7 @@ bool SkiaCanvasAutoCache::RecordDrawArea(const SkRect& bounds, const SkPaint& pa
             drawAreaRects_.push_back(devRect);
             totalOpNums_++;
             totalDrawAreas_ += std::min(std::max(static_cast<int>(devRect.width()), 0), MAX_DRAW_RECT) *
-                std::min(std::max(static_cast<int>(devRect.height()), 0), MAX_DRAW_RECT);
+                               std::min(std::max(static_cast<int>(devRect.height()), 0), MAX_DRAW_RECT);
         }
         return true;
     }
@@ -312,8 +309,7 @@ void SkiaCanvasAutoCache::onDrawBehind(const SkPaint& paint)
     this->SkNWayCanvas::onDrawBehind(paint);
 }
 
-void SkiaCanvasAutoCache::onDrawPoints(PointMode mode, size_t count, const SkPoint pts[],
-                                       const SkPaint& paint)
+void SkiaCanvasAutoCache::onDrawPoints(PointMode mode, size_t count, const SkPoint pts[], const SkPaint& paint)
 {
     if (count <= 0 || paint.nothingToDraw()) {
         return;
@@ -356,8 +352,7 @@ void SkiaCanvasAutoCache::onDrawRRect(const SkRRect& rrect, const SkPaint& paint
     this->SkNWayCanvas::onDrawRRect(rrect, paint);
 }
 
-void SkiaCanvasAutoCache::onDrawDRRect(const SkRRect& outer, const SkRRect& inner,
-                                       const SkPaint& paint)
+void SkiaCanvasAutoCache::onDrawDRRect(const SkRRect& outer, const SkRRect& inner, const SkPaint& paint)
 {
     if (OpShouldRecord()) {
         if (!RecordDrawArea(outer.getBounds(), paint)) {
@@ -388,8 +383,8 @@ void SkiaCanvasAutoCache::onDrawOval(const SkRect& rect, const SkPaint& paint)
     this->SkNWayCanvas::onDrawOval(rect, paint);
 }
 
-void SkiaCanvasAutoCache::onDrawArc(const SkRect& rect, SkScalar startAngle, SkScalar sweepAngle,
-                                    bool useCenter, const SkPaint& paint)
+void SkiaCanvasAutoCache::onDrawArc(
+    const SkRect& rect, SkScalar startAngle, SkScalar sweepAngle, bool useCenter, const SkPaint& paint)
 {
     if (OpShouldRecord()) {
         if (!RecordDrawArea(rect, paint)) {
@@ -415,8 +410,8 @@ void SkiaCanvasAutoCache::onDrawPath(const SkPath& path, const SkPaint& paint)
 }
 
 /* image not null, SkCanvas::drawImage will RETURN_ON_NULL(image) */
-void SkiaCanvasAutoCache::onDrawImage2(const SkImage* image, SkScalar left, SkScalar top,
-                                       const SkSamplingOptions& sampling, const SkPaint* paint)
+void SkiaCanvasAutoCache::onDrawImage2(
+    const SkImage* image, SkScalar left, SkScalar top, const SkSamplingOptions& sampling, const SkPaint* paint)
 {
     SkPaint realPaint = paint ? *paint : SkPaint();
     if (OpShouldRecord()) {
@@ -428,9 +423,8 @@ void SkiaCanvasAutoCache::onDrawImage2(const SkImage* image, SkScalar left, SkSc
     this->SkNWayCanvas::onDrawImage2(image, left, top, sampling, paint);
 }
 
-void SkiaCanvasAutoCache::onDrawImageRect2(const SkImage* image, const SkRect& src,
-                                           const SkRect& dst, const SkSamplingOptions& sampling,
-                                           const SkPaint* paint, SrcRectConstraint constraint)
+void SkiaCanvasAutoCache::onDrawImageRect2(const SkImage* image, const SkRect& src, const SkRect& dst,
+    const SkSamplingOptions& sampling, const SkPaint* paint, SrcRectConstraint constraint)
 {
     if (OpShouldRecord()) {
         SkPaint realPaint = ProcessPaintForImage(paint);
@@ -441,9 +435,8 @@ void SkiaCanvasAutoCache::onDrawImageRect2(const SkImage* image, const SkRect& s
     this->SkNWayCanvas::onDrawImageRect2(image, src, dst, sampling, paint, constraint);
 }
 
-void SkiaCanvasAutoCache::onDrawImageLattice2(const SkImage* image, const Lattice& lattice,
-                                              const SkRect& dst, SkFilterMode filter,
-                                              const SkPaint* paint)
+void SkiaCanvasAutoCache::onDrawImageLattice2(
+    const SkImage* image, const Lattice& lattice, const SkRect& dst, SkFilterMode filter, const SkPaint* paint)
 {
     if (OpShouldRecord()) {
         SkPaint realPaint = ProcessPaintForImage(paint);
@@ -455,8 +448,7 @@ void SkiaCanvasAutoCache::onDrawImageLattice2(const SkImage* image, const Lattic
 }
 
 /* vertices not null, SkCanvas::drawVertices() will RETURN_ON_NULL(vertices) */
-void SkiaCanvasAutoCache::onDrawVerticesObject(const SkVertices* vertices,
-                                               SkBlendMode bmode, const SkPaint& paint)
+void SkiaCanvasAutoCache::onDrawVerticesObject(const SkVertices* vertices, SkBlendMode bmode, const SkPaint& paint)
 {
     if (OpShouldRecord()) {
         SkPaint realPaint = ProcessPaintForVertices(paint);
@@ -467,9 +459,8 @@ void SkiaCanvasAutoCache::onDrawVerticesObject(const SkVertices* vertices,
     this->SkNWayCanvas::onDrawVerticesObject(vertices, bmode, paint);
 }
 
-void SkiaCanvasAutoCache::onDrawPatch(const SkPoint cubics[12], const SkColor colors[4],
-                                      const SkPoint texCoords[4], SkBlendMode bmode,
-                                      const SkPaint& paint)
+void SkiaCanvasAutoCache::onDrawPatch(const SkPoint cubics[12], const SkColor colors[4], const SkPoint texCoords[4],
+    SkBlendMode bmode, const SkPaint& paint)
 {
     if (OpShouldRecord()) {
         SkPaint realPaint = ProcessPaintForVertices(paint);
@@ -483,8 +474,7 @@ void SkiaCanvasAutoCache::onDrawPatch(const SkPoint cubics[12], const SkColor co
 }
 
 /* picture not null, SkCanvas::drawPicture() will RETURN_ON_NULL(picture) */
-void SkiaCanvasAutoCache::onDrawPicture(const SkPicture* picture, const SkMatrix* m,
-                                        const SkPaint* originalPaint)
+void SkiaCanvasAutoCache::onDrawPicture(const SkPicture* picture, const SkMatrix* m, const SkPaint* originalPaint)
 {
     SkPaint tmpPaint = originalPaint ? *originalPaint : SkPaint();
     const SkPaint* newPaint = &tmpPaint;
@@ -495,8 +485,8 @@ void SkiaCanvasAutoCache::onDrawPicture(const SkPicture* picture, const SkMatrix
 
     if (!originalPaint) {
         if ((std::fabs(newPaint->getAlphaf() - 1.0f) <= std::numeric_limits<float>::epsilon()) &&
-            newPaint->getColorFilter() == nullptr &&
-            newPaint->getImageFilter() == nullptr && newPaint->asBlendMode() == SkBlendMode::kSrcOver) {
+            newPaint->getColorFilter() == nullptr && newPaint->getImageFilter() == nullptr &&
+            newPaint->asBlendMode() == SkBlendMode::kSrcOver) {
             newPaint = nullptr;
         }
     }
@@ -520,21 +510,19 @@ void SkiaCanvasAutoCache::onDrawGlyphRunList(const SkGlyphRunList& list, const S
 }
 
 /* blob not null, SkCanvas::drawTextBlob() will RETURN_ON_NULL(blob) */
-void SkiaCanvasAutoCache::onDrawTextBlob(const SkTextBlob* blob, SkScalar x, SkScalar y,
-                                         const SkPaint& paint)
+void SkiaCanvasAutoCache::onDrawTextBlob(const SkTextBlob* blob, SkScalar x, SkScalar y, const SkPaint& paint)
 {
     if (OpShouldRecord()) {
-        if (!RecordDrawArea(blob->bounds().makeOffset({x, y}), paint)) {
+        if (!RecordDrawArea(blob->bounds().makeOffset({ x, y }), paint)) {
             RecordUnsupportOp(__func__, paint);
         }
     }
     this->SkNWayCanvas::onDrawTextBlob(blob, x, y, paint);
 }
 
-void SkiaCanvasAutoCache::onDrawAtlas2(const SkImage* image, const SkRSXform xform[],
-                                       const SkRect tex[], const SkColor colors[], int count,
-                                       SkBlendMode bmode, const SkSamplingOptions& sampling,
-                                       const SkRect* cull, const SkPaint* paint)
+void SkiaCanvasAutoCache::onDrawAtlas2(const SkImage* image, const SkRSXform xform[], const SkRect tex[],
+    const SkColor colors[], int count, SkBlendMode bmode, const SkSamplingOptions& sampling, const SkRect* cull,
+    const SkPaint* paint)
 {
     if (OpShouldRecord()) {
         SkPaint realPaint = ProcessPaintForVertices(ProcessPaintForImage(paint));
@@ -558,8 +546,8 @@ void SkiaCanvasAutoCache::onDrawShadowRec(const SkPath& path, const SkDrawShadow
     this->SkNWayCanvas::onDrawShadowRec(path, rec);
 }
 
-void SkiaCanvasAutoCache::onDrawEdgeAAQuad(const SkRect& rect, const SkPoint clip[4],
-                                           QuadAAFlags aa, const SkColor4f& color, SkBlendMode mode)
+void SkiaCanvasAutoCache::onDrawEdgeAAQuad(
+    const SkRect& rect, const SkPoint clip[4], QuadAAFlags aa, const SkColor4f& color, SkBlendMode mode)
 {
     if (OpShouldRecord()) {
         SkPaint paint;
@@ -572,20 +560,15 @@ void SkiaCanvasAutoCache::onDrawEdgeAAQuad(const SkRect& rect, const SkPoint cli
     this->SkNWayCanvas::onDrawEdgeAAQuad(rect, clip, aa, color, mode);
 }
 
-void SkiaCanvasAutoCache::onDrawEdgeAAImageSet2(const ImageSetEntry set[], int count,
-                                                const SkPoint dstClips[],
-                                                const SkMatrix preViewMatrices[],
-                                                const SkSamplingOptions& sampling,
-                                                const SkPaint* paint,
-                                                SrcRectConstraint constraint)
+void SkiaCanvasAutoCache::onDrawEdgeAAImageSet2(const ImageSetEntry set[], int count, const SkPoint dstClips[],
+    const SkMatrix preViewMatrices[], const SkSamplingOptions& sampling, const SkPaint* paint,
+    SrcRectConstraint constraint)
 {
     RecordUnsupportOp(__func__);
-    this->SkNWayCanvas::onDrawEdgeAAImageSet2(
-        set, count, dstClips, preViewMatrices, sampling, paint, constraint);
+    this->SkNWayCanvas::onDrawEdgeAAImageSet2(set, count, dstClips, preViewMatrices, sampling, paint, constraint);
 }
 
-sk_sp<SkSurface> SkiaCanvasAutoCache::onNewSurface(const SkImageInfo& info,
-                                                   const SkSurfaceProps& props)
+sk_sp<SkSurface> SkiaCanvasAutoCache::onNewSurface(const SkImageInfo& info, const SkSurfaceProps& props)
 {
     return this->proxy()->makeSurface(info, &props);
 }

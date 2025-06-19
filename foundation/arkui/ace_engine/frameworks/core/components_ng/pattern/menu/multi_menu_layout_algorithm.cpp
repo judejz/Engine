@@ -104,8 +104,8 @@ void MultiMenuLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     }
 }
 
-void MultiMenuLayoutAlgorithm::UpdateSelfSize(LayoutWrapper* layoutWrapper,
-    LayoutConstraintF& childConstraint, std::optional<LayoutConstraintF>& layoutConstraint)
+void MultiMenuLayoutAlgorithm::UpdateSelfSize(LayoutWrapper* layoutWrapper, LayoutConstraintF& childConstraint,
+    std::optional<LayoutConstraintF>& layoutConstraint)
 {
     float contentHeight = 0.0f;
     float contentWidth = childConstraint.selfIdealSize.Width().value();

@@ -30,7 +30,7 @@ class ProcessCommunicatorFuzzTest : public DistributedDB::IProcessCommunicator {
 public:
     ProcessCommunicatorFuzzTest() {}
     ~ProcessCommunicatorFuzzTest() {}
-    DistributedDB::DBStatus Start(const std::string &processLabel) override
+    DistributedDB::DBStatus Start(const std::string& processLabel) override
     {
         return DistributedDB::OK;
     }
@@ -39,24 +39,24 @@ public:
     {
         return DistributedDB::OK;
     }
-    DistributedDB::DBStatus RegOnDeviceChange(const DistributedDB::OnDeviceChange &callback) override
+    DistributedDB::DBStatus RegOnDeviceChange(const DistributedDB::OnDeviceChange& callback) override
     {
         onDeviceChange_ = callback;
         return DistributedDB::OK;
     }
-    DistributedDB::DBStatus RegOnDataReceive(const DistributedDB::OnDataReceive &callback) override
+    DistributedDB::DBStatus RegOnDataReceive(const DistributedDB::OnDataReceive& callback) override
     {
         onDataReceive_ = callback;
         return DistributedDB::OK;
     }
-    DistributedDB::DBStatus SendData(const DistributedDB::DeviceInfos &dstDevInfo,
-        const uint8_t *datas, uint32_t length) override
+    DistributedDB::DBStatus SendData(
+        const DistributedDB::DeviceInfos& dstDevInfo, const uint8_t* datas, uint32_t length) override
     {
         return DistributedDB::OK;
     }
     uint32_t GetMtuSize() override
     {
-        return 1 * 1024  * 1024; // 1 * 1024 * 1024 Byte.
+        return 1 * 1024 * 1024; // 1 * 1024 * 1024 Byte.
     }
     DistributedDB::DeviceInfos GetLocalDeviceInfos() override
     {
@@ -71,12 +71,12 @@ public:
         return info;
     }
 
-    bool IsSameProcessLabelStartedOnPeerDevice(const DistributedDB::DeviceInfos &peerDevInfo) override
+    bool IsSameProcessLabelStartedOnPeerDevice(const DistributedDB::DeviceInfos& peerDevInfo) override
     {
         return true;
     }
 
-    void FuzzOnDeviceChange(const DistributedDB::DeviceInfos &devInfo, bool isOnline)
+    void FuzzOnDeviceChange(const DistributedDB::DeviceInfos& devInfo, bool isOnline)
     {
         if (onDeviceChange_ == nullptr) {
             return;
@@ -84,7 +84,7 @@ public:
         onDeviceChange_(devInfo, isOnline);
     }
 
-    void FuzzOnDataReceive(const  DistributedDB::DeviceInfos &devInfo, const uint8_t* data, size_t size)
+    void FuzzOnDataReceive(const DistributedDB::DeviceInfos& devInfo, const uint8_t* data, size_t size)
     {
         if (onDataReceive_ == nullptr) {
             return;
@@ -109,22 +109,21 @@ void CommunicatorFuzzer(const uint8_t* data, size_t size)
     KvStoreConfig config;
     config.dataDir = testDir;
     kvManager.SetKvStoreConfig(config);
-    KvStoreNbDelegate::Option option = {true, false, false};
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
-    kvManager.GetKvStore(rawString, option,
-        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
-            if (status == DBStatus::OK) {
-                kvNbDelegatePtr = kvNbDelegate;
-            }
-        });
-    DeviceInfos device = {"defaut"};
+    KvStoreNbDelegate::Option option = { true, false, false };
+    KvStoreNbDelegate* kvNbDelegatePtr = nullptr;
+    kvManager.GetKvStore(rawString, option, [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
+        if (status == DBStatus::OK) {
+            kvNbDelegatePtr = kvNbDelegate;
+        }
+    });
+    DeviceInfos device = { "defaut" };
     communicator->FuzzOnDataReceive(device, data, size);
     if (kvNbDelegatePtr != nullptr) {
         kvManager.CloseKvStore(kvNbDelegatePtr);
         kvManager.DeleteKvStore(rawString);
     }
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

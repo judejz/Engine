@@ -24,15 +24,15 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetDetectionCallbackProxy : public IRemoteProxy<INetDetectionCallback> {
 public:
-    explicit NetDetectionCallbackProxy(const sptr<IRemoteObject> &impl);
+    explicit NetDetectionCallbackProxy(const sptr<IRemoteObject>& impl);
     virtual ~NetDetectionCallbackProxy();
 
 public:
     int32_t OnNetDetectionResultChanged(
-        NetDetectionResultCode detectionResult, const std::string &urlRedirect) override;
+        NetDetectionResultCode detectionResult, const std::string& urlRedirect) override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
+    bool WriteInterfaceToken(MessageParcel& data);
 
 private:
     static inline BrokerDelegator<NetDetectionCallbackProxy> delegator_;

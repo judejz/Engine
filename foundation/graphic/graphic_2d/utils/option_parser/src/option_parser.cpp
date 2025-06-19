@@ -25,7 +25,7 @@ enum {
     PARSER_PARSED_MORE = 3,
 };
 
-int32_t OptionParser::ParseArgument(const char *arg, const char *arg2)
+int32_t OptionParser::ParseArgument(const char* arg, const char* arg2)
 {
     if (arguments.empty()) {
         return PARSER_NEXT;
@@ -60,7 +60,7 @@ int32_t OptionParser::ParseArgument(const char *arg, const char *arg2)
     return PARSER_PARSED;
 }
 
-int32_t OptionParser::ParseArgc(const char *arg, const char *arg2)
+int32_t OptionParser::ParseArgc(const char* arg, const char* arg2)
 {
     if (arg[0] == 0) {
         return PARSER_ERROR;
@@ -77,14 +77,14 @@ int32_t OptionParser::ParseArgc(const char *arg, const char *arg2)
     return PARSER_NEXT;
 }
 
-int32_t OptionParser::ParseShortOption(const char *arg1, const char *arg2)
+int32_t OptionParser::ParseShortOption(const char* arg1, const char* arg2)
 {
     if (arg1[1] == '-') {
         // long option
         return PARSER_NEXT;
     }
 
-    for (const auto &option : options) {
+    for (const auto& option : options) {
         if (option.so == &arg1[1]) {
             if (option.type == Option::ValueType::bol) {
                 option.result->bl = !option.result->bl;
@@ -127,7 +127,7 @@ int32_t OptionParser::ParseShortOption(const char *arg1, const char *arg2)
     return PARSER_NEXT;
 }
 
-int32_t OptionParser::ParseLongEqualOption(const char *arg, const char *arg2)
+int32_t OptionParser::ParseLongEqualOption(const char* arg, const char* arg2)
 {
     if (arg[1] != '-') {
         return PARSER_NEXT;
@@ -135,7 +135,7 @@ int32_t OptionParser::ParseLongEqualOption(const char *arg, const char *arg2)
 
     int32_t ret = 0;
     bool parsed = false;
-    for (const char *c = arg; *c; c++) {
+    for (const char* c = arg; *c; c++) {
         if (*c == '=') {
             std::string arg1(arg, c - arg);
             std::string arg2(c + 1);
@@ -155,13 +155,13 @@ int32_t OptionParser::ParseLongEqualOption(const char *arg, const char *arg2)
     return PARSER_NEXT;
 }
 
-int32_t OptionParser::ParseLongOption(const char *arg1, const char *arg2)
+int32_t OptionParser::ParseLongOption(const char* arg1, const char* arg2)
 {
     if (arg1[1] != '-') {
         return PARSER_NEXT;
     }
 
-    for (const auto &option : options) {
+    for (const auto& option : options) {
         if (option.lo == &arg1[0x2]) {
             if (option.type == Option::ValueType::bol) {
                 option.result->bl = !option.result->bl;
@@ -203,15 +203,15 @@ int32_t OptionParser::ParseLongOption(const char *arg1, const char *arg2)
     return PARSER_NEXT;
 }
 
-int32_t OptionParser::AddSkipped(const char *arg, const char *arg2)
+int32_t OptionParser::AddSkipped(const char* arg, const char* arg2)
 {
     skipped.push_back(arg);
     return PARSER_PARSED;
 }
 
-int32_t OptionParser::Parse(int32_t argc, const char **argv)
+int32_t OptionParser::Parse(int32_t argc, const char** argv)
 {
-    int32_t (OptionParser:: *parsers[])(const char *, const char *) = {
+    int32_t (OptionParser::*parsers[])(const char*, const char*) = {
         &OptionParser::ParseArgument,
         &OptionParser::ParseArgc,
         &OptionParser::ParseShortOption,
@@ -220,7 +220,7 @@ int32_t OptionParser::Parse(int32_t argc, const char **argv)
         &OptionParser::AddSkipped,
     };
     for (int32_t i = 0; i < argc; i++) {
-        for (auto &parser : parsers) {
+        for (auto& parser : parsers) {
             auto ret = (this->*parser)(argv[i], argv[i + 1]);
             if (ret == PARSER_ERROR) {
                 return ret;
@@ -243,23 +243,23 @@ int32_t OptionParser::Parse(int32_t argc, const char **argv)
     return 0;
 }
 
-int32_t OptionParser::AddOption(const std::string &shortOpt,
-    const std::string &longOpt, void *result, Option::ValueType type)
+int32_t OptionParser::AddOption(
+    const std::string& shortOpt, const std::string& longOpt, void* result, Option::ValueType type)
 {
     struct Option option = {
         .so = shortOpt,
         .lo = longOpt,
-        .result = reinterpret_cast<union Option::Value *>(result),
+        .result = reinterpret_cast<union Option::Value*>(result),
         .type = type,
     };
     options.emplace_back(std::move(option));
     return 0;
 }
 
-int32_t OptionParser::AddArguments(void *result, Argument::ValueType type)
+int32_t OptionParser::AddArguments(void* result, Argument::ValueType type)
 {
     struct Argument argument = {
-        .result = reinterpret_cast<union Argument::Value *>(result),
+        .result = reinterpret_cast<union Argument::Value*>(result),
         .type = type,
     };
     arguments.emplace_back(std::move(argument));
@@ -276,7 +276,7 @@ int32_t OptionParser::GetSkippedArgc()
     return skipped.size() - 1;
 }
 
-const char **OptionParser::GetSkippedArgv()
+const char** OptionParser::GetSkippedArgv()
 {
     return skipped.data();
 }

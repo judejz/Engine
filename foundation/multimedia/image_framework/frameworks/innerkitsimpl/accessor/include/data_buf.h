@@ -66,7 +66,7 @@ struct DataBuf {
      * @param pData Pointer to the byte array
      * @param size Size of the byte array
      */
-    DataBuf(const byte *pData, size_t size);
+    DataBuf(const byte* pData, size_t size);
 
     /* *
      * Resize the buffer
@@ -162,21 +162,21 @@ struct DataBuf {
      * @return 0 if the sequences are equal, a positive value if the sequence in
      * the buffer is greater, a negative value otherwise
      */
-    int CmpBytes(size_t offset, const void *buf, size_t bufsize) const;
+    int CmpBytes(size_t offset, const void* buf, size_t bufsize) const;
 
     /* *
      * Get a pointer to the data in the buffer at a specific offset
      * @param offset The offset to get the data from
      * @return A pointer to the data
      */
-    byte *Data(size_t offset = 0);
+    byte* Data(size_t offset = 0);
 
     /* *
      * Get a const pointer to the data in the buffer at a specific offset
      * @param offset The offset to get the data from
      * @return A const pointer to the data
      */
-    const byte *CData(size_t offset = 0) const;
+    const byte* CData(size_t offset = 0) const;
 
     /* *
      * Check if the buffer is empty
@@ -197,7 +197,7 @@ private:
  * @param byteOrder The byte order to use when reading the value
  * @return The read value
  */
-uint32_t GetULong(const byte *buf, ByteOrder byteOrder);
+uint32_t GetULong(const byte* buf, ByteOrder byteOrder);
 
 /**
  * Write a 4 byte unsigned long value to the data buffer
@@ -206,7 +206,7 @@ uint32_t GetULong(const byte *buf, ByteOrder byteOrder);
  * @param byteOrder The byte order to use when writing the value
  * @return The number of bytes written
  */
-size_t UL2Data(byte *buf, uint32_t l, ByteOrder byteOrder);
+size_t UL2Data(byte* buf, uint32_t l, ByteOrder byteOrder);
 
 /**
  * Read a 2 byte unsigned short value from the data buffer
@@ -214,7 +214,7 @@ size_t UL2Data(byte *buf, uint32_t l, ByteOrder byteOrder);
  * @param byteOrder The byte order to use when reading the value
  * @return The read value
  */
-uint16_t GetUShort(const byte *buf, ByteOrder byteOrder);
+uint16_t GetUShort(const byte* buf, ByteOrder byteOrder);
 
 /**
  * Convert an unsigned short to data, write the data to the buffer,
@@ -223,7 +223,7 @@ uint16_t GetUShort(const byte *buf, ByteOrder byteOrder);
  * @param value The value to write
  * @param byteOrder The byte order to use when writing the value
  */
-void US2Data(byte *buf, uint16_t value, ByteOrder byteOrder);
+void US2Data(byte* buf, uint16_t value, ByteOrder byteOrder);
 } // namespace Media
 } // namespace OHOS
 

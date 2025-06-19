@@ -27,13 +27,13 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    string g_dbDir;
-    sqlite3 *g_db = nullptr;
+string g_testDir;
+string g_dbDir;
+sqlite3* g_db = nullptr;
 
-    const int MAX_BLOB_READ_SIZE = 5 * 1024 * 1024; // 5M limit
-    const int MAX_TEXT_READ_SIZE = 5 * 1024 * 1024; // 5M limit
-}
+const int MAX_BLOB_READ_SIZE = 5 * 1024 * 1024; // 5M limit
+const int MAX_TEXT_READ_SIZE = 5 * 1024 * 1024; // 5M limit
+} // namespace
 
 class DistributedDBSqliteUtilsTest : public testing::Test {
 public:
@@ -50,9 +50,7 @@ void DistributedDBSqliteUtilsTest::SetUpTestCase(void)
     g_dbDir = g_testDir + "/";
 }
 
-void DistributedDBSqliteUtilsTest::TearDownTestCase(void)
-{
-}
+void DistributedDBSqliteUtilsTest::TearDownTestCase(void) {}
 
 void DistributedDBSqliteUtilsTest::SetUp()
 {
@@ -85,13 +83,16 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest001, TestSize.Level1)
     blob.resize(MAX_BLOB_READ_SIZE + 2); // 2: over limit
     std::fill(blob.begin(), blob.end(), static_cast<uint8_t>('a'));
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&blob](sqlite3_stmt *stmt) {
-        (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
-        (void)SQLiteUtils::BindBlobToStatement(stmt, 2, blob); // 2: bind index
-        return E_OK;
-    }, nullptr);
+    NativeSqlite::ExecSql(
+        g_db, "INSERT INTO t1 VALUES(?, ?)",
+        [&blob](sqlite3_stmt* stmt) {
+            (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
+            (void)SQLiteUtils::BindBlobToStatement(stmt, 2, blob); // 2: bind index
+            return E_OK;
+        },
+        nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [](sqlite3_stmt *stmt) {
+    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [](sqlite3_stmt* stmt) {
         Value val;
         EXPECT_EQ(SQLiteUtils::GetColumnBlobValue(stmt, 0, val), E_OK);
         EXPECT_EQ(static_cast<int>(val.size()), MAX_BLOB_READ_SIZE + 1);
@@ -114,13 +115,16 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest002, TestSize.Level1)
     blob.resize(MAX_BLOB_READ_SIZE);
     std::fill(blob.begin(), blob.end(), static_cast<uint8_t>('a'));
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&blob](sqlite3_stmt *stmt) {
-        (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
-        (void)SQLiteUtils::BindBlobToStatement(stmt, 2, blob); // 2: bind index
-        return E_OK;
-    }, nullptr);
+    NativeSqlite::ExecSql(
+        g_db, "INSERT INTO t1 VALUES(?, ?)",
+        [&blob](sqlite3_stmt* stmt) {
+            (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
+            (void)SQLiteUtils::BindBlobToStatement(stmt, 2, blob); // 2: bind index
+            return E_OK;
+        },
+        nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&blob](sqlite3_stmt *stmt) {
+    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&blob](sqlite3_stmt* stmt) {
         Value val;
         EXPECT_EQ(SQLiteUtils::GetColumnBlobValue(stmt, 0, val), E_OK);
         EXPECT_EQ(val, blob);
@@ -142,13 +146,16 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetBlobTest003, TestSize.Level1)
     vector<uint8_t> blob;
     blob.resize(0);
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&blob](sqlite3_stmt *stmt) {
-        (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
-        (void)SQLiteUtils::BindBlobToStatement(stmt, 2, blob); // 2: bind index
-        return E_OK;
-    }, nullptr);
+    NativeSqlite::ExecSql(
+        g_db, "INSERT INTO t1 VALUES(?, ?)",
+        [&blob](sqlite3_stmt* stmt) {
+            (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
+            (void)SQLiteUtils::BindBlobToStatement(stmt, 2, blob); // 2: bind index
+            return E_OK;
+        },
+        nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&blob](sqlite3_stmt *stmt) {
+    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&blob](sqlite3_stmt* stmt) {
         Value val;
         EXPECT_EQ(SQLiteUtils::GetColumnBlobValue(stmt, 0, val), E_OK);
         EXPECT_EQ(val, blob);
@@ -171,13 +178,16 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest001, TestSize.Level1)
     text.resize(MAX_TEXT_READ_SIZE + 2); // 2: over limit
     std::fill(text.begin(), text.end(), 'a');
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&text](sqlite3_stmt *stmt) {
-        (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
-        (void)SQLiteUtils::BindTextToStatement(stmt, 2, text); // 2: bind index
-        return E_OK;
-    }, nullptr);
+    NativeSqlite::ExecSql(
+        g_db, "INSERT INTO t1 VALUES(?, ?)",
+        [&text](sqlite3_stmt* stmt) {
+            (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
+            (void)SQLiteUtils::BindTextToStatement(stmt, 2, text); // 2: bind index
+            return E_OK;
+        },
+        nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [](sqlite3_stmt *stmt) {
+    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [](sqlite3_stmt* stmt) {
         std::string val;
         EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 0, val), E_OK);
         EXPECT_EQ(static_cast<int>(val.size()), MAX_TEXT_READ_SIZE + 1);
@@ -200,13 +210,16 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest002, TestSize.Level1)
     text.resize(MAX_TEXT_READ_SIZE);
     std::fill(text.begin(), text.end(), 'a');
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&text](sqlite3_stmt *stmt) {
-        (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
-        (void)SQLiteUtils::BindTextToStatement(stmt, 2, text); // 2: bind index
-        return E_OK;
-    }, nullptr);
+    NativeSqlite::ExecSql(
+        g_db, "INSERT INTO t1 VALUES(?, ?)",
+        [&text](sqlite3_stmt* stmt) {
+            (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
+            (void)SQLiteUtils::BindTextToStatement(stmt, 2, text); // 2: bind index
+            return E_OK;
+        },
+        nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&text](sqlite3_stmt *stmt) {
+    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&text](sqlite3_stmt* stmt) {
         std::string val;
         EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 0, val), E_OK);
         EXPECT_EQ(val, text);
@@ -228,13 +241,16 @@ HWTEST_F(DistributedDBSqliteUtilsTest, GetTextTest003, TestSize.Level1)
     std::string text;
     text.resize(0);
 
-    NativeSqlite::ExecSql(g_db, "INSERT INTO t1 VALUES(?, ?)", [&text](sqlite3_stmt *stmt) {
-        (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
-        (void)SQLiteUtils::BindTextToStatement(stmt, 2, text); // 2: bind index
-        return E_OK;
-    }, nullptr);
+    NativeSqlite::ExecSql(
+        g_db, "INSERT INTO t1 VALUES(?, ?)",
+        [&text](sqlite3_stmt* stmt) {
+            (void)SQLiteUtils::BindInt64ToStatement(stmt, 1, 1);
+            (void)SQLiteUtils::BindTextToStatement(stmt, 2, text); // 2: bind index
+            return E_OK;
+        },
+        nullptr);
 
-    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&text](sqlite3_stmt *stmt) {
+    NativeSqlite::ExecSql(g_db, "SELECT b FROM t1", nullptr, [&text](sqlite3_stmt* stmt) {
         std::string val;
         EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 0, val), E_OK);
         EXPECT_EQ(val, text);
@@ -253,12 +269,10 @@ HWTEST_F(DistributedDBSqliteUtilsTest, KVLogUpgrade001, TestSize.Level0)
 {
     const std::string tableName = "naturalbase_kv_aux_sync_data_log";
     const std::string primaryKey = "PRIMARY KEY(userid, hash_key)";
-    std::string createTableSql = "CREATE TABLE IF NOT EXISTS " + tableName + "(" \
-        "userid    TEXT NOT NULL," + \
-        "hash_key  BLOB NOT NULL," + \
-        "cloud_gid TEXT," + \
-        "version   TEXT," + \
-        primaryKey + ");";
+    std::string createTableSql = "CREATE TABLE IF NOT EXISTS " + tableName +
+                                 "("
+                                 "userid    TEXT NOT NULL," +
+                                 "hash_key  BLOB NOT NULL," + "cloud_gid TEXT," + "version   TEXT," + primaryKey + ");";
     int errCode = SQLiteUtils::ExecuteRawSQL(g_db, createTableSql);
     ASSERT_EQ(errCode, E_OK);
     EXPECT_EQ(SqliteLogTableManager::CreateKvSyncLogTable(g_db), E_OK);

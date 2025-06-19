@@ -413,4 +413,4 @@ HWTEST(RSRenderNodeDrawableAutoCacheTest, GetNodeDebugInfoTest, TestSize.Level1)
     std::string result = drawable->GetNodeDebugInfo();
     ASSERT_TRUE(result.empty());
 }
-}
+} // namespace OHOS::Rosen

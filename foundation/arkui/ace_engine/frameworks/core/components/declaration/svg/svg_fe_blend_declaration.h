@@ -20,13 +20,7 @@
 
 namespace OHOS::Ace {
 
-enum class FeBlendMode {
-    NORMAL,
-    MULTIPLY,
-    SCREEN,
-    DARKEN,
-    LIGHTEN
-};
+enum class FeBlendMode { NORMAL, MULTIPLY, SCREEN, DARKEN, LIGHTEN };
 
 struct SvgFeBlendAttribute : SvgFeAttribute {
     FeIn in2;
@@ -62,13 +56,9 @@ public:
 
     void SetBlendMode(const std::string& blendMode)
     {
-        static const LinearMapNode<FeBlendMode> EDGE_MODE_TABLE[] = {
-            { "darken", FeBlendMode::DARKEN },
-            { "lighten", FeBlendMode::LIGHTEN },
-            { "multiply", FeBlendMode::MULTIPLY },
-            { "normal", FeBlendMode::NORMAL },
-            { "screen", FeBlendMode::SCREEN }
-        };
+        static const LinearMapNode<FeBlendMode> EDGE_MODE_TABLE[] = { { "darken", FeBlendMode::DARKEN },
+            { "lighten", FeBlendMode::LIGHTEN }, { "multiply", FeBlendMode::MULTIPLY },
+            { "normal", FeBlendMode::NORMAL }, { "screen", FeBlendMode::SCREEN } };
         int64_t inIndex = BinarySearchFindIndex(EDGE_MODE_TABLE, ArraySize(EDGE_MODE_TABLE), blendMode.c_str());
         if (inIndex != -1) {
             auto& attribute = MaybeResetAttribute<SvgFeBlendAttribute>(AttributeTag::SPECIALIZED_ATTR);

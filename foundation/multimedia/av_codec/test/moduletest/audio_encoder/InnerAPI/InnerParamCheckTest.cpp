@@ -52,7 +52,7 @@ void InnerParamCheckTest::TearDown() {}
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_001, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
 
     int32_t ret = encoderDemo->InnerCreateByMime("audio/mp4a-latm");
     ASSERT_EQ(AVCS_ERR_OK, ret);
@@ -76,7 +76,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_001, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_002, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
 
     int32_t ret = encoderDemo->InnerCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_EQ(AVCS_ERR_OK, ret);
@@ -100,7 +100,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_002, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_003, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
 
     int32_t ret = encoderDemo->InnerCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_EQ(AVCS_ERR_OK, ret);
@@ -149,7 +149,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_003, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_004, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
 
     int32_t ret = encoderDemo->InnerCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_EQ(AVCS_ERR_OK, ret);
@@ -207,7 +207,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_004, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_005, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
 
     int32_t ret = encoderDemo->InnerCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_EQ(AVCS_ERR_OK, ret);
@@ -265,7 +265,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_005, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_006, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = encoderDemo->InnerCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -317,7 +317,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_006, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_007, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = encoderDemo->InnerCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -370,7 +370,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_007, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_008, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = encoderDemo->InnerCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -423,7 +423,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_008, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_009, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = encoderDemo->InnerCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_EQ(AVCS_ERR_OK, ret);
     Format audioParams;
@@ -475,7 +475,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_009, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_010, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     int32_t ret = encoderDemo->InnerCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_EQ(AVCS_ERR_OK, ret);
     Format audioParams;

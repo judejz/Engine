@@ -35,18 +35,17 @@ constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
 constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
 
 const std::map<int32_t, pa_sample_format_t> FORMAT_CONVERT_MAP {
-    {SAMPLE_FORMAT_U8, PA_SAMPLE_U8},
-    {SAMPLE_FORMAT_S16LE, PA_SAMPLE_S16LE},
-    {SAMPLE_FORMAT_S24LE, PA_SAMPLE_S24LE},
-    {SAMPLE_FORMAT_S32LE, PA_SAMPLE_S32LE},
+    { SAMPLE_FORMAT_U8, PA_SAMPLE_U8 },
+    { SAMPLE_FORMAT_S16LE, PA_SAMPLE_S16LE },
+    { SAMPLE_FORMAT_S24LE, PA_SAMPLE_S24LE },
+    { SAMPLE_FORMAT_S32LE, PA_SAMPLE_S32LE },
 };
 
-int32_t EnhanceChainManagerCreateCb(const char *sceneType, const char *enhanceMode, const char *upDevice,
-    const char *downDevice)
+int32_t EnhanceChainManagerCreateCb(
+    const char* sceneType, const char* enhanceMode, const char* upDevice, const char* downDevice)
 {
-    AudioEnhanceChainManager *audioEnhanceChainMananger = AudioEnhanceChainManager::GetInstance();
-    CHECK_AND_RETURN_RET_LOG(audioEnhanceChainMananger != nullptr,
-        ERR_INVALID_HANDLE, "null audioEnhanceChainManager");
+    AudioEnhanceChainManager* audioEnhanceChainMananger = AudioEnhanceChainManager::GetInstance();
+    CHECK_AND_RETURN_RET_LOG(audioEnhanceChainMananger != nullptr, ERR_INVALID_HANDLE, "null audioEnhanceChainManager");
     std::string sceneTypeString = "";
     std::string sceneModeString = "";
     std::string upDeviceString = "";
@@ -63,18 +62,17 @@ int32_t EnhanceChainManagerCreateCb(const char *sceneType, const char *enhanceMo
     if (downDevice) {
         downDeviceString = downDevice;
     }
-    if (audioEnhanceChainMananger->CreateAudioEnhanceChainDynamic(sceneTypeString, sceneModeString, upDeviceString,
-        downDeviceString) != SUCCESS) {
+    if (audioEnhanceChainMananger->CreateAudioEnhanceChainDynamic(
+            sceneTypeString, sceneModeString, upDeviceString, downDeviceString) != SUCCESS) {
         return ERROR;
     }
     return SUCCESS;
 }
 
-int32_t EnhanceChainManagerReleaseCb(const char *sceneType, const char *upDevice, const char *downDevice)
+int32_t EnhanceChainManagerReleaseCb(const char* sceneType, const char* upDevice, const char* downDevice)
 {
-    AudioEnhanceChainManager *audioEnhanceChainMananger = AudioEnhanceChainManager::GetInstance();
-    CHECK_AND_RETURN_RET_LOG(audioEnhanceChainMananger != nullptr,
-        ERR_INVALID_HANDLE, "null audioEnhanceChainManager");
+    AudioEnhanceChainManager* audioEnhanceChainMananger = AudioEnhanceChainManager::GetInstance();
+    CHECK_AND_RETURN_RET_LOG(audioEnhanceChainMananger != nullptr, ERR_INVALID_HANDLE, "null audioEnhanceChainManager");
     std::string sceneTypeString = "";
     std::string upDeviceString = "";
     std::string downDeviceString = "";
@@ -87,18 +85,17 @@ int32_t EnhanceChainManagerReleaseCb(const char *sceneType, const char *upDevice
     if (downDevice) {
         downDeviceString = downDevice;
     }
-    if (audioEnhanceChainMananger->ReleaseAudioEnhanceChainDynamic(sceneTypeString, upDeviceString,
-        downDeviceString) != SUCCESS) {
+    if (audioEnhanceChainMananger->ReleaseAudioEnhanceChainDynamic(sceneTypeString, upDeviceString, downDeviceString) !=
+        SUCCESS) {
         return ERROR;
     }
     return SUCCESS;
 }
 
-bool EnhanceChainManagerExist(const char *sceneKey)
+bool EnhanceChainManagerExist(const char* sceneKey)
 {
-    AudioEnhanceChainManager *audioEnhanceChainMananger = AudioEnhanceChainManager::GetInstance();
-    CHECK_AND_RETURN_RET_LOG(audioEnhanceChainMananger != nullptr,
-        ERR_INVALID_HANDLE, "null audioEnhanceChainManager");
+    AudioEnhanceChainManager* audioEnhanceChainMananger = AudioEnhanceChainManager::GetInstance();
+    CHECK_AND_RETURN_RET_LOG(audioEnhanceChainMananger != nullptr, ERR_INVALID_HANDLE, "null audioEnhanceChainManager");
     std::string sceneKeyString = "";
     if (sceneKey) {
         sceneKeyString = sceneKey;
@@ -106,13 +103,12 @@ bool EnhanceChainManagerExist(const char *sceneKey)
     return audioEnhanceChainMananger->ExistAudioEnhanceChain(sceneKeyString);
 }
 
-pa_sample_spec EnhanceChainManagerGetAlgoConfig(const char *sceneType, const char *upDevice, const char *downDevice)
+pa_sample_spec EnhanceChainManagerGetAlgoConfig(const char* sceneType, const char* upDevice, const char* downDevice)
 {
     pa_sample_spec spec;
     pa_sample_spec_init(&spec);
-    AudioEnhanceChainManager *audioEnhanceChainMananger = AudioEnhanceChainManager::GetInstance();
-    CHECK_AND_RETURN_RET_LOG(audioEnhanceChainMananger != nullptr,
-        spec, "null audioEnhanceChainManager");
+    AudioEnhanceChainManager* audioEnhanceChainMananger = AudioEnhanceChainManager::GetInstance();
+    CHECK_AND_RETURN_RET_LOG(audioEnhanceChainMananger != nullptr, spec, "null audioEnhanceChainManager");
     std::string sceneTypeString = "";
     std::string upDeviceString = "";
     std::string downDeviceString = "";
@@ -125,8 +121,8 @@ pa_sample_spec EnhanceChainManagerGetAlgoConfig(const char *sceneType, const cha
     if (downDevice) {
         downDeviceString = downDevice;
     }
-    AudioBufferConfig config = audioEnhanceChainMananger->AudioEnhanceChainGetAlgoConfig(sceneTypeString,
-        upDeviceString, downDeviceString);
+    AudioBufferConfig config =
+        audioEnhanceChainMananger->AudioEnhanceChainGetAlgoConfig(sceneTypeString, upDeviceString, downDeviceString);
     if (config.samplingRate == 0) {
         return spec;
     }
@@ -145,9 +141,8 @@ pa_sample_spec EnhanceChainManagerGetAlgoConfig(const char *sceneType, const cha
 
 int32_t EnhanceChainManagerInitEnhanceBuffer()
 {
-    AudioEnhanceChainManager *audioEnhanceChainMananger = AudioEnhanceChainManager::GetInstance();
-    CHECK_AND_RETURN_RET_LOG(audioEnhanceChainMananger != nullptr,
-        ERROR, "null audioEnhanceChainManager");
+    AudioEnhanceChainManager* audioEnhanceChainMananger = AudioEnhanceChainManager::GetInstance();
+    CHECK_AND_RETURN_RET_LOG(audioEnhanceChainMananger != nullptr, ERROR, "null audioEnhanceChainManager");
     if (audioEnhanceChainMananger->IsEmptyEnhanceChain()) {
         AUDIO_DEBUG_LOG("audioEnhanceChainMananger is empty EnhanceChain.");
         return ERROR;

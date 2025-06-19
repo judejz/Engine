@@ -24,13 +24,13 @@ using namespace OHOS::Media;
 using namespace OHOS::Media::Plugins;
 using namespace Ffmpeg;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegAmrWbDecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegAmrWbDecoderPlugin" };
 constexpr int32_t MIN_CHANNELS = 1;
 constexpr int32_t MAX_CHANNELS = 1;
 constexpr int32_t SUPPORT_SAMPLE_RATE = 1;
 constexpr int32_t MIN_OUTBUF_SIZE = 1280;
 constexpr int32_t INPUT_BUFFER_SIZE_DEFAULT = 150;
-constexpr int32_t SAMPLE_RATE_PICK[SUPPORT_SAMPLE_RATE] = {16000};
+constexpr int32_t SAMPLE_RATE_PICK[SUPPORT_SAMPLE_RATE] = { 16000 };
 
 } // namespace
 
@@ -40,8 +40,7 @@ namespace Plugins {
 namespace Ffmpeg {
 FFmpegAmrWbDecoderPlugin::FFmpegAmrWbDecoderPlugin(const std::string& name)
     : CodecPlugin(name), channels(0), sampleRate(0), basePlugin(std::make_unique<FfmpegBaseDecoder>())
-{
-}
+{}
 
 FFmpegAmrWbDecoderPlugin::~FFmpegAmrWbDecoderPlugin()
 {
@@ -76,7 +75,7 @@ Status FFmpegAmrWbDecoderPlugin::Stop()
     return Status::OK;
 }
 
-Status FFmpegAmrWbDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &parameter)
+Status FFmpegAmrWbDecoderPlugin::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     Status ret = basePlugin->AllocateContext("amrwb");
     Status checkresult = CheckInit(parameter);
@@ -98,7 +97,7 @@ Status FFmpegAmrWbDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &param
     return basePlugin->OpenContext();
 }
 
-Status FFmpegAmrWbDecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
+Status FFmpegAmrWbDecoderPlugin::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     auto format = basePlugin->GetFormat();
     format->SetData(Tag::MIME_TYPE, MediaAVCodec::AVCodecMimeType::MEDIA_MIMETYPE_AUDIO_AMRWB);
@@ -106,22 +105,22 @@ Status FFmpegAmrWbDecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
     return Status::OK;
 }
 
-Status FFmpegAmrWbDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status FFmpegAmrWbDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-Status FFmpegAmrWbDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer)
+Status FFmpegAmrWbDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     return basePlugin->ProcessReceiveData(outputBuffer);
 }
 
-Status FFmpegAmrWbDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers)
+Status FFmpegAmrWbDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers)
 {
     return Status::OK;
 }
 
-Status FFmpegAmrWbDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers)
+Status FFmpegAmrWbDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers)
 {
     return Status::OK;
 }
@@ -136,7 +135,7 @@ Status FFmpegAmrWbDecoderPlugin::Release()
     return basePlugin->Release();
 }
 
-Status FFmpegAmrWbDecoderPlugin::CheckInit(const std::shared_ptr<Meta> &format)
+Status FFmpegAmrWbDecoderPlugin::CheckInit(const std::shared_ptr<Meta>& format)
 {
     format->GetData(Tag::AUDIO_CHANNEL_COUNT, channels);
     format->GetData(Tag::AUDIO_SAMPLE_RATE, sampleRate);

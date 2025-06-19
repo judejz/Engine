@@ -263,8 +263,8 @@ LayoutConstraintF DialogLayoutAlgorithm::CreateDialogChildConstraint(
     return childConstraint;
 }
 
-bool DialogLayoutAlgorithm::ComputeInnerLayoutSizeParam(LayoutConstraintF& innerLayout,
-    const RefPtr<DialogLayoutProperty>& dialogProp)
+bool DialogLayoutAlgorithm::ComputeInnerLayoutSizeParam(
+    LayoutConstraintF& innerLayout, const RefPtr<DialogLayoutProperty>& dialogProp)
 {
     // when width is valid, gridCount_ is -1
     if (GreatOrEqual(gridCount_, 0)) {
@@ -281,7 +281,7 @@ bool DialogLayoutAlgorithm::ComputeInnerLayoutSizeParam(LayoutConstraintF& inner
         maxSize.Width() - dialogTheme->GetMarginLeft().ConvertToPx() - dialogTheme->GetMarginRight().ConvertToPx();
     auto defaultMaxWidth = dialogTheme->GetContainerMaxWidth().ConvertToPx();
     width = defaultMaxWidth < width ? defaultMaxWidth : width;
-    
+
     if (dialogProp->GetWidth().has_value()) {
         auto dialogWidth = dialogProp->GetWidth().value_or(Dimension(-1, DimensionUnit::VP));
         auto widthVal = dialogWidth.Unit() == DimensionUnit::PERCENT ? maxSize.Width() : dialogWidth.ConvertToPx();
@@ -298,8 +298,9 @@ bool DialogLayoutAlgorithm::ComputeInnerLayoutSizeParam(LayoutConstraintF& inner
     if (dialogProp->GetHeight().has_value()) {
         auto dialogHeight = dialogProp->GetHeight().value_or(Dimension(-1, DimensionUnit::VP));
         // covert user input height to px
-        auto realHeight = dialogHeight.Unit() == DimensionUnit::PERCENT ?
-            dialogHeight.ConvertToPxWithSize(defaultMaxHeight) : dialogHeight.ConvertToPx();
+        auto realHeight = dialogHeight.Unit() == DimensionUnit::PERCENT
+                              ? dialogHeight.ConvertToPxWithSize(defaultMaxHeight)
+                              : dialogHeight.ConvertToPx();
         // percent and abs height default max value
         auto height = dialogHeight.Unit() == DimensionUnit::PERCENT ? defaultMaxHeight : realHeight;
         // abnormal height proc
@@ -348,8 +349,8 @@ RefPtr<PipelineContext> DialogLayoutAlgorithm::GetCurrentPipelineContext()
     return context;
 }
 
-void DialogLayoutAlgorithm::ComputeInnerLayoutParam(LayoutConstraintF& innerLayout,
-    const RefPtr<DialogLayoutProperty>& dialogProp)
+void DialogLayoutAlgorithm::ComputeInnerLayoutParam(
+    LayoutConstraintF& innerLayout, const RefPtr<DialogLayoutProperty>& dialogProp)
 {
     CHECK_EQUAL_VOID(ComputeInnerLayoutSizeParam(innerLayout, dialogProp), true);
     auto maxSize = innerLayout.maxSize;
@@ -390,8 +391,8 @@ void DialogLayoutAlgorithm::ComputeInnerLayoutParam(LayoutConstraintF& innerLayo
         innerLayout.maxSize = SizeF(width, maxSize.Height() * DIALOG_HEIGHT_RATIO);
     }
     if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN) && expandDisplay_) {
-        auto maxHeight = SystemProperties::GetDevicePhysicalHeight() *
-            EXPAND_DISPLAY_WINDOW_HEIGHT_RATIO * EXPAND_DISPLAY_DIALOG_HEIGHT_RATIO;
+        auto maxHeight = SystemProperties::GetDevicePhysicalHeight() * EXPAND_DISPLAY_WINDOW_HEIGHT_RATIO *
+                         EXPAND_DISPLAY_DIALOG_HEIGHT_RATIO;
         innerLayout.minSize = SizeF(SUBWINDOW_DIALOG_DEFAULT_WIDTH.ConvertToPx(), 0.0);
         innerLayout.maxSize = SizeF(SUBWINDOW_DIALOG_DEFAULT_WIDTH.ConvertToPx(), maxHeight);
     }
@@ -788,8 +789,8 @@ bool DialogLayoutAlgorithm::SetAlignmentSwitch(const SizeF& maxSize, const SizeF
     return SetAlignmentSwitchLessThanAPITwelve(maxSize, childSize, topLeftPoint);
 }
 
-bool DialogLayoutAlgorithm::SetAlignmentSwitchLessThanAPITwelve(const SizeF& maxSize, const SizeF& childSize,
-    OffsetF& topLeftPoint)
+bool DialogLayoutAlgorithm::SetAlignmentSwitchLessThanAPITwelve(
+    const SizeF& maxSize, const SizeF& childSize, OffsetF& topLeftPoint)
 {
     auto container = Container::Current();
     CHECK_NULL_RETURN(container, false);
@@ -819,7 +820,7 @@ bool DialogLayoutAlgorithm::SetAlignmentSwitchLessThanAPITwelve(const SizeF& max
 
 void DialogLayoutAlgorithm::UpdateTouchRegion()
 {
-    //update touch region is not completed.
+    // update touch region is not completed.
 }
 
 double DialogLayoutAlgorithm::GetPaddingBottom() const
@@ -847,8 +848,8 @@ OffsetF DialogLayoutAlgorithm::AdjustChildPosition(
     auto childBottom = childOffset.GetY() + childSize.Height();
     auto paddingBottom = static_cast<float>(GetPaddingBottom());
     if (needAvoidKeyboard && keyboardInsert.Length() > 0 && childBottom > (keyboardInsert.start - paddingBottom)) {
-        auto limitPos = std::min(childOffset.GetY(),
-            static_cast<float>(safeAreaInsets_.top_.Length() + AVOID_LIMIT_PADDING.ConvertToPx()));
+        auto limitPos = std::min(
+            childOffset.GetY(), static_cast<float>(safeAreaInsets_.top_.Length() + AVOID_LIMIT_PADDING.ConvertToPx()));
         childOffset.SetY(childOffset.GetY() - (childBottom - (keyboardInsert.start - paddingBottom)));
 
         if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) && childOffset.GetY() < limitPos) {

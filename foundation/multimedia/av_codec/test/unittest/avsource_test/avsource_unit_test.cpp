@@ -117,7 +117,7 @@ void AVSourceUnitTest::TearDown(void)
     ResetFormatValue();
 }
 
-int64_t AVSourceUnitTest::GetFileSize(const string &fileName)
+int64_t AVSourceUnitTest::GetFileSize(const string& fileName)
 {
     int64_t fileSize = 0;
     if (!fileName.empty()) {
@@ -129,7 +129,7 @@ int64_t AVSourceUnitTest::GetFileSize(const string &fileName)
     return fileSize;
 }
 
-int32_t AVSourceUnitTest::OpenFile(const string &fileName)
+int32_t AVSourceUnitTest::OpenFile(const string& fileName)
 {
     int32_t fd = open(fileName.c_str(), O_RDONLY);
     return fd;
@@ -186,7 +186,7 @@ void AVSourceUnitTest::ResetFormatValue()
     formatVal_.isHdrVivid = 0;
 }
 
-static int32_t AVSourceReadAt(OH_AVBuffer *data, int32_t length, int64_t pos)
+static int32_t AVSourceReadAt(OH_AVBuffer* data, int32_t length, int64_t pos)
 {
     if (data == nullptr) {
         printf("AVSourceReadAt : data is nullptr!\n");
@@ -196,18 +196,18 @@ static int32_t AVSourceReadAt(OH_AVBuffer *data, int32_t length, int64_t pos)
     std::ifstream infile(g_filePath, std::ofstream::binary);
     if (!infile.is_open()) {
         printf("AVSourceReadAt : open file failed! file:%s\n", g_filePath.c_str());
-        return OHOS::Media::MediaDataSourceError::SOURCE_ERROR_IO;  // 打开文件失败
+        return OHOS::Media::MediaDataSourceError::SOURCE_ERROR_IO; // 打开文件失败
     }
 
     infile.seekg(0, std::ios::end);
     int64_t fileSize = infile.tellg();
     if (pos >= fileSize) {
         printf("AVSourceReadAt : pos over or equals file size!\n");
-        return OHOS::Media::MediaDataSourceError::SOURCE_ERROR_EOF;  // pos已经是文件末尾位置，无法读取
+        return OHOS::Media::MediaDataSourceError::SOURCE_ERROR_EOF; // pos已经是文件末尾位置，无法读取
     }
 
     if (pos + length > fileSize) {
-        length = fileSize - pos;    // pos+length长度超过文件大小时，读取从pos到文件末尾的数据
+        length = fileSize - pos; // pos+length长度超过文件大小时，读取从pos到文件末尾的数据
     }
 
     infile.seekg(pos, std::ios::beg);
@@ -219,8 +219,8 @@ static int32_t AVSourceReadAt(OH_AVBuffer *data, int32_t length, int64_t pos)
     infile.read(buffer, length);
     infile.close();
 
-    errno_t result = memcpy_s(reinterpret_cast<char *>(OH_AVBuffer_GetAddr(data)),
-        OH_AVBuffer_GetCapacity(data), buffer, length);
+    errno_t result =
+        memcpy_s(reinterpret_cast<char*>(OH_AVBuffer_GetAddr(data)), OH_AVBuffer_GetCapacity(data), buffer, length);
     delete[] buffer;
     if (result != 0) {
         printf("memcpy_s failed!");
@@ -427,7 +427,7 @@ HWTEST_F(AVSourceUnitTest, AVSource_CreateSourceWithDataSource_Compare_Fd_1000, 
     size_ = GetFileSize(g_mp4Path);
     g_filePath = g_mp4Path;
     source_ = AVSourceMockFactory::CreateSourceWithFD(fd_, SOURCE_OFFSET, size_);
-    OH_AVDataSource dataSource = {size_, AVSourceReadAt};
+    OH_AVDataSource dataSource = { size_, AVSourceReadAt };
     std::shared_ptr<NativeAVDataSource> source;
     std::shared_ptr<AVSourceMock> dataSource_;
 #ifndef AVSOURCE_INNER_UNIT_TEST
@@ -456,7 +456,7 @@ HWTEST_F(AVSourceUnitTest, AVSource_CreateSourceWithDataSource_Compare_Fd_1010, 
     size_ = GetFileSize(g_mp4Path7);
     g_filePath = g_mp4Path7;
     source_ = AVSourceMockFactory::CreateSourceWithFD(fd_, SOURCE_OFFSET, size_);
-    OH_AVDataSource dataSource = {size_, AVSourceReadAt};
+    OH_AVDataSource dataSource = { size_, AVSourceReadAt };
     std::shared_ptr<NativeAVDataSource> source;
     std::shared_ptr<AVSourceMock> dataSource_;
 #ifndef AVSOURCE_INNER_UNIT_TEST
@@ -481,7 +481,7 @@ HWTEST_F(AVSourceUnitTest, AVSource_CreateSourceWithDataSource_Compare_Fd_1020, 
     size_ = GetFileSize(g_mp4Path6);
     g_filePath = g_mp4Path6;
     source_ = AVSourceMockFactory::CreateSourceWithFD(fd_, SOURCE_OFFSET, size_);
-    OH_AVDataSource dataSource = {size_, AVSourceReadAt};
+    OH_AVDataSource dataSource = { size_, AVSourceReadAt };
     std::shared_ptr<NativeAVDataSource> source;
     std::shared_ptr<AVSourceMock> dataSource_;
 #ifndef AVSOURCE_INNER_UNIT_TEST
@@ -506,7 +506,7 @@ HWTEST_F(AVSourceUnitTest, AVSource_Compare_DumpInfo_1000, TestSize.Level1)
     size_ = GetFileSize(g_mp4Path);
     g_filePath = g_mp4Path;
     source_ = AVSourceMockFactory::CreateSourceWithFD(fd_, SOURCE_OFFSET, size_);
-    OH_AVDataSource dataSource = {size_, AVSourceReadAt};
+    OH_AVDataSource dataSource = { size_, AVSourceReadAt };
     std::shared_ptr<NativeAVDataSource> source;
     std::shared_ptr<AVSourceMock> dataSource_;
 #ifndef AVSOURCE_INNER_UNIT_TEST
@@ -549,7 +549,7 @@ HWTEST_F(AVSourceUnitTest, AVSource_Compare_DumpInfo_1010, TestSize.Level1)
     size_ = GetFileSize(g_mp4Path8);
     g_filePath = g_mp4Path8;
     source_ = AVSourceMockFactory::CreateSourceWithFD(fd_, SOURCE_OFFSET, size_);
-    OH_AVDataSource dataSource = {size_, AVSourceReadAt};
+    OH_AVDataSource dataSource = { size_, AVSourceReadAt };
     std::shared_ptr<NativeAVDataSource> source;
     std::shared_ptr<AVSourceMock> dataSource_;
 #ifndef AVSOURCE_INNER_UNIT_TEST

@@ -27,8 +27,7 @@ namespace {
 const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL };
 const std::vector<EdgeEffect> LIST_EDGE_EFFECT = { EdgeEffect::SPRING, EdgeEffect::FADE, EdgeEffect::NONE };
 const std::vector<DisplayMode> DISPLAY_MODE = { DisplayMode::OFF, DisplayMode::AUTO, DisplayMode::ON };
-const std::vector<ScrollState> SCROLL_STATE = { ScrollState::IDLE, ScrollState::SCROLL,
-    ScrollState::FLING };
+const std::vector<ScrollState> SCROLL_STATE = { ScrollState::IDLE, ScrollState::SCROLL, ScrollState::FLING };
 const std::vector<V2::ListItemAlign> LIST_ITEM_ALIGN = { V2::ListItemAlign::START, V2::ListItemAlign::CENTER,
     V2::ListItemAlign::END };
 const std::vector<V2::StickyStyle> STICKY_STYLE = { V2::StickyStyle::NONE, V2::StickyStyle::HEADER,
@@ -42,7 +41,7 @@ std::function<void(Dimension, ScrollState)> FormatOnScrollFunction(void (*callba
 {
     auto result = [lambda = CJLambda::Create(callback)](const Dimension& offset, const ScrollState& state) -> void {
         int32_t offseState = 0;
-        for (size_t  i = 0; i < SCROLL_STATE.size(); i++) {
+        for (size_t i = 0; i < SCROLL_STATE.size(); i++) {
             if (SCROLL_STATE[i] == state) {
                 offseState = static_cast<int32_t>(i);
             }
@@ -116,7 +115,7 @@ void NativeListScroller::CloseAllSwipeActionsWithCallback(const std::function<vo
     std::function<void()> callback = onFinishCallback;
     listController->CloseAllSwipeActions(std::move(callback));
 }
-}
+} // namespace OHOS::Ace::Framework
 
 extern "C" {
 void FfiOHOSAceFrameworkListCreate(double space, int32_t unit, int32_t initialIndex, int64_t scrollerID)
@@ -286,8 +285,8 @@ void FfiOHOSAceFrameworkListSetSticky(int32_t style)
 
 void FfiOHOSAceFrameworkListSetNestedScroll(int32_t scrollForward, int32_t scrollBackward)
 {
-    NestedScrollOptions localNestedScrollOptions = {.forward = NestedScrollMode(scrollForward),
-        .backward = NestedScrollMode(scrollBackward)};
+    NestedScrollOptions localNestedScrollOptions = { .forward = NestedScrollMode(scrollForward),
+        .backward = NestedScrollMode(scrollBackward) };
     ListModel::GetInstance()->SetNestedScroll(localNestedScrollOptions);
 }
 
@@ -364,25 +363,21 @@ void FfiOHOSAceFrameworkListSetItemDeleteCallback(bool (*callback)(int32_t value
 
 void FfiOHOSAceFrameworkListSetScrollIndexCallback(void (*callback)(int32_t firstIndex, int32_t lastIndex))
 {
-    auto lambda = [callback = CJLambda::Create(callback)](int32_t a, int32_t b, int32_t c) {
-        callback(a, b);
-    };
+    auto lambda = [callback = CJLambda::Create(callback)](int32_t a, int32_t b, int32_t c) { callback(a, b); };
     ListModel::GetInstance()->SetOnScrollIndex(lambda);
 }
 
-void FfiOHOSAceFrameworkListSetOnScrollIndexCallback(void (*callback)(int32_t firstIndex,
-    int32_t lastIndex, int32_t centerIndex))
+void FfiOHOSAceFrameworkListSetOnScrollIndexCallback(
+    void (*callback)(int32_t firstIndex, int32_t lastIndex, int32_t centerIndex))
 {
-    auto lambda = [callback = CJLambda::Create(callback)](int32_t a, int32_t b, int32_t c) {
-        callback(a, b, c);
-    };
+    auto lambda = [callback = CJLambda::Create(callback)](int32_t a, int32_t b, int32_t c) { callback(a, b, c); };
     ListModel::GetInstance()->SetOnScrollIndex(lambda);
 }
 
 void FfiOHOSAceFrameworkListSetOnScrollFrameBegin(double (*callback)(double offset, int32_t state))
 {
-    auto lambda = [callback = CJLambda::Create(callback)](const Dimension& offset, const ScrollState& state)
-     -> ScrollFrameResult {
+    auto lambda = [callback = CJLambda::Create(callback)](
+                      const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
         auto res = callback(offset.Value(), static_cast<int32_t>(state));
         ScrollFrameResult scrollRes { .offset = Dimension { res, DimensionUnit::VP } };
         return scrollRes;
@@ -425,32 +420,31 @@ void FfiOHOSAceFrameworkListSetOnItemMoveCallback(bool (*callback)(int32_t start
     ListModel::GetInstance()->SetOnItemMove(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkListSetOnScrollVisibleContentChange(void (*callback)(
-    CJVisibleListContentInfo start, CJVisibleListContentInfo end))
+void FfiOHOSAceFrameworkListSetOnScrollVisibleContentChange(
+    void (*callback)(CJVisibleListContentInfo start, CJVisibleListContentInfo end))
 {
     auto lambda = [ffiCallback = CJLambda::Create(callback)](
-        const ListItemIndex startInfo, const ListItemIndex endInfo) -> void {
-            CJVisibleListContentInfo start_ {startInfo.index, startInfo.area, startInfo.indexInGroup};
-            CJVisibleListContentInfo end_ {endInfo.index, endInfo.area, endInfo.indexInGroup};
-            ffiCallback(start_, end_);
+                      const ListItemIndex startInfo, const ListItemIndex endInfo) -> void {
+        CJVisibleListContentInfo start_ { startInfo.index, startInfo.area, startInfo.indexInGroup };
+        CJVisibleListContentInfo end_ { endInfo.index, endInfo.area, endInfo.indexInGroup };
+        ffiCallback(start_, end_);
     };
     ListModel::GetInstance()->SetOnScrollVisibleContentChange(std::move(lambda));
 }
 
-void FfiOHOSAceFrameworkListSetOnItemDragStartCallback(void (*callback)(
-    CJPosition itemDragInfo, int32_t itemIndex))
+void FfiOHOSAceFrameworkListSetOnItemDragStartCallback(void (*callback)(CJPosition itemDragInfo, int32_t itemIndex))
 {
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto lambda = [ffiCallback = CJLambda::Create(callback), node = frameNode](
-        const ItemDragInfo& itemInfo, int32_t itemIndexVal) -> RefPtr<AceType> {
-            CJPosition itemDragInfo_ {itemInfo.GetX(), itemInfo.GetY()};
-            int32_t itemIndex_ = itemIndexVal;
-            ViewStackModel::GetInstance()->NewScope();
-            {
-                PipelineContext::SetCallBackNode(node);
-                ffiCallback(itemDragInfo_, itemIndex_);
-            }
-            return ViewStackModel::GetInstance()->Finish();
+                      const ItemDragInfo& itemInfo, int32_t itemIndexVal) -> RefPtr<AceType> {
+        CJPosition itemDragInfo_ { itemInfo.GetX(), itemInfo.GetY() };
+        int32_t itemIndex_ = itemIndexVal;
+        ViewStackModel::GetInstance()->NewScope();
+        {
+            PipelineContext::SetCallBackNode(node);
+            ffiCallback(itemDragInfo_, itemIndex_);
+        }
+        return ViewStackModel::GetInstance()->Finish();
     };
     ListModel::GetInstance()->SetOnItemDragStart(std::move(lambda));
 }
@@ -460,23 +454,23 @@ void FfiOHOSAceFrameworkListOnItemDragStartWithBack(
 {
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto lambda = [ffiCallback = CJLambda::Create(callback), node = frameNode](
-        const ItemDragInfo& itemInfo, int32_t itemIndexVal) -> RefPtr<AceType> {
-            CJPosition itemDragInfo_ {itemInfo.GetX(), itemInfo.GetY()};
-            int32_t itemIndex_ = itemIndexVal;
-            LOGI("FfiOHOSAceFrameworkListOnItemDragStartWithBack lambda start");
-            auto ret = ffiCallback(itemDragInfo_, itemIndex_);
-            // use another VSP instance while executing the builder function
-            if (ret.builder == nullptr) {
-                LOGE("FfiOHOSAceFrameworkListOnItemDragStartWithBack lambda ret is nullptr");
-                return nullptr;
-            }
-            std::function<void(void)> builderFunc = CJLambda::Create(ret.builder);
-            ViewStackModel::GetInstance()->NewScope();
-            {
-                PipelineContext::SetCallBackNode(node);
-                builderFunc();
-            }
-            return ViewStackModel::GetInstance()->Finish();
+                      const ItemDragInfo& itemInfo, int32_t itemIndexVal) -> RefPtr<AceType> {
+        CJPosition itemDragInfo_ { itemInfo.GetX(), itemInfo.GetY() };
+        int32_t itemIndex_ = itemIndexVal;
+        LOGI("FfiOHOSAceFrameworkListOnItemDragStartWithBack lambda start");
+        auto ret = ffiCallback(itemDragInfo_, itemIndex_);
+        // use another VSP instance while executing the builder function
+        if (ret.builder == nullptr) {
+            LOGE("FfiOHOSAceFrameworkListOnItemDragStartWithBack lambda ret is nullptr");
+            return nullptr;
+        }
+        std::function<void(void)> builderFunc = CJLambda::Create(ret.builder);
+        ViewStackModel::GetInstance()->NewScope();
+        {
+            PipelineContext::SetCallBackNode(node);
+            builderFunc();
+        }
+        return ViewStackModel::GetInstance()->Finish();
     };
     ListModel::GetInstance()->SetOnItemDragStart(std::move(lambda));
 }
@@ -484,24 +478,23 @@ void FfiOHOSAceFrameworkListOnItemDragStartWithBack(
 void FfiOHOSAceFrameworkListSetOnItemDragEnterCallback(void (*callback)(CJPosition itemDragInfo))
 {
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto lambda = [ffiCallback = CJLambda::Create(callback), node = frameNode](
-        const ItemDragInfo& itemInfo) -> void {
-            CJPosition itemDragInfo_ {itemInfo.GetX(), itemInfo.GetY()};
-            PipelineContext::SetCallBackNode(node);
-            ffiCallback(itemDragInfo_);
+    auto lambda = [ffiCallback = CJLambda::Create(callback), node = frameNode](const ItemDragInfo& itemInfo) -> void {
+        CJPosition itemDragInfo_ { itemInfo.GetX(), itemInfo.GetY() };
+        PipelineContext::SetCallBackNode(node);
+        ffiCallback(itemDragInfo_);
     };
     ListModel::GetInstance()->SetOnItemDragEnter(std::move(lambda));
 }
 
-void FfiOHOSAceFrameworkListSetOnItemDragMoveCallback(void (*callback)(
-    CJPosition itemDragInfo, int32_t itemIndex, int32_t insertIndex))
+void FfiOHOSAceFrameworkListSetOnItemDragMoveCallback(
+    void (*callback)(CJPosition itemDragInfo, int32_t itemIndex, int32_t insertIndex))
 {
     auto lambda = [ffiCallback = CJLambda::Create(callback)](
-        const ItemDragInfo& itemInfo, int32_t itemIndexVal, int32_t insertIndexVal) -> void {
-            CJPosition itemDragInfo_ {itemInfo.GetX(), itemInfo.GetY()};
-            int32_t itemIndex_ = itemIndexVal;
-            int32_t insertIndex_ = insertIndexVal;
-            ffiCallback(itemDragInfo_, itemIndex_, insertIndex_);
+                      const ItemDragInfo& itemInfo, int32_t itemIndexVal, int32_t insertIndexVal) -> void {
+        CJPosition itemDragInfo_ { itemInfo.GetX(), itemInfo.GetY() };
+        int32_t itemIndex_ = itemIndexVal;
+        int32_t insertIndex_ = insertIndexVal;
+        ffiCallback(itemDragInfo_, itemIndex_, insertIndex_);
     };
     ListModel::GetInstance()->SetOnItemDragMove(std::move(lambda));
 }
@@ -509,23 +502,23 @@ void FfiOHOSAceFrameworkListSetOnItemDragMoveCallback(void (*callback)(
 void FfiOHOSAceFrameworkListSetOnItemDragLeaveCallback(void (*callback)(CJPosition itemDragInfo, int32_t itemIndex))
 {
     auto lambda = [ffiCallback = CJLambda::Create(callback)](
-        const ItemDragInfo& itemInfo, int32_t itemIndexVal) -> void {
-            CJPosition itemDragInfo_ {itemInfo.GetX(), itemInfo.GetY()};
-            int32_t itemIndex_ = itemIndexVal;
-            ffiCallback(itemDragInfo_, itemIndex_);
+                      const ItemDragInfo& itemInfo, int32_t itemIndexVal) -> void {
+        CJPosition itemDragInfo_ { itemInfo.GetX(), itemInfo.GetY() };
+        int32_t itemIndex_ = itemIndexVal;
+        ffiCallback(itemDragInfo_, itemIndex_);
     };
     ListModel::GetInstance()->SetOnItemDragLeave(std::move(lambda));
 }
-void FfiOHOSAceFrameworkListSetOnItemDropCallback(void (*callback)(
-    CJPosition itemDragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess))
+void FfiOHOSAceFrameworkListSetOnItemDropCallback(
+    void (*callback)(CJPosition itemDragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess))
 {
-    auto lambda = [ffiCallback = CJLambda::Create(callback)](
-        const ItemDragInfo& itemInfo, int32_t itemIndexVal, int32_t insertIndexVal, bool isSuccessVal) -> void {
-            CJPosition itemDragInfo_ {itemInfo.GetX(), itemInfo.GetY()};
-            int32_t itemIndex_ = itemIndexVal;
-            int32_t insertIndex_ = insertIndexVal;
-            bool isSuccess_ = isSuccessVal;
-            ffiCallback(itemDragInfo_, itemIndex_, insertIndex_, isSuccess_);
+    auto lambda = [ffiCallback = CJLambda::Create(callback)](const ItemDragInfo& itemInfo, int32_t itemIndexVal,
+                      int32_t insertIndexVal, bool isSuccessVal) -> void {
+        CJPosition itemDragInfo_ { itemInfo.GetX(), itemInfo.GetY() };
+        int32_t itemIndex_ = itemIndexVal;
+        int32_t insertIndex_ = insertIndexVal;
+        bool isSuccess_ = isSuccessVal;
+        ffiCallback(itemDragInfo_, itemIndex_, insertIndex_, isSuccess_);
     };
     ListModel::GetInstance()->SetOnItemDrop(std::move(lambda));
 }
@@ -576,8 +569,7 @@ void FfiOHOSAceFrameworkListScrollerScrollToItemInGroup(
     self_->ScrollToItemInGroup(index, indexInGroup, smooth, SCROLL_ALIGN_LIST[align]);
 }
 
-CJVisibleListContentInfo FfiOHOSAceFrameworkListScrollerGetVisibleListContentInfo(
-    int64_t selfId, double x, double y)
+CJVisibleListContentInfo FfiOHOSAceFrameworkListScrollerGetVisibleListContentInfo(int64_t selfId, double x, double y)
 {
     Dimension xOffset = Dimension { x, DimensionUnit::VP };
     Dimension yOffset = Dimension { y, DimensionUnit::VP };

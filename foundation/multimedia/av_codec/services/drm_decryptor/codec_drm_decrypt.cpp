@@ -19,14 +19,14 @@
 #include "securec.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecDrmDecrypt"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecDrmDecrypt" };
 } // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
 
-#define DRM_VIDEO_FRAME_ARR_LEN            3
-#define DRM_AMBIGUITY_ARR_LEN              3
+#define DRM_VIDEO_FRAME_ARR_LEN 3
+#define DRM_AMBIGUITY_ARR_LEN 3
 #define DRM_USER_DATA_REGISTERED_UUID_SIZE 16
 constexpr uint32_t DRM_LEGACY_LEN = 3;
 constexpr uint32_t DRM_AES_BLOCK_SIZE = 16;
@@ -36,7 +36,7 @@ constexpr uint32_t DRM_CRYPT_BYTE_BLOCK = 1;
 constexpr uint32_t DRM_SKIP_BYTE_BLOCK = 9;
 constexpr uint32_t DRM_H264_VIDEO_SKIP_BYTES = 35; // 35:(32 + 3) 32: bytes 3:3bytes
 constexpr uint32_t DRM_H265_VIDEO_SKIP_BYTES = 68; // 68:(65 + 3) // 65: bytes 3:3bytes
-constexpr uint32_t DRM_AVS3_VIDEO_SKIP_BYTES = 4; // 4:(1 + 3) // 1: bytes 3:3bytes
+constexpr uint32_t DRM_AVS3_VIDEO_SKIP_BYTES = 4;  // 4:(1 + 3) // 1: bytes 3:3bytes
 constexpr uint8_t DRM_SHIFT_LEFT_NUM = 1;
 constexpr uint8_t DRM_H264_VIDEO_NAL_TYPE_UMASK_NUM = 0x1f;
 constexpr uint8_t DRM_H265_VIDEO_NAL_TYPE_UMASK_NUM = 0x3f;
@@ -54,9 +54,8 @@ constexpr uint32_t DRM_INVALID_START_POS = 0xffffffff;
 
 static const uint8_t VIDEO_FRAME_ARR[DRM_VIDEO_FRAME_ARR_LEN] = { 0x00, 0x00, 0x01 };
 static const uint8_t AMBIGUITY_ARR[DRM_AMBIGUITY_ARR_LEN] = { 0x00, 0x00, 0x03 };
-static const uint8_t USER_REGISTERED_UUID[DRM_USER_DATA_REGISTERED_UUID_SIZE] = {
-    0x70, 0xc1, 0xdb, 0x9f, 0x66, 0xae, 0x41, 0x27, 0xbf, 0xc0, 0xbb, 0x19, 0x81, 0x69, 0x4b, 0x66
-};
+static const uint8_t USER_REGISTERED_UUID[DRM_USER_DATA_REGISTERED_UUID_SIZE] = { 0x70, 0xc1, 0xdb, 0x9f, 0x66, 0xae,
+    0x41, 0x27, 0xbf, 0xc0, 0xbb, 0x19, 0x81, 0x69, 0x4b, 0x66 };
 
 typedef enum {
     DRM_ARR_SUBSCRIPT_ZERO = 0,
@@ -72,7 +71,7 @@ typedef enum {
     DRM_VIDEO_NONE,
 } DRM_CodecType;
 
-void CodecDrmDecrypt::DrmGetSkipClearBytes(uint32_t &skipBytes) const
+void CodecDrmDecrypt::DrmGetSkipClearBytes(uint32_t& skipBytes) const
 {
     if (codingType_ == DRM_VIDEO_AVC) {
         skipBytes = DRM_H264_VIDEO_SKIP_BYTES;
@@ -84,8 +83,8 @@ void CodecDrmDecrypt::DrmGetSkipClearBytes(uint32_t &skipBytes) const
     return;
 }
 
-int32_t CodecDrmDecrypt::DrmGetNalTypeAndIndex(const uint8_t *data, uint32_t dataSize,
-    uint8_t &nalType, uint32_t &posIndex) const
+int32_t CodecDrmDecrypt::DrmGetNalTypeAndIndex(
+    const uint8_t* data, uint32_t dataSize, uint8_t& nalType, uint32_t& posIndex) const
 {
     uint32_t i;
     nalType = 0;
@@ -97,15 +96,13 @@ int32_t CodecDrmDecrypt::DrmGetNalTypeAndIndex(const uint8_t *data, uint32_t dat
         }
         if (codingType_ == DRM_VIDEO_AVC) {
             nalType = data[i + DRM_ARR_SUBSCRIPT_THREE] & DRM_H264_VIDEO_NAL_TYPE_UMASK_NUM;
-            if ((nalType == DRM_H264_VIDEO_START_NAL_TYPE) ||
-                (nalType == DRM_H264_VIDEO_END_NAL_TYPE)) {
+            if ((nalType == DRM_H264_VIDEO_START_NAL_TYPE) || (nalType == DRM_H264_VIDEO_END_NAL_TYPE)) {
                 posIndex = i;
                 return 0;
             }
         } else if (codingType_ == DRM_VIDEO_HEVC) {
             nalType = (data[i + DRM_ARR_SUBSCRIPT_THREE] >> DRM_SHIFT_LEFT_NUM) & DRM_H265_VIDEO_NAL_TYPE_UMASK_NUM;
-            if ((nalType >= DRM_H265_VIDEO_START_NAL_TYPE) &&
-                (nalType <= DRM_H265_VIDEO_END_NAL_TYPE)) {
+            if ((nalType >= DRM_H265_VIDEO_START_NAL_TYPE) && (nalType <= DRM_H265_VIDEO_END_NAL_TYPE)) {
                 posIndex = i;
                 return 0;
             }
@@ -121,7 +118,7 @@ int32_t CodecDrmDecrypt::DrmGetNalTypeAndIndex(const uint8_t *data, uint32_t dat
     return -1;
 }
 
-void CodecDrmDecrypt::DrmGetSyncHeaderIndex(const uint8_t *data, uint32_t dataSize, uint32_t &posIndex)
+void CodecDrmDecrypt::DrmGetSyncHeaderIndex(const uint8_t* data, uint32_t dataSize, uint32_t& posIndex)
 {
     uint32_t i;
     for (i = posIndex; (i + DRM_LEGACY_LEN) < dataSize; i++) {
@@ -137,8 +134,8 @@ void CodecDrmDecrypt::DrmGetSyncHeaderIndex(const uint8_t *data, uint32_t dataSi
     return;
 }
 
-uint8_t CodecDrmDecrypt::DrmGetFinalNalTypeAndIndex(const uint8_t *data, uint32_t dataSize,
-    uint32_t &posStartIndex, uint32_t &posEndIndex) const
+uint8_t CodecDrmDecrypt::DrmGetFinalNalTypeAndIndex(
+    const uint8_t* data, uint32_t dataSize, uint32_t& posStartIndex, uint32_t& posEndIndex) const
 {
     uint32_t skipBytes = 0;
     uint8_t tmpNalType = 0;
@@ -172,8 +169,7 @@ uint8_t CodecDrmDecrypt::DrmGetFinalNalTypeAndIndex(const uint8_t *data, uint32_
     return nalType;
 }
 
-void CodecDrmDecrypt::DrmRemoveAmbiguityBytes(uint8_t *data, uint32_t &posEndIndex, uint32_t offset,
-    uint32_t &dataSize)
+void CodecDrmDecrypt::DrmRemoveAmbiguityBytes(uint8_t* data, uint32_t& posEndIndex, uint32_t offset, uint32_t& dataSize)
 {
     uint32_t len = posEndIndex;
     uint32_t i;
@@ -196,8 +192,8 @@ void CodecDrmDecrypt::DrmRemoveAmbiguityBytes(uint8_t *data, uint32_t &posEndInd
     return;
 }
 
-void CodecDrmDecrypt::DrmModifyCencInfo(std::shared_ptr<AVBuffer> inBuf, uint32_t &dataSize, uint8_t isAmbiguity,
-    MetaDrmCencInfo *cencInfo) const
+void CodecDrmDecrypt::DrmModifyCencInfo(
+    std::shared_ptr<AVBuffer> inBuf, uint32_t& dataSize, uint8_t isAmbiguity, MetaDrmCencInfo* cencInfo) const
 {
     uint8_t nalType;
     uint32_t posStartIndex;
@@ -209,7 +205,7 @@ void CodecDrmDecrypt::DrmModifyCencInfo(std::shared_ptr<AVBuffer> inBuf, uint32_
         dataSize > DRM_MAX_STREAM_DATA_SIZE) {
         return;
     }
-    uint8_t *data = inBuf->memory_->GetAddr();
+    uint8_t* data = inBuf->memory_->GetAddr();
     DrmGetSkipClearBytes(skipBytes);
     nalType = DrmGetFinalNalTypeAndIndex(data, dataSize, posStartIndex, posEndIndex);
     if (isAmbiguity == 1) {
@@ -227,17 +223,16 @@ void CodecDrmDecrypt::DrmModifyCencInfo(std::shared_ptr<AVBuffer> inBuf, uint32_
     cencInfo->subSamples[0].payLoadLen = 0;
     cencInfo->subSamples[1].clearHeaderLen = 0;
     cencInfo->subSamples[1].payLoadLen = 0;
-    if (((codingType_ == DRM_VIDEO_AVC) && ((nalType == DRM_H264_VIDEO_START_NAL_TYPE) ||
-        (nalType == DRM_H264_VIDEO_END_NAL_TYPE))) ||
-        ((codingType_ == DRM_VIDEO_HEVC) &&
-        (nalType >= DRM_H265_VIDEO_START_NAL_TYPE) && (nalType <= DRM_H265_VIDEO_END_NAL_TYPE)) ||
+    if (((codingType_ == DRM_VIDEO_AVC) &&
+            ((nalType == DRM_H264_VIDEO_START_NAL_TYPE) || (nalType == DRM_H264_VIDEO_END_NAL_TYPE))) ||
+        ((codingType_ == DRM_VIDEO_HEVC) && (nalType >= DRM_H265_VIDEO_START_NAL_TYPE) &&
+            (nalType <= DRM_H265_VIDEO_END_NAL_TYPE)) ||
         ((codingType_ == DRM_VIDEO_AVS) && (nalType == 0))) {
         uint32_t clearHeaderLen = posStartIndex + skipBytes;
-        uint32_t payLoadLen =
-            (posEndIndex > (clearHeaderLen + delLen)) ? (posEndIndex - clearHeaderLen - delLen) : 0;
+        uint32_t payLoadLen = (posEndIndex > (clearHeaderLen + delLen)) ? (posEndIndex - clearHeaderLen - delLen) : 0;
         if (payLoadLen > 0) {
-            uint32_t lastClearLen = (payLoadLen % DRM_AES_BLOCK_SIZE == 0) ? DRM_AES_BLOCK_SIZE
-                                    : (payLoadLen % DRM_AES_BLOCK_SIZE);
+            uint32_t lastClearLen =
+                (payLoadLen % DRM_AES_BLOCK_SIZE == 0) ? DRM_AES_BLOCK_SIZE : (payLoadLen % DRM_AES_BLOCK_SIZE);
             payLoadLen = payLoadLen - lastClearLen;
             cencInfo->subSamples[0].clearHeaderLen = clearHeaderLen;
             cencInfo->subSamples[0].payLoadLen = payLoadLen;
@@ -248,7 +243,7 @@ void CodecDrmDecrypt::DrmModifyCencInfo(std::shared_ptr<AVBuffer> inBuf, uint32_
     return;
 }
 
-void CodecDrmDecrypt::SetDrmAlgoAndBlocks(uint8_t algo, MetaDrmCencInfo *cencInfo)
+void CodecDrmDecrypt::SetDrmAlgoAndBlocks(uint8_t algo, MetaDrmCencInfo* cencInfo)
 {
     if (algo == 0x1) { // 0x1:SM4-SAMPL SM4S
         cencInfo->algo = MetaDrmCencAlgorithm::META_DRM_ALG_CENC_SM4_CBC;
@@ -274,8 +269,7 @@ void CodecDrmDecrypt::SetDrmAlgoAndBlocks(uint8_t algo, MetaDrmCencInfo *cencInf
     return;
 }
 
-int CodecDrmDecrypt::DrmFindAvsCeiNalUnit(const uint8_t *data, uint32_t dataSize, uint32_t &ceiStartPos,
-    uint32_t index)
+int CodecDrmDecrypt::DrmFindAvsCeiNalUnit(const uint8_t* data, uint32_t dataSize, uint32_t& ceiStartPos, uint32_t index)
 {
     uint32_t i = index;
     /*
@@ -283,9 +277,8 @@ int CodecDrmDecrypt::DrmFindAvsCeiNalUnit(const uint8_t *data, uint32_t dataSize
      * data[i + DRM_LEGACY_LEN] is the nal unit header(00~b8),
      * 0xb0 means Squence header, 0xb5 means video extension, 0xb1 undefined, others are frames
      */
-    if (((data[i + DRM_LEGACY_LEN] > 0) && (data[i + DRM_LEGACY_LEN] < 0xb8)) &&
-        (data[i + DRM_LEGACY_LEN] != 0xb0) && (data[i + DRM_LEGACY_LEN] != 0xb5) &&
-        (data[i + DRM_LEGACY_LEN] != 0xb1)) {
+    if (((data[i + DRM_LEGACY_LEN] > 0) && (data[i + DRM_LEGACY_LEN] < 0xb8)) && (data[i + DRM_LEGACY_LEN] != 0xb0) &&
+        (data[i + DRM_LEGACY_LEN] != 0xb5) && (data[i + DRM_LEGACY_LEN] != 0xb1)) {
         AVCODEC_LOGD("avs frame found");
         return 0;
     }
@@ -299,8 +292,8 @@ int CodecDrmDecrypt::DrmFindAvsCeiNalUnit(const uint8_t *data, uint32_t dataSize
     return -1;
 }
 
-int CodecDrmDecrypt::DrmFindHevcCeiNalUnit(const uint8_t *data, uint32_t dataSize, uint32_t &ceiStartPos,
-    uint32_t index)
+int CodecDrmDecrypt::DrmFindHevcCeiNalUnit(
+    const uint8_t* data, uint32_t dataSize, uint32_t& ceiStartPos, uint32_t index)
 {
     uint32_t i = index;
     uint8_t nalType = (data[i + DRM_LEGACY_LEN] >> DRM_SHIFT_LEFT_NUM) & DRM_H265_VIDEO_NAL_TYPE_UMASK_NUM;
@@ -320,8 +313,7 @@ int CodecDrmDecrypt::DrmFindHevcCeiNalUnit(const uint8_t *data, uint32_t dataSiz
         ceiStartPos = DRM_INVALID_START_POS;
         DrmGetSyncHeaderIndex(data, dataSize, endPos);
         for (; (startPos + DRM_USER_DATA_REGISTERED_UUID_SIZE < endPos); startPos++) {
-            if (memcmp(data + startPos, USER_REGISTERED_UUID,
-                DRM_USER_DATA_REGISTERED_UUID_SIZE) == 0) {
+            if (memcmp(data + startPos, USER_REGISTERED_UUID, DRM_USER_DATA_REGISTERED_UUID_SIZE) == 0) {
                 ceiStartPos = i;
                 AVCODEC_LOGD("cei found, packet start pos:%{public}d", ceiStartPos);
                 break;
@@ -331,8 +323,8 @@ int CodecDrmDecrypt::DrmFindHevcCeiNalUnit(const uint8_t *data, uint32_t dataSiz
     return -1;
 }
 
-int CodecDrmDecrypt::DrmFindH264CeiNalUnit(const uint8_t *data, uint32_t dataSize, uint32_t &ceiStartPos,
-    uint32_t index)
+int CodecDrmDecrypt::DrmFindH264CeiNalUnit(
+    const uint8_t* data, uint32_t dataSize, uint32_t& ceiStartPos, uint32_t index)
 {
     uint32_t i = index;
     uint8_t nalType = data[i + DRM_LEGACY_LEN] & DRM_H264_VIDEO_NAL_TYPE_UMASK_NUM;
@@ -342,8 +334,7 @@ int CodecDrmDecrypt::DrmFindH264CeiNalUnit(const uint8_t *data, uint32_t dataSiz
         AVCODEC_LOGD("h264 frame found");
         return 0;
     } else if ((nalType == 39) || (nalType == 6)) { // 39 or 6 is SEI nal unit tag
-        if ((i + DRM_LEGACY_LEN + 1 < dataSize) &&
-            (data[i + DRM_LEGACY_LEN + 1] == DRM_USER_DATA_UNREGISTERED_TAG)) {
+        if ((i + DRM_LEGACY_LEN + 1 < dataSize) && (data[i + DRM_LEGACY_LEN + 1] == DRM_USER_DATA_UNREGISTERED_TAG)) {
             ceiStartPos = i;
         }
     }
@@ -353,8 +344,7 @@ int CodecDrmDecrypt::DrmFindH264CeiNalUnit(const uint8_t *data, uint32_t dataSiz
         ceiStartPos = DRM_INVALID_START_POS;
         DrmGetSyncHeaderIndex(data, dataSize, endPos);
         for (; (startPos + DRM_USER_DATA_REGISTERED_UUID_SIZE < endPos); startPos++) {
-            if (memcmp(data + startPos, USER_REGISTERED_UUID,
-                DRM_USER_DATA_REGISTERED_UUID_SIZE) == 0) {
+            if (memcmp(data + startPos, USER_REGISTERED_UUID, DRM_USER_DATA_REGISTERED_UUID_SIZE) == 0) {
                 ceiStartPos = i;
                 AVCODEC_LOGD("cei found, packet start pos:%{public}d", ceiStartPos);
                 break;
@@ -364,8 +354,8 @@ int CodecDrmDecrypt::DrmFindH264CeiNalUnit(const uint8_t *data, uint32_t dataSiz
     return -1;
 }
 
-int CodecDrmDecrypt::DrmFindCeiNalUnit(const uint8_t *data, uint32_t dataSize, uint32_t &ceiStartPos,
-    uint32_t index) const
+int CodecDrmDecrypt::DrmFindCeiNalUnit(
+    const uint8_t* data, uint32_t dataSize, uint32_t& ceiStartPos, uint32_t index) const
 {
     int ret = 0;
     if (codingType_ == DRM_VIDEO_AVS) {
@@ -378,8 +368,8 @@ int CodecDrmDecrypt::DrmFindCeiNalUnit(const uint8_t *data, uint32_t dataSize, u
     return ret;
 }
 
-int CodecDrmDecrypt::DrmFindCeiPos(const uint8_t *data, uint32_t dataSize, uint32_t &ceiStartPos,
-    uint32_t &ceiEndPos) const
+int CodecDrmDecrypt::DrmFindCeiPos(
+    const uint8_t* data, uint32_t dataSize, uint32_t& ceiStartPos, uint32_t& ceiEndPos) const
 {
     uint32_t i;
     for (i = 0; (i + DRM_LEGACY_LEN) < dataSize; i++) {
@@ -403,19 +393,19 @@ int CodecDrmDecrypt::DrmFindCeiPos(const uint8_t *data, uint32_t dataSize, uint3
             i += DRM_LEGACY_LEN;
         }
     }
-    if ((ceiStartPos != DRM_INVALID_START_POS) && (ceiEndPos != DRM_INVALID_START_POS) &&
-        (ceiStartPos < ceiEndPos) && (ceiEndPos <= dataSize)) {
+    if ((ceiStartPos != DRM_INVALID_START_POS) && (ceiEndPos != DRM_INVALID_START_POS) && (ceiStartPos < ceiEndPos) &&
+        (ceiEndPos <= dataSize)) {
         return 1; // 1 true
     }
     return 0;
 }
 
-void CodecDrmDecrypt::DrmFindEncryptionFlagPos(const uint8_t *data, uint32_t dataSize, uint32_t &pos)
+void CodecDrmDecrypt::DrmFindEncryptionFlagPos(const uint8_t* data, uint32_t dataSize, uint32_t& pos)
 {
     uint32_t offset = pos;
     if (data[offset + DRM_LEGACY_LEN] == DRM_AVS_FLAG) {
-        offset += DRM_LEGACY_LEN; //skip 0x00 0x00 0x01
-        offset += 2; // 2 skip this flag
+        offset += DRM_LEGACY_LEN; // skip 0x00 0x00 0x01
+        offset += 2;              // 2 skip this flag
     } else {
         for (; (offset + DRM_USER_DATA_REGISTERED_UUID_SIZE < dataSize); offset++) {
             if (memcmp(data + offset, USER_REGISTERED_UUID, DRM_USER_DATA_REGISTERED_UUID_SIZE) == 0) {
@@ -430,7 +420,7 @@ void CodecDrmDecrypt::DrmFindEncryptionFlagPos(const uint8_t *data, uint32_t dat
     return;
 }
 
-int CodecDrmDecrypt::DrmGetKeyId(uint8_t *data, uint32_t &dataSize, uint32_t &pos, MetaDrmCencInfo *cencInfo)
+int CodecDrmDecrypt::DrmGetKeyId(uint8_t* data, uint32_t& dataSize, uint32_t& pos, MetaDrmCencInfo* cencInfo)
 {
     uint32_t offset = pos;
     if (offset >= dataSize) {
@@ -438,8 +428,8 @@ int CodecDrmDecrypt::DrmGetKeyId(uint8_t *data, uint32_t &dataSize, uint32_t &po
         return -1;
     }
     uint8_t encryptionFlag = (data[offset] & 0x80) >> 7; // 0x80 get encryptionFlag & 7 get bits
-    uint8_t nextKeyIdFlag = (data[offset] & 0x40) >> 6; // 0x40 get nextKeyIdFlag & 6 get bits
-    offset += 1; // 1 skip flag
+    uint8_t nextKeyIdFlag = (data[offset] & 0x40) >> 6;  // 0x40 get nextKeyIdFlag & 6 get bits
+    offset += 1;                                         // 1 skip flag
     DrmRemoveAmbiguityBytes(data, dataSize, offset, dataSize);
 
     if (encryptionFlag != 0) {
@@ -464,7 +454,7 @@ int CodecDrmDecrypt::DrmGetKeyId(uint8_t *data, uint32_t &dataSize, uint32_t &po
     return 0;
 }
 
-int CodecDrmDecrypt::DrmGetKeyIv(const uint8_t *data, uint32_t dataSize, uint32_t &pos, MetaDrmCencInfo *cencInfo)
+int CodecDrmDecrypt::DrmGetKeyIv(const uint8_t* data, uint32_t dataSize, uint32_t& pos, MetaDrmCencInfo* cencInfo)
 {
     uint32_t offset = pos;
     if (offset >= dataSize) {
@@ -489,8 +479,8 @@ int CodecDrmDecrypt::DrmGetKeyIv(const uint8_t *data, uint32_t dataSize, uint32_
     return 0;
 }
 
-int CodecDrmDecrypt::DrmParseDrmDescriptor(const uint8_t *data, uint32_t dataSize, uint32_t &pos,
-    uint8_t drmDescriptorFlag, MetaDrmCencInfo *cencInfo)
+int CodecDrmDecrypt::DrmParseDrmDescriptor(
+    const uint8_t* data, uint32_t dataSize, uint32_t& pos, uint8_t drmDescriptorFlag, MetaDrmCencInfo* cencInfo)
 {
     uint32_t offset = pos;
     if (drmDescriptorFlag == 0) {
@@ -507,16 +497,16 @@ int CodecDrmDecrypt::DrmParseDrmDescriptor(const uint8_t *data, uint32_t dataSiz
     return 0;
 }
 
-void CodecDrmDecrypt::DrmSetKeyInfo(const uint8_t *data, uint32_t dataSize, uint32_t ceiStartPos,
-    uint8_t &isAmbiguity, MetaDrmCencInfo *cencInfo)
+void CodecDrmDecrypt::DrmSetKeyInfo(
+    const uint8_t* data, uint32_t dataSize, uint32_t ceiStartPos, uint8_t& isAmbiguity, MetaDrmCencInfo* cencInfo)
 {
     uint32_t totalSize = dataSize;
     uint32_t pos = ceiStartPos;
-    uint8_t *ceiBuf = nullptr;
+    uint8_t* ceiBuf = nullptr;
     uint8_t drmDescriptorFlag = 0;
     uint8_t drmNotAmbiguityFlag = 0;
     CHECK_AND_RETURN_LOG((dataSize != 0), "DrmSetKeyInfo dataSize is 0");
-    ceiBuf = reinterpret_cast<uint8_t *>(malloc(dataSize));
+    ceiBuf = reinterpret_cast<uint8_t*>(malloc(dataSize));
     if (ceiBuf == nullptr) {
         AVCODEC_LOGE("malloc cei data failed");
         return;
@@ -531,12 +521,12 @@ void CodecDrmDecrypt::DrmSetKeyInfo(const uint8_t *data, uint32_t dataSize, uint
         return;
     }
     DrmFindEncryptionFlagPos(ceiBuf, totalSize, pos);
-    drmDescriptorFlag = (ceiBuf[pos] & 0x20) >> 5; // 0x20 get drmDescriptorFlag & 5 get bits
+    drmDescriptorFlag = (ceiBuf[pos] & 0x20) >> 5;   // 0x20 get drmDescriptorFlag & 5 get bits
     drmNotAmbiguityFlag = (ceiBuf[pos] & 0x10) >> 4; // 0x10 get drmNotAmbiguityFlag & 4 get bits
     if (drmNotAmbiguityFlag == 1) {
         isAmbiguity = 0;
     } else {
-        isAmbiguity = 1;  // 1:exist ambiguity
+        isAmbiguity = 1; // 1:exist ambiguity
     }
 
     int ret = DrmGetKeyId(ceiBuf, totalSize, pos, cencInfo);
@@ -558,8 +548,8 @@ void CodecDrmDecrypt::DrmSetKeyInfo(const uint8_t *data, uint32_t dataSize, uint
     return;
 }
 
-void CodecDrmDecrypt::DrmGetCencInfo(std::shared_ptr<AVBuffer> inBuf, uint32_t dataSize, uint8_t &isAmbiguity,
-    MetaDrmCencInfo *cencInfo) const
+void CodecDrmDecrypt::DrmGetCencInfo(
+    std::shared_ptr<AVBuffer> inBuf, uint32_t dataSize, uint8_t& isAmbiguity, MetaDrmCencInfo* cencInfo) const
 {
     int ret;
     uint32_t ceiStartPos = DRM_INVALID_START_POS;
@@ -569,7 +559,7 @@ void CodecDrmDecrypt::DrmGetCencInfo(std::shared_ptr<AVBuffer> inBuf, uint32_t d
         AVCODEC_LOGE("DrmGetCencInfo parameter err");
         return;
     }
-    uint8_t *data = inBuf->memory_->GetAddr();
+    uint8_t* data = inBuf->memory_->GetAddr();
 
     ret = DrmFindCeiPos(data, dataSize, ceiStartPos, ceiEndPos);
     if (ret) {
@@ -578,8 +568,8 @@ void CodecDrmDecrypt::DrmGetCencInfo(std::shared_ptr<AVBuffer> inBuf, uint32_t d
     return;
 }
 
-int32_t CodecDrmDecrypt::DrmVideoCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, std::shared_ptr<AVBuffer> &outBuf,
-    uint32_t &dataSize)
+int32_t CodecDrmDecrypt::DrmVideoCencDecrypt(
+    std::shared_ptr<AVBuffer>& inBuf, std::shared_ptr<AVBuffer>& outBuf, uint32_t& dataSize)
 {
     AVCODEC_LOGD("DrmVideoCencDecrypt");
     int32_t ret = AVCS_ERR_UNKNOWN;
@@ -587,11 +577,11 @@ int32_t CodecDrmDecrypt::DrmVideoCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, s
     GetCodingType();
     if (inBuf->meta_ != nullptr) {
         std::vector<uint8_t> drmCencVec;
-        MetaDrmCencInfo *cencInfo = nullptr;
+        MetaDrmCencInfo* cencInfo = nullptr;
         MetaDrmCencInfo clearCencInfo;
         bool res = inBuf->meta_->GetData(Media::Tag::DRM_CENC_INFO, drmCencVec);
         if (res) {
-            cencInfo = reinterpret_cast<MetaDrmCencInfo *>(&drmCencVec[0]);
+            cencInfo = reinterpret_cast<MetaDrmCencInfo*>(&drmCencVec[0]);
             if (cencInfo->encryptBlocks > DRM_CRYPT_BYTE_BLOCK || cencInfo->skipBlocks > DRM_SKIP_BYTE_BLOCK) {
                 AVCODEC_LOGE("DrmVideoCencDecrypt parameter err");
                 return ret;
@@ -608,7 +598,7 @@ int32_t CodecDrmDecrypt::DrmVideoCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, s
             clearCencInfo.subSampleNum = 1;
             clearCencInfo.subSamples[0].clearHeaderLen = dataSize;
             clearCencInfo.subSamples[0].payLoadLen = 0;
-            cencInfo = reinterpret_cast<MetaDrmCencInfo *>(&clearCencInfo);
+            cencInfo = reinterpret_cast<MetaDrmCencInfo*>(&clearCencInfo);
         }
         if (cencInfo->mode == MetaDrmCencInfoMode::META_DRM_CENC_INFO_KEY_IV_SUBSAMPLES_NOT_SET ||
             mode_ == MetaDrmCencInfoMode::META_DRM_CENC_INFO_KEY_IV_SUBSAMPLES_NOT_SET) {
@@ -623,8 +613,8 @@ int32_t CodecDrmDecrypt::DrmVideoCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, s
     return ret;
 }
 
-int32_t CodecDrmDecrypt::DrmAudioCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, std::shared_ptr<AVBuffer> &outBuf,
-    uint32_t &dataSize)
+int32_t CodecDrmDecrypt::DrmAudioCencDecrypt(
+    std::shared_ptr<AVBuffer>& inBuf, std::shared_ptr<AVBuffer>& outBuf, uint32_t& dataSize)
 {
     AVCODEC_LOGD("DrmAudioCencDecrypt");
     int32_t ret = AVCS_ERR_UNKNOWN;
@@ -632,11 +622,11 @@ int32_t CodecDrmDecrypt::DrmAudioCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, s
     CHECK_AND_RETURN_RET_LOG((inBuf->meta_ != nullptr), ret, "DrmCencDecrypt meta null");
 
     std::vector<uint8_t> drmCencVec;
-    MetaDrmCencInfo *cencInfo = nullptr;
+    MetaDrmCencInfo* cencInfo = nullptr;
     MetaDrmCencInfo clearCencInfo;
     bool res = inBuf->meta_->GetData(Media::Tag::DRM_CENC_INFO, drmCencVec);
     if (res) {
-        cencInfo = reinterpret_cast<MetaDrmCencInfo *>(&drmCencVec[0]);
+        cencInfo = reinterpret_cast<MetaDrmCencInfo*>(&drmCencVec[0]);
         if (cencInfo->algo == MetaDrmCencAlgorithm::META_DRM_ALG_CENC_UNENCRYPTED) {
             cencInfo->subSampleNum = 1;
             cencInfo->subSamples[0].clearHeaderLen = dataSize;
@@ -654,7 +644,7 @@ int32_t CodecDrmDecrypt::DrmAudioCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, s
                 cencInfo->subSampleNum = 2; // 2: subSampleNum
                 cencInfo->subSamples[0].clearHeaderLen = 0;
                 cencInfo->subSamples[0].payLoadLen = (dataSize / 16) * 16; // 16: BlockSize
-                cencInfo->subSamples[1].clearHeaderLen = dataSize % 16; // 16: BlockSize
+                cencInfo->subSamples[1].clearHeaderLen = dataSize % 16;    // 16: BlockSize
                 cencInfo->subSamples[1].payLoadLen = 0;
             }
         }
@@ -665,14 +655,14 @@ int32_t CodecDrmDecrypt::DrmAudioCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, s
         clearCencInfo.subSampleNum = 1;
         clearCencInfo.subSamples[0].clearHeaderLen = dataSize;
         clearCencInfo.subSamples[0].payLoadLen = 0;
-        cencInfo = reinterpret_cast<MetaDrmCencInfo *>(&clearCencInfo);
+        cencInfo = reinterpret_cast<MetaDrmCencInfo*>(&clearCencInfo);
     }
     ret = DecryptMediaData(cencInfo, inBuf, outBuf);
 
     return ret;
 }
 
-void CodecDrmDecrypt::SetCodecName(const std::string &codecName)
+void CodecDrmDecrypt::SetCodecName(const std::string& codecName)
 {
     codecName_ = codecName;
 }
@@ -689,8 +679,8 @@ void CodecDrmDecrypt::GetCodingType()
     }
 }
 
-void CodecDrmDecrypt::SetDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-    const bool svpFlag)
+void CodecDrmDecrypt::SetDecryptionConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
     AVCODEC_LOGI("CodecDrmDecrypt SetDecryptConfig");
     std::lock_guard<std::mutex> drmLock(configMutex_);
@@ -707,8 +697,8 @@ void CodecDrmDecrypt::SetDecryptionConfig(const sptr<DrmStandard::IMediaKeySessi
     CHECK_AND_RETURN_LOG((decryptModuleProxy_ != nullptr), "SetDecryptConfig decryptModuleProxy_ nullptr");
 }
 
-int32_t CodecDrmDecrypt::SetDrmBuffer(const std::shared_ptr<AVBuffer> &inBuf,
-    const std::shared_ptr<AVBuffer> &outBuf, DrmBuffer &inDrmBuffer, DrmBuffer &outDrmBuffer)
+int32_t CodecDrmDecrypt::SetDrmBuffer(const std::shared_ptr<AVBuffer>& inBuf, const std::shared_ptr<AVBuffer>& outBuf,
+    DrmBuffer& inDrmBuffer, DrmBuffer& outDrmBuffer)
 {
     AVCODEC_LOGD("CodecDrmDecrypt SetDrmBuffer");
     CHECK_AND_RETURN_RET_LOG((inBuf->memory_ != nullptr && outBuf->memory_ != nullptr), AVCS_ERR_NO_MEMORY,
@@ -735,8 +725,8 @@ int32_t CodecDrmDecrypt::SetDrmBuffer(const std::shared_ptr<AVBuffer> &inBuf,
     return AVCS_ERR_OK;
 }
 
-int32_t CodecDrmDecrypt::DecryptMediaData(const MetaDrmCencInfo * const cencInfo, std::shared_ptr<AVBuffer> &inBuf,
-    std::shared_ptr<AVBuffer> &outBuf)
+int32_t CodecDrmDecrypt::DecryptMediaData(
+    const MetaDrmCencInfo* const cencInfo, std::shared_ptr<AVBuffer>& inBuf, std::shared_ptr<AVBuffer>& outBuf)
 {
     AVCODEC_LOGI("CodecDrmDecrypt DecryptMediaData");
 #ifdef SUPPORT_DRM
@@ -744,8 +734,9 @@ int32_t CodecDrmDecrypt::DecryptMediaData(const MetaDrmCencInfo * const cencInfo
     int32_t retCode = AVCS_ERR_INVALID_VAL;
     DrmStandard::IMediaDecryptModuleService::CryptInfo cryptInfo;
     CHECK_AND_RETURN_RET_LOG(((cencInfo->keyIdLen <= static_cast<uint32_t>(META_DRM_KEY_ID_SIZE)) &&
-        (cencInfo->ivLen <= static_cast<uint32_t>(META_DRM_IV_SIZE)) &&
-        (cencInfo->subSampleNum <= static_cast<uint32_t>(META_DRM_MAX_SUB_SAMPLE_NUM))), retCode, "parameter err");
+                                 (cencInfo->ivLen <= static_cast<uint32_t>(META_DRM_IV_SIZE)) &&
+                                 (cencInfo->subSampleNum <= static_cast<uint32_t>(META_DRM_MAX_SUB_SAMPLE_NUM))),
+        retCode, "parameter err");
     cryptInfo.type = static_cast<DrmStandard::IMediaDecryptModuleService::CryptAlgorithmType>(cencInfo->algo);
     std::vector<uint8_t> keyIdVector(cencInfo->keyId, cencInfo->keyId + cencInfo->keyIdLen);
     cryptInfo.keyId = keyIdVector;
@@ -755,8 +746,8 @@ int32_t CodecDrmDecrypt::DecryptMediaData(const MetaDrmCencInfo * const cencInfo
     cryptInfo.pattern.skipBlocks = cencInfo->skipBlocks;
 
     for (uint32_t i = 0; i < cencInfo->subSampleNum; i++) {
-        DrmStandard::IMediaDecryptModuleService::SubSample temp({ cencInfo->subSamples[i].clearHeaderLen,
-            cencInfo->subSamples[i].payLoadLen });
+        DrmStandard::IMediaDecryptModuleService::SubSample temp(
+            { cencInfo->subSamples[i].clearHeaderLen, cencInfo->subSamples[i].payLoadLen });
         cryptInfo.subSample.emplace_back(temp);
     }
 
@@ -765,8 +756,7 @@ int32_t CodecDrmDecrypt::DecryptMediaData(const MetaDrmCencInfo * const cencInfo
     retCode = SetDrmBuffer(inBuf, outBuf, inDrmBuffer, outDrmBuffer);
     CHECK_AND_RETURN_RET_LOG((retCode == AVCS_ERR_OK), retCode, "SetDecryptConfig failed cause SetDrmBuffer failed");
     retCode = AVCS_ERR_INVALID_VAL;
-    CHECK_AND_RETURN_RET_LOG((decryptModuleProxy_ != nullptr), retCode,
-        "SetDecryptConfig decryptModuleProxy_ nullptr");
+    CHECK_AND_RETURN_RET_LOG((decryptModuleProxy_ != nullptr), retCode, "SetDecryptConfig decryptModuleProxy_ nullptr");
     retCode = decryptModuleProxy_->DecryptMediaData(svpFlag_, cryptInfo, inDrmBuffer, outDrmBuffer);
     CHECK_AND_RETURN_RET_LOG((retCode == 0), AVCS_ERR_UNKNOWN, "CodecDrmDecrypt decrypt failed!");
     return AVCS_ERR_OK;

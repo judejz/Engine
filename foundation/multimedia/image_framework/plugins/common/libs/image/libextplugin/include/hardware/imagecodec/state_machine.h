@@ -25,13 +25,16 @@ namespace OHOS::ImagePlugin {
 class State {
 public:
     explicit State(std::string stateName) : stateName_(std::move(stateName)) {}
-    const std::string GetName() const { return stateName_; }
+    const std::string GetName() const
+    {
+        return stateName_;
+    }
 
 protected:
     virtual ~State() = default;
     virtual void OnStateEntered() {};
     virtual void OnStateExited() {};
-    virtual void OnMsgReceived(const MsgInfo &info) = 0;
+    virtual void OnMsgReceived(const MsgInfo& info) = 0;
 
     friend class StateMachine;
 
@@ -44,8 +47,8 @@ public:
 
 protected:
     virtual ~StateMachine() = default;
-    void ChangeStateTo(const std::shared_ptr<State> &targetState);
-    void OnMsgReceived(const MsgInfo &info) override;
+    void ChangeStateTo(const std::shared_ptr<State>& targetState);
+    void OnMsgReceived(const MsgInfo& info) override;
 
     std::shared_ptr<State> currState_;
 };

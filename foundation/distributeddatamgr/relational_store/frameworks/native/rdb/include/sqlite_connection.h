@@ -37,85 +37,85 @@ namespace NativeRdb {
 /**
  * @brief Use DataChangeCallback replace std::function<void(ClientChangedData &clientChangedData)>.
  */
-using DataChangeCallback = std::function<void(ClientChangedData &clientChangedData)>;
+using DataChangeCallback = std::function<void(ClientChangedData& clientChangedData)>;
 
 class SqliteConnection : public Connection {
 public:
-    static std::pair<int32_t, std::shared_ptr<Connection>> Create(const RdbStoreConfig &config, bool isWrite);
-    static int32_t Delete(const RdbStoreConfig &config);
-    static int32_t Repair(const RdbStoreConfig &config);
-    SqliteConnection(const RdbStoreConfig &config, bool isWriteConnection);
+    static std::pair<int32_t, std::shared_ptr<Connection>> Create(const RdbStoreConfig& config, bool isWrite);
+    static int32_t Delete(const RdbStoreConfig& config);
+    static int32_t Repair(const RdbStoreConfig& config);
+    SqliteConnection(const RdbStoreConfig& config, bool isWriteConnection);
     ~SqliteConnection();
     int32_t OnInitialize() override;
     int TryCheckPoint() override;
     int LimitWalSize() override;
-    int ConfigLocale(const std::string &localeStr) override;
-    int CleanDirtyData(const std::string &table, uint64_t cursor) override;
-    int ReSetKey(const RdbStoreConfig &config) override;
+    int ConfigLocale(const std::string& localeStr) override;
+    int CleanDirtyData(const std::string& table, uint64_t cursor) override;
+    int ReSetKey(const RdbStoreConfig& config) override;
     int32_t GetJournalMode() override;
-    std::pair<int32_t, Stmt> CreateStatement(const std::string &sql, SConn conn) override;
+    std::pair<int32_t, Stmt> CreateStatement(const std::string& sql, SConn conn) override;
     bool IsWriter() const override;
-    int SubscribeTableChanges(const Notifier &notifier) override;
+    int SubscribeTableChanges(const Notifier& notifier) override;
     int GetMaxVariable() const override;
     int32_t GetDBType() const override;
     int32_t ClearCache() override;
-    int32_t Subscribe(const std::string &event,
-        const std::shared_ptr<DistributedRdb::RdbStoreObserver> &observer) override;
-    int32_t Unsubscribe(const std::string &event,
-        const std::shared_ptr<DistributedRdb::RdbStoreObserver> &observer) override;
-    int32_t Backup(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey,
-        bool isAsync, SlaveStatus &slaveStatus) override;
-    int32_t Restore(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey,
-        SlaveStatus &slaveStatus) override;
-    ExchangeStrategy GenerateExchangeStrategy(const SlaveStatus &status) override;
+    int32_t Subscribe(
+        const std::string& event, const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer) override;
+    int32_t Unsubscribe(
+        const std::string& event, const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer) override;
+    int32_t Backup(const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey, bool isAsync,
+        SlaveStatus& slaveStatus) override;
+    int32_t Restore(
+        const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey, SlaveStatus& slaveStatus) override;
+    ExchangeStrategy GenerateExchangeStrategy(const SlaveStatus& status) override;
 
 protected:
-    std::pair<int32_t, ValueObject> ExecuteForValue(const std::string &sql,
-        const std::vector<ValueObject> &bindArgs = std::vector<ValueObject>());
-    int ExecuteSql(const std::string &sql, const std::vector<ValueObject> &bindArgs = std::vector<ValueObject>());
+    std::pair<int32_t, ValueObject> ExecuteForValue(
+        const std::string& sql, const std::vector<ValueObject>& bindArgs = std::vector<ValueObject>());
+    int ExecuteSql(const std::string& sql, const std::vector<ValueObject>& bindArgs = std::vector<ValueObject>());
 
 private:
-    static constexpr const char *MERGE_ASSETS_FUNC = "merge_assets";
-    static constexpr const char *MERGE_ASSET_FUNC = "merge_asset";
-    int InnerOpen(const RdbStoreConfig &config);
-    int Configure(const RdbStoreConfig &config, std::string &dbPath);
-    int SetPageSize(const RdbStoreConfig &config);
-    std::string GetSecManagerName(const RdbStoreConfig &config);
-    int SetEncrypt(const RdbStoreConfig &config);
-    int SetEncryptKey(const std::vector<uint8_t> &key, int32_t iter);
-    int SetServiceKey(const RdbStoreConfig &config, int32_t errCode);
+    static constexpr const char* MERGE_ASSETS_FUNC = "merge_assets";
+    static constexpr const char* MERGE_ASSET_FUNC = "merge_asset";
+    int InnerOpen(const RdbStoreConfig& config);
+    int Configure(const RdbStoreConfig& config, std::string& dbPath);
+    int SetPageSize(const RdbStoreConfig& config);
+    std::string GetSecManagerName(const RdbStoreConfig& config);
+    int SetEncrypt(const RdbStoreConfig& config);
+    int SetEncryptKey(const std::vector<uint8_t>& key, int32_t iter);
+    int SetServiceKey(const RdbStoreConfig& config, int32_t errCode);
     int SetEncryptAgo(int32_t iter);
-    int SetJournalMode(const RdbStoreConfig &config);
-    int SetJournalSizeLimit(const RdbStoreConfig &config);
-    int SetAutoCheckpoint(const RdbStoreConfig &config);
-    int SetWalSyncMode(const std::string &syncMode);
-    void LimitPermission(const std::string &dbPath) const;
+    int SetJournalMode(const RdbStoreConfig& config);
+    int SetJournalSizeLimit(const RdbStoreConfig& config);
+    int SetAutoCheckpoint(const RdbStoreConfig& config);
+    int SetWalSyncMode(const std::string& syncMode);
+    void LimitPermission(const std::string& dbPath) const;
 
     int SetPersistWal();
     int SetBusyTimeout(int timeout);
 
-    int RegDefaultFunctions(sqlite3 *dbHandle);
-    static void MergeAssets(sqlite3_context *ctx, int argc, sqlite3_value **argv);
-    static void MergeAsset(sqlite3_context *ctx, int argc, sqlite3_value **argv);
-    static void CompAssets(std::map<std::string, ValueObject::Asset> &oldAssets,
-        std::map<std::string, ValueObject::Asset> &newAssets);
-    static void MergeAsset(ValueObject::Asset &oldAsset, ValueObject::Asset &newAsset);
+    int RegDefaultFunctions(sqlite3* dbHandle);
+    static void MergeAssets(sqlite3_context* ctx, int argc, sqlite3_value** argv);
+    static void MergeAsset(sqlite3_context* ctx, int argc, sqlite3_value** argv);
+    static void CompAssets(
+        std::map<std::string, ValueObject::Asset>& oldAssets, std::map<std::string, ValueObject::Asset>& newAssets);
+    static void MergeAsset(ValueObject::Asset& oldAsset, ValueObject::Asset& newAsset);
 
-    int SetCustomFunctions(const RdbStoreConfig &config);
-    int SetCustomScalarFunction(const std::string &functionName, int argc, ScalarFunction *function);
-    int32_t UnsubscribeLocalDetail(const std::string &event,
-        const std::shared_ptr<DistributedRdb::RdbStoreObserver> &observer);
-    int32_t UnsubscribeLocalDetailAll(const std::string &event);
-    int32_t OpenDatabase(const std::string &dbPath, int openFileFlags);
-    int LoadExtension(const RdbStoreConfig &config, sqlite3 *dbHandle);
+    int SetCustomFunctions(const RdbStoreConfig& config);
+    int SetCustomScalarFunction(const std::string& functionName, int argc, ScalarFunction* function);
+    int32_t UnsubscribeLocalDetail(
+        const std::string& event, const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer);
+    int32_t UnsubscribeLocalDetailAll(const std::string& event);
+    int32_t OpenDatabase(const std::string& dbPath, int openFileFlags);
+    int LoadExtension(const RdbStoreConfig& config, sqlite3* dbHandle);
     RdbStoreConfig GetSlaveRdbStoreConfig(const RdbStoreConfig rdbConfig);
-    int CreateSlaveConnection(const RdbStoreConfig &config, bool isWrite, bool checkSlaveExist = true);
-    int ExchangeSlaverToMaster(bool isRestore, SlaveStatus &status);
+    int CreateSlaveConnection(const RdbStoreConfig& config, bool isWrite, bool checkSlaveExist = true);
+    int ExchangeSlaverToMaster(bool isRestore, SlaveStatus& status);
     int IsRepairable();
     int ExchangeVerify(bool isRestore);
-    static std::pair<int32_t, std::shared_ptr<SqliteConnection>> InnerCreate(const RdbStoreConfig &config,
-        bool isWrite);
-    void ReportDbCorruptedEvent(int errCode, const std::string &checkResultInfo);
+    static std::pair<int32_t, std::shared_ptr<SqliteConnection>> InnerCreate(
+        const RdbStoreConfig& config, bool isWrite);
+    void ReportDbCorruptedEvent(int errCode, const std::string& checkResultInfo);
 
     static constexpr int DEFAULT_BUSY_TIMEOUT_MS = 2000;
     static constexpr int BACKUP_PAGES_PRE_STEP = 12800; // 1024 * 4 * 12800 == 50m
@@ -126,7 +126,7 @@ private:
     static const int32_t regDeleter_;
 
     std::atomic<TaskExecutor::TaskId> backupId_ = TaskExecutor::INVALID_TASK_ID;
-    sqlite3 *dbHandle_;
+    sqlite3* dbHandle_;
     bool isWriter_;
     bool isReadOnly_;
     bool isConfigured_ = false;

@@ -19,4 +19,4 @@
 
 using DialogCallback = std::function<void(int32_t id, const std::string& event, const std::string& param)>;
 
-#endif  // OHOS_ACE_DIALOG_CALLBACK_H
+#endif // OHOS_ACE_DIALOG_CALLBACK_H

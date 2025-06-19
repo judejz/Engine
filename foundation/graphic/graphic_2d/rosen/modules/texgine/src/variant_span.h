@@ -37,16 +37,15 @@ enum class DumpType {
 class VariantSpan {
 public:
     VariantSpan() noexcept(true) = default;
-    explicit VariantSpan(const std::shared_ptr<TextSpan> &ts) noexcept(true);
-    explicit VariantSpan(const std::shared_ptr<AnySpan> &as) noexcept(true);
-    explicit VariantSpan(std::shared_ptr<TextSpan> &&ts) noexcept(true);
-    explicit VariantSpan(std::shared_ptr<AnySpan> &&as) noexcept(true);
+    explicit VariantSpan(const std::shared_ptr<TextSpan>& ts) noexcept(true);
+    explicit VariantSpan(const std::shared_ptr<AnySpan>& as) noexcept(true);
+    explicit VariantSpan(std::shared_ptr<TextSpan>&& ts) noexcept(true);
+    explicit VariantSpan(std::shared_ptr<AnySpan>&& as) noexcept(true);
     explicit VariantSpan(std::nullptr_t) noexcept(true);
 
-    template<typename Type,
-             typename = std::enable_if_t<std::is_convertible_v<Type, std::shared_ptr<AnySpan>>>>
-    VariantSpan(Type type) noexcept(true)
-        : VariantSpan(std::static_pointer_cast<AnySpan>(type)) {}
+    template<typename Type, typename = std::enable_if_t<std::is_convertible_v<Type, std::shared_ptr<AnySpan>>>>
+    VariantSpan(Type type) noexcept(true) : VariantSpan(std::static_pointer_cast<AnySpan>(type))
+    {}
 
     std::shared_ptr<TextSpan> TryToTextSpan() const noexcept(false);
     std::shared_ptr<AnySpan> TryToAnySpan() const noexcept(false);
@@ -57,19 +56,19 @@ public:
     std::vector<double> GetGlyphWidths() const noexcept(false);
     double GetVisibleWidth() const noexcept(false);
     size_t GetNumberOfChar() const noexcept(false);
-    void Dump(const DumpType &dtype = DumpType::NORMAL) const noexcept(false);
+    void Dump(const DumpType& dtype = DumpType::NORMAL) const noexcept(false);
 
-    void SetTextStyle(const TextStyle &xs) noexcept(true);
-    TextStyle &GetTextStyle() noexcept(true);
-    const TextStyle &GetTextStyle() const noexcept(true);
+    void SetTextStyle(const TextStyle& xs) noexcept(true);
+    TextStyle& GetTextStyle() noexcept(true);
+    const TextStyle& GetTextStyle() const noexcept(true);
 
     double GetOffsetX() const noexcept(true);
     double GetOffsetY() const noexcept(true);
     void AdjustOffsetX(double offset) noexcept(true);
     void AdjustOffsetY(double offset) noexcept(true);
 
-    void Paint(TexgineCanvas &canvas, double offsetX, double offsetY) noexcept(false);
-    void PaintShadow(TexgineCanvas &canvas, double offsetX, double offsetY) noexcept(false);
+    void Paint(TexgineCanvas& canvas, double offsetX, double offsetY) noexcept(false);
+    void PaintShadow(TexgineCanvas& canvas, double offsetX, double offsetY) noexcept(false);
 
     bool IsRTL() const noexcept(false);
     bool IsHardBreak() const noexcept(false);
@@ -94,12 +93,12 @@ public:
     double GetBottom() const noexcept(true);
 
     operator bool() const noexcept(false);
-    bool operator ==(std::nullptr_t) const noexcept(false);
-    bool operator ==(const VariantSpan &rhs) const noexcept(false);
-    bool operator !=(std::nullptr_t) const noexcept(false);
-    bool operator !=(const VariantSpan &rhs) const noexcept(false);
-    void SetAnimation(const std::function<bool(
-        const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
+    bool operator==(std::nullptr_t) const noexcept(false);
+    bool operator==(const VariantSpan& rhs) const noexcept(false);
+    bool operator!=(std::nullptr_t) const noexcept(false);
+    bool operator!=(const VariantSpan& rhs) const noexcept(false);
+    void SetAnimation(const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
+            animationFunc)
     {
         if (animationFunc != nullptr && ts_ != nullptr) {
             ts_->SetAnimation(animationFunc);
@@ -112,6 +111,7 @@ public:
             ts_->SetSymbolId(id);
         }
     }
+
 private:
     void CheckPointer(bool nullable = false) const;
 

@@ -32,21 +32,19 @@ namespace {
 constexpr int32_t DEFAULT_WIDTH = 4096;
 constexpr int32_t DEFAULT_HEIGHT = 4096;
 const std::string CODEC_MIME_MOCK_00 = "video/codec_mime_00";
-CapabilityData HCODEC_CAP = {
-    .codecName = "video.H.Decoder.Name.02",
+CapabilityData HCODEC_CAP = { .codecName = "video.H.Decoder.Name.02",
     .codecType = AVCODEC_TYPE_VIDEO_DECODER,
-    .bitrate = {1, 40000000},
-    .frameRate = {1, 60},
-    .channels = {1, 30},
-    .alignment = {2, 2},
-    .blockSize = {2, 2},
-    .sampleRate = {1, 2, 3, 4, 5},
+    .bitrate = { 1, 40000000 },
+    .frameRate = { 1, 60 },
+    .channels = { 1, 30 },
+    .alignment = { 2, 2 },
+    .blockSize = { 2, 2 },
+    .sampleRate = { 1, 2, 3, 4, 5 },
     .mimeType = CODEC_MIME_MOCK_00,
     .isVendor = false,
-    .width = {96, 4096},
-    .height = {96, 4096},
-    .pixFormat = {1, 2, 3}
-};
+    .width = { 96, 4096 },
+    .height = { 96, 4096 },
+    .pixFormat = { 1, 2, 3 } };
 
 class AVCodecInfoTest : public testing::Test {
 public:
@@ -62,10 +60,10 @@ public:
 
 class CodecParamCheckerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void){};
-    static void TearDownTestCase(void){};
-    void SetUp(void){};
-    void TearDown(void){};
+    static void SetUpTestCase(void) {};
+    static void TearDownTestCase(void) {};
+    void SetUp(void) {};
+    void TearDown(void) {};
 };
 
 void AVCodecInfoTest::SetUpTestCase(void) {}
@@ -92,7 +90,7 @@ void AVCodecInfoTest::TearDown(void)
  */
 HWTEST_F(AVCodecInfoTest, IsSizeSupported_Invalid_Test_001, TestSize.Level1)
 {
-    videoCaps_->blockPerFrameRange_ = {1000000, INT32_MAX};
+    videoCaps_->blockPerFrameRange_ = { 1000000, INT32_MAX };
     width_ = 720;
     height_ = 720;
     bool ret = videoCaps_->IsSizeSupported(width_, height_);
@@ -105,7 +103,7 @@ HWTEST_F(AVCodecInfoTest, IsSizeSupported_Invalid_Test_001, TestSize.Level1)
  */
 HWTEST_F(AVCodecInfoTest, IsSizeSupported_Invalid_Test_002, TestSize.Level1)
 {
-    videoCaps_->blockPerFrameRange_ = {1000000, 2000000};
+    videoCaps_->blockPerFrameRange_ = { 1000000, 2000000 };
     bool ret = videoCaps_->IsSizeSupported(width_, height_);
     EXPECT_EQ(ret, false);
 }
@@ -116,7 +114,7 @@ HWTEST_F(AVCodecInfoTest, IsSizeSupported_Invalid_Test_002, TestSize.Level1)
  */
 HWTEST_F(AVCodecInfoTest, IsSizeSupported_Invalid_Test_003, TestSize.Level1)
 {
-    videoCaps_->data_->alignment = {0, 2};
+    videoCaps_->data_->alignment = { 0, 2 };
     bool ret = videoCaps_->IsSizeSupported(width_, height_);
     EXPECT_EQ(ret, false);
 }
@@ -127,7 +125,7 @@ HWTEST_F(AVCodecInfoTest, IsSizeSupported_Invalid_Test_003, TestSize.Level1)
  */
 HWTEST_F(AVCodecInfoTest, IsSizeSupported_Invalid_Test_004, TestSize.Level1)
 {
-    videoCaps_->data_->alignment = {2, 0};
+    videoCaps_->data_->alignment = { 2, 0 };
     bool ret = videoCaps_->IsSizeSupported(width_, height_);
     EXPECT_EQ(ret, false);
 }
@@ -138,7 +136,7 @@ HWTEST_F(AVCodecInfoTest, IsSizeSupported_Invalid_Test_004, TestSize.Level1)
  */
 HWTEST_F(AVCodecInfoTest, IsSizeSupported_Invalid_Test_005, TestSize.Level1)
 {
-    videoCaps_->data_->alignment = {3, 2};
+    videoCaps_->data_->alignment = { 3, 2 };
     bool ret = videoCaps_->IsSizeSupported(width_, height_);
     EXPECT_EQ(ret, false);
 }
@@ -149,7 +147,7 @@ HWTEST_F(AVCodecInfoTest, IsSizeSupported_Invalid_Test_005, TestSize.Level1)
  */
 HWTEST_F(AVCodecInfoTest, IsSizeSupported_Invalid_Test_006, TestSize.Level1)
 {
-    videoCaps_->data_->alignment = {2, 3};
+    videoCaps_->data_->alignment = { 2, 3 };
     videoCaps_->IsSizeSupported(width_, height_);
 }
 
@@ -179,7 +177,7 @@ HWTEST_F(AVCodecInfoTest, GetVideoWidthRangeForHeight_Valid_Test_002, TestSize.L
  */
 HWTEST_F(AVCodecInfoTest, GetVideoWidthRangeForHeight_Valid_Test_003, TestSize.Level1)
 {
-    videoCaps_->horizontalBlockRange_ = {0, 0};
+    videoCaps_->horizontalBlockRange_ = { 0, 0 };
     videoCaps_->verticalBlockRange_.minVal = 8192;
     videoCaps_->GetVideoWidthRangeForHeight(height_);
 }
@@ -190,7 +188,7 @@ HWTEST_F(AVCodecInfoTest, GetVideoWidthRangeForHeight_Valid_Test_003, TestSize.L
  */
 HWTEST_F(AVCodecInfoTest, GetVideoWidthRangeForHeight_Valid_Test_004, TestSize.Level1)
 {
-    videoCaps_->horizontalBlockRange_ = {0, 0};
+    videoCaps_->horizontalBlockRange_ = { 0, 0 };
     videoCaps_->verticalBlockRange_.maxVal = 1024;
     videoCaps_->GetVideoWidthRangeForHeight(height_);
 }
@@ -221,7 +219,7 @@ HWTEST_F(AVCodecInfoTest, GetVideoHeightRangeForWidth_Valid_Test_002, TestSize.L
  */
 HWTEST_F(AVCodecInfoTest, GetVideoHeightRangeForWidth_Valid_Test_003, TestSize.Level1)
 {
-    videoCaps_->verticalBlockRange_ = {0, 0};
+    videoCaps_->verticalBlockRange_ = { 0, 0 };
     videoCaps_->horizontalBlockRange_.minVal = 8192;
     videoCaps_->GetVideoHeightRangeForWidth(height_);
 }
@@ -232,7 +230,7 @@ HWTEST_F(AVCodecInfoTest, GetVideoHeightRangeForWidth_Valid_Test_003, TestSize.L
  */
 HWTEST_F(AVCodecInfoTest, GetVideoHeightRangeForWidth_Valid_Test_004, TestSize.Level1)
 {
-    videoCaps_->verticalBlockRange_ = {0, 0};
+    videoCaps_->verticalBlockRange_ = { 0, 0 };
     videoCaps_->horizontalBlockRange_.maxVal = 1024;
     videoCaps_->GetVideoHeightRangeForWidth(height_);
 }
@@ -254,10 +252,9 @@ HWTEST_F(AVCodecInfoTest, GetSupportedFrameRatesFor_Valid_Test_001, TestSize.Lev
  */
 HWTEST_F(AVCodecInfoTest, LoadMPEGLevelParams_Valid_Test_001, TestSize.Level1)
 {
-    videoCaps_->data_->profileLevelsMap.insert(
-        {static_cast<int32_t>(MPEG2_PROFILE_SIMPLE), {MPEG2_LEVEL_ML}});
-    videoCaps_->data_->profileLevelsMap.insert({static_cast<int32_t>(MPEG2_PROFILE_MAIN), {}});
-    videoCaps_->data_->profileLevelsMap.insert({static_cast<int32_t>(MPEG2_PROFILE_422), {}});
+    videoCaps_->data_->profileLevelsMap.insert({ static_cast<int32_t>(MPEG2_PROFILE_SIMPLE), { MPEG2_LEVEL_ML } });
+    videoCaps_->data_->profileLevelsMap.insert({ static_cast<int32_t>(MPEG2_PROFILE_MAIN), {} });
+    videoCaps_->data_->profileLevelsMap.insert({ static_cast<int32_t>(MPEG2_PROFILE_422), {} });
     videoCaps_->LoadMPEGLevelParams(static_cast<std::string>(CodecMimeType::VIDEO_MPEG2));
 }
 
@@ -478,7 +475,7 @@ HWTEST_F(AVCodecInfoTest, DivCeil_Valid_Test_001, TestSize.Level1)
  */
 HWTEST_F(AVCodecInfoTest, GetPreferredFrameRate_Valid_Test_001, TestSize.Level1)
 {
-    videoCaps_->blockPerFrameRange_ = {1000000, 2000000};
+    videoCaps_->blockPerFrameRange_ = { 1000000, 2000000 };
     videoCaps_->blockWidth_ = 0;
     videoCaps_->data_->measuredFrameRate.clear();
     videoCaps_->GetPreferredFrameRate(width_, height_);
@@ -490,9 +487,9 @@ HWTEST_F(AVCodecInfoTest, GetPreferredFrameRate_Valid_Test_001, TestSize.Level1)
  */
 HWTEST_F(AVCodecInfoTest, GetPreferredFrameRate_Valid_Test_002, TestSize.Level1)
 {
-    ImgSize imageSize = {1, DEFAULT_WIDTH / 2};
-    MediaAVCodec::Range range = {1, INT32_MAX};
-    videoCaps_->blockPerFrameRange_ = {1000000, 2000000};
+    ImgSize imageSize = { 1, DEFAULT_WIDTH / 2 };
+    MediaAVCodec::Range range = { 1, INT32_MAX };
+    videoCaps_->blockPerFrameRange_ = { 1000000, 2000000 };
     videoCaps_->blockWidth_ = 0;
     videoCaps_->data_->measuredFrameRate.emplace(imageSize, range);
     videoCaps_->GetPreferredFrameRate(width_, height_);

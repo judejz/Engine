@@ -70,13 +70,13 @@ PngDecoder::~PngDecoder()
     }
 }
 
-void PngDecoder::SetSource(InputDataStream &sourceStream)
+void PngDecoder::SetSource(InputDataStream& sourceStream)
 {
     inputStreamPtr_ = &sourceStream;
     state_ = PngDecodingState::SOURCE_INITED;
 }
 
-uint32_t PngDecoder::GetImageSize(uint32_t index, Size &size)
+uint32_t PngDecoder::GetImageSize(uint32_t index, Size& size)
 {
     // PNG format only supports one picture decoding, index in order to Compatible animation scene.
     if (index >= PNG_IMAGE_NUM) {
@@ -107,7 +107,7 @@ uint32_t PngDecoder::GetImageSize(uint32_t index, Size &size)
     return SUCCESS;
 }
 
-uint32_t PngDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+uint32_t PngDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
 {
     // PNG format only supports one picture decoding, index in order to Compatible animation scene.
     if (index >= PNG_IMAGE_NUM) {
@@ -155,12 +155,12 @@ uint32_t PngDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &
 bool PngDecoder::HasProperty(std::string key)
 {
     if (NINE_PATCH == key) {
-        return static_cast<void *>(ninePatch_.patch_) != nullptr && ninePatch_.patchSize_ != 0;
+        return static_cast<void*>(ninePatch_.patch_) != nullptr && ninePatch_.patchSize_ != 0;
     }
     return false;
 }
 
-uint32_t PngDecoder::Decode(uint32_t index, DecodeContext &context)
+uint32_t PngDecoder::Decode(uint32_t index, DecodeContext& context)
 {
     ImageTrace imageTrace("PngDecoder::Decode, index:%u", index);
     // PNG format only supports one picture decoding, index in order to Compatible animation scene.
@@ -194,7 +194,7 @@ uint32_t PngDecoder::Decode(uint32_t index, DecodeContext &context)
         state_ = PngDecodingState::IMAGE_DECODING;
     }
     // only state PngDecodingState::IMAGE_DECODING can go here.
-    context.ninePatchContext.ninePatch = static_cast<void *>(ninePatch_.patch_);
+    context.ninePatchContext.ninePatch = static_cast<void*>(ninePatch_.patch_);
     context.ninePatchContext.patchSize = ninePatch_.patchSize_;
     uint32_t ret = DoOneTimeDecode(context);
     if (ret == SUCCESS) {
@@ -212,7 +212,7 @@ uint32_t PngDecoder::Decode(uint32_t index, DecodeContext &context)
 }
 
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
-bool AllocBufferForShareType(DecodeContext &context, uint64_t byteCount)
+bool AllocBufferForShareType(DecodeContext& context, uint64_t byteCount)
 {
     if (byteCount == 0) {
         IMAGE_LOGE("alloc output buffer size: 0 error.");
@@ -235,7 +235,7 @@ bool AllocBufferForShareType(DecodeContext &context, uint64_t byteCount)
         return false;
     }
     context.pixelsBuffer.buffer = ptr;
-    void *fdBuffer = new int32_t();
+    void* fdBuffer = new int32_t();
     if (fdBuffer == nullptr) {
         IMAGE_LOGE("new fdBuffer fail");
         ::munmap(ptr, byteCount);
@@ -243,7 +243,7 @@ bool AllocBufferForShareType(DecodeContext &context, uint64_t byteCount)
         context.pixelsBuffer.buffer = nullptr;
         return false;
     }
-    *static_cast<int32_t *>(fdBuffer) = fd;
+    *static_cast<int32_t*>(fdBuffer) = fd;
     context.pixelsBuffer.context = fdBuffer;
     context.pixelsBuffer.bufferSize = byteCount;
     context.allocatorType = AllocatorType::SHARE_MEM_ALLOC;
@@ -251,13 +251,13 @@ bool AllocBufferForShareType(DecodeContext &context, uint64_t byteCount)
     return true;
 }
 
-bool AllocBufferForDmaType(DecodeContext &context, uint64_t byteCount, PngImageInfo pngImageInfo)
+bool AllocBufferForDmaType(DecodeContext& context, uint64_t byteCount, PngImageInfo pngImageInfo)
 {
     sptr<SurfaceBuffer> sb = SurfaceBuffer::Create();
     BufferRequestConfig requestConfig = {
         .width = pngImageInfo.width,
         .height = pngImageInfo.height,
-        .strideAlignment = 0x8, // set 0x8 as default value to alloc SurfaceBufferImpl
+        .strideAlignment = 0x8,                // set 0x8 as default value to alloc SurfaceBufferImpl
         .format = GRAPHIC_PIXEL_FMT_RGBA_8888, // PixelFormat
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
         .timeout = 0,
@@ -284,13 +284,13 @@ bool AllocBufferForDmaType(DecodeContext &context, uint64_t byteCount, PngImageI
     return true;
 }
 
-bool AllocOutBuffer(DecodeContext &context, uint64_t byteCount)
+bool AllocOutBuffer(DecodeContext& context, uint64_t byteCount)
 {
     if (byteCount == 0) {
         IMAGE_LOGE("alloc output buffer size: 0 error.");
         return false;
     }
-    void *outputBuffer = malloc(byteCount);
+    void* outputBuffer = malloc(byteCount);
     if (outputBuffer == nullptr) {
         IMAGE_LOGE("alloc output buffer size:[%{public}llu] error.", static_cast<unsigned long long>(byteCount));
         return false;
@@ -320,13 +320,13 @@ bool AllocOutBuffer(DecodeContext &context, uint64_t byteCount)
 }
 #endif
 
-bool AllocBufferForPlatform(DecodeContext &context, uint64_t byteCount)
+bool AllocBufferForPlatform(DecodeContext& context, uint64_t byteCount)
 {
     if (byteCount == 0) {
         IMAGE_LOGE("alloc output buffer size: 0 error.");
         return false;
     }
-    void *outputBuffer = malloc(byteCount);
+    void* outputBuffer = malloc(byteCount);
     if (outputBuffer == nullptr) {
         IMAGE_LOGE("alloc output buffer size:[%{public}llu] error.", static_cast<unsigned long long>(byteCount));
         return false;
@@ -355,7 +355,7 @@ bool AllocBufferForPlatform(DecodeContext &context, uint64_t byteCount)
     return true;
 }
 
-uint8_t *PngDecoder::AllocOutputBuffer(DecodeContext &context)
+uint8_t* PngDecoder::AllocOutputBuffer(DecodeContext& context)
 {
     if (context.pixelsBuffer.buffer == nullptr) {
         uint64_t byteCount = static_cast<uint64_t>(pngImageInfo_.rowDataSize) * pngImageInfo_.height;
@@ -383,10 +383,10 @@ uint8_t *PngDecoder::AllocOutputBuffer(DecodeContext &context)
         }
 #endif
     }
-    return static_cast<uint8_t *>(context.pixelsBuffer.buffer);
+    return static_cast<uint8_t*>(context.pixelsBuffer.buffer);
 }
 
-uint32_t PngDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context)
+uint32_t PngDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context)
 {
     // PNG format only supports one picture decoding, index in order to Compatible animation scene.
     context.totalProcessProgress = 0;
@@ -417,8 +417,8 @@ uint32_t PngDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext 
         }
     } else {
         if (outputRowsNum_ != pngImageInfo_.height) {
-            IMAGE_LOGD("Incremental decode incomplete, outputRowsNum:%{public}u, height:%{public}u",
-                outputRowsNum_, pngImageInfo_.height);
+            IMAGE_LOGD("Incremental decode incomplete, outputRowsNum:%{public}u, height:%{public}u", outputRowsNum_,
+                pngImageInfo_.height);
         }
         state_ = PngDecodingState::IMAGE_DECODED;
     }
@@ -446,33 +446,33 @@ void PngDecoder::Reset()
 }
 
 // private interface
-bool PngDecoder::ConvertOriginalFormat(png_byte source, png_byte &destination)
+bool PngDecoder::ConvertOriginalFormat(png_byte source, png_byte& destination)
 {
     if (png_get_valid(pngStructPtr_, pngInfoPtr_, PNG_INFO_tRNS)) {
         png_set_tRNS_to_alpha(pngStructPtr_);
     }
     IMAGE_LOGI("color type:[%{public}d]", source);
     switch (source) {
-        case PNG_COLOR_TYPE_PALETTE: {  // value is 3
+        case PNG_COLOR_TYPE_PALETTE: { // value is 3
             png_set_palette_to_rgb(pngStructPtr_);
             destination = PNG_COLOR_TYPE_RGB;
             break;
         }
-        case PNG_COLOR_TYPE_GRAY: {            // value is 0
-            if (pngImageInfo_.bitDepth < 8) {  // 8 is single pixel bit depth
+        case PNG_COLOR_TYPE_GRAY: {           // value is 0
+            if (pngImageInfo_.bitDepth < 8) { // 8 is single pixel bit depth
                 png_set_expand_gray_1_2_4_to_8(pngStructPtr_);
             }
             png_set_gray_to_rgb(pngStructPtr_);
             destination = PNG_COLOR_TYPE_RGB;
             break;
         }
-        case PNG_COLOR_TYPE_GRAY_ALPHA: {  // value is 4
+        case PNG_COLOR_TYPE_GRAY_ALPHA: { // value is 4
             png_set_gray_to_rgb(pngStructPtr_);
             destination = PNG_COLOR_TYPE_RGB;
             break;
         }
         case PNG_COLOR_TYPE_RGB:
-        case PNG_COLOR_TYPE_RGB_ALPHA: {  // value is 6
+        case PNG_COLOR_TYPE_RGB_ALPHA: { // value is 6
             destination = source;
             break;
         }
@@ -485,7 +485,7 @@ bool PngDecoder::ConvertOriginalFormat(png_byte source, png_byte &destination)
     return true;
 }
 
-uint32_t PngDecoder::GetDecodeFormat(PixelFormat format, PixelFormat &outputFormat, AlphaType &alphaType)
+uint32_t PngDecoder::GetDecodeFormat(PixelFormat format, PixelFormat& outputFormat, AlphaType& alphaType)
 {
     png_byte sourceType = png_get_color_type(pngStructPtr_, pngInfoPtr_);
     if ((sourceType & PNG_COLOR_MASK_ALPHA) || png_get_valid(pngStructPtr_, pngInfoPtr_, PNG_INFO_tRNS)) {
@@ -498,48 +498,47 @@ uint32_t PngDecoder::GetDecodeFormat(PixelFormat format, PixelFormat &outputForm
         return ERR_IMAGE_DATA_UNSUPPORT;
     }
     if (format != PixelFormat::RGB_888 && destType == PNG_COLOR_TYPE_RGB) {
-        png_set_add_alpha(pngStructPtr_, 0xff, PNG_FILLER_AFTER);  // 0xffff add the A after RGB.
+        png_set_add_alpha(pngStructPtr_, 0xff, PNG_FILLER_AFTER); // 0xffff add the A after RGB.
     }
     // only support 8 bit depth for each pixel except for RGBA_F16
-    if (format != PixelFormat::RGBA_F16 && pngImageInfo_.bitDepth == 16) {  // 16bit depth
-        pngImageInfo_.bitDepth = 8;  // 8bit depth
+    if (format != PixelFormat::RGBA_F16 && pngImageInfo_.bitDepth == 16) { // 16bit depth
+        pngImageInfo_.bitDepth = 8;                                        // 8bit depth
         png_set_strip_16(pngStructPtr_);
     }
     ChooseFormat(format, outputFormat, destType);
     return SUCCESS;
 }
 
-void PngDecoder::ChooseFormat(PixelFormat format, PixelFormat &outputFormat,
-                              png_byte destType)
+void PngDecoder::ChooseFormat(PixelFormat format, PixelFormat& outputFormat, png_byte destType)
 {
     outputFormat = format;
     switch (format) {
         case PixelFormat::BGRA_8888: {
-            pngImageInfo_.rowDataSize = pngImageInfo_.width * 4;  // 4 is BGRA size
+            pngImageInfo_.rowDataSize = pngImageInfo_.width * 4; // 4 is BGRA size
             png_set_bgr(pngStructPtr_);
             break;
         }
         case PixelFormat::ARGB_8888: {
             png_set_swap_alpha(pngStructPtr_);
-            pngImageInfo_.rowDataSize = pngImageInfo_.width * 4;  // 4 is ARGB size
+            pngImageInfo_.rowDataSize = pngImageInfo_.width * 4; // 4 is ARGB size
             break;
         }
         case PixelFormat::RGB_888: {
             if (destType == PNG_COLOR_TYPE_RGBA) {
                 png_set_strip_alpha(pngStructPtr_);
             }
-            pngImageInfo_.rowDataSize = pngImageInfo_.width * 3;  // 3 is RGB size
+            pngImageInfo_.rowDataSize = pngImageInfo_.width * 3; // 3 is RGB size
             break;
         }
         case PixelFormat::RGBA_F16: {
             png_set_scale_16(pngStructPtr_);
-            pngImageInfo_.rowDataSize = pngImageInfo_.width * 7;  // 7 is RRGGBBA size
+            pngImageInfo_.rowDataSize = pngImageInfo_.width * 7; // 7 is RRGGBBA size
             break;
         }
         case PixelFormat::UNKNOWN:
         case PixelFormat::RGBA_8888:
         default: {
-            pngImageInfo_.rowDataSize = pngImageInfo_.width * 4;  // 4 is RGBA size
+            pngImageInfo_.rowDataSize = pngImageInfo_.width * 4; // 4 is RGBA size
             outputFormat = PixelFormat::RGBA_8888;
             break;
         }
@@ -552,7 +551,7 @@ void PngDecoder::PngErrorExit(png_structp pngPtr, png_const_charp message)
         IMAGE_LOGE("ErrorExit png_structp or error message is null.");
         return;
     }
-    jmp_buf *jmpBuf = &(png_jmpbuf(pngPtr));
+    jmp_buf* jmpBuf = &(png_jmpbuf(pngPtr));
     if (jmpBuf == nullptr) {
         IMAGE_LOGE("jmpBuf exception.");
         return;
@@ -588,8 +587,8 @@ void PngDecoder::PngWarningMessage(png_structp pngPtr, png_const_charp message)
 }
 
 // image incremental decode Interface
-uint32_t PngDecoder::ProcessData(png_structp pngStructPtr, png_infop infoStructPtr, InputDataStream *sourceStream,
-                                 DataStreamBuffer streamData, size_t bufferSize, size_t totalSize)
+uint32_t PngDecoder::ProcessData(png_structp pngStructPtr, png_infop infoStructPtr, InputDataStream* sourceStream,
+    DataStreamBuffer streamData, size_t bufferSize, size_t totalSize)
 {
     if ((pngStructPtr == nullptr) || (infoStructPtr == nullptr) || (sourceStream == nullptr) || (totalSize == 0) ||
         (bufferSize == 0)) {
@@ -601,17 +600,18 @@ uint32_t PngDecoder::ProcessData(png_structp pngStructPtr, png_infop infoStructP
         uint32_t ret = IncrementalRead(sourceStream, readSize, streamData);
         if (ret != SUCCESS) {
             IMAGE_LOGE("ProcessData Read from source stream fail, readSize:%{public}zu, bufferSize:%{public}zu,"
-                "dataSize:%{public}u, totalSize:%{public}zu.", readSize, bufferSize, streamData.dataSize, totalSize);
+                       "dataSize:%{public}u, totalSize:%{public}zu.",
+                readSize, bufferSize, streamData.dataSize, totalSize);
             return ret;
         }
-        png_process_data(pngStructPtr, infoStructPtr, const_cast<png_bytep>(streamData.inputStreamBuffer),
-                         streamData.dataSize);
+        png_process_data(
+            pngStructPtr, infoStructPtr, const_cast<png_bytep>(streamData.inputStreamBuffer), streamData.dataSize);
         totalSize -= streamData.dataSize;
     }
     return SUCCESS;
 }
 
-bool PngDecoder::IsChunk(const png_byte *chunk, const char *flag)
+bool PngDecoder::IsChunk(const png_byte* chunk, const char* flag)
 {
     if (chunk == nullptr || flag == nullptr) {
         IMAGE_LOGE("IsChunk input parameter exception.");
@@ -620,7 +620,7 @@ bool PngDecoder::IsChunk(const png_byte *chunk, const char *flag)
     return memcmp(chunk + CHUNK_DATA_LEN, flag, CHUNK_DATA_LEN) == 0;
 }
 
-bool PngDecoder::GetImageInfo(PngImageInfo &info)
+bool PngDecoder::GetImageInfo(PngImageInfo& info)
 {
     png_uint_32 origWidth = 0;
     png_uint_32 origHeight = 0;
@@ -650,7 +650,7 @@ bool PngDecoder::GetImageInfo(PngImageInfo &info)
     return true;
 }
 
-uint32_t PngDecoder::IncrementalRead(InputDataStream *stream, uint32_t desiredSize, DataStreamBuffer &outData)
+uint32_t PngDecoder::IncrementalRead(InputDataStream* stream, uint32_t desiredSize, DataStreamBuffer& outData)
 {
     if (stream == nullptr) {
         return ERR_IMAGE_SOURCE_DATA_INCOMPLETE;
@@ -674,7 +674,7 @@ uint32_t PngDecoder::IncrementalRead(InputDataStream *stream, uint32_t desiredSi
     return SUCCESS;
 }
 
-uint32_t PngDecoder::GetImageIdatSize(InputDataStream *stream)
+uint32_t PngDecoder::GetImageIdatSize(InputDataStream* stream)
 {
     uint32_t ret = 0;
     DataStreamBuffer readData;
@@ -684,7 +684,7 @@ uint32_t PngDecoder::GetImageIdatSize(InputDataStream *stream)
         if (ret != SUCCESS) {
             break;
         }
-        png_byte *chunk = const_cast<png_byte *>(readData.inputStreamBuffer);
+        png_byte* chunk = const_cast<png_byte*>(readData.inputStreamBuffer);
         if (chunk == nullptr) {
             ret = ERR_MEDIA_NULL_POINTER;
             IMAGE_LOGE("chunk cast failed, ret:%{public}u", ret);
@@ -712,7 +712,7 @@ uint32_t PngDecoder::GetImageIdatSize(InputDataStream *stream)
     return ret;
 }
 
-uint32_t PngDecoder::ReadIncrementalHead(InputDataStream *stream, PngImageInfo &info)
+uint32_t PngDecoder::ReadIncrementalHead(InputDataStream* stream, PngImageInfo& info)
 {
     if (stream == nullptr) {
         IMAGE_LOGE("read incremental head input data is null!");
@@ -725,7 +725,7 @@ uint32_t PngDecoder::ReadIncrementalHead(InputDataStream *stream, PngImageInfo &
     }
     stream->Seek(pos);
     // set the exception handle
-    jmp_buf *jmpBuf = &(png_jmpbuf(pngStructPtr_));
+    jmp_buf* jmpBuf = &(png_jmpbuf(pngStructPtr_));
     if ((jmpBuf == nullptr) || setjmp(*jmpBuf)) {
         IMAGE_LOGE("read incremental head PNG decode head exception.");
         return ERR_IMAGE_DECODE_HEAD_ABNORMAL;
@@ -733,7 +733,7 @@ uint32_t PngDecoder::ReadIncrementalHead(InputDataStream *stream, PngImageInfo &
 
     DataStreamBuffer readData;
     if (!decodeHeadFlag_) {
-        png_set_keep_unknown_chunks(pngStructPtr_, PNG_HANDLE_CHUNK_ALWAYS, (png_byte *)"", 0);
+        png_set_keep_unknown_chunks(pngStructPtr_, PNG_HANDLE_CHUNK_ALWAYS, (png_byte*)"", 0);
         png_set_read_user_chunk_fn(pngStructPtr_, static_cast<png_voidp>(&ninePatch_), ReadUserChunk);
         png_set_progressive_read_fn(pngStructPtr_, nullptr, nullptr, nullptr, nullptr);
         uint32_t ret = IncrementalRead(stream, static_cast<uint32_t>(CHUNK_SIZE), readData);
@@ -758,12 +758,12 @@ uint32_t PngDecoder::ReadIncrementalHead(InputDataStream *stream, PngImageInfo &
 void PngDecoder::SaveRows(png_bytep row, png_uint_32 rowNum)
 {
     if (rowNum != outputRowsNum_ || pngImageInfo_.height < rowNum) {
-        IMAGE_LOGE("AllRowsCallback exception, rowNum:%{public}u, outputRowsNum:%{public}u, height:%{public}u.",
-            rowNum, outputRowsNum_, pngImageInfo_.height);
+        IMAGE_LOGE("AllRowsCallback exception, rowNum:%{public}u, outputRowsNum:%{public}u, height:%{public}u.", rowNum,
+            outputRowsNum_, pngImageInfo_.height);
         return;
     }
     outputRowsNum_++;
-    uint8_t *offset = pixelsData_ + rowNum * pngImageInfo_.rowDataSize;
+    uint8_t* offset = pixelsData_ + rowNum * pngImageInfo_.rowDataSize;
     uint32_t offsetSize = (pngImageInfo_.height - rowNum) * pngImageInfo_.rowDataSize;
     errno_t ret = memcpy_s(offset, offsetSize, row, pngImageInfo_.rowDataSize);
     if (ret != 0) {
@@ -780,8 +780,7 @@ void PngDecoder::SaveInterlacedRows(png_bytep row, png_uint_32 rowNum, int pass)
         return;
     }
     if (rowNum < firstRow_ || rowNum > lastRow_ || interlacedComplete_) {
-        IMAGE_LOGE("ignore this row, rowNum:%{public}u,InterlacedComplete:%{public}u.", rowNum,
-            interlacedComplete_);
+        IMAGE_LOGE("ignore this row, rowNum:%{public}u,InterlacedComplete:%{public}u.", rowNum, interlacedComplete_);
         return;
     }
     png_bytep oldRow = pixelsData_ + (rowNum - firstRow_) * pngImageInfo_.rowDataSize;
@@ -796,21 +795,21 @@ void PngDecoder::SaveInterlacedRows(png_bytep row, png_uint_32 rowNum, int pass)
     if (pass == 0) {
         // The first pass initializes all rows.
         if (outputRowsNum_ == rowNum - firstRow_) {
-            IMAGE_LOGI("rowNum(%{public}u) - firstRow(%{public}u) = outputRow(%{public}u)", rowNum, firstRow_,
-                outputRowsNum_);
+            IMAGE_LOGI(
+                "rowNum(%{public}u) - firstRow(%{public}u) = outputRow(%{public}u)", rowNum, firstRow_, outputRowsNum_);
             return;
         }
         outputRowsNum_++;
     } else {
         if (outputRowsNum_ == lastRow_ - firstRow_ + 1) {
-            IMAGE_LOGI("lastRow_(%{public}u) + firstRow(%{public}u) + 1 = outputRow(%{public}u)", lastRow_,
-                firstRow_, outputRowsNum_);
+            IMAGE_LOGI("lastRow_(%{public}u) + firstRow(%{public}u) + 1 = outputRow(%{public}u)", lastRow_, firstRow_,
+                outputRowsNum_);
             return;
         }
         if (pngImageInfo_.numberPasses - 1 == pass && rowNum == lastRow_) {
             // Last pass, and we have read all of the rows we care about.
-            IMAGE_LOGI("last pass:%{public}d, numberPasses:%{public}d, rowNum:%{public}d, lastRow:%{public}d.",
-                pass, pngImageInfo_.numberPasses, rowNum, lastRow_);
+            IMAGE_LOGI("last pass:%{public}d, numberPasses:%{public}d, rowNum:%{public}d, lastRow:%{public}d.", pass,
+                pngImageInfo_.numberPasses, rowNum, lastRow_);
             interlacedComplete_ = true;
         }
     }
@@ -822,7 +821,7 @@ void PngDecoder::GetAllRows(png_structp pngPtr, png_bytep row, png_uint_32 rowNu
         IMAGE_LOGE("get decode rows exception, rowNum:%{public}u.", rowNum);
         return;
     }
-    PngDecoder *decoder = static_cast<PngDecoder *>(png_get_progressive_ptr(pngPtr));
+    PngDecoder* decoder = static_cast<PngDecoder*>(png_get_progressive_ptr(pngPtr));
     if (decoder == nullptr) {
         IMAGE_LOGE("get all rows fail, get decoder is null.");
         return;
@@ -836,7 +835,7 @@ void PngDecoder::GetInterlacedRows(png_structp pngPtr, png_bytep row, png_uint_3
         IMAGE_LOGD("get decode rows exception, rowNum:%{public}u.", rowNum);
         return;
     }
-    PngDecoder *decoder = static_cast<PngDecoder *>(png_get_progressive_ptr(pngPtr));
+    PngDecoder* decoder = static_cast<PngDecoder*>(png_get_progressive_ptr(pngPtr));
     if (decoder == nullptr) {
         IMAGE_LOGE("get all rows fail, get decoder is null.");
         return;
@@ -846,17 +845,17 @@ void PngDecoder::GetInterlacedRows(png_structp pngPtr, png_bytep row, png_uint_3
 
 int32_t PngDecoder::ReadUserChunk(png_structp png_ptr, png_unknown_chunkp chunk)
 {
-    NinePatchListener *chunkReader = static_cast<NinePatchListener *>(png_get_user_chunk_ptr(png_ptr));
+    NinePatchListener* chunkReader = static_cast<NinePatchListener*>(png_get_user_chunk_ptr(png_ptr));
     if (chunkReader == nullptr) {
         IMAGE_LOGE("chunk header is null.");
         return ERR_IMAGE_DECODE_ABNORMAL;
     }
-    return chunkReader->ReadChunk(reinterpret_cast<const char *>(chunk->name), chunk->data, chunk->size)
+    return chunkReader->ReadChunk(reinterpret_cast<const char*>(chunk->name), chunk->data, chunk->size)
                ? SUCCESS
                : ERR_IMAGE_DECODE_ABNORMAL;
 }
 
-uint32_t PngDecoder::PushAllToDecode(InputDataStream *stream, size_t bufferSize, size_t length)
+uint32_t PngDecoder::PushAllToDecode(InputDataStream* stream, size_t bufferSize, size_t length)
 {
     if (stream == nullptr || bufferSize == 0 || length == 0) {
         IMAGE_LOGE("iend process input exception, bufferSize:%{public}zu, length:%{public}zu.", bufferSize, length);
@@ -876,7 +875,7 @@ uint32_t PngDecoder::PushAllToDecode(InputDataStream *stream, size_t bufferSize,
             IMAGE_LOGE("set iend mode Read chunk fail,ret:%{public}u", ret);
             break;
         }
-        png_byte *chunk = const_cast<png_byte *>(ReadData.inputStreamBuffer);
+        png_byte* chunk = const_cast<png_byte*>(ReadData.inputStreamBuffer);
         if (chunk == nullptr) {
             ret = ERR_MEDIA_NULL_POINTER;
             IMAGE_LOGE("chunk cast fail, ret:%{public}u", ret);
@@ -896,7 +895,7 @@ uint32_t PngDecoder::PushAllToDecode(InputDataStream *stream, size_t bufferSize,
     return ret;
 }
 
-uint32_t PngDecoder::IncrementalReadRows(InputDataStream *stream)
+uint32_t PngDecoder::IncrementalReadRows(InputDataStream* stream)
 {
     if (stream == nullptr) {
         IMAGE_LOGE("input data is null!");
@@ -907,7 +906,7 @@ uint32_t PngDecoder::IncrementalReadRows(InputDataStream *stream)
         return ERR_IMAGE_INVALID_PARAMETER;
     }
     // set the exception handle
-    jmp_buf *jmpBuf = &(png_jmpbuf(pngStructPtr_));
+    jmp_buf* jmpBuf = &(png_jmpbuf(pngStructPtr_));
     if ((jmpBuf == nullptr) || setjmp(*jmpBuf)) {
         IMAGE_LOGE("[IncrementalReadRows]PNG decode exception.");
         return ERR_IMAGE_DECODE_ABNORMAL;
@@ -918,7 +917,7 @@ uint32_t PngDecoder::IncrementalReadRows(InputDataStream *stream)
             png_set_progressive_read_fn(pngStructPtr_, this, nullptr, GetAllRows, nullptr);
         } else {
             png_set_progressive_read_fn(pngStructPtr_, this, nullptr, GetInterlacedRows, nullptr);
-            lastRow_ = pngImageInfo_.height > 0 ? pngImageInfo_.height - 1 : 0;  // decode begin to 0
+            lastRow_ = pngImageInfo_.height > 0 ? pngImageInfo_.height - 1 : 0; // decode begin to 0
         }
         png_byte idat[] = { 0, 0, 0, 0, 'I', 'D', 'A', 'T' };
         png_save_uint_32(idat, idatLength_);
@@ -937,14 +936,14 @@ uint32_t PngDecoder::IncrementalReadRows(InputDataStream *stream)
     }
     uint32_t ret = PushCurrentToDecode(stream);
     if (ret != SUCCESS) {
-        IMAGE_LOGE("push stream to decode fail, ret:%{public}u, idatLen:%{public}zu, incrementalLen:%{public}zu.",
-            ret, idatLength_, incrementalLength_);
+        IMAGE_LOGE("push stream to decode fail, ret:%{public}u, idatLen:%{public}zu, incrementalLen:%{public}zu.", ret,
+            idatLength_, incrementalLength_);
         return ret;
     }
     return SUCCESS;
 }
 
-uint32_t PngDecoder::PushCurrentToDecode(InputDataStream *stream)
+uint32_t PngDecoder::PushCurrentToDecode(InputDataStream* stream)
 {
     if (stream == nullptr) {
         IMAGE_LOGE("push current stream to decode input data is null!");
@@ -974,7 +973,7 @@ uint32_t PngDecoder::PushCurrentToDecode(InputDataStream *stream)
             IMAGE_LOGD("set iend mode Read chunk fail,ret:%{public}u", ret);
             break;
         }
-        png_byte *chunk = const_cast<png_byte *>(ReadData.inputStreamBuffer);
+        png_byte* chunk = const_cast<png_byte*>(ReadData.inputStreamBuffer);
         if (chunk == nullptr) {
             ret = ERR_MEDIA_NULL_POINTER;
             IMAGE_LOGE("chunk is nullptr, ret:%{public}u", ret);
@@ -1032,7 +1031,7 @@ uint32_t PngDecoder::DecodeHeader()
     return SUCCESS;
 }
 
-uint32_t PngDecoder::ConfigInfo(const PixelDecodeOptions &opts)
+uint32_t PngDecoder::ConfigInfo(const PixelDecodeOptions& opts)
 {
     uint32_t ret = SUCCESS;
     bool isComeNinePatchRGB565 = false;
@@ -1052,7 +1051,7 @@ uint32_t PngDecoder::ConfigInfo(const PixelDecodeOptions &opts)
     }
 
     // get the libpng interface exception.
-    jmp_buf *jmpBuf = &(png_jmpbuf(pngStructPtr_));
+    jmp_buf* jmpBuf = &(png_jmpbuf(pngStructPtr_));
     if ((jmpBuf == nullptr) || setjmp(*jmpBuf)) {
         IMAGE_LOGE("config decoding info fail.");
         return ERR_IMAGE_DATA_ABNORMAL;
@@ -1061,13 +1060,13 @@ uint32_t PngDecoder::ConfigInfo(const PixelDecodeOptions &opts)
     return SUCCESS;
 }
 
-uint32_t PngDecoder::DoOneTimeDecode(DecodeContext &context)
+uint32_t PngDecoder::DoOneTimeDecode(DecodeContext& context)
 {
     if (idatLength_ <= 0) {
         IMAGE_LOGE("normal decode the image source incomplete.");
         return ERR_IMAGE_SOURCE_DATA_INCOMPLETE;
     }
-    jmp_buf *jmpBuf = &(png_jmpbuf(pngStructPtr_));
+    jmp_buf* jmpBuf = &(png_jmpbuf(pngStructPtr_));
     if ((jmpBuf == nullptr) || setjmp(*jmpBuf)) {
         IMAGE_LOGE("decode the image fail.");
         return ERR_IMAGE_DECODE_ABNORMAL;
@@ -1093,7 +1092,7 @@ bool PngDecoder::FinishOldDecompress()
         return true;
     }
 
-    InputDataStream *temp = inputStreamPtr_;
+    InputDataStream* temp = inputStreamPtr_;
     Reset();
     inputStreamPtr_ = temp;
     // destroy the png decode struct
@@ -1123,7 +1122,7 @@ bool PngDecoder::InitPnglib()
     return true;
 }
 
-void PngDecoder::DealNinePatch(const PixelDecodeOptions &opts)
+void PngDecoder::DealNinePatch(const PixelDecodeOptions& opts)
 {
     if (ninePatch_.patch_ != nullptr) {
         if (opts.desiredSize.width > 0 && opts.desiredSize.height > 0) {

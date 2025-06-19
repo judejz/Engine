@@ -25,13 +25,9 @@ using namespace std;
 using namespace OHOS;
 using namespace OHOS::Media;
 
-PlayerSetVolumeFuzzer::PlayerSetVolumeFuzzer()
-{
-}
+PlayerSetVolumeFuzzer::PlayerSetVolumeFuzzer() {}
 
-PlayerSetVolumeFuzzer::~PlayerSetVolumeFuzzer()
-{
-}
+PlayerSetVolumeFuzzer::~PlayerSetVolumeFuzzer() {}
 
 namespace OHOS {
 namespace Media {
@@ -53,13 +49,13 @@ bool PlayerSetVolumeFuzzer::FuzzSetVolume(uint8_t* data, size_t size)
     sleep(1);
     player_->Play();
     if (size >= sizeof(float)) {
-        player_->SetVolume(*reinterpret_cast<float *>(data), *reinterpret_cast<float *>(data));
+        player_->SetVolume(*reinterpret_cast<float*>(data), *reinterpret_cast<float*>(data));
         sleep(1);
     }
     player_->Release();
     return true;
 }
-}
+} // namespace Media
 
 bool FuzzPlayerSetVolume(uint8_t* data, size_t size)
 {
@@ -70,7 +66,7 @@ bool FuzzPlayerSetVolume(uint8_t* data, size_t size)
     }
     return player->FuzzSetVolume(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
@@ -79,4 +75,3 @@ extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
     FuzzPlayerSetVolume(data, size);
     return 0;
 }
-

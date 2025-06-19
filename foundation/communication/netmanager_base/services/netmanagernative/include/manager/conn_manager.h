@@ -117,8 +117,8 @@ public:
      *
      * @return Returns 0, successfully add an interface to a network, otherwise it will fail
      */
-    int32_t AddInterfaceToNetwork(int32_t netId, std::string &interafceName,
-                                  NetManagerStandard::NetBearType netBearerType = NetManagerStandard::BEARER_DEFAULT);
+    int32_t AddInterfaceToNetwork(int32_t netId, std::string& interafceName,
+        NetManagerStandard::NetBearType netBearerType = NetManagerStandard::BEARER_DEFAULT);
 
     /**
      * Remove an interface to a network. The interface must be assigned to the specified network
@@ -128,7 +128,7 @@ public:
      *
      * @return Returns 0, successfully remove an interface to a network, otherwise it will fail
      */
-    int32_t RemoveInterfaceFromNetwork(int32_t netId, std::string &interafceName);
+    int32_t RemoveInterfaceFromNetwork(int32_t netId, std::string& interafceName);
 
     /**
      * Reinit route when netmanager restart
@@ -213,7 +213,7 @@ public:
      *
      * @return Returns 0, successfully set the uids for specific network, otherwise it will fail
      */
-    int32_t AddUidsToNetwork(int32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges);
+    int32_t AddUidsToNetwork(int32_t netId, const std::vector<NetManagerStandard::UidRange>& uidRanges);
 
     /**
      * Remove uids from virtual network
@@ -223,14 +223,14 @@ public:
      *
      * @return Returns 0, successfully remove the uids for specific network, otherwise it will fail
      */
-    int32_t RemoveUidsFromNetwork(int32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges);
+    int32_t RemoveUidsFromNetwork(int32_t netId, const std::vector<NetManagerStandard::UidRange>& uidRanges);
 
     /**
      * Get the Dump Infos object
      *
      * @param infos The output message
      */
-    void GetDumpInfos(std::string &infos);
+    void GetDumpInfos(std::string& infos);
 
     /**
      * Set the policy to access the network of the specified application.
@@ -239,8 +239,8 @@ public:
      * @param policy - the network access policy of application. For details, see {@link NetworkAccessPolicy}.
      * @return Returns 0, successfully set the network access policy for application, otherwise it will fail
      */
-    int32_t SetNetworkAccessPolicy(uint32_t uid, NetManagerStandard::NetworkAccessPolicy policy, bool reconfirmFlag,
-                                   bool isBroker);
+    int32_t SetNetworkAccessPolicy(
+        uint32_t uid, NetManagerStandard::NetworkAccessPolicy policy, bool reconfirmFlag, bool isBroker);
     int32_t DeleteNetworkAccessPolicy(uint32_t uid);
     int32_t NotifyNetBearerTypeChange(std::set<NetManagerStandard::NetBearType> bearerTypes);
 
@@ -251,7 +251,7 @@ private:
     SafeMap<int32_t, std::shared_ptr<NetsysNetwork>> networks_;
     std::mutex interfaceNameMutex_;
     std::tuple<bool, std::shared_ptr<NetsysNetwork>> FindNetworkById(int32_t netId);
-    int32_t GetNetworkForInterface(int32_t netId, std::string &interfaceName);
+    int32_t GetNetworkForInterface(int32_t netId, std::string& interfaceName);
     RouteManager::TableType GetTableType(int32_t netId);
 };
 } // namespace nmd

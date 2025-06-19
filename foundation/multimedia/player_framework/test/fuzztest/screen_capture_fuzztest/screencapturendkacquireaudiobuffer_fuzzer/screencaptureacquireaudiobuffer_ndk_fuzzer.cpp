@@ -27,35 +27,21 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureAcquireAudioBufferNdkFuzzer::ScreenCaptureAcquireAudioBufferNdkFuzzer()
-{
-}
+ScreenCaptureAcquireAudioBufferNdkFuzzer::ScreenCaptureAcquireAudioBufferNdkFuzzer() {}
 
-ScreenCaptureAcquireAudioBufferNdkFuzzer::~ScreenCaptureAcquireAudioBufferNdkFuzzer()
-{
-}
+ScreenCaptureAcquireAudioBufferNdkFuzzer::~ScreenCaptureAcquireAudioBufferNdkFuzzer() {}
 
-void SetConfig(OH_AVScreenCaptureConfig &config)
+void SetConfig(OH_AVScreenCaptureConfig& config)
 {
-    OH_AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = OH_SOURCE_DEFAULT
-    };
+    OH_AudioCaptureInfo miccapinfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_SOURCE_DEFAULT };
 
     OH_VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1280, .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
     };
 
-    OH_AudioInfo audioinfo = {
-        .micCapInfo = miccapinfo
-    };
+    OH_AudioInfo audioinfo = { .micCapInfo = miccapinfo };
 
-    OH_VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
+    OH_VideoInfo videoinfo = { .videoCapInfo = videocapinfo };
 
     config = {
         .captureMode = OH_CAPTURE_HOME_SCREEN,
@@ -65,7 +51,7 @@ void SetConfig(OH_AVScreenCaptureConfig &config)
     };
 }
 
-bool ScreenCaptureAcquireAudioBufferNdkFuzzer::FuzzScreenCaptureAcquireAudioBufferNdk(uint8_t *data, size_t size)
+bool ScreenCaptureAcquireAudioBufferNdkFuzzer::FuzzScreenCaptureAcquireAudioBufferNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return false;
@@ -75,7 +61,7 @@ bool ScreenCaptureAcquireAudioBufferNdkFuzzer::FuzzScreenCaptureAcquireAudioBuff
     OH_AVScreenCaptureConfig config;
     SetConfig(config);
     constexpr int32_t audioSourceTypesList = 5;
-    OH_AudioBuffer *audioBuffer = static_cast<OH_AudioBuffer*>(malloc(sizeof(OH_AudioBuffer)));
+    OH_AudioBuffer* audioBuffer = static_cast<OH_AudioBuffer*>(malloc(sizeof(OH_AudioBuffer)));
     if (audioBuffer == nullptr) {
         cout << "audio buffer is nullptr" << endl;
         return false;
@@ -101,7 +87,7 @@ bool ScreenCaptureAcquireAudioBufferNdkFuzzer::FuzzScreenCaptureAcquireAudioBuff
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureAcquireAudioBufferNdk(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureAcquireAudioBufferNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -113,7 +99,7 @@ bool FuzzTestScreenCaptureAcquireAudioBufferNdk(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestScreenCaptureAcquireAudioBufferNdk(data, size);

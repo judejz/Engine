@@ -88,8 +88,7 @@ map<pair<ContentType, StreamUsage>, AudioStreamType> AudioStreamCollector::Creat
     return streamMap;
 }
 
-AudioStreamCollector::AudioStreamCollector() : audioSystemMgr_
-    (AudioSystemManager::GetInstance())
+AudioStreamCollector::AudioStreamCollector() : audioSystemMgr_(AudioSystemManager::GetInstance())
 {
     audioPolicyServerHandler_ = DelayedSingleton<AudioPolicyServerHandler>::GetInstance();
     audioConcurrencyService_ = std::make_shared<AudioConcurrencyService>();
@@ -104,14 +103,14 @@ AudioStreamCollector::~AudioStreamCollector()
     AUDIO_INFO_LOG("~AudioStreamCollector()");
 }
 
-int32_t AudioStreamCollector::AddRendererStream(AudioStreamChangeInfo &streamChangeInfo)
+int32_t AudioStreamCollector::AddRendererStream(AudioStreamChangeInfo& streamChangeInfo)
 {
     AUDIO_INFO_LOG("Add playback client uid %{public}d sessionId %{public}d",
         streamChangeInfo.audioRendererChangeInfo.clientUID, streamChangeInfo.audioRendererChangeInfo.sessionId);
 
-    rendererStatequeue_.insert({{streamChangeInfo.audioRendererChangeInfo.clientUID,
-        streamChangeInfo.audioRendererChangeInfo.sessionId},
-        streamChangeInfo.audioRendererChangeInfo.rendererState});
+    rendererStatequeue_.insert(
+        { { streamChangeInfo.audioRendererChangeInfo.clientUID, streamChangeInfo.audioRendererChangeInfo.sessionId },
+            streamChangeInfo.audioRendererChangeInfo.rendererState });
 
     unique_ptr<AudioRendererChangeInfo> rendererChangeInfo = make_unique<AudioRendererChangeInfo>();
     if (!rendererChangeInfo) {
@@ -136,8 +135,8 @@ int32_t AudioStreamCollector::AddRendererStream(AudioStreamChangeInfo &streamCha
     return SUCCESS;
 }
 
-void AudioStreamCollector::GetRendererStreamInfo(AudioStreamChangeInfo &streamChangeInfo,
-    AudioRendererChangeInfo &rendererInfo)
+void AudioStreamCollector::GetRendererStreamInfo(
+    AudioStreamChangeInfo& streamChangeInfo, AudioRendererChangeInfo& rendererInfo)
 {
     for (auto it = audioRendererChangeInfos_.begin(); it != audioRendererChangeInfos_.end(); it++) {
         if ((*it)->clientUID == streamChangeInfo.audioRendererChangeInfo.clientUID &&
@@ -148,8 +147,8 @@ void AudioStreamCollector::GetRendererStreamInfo(AudioStreamChangeInfo &streamCh
     }
 }
 
-void AudioStreamCollector::GetCapturerStreamInfo(AudioStreamChangeInfo &streamChangeInfo,
-    AudioCapturerChangeInfo &capturerInfo)
+void AudioStreamCollector::GetCapturerStreamInfo(
+    AudioStreamChangeInfo& streamChangeInfo, AudioCapturerChangeInfo& capturerInfo)
 {
     for (auto it = audioCapturerChangeInfos_.begin(); it != audioCapturerChangeInfos_.end(); it++) {
         if ((*it)->clientUID == streamChangeInfo.audioCapturerChangeInfo.clientUID &&
@@ -160,13 +159,12 @@ void AudioStreamCollector::GetCapturerStreamInfo(AudioStreamChangeInfo &streamCh
     }
 }
 
-int32_t AudioStreamCollector::GetPipeType(const int32_t sessionId, AudioPipeType &pipeType)
+int32_t AudioStreamCollector::GetPipeType(const int32_t sessionId, AudioPipeType& pipeType)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    const auto &it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
-        [&sessionId](const std::unique_ptr<AudioRendererChangeInfo> &changeInfo) {
-            return changeInfo->sessionId == sessionId;
-        });
+    const auto& it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
+        [&sessionId](
+            const std::unique_ptr<AudioRendererChangeInfo>& changeInfo) { return changeInfo->sessionId == sessionId; });
     if (it == audioRendererChangeInfos_.end()) {
         AUDIO_WARNING_LOG("invalid session id: %{public}d", sessionId);
         return ERROR;
@@ -178,8 +176,8 @@ int32_t AudioStreamCollector::GetPipeType(const int32_t sessionId, AudioPipeType
 
 bool AudioStreamCollector::ExistStreamForPipe(AudioPipeType pipeType)
 {
-    const auto &it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
-        [&pipeType](const std::unique_ptr<AudioRendererChangeInfo> &changeInfo) {
+    const auto& it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
+        [&pipeType](const std::unique_ptr<AudioRendererChangeInfo>& changeInfo) {
             return changeInfo->rendererInfo.pipeType == pipeType;
         });
     if (it == audioRendererChangeInfos_.end()) {
@@ -188,13 +186,12 @@ bool AudioStreamCollector::ExistStreamForPipe(AudioPipeType pipeType)
     return true;
 }
 
-int32_t AudioStreamCollector::GetRendererDeviceInfo(const int32_t sessionId, DeviceInfo &outputDeviceInfo)
+int32_t AudioStreamCollector::GetRendererDeviceInfo(const int32_t sessionId, DeviceInfo& outputDeviceInfo)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    const auto &it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
-        [&sessionId](const std::unique_ptr<AudioRendererChangeInfo> &changeInfo) {
-            return changeInfo->sessionId == sessionId;
-        });
+    const auto& it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
+        [&sessionId](
+            const std::unique_ptr<AudioRendererChangeInfo>& changeInfo) { return changeInfo->sessionId == sessionId; });
     if (it == audioRendererChangeInfos_.end()) {
         AUDIO_WARNING_LOG("invalid session id: %{public}d", sessionId);
         return ERROR;
@@ -203,14 +200,14 @@ int32_t AudioStreamCollector::GetRendererDeviceInfo(const int32_t sessionId, Dev
     return SUCCESS;
 }
 
-int32_t AudioStreamCollector::AddCapturerStream(AudioStreamChangeInfo &streamChangeInfo)
+int32_t AudioStreamCollector::AddCapturerStream(AudioStreamChangeInfo& streamChangeInfo)
 {
     AUDIO_INFO_LOG("Add recording client uid %{public}d sessionId %{public}d",
         streamChangeInfo.audioCapturerChangeInfo.clientUID, streamChangeInfo.audioCapturerChangeInfo.sessionId);
 
-    capturerStatequeue_.insert({{streamChangeInfo.audioCapturerChangeInfo.clientUID,
-        streamChangeInfo.audioCapturerChangeInfo.sessionId},
-        streamChangeInfo.audioCapturerChangeInfo.capturerState});
+    capturerStatequeue_.insert(
+        { { streamChangeInfo.audioCapturerChangeInfo.clientUID, streamChangeInfo.audioCapturerChangeInfo.sessionId },
+            streamChangeInfo.audioCapturerChangeInfo.capturerState });
 
     unique_ptr<AudioCapturerChangeInfo> capturerChangeInfo = make_unique<AudioCapturerChangeInfo>();
     if (!capturerChangeInfo) {
@@ -234,8 +231,8 @@ int32_t AudioStreamCollector::AddCapturerStream(AudioStreamChangeInfo &streamCha
     return SUCCESS;
 }
 
-int32_t AudioStreamCollector::RegisterTracker(AudioMode &mode, AudioStreamChangeInfo &streamChangeInfo,
-    const sptr<IRemoteObject> &object)
+int32_t AudioStreamCollector::RegisterTracker(
+    AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo, const sptr<IRemoteObject>& object)
 {
     AUDIO_DEBUG_LOG("RegisterTracker mode %{public}d", mode);
 
@@ -251,18 +248,18 @@ int32_t AudioStreamCollector::RegisterTracker(AudioMode &mode, AudioStreamChange
     }
 
     sptr<IStandardClientTracker> listener = iface_cast<IStandardClientTracker>(object);
-    CHECK_AND_RETURN_RET_LOG(listener != nullptr,
-        ERR_INVALID_PARAM, "AudioStreamCollector: client tracker obj cast failed");
+    CHECK_AND_RETURN_RET_LOG(
+        listener != nullptr, ERR_INVALID_PARAM, "AudioStreamCollector: client tracker obj cast failed");
     std::shared_ptr<AudioClientTracker> callback = std::make_shared<ClientTrackerCallbackListener>(listener);
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr,
-        ERR_INVALID_PARAM, "AudioStreamCollector: failed to create tracker cb obj");
+    CHECK_AND_RETURN_RET_LOG(
+        callback != nullptr, ERR_INVALID_PARAM, "AudioStreamCollector: failed to create tracker cb obj");
     clientTracker_[clientId] = callback;
     WriterStreamChangeSysEvent(mode, streamChangeInfo);
     return SUCCESS;
 }
 
-void AudioStreamCollector::SetRendererStreamParam(AudioStreamChangeInfo &streamChangeInfo,
-    unique_ptr<AudioRendererChangeInfo> &rendererChangeInfo)
+void AudioStreamCollector::SetRendererStreamParam(
+    AudioStreamChangeInfo& streamChangeInfo, unique_ptr<AudioRendererChangeInfo>& rendererChangeInfo)
 {
     rendererChangeInfo->createrUID = streamChangeInfo.audioRendererChangeInfo.createrUID;
     rendererChangeInfo->clientUID = streamChangeInfo.audioRendererChangeInfo.clientUID;
@@ -276,8 +273,8 @@ void AudioStreamCollector::SetRendererStreamParam(AudioStreamChangeInfo &streamC
     rendererChangeInfo->prerunningState = streamChangeInfo.audioRendererChangeInfo.prerunningState;
 }
 
-void AudioStreamCollector::SetCapturerStreamParam(AudioStreamChangeInfo &streamChangeInfo,
-    unique_ptr<AudioCapturerChangeInfo> &capturerChangeInfo)
+void AudioStreamCollector::SetCapturerStreamParam(
+    AudioStreamChangeInfo& streamChangeInfo, unique_ptr<AudioCapturerChangeInfo>& capturerChangeInfo)
 {
     capturerChangeInfo->createrUID = streamChangeInfo.audioCapturerChangeInfo.createrUID;
     capturerChangeInfo->clientUID = streamChangeInfo.audioCapturerChangeInfo.clientUID;
@@ -318,10 +315,10 @@ void AudioStreamCollector::ResetCapturerStreamDeviceInfo(const AudioDeviceDescri
     }
 }
 
-bool AudioStreamCollector::CheckRendererStateInfoChanged(AudioStreamChangeInfo &streamChangeInfo)
+bool AudioStreamCollector::CheckRendererStateInfoChanged(AudioStreamChangeInfo& streamChangeInfo)
 {
     if (rendererStatequeue_.find(make_pair(streamChangeInfo.audioRendererChangeInfo.clientUID,
-        streamChangeInfo.audioRendererChangeInfo.sessionId)) != rendererStatequeue_.end()) {
+            streamChangeInfo.audioRendererChangeInfo.sessionId)) != rendererStatequeue_.end()) {
         if (streamChangeInfo.audioRendererChangeInfo.rendererState ==
             rendererStatequeue_[make_pair(streamChangeInfo.audioRendererChangeInfo.clientUID,
                 streamChangeInfo.audioRendererChangeInfo.sessionId)]) {
@@ -334,13 +331,12 @@ bool AudioStreamCollector::CheckRendererStateInfoChanged(AudioStreamChangeInfo &
     return true;
 }
 
-bool AudioStreamCollector::CheckRendererInfoChanged(AudioStreamChangeInfo &streamChangeInfo)
+bool AudioStreamCollector::CheckRendererInfoChanged(AudioStreamChangeInfo& streamChangeInfo)
 {
     int32_t sessionId = streamChangeInfo.audioRendererChangeInfo.sessionId;
-    const auto &it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
-        [&sessionId](const std::unique_ptr<AudioRendererChangeInfo> &changeInfo) {
-            return changeInfo->sessionId == sessionId;
-        });
+    const auto& it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
+        [&sessionId](
+            const std::unique_ptr<AudioRendererChangeInfo>& changeInfo) { return changeInfo->sessionId == sessionId; });
     if (it == audioRendererChangeInfos_.end()) {
         return true;
     }
@@ -357,7 +353,7 @@ bool AudioStreamCollector::CheckRendererInfoChanged(AudioStreamChangeInfo &strea
     return changed;
 }
 
-int32_t AudioStreamCollector::UpdateRendererStream(AudioStreamChangeInfo &streamChangeInfo)
+int32_t AudioStreamCollector::UpdateRendererStream(AudioStreamChangeInfo& streamChangeInfo)
 {
     AUDIO_INFO_LOG("UpdateRendererStream client %{public}d state %{public}d session %{public}d",
         streamChangeInfo.audioRendererChangeInfo.clientUID, streamChangeInfo.audioRendererChangeInfo.rendererState,
@@ -379,8 +375,8 @@ int32_t AudioStreamCollector::UpdateRendererStream(AudioStreamChangeInfo &stream
                 audioRendererChangeInfo.sessionId);
 
             unique_ptr<AudioRendererChangeInfo> rendererChangeInfo = make_unique<AudioRendererChangeInfo>();
-            CHECK_AND_RETURN_RET_LOG(rendererChangeInfo != nullptr, ERR_MEMORY_ALLOC_FAILED,
-                "Memory Allocation Failed");
+            CHECK_AND_RETURN_RET_LOG(
+                rendererChangeInfo != nullptr, ERR_MEMORY_ALLOC_FAILED, "Memory Allocation Failed");
             SetRendererStreamParam(streamChangeInfo, rendererChangeInfo);
             rendererChangeInfo->channelCount = (*it)->channelCount;
             if (rendererChangeInfo->outputDeviceInfo.deviceType == DEVICE_TYPE_INVALID) {
@@ -396,8 +392,8 @@ int32_t AudioStreamCollector::UpdateRendererStream(AudioStreamChangeInfo &stream
 
             if (streamChangeInfo.audioRendererChangeInfo.rendererState == RENDERER_RELEASED) {
                 audioRendererChangeInfos_.erase(it);
-                rendererStatequeue_.erase(make_pair(audioRendererChangeInfo.clientUID,
-                    audioRendererChangeInfo.sessionId));
+                rendererStatequeue_.erase(
+                    make_pair(audioRendererChangeInfo.clientUID, audioRendererChangeInfo.sessionId));
                 clientTracker_.erase(audioRendererChangeInfo.sessionId);
             }
             return SUCCESS;
@@ -409,8 +405,7 @@ int32_t AudioStreamCollector::UpdateRendererStream(AudioStreamChangeInfo &stream
     return SUCCESS;
 }
 
-
-int32_t AudioStreamCollector::UpdateRendererStreamInternal(AudioStreamChangeInfo &streamChangeInfo)
+int32_t AudioStreamCollector::UpdateRendererStreamInternal(AudioStreamChangeInfo& streamChangeInfo)
 {
     // Update the renderer internal info in audioRendererChangeInfos_
     for (auto it = audioRendererChangeInfos_.begin(); it != audioRendererChangeInfos_.end(); it++) {
@@ -428,14 +423,14 @@ int32_t AudioStreamCollector::UpdateRendererStreamInternal(AudioStreamChangeInfo
     return ERROR;
 }
 
-int32_t AudioStreamCollector::UpdateCapturerStream(AudioStreamChangeInfo &streamChangeInfo)
+int32_t AudioStreamCollector::UpdateCapturerStream(AudioStreamChangeInfo& streamChangeInfo)
 {
     AUDIO_INFO_LOG("UpdateCapturerStream client %{public}d state %{public}d session %{public}d",
         streamChangeInfo.audioCapturerChangeInfo.clientUID, streamChangeInfo.audioCapturerChangeInfo.capturerState,
         streamChangeInfo.audioCapturerChangeInfo.sessionId);
 
     if (capturerStatequeue_.find(make_pair(streamChangeInfo.audioCapturerChangeInfo.clientUID,
-        streamChangeInfo.audioCapturerChangeInfo.sessionId)) != capturerStatequeue_.end()) {
+            streamChangeInfo.audioCapturerChangeInfo.sessionId)) != capturerStatequeue_.end()) {
         if (streamChangeInfo.audioCapturerChangeInfo.capturerState ==
             capturerStatequeue_[make_pair(streamChangeInfo.audioCapturerChangeInfo.clientUID,
                 streamChangeInfo.audioCapturerChangeInfo.sessionId)]) {
@@ -453,12 +448,11 @@ int32_t AudioStreamCollector::UpdateCapturerStream(AudioStreamChangeInfo &stream
                 streamChangeInfo.audioCapturerChangeInfo.capturerState;
 
             AUDIO_DEBUG_LOG("Session is updated for client %{public}d session %{public}d",
-                streamChangeInfo.audioCapturerChangeInfo.clientUID,
-                streamChangeInfo.audioCapturerChangeInfo.sessionId);
+                streamChangeInfo.audioCapturerChangeInfo.clientUID, streamChangeInfo.audioCapturerChangeInfo.sessionId);
 
             unique_ptr<AudioCapturerChangeInfo> capturerChangeInfo = make_unique<AudioCapturerChangeInfo>();
-            CHECK_AND_RETURN_RET_LOG(capturerChangeInfo != nullptr,
-                ERR_MEMORY_ALLOC_FAILED, "CapturerChangeInfo Memory Allocation Failed");
+            CHECK_AND_RETURN_RET_LOG(
+                capturerChangeInfo != nullptr, ERR_MEMORY_ALLOC_FAILED, "CapturerChangeInfo Memory Allocation Failed");
             SetCapturerStreamParam(streamChangeInfo, capturerChangeInfo);
             if (capturerChangeInfo->inputDeviceInfo.deviceType == DEVICE_TYPE_INVALID) {
                 streamChangeInfo.audioCapturerChangeInfo.inputDeviceInfo = (*it)->inputDeviceInfo;
@@ -468,10 +462,10 @@ int32_t AudioStreamCollector::UpdateCapturerStream(AudioStreamChangeInfo &stream
             if (audioPolicyServerHandler_ != nullptr) {
                 audioPolicyServerHandler_->SendCapturerInfoEvent(audioCapturerChangeInfos_);
             }
-            if (streamChangeInfo.audioCapturerChangeInfo.capturerState ==  CAPTURER_RELEASED) {
+            if (streamChangeInfo.audioCapturerChangeInfo.capturerState == CAPTURER_RELEASED) {
                 audioCapturerChangeInfos_.erase(it);
-                capturerStatequeue_.erase(make_pair(audioCapturerChangeInfo.clientUID,
-                    audioCapturerChangeInfo.sessionId));
+                capturerStatequeue_.erase(
+                    make_pair(audioCapturerChangeInfo.clientUID, audioCapturerChangeInfo.sessionId));
                 clientTracker_.erase(audioCapturerChangeInfo.sessionId);
             }
             return SUCCESS;
@@ -482,7 +476,7 @@ int32_t AudioStreamCollector::UpdateCapturerStream(AudioStreamChangeInfo &stream
     return SUCCESS;
 }
 
-int32_t AudioStreamCollector::UpdateRendererDeviceInfo(DeviceInfo &outputDeviceInfo)
+int32_t AudioStreamCollector::UpdateRendererDeviceInfo(DeviceInfo& outputDeviceInfo)
 {
     bool deviceInfoUpdated = false;
 
@@ -505,7 +499,7 @@ int32_t AudioStreamCollector::UpdateRendererDeviceInfo(DeviceInfo &outputDeviceI
     return SUCCESS;
 }
 
-int32_t AudioStreamCollector::UpdateCapturerDeviceInfo(DeviceInfo &inputDeviceInfo)
+int32_t AudioStreamCollector::UpdateCapturerDeviceInfo(DeviceInfo& inputDeviceInfo)
 {
     bool deviceInfoUpdated = false;
 
@@ -525,8 +519,8 @@ int32_t AudioStreamCollector::UpdateCapturerDeviceInfo(DeviceInfo &inputDeviceIn
     return SUCCESS;
 }
 
-int32_t AudioStreamCollector::UpdateRendererDeviceInfo(int32_t clientUID, int32_t sessionId,
-    DeviceInfo &outputDeviceInfo)
+int32_t AudioStreamCollector::UpdateRendererDeviceInfo(
+    int32_t clientUID, int32_t sessionId, DeviceInfo& outputDeviceInfo)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
     bool deviceInfoUpdated = false;
@@ -556,8 +550,8 @@ int32_t AudioStreamCollector::UpdateRendererPipeInfo(const int32_t sessionId, co
 
     for (auto it = audioRendererChangeInfos_.begin(); it != audioRendererChangeInfos_.end(); it++) {
         if ((*it)->sessionId == sessionId && (*it)->rendererInfo.pipeType != pipeType) {
-            AUDIO_INFO_LOG("sessionId %{public}d update pipeType: old %{public}d, new %{public}d",
-                sessionId, (*it)->rendererInfo.pipeType, pipeType);
+            AUDIO_INFO_LOG("sessionId %{public}d update pipeType: old %{public}d, new %{public}d", sessionId,
+                (*it)->rendererInfo.pipeType, pipeType);
             (*it)->rendererInfo.pipeType = pipeType;
             pipeTypeUpdated = true;
         }
@@ -572,8 +566,8 @@ int32_t AudioStreamCollector::UpdateRendererPipeInfo(const int32_t sessionId, co
     return SUCCESS;
 }
 
-int32_t AudioStreamCollector::UpdateCapturerDeviceInfo(int32_t clientUID, int32_t sessionId,
-    DeviceInfo &inputDeviceInfo)
+int32_t AudioStreamCollector::UpdateCapturerDeviceInfo(
+    int32_t clientUID, int32_t sessionId, DeviceInfo& inputDeviceInfo)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
     bool deviceInfoUpdated = false;
@@ -594,7 +588,7 @@ int32_t AudioStreamCollector::UpdateCapturerDeviceInfo(int32_t clientUID, int32_
     return SUCCESS;
 }
 
-int32_t AudioStreamCollector::UpdateTracker(const AudioMode &mode, DeviceInfo &deviceInfo)
+int32_t AudioStreamCollector::UpdateTracker(const AudioMode& mode, DeviceInfo& deviceInfo)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
     if (mode == AUDIO_MODE_PLAYBACK) {
@@ -606,21 +600,21 @@ int32_t AudioStreamCollector::UpdateTracker(const AudioMode &mode, DeviceInfo &d
     return SUCCESS;
 }
 
-int32_t AudioStreamCollector::UpdateTracker(AudioMode &mode, AudioStreamChangeInfo &streamChangeInfo)
+int32_t AudioStreamCollector::UpdateTracker(AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
     // update the stream change info
     if (mode == AUDIO_MODE_PLAYBACK) {
         UpdateRendererStream(streamChangeInfo);
     } else {
-    // mode = AUDIO_MODE_RECORD
+        // mode = AUDIO_MODE_RECORD
         UpdateCapturerStream(streamChangeInfo);
     }
     WriterStreamChangeSysEvent(mode, streamChangeInfo);
     return SUCCESS;
 }
 
-int32_t AudioStreamCollector::UpdateTrackerInternal(AudioMode &mode, AudioStreamChangeInfo &streamChangeInfo)
+int32_t AudioStreamCollector::UpdateTrackerInternal(AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
     // update the stream change internal info
@@ -649,7 +643,7 @@ AudioStreamType AudioStreamCollector::GetStreamType(int32_t sessionId)
 {
     AudioStreamType streamType = STREAM_MUSIC;
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    for (const auto &changeInfo : audioRendererChangeInfos_) {
+    for (const auto& changeInfo : audioRendererChangeInfos_) {
         if (changeInfo->sessionId == sessionId) {
             streamType = GetStreamType(changeInfo->rendererInfo.contentType, changeInfo->rendererInfo.streamUsage);
         }
@@ -660,10 +654,9 @@ AudioStreamType AudioStreamCollector::GetStreamType(int32_t sessionId)
 bool AudioStreamCollector::IsOffloadAllowed(const int32_t sessionId)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    const auto &it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
-        [&sessionId](const std::unique_ptr<AudioRendererChangeInfo> &changeInfo) {
-            return changeInfo->sessionId == sessionId;
-        });
+    const auto& it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
+        [&sessionId](
+            const std::unique_ptr<AudioRendererChangeInfo>& changeInfo) { return changeInfo->sessionId == sessionId; });
     if (it == audioRendererChangeInfos_.end()) {
         AUDIO_WARNING_LOG("invalid session id: %{public}d", sessionId);
         return false;
@@ -675,10 +668,9 @@ int32_t AudioStreamCollector::GetChannelCount(int32_t sessionId)
 {
     int32_t channelCount = 0;
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    const auto &it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
-        [&sessionId](const std::unique_ptr<AudioRendererChangeInfo> &changeInfo) {
-            return changeInfo->sessionId == sessionId;
-        });
+    const auto& it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
+        [&sessionId](
+            const std::unique_ptr<AudioRendererChangeInfo>& changeInfo) { return changeInfo->sessionId == sessionId; });
     if (it != audioRendererChangeInfos_.end()) {
         channelCount = (*it)->channelCount;
     }
@@ -686,10 +678,10 @@ int32_t AudioStreamCollector::GetChannelCount(int32_t sessionId)
 }
 
 int32_t AudioStreamCollector::GetCurrentRendererChangeInfos(
-    std::vector<unique_ptr<AudioRendererChangeInfo>> &rendererChangeInfos)
+    std::vector<unique_ptr<AudioRendererChangeInfo>>& rendererChangeInfos)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    for (const auto &changeInfo : audioRendererChangeInfos_) {
+    for (const auto& changeInfo : audioRendererChangeInfos_) {
         rendererChangeInfos.push_back(make_unique<AudioRendererChangeInfo>(*changeInfo));
     }
     AUDIO_DEBUG_LOG("GetCurrentRendererChangeInfos returned");
@@ -698,11 +690,11 @@ int32_t AudioStreamCollector::GetCurrentRendererChangeInfos(
 }
 
 int32_t AudioStreamCollector::GetCurrentCapturerChangeInfos(
-    std::vector<unique_ptr<AudioCapturerChangeInfo>> &capturerChangeInfos)
+    std::vector<unique_ptr<AudioCapturerChangeInfo>>& capturerChangeInfos)
 {
     AUDIO_DEBUG_LOG("GetCurrentCapturerChangeInfos");
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    for (const auto &changeInfo : audioCapturerChangeInfos_) {
+    for (const auto& changeInfo : audioCapturerChangeInfos_) {
         capturerChangeInfos.push_back(make_unique<AudioCapturerChangeInfo>(*changeInfo));
         AUDIO_DEBUG_LOG("GetCurrentCapturerChangeInfos returned");
     }
@@ -715,7 +707,7 @@ void AudioStreamCollector::RegisteredRendererTrackerClientDied(const int32_t uid
     int32_t sessionID = -1;
     auto audioRendererBegin = audioRendererChangeInfos_.begin();
     while (audioRendererBegin != audioRendererChangeInfos_.end()) {
-        const auto &audioRendererChangeInfo = *audioRendererBegin;
+        const auto& audioRendererChangeInfo = *audioRendererBegin;
         if (audioRendererChangeInfo == nullptr ||
             (audioRendererChangeInfo->clientUID != uid && audioRendererChangeInfo->createrUID != uid)) {
             audioRendererBegin++;
@@ -728,8 +720,7 @@ void AudioStreamCollector::RegisteredRendererTrackerClientDied(const int32_t uid
             audioPolicyServerHandler_->SendRendererInfoEvent(audioRendererChangeInfos_);
         }
         AudioSpatializationService::GetAudioSpatializationService().UpdateRendererInfo(audioRendererChangeInfos_);
-        rendererStatequeue_.erase(make_pair(audioRendererChangeInfo->clientUID,
-            audioRendererChangeInfo->sessionId));
+        rendererStatequeue_.erase(make_pair(audioRendererChangeInfo->clientUID, audioRendererChangeInfo->sessionId));
 
         auto temp = audioRendererBegin;
         audioRendererBegin = audioRendererChangeInfos_.erase(temp);
@@ -744,7 +735,7 @@ void AudioStreamCollector::RegisteredCapturerTrackerClientDied(const int32_t uid
     int32_t sessionID = -1;
     auto audioCapturerBegin = audioCapturerChangeInfos_.begin();
     while (audioCapturerBegin != audioCapturerChangeInfos_.end()) {
-        const auto &audioCapturerChangeInfo = *audioCapturerBegin;
+        const auto& audioCapturerChangeInfo = *audioCapturerBegin;
         if (audioCapturerChangeInfo == nullptr ||
             (audioCapturerChangeInfo->clientUID != uid && audioCapturerChangeInfo->createrUID != uid)) {
             audioCapturerBegin++;
@@ -756,8 +747,7 @@ void AudioStreamCollector::RegisteredCapturerTrackerClientDied(const int32_t uid
         if (audioPolicyServerHandler_ != nullptr) {
             audioPolicyServerHandler_->SendCapturerInfoEvent(audioCapturerChangeInfos_);
         }
-        capturerStatequeue_.erase(make_pair(audioCapturerChangeInfo->clientUID,
-            audioCapturerChangeInfo->sessionId));
+        capturerStatequeue_.erase(make_pair(audioCapturerChangeInfo->clientUID, audioCapturerChangeInfo->sessionId));
         auto temp = audioCapturerBegin;
         audioCapturerBegin = audioCapturerChangeInfos_.erase(temp);
         if ((sessionID != -1) && clientTracker_.erase(sessionID)) {
@@ -792,29 +782,27 @@ int32_t AudioStreamCollector::GetUid(int32_t sessionId)
 {
     int32_t defaultUid = -1;
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    const auto &it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
-        [&sessionId](const std::unique_ptr<AudioRendererChangeInfo> &changeInfo) {
-            return changeInfo->sessionId == sessionId;
-        });
+    const auto& it = std::find_if(audioRendererChangeInfos_.begin(), audioRendererChangeInfos_.end(),
+        [&sessionId](
+            const std::unique_ptr<AudioRendererChangeInfo>& changeInfo) { return changeInfo->sessionId == sessionId; });
     if (it != audioRendererChangeInfos_.end()) {
         defaultUid = (*it)->createrUID;
     }
     return defaultUid;
 }
 
-int32_t AudioStreamCollector::UpdateStreamState(int32_t clientUid,
-    StreamSetStateEventInternal &streamSetStateEventInternal)
+int32_t AudioStreamCollector::UpdateStreamState(
+    int32_t clientUid, StreamSetStateEventInternal& streamSetStateEventInternal)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    for (const auto &changeInfo : audioRendererChangeInfos_) {
+    for (const auto& changeInfo : audioRendererChangeInfos_) {
         if (changeInfo->clientUID == clientUid &&
             streamSetStateEventInternal.streamUsage == changeInfo->rendererInfo.streamUsage) {
-            AUDIO_INFO_LOG("UpdateStreamState Found matching uid=%{public}d and usage=%{public}d",
-                clientUid, streamSetStateEventInternal.streamUsage);
+            AUDIO_INFO_LOG("UpdateStreamState Found matching uid=%{public}d and usage=%{public}d", clientUid,
+                streamSetStateEventInternal.streamUsage);
             std::shared_ptr<AudioClientTracker> callback = clientTracker_[changeInfo->sessionId];
             if (callback == nullptr) {
-                AUDIO_ERR_LOG("UpdateStreamState callback failed sId:%{public}d",
-                    changeInfo->sessionId);
+                AUDIO_ERR_LOG("UpdateStreamState callback failed sId:%{public}d", changeInfo->sessionId);
                 continue;
             }
             if (streamSetStateEventInternal.streamSetState == StreamSetState::STREAM_PAUSE) {
@@ -832,12 +820,12 @@ bool AudioStreamCollector::IsStreamActive(AudioStreamType volumeType)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
     bool result = false;
-    for (auto &changeInfo: audioRendererChangeInfos_) {
+    for (auto& changeInfo : audioRendererChangeInfos_) {
         if (changeInfo->rendererState != RENDERER_RUNNING) {
             continue;
         }
-        AudioStreamType rendererVolumeType = GetVolumeTypeFromContentUsage((changeInfo->rendererInfo).contentType,
-            (changeInfo->rendererInfo).streamUsage);
+        AudioStreamType rendererVolumeType = GetVolumeTypeFromContentUsage(
+            (changeInfo->rendererInfo).contentType, (changeInfo->rendererInfo).streamUsage);
         if (rendererVolumeType == volumeType) {
             // An active stream has been found, return true directly.
             return true;
@@ -851,26 +839,27 @@ int32_t AudioStreamCollector::GetRunningStream(AudioStreamType certainType, int3
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
     int32_t runningStream = -1;
     if ((certainType == STREAM_DEFAULT) && (certainChannelCount == 0)) {
-        for (auto &changeInfo : audioRendererChangeInfos_) {
+        for (auto& changeInfo : audioRendererChangeInfos_) {
             if (changeInfo->rendererState == RENDERER_RUNNING) {
                 runningStream = changeInfo->sessionId;
                 break;
             }
         }
     } else if (certainChannelCount == 0) {
-        for (auto &changeInfo : audioRendererChangeInfos_) {
+        for (auto& changeInfo : audioRendererChangeInfos_) {
             if ((changeInfo->rendererState == RENDERER_RUNNING) &&
-                    (certainType == GetStreamType(changeInfo->rendererInfo.contentType,
-                    changeInfo->rendererInfo.streamUsage))) {
+                (certainType ==
+                    GetStreamType(changeInfo->rendererInfo.contentType, changeInfo->rendererInfo.streamUsage))) {
                 runningStream = changeInfo->sessionId;
                 break;
             }
         }
     } else {
-        for (auto &changeInfo : audioRendererChangeInfos_) {
+        for (auto& changeInfo : audioRendererChangeInfos_) {
             if ((changeInfo->rendererState == RENDERER_RUNNING) &&
-                    (certainType == GetStreamType(changeInfo->rendererInfo.contentType,
-                    changeInfo->rendererInfo.streamUsage)) && (certainChannelCount == changeInfo->channelCount)) {
+                (certainType ==
+                    GetStreamType(changeInfo->rendererInfo.contentType, changeInfo->rendererInfo.streamUsage)) &&
+                (certainChannelCount == changeInfo->channelCount)) {
                 runningStream = changeInfo->sessionId;
                 break;
             }
@@ -943,11 +932,10 @@ AudioStreamType AudioStreamCollector::GetStreamTypeFromSourceType(SourceType sou
 int32_t AudioStreamCollector::SetLowPowerVolume(int32_t streamId, float volume)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    CHECK_AND_RETURN_RET_LOG(!(clientTracker_.count(streamId) == 0),
-        ERR_INVALID_PARAM, "SetLowPowerVolume streamId invalid.");
+    CHECK_AND_RETURN_RET_LOG(
+        !(clientTracker_.count(streamId) == 0), ERR_INVALID_PARAM, "SetLowPowerVolume streamId invalid.");
     std::shared_ptr<AudioClientTracker> callback = clientTracker_[streamId];
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr,
-        ERR_INVALID_PARAM, "SetLowPowerVolume callback failed");
+    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "SetLowPowerVolume callback failed");
     callback->SetLowPowerVolumeImpl(volume);
     return SUCCESS;
 }
@@ -956,12 +944,10 @@ float AudioStreamCollector::GetLowPowerVolume(int32_t streamId)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
     float ret = 1.0; // invalue volume
-    CHECK_AND_RETURN_RET_LOG(!(clientTracker_.count(streamId) == 0),
-        ret, "GetLowPowerVolume streamId invalid.");
+    CHECK_AND_RETURN_RET_LOG(!(clientTracker_.count(streamId) == 0), ret, "GetLowPowerVolume streamId invalid.");
     float volume;
     std::shared_ptr<AudioClientTracker> callback = clientTracker_[streamId];
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr,
-        ret, "GetLowPowerVolume callback failed");
+    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ret, "GetLowPowerVolume callback failed");
     callback->GetLowPowerVolumeImpl(volume);
     return volume;
 }
@@ -971,8 +957,8 @@ int32_t AudioStreamCollector::SetOffloadMode(int32_t streamId, int32_t state, bo
     std::shared_ptr<AudioClientTracker> callback;
     {
         std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-        CHECK_AND_RETURN_RET_LOG(!(clientTracker_.count(streamId) == 0),
-            ERR_INVALID_PARAM, "streamId (%{public}d) invalid.", streamId);
+        CHECK_AND_RETURN_RET_LOG(
+            !(clientTracker_.count(streamId) == 0), ERR_INVALID_PARAM, "streamId (%{public}d) invalid.", streamId);
         callback = clientTracker_[streamId];
         CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "callback failed");
     }
@@ -985,8 +971,8 @@ int32_t AudioStreamCollector::UnsetOffloadMode(int32_t streamId)
     std::shared_ptr<AudioClientTracker> callback;
     {
         std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-        CHECK_AND_RETURN_RET_LOG(!(clientTracker_.count(streamId) == 0),
-            ERR_INVALID_PARAM, "streamId (%{public}d) invalid.", streamId);
+        CHECK_AND_RETURN_RET_LOG(
+            !(clientTracker_.count(streamId) == 0), ERR_INVALID_PARAM, "streamId (%{public}d) invalid.", streamId);
         callback = clientTracker_[streamId];
         CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "callback failed");
     }
@@ -1000,11 +986,10 @@ float AudioStreamCollector::GetSingleStreamVolume(int32_t streamId)
     {
         std::lock_guard<std::mutex> lock(streamsInfoMutex_);
         float ret = 1.0; // invalue volume
-        CHECK_AND_RETURN_RET_LOG(!(clientTracker_.count(streamId) == 0),
-            ret, "GetSingleStreamVolume streamId invalid.");
+        CHECK_AND_RETURN_RET_LOG(
+            !(clientTracker_.count(streamId) == 0), ret, "GetSingleStreamVolume streamId invalid.");
         callback = clientTracker_[streamId];
-        CHECK_AND_RETURN_RET_LOG(callback != nullptr,
-            ret, "GetSingleStreamVolume callback failed");
+        CHECK_AND_RETURN_RET_LOG(callback != nullptr, ret, "GetSingleStreamVolume callback failed");
     }
     float volume;
     callback->GetSingleStreamVolumeImpl(volume);
@@ -1038,7 +1023,7 @@ int32_t AudioStreamCollector::UpdateCapturerInfoMuteStatus(int32_t uid, bool mut
     return SUCCESS;
 }
 
-int32_t AudioStreamCollector::SetAudioConcurrencyCallback(const uint32_t sessionID, const sptr<IRemoteObject> &object)
+int32_t AudioStreamCollector::SetAudioConcurrencyCallback(const uint32_t sessionID, const sptr<IRemoteObject>& object)
 {
     return audioConcurrencyService_->SetAudioConcurrencyCallback(sessionID, object);
 }
@@ -1048,14 +1033,14 @@ int32_t AudioStreamCollector::UnsetAudioConcurrencyCallback(const uint32_t sessi
     return audioConcurrencyService_->UnsetAudioConcurrencyCallback(sessionID);
 }
 
-int32_t AudioStreamCollector::ActivateAudioConcurrency(const AudioPipeType &pipeType)
+int32_t AudioStreamCollector::ActivateAudioConcurrency(const AudioPipeType& pipeType)
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    return audioConcurrencyService_->ActivateAudioConcurrency(pipeType,
-        audioRendererChangeInfos_, audioCapturerChangeInfos_);
+    return audioConcurrencyService_->ActivateAudioConcurrency(
+        pipeType, audioRendererChangeInfos_, audioCapturerChangeInfos_);
 }
 
-void AudioStreamCollector::WriterStreamChangeSysEvent(AudioMode &mode, AudioStreamChangeInfo &streamChangeInfo)
+void AudioStreamCollector::WriterStreamChangeSysEvent(AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo)
 {
     if (mode == AUDIO_MODE_PLAYBACK) {
         WriterRenderStreamChangeSysEvent(streamChangeInfo);
@@ -1064,23 +1049,22 @@ void AudioStreamCollector::WriterStreamChangeSysEvent(AudioMode &mode, AudioStre
     }
 }
 
-void AudioStreamCollector::WriterRenderStreamChangeSysEvent(AudioStreamChangeInfo &streamChangeInfo)
+void AudioStreamCollector::WriterRenderStreamChangeSysEvent(AudioStreamChangeInfo& streamChangeInfo)
 {
     bool isOutput = true;
-    AudioStreamType streamType = GetVolumeTypeFromContentUsage(
-        streamChangeInfo.audioRendererChangeInfo.rendererInfo.contentType,
-        streamChangeInfo.audioRendererChangeInfo.rendererInfo.streamUsage);
+    AudioStreamType streamType =
+        GetVolumeTypeFromContentUsage(streamChangeInfo.audioRendererChangeInfo.rendererInfo.contentType,
+            streamChangeInfo.audioRendererChangeInfo.rendererInfo.streamUsage);
     uint64_t transactionId = audioSystemMgr_->GetTransactionId(
         streamChangeInfo.audioRendererChangeInfo.outputDeviceInfo.deviceType, OUTPUT_DEVICE);
 
-    uint8_t effectChainType = EFFECT_CHAIN_TYPE_MAP.count(
-        streamChangeInfo.audioRendererChangeInfo.rendererInfo.sceneType) ?
-        EFFECT_CHAIN_TYPE_MAP.at(streamChangeInfo.audioRendererChangeInfo.rendererInfo.sceneType) :
-        EFFECT_CHAIN_TYPE_MAP.at("UNKNOWN");
+    uint8_t effectChainType =
+        EFFECT_CHAIN_TYPE_MAP.count(streamChangeInfo.audioRendererChangeInfo.rendererInfo.sceneType)
+            ? EFFECT_CHAIN_TYPE_MAP.at(streamChangeInfo.audioRendererChangeInfo.rendererInfo.sceneType)
+            : EFFECT_CHAIN_TYPE_MAP.at("UNKNOWN");
 
     std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-        Media::MediaMonitor::AUDIO, Media::MediaMonitor::STREAM_CHANGE,
-        Media::MediaMonitor::BEHAVIOR_EVENT);
+        Media::MediaMonitor::AUDIO, Media::MediaMonitor::STREAM_CHANGE, Media::MediaMonitor::BEHAVIOR_EVENT);
     bean->Add("ISOUTPUT", isOutput ? 1 : 0);
     bean->Add("STREAMID", streamChangeInfo.audioRendererChangeInfo.sessionId);
     bean->Add("UID", streamChangeInfo.audioRendererChangeInfo.clientUID);
@@ -1100,22 +1084,21 @@ void AudioStreamCollector::WriterRenderStreamChangeSysEvent(AudioStreamChangeInf
     Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
 }
 
-void AudioStreamCollector::WriterCaptureStreamChangeSysEvent(AudioStreamChangeInfo &streamChangeInfo)
+void AudioStreamCollector::WriterCaptureStreamChangeSysEvent(AudioStreamChangeInfo& streamChangeInfo)
 {
     bool isOutput = false;
-    AudioStreamType streamType = GetStreamTypeFromSourceType(
-        streamChangeInfo.audioCapturerChangeInfo.capturerInfo.sourceType);
+    AudioStreamType streamType =
+        GetStreamTypeFromSourceType(streamChangeInfo.audioCapturerChangeInfo.capturerInfo.sourceType);
     uint64_t transactionId = audioSystemMgr_->GetTransactionId(
         streamChangeInfo.audioCapturerChangeInfo.inputDeviceInfo.deviceType, INPUT_DEVICE);
 
-    uint8_t effectChainType = EFFECT_CHAIN_TYPE_MAP.count(
-        streamChangeInfo.audioCapturerChangeInfo.capturerInfo.sceneType) ?
-        EFFECT_CHAIN_TYPE_MAP.at(streamChangeInfo.audioCapturerChangeInfo.capturerInfo.sceneType) :
-        EFFECT_CHAIN_TYPE_MAP.at("UNKNOWN");
+    uint8_t effectChainType =
+        EFFECT_CHAIN_TYPE_MAP.count(streamChangeInfo.audioCapturerChangeInfo.capturerInfo.sceneType)
+            ? EFFECT_CHAIN_TYPE_MAP.at(streamChangeInfo.audioCapturerChangeInfo.capturerInfo.sceneType)
+            : EFFECT_CHAIN_TYPE_MAP.at("UNKNOWN");
 
     std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-        Media::MediaMonitor::AUDIO, Media::MediaMonitor::STREAM_CHANGE,
-        Media::MediaMonitor::BEHAVIOR_EVENT);
+        Media::MediaMonitor::AUDIO, Media::MediaMonitor::STREAM_CHANGE, Media::MediaMonitor::BEHAVIOR_EVENT);
     bean->Add("ISOUTPUT", isOutput ? 1 : 0);
     bean->Add("STREAMID", streamChangeInfo.audioCapturerChangeInfo.sessionId);
     bean->Add("UID", streamChangeInfo.audioCapturerChangeInfo.clientUID);
@@ -1136,23 +1119,20 @@ void AudioStreamCollector::WriterCaptureStreamChangeSysEvent(AudioStreamChangeIn
     Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
 }
 
-
 void AudioStreamCollector::WriteRenderStreamReleaseSysEvent(
-    const std::unique_ptr<AudioRendererChangeInfo> &audioRendererChangeInfo)
+    const std::unique_ptr<AudioRendererChangeInfo>& audioRendererChangeInfo)
 {
-    AudioStreamType streamType = GetVolumeTypeFromContentUsage(audioRendererChangeInfo->rendererInfo.contentType,
-        audioRendererChangeInfo->rendererInfo.streamUsage);
-    uint64_t transactionId = audioSystemMgr_->GetTransactionId(
-        audioRendererChangeInfo->outputDeviceInfo.deviceType, OUTPUT_DEVICE);
+    AudioStreamType streamType = GetVolumeTypeFromContentUsage(
+        audioRendererChangeInfo->rendererInfo.contentType, audioRendererChangeInfo->rendererInfo.streamUsage);
+    uint64_t transactionId =
+        audioSystemMgr_->GetTransactionId(audioRendererChangeInfo->outputDeviceInfo.deviceType, OUTPUT_DEVICE);
 
-    uint8_t effectChainType = EFFECT_CHAIN_TYPE_MAP.count(
-        audioRendererChangeInfo->rendererInfo.sceneType) ?
-        EFFECT_CHAIN_TYPE_MAP.at(audioRendererChangeInfo->rendererInfo.sceneType) :
-        EFFECT_CHAIN_TYPE_MAP.at("UNKNOWN");
+    uint8_t effectChainType = EFFECT_CHAIN_TYPE_MAP.count(audioRendererChangeInfo->rendererInfo.sceneType)
+                                  ? EFFECT_CHAIN_TYPE_MAP.at(audioRendererChangeInfo->rendererInfo.sceneType)
+                                  : EFFECT_CHAIN_TYPE_MAP.at("UNKNOWN");
 
     std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-        Media::MediaMonitor::AUDIO, Media::MediaMonitor::STREAM_CHANGE,
-        Media::MediaMonitor::BEHAVIOR_EVENT);
+        Media::MediaMonitor::AUDIO, Media::MediaMonitor::STREAM_CHANGE, Media::MediaMonitor::BEHAVIOR_EVENT);
     bean->Add("ISOUTPUT", 1);
     bean->Add("STREAMID", audioRendererChangeInfo->sessionId);
     bean->Add("UID", audioRendererChangeInfo->clientUID);
@@ -1173,20 +1153,18 @@ void AudioStreamCollector::WriteRenderStreamReleaseSysEvent(
 }
 
 void AudioStreamCollector::WriteCaptureStreamReleaseSysEvent(
-    const std::unique_ptr<AudioCapturerChangeInfo> &audioCapturerChangeInfo)
+    const std::unique_ptr<AudioCapturerChangeInfo>& audioCapturerChangeInfo)
 {
     AudioStreamType streamType = GetStreamTypeFromSourceType(audioCapturerChangeInfo->capturerInfo.sourceType);
-    uint64_t transactionId = audioSystemMgr_->GetTransactionId(
-        audioCapturerChangeInfo->inputDeviceInfo.deviceType, INPUT_DEVICE);
+    uint64_t transactionId =
+        audioSystemMgr_->GetTransactionId(audioCapturerChangeInfo->inputDeviceInfo.deviceType, INPUT_DEVICE);
 
-    uint8_t effectChainType = EFFECT_CHAIN_TYPE_MAP.count(
-        audioCapturerChangeInfo->capturerInfo.sceneType) ?
-        EFFECT_CHAIN_TYPE_MAP.at(audioCapturerChangeInfo->capturerInfo.sceneType) :
-        EFFECT_CHAIN_TYPE_MAP.at("UNKNOWN");
+    uint8_t effectChainType = EFFECT_CHAIN_TYPE_MAP.count(audioCapturerChangeInfo->capturerInfo.sceneType)
+                                  ? EFFECT_CHAIN_TYPE_MAP.at(audioCapturerChangeInfo->capturerInfo.sceneType)
+                                  : EFFECT_CHAIN_TYPE_MAP.at("UNKNOWN");
 
     std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-        Media::MediaMonitor::AUDIO, Media::MediaMonitor::STREAM_CHANGE,
-        Media::MediaMonitor::BEHAVIOR_EVENT);
+        Media::MediaMonitor::AUDIO, Media::MediaMonitor::STREAM_CHANGE, Media::MediaMonitor::BEHAVIOR_EVENT);
     bean->Add("ISOUTPUT", 1);
     bean->Add("STREAMID", audioCapturerChangeInfo->sessionId);
     bean->Add("UID", audioCapturerChangeInfo->clientUID);
@@ -1219,7 +1197,7 @@ bool AudioStreamCollector::IsCallStreamUsage(StreamUsage usage)
 StreamUsage AudioStreamCollector::GetLastestRunningCallStreamUsage()
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
-    for (const auto &changeInfo : audioRendererChangeInfos_) {
+    for (const auto& changeInfo : audioRendererChangeInfos_) {
         StreamUsage usage = changeInfo->rendererInfo.streamUsage;
         RendererState state = changeInfo->rendererState;
         if ((IsCallStreamUsage(usage) && state == RENDERER_RUNNING) ||
@@ -1234,7 +1212,7 @@ std::vector<uint32_t> AudioStreamCollector::GetAllRendererSessionIDForUID(int32_
 {
     std::lock_guard<std::mutex> lock(streamsInfoMutex_);
     std::vector<uint32_t> sessionIDSet;
-    for (const auto &changeInfo : audioRendererChangeInfos_) {
+    for (const auto& changeInfo : audioRendererChangeInfos_) {
         if (changeInfo->clientUID == uid) {
             sessionIDSet.push_back(changeInfo->sessionId);
         }

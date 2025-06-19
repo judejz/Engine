@@ -32,20 +32,18 @@ enum {
     ONCHANGE,
 };
 
-KvStoreObserverProxy::KvStoreObserverProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IKvStoreObserver>(impl)
-{
-}
+KvStoreObserverProxy::KvStoreObserverProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IKvStoreObserver>(impl) {}
 
-int64_t GetBufferSize(const std::vector<Entry> &entries)
+int64_t GetBufferSize(const std::vector<Entry>& entries)
 {
     int64_t bufferSize = 0;
-    for (const auto &item : entries) {
+    for (const auto& item : entries) {
         bufferSize += item.key.RawSize() + item.value.RawSize();
     }
     return bufferSize;
 }
 
-void KvStoreObserverProxy::OnChange(const ChangeNotification &changeNotification)
+void KvStoreObserverProxy::OnChange(const ChangeNotification& changeNotification)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -77,14 +75,14 @@ void KvStoreObserverProxy::OnChange(const ChangeNotification &changeNotification
         }
     }
 
-    MessageOption mo{ MessageOption::TF_WAIT_TIME };
+    MessageOption mo { MessageOption::TF_WAIT_TIME };
     int error = Remote()->SendRequest(ONCHANGE, data, reply, mo);
     if (error != 0) {
         ZLOGE("SendRequest failed, error %d", error);
     }
 }
 
-void KvStoreObserverProxy::OnChange(const DataOrigin &origin, Keys &&keys)
+void KvStoreObserverProxy::OnChange(const DataOrigin& origin, Keys&& keys)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -97,15 +95,15 @@ void KvStoreObserverProxy::OnChange(const DataOrigin &origin, Keys &&keys)
         return;
     }
 
-    MessageOption mo{ MessageOption::TF_WAIT_TIME };
+    MessageOption mo { MessageOption::TF_WAIT_TIME };
     int error = Remote()->SendRequest(CLOUD_ONCHANGE, data, reply, mo);
     if (error != 0) {
         ZLOGE("SendRequest failed, error %d", error);
     }
 }
 
-int32_t KvStoreObserverStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int32_t KvStoreObserverStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     ZLOGD("code:%{public}u, callingPid:%{public}d", code, IPCSkeleton::GetCallingPid());
     const int errorResult = -1;
@@ -134,8 +132,8 @@ int32_t KvStoreObserverStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
                     ZLOGE("WriteChangeList to Parcel by buffer failed");
                     return errorResult;
                 }
-                ChangeNotification change(std::move(inserts), std::move(updates), std::move(deletes), deviceId,
-                    clear != 0);
+                ChangeNotification change(
+                    std::move(inserts), std::move(updates), std::move(deletes), deviceId, clear != 0);
                 OnChange(change);
             }
             return 0;
@@ -154,5 +152,5 @@ int32_t KvStoreObserverStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
             return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
     }
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS

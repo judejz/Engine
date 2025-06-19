@@ -94,9 +94,8 @@ public:
         auto colorSpace = imageInfo.GetColorSpace();
         auto colorSpaceImpl = colorSpace ? colorSpace->GetImpl<SkiaColorSpace>() : nullptr;
         return SkImageInfo::Make(imageInfo.GetWidth(), imageInfo.GetHeight(),
-                                 ConvertToSkColorType(imageInfo.GetColorType()),
-                                 ConvertToSkAlphaType(imageInfo.GetAlphaType()),
-                                 colorSpaceImpl ? colorSpaceImpl->GetColorSpace() : nullptr);
+            ConvertToSkColorType(imageInfo.GetColorType()), ConvertToSkAlphaType(imageInfo.GetAlphaType()),
+            colorSpaceImpl ? colorSpaceImpl->GetColorSpace() : nullptr);
     }
 
     static ColorType ConvertToColorType(const SkColorType& format)
@@ -147,10 +146,8 @@ public:
     {
         std::shared_ptr<SkiaColorSpace> skiaColorSpace = std::make_shared<SkiaColorSpace>();
         skiaColorSpace->SetColorSpace(skImageInfo.refColorSpace());
-        return {skImageInfo.width(), skImageInfo.height(),
-                ConvertToColorType(skImageInfo.colorType()),
-                ConvertToAlphaType(skImageInfo.alphaType()),
-                ColorSpace::CreateFromImpl(skiaColorSpace)};
+        return { skImageInfo.width(), skImageInfo.height(), ConvertToColorType(skImageInfo.colorType()),
+            ConvertToAlphaType(skImageInfo.alphaType()), ColorSpace::CreateFromImpl(skiaColorSpace) };
     }
 
     static SkEncodedImageFormat ConvertToSkEncodedImageFormat(const EncodedImageFormat& encodedImageFormat)

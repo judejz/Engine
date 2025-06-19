@@ -25,19 +25,18 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace CodecAdapter {
-CodecBufferPool::CodecBufferPool(CodecComponentType* compType, CompVerInfo& verInfo,
-    uint32_t portIndex, uint32_t bufferCnt)
+CodecBufferPool::CodecBufferPool(
+    CodecComponentType* compType, CompVerInfo& verInfo, uint32_t portIndex, uint32_t bufferCnt)
     : codecComp_(compType), verInfo_(verInfo), portIndex_(portIndex), freeBufferId_("hdiFreeBufferId", bufferCnt)
-{
-}
+{}
 
 // 当前实现仅仅支持异步模式，hdi的工作模式决定了仅支持异步，要求提前将所有 out buffer 配置好
 Status CodecBufferPool::UseBuffers(OHOS::Media::BlockingQueue<std::shared_ptr<Buffer>>& bufQue, MemoryType bufMemType,
-                                   bool isInput, uint32_t bufferSize)
+    bool isInput, uint32_t bufferSize)
 {
     MEDIA_LOG_D("UseBuffers begin");
-    FALSE_RETURN_V_MSG_E(ConfigBufType(bufMemType, isInput) == Status::OK, Status::ERROR_INVALID_DATA,
-                         "ConfigBufType failed");
+    FALSE_RETURN_V_MSG_E(
+        ConfigBufType(bufMemType, isInput) == Status::OK, Status::ERROR_INVALID_DATA, "ConfigBufType failed");
     auto count = bufQue.Size();
     for (uint32_t i = 0; i < count; i++) {
         auto pluginBuffer = bufQue.Pop();
@@ -49,12 +48,12 @@ Status CodecBufferPool::UseBuffers(OHOS::Media::BlockingQueue<std::shared_ptr<Bu
             return Status::ERROR_INVALID_DATA;
         }
         MEDIA_LOG_D("UseBuffer returned bufferID: " PUBLIC_LOG_U32 ", PortIndex: " PUBLIC_LOG_U32,
-                    codecBuffer->GetBufferId(), portIndex_);
+            codecBuffer->GetBufferId(), portIndex_);
         codecBufMap_.emplace(codecBuffer->GetBufferId(), codecBuffer);
         freeBufferId_.Push(codecBuffer->GetBufferId());
     }
-    MEDIA_LOG_D("UseBuffers end, freeBufId.size: " PUBLIC_LOG_ZU ", portIndex: " PUBLIC_LOG_U32,
-                freeBufferId_.Size(), portIndex_);
+    MEDIA_LOG_D("UseBuffers end, freeBufId.size: " PUBLIC_LOG_ZU ", portIndex: " PUBLIC_LOG_U32, freeBufferId_.Size(),
+        portIndex_);
     return Status::OK;
 }
 
@@ -82,13 +81,14 @@ Status CodecBufferPool::ConfigBufType(const MemoryType& bufMemType, bool isInput
     if (bufMemType == MemoryType::SHARE_MEMORY) {
         return Status::OK;
     }
-    UseBufferType bufType{};
+    UseBufferType bufType {};
     InitHdiParam(bufType, verInfo_);
     bufType.portIndex = portIndex_;
     bufType.bufferType = GetOmxBufferType(bufMemType, isInput);
-    auto ret = codecComp_->SetParameter(codecComp_, OMX_IndexParamUseBufferType, (int8_t *)&bufType, sizeof(bufType));
-    FALSE_LOG_MSG(ret == HDF_SUCCESS, "isInput: " PUBLIC_LOG_D32 ", bufferTypes: " PUBLIC_LOG_D32 ", ret: "
-            PUBLIC_LOG_S, static_cast<int32_t>(isInput), bufType.bufferType, OmxErrorType2String(ret).c_str());
+    auto ret = codecComp_->SetParameter(codecComp_, OMX_IndexParamUseBufferType, (int8_t*)&bufType, sizeof(bufType));
+    FALSE_LOG_MSG(ret == HDF_SUCCESS,
+        "isInput: " PUBLIC_LOG_D32 ", bufferTypes: " PUBLIC_LOG_D32 ", ret: " PUBLIC_LOG_S,
+        static_cast<int32_t>(isInput), bufType.bufferType, OmxErrorType2String(ret).c_str());
     MEDIA_LOG_D("ConfigOutPortBufType end");
     return TransHdiRetVal2Status(ret);
 }

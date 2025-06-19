@@ -91,8 +91,7 @@ bool RSTypefaceCache::HasTypeface(uint64_t uniqueId, uint32_t hash)
     return false;
 }
 
-void RSTypefaceCache::CacheDrawingTypeface(uint64_t uniqueId,
-    std::shared_ptr<Drawing::Typeface> typeface)
+void RSTypefaceCache::CacheDrawingTypeface(uint64_t uniqueId, std::shared_ptr<Drawing::Typeface> typeface)
 {
     if (!(typeface && uniqueId > 0)) {
         return;
@@ -190,7 +189,7 @@ std::shared_ptr<Drawing::Typeface> RSTypefaceCache::GetDrawingTypefaceCache(uint
     if (uniqueId > 0) {
         std::lock_guard<std::mutex> lock(mapMutex_);
         if (typefaceHashCode_.find(uniqueId) != typefaceHashCode_.end() &&
-                typefaceHashMap_.find(typefaceHashCode_.at(uniqueId)) != typefaceHashMap_.end()) {
+            typefaceHashMap_.find(typefaceHashCode_.at(uniqueId)) != typefaceHashMap_.end()) {
             uint32_t hash_value = typefaceHashCode_.at(uniqueId);
             auto [typeface, ref] = typefaceHashMap_.at(hash_value);
             return typeface;
@@ -245,7 +244,7 @@ void RSTypefaceCache::RemoveDrawingTypefacesByPid(pid_t pid)
 void RSTypefaceCache::AddDelayDestroyQueue(uint64_t globalUniqueId)
 {
     std::lock_guard<std::mutex> lock(listMutex_);
-    delayDestroyTypefaces_.push_back({globalUniqueId, DELAY_DESTROY_VSYNC_COUNT});
+    delayDestroyTypefaces_.push_back({ globalUniqueId, DELAY_DESTROY_VSYNC_COUNT });
 }
 
 void RSTypefaceCache::HandleDelayDestroyQueue()

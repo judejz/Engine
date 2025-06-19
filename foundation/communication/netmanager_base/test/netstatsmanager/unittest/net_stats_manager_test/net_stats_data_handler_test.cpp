@@ -36,7 +36,7 @@ namespace {
 constexpr uint32_t UID_MAX_TEST = 200;
 constexpr uint32_t MAX_TEST_DATA = 100;
 constexpr uint32_t UID = 2000222;
-const std::vector<std::string> MOCK_IFACE = {"wlan0", "eth0", "eth1", "usb0", "wlan1", "usb1"};
+const std::vector<std::string> MOCK_IFACE = { "wlan0", "eth0", "eth1", "usb0", "wlan1", "usb1" };
 std::random_device g_rd;
 std::mt19937 g_regn(g_rd());
 uint32_t GetUint32()
@@ -166,7 +166,7 @@ HWTEST_F(NetStatsDataHandlerTest, ReadStatsDataTest001, TestSize.Level1)
     std::vector<NetStatsInfo> infos;
     int32_t ret = handler.ReadStatsData(infos, 0, LONG_MAX);
     std::cout << "Data size: " << infos.size() << std::endl;
-    std::for_each(infos.begin(), infos.end(), [](const auto &info) { std::cout << info.UidData() << std::endl; });
+    std::for_each(infos.begin(), infos.end(), [](const auto& info) { std::cout << info.UidData() << std::endl; });
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -177,7 +177,7 @@ HWTEST_F(NetStatsDataHandlerTest, ReadStatsDataTest002, TestSize.Level1)
     std::string iface;
     int32_t ret = handler.ReadStatsData(infos, iface, 0, LONG_MAX);
     std::cout << "Data size: " << infos.size() << std::endl;
-    std::for_each(infos.begin(), infos.end(), [](const auto &info) { std::cout << info.UidData() << std::endl; });
+    std::for_each(infos.begin(), infos.end(), [](const auto& info) { std::cout << info.UidData() << std::endl; });
     EXPECT_EQ(ret, NETMANAGER_ERR_PARAMETER_ERROR);
 }
 
@@ -188,7 +188,7 @@ HWTEST_F(NetStatsDataHandlerTest, ReadStatsDataTest003, TestSize.Level1)
     std::string iface = "testIface";
     int32_t ret = handler.ReadStatsData(infos, iface, 0, LONG_MAX);
     std::cout << "Data size: " << infos.size() << std::endl;
-    std::for_each(infos.begin(), infos.end(), [](const auto &info) { std::cout << info.UidData() << std::endl; });
+    std::for_each(infos.begin(), infos.end(), [](const auto& info) { std::cout << info.UidData() << std::endl; });
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -200,7 +200,7 @@ HWTEST_F(NetStatsDataHandlerTest, ReadStatsDataTest004, TestSize.Level1)
     std::string emptyIface = "";
     int32_t ret = handler.ReadStatsData(infos, emptyIface, testUid, 0, LONG_MAX);
     std::cout << "Data size: " << infos.size() << std::endl;
-    std::for_each(infos.begin(), infos.end(), [](const auto &info) { std::cout << info.UidData() << std::endl; });
+    std::for_each(infos.begin(), infos.end(), [](const auto& info) { std::cout << info.UidData() << std::endl; });
     EXPECT_EQ(ret, NETMANAGER_ERR_PARAMETER_ERROR);
 }
 
@@ -212,7 +212,7 @@ HWTEST_F(NetStatsDataHandlerTest, ReadStatsDataTest005, TestSize.Level1)
     std::string iface = "testIface";
     int32_t ret = handler.ReadStatsData(infos, iface, 0, testUid, LONG_MAX);
     std::cout << "Data size: " << infos.size() << std::endl;
-    std::for_each(infos.begin(), infos.end(), [](const auto &info) { std::cout << info.UidData() << std::endl; });
+    std::for_each(infos.begin(), infos.end(), [](const auto& info) { std::cout << info.UidData() << std::endl; });
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -223,7 +223,7 @@ HWTEST_F(NetStatsDataHandlerTest, ReadStatsDataTest006, TestSize.Level1)
     std::string ident = "2";
     int32_t ret = handler.ReadStatsDataByIdent(infos, ident, 0, LONG_MAX);
     std::cout << "Data size: " << infos.size() << std::endl;
-    std::for_each(infos.begin(), infos.end(), [](const auto &info) { std::cout << info.UidData() << std::endl; });
+    std::for_each(infos.begin(), infos.end(), [](const auto& info) { std::cout << info.UidData() << std::endl; });
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -235,7 +235,7 @@ HWTEST_F(NetStatsDataHandlerTest, ReadStatsDataTest007, TestSize.Level1)
     std::string ident = "2";
     int32_t ret = handler.ReadStatsData(infos, uid, ident, 0, LONG_MAX);
     std::cout << "Data size: " << infos.size() << std::endl;
-    std::for_each(infos.begin(), infos.end(), [](const auto &info) { std::cout << info.UidData() << std::endl; });
+    std::for_each(infos.begin(), infos.end(), [](const auto& info) { std::cout << info.UidData() << std::endl; });
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 

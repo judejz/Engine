@@ -32,21 +32,20 @@ public:
     NetSupplierCallbackStub();
     virtual ~NetSupplierCallbackStub();
 
-    void RegisterSupplierCallbackImpl(const sptr<NetSupplierCallbackBase> &callback);
+    void RegisterSupplierCallbackImpl(const sptr<NetSupplierCallbackBase>& callback);
 
-    int32_t OnRemoteRequest(
-        uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
-    int32_t RequestNetwork(const std::string &ident, const std::set<NetCap> &netCaps,
-        const NetRequest &netRequest = {}) override;
-    int32_t ReleaseNetwork(const std::string &ident, const std::set<NetCap> &netCaps) override;
-
-private:
-    using NetSupplierCallbackFunc = int32_t (NetSupplierCallbackStub::*)(MessageParcel &, MessageParcel &);
+    int32_t RequestNetwork(
+        const std::string& ident, const std::set<NetCap>& netCaps, const NetRequest& netRequest = {}) override;
+    int32_t ReleaseNetwork(const std::string& ident, const std::set<NetCap>& netCaps) override;
 
 private:
-    int32_t OnRequestNetwork(MessageParcel &data, MessageParcel &reply);
-    int32_t OnReleaseNetwork(MessageParcel &data, MessageParcel &reply);
+    using NetSupplierCallbackFunc = int32_t (NetSupplierCallbackStub::*)(MessageParcel&, MessageParcel&);
+
+private:
+    int32_t OnRequestNetwork(MessageParcel& data, MessageParcel& reply);
+    int32_t OnReleaseNetwork(MessageParcel& data, MessageParcel& reply);
 
 private:
     std::map<uint32_t, NetSupplierCallbackFunc> memberFuncMap_;

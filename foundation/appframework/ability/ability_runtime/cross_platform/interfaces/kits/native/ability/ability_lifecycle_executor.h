@@ -39,7 +39,7 @@ public:
      *
      * @param state  Lifecycle state.
      */
-    void DispatchLifecycleState(const AbilityLifecycleExecutor::LifecycleState &state);
+    void DispatchLifecycleState(const AbilityLifecycleExecutor::LifecycleState& state);
 
     /**
      * @brief Obtains the int value of the ability lifecycle state represented by the
@@ -53,6 +53,6 @@ public:
 private:
     AbilityLifecycleExecutor::LifecycleState state_ = UNINITIALIZED;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_ABILITY_LIFECYCLE_EXECUTOR_H
+} // namespace AppExecFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_ABILITY_LIFECYCLE_EXECUTOR_H

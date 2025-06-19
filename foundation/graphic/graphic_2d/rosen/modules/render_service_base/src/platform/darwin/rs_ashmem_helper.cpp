@@ -27,21 +27,16 @@ std::unique_ptr<AshmemAllocator> AshmemAllocator::CreateAshmemAllocatorWithFd(in
     return {};
 }
 
-AshmemAllocator::AshmemAllocator(int fd, size_t size)
-    : fd_(fd), size_(size)
-{
-}
+AshmemAllocator::AshmemAllocator(int fd, size_t size) : fd_(fd), size_(size) {}
 
-AshmemAllocator::~AshmemAllocator()
-{
-}
+AshmemAllocator::~AshmemAllocator() {}
 
 bool AshmemAllocator::MapAshmem(int mapType)
 {
     return {};
 }
 
-bool AshmemAllocator::WriteToAshmem(const void *data, size_t size)
+bool AshmemAllocator::WriteToAshmem(const void* data, size_t size)
 {
     return {};
 }
@@ -67,9 +62,7 @@ void* AshmemAllocator::GetData() const
     return data_;
 }
 
-void AshmemAllocator::Dealloc(void* data)
-{
-}
+void AshmemAllocator::Dealloc(void* data) {}
 
 void* AshmemAllocator::Alloc(size_t size)
 {
@@ -81,14 +74,9 @@ void* AshmemAllocator::Realloc(void* data, size_t newSize)
     return {};
 }
 
-void RSAshmemHelper::CopyFileDescriptor(
-    MessageParcel* ashmemParcel, std::shared_ptr<MessageParcel>& dataParcel)
-{
-}
+void RSAshmemHelper::CopyFileDescriptor(MessageParcel* ashmemParcel, std::shared_ptr<MessageParcel>& dataParcel) {}
 
-void RSAshmemHelper::InjectFileDescriptor(std::shared_ptr<MessageParcel>& dataParcel, MessageParcel* ashmemParcel)
-{
-}
+void RSAshmemHelper::InjectFileDescriptor(std::shared_ptr<MessageParcel>& dataParcel, MessageParcel* ashmemParcel) {}
 
 std::shared_ptr<MessageParcel> RSAshmemHelper::CreateAshmemParcel(std::shared_ptr<MessageParcel>& dataParcel)
 {

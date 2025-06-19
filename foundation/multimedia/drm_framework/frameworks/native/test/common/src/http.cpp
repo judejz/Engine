@@ -18,26 +18,26 @@
 #include "http.h"
 #include <securec.h>
 #define CURLEASYGETINFO 200
-static size_t HttpCurlWriteStrData(void *buffer, size_t size, size_t nmemb, void *userp)
+static size_t HttpCurlWriteStrData(void* buffer, size_t size, size_t nmemb, void* userp)
 {
     if (userp == nullptr || buffer == nullptr || size == 0) {
         return 0;
     }
-        
+
     size_t realSize = size * nmemb;
-    std::string *pstr = (std::string *)userp;
+    std::string* pstr = (std::string*)userp;
     if (pstr != nullptr) {
-        pstr->append((const char *)buffer, realSize);
+        pstr->append((const char*)buffer, realSize);
     }
 
     return realSize;
 }
 
-int HttpPost(std::string url, unsigned char *request, uint32_t requestLen, unsigned char *response,
-    int32_t *responseLen, uint32_t timeout)
+int HttpPost(std::string url, unsigned char* request, uint32_t requestLen, unsigned char* response,
+    int32_t* responseLen, uint32_t timeout)
 {
     int ret = -1;
-    CURL *curl = curl_easy_init();
+    CURL* curl = curl_easy_init();
     if (curl == nullptr) {
         printf("curl_easy_init failed\n");
         return -1;
@@ -45,7 +45,7 @@ int HttpPost(std::string url, unsigned char *request, uint32_t requestLen, unsig
     // url
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
     // headers
-    struct curl_slist *headers = nullptr;
+    struct curl_slist* headers = nullptr;
     headers = curl_slist_append(headers, "Content-Type: application/json");
     headers = curl_slist_append(headers, "charsets: utf-8");
     curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
@@ -54,7 +54,7 @@ int HttpPost(std::string url, unsigned char *request, uint32_t requestLen, unsig
     curl_easy_setopt(curl, CURLOPT_POSTFIELDSIZE, requestLen);
     // response raw data
     std::string tempStr;
-    curl_easy_setopt(curl, CURLOPT_WRITEDATA, (void *)&tempStr);
+    curl_easy_setopt(curl, CURLOPT_WRITEDATA, (void*)&tempStr);
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, HttpCurlWriteStrData);
     // timeout
     curl_easy_setopt(curl, CURLOPT_TIMEOUT, timeout);

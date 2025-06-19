@@ -172,8 +172,7 @@ void DotIndicatorPaintMethod::PaintHoverIndicator(const PaintWrapper* paintWrapp
         dotIndicatorModifier_->UpdateHoverAndPressConversionPaintProperty();
     } else if (dotIndicatorModifier_->GetIsHover()) {
         if (!mouseClickIndex_.has_value()) {
-            dotIndicatorModifier_->UpdateHoverPaintProperty(itemHalfSizes,
-                vectorBlackPointCenterX_, longPointCenterX_);
+            dotIndicatorModifier_->UpdateHoverPaintProperty(itemHalfSizes, vectorBlackPointCenterX_, longPointCenterX_);
         }
     } else {
         dotIndicatorModifier_->UpdateNormalToHoverPaintProperty(
@@ -253,8 +252,8 @@ void DotIndicatorPaintMethod::PaintPressIndicator(const PaintWrapper* paintWrapp
     }
 }
 
-void DotIndicatorPaintMethod::CalculateNormalMargin(const LinearVector<float>& itemHalfSizes,
-    const SizeF& frameSize, const int32_t displayCount)
+void DotIndicatorPaintMethod::CalculateNormalMargin(
+    const LinearVector<float>& itemHalfSizes, const SizeF& frameSize, const int32_t displayCount)
 {
     // diameter calculation
     auto itemWidth = itemHalfSizes[ITEM_HALF_WIDTH] * 2;
@@ -337,16 +336,19 @@ std::tuple<std::pair<float, float>, LinearVector<float>> DotIndicatorPaintMethod
 std::tuple<float, float, float> DotIndicatorPaintMethod::GetMoveRate()
 {
     float blackPointCenterMoveRate = CubicCurve(BLACK_POINT_CENTER_BEZIER_CURVE_VELOCITY, CENTER_BEZIER_CURVE_MASS,
-        CENTER_BEZIER_CURVE_STIFFNESS, CENTER_BEZIER_CURVE_DAMPING).MoveInternal(std::abs(turnPageRate_));
+        CENTER_BEZIER_CURVE_STIFFNESS, CENTER_BEZIER_CURVE_DAMPING)
+                                         .MoveInternal(std::abs(turnPageRate_));
     float longPointLeftCenterMoveRate = 0.0f;
     float longPointRightCenterMoveRate = 0.0f;
     if (isPressed_ && touchBottomTypeLoop_ == TouchBottomTypeLoop::TOUCH_BOTTOM_TYPE_LOOP_NONE) {
-        longPointLeftCenterMoveRate = CubicCurve(turnPageRate_ > 0 ? LONG_POINT_LEFT_CENTER_BEZIER_CURVE_VELOCITY :
-            LONG_POINT_RIGHT_CENTER_BEZIER_CURVE_VELOCITY, CENTER_BEZIER_CURVE_MASS, CENTER_BEZIER_CURVE_STIFFNESS,
-            CENTER_BEZIER_CURVE_DAMPING).MoveInternal(std::abs(turnPageRate_));
-        longPointRightCenterMoveRate = CubicCurve(turnPageRate_ > 0 ? LONG_POINT_RIGHT_CENTER_BEZIER_CURVE_VELOCITY :
-            LONG_POINT_LEFT_CENTER_BEZIER_CURVE_VELOCITY, CENTER_BEZIER_CURVE_MASS, CENTER_BEZIER_CURVE_STIFFNESS,
-            CENTER_BEZIER_CURVE_DAMPING).MoveInternal(std::abs(turnPageRate_));
+        longPointLeftCenterMoveRate = CubicCurve(turnPageRate_ > 0 ? LONG_POINT_LEFT_CENTER_BEZIER_CURVE_VELOCITY
+                                                                   : LONG_POINT_RIGHT_CENTER_BEZIER_CURVE_VELOCITY,
+            CENTER_BEZIER_CURVE_MASS, CENTER_BEZIER_CURVE_STIFFNESS, CENTER_BEZIER_CURVE_DAMPING)
+                                          .MoveInternal(std::abs(turnPageRate_));
+        longPointRightCenterMoveRate = CubicCurve(turnPageRate_ > 0 ? LONG_POINT_RIGHT_CENTER_BEZIER_CURVE_VELOCITY
+                                                                    : LONG_POINT_LEFT_CENTER_BEZIER_CURVE_VELOCITY,
+            CENTER_BEZIER_CURVE_MASS, CENTER_BEZIER_CURVE_STIFFNESS, CENTER_BEZIER_CURVE_DAMPING)
+                                           .MoveInternal(std::abs(turnPageRate_));
     } else if (gestureState_ == GestureState::GESTURE_STATE_RELEASE_LEFT ||
                gestureState_ == GestureState::GESTURE_STATE_RELEASE_RIGHT) {
         blackPointCenterMoveRate = 1;
@@ -361,9 +363,9 @@ std::tuple<float, float, float> DotIndicatorPaintMethod::GetMoveRate()
         // x0:0.33, y0:0, x1:0.67, y1:1
         longPointLeftCenterMoveRate = longPointRightCenterMoveRate = CubicCurve(0.33, 0, 0.67, 1).MoveInternal(rateAbs);
     } else if (gestureState_ == GestureState::GESTURE_STATE_FOLLOW_LEFT) {
-        longPointLeftCenterMoveRate =std::abs(turnPageRate_);
-        longPointRightCenterMoveRate = std::abs(turnPageRate_) +
-                                       ((1 - longPointLeftCenterMoveRate) * LONG_POINT_TAIL_RATIO);
+        longPointLeftCenterMoveRate = std::abs(turnPageRate_);
+        longPointRightCenterMoveRate =
+            std::abs(turnPageRate_) + ((1 - longPointLeftCenterMoveRate) * LONG_POINT_TAIL_RATIO);
     } else if (gestureState_ == GestureState::GESTURE_STATE_FOLLOW_RIGHT) {
         longPointRightCenterMoveRate = std::abs(turnPageRate_);
         longPointLeftCenterMoveRate = std::abs(turnPageRate_) * LONG_POINT_TAIL_RATIO;
@@ -379,22 +381,27 @@ std::pair<float, float> DotIndicatorPaintMethod::CalculatePointCenterX(
 
     vectorBlackPointCenterX_.resize(itemCount_);
     for (int32_t i = 0; i < itemCount_; ++i) {
-        vectorBlackPointCenterX_[i] = startVectorBlackPointCenterX[i] +
-        (endVectorBlackPointCenterX[i] - startVectorBlackPointCenterX[i]) * blackPointCenterMoveRate;
+        vectorBlackPointCenterX_[i] =
+            startVectorBlackPointCenterX[i] +
+            (endVectorBlackPointCenterX[i] - startVectorBlackPointCenterX[i]) * blackPointCenterMoveRate;
     }
 
     std::pair<float, float> longPointCenterX;
-    longPointCenterX.first = starAndEndPointCenter.startLongPointLeftCenterX +
+    longPointCenterX.first =
+        starAndEndPointCenter.startLongPointLeftCenterX +
         (starAndEndPointCenter.endLongPointLeftCenterX - starAndEndPointCenter.startLongPointLeftCenterX) *
             longPointLeftCenterMoveRate;
-    longPointCenterX.second = starAndEndPointCenter.startLongPointRightCenterX +
+    longPointCenterX.second =
+        starAndEndPointCenter.startLongPointRightCenterX +
         (starAndEndPointCenter.endLongPointRightCenterX - starAndEndPointCenter.startLongPointRightCenterX) *
             longPointRightCenterMoveRate;
     if (isHorizontalAndRightToLeft_) {
-        longPointCenterX.first = starAndEndPointCenter.startLongPointLeftCenterX +
-        (starAndEndPointCenter.endLongPointLeftCenterX - starAndEndPointCenter.startLongPointLeftCenterX) *
-            longPointLeftCenterMoveRate;
-        longPointCenterX.second = starAndEndPointCenter.startLongPointRightCenterX +
+        longPointCenterX.first =
+            starAndEndPointCenter.startLongPointLeftCenterX +
+            (starAndEndPointCenter.endLongPointLeftCenterX - starAndEndPointCenter.startLongPointLeftCenterX) *
+                longPointLeftCenterMoveRate;
+        longPointCenterX.second =
+            starAndEndPointCenter.startLongPointRightCenterX +
             (starAndEndPointCenter.endLongPointRightCenterX - starAndEndPointCenter.startLongPointRightCenterX) *
                 longPointRightCenterMoveRate;
     }
@@ -422,8 +429,7 @@ void DotIndicatorPaintMethod::CalculateHoverIndex(const LinearVector<float>& ite
     longPointIsHover_ = isHoverPoint(hoverPoint_, leftCenter, rightCenter, itemHalfSizes);
 }
 
-bool DotIndicatorPaintMethod::isHoverPoint(
-    const PointF& hoverPoint, const OffsetF& leftCenter,
+bool DotIndicatorPaintMethod::isHoverPoint(const PointF& hoverPoint, const OffsetF& leftCenter,
     const OffsetF& rightCenter, const LinearVector<float>& itemHalfSizes)
 {
     float tempLeftCenterX = axis_ == Axis::HORIZONTAL ? leftCenter.GetX() : leftCenter.GetY();
@@ -436,9 +442,10 @@ bool DotIndicatorPaintMethod::isHoverPoint(
         itemHalfWidth = itemHalfSizes[SELECTED_ITEM_HALF_WIDTH];
         itemHalfHeight = itemHalfSizes[SELECTED_ITEM_HALF_HEIGHT];
     }
-    return hoverPoint.GetX() >= (tempLeftCenterX - itemHalfWidth) && (hoverPoint.GetX() <=
-                (tempRightCenterX + itemHalfWidth)) && (hoverPoint.GetY() >= (tempLeftCenterY - itemHalfHeight)) &&
-                (hoverPoint.GetY() <= (tempRightCenterY + itemHalfHeight));
+    return hoverPoint.GetX() >= (tempLeftCenterX - itemHalfWidth) &&
+           (hoverPoint.GetX() <= (tempRightCenterX + itemHalfWidth)) &&
+           (hoverPoint.GetY() >= (tempLeftCenterY - itemHalfHeight)) &&
+           (hoverPoint.GetY() <= (tempRightCenterY + itemHalfHeight));
 }
 
 void DotIndicatorPaintMethod::UpdateBackground(const PaintWrapper* paintWrapper)
@@ -640,7 +647,8 @@ std::pair<float, float> DotIndicatorPaintMethod::BackwardCalculation(
     // Calculate the data required for subsequent pages
     LinearVector<float> endVectorBlackPointCenterX(itemCount_);
     int32_t endCurrentIndex = NearEqual(turnPageRate_, 0.0f) || turnPageRate_ <= -1.0f || turnPageRate_ >= 1.0f
-        ? endCurrentIndex = index : (turnPageRate_ < 0.0f ? index + 1 : index - 1);
+                                  ? endCurrentIndex = index
+                                  : (turnPageRate_ < 0.0f ? index + 1 : index - 1);
     if (endCurrentIndex == -1) {
         endCurrentIndex = itemCount_ - 1;
     } else if (endCurrentIndex == itemCount_) {

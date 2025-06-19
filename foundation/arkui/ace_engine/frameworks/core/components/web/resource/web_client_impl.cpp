@@ -21,9 +21,11 @@
 namespace OHOS::Ace {
 class NWebResponseAsyncHandle : public WebResponseAsyncHandle {
     DECLARE_ACE_TYPE(NWebResponseAsyncHandle, WebResponseAsyncHandle);
+
 public:
     explicit NWebResponseAsyncHandle(std::shared_ptr<OHOS::NWeb::NWebUrlResourceResponse> nwebResponse)
-        :nwebResponse_(nwebResponse) {}
+        : nwebResponse_(nwebResponse)
+    {}
     ~NWebResponseAsyncHandle() = default;
     void HandleFileFd(int32_t fd) override
     {
@@ -91,17 +93,13 @@ private:
     std::shared_ptr<OHOS::NWeb::NWebUrlResourceResponse> nwebResponse_;
 };
 
-bool OnJsCommonDialog(
-    const WebClientImpl* webClientImpl,
-    DialogEventType dialogEventType,
-    std::shared_ptr<NWeb::NWebJSDialogResult> result,
-    const std::string &url,
-    const std::string &message,
-    const std::string &value = "")
+bool OnJsCommonDialog(const WebClientImpl* webClientImpl, DialogEventType dialogEventType,
+    std::shared_ptr<NWeb::NWebJSDialogResult> result, const std::string& url, const std::string& message,
+    const std::string& value = "")
 {
     bool jsResult = false;
-    auto param = std::make_shared<WebDialogEvent>(url, message, value, dialogEventType,
-        AceType::MakeRefPtr<ResultOhos>(result));
+    auto param =
+        std::make_shared<WebDialogEvent>(url, message, value, dialogEventType, AceType::MakeRefPtr<ResultOhos>(result));
     auto task = Container::CurrentTaskExecutor();
     if (task == nullptr) {
         return false;
@@ -115,7 +113,8 @@ bool OnJsCommonDialog(
             if (delegate) {
                 jsResult = delegate->OnCommonDialog(param, dialogEventType);
             }
-        }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientCommonDialogEvent");
+        },
+        OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientCommonDialogEvent");
     return jsResult;
 }
 
@@ -149,7 +148,7 @@ void FindListenerImpl::OnFindResultReceived(
     delegate->OnSearchResultReceive(activeMatchOrdinal, numberOfMatches, isDoneCounting);
 }
 
-std::string SpanstringConvertHtmlImpl::SpanstringConvertHtml(const std::vector<uint8_t> &content)
+std::string SpanstringConvertHtmlImpl::SpanstringConvertHtml(const std::vector<uint8_t>& content)
 {
     ContainerScope scope(instanceId_);
     auto delegate = webDelegate_.Upgrade();
@@ -212,7 +211,8 @@ bool WebClientImpl::OnConsoleLog(const std::shared_ptr<OHOS::NWeb::NWebConsoleLo
             if (delegate) {
                 jsMessage = delegate->OnConsoleLog(message);
             }
-        }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientConsoleLog");
+        },
+        OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientConsoleLog");
 
     return jsMessage;
 }
@@ -237,7 +237,7 @@ void WebClientImpl::OnLoadingProgress(int newProgress)
     delegate->OnProgressChanged(newProgress);
 }
 
-void WebClientImpl::OnPageTitle(const std::string &title)
+void WebClientImpl::OnPageTitle(const std::string& title)
 {
     auto delegate = webDelegate_.Upgrade();
     if (!delegate) {
@@ -284,8 +284,8 @@ void WebClientImpl::OnGeolocationHide()
     delegate->OnGeolocationPermissionsHidePrompt();
 }
 
-void WebClientImpl::OnGeolocationShow(const std::string& origin,
-    std::shared_ptr<OHOS::NWeb::NWebGeolocationCallbackInterface> callback)
+void WebClientImpl::OnGeolocationShow(
+    const std::string& origin, std::shared_ptr<OHOS::NWeb::NWebGeolocationCallbackInterface> callback)
 {
     auto delegate = webDelegate_.Upgrade();
     if (!delegate) {
@@ -340,7 +340,8 @@ void WebClientImpl::OnHttpError(std::shared_ptr<OHOS::NWeb::NWebUrlResourceReque
             if (delegate) {
                 delegate->OnHttpErrorReceive(request, response);
             }
-        }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientHttpError");
+        },
+        OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientHttpError");
 }
 
 void WebClientImpl::OnMessage(const std::string& param)
@@ -379,7 +380,7 @@ bool WebClientImpl::OnHandleInterceptUrlLoading(std::shared_ptr<OHOS::NWeb::NWeb
 }
 
 bool WebClientImpl::OnHandleInterceptRequest(std::shared_ptr<OHOS::NWeb::NWebUrlResourceRequest> request,
-                                             std::shared_ptr<OHOS::NWeb::NWebUrlResourceResponse> response)
+    std::shared_ptr<OHOS::NWeb::NWebUrlResourceResponse> response)
 {
     auto delegate = webDelegate_.Upgrade();
     if (!delegate || (delegate->IsEmptyOnInterceptRequest())) {
@@ -395,10 +396,8 @@ bool WebClientImpl::OnHandleInterceptRequest(std::shared_ptr<OHOS::NWeb::NWebUrl
     if (task == nullptr) {
         return false;
     }
-    task->PostSyncTask(
-        [&delegate, &webResponse, &param] {
-            webResponse = delegate->OnInterceptRequest(param);
-        }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientInterceptRequest");
+    task->PostSyncTask([&delegate, &webResponse, &param] { webResponse = delegate->OnInterceptRequest(param); },
+        OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientInterceptRequest");
     if (webResponse == nullptr) {
         return false;
     }
@@ -431,7 +430,7 @@ bool WebClientImpl::OnHandleInterceptRequest(std::shared_ptr<OHOS::NWeb::NWebUrl
 }
 
 bool WebClientImpl::OnAlertDialogByJS(
-    const std::string &url, const std::string &message, std::shared_ptr<NWeb::NWebJSDialogResult> result)
+    const std::string& url, const std::string& message, std::shared_ptr<NWeb::NWebJSDialogResult> result)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_RETURN(delegate, false);
@@ -440,7 +439,7 @@ bool WebClientImpl::OnAlertDialogByJS(
 }
 
 bool WebClientImpl::OnBeforeUnloadByJS(
-    const std::string &url, const std::string &message, std::shared_ptr<NWeb::NWebJSDialogResult> result)
+    const std::string& url, const std::string& message, std::shared_ptr<NWeb::NWebJSDialogResult> result)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_RETURN(delegate, false);
@@ -449,7 +448,7 @@ bool WebClientImpl::OnBeforeUnloadByJS(
 }
 
 bool WebClientImpl::OnConfirmDialogByJS(
-    const std::string &url, const std::string &message, std::shared_ptr<NWeb::NWebJSDialogResult> result)
+    const std::string& url, const std::string& message, std::shared_ptr<NWeb::NWebJSDialogResult> result)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_RETURN(delegate, false);
@@ -457,8 +456,8 @@ bool WebClientImpl::OnConfirmDialogByJS(
     return OnJsCommonDialog(this, DialogEventType::DIALOG_EVENT_CONFIRM, result, url, message);
 }
 
-bool WebClientImpl::OnPromptDialogByJS(const std::string &url, const std::string &message,
-    const std::string &defaultValue, std::shared_ptr<NWeb::NWebJSDialogResult> result)
+bool WebClientImpl::OnPromptDialogByJS(const std::string& url, const std::string& message,
+    const std::string& defaultValue, std::shared_ptr<NWeb::NWebJSDialogResult> result)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_RETURN(delegate, false);
@@ -487,15 +486,14 @@ void WebClientImpl::OnRefreshAccessedHistory(const std::string& url, bool isRelo
 }
 
 bool WebClientImpl::OnFileSelectorShow(
-    std::shared_ptr<NWeb::NWebStringVectorValueCallback> callback,
-    std::shared_ptr<NWeb::NWebFileSelectorParams> params)
+    std::shared_ptr<NWeb::NWebStringVectorValueCallback> callback, std::shared_ptr<NWeb::NWebFileSelectorParams> params)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_RETURN(delegate, false);
     ContainerScope scope(delegate->GetInstanceId());
     bool jsResult = false;
-    auto param = std::make_shared<FileSelectorEvent>(AceType::MakeRefPtr<FileSelectorParamOhos>(params),
-        AceType::MakeRefPtr<FileSelectorResultOhos>(callback));
+    auto param = std::make_shared<FileSelectorEvent>(
+        AceType::MakeRefPtr<FileSelectorParamOhos>(params), AceType::MakeRefPtr<FileSelectorResultOhos>(callback));
     auto task = Container::CurrentTaskExecutor();
     if (task == nullptr) {
         return false;
@@ -509,7 +507,8 @@ bool WebClientImpl::OnFileSelectorShow(
             if (delegate) {
                 jsResult = delegate->OnFileSelectorShow(param);
             }
-        }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientFileSelectorShow");
+        },
+        OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientFileSelectorShow");
     return jsResult;
 }
 
@@ -530,7 +529,8 @@ void WebClientImpl::OnResource(const std::string& url)
             if (delegate) {
                 delegate->OnResourceLoad(url);
             }
-        }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientResourceLoad");
+        },
+        OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientResourceLoad");
 }
 
 void WebClientImpl::OnScaleChanged(float oldScaleFactor, float newScaleFactor)
@@ -553,8 +553,8 @@ void WebClientImpl::OnScroll(double xOffset, double yOffset)
     delegate->OnScroll(xOffset, yOffset);
 }
 
-bool WebClientImpl::OnHttpAuthRequestByJS(std::shared_ptr<NWeb::NWebJSHttpAuthResult> result, const std::string &host,
-    const std::string &realm)
+bool WebClientImpl::OnHttpAuthRequestByJS(
+    std::shared_ptr<NWeb::NWebJSHttpAuthResult> result, const std::string& host, const std::string& realm)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_RETURN(delegate, false);
@@ -575,20 +575,21 @@ bool WebClientImpl::OnHttpAuthRequestByJS(std::shared_ptr<NWeb::NWebJSHttpAuthRe
             if (delegate) {
                 jsResult = delegate->OnHttpAuthRequest(param);
             }
-        }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientHttpAuthRequest");
+        },
+        OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientHttpAuthRequest");
     return jsResult;
 }
 
-bool WebClientImpl::OnSslErrorRequestByJS(std::shared_ptr<NWeb::NWebJSSslErrorResult> result,
-    OHOS::NWeb::SslError error)
+bool WebClientImpl::OnSslErrorRequestByJS(
+    std::shared_ptr<NWeb::NWebJSSslErrorResult> result, OHOS::NWeb::SslError error)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_RETURN(delegate, false);
     ContainerScope scope(delegate->GetInstanceId());
 
     bool jsResult = false;
-    auto param = std::make_shared<WebSslErrorEvent>(AceType::MakeRefPtr<SslErrorResultOhos>(result),
-        static_cast<int32_t>(error));
+    auto param = std::make_shared<WebSslErrorEvent>(
+        AceType::MakeRefPtr<SslErrorResultOhos>(result), static_cast<int32_t>(error));
     auto task = Container::CurrentTaskExecutor();
     if (task == nullptr) {
         return false;
@@ -602,17 +603,14 @@ bool WebClientImpl::OnSslErrorRequestByJS(std::shared_ptr<NWeb::NWebJSSslErrorRe
             if (delegate) {
                 jsResult = delegate->OnSslErrorRequest(param);
             }
-        }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientSslErrorRequest");
+        },
+        OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientSslErrorRequest");
     return jsResult;
 }
 
 bool WebClientImpl::OnAllSslErrorRequestByJS(std::shared_ptr<NWeb::NWebJSAllSslErrorResult> result,
-    OHOS::NWeb::SslError error,
-    const std::string& url,
-    const std::string& originalUrl,
-    const std::string& referrer,
-    bool isFatalError,
-    bool isMainFrame)
+    OHOS::NWeb::SslError error, const std::string& url, const std::string& originalUrl, const std::string& referrer,
+    bool isFatalError, bool isMainFrame)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_RETURN(delegate, false);
@@ -634,15 +632,13 @@ bool WebClientImpl::OnAllSslErrorRequestByJS(std::shared_ptr<NWeb::NWebJSAllSslE
             if (delegate) {
                 jsResult = delegate->OnAllSslErrorRequest(param);
             }
-        }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientAllSslErrorRequest");
+        },
+        OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientAllSslErrorRequest");
     return jsResult;
 }
 
-bool WebClientImpl::OnSslSelectCertRequestByJS(
-    std::shared_ptr<NWeb::NWebJSSslSelectCertResult> result,
-    const std::string& host,
-    int port,
-    const std::vector<std::string>& keyTypes,
+bool WebClientImpl::OnSslSelectCertRequestByJS(std::shared_ptr<NWeb::NWebJSSslSelectCertResult> result,
+    const std::string& host, int port, const std::vector<std::string>& keyTypes,
     const std::vector<std::string>& issuers)
 {
     auto delegate = webDelegate_.Upgrade();
@@ -650,8 +646,8 @@ bool WebClientImpl::OnSslSelectCertRequestByJS(
     ContainerScope scope(delegate->GetInstanceId());
 
     bool jsResult = false;
-    auto param = std::make_shared<WebSslSelectCertEvent>(AceType::MakeRefPtr<SslSelectCertResultOhos>(result),
-        host, port, keyTypes, issuers);
+    auto param = std::make_shared<WebSslSelectCertEvent>(
+        AceType::MakeRefPtr<SslSelectCertResultOhos>(result), host, port, keyTypes, issuers);
     auto task = Container::CurrentTaskExecutor();
     if (task == nullptr) {
         return false;
@@ -666,7 +662,8 @@ bool WebClientImpl::OnSslSelectCertRequestByJS(
             if (delegate) {
                 jsResult = delegate->OnSslSelectCertRequest(param);
             }
-        }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientSslSelectCertRequest");
+        },
+        OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebClientSslSelectCertRequest");
 
     return jsResult;
 }
@@ -688,15 +685,14 @@ void WebClientImpl::OnScreenCaptureRequest(std::shared_ptr<NWeb::NWebScreenCaptu
 }
 
 bool WebClientImpl::RunContextMenu(
-    std::shared_ptr<NWeb::NWebContextMenuParams> params,
-    std::shared_ptr<NWeb::NWebContextMenuCallback> callback)
+    std::shared_ptr<NWeb::NWebContextMenuParams> params, std::shared_ptr<NWeb::NWebContextMenuCallback> callback)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_RETURN(delegate, false);
     ContainerScope scope(delegate->GetInstanceId());
     bool jsResult = false;
-    auto param = std::make_shared<ContextMenuEvent>(AceType::MakeRefPtr<ContextMenuParamOhos>(params),
-        AceType::MakeRefPtr<ContextMenuResultOhos>(callback));
+    auto param = std::make_shared<ContextMenuEvent>(
+        AceType::MakeRefPtr<ContextMenuParamOhos>(params), AceType::MakeRefPtr<ContextMenuResultOhos>(callback));
     auto task = Container::CurrentTaskExecutor();
     if (task == nullptr) {
         return false;
@@ -710,7 +706,8 @@ bool WebClientImpl::RunContextMenu(
             if (delegate) {
                 jsResult = delegate->OnContextMenuShow(param);
             }
-        }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebRunContextMenu");
+        },
+        OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUIWebRunContextMenu");
     return jsResult;
 }
 
@@ -722,8 +719,8 @@ void WebClientImpl::UpdateClippedSelectionBounds(int x, int y, int w, int h)
     delegate->UpdateClippedSelectionBounds(x, y, w, h);
 }
 
-bool WebClientImpl::RunQuickMenu(std::shared_ptr<NWeb::NWebQuickMenuParams> params,
-                                 std::shared_ptr<NWeb::NWebQuickMenuCallback> callback)
+bool WebClientImpl::RunQuickMenu(
+    std::shared_ptr<NWeb::NWebQuickMenuParams> params, std::shared_ptr<NWeb::NWebQuickMenuCallback> callback)
 {
     if (!params || !callback) {
         return false;
@@ -754,8 +751,7 @@ void WebClientImpl::OnQuickMenuDismissed()
     delegate->OnQuickMenuDismissed();
 }
 
-void WebClientImpl::OnTouchSelectionChanged(
-    std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
+void WebClientImpl::OnTouchSelectionChanged(std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> insertHandle,
     std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> startSelectionHandle,
     std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endSelectionHandle)
 {
@@ -764,8 +760,7 @@ void WebClientImpl::OnTouchSelectionChanged(
         return;
     }
     ContainerScope scope(delegate->GetInstanceId());
-    delegate->OnTouchSelectionChanged(
-        insertHandle, startSelectionHandle, endSelectionHandle);
+    delegate->OnTouchSelectionChanged(insertHandle, startSelectionHandle, endSelectionHandle);
 }
 
 bool WebClientImpl::OnDragAndDropData(const void* data, size_t len, std::shared_ptr<NWeb::NWebImageOptions> opt)
@@ -799,10 +794,7 @@ void WebClientImpl::UpdateDragCursor(NWeb::NWebDragData::DragOperation op)
     delegate->UpdateDragCursor(op);
 }
 
-void WebClientImpl::OnWindowNewByJS(
-    const std::string& targetUrl,
-    bool isAlert,
-    bool isUserTrigger,
+void WebClientImpl::OnWindowNewByJS(const std::string& targetUrl, bool isAlert, bool isUserTrigger,
     std::shared_ptr<NWeb::NWebControllerHandler> handler)
 {
     auto delegate = webDelegate_.Upgrade();
@@ -837,8 +829,7 @@ void WebClientImpl::OnDataResubmission(std::shared_ptr<NWeb::NWebDataResubmissio
     delegate->OnDataResubmitted(handler);
 }
 
-void WebClientImpl::OnNavigationEntryCommitted(
-    std::shared_ptr<NWeb::NWebLoadCommittedDetails> details)
+void WebClientImpl::OnNavigationEntryCommitted(std::shared_ptr<NWeb::NWebLoadCommittedDetails> details)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_VOID(delegate);
@@ -847,11 +838,8 @@ void WebClientImpl::OnNavigationEntryCommitted(
     delegate->OnNavigationEntryCommitted(details);
 }
 
-void WebClientImpl::OnPageIcon(const void* data,
-                               size_t width,
-                               size_t height,
-                               NWeb::ImageColorType colorType,
-                               NWeb::ImageAlphaType alphaType)
+void WebClientImpl::OnPageIcon(
+    const void* data, size_t width, size_t height, NWeb::ImageColorType colorType, NWeb::ImageAlphaType alphaType)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_VOID(delegate);
@@ -875,8 +863,7 @@ bool WebClientImpl::OnCursorChange(const NWeb::CursorType& type, std::shared_ptr
     return delegate->OnCursorChange(type, info);
 }
 
-void WebClientImpl::OnSelectPopupMenu(
-    std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
+void WebClientImpl::OnSelectPopupMenu(std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
     std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback> callback)
 {
     auto delegate = webDelegate_.Upgrade();
@@ -912,8 +899,7 @@ void WebClientImpl::OnFirstContentfulPaint(int64_t navigationStartTick, int64_t 
     delegate->OnFirstContentfulPaint(navigationStartTick, firstContentfulPaintMs);
 }
 
-void WebClientImpl::OnFirstMeaningfulPaint(
-    std::shared_ptr<NWeb::NWebFirstMeaningfulPaintDetails> details)
+void WebClientImpl::OnFirstMeaningfulPaint(std::shared_ptr<NWeb::NWebFirstMeaningfulPaintDetails> details)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_VOID(delegate);
@@ -922,8 +908,7 @@ void WebClientImpl::OnFirstMeaningfulPaint(
     delegate->OnFirstMeaningfulPaint(details);
 }
 
-void WebClientImpl::OnLargestContentfulPaint(
-    std::shared_ptr<NWeb::NWebLargestContentfulPaintDetails> details)
+void WebClientImpl::OnLargestContentfulPaint(std::shared_ptr<NWeb::NWebLargestContentfulPaintDetails> details)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_VOID(delegate);
@@ -931,7 +916,6 @@ void WebClientImpl::OnLargestContentfulPaint(
     ContainerScope scope(delegate->GetInstanceId());
     delegate->OnLargestContentfulPaint(details);
 }
-
 
 void WebClientImpl::OnSafeBrowsingCheckResult(int threat_type)
 {
@@ -965,8 +949,7 @@ void WebClientImpl::OnGetTouchHandleHotZone(std::shared_ptr<NWeb::NWebTouchHandl
     delegate->OnGetTouchHandleHotZone(hotZone);
 }
 
-void WebClientImpl::OnDateTimeChooserPopup(
-    std::shared_ptr<NWeb::NWebDateTimeChooser> chooser,
+void WebClientImpl::OnDateTimeChooserPopup(std::shared_ptr<NWeb::NWebDateTimeChooser> chooser,
     const std::vector<std::shared_ptr<NWeb::NWebDateTimeSuggestion>>& suggestions,
     std::shared_ptr<NWeb::NWebDateTimeChooserCallback> callback)
 {
@@ -1108,8 +1091,7 @@ void WebClientImpl::OnRenderProcessResponding()
     delegate->OnRenderProcessResponding();
 }
 
-bool WebClientImpl::OnOpenAppLink(
-    const std::string& url, std::shared_ptr<OHOS::NWeb::NWebAppLinkCallback> callback)
+bool WebClientImpl::OnOpenAppLink(const std::string& url, std::shared_ptr<OHOS::NWeb::NWebAppLinkCallback> callback)
 {
     auto delegate = webDelegate_.Upgrade();
     if (!delegate) {
@@ -1122,7 +1104,7 @@ bool WebClientImpl::OnOpenAppLink(
 
 void WebClientImpl::OnInterceptKeyboardAttach(
     const std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> keyboardHandler,
-    const std::map<std::string, std::string> &attributes, bool &useSystemKeyboard, int32_t &enterKeyType)
+    const std::map<std::string, std::string>& attributes, bool& useSystemKeyboard, int32_t& enterKeyType)
 {
     TAG_LOGI(AceLogTag::ACE_WEB, "WebCustomKeyboard OnInterceptKeyboardAttach override enter");
     auto delegate = webDelegate_.Upgrade();
@@ -1207,8 +1189,7 @@ void WebClientImpl::OnAdsBlocked(const std::string& url, const std::vector<std::
     delegate->OnAdsBlocked(url, adsBlocked);
 }
 
-void WebClientImpl::KeyboardReDispatch(
-    std::shared_ptr<OHOS::NWeb::NWebKeyEvent> event, bool isUsed)
+void WebClientImpl::KeyboardReDispatch(std::shared_ptr<OHOS::NWeb::NWebKeyEvent> event, bool isUsed)
 {
     auto delegate = webDelegate_.Upgrade();
     CHECK_NULL_VOID(delegate);

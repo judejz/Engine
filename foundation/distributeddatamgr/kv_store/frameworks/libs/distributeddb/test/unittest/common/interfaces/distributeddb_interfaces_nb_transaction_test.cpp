@@ -26,100 +26,96 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    const int BATCH_BASE_SIZE = 60;
-    const Key NULL_KEY;
-    const Key NULL_VALUE;
-    const int CONFLICT_ALL = 15;
-    const auto OLD_VALUE_TYPE = KvStoreNbConflictData::ValueType::OLD_VALUE;
-    const auto NEW_VALUE_TYPE = KvStoreNbConflictData::ValueType::NEW_VALUE;
+const int BATCH_BASE_SIZE = 60;
+const Key NULL_KEY;
+const Key NULL_VALUE;
+const int CONFLICT_ALL = 15;
+const auto OLD_VALUE_TYPE = KvStoreNbConflictData::ValueType::OLD_VALUE;
+const auto NEW_VALUE_TYPE = KvStoreNbConflictData::ValueType::NEW_VALUE;
 
-    const int OBSERVER_SLEEP_TIME = 30;
+const int OBSERVER_SLEEP_TIME = 30;
 
-    // define some variables to init a KvStoreDelegateManager object.
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    string g_testDir;
-    KvStoreConfig g_config;
+// define some variables to init a KvStoreDelegateManager object.
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+string g_testDir;
+KvStoreConfig g_config;
 
-    // define the g_kvNbDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
+// define the g_kvNbDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
 
-    struct SingleVerConflictData {
-        KvStoreNbConflictType type = CONFLICT_NATIVE_ALL;
-        Key key;
-        Value oldValue;
-        Value newValue;
-        bool oldIsDeleted = false;
-        bool newIsDeleted = false;
-        bool oldIsNative = false;
-        bool newIsNative = false;
-        int getoldValueErrCode = 0;
-        int getNewValueErrCode = 0;
-        bool operator==(const SingleVerConflictData &comparedData) const
-        {
-            if (this->type == comparedData.type &&
-                this->key == comparedData.key &&
-                this->oldValue == comparedData.oldValue &&
-                this->newValue == comparedData.newValue &&
-                this->oldIsDeleted == comparedData.oldIsDeleted &&
-                this->newIsDeleted == comparedData.newIsDeleted &&
-                this->oldIsNative == comparedData.oldIsNative &&
-                this->newIsNative == comparedData.newIsNative &&
-                this->getoldValueErrCode == comparedData.getoldValueErrCode &&
-                this->getNewValueErrCode == comparedData.getNewValueErrCode) {
-                return true;
-            }
-            LOGD("type = %d, ctype = %d", this->type, comparedData.type);
-            DBCommon::PrintHexVector(this->key, __LINE__, "key");
-            DBCommon::PrintHexVector(comparedData.key, __LINE__, "ckey");
-            DBCommon::PrintHexVector(this->oldValue, __LINE__, "oldValue");
-            DBCommon::PrintHexVector(comparedData.oldValue, __LINE__, "coldValue");
-            DBCommon::PrintHexVector(this->newValue, __LINE__, "newValue");
-            DBCommon::PrintHexVector(comparedData.newValue, __LINE__, "cnewValue");
-
-            LOGD("oldIsDeleted = %d, coldIsDeleted = %d", this->oldIsDeleted, comparedData.oldIsDeleted);
-            LOGD("newIsDeleted = %d, cnewIsDeleted = %d", this->newIsDeleted, comparedData.newIsDeleted);
-            LOGD("oldIsNative = %d, coldIsNative = %d", this->oldIsNative, comparedData.oldIsNative);
-            LOGD("newIsNative = %d, cnewIsNative = %d", this->newIsNative, comparedData.newIsNative);
-            LOGD("getoldValueErrCode = %d, cgetoldValueErrCode = %d", this->getoldValueErrCode,
-                comparedData.getoldValueErrCode);
-            LOGD("getNewValueErrCode = %d, cgetNewValueErrCode = %d", this->getNewValueErrCode,
-                comparedData.getNewValueErrCode);
-
-            return false;
+struct SingleVerConflictData {
+    KvStoreNbConflictType type = CONFLICT_NATIVE_ALL;
+    Key key;
+    Value oldValue;
+    Value newValue;
+    bool oldIsDeleted = false;
+    bool newIsDeleted = false;
+    bool oldIsNative = false;
+    bool newIsNative = false;
+    int getoldValueErrCode = 0;
+    int getNewValueErrCode = 0;
+    bool operator==(const SingleVerConflictData& comparedData) const
+    {
+        if (this->type == comparedData.type && this->key == comparedData.key &&
+            this->oldValue == comparedData.oldValue && this->newValue == comparedData.newValue &&
+            this->oldIsDeleted == comparedData.oldIsDeleted && this->newIsDeleted == comparedData.newIsDeleted &&
+            this->oldIsNative == comparedData.oldIsNative && this->newIsNative == comparedData.newIsNative &&
+            this->getoldValueErrCode == comparedData.getoldValueErrCode &&
+            this->getNewValueErrCode == comparedData.getNewValueErrCode) {
+            return true;
         }
-    };
-    std::vector<SingleVerConflictData> g_conflictData;
+        LOGD("type = %d, ctype = %d", this->type, comparedData.type);
+        DBCommon::PrintHexVector(this->key, __LINE__, "key");
+        DBCommon::PrintHexVector(comparedData.key, __LINE__, "ckey");
+        DBCommon::PrintHexVector(this->oldValue, __LINE__, "oldValue");
+        DBCommon::PrintHexVector(comparedData.oldValue, __LINE__, "coldValue");
+        DBCommon::PrintHexVector(this->newValue, __LINE__, "newValue");
+        DBCommon::PrintHexVector(comparedData.newValue, __LINE__, "cnewValue");
 
-    void KvStoreNbDelegateCallback(DBStatus statusSrc, KvStoreNbDelegate *kvStoreSrc,
-        DBStatus *statusDst, KvStoreNbDelegate **kvStoreDst)
-    {
-        *statusDst = statusSrc;
-        *kvStoreDst = kvStoreSrc;
+        LOGD("oldIsDeleted = %d, coldIsDeleted = %d", this->oldIsDeleted, comparedData.oldIsDeleted);
+        LOGD("newIsDeleted = %d, cnewIsDeleted = %d", this->newIsDeleted, comparedData.newIsDeleted);
+        LOGD("oldIsNative = %d, coldIsNative = %d", this->oldIsNative, comparedData.oldIsNative);
+        LOGD("newIsNative = %d, cnewIsNative = %d", this->newIsNative, comparedData.newIsNative);
+        LOGD("getoldValueErrCode = %d, cgetoldValueErrCode = %d", this->getoldValueErrCode,
+            comparedData.getoldValueErrCode);
+        LOGD("getNewValueErrCode = %d, cgetNewValueErrCode = %d", this->getNewValueErrCode,
+            comparedData.getNewValueErrCode);
+
+        return false;
     }
+};
+std::vector<SingleVerConflictData> g_conflictData;
 
-    // the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvNbDelegateCallback = bind(&KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, &g_kvDelegateStatus, &g_kvNbDelegatePtr);
-
-    void NotifierCallback(const KvStoreNbConflictData &data)
-    {
-        Key key;
-        Value oldValue;
-        Value newValue;
-        data.GetKey(key);
-        data.GetValue(OLD_VALUE_TYPE, oldValue);
-        LOGD("Get new value status:%d", data.GetValue(NEW_VALUE_TYPE, newValue));
-        LOGD("Type:%d", data.GetType());
-        DBCommon::PrintHexVector(oldValue, __LINE__);
-        DBCommon::PrintHexVector(newValue, __LINE__);
-        LOGD("Type:IsDeleted %d vs %d, IsNative %d vs %d", data.IsDeleted(OLD_VALUE_TYPE),
-            data.IsDeleted(NEW_VALUE_TYPE), data.IsNative(OLD_VALUE_TYPE), data.IsNative(NEW_VALUE_TYPE));
-        g_conflictData.push_back({data.GetType(), key, oldValue, newValue, data.IsDeleted(OLD_VALUE_TYPE),
-            data.IsDeleted(NEW_VALUE_TYPE), data.IsNative(OLD_VALUE_TYPE), data.IsNative(NEW_VALUE_TYPE),
-            data.GetValue(OLD_VALUE_TYPE, oldValue), data.GetValue(NEW_VALUE_TYPE, newValue)});
-    }
+void KvStoreNbDelegateCallback(
+    DBStatus statusSrc, KvStoreNbDelegate* kvStoreSrc, DBStatus* statusDst, KvStoreNbDelegate** kvStoreDst)
+{
+    *statusDst = statusSrc;
+    *kvStoreDst = kvStoreSrc;
 }
+
+// the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvNbDelegateCallback =
+    bind(&KvStoreNbDelegateCallback, placeholders::_1, placeholders::_2, &g_kvDelegateStatus, &g_kvNbDelegatePtr);
+
+void NotifierCallback(const KvStoreNbConflictData& data)
+{
+    Key key;
+    Value oldValue;
+    Value newValue;
+    data.GetKey(key);
+    data.GetValue(OLD_VALUE_TYPE, oldValue);
+    LOGD("Get new value status:%d", data.GetValue(NEW_VALUE_TYPE, newValue));
+    LOGD("Type:%d", data.GetType());
+    DBCommon::PrintHexVector(oldValue, __LINE__);
+    DBCommon::PrintHexVector(newValue, __LINE__);
+    LOGD("Type:IsDeleted %d vs %d, IsNative %d vs %d", data.IsDeleted(OLD_VALUE_TYPE), data.IsDeleted(NEW_VALUE_TYPE),
+        data.IsNative(OLD_VALUE_TYPE), data.IsNative(NEW_VALUE_TYPE));
+    g_conflictData.push_back({ data.GetType(), key, oldValue, newValue, data.IsDeleted(OLD_VALUE_TYPE),
+        data.IsDeleted(NEW_VALUE_TYPE), data.IsNative(OLD_VALUE_TYPE), data.IsNative(NEW_VALUE_TYPE),
+        data.GetValue(OLD_VALUE_TYPE, oldValue), data.GetValue(NEW_VALUE_TYPE, newValue) });
+}
+} // namespace
 
 class DistributedDBInterfacesNBTransactionTest : public testing::Test {
 public:
@@ -154,15 +150,15 @@ void DistributedDBInterfacesNBTransactionTest::SetUp(void)
 void DistributedDBInterfacesNBTransactionTest::TearDown(void) {}
 
 /**
-  * @tc.name: start001
-  * @tc.desc: Test the nb transaction start twice.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: start001
+ * @tc.desc: Test the nb transaction start twice.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, start001, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_start001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -186,15 +182,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, start001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: start002
-  * @tc.desc: Test the nb transaction begin and end not match.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: start002
+ * @tc.desc: Test the nb transaction begin and end not match.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, start002, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_start002", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -236,15 +232,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, start002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: start003
-  * @tc.desc: Test the nb transaction rollback automatically when db close.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: start003
+ * @tc.desc: Test the nb transaction rollback automatically when db close.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, start003, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_start003", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -288,15 +284,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, start003, TestSize.Level1)
 }
 
 /**
-  * @tc.name: start004
-  * @tc.desc: Test the nb operations return BUSY after transaction started.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: start004
+ * @tc.desc: Test the nb operations return BUSY after transaction started.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, start004, TestSize.Level4)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_start004", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -316,7 +312,7 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, start004, TestSize.Level4)
     CipherPassword password;
     EXPECT_EQ(g_kvNbDelegatePtr->Rekey(password), BUSY);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(KEY_3, OBSERVER_CHANGES_NATIVE, observer), BUSY);
     EXPECT_EQ(g_kvNbDelegatePtr->UnRegisterObserver(observer), NOT_FOUND);
@@ -326,7 +322,7 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, start004, TestSize.Level4)
     std::string filePath = g_testDir + "/test.txt";
     EXPECT_EQ(g_kvNbDelegatePtr->Export(filePath, password), BUSY);
 
-    KvStoreResultSet *readResultSet = nullptr;
+    KvStoreResultSet* readResultSet = nullptr;
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(KEY_4, readResultSet), BUSY);
     EXPECT_EQ(g_kvNbDelegatePtr->CloseResultSet(readResultSet), INVALID_ARGS);
     /**
@@ -342,15 +338,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, start004, TestSize.Level4)
 }
 
 /**
-  * @tc.name: commit001
-  * @tc.desc: Test the nb transaction commit without start.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: commit001
+ * @tc.desc: Test the nb transaction commit without start.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit001, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_commit001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -367,15 +363,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: commit002
-  * @tc.desc: Test the nb transaction commit twice.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: commit002
+ * @tc.desc: Test the nb transaction commit twice.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit002, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_commit002", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -422,15 +418,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: commit003
-  * @tc.desc: Test the entry size exceed the maximum limit in one transaction
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: commit003
+ * @tc.desc: Test the entry size exceed the maximum limit in one transaction
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit003, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_commit003", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -456,12 +452,12 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit003, TestSize.Level1)
      * @tc.expected: step3. return OK.
      */
 
-    vector<Entry> entrysBase; // size is 512M - 4KB
+    vector<Entry> entrysBase;          // size is 512M - 4KB
     for (int i = 0; i < 262142; i++) { // 262143 * (legalValue + legalKey) is equal to 512M - 4KB.
-        entrysBase.push_back({legalKey, legalValue});
+        entrysBase.push_back({ legalKey, legalValue });
     }
 
-    vector<Key> keysBase; // size is 3KB
+    vector<Key> keysBase;         // size is 3KB
     for (int i = 0; i < 3; i++) { // 3 * legalKey is equal to 3KB.
         keysBase.push_back(legalKey);
     }
@@ -495,19 +491,19 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit003, TestSize.Level1)
 }
 
 /**
-  * @tc.name: commit004
-  * @tc.desc: Test the nb normal operations in one transaction
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: commit004
+ * @tc.desc: Test the nb normal operations in one transaction
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit004, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_commit004", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(NULL_KEY, OBSERVER_CHANGES_NATIVE, observer), OK);
     /**
@@ -554,7 +550,7 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit004, TestSize.Level1)
      * @tc.expected: step6. return OK.
      */
     vector<Entry> entriesRet;
-    Entry entry1 = {KEY_1, VALUE_1};
+    Entry entry1 = { KEY_1, VALUE_1 };
     entriesRet.push_back(entry1);
     entriesRet.insert(entriesRet.end(), entrysBase.begin() + 2, entrysBase.begin() + 7);
     EXPECT_EQ(entriesRet.size(), 6UL);
@@ -581,15 +577,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit004, TestSize.Level1)
 }
 
 /**
-  * @tc.name: commit005
-  * @tc.desc: Test the conflict data report normally in one transaction
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: commit005
+ * @tc.desc: Test the conflict data report normally in one transaction
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit005, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_commit005", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -631,12 +627,12 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit005, TestSize.Level1)
     std::this_thread::sleep_for(std::chrono::milliseconds(OBSERVER_SLEEP_TIME));
     EXPECT_EQ(g_conflictData.size(), 2UL);
     if (g_conflictData.size() == 2) {
-        SingleVerConflictData expectNotifyData1 = {KvStoreNbConflictType::CONFLICT_NATIVE_ALL,
-            KEY_1, VALUE_1, VALUE_3, false, false, true, true, OK, OK};
+        SingleVerConflictData expectNotifyData1 = { KvStoreNbConflictType::CONFLICT_NATIVE_ALL, KEY_1, VALUE_1, VALUE_3,
+            false, false, true, true, OK, OK };
         EXPECT_EQ(g_conflictData[0], expectNotifyData1);
 
-        SingleVerConflictData expectNotifyData2 = {KvStoreNbConflictType::CONFLICT_NATIVE_ALL,
-            KEY_2, VALUE_2, NULL_VALUE, false, true, true, true, OK, DB_ERROR};
+        SingleVerConflictData expectNotifyData2 = { KvStoreNbConflictType::CONFLICT_NATIVE_ALL, KEY_2, VALUE_2,
+            NULL_VALUE, false, true, true, true, OK, DB_ERROR };
         EXPECT_EQ(g_conflictData[1], expectNotifyData2);
     }
 
@@ -648,15 +644,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit005, TestSize.Level1)
 }
 
 /**
-  * @tc.name: commit006
-  * @tc.desc: Test the conflict data report and observer function both be normal in one transaction
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: commit006
+ * @tc.desc: Test the conflict data report and observer function both be normal in one transaction
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit006, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_commit006", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -666,7 +662,7 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit006, TestSize.Level1)
 
     EXPECT_TRUE(g_kvNbDelegatePtr->SetConflictNotifier(CONFLICT_ALL, NotifierCallback) == OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(NULL_KEY, OBSERVER_CHANGES_NATIVE, observer), OK);
     /**
@@ -696,7 +692,7 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit006, TestSize.Level1)
      * @tc.steps:step5. Check observer data.
      * @tc.expected: step5. return OK.
      */
-    vector<Entry> entriesRet = {{KEY_1, VALUE_2}};
+    vector<Entry> entriesRet = { { KEY_1, VALUE_2 } };
     EXPECT_TRUE(DistributedDBToolsUnitTest::CheckObserverResult(entriesRet, observer->GetEntriesInserted()));
     /**
      * @tc.steps:step6. Check conflict report data.
@@ -705,8 +701,8 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit006, TestSize.Level1)
     std::this_thread::sleep_for(std::chrono::milliseconds(OBSERVER_SLEEP_TIME));
     EXPECT_EQ(g_conflictData.size(), 1UL);
     if (g_conflictData.size() == 1) {
-        SingleVerConflictData expectNotifyData = {KvStoreNbConflictType::CONFLICT_NATIVE_ALL,
-            KEY_1, {}, VALUE_2, true, false, true, true, DB_ERROR, OK};
+        SingleVerConflictData expectNotifyData = { KvStoreNbConflictType::CONFLICT_NATIVE_ALL, KEY_1, {}, VALUE_2, true,
+            false, true, true, DB_ERROR, OK };
         EXPECT_EQ(g_conflictData[0], expectNotifyData);
     }
 
@@ -722,15 +718,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, commit006, TestSize.Level1)
 }
 
 /**
-  * @tc.name: rollback001
-  * @tc.desc: Test the transaction rollback without start.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: rollback001
+ * @tc.desc: Test the transaction rollback without start.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback001, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_rollback001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -747,15 +743,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: rollback002
-  * @tc.desc: Test the transaction rollback twice
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: rollback002
+ * @tc.desc: Test the transaction rollback twice
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback002, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_rollback002", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -782,15 +778,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: rollback003
-  * @tc.desc: Test the Put operation rollback
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: rollback003
+ * @tc.desc: Test the Put operation rollback
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback003, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_rollback003", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -830,15 +826,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback003, TestSize.Level1)
 }
 
 /**
-  * @tc.name: rollback004
-  * @tc.desc: Test the PutBatch operation rollback
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: rollback004
+ * @tc.desc: Test the PutBatch operation rollback
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback004, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_rollback004", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -882,15 +878,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback004, TestSize.Level1)
 }
 
 /**
-  * @tc.name: rollback005
-  * @tc.desc: Test the modify operation rollback
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: rollback005
+ * @tc.desc: Test the modify operation rollback
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback005, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_rollback005", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -930,15 +926,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback005, TestSize.Level1)
 }
 
 /**
-  * @tc.name: rollback006
-  * @tc.desc: Test the Delete operation rollback
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: rollback006
+ * @tc.desc: Test the Delete operation rollback
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback006, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_rollback006", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -978,15 +974,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback006, TestSize.Level1)
 }
 
 /**
-  * @tc.name: rollback007
-  * @tc.desc: Test the DeleteBatch operation rollback
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: rollback007
+ * @tc.desc: Test the DeleteBatch operation rollback
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback007, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_rollback007", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -1027,15 +1023,15 @@ HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback007, TestSize.Level1)
 }
 
 /**
-  * @tc.name: rollback008
-  * @tc.desc: Test the multiple operations rollback
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ9
-  * @tc.author: wumin
-  */
+ * @tc.name: rollback008
+ * @tc.desc: Test the multiple operations rollback
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ9
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBTransactionTest, rollback008, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.GetKvStore("distributed_nb_transaction_rollback008", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);

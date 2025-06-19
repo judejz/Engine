@@ -35,17 +35,13 @@ public:
     using VSyncCallback = std::function<void(int64_t, void*)>;
     using VSyncCallbackWithId = std::function<void(int64_t, int64_t, void*)>;
     struct FrameCallback {
-        void *userData_;
+        void* userData_;
         VSyncCallback callback_;
         VSyncCallbackWithId callbackWithId_;
     };
-    VSyncCallBackListener()
-        : vsyncCallbacks_(nullptr), vsyncCallbacksWithId_(nullptr), userData_(nullptr)
-    {}
+    VSyncCallBackListener() : vsyncCallbacks_(nullptr), vsyncCallbacksWithId_(nullptr), userData_(nullptr) {}
 
-    ~VSyncCallBackListener()
-    {
-    }
+    ~VSyncCallBackListener() {}
     void SetCallback(FrameCallback cb)
     {
         std::lock_guard<std::mutex> locker(mtx_);
@@ -53,7 +49,7 @@ public:
         vsyncCallbacks_ = cb.callback_;
         vsyncCallbacksWithId_ = cb.callbackWithId_;
     }
-    void SetName(std::string &name)
+    void SetName(std::string& name)
     {
         std::lock_guard<std::mutex> locker(mtx_);
         name_ = name;
@@ -105,10 +101,10 @@ private:
     void OnReadable(int32_t fileDescriptor) override;
     int64_t CalculateExpectedEndLocked(int64_t now);
     void HandleVsyncCallbacks(int64_t data[], ssize_t dataCount);
-    VsyncError ReadFdInternal(int32_t fd, int64_t (&data)[3], ssize_t &dataCount);
+    VsyncError ReadFdInternal(int32_t fd, int64_t (&data)[3], ssize_t& dataCount);
     VSyncCallback vsyncCallbacks_;
     VSyncCallbackWithId vsyncCallbacksWithId_;
-    void *userData_;
+    void* userData_;
     std::mutex mtx_;
     std::string name_;
     bool RNVFlag_ = false;
@@ -127,21 +123,19 @@ public:
     // check
     using FrameCallback = VSyncCallBackListener::FrameCallback;
 
-    VSyncReceiver(const sptr<IVSyncConnection>& conn,
-        const sptr<IRemoteObject>& token = nullptr,
+    VSyncReceiver(const sptr<IVSyncConnection>& conn, const sptr<IRemoteObject>& token = nullptr,
         const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper = nullptr,
         const std::string& name = "Uninitialized");
     ~VSyncReceiver();
     // nocopyable
-    VSyncReceiver(const VSyncReceiver &) = delete;
-    VSyncReceiver &operator=(const VSyncReceiver &) = delete;
+    VSyncReceiver(const VSyncReceiver&) = delete;
+    VSyncReceiver& operator=(const VSyncReceiver&) = delete;
 
     virtual VsyncError Init();
     virtual VsyncError RequestNextVSync(FrameCallback callback);
     virtual VsyncError SetVSyncRate(FrameCallback callback, int32_t rate);
-    virtual VsyncError GetVSyncPeriod(int64_t &period);
-    virtual VsyncError GetVSyncPeriodAndLastTimeStamp(int64_t &period, int64_t &timeStamp,
-                                                        bool isThreadShared = false);
+    virtual VsyncError GetVSyncPeriod(int64_t& period);
+    virtual VsyncError GetVSyncPeriodAndLastTimeStamp(int64_t& period, int64_t& timeStamp, bool isThreadShared = false);
     int32_t GetFd()
     {
         return fd_;
@@ -151,13 +145,13 @@ public:
       the current process does not use the FD, so close FD, but not close vsync connection
     */
     void CloseVsyncReceiverFd();
-    virtual VsyncError RequestNextVSync(FrameCallback callback, const std::string &fromWhom,
-                                        int64_t lastVSyncTS);
+    virtual VsyncError RequestNextVSync(FrameCallback callback, const std::string& fromWhom, int64_t lastVSyncTS);
     virtual bool IsRequestedNextVSync();
     virtual VsyncError SetUiDvsyncSwitch(bool dvsyncSwitch);
     virtual VsyncError SetVsyncCallBackForEveryFrame(FrameCallback callback, bool isOpen);
     virtual VsyncError SetUiDvsyncConfig(int32_t bufferCount);
     virtual VsyncError RequestNextVSyncWithMultiCallback(FrameCallback callback);
+
 private:
     VsyncError Destroy();
     sptr<IVSyncConnection> connection_;
@@ -177,8 +171,8 @@ public:
 
     VSyncReceiver() = default;
     virtual ~VSyncReceiver() = default;
-    VSyncReceiver(const VSyncReceiver &) = delete;
-    VSyncReceiver &operator=(const VSyncReceiver &) = delete;
+    VSyncReceiver(const VSyncReceiver&) = delete;
+    VSyncReceiver& operator=(const VSyncReceiver&) = delete;
 
     virtual VsyncError Init() = 0;
     virtual VsyncError RequestNextVSync(FrameCallback callback) = 0;

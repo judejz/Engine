@@ -25,8 +25,7 @@ namespace Media {
 namespace Plugin {
 ShareAllocator::ShareAllocator(ShareMemType shareMemType)
     : Allocator(MemoryType::SHARE_MEMORY), shareMemType_(shareMemType)
-{
-}
+{}
 
 void* ShareAllocator::Alloc(size_t size)
 {

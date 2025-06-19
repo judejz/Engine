@@ -105,17 +105,16 @@ PointerStyle PointerDrawingManager::GetLastMouseStyle()
     return lastMouseStyle_;
 }
 
-void PointerDrawingManager::DrawMovePointer(int32_t displayId, int32_t physicalX, int32_t physicalY,
-    const PointerStyle pointerStyle, Direction direction)
+void PointerDrawingManager::DrawMovePointer(
+    int32_t displayId, int32_t physicalX, int32_t physicalY, const PointerStyle pointerStyle, Direction direction)
 {
     MMI_HILOGD("Pointer window move success");
     if (lastMouseStyle_ == pointerStyle && !mouseIconUpdate_ && lastDirection_ == direction) {
         surfaceNode_->SetBounds(physicalX + displayInfo_.x, physicalY + displayInfo_.y,
-            surfaceNode_->GetStagingProperties().GetBounds().z_,
-            surfaceNode_->GetStagingProperties().GetBounds().w_);
+            surfaceNode_->GetStagingProperties().GetBounds().z_, surfaceNode_->GetStagingProperties().GetBounds().w_);
         Rosen::RSTransaction::FlushImplicitTransaction();
-        MMI_HILOGD("The lastpointerStyle is equal with pointerStyle,id %{public}d size:%{public}d",
-            pointerStyle.id, pointerStyle.size);
+        MMI_HILOGD("The lastpointerStyle is equal with pointerStyle,id %{public}d size:%{public}d", pointerStyle.id,
+            pointerStyle.size);
         return;
     }
     if (lastDirection_ != direction) {
@@ -131,36 +130,35 @@ void PointerDrawingManager::DrawMovePointer(int32_t displayId, int32_t physicalX
         return;
     }
     surfaceNode_->SetBounds(physicalX + displayInfo_.x, physicalY + displayInfo_.y,
-        surfaceNode_->GetStagingProperties().GetBounds().z_,
-        surfaceNode_->GetStagingProperties().GetBounds().w_);
+        surfaceNode_->GetStagingProperties().GetBounds().z_, surfaceNode_->GetStagingProperties().GetBounds().w_);
     surfaceNode_->SetVisible(true);
     Rosen::RSTransaction::FlushImplicitTransaction();
     UpdatePointerVisible();
     mouseIconUpdate_ = false;
-    MMI_HILOGD("Leave, display:%{public}d, physicalX:%{public}d, physicalY:%{public}d",
-        displayId, physicalX, physicalY);
+    MMI_HILOGD(
+        "Leave, display:%{public}d, physicalX:%{public}d, physicalY:%{public}d", displayId, physicalX, physicalY);
     return;
 }
 
-void PointerDrawingManager::DrawPointer(int32_t displayId, int32_t physicalX, int32_t physicalY,
-    const PointerStyle pointerStyle, Direction direction)
+void PointerDrawingManager::DrawPointer(
+    int32_t displayId, int32_t physicalX, int32_t physicalY, const PointerStyle pointerStyle, Direction direction)
 {
     CALL_DEBUG_ENTER;
-    MMI_HILOGD("Display:%{public}d,physicalX:%{public}d,physicalY:%{public}d,pointerStyle:%{public}d",
-        displayId, physicalX, physicalY, pointerStyle.id);
+    MMI_HILOGD("Display:%{public}d,physicalX:%{public}d,physicalY:%{public}d,pointerStyle:%{public}d", displayId,
+        physicalX, physicalY, pointerStyle.id);
     FixCursorPosition(physicalX, physicalY);
     lastPhysicalX_ = physicalX;
     lastPhysicalY_ = physicalY;
     currentMouseStyle_ = pointerStyle;
     currentDirection_ = direction;
-    AdjustMouseFocus(direction, ICON_TYPE(GetIconStyle(MOUSE_ICON(pointerStyle.id)).alignmentWay),
-        physicalX, physicalY);
+    AdjustMouseFocus(
+        direction, ICON_TYPE(GetIconStyle(MOUSE_ICON(pointerStyle.id)).alignmentWay), physicalX, physicalY);
     if (WinMgr->GetMouseFlag()) {
         WinMgr->SetMouseFlag(false);
         return;
     }
-    MMI_HILOGI("MagicCursor AdjustMouseFocus:%{public}d",
-        ICON_TYPE(GetIconStyle(MOUSE_ICON(pointerStyle.id)).alignmentWay));
+    MMI_HILOGI(
+        "MagicCursor AdjustMouseFocus:%{public}d", ICON_TYPE(GetIconStyle(MOUSE_ICON(pointerStyle.id)).alignmentWay));
 
     if (surfaceNode_ != nullptr) {
         DrawMovePointer(displayId, physicalX, physicalY, pointerStyle, direction);
@@ -267,8 +265,8 @@ void PointerDrawingManager::CreatePointerSwiftObserver(isMagicCursor& item)
             }
         }
     };
-    sptr<SettingObserver> statusObserver = SettingDataShare::GetInstance(
-        MULTIMODAL_INPUT_SERVICE_ID).CreateObserver(item.name, updateFunc);
+    sptr<SettingObserver> statusObserver =
+        SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).CreateObserver(item.name, updateFunc);
     ErrCode ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).RegisterObserver(statusObserver);
     if (ret != ERR_OK) {
         MMI_HILOGE("Register setting observer failed, ret:%{public}d", ret);
@@ -325,7 +323,7 @@ int32_t PointerDrawingManager::DrawCursor(const MOUSE_ICON mouseStyle)
         return RET_ERR;
     }
 
-    auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
+    auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
     DoDraw(addr, buffer->GetWidth(), buffer->GetHeight(), mouseStyle);
     OHOS::BufferFlushConfig flushConfig = {
         .damage = {
@@ -352,23 +350,19 @@ void PointerDrawingManager::DrawLoadingPointerStyle(const MOUSE_ICON mouseStyle)
             mouseIcons_[mouseStyle].iconPath != (IMAGE_POINTER_DEFAULT_PATH + "Loading.svg"))) {
         protocol.SetDuration(0);
         Rosen::RSNode::Animate(
-            protocol,
-            Rosen::RSAnimationTimingCurve::LINEAR,
-            [this]() { RotateDegree(currentDirection_); });
+            protocol, Rosen::RSAnimationTimingCurve::LINEAR, [this]() { RotateDegree(currentDirection_); });
         MMI_HILOGE("current pointer is not loading");
         Rosen::RSTransaction::FlushImplicitTransaction();
         return;
     }
     float ratio = imageWidth_ * 1.0 / canvasWidth_;
-    surfaceNode_->SetPivot({LOADING_CENTER_RATIO * ratio, LOADING_CENTER_RATIO * ratio});
+    surfaceNode_->SetPivot({ LOADING_CENTER_RATIO * ratio, LOADING_CENTER_RATIO * ratio });
     protocol.SetDuration(ANIMATION_DURATION);
     protocol.SetRepeatCount(DEFAULT_VALUE);
 
     // create property animation
     Rosen::RSNode::Animate(
-        protocol,
-        Rosen::RSAnimationTimingCurve::LINEAR,
-        [this]() { surfaceNode_->SetRotation(ROTATION_ANGLE); });
+        protocol, Rosen::RSAnimationTimingCurve::LINEAR, [this]() { surfaceNode_->SetRotation(ROTATION_ANGLE); });
 
     Rosen::RSTransaction::FlushImplicitTransaction();
 }
@@ -388,21 +382,20 @@ void PointerDrawingManager::DrawRunningPointerAnimate(const MOUSE_ICON mouseStyl
     }
     canvasNode_->SetVisible(true);
     float ratio = imageWidth_ * 1.0 / canvasWidth_;
-    canvasNode_->SetPivot({RUNNING_X_RATIO * ratio, RUNNING_Y_RATIO * ratio});
+    canvasNode_->SetPivot({ RUNNING_X_RATIO * ratio, RUNNING_Y_RATIO * ratio });
     std::shared_ptr<OHOS::Media::PixelMap> pixelmap =
         DecodeImageToPixelMap(mouseIcons_[MOUSE_ICON::RUNNING_RIGHT].iconPath);
     CHKPV(pixelmap);
     MMI_HILOGD("set mouseicon to OHOS system");
 
 #ifndef USE_ROSEN_DRAWING
-    auto canvas = static_cast<Rosen::RSRecordingCanvas *>(canvasNode_->BeginRecording(imageWidth_, imageHeight_));
+    auto canvas = static_cast<Rosen::RSRecordingCanvas*>(canvasNode_->BeginRecording(imageWidth_, imageHeight_));
     canvas->DrawPixelMap(pixelmap, 0, 0, SkSamplingOptions(), nullptr);
 #else
     Rosen::Drawing::Brush brush;
     Rosen::Drawing::Rect src = Rosen::Drawing::Rect(0, 0, pixelmap->GetWidth(), pixelmap->GetHeight());
     Rosen::Drawing::Rect dst = Rosen::Drawing::Rect(src);
-    auto canvas =
-        static_cast<Rosen::ExtendRecordingCanvas *>(canvasNode_->BeginRecording(imageWidth_, imageHeight_));
+    auto canvas = static_cast<Rosen::ExtendRecordingCanvas*>(canvasNode_->BeginRecording(imageWidth_, imageHeight_));
     canvas->AttachBrush(brush);
     canvas->DrawPixelMapRect(pixelmap, src, dst, Rosen::Drawing::SamplingOptions());
     canvas->DetachBrush();
@@ -416,15 +409,13 @@ void PointerDrawingManager::DrawRunningPointerAnimate(const MOUSE_ICON mouseStyl
 
     // create property animation
     Rosen::RSNode::Animate(
-        protocol,
-        Rosen::RSAnimationTimingCurve::LINEAR,
-        [this]() { canvasNode_->SetRotation(ROTATION_ANGLE); });
+        protocol, Rosen::RSAnimationTimingCurve::LINEAR, [this]() { canvasNode_->SetRotation(ROTATION_ANGLE); });
 
     Rosen::RSTransaction::FlushImplicitTransaction();
 }
 
-void PointerDrawingManager::AdjustMouseFocus(Direction direction, ICON_TYPE iconType,
-    int32_t &physicalX, int32_t &physicalY)
+void PointerDrawingManager::AdjustMouseFocus(
+    Direction direction, ICON_TYPE iconType, int32_t& physicalX, int32_t& physicalY)
 {
     CALL_DEBUG_ENTER;
     switch (direction) {
@@ -451,7 +442,7 @@ void PointerDrawingManager::AdjustMouseFocus(Direction direction, ICON_TYPE icon
     }
 }
 
-void PointerDrawingManager::AdjustMouseFocusByDirection0(ICON_TYPE iconType, int32_t &physicalX, int32_t &physicalY)
+void PointerDrawingManager::AdjustMouseFocusByDirection0(ICON_TYPE iconType, int32_t& physicalX, int32_t& physicalY)
 {
     CALL_DEBUG_ENTER;
     switch (iconType) {
@@ -482,7 +473,7 @@ void PointerDrawingManager::AdjustMouseFocusByDirection0(ICON_TYPE iconType, int
     }
 }
 
-void PointerDrawingManager::AdjustMouseFocusByDirection90(ICON_TYPE iconType, int32_t &physicalX, int32_t &physicalY)
+void PointerDrawingManager::AdjustMouseFocusByDirection90(ICON_TYPE iconType, int32_t& physicalX, int32_t& physicalY)
 {
     CALL_DEBUG_ENTER;
     switch (iconType) {
@@ -513,7 +504,7 @@ void PointerDrawingManager::AdjustMouseFocusByDirection90(ICON_TYPE iconType, in
     }
 }
 
-void PointerDrawingManager::AdjustMouseFocusByDirection180(ICON_TYPE iconType, int32_t &physicalX, int32_t &physicalY)
+void PointerDrawingManager::AdjustMouseFocusByDirection180(ICON_TYPE iconType, int32_t& physicalX, int32_t& physicalY)
 {
     CALL_DEBUG_ENTER;
     switch (iconType) {
@@ -544,7 +535,7 @@ void PointerDrawingManager::AdjustMouseFocusByDirection180(ICON_TYPE iconType, i
     }
 }
 
-void PointerDrawingManager::AdjustMouseFocusByDirection270(ICON_TYPE iconType, int32_t &physicalX, int32_t &physicalY)
+void PointerDrawingManager::AdjustMouseFocusByDirection270(ICON_TYPE iconType, int32_t& physicalX, int32_t& physicalY)
 {
     CALL_DEBUG_ENTER;
     switch (iconType) {
@@ -593,7 +584,7 @@ bool PointerDrawingManager::GetMouseDisplayState() const
     return mouseDisplayState_;
 }
 
-void PointerDrawingManager::FixCursorPosition(int32_t &physicalX, int32_t &physicalY)
+void PointerDrawingManager::FixCursorPosition(int32_t& physicalX, int32_t& physicalY)
 {
     if (physicalX < 0) {
         physicalX = 0;
@@ -635,8 +626,8 @@ void RsRemoteDiedCallback()
     isRsRemoteDied = true;
 }
 
-void PointerDrawingManager::CreatePointerWindow(int32_t displayId, int32_t physicalX, int32_t physicalY,
-    Direction direction)
+void PointerDrawingManager::CreatePointerWindow(
+    int32_t displayId, int32_t physicalX, int32_t physicalY, Direction direction)
 {
     CALL_DEBUG_ENTER;
     CALL_INFO_TRACE;
@@ -710,7 +701,7 @@ sptr<OHOS::SurfaceBuffer> PointerDrawingManager::GetSurfaceBuffer(sptr<OHOS::Sur
     return buffer;
 }
 
-void PointerDrawingManager::DoDraw(uint8_t *addr, uint32_t width, uint32_t height, const MOUSE_ICON mouseStyle)
+void PointerDrawingManager::DoDraw(uint8_t* addr, uint32_t width, uint32_t height, const MOUSE_ICON mouseStyle)
 {
     CALL_DEBUG_ENTER;
     OHOS::Rosen::Drawing::Bitmap bitmap;
@@ -730,7 +721,7 @@ void PointerDrawingManager::DoDraw(uint8_t *addr, uint32_t width, uint32_t heigh
     }
 }
 
-void PointerDrawingManager::DrawPixelmap(OHOS::Rosen::Drawing::Canvas &canvas, const MOUSE_ICON mouseStyle)
+void PointerDrawingManager::DrawPixelmap(OHOS::Rosen::Drawing::Canvas& canvas, const MOUSE_ICON mouseStyle)
 {
     CALL_DEBUG_ENTER;
     OHOS::Rosen::Drawing::Pen pen;
@@ -755,8 +746,8 @@ void PointerDrawingManager::DrawPixelmap(OHOS::Rosen::Drawing::Canvas &canvas, c
     }
 }
 
-int32_t PointerDrawingManager::SetCustomCursor(void* pixelMap, int32_t pid, int32_t windowId, int32_t focusX,
-    int32_t focusY)
+int32_t PointerDrawingManager::SetCustomCursor(
+    void* pixelMap, int32_t pid, int32_t windowId, int32_t focusX, int32_t focusY)
 {
     CALL_DEBUG_ENTER;
     CHKPR(pixelMap, RET_ERR);
@@ -786,12 +777,12 @@ int32_t PointerDrawingManager::SetCustomCursor(void* pixelMap, int32_t pid, int3
     if (ret == RET_ERR) {
         MMI_HILOGE("SetPointerStyle is failed");
     }
-    MMI_HILOGD("style.id: %{public}d, userIconHotSpotX_: %{public}d, userIconHotSpotY_: %{public}d",
-        style.id, userIconHotSpotX_, userIconHotSpotY_);
+    MMI_HILOGD("style.id: %{public}d, userIconHotSpotX_: %{public}d, userIconHotSpotY_: %{public}d", style.id,
+        userIconHotSpotX_, userIconHotSpotY_);
     return ret;
 }
 
-int32_t PointerDrawingManager::UpdateCursorProperty(void* pixelMap, const int32_t &focusX, const int32_t &focusY)
+int32_t PointerDrawingManager::UpdateCursorProperty(void* pixelMap, const int32_t& focusX, const int32_t& focusY)
 {
     CHKPR(pixelMap, RET_ERR);
     Media::PixelMap* newPixelMap = static_cast<Media::PixelMap*>(pixelMap);
@@ -812,9 +803,10 @@ int32_t PointerDrawingManager::UpdateCursorProperty(void* pixelMap, const int32_
     userIconHotSpotX_ = static_cast<int32_t>((float)focusX * xAxis);
     userIconHotSpotY_ = static_cast<int32_t>((float)focusY * yAxis);
     MMI_HILOGI("cursorWidth:%{public}d, cursorHeight:%{public}d, imageWidth:%{public}d, imageHeight:%{public}d,"
-        "focusX:%{public}d, focuxY:%{public}d, xAxis:%{public}f, yAxis:%{public}f, userIconHotSpotX_:%{public}d,"
-        "userIconHotSpotY_:%{public}d", cursorWidth, cursorHeight, imageInfo.size.width, imageInfo.size.height,
-        focusX, focusY, xAxis, yAxis, userIconHotSpotX_, userIconHotSpotY_);
+               "focusX:%{public}d, focuxY:%{public}d, xAxis:%{public}f, yAxis:%{public}f, userIconHotSpotX_:%{public}d,"
+               "userIconHotSpotY_:%{public}d",
+        cursorWidth, cursorHeight, imageInfo.size.width, imageInfo.size.height, focusX, focusY, xAxis, yAxis,
+        userIconHotSpotX_, userIconHotSpotY_);
     return RET_OK;
 }
 
@@ -879,7 +871,7 @@ int32_t PointerDrawingManager::SetMouseHotSpot(int32_t pid, int32_t windowId, in
     return RET_OK;
 }
 
-std::shared_ptr<OHOS::Media::PixelMap> PointerDrawingManager::DecodeImageToPixelMap(const std::string &imagePath)
+std::shared_ptr<OHOS::Media::PixelMap> PointerDrawingManager::DecodeImageToPixelMap(const std::string& imagePath)
 {
     CALL_DEBUG_ENTER;
     OHOS::Media::SourceOptions opts;
@@ -891,17 +883,14 @@ std::shared_ptr<OHOS::Media::PixelMap> PointerDrawingManager::DecodeImageToPixel
     MMI_HILOGD("Get supported format ret:%{public}u", ret);
 
     OHOS::Media::DecodeOptions decodeOpts;
-    decodeOpts.desiredSize = {
-        .width = imageWidth_,
-        .height = imageHeight_
-    };
+    decodeOpts.desiredSize = { .width = imageWidth_, .height = imageHeight_ };
     int32_t pointerColor = GetPointerColor();
     if (tempPointerColor_ != DEFAULT_VALUE) {
-        decodeOpts.SVGOpts.fillColor = {.isValidColor = true, .color = pointerColor};
+        decodeOpts.SVGOpts.fillColor = { .isValidColor = true, .color = pointerColor };
         if (pointerColor == MAX_POINTER_COLOR) {
-            decodeOpts.SVGOpts.strokeColor = {.isValidColor = true, .color = MIN_POINTER_COLOR};
+            decodeOpts.SVGOpts.strokeColor = { .isValidColor = true, .color = MIN_POINTER_COLOR };
         } else {
-            decodeOpts.SVGOpts.strokeColor = {.isValidColor = true, .color = MAX_POINTER_COLOR};
+            decodeOpts.SVGOpts.strokeColor = { .isValidColor = true, .color = MAX_POINTER_COLOR };
         }
     }
 
@@ -957,7 +946,7 @@ int32_t PointerDrawingManager::GetPointerColor()
     return pointerColor;
 }
 
-void PointerDrawingManager::UpdateDisplayInfo(const DisplayInfo &displayInfo)
+void PointerDrawingManager::UpdateDisplayInfo(const DisplayInfo& displayInfo)
 {
     CALL_DEBUG_ENTER;
     hasDisplay_ = true;
@@ -1018,8 +1007,8 @@ int32_t PointerDrawingManager::SetPointerSize(int32_t size)
     if (displayInfo_.displayDirection == DIRECTION0) {
         direction = displayInfo_.direction;
     }
-    AdjustMouseFocus(direction, ICON_TYPE(GetIconStyle(MOUSE_ICON(lastMouseStyle_.id)).alignmentWay),
-        physicalX, physicalY);
+    AdjustMouseFocus(
+        direction, ICON_TYPE(GetIconStyle(MOUSE_ICON(lastMouseStyle_.id)).alignmentWay), physicalX, physicalY);
 #ifdef OHOS_BUILD_ENABLE_MAGICCURSOR
     if (HasMagicCursor()) {
         MAGIC_CURSOR->CreatePointerWindow(displayInfo_.id, physicalX, physicalY, direction, surfaceNode_);
@@ -1047,7 +1036,7 @@ int32_t PointerDrawingManager::GetPointerSize()
     return pointerSize;
 }
 
-void PointerDrawingManager::OnDisplayInfo(const DisplayGroupInfo &displayGroupInfo)
+void PointerDrawingManager::OnDisplayInfo(const DisplayGroupInfo& displayGroupInfo)
 {
     CALL_DEBUG_ENTER;
     for (const auto& item : displayGroupInfo.displaysInfo) {
@@ -1067,23 +1056,22 @@ void PointerDrawingManager::OnDisplayInfo(const DisplayGroupInfo &displayGroupIn
         Rosen::RSTransaction::FlushImplicitTransaction();
         MMI_HILOGD("Pointer window destroy success");
     }
-    MMI_HILOGD("displayId_:%{public}d, displayWidth_:%{public}d, displayHeight_:%{public}d",
-        displayInfo_.id, displayInfo_.width, displayInfo_.height);
+    MMI_HILOGD("displayId_:%{public}d, displayWidth_:%{public}d, displayHeight_:%{public}d", displayInfo_.id,
+        displayInfo_.width, displayInfo_.height);
 }
 
-void PointerDrawingManager::OnWindowInfo(const WinInfo &info)
+void PointerDrawingManager::OnWindowInfo(const WinInfo& info)
 {
     CALL_DEBUG_ENTER;
     windowId_ = info.windowId;
     pid_ = info.windowPid;
 }
 
-void PointerDrawingManager::UpdatePointerDevice(bool hasPointerDevice, bool isPointerVisible,
-    bool isHotPlug)
+void PointerDrawingManager::UpdatePointerDevice(bool hasPointerDevice, bool isPointerVisible, bool isHotPlug)
 {
     CALL_DEBUG_ENTER;
-    MMI_HILOGD("hasPointerDevice:%{public}s, isPointerVisible:%{public}s",
-        hasPointerDevice ? "true" : "false", isPointerVisible? "true" : "false");
+    MMI_HILOGD("hasPointerDevice:%{public}s, isPointerVisible:%{public}s", hasPointerDevice ? "true" : "false",
+        isPointerVisible ? "true" : "false");
     hasPointerDevice_ = hasPointerDevice;
     if (hasPointerDevice_) {
         bool pointerVisible = isPointerVisible;
@@ -1173,8 +1161,8 @@ bool PointerDrawingManager::IsPointerVisible()
         return true;
     }
     auto info = pidInfos_.back();
-    MMI_HILOGI("Visible property:%{public}zu.%{public}d-visible:%{public}s",
-        pidInfos_.size(), info.pid, info.visible ? "true" : "false");
+    MMI_HILOGI("Visible property:%{public}zu.%{public}d-visible:%{public}s", pidInfos_.size(), info.pid,
+        info.visible ? "true" : "false");
     return info.visible;
 }
 
@@ -1243,17 +1231,15 @@ void PointerDrawingManager::SetPointerLocation(int32_t x, int32_t y)
     lastPhysicalY_ = y;
     MMI_HILOGD("Pointer window move, x:%{public}d, y:%{public}d", lastPhysicalX_, lastPhysicalY_);
     if (surfaceNode_ != nullptr) {
-        surfaceNode_->SetBounds(x,
-            y,
-            surfaceNode_->GetStagingProperties().GetBounds().z_,
+        surfaceNode_->SetBounds(x, y, surfaceNode_->GetStagingProperties().GetBounds().z_,
             surfaceNode_->GetStagingProperties().GetBounds().w_);
         Rosen::RSTransaction::FlushImplicitTransaction();
         MMI_HILOGD("Pointer window move success");
     }
 }
 
-int32_t PointerDrawingManager::UpdateDefaultPointerStyle(int32_t pid, int32_t windowId, PointerStyle pointerStyle,
-    bool isUiExtension)
+int32_t PointerDrawingManager::UpdateDefaultPointerStyle(
+    int32_t pid, int32_t windowId, PointerStyle pointerStyle, bool isUiExtension)
 {
     if (windowId != GLOBAL_WINDOW_ID) {
         MMI_HILOGD("No need to change the default icon style");
@@ -1277,8 +1263,8 @@ int32_t PointerDrawingManager::UpdateDefaultPointerStyle(int32_t pid, int32_t wi
         } else {
             newIconPath = GetIconStyle(MOUSE_ICON(pointerStyle.id)).iconPath;
         }
-        MMI_HILOGD("default path has changed from %{public}s to %{public}s",
-            iconStyle.iconPath.c_str(), newIconPath.c_str());
+        MMI_HILOGD(
+            "default path has changed from %{public}s to %{public}s", iconStyle.iconPath.c_str(), newIconPath.c_str());
         UpdateIconPath(MOUSE_ICON(MOUSE_ICON::DEFAULT), newIconPath);
     }
     lastMouseStyle_ = style;
@@ -1346,8 +1332,8 @@ bool PointerDrawingManager::CheckPointerStyleParam(int32_t windowId, PointerStyl
     return true;
 }
 
-int32_t PointerDrawingManager::SetPointerStyle(int32_t pid, int32_t windowId, PointerStyle pointerStyle,
-    bool isUiExtension)
+int32_t PointerDrawingManager::SetPointerStyle(
+    int32_t pid, int32_t windowId, PointerStyle pointerStyle, bool isUiExtension)
 {
     CALL_DEBUG_ENTER;
     if (!CheckPointerStyleParam(windowId, pointerStyle)) {
@@ -1384,12 +1370,12 @@ int32_t PointerDrawingManager::SetPointerStyle(int32_t pid, int32_t windowId, Po
     }
 
     if (!WinMgr->IsNeedRefreshLayer(windowId)) {
-        MMI_HILOGD("Not need refresh layer, window type:%{public}d, pointer style:%{public}d",
-            windowId, pointerStyle.id);
+        MMI_HILOGD(
+            "Not need refresh layer, window type:%{public}d, pointer style:%{public}d", windowId, pointerStyle.id);
         return RET_OK;
     }
-    if (windowId != GLOBAL_WINDOW_ID && (pointerStyle.id == MOUSE_ICON::DEFAULT &&
-        iconPath[MOUSE_ICON(pointerStyle.id)].iconPath != DefaultIconPath)) {
+    if (windowId != GLOBAL_WINDOW_ID &&
+        (pointerStyle.id == MOUSE_ICON::DEFAULT && iconPath[MOUSE_ICON(pointerStyle.id)].iconPath != DefaultIconPath)) {
         PointerStyle style;
         if (WinMgr->GetPointerStyle(pid, GLOBAL_WINDOW_ID, style) != RET_OK) {
             MMI_HILOGE("Get global pointer style failed!");
@@ -1402,8 +1388,8 @@ int32_t PointerDrawingManager::SetPointerStyle(int32_t pid, int32_t windowId, Po
     return RET_OK;
 }
 
-int32_t PointerDrawingManager::GetPointerStyle(int32_t pid, int32_t windowId, PointerStyle &pointerStyle,
-    bool isUiExtension)
+int32_t PointerDrawingManager::GetPointerStyle(
+    int32_t pid, int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension)
 {
     CALL_DEBUG_ENTER;
     if (windowId == GLOBAL_WINDOW_ID) {
@@ -1473,54 +1459,54 @@ void PointerDrawingManager::InitStyle()
 {
     CALL_DEBUG_ENTER;
     mouseIcons_ = {
-        {DEFAULT, {ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Default.svg"}},
-        {EAST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "East.svg"}},
-        {WEST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "West.svg"}},
-        {SOUTH, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "South.svg"}},
-        {NORTH, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North.svg"}},
-        {WEST_EAST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "West_East.svg"}},
-        {NORTH_SOUTH, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North_South.svg"}},
-        {NORTH_EAST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North_East.svg"}},
-        {NORTH_WEST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North_West.svg"}},
-        {SOUTH_EAST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "South_East.svg"}},
-        {SOUTH_WEST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "South_West.svg"}},
-        {NORTH_EAST_SOUTH_WEST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North_East_South_West.svg"}},
-        {NORTH_WEST_SOUTH_EAST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North_West_South_East.svg"}},
-        {CROSS, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Cross.svg"}},
-        {CURSOR_COPY, {ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Copy.svg"}},
-        {CURSOR_FORBID, {ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Forbid.svg"}},
-        {COLOR_SUCKER, {ANGLE_SW, IMAGE_POINTER_DEFAULT_PATH + "Colorsucker.svg"}},
-        {HAND_GRABBING, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Hand_Grabbing.svg"}},
-        {HAND_OPEN, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Hand_Open.svg"}},
-        {HAND_POINTING, {ANGLE_NW_RIGHT, IMAGE_POINTER_DEFAULT_PATH + "Hand_Pointing.svg"}},
-        {HELP, {ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Help.svg"}},
-        {CURSOR_MOVE, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Move.svg"}},
-        {RESIZE_LEFT_RIGHT, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Resize_Left_Right.svg"}},
-        {RESIZE_UP_DOWN, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Resize_Up_Down.svg"}},
-        {SCREENSHOT_CHOOSE, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Screenshot_Cross.svg"}},
-        {SCREENSHOT_CURSOR, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Screenshot_Cursor.png"}},
-        {TEXT_CURSOR, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Text_Cursor.svg"}},
-        {ZOOM_IN, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Zoom_In.svg"}},
-        {ZOOM_OUT, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Zoom_Out.svg"}},
-        {MIDDLE_BTN_EAST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_East.svg"}},
-        {MIDDLE_BTN_WEST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_West.svg"}},
-        {MIDDLE_BTN_SOUTH, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_South.svg"}},
-        {MIDDLE_BTN_NORTH, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_North.svg"}},
-        {MIDDLE_BTN_NORTH_SOUTH, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_North_South.svg"}},
-        {MIDDLE_BTN_NORTH_EAST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_North_East.svg"}},
-        {MIDDLE_BTN_NORTH_WEST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_North_West.svg"}},
-        {MIDDLE_BTN_SOUTH_EAST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_South_East.svg"}},
-        {MIDDLE_BTN_SOUTH_WEST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_South_West.svg"}},
-        {MIDDLE_BTN_NORTH_SOUTH_WEST_EAST, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH +
-            "MID_Btn_North_South_West_East.svg"}},
-        {HORIZONTAL_TEXT_CURSOR, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Horizontal_Text_Cursor.svg"}},
-        {CURSOR_CROSS, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Cursor_Cross.svg"}},
-        {CURSOR_CIRCLE, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Cursor_Circle.png"}},
-        {LOADING, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Loading.svg"}},
-        {RUNNING, {ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Loading_Left.svg"}},
-        {RUNNING_LEFT, {ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Loading_Left.svg"}},
-        {RUNNING_RIGHT, {ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Loading_Right.svg"}},
-        {DEVELOPER_DEFINED_ICON, {ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Default.svg"}},
+        { DEFAULT, { ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Default.svg" } },
+        { EAST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "East.svg" } },
+        { WEST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "West.svg" } },
+        { SOUTH, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "South.svg" } },
+        { NORTH, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North.svg" } },
+        { WEST_EAST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "West_East.svg" } },
+        { NORTH_SOUTH, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North_South.svg" } },
+        { NORTH_EAST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North_East.svg" } },
+        { NORTH_WEST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North_West.svg" } },
+        { SOUTH_EAST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "South_East.svg" } },
+        { SOUTH_WEST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "South_West.svg" } },
+        { NORTH_EAST_SOUTH_WEST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North_East_South_West.svg" } },
+        { NORTH_WEST_SOUTH_EAST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "North_West_South_East.svg" } },
+        { CROSS, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Cross.svg" } },
+        { CURSOR_COPY, { ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Copy.svg" } },
+        { CURSOR_FORBID, { ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Forbid.svg" } },
+        { COLOR_SUCKER, { ANGLE_SW, IMAGE_POINTER_DEFAULT_PATH + "Colorsucker.svg" } },
+        { HAND_GRABBING, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Hand_Grabbing.svg" } },
+        { HAND_OPEN, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Hand_Open.svg" } },
+        { HAND_POINTING, { ANGLE_NW_RIGHT, IMAGE_POINTER_DEFAULT_PATH + "Hand_Pointing.svg" } },
+        { HELP, { ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Help.svg" } },
+        { CURSOR_MOVE, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Move.svg" } },
+        { RESIZE_LEFT_RIGHT, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Resize_Left_Right.svg" } },
+        { RESIZE_UP_DOWN, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Resize_Up_Down.svg" } },
+        { SCREENSHOT_CHOOSE, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Screenshot_Cross.svg" } },
+        { SCREENSHOT_CURSOR, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Screenshot_Cursor.png" } },
+        { TEXT_CURSOR, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Text_Cursor.svg" } },
+        { ZOOM_IN, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Zoom_In.svg" } },
+        { ZOOM_OUT, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Zoom_Out.svg" } },
+        { MIDDLE_BTN_EAST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_East.svg" } },
+        { MIDDLE_BTN_WEST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_West.svg" } },
+        { MIDDLE_BTN_SOUTH, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_South.svg" } },
+        { MIDDLE_BTN_NORTH, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_North.svg" } },
+        { MIDDLE_BTN_NORTH_SOUTH, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_North_South.svg" } },
+        { MIDDLE_BTN_NORTH_EAST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_North_East.svg" } },
+        { MIDDLE_BTN_NORTH_WEST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_North_West.svg" } },
+        { MIDDLE_BTN_SOUTH_EAST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_South_East.svg" } },
+        { MIDDLE_BTN_SOUTH_WEST, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_South_West.svg" } },
+        { MIDDLE_BTN_NORTH_SOUTH_WEST_EAST,
+            { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "MID_Btn_North_South_West_East.svg" } },
+        { HORIZONTAL_TEXT_CURSOR, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Horizontal_Text_Cursor.svg" } },
+        { CURSOR_CROSS, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Cursor_Cross.svg" } },
+        { CURSOR_CIRCLE, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Cursor_Circle.png" } },
+        { LOADING, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Loading.svg" } },
+        { RUNNING, { ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Loading_Left.svg" } },
+        { RUNNING_LEFT, { ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Loading_Left.svg" } },
+        { RUNNING_RIGHT, { ANGLE_CENTER, IMAGE_POINTER_DEFAULT_PATH + "Loading_Right.svg" } },
+        { DEVELOPER_DEFINED_ICON, { ANGLE_NW, IMAGE_POINTER_DEFAULT_PATH + "Default.svg" } },
     };
     CheckMouseIconPath();
 }

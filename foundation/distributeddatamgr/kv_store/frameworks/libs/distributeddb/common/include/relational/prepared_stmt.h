@@ -26,21 +26,21 @@ public:
     enum ExecutorOperation { MIN_LIMIT, QUERY, DELETE, UPDATE, INSERT, MAX_LIMIT };
 
     PreparedStmt() = default;
-    PreparedStmt(ExecutorOperation opCode, const std::string &sql, const std::vector<std::string> &bindArgs);
+    PreparedStmt(ExecutorOperation opCode, const std::string& sql, const std::vector<std::string>& bindArgs);
 
     void SetOpCode(ExecutorOperation opCode);
     void SetSql(std::string sql);
     void SetBindArgs(std::vector<std::string> bindArgs);
 
     ExecutorOperation GetOpCode() const;
-    const std::string &GetSql() const;
-    const std::vector<std::string> &GetBindArgs() const;
+    const std::string& GetSql() const;
+    const std::vector<std::string>& GetBindArgs() const;
 
     bool IsValid() const;
 
     uint32_t CalcLength() const;
-    int Serialize(Parcel &parcel) const;
-    int DeSerialize(Parcel &parcel);
+    int Serialize(Parcel& parcel) const;
+    int DeSerialize(Parcel& parcel);
 
 private:
     static const int VERSION_1 = 1;
@@ -51,4 +51,4 @@ private:
     std::vector<std::string> bindArgs_;
 };
 } // namespace DistributedDB
-#endif  // PREPARED_STMT_H
+#endif // PREPARED_STMT_H

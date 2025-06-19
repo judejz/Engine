@@ -48,8 +48,8 @@ constexpr int64_t BITS_RATE_FLAC = 128000;
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_001, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByMime("aaa");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByMime("aaa");
     ASSERT_EQ(nullptr, handle);
 
     handle = encoderDemo->NativeCreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AAC);
@@ -70,8 +70,8 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_001, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_002, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("aaa");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("aaa");
     ASSERT_EQ(nullptr, handle);
 
     handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
@@ -93,11 +93,11 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_002, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_003, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, 2);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -152,11 +152,11 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_003, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_004, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, 2);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -211,11 +211,11 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_004, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_005, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, 2);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -270,11 +270,11 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_005, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_006, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, 2);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -331,11 +331,11 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_006, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_007, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, 2);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -392,11 +392,11 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_007, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_008, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, 2);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -453,11 +453,11 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_008, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_009, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, 2);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -466,8 +466,8 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_009, Tes
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, 1);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
-                                         &OnOutputBufferAvailable};
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = encoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -504,11 +504,11 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_009, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_010, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, 2);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -517,8 +517,8 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_010, Tes
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, 1);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
-                                         &OnOutputBufferAvailable};
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = encoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -557,11 +557,11 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_010, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_011, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, 2);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -570,8 +570,8 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_011, Tes
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, 1);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
-                                         &OnOutputBufferAvailable};
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = encoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -610,11 +610,11 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_011, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_012, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, 2);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -623,8 +623,8 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_012, Tes
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, 1);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
-                                         &OnOutputBufferAvailable};
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = encoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -663,11 +663,11 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_012, Tes
  */
 HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_013, TestSize.Level2)
 {
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, 2);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -676,8 +676,8 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_013, Tes
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, 1);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
-                                         &OnOutputBufferAvailable};
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = encoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -696,7 +696,6 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_013, Tes
     encoderDemo->NativeDestroy(handle);
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_014
@@ -755,7 +754,6 @@ HWTEST_F(NativeParamCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_014, Tes
     encoderDemo->NativeDestroy(handle);
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_PARAM_CHECK_015

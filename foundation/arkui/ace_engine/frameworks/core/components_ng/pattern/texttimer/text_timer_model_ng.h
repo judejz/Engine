@@ -22,28 +22,24 @@
 
 namespace OHOS::Ace::NG {
 class TextTimerConfiguration : public CommonConfiguration {
-    public:
-        TextTimerConfiguration(double count, bool isCountDown, bool started, int64_t elapsedTime, bool enabled)
-            : CommonConfiguration(enabled),
-            count_(count),
-            isCountDown_(isCountDown),
-            started_(started),
-            elapsedTime_(elapsedTime)
-        {}
-        double count_ = 60000.0;
-        bool isCountDown_ = false;
-        bool started_ = false;
-        uint64_t elapsedTime_ = 0;
+public:
+    TextTimerConfiguration(double count, bool isCountDown, bool started, int64_t elapsedTime, bool enabled)
+        : CommonConfiguration(enabled), count_(count), isCountDown_(isCountDown), started_(started),
+          elapsedTime_(elapsedTime)
+    {}
+    double count_ = 60000.0;
+    bool isCountDown_ = false;
+    bool started_ = false;
+    uint64_t elapsedTime_ = 0;
 };
-using TextTimerMakeCallback =
-    std::function<RefPtr<FrameNode>(const TextTimerConfiguration& textTimerConfiguration)>;
+using TextTimerMakeCallback = std::function<RefPtr<FrameNode>(const TextTimerConfiguration& textTimerConfiguration)>;
 class ACE_EXPORT TextTimerModelNG : public OHOS::Ace::TextTimerModel {
 public:
     RefPtr<TextTimerController> Create() override;
     void SetFormat(const std::string& format) override;
     void SetIsCountDown(bool isCountDown) override;
     void SetInputCount(double count) override;
-    void SetOnTimer(std::function<void(int64_t, int64_t)> && onChange) override;
+    void SetOnTimer(std::function<void(int64_t, int64_t)>&& onChange) override;
     void SetFontSize(const Dimension& value) override;
     void SetTextColor(const Color& value) override;
     void SetTextShadow(const std::vector<Shadow>& value) override;

@@ -35,8 +35,7 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
-class OH_Drawing_TypographyStyleTest : public testing::Test {
-};
+class OH_Drawing_TypographyStyleTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_TypographyStyleTest001
@@ -99,4 +98,4 @@ HWTEST_F(OH_Drawing_TypographyStyleTest, OH_Drawing_TypographyStyleTest002, Test
 #endif
     EXPECT_EQ(textAlign, TextAlign::CENTER);
 }
-}
+} // namespace OHOS

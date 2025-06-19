@@ -21,7 +21,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 static constexpr uint32_t STATS_INFO_MAX_SIZE = 5000;
 
-bool NetStatsInfo::Marshalling(Parcel &parcel) const
+bool NetStatsInfo::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint32(uid_)) {
         return false;
@@ -50,7 +50,7 @@ bool NetStatsInfo::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NetStatsInfo::Marshalling(Parcel &parcel, const NetStatsInfo &stats)
+bool NetStatsInfo::Marshalling(Parcel& parcel, const NetStatsInfo& stats)
 {
     if (!parcel.WriteUint32(stats.uid_)) {
         return false;
@@ -79,7 +79,7 @@ bool NetStatsInfo::Marshalling(Parcel &parcel, const NetStatsInfo &stats)
     return true;
 }
 
-bool NetStatsInfo::Marshalling(Parcel &parcel, const std::vector<NetStatsInfo> &statsInfos)
+bool NetStatsInfo::Marshalling(Parcel& parcel, const std::vector<NetStatsInfo>& statsInfos)
 {
     uint32_t vSize = statsInfos.size();
     if (vSize > STATS_INFO_MAX_SIZE) {
@@ -91,11 +91,11 @@ bool NetStatsInfo::Marshalling(Parcel &parcel, const std::vector<NetStatsInfo> &
         return false;
     }
 
-    return std::all_of(statsInfos.begin(), statsInfos.end(),
-                       [&parcel](const auto &info) { return info.Marshalling(parcel); });
+    return std::all_of(
+        statsInfos.begin(), statsInfos.end(), [&parcel](const auto& info) { return info.Marshalling(parcel); });
 }
 
-bool NetStatsInfo::Marshalling(Parcel &parcel, const std::unordered_map<uint32_t, NetStatsInfo> &statsInfos)
+bool NetStatsInfo::Marshalling(Parcel& parcel, const std::unordered_map<uint32_t, NetStatsInfo>& statsInfos)
 {
     uint32_t vSize = statsInfos.size();
     if (vSize > STATS_INFO_MAX_SIZE) {
@@ -106,11 +106,11 @@ bool NetStatsInfo::Marshalling(Parcel &parcel, const std::unordered_map<uint32_t
         NETMGR_LOG_E("Write size of the statsInfos fail.");
         return false;
     }
-    return std::all_of(statsInfos.begin(), statsInfos.end(),
-                       [&parcel](const auto &info) { return info.second.Marshalling(parcel); });
+    return std::all_of(
+        statsInfos.begin(), statsInfos.end(), [&parcel](const auto& info) { return info.second.Marshalling(parcel); });
 }
 
-bool NetStatsInfo::Unmarshalling(Parcel &parcel, std::vector<NetStatsInfo> &statsInfos)
+bool NetStatsInfo::Unmarshalling(Parcel& parcel, std::vector<NetStatsInfo>& statsInfos)
 {
     uint32_t vSize = 0;
     if (!parcel.ReadUint32(vSize)) {
@@ -135,7 +135,7 @@ bool NetStatsInfo::Unmarshalling(Parcel &parcel, std::vector<NetStatsInfo> &stat
     return true;
 }
 
-bool NetStatsInfo::Unmarshalling(Parcel &parcel, std::unordered_map<uint32_t, NetStatsInfo> &statsInfos)
+bool NetStatsInfo::Unmarshalling(Parcel& parcel, std::unordered_map<uint32_t, NetStatsInfo>& statsInfos)
 {
     uint32_t vSize = 0;
     if (!parcel.ReadUint32(vSize)) {
@@ -157,7 +157,7 @@ bool NetStatsInfo::Unmarshalling(Parcel &parcel, std::unordered_map<uint32_t, Ne
     return true;
 }
 
-bool NetStatsInfo::Unmarshalling(Parcel &parcel, NetStatsInfo &stats)
+bool NetStatsInfo::Unmarshalling(Parcel& parcel, NetStatsInfo& stats)
 {
     if (!parcel.ReadUint32(stats.uid_)) {
         return false;
@@ -186,7 +186,7 @@ bool NetStatsInfo::Unmarshalling(Parcel &parcel, NetStatsInfo &stats)
     return true;
 }
 
-bool StatsInfoUnmarshallingVector(Parcel &parcel, std::vector<NetStatsInfo> &statsInfos)
+bool StatsInfoUnmarshallingVector(Parcel& parcel, std::vector<NetStatsInfo>& statsInfos)
 {
     return NetManagerStandard::NetStatsInfo::Unmarshalling(parcel, statsInfos);
 }

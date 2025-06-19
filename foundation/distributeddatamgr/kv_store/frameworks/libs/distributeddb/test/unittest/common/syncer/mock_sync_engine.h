@@ -22,7 +22,7 @@
 namespace DistributedDB {
 class MockSyncEngine : public SyncEngine {
 public:
-    MOCK_METHOD0(CreateSyncTaskContext, ISyncTaskContext *(void));
+    MOCK_METHOD0(CreateSyncTaskContext, ISyncTaskContext*(void));
 
     void InitSubscribeManager()
     {
@@ -30,4 +30,4 @@ public:
     }
 };
 } // namespace DistributedDB
-#endif  // #define MOCK_SYNC_ENGINE_H
+#endif // #define MOCK_SYNC_ENGINE_H

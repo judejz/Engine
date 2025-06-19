@@ -18,14 +18,14 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-TexgineException CustomException(const char *msg)
+TexgineException CustomException(const char* msg)
 {
     TexgineException te;
     te.message = msg;
     return te;
 }
 
-TexgineException APIFailedException(const char *msg)
+TexgineException APIFailedException(const char* msg)
 {
     auto ex = TEXGINE_EXCEPTION(API_FAILED);
     ex.message = msg;

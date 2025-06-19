@@ -106,6 +106,7 @@ public:
 
 class JSSwipeGesture : public JSGesture {
     DECLARE_ACE_TYPE(JSSwipeGesture, JSGesture);
+
 public:
     JSSwipeGesture() = default;
     ~JSSwipeGesture() override = default;
@@ -159,4 +160,3 @@ public:
 };
 } // namespace OHOS::Ace::Framework
 #endif // FOUNDATION_ACE_ACE_ENGINE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JSVIEW_JS_GESTURE_H
-

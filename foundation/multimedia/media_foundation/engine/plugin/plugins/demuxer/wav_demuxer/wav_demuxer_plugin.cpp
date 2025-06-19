@@ -29,15 +29,15 @@ namespace Media {
 namespace Plugin {
 namespace WavPlugin {
 namespace {
-constexpr uint8_t  MAX_RANK = 100;
-constexpr uint8_t  PROBE_READ_LENGTH  = 4;
+constexpr uint8_t MAX_RANK = 100;
+constexpr uint8_t PROBE_READ_LENGTH = 4;
 constexpr uint32_t WAV_PER_FRAME_SIZE = 8192;
 constexpr uint32_t WAV_HEAD_INFO_LEN = sizeof(WavHeadAttr);
-bool WavSniff(const uint8_t *inputBuf);
+bool WavSniff(const uint8_t* inputBuf);
 std::map<uint32_t, AudioSampleFormat> g_WavAudioSampleFormatPacked = {
-    {8, AudioSampleFormat::U8},
-    {16, AudioSampleFormat::S16},
-    {32, AudioSampleFormat::S32},
+    { 8, AudioSampleFormat::U8 },
+    { 16, AudioSampleFormat::S16 },
+    { 32, AudioSampleFormat::S32 },
 };
 
 enum class WavAudioFormat {
@@ -49,14 +49,10 @@ enum class WavAudioFormat {
 };
 int Sniff(const std::string& pluginName, std::shared_ptr<DataSource> dataSource);
 Status RegisterPlugin(const std::shared_ptr<Register>& reg);
-}
+} // namespace
 
 WavDemuxerPlugin::WavDemuxerPlugin(std::string name)
-    : DemuxerPlugin(std::move(name)),
-      fileSize_(0),
-      ioContext_(),
-      dataOffset_(0),
-      seekable_(Seekable::INVALID),
+    : DemuxerPlugin(std::move(name)), fileSize_(0), ioContext_(), dataOffset_(0), seekable_(Seekable::INVALID),
       wavHeadLength_(0)
 {
     MEDIA_LOG_I("WavDemuxerPlugin, plugin name: " PUBLIC_LOG_S, pluginName_.c_str());
@@ -86,7 +82,7 @@ Status WavDemuxerPlugin::GetMediaInfo(MediaInfo& mediaInfo)
     if (status != Status::OK) {
         return status;
     }
-    wavHeadLength_  = WAV_HEAD_INFO_LEN;
+    wavHeadLength_ = WAV_HEAD_INFO_LEN;
     if (wavHeader_.audioFormat == static_cast<uint16_t>(WavAudioFormat::WAVE_FORMAT_PCM)) {
         wavHeadLength_ -= 12; // 12 = subChunk2ID(optional)+subChunk2Size(optional)+dataFactSize(optional)
     }
@@ -99,8 +95,9 @@ Status WavDemuxerPlugin::GetMediaInfo(MediaInfo& mediaInfo)
         mediaInfo.tracks[0].Set<Tag::AUDIO_CHANNEL_LAYOUT>(AudioChannelLayout::STEREO);
     }
     int64_t duration = 0;
-    if (!Sec2HstTime((fileSize_ - wavHeadLength_) * 8 /     // 8
-        (wavHeader_.sampleRate * wavHeader_.bitsPerSample * wavHeader_.numChannels), duration)) {
+    if (!Sec2HstTime((fileSize_ - wavHeadLength_) * 8 / // 8
+                         (wavHeader_.sampleRate * wavHeader_.bitsPerSample * wavHeader_.numChannels),
+            duration)) {
         MEDIA_LOG_E("value overflow!");
     }
     mediaInfo.tracks[0].Set<Tag::MEDIA_DURATION>(duration);
@@ -112,10 +109,10 @@ Status WavDemuxerPlugin::GetMediaInfo(MediaInfo& mediaInfo)
     mediaInfo.tracks[0].Set<Tag::MIME>(MEDIA_MIME_AUDIO_RAW);
     mediaInfo.tracks[0].Set<Tag::AUDIO_MPEG_VERSION>(1);
     mediaInfo.tracks[0].Set<Tag::AUDIO_SAMPLE_PER_FRAME>(WAV_PER_FRAME_SIZE);
-    if (wavHeader_.audioFormat == static_cast<uint16_t>(WavAudioFormat::WAVE_FORMAT_PCM)
-        || wavHeader_.audioFormat == static_cast<uint16_t>(WavAudioFormat::WAVE_FORMAT_EXTENSIBLE)) {
-        mediaInfo.tracks[0].Set<Tag::AUDIO_SAMPLE_FORMAT>
-            (g_WavAudioSampleFormatPacked[static_cast<uint32_t>(wavHeader_.bitsPerSample)]);
+    if (wavHeader_.audioFormat == static_cast<uint16_t>(WavAudioFormat::WAVE_FORMAT_PCM) ||
+        wavHeader_.audioFormat == static_cast<uint16_t>(WavAudioFormat::WAVE_FORMAT_EXTENSIBLE)) {
+        mediaInfo.tracks[0].Set<Tag::AUDIO_SAMPLE_FORMAT>(
+            g_WavAudioSampleFormatPacked[static_cast<uint32_t>(wavHeader_.bitsPerSample)]);
     } else if (wavHeader_.audioFormat == static_cast<uint16_t>(WavAudioFormat::WAVE_FORMAT_IEEE_FLOAT)) {
         mediaInfo.tracks[0].Set<Tag::AUDIO_SAMPLE_FORMAT>(AudioSampleFormat::F32);
     } else {
@@ -127,12 +124,12 @@ Status WavDemuxerPlugin::GetMediaInfo(MediaInfo& mediaInfo)
 
 Status WavDemuxerPlugin::ReadFrame(Buffer& outBuffer, int32_t timeOutMs)
 {
-    std::shared_ptr<Buffer> outBufferPtr(&outBuffer, [](Buffer *) {});
+    std::shared_ptr<Buffer> outBufferPtr(&outBuffer, [](Buffer*) {});
     if (outBuffer.IsEmpty()) {
         outBuffer.AllocMemory(nullptr, WAV_PER_FRAME_SIZE);
     }
     Status retResult = ioContext_.dataSource->ReadAt(dataOffset_, outBufferPtr, WAV_PER_FRAME_SIZE);
-    dataOffset_ +=  outBuffer.GetMemory()->GetSize();
+    dataOffset_ += outBuffer.GetMemory()->GetSize();
     if (retResult != Status::OK) {
         MEDIA_LOG_E("Read Data Error");
     }
@@ -145,10 +142,10 @@ Status WavDemuxerPlugin::SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode
         return Status::ERROR_INVALID_OPERATION;
     }
     auto blockAlign = wavHeader_.bitsPerSample / 8 * wavHeader_.numChannels; // blockAlign = wavHeader_.blockAlign
-    auto byteRate = blockAlign * wavHeader_.sampleRate; // byteRate = wavHeader_.byteRate
+    auto byteRate = blockAlign * wavHeader_.sampleRate;                      // byteRate = wavHeader_.byteRate
 
     // time(sec) * byte per second= current time byte number
-    auto position = HstTime2Sec(seekTime)  * byteRate;
+    auto position = HstTime2Sec(seekTime) * byteRate;
 
     // current time byte number / blockAlign
     // To round and position to the starting point of a complete sample.
@@ -167,12 +164,12 @@ Status WavDemuxerPlugin::Reset()
     return Status::OK;
 }
 
-Status WavDemuxerPlugin::GetParameter(Tag tag, ValueType &value)
+Status WavDemuxerPlugin::GetParameter(Tag tag, ValueType& value)
 {
     return Status::ERROR_UNIMPLEMENTED;
 }
 
-Status WavDemuxerPlugin::SetParameter(Tag tag, const ValueType &value)
+Status WavDemuxerPlugin::SetParameter(Tag tag, const ValueType& value)
 {
     return Status::ERROR_UNIMPLEMENTED;
 }
@@ -205,7 +202,7 @@ Status WavDemuxerPlugin::GetSelectedTracks(std::vector<int32_t>& trackIds)
 }
 
 namespace {
-bool WavSniff(const uint8_t *inputBuf)
+bool WavSniff(const uint8_t* inputBuf)
 {
     // 解析数据起始位置的值，判断是否为wav格式文件
     return ((inputBuf[0] != 'R') || (inputBuf[1] != 'I') || (inputBuf[2] != 'F') || (inputBuf[3] != 'F')); // 0 1 2 3
@@ -239,7 +236,7 @@ Status RegisterPlugin(const std::shared_ptr<Register>& reg)
     regInfo.name = pluginName;
     regInfo.description = "adapter for wav demuxer plugin";
     regInfo.rank = MAX_RANK;
-    regInfo.creator = [](const std::string &name) -> std::shared_ptr<DemuxerPlugin> {
+    regInfo.creator = [](const std::string& name) -> std::shared_ptr<DemuxerPlugin> {
         return std::make_shared<WavDemuxerPlugin>(name);
     };
     regInfo.sniffer = Sniff;
@@ -249,7 +246,7 @@ Status RegisterPlugin(const std::shared_ptr<Register>& reg)
     }
     return Status::OK;
 }
-}
+} // namespace
 
 PLUGIN_DEFINITION(WavDemuxer, LicenseType::APACHE_V2, RegisterPlugin, [] {});
 } // namespace WavPlugin

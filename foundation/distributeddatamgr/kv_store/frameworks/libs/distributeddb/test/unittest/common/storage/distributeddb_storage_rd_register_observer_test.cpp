@@ -31,70 +31,70 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
+string g_testDir;
 
-    RdSingleVerNaturalStore *g_singleVerNaturaStore = nullptr;
-    IKvDBConnection *g_singleVerNaturaStoreConnection = nullptr;
-    bool g_createFactory = false;
+RdSingleVerNaturalStore* g_singleVerNaturaStore = nullptr;
+IKvDBConnection* g_singleVerNaturaStoreConnection = nullptr;
+bool g_createFactory = false;
 
-    Key g_emptyKey;
-    string g_keyStr1 = "key_1";
-    string g_keyStr2 = "key_2";
-    string g_keyStr3 = "key_3";
-    string g_keyStr4 = "key_4";
-    string g_keyStr5 = "key_5";
-    string g_keyStr6 = "key_6";
+Key g_emptyKey;
+string g_keyStr1 = "key_1";
+string g_keyStr2 = "key_2";
+string g_keyStr3 = "key_3";
+string g_keyStr4 = "key_4";
+string g_keyStr5 = "key_5";
+string g_keyStr6 = "key_6";
 
-    string g_valueStr1 = "value_1";
-    string g_valueStr2 = "value_2";
-    string g_valueStr3 = "value_3";
-    string g_valueStr4 = "value_4";
-    string g_valueStr5 = "value_5";
-    string g_valueStr6 = "value_6";
-    string g_oldValueStr3 = "old_value_3";
-    string g_oldValueStr4 = "old_value_4";
+string g_valueStr1 = "value_1";
+string g_valueStr2 = "value_2";
+string g_valueStr3 = "value_3";
+string g_valueStr4 = "value_4";
+string g_valueStr5 = "value_5";
+string g_valueStr6 = "value_6";
+string g_oldValueStr3 = "old_value_3";
+string g_oldValueStr4 = "old_value_4";
 
-    list<Entry> g_emptyEntries;
-    Entry g_entry0;
-    Entry g_entry1;
-    Entry g_entry2;
-    Entry g_entry3;
-    Entry g_entry4;
-    Entry g_entry5;
-    Entry g_entry6;
-    Entry g_oldEntry3;
-    Entry g_oldEntry4;
+list<Entry> g_emptyEntries;
+Entry g_entry0;
+Entry g_entry1;
+Entry g_entry2;
+Entry g_entry3;
+Entry g_entry4;
+Entry g_entry5;
+Entry g_entry6;
+Entry g_oldEntry3;
+Entry g_oldEntry4;
 
-    bool g_testFuncCalled = false;
-    list<Entry> g_insertedEntries;
-    list<Entry> g_updatedEntries;
-    list<Entry> g_deletedEntries;
+bool g_testFuncCalled = false;
+list<Entry> g_insertedEntries;
+list<Entry> g_updatedEntries;
+list<Entry> g_deletedEntries;
 
-    Entry TransferStrToKyEntry(const string &key, const string &value)
-    {
-        Entry entry;
-        entry.key.resize(key.size());
-        entry.key.assign(key.begin(), key.end());
-        entry.value.resize(value.size());
-        entry.value.assign(value.begin(), value.end());
-        return entry;
-    }
-
-    void TestFunc(const KvDBCommitNotifyData &data)
-    {
-        g_testFuncCalled = true;
-        int errCode;
-        g_insertedEntries = data.GetInsertedEntries(errCode);
-        ASSERT_EQ(errCode, E_OK);
-        g_updatedEntries = data.GetUpdatedEntries(errCode);
-        ASSERT_EQ(errCode, E_OK);
-        g_deletedEntries = data.GetDeletedEntries(errCode);
-        ASSERT_EQ(errCode, E_OK);
-        LOGI("Insert:%zu, update:%zu, delete:%zu", g_insertedEntries.size(), g_updatedEntries.size(),
-            g_deletedEntries.size());
-        return;
-    }
+Entry TransferStrToKyEntry(const string& key, const string& value)
+{
+    Entry entry;
+    entry.key.resize(key.size());
+    entry.key.assign(key.begin(), key.end());
+    entry.value.resize(value.size());
+    entry.value.assign(value.begin(), value.end());
+    return entry;
 }
+
+void TestFunc(const KvDBCommitNotifyData& data)
+{
+    g_testFuncCalled = true;
+    int errCode;
+    g_insertedEntries = data.GetInsertedEntries(errCode);
+    ASSERT_EQ(errCode, E_OK);
+    g_updatedEntries = data.GetUpdatedEntries(errCode);
+    ASSERT_EQ(errCode, E_OK);
+    g_deletedEntries = data.GetDeletedEntries(errCode);
+    ASSERT_EQ(errCode, E_OK);
+    LOGI("Insert:%zu, update:%zu, delete:%zu", g_insertedEntries.size(), g_updatedEntries.size(),
+        g_deletedEntries.size());
+    return;
+}
+} // namespace
 
 class DistributedDBStorageRdRegisterObserverTest : public testing::Test {
 public:
@@ -108,7 +108,7 @@ void DistributedDBStorageRdRegisterObserverTest::SetUpTestCase(void)
 {
     DistributedDBToolsUnitTest::TestDirInit(g_testDir);
     if (IKvDBFactory::GetCurrent() == nullptr) {
-        IKvDBFactory *factory = new (std::nothrow) DefaultFactory();
+        IKvDBFactory* factory = new (std::nothrow) DefaultFactory();
         ASSERT_NE(factory, nullptr);
         if (factory == nullptr) {
             LOGE("failed to new DefaultFactory!");
@@ -144,7 +144,7 @@ void DistributedDBStorageRdRegisterObserverTest::TearDownTestCase(void)
 void DistributedDBStorageRdRegisterObserverTest::SetUp(void)
 {
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
-    IKvDBFactory *factory = IKvDBFactory::GetCurrent();
+    IKvDBFactory* factory = IKvDBFactory::GetCurrent();
     ASSERT_NE(factory, nullptr);
     if (factory == nullptr) {
         LOGE("failed to get DefaultFactory!");
@@ -186,12 +186,12 @@ void DistributedDBStorageRdRegisterObserverTest::TearDown(void)
 }
 
 /**
-  * @tc.name: RegisterObserver001
-  * @tc.desc: Register a NULL pointer as an observer
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: liujialei
-  */
+ * @tc.name: RegisterObserver001
+ * @tc.desc: Register a NULL pointer as an observer
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver001, TestSize.Level1)
 {
     /**
@@ -217,12 +217,12 @@ HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver001, TestSi
 }
 
 /**
-  * @tc.name: RegisterObserver010
-  * @tc.desc: Register an observer for the local sync database change and the local database change of a specified key.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: liujialei
-  */
+ * @tc.name: RegisterObserver010
+ * @tc.desc: Register an observer for the local sync database change and the local database change of a specified key.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver010, TestSize.Level1)
 {
     /**
@@ -233,7 +233,7 @@ HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver010, TestSi
     int result;
     KvDBObserverHandle* handle = g_singleVerNaturaStoreConnection->RegisterObserver(
         static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_PUT_EVENT) |
-        static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_LOCAL_PUT_EVENT),
+            static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_LOCAL_PUT_EVENT),
         g_entry1.key, TestFunc, result);
     EXPECT_EQ(result, -E_NOT_SUPPORT);
     EXPECT_EQ(handle, nullptr);
@@ -241,12 +241,12 @@ HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver010, TestSi
 }
 
 /**
-  * @tc.name: RegisterObserver011
-  * @tc.desc: Register an observer for the remote sync database change and the local database change of a specified key
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: liujialei
-  */
+ * @tc.name: RegisterObserver011
+ * @tc.desc: Register an observer for the remote sync database change and the local database change of a specified key
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver011, TestSize.Level1)
 {
     /**
@@ -257,7 +257,7 @@ HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver011, TestSi
     int result;
     KvDBObserverHandle* handle = g_singleVerNaturaStoreConnection->RegisterObserver(
         static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT) |
-        static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_LOCAL_PUT_EVENT),
+            static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_LOCAL_PUT_EVENT),
         g_entry1.key, TestFunc, result);
     EXPECT_EQ(result, -E_NOT_SUPPORT);
     EXPECT_EQ(handle, nullptr);
@@ -265,12 +265,12 @@ HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver011, TestSi
 }
 
 /**
-  * @tc.name: RegisterObserver012
-  * @tc.desc: Register an observer for the local sync database change and the local database change of any key.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: liujialei
-  */
+ * @tc.name: RegisterObserver012
+ * @tc.desc: Register an observer for the local sync database change and the local database change of any key.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver012, TestSize.Level1)
 {
     /**
@@ -281,7 +281,7 @@ HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver012, TestSi
     int result;
     KvDBObserverHandle* handle = g_singleVerNaturaStoreConnection->RegisterObserver(
         static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_PUT_EVENT) |
-        static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_LOCAL_PUT_EVENT),
+            static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_LOCAL_PUT_EVENT),
         g_emptyKey, TestFunc, result);
     EXPECT_EQ(result, -E_NOT_SUPPORT);
     EXPECT_EQ(handle, nullptr);
@@ -289,12 +289,12 @@ HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver012, TestSi
 }
 
 /**
-  * @tc.name: RegisterObserver013
-  * @tc.desc: Register an observer for the remote sync database change and the local database change of any key.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: liujialei
-  */
+ * @tc.name: RegisterObserver013
+ * @tc.desc: Register an observer for the remote sync database change and the local database change of any key.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver013, TestSize.Level1)
 {
     /**
@@ -305,7 +305,7 @@ HWTEST_F(DistributedDBStorageRdRegisterObserverTest, RegisterObserver013, TestSi
     int result;
     KvDBObserverHandle* handle = g_singleVerNaturaStoreConnection->RegisterObserver(
         static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT) |
-        static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_LOCAL_PUT_EVENT),
+            static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_LOCAL_PUT_EVENT),
         g_emptyKey, TestFunc, result);
     EXPECT_EQ(result, -E_NOT_SUPPORT);
     EXPECT_EQ(handle, nullptr);

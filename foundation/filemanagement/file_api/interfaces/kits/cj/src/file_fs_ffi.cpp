@@ -295,7 +295,7 @@ int32_t FfiOHOSFileFsRmdir(const char* path)
     LOGI("FS_TEST::FfiOHOSFileFsRmdir success");
     return code;
 }
- 
+
 RetDataCArrConflictFiles FfiOHOSFileFsMoveDir(const char* src, const char* dest, int32_t mode)
 {
     LOGI("FS_TEST::FfiOHOSFileFsMovedir");
@@ -303,7 +303,7 @@ RetDataCArrConflictFiles FfiOHOSFileFsMoveDir(const char* src, const char* dest,
     LOGI("FS_TEST::FfiOHOSFileFsMovedir success");
     return ret;
 }
- 
+
 int32_t FfiOHOSFileFsRename(const char* oldFile, const char* newFile)
 {
     LOGI("FS_TEST::FfiOHOSFileFsRename");
@@ -472,7 +472,6 @@ RetDataCArrStringN FfiOHOSFileListFile(const char* path, CListFileOptions option
     LOGI("FS_TEST::FfiOHOSFileListFile end");
     return ret;
 }
-
 
 RetDataI64 FfiOHOSFileFsLseek(int32_t fd, int64_t offset, int whence)
 {

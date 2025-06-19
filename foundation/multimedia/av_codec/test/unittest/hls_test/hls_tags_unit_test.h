@@ -46,8 +46,8 @@ std::shared_ptr<Attribute> attribute = std::make_shared<Attribute>(G_TAG_NAME, G
 std::shared_ptr<Tag> tag = std::make_shared<Tag>(HlsTag::EXTXKEY);
 std::shared_ptr<SingleValueTag> singleValueTag = std::make_shared<SingleValueTag>(HlsTag::EXTXKEY, G_VALUE);
 std::shared_ptr<AttributesTag> attributeTag = std::make_shared<AttributesTag>(HlsTag::EXTXKEY, G_KEY_VALUE);
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif // HLS_TAGS_UNIT_TEST_H

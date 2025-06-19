@@ -23,7 +23,7 @@
 namespace OHOS::CloudData {
 class CloudManager {
 public:
-    static CloudManager &GetInstance();
+    static CloudManager& GetInstance();
     std::pair<int32_t, std::shared_ptr<CloudService>> GetCloudService();
 
 private:

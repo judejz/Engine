@@ -25,7 +25,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-int32_t NetworkAccessPolicy::Marshalling(Parcel &parcel, AccessPolicySave& policies, bool flag)
+int32_t NetworkAccessPolicy::Marshalling(Parcel& parcel, AccessPolicySave& policies, bool flag)
 {
     if (flag) {
         if (!parcel.WriteBool(policies.policy.wifiAllow)) {
@@ -40,7 +40,7 @@ int32_t NetworkAccessPolicy::Marshalling(Parcel &parcel, AccessPolicySave& polic
             return NETMANAGER_ERR_WRITE_REPLY_FAIL;
         }
 
-        for (const auto &policies : policies.uid_policies) {
+        for (const auto& policies : policies.uid_policies) {
             if (!parcel.WriteInt32(policies.first)) {
                 return NETMANAGER_ERR_WRITE_REPLY_FAIL;
             }
@@ -56,7 +56,7 @@ int32_t NetworkAccessPolicy::Marshalling(Parcel &parcel, AccessPolicySave& polic
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetworkAccessPolicy::Unmarshalling(Parcel &parcel, AccessPolicySave& policies, bool flag)
+int32_t NetworkAccessPolicy::Unmarshalling(Parcel& parcel, AccessPolicySave& policies, bool flag)
 {
     if (flag) {
         NetworkAccessPolicy accessPolicyTmp;

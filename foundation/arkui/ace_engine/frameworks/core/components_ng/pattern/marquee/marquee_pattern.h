@@ -30,7 +30,7 @@
 #include "core/pipeline/base/constants.h"
 
 namespace OHOS::Ace {
-    class AnimationOption;
+class AnimationOption;
 }
 
 namespace OHOS::Ace::NG {

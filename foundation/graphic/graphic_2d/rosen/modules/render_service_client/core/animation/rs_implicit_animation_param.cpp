@@ -161,16 +161,15 @@ std::shared_ptr<RSAnimation> RSImplicitCurveAnimationParam::CreateAnimation(std:
     return curveAnimation;
 }
 
-RSImplicitKeyframeAnimationParam::RSImplicitKeyframeAnimationParam(
-    const RSAnimationTimingProtocol& timingProtocol, const RSAnimationTimingCurve& timingCurve,
-    float fraction, int duration)
+RSImplicitKeyframeAnimationParam::RSImplicitKeyframeAnimationParam(const RSAnimationTimingProtocol& timingProtocol,
+    const RSAnimationTimingCurve& timingCurve, float fraction, int duration)
     : RSImplicitAnimationParam(timingProtocol, ImplicitAnimationParamType::KEYFRAME), timingCurve_(timingCurve),
       fraction_(fraction), duration_(duration)
 {}
 
-std::shared_ptr<RSAnimation> RSImplicitKeyframeAnimationParam::CreateAnimation(
-    std::shared_ptr<RSPropertyBase> property, const bool& isCreateDurationKeyframe, const int& startDuration,
-    const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue) const
+std::shared_ptr<RSAnimation> RSImplicitKeyframeAnimationParam::CreateAnimation(std::shared_ptr<RSPropertyBase> property,
+    const bool& isCreateDurationKeyframe, const int& startDuration, const std::shared_ptr<RSPropertyBase>& startValue,
+    const std::shared_ptr<RSPropertyBase>& endValue) const
 {
     auto keyFrameAnimation = std::make_shared<RSKeyframeAnimation>(property);
     keyFrameAnimation->SetDurationKeyframe(isCreateDurationKeyframe);

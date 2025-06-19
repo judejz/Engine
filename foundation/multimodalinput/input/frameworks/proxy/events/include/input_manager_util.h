@@ -31,7 +31,7 @@ namespace MMI {
 class InputManagerUtil {
 public:
     static std::shared_ptr<KeyOption> InitOption(
-        const std::set<int32_t> &preKeys, int32_t finalKey, bool isFinalKeyDown, int32_t duration);
+        const std::set<int32_t>& preKeys, int32_t finalKey, bool isFinalKeyDown, int32_t duration);
     static std::shared_ptr<PointerEvent> SetupPointerEvent001();
     static std::shared_ptr<PointerEvent> SetupPointerEvent002();
     static std::shared_ptr<PointerEvent> SetupPointerEvent003();
@@ -52,7 +52,7 @@ public:
     static std::shared_ptr<PointerEvent> SetupMouseEvent002();
     static std::shared_ptr<PointerEvent> SetupTouchScreenEvent001();
     static std::shared_ptr<PointerEvent> SetupTouchScreenEvent002();
-    static void SetPointerItem(PointerEvent::PointerItem &item, int32_t pointerId);
+    static void SetPointerItem(PointerEvent::PointerItem& item, int32_t pointerId);
     static void PrintPointerEventId(std::shared_ptr<PointerEvent> pointerEvent);
     static std::shared_ptr<PointerEvent> SetupSimulateEvent001();
     static std::shared_ptr<PointerEvent> SetupSimulateEvent002();

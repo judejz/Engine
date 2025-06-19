@@ -28,11 +28,11 @@ ConcurrentTaskClient& ConcurrentTaskClient::GetInstance()
     return instance;
 }
 
-void ConcurrentTaskClient::ReportData(uint32_t resType, int64_t value,
-                                      const std::unordered_map<std::string, std::string>& mapPayload)
+void ConcurrentTaskClient::ReportData(
+    uint32_t resType, int64_t value, const std::unordered_map<std::string, std::string>& mapPayload)
 {
-    CONCUR_LOGD("ConcurrentTaskClient::ReportData receive resType = %{public}u, value = %{public}" PRId64 ".",
-                  resType, value);
+    CONCUR_LOGD(
+        "ConcurrentTaskClient::ReportData receive resType = %{public}u, value = %{public}" PRId64 ".", resType, value);
     if (TryConnect() != ERR_OK) {
         return;
     }
@@ -53,8 +53,8 @@ void ConcurrentTaskClient::QueryInterval(int queryItem, IntervalReply& queryRs)
     return;
 }
 
-void ConcurrentTaskClient::QueryDeadline(int queryItem, DeadlineReply& ddlReply,
-                                         const std::unordered_map<pid_t, uint32_t>& mapPayload)
+void ConcurrentTaskClient::QueryDeadline(
+    int queryItem, DeadlineReply& ddlReply, const std::unordered_map<pid_t, uint32_t>& mapPayload)
 {
     if (TryConnect() != ERR_OK) {
         return;
@@ -80,8 +80,8 @@ void ConcurrentTaskClient::RequestAuth(const std::unordered_map<std::string, std
     return;
 }
 
-void ConcurrentTaskClient::QueryDeadline(int queryItem, DeadlineReply& ddlReply,
-                                         const std::unordered_map<std::string, std::string>& mapPayload)
+void ConcurrentTaskClient::QueryDeadline(
+    int queryItem, DeadlineReply& ddlReply, const std::unordered_map<std::string, std::string>& mapPayload)
 {
     if (TryConnect() != ERR_OK) {
         return;
@@ -139,7 +139,9 @@ void ConcurrentTaskClient::StopRemoteObject()
 }
 
 ConcurrentTaskClient::ConcurrentTaskDeathRecipient::ConcurrentTaskDeathRecipient(
-    ConcurrentTaskClient& concurrentTaskClient) : concurrentTaskClient_(concurrentTaskClient) {}
+    ConcurrentTaskClient& concurrentTaskClient)
+    : concurrentTaskClient_(concurrentTaskClient)
+{}
 
 ConcurrentTaskClient::ConcurrentTaskDeathRecipient::~ConcurrentTaskDeathRecipient() {}
 

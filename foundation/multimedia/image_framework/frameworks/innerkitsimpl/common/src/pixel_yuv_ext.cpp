@@ -47,21 +47,19 @@ using namespace std;
 static const uint8_t NUM_4 = 4;
 static const int32_t DEGREES360 = 360;
 
-static SkImageInfo ToSkImageInfo(ImageInfo &info, sk_sp<SkColorSpace> colorSpace)
+static SkImageInfo ToSkImageInfo(ImageInfo& info, sk_sp<SkColorSpace> colorSpace)
 {
     SkColorType colorType = ImageTypeConverter::ToSkColorType(info.pixelFormat);
     SkAlphaType alphaType = ImageTypeConverter::ToSkAlphaType(info.alphaType);
     IMAGE_LOGD("ToSkImageInfo w %{public}d,h %{public}d", info.size.width, info.size.height);
     IMAGE_LOGD("ToSkImageInfo pf %{public}s, at %{public}s, skpf %{public}s, "
                "skat %{public}s",
-               ImageTypeConverter::ToName(info.pixelFormat).c_str(),
-               ImageTypeConverter::ToName(info.alphaType).c_str(),
-               ImageTypeConverter::ToName(colorType).c_str(),
-               ImageTypeConverter::ToName(alphaType).c_str());
+        ImageTypeConverter::ToName(info.pixelFormat).c_str(), ImageTypeConverter::ToName(info.alphaType).c_str(),
+        ImageTypeConverter::ToName(colorType).c_str(), ImageTypeConverter::ToName(alphaType).c_str());
     return SkImageInfo::Make(info.size.width, info.size.height, colorType, alphaType, colorSpace);
 }
 
-static sk_sp<SkColorSpace> ToSkColorSpace(PixelMap *pixelmap)
+static sk_sp<SkColorSpace> ToSkColorSpace(PixelMap* pixelmap)
 {
 #ifdef IMAGE_COLORSPACE_FLAG
     if (pixelmap->InnerGetGrColorSpacePtr() == nullptr) {
@@ -73,15 +71,14 @@ static sk_sp<SkColorSpace> ToSkColorSpace(PixelMap *pixelmap)
 #endif
 }
 
-static bool isSameColorSpace(const OHOS::ColorManager::ColorSpace &src,
-    const OHOS::ColorManager::ColorSpace &dst)
+static bool isSameColorSpace(const OHOS::ColorManager::ColorSpace& src, const OHOS::ColorManager::ColorSpace& dst)
 {
     auto skSrc = src.ToSkColorSpace();
     auto skDst = dst.ToSkColorSpace();
     return SkColorSpace::Equals(skSrc.get(), skDst.get());
 }
 
-bool  PixelYuvExt::resize(float xAxis, float yAxis)
+bool PixelYuvExt::resize(float xAxis, float yAxis)
 {
     scale(xAxis, yAxis);
     return true;
@@ -95,10 +92,9 @@ bool PixelYuvExt::resize(int32_t dstW, int32_t dstH)
 
 constexpr int32_t ANTIALIASING_SIZE = 350;
 
-static bool IsSupportAntiAliasing(const ImageInfo &imageInfo, const AntiAliasingOption &option)
+static bool IsSupportAntiAliasing(const ImageInfo& imageInfo, const AntiAliasingOption& option)
 {
-    return option != AntiAliasingOption::NONE &&
-           imageInfo.size.width <= ANTIALIASING_SIZE &&
+    return option != AntiAliasingOption::NONE && imageInfo.size.width <= ANTIALIASING_SIZE &&
            imageInfo.size.height <= ANTIALIASING_SIZE;
 }
 
@@ -119,9 +115,7 @@ void PixelYuvExt::scale(int32_t dstW, int32_t dstH)
     scale(dstW, dstH, operation);
 }
 
-PixelYuvExt::~PixelYuvExt()
-{
-}
+PixelYuvExt::~PixelYuvExt() {}
 void PixelYuvExt::scale(float xAxis, float yAxis)
 {
     if (!IsYuvFormat()) {
@@ -139,12 +133,12 @@ void PixelYuvExt::scale(float xAxis, float yAxis)
     scale(xAxis, yAxis, operation);
 }
 
-void PixelYuvExt::scale(float xAxis, float yAxis, const AntiAliasingOption &option)
+void PixelYuvExt::scale(float xAxis, float yAxis, const AntiAliasingOption& option)
 {
     ImageTrace imageTrace("PixelMap scale");
     ImageInfo imageInfo;
     GetImageInfo(imageInfo);
-    int32_t dstW = imageInfo.size.width  * xAxis;
+    int32_t dstW = imageInfo.size.width * xAxis;
     int32_t dstH = imageInfo.size.height * yAxis;
     YUVStrideInfo dstStrides;
     auto m = CreateMemory(imageInfo.pixelFormat, "Trans ImageData", dstW, dstH, dstStrides);
@@ -153,22 +147,21 @@ void PixelYuvExt::scale(float xAxis, float yAxis, const AntiAliasingOption &opti
         return;
     }
 
-    uint8_t *dst = reinterpret_cast<uint8_t *>(m->data.data);
+    uint8_t* dst = reinterpret_cast<uint8_t*>(m->data.data);
     YUVDataInfo yuvDataInfo;
     GetImageYUVInfo(yuvDataInfo);
-    YuvImageInfo yuvInfo = {PixelYuvUtils::ConvertFormat(imageInfo.pixelFormat),
-                            imageInfo.size.width, imageInfo.size.height,
-                            imageInfo.pixelFormat, yuvDataInfo};
+    YuvImageInfo yuvInfo = { PixelYuvUtils::ConvertFormat(imageInfo.pixelFormat), imageInfo.size.width,
+        imageInfo.size.height, imageInfo.pixelFormat, yuvDataInfo };
 
     PixelYuvExtUtils::ScaleYuv420(xAxis, yAxis, option, yuvInfo, data_, dst, dstStrides);
-    SetPixelsAddr(reinterpret_cast<void *>(dst), m->extend.data, m->data.size, m->GetType(), nullptr);
+    SetPixelsAddr(reinterpret_cast<void*>(dst), m->extend.data, m->data.size, m->GetType(), nullptr);
     imageInfo.size.width = dstW;
     imageInfo.size.height = dstH;
     SetImageInfo(imageInfo, true);
     UpdateYUVDataInfo(imageInfo.pixelFormat, imageInfo.size.width, imageInfo.size.height, dstStrides);
 }
 
-void PixelYuvExt::scale(int32_t dstW, int32_t dstH, const AntiAliasingOption &option)
+void PixelYuvExt::scale(int32_t dstW, int32_t dstH, const AntiAliasingOption& option)
 {
     ImageTrace imageTrace("PixelMap scale");
     IMAGE_LOGI("%{public}s (%{public}d, %{public}d)", __func__, dstW, dstH);
@@ -181,14 +174,13 @@ void PixelYuvExt::scale(int32_t dstW, int32_t dstH, const AntiAliasingOption &op
         IMAGE_LOGE("scale CreateMemory failed");
         return;
     }
-    uint8_t *dst = reinterpret_cast<uint8_t *>(m->data.data);
+    uint8_t* dst = reinterpret_cast<uint8_t*>(m->data.data);
     YUVDataInfo yuvDataInfo;
     GetImageYUVInfo(yuvDataInfo);
-    YuvImageInfo yuvInfo = {PixelYuvUtils::ConvertFormat(imageInfo.pixelFormat),
-                            imageInfo.size.width, imageInfo.size.height,
-                            imageInfo.pixelFormat, yuvDataInfo};
+    YuvImageInfo yuvInfo = { PixelYuvUtils::ConvertFormat(imageInfo.pixelFormat), imageInfo.size.width,
+        imageInfo.size.height, imageInfo.pixelFormat, yuvDataInfo };
     PixelYuvExtUtils::ScaleYuv420(dstW, dstH, option, yuvInfo, data_, dst, dstStrides);
-    SetPixelsAddr(reinterpret_cast<void *>(dst), m->extend.data, m->data.size, m->GetType(), nullptr);
+    SetPixelsAddr(reinterpret_cast<void*>(dst), m->extend.data, m->data.size, m->GetType(), nullptr);
     imageInfo.size.width = dstW;
     imageInfo.size.height = dstH;
     SetImageInfo(imageInfo, true);
@@ -212,7 +204,7 @@ void PixelYuvExt::rotate(float degrees)
     int32_t dstHeight = imageInfo_.size.height;
     if (!YuvRotateConvert(imageInfo_.size, degrees, dstWidth, dstHeight, rotateNum)) {
         IMAGE_LOGI("Rotate degress is invalid, don't need rotate");
-        return ;
+        return;
     }
 
     IMAGE_LOGD("PixelYuvExt::rotate dstWidth=%{public}d dstHeight=%{public}d", dstWidth, dstHeight);
@@ -222,20 +214,18 @@ void PixelYuvExt::rotate(float degrees)
         IMAGE_LOGE("rotate CreateMemory failed");
         return;
     }
-    uint8_t *dst = reinterpret_cast<uint8_t *>(m->data.data);
+    uint8_t* dst = reinterpret_cast<uint8_t*>(m->data.data);
 
     yuvDataInfo.imageSize = imageInfo_.size;
-    Size dstSize = {dstWidth, dstHeight};
-    if (!PixelYuvExtUtils::YuvRotate(data_, imageInfo_.pixelFormat, yuvDataInfo, dstSize, dst, dstStrides,
-                                     rotateNum)) {
+    Size dstSize = { dstWidth, dstHeight };
+    if (!PixelYuvExtUtils::YuvRotate(data_, imageInfo_.pixelFormat, yuvDataInfo, dstSize, dst, dstStrides, rotateNum)) {
         m->Release();
         return;
     }
     imageInfo_.size = dstSize;
     SetImageInfo(imageInfo_, true);
     SetPixelsAddr(dst, m->extend.data, m->data.size, m->GetType(), nullptr);
-    UpdateYUVDataInfo(imageInfo_.pixelFormat, dstWidth, dstHeight, dstStrides)
-    return;
+    UpdateYUVDataInfo(imageInfo_.pixelFormat, dstWidth, dstHeight, dstStrides) return;
 }
 
 void PixelYuvExt::flip(bool xAxis, bool yAxis)
@@ -246,8 +236,7 @@ void PixelYuvExt::flip(bool xAxis, bool yAxis)
     ImageInfo imageInfo;
     GetImageInfo(imageInfo);
 
-    if (imageInfo.pixelFormat == PixelFormat::YCBCR_P010 ||
-        imageInfo.pixelFormat == PixelFormat::YCRCB_P010) {
+    if (imageInfo.pixelFormat == PixelFormat::YCBCR_P010 || imageInfo.pixelFormat == PixelFormat::YCRCB_P010) {
         IMAGE_LOGD("P010 use PixelYuv flip");
         PixelYuv::flip(xAxis, yAxis);
         return;
@@ -258,7 +247,7 @@ void PixelYuvExt::flip(bool xAxis, bool yAxis)
     int32_t width = imageInfo.size.width;
     int32_t height = imageInfo.size.height;
 
-    uint8_t *dst = nullptr;
+    uint8_t* dst = nullptr;
     int32_t width = imageInfo.size.width;
     int32_t height = imageInfo.size.height;
     YUVStrideInfo dstStrides;
@@ -267,17 +256,16 @@ void PixelYuvExt::flip(bool xAxis, bool yAxis)
         IMAGE_LOGE("flip CreateMemory failed");
         return;
     }
-    uint8_t *dst = reinterpret_cast<uint8_t *>(m->data.data);
+    uint8_t* dst = reinterpret_cast<uint8_t*>(m->data.data);
     bool bRet = false;
     if (xAxis && yAxis) {
-        bRet = PixelYuvExtUtils::Mirror(data_, dst, imageInfo.size, imageInfo.pixelFormat,
-                                        yuvDataInfo, dstStrides, true);
+        bRet =
+            PixelYuvExtUtils::Mirror(data_, dst, imageInfo.size, imageInfo.pixelFormat, yuvDataInfo, dstStrides, true);
     } else if (yAxis) {
-        bRet = PixelYuvExtUtils::Mirror(data_, dst, imageInfo.size, imageInfo.pixelFormat,
-                                        yuvDataInfo, dstStrides, false);
+        bRet =
+            PixelYuvExtUtils::Mirror(data_, dst, imageInfo.size, imageInfo.pixelFormat, yuvDataInfo, dstStrides, false);
     } else if (xAxis) {
-        bRet = PixelYuvExtUtils::FlipXaxis(data_, dst, imageInfo.size, imageInfo.pixelFormat, yuvDataInfo,
-                                           dstStrides);
+        bRet = PixelYuvExtUtils::FlipXaxis(data_, dst, imageInfo.size, imageInfo.pixelFormat, yuvDataInfo, dstStrides);
     }
     if (!bRet) {
         IMAGE_LOGE("flip failed xAxis=%{public}d, yAxis=%{public}d", xAxis, yAxis);
@@ -293,17 +281,16 @@ int32_t PixelYuvExt::GetByteCount()
     return PixelYuv::GetByteCount();
 }
 
-void PixelYuvExt::SetPixelsAddr(void *addr, void *context, uint32_t size, AllocatorType type, CustomFreePixelMap func)
+void PixelYuvExt::SetPixelsAddr(void* addr, void* context, uint32_t size, AllocatorType type, CustomFreePixelMap func)
 {
     PixelYuv::SetPixelsAddr(addr, context, size, type, func);
 }
 
 #ifdef IMAGE_COLORSPACE_FLAG
-bool PixelYuvExt::CheckColorSpace(const OHOS::ColorManager::ColorSpace &grColorSpace)
+bool PixelYuvExt::CheckColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace)
 {
     auto grName = grColorSpace.GetColorSpaceName();
-    if (grColorSpace_ != nullptr &&
-        isSameColorSpace(*grColorSpace_, grColorSpace)) {
+    if (grColorSpace_ != nullptr && isSameColorSpace(*grColorSpace_, grColorSpace)) {
         if (grColorSpace_->GetColorSpaceName() != grName) {
             InnerSetColorSpace(grColorSpace);
             IMAGE_LOGE("applyColorSpace inner set");
@@ -313,9 +300,8 @@ bool PixelYuvExt::CheckColorSpace(const OHOS::ColorManager::ColorSpace &grColorS
     return false;
 }
 
-int32_t PixelYuvExt::ColorSpaceBGRAToYuv(
-    uint8_t *bgraData, SkTransYuvInfo &dst, ImageInfo &imageInfo,
-    PixelFormat &format, const OHOS ::ColorManager::ColorSpace &grColorSpace)
+int32_t PixelYuvExt::ColorSpaceBGRAToYuv(uint8_t* bgraData, SkTransYuvInfo& dst, ImageInfo& imageInfo,
+    PixelFormat& format, const OHOS ::ColorManager::ColorSpace& grColorSpace)
 {
     int32_t dstWidth = dst.info.width();
     int32_t dstHeight = dst.info.height();
@@ -328,12 +314,11 @@ int32_t PixelYuvExt::ColorSpaceBGRAToYuv(
         return ERR_IMAGE_COLOR_CONVERT;
     }
     auto grName = grColorSpace.GetColorSpaceName();
-    grColorSpace_ = std::make_shared<OHOS ::ColorManager::ColorSpace>(
-        dst.info.refColorSpace(), grName);
+    grColorSpace_ = std::make_shared<OHOS ::ColorManager::ColorSpace>(dst.info.refColorSpace(), grName);
     return SUCCESS;
 }
 
-uint32_t PixelYuvExt::ApplyColorSpace(const OHOS::ColorManager::ColorSpace &grColorSpace)
+uint32_t PixelYuvExt::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace)
 {
     if (!IsYuvFormat()) {
         return ERR_IMAGE_COLOR_CONVERT;
@@ -348,9 +333,8 @@ uint32_t PixelYuvExt::ApplyColorSpace(const OHOS::ColorManager::ColorSpace &grCo
 
     int32_t width = imageInfo_.size.width;
     int32_t height = imageInfo_.size.height;
-    uint8_t *srcData = data_;
-    std::unique_ptr<uint8_t[]> RGBAdata =
-        std::make_unique<uint8_t[]>(width * height * NUM_4);
+    uint8_t* srcData = data_;
+    std::unique_ptr<uint8_t[]> RGBAdata = std::make_unique<uint8_t[]>(width * height * NUM_4);
     if (!PixelYuvExtUtils::Yuv420ToBGRA(srcData, RGBAdata.get(), imageInfo_.size, format, yuvDataInfo)) {
         IMAGE_LOGE("Yuv420ToBGRA failed");
         return ERR_IMAGE_COLOR_CONVERT;
@@ -373,8 +357,7 @@ uint32_t PixelYuvExt::ApplyColorSpace(const OHOS::ColorManager::ColorSpace &grCo
     SkTransYuvInfo dst;
 
     dst.info = ToSkImageInfo(bgraImageInfo, grColorSpace.ToSkColorSpace());
-    std::unique_ptr<uint8_t[]> RGBAdataC =
-        std::make_unique<uint8_t[]>(width * height * NUM_4);
+    std::unique_ptr<uint8_t[]> RGBAdataC = std::make_unique<uint8_t[]>(width * height * NUM_4);
     // Transfor pixels*by readPixels
     if (!src.bitmap.readPixels(dst.info, RGBAdataC.get(), rowStride, 0, 0)) {
         IMAGE_LOGE("ReadPixels failed");

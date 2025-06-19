@@ -32,19 +32,14 @@ enum TableSyncType {
 };
 
 enum ClearMode {
-    DEFAULT = 0,        // use for device to device sync
-    FLAG_AND_DATA = 1,  // use for device to cloud sync
+    DEFAULT = 0,       // use for device to device sync
+    FLAG_AND_DATA = 1, // use for device to cloud sync
     FLAG_ONLY = 2,
     CLEAR_SHARED_TABLE = 3,
     BUTT = 4,
 };
 
-enum class AssetOpType {
-    NO_CHANGE = 0,
-    INSERT,
-    DELETE,
-    UPDATE
-};
+enum class AssetOpType { NO_CHANGE = 0, INSERT, DELETE, UPDATE };
 
 enum AssetStatus : uint32_t {
     NORMAL = 0,
@@ -79,9 +74,9 @@ struct Asset {
         }
         // force check all field
         return (version == asset.version) && (name == asset.name) && (assetId == asset.assetId) &&
-            (subpath == asset.subpath) && (uri == asset.uri) && (modifyTime == asset.modifyTime) &&
-            (createTime == asset.createTime) && (size == asset.size) && (hash == asset.hash) && (flag == asset.flag) &&
-            (status == asset.status) && (timestamp == asset.timestamp);
+               (subpath == asset.subpath) && (uri == asset.uri) && (modifyTime == asset.modifyTime) &&
+               (createTime == asset.createTime) && (size == asset.size) && (hash == asset.hash) &&
+               (flag == asset.flag) && (status == asset.status) && (timestamp == asset.timestamp);
     }
 };
 using Nil = std::monostate;
@@ -90,17 +85,17 @@ using Bytes = std::vector<uint8_t>;
 using Entries = std::map<std::string, std::string>;
 using Type = std::variant<Nil, int64_t, double, std::string, bool, Bytes, Asset, Assets, Entries>;
 using VBucket = std::map<std::string, Type>;
-using GenerateCloudVersionCallback = std::function<std::string(const std::string &originVersion)>;
+using GenerateCloudVersionCallback = std::function<std::string(const std::string& originVersion)>;
 
 struct Field {
     std::string colName;
     int32_t type; // get value from TYPE_INDEX;
     bool primary = false;
     bool nullable = true;
-    bool operator==(const Field &comparedField) const
+    bool operator==(const Field& comparedField) const
     {
         return (colName == comparedField.colName) && (type == comparedField.type) &&
-            (primary == comparedField.primary) && (nullable == comparedField.nullable);
+               (primary == comparedField.primary) && (nullable == comparedField.nullable);
     }
 };
 
@@ -119,21 +114,9 @@ enum class CloudQueryType : int64_t {
     QUERY_FIELD = 1 // query with some fields
 };
 
-enum class LockAction : uint32_t {
-    NONE = 0,
-    INSERT = 0x1,
-    UPDATE = 0x2,
-    DELETE = 0x4,
-    DOWNLOAD = 0x8
-};
+enum class LockAction : uint32_t { NONE = 0, INSERT = 0x1, UPDATE = 0x2, DELETE = 0x4, DOWNLOAD = 0x8 };
 
-enum CloudSyncState {
-    IDLE = 0,
-    DO_DOWNLOAD,
-    DO_UPLOAD,
-    DO_REPEAT_CHECK,
-    DO_FINISHED
-};
+enum CloudSyncState { IDLE = 0, DO_DOWNLOAD, DO_UPLOAD, DO_REPEAT_CHECK, DO_FINISHED };
 
 enum CloudSyncEvent {
     UPLOAD_FINISHED_EVENT,
@@ -175,15 +158,12 @@ struct QueryNode {
 };
 
 struct SqlCondition {
-    std::string sql;  // The sql statement;
-    std::vector<Type> bindArgs;  // The bind args.
+    std::string sql;            // The sql statement;
+    std::vector<Type> bindArgs; // The bind args.
     bool readOnly = false;
 };
 
-enum class RecordStatus {
-    WAIT_COMPENSATED_SYNC,
-    NORMAL
-};
+enum class RecordStatus { WAIT_COMPENSATED_SYNC, NORMAL };
 
 enum class LockStatus : uint32_t {
     UNLOCK = 0,
@@ -194,9 +174,9 @@ enum class LockStatus : uint32_t {
 };
 
 struct CloudSyncConfig {
-    int32_t maxUploadCount = 30;             // default max upload 30 records
-    int32_t maxUploadSize  = 1024 * 512 * 3; // default max upload 1024 * 512 * 3 = 1.5m
-    int32_t maxRetryConflictTimes = -1;      // default max retry -1 is unlimited retry times
+    int32_t maxUploadCount = 30;            // default max upload 30 records
+    int32_t maxUploadSize = 1024 * 512 * 3; // default max upload 1024 * 512 * 3 = 1.5m
+    int32_t maxRetryConflictTimes = -1;     // default max retry -1 is unlimited retry times
 };
 } // namespace DistributedDB
 #endif // CLOUD_STORE_TYPE_H

@@ -41,47 +41,47 @@ using namespace OHOS::HDI::Drm::V1_0;
 using namespace OHOS::HDI;
 class IMediaKeySystemServiceOperatorsCallback;
 class MediaKeySystemService : public MediaKeySystemServiceStub,
-    public DrmHostManager::StatusCallback,
-    public IMediaKeySessionServiceOperatorsCallback,
-    public IMediaKeySystemCallback {
+                              public DrmHostManager::StatusCallback,
+                              public IMediaKeySessionServiceOperatorsCallback,
+                              public IMediaKeySystemCallback {
 public:
     explicit MediaKeySystemService(sptr<OHOS::HDI::Drm::V1_0::IMediaKeySystem> hdiKeySystem);
-    explicit MediaKeySystemService(sptr<OHOS::HDI::Drm::V1_0::IMediaKeySystem> hdiKeySystem,
-        StatisticsInfo statisticsInfo);
+    explicit MediaKeySystemService(
+        sptr<OHOS::HDI::Drm::V1_0::IMediaKeySystem> hdiKeySystem, StatisticsInfo statisticsInfo);
     ~MediaKeySystemService() override;
     int32_t Release() override;
     int32_t SetMediaKeySystemServiceOperatorsCallback(wptr<IMediaKeySystemServiceOperatorsCallback> callback);
     int32_t CloseMediaKeySystemServiceByCallback();
-    int32_t SetConfigurationString(std::string &configName, std::string &value) override;
-    int32_t GetConfigurationString(std::string &configName, std::string &value) override;
-    int32_t SetConfigurationByteArray(std::string &configName, std::vector<uint8_t> &value) override;
-    int32_t GetConfigurationByteArray(std::string &configName, std::vector<uint8_t> &value) override;
-    int32_t GetMaxContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel *securityLevel) override;
+    int32_t SetConfigurationString(std::string& configName, std::string& value) override;
+    int32_t GetConfigurationString(std::string& configName, std::string& value) override;
+    int32_t SetConfigurationByteArray(std::string& configName, std::vector<uint8_t>& value) override;
+    int32_t GetConfigurationByteArray(std::string& configName, std::vector<uint8_t>& value) override;
+    int32_t GetMaxContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel* securityLevel) override;
     int32_t CreateMediaKeySession(IMediaKeySessionService::ContentProtectionLevel securityLevel,
-        sptr<IMediaKeySessionService> &keySessionProxy) override;
-    int32_t GenerateKeySystemRequest(std::vector<uint8_t> &request, std::string &defaultUrl) override;
-    int32_t ProcessKeySystemResponse(const std::vector<uint8_t> &response) override;
-    int32_t GetCertificateStatus(IMediaKeySystemService::CertificateStatus *certStatus) override;
+        sptr<IMediaKeySessionService>& keySessionProxy) override;
+    int32_t GenerateKeySystemRequest(std::vector<uint8_t>& request, std::string& defaultUrl) override;
+    int32_t ProcessKeySystemResponse(const std::vector<uint8_t>& response) override;
+    int32_t GetCertificateStatus(IMediaKeySystemService::CertificateStatus* certStatus) override;
 
-    int32_t GetOfflineMediaKeyIds(std::vector<std::vector<uint8_t>> &licenseIds) override;
-    int32_t GetOfflineMediaKeyStatus(std::vector<uint8_t> &licenseId,
-        IMediaKeySessionService::OfflineMediaKeyStatus &status) override;
-    int32_t ClearOfflineMediaKeys(std::vector<uint8_t> &licenseId) override;
+    int32_t GetOfflineMediaKeyIds(std::vector<std::vector<uint8_t>>& licenseIds) override;
+    int32_t GetOfflineMediaKeyStatus(
+        std::vector<uint8_t>& licenseId, IMediaKeySessionService::OfflineMediaKeyStatus& status) override;
+    int32_t ClearOfflineMediaKeys(std::vector<uint8_t>& licenseId) override;
 
     int32_t CloseMediaKeySessionService(sptr<MediaKeySessionService> sessionService) override;
-    int32_t GetStatistics(std::vector<IMediaKeySystemService::MetircKeyValue> &metrics) override;
-    int32_t SetCallback(sptr<IMediaKeySystemServiceCallback> &callback) override;
+    int32_t GetStatistics(std::vector<IMediaKeySystemService::MetircKeyValue>& metrics) override;
+    int32_t SetCallback(sptr<IMediaKeySystemServiceCallback>& callback) override;
     std::string GetPluginName();
     sptr<OHOS::HDI::Drm::V1_0::IMediaKeySystem> getMediaKeySystem();
     int32_t SetBundleName();
 
     // for hdi callback
-    int32_t SendEvent(OHOS::HDI::Drm::V1_0::EventType eventType, int32_t extra,
-        const std::vector<uint8_t> &data) override;
+    int32_t SendEvent(
+        OHOS::HDI::Drm::V1_0::EventType eventType, int32_t extra, const std::vector<uint8_t>& data) override;
     std::string GetSessionsDumpInfo();
 
 private:
-    void OnDrmPluginDied(std::string &name) override;
+    void OnDrmPluginDied(std::string& name) override;
     std::recursive_mutex mutex_;
     sptr<IMediaKeySystemServiceCallback> callback_;
     wptr<IMediaKeySystemServiceOperatorsCallback> keySystemOperatoersCallback_;
@@ -100,7 +100,7 @@ public:
     virtual ~IMediaKeySystemServiceOperatorsCallback() = default;
     virtual int32_t CloseMediaKeySystemService(sptr<MediaKeySystemService> mediaKeySystemService) = 0;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // OHOS_DRM_MEDIA_KEY_SYSTEM_SERVICE_H

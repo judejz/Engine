@@ -22,13 +22,13 @@ namespace Media {
 namespace Plugin {
 namespace HttpPlugin {
 namespace {
-    constexpr int RETRY_TIMES_TO_REPORT_ERROR = 5;
+constexpr int RETRY_TIMES_TO_REPORT_ERROR = 5;
 }
 DownloadMonitor::DownloadMonitor(std::shared_ptr<MediaDownloader> downloader) noexcept
     : downloader_(std::move(downloader))
 {
-    auto statusCallback = [this] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
+    auto statusCallback = [this](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {
         OnDownloadStatus(std::forward<decltype(downloader)>(downloader), std::forward<decltype(request)>(request));
     };
     downloader_->SetStatusCallback(statusCallback);
@@ -42,7 +42,7 @@ void DownloadMonitor::HttpMonitorLoop()
     if (isPlaying_) {
         time_t nowTime;
         time(&nowTime);
-        if ((lastReadTime_ != 0) && (nowTime - lastReadTime_ >= 60)) {  // 60
+        if ((lastReadTime_ != 0) && (nowTime - lastReadTime_ >= 60)) { // 60
             MEDIA_LOG_D("HttpMonitorLoop : too long without reading data, paused");
             Pause();
         }
@@ -89,8 +89,7 @@ void DownloadMonitor::Close(bool isAsync)
     isPlaying_ = false;
 }
 
-bool DownloadMonitor::Read(unsigned char *buff, unsigned int wantReadLength,
-                           unsigned int &realReadLength, bool &isEos)
+bool DownloadMonitor::Read(unsigned char* buff, unsigned int wantReadLength, unsigned int& realReadLength, bool& isEos)
 {
     if (!isPlaying_) {
         Resume();
@@ -151,9 +150,7 @@ void DownloadMonitor::SetCallback(Callback* cb)
     downloader_->SetCallback(cb);
 }
 
-void DownloadMonitor::SetStatusCallback(StatusCallbackFunc cb)
-{
-}
+void DownloadMonitor::SetStatusCallback(StatusCallbackFunc cb) {}
 
 bool DownloadMonitor::GetStartedStatus()
 {
@@ -166,17 +163,18 @@ bool DownloadMonitor::NeedRetry(const std::shared_ptr<DownloadRequest>& request)
     auto serverError = request->GetServerError();
     auto retryTimes = request->GetRetryTimes();
     MEDIA_LOG_I("NeedRetry: clientError = " PUBLIC_LOG_D32 ", serverError = " PUBLIC_LOG_D32
-        ", retryTimes = " PUBLIC_LOG_D32 ",", clientError, serverError, retryTimes);
-    if ((clientError != NetworkClientErrorCode::ERROR_OK && clientError != NetworkClientErrorCode::ERROR_NOT_RETRY)
-        || serverError != 0) {
+                ", retryTimes = " PUBLIC_LOG_D32 ",",
+        clientError, serverError, retryTimes);
+    if ((clientError != NetworkClientErrorCode::ERROR_OK && clientError != NetworkClientErrorCode::ERROR_NOT_RETRY) ||
+        serverError != 0) {
         if (retryTimes > RETRY_TIMES_TO_REPORT_ERROR) { // Report error to upper layer
             if (clientError != NetworkClientErrorCode::ERROR_OK && callback_ != nullptr) {
                 MEDIA_LOG_I("Send http client error, code " PUBLIC_LOG_D32, static_cast<int32_t>(clientError));
-                callback_->OnEvent({PluginEventType::CLIENT_ERROR, {clientError}, "http"});
+                callback_->OnEvent({ PluginEventType::CLIENT_ERROR, { clientError }, "http" });
             }
             if (serverError != 0 && callback_ != nullptr) {
                 MEDIA_LOG_I("Send http server error, code " PUBLIC_LOG_D32, serverError);
-                callback_->OnEvent({PluginEventType::SERVER_ERROR, {serverError}, "http"});
+                callback_->OnEvent({ PluginEventType::SERVER_ERROR, { serverError }, "http" });
             }
             task_->StopAsync();
             // The current thread is the downloader thread, Therefore, the thread must be stopped asynchronously.
@@ -188,22 +186,21 @@ bool DownloadMonitor::NeedRetry(const std::shared_ptr<DownloadRequest>& request)
     return false;
 }
 
-void DownloadMonitor::OnDownloadStatus(std::shared_ptr<Downloader>& downloader,
-                                       std::shared_ptr<DownloadRequest>& request)
+void DownloadMonitor::OnDownloadStatus(
+    std::shared_ptr<Downloader>& downloader, std::shared_ptr<DownloadRequest>& request)
 {
     FALSE_RETURN_MSG(downloader != nullptr, "downloader is null, url is " PUBLIC_LOG_S, request->GetUrl().c_str());
     if (NeedRetry(request)) {
         OSAL::ScopedLock lock(taskMutex_);
-        bool exists = CppExt::AnyOf(retryTasks_.begin(), retryTasks_.end(), [&](const RetryRequest& item) {
-            return item.request->IsSame(request);
-        });
+        bool exists = CppExt::AnyOf(retryTasks_.begin(), retryTasks_.end(),
+            [&](const RetryRequest& item) { return item.request->IsSame(request); });
         if (!exists) {
-            RetryRequest retryRequest {request, [downloader, request] { downloader->Retry(request); }};
+            RetryRequest retryRequest { request, [downloader, request] { downloader->Retry(request); } };
             retryTasks_.emplace_back(std::move(retryRequest));
         }
     }
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

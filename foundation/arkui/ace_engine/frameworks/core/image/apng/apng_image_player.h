@@ -73,16 +73,16 @@ typedef enum {
  * Apng Header and frames information
  */
 typedef struct {
-    uint32_t index = 0;            ///< sequence number of the animation chunk, starting from 0
-    uint32_t width = 0;            ///< width of the following frame
-    uint32_t height = 0;           ///< height of the following frame
-    uint32_t offsetX = 0;          ///< x position at which to render the following frame
-    uint32_t offsetY = 0;          ///< y position at which to render the following frame
+    uint32_t index = 0;   ///< sequence number of the animation chunk, starting from 0
+    uint32_t width = 0;   ///< width of the following frame
+    uint32_t height = 0;  ///< height of the following frame
+    uint32_t offsetX = 0; ///< x position at which to render the following frame
+    uint32_t offsetY = 0; ///< y position at which to render the following frame
     float duration = 0.0;
     ImageDisposeMethod dispose = ImageDisposeNone;
-    ImageBlendOperation blend  = ImageBlendNone;
-    bool isFullSize = false;          ///< Whether frame fill the canvas.
-    uint32_t blendFromIndex = 0;  ///< Blend from frame index to current frame.
+    ImageBlendOperation blend = ImageBlendNone;
+    bool isFullSize = false;     ///< Whether frame fill the canvas.
+    uint32_t blendFromIndex = 0; ///< Blend from frame index to current frame.
 #ifndef USE_ROSEN_DRAWING
     sk_sp<SkImage> image = nullptr;
 #else
@@ -90,17 +90,12 @@ typedef struct {
 #endif
 } APngAnimatedFrameInfo;
 
-
 class APngImagePlayer : public virtual AceType {
     DECLARE_ACE_TYPE(APngImagePlayer, AceType);
 
 public:
-    APngImagePlayer(
-        ImageSourceInfo source,
-        UploadSuccessCallback successCallback,
-        const WeakPtr<PipelineBase>& weakContext,
-        const RefPtr<PNGImageDecoder>& decoder,
-        int32_t dstWidth = -1,
+    APngImagePlayer(ImageSourceInfo source, UploadSuccessCallback successCallback,
+        const WeakPtr<PipelineBase>& weakContext, const RefPtr<PNGImageDecoder>& decoder, int32_t dstWidth = -1,
         int32_t dstHeight = -1);
 
     ~APngImagePlayer() override;
@@ -132,7 +127,7 @@ private:
     int32_t repetitionCount_;
     bool needBlend_;
     int32_t blendFrameIndex_;
-    int32_t width_;  //image source width
+    int32_t width_; // image source width
     int32_t height_;
     std::vector<APngAnimatedFrameInfo> frameInfos_;
 
@@ -140,7 +135,7 @@ private:
     int32_t dstHeight_ = -1;
 
     // used to cache required frame.
-    std::unordered_map<int32_t, std::unique_ptr<APngAnimatedFrameInfo *>> cachedFrame_;
+    std::unordered_map<int32_t, std::unique_ptr<APngAnimatedFrameInfo*>> cachedFrame_;
 
     // used to cache last required frame. this will be reset during looping.
     int32_t lastRequiredFrameIndex_ = -1;
@@ -150,10 +145,10 @@ private:
      **/
 #ifndef USE_ROSEN_DRAWING
     SkBitmap bitmap_;
-    SkCanvas *blendCanvas_ = nullptr;
+    SkCanvas* blendCanvas_ = nullptr;
 #else
     RSBitmap bitmap_;
-    RSCanvas *blendCanvas_ = nullptr;
+    RSCanvas* blendCanvas_ = nullptr;
 #endif
     RefPtr<Scheduler> scheduler_;
     RefPtr<APngImageAnimation> pictureAnimation_;
@@ -168,37 +163,37 @@ private:
      * Decode frame image data to SKImage
      * Before decode frame need decode frame header before
      **/
-    APngAnimatedFrameInfo *DecodeFrameImage(const int32_t &index);
+    APngAnimatedFrameInfo* DecodeFrameImage(const int32_t& index);
 
     /**
      * Copy bitmap to a dst bitmap
      **/
 #ifndef USE_ROSEN_DRAWING
-    static bool CopyTo(SkBitmap *dst, const SkBitmap &src);
+    static bool CopyTo(SkBitmap* dst, const SkBitmap& src);
 #else
-    static bool CopyTo(RSBitmap *dst, const RSBitmap &src);
+    static bool CopyTo(RSBitmap* dst, const RSBitmap& src);
 #endif
 
     float DelayToSeconds(uint16_t num, uint16_t den);
 
 #ifndef USE_ROSEN_DRAWING
-    SkCanvas *CreateBlendCanvas();
+    SkCanvas* CreateBlendCanvas();
 
     /**
      * Get frame image with index or frameinfo
      **/
-    sk_sp<SkImage> GetImage(const int32_t &index, bool extendToCanvas);
+    sk_sp<SkImage> GetImage(const int32_t& index, bool extendToCanvas);
 
-    sk_sp<SkImage> GetImage(const APngAnimatedFrameInfo *frameInfo);
+    sk_sp<SkImage> GetImage(const APngAnimatedFrameInfo* frameInfo);
 #else
-    RSCanvas *CreateBlendCanvas();
+    RSCanvas* CreateBlendCanvas();
 
     /**
      * Get frame image with index or frameinfo
      **/
-    std::shared_ptr<RSImage> GetImage(const int32_t &index, bool extendToCanvas);
+    std::shared_ptr<RSImage> GetImage(const int32_t& index, bool extendToCanvas);
 
-    std::shared_ptr<RSImage> GetImage(const APngAnimatedFrameInfo *frameInfo);
+    std::shared_ptr<RSImage> GetImage(const APngAnimatedFrameInfo* frameInfo);
 #endif
 
     /**
@@ -206,12 +201,12 @@ private:
      **/
     bool PreDecodeAllFrames();
 
-    void ClearCanvasRect(const APngAnimatedFrameInfo *frameInfo);
+    void ClearCanvasRect(const APngAnimatedFrameInfo* frameInfo);
 
     /**
      * Use blend role draw frame image to canvas
      */
-    void BlendImage(const APngAnimatedFrameInfo *frameInfo);
+    void BlendImage(const APngAnimatedFrameInfo* frameInfo);
 
     /***
      * Debug function
@@ -219,13 +214,12 @@ private:
     void DrawTest();
 
 #ifndef USE_ROSEN_DRAWING
-    void DrawTestBorder(SkRect &rect);
+    void DrawTestBorder(SkRect& rect);
 #else
-    void DrawTestBorder(RSRect &rect);
+    void DrawTestBorder(RSRect& rect);
 #endif
 };
 
 } // namespace OHOS::Ace
-
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_APNG_APNG_IMAGE_PLAYER_H

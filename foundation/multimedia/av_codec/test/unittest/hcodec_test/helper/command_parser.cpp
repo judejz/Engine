@@ -66,45 +66,45 @@ enum ShortOption {
 };
 
 static struct option g_longOptions[] = {
-    {"help",            no_argument,        nullptr, OPT_HELP},
-    {"in",              required_argument,  nullptr, OPT_INPUT},
-    {"width",           required_argument,  nullptr, OPT_WIDTH},
-    {"height",          required_argument,  nullptr, OPT_HEIGHT},
-    {"apiType",         required_argument,  nullptr, OPT_API_TYPE},
-    {"isEncoder",       required_argument,  nullptr, OPT_IS_ENCODER},
-    {"isBufferMode",    required_argument,  nullptr, OPT_IS_BUFFER_MODE},
-    {"repeatCnt",       required_argument,  nullptr, OPT_REPEAT_CNT},
-    {"maxReadFrameCnt", required_argument,  nullptr, OPT_MAX_READ_CNT},
-    {"protocol",        required_argument,  nullptr, OPT_PROTOCOL},
-    {"pixelFmt",        required_argument,  nullptr, OPT_PIXEL_FMT},
-    {"frameRate",       required_argument,  nullptr, OPT_FRAME_RATE},
-    {"timeout",         required_argument,  nullptr, OPT_TIME_OUT},
-    {"isHighPerfMode",  required_argument,  nullptr, OPT_IS_HIGH_PERF_MODE},
-    {"setParameter",    required_argument,  nullptr, OPT_SET_PARAMETER},
-    {"setPerFrame",     required_argument,  nullptr, OPT_SET_PER_FRAME},
+    { "help", no_argument, nullptr, OPT_HELP },
+    { "in", required_argument, nullptr, OPT_INPUT },
+    { "width", required_argument, nullptr, OPT_WIDTH },
+    { "height", required_argument, nullptr, OPT_HEIGHT },
+    { "apiType", required_argument, nullptr, OPT_API_TYPE },
+    { "isEncoder", required_argument, nullptr, OPT_IS_ENCODER },
+    { "isBufferMode", required_argument, nullptr, OPT_IS_BUFFER_MODE },
+    { "repeatCnt", required_argument, nullptr, OPT_REPEAT_CNT },
+    { "maxReadFrameCnt", required_argument, nullptr, OPT_MAX_READ_CNT },
+    { "protocol", required_argument, nullptr, OPT_PROTOCOL },
+    { "pixelFmt", required_argument, nullptr, OPT_PIXEL_FMT },
+    { "frameRate", required_argument, nullptr, OPT_FRAME_RATE },
+    { "timeout", required_argument, nullptr, OPT_TIME_OUT },
+    { "isHighPerfMode", required_argument, nullptr, OPT_IS_HIGH_PERF_MODE },
+    { "setParameter", required_argument, nullptr, OPT_SET_PARAMETER },
+    { "setPerFrame", required_argument, nullptr, OPT_SET_PER_FRAME },
     // encoder only
-    {"mockFrameCnt",    required_argument,  nullptr, OPT_MOCK_FRAME_CNT},
-    {"colorRange",      required_argument,  nullptr, OPT_COLOR_RANGE},
-    {"colorPrimary",    required_argument,  nullptr, OPT_COLOR_PRIMARY},
-    {"colorTransfer",   required_argument,  nullptr, OPT_COLOR_TRANSFER},
-    {"colorMatrix",     required_argument,  nullptr, OPT_COLOR_MATRIX},
-    {"iFrameInterval",  required_argument,  nullptr, OPT_I_FRAME_INTERVAL},
-    {"profile",         required_argument,  nullptr, OPT_PROFILE},
-    {"bitRateMode",     required_argument,  nullptr, OPT_BITRATE_MODE},
-    {"bitRate",         required_argument,  nullptr, OPT_BITRATE},
-    {"quality",         required_argument,  nullptr, OPT_QUALITY},
-    {"qpRange",         required_argument,  nullptr, OPT_QP_RANGE},
-    {"ltrFrameCount",   required_argument,  nullptr, OPT_LTR_FRAME_COUNT},
-    {"repeatAfter",     required_argument,  nullptr, OPT_REPEAT_AFTER},
-    {"repeatMaxCnt",    required_argument,  nullptr, OPT_REPEAT_MAX_CNT},
-    {"layerCnt",        required_argument,  nullptr, OPT_LAYER_COUNT},
-    {"paramsFeedback",  required_argument,  nullptr, OPT_ENABLE_PARAMS_FEEDBACK},
+    { "mockFrameCnt", required_argument, nullptr, OPT_MOCK_FRAME_CNT },
+    { "colorRange", required_argument, nullptr, OPT_COLOR_RANGE },
+    { "colorPrimary", required_argument, nullptr, OPT_COLOR_PRIMARY },
+    { "colorTransfer", required_argument, nullptr, OPT_COLOR_TRANSFER },
+    { "colorMatrix", required_argument, nullptr, OPT_COLOR_MATRIX },
+    { "iFrameInterval", required_argument, nullptr, OPT_I_FRAME_INTERVAL },
+    { "profile", required_argument, nullptr, OPT_PROFILE },
+    { "bitRateMode", required_argument, nullptr, OPT_BITRATE_MODE },
+    { "bitRate", required_argument, nullptr, OPT_BITRATE },
+    { "quality", required_argument, nullptr, OPT_QUALITY },
+    { "qpRange", required_argument, nullptr, OPT_QP_RANGE },
+    { "ltrFrameCount", required_argument, nullptr, OPT_LTR_FRAME_COUNT },
+    { "repeatAfter", required_argument, nullptr, OPT_REPEAT_AFTER },
+    { "repeatMaxCnt", required_argument, nullptr, OPT_REPEAT_MAX_CNT },
+    { "layerCnt", required_argument, nullptr, OPT_LAYER_COUNT },
+    { "paramsFeedback", required_argument, nullptr, OPT_ENABLE_PARAMS_FEEDBACK },
     // decoder only
-    {"rotation",        required_argument,  nullptr, OPT_ROTATION},
-    {"render",          required_argument,  nullptr, OPT_RENDER},
-    {"decThenEnc",      required_argument,  nullptr, OPT_DEC_THEN_ENC},
-    {"flushCnt",        required_argument,  nullptr, OPT_FLUSH_CNT},
-    {nullptr,           no_argument,        nullptr, OPT_UNKONWN},
+    { "rotation", required_argument, nullptr, OPT_ROTATION },
+    { "render", required_argument, nullptr, OPT_RENDER },
+    { "decThenEnc", required_argument, nullptr, OPT_DEC_THEN_ENC },
+    { "flushCnt", required_argument, nullptr, OPT_FLUSH_CNT },
+    { nullptr, no_argument, nullptr, OPT_UNKONWN },
 };
 
 void ShowUsage()
@@ -154,7 +154,7 @@ void ShowUsage()
     std::cout << " --flushCnt           total flush count during decoding" << std::endl;
 }
 
-CommandOpt Parse(int argc, char *argv[])
+CommandOpt Parse(int argc, char* argv[])
 {
     CommandOpt opt;
     int c;
@@ -282,7 +282,7 @@ CommandOpt Parse(int argc, char *argv[])
     return opt;
 }
 
-void CommandOpt::ParseParamFromCmdLine(bool isPerFrame, const char *cmd)
+void CommandOpt::ParseParamFromCmdLine(bool isPerFrame, const char* cmd)
 {
     string s(cmd);
     auto pos = s.find(':');
@@ -294,7 +294,7 @@ void CommandOpt::ParseParamFromCmdLine(bool isPerFrame, const char *cmd)
     isPerFrame ? ParsePerFrameParam(frameNo, paramList) : ParseSetParameter(frameNo, paramList);
 }
 
-void CommandOpt::ParseSetParameter(uint32_t frameNo, const string &s)
+void CommandOpt::ParseSetParameter(uint32_t frameNo, const string& s)
 {
     auto pos = s.find(',');
     if (pos == string::npos) {
@@ -325,7 +325,7 @@ void CommandOpt::ParseSetParameter(uint32_t frameNo, const string &s)
     }
 }
 
-void CommandOpt::ParsePerFrameParam(uint32_t frameNo, const string &s)
+void CommandOpt::ParsePerFrameParam(uint32_t frameNo, const string& s)
 {
     auto pos = s.find(',');
     if (pos == string::npos) {
@@ -365,8 +365,7 @@ void CommandOpt::Print() const
 {
     TLOGI("-----------------------------");
     TLOGI("api type=%d, %s, %s mode, render = %d", apiType,
-        (isEncoder ? "encoder" : (decThenEnc ? "dec + enc" : "decoder")),
-        isBufferMode ? "buffer" : "surface", render);
+        (isEncoder ? "encoder" : (decThenEnc ? "dec + enc" : "decoder")), isBufferMode ? "buffer" : "surface", render);
     TLOGI("read inputFile %s up to %u frames", inputFile.c_str(), maxReadFrameCnt);
     TLOGI("%u x %u @ %u fps", dispW, dispH, frameRate);
     TLOGI("protocol = %d, pixFmt = %d", protocol, pixFmt);
@@ -408,7 +407,7 @@ void CommandOpt::Print() const
     }
     TLOGI("rotation angle %u", rotation);
     TLOGI("flush cnt %d", flushCnt);
-    for (const auto &[frameNo, setparam] : setParameterParamsMap) {
+    for (const auto& [frameNo, setparam] : setParameterParamsMap) {
         TLOGI("frameNo = %u:", frameNo);
         if (setparam.requestIdr.has_value()) {
             TLOGI("    requestIdr %d", setparam.requestIdr.value());
@@ -423,7 +422,7 @@ void CommandOpt::Print() const
             TLOGI("    frameRate %f", setparam.frameRate.value());
         }
     }
-    for (const auto &[frameNo, perFrame] : perFrameParamsMap) {
+    for (const auto& [frameNo, perFrame] : perFrameParamsMap) {
         TLOGI("frameNo = %u:", frameNo);
         if (perFrame.requestIdr.has_value()) {
             TLOGI("    requestIdr %d", perFrame.requestIdr.value());
@@ -432,10 +431,10 @@ void CommandOpt::Print() const
             TLOGI("    qpRange %u~%u", perFrame.qpRange->qpMin, perFrame.qpRange->qpMax);
         }
         if (perFrame.ltrParam.has_value()) {
-            TLOGI("    LTR, markAsLTR %d, useLTR %d, useLTRPoc %u",
-                  perFrame.ltrParam->markAsLTR, perFrame.ltrParam->useLTR, perFrame.ltrParam->useLTRPoc);
+            TLOGI("    LTR, markAsLTR %d, useLTR %d, useLTRPoc %u", perFrame.ltrParam->markAsLTR,
+                perFrame.ltrParam->useLTR, perFrame.ltrParam->useLTRPoc);
         }
     }
     TLOGI("-----------------------------");
 }
-}
+} // namespace OHOS::MediaAVCodec

@@ -22,7 +22,7 @@ namespace OHOS {
 namespace nmd {
 using namespace NetManagerStandard::CommonUtils;
 namespace {
-bool IsValidMessage(const std::shared_ptr<NetsysEventMessage> &message)
+bool IsValidMessage(const std::shared_ptr<NetsysEventMessage>& message)
 {
     return message->GetAction() != NetsysEventMessage::Action::UNKNOWN &&
            message->GetSubSys() != NetsysEventMessage::SubSys::UNKNOWN;
@@ -59,7 +59,7 @@ int32_t WrapperDistributor::RegisterNetlinkCallbacks(
     return NetlinkResult::OK;
 }
 
-void WrapperDistributor::HandleDecodeSuccess(const std::shared_ptr<NetsysEventMessage> &message)
+void WrapperDistributor::HandleDecodeSuccess(const std::shared_ptr<NetsysEventMessage>& message)
 {
     if (message == nullptr) {
         NETNATIVE_LOGE("NetlinkProcessor: OnEvent: message is nullptr");
@@ -75,7 +75,7 @@ void WrapperDistributor::HandleDecodeSuccess(const std::shared_ptr<NetsysEventMe
     HandleStateChanged(message);
 }
 
-void WrapperDistributor::HandleStateChanged(const std::shared_ptr<NetsysEventMessage> &message)
+void WrapperDistributor::HandleStateChanged(const std::shared_ptr<NetsysEventMessage>& message)
 {
     message->DumpMessage();
     const NetsysEventMessage::SubSys subSys = message->GetSubSys();
@@ -91,10 +91,10 @@ void WrapperDistributor::HandleStateChanged(const std::shared_ptr<NetsysEventMes
     }
 }
 
-void WrapperDistributor::HandleSubSysNet(const std::shared_ptr<NetsysEventMessage> &message)
+void WrapperDistributor::HandleSubSysNet(const std::shared_ptr<NetsysEventMessage>& message)
 {
     NetsysEventMessage::Action action = message->GetAction();
-    const std::string &iface = message->GetMessage(NetsysEventMessage::Type::INTERFACE);
+    const std::string& iface = message->GetMessage(NetsysEventMessage::Type::INTERFACE);
 
     switch (action) {
         case NetsysEventMessage::Action::ADD:
@@ -125,13 +125,13 @@ void WrapperDistributor::HandleSubSysNet(const std::shared_ptr<NetsysEventMessag
     }
 }
 
-void WrapperDistributor::HandleAddressChange(const std::shared_ptr<NetsysEventMessage> &message)
+void WrapperDistributor::HandleAddressChange(const std::shared_ptr<NetsysEventMessage>& message)
 {
     NetsysEventMessage::Action action = message->GetAction();
-    const std::string &iface = message->GetMessage(NetsysEventMessage::Type::INTERFACE);
-    const std::string &address = message->GetMessage(NetsysEventMessage::Type::ADDRESS);
-    const std::string &flags = message->GetMessage(NetsysEventMessage::Type::FLAGS);
-    const std::string &scope = message->GetMessage(NetsysEventMessage::Type::SCOPE);
+    const std::string& iface = message->GetMessage(NetsysEventMessage::Type::INTERFACE);
+    const std::string& address = message->GetMessage(NetsysEventMessage::Type::ADDRESS);
+    const std::string& flags = message->GetMessage(NetsysEventMessage::Type::FLAGS);
+    const std::string& scope = message->GetMessage(NetsysEventMessage::Type::SCOPE);
     const bool addrUpdated = (action == NetsysEventMessage::Action::ADDRESSUPDATE);
 
     if (!iface.empty() && iface[0] && !address.empty() && !flags.empty() && !scope.empty()) {
@@ -143,21 +143,21 @@ void WrapperDistributor::HandleAddressChange(const std::shared_ptr<NetsysEventMe
     }
 }
 
-void WrapperDistributor::HandleRouteChange(const std::shared_ptr<NetsysEventMessage> &message)
+void WrapperDistributor::HandleRouteChange(const std::shared_ptr<NetsysEventMessage>& message)
 {
     NetsysEventMessage::Action action = message->GetAction();
-    const std::string &route = message->GetMessage(NetsysEventMessage::Type::ROUTE);
-    const std::string &gateway = message->GetMessage(NetsysEventMessage::Type::GATEWAY);
-    const std::string &iface = message->GetMessage(NetsysEventMessage::Type::INTERFACE);
+    const std::string& route = message->GetMessage(NetsysEventMessage::Type::ROUTE);
+    const std::string& gateway = message->GetMessage(NetsysEventMessage::Type::GATEWAY);
+    const std::string& iface = message->GetMessage(NetsysEventMessage::Type::INTERFACE);
     if (!route.empty() && (!gateway.empty() || !iface.empty())) {
         NotifyRouteChange((action == NetsysEventMessage::Action::ROUTEUPDATED), route, gateway, iface);
     }
 }
 
-void WrapperDistributor::HandleSubSysQlog(const std::shared_ptr<NetsysEventMessage> &message)
+void WrapperDistributor::HandleSubSysQlog(const std::shared_ptr<NetsysEventMessage>& message)
 {
-    const std::string &alertName = message->GetMessage(NetsysEventMessage::Type::ALERT_NAME);
-    const std::string &iface = message->GetMessage(NetsysEventMessage::Type::INTERFACE);
+    const std::string& alertName = message->GetMessage(NetsysEventMessage::Type::ALERT_NAME);
+    const std::string& iface = message->GetMessage(NetsysEventMessage::Type::INTERFACE);
     if (iface.empty()) {
         NETNATIVE_LOGW("No interface name in event message");
         return;
@@ -165,7 +165,7 @@ void WrapperDistributor::HandleSubSysQlog(const std::shared_ptr<NetsysEventMessa
     NotifyQuotaLimitReache(alertName, iface);
 }
 
-void WrapperDistributor::NotifyInterfaceAdd(const std::string &ifName)
+void WrapperDistributor::NotifyInterfaceAdd(const std::string& ifName)
 {
     NETNATIVE_LOG_D("interface added: %{public}s", ifName.c_str());
     std::lock_guard<std::mutex> lock(netlinkCallbacksMutex_);
@@ -173,14 +173,14 @@ void WrapperDistributor::NotifyInterfaceAdd(const std::string &ifName)
         NETNATIVE_LOGE("netlinkCallbacks_ is nullptr");
         return;
     }
-    for (auto &callback : *netlinkCallbacks_) {
+    for (auto& callback : *netlinkCallbacks_) {
         if (callback != nullptr) {
             callback->OnInterfaceAdded(ifName);
         }
     }
 }
 
-void WrapperDistributor::NotifyInterfaceRemove(const std::string &ifName)
+void WrapperDistributor::NotifyInterfaceRemove(const std::string& ifName)
 {
     NETNATIVE_LOG_D("interface removed: %{public}s", ifName.c_str());
     std::lock_guard<std::mutex> lock(netlinkCallbacksMutex_);
@@ -188,14 +188,14 @@ void WrapperDistributor::NotifyInterfaceRemove(const std::string &ifName)
         NETNATIVE_LOGE("netlinkCallbacks_ is nullptr");
         return;
     }
-    for (auto &callback : *netlinkCallbacks_) {
+    for (auto& callback : *netlinkCallbacks_) {
         if (callback != nullptr) {
             callback->OnInterfaceRemoved(ifName);
         }
     }
 }
 
-void WrapperDistributor::NotifyInterfaceChange(const std::string &ifName, bool up)
+void WrapperDistributor::NotifyInterfaceChange(const std::string& ifName, bool up)
 {
     NETNATIVE_LOG_D("interface Change: %{public}s, %{public}d", ifName.c_str(), up);
     std::lock_guard<std::mutex> lock(netlinkCallbacksMutex_);
@@ -203,14 +203,14 @@ void WrapperDistributor::NotifyInterfaceChange(const std::string &ifName, bool u
         NETNATIVE_LOGE("netlinkCallbacks_ is nullptr");
         return;
     }
-    for (auto &callback : *netlinkCallbacks_) {
+    for (auto& callback : *netlinkCallbacks_) {
         if (callback != nullptr) {
             callback->OnInterfaceChanged(ifName, up);
         }
     }
 }
 
-void WrapperDistributor::NotifyInterfaceLinkStateChange(const std::string &ifName, bool up)
+void WrapperDistributor::NotifyInterfaceLinkStateChange(const std::string& ifName, bool up)
 {
     NETNATIVE_LOG_D("interface link state Change: %{public}s, %{public}d", ifName.c_str(), up);
     std::lock_guard<std::mutex> lock(netlinkCallbacksMutex_);
@@ -218,14 +218,14 @@ void WrapperDistributor::NotifyInterfaceLinkStateChange(const std::string &ifNam
         NETNATIVE_LOGE("netlinkCallbacks_ is nullptr");
         return;
     }
-    for (auto &callback : *netlinkCallbacks_) {
+    for (auto& callback : *netlinkCallbacks_) {
         if (callback != nullptr) {
             callback->OnInterfaceLinkStateChanged(ifName, up);
         }
     }
 }
 
-void WrapperDistributor::NotifyQuotaLimitReache(const std::string &labelName, const std::string &ifName)
+void WrapperDistributor::NotifyQuotaLimitReache(const std::string& labelName, const std::string& ifName)
 {
     NETNATIVE_LOG_D("NotifyQuotaLimitReache: %{public}s, %{public}s", labelName.c_str(), ifName.c_str());
     std::lock_guard<std::mutex> lock(netlinkCallbacksMutex_);
@@ -233,59 +233,58 @@ void WrapperDistributor::NotifyQuotaLimitReache(const std::string &labelName, co
         NETNATIVE_LOGE("netlinkCallbacks_ is nullptr");
         return;
     }
-    for (auto &callback : *netlinkCallbacks_) {
+    for (auto& callback : *netlinkCallbacks_) {
         if (callback != nullptr) {
             callback->OnBandwidthReachedLimit(labelName, ifName);
         }
     }
 }
 
-void WrapperDistributor::NotifyInterfaceAddressUpdate(const std::string &addr, const std::string &ifName,
-                                                      int32_t flags, int32_t scope)
+void WrapperDistributor::NotifyInterfaceAddressUpdate(
+    const std::string& addr, const std::string& ifName, int32_t flags, int32_t scope)
 {
     NETNATIVE_LOG_D("OnInterfaceAddressUpdated: %{public}s, %{public}s, %{public}d, %{public}d",
-                    ToAnonymousIp(addr).c_str(), ifName.c_str(), flags, scope);
+        ToAnonymousIp(addr).c_str(), ifName.c_str(), flags, scope);
     std::lock_guard<std::mutex> lock(netlinkCallbacksMutex_);
     if (netlinkCallbacks_ == nullptr) {
         NETNATIVE_LOGE("netlinkCallbacks_ is nullptr");
         return;
     }
-    for (auto &callback : *netlinkCallbacks_) {
+    for (auto& callback : *netlinkCallbacks_) {
         if (callback != nullptr) {
             callback->OnInterfaceAddressUpdated(addr, ifName, flags, scope);
         }
     }
 }
 
-void WrapperDistributor::NotifyInterfaceAddressRemove(const std::string &addr, const std::string &ifName,
-                                                      int32_t flags, int32_t scope)
+void WrapperDistributor::NotifyInterfaceAddressRemove(
+    const std::string& addr, const std::string& ifName, int32_t flags, int32_t scope)
 {
     NETNATIVE_LOG_D("NotifyInterfaceAddressRemove: %{public}s, %{public}s, %{public}d, %{public}d",
-                    ToAnonymousIp(addr).c_str(), ifName.c_str(), flags, scope);
+        ToAnonymousIp(addr).c_str(), ifName.c_str(), flags, scope);
     std::lock_guard<std::mutex> lock(netlinkCallbacksMutex_);
     if (netlinkCallbacks_ == nullptr) {
         NETNATIVE_LOGE("netlinkCallbacks_ is nullptr");
         return;
     }
-    for (auto &callback : *netlinkCallbacks_) {
+    for (auto& callback : *netlinkCallbacks_) {
         if (callback != nullptr) {
             callback->OnInterfaceAddressRemoved(addr, ifName, flags, scope);
         }
     }
 }
 
-void WrapperDistributor::NotifyRouteChange(bool updated, const std::string &route, const std::string &gateway,
-                                           const std::string &ifName)
+void WrapperDistributor::NotifyRouteChange(
+    bool updated, const std::string& route, const std::string& gateway, const std::string& ifName)
 {
     NETNATIVE_LOG_D("NotifyRouteChange: %{public}s, %{public}s, %{public}s, %{public}s",
-                    updated ? "updated" : "removed", ToAnonymousIp(route).c_str(), ToAnonymousIp(gateway).c_str(),
-                    ifName.c_str());
+        updated ? "updated" : "removed", ToAnonymousIp(route).c_str(), ToAnonymousIp(gateway).c_str(), ifName.c_str());
     std::lock_guard<std::mutex> lock(netlinkCallbacksMutex_);
     if (netlinkCallbacks_ == nullptr) {
         NETNATIVE_LOGE("netlinkCallbacks_ is nullptr");
         return;
     }
-    for (auto &callback : *netlinkCallbacks_) {
+    for (auto& callback : *netlinkCallbacks_) {
         if (callback != nullptr) {
             callback->OnRouteChanged(updated, route, gateway, ifName);
         }

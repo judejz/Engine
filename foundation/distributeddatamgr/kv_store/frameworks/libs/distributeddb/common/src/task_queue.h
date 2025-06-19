@@ -25,11 +25,12 @@ class TaskQueue {
 public:
     explicit TaskQueue(bool lockable = true);
     ~TaskQueue();
-    void PutTask(const Task &task);
+    void PutTask(const Task& task);
     Task GetTaskAutoLock();
     void ReleaseLock();
     bool IsEmptyAndUnlocked() const;
     bool CanGetTask() const;
+
 private:
     bool lockable_;
     std::thread::id lockThread_;

@@ -16,10 +16,8 @@
 #define LOG_TAG "AudioPolicyProxy"
 #endif
 
-
 #include "audio_policy_log.h"
 #include "audio_policy_proxy.h"
-
 
 namespace {
 constexpr int MAX_PID_COUNT = 1000;
@@ -29,13 +27,10 @@ namespace OHOS {
 namespace AudioStandard {
 using namespace std;
 
-AudioPolicyProxy::AudioPolicyProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IAudioPolicy>(impl)
-{
-}
+AudioPolicyProxy::AudioPolicyProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IAudioPolicy>(impl) {}
 
-void AudioPolicyProxy::WriteStreamChangeInfo(MessageParcel &data,
-    const AudioMode &mode, const AudioStreamChangeInfo &streamChangeInfo)
+void AudioPolicyProxy::WriteStreamChangeInfo(
+    MessageParcel& data, const AudioMode& mode, const AudioStreamChangeInfo& streamChangeInfo)
 {
     if (mode == AUDIO_MODE_PLAYBACK) {
         streamChangeInfo.audioRendererChangeInfo.Marshalling(data);
@@ -133,8 +128,8 @@ int32_t AudioPolicyProxy::SetRingerMode(AudioRingerMode ringMode)
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, -1, "WriteInterfaceToken failed");
     data.WriteInt32(static_cast<int>(ringMode));
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::SET_RINGER_MODE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::SET_RINGER_MODE), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, error, "set ringermode failed, error: %d", error);
 
     return reply.ReadInt32();
@@ -169,15 +164,15 @@ std::shared_ptr<ToneInfo> AudioPolicyProxy::GetToneConfig(int32_t ltonetype)
     MessageParcel data;
     MessageParcel reply;
     MessageOption option;
-    std::shared_ptr<ToneInfo> spToneInfo =  std::make_shared<ToneInfo>();
+    std::shared_ptr<ToneInfo> spToneInfo = std::make_shared<ToneInfo>();
     if (spToneInfo == nullptr) {
         return nullptr;
     }
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, spToneInfo, "WriteInterfaceToken failed");
     data.WriteInt32(ltonetype);
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_TONEINFO), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_TONEINFO), data, reply, option);
     if (error != ERR_NONE) {
         AUDIO_ERR_LOG("get toneinfo failed, error: %d", error);
     }
@@ -266,7 +261,6 @@ bool AudioPolicyProxy::IsMicrophoneMuteLegacy()
     return reply.ReadBool();
 }
 
-
 bool AudioPolicyProxy::IsMicrophoneMute()
 {
     MessageParcel data;
@@ -276,8 +270,8 @@ bool AudioPolicyProxy::IsMicrophoneMute()
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, -1, "WriteInterfaceToken failed");
 
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::IS_MICROPHONE_MUTE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::IS_MICROPHONE_MUTE), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, error, "set microphoneMute failed, error: %d", error);
 
     return reply.ReadBool();
@@ -291,8 +285,8 @@ AudioRingerMode AudioPolicyProxy::GetRingerMode()
 
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, RINGER_MODE_NORMAL, "WriteInterfaceToken failed");
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_RINGER_MODE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_RINGER_MODE), data, reply, option);
     if (error != ERR_NONE) {
         AUDIO_ERR_LOG("get ringermode failed, error: %d", error);
     }
@@ -308,8 +302,8 @@ int32_t AudioPolicyProxy::SetAudioScene(AudioScene scene)
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, RINGER_MODE_NORMAL, "WriteInterfaceToken failed");
     data.WriteInt32(static_cast<int>(scene));
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::SET_AUDIO_SCENE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::SET_AUDIO_SCENE), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, error, "set audio scene failed, error: %d", error);
 
     return reply.ReadInt32();
@@ -323,8 +317,8 @@ AudioScene AudioPolicyProxy::GetAudioScene()
 
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, AUDIO_SCENE_DEFAULT, "WriteInterfaceToken failed");
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_AUDIO_SCENE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_AUDIO_SCENE), data, reply, option);
     if (error != ERR_NONE) {
         AUDIO_ERR_LOG("get audio scene failed, error: %d", error);
     }
@@ -418,8 +412,8 @@ int32_t AudioPolicyProxy::SetStreamMute(AudioVolumeType volumeType, bool mute)
     CHECK_AND_RETURN_RET_LOG(ret, -1, "WriteInterfaceToken failed");
     data.WriteInt32(static_cast<int32_t>(volumeType));
     data.WriteBool(mute);
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::SET_STREAM_MUTE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::SET_STREAM_MUTE), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, error, "set mute failed, error: %d", error);
     return reply.ReadInt32();
 }
@@ -433,8 +427,8 @@ bool AudioPolicyProxy::GetStreamMute(AudioVolumeType volumeType)
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, false, "WriteInterfaceToken failed");
     data.WriteInt32(static_cast<int32_t>(volumeType));
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_STREAM_MUTE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_STREAM_MUTE), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, false, "get mute failed, error: %d", error);
     return reply.ReadBool();
 }
@@ -448,8 +442,8 @@ bool AudioPolicyProxy::IsStreamActive(AudioVolumeType volumeType)
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, false, "WriteInterfaceToken failed");
     data.WriteInt32(static_cast<int32_t>(volumeType));
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::IS_STREAM_ACTIVE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::IS_STREAM_ACTIVE), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, false, "isStreamActive failed, error: %d", error);
     return reply.ReadBool();
 }
@@ -464,8 +458,8 @@ std::vector<sptr<AudioDeviceDescriptor>> AudioPolicyProxy::GetDevices(DeviceFlag
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, deviceInfo, "WriteInterfaceToken failed");
     data.WriteInt32(static_cast<int32_t>(deviceFlag));
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_DEVICES), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_DEVICES), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, deviceInfo, "Get devices failed, error: %d", error);
 
     int32_t size = reply.ReadInt32();
@@ -486,8 +480,8 @@ std::vector<sptr<AudioDeviceDescriptor>> AudioPolicyProxy::GetDevicesInner(Devic
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, deviceInfo, "WriteInterfaceToken failed");
     data.WriteInt32(static_cast<int32_t>(deviceFlag));
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_DEVICES_INNER), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_DEVICES_INNER), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, deviceInfo, "Get devices failed, error: %d", error);
 
     int32_t size = reply.ReadInt32();
@@ -499,7 +493,7 @@ std::vector<sptr<AudioDeviceDescriptor>> AudioPolicyProxy::GetDevicesInner(Devic
 }
 
 std::vector<sptr<AudioDeviceDescriptor>> AudioPolicyProxy::GetPreferredOutputDeviceDescriptors(
-    AudioRendererInfo &rendererInfo)
+    AudioRendererInfo& rendererInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -525,7 +519,7 @@ std::vector<sptr<AudioDeviceDescriptor>> AudioPolicyProxy::GetPreferredOutputDev
 }
 
 std::vector<sptr<AudioDeviceDescriptor>> AudioPolicyProxy::GetPreferredInputDeviceDescriptors(
-    AudioCapturerInfo &captureInfo)
+    AudioCapturerInfo& captureInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -560,8 +554,8 @@ int32_t AudioPolicyProxy::SetDeviceActive(InternalDeviceType deviceType, bool ac
     CHECK_AND_RETURN_RET_LOG(ret, -1, "WriteInterfaceToken failed");
     data.WriteInt32(static_cast<int32_t>(deviceType));
     data.WriteBool(active);
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::SET_DEVICE_ACTIVE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::SET_DEVICE_ACTIVE), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, error, "set device active failed, error: %d", error);
     return reply.ReadInt32();
 }
@@ -575,8 +569,8 @@ bool AudioPolicyProxy::IsDeviceActive(InternalDeviceType deviceType)
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, false, "WriteInterfaceToken failed");
     data.WriteInt32(static_cast<int32_t>(deviceType));
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::IS_DEVICE_ACTIVE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::IS_DEVICE_ACTIVE), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, false, "is device active failed, error: %d", error);
     return reply.ReadBool();
 }
@@ -592,8 +586,8 @@ DeviceType AudioPolicyProxy::GetActiveOutputDevice()
 
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_ACTIVE_OUTPUT_DEVICE), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, DEVICE_TYPE_INVALID,
-        "get active output device failed, error: %d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == ERR_NONE, DEVICE_TYPE_INVALID, "get active output device failed, error: %d", error);
 
     return static_cast<DeviceType>(reply.ReadInt32());
 }
@@ -609,14 +603,14 @@ DeviceType AudioPolicyProxy::GetActiveInputDevice()
 
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_ACTIVE_INPUT_DEVICE), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, DEVICE_TYPE_INVALID,
-        "get active input device failed, error: %d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == ERR_NONE, DEVICE_TYPE_INVALID, "get active input device failed, error: %d", error);
 
     return static_cast<DeviceType>(reply.ReadInt32());
 }
 
-int32_t AudioPolicyProxy::SelectOutputDevice(sptr<AudioRendererFilter> audioRendererFilter,
-    std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors)
+int32_t AudioPolicyProxy::SelectOutputDevice(
+    sptr<AudioRendererFilter> audioRendererFilter, std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -659,8 +653,8 @@ std::string AudioPolicyProxy::GetSelectedDeviceInfo(int32_t uid, int32_t pid, Au
     return reply.ReadString();
 }
 
-int32_t AudioPolicyProxy::SelectInputDevice(sptr<AudioCapturerFilter> audioCapturerFilter,
-    std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors)
+int32_t AudioPolicyProxy::SelectInputDevice(
+    sptr<AudioCapturerFilter> audioCapturerFilter, std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -704,7 +698,7 @@ int32_t AudioPolicyProxy::ConfigDistributedRoutingRole(const sptr<AudioDeviceDes
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::SetDistributedRoutingRoleCallback(const sptr<IRemoteObject> &object)
+int32_t AudioPolicyProxy::SetDistributedRoutingRoleCallback(const sptr<IRemoteObject>& object)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -736,7 +730,7 @@ int32_t AudioPolicyProxy::UnsetDistributedRoutingRoleCallback()
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::ActivateAudioSession(const AudioSessionStrategy &strategy)
+int32_t AudioPolicyProxy::ActivateAudioSession(const AudioSessionStrategy& strategy)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -777,14 +771,14 @@ bool AudioPolicyProxy::IsAudioSessionActivated()
     CHECK_AND_RETURN_RET_LOG(ret, false, "WriteInterfaceToken failed");
     int error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::IS_AUDIO_SESSION_ACTIVATED), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, false,
-        "Failed to query IsAudioSessionActivated, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == ERR_NONE, false, "Failed to query IsAudioSessionActivated, error: %{public}d", error);
 
     return reply.ReadBool();
 }
 
-void AudioPolicyProxy::ReadAudioFocusInfo(MessageParcel &reply,
-    std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList)
+void AudioPolicyProxy::ReadAudioFocusInfo(
+    MessageParcel& reply, std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList)
 {
     std::pair<AudioInterrupt, AudioFocuState> focusInfo;
     AudioInterrupt::Unmarshalling(reply, focusInfo.first);
@@ -792,8 +786,8 @@ void AudioPolicyProxy::ReadAudioFocusInfo(MessageParcel &reply,
     focusInfoList.push_back(focusInfo);
 }
 
-int32_t AudioPolicyProxy::GetAudioFocusInfoList(std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList,
-    const int32_t zoneID)
+int32_t AudioPolicyProxy::GetAudioFocusInfoList(
+    std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList, const int32_t zoneID)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -818,7 +812,7 @@ int32_t AudioPolicyProxy::GetAudioFocusInfoList(std::list<std::pair<AudioInterru
     }
 }
 
-int32_t AudioPolicyProxy::ActivateAudioInterrupt(const AudioInterrupt &audioInterrupt, const int32_t zoneID)
+int32_t AudioPolicyProxy::ActivateAudioInterrupt(const AudioInterrupt& audioInterrupt, const int32_t zoneID)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -828,14 +822,14 @@ int32_t AudioPolicyProxy::ActivateAudioInterrupt(const AudioInterrupt &audioInte
     CHECK_AND_RETURN_RET_LOG(ret, -1, "WriteInterfaceToken failed");
     data.WriteInt32(zoneID);
     AudioInterrupt::Marshalling(data, audioInterrupt);
-    int error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::ACTIVATE_INTERRUPT), data, reply, option);
+    int error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::ACTIVATE_INTERRUPT), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, error, "activate interrupt failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::DeactivateAudioInterrupt(const AudioInterrupt &audioInterrupt, const int32_t zoneID)
+int32_t AudioPolicyProxy::DeactivateAudioInterrupt(const AudioInterrupt& audioInterrupt, const int32_t zoneID)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -852,7 +846,7 @@ int32_t AudioPolicyProxy::DeactivateAudioInterrupt(const AudioInterrupt &audioIn
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::RequestAudioFocus(const int32_t clientId, const AudioInterrupt &audioInterrupt)
+int32_t AudioPolicyProxy::RequestAudioFocus(const int32_t clientId, const AudioInterrupt& audioInterrupt)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -871,7 +865,7 @@ int32_t AudioPolicyProxy::RequestAudioFocus(const int32_t clientId, const AudioI
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::AbandonAudioFocus(const int32_t clientId, const AudioInterrupt &audioInterrupt)
+int32_t AudioPolicyProxy::AbandonAudioFocus(const int32_t clientId, const AudioInterrupt& audioInterrupt)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -889,7 +883,7 @@ int32_t AudioPolicyProxy::AbandonAudioFocus(const int32_t clientId, const AudioI
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::SetClientCallbacksEnable(const CallbackChange &callbackchange, const bool &enable)
+int32_t AudioPolicyProxy::SetClientCallbacksEnable(const CallbackChange& callbackchange, const bool& enable)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -924,7 +918,7 @@ AudioStreamType AudioPolicyProxy::GetStreamInFocus(const int32_t zoneID)
     return static_cast<AudioStreamType>(reply.ReadInt32());
 }
 
-int32_t AudioPolicyProxy::GetSessionInfoInFocus(AudioInterrupt &audioInterrupt, const int32_t zoneID)
+int32_t AudioPolicyProxy::GetSessionInfoInFocus(AudioInterrupt& audioInterrupt, const int32_t zoneID)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -943,8 +937,8 @@ int32_t AudioPolicyProxy::GetSessionInfoInFocus(AudioInterrupt &audioInterrupt, 
     return reply.ReadInt32();
 }
 
-bool AudioPolicyProxy::CheckRecordingCreate(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-    SourceType sourceType)
+bool AudioPolicyProxy::CheckRecordingCreate(
+    uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, SourceType sourceType)
 {
     AUDIO_DEBUG_LOG("CheckRecordingCreate: [uid : %{public}d]", appUid);
     MessageParcel data;
@@ -965,8 +959,8 @@ bool AudioPolicyProxy::CheckRecordingCreate(uint32_t appTokenId, uint64_t appFul
     return reply.ReadBool();
 }
 
-bool AudioPolicyProxy::CheckRecordingStateChange(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-    AudioPermissionState state)
+bool AudioPolicyProxy::CheckRecordingStateChange(
+    uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, AudioPermissionState state)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -987,7 +981,7 @@ bool AudioPolicyProxy::CheckRecordingStateChange(uint32_t appTokenId, uint64_t a
     return reply.ReadBool();
 }
 
-int32_t AudioPolicyProxy::ReconfigureAudioChannel(const uint32_t &count, DeviceType deviceType)
+int32_t AudioPolicyProxy::ReconfigureAudioChannel(const uint32_t& count, DeviceType deviceType)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1001,8 +995,8 @@ int32_t AudioPolicyProxy::ReconfigureAudioChannel(const uint32_t &count, DeviceT
 
     int result = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::RECONFIGURE_CHANNEL), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(result == ERR_NONE, ERR_TRANSACTION_FAILED,
-        "ReconfigureAudioChannel failed, result: %{public}d", result);
+    CHECK_AND_RETURN_RET_LOG(
+        result == ERR_NONE, ERR_TRANSACTION_FAILED, "ReconfigureAudioChannel failed, result: %{public}d", result);
 
     return reply.ReadInt32();
 }
@@ -1016,10 +1010,9 @@ int32_t AudioPolicyProxy::GetAudioLatencyFromXml()
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, IPC_PROXY_ERR, "WriteInterfaceToken failed");
 
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_AUDIO_LATENCY), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERR_TRANSACTION_FAILED,
-        "GetAudioLatencyFromXml, error: %d", error);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_AUDIO_LATENCY), data, reply, option);
+    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERR_TRANSACTION_FAILED, "GetAudioLatencyFromXml, error: %d", error);
 
     return reply.ReadInt32();
 }
@@ -1053,8 +1046,7 @@ int32_t AudioPolicyProxy::AdjustVolumeByStep(VolumeAdjustType adjustType)
 
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::ADJUST_VOLUME_BY_STEP), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERR_TRANSACTION_FAILED,
-        "GetAudioLatencyFromXml, error: %d", error);
+    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERR_TRANSACTION_FAILED, "GetAudioLatencyFromXml, error: %d", error);
 
     return reply.ReadInt32();
 }
@@ -1072,8 +1064,7 @@ int32_t AudioPolicyProxy::AdjustSystemVolumeByStep(AudioVolumeType volumeType, V
 
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::ADJUST_SYSTEM_VOLUME_BY_STEP), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERR_TRANSACTION_FAILED,
-        "GetAudioLatencyFromXml, error: %d", error);
+    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERR_TRANSACTION_FAILED, "GetAudioLatencyFromXml, error: %d", error);
 
     return reply.ReadInt32();
 }
@@ -1109,14 +1100,14 @@ uint32_t AudioPolicyProxy::GetSinkLatencyFromXml()
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, 0, "WriteInterfaceToken failed");
 
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_SINK_LATENCY), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_SINK_LATENCY), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, 0, "GetSinkLatencyFromXml, error: %d", error);
 
     return reply.ReadUint32();
 }
 
-int32_t AudioPolicyProxy::GetPreferredOutputStreamType(AudioRendererInfo &rendererInfo)
+int32_t AudioPolicyProxy::GetPreferredOutputStreamType(AudioRendererInfo& rendererInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1135,7 +1126,7 @@ int32_t AudioPolicyProxy::GetPreferredOutputStreamType(AudioRendererInfo &render
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::GetPreferredInputStreamType(AudioCapturerInfo &capturerInfo)
+int32_t AudioPolicyProxy::GetPreferredInputStreamType(AudioCapturerInfo& capturerInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1154,8 +1145,8 @@ int32_t AudioPolicyProxy::GetPreferredInputStreamType(AudioCapturerInfo &capture
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::RegisterTracker(AudioMode &mode, AudioStreamChangeInfo &streamChangeInfo,
-    const sptr<IRemoteObject> &object)
+int32_t AudioPolicyProxy::RegisterTracker(
+    AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo, const sptr<IRemoteObject>& object)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1170,14 +1161,14 @@ int32_t AudioPolicyProxy::RegisterTracker(AudioMode &mode, AudioStreamChangeInfo
     WriteStreamChangeInfo(data, mode, streamChangeInfo);
     data.WriteRemoteObject(object);
 
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::REGISTER_TRACKER), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::REGISTER_TRACKER), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERROR, "event failed , error: %d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::UpdateTracker(AudioMode &mode, AudioStreamChangeInfo &streamChangeInfo)
+int32_t AudioPolicyProxy::UpdateTracker(AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1189,15 +1180,15 @@ int32_t AudioPolicyProxy::UpdateTracker(AudioMode &mode, AudioStreamChangeInfo &
     data.WriteUint32(mode);
     WriteStreamChangeInfo(data, mode, streamChangeInfo);
 
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::UPDATE_TRACKER), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::UPDATE_TRACKER), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERROR, "UpdateTracker event failed , error: %d", error);
 
     return reply.ReadInt32();
 }
 
-void AudioPolicyProxy::FetchOutputDeviceForTrack(AudioStreamChangeInfo &streamChangeInfo,
-    const AudioStreamDeviceChangeReasonExt reason)
+void AudioPolicyProxy::FetchOutputDeviceForTrack(
+    AudioStreamChangeInfo& streamChangeInfo, const AudioStreamDeviceChangeReasonExt reason)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1220,7 +1211,7 @@ void AudioPolicyProxy::FetchOutputDeviceForTrack(AudioStreamChangeInfo &streamCh
     return;
 }
 
-void AudioPolicyProxy::FetchInputDeviceForTrack(AudioStreamChangeInfo &streamChangeInfo)
+void AudioPolicyProxy::FetchInputDeviceForTrack(AudioStreamChangeInfo& streamChangeInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1242,7 +1233,7 @@ void AudioPolicyProxy::FetchInputDeviceForTrack(AudioStreamChangeInfo &streamCha
 }
 
 int32_t AudioPolicyProxy::GetCurrentRendererChangeInfos(
-    vector<unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos)
+    vector<unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1268,7 +1259,7 @@ int32_t AudioPolicyProxy::GetCurrentRendererChangeInfos(
 }
 
 int32_t AudioPolicyProxy::GetCurrentCapturerChangeInfos(
-    vector<unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos)
+    vector<unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1295,8 +1286,8 @@ int32_t AudioPolicyProxy::GetCurrentCapturerChangeInfos(
     return SUCCESS;
 }
 
-int32_t AudioPolicyProxy::UpdateStreamState(const int32_t clientUid, StreamSetState streamSetState,
-    StreamUsage streamUsage)
+int32_t AudioPolicyProxy::UpdateStreamState(
+    const int32_t clientUid, StreamSetState streamSetState, StreamUsage streamUsage)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1311,13 +1302,13 @@ int32_t AudioPolicyProxy::UpdateStreamState(const int32_t clientUid, StreamSetSt
 
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::UPDATE_STREAM_STATE), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERROR,
-        "UPDATE_STREAM_STATE stream changed info event failed , error: %d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == ERR_NONE, ERROR, "UPDATE_STREAM_STATE stream changed info event failed , error: %d", error);
 
     return SUCCESS;
 }
 
-int32_t AudioPolicyProxy::GetVolumeGroupInfos(std::string networkId, std::vector<sptr<VolumeGroupInfo>> &infos)
+int32_t AudioPolicyProxy::GetVolumeGroupInfos(std::string networkId, std::vector<sptr<VolumeGroupInfo>>& infos)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1342,7 +1333,7 @@ int32_t AudioPolicyProxy::GetVolumeGroupInfos(std::string networkId, std::vector
     }
 }
 
-int32_t AudioPolicyProxy::GetNetworkIdByGroupId(int32_t groupId, std::string &networkId)
+int32_t AudioPolicyProxy::GetNetworkIdByGroupId(int32_t groupId, std::string& networkId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1360,7 +1351,7 @@ int32_t AudioPolicyProxy::GetNetworkIdByGroupId(int32_t groupId, std::string &ne
     return ret;
 }
 
-bool AudioPolicyProxy::IsAudioRendererLowLatencySupported(const AudioStreamInfo &audioStreamInfo)
+bool AudioPolicyProxy::IsAudioRendererLowLatencySupported(const AudioStreamInfo& audioStreamInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1371,13 +1362,13 @@ bool AudioPolicyProxy::IsAudioRendererLowLatencySupported(const AudioStreamInfo 
     audioStreamInfo.Marshalling(data);
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::IS_AUDIO_RENDER_LOW_LATENCY_SUPPORTED), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERR_TRANSACTION_FAILED,
-        "IsAudioRendererLowLatencySupported, error: %d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == ERR_NONE, ERR_TRANSACTION_FAILED, "IsAudioRendererLowLatencySupported, error: %d", error);
 
     return reply.ReadBool();
 }
 
-int32_t AudioPolicyProxy::SetSystemSoundUri(const std::string &key, const std::string &uri)
+int32_t AudioPolicyProxy::SetSystemSoundUri(const std::string& key, const std::string& uri)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1393,7 +1384,7 @@ int32_t AudioPolicyProxy::SetSystemSoundUri(const std::string &key, const std::s
     return reply.ReadInt32();
 }
 
-std::string AudioPolicyProxy::GetSystemSoundUri(const std::string &key)
+std::string AudioPolicyProxy::GetSystemSoundUri(const std::string& key)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1450,7 +1441,7 @@ int32_t AudioPolicyProxy::GetMaxRendererInstances()
     return reply.ReadInt32();
 }
 
-static void PreprocessMode(Stream &stream, MessageParcel &reply, int countMode)
+static void PreprocessMode(Stream& stream, MessageParcel& reply, int countMode)
 {
     for (int j = 0; j < countMode; j++) {
         StreamEffectMode streamEffectMode;
@@ -1460,14 +1451,14 @@ static void PreprocessMode(Stream &stream, MessageParcel &reply, int countMode)
             for (int k = 0; k < countDev; k++) {
                 string type = reply.ReadString();
                 string chain = reply.ReadString();
-                streamEffectMode.devicePort.push_back({type, chain});
+                streamEffectMode.devicePort.push_back({ type, chain });
             }
         }
         stream.streamEffectMode.push_back(streamEffectMode);
     }
 }
 
-static Stream PreprocessProcess(MessageParcel &reply)
+static Stream PreprocessProcess(MessageParcel& reply)
 {
     Stream stream;
     stream.scene = reply.ReadString();
@@ -1478,7 +1469,7 @@ static Stream PreprocessProcess(MessageParcel &reply)
     return stream;
 }
 
-static void PostprocessMode(Stream &stream, MessageParcel &reply, int countMode)
+static void PostprocessMode(Stream& stream, MessageParcel& reply, int countMode)
 {
     for (int j = 0; j < countMode; j++) {
         StreamEffectMode streamEffectMode;
@@ -1488,14 +1479,14 @@ static void PostprocessMode(Stream &stream, MessageParcel &reply, int countMode)
             for (int k = 0; k < countDev; k++) {
                 string type = reply.ReadString();
                 string chain = reply.ReadString();
-                streamEffectMode.devicePort.push_back({type, chain});
+                streamEffectMode.devicePort.push_back({ type, chain });
             }
         }
         stream.streamEffectMode.push_back(streamEffectMode);
     }
 }
 
-static Stream PostprocessProcess(MessageParcel &reply)
+static Stream PostprocessProcess(MessageParcel& reply)
 {
     Stream stream;
     stream.scene = reply.ReadString();
@@ -1515,7 +1506,7 @@ static int32_t QueryEffectSceneModeChkReply(uint32_t countPre, uint32_t countPos
     return 0;
 }
 
-int32_t AudioPolicyProxy::QueryEffectSceneMode(SupportedEffectConfig &supportedEffectConfig)
+int32_t AudioPolicyProxy::QueryEffectSceneMode(SupportedEffectConfig& supportedEffectConfig)
 {
     uint32_t i;
     int32_t error;
@@ -1562,7 +1553,7 @@ int32_t AudioPolicyProxy::QueryEffectSceneMode(SupportedEffectConfig &supportedE
     return 0;
 }
 
-int32_t AudioPolicyProxy::SetPlaybackCapturerFilterInfos(const AudioPlaybackCaptureConfig &config, uint32_t appTokenId)
+int32_t AudioPolicyProxy::SetPlaybackCapturerFilterInfos(const AudioPlaybackCaptureConfig& config, uint32_t appTokenId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1605,7 +1596,7 @@ int32_t AudioPolicyProxy::SetCaptureSilentState(bool state)
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::GetHardwareOutputSamplingRate(const sptr<AudioDeviceDescriptor> &desc)
+int32_t AudioPolicyProxy::GetHardwareOutputSamplingRate(const sptr<AudioDeviceDescriptor>& desc)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1624,8 +1615,7 @@ int32_t AudioPolicyProxy::GetHardwareOutputSamplingRate(const sptr<AudioDeviceDe
     return reply.ReadInt32();
 }
 
-std::vector<sptr<MicrophoneDescriptor>> AudioPolicyProxy::GetAudioCapturerMicrophoneDescriptors(
-    int32_t sessionId)
+std::vector<sptr<MicrophoneDescriptor>> AudioPolicyProxy::GetAudioCapturerMicrophoneDescriptors(int32_t sessionId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1637,10 +1627,10 @@ std::vector<sptr<MicrophoneDescriptor>> AudioPolicyProxy::GetAudioCapturerMicrop
 
     data.WriteInt32(sessionId);
     int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_AUDIO_CAPTURER_MICROPHONE_DESCRIPTORS),
-        data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, micDescs,
-        "Get audio capturer microphonedescriptors failed, error: %d", error);
+        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_AUDIO_CAPTURER_MICROPHONE_DESCRIPTORS), data, reply,
+        option);
+    CHECK_AND_RETURN_RET_LOG(
+        error == ERR_NONE, micDescs, "Get audio capturer microphonedescriptors failed, error: %d", error);
 
     int32_t size = reply.ReadInt32();
     for (int32_t i = 0; i < size; i++) {
@@ -1662,8 +1652,8 @@ std::vector<sptr<MicrophoneDescriptor>> AudioPolicyProxy::GetAvailableMicrophone
 
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_AVAILABLE_MICROPHONE_DESCRIPTORS), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, micDescs,
-        "Get available microphonedescriptors failed, error: %d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == ERR_NONE, micDescs, "Get available microphonedescriptors failed, error: %d", error);
 
     int32_t size = reply.ReadInt32();
     for (int32_t i = 0; i < size; i++) {
@@ -1673,7 +1663,7 @@ std::vector<sptr<MicrophoneDescriptor>> AudioPolicyProxy::GetAvailableMicrophone
     return micDescs;
 }
 
-int32_t AudioPolicyProxy::SetDeviceAbsVolumeSupported(const std::string &macAddress, const bool support)
+int32_t AudioPolicyProxy::SetDeviceAbsVolumeSupported(const std::string& macAddress, const bool support)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1686,8 +1676,7 @@ int32_t AudioPolicyProxy::SetDeviceAbsVolumeSupported(const std::string &macAddr
 
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::SET_DEVICE_ABSOLUTE_VOLUME_SUPPORTED), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERROR,
-        "SetDeviceAbsVolumeSupported failed, error: %d", error);
+    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERROR, "SetDeviceAbsVolumeSupported failed, error: %d", error);
     return reply.ReadInt32();
 }
 
@@ -1706,8 +1695,7 @@ bool AudioPolicyProxy::IsAbsVolumeScene()
     return reply.ReadBool();
 }
 
-int32_t AudioPolicyProxy::SetA2dpDeviceVolume(const std::string &macAddress, const int32_t volume,
-    const bool updateUi)
+int32_t AudioPolicyProxy::SetA2dpDeviceVolume(const std::string& macAddress, const int32_t volume, const bool updateUi)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1732,8 +1720,8 @@ std::vector<std::unique_ptr<AudioDeviceDescriptor>> AudioPolicyProxy::GetAvailab
     MessageOption option;
     std::vector<std::unique_ptr<AudioDeviceDescriptor>> audioDeviceDescriptors;
 
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()),
-        audioDeviceDescriptors, "WriteInterfaceToken failed");
+    CHECK_AND_RETURN_RET_LOG(
+        data.WriteInterfaceToken(GetDescriptor()), audioDeviceDescriptors, "WriteInterfaceToken failed");
 
     bool token = data.WriteInt32(static_cast<int32_t>(usage));
     CHECK_AND_RETURN_RET_LOG(token, audioDeviceDescriptors, "WriteInt32 usage failed");
@@ -1798,8 +1786,8 @@ int32_t AudioPolicyProxy::SetSpatializationEnabled(const bool enable)
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::SetSpatializationEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-    const bool enable)
+int32_t AudioPolicyProxy::SetSpatializationEnabled(
+    const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1868,8 +1856,8 @@ int32_t AudioPolicyProxy::SetHeadTrackingEnabled(const bool enable)
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-    const bool enable)
+int32_t AudioPolicyProxy::SetHeadTrackingEnabled(
+    const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1893,13 +1881,13 @@ AudioSpatializationState AudioPolicyProxy::GetSpatializationState(const StreamUs
     MessageParcel data;
     MessageParcel reply;
     MessageOption option;
-    AudioSpatializationState spatializationState = {false, false};
+    AudioSpatializationState spatializationState = { false, false };
 
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, spatializationState, "WriteInterfaceToken failed");
 
     data.WriteInt32(static_cast<int32_t>(streamUsage));
-    int32_t error = Remote() ->SendRequest(
+    int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_SPATIALIZATION_STATE), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, spatializationState, "SendRequest failed, error: %{public}d", error);
 
@@ -1990,8 +1978,8 @@ int32_t AudioPolicyProxy::UpdateSpatialDeviceState(const AudioSpatialDeviceState
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::RegisterSpatializationStateEventListener(const uint32_t sessionID,
-    const StreamUsage streamUsage, const sptr<IRemoteObject> &object)
+int32_t AudioPolicyProxy::RegisterSpatializationStateEventListener(
+    const uint32_t sessionID, const StreamUsage streamUsage, const sptr<IRemoteObject>& object)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -2004,7 +1992,7 @@ int32_t AudioPolicyProxy::RegisterSpatializationStateEventListener(const uint32_
     data.WriteInt32(static_cast<int32_t>(sessionID));
     data.WriteInt32(static_cast<int32_t>(streamUsage));
     data.WriteRemoteObject(object);
-    int32_t error = Remote() ->SendRequest(
+    int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::REGISTER_SPATIALIZATION_STATE_EVENT), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERROR, "SendRequest failed , error: %{public}d", error);
 
@@ -2021,14 +2009,14 @@ int32_t AudioPolicyProxy::UnregisterSpatializationStateEventListener(const uint3
     CHECK_AND_RETURN_RET_LOG(ret, ERROR, "WriteInterfaceToken failed");
 
     data.WriteInt32(static_cast<int32_t>(sessionID));
-    int32_t error = Remote() ->SendRequest(
+    int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::UNREGISTER_SPATIALIZATION_STATE_EVENT), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERROR, "SendRequest failed , error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::RegisterPolicyCallbackClient(const sptr<IRemoteObject> &object, const int32_t zoneID)
+int32_t AudioPolicyProxy::RegisterPolicyCallbackClient(const sptr<IRemoteObject>& object, const int32_t zoneID)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -2046,7 +2034,7 @@ int32_t AudioPolicyProxy::RegisterPolicyCallbackClient(const sptr<IRemoteObject>
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::CreateAudioInterruptZone(const std::set<int32_t> &pids, const int32_t zoneID)
+int32_t AudioPolicyProxy::CreateAudioInterruptZone(const std::set<int32_t>& pids, const int32_t zoneID)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -2071,7 +2059,7 @@ int32_t AudioPolicyProxy::CreateAudioInterruptZone(const std::set<int32_t> &pids
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::AddAudioInterruptZonePids(const std::set<int32_t> &pids, const int32_t zoneID)
+int32_t AudioPolicyProxy::AddAudioInterruptZonePids(const std::set<int32_t>& pids, const int32_t zoneID)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -2094,7 +2082,7 @@ int32_t AudioPolicyProxy::AddAudioInterruptZonePids(const std::set<int32_t> &pid
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::RemoveAudioInterruptZonePids(const std::set<int32_t> &pids, const int32_t zoneID)
+int32_t AudioPolicyProxy::RemoveAudioInterruptZonePids(const std::set<int32_t>& pids, const int32_t zoneID)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -2154,21 +2142,21 @@ std::unique_ptr<AudioDeviceDescriptor> AudioPolicyProxy::GetActiveBluetoothDevic
     MessageOption option;
     std::unique_ptr<AudioDeviceDescriptor> audioDeviceDescriptor;
 
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()),
-        audioDeviceDescriptor, "WriteInterfaceToken failed");
+    CHECK_AND_RETURN_RET_LOG(
+        data.WriteInterfaceToken(GetDescriptor()), audioDeviceDescriptor, "WriteInterfaceToken failed");
 
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_ACTIVE_BLUETOOTH_DESCRIPTOR), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, audioDeviceDescriptor,
-        "GetActiveBluetoothDevice failed, error: %d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == ERR_NONE, audioDeviceDescriptor, "GetActiveBluetoothDevice failed, error: %d", error);
 
     std::unique_ptr<AudioDeviceDescriptor> desc =
         std::make_unique<AudioDeviceDescriptor>(AudioDeviceDescriptor::Unmarshalling(reply));
     return desc;
 }
 
-int32_t AudioPolicyProxy::NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-    uint32_t sessionId)
+int32_t AudioPolicyProxy::NotifyCapturerAdded(
+    AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo, uint32_t sessionId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -2193,11 +2181,11 @@ ConverterConfig AudioPolicyProxy::GetConverterConfig()
     ConverterConfig result;
 
     CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), result, "WriteInterfaceToken failed");
-    int32_t error = Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_AUDIO_CONVERTER_CONFIG),
-        data, reply, option);
+    int32_t error = Remote()->SendRequest(
+        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_AUDIO_CONVERTER_CONFIG), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, result, "failed, error: %d", error);
 
-    result.library = {reply.ReadString(), reply.ReadString()};
+    result.library = { reply.ReadString(), reply.ReadString() };
     result.outChannelLayout = reply.ReadUint64();
     return result;
 }
@@ -2213,7 +2201,7 @@ bool AudioPolicyProxy::IsHighResolutionExist()
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::IS_HIGH_RESOLUTION_EXIST), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, ERR_TRANSACTION_FAILED, "SendRequest failed, error: %d", error);
-    
+
     bool replyReadBool = reply.ReadBool();
     return replyReadBool;
 }
@@ -2226,7 +2214,7 @@ int32_t AudioPolicyProxy::SetHighResolutionExist(bool highResExist)
 
     bool ret = data.WriteInterfaceToken(GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(ret, -1, "WriteInterfaceToken failed");
-    
+
     data.WriteBool(highResExist);
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::SET_HIGH_RESOLUTION_EXIST), data, reply, option);
@@ -2245,8 +2233,8 @@ AudioSpatializationSceneType AudioPolicyProxy::GetSpatializationSceneType()
 
     int32_t error = Remote()->SendRequest(
         static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_SPATIALIZATION_SCENE_TYPE), data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, SPATIALIZATION_SCENE_TYPE_DEFAULT,
-        "SendRequest failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == ERR_NONE, SPATIALIZATION_SCENE_TYPE_DEFAULT, "SendRequest failed, error: %{public}d", error);
     return static_cast<AudioSpatializationSceneType>(reply.ReadInt32());
 }
 
@@ -2276,8 +2264,8 @@ float AudioPolicyProxy::GetMaxAmplitude(const int32_t deviceId)
     CHECK_AND_RETURN_RET_LOG(ret, -1, "WriteInterfaceToken failed");
 
     data.WriteInt32(deviceId);
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_MAX_AMPLITUDE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::GET_MAX_AMPLITUDE), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, error, "SendRequest failed, error: %{public}d", error);
     return reply.ReadFloat();
 }
@@ -2297,7 +2285,7 @@ int32_t AudioPolicyProxy::DisableSafeMediaVolume()
     return reply.ReadInt32();
 }
 
-bool AudioPolicyProxy::IsHeadTrackingDataRequested(const std::string &macAddress)
+bool AudioPolicyProxy::IsHeadTrackingDataRequested(const std::string& macAddress)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -2313,7 +2301,7 @@ bool AudioPolicyProxy::IsHeadTrackingDataRequested(const std::string &macAddress
     return reply.ReadBool();
 }
 
-int32_t AudioPolicyProxy::SetAudioDeviceRefinerCallback(const sptr<IRemoteObject> &object)
+int32_t AudioPolicyProxy::SetAudioDeviceRefinerCallback(const sptr<IRemoteObject>& object)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -2374,13 +2362,13 @@ int32_t AudioPolicyProxy::MoveToNewPipe(const uint32_t sessionId, const AudioPip
     data.WriteUint32(sessionId);
     data.WriteInt32(pipeType);
 
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(AudioPolicyInterfaceCode::MOVE_TO_NEW_PIPE), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(AudioPolicyInterfaceCode::MOVE_TO_NEW_PIPE), data, reply, option);
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, false, "SendRequest failed, error: %d", error);
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::ActivateAudioConcurrency(const AudioPipeType &pipeType)
+int32_t AudioPolicyProxy::ActivateAudioConcurrency(const AudioPipeType& pipeType)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -2395,7 +2383,7 @@ int32_t AudioPolicyProxy::ActivateAudioConcurrency(const AudioPipeType &pipeType
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::InjectInterruption(const std::string networkId, InterruptEvent &event)
+int32_t AudioPolicyProxy::InjectInterruption(const std::string networkId, InterruptEvent& event)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -2414,8 +2402,8 @@ int32_t AudioPolicyProxy::InjectInterruption(const std::string networkId, Interr
     return reply.ReadInt32();
 }
 
-int32_t AudioPolicyProxy::SetDefaultOutputDevice(const DeviceType deviceType, const uint32_t sessionID,
-    const StreamUsage streamUsage, bool isRunning)
+int32_t AudioPolicyProxy::SetDefaultOutputDevice(
+    const DeviceType deviceType, const uint32_t sessionID, const StreamUsage streamUsage, bool isRunning)
 {
     MessageParcel data;
     MessageParcel reply;

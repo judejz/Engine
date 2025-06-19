@@ -84,6 +84,7 @@ public:
     {
         return idealWidth_;
     }
+
 private:
     float idealWidth_ = -1;
 };

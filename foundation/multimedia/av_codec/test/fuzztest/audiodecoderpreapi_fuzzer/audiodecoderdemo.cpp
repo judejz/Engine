@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright (C) 2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,56 +34,56 @@ using namespace std;
 namespace OHOS {
 namespace MediaAVCodec {
 namespace AudioDemoAuto {
-    constexpr uint32_t CHANNEL_COUNT = 2;
-    constexpr uint32_t CHANNEL_COUNT1 = 1;
-    constexpr uint32_t SAMPLE_RATE = 44100;
-    constexpr uint32_t DEFAULT_AAC_TYPE = 1;
-    constexpr uint32_t AMRWB_SAMPLE_RATE = 16000;
-    constexpr uint32_t AMRNB_SAMPLE_RATE = 8000;
+constexpr uint32_t CHANNEL_COUNT = 2;
+constexpr uint32_t CHANNEL_COUNT1 = 1;
+constexpr uint32_t SAMPLE_RATE = 44100;
+constexpr uint32_t DEFAULT_AAC_TYPE = 1;
+constexpr uint32_t AMRWB_SAMPLE_RATE = 16000;
+constexpr uint32_t AMRNB_SAMPLE_RATE = 8000;
 
-    void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
-    {
-        (void)codec;
-        (void)errorCode;
-        (void)userData;
-    }
-
-    void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
-    {
-        (void)codec;
-        (void)format;
-        (void)userData;
-        cout << "OnOutputFormatChanged received" << endl;
-    }
-
-    void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
-    {
-        (void)codec;
-        ADecSignal* signal = static_cast<ADecSignal*>(userData);
-        unique_lock<mutex> lock(signal->inMutex_);
-        signal->inQueue_.push(index);
-        signal->inBufferQueue_.push(data);
-        signal->inCond_.notify_all();
-    }
-
-    void OnOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr,
-        void* userData)
-    {
-        (void)codec;
-        ADecSignal* signal = static_cast<ADecSignal*>(userData);
-        unique_lock<mutex> lock(signal->outMutex_);
-        signal->outQueue_.push(index);
-        signal->outBufferQueue_.push(data);
-        if (attr) {
-            signal->attrQueue_.push(*attr);
-        } else {
-            cout << "OnOutputBufferAvailable, attr is nullptr!" << endl;
-        }
-        signal->outCond_.notify_all();
-    }
+void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
+{
+    (void)codec;
+    (void)errorCode;
+    (void)userData;
 }
+
+void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
+{
+    (void)codec;
+    (void)format;
+    (void)userData;
+    cout << "OnOutputFormatChanged received" << endl;
 }
+
+void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
+{
+    (void)codec;
+    ADecSignal* signal = static_cast<ADecSignal*>(userData);
+    unique_lock<mutex> lock(signal->inMutex_);
+    signal->inQueue_.push(index);
+    signal->inBufferQueue_.push(data);
+    signal->inCond_.notify_all();
 }
+
+void OnOutputBufferAvailable(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
+{
+    (void)codec;
+    ADecSignal* signal = static_cast<ADecSignal*>(userData);
+    unique_lock<mutex> lock(signal->outMutex_);
+    signal->outQueue_.push(index);
+    signal->outBufferQueue_.push(data);
+    if (attr) {
+        signal->attrQueue_.push(*attr);
+    } else {
+        cout << "OnOutputBufferAvailable, attr is nullptr!" << endl;
+    }
+    signal->outCond_.notify_all();
+}
+} // namespace AudioDemoAuto
+} // namespace MediaAVCodec
+} // namespace OHOS
 
 OH_AVCodec* ADecDemoAuto::CreateByMime(const char* mime)
 {
@@ -257,36 +257,34 @@ bool ADecDemoAuto::InitFile(string inputFile)
     return true;
 }
 
-bool ADecDemoAuto::InitFormat(OH_AVFormat *format)
+bool ADecDemoAuto::InitFormat(OH_AVFormat* format)
 {
     int32_t channelCount = CHANNEL_COUNT;
     int32_t sampleRate = SAMPLE_RATE;
     if (audioType_ == TYPE_AAC) {
-        OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AAC_IS_ADTS.data(),
-            DEFAULT_AAC_TYPE);
-        OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-            OH_BitsPerSample::SAMPLE_S16LE);
+        OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AAC_IS_ADTS.data(), DEFAULT_AAC_TYPE);
+        OH_AVFormat_SetIntValue(
+            format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), OH_BitsPerSample::SAMPLE_S16LE);
     } else if (audioType_ == TYPE_AMRNB || audioType_ == TYPE_G711MU || audioType_ == TYPE_OPUS) {
         channelCount = CHANNEL_COUNT1;
         sampleRate = AMRNB_SAMPLE_RATE;
-        OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-            OH_BitsPerSample::SAMPLE_S16LE);
+        OH_AVFormat_SetIntValue(
+            format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), OH_BitsPerSample::SAMPLE_S16LE);
     } else if (audioType_ == TYPE_AMRWB) {
         channelCount = CHANNEL_COUNT1;
         sampleRate = AMRWB_SAMPLE_RATE;
-        OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-            OH_BitsPerSample::SAMPLE_S16LE);
+        OH_AVFormat_SetIntValue(
+            format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), OH_BitsPerSample::SAMPLE_S16LE);
     }
-    OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-        OH_BitsPerSample::SAMPLE_S16LE);
+    OH_AVFormat_SetIntValue(
+        format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), OH_BitsPerSample::SAMPLE_S16LE);
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), channelCount);
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), sampleRate);
-    DEMO_CHECK_AND_RETURN_RET_LOG(Configure(format) == AVCS_ERR_OK, false,
-        "Fatal: Configure fail");
+    DEMO_CHECK_AND_RETURN_RET_LOG(Configure(format) == AVCS_ERR_OK, false, "Fatal: Configure fail");
     return true;
 }
 
-bool ADecDemoAuto::RunCase(const uint8_t *data, size_t size)
+bool ADecDemoAuto::RunCase(const uint8_t* data, size_t size)
 {
     std::string codecdata(reinterpret_cast<const char*>(data), size);
     inputdata = codecdata;
@@ -306,7 +304,7 @@ bool ADecDemoAuto::RunCase(const uint8_t *data, size_t size)
 
     auto end = chrono::steady_clock::now();
     std::cout << "Encode finished, time = " << std::chrono::duration_cast<chrono::milliseconds>(end - start).count()
-        << " ms" << std::endl;
+              << " ms" << std::endl;
     DEMO_CHECK_AND_RETURN_RET_LOG(Stop() == AVCS_ERR_OK, false, "Fatal: Stop fail");
     DEMO_CHECK_AND_RETURN_RET_LOG(Release() == AVCS_ERR_OK, false, "Fatal: Release fail");
     sleep(1);
@@ -531,7 +529,7 @@ void ADecDemoAuto::InputFunc()
             break;
         }
 
-        strncpy_s((char *)OH_AVMemory_GetAddr(buffer), currentSize, inputdata.c_str(), currentSize);
+        strncpy_s((char*)OH_AVMemory_GetAddr(buffer), currentSize, inputdata.c_str(), currentSize);
         int32_t ret = HandleNormalInput(index, pts, currentSize);
         if (ret != AVCS_ERR_OK) {
             cout << "Fatal, exit" << endl;

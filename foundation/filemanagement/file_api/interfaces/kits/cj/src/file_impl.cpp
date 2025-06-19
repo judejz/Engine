@@ -51,23 +51,22 @@ using namespace OHOS::FileManagement::ModuleFileIO;
 using namespace OHOS::DistributedFS::ModuleRemoteUri;
 using namespace std;
 
-static int OpenFileByPath(const std::string &path, unsigned int mode)
+static int OpenFileByPath(const std::string& path, unsigned int mode)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> open_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> open_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!open_req) {
         LOGE("Failed to request heap memory.");
         return -ENOMEM;
     }
-    int ret = uv_fs_open(nullptr, open_req.get(), path.c_str(), mode, S_IRUSR |
-        S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
+    int ret = uv_fs_open(nullptr, open_req.get(), path.c_str(), mode, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
     if (ret < 0) {
         LOGE("Failed to open OpenFileByPath error %{public}d", ret);
     }
     return ret;
 }
 
-static int OpenFileByDatashare(const std::string &path, int64_t flags)
+static int OpenFileByDatashare(const std::string& path, int64_t flags)
 {
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = nullptr;
     sptr<FileIoToken> remote = new (std::nothrow) OHOS::IRemoteStub<FileIoToken>();
@@ -86,7 +85,7 @@ static int OpenFileByDatashare(const std::string &path, int64_t flags)
     return fd;
 }
 
-static std::tuple<int, std::string> OpenByFileDataUri(Uri &uri, const std::string &uriStr, unsigned int mode)
+static std::tuple<int, std::string> OpenByFileDataUri(Uri& uri, const std::string& uriStr, unsigned int mode)
 {
     std::string bundleName = uri.GetAuthority();
     AppFileService::ModuleFileUri::FileUri fileUri(uriStr);
@@ -112,11 +111,10 @@ static std::tuple<int, std::string> OpenByFileDataUri(Uri &uri, const std::strin
     return { ret, uriStr };
 }
 
-static std::tuple<int, std::string> OpenFileByBroker(const Uri &uri, uint32_t mode)
+static std::tuple<int, std::string> OpenFileByBroker(const Uri& uri, uint32_t mode)
 {
-    uint32_t flag = (mode % MAX_WANT_FLAG) > 0 ?
-        AAFwk::Want::FLAG_AUTH_WRITE_URI_PERMISSION :
-        AAFwk::Want::FLAG_AUTH_READ_URI_PERMISSION;
+    uint32_t flag = (mode % MAX_WANT_FLAG) > 0 ? AAFwk::Want::FLAG_AUTH_WRITE_URI_PERMISSION
+                                               : AAFwk::Want::FLAG_AUTH_READ_URI_PERMISSION;
     int ret = AAFwk::AbilityManagerClient::GetInstance()->OpenFile(uri, flag);
     if (ret < 0) {
         LOGE("Failed to open file by Broker error %{public}d", ret);
@@ -124,7 +122,7 @@ static std::tuple<int, std::string> OpenFileByBroker(const Uri &uri, uint32_t mo
     return { ret, uri.ToString() };
 }
 
-static std::tuple<int, std::string> CheckDataShareUri(const std::string &path, uint32_t mode)
+static std::tuple<int, std::string> CheckDataShareUri(const std::string& path, uint32_t mode)
 {
     // datashare:////#fdFromBinder=xx
     int fd = -1;
@@ -137,7 +135,7 @@ static std::tuple<int, std::string> CheckDataShareUri(const std::string &path, u
     return { -EINVAL, path };
 }
 
-static std::tuple<int, std::string> OpenFileByUri(const std::string &path, uint32_t mode)
+static std::tuple<int, std::string> OpenFileByUri(const std::string& path, uint32_t mode)
 {
     Uri uri(path);
     std::string uriType = uri.GetScheme();
@@ -160,7 +158,7 @@ FileEntity* InstantiateFile(int fd, const std::string& pathOrUri, bool isUri)
         close(fd);
         return nullptr;
     }
-    FileEntity *fileEntity = new(std::nothrow) FileEntity();
+    FileEntity* fileEntity = new (std::nothrow) FileEntity();
     if (fileEntity == nullptr) {
         return nullptr;
     }
@@ -187,7 +185,7 @@ static tuple<bool, unsigned int> GetCjFlags(int64_t mode)
     (void)CommonFunc::ConvertCjFlags(flags);
     return { true, flags };
 }
-}
+} // namespace
 
 namespace OHOS {
 namespace CJSystemapi {
@@ -197,44 +195,44 @@ std::tuple<int32_t, sptr<FileEntity>> FileEntity::Open(const char* path, int64_t
 {
     auto [succMode, flags] = GetCjFlags(mode);
     if (!succMode) {
-        return {EINVAL, nullptr};
+        return { EINVAL, nullptr };
     }
     std::string pathStr(path);
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
     if (pathStr.find("://") != string::npos) {
         auto [res, uriStr] = OpenFileByUri(pathStr, flags);
         if (res < 0) {
-            return {res, nullptr};
+            return { res, nullptr };
         }
         auto fileEntity = InstantiateFile(res, uriStr, true);
         if (fileEntity == nullptr) {
-            return { ENOMEM, nullptr};
+            return { ENOMEM, nullptr };
         }
         auto fileUri = FFIData::Create<FileEntity>(std::move(fileEntity->fd_), fileEntity->path_, fileEntity->uri_);
         if (!fileUri) {
-            delete(fileEntity);
+            delete (fileEntity);
             fileEntity = nullptr;
-            return {ENOMEM, nullptr};
+            return { ENOMEM, nullptr };
         }
-        return {SUCCESS_CODE, fileUri};
+        return { SUCCESS_CODE, fileUri };
     }
 #endif
     int ret = OpenFileByPath(pathStr, flags);
     if (ret < 0) {
         LOGE("Failed to open file for libuv error %{public}d", ret);
-        return {ret, nullptr};
+        return { ret, nullptr };
     }
     auto file = InstantiateFile(ret, pathStr, false);
     if (file == nullptr) {
-        return { ENOMEM, nullptr};
+        return { ENOMEM, nullptr };
     }
     auto filePath = FFIData::Create<FileEntity>(std::move(file->fd_), file->path_, file->uri_);
     if (!filePath) {
-        delete(file);
+        delete (file);
         file = nullptr;
-        return {ENOMEM, nullptr};
+        return { ENOMEM, nullptr };
     }
-    return {SUCCESS_CODE, filePath};
+    return { SUCCESS_CODE, filePath };
 }
 
 std::tuple<int32_t, sptr<FileEntity>> FileEntity::Dup(int32_t fd)
@@ -242,50 +240,50 @@ std::tuple<int32_t, sptr<FileEntity>> FileEntity::Dup(int32_t fd)
     LOGI("FS_TEST::FileEntity::Dup start");
     if (fd < 0) {
         LOGE("Invalid fd");
-        return {EINVAL, nullptr};
+        return { EINVAL, nullptr };
     }
     int dstFd = dup(fd);
     if (dstFd < 0) {
         LOGE("Failed to dup fd, errno: %{public}d", errno);
-        return {errno, nullptr};
+        return { errno, nullptr };
     }
-    unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> readlink_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> readlink_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!readlink_req) {
         LOGE("Failed to request heap memory.");
-        return {ENOMEM, nullptr};
+        return { ENOMEM, nullptr };
     }
     string path = "/proc/self/fd/" + to_string(dstFd);
     int ret = uv_fs_readlink(nullptr, readlink_req.get(), path.c_str(), nullptr);
     if (ret < 0) {
         LOGE("Failed to readlink fd, ret: %{public}d", ret);
-        return {ret, nullptr};
+        return { ret, nullptr };
     }
     auto fdPrt = CreateUniquePtr<DistributedFS::FDGuard>(dstFd, false);
     if (fdPrt == nullptr) {
         LOGE("Failed to request heap memory.");
-        return {ENOMEM, nullptr};
+        return { ENOMEM, nullptr };
     }
-    auto pathStr = string(static_cast<const char *>(readlink_req->ptr));
+    auto pathStr = string(static_cast<const char*>(readlink_req->ptr));
     auto fileEntity = FFIData::Create<FileEntity>(std::move(fdPrt), pathStr, "");
     if (!fileEntity) {
-        return {ENOMEM, nullptr};
+        return { ENOMEM, nullptr };
     }
-    return {SUCCESS_CODE, fileEntity};
+    return { SUCCESS_CODE, fileEntity };
 }
 
-static tuple<int, unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*>> RealPathCore(const string &srcPath)
+static tuple<int, unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*>> RealPathCore(const string& srcPath)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> realpath_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> realpath_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!realpath_req) {
         LOGE("Failed to request heap memory.");
-        return { ENOMEM, move(realpath_req)};
+        return { ENOMEM, move(realpath_req) };
     }
     int ret = uv_fs_realpath(nullptr, realpath_req.get(), srcPath.c_str(), nullptr);
     if (ret < 0) {
         LOGE("Failed to realpath, ret: %{public}d", ret);
-        return { ret, move(realpath_req)};
+        return { ret, move(realpath_req) };
     }
     return { ERRNO_NOERR, move(realpath_req) };
 }
@@ -392,7 +390,7 @@ RetDataCString FileEntity::GetParent()
         ret.code = realPathRes;
         return ret;
     }
-    path = string(static_cast<const char *>(realPath->ptr));
+    path = string(static_cast<const char*>(realPath->ptr));
     auto pos = path.find_last_of('/');
     if (pos == string::npos) {
         LOGE("Failed to split filename from path");
@@ -401,14 +399,14 @@ RetDataCString FileEntity::GetParent()
     }
     ret.code = SUCCESS_CODE;
     auto parent = path.substr(0, pos);
-    char* result = new(std::nothrow) char[parent.length() + 1];
+    char* result = new (std::nothrow) char[parent.length() + 1];
     if (result == nullptr) {
         ret.code = ENOMEM;
         return ret;
     }
     if (strcpy_s(result, parent.length() + 1, parent.c_str()) != 0) {
         ret.code = ENOMEM;
-        delete[] (result);
+        delete[](result);
         result = nullptr;
         return ret;
     }

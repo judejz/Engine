@@ -64,32 +64,32 @@ private:
     bool LoadTmoControl();
     void CloseLibrary();
 
-    bool initStatus_{false};
-    void *extLibHandle_{nullptr};
+    bool initStatus_ { false };
+    void* extLibHandle_ { nullptr };
 
-    using SetHdrStatusFunc = bool(*)(ScreenId, bool, int32_t);
-    using IsHdrOnFunc = bool(*)(ScreenId);
-    using IsDimmingOnFunc = bool(*)(ScreenId);
-    using DimmingIncreaseFunc = void(*)(ScreenId);
-    using SetSdrLuminanceFunc = void(*)(ScreenId, uint32_t);
-    using GetNewHdrLuminanceFunc = uint32_t(*)(ScreenId);
-    using SetNowHdrLuminanceFunc = void(*)(ScreenId, uint32_t);
-    using IsNeedUpdateLuminanceFunc = bool(*)(ScreenId);
-    using GetHdrTmoNitsFunc = float(*)(ScreenId, int32_t);
-    using GetHdrDisplayNitsFunc = float(*)(ScreenId);
-    using GetNonlinearRatioFunc = double(*)(ScreenId, int32_t);
+    using SetHdrStatusFunc = bool (*)(ScreenId, bool, int32_t);
+    using IsHdrOnFunc = bool (*)(ScreenId);
+    using IsDimmingOnFunc = bool (*)(ScreenId);
+    using DimmingIncreaseFunc = void (*)(ScreenId);
+    using SetSdrLuminanceFunc = void (*)(ScreenId, uint32_t);
+    using GetNewHdrLuminanceFunc = uint32_t (*)(ScreenId);
+    using SetNowHdrLuminanceFunc = void (*)(ScreenId, uint32_t);
+    using IsNeedUpdateLuminanceFunc = bool (*)(ScreenId);
+    using GetHdrTmoNitsFunc = float (*)(ScreenId, int32_t);
+    using GetHdrDisplayNitsFunc = float (*)(ScreenId);
+    using GetNonlinearRatioFunc = double (*)(ScreenId, int32_t);
 
-    SetHdrStatusFunc setHdrStatus_{nullptr};
-    IsHdrOnFunc isHdrOn_{nullptr};
-    IsDimmingOnFunc isDimmingOn_{nullptr};
-    DimmingIncreaseFunc dimmingIncrease_{nullptr};
-    SetSdrLuminanceFunc setSdrLuminance_{nullptr};
-    GetNewHdrLuminanceFunc getNewHdrLuminance_{nullptr};
-    SetNowHdrLuminanceFunc setNowHdrLuminance_{nullptr};
-    IsNeedUpdateLuminanceFunc isNeedUpdateLuminance_{nullptr};
-    GetHdrTmoNitsFunc getHdrTmoNits_{nullptr};
-    GetHdrDisplayNitsFunc getHdrDisplayNits_{nullptr};
-    GetNonlinearRatioFunc getNonlinearRatio_{nullptr};
+    SetHdrStatusFunc setHdrStatus_ { nullptr };
+    IsHdrOnFunc isHdrOn_ { nullptr };
+    IsDimmingOnFunc isDimmingOn_ { nullptr };
+    DimmingIncreaseFunc dimmingIncrease_ { nullptr };
+    SetSdrLuminanceFunc setSdrLuminance_ { nullptr };
+    GetNewHdrLuminanceFunc getNewHdrLuminance_ { nullptr };
+    SetNowHdrLuminanceFunc setNowHdrLuminance_ { nullptr };
+    IsNeedUpdateLuminanceFunc isNeedUpdateLuminance_ { nullptr };
+    GetHdrTmoNitsFunc getHdrTmoNits_ { nullptr };
+    GetHdrDisplayNitsFunc getHdrDisplayNits_ { nullptr };
+    GetNonlinearRatioFunc getNonlinearRatio_ { nullptr };
 #endif
 };
 

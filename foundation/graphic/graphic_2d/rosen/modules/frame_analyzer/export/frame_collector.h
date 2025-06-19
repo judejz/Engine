@@ -28,36 +28,36 @@ class FrameSaver;
 
 class FrameCollector {
 public:
-    static FrameCollector &GetInstance();
+    static FrameCollector& GetInstance();
 
     ~FrameCollector() = default;
 
     void SetRepaintCallback(std::function<void()> repaint);
-    const FrameInfoQueue &LockGetFrameQueue();
+    const FrameInfoQueue& LockGetFrameQueue();
     void UnlockFrameQueue();
     bool IsEnabled() const;
     void SetEnabled(bool enable);
-    void MarkFrameEvent(const FrameEventType &type, int64_t timeNs = 0);
+    void MarkFrameEvent(const FrameEventType& type, int64_t timeNs = 0);
     void ClearEvents();
 
 private:
     FrameCollector();
-    FrameCollector(const FrameCollector &collector) = delete;
-    FrameCollector(FrameCollector &&collector) = delete;
-    FrameCollector &operator =(const FrameCollector &collector) = delete;
-    FrameCollector &operator =(FrameCollector &&collector) = delete;
+    FrameCollector(const FrameCollector& collector) = delete;
+    FrameCollector(FrameCollector&& collector) = delete;
+    FrameCollector& operator=(const FrameCollector& collector) = delete;
+    FrameCollector& operator=(FrameCollector&& collector) = delete;
 
     void ProcessFrameEvent(int32_t index, int64_t timeNs);
     bool ProcessUIMarkLocked(int32_t index, int64_t timeNs);
-    static void SwitchFunction(const char *key, const char *value, void *context);
+    static void SwitchFunction(const char* key, const char* value, void* context);
 
     // pending
     std::mutex pendingMutex_;
     int32_t currentFrameNumber_ = 0;
     struct UIMarks pendingUIMarks_ = {};
     struct UIMarks currentUIMarks_ = {};
-    struct FrameInfo *pbefore_ = nullptr;
-    struct FrameInfo *pafter_ = nullptr;
+    struct FrameInfo* pbefore_ = nullptr;
+    struct FrameInfo* pafter_ = nullptr;
     bool haveAfterVsync_ = false;
 
     // frame queue

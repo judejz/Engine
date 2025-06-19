@@ -21,7 +21,7 @@
  * @{
  *
  * @brief Provides functions such as 2D graphics rendering, text drawing, and image display.
- * 
+ *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  *
  * @since 8
@@ -45,7 +45,7 @@ extern "C" {
 
 /**
  * @brief Defines the pixel format of a bitmap, including the color type and alpha type.
- * 
+ *
  * @since 8
  * @version 1.0
  */
@@ -187,8 +187,8 @@ void OH_Drawing_BitmapGetImageInfo(OH_Drawing_Bitmap*, OH_Drawing_Image_Info*);
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_BitmapReadPixels(OH_Drawing_Bitmap*, const OH_Drawing_Image_Info* dstInfo,
-    void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY);
+bool OH_Drawing_BitmapReadPixels(OH_Drawing_Bitmap*, const OH_Drawing_Image_Info* dstInfo, void* dstPixels,
+    size_t dstRowBytes, int32_t srcX, int32_t srcY);
 #ifdef __cplusplus
 }
 #endif

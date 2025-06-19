@@ -212,7 +212,7 @@ void RichEditorLayoutAlgorithm::SetPlaceholder(LayoutWrapper* layoutWrapper)
 float RichEditorLayoutAlgorithm::GetShadowOffset(const std::list<RefPtr<SpanItem>>& group)
 {
     float shadowOffset = 0.0f;
-    for (auto& span: group) {
+    for (auto& span : group) {
         if (!span->fontStyle || !span->fontStyle->HasTextShadow()) {
             continue;
         }
@@ -222,8 +222,7 @@ float RichEditorLayoutAlgorithm::GetShadowOffset(const std::list<RefPtr<SpanItem
         for (const auto& shadow : shadows) {
             auto shadowBlurRadius = shadow.GetBlurRadius() * 2.0f;
             auto shadowOffsetY = shadow.GetOffset().GetY();
-            if (LessOrEqual(shadowOffsetY, 0.0f) &&
-                LessNotEqual(shadowOffsetY, upOffsetY)) {
+            if (LessOrEqual(shadowOffsetY, 0.0f) && LessNotEqual(shadowOffsetY, upOffsetY)) {
                 upOffsetY = shadowOffsetY - shadowBlurRadius;
             } else if (GreatOrEqual(shadowOffsetY, 0.0f) &&
                        GreatNotEqual(shadowOffsetY + shadowBlurRadius, downOffsetY)) {
@@ -300,8 +299,8 @@ void RichEditorLayoutAlgorithm::GetSpanParagraphStyle(
     MultipleParagraphLayoutAlgorithm::GetSpanParagraphStyle(lineStyle, pStyle);
 }
 
-void RichEditorLayoutAlgorithm::HandleEmptyParagraph(RefPtr<Paragraph> paragraph,
-    const std::list<RefPtr<SpanItem>>& spanGroup)
+void RichEditorLayoutAlgorithm::HandleEmptyParagraph(
+    RefPtr<Paragraph> paragraph, const std::list<RefPtr<SpanItem>>& spanGroup)
 {
     CHECK_NULL_VOID(paragraph && spanGroup.size() == 1);
     auto spanItem = spanGroup.front();

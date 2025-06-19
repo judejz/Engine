@@ -53,8 +53,8 @@ void Init(std::shared_ptr<RSUIDirector> rsUiDirector, int width, int height)
 std::unique_ptr<RSSurfaceFrame> framePtr;
 RenderContext* rc_ = nullptr;
 
-void DrawSurface(Drawing::Rect surfaceGeometry,
-    uint32_t color, Drawing::Rect shapeGeometry, std::shared_ptr<RSSurfaceNode> surfaceNode)
+void DrawSurface(Drawing::Rect surfaceGeometry, uint32_t color, Drawing::Rect shapeGeometry,
+    std::shared_ptr<RSSurfaceNode> surfaceNode)
 {
     auto x = surfaceGeometry.GetLeft();
     auto y = surfaceGeometry.GetTop();
@@ -97,7 +97,7 @@ int main()
 
     sptr<WindowOption> option = new WindowOption();
     option->SetWindowType(WindowType::WINDOW_TYPE_APP_MAIN_WINDOW);
-    option->SetWindowRect({0, 0, 2560, 112});
+    option->SetWindowRect({ 0, 0, 2560, 112 });
 
     auto scene = new WindowScene();
 
@@ -131,9 +131,7 @@ int main()
     auto animation2 = std::make_shared<RSTransition>(RSTransitionEffect::OPACITY, true);
     animation2->SetDuration(100);
     animation2->SetTimingCurve(RSAnimationTimingCurve::EASE_IN_OUT);
-    animation2->SetFinishCallback([]() {
-        std::cout << "animation2 finish" << std::endl;
-    });
+    animation2->SetFinishCallback([]() { std::cout << "animation2 finish" << std::endl; });
     surfaceNode->AddAnimation(animation2);
 
     RSTransaction::FlushImplicitTransaction();

@@ -36,7 +36,7 @@ typedef struct OH_NativeBuffer OH_NativeBuffer;
  * @return Returns a pointer to an OH_AVBuffer instance if the execution is successful, otherwise returns nullptr
  * @since 11
  */
-OH_AVBuffer *OH_AVBuffer_Create(int32_t capacity);
+OH_AVBuffer* OH_AVBuffer_Create(int32_t capacity);
 
 /**
  * @brief Clear the internal resources of the buffer and destroy the buffer instance.
@@ -46,7 +46,7 @@ OH_AVBuffer *OH_AVBuffer_Create(int32_t capacity);
  * {@link OH_AVErrCode}
  * @since 11
  */
-OH_AVErrCode OH_AVBuffer_Destroy(OH_AVBuffer *buffer);
+OH_AVErrCode OH_AVBuffer_Destroy(OH_AVBuffer* buffer);
 
 /**
  * @brief Get the buffer's attribute.
@@ -58,7 +58,7 @@ OH_AVErrCode OH_AVBuffer_Destroy(OH_AVBuffer *buffer);
  * {@link OH_AVErrCode}
  * @since 11
  */
-OH_AVErrCode OH_AVBuffer_GetBufferAttr(OH_AVBuffer *buffer, OH_AVCodecBufferAttr *attr);
+OH_AVErrCode OH_AVBuffer_GetBufferAttr(OH_AVBuffer* buffer, OH_AVCodecBufferAttr* attr);
 
 /**
  * @brief Set the buffer's attribute.
@@ -70,7 +70,7 @@ OH_AVErrCode OH_AVBuffer_GetBufferAttr(OH_AVBuffer *buffer, OH_AVCodecBufferAttr
  * {@link OH_AVErrCode}
  * @since 11
  */
-OH_AVErrCode OH_AVBuffer_SetBufferAttr(OH_AVBuffer *buffer, const OH_AVCodecBufferAttr *attr);
+OH_AVErrCode OH_AVBuffer_SetBufferAttr(OH_AVBuffer* buffer, const OH_AVCodecBufferAttr* attr);
 
 /**
  * @brief Get the buffer's parameter. It should be noted that the life cycle of the OH_AVFormat instance pointed to
@@ -81,7 +81,7 @@ OH_AVErrCode OH_AVBuffer_SetBufferAttr(OH_AVBuffer *buffer, const OH_AVCodecBuff
  * otherwise returns nullptr
  * @since 11
  */
-OH_AVFormat *OH_AVBuffer_GetParameter(OH_AVBuffer *buffer);
+OH_AVFormat* OH_AVBuffer_GetParameter(OH_AVBuffer* buffer);
 
 /**
  * @brief Set the buffer's parameter.
@@ -92,7 +92,7 @@ OH_AVFormat *OH_AVBuffer_GetParameter(OH_AVBuffer *buffer);
  * {@link OH_AVErrCode}
  * @since 11
  */
-OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer *buffer, const OH_AVFormat *format);
+OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer* buffer, const OH_AVFormat* format);
 
 /**
  * @brief Get the buffer's virtual address.
@@ -101,7 +101,7 @@ OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer *buffer, const OH_AVFormat *fo
  * @return the buffer's virtual address if the buffer is valid, otherwise nullptr
  * @since 11
  */
-uint8_t *OH_AVBuffer_GetAddr(OH_AVBuffer *buffer);
+uint8_t* OH_AVBuffer_GetAddr(OH_AVBuffer* buffer);
 
 /**
  * @brief Get the buffer's capacity
@@ -110,7 +110,7 @@ uint8_t *OH_AVBuffer_GetAddr(OH_AVBuffer *buffer);
  * @return the buffer's capacity if the buffer is valid, otherwise -1
  * @since 11
  */
-int32_t OH_AVBuffer_GetCapacity(OH_AVBuffer *buffer);
+int32_t OH_AVBuffer_GetCapacity(OH_AVBuffer* buffer);
 
 /**
  * @brief Get the OH_NativeBuffer instance pointer,It should be noted that the life cycle of the OH_AVBuffer
@@ -121,7 +121,7 @@ int32_t OH_AVBuffer_GetCapacity(OH_AVBuffer *buffer);
  * otherwise returns nullptr
  * @since 11
  */
-OH_NativeBuffer *OH_AVBuffer_GetNativeBuffer(OH_AVBuffer *buffer);
+OH_NativeBuffer* OH_AVBuffer_GetNativeBuffer(OH_AVBuffer* buffer);
 
 #ifdef __cplusplus
 }

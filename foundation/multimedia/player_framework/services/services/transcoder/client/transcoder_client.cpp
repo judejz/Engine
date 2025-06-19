@@ -18,12 +18,12 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "TransCoderClient"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "TransCoderClient" };
 }
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<TransCoderClient> TransCoderClient::Create(const sptr<IStandardTransCoderService> &ipcProxy)
+std::shared_ptr<TransCoderClient> TransCoderClient::Create(const sptr<IStandardTransCoderService>& ipcProxy)
 {
     CHECK_AND_RETURN_RET_LOG(ipcProxy != nullptr, nullptr, "ipcProxy is nullptr..");
 
@@ -36,8 +36,7 @@ std::shared_ptr<TransCoderClient> TransCoderClient::Create(const sptr<IStandardT
     return transCoder;
 }
 
-TransCoderClient::TransCoderClient(const sptr<IStandardTransCoderService> &ipcProxy)
-    : transCoderProxy_(ipcProxy)
+TransCoderClient::TransCoderClient(const sptr<IStandardTransCoderService>& ipcProxy) : transCoderProxy_(ipcProxy)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -47,8 +46,8 @@ TransCoderClient::~TransCoderClient()
     {
         std::lock_guard<std::mutex> lock(mutex_);
         (void)DisableMonitor();
-        CHECK_AND_RETURN_LOG(transCoderProxy_ != nullptr,
-            "0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
+        CHECK_AND_RETURN_LOG(
+            transCoderProxy_ != nullptr, "0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
         (void)transCoderProxy_->DestroyStub();
         transCoderProxy_ = nullptr;
     }
@@ -69,7 +68,7 @@ void TransCoderClient::MediaServerDied()
 int32_t TransCoderClient::CreateListenerObject()
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    listenerStub_ = new(std::nothrow) TransCoderListenerStub();
+    listenerStub_ = new (std::nothrow) TransCoderListenerStub();
     CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, MSERR_NO_MEMORY, "failed to new TransCoderListenerStub object");
     CHECK_AND_RETURN_RET_LOG(transCoderProxy_ != nullptr, MSERR_NO_MEMORY, "transcoder service does not exist.");
 
@@ -152,7 +151,7 @@ int32_t TransCoderClient::SetOutputFile(int32_t fd)
     return transCoderProxy_->SetOutputFile(fd);
 }
 
-int32_t TransCoderClient::SetTransCoderCallback(const std::shared_ptr<TransCoderCallback> &callback)
+int32_t TransCoderClient::SetTransCoderCallback(const std::shared_ptr<TransCoderCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, MSERR_NO_MEMORY, "input param callback is nullptr.");
     CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, MSERR_NO_MEMORY, "listenerStub_ is nullptr.");

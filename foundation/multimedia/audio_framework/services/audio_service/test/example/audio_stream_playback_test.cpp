@@ -46,26 +46,26 @@ enum AudioOptCode : int32_t {
 };
 
 std::map<int32_t, std::string> g_OptStrMap = {
-    {INIT_LOCAL_SPK, "call local spk init process"},
-    {INIT_REMOTE_SPK, "call remote spk init process"},
-    {START_SPK, "call start spk process"},
-    {STOP_SPK, "call stop spk process"},
-    {SWITCH_SPK, "call switch spk device process"},
-    {RELEASE_SPK, "release spk process"},
+    { INIT_LOCAL_SPK, "call local spk init process" },
+    { INIT_REMOTE_SPK, "call remote spk init process" },
+    { START_SPK, "call start spk process" },
+    { STOP_SPK, "call stop spk process" },
+    { SWITCH_SPK, "call switch spk device process" },
+    { RELEASE_SPK, "release spk process" },
 
-    {INIT_LOCAL_MIC, "call local mic init process"},
-    {INIT_REMOTE_MIC, "call remote mic init process"},
-    {START_MIC, "call start mic process"},
-    {STOP_MIC, "call stop mic process"},
-    {SWITCH_MIC, "call switch mic device process"},
-    {RELEASE_MIC, "release mic process"},
+    { INIT_LOCAL_MIC, "call local mic init process" },
+    { INIT_REMOTE_MIC, "call remote mic init process" },
+    { START_MIC, "call start mic process" },
+    { STOP_MIC, "call stop mic process" },
+    { SWITCH_MIC, "call switch mic device process" },
+    { RELEASE_MIC, "release mic process" },
 
-    {EXIT_DEMO, "exit interactive run test"},
+    { EXIT_DEMO, "exit interactive run test" },
 };
 
 class PlaybackTest : public AudioRendererWriteCallback,
-    public AudioCapturerReadCallback,
-    public std::enable_shared_from_this<PlaybackTest> {
+                     public AudioCapturerReadCallback,
+                     public std::enable_shared_from_this<PlaybackTest> {
 public:
     int32_t InitRenderer(bool isFast);
     int32_t StartPlay();
@@ -77,8 +77,8 @@ public:
     int32_t ReleaseCapture();
     void OnWriteData(size_t length) override;
     void OnReadData(size_t length) override;
-    bool OpenSpkFile(const std::string &spkFilePath);
-    bool OpenMicFile(const std::string &micFilePath);
+    bool OpenSpkFile(const std::string& spkFilePath);
+    bool OpenMicFile(const std::string& micFilePath);
     void CloseSpkFile();
     void CloseMicFile();
     int32_t SwitchDevice(DeviceRole deviceRole);
@@ -96,8 +96,8 @@ private:
     std::unique_ptr<AudioStandard::AudioCapturer> audioCapturer_ = nullptr;
     static constexpr long WAV_HEADER_SIZE = 44;
     bool needSkipWavHeader_ = true;
-    FILE *spkWavFile_ = nullptr;
-    FILE *micWavFile_ = nullptr;
+    FILE* spkWavFile_ = nullptr;
+    FILE* micWavFile_ = nullptr;
     bool isSpkFast_ = false;
     bool isMicFast_ = false;
     bool isSpkRemote_ = false;
@@ -129,7 +129,7 @@ void PlaybackTest::OnWriteData(size_t length)
     audioRenderer_->Enqueue(bufDesc);
 }
 
-bool PlaybackTest::OpenSpkFile(const std::string &spkFilePath)
+bool PlaybackTest::OpenSpkFile(const std::string& spkFilePath)
 {
     if (spkWavFile_ != nullptr) {
         AUDIO_ERR_LOG("Spk file has been opened, spkFilePath %{public}s", spkFilePath.c_str());
@@ -179,19 +179,16 @@ bool PlaybackTest::GetMicRemote()
 
 int32_t PlaybackTest::InitRenderer(bool isFast)
 {
-    AudioStandard::AudioRendererOptions rendererOptions = {
+    AudioStandard::AudioRendererOptions rendererOptions = { {
+                                                                AudioStandard::AudioSamplingRate::SAMPLE_RATE_48000,
+                                                                AudioStandard::AudioEncodingType::ENCODING_PCM,
+                                                                AudioStandard::AudioSampleFormat::SAMPLE_S16LE,
+                                                                AudioStandard::AudioChannel::STEREO,
+                                                            },
         {
-            AudioStandard::AudioSamplingRate::SAMPLE_RATE_48000,
-            AudioStandard::AudioEncodingType::ENCODING_PCM,
-            AudioStandard::AudioSampleFormat::SAMPLE_S16LE,
-            AudioStandard::AudioChannel::STEREO,
-        },
-        {
-            AudioStandard::ContentType::CONTENT_TYPE_UNKNOWN,
-            AudioStandard::StreamUsage::STREAM_USAGE_GAME,
+            AudioStandard::ContentType::CONTENT_TYPE_UNKNOWN, AudioStandard::StreamUsage::STREAM_USAGE_GAME,
             isFast ? AudioStandard::STREAM_FLAG_FAST : AudioStandard::STREAM_FLAG_NORMAL, // fast audio stream
-        }
-    };
+        } };
     audioRenderer_ = AudioStandard::AudioRenderer::Create(rendererOptions);
     if (audioRenderer_ == nullptr) {
         AUDIO_ERR_LOG("Audio renderer create failed.");
@@ -220,7 +217,7 @@ int32_t PlaybackTest::SwitchDevice(DeviceRole deviceRole)
 int32_t PlaybackTest::SwitchOutputDevice()
 {
     cout << "Select output device. current play device: " << isSpkRemote_ << "(0 : local, 1 : remote)" << endl;
-    AudioSystemManager *manager = AudioSystemManager::GetInstance();
+    AudioSystemManager* manager = AudioSystemManager::GetInstance();
     if (manager == nullptr) {
         cout << "Get AudioSystemManager failed" << std::endl;
         return ERR_INVALID_OPERATION;
@@ -257,8 +254,8 @@ int32_t PlaybackTest::SwitchOutputDevice()
     ret = manager->SelectOutputDevice(filter, devices);
     if (ret == SUCCESS) {
         isSpkRemote_ = !isSpkRemote_;
-        cout << "Select output device success. current play device:" <<
-            isSpkRemote_ << "(0 : local, 1 : remote)" << endl;
+        cout << "Select output device success. current play device:" << isSpkRemote_ << "(0 : local, 1 : remote)"
+             << endl;
     } else {
         cout << "SelectOutputDevice failed, ret:" << ret << endl;
     }
@@ -267,7 +264,7 @@ int32_t PlaybackTest::SwitchOutputDevice()
 
 int32_t PlaybackTest::SwitchInputDevice()
 {
-    AudioSystemManager *manager = AudioSystemManager::GetInstance();
+    AudioSystemManager* manager = AudioSystemManager::GetInstance();
     if (manager == nullptr) {
         cout << "Get AudioSystemManager failed" << std::endl;
         return ERR_INVALID_OPERATION;
@@ -369,7 +366,7 @@ void PlaybackTest::OnReadData(size_t length)
     audioCapturer_->Enqueue(bufDesc);
 }
 
-bool PlaybackTest::OpenMicFile(const std::string &micFilePath)
+bool PlaybackTest::OpenMicFile(const std::string& micFilePath)
 {
     if (micWavFile_ != nullptr) {
         AUDIO_ERR_LOG("Mic file has been opened, micFilePath %{public}s.", micFilePath.c_str());
@@ -400,18 +397,16 @@ void PlaybackTest::CloseMicFile()
 
 int32_t PlaybackTest::InitCapturer(bool isFast)
 {
-    AudioStandard::AudioCapturerOptions capturerOptions = {
-        {
-            AudioStandard::AudioSamplingRate::SAMPLE_RATE_48000,
-            AudioStandard::AudioEncodingType::ENCODING_PCM,
-            AudioStandard::AudioSampleFormat::SAMPLE_S16LE,
-            AudioStandard::AudioChannel::STEREO,
-        },
+    AudioStandard::AudioCapturerOptions capturerOptions = { {
+                                                                AudioStandard::AudioSamplingRate::SAMPLE_RATE_48000,
+                                                                AudioStandard::AudioEncodingType::ENCODING_PCM,
+                                                                AudioStandard::AudioSampleFormat::SAMPLE_S16LE,
+                                                                AudioStandard::AudioChannel::STEREO,
+                                                            },
         {
             AudioStandard::SourceType::SOURCE_TYPE_MIC,
             isFast ? AudioStandard::STREAM_FLAG_FAST : AudioStandard::STREAM_FLAG_NORMAL,
-        }
-    };
+        } };
     audioCapturer_ = AudioStandard::AudioCapturer::Create(capturerOptions);
     if (audioCapturer_ == nullptr) {
         AUDIO_ERR_LOG("Audio capturer create failed.");
@@ -468,7 +463,7 @@ int32_t PlaybackTest::ReleaseCapture()
 }
 using CallTestOptCodeFunc = int32_t (*)(std::shared_ptr<PlaybackTest> playTest);
 
-bool SetSysPara(const std::string &key, int32_t &value)
+bool SetSysPara(const std::string& key, int32_t& value)
 {
     auto res = SetParameter(key.c_str(), std::to_string(value).c_str());
     if (res < 0) {
@@ -518,7 +513,7 @@ void PrintUsage()
 int32_t InitPlayback(std::shared_ptr<PlaybackTest> playTest, bool isRemote, bool isFast)
 {
     cout << "Init renderer." << endl;
-    cout << "--isRemote: " << isRemote << "-- --isSpkFast: " << isFast << " --" <<endl;
+    cout << "--isRemote: " << isRemote << "-- --isSpkFast: " << isFast << " --" << endl;
     if (playTest == nullptr) {
         cout << "Play test is nullptr, init spk error." << endl;
         return -1;
@@ -692,14 +687,14 @@ int32_t SwitchCaptureDevice(std::shared_ptr<PlaybackTest> playTest)
 }
 
 std::map<int32_t, CallTestOptCodeFunc> g_optFuncMap = {
-    {START_SPK, StartPlay},
-    {STOP_SPK, StopPlay},
-    {SWITCH_SPK, SwitchPlayDevice},
-    {RELEASE_SPK, ReleasePlayback},
-    {START_MIC, StartCapture},
-    {STOP_MIC, StopCapture},
-    {SWITCH_MIC, SwitchCaptureDevice},
-    {RELEASE_MIC, ReleaseMic},
+    { START_SPK, StartPlay },
+    { STOP_SPK, StopPlay },
+    { SWITCH_SPK, SwitchPlayDevice },
+    { RELEASE_SPK, ReleasePlayback },
+    { START_MIC, StartCapture },
+    { STOP_MIC, StopCapture },
+    { SWITCH_MIC, SwitchCaptureDevice },
+    { RELEASE_MIC, ReleaseMic },
 };
 
 void Loop(std::shared_ptr<PlaybackTest> playTest)
@@ -734,7 +729,7 @@ void Loop(std::shared_ptr<PlaybackTest> playTest)
             default:
                 auto it = g_optFuncMap.find(optCode);
                 if (it != g_optFuncMap.end() && it->second != nullptr) {
-                    CallTestOptCodeFunc &func = it->second;
+                    CallTestOptCodeFunc& func = it->second;
                     cout << (*func)(playTest) << endl;
                     break;
                 }
@@ -743,8 +738,8 @@ void Loop(std::shared_ptr<PlaybackTest> playTest)
         }
     }
 }
-}
-}
+} // namespace AudioStandard
+} // namespace OHOS
 
 using namespace OHOS::AudioStandard;
 using namespace std;

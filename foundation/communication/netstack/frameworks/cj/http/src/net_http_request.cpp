@@ -21,35 +21,28 @@
 namespace OHOS::NetStack::Http {
 
 HttpRequest::HttpRequest()
-    : method_(HTTP_METHOD_GET),
-      readTimeout_(DEFAULT_READ_TIMEOUT),
-      maxLimit_(DEFAULT_MAX_LIMIT),
-      connectTimeout_(DEFAULT_CONNECT_TIMEOUT),
-      usingProtocol_(HttpProtocol::HTTP_NONE),
-      dataType_(HttpDataType::NO_DATA_TYPE),
-      priority_(MIN_PRIORITY),
-      usingHttpProxyType_(UsingHttpProxyType::USE_DEFAULT),
-      httpProxyPort_(0),
-      resumeFromNumber_(0),
-      resumeToNumber_(0)
+    : method_(HTTP_METHOD_GET), readTimeout_(DEFAULT_READ_TIMEOUT), maxLimit_(DEFAULT_MAX_LIMIT),
+      connectTimeout_(DEFAULT_CONNECT_TIMEOUT), usingProtocol_(HttpProtocol::HTTP_NONE),
+      dataType_(HttpDataType::NO_DATA_TYPE), priority_(MIN_PRIORITY),
+      usingHttpProxyType_(UsingHttpProxyType::USE_DEFAULT), httpProxyPort_(0), resumeFromNumber_(0), resumeToNumber_(0)
 {}
 
-void HttpRequest::SetUrl(const std::string &url)
+void HttpRequest::SetUrl(const std::string& url)
 {
     url_ = url;
 }
 
-void HttpRequest::SetMethod(const std::string &method)
+void HttpRequest::SetMethod(const std::string& method)
 {
     method_ = method;
 }
 
-void HttpRequest::SetBody(const void *data, size_t length)
+void HttpRequest::SetBody(const void* data, size_t length)
 {
-    body_.append(static_cast<const char *>(data), length);
+    body_.append(static_cast<const char*>(data), length);
 }
 
-void HttpRequest::SetHeader(const std::string &key, const std::string &val)
+void HttpRequest::SetHeader(const std::string& key, const std::string& val)
 {
     header_[key] = val;
 }
@@ -74,22 +67,22 @@ void HttpRequest::SetConnectTimeout(uint32_t connectTimeout)
     connectTimeout_ = connectTimeout;
 }
 
-const std::string &HttpRequest::GetUrl() const
+const std::string& HttpRequest::GetUrl() const
 {
     return url_;
 }
 
-const std::string &HttpRequest::GetMethod() const
+const std::string& HttpRequest::GetMethod() const
 {
     return method_;
 }
 
-const std::string &HttpRequest::GetBody() const
+const std::string& HttpRequest::GetBody() const
 {
     return body_;
 }
 
-const std::map<std::string, std::string> &HttpRequest::GetHeader() const
+const std::map<std::string, std::string>& HttpRequest::GetHeader() const
 {
     return header_;
 }
@@ -127,12 +120,12 @@ uint32_t HttpRequest::GetHttpVersion() const
     return CURL_HTTP_VERSION_NONE;
 }
 
-void HttpRequest::SetRequestTime(const std::string &time)
+void HttpRequest::SetRequestTime(const std::string& time)
 {
     requestTime_ = time;
 }
 
-const std::string &HttpRequest::GetRequestTime() const
+const std::string& HttpRequest::GetRequestTime() const
 {
     return requestTime_;
 }
@@ -173,23 +166,21 @@ UsingHttpProxyType HttpRequest::GetUsingHttpProxyType() const
     return usingHttpProxyType_;
 }
 
-void HttpRequest::SetSpecifiedHttpProxy(const std::string &host, int32_t port, const std::string &exclusionList)
+void HttpRequest::SetSpecifiedHttpProxy(const std::string& host, int32_t port, const std::string& exclusionList)
 {
     httpProxyHost_ = host;
     httpProxyPort_ = port;
     httpProxyExclusions_ = exclusionList;
 }
 
-void HttpRequest::GetSpecifiedHttpProxy(std::string &host, int32_t &port, std::string &exclusionList)
+void HttpRequest::GetSpecifiedHttpProxy(std::string& host, int32_t& port, std::string& exclusionList)
 {
     host = httpProxyHost_;
     port = httpProxyPort_;
     exclusionList = httpProxyExclusions_;
 }
 
-
-void HttpRequest::SetClientCert(
-    std::string &cert, std::string &certType, std::string &key, SecureChar &keyPasswd)
+void HttpRequest::SetClientCert(std::string& cert, std::string& certType, std::string& key, SecureChar& keyPasswd)
 {
     cert_ = cert;
     certType_ = certType;
@@ -197,13 +188,12 @@ void HttpRequest::SetClientCert(
     keyPasswd_ = keyPasswd;
 }
 
-void HttpRequest::AddMultiFormData(const MultiFormData &multiFormData)
+void HttpRequest::AddMultiFormData(const MultiFormData& multiFormData)
 {
     multiFormDataList_.push_back(multiFormData);
 }
 
-void HttpRequest::GetClientCert(
-    std::string &cert, std::string &certType, std::string &key, SecureChar &keyPasswd)
+void HttpRequest::GetClientCert(std::string& cert, std::string& certType, std::string& key, SecureChar& keyPasswd)
 {
     cert = cert_;
     certType = certType_;
@@ -211,7 +201,7 @@ void HttpRequest::GetClientCert(
     keyPasswd = keyPasswd_;
 }
 
-void HttpRequest::SetCaPath(const std::string &path)
+void HttpRequest::SetCaPath(const std::string& path)
 {
     if (path.empty()) {
         return;
@@ -220,13 +210,12 @@ void HttpRequest::SetCaPath(const std::string &path)
     caPath_ = path;
 }
 
-const std::string &HttpRequest::GetCaPath() const
+const std::string& HttpRequest::GetCaPath() const
 {
     return caPath_;
 }
 
-
-void HttpRequest::SetDohUrl(const std::string &dohUrl)
+void HttpRequest::SetDohUrl(const std::string& dohUrl)
 {
     if (dohUrl.empty()) {
         return;
@@ -234,7 +223,7 @@ void HttpRequest::SetDohUrl(const std::string &dohUrl)
     dohUrl_ = dohUrl;
 }
 
-const std::string &HttpRequest::GetDohUrl() const
+const std::string& HttpRequest::GetDohUrl() const
 {
     return dohUrl_;
 }
@@ -266,12 +255,12 @@ std::string HttpRequest::GetRangeString() const
     }
 }
 
-const std::vector<std::string> &HttpRequest::GetDnsServers() const
+const std::vector<std::string>& HttpRequest::GetDnsServers() const
 {
     return dnsServers_;
 }
 
-void HttpRequest::SetDnsServers(const std::vector<std::string> &dnsServers)
+void HttpRequest::SetDnsServers(const std::vector<std::string>& dnsServers)
 {
     dnsServers_ = dnsServers;
 }

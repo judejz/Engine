@@ -36,7 +36,7 @@ public:
             idle_ = cur;
             current_++;
         }
-        Node *cur = idle_;
+        Node* cur = idle_;
         idle_ = idle_->next;
         if (idle_ != nullptr) {
             idle_->prev = nullptr;
@@ -53,7 +53,7 @@ public:
     int32_t Release(std::shared_ptr<T> data, bool force = false)
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
-        Node *cur = idle_;
+        Node* cur = idle_;
         if (!force && current_ <= min_) {
             return false;
         }
@@ -82,7 +82,7 @@ public:
     void Idle(std::shared_ptr<T> data)
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
-        Node *cur = busy_;
+        Node* cur = busy_;
         while (cur != nullptr && cur->data != data) {
             cur = cur->next;
         }
@@ -122,16 +122,16 @@ public:
 
 private:
     struct Node {
-        Node *prev = nullptr;
-        Node *next = nullptr;
+        Node* prev = nullptr;
+        Node* next = nullptr;
         std::shared_ptr<T> data = std::make_shared<T>();
     };
 
     uint32_t capability_;
     uint32_t min_;
     uint32_t current_ = 0;
-    Node *idle_ = nullptr;
-    Node *busy_ = nullptr;
+    Node* idle_ = nullptr;
+    Node* busy_ = nullptr;
     std::mutex mutex_;
 };
 } // namespace NativePreferences

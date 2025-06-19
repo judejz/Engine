@@ -26,11 +26,11 @@ using namespace DistributedDB;
 using namespace DistributedDBDataGenerator;
 
 namespace DistributeddbNbSchemaDb {
-KvStoreNbDelegate *g_nbSchemaDelegate = nullptr;
-KvStoreDelegateManager *g_manager = nullptr;
+KvStoreNbDelegate* g_nbSchemaDelegate = nullptr;
+KvStoreDelegateManager* g_manager = nullptr;
 
 // invalid filed number: 0 or 257
-void GetInvalidFieldNumber(vector<string> &defineResult)
+void GetInvalidFieldNumber(vector<string>& defineResult)
 {
     defineResult.push_back(INVALID_DEFINE_1);
     LongDefine param;
@@ -42,7 +42,7 @@ void GetInvalidFieldNumber(vector<string> &defineResult)
     defineResult.push_back(invalidField);
 }
 
-void GetInvalidDefault(vector<string> &defineResult)
+void GetInvalidDefault(vector<string>& defineResult)
 {
     LongDefine param;
     param.recordNum = ONE_RECORD;
@@ -55,7 +55,7 @@ void GetInvalidDefault(vector<string> &defineResult)
     defineResult.push_back(INVALID_DEFINE_2);
 }
 
-vector<string> GetInvalidDefine(SchemaDefine &validDefine, SchemaDefine &invalidDefine)
+vector<string> GetInvalidDefine(SchemaDefine& validDefine, SchemaDefine& invalidDefine)
 {
     string define;
     string invalidField(KEY_SIXTYFOUR_BYTE + 1, 'a');
@@ -63,44 +63,44 @@ vector<string> GetInvalidDefine(SchemaDefine &validDefine, SchemaDefine &invalid
     invalidDefine.field.push_back(define);
     vector<string> defineResult;
     // invalid field name
-    for (const auto &iter : invalidDefine.field) {
+    for (const auto& iter : invalidDefine.field) {
         define.clear();
-        define = define + "{" + iter + ":" + "\"" + validDefine.type.at(0) + "," + validDefine.notnull.at(0) +
-            "," + validDefine.defaultValue.at(0) + "\"" + "}";
+        define = define + "{" + iter + ":" + "\"" + validDefine.type.at(0) + "," + validDefine.notnull.at(0) + "," +
+                 validDefine.defaultValue.at(0) + "\"" + "}";
         defineResult.push_back(define);
     }
     // invalid filed number: 0 or 257
     GetInvalidFieldNumber(defineResult);
     // invalid field attributes: type
-    for (const auto &iter : invalidDefine.type) {
+    for (const auto& iter : invalidDefine.type) {
         define.clear();
-        define = define + "{" + validDefine.field.at(0) + ":" + "\"" + iter + "," + validDefine.notnull.at(0) +
-             "\"" + "}";
+        define =
+            define + "{" + validDefine.field.at(0) + ":" + "\"" + iter + "," + validDefine.notnull.at(0) + "\"" + "}";
         defineResult.push_back(define);
     }
     // invalid field attributes: not_null
-    for (const auto &iter : invalidDefine.notnull) {
+    for (const auto& iter : invalidDefine.notnull) {
         define.clear();
-        define = define + "{" + validDefine.field.at(0) + ":" + "\"" + validDefine.type.at(0) + "," + iter +
-            "," + validDefine.defaultValue.at(0) + "\"" + "}";
+        define = define + "{" + validDefine.field.at(0) + ":" + "\"" + validDefine.type.at(0) + "," + iter + "," +
+                 validDefine.defaultValue.at(0) + "\"" + "}";
         defineResult.push_back(define);
     }
     // invalid field attributes: DEFAULT x
     for (unsigned int index1 = 0; index1 < validDefine.type.size(); index1++) {
         for (unsigned int index2 = 0; index2 < invalidDefine.defaultValue.size(); index2++) {
             define.clear();
-            if (index1 == 0 && ((index2 == INDEX_FIFY) || (index2 == INDEX_SIX) || (index2 == INDEX_NINE) ||
-                (index2 == INDEX_TEN))) {
+            if (index1 == 0 &&
+                ((index2 == INDEX_FIFY) || (index2 == INDEX_SIX) || (index2 == INDEX_NINE) || (index2 == INDEX_TEN))) {
                 continue;
             } else {
                 define = define + "{" + validDefine.field.at(0) + ":" + "\"" + validDefine.type[index1] + "," +
-                    validDefine.notnull.at(0) + "," + invalidDefine.defaultValue[index2] + "\"" + "}";
+                         validDefine.notnull.at(0) + "," + invalidDefine.defaultValue[index2] + "\"" + "}";
                 defineResult.push_back(define);
             }
         }
     }
     // invalid field attributes: mix of type,not_null,DEFAULT x and DEFAULT x over the range of INTEGER/LONG/DOUBLE
-    for (const auto &iter : INVALID_ATTRIBUTES) {
+    for (const auto& iter : INVALID_ATTRIBUTES) {
         define.clear();
         define = define + "{" + validDefine.field.at(0) + ":" + iter + "}";
         defineResult.push_back(define);
@@ -114,6 +114,7 @@ class DistributeddbNbSchemaTest : public testing::Test {
 public:
     void SetUp();
     void TearDown();
+
 private:
 };
 
@@ -121,9 +122,9 @@ void DistributeddbNbSchemaTest::SetUp(void)
 {
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -144,8 +145,8 @@ void DistributeddbNbSchemaTest::TearDown(void)
  */
 HWTEST_F(DistributeddbNbSchemaTest, BuildSchemaDb001, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. create db with valid schema.
      * @tc.expected: step1. create successfully.
@@ -159,7 +160,7 @@ HWTEST_F(DistributeddbNbSchemaTest, BuildSchemaDb001, TestSize.Level1)
     Option option = g_option;
     option.isMemoryDb = false;
     int count = 0;
-    for (const auto &iter : validSchemaStr) {
+    for (const auto& iter : validSchemaStr) {
         MST_LOG("######## ######## ######## BuildSchemaDb001 : SubCase[%d] BEGIN ######## ######## ########", count);
         option.schema = iter;
         delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
@@ -178,8 +179,8 @@ HWTEST_F(DistributeddbNbSchemaTest, BuildSchemaDb001, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbSchemaTest, BuildSchemaDb002, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Schema validSchema, invalidSchema;
     validSchema.version = VALID_VERSION;
     validSchema.mode = VALID_MODE;
@@ -212,7 +213,7 @@ HWTEST_F(DistributeddbNbSchemaTest, BuildSchemaDb002, TestSize.Level1)
     DBStatus status;
     int count = 0;
     for (int index = 0; index < SCHEMA_INDEX; index++) {
-        for (const auto &iter : schemaRes1[index]) {
+        for (const auto& iter : schemaRes1[index]) {
             option.schema = iter;
             MST_LOG("######## ######## BuildSchemaDb002 : SubCase[%d] BEGIN ######## ######## ########", count);
             delegate = DistributedDBNbTestTools::GetNbDelegateStatus(manager, status, g_dbParameter3, option);
@@ -227,7 +228,7 @@ HWTEST_F(DistributeddbNbSchemaTest, BuildSchemaDb002, TestSize.Level1)
      * @tc.expected: step2. create failed and return INVALID_SCHEMA.
      */
     for (int index = 0; index < SCHEMA_INDEX; index++) {
-        for (const auto &iter : schemaRes2[index]) {
+        for (const auto& iter : schemaRes2[index]) {
             option.schema = iter;
             delegate = DistributedDBNbTestTools::GetNbDelegateStatus(manager, status, g_dbParameter2, option);
             EXPECT_EQ(delegate, nullptr);
@@ -245,8 +246,8 @@ HWTEST_F(DistributeddbNbSchemaTest, BuildSchemaDb002, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbSchemaTest, BuildSchemaDb003, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. create memore db with valid schema.
      * @tc.expected: step1. create failed and return NOT_SUPPORT.
@@ -260,7 +261,7 @@ HWTEST_F(DistributeddbNbSchemaTest, BuildSchemaDb003, TestSize.Level0)
     Option option = g_option;
     option.isMemoryDb = true;
     DBStatus status;
-    for (const auto &iter : validSchemaStr) {
+    for (const auto& iter : validSchemaStr) {
         option.schema = iter;
         delegate = DistributedDBNbTestTools::GetNbDelegateStatus(manager, status, g_dbParameter2, option);
         EXPECT_EQ(delegate, nullptr);
@@ -277,8 +278,8 @@ HWTEST_F(DistributeddbNbSchemaTest, BuildSchemaDb003, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb001, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
@@ -337,8 +338,8 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb001, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb002, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
@@ -375,7 +376,7 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb002, TestSize.Level1)
     option.createIfNecessary = false;
     DBStatus status;
     for (int index = 0; index < SCHEMA_INDEX; index++) {
-        for (const auto &iter : schemaRes1[index]) {
+        for (const auto& iter : schemaRes1[index]) {
             option.schema = iter;
             delegate = DistributedDBNbTestTools::GetNbDelegateStatus(manager, status, g_dbParameter2, option);
             MST_LOG("The invalid field is %d", index);
@@ -388,7 +389,7 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb002, TestSize.Level1)
      * @tc.expected: step2. reopen failed and return INVALID_SCHEMA.
      */
     for (int index = 0; index < SCHEMA_INDEX; index++) {
-        for (const auto &iter : schemaRes2[index]) {
+        for (const auto& iter : schemaRes2[index]) {
             option.schema = iter;
             delegate = DistributedDBNbTestTools::GetNbDelegateStatus(manager, status, g_dbParameter2, option);
             EXPECT_EQ(delegate, nullptr);
@@ -406,8 +407,8 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb002, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb003, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     LongDefine param;
@@ -452,8 +453,8 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb003, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb004, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     LongDefine param;
@@ -474,10 +475,9 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb004, TestSize.Level1)
      */
     option.createIfNecessary = false;
     option.schema.clear();
-    option.schema = option.schema + "{" + "\"SCHEMA_DEFINE\"" + ":"  + validField + "," +
-        "\"SCHEMA_VERSION\"" + ":" + "\"" + VALID_VERSION_1 + "\"" + "," +
-        "\"SCHEMA_INDEXES\"" + ":" + VALID_INDEX_1 + "," +
-        "\"SCHEMA_MODE\"" + ":" + "\"" + VALID_MODE_1 + "\"" + "}";
+    option.schema = option.schema + "{" + "\"SCHEMA_DEFINE\"" + ":" + validField + "," + "\"SCHEMA_VERSION\"" + ":" +
+                    "\"" + VALID_VERSION_1 + "\"" + "," + "\"SCHEMA_INDEXES\"" + ":" + VALID_INDEX_1 + "," +
+                    "\"SCHEMA_MODE\"" + ":" + "\"" + VALID_MODE_1 + "\"" + "}";
     MST_LOG("schema is %s", option.schema.c_str());
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
@@ -504,8 +504,8 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb004, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb005, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     LongDefine param;
@@ -569,8 +569,8 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb005, TestSize.Level1)
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, option.isMemoryDb));
 }
 
-void ReopenDBWithDiffSchema(string &schemaDefine, Option &option,
-    KvStoreDelegateManager *&manager, KvStoreNbDelegate *&delegate)
+void ReopenDBWithDiffSchema(
+    string& schemaDefine, Option& option, KvStoreDelegateManager*& manager, KvStoreNbDelegate*& delegate)
 {
     option.schema.clear();
     DBStatus status;
@@ -590,8 +590,8 @@ void ReopenDBWithDiffSchema(string &schemaDefine, Option &option,
  */
 HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb006, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     string schemaDefine1 = "{\"field0\":\"INTEGER,NOT NULL,DEFAULT 10\",\"field1\":[]}";
@@ -630,7 +630,7 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb006, TestSize.Level1)
      */
     string schemaDefine6 = "{\"field0\":\"INTEGER,NOT NULL,DEFAULT 10\",\"field1\":{}}";
     ReopenDBWithDiffSchema(schemaDefine6, option, manager, delegate);
-    KvStoreDelegateManager *manager1 = new (std::nothrow) KvStoreDelegateManager(APP_ID_2, USER_ID_2);
+    KvStoreDelegateManager* manager1 = new (std::nothrow) KvStoreDelegateManager(APP_ID_2, USER_ID_2);
     ASSERT_NE(manager1, nullptr);
     EXPECT_EQ(manager1->SetKvStoreConfig({ .dataDir = DistributedDBConstant::NB_DIRECTOR }), OK);
     EXPECT_EQ(manager1->DeleteKvStore(STORE_ID_2), OK);
@@ -647,8 +647,8 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb006, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb007, TestSize.Level1)
 {
-    map<string, KvStoreNbDelegate *> delegate;
-    KvStoreDelegateManager *manager = nullptr;
+    map<string, KvStoreNbDelegate*> delegate;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     delegate["OriNormalDB"] = nullptr;
@@ -709,8 +709,8 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb007, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb008, TestSize.Level1)
 {
-    map<string, KvStoreNbDelegate *> delegate;
-    KvStoreDelegateManager *manager = nullptr;
+    map<string, KvStoreNbDelegate*> delegate;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     string validField = "{\"field0\":\"INTEGER,NOT NULL,DEFAULT 10\",\"field1\":[]}";
@@ -775,8 +775,8 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb008, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb009, TestSize.Level1)
 {
-    map<string, KvStoreNbDelegate *> delegate;
-    KvStoreDelegateManager *manager = nullptr;
+    map<string, KvStoreNbDelegate*> delegate;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     delegate["OriNormalDB"] = nullptr;
@@ -852,8 +852,8 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb009, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb010, TestSize.Level1)
 {
-    std::map<std::string, KvStoreNbDelegate *> delegateGroup;
-    KvStoreDelegateManager *manager = nullptr;
+    std::map<std::string, KvStoreNbDelegate*> delegateGroup;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     string validField = "{\"field0\":\"INTEGER,NOT NULL,DEFAULT 10\",\"field1\":[]}";
@@ -881,8 +881,7 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb010, TestSize.Level1)
     delegateGroup["NormalDB"] = nullptr;
     option.schema.clear();
     DBStatus status;
-    delegateGroup["NormalDB"] = DistributedDBNbTestTools::GetNbDelegateStatus(manager, status,
-        g_dbParameter2, option);
+    delegateGroup["NormalDB"] = DistributedDBNbTestTools::GetNbDelegateStatus(manager, status, g_dbParameter2, option);
     EXPECT_EQ(delegateGroup["NormalDB"], nullptr);
     EXPECT_EQ(status, SCHEMA_MISMATCH);
 
@@ -894,8 +893,8 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb010, TestSize.Level1)
     option.schema.clear();
     string validField1 = "{\"field0\":\"INTEGER,NOT NULL,DEFAULT 10\"}";
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, validField1, VALID_INDEX_1);
-    delegateGroup["DiffSchemaDB"] = DistributedDBNbTestTools::GetNbDelegateStatus(manager, status,
-        g_dbParameter2, option);
+    delegateGroup["DiffSchemaDB"] =
+        DistributedDBNbTestTools::GetNbDelegateStatus(manager, status, g_dbParameter2, option);
     EXPECT_EQ(delegateGroup["DiffSchemaDB"], nullptr);
     EXPECT_EQ(status, SCHEMA_MISMATCH);
 
@@ -933,8 +932,8 @@ HWTEST_F(DistributeddbNbSchemaTest, OpenSchemaDb010, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbSchemaTest, SchemaPut001, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, VALID_DEFINE_1, VALID_INDEX_2);
@@ -994,8 +993,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut001, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbSchemaTest, SchemaPut002, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, VALID_DEFINE_1, VALID_INDEX_1);
@@ -1036,7 +1035,7 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut002, TestSize.Level0)
      * @tc.expected: step4. put failed(less field notnull).
      */
     string valueRes = "\"_field1\":{\"field1\":\"abc\",\"field2\":null,\"field3\":{\"field6\":\"def\","
-        "\"field5\":{\"field4\":\"fxy\",\"field7\":[]}}}";
+                      "\"field5\":{\"field4\":\"fxy\",\"field7\":[]}}}";
     string valueRes4;
     valueRes4 = valueRes4 + "{" + valueRes + "," + VALUE_MATCH_2 + "}";
     Value valueSchema4(valueRes4.begin(), valueRes4.end());
@@ -1044,8 +1043,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut002, TestSize.Level0)
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, option.isMemoryDb));
 }
 
-bool PutAfterReplace(string &operateStr, const string findStr, const vector<string> replaceStr,
-    KvStoreNbDelegate *&delegate)
+bool PutAfterReplace(
+    string& operateStr, const string findStr, const vector<string> replaceStr, KvStoreNbDelegate*& delegate)
 {
     if (findStr == "[]" || findStr == "{}") {
         string valueMatch = operateStr;
@@ -1065,7 +1064,7 @@ bool PutAfterReplace(string &operateStr, const string findStr, const vector<stri
         EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_1, valueSchema), INVALID_FORMAT);
         return true;
     }
-    for (const auto &iter : replaceStr) {
+    for (const auto& iter : replaceStr) {
         string valueMatch = operateStr;
         if (valueMatch.find(findStr) == string::npos) {
             MST_LOG("Can't find findStr in operateStr!");
@@ -1100,8 +1099,8 @@ bool PutAfterReplace(string &operateStr, const string findStr, const vector<stri
  */
 HWTEST_F(DistributeddbNbSchemaTest, SchemaPut003, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, VALID_DEFINE_1, VALID_INDEX_1);
@@ -1114,30 +1113,30 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut003, TestSize.Level0)
      */
     // the define of schema's type is string
     string findStr1 = "\"abc\"";
-    vector<string> replaceStr1 = {"123", "true", "false", "null"};
+    vector<string> replaceStr1 = { "123", "true", "false", "null" };
     EXPECT_TRUE(PutAfterReplace(VALUE_MATCH_1, findStr1, replaceStr1, delegate));
 
     // the define of schema's type is bool
     string findStr2 = "false";
-    vector<string> replaceStr2 = {"\"false\"", "\"true\"", "null"};
+    vector<string> replaceStr2 = { "\"false\"", "\"true\"", "null" };
     EXPECT_TRUE(PutAfterReplace(VALUE_MATCH_2, findStr2, replaceStr2, delegate));
 
     // the define of schema's type is INTEGER
     string findStr3 = "-1000000";
-    vector<string> replaceStr3 = {"\"-1000000\"", "10.5", "-10.00001", std::to_string(INT32_MAX) + "1",
-        std::to_string(INT32_MIN) + "1", "0X2B", "null"};
+    vector<string> replaceStr3 = { "\"-1000000\"", "10.5", "-10.00001", std::to_string(INT32_MAX) + "1",
+        std::to_string(INT32_MIN) + "1", "0X2B", "null" };
     EXPECT_TRUE(PutAfterReplace(VALUE_MATCH_2, findStr3, replaceStr3, delegate));
 
     // the define of schema's type is LONG
     string findStr4 = "666";
-    vector<string> replaceStr4 = {"\"666\"", "10.5", "10.10", std::to_string(INT64_MAX) + "1",
-        std::to_string(INT64_MIN) + "1", "0X2B", + "null"};
+    vector<string> replaceStr4 = { "\"666\"", "10.5", "10.10", std::to_string(INT64_MAX) + "1",
+        std::to_string(INT64_MIN) + "1", "0X2B", +"null" };
     EXPECT_TRUE(PutAfterReplace(VALUE_MATCH_2, findStr4, replaceStr4, delegate));
 
     // the define of schema's type is DOUBLE
     string findStr5 = "-1.05e-4";
-    vector<string> replaceStr5 = {"\"-1.05e4\"", "1" + std::to_string(DBL_MAX),
-        "-1" + std::to_string(DBL_MAX), "0X2B", "null"};
+    vector<string> replaceStr5 = { "\"-1.05e4\"", "1" + std::to_string(DBL_MAX), "-1" + std::to_string(DBL_MAX), "0X2B",
+        "null" };
     EXPECT_TRUE(PutAfterReplace(VALUE_MATCH_2, findStr5, replaceStr5, delegate));
 
     /**
@@ -1154,7 +1153,7 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut003, TestSize.Level0)
      * @tc.expected: step4. put failed.
      */
     string findStr6 = "[]";
-    vector<string> replaceStr6 = {""};
+    vector<string> replaceStr6 = { "" };
     EXPECT_TRUE(PutAfterReplace(VALUE_MATCH_1, findStr6, replaceStr6, delegate));
     string findStr7 = "{}";
     EXPECT_TRUE(PutAfterReplace(VALUE_MATCH_2, findStr7, replaceStr6, delegate));
@@ -1171,8 +1170,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut003, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbSchemaTest, SchemaPut004, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_2);
@@ -1243,8 +1242,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut004, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbSchemaTest, SchemaPut005, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_1);
@@ -1276,7 +1275,7 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut005, TestSize.Level0)
      * @tc.expected: step3. put failed(lack field notnull).
      */
     string valueRes = "\"_field1\":{\"field1\":\"abc\",\"field2\":null,\"field3\":{\"field6\":\"def\","
-    "\"field5\":{\"field4\":\"fxy\",\"field7\":[]}}}";
+                      "\"field5\":{\"field4\":\"fxy\",\"field7\":[]}}}";
     string valueRes3;
     valueRes3 = valueRes3 + "{" + valueRes + "," + VALUE_MATCH_2 + "}";
     Value valueSchema3(valueRes3.begin(), valueRes3.end());
@@ -1296,7 +1295,7 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut005, TestSize.Level0)
      * @tc.expected: step4. put failed.
      */
     string findStr = "[]";
-    vector<string> replaceStr = {""};
+    vector<string> replaceStr = { "" };
     PutAfterReplace(VALUE_MATCH_1, findStr, replaceStr, delegate);
     string findStr1 = "{}";
     PutAfterReplace(VALUE_MATCH_2, findStr1, replaceStr, delegate);
@@ -1313,8 +1312,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut005, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbSchemaTest, SchemaPut006, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_1);
@@ -1327,30 +1326,30 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut006, TestSize.Level0)
      */
     // the define of schema's type is string
     string findStr1 = "\"abc\"";
-    vector<string> replaceStr1 = {"123", "true", "false", "null"};
+    vector<string> replaceStr1 = { "123", "true", "false", "null" };
     PutAfterReplace(VALUE_MATCH_1, findStr1, replaceStr1, delegate);
 
     // the define of schema's type is bool
     string findStr2 = "false";
-    vector<string> replaceStr2 = {"\"false\"", "\"true\"", "null"};
+    vector<string> replaceStr2 = { "\"false\"", "\"true\"", "null" };
     PutAfterReplace(VALUE_MATCH_2, findStr2, replaceStr2, delegate);
 
     // the define of schema's type is INTEGER
     string findStr3 = "-1000000";
-    vector<string> replaceStr3 = {"\"-1000000\"", "10.5", "-10.00001", std::to_string(INT32_MAX) + "1",
-        std::to_string(INT32_MIN) + "1", "0X2B", "null"};
+    vector<string> replaceStr3 = { "\"-1000000\"", "10.5", "-10.00001", std::to_string(INT32_MAX) + "1",
+        std::to_string(INT32_MIN) + "1", "0X2B", "null" };
     PutAfterReplace(VALUE_MATCH_2, findStr3, replaceStr3, delegate);
 
     // the define of schema's type is LONG
     string findStr4 = "666";
-    vector<string> replaceStr4 = {"\"666\"", "10.5", "-10.10", std::to_string(INT64_MAX) + "1",
-        std::to_string(INT64_MIN) + "1", "0X2B", "null"};
+    vector<string> replaceStr4 = { "\"666\"", "10.5", "-10.10", std::to_string(INT64_MAX) + "1",
+        std::to_string(INT64_MIN) + "1", "0X2B", "null" };
     PutAfterReplace(VALUE_MATCH_2, findStr4, replaceStr4, delegate);
 
     // the define of schema's type is DOUBLE
     string findStr5 = "-1.05e-4";
-    vector<string> replaceStr5 = {"\"-1.05e4\"", "1" + std::to_string(DBL_MAX),
-        "-1" + std::to_string(DBL_MAX), "0X2B", "null"};
+    vector<string> replaceStr5 = { "\"-1.05e4\"", "1" + std::to_string(DBL_MAX), "-1" + std::to_string(DBL_MAX), "0X2B",
+        "null" };
     PutAfterReplace(VALUE_MATCH_2, findStr5, replaceStr5, delegate);
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, option.isMemoryDb));
 }
@@ -1364,8 +1363,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaPut006, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbSchemaTest, SchemaPut007, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, VALID_DEFINE_1, VALID_INDEX_2);
@@ -1452,8 +1451,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex001, TestSize.Level1)
      * @tc.steps: step1. create schema db that without schema_index and close but don't delete it.
      * @tc.expected: step1. operate successfully.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1);
@@ -1476,12 +1475,12 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex001, TestSize.Level1)
      * @tc.steps: step3. check is the schema_index exist.
      * @tc.expected: step3. can find 4 schema_indexs in table.
      */
-    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field9"));
-    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field10.field10"));
-    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field4"));
+    EXPECT_TRUE(
+        DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field9"));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(
+        g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field10.field10"));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(
+        g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field4"));
     EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(
         g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field5.field6"));
 
@@ -1502,8 +1501,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex002, TestSize.Level1)
      * @tc.steps: step1. create schema db that with schema_index.
      * @tc.expected: step1. create successfully.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_4);
@@ -1513,12 +1512,12 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex002, TestSize.Level1)
      * @tc.steps: step2. check is the schema_index exist.
      * @tc.expected: step2. can find 4 schema_indexs in table.
      */
-    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field9"));
-    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field10.field10"));
-    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field4"));
+    EXPECT_TRUE(
+        DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field9"));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(
+        g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field10.field10"));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(
+        g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field4"));
     EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(
         g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field5.field6"));
     EXPECT_EQ(manager->CloseKvStore(delegate), OK);
@@ -1536,19 +1535,19 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex002, TestSize.Level1)
      * @tc.steps: step4. check is the schema_index exist.
      * @tc.expected: step4. can't find the schema_index in table.
      */
-    EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field9"));
-    EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field10.field10"));
-    EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field4"));
+    EXPECT_FALSE(
+        DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field9"));
+    EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(
+        g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field10.field10"));
+    EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(
+        g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field4"));
     EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(
         g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field5.field6"));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, option.isMemoryDb));
 }
 
-void CloseKvStoreTemp(KvStoreDelegateManager *&manager, KvStoreNbDelegate *&delegate)
+void CloseKvStoreTemp(KvStoreDelegateManager*& manager, KvStoreNbDelegate*& delegate)
 {
     EXPECT_EQ(manager->CloseKvStore(delegate), OK);
     delegate = nullptr;
@@ -1568,8 +1567,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex003, TestSize.Level1)
      * @tc.steps: step1. create schema db that without schema_index and close it but do not delete it.
      * @tc.expected: step1. create and close successfully.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1);
@@ -1582,8 +1581,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex003, TestSize.Level1)
      * @tc.steps: step2. open the db again with index mode, the schema_index is VALID_INDEX_4.
      * @tc.expected: step2. open successfully.
      */
-    KvStoreNbDelegate *delegate1 = nullptr;
-    KvStoreDelegateManager *manager1 = nullptr;
+    KvStoreNbDelegate* delegate1 = nullptr;
+    KvStoreDelegateManager* manager1 = nullptr;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_4);
     option.createIfNecessary = false;
     delegate1 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager1, g_dbParameter2, option);
@@ -1593,8 +1592,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex003, TestSize.Level1)
      * @tc.steps: step3. open the db again with non-index mode.
      * @tc.expected: step3. open failed and return SCHEMA_MISMATCH.
      */
-    KvStoreNbDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreNbDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1);
     DBStatus status;
     delegate2 = DistributedDBNbTestTools::GetNbDelegateStatus(manager2, status, g_dbParameter2, option);
@@ -1606,8 +1605,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex003, TestSize.Level1)
      *    by the first delegate.
      * @tc.expected: step4. open failed and return SCHEMA_MISMATCH.
      */
-    KvStoreNbDelegate *delegate3 = nullptr;
-    KvStoreDelegateManager *manager3 = nullptr;
+    KvStoreNbDelegate* delegate3 = nullptr;
+    KvStoreDelegateManager* manager3 = nullptr;
     std::string validIndexTemp = "[\"$.field9\", \"$._field1.field3.field5.field6\"]";
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, validIndexTemp);
     delegate3 = DistributedDBNbTestTools::GetNbDelegateStatus(manager3, status, g_dbParameter2, option);
@@ -1618,8 +1617,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex003, TestSize.Level1)
      * @tc.steps: step5. open the db again using index mode with the index that is used by the first delegate.
      * @tc.expected: step5. open successfully.
      */
-    KvStoreNbDelegate *delegate4 = nullptr;
-    KvStoreDelegateManager *manager4 = nullptr;
+    KvStoreNbDelegate* delegate4 = nullptr;
+    KvStoreDelegateManager* manager4 = nullptr;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_4);
     delegate4 = DistributedDBNbTestTools::GetNbDelegateStatus(manager4, status, g_dbParameter2, option);
     ASSERT_NE(delegate4, nullptr);
@@ -1646,8 +1645,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex004, TestSize.Level2)
      * @tc.steps: step1. create schema db that with schema_index and close it but do not delete it.
      * @tc.expected: step1. create and close successfully.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_4);
@@ -1660,12 +1659,12 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex004, TestSize.Level2)
      * @tc.steps: step2. check is the schema_index exist.
      * @tc.expected: step2. can find 4 schema_indexs in table.
      */
-    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field9"));
-    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field10.field10"));
-    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field4"));
+    EXPECT_TRUE(
+        DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field9"));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(
+        g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field10.field10"));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(
+        g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field4"));
     EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(
         g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field5.field6"));
 
@@ -1674,10 +1673,10 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex004, TestSize.Level2)
      * @tc.expected: step3. open success.
      */
     std::string validIndexTemp = "[\"$.field9\", \"$._field1.field3.field5.field6\"]";
-    KvStoreNbDelegate *delegate1 = nullptr;
-    KvStoreDelegateManager *manager1 = nullptr;
+    KvStoreNbDelegate* delegate1 = nullptr;
+    KvStoreDelegateManager* manager1 = nullptr;
     option.createIfNecessary = false;
-    for (int index =0; index < HUNDRED_TIMES; index++) {
+    for (int index = 0; index < HUNDRED_TIMES; index++) {
         option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, validIndexTemp);
         delegate1 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager1, g_dbParameter2, option);
         ASSERT_TRUE(manager1 != nullptr && delegate1 != nullptr);
@@ -1693,12 +1692,12 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex004, TestSize.Level2)
      * @tc.steps: step4. check is the schema_index exist.
      * @tc.expected: step4. can't find the schema_index in table.
      */
-    EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field9"));
-    EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field10.field10"));
-    EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field4"));
+    EXPECT_FALSE(
+        DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field9"));
+    EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(
+        g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field10.field10"));
+    EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(
+        g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field4"));
     EXPECT_FALSE(DistributedDBSchemaTestTools::SchemaIndexQuery(
         g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$._field1.field3.field5.field6"));
 
@@ -1716,11 +1715,11 @@ void RandIndex(bool isFirst)
         validIndexTemp = validIndexTemp + "[\"$.field9\", \"$._field1.field3.field5.field6\"]";
     }
     std::string validIndexTemp2 = "[\"$.field9\"]";
-    vector<std::string> indexes = {validIndexTemp, validIndexTemp2};
+    vector<std::string> indexes = { validIndexTemp, validIndexTemp2 };
     int randSubscript = GetRandInt(0, 1);
 
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, indexes[randSubscript]);
@@ -1746,8 +1745,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex005, TestSize.Level1)
      * @tc.steps: step1. create schema db that with index $.field9 and close it but do not delete it.
      * @tc.expected: step1. create and close successfully.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     std::string validIndexTemp = "[\"$.field9\"]";
@@ -1761,8 +1760,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex005, TestSize.Level1)
      * @tc.steps: step2. check is the schema_index exist.
      * @tc.expected: step2. can find 1 schema_index in table.
      */
-    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field9"));
+    EXPECT_TRUE(
+        DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field9"));
 
     /**
      * @tc.steps: step3. start 5 threads to increase or decrease index field, 3 of which randly increase or decrease
@@ -1776,7 +1775,7 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex005, TestSize.Level1)
     threads.push_back(std::thread(RandIndex, false));
     threads.push_back(std::thread(RandIndex, false));
 
-    for (auto &th : threads) {
+    for (auto& th : threads) {
         th.join();
     }
 
@@ -1784,8 +1783,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SchemaIndex005, TestSize.Level1)
      * @tc.steps: step4. check is the schema_index exist.
      * @tc.expected: step4. can find the index $.field9 in table.
      */
-    EXPECT_TRUE(DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2,
-        DistributedDBConstant::NB_DIRECTOR, "$.field9"));
+    EXPECT_TRUE(
+        DistributedDBSchemaTestTools::SchemaIndexQuery(g_dbParameter2, DistributedDBConstant::NB_DIRECTOR, "$.field9"));
 
     EXPECT_EQ(manager->DeleteKvStore(STORE_ID_2), OK);
     delete manager;
@@ -1805,12 +1804,12 @@ HWTEST_F(DistributeddbNbSchemaTest, SkipTest001, TestSize.Level1)
      * @tc.steps: step1. create schema db that with invalid skip size "10.5", "true", "*&", "汉字", "-10", "4194305".
      * @tc.expected: step1. create failed and return INVALID_SCHEMA.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     DBStatus status;
-    vector<std::string> skipSize = {"10.5", "\"20\"", "true", "-10", "*&", "汉字", "4194303", "4194304"};
+    vector<std::string> skipSize = { "10.5", "\"20\"", "true", "-10", "*&", "汉字", "4194303", "4194304" };
     for (unsigned long index = 0; index < skipSize.size(); index++) {
         option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_1, skipSize[index]);
         delegate = DistributedDBNbTestTools::GetNbDelegateStatus(manager, status, g_dbParameter2, option);
@@ -1823,7 +1822,7 @@ HWTEST_F(DistributeddbNbSchemaTest, SkipTest001, TestSize.Level1)
      * @tc.expected: step2. create failed and return INVALID_SCHEMA.
      */
     skipSize.clear();
-    skipSize = {"0", "10", "123", "4194302"};
+    skipSize = { "0", "10", "123", "4194302" };
     for (unsigned long index = 0; index < skipSize.size(); index++) {
         option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_1, skipSize[index]);
         delegate = DistributedDBNbTestTools::GetNbDelegateStatus(manager, status, g_dbParameter2, option);
@@ -1850,8 +1849,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SkipTest002, TestSize.Level0)
      * @tc.steps: step1. create schema db that with valid skip size "16".
      * @tc.expected: step1. create success.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     DBStatus status;
@@ -1908,7 +1907,7 @@ HWTEST_F(DistributeddbNbSchemaTest, SkipTest002, TestSize.Level0)
     EXPECT_EQ(delegate->Delete(KEY_6), OK);
     query = Query::Select().EqualTo("$.field1", "fxy");
     EXPECT_EQ(delegate->GetEntries(query, entries), OK);
-    vector<Entry> entriesExpect = {{KEY_4, value4}, {KEY_5, value5}};
+    vector<Entry> entriesExpect = { { KEY_4, value4 }, { KEY_5, value5 } };
     EXPECT_TRUE(CompareEntriesVector(entries, entriesExpect));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, option.isMemoryDb));
@@ -1927,8 +1926,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SkipTest003, TestSize.Level0)
      * @tc.steps: step1. create schema db that with valid skip size "16".
      * @tc.expected: step1. create success.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     DBStatus status;
@@ -1965,7 +1964,7 @@ HWTEST_F(DistributeddbNbSchemaTest, SkipTest003, TestSize.Level0)
     EXPECT_EQ(delegate->Put(KEY_2, value2), OK);
     query = Query::Select().EqualTo("$.field1", "fxy");
     EXPECT_EQ(delegate->GetEntries(query, entries), OK);
-    vector<Entry> entriesExpect = {{KEY_1, value1}, {KEY_2, value2}};
+    vector<Entry> entriesExpect = { { KEY_1, value1 }, { KEY_2, value2 } };
     EXPECT_TRUE(CompareEntriesVector(entries, entriesExpect));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, option.isMemoryDb));
@@ -1985,15 +1984,15 @@ HWTEST_F(DistributeddbNbSchemaTest, SkipTest004, TestSize.Level1)
      * @tc.steps: step1. create schema db that with valid skip size "16".
      * @tc.expected: step1. create success.
      */
-    map<string, KvStoreNbDelegate *> delegate;
-    map<string, KvStoreDelegateManager *> manager;
+    map<string, KvStoreNbDelegate*> delegate;
+    map<string, KvStoreDelegateManager*> manager;
     Option option = g_option;
     option.isMemoryDb = false;
     DBStatus status;
     std::string skipSize = "16";
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_1, skipSize);
-    delegate["ValidSkip"] = DistributedDBNbTestTools::GetNbDelegateStatus(manager["ValidSkip"],
-        status, g_dbParameter2, option);
+    delegate["ValidSkip"] =
+        DistributedDBNbTestTools::GetNbDelegateStatus(manager["ValidSkip"], status, g_dbParameter2, option);
     EXPECT_NE(delegate["ValidSkip"], nullptr);
     EXPECT_EQ(status, OK);
     EXPECT_EQ(manager["ValidSkip"]->CloseKvStore(delegate["ValidSkip"]), OK);
@@ -2006,8 +2005,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SkipTest004, TestSize.Level1)
      * @tc.expected: step2. open failed and return SCHEMA_MISMATCH.
      */
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_1);
-    delegate["NoSkip"] = DistributedDBNbTestTools::GetNbDelegateStatus(manager["NoSkip"],
-        status, g_dbParameter2, option);
+    delegate["NoSkip"] =
+        DistributedDBNbTestTools::GetNbDelegateStatus(manager["NoSkip"], status, g_dbParameter2, option);
     EXPECT_EQ(delegate["NoSkip"], nullptr);
     EXPECT_EQ(status, SCHEMA_MISMATCH);
     /**
@@ -2016,15 +2015,15 @@ HWTEST_F(DistributeddbNbSchemaTest, SkipTest004, TestSize.Level1)
      */
     skipSize = "17";
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_1, skipSize);
-    delegate["longerSkip"] = DistributedDBNbTestTools::GetNbDelegateStatus(manager["longerSkip"],
-        status, g_dbParameter2, option);
+    delegate["longerSkip"] =
+        DistributedDBNbTestTools::GetNbDelegateStatus(manager["longerSkip"], status, g_dbParameter2, option);
     EXPECT_EQ(delegate["longerSkip"], nullptr);
     EXPECT_EQ(status, SCHEMA_MISMATCH);
 
     skipSize = "15";
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_1, skipSize);
-    delegate["shorterSkip"] = DistributedDBNbTestTools::GetNbDelegateStatus(manager["shorterSkip"],
-        status, g_dbParameter2, option);
+    delegate["shorterSkip"] =
+        DistributedDBNbTestTools::GetNbDelegateStatus(manager["shorterSkip"], status, g_dbParameter2, option);
     EXPECT_EQ(delegate["shorterSkip"], nullptr);
     EXPECT_EQ(status, SCHEMA_MISMATCH);
 
@@ -2034,8 +2033,8 @@ HWTEST_F(DistributeddbNbSchemaTest, SkipTest004, TestSize.Level1)
      */
     skipSize = "16";
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, VALID_DEFINE_1, VALID_INDEX_4, skipSize);
-    delegate["ValidSkip"] = DistributedDBNbTestTools::GetNbDelegateStatus(manager["ValidSkip"],
-        status, g_dbParameter2, option);
+    delegate["ValidSkip"] =
+        DistributedDBNbTestTools::GetNbDelegateStatus(manager["ValidSkip"], status, g_dbParameter2, option);
     EXPECT_NE(delegate["ValidSkip"], nullptr);
     EXPECT_EQ(manager["ValidSkip"]->CloseKvStore(delegate["ValidSkip"]), OK);
     delegate["ValidSkip"] = nullptr;
@@ -2060,13 +2059,13 @@ HWTEST_F(DistributeddbNbSchemaTest, SkipTest005, TestSize.Level1)
      * @tc.steps: step1. create schema db that without schema.
      * @tc.expected: step1. create success.
      */
-    map<string, KvStoreNbDelegate *> delegate;
-    map<string, KvStoreDelegateManager *>manager;
+    map<string, KvStoreNbDelegate*> delegate;
+    map<string, KvStoreDelegateManager*> manager;
     Option option = g_option;
     option.isMemoryDb = false;
     DBStatus status;
-    delegate["Normal"] = DistributedDBNbTestTools::GetNbDelegateStatus(manager["Normal"],
-        status, g_dbParameter2, option);
+    delegate["Normal"] =
+        DistributedDBNbTestTools::GetNbDelegateStatus(manager["Normal"], status, g_dbParameter2, option);
     ASSERT_NE(delegate["Normal"], nullptr);
     EXPECT_EQ(status, OK);
     EXPECT_EQ(manager["Normal"]->CloseKvStore(delegate["Normal"]), OK);
@@ -2128,12 +2127,12 @@ HWTEST_F(DistributeddbNbSchemaTest, DataTypeVerify001, TestSize.Level0)
      * @tc.steps: step1. create schema db that with schema include the field of INTEGER LONG and DOUBLE type.
      * @tc.expected: step1. create success.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     std::string schemaDefine = "{\"field1\":\"INTEGER ,DEFAULT null\",\"field2\":\"LONG ,DEFAULT null\","
-        "\"field3\":\"DOUBLE ,DEFAULT null\"}";
+                               "\"field3\":\"DOUBLE ,DEFAULT null\"}";
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, schemaDefine, VALID_INDEX_1);
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
@@ -2190,12 +2189,12 @@ HWTEST_F(DistributeddbNbSchemaTest, DataTypeVerify002, TestSize.Level0)
      * @tc.steps: step1. create schema db that with schema include the field of INTEGER LONG and DOUBLE type.
      * @tc.expected: step1. create success.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     std::string schemaDefine = "{\"field1\":\"INTEGER ,DEFAULT null\",\"field2\":\"LONG ,DEFAULT null\","
-        "\"field3\":\"DOUBLE ,DEFAULT null\"}";
+                               "\"field3\":\"DOUBLE ,DEFAULT null\"}";
     option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, schemaDefine, VALID_INDEX_1);
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
@@ -2270,7 +2269,7 @@ std::string GenerateLargeDepth(int depth)
 }
 const int SKIPSTR_LEN = 16;
 const int JSON_LEN = 99;
-}
+} // namespace
 
 /**
  * @tc.name: JsonTest 001
@@ -2285,8 +2284,8 @@ HWTEST_F(DistributeddbNbSchemaTest, JsonTest001, TestSize.Level0)
      * @tc.steps: step1. create schema db that with schema_define = {"field":{}, "field1":"STRING"}.
      * @tc.expected: step1. create success.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     std::string schemaDefine = "{\"field\":{}, \"field1\": \"STRING\"}";
@@ -2323,8 +2322,8 @@ HWTEST_F(DistributeddbNbSchemaTest, JsonTest001, TestSize.Level0)
      * @tc.expected: step3. operate successfully.
      */
     vector<Entry> entriesResult;
-    KvStoreResultSet *resultSet = nullptr;
-    Query query = Query::Select().PrefixKey({'k'}).OrderBy("$.field1", true);
+    KvStoreResultSet* resultSet = nullptr;
+    Query query = Query::Select().PrefixKey({ 'k' }).OrderBy("$.field1", true);
     EXPECT_EQ(delegate->GetEntries(query, entriesResult), OK);
     EXPECT_EQ(delegate->GetEntries(query, resultSet), OK);
     EXPECT_TRUE(entriesResult.size() == FIVE_RECORDS);
@@ -2346,8 +2345,8 @@ HWTEST_F(DistributeddbNbSchemaTest, JsonTest002, TestSize.Level0)
      * @tc.steps: step1. create schema db that with schema_define = {"field":{}, "field1":"STRING"}.
      * @tc.expected: step1. create success.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     std::string schemaDefine = "{\"field\":{}, \"field1\": \"STRING\"}";
@@ -2383,7 +2382,7 @@ HWTEST_F(DistributeddbNbSchemaTest, JsonTest002, TestSize.Level0)
      * @tc.expected: step3. operate successfully.
      */
     vector<Entry> entriesResult;
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     Query query = Query::Select().IsNotNull("$.field1").Limit(10, 0); // query from 0 offset 10.
     EXPECT_EQ(delegate->GetEntries(query, entriesResult), OK);
     EXPECT_EQ(delegate->GetEntries(query, resultSet), OK);
@@ -2392,5 +2391,5 @@ HWTEST_F(DistributeddbNbSchemaTest, JsonTest002, TestSize.Level0)
     EXPECT_EQ(delegate->CloseResultSet(resultSet), OK);
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, option.isMemoryDb));
 }
-}
+} // namespace DistributeddbNbSchemaDb
 #endif

@@ -23,10 +23,10 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 
-vector<unique_ptr<AudioDeviceDescriptor>> GetBTCarDevices(const vector<unique_ptr<AudioDeviceDescriptor>> &descs)
+vector<unique_ptr<AudioDeviceDescriptor>> GetBTCarDevices(const vector<unique_ptr<AudioDeviceDescriptor>>& descs)
 {
     vector<unique_ptr<AudioDeviceDescriptor>> carDescs;
-    for (const auto &desc : descs) {
+    for (const auto& desc : descs) {
         if (desc == nullptr || desc->deviceCategory_ != BT_CAR) {
             continue;
         }
@@ -46,8 +46,8 @@ unique_ptr<AudioDeviceDescriptor> CockpitPhoneRouter::GetCallRenderDevice(Stream
         AudioDeviceManager::GetAudioDeviceManager().GetCommRenderPublicDevices();
     vector<unique_ptr<AudioDeviceDescriptor>> carDescs = GetBTCarDevices(descs);
     unique_ptr<AudioDeviceDescriptor> desc = GetLatestConnectDeivce(carDescs);
-    AUDIO_DEBUG_LOG("streamUsage %{public}d clientUID %{public}d fetch device %{public}d", streamUsage,
-        clientUID, desc->deviceType_);
+    AUDIO_DEBUG_LOG("streamUsage %{public}d clientUID %{public}d fetch device %{public}d", streamUsage, clientUID,
+        desc->deviceType_);
     return desc;
 }
 
@@ -57,13 +57,13 @@ unique_ptr<AudioDeviceDescriptor> CockpitPhoneRouter::GetCallCaptureDevice(Sourc
         AudioDeviceManager::GetAudioDeviceManager().GetCommCapturePublicDevices();
     vector<unique_ptr<AudioDeviceDescriptor>> carDescs = GetBTCarDevices(descs);
     unique_ptr<AudioDeviceDescriptor> desc = GetLatestConnectDeivce(carDescs);
-    AUDIO_DEBUG_LOG("sourceType %{public}d clientUID %{public}d fetch device %{public}d", sourceType,
-        clientUID, desc->deviceType_);
+    AUDIO_DEBUG_LOG(
+        "sourceType %{public}d clientUID %{public}d fetch device %{public}d", sourceType, clientUID, desc->deviceType_);
     return desc;
 }
 
-vector<std::unique_ptr<AudioDeviceDescriptor>> CockpitPhoneRouter::GetRingRenderDevices(StreamUsage streamUsage,
-    int32_t clientUID)
+vector<std::unique_ptr<AudioDeviceDescriptor>> CockpitPhoneRouter::GetRingRenderDevices(
+    StreamUsage streamUsage, int32_t clientUID)
 {
     AudioRingerMode curRingerMode = audioPolicyManager_.GetRingerMode();
     vector<unique_ptr<AudioDeviceDescriptor>> descs;

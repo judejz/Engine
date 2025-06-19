@@ -35,7 +35,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    constexpr uint32_t MAX_RENDERER_INSTANCES = 128;
+constexpr uint32_t MAX_RENDERER_INSTANCES = 128;
 }
 
 class AudioPolicyExtUnitTest : public testing::Test {
@@ -74,8 +74,8 @@ void AudioPolicyExtUnitTest::TearDown(void)
 HWTEST(AudioPolicyExtUnitTest, UpdateStreamState_001, TestSize.Level1)
 {
     int32_t clientUid = 0;
-    int32_t ret = AudioPolicyManager::GetInstance().UpdateStreamState(clientUid,
-        StreamSetState::STREAM_PAUSE, StreamUsage::STREAM_USAGE_INVALID);
+    int32_t ret = AudioPolicyManager::GetInstance().UpdateStreamState(
+        clientUid, StreamSetState::STREAM_PAUSE, StreamUsage::STREAM_USAGE_INVALID);
     EXPECT_EQ(SUCCESS, ret);
 }
 
@@ -87,8 +87,8 @@ HWTEST(AudioPolicyExtUnitTest, UpdateStreamState_001, TestSize.Level1)
 HWTEST(AudioPolicyExtUnitTest, UpdateStreamState_002, TestSize.Level1)
 {
     int32_t clientUid = 1;
-    int32_t ret = AudioPolicyManager::GetInstance().UpdateStreamState(clientUid,
-        StreamSetState::STREAM_PAUSE, StreamUsage::STREAM_USAGE_UNKNOWN);
+    int32_t ret = AudioPolicyManager::GetInstance().UpdateStreamState(
+        clientUid, StreamSetState::STREAM_PAUSE, StreamUsage::STREAM_USAGE_UNKNOWN);
     EXPECT_EQ(SUCCESS, ret);
 }
 
@@ -100,8 +100,8 @@ HWTEST(AudioPolicyExtUnitTest, UpdateStreamState_002, TestSize.Level1)
 HWTEST(AudioPolicyExtUnitTest, UpdateStreamState_003, TestSize.Level1)
 {
     int32_t clientUid = 2;
-    int32_t ret = AudioPolicyManager::GetInstance().UpdateStreamState(clientUid,
-        StreamSetState::STREAM_RESUME, StreamUsage::STREAM_USAGE_MEDIA);
+    int32_t ret = AudioPolicyManager::GetInstance().UpdateStreamState(
+        clientUid, StreamSetState::STREAM_RESUME, StreamUsage::STREAM_USAGE_MEDIA);
     EXPECT_EQ(SUCCESS, ret);
 }
 
@@ -113,8 +113,8 @@ HWTEST(AudioPolicyExtUnitTest, UpdateStreamState_003, TestSize.Level1)
 HWTEST(AudioPolicyExtUnitTest, UpdateStreamState_004, TestSize.Level1)
 {
     int32_t clientUid = 3;
-    int32_t ret = AudioPolicyManager::GetInstance().UpdateStreamState(clientUid,
-        StreamSetState::STREAM_RESUME, StreamUsage::STREAM_USAGE_MUSIC);
+    int32_t ret = AudioPolicyManager::GetInstance().UpdateStreamState(
+        clientUid, StreamSetState::STREAM_RESUME, StreamUsage::STREAM_USAGE_MUSIC);
     EXPECT_EQ(SUCCESS, ret);
 }
 

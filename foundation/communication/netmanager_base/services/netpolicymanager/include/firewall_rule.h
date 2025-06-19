@@ -42,7 +42,7 @@ public:
      *
      * @return const std::vector<uint32_t>& The firewall allow list
      */
-    virtual const std::vector<uint32_t> &GetAllowedList() const;
+    virtual const std::vector<uint32_t>& GetAllowedList() const;
 
     /**
      * Set the firewall allow list
@@ -50,14 +50,14 @@ public:
      * @param uid The UID of application
      * @param rule The firewall rull, see {@link FIREWALL_RULE_ALLOW and FIREWALL_RULE_DENY}
      */
-    virtual void SetAllowedList(const std::vector<uint32_t> &uids, uint32_t rule);
+    virtual void SetAllowedList(const std::vector<uint32_t>& uids, uint32_t rule);
 
     /**
      * Set the firewall allow list
      *
      * @param uids The aggregate of UID
      */
-    virtual void SetAllowedList(const std::set<uint32_t> &uids);
+    virtual void SetAllowedList(const std::set<uint32_t>& uids);
 
     /**
      * Set the firewall allow list
@@ -70,7 +70,7 @@ public:
      *
      * @return const std::vector<uint32_t>& The firewall reject list
      */
-    virtual const std::vector<uint32_t> &GetDeniedList() const;
+    virtual const std::vector<uint32_t>& GetDeniedList() const;
 
     /**
      * Set the firewall reject list
@@ -85,7 +85,7 @@ public:
      *
      * @param uids The vector of UID
      */
-    virtual void SetDeniedList(const std::vector<uint32_t> &uids);
+    virtual void SetDeniedList(const std::vector<uint32_t>& uids);
 
     /**
      * Set the firewall reject list

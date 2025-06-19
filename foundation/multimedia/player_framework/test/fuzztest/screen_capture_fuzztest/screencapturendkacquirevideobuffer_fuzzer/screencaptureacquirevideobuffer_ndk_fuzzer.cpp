@@ -27,41 +27,27 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureAcquireVideoBufferNdkFuzzer::ScreenCaptureAcquireVideoBufferNdkFuzzer()
-{
-}
+ScreenCaptureAcquireVideoBufferNdkFuzzer::ScreenCaptureAcquireVideoBufferNdkFuzzer() {}
 
-ScreenCaptureAcquireVideoBufferNdkFuzzer::~ScreenCaptureAcquireVideoBufferNdkFuzzer()
-{
-}
+ScreenCaptureAcquireVideoBufferNdkFuzzer::~ScreenCaptureAcquireVideoBufferNdkFuzzer() {}
 
 namespace {
-    const uint8_t* g_data = nullptr;
-    size_t g_size = 0;
-    size_t g_pos;
-}
+const uint8_t* g_data = nullptr;
+size_t g_size = 0;
+size_t g_pos;
+} // namespace
 
-void SetConfig(OH_AVScreenCaptureConfig &config)
+void SetConfig(OH_AVScreenCaptureConfig& config)
 {
-    OH_AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = OH_SOURCE_DEFAULT
-    };
+    OH_AudioCaptureInfo miccapinfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_SOURCE_DEFAULT };
 
     OH_VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1280, .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
     };
 
-    OH_AudioInfo audioinfo = {
-        .micCapInfo = miccapinfo
-    };
+    OH_AudioInfo audioinfo = { .micCapInfo = miccapinfo };
 
-    OH_VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
+    OH_VideoInfo videoinfo = { .videoCapInfo = videocapinfo };
 
     config = {
         .captureMode = OH_CAPTURE_HOME_SCREEN,
@@ -87,7 +73,7 @@ T GetData()
     return object;
 }
 
-bool ScreenCaptureAcquireVideoBufferNdkFuzzer::FuzzScreenCaptureAcquireVideoBufferNdk(uint8_t *data, size_t size)
+bool ScreenCaptureAcquireVideoBufferNdkFuzzer::FuzzScreenCaptureAcquireVideoBufferNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return false;
@@ -108,7 +94,7 @@ bool ScreenCaptureAcquireVideoBufferNdkFuzzer::FuzzScreenCaptureAcquireVideoBuff
     OH_AVScreenCapture_SetCanvasRotation(screenCapture, true);
     OH_AVScreenCapture_Init(screenCapture, config);
     OH_AVScreenCapture_StartScreenCapture(screenCapture);
-    OH_NativeBuffer *nativeBuffer = OH_AVScreenCapture_AcquireVideoBuffer(screenCapture, &fence, &timestamp, &damage);
+    OH_NativeBuffer* nativeBuffer = OH_AVScreenCapture_AcquireVideoBuffer(screenCapture, &fence, &timestamp, &damage);
     if (nativeBuffer != nullptr) {
         OH_AVScreenCapture_ReleaseVideoBuffer(screenCapture);
     }
@@ -118,7 +104,7 @@ bool ScreenCaptureAcquireVideoBufferNdkFuzzer::FuzzScreenCaptureAcquireVideoBuff
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureAcquireVideoBufferNdk(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureAcquireVideoBufferNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -130,7 +116,7 @@ bool FuzzTestScreenCaptureAcquireVideoBufferNdk(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestScreenCaptureAcquireVideoBufferNdk(data, size);

@@ -24,64 +24,64 @@ using namespace OHOS::NetStack::WebSocketClient;
 
 const int MAX_CLIENT_SIZE = 100;
 
-void OH_NetStack_OnMessageCallback(WebSocketClient *ptrInner, const std::string &data, size_t length)
+void OH_NetStack_OnMessageCallback(WebSocketClient* ptrInner, const std::string& data, size_t length)
 {
     NETSTACK_LOGD("websocket CAPI Message Callback");
-    char *data1 = const_cast<char *>(data.c_str());
-    WebSocket *OH_client = GetNdkClientAdapter(ptrInner);
+    char* data1 = const_cast<char*>(data.c_str());
+    WebSocket* OH_client = GetNdkClientAdapter(ptrInner);
     if (OH_client == nullptr) {
         return;
     }
     OH_client->onMessage(OH_client, data1, length);
 }
 
-void OH_NetStack_OnCloseCallback(WebSocketClient *ptrInner, CloseResult closeResult)
+void OH_NetStack_OnCloseCallback(WebSocketClient* ptrInner, CloseResult closeResult)
 {
     NETSTACK_LOGD("websocket CAPI Close Callback");
     struct WebSocket_CloseResult OH_CloseResult;
     Conv2CloseResult(closeResult, &OH_CloseResult);
-    WebSocket *OH_client = GetNdkClientAdapter(ptrInner);
+    WebSocket* OH_client = GetNdkClientAdapter(ptrInner);
     if (OH_client == nullptr) {
         return;
     }
     OH_client->onClose(OH_client, OH_CloseResult);
 }
 
-void OH_NetStack_OnErrorCallback(WebSocketClient *ptrInner, ErrorResult error)
+void OH_NetStack_OnErrorCallback(WebSocketClient* ptrInner, ErrorResult error)
 {
     NETSTACK_LOGD("websocket CAPI Error Callback");
     struct WebSocket_ErrorResult OH_ErrorResult;
     Conv2ErrorResult(error, &OH_ErrorResult);
-    WebSocket *OH_client = GetNdkClientAdapter(ptrInner);
+    WebSocket* OH_client = GetNdkClientAdapter(ptrInner);
     if (OH_client == nullptr) {
         return;
     }
     OH_client->onError(OH_client, OH_ErrorResult);
 }
 
-void OH_NetStack_OnOpenCallback(WebSocketClient *ptrInner, OpenResult openResult)
+void OH_NetStack_OnOpenCallback(WebSocketClient* ptrInner, OpenResult openResult)
 {
     NETSTACK_LOGD("websocket CAPI Open Callback");
     struct WebSocket_OpenResult OH_OpenResult;
     Conv2OpenResult(openResult, &OH_OpenResult);
-    WebSocket *OH_client = GetNdkClientAdapter(ptrInner);
+    WebSocket* OH_client = GetNdkClientAdapter(ptrInner);
     if (OH_client == nullptr) {
         return;
     }
     OH_client->onOpen(OH_client, OH_OpenResult);
 }
 
-struct WebSocket *OH_WebSocketClient_Constructor(WebSocket_OnOpenCallback onOpen, WebSocket_OnMessageCallback onMessage,
-                                                 WebSocket_OnErrorCallback onError, WebSocket_OnCloseCallback onclose)
+struct WebSocket* OH_WebSocketClient_Constructor(WebSocket_OnOpenCallback onOpen, WebSocket_OnMessageCallback onMessage,
+    WebSocket_OnErrorCallback onError, WebSocket_OnCloseCallback onclose)
 {
-    WebSocket *OH_client = new WebSocket;
-    WebSocketClient *websocketClient = new WebSocketClient();
+    WebSocket* OH_client = new WebSocket;
+    WebSocketClient* websocketClient = new WebSocketClient();
     OH_client->onMessage = onMessage;
     OH_client->onClose = onclose;
     OH_client->onError = onError;
     OH_client->onOpen = onOpen;
     websocketClient->Registcallback(OH_NetStack_OnOpenCallback, OH_NetStack_OnMessageCallback,
-                                    OH_NetStack_OnErrorCallback, OH_NetStack_OnCloseCallback);
+        OH_NetStack_OnErrorCallback, OH_NetStack_OnCloseCallback);
     if (g_clientMap.size() == MAX_CLIENT_SIZE) {
         delete OH_client;
         OH_client = nullptr;
@@ -95,7 +95,7 @@ struct WebSocket *OH_WebSocketClient_Constructor(WebSocket_OnOpenCallback onOpen
     return OH_client;
 }
 
-int OH_WebSocketClient_AddHeader(struct WebSocket *client, struct WebSocket_Header header)
+int OH_WebSocketClient_AddHeader(struct WebSocket* client, struct WebSocket_Header header)
 {
     NETSTACK_LOGD("websocket CAPI AddHeader");
     if (client == nullptr) {
@@ -108,7 +108,7 @@ int OH_WebSocketClient_AddHeader(struct WebSocket *client, struct WebSocket_Head
         newHeader->fieldName = header.fieldName;
         newHeader->fieldValue = header.fieldValue;
         newHeader->next = NULL;
-        struct WebSocket_Header *currentHeader = client->requestOptions.headers;
+        struct WebSocket_Header* currentHeader = client->requestOptions.headers;
         if (currentHeader == nullptr) {
             client->requestOptions.headers = newHeader.release();
         } else {
@@ -121,13 +121,13 @@ int OH_WebSocketClient_AddHeader(struct WebSocket *client, struct WebSocket_Head
     }
 }
 
-int OH_WebSocketClient_Send(struct WebSocket *client, char *data, size_t length)
+int OH_WebSocketClient_Send(struct WebSocket* client, char* data, size_t length)
 {
     int ret;
     if (client == nullptr) {
         return WebSocketErrorCode::WEBSOCKET_CLIENT_IS_NULL;
     }
-    WebSocketClient *websocketClient = GetInnerClientAdapter(client);
+    WebSocketClient* websocketClient = GetInnerClientAdapter(client);
 
     if (websocketClient == NULL) {
         return WebSocketErrorCode::WEBSOCKET_CLIENT_IS_NOT_CREAT;
@@ -137,7 +137,7 @@ int OH_WebSocketClient_Send(struct WebSocket *client, char *data, size_t length)
     return ret;
 }
 
-int OH_WebSocketClient_Connect(struct WebSocket *client, const char *url, struct WebSocket_RequestOptions options)
+int OH_WebSocketClient_Connect(struct WebSocket* client, const char* url, struct WebSocket_RequestOptions options)
 {
     NETSTACK_LOGI("websocket CAPI Connect");
     int ret = 0;
@@ -152,7 +152,7 @@ int OH_WebSocketClient_Connect(struct WebSocket *client, const char *url, struct
         Conv2RequestOptions(&openOptions, options);
     }
 
-    WebSocketClient *websocketClient = GetInnerClientAdapter(client);
+    WebSocketClient* websocketClient = GetInnerClientAdapter(client);
 
     if (websocketClient == NULL) {
         return WebSocketErrorCode::WEBSOCKET_CLIENT_IS_NOT_CREAT;
@@ -164,7 +164,7 @@ int OH_WebSocketClient_Connect(struct WebSocket *client, const char *url, struct
     return ret;
 }
 
-int OH_WebSocketClient_Close(struct WebSocket *client, struct WebSocket_CloseOption options)
+int OH_WebSocketClient_Close(struct WebSocket* client, struct WebSocket_CloseOption options)
 {
     int ret = 0;
 
@@ -172,7 +172,7 @@ int OH_WebSocketClient_Close(struct WebSocket *client, struct WebSocket_CloseOpt
         return WebSocketErrorCode::WEBSOCKET_CLIENT_IS_NULL;
     }
 
-    WebSocketClient *websocketClient = GetInnerClientAdapter(client);
+    WebSocketClient* websocketClient = GetInnerClientAdapter(client);
     if (websocketClient == NULL) {
         return WebSocketErrorCode::WEBSOCKET_CLIENT_IS_NOT_CREAT;
     }
@@ -183,7 +183,7 @@ int OH_WebSocketClient_Close(struct WebSocket *client, struct WebSocket_CloseOpt
     return ret;
 }
 
-void OH_WebSocketClient_FreeHeader(struct WebSocket_Header *header)
+void OH_WebSocketClient_FreeHeader(struct WebSocket_Header* header)
 {
     if (header == nullptr) {
         return;
@@ -192,14 +192,14 @@ void OH_WebSocketClient_FreeHeader(struct WebSocket_Header *header)
     free(header);
 }
 
-int OH_WebSocketClient_Destroy(struct WebSocket *client)
+int OH_WebSocketClient_Destroy(struct WebSocket* client)
 {
     NETSTACK_LOGI("websocket CAPI Destroy");
     int ret = 0;
     if (client == nullptr) {
         return WebSocketErrorCode::WEBSOCKET_CLIENT_IS_NULL;
     }
-    WebSocketClient *websocketClient = GetInnerClientAdapter(client);
+    WebSocketClient* websocketClient = GetInnerClientAdapter(client);
     if (websocketClient == NULL) {
         return WebSocketErrorCode::WEBSOCKET_CLIENT_IS_NOT_CREAT;
     }

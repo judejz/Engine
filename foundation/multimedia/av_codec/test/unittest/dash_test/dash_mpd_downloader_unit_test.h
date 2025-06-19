@@ -34,8 +34,8 @@ public:
     // TearDown: Called after each test cases
     void TearDown(void);
 };
-}
-}
-}
-}
-#endif //DASH_MPD_DOWNLOADER_UNIT_TEST_H
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
+#endif // DASH_MPD_DOWNLOADER_UNIT_TEST_H

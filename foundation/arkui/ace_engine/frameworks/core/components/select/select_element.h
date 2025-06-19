@@ -52,8 +52,8 @@ private:
     void HandleOptionModifiedEvent(std::size_t index);
     Corner GetCorner() const;
     void SetBackgroundColor(bool isDown, const Color& color);
-    void CreateColorAnimation(RefPtr<KeyframeAnimation<Color>>& animation,
-        const Color& from, const Color& to, bool isDown);
+    void CreateColorAnimation(
+        RefPtr<KeyframeAnimation<Color>>& animation, const Color& from, const Color& to, bool isDown);
     void PlayEventEffectAnimation(bool isDown, const Color& endColor);
     RefPtr<RenderNode> GetRenderText() const;
     RefPtr<RenderNode> GetRenderBox() const;

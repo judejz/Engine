@@ -38,15 +38,15 @@ class GifDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::Plugin
 public:
     GifDecoder();
     ~GifDecoder() override;
-    void SetSource(InputDataStream &sourceStream) override;
+    void SetSource(InputDataStream& sourceStream) override;
     void Reset() override;
-    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info) override;
-    uint32_t Decode(uint32_t index, DecodeContext &context) override;
-    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context) override;
-    uint32_t GetTopLevelImageNum(uint32_t &num) override;
-    uint32_t GetImageSize(uint32_t index, Size &size) override;
-    uint32_t GetImagePropertyInt(uint32_t index, const std::string &key, int32_t &value) override;
-    uint32_t GetImagePropertyString(uint32_t index, const std::string &key, std::string &value) override;
+    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info) override;
+    uint32_t Decode(uint32_t index, DecodeContext& context) override;
+    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context) override;
+    uint32_t GetTopLevelImageNum(uint32_t& num) override;
+    uint32_t GetImageSize(uint32_t index, Size& size) override;
+    uint32_t GetImagePropertyInt(uint32_t index, const std::string& key, int32_t& value) override;
+    uint32_t GetImagePropertyString(uint32_t index, const std::string& key, std::string& value) override;
 #ifdef IMAGE_COLORSPACE_FLAG
     bool IsSupportICCProfile() override
     {
@@ -55,35 +55,35 @@ public:
 #endif
 
 private:
-    static int32_t InputStreamReader(GifFileType *gif, GifByteType *bytes, int32_t size);
+    static int32_t InputStreamReader(GifFileType* gif, GifByteType* bytes, int32_t size);
     DISALLOW_COPY_AND_MOVE(GifDecoder);
     uint32_t CheckIndex(uint32_t index);
     uint32_t OverlapFrame(uint32_t startIndex, uint32_t endIndex);
-    uint32_t RedirectOutputBuffer(DecodeContext &context);
-    void GetTransparentAndDisposal(uint32_t index, int32_t &transparentColor, int32_t &disposalMode);
+    uint32_t RedirectOutputBuffer(DecodeContext& context);
+    void GetTransparentAndDisposal(uint32_t index, int32_t& transparentColor, int32_t& disposalMode);
     GraphicsControlBlock GetGraphicsControlBlock(uint32_t index);
-    uint32_t PaddingBgColor(const SavedImage *savedImage);
-    bool IsFramePreviousCoveredCurrent(const SavedImage *preSavedImage, const SavedImage *curSavedImage);
-    uint32_t PaddingData(const SavedImage *savedImage, int32_t transparentColor);
-    void CopyLine(const GifByteType *srcFrame, uint32_t *dstFrame, int32_t frameWidth, int32_t transparentColor,
-                  const ColorMapObject *colorMap);
+    uint32_t PaddingBgColor(const SavedImage* savedImage);
+    bool IsFramePreviousCoveredCurrent(const SavedImage* preSavedImage, const SavedImage* curSavedImage);
+    uint32_t PaddingData(const SavedImage* savedImage, int32_t transparentColor);
+    void CopyLine(const GifByteType* srcFrame, uint32_t* dstFrame, int32_t frameWidth, int32_t transparentColor,
+        const ColorMapObject* colorMap);
     uint32_t GetPixelColor(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha);
     void ParseBgColor();
     uint32_t UpdateGifFileType(int32_t updateFrameIndex);
     uint32_t CreateGifFileTypeIfNotExist();
     uint32_t ParseFrameDetail();
-    uint32_t SetSavedImageRasterBits(SavedImage *saveImagePtr, int32_t frameIndex, uint64_t imageSize,
-                                     int32_t imageWidth, int32_t imageHeight);
+    uint32_t SetSavedImageRasterBits(
+        SavedImage* saveImagePtr, int32_t frameIndex, uint64_t imageSize, int32_t imageWidth, int32_t imageHeight);
     uint32_t ParseFrameExtension();
     uint32_t AllocateLocalPixelMapBuffer();
     void FreeLocalPixelMapBuffer();
-    uint32_t DisposeBackground(uint32_t frameIndex, const SavedImage *curSavedImage);
-    uint32_t GetImageDelayTime(uint32_t index, int32_t &value);
-    uint32_t GetImageLoopCount(uint32_t index, int32_t &value);
+    uint32_t DisposeBackground(uint32_t frameIndex, const SavedImage* curSavedImage);
+    uint32_t GetImageDelayTime(uint32_t index, int32_t& value);
+    uint32_t GetImageLoopCount(uint32_t index, int32_t& value);
 
-    InputDataStream *inputStreamPtr_ = nullptr;
-    GifFileType *gifPtr_ = nullptr;
-    uint32_t *localPixelMapBuffer_ = nullptr;
+    InputDataStream* inputStreamPtr_ = nullptr;
+    GifFileType* gifPtr_ = nullptr;
+    uint32_t* localPixelMapBuffer_ = nullptr;
     uint32_t bgColor_ = 0;
     int32_t lastPixelMapIndex_ = -1;
     bool isLoadAllFrame_ = false;

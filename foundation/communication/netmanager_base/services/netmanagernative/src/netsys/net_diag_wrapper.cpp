@@ -43,52 +43,52 @@ constexpr int32_t IFCONFIG_MTU_MATCH_SIZE = 4;
 constexpr int32_t IFCONFIG_TX_QUEUE_LEN_MATCH_SIZE = 2;
 constexpr int32_t IFCONFIG_TRANS_BYTES_MATCH_SIZE = 3;
 
-constexpr const char *PING_CMD_PATH = "/system/bin/ping";
-constexpr const char *NETSTAT_CMD_PATH = "/system/bin/netstat";
-constexpr const char *IFCONFIG_CMD_PATH = "/system/bin/ifconfig";
-constexpr const char *PING_THREAD_NAME = "NetDiagPingThread";
+constexpr const char* PING_CMD_PATH = "/system/bin/ping";
+constexpr const char* NETSTAT_CMD_PATH = "/system/bin/netstat";
+constexpr const char* IFCONFIG_CMD_PATH = "/system/bin/ifconfig";
+constexpr const char* PING_THREAD_NAME = "NetDiagPingThread";
 
-constexpr const char *OPTION_SPACE = " ";
+constexpr const char* OPTION_SPACE = " ";
 
-constexpr const char *PING_OPTION_IPV4 = "-4";
-constexpr const char *PING_OPTION_IPV6 = "-6";
-constexpr const char *PING_OPTION_SOURCE = "-I";
-constexpr const char *PING_OPTION_INTERVAL = "-i";
-constexpr const char *PING_OPTION_COUNT = "-c";
-constexpr const char *PING_OPTION_SIZE = "-s";
-constexpr const char *PING_OPTION_FLOOD = "-f";
-constexpr const char *PING_OPTION_TTL = "-t";
-constexpr const char *PING_OPTION_MARK = "-m";
-constexpr const char *PING_OPTION_TIMEOUT = "-W";
-constexpr const char *PING_OPTION_DURATION = "-w";
+constexpr const char* PING_OPTION_IPV4 = "-4";
+constexpr const char* PING_OPTION_IPV6 = "-6";
+constexpr const char* PING_OPTION_SOURCE = "-I";
+constexpr const char* PING_OPTION_INTERVAL = "-i";
+constexpr const char* PING_OPTION_COUNT = "-c";
+constexpr const char* PING_OPTION_SIZE = "-s";
+constexpr const char* PING_OPTION_FLOOD = "-f";
+constexpr const char* PING_OPTION_TTL = "-t";
+constexpr const char* PING_OPTION_MARK = "-m";
+constexpr const char* PING_OPTION_TIMEOUT = "-W";
+constexpr const char* PING_OPTION_DURATION = "-w";
 
-constexpr const char *NETSTAT_OPTION_ROUTE_TABLE = "-re";
-constexpr const char *NETSTAT_OPTION_ALL_SOCKETS = "-ae";
-constexpr const char *NETSTAT_OPTION_TCP_SOCKETS = "-atep";
-constexpr const char *NETSTAT_OPTION_UDP_SOCKETS = "-auep";
-constexpr const char *NETSTAT_OPTION_RAW_SOCKETS = "-arep";
-constexpr const char *NETSTAT_OPTION_UNIX_SOCKETS = "-axe";
+constexpr const char* NETSTAT_OPTION_ROUTE_TABLE = "-re";
+constexpr const char* NETSTAT_OPTION_ALL_SOCKETS = "-ae";
+constexpr const char* NETSTAT_OPTION_TCP_SOCKETS = "-atep";
+constexpr const char* NETSTAT_OPTION_UDP_SOCKETS = "-auep";
+constexpr const char* NETSTAT_OPTION_RAW_SOCKETS = "-arep";
+constexpr const char* NETSTAT_OPTION_UNIX_SOCKETS = "-axe";
 
-constexpr const char *IFCONFIG_OPTION_ALL_IFACE = "-a";
-constexpr const char *IFCONFIG_OPTION_ADD_IPV6 = "add";
-constexpr const char *IFCONFIG_OPTION_DEL_IPV6 = "del";
-constexpr const char *IFCONFIG_OPTION_DEL_IPV4 = "default";
-constexpr const char *IFCONFIG_OPTION_SET_IPV4_MASK = "netmask";
-constexpr const char *IFCONFIG_OPTION_SET_IPV4_BCAST = "broadcast";
-constexpr const char *IFCONFIG_OPTION_SET_MTU_LEN = "mtu";
-constexpr const char *IFCONFIG_OPTION_SET_TX_QUEUE_LEN = "txqueuelen";
-constexpr const char *IFCONFIG_OPTION_IFACE_UP = "up";
-constexpr const char *IFCONFIG_OPTION_IFACE_DOWN = "down";
+constexpr const char* IFCONFIG_OPTION_ALL_IFACE = "-a";
+constexpr const char* IFCONFIG_OPTION_ADD_IPV6 = "add";
+constexpr const char* IFCONFIG_OPTION_DEL_IPV6 = "del";
+constexpr const char* IFCONFIG_OPTION_DEL_IPV4 = "default";
+constexpr const char* IFCONFIG_OPTION_SET_IPV4_MASK = "netmask";
+constexpr const char* IFCONFIG_OPTION_SET_IPV4_BCAST = "broadcast";
+constexpr const char* IFCONFIG_OPTION_SET_MTU_LEN = "mtu";
+constexpr const char* IFCONFIG_OPTION_SET_TX_QUEUE_LEN = "txqueuelen";
+constexpr const char* IFCONFIG_OPTION_IFACE_UP = "up";
+constexpr const char* IFCONFIG_OPTION_IFACE_DOWN = "down";
 
-constexpr const char *PING_NAME_DOES_NOT_RESOLVED = "Name does not resolve";
-constexpr const char *PING_NETWORK_UNREACHABLE = "Network unreachable";
+constexpr const char* PING_NAME_DOES_NOT_RESOLVED = "Name does not resolve";
+constexpr const char* PING_NETWORK_UNREACHABLE = "Network unreachable";
 } // namespace
 
 NetDiagWrapper::NetDiagWrapper() {}
 
 __attribute__((no_sanitize("cfi"))) NetDiagWrapper::~NetDiagWrapper() {}
 
-int32_t NetDiagWrapper::PingHost(const NetDiagPingOption &pingOption, const sptr<INetDiagCallback> &callback)
+int32_t NetDiagWrapper::PingHost(const NetDiagPingOption& pingOption, const sptr<INetDiagCallback>& callback)
 {
     NETNATIVE_LOGI("Generate ping command: ");
     std::string command;
@@ -118,7 +118,7 @@ int32_t NetDiagWrapper::PingHost(const NetDiagPingOption &pingOption, const sptr
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetDiagWrapper::GetRouteTable(std::list<NetDiagRouteTable> &routeTables)
+int32_t NetDiagWrapper::GetRouteTable(std::list<NetDiagRouteTable>& routeTables)
 {
     std::string command = std::string(NETSTAT_CMD_PATH) + OPTION_SPACE + NETSTAT_OPTION_ROUTE_TABLE;
     std::string result;
@@ -140,7 +140,7 @@ int32_t NetDiagWrapper::GetRouteTable(std::list<NetDiagRouteTable> &routeTables)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetDiagWrapper::GetSocketsInfo(NetDiagProtocolType socketType, NetDiagSocketsInfo &socketsInfo)
+int32_t NetDiagWrapper::GetSocketsInfo(NetDiagProtocolType socketType, NetDiagSocketsInfo& socketsInfo)
 {
     std::string command = std::string(NETSTAT_CMD_PATH) + OPTION_SPACE;
     switch (socketType) {
@@ -188,7 +188,7 @@ int32_t NetDiagWrapper::GetSocketsInfo(NetDiagProtocolType socketType, NetDiagSo
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetDiagWrapper::GetInterfaceConfig(std::list<NetDiagIfaceConfig> &configs, const std::string &ifaceName)
+int32_t NetDiagWrapper::GetInterfaceConfig(std::list<NetDiagIfaceConfig>& configs, const std::string& ifaceName)
 {
     std::string command = std::string(IFCONFIG_CMD_PATH) + OPTION_SPACE;
     command = command + (ifaceName.empty() ? IFCONFIG_OPTION_ALL_IFACE : ifaceName);
@@ -241,14 +241,14 @@ int32_t NetDiagWrapper::GetInterfaceConfig(std::list<NetDiagIfaceConfig> &config
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetDiagWrapper::UpdateInterfaceConfig(const NetDiagIfaceConfig &config, const std::string &ifaceName, bool add)
+int32_t NetDiagWrapper::UpdateInterfaceConfig(const NetDiagIfaceConfig& config, const std::string& ifaceName, bool add)
 {
     std::string command = std::string(IFCONFIG_CMD_PATH) + OPTION_SPACE + ifaceName + OPTION_SPACE;
     if (add) {
         if (!config.ipv4Addr_.empty()) {
             command = command + config.ipv4Addr_ + OPTION_SPACE;
         }
-        for (const auto &ipv6Addr : config.ipv6Addrs_) {
+        for (const auto& ipv6Addr : config.ipv6Addrs_) {
             if (ipv6Addr.first.empty()) {
                 continue;
             }
@@ -270,7 +270,7 @@ int32_t NetDiagWrapper::UpdateInterfaceConfig(const NetDiagIfaceConfig &config, 
         if (!config.ipv4Addr_.empty()) {
             command = command + IFCONFIG_OPTION_DEL_IPV4 + OPTION_SPACE;
         }
-        for (const auto &ipv6Addr : config.ipv6Addrs_) {
+        for (const auto& ipv6Addr : config.ipv6Addrs_) {
             if (ipv6Addr.first.empty()) {
                 continue;
             }
@@ -281,7 +281,7 @@ int32_t NetDiagWrapper::UpdateInterfaceConfig(const NetDiagIfaceConfig &config, 
     return ExecuteCommandForResult(command, result);
 }
 
-int32_t NetDiagWrapper::SetInterfaceActiveState(const std::string &ifaceName, bool up)
+int32_t NetDiagWrapper::SetInterfaceActiveState(const std::string& ifaceName, bool up)
 {
     std::string command = std::string(IFCONFIG_CMD_PATH) + OPTION_SPACE + ifaceName + OPTION_SPACE;
     command = command + (up ? IFCONFIG_OPTION_IFACE_UP : IFCONFIG_OPTION_IFACE_DOWN);
@@ -289,7 +289,7 @@ int32_t NetDiagWrapper::SetInterfaceActiveState(const std::string &ifaceName, bo
     return ExecuteCommandForResult(command, result);
 }
 
-int32_t NetDiagWrapper::ExecuteCommandForResult(const std::string &command, std::string &result)
+int32_t NetDiagWrapper::ExecuteCommandForResult(const std::string& command, std::string& result)
 {
     if (command.empty()) {
         NETNATIVE_LOGE("ping command is empty.");
@@ -303,7 +303,7 @@ int32_t NetDiagWrapper::ExecuteCommandForResult(const std::string &command, std:
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetDiagWrapper::GeneratePingCommand(const NetDiagPingOption &pingOption, std::string &command)
+int32_t NetDiagWrapper::GeneratePingCommand(const NetDiagPingOption& pingOption, std::string& command)
 {
     if (pingOption.destination_.empty()) {
         NETNATIVE_LOGE("Ping destination is empty.");
@@ -348,15 +348,15 @@ int32_t NetDiagWrapper::GeneratePingCommand(const NetDiagPingOption &pingOption,
     return NETMANAGER_SUCCESS;
 }
 
-bool NetDiagWrapper::IsBlankLine(const std::string &line)
+bool NetDiagWrapper::IsBlankLine(const std::string& line)
 {
     std::string trimmed = line;
     trimmed.erase(std::remove_if(trimmed.begin(), trimmed.end(), [](unsigned char chr) { return std::isspace(chr); }),
-                  trimmed.end());
+        trimmed.end());
     return trimmed.empty();
 }
 
-void NetDiagWrapper::ExtractPingResult(const std::string &result, const sptr<INetDiagCallback> &callback)
+void NetDiagWrapper::ExtractPingResult(const std::string& result, const sptr<INetDiagCallback>& callback)
 {
     if (callback == nullptr) {
         NETNATIVE_LOGE("PingHost callback is nullptr");
@@ -397,12 +397,11 @@ void NetDiagWrapper::ExtractPingResult(const std::string &result, const sptr<INe
     }
 }
 
-void NetDiagWrapper::ExtractPingHeader(const std::smatch &match, NetDiagPingResult &pingResult)
+void NetDiagWrapper::ExtractPingHeader(const std::smatch& match, NetDiagPingResult& pingResult)
 {
     if (match.size() < PING_HEADER_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       PING_HEADER_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), PING_HEADER_MATCH_SIZE);
         return;
     }
     constexpr int32_t hostPos = 1;
@@ -416,12 +415,11 @@ void NetDiagWrapper::ExtractPingHeader(const std::smatch &match, NetDiagPingResu
     pingResult.payloadSize_ = static_cast<uint16_t>(CommonUtils::StrToUint(match[payloadSizePos].str()));
 }
 
-void NetDiagWrapper::ExtractIcmpSeqInfo(const std::smatch &match, NetDiagPingResult &pingResult)
+void NetDiagWrapper::ExtractIcmpSeqInfo(const std::smatch& match, NetDiagPingResult& pingResult)
 {
     if (match.size() < PING_ICMP_SEQ_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       PING_ICMP_SEQ_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), PING_ICMP_SEQ_MATCH_SIZE);
         return;
     }
 
@@ -440,12 +438,11 @@ void NetDiagWrapper::ExtractIcmpSeqInfo(const std::smatch &match, NetDiagPingRes
     pingResult.icmpRespList_.push_back(icmpRespInfo);
 }
 
-void NetDiagWrapper::ExtractPingStatistics(const std::smatch &match, NetDiagPingResult &pingResult)
+void NetDiagWrapper::ExtractPingStatistics(const std::smatch& match, NetDiagPingResult& pingResult)
 {
     if (match.size() < PING_STATISTICS_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       PING_STATISTICS_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), PING_STATISTICS_MATCH_SIZE);
         return;
     }
     constexpr int32_t transPos = 1;
@@ -454,12 +451,11 @@ void NetDiagWrapper::ExtractPingStatistics(const std::smatch &match, NetDiagPing
     pingResult.recvCount_ = static_cast<uint16_t>(CommonUtils::StrToUint(match[recvPos].str()));
 }
 
-void NetDiagWrapper::ExtractRouteTableInfo(const std::smatch &match, std::list<NetDiagRouteTable> &routeTables)
+void NetDiagWrapper::ExtractRouteTableInfo(const std::smatch& match, std::list<NetDiagRouteTable>& routeTables)
 {
     if (match.size() < NETSTAT_ROUTE_TABLE_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       NETSTAT_ROUTE_TABLE_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), NETSTAT_ROUTE_TABLE_MATCH_SIZE);
         return;
     }
     constexpr int32_t dstPos = 1;
@@ -484,12 +480,11 @@ void NetDiagWrapper::ExtractRouteTableInfo(const std::smatch &match, std::list<N
     return;
 }
 
-void NetDiagWrapper::ExtractNetProtoSocketsInfo(const std::smatch &match, NetDiagSocketsInfo &socketsInfo)
+void NetDiagWrapper::ExtractNetProtoSocketsInfo(const std::smatch& match, NetDiagSocketsInfo& socketsInfo)
 {
     if (match.size() < NETSTAT_NET_PROTOCOL_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       NETSTAT_NET_PROTOCOL_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), NETSTAT_NET_PROTOCOL_MATCH_SIZE);
         return;
     }
     constexpr int32_t protoPos = 1;
@@ -515,12 +510,11 @@ void NetDiagWrapper::ExtractNetProtoSocketsInfo(const std::smatch &match, NetDia
     socketsInfo.netProtoSocketsInfo_.push_back(socketInfo);
 }
 
-void NetDiagWrapper::ExtractUnixSocketsInfo(const std::smatch &match, NetDiagSocketsInfo &socketsInfo)
+void NetDiagWrapper::ExtractUnixSocketsInfo(const std::smatch& match, NetDiagSocketsInfo& socketsInfo)
 {
     if (match.size() < NETSTAT_UNIX_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       NETSTAT_UNIX_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), NETSTAT_UNIX_MATCH_SIZE);
         return;
     }
     constexpr int32_t protoPos = 1;
@@ -542,12 +536,11 @@ void NetDiagWrapper::ExtractUnixSocketsInfo(const std::smatch &match, NetDiagSoc
     socketsInfo.unixSocketsInfo_.push_back(socketInfo);
 }
 
-void NetDiagWrapper::ExtractIfaceName(const std::smatch &match, NetDiagIfaceConfig &ifaceInfo)
+void NetDiagWrapper::ExtractIfaceName(const std::smatch& match, NetDiagIfaceConfig& ifaceInfo)
 {
     if (match.size() < IFCONFIG_NAME_INFO_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_NAME_INFO_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), IFCONFIG_NAME_INFO_MATCH_SIZE);
         return;
     }
     constexpr int32_t iFaceNamePos = 1;
@@ -566,12 +559,11 @@ void NetDiagWrapper::ExtractIfaceName(const std::smatch &match, NetDiagIfaceConf
     }
 }
 
-void NetDiagWrapper::ExtractIfaceInet(const std::smatch &match, NetDiagIfaceConfig &ifaceInfo)
+void NetDiagWrapper::ExtractIfaceInet(const std::smatch& match, NetDiagIfaceConfig& ifaceInfo)
 {
     if (match.size() < IFCONFIG_INET_INFO_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_INET_INFO_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), IFCONFIG_INET_INFO_MATCH_SIZE);
         return;
     }
 
@@ -586,34 +578,31 @@ void NetDiagWrapper::ExtractIfaceInet(const std::smatch &match, NetDiagIfaceConf
     }
 }
 
-void NetDiagWrapper::ExtractIfaceInet6(const std::smatch &match, NetDiagIfaceConfig &ifaceInfo)
+void NetDiagWrapper::ExtractIfaceInet6(const std::smatch& match, NetDiagIfaceConfig& ifaceInfo)
 {
     if (match.size() < IFCONFIG_INET6_INFO_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_INET6_INFO_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), IFCONFIG_INET6_INFO_MATCH_SIZE);
         return;
     }
 }
 
-void NetDiagWrapper::ExtractIfaceMtu(const std::smatch &match, NetDiagIfaceConfig &ifaceInfo)
+void NetDiagWrapper::ExtractIfaceMtu(const std::smatch& match, NetDiagIfaceConfig& ifaceInfo)
 {
     if (match.size() < IFCONFIG_MTU_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_MTU_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), IFCONFIG_MTU_MATCH_SIZE);
         return;
     }
     constexpr int32_t IFACE_MTU_POS = 0;
     ifaceInfo.mtu_ = static_cast<uint16_t>(CommonUtils::StrToUint(match[IFACE_MTU_POS].str()));
 }
 
-void NetDiagWrapper::ExtractIfaceTxQueueLen(const std::smatch &match, NetDiagIfaceConfig &ifaceInfo)
+void NetDiagWrapper::ExtractIfaceTxQueueLen(const std::smatch& match, NetDiagIfaceConfig& ifaceInfo)
 {
     if (match.size() < IFCONFIG_TX_QUEUE_LEN_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_TX_QUEUE_LEN_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), IFCONFIG_TX_QUEUE_LEN_MATCH_SIZE);
         return;
     }
 
@@ -621,12 +610,11 @@ void NetDiagWrapper::ExtractIfaceTxQueueLen(const std::smatch &match, NetDiagIfa
     ifaceInfo.txQueueLen_ = static_cast<uint16_t>(CommonUtils::StrToUint(match[ifaceQueenLenPos].str()));
 }
 
-void NetDiagWrapper::ExtractIfaceTransDataBytes(const std::smatch &match, NetDiagIfaceConfig &ifaceInfo)
+void NetDiagWrapper::ExtractIfaceTransDataBytes(const std::smatch& match, NetDiagIfaceConfig& ifaceInfo)
 {
     if (match.size() < IFCONFIG_TRANS_BYTES_MATCH_SIZE) {
         NETNATIVE_LOGE("Regex match size:[%{public}d] is too small than %{public}d",
-                       static_cast<uint32_t>(match.size()),
-                       IFCONFIG_TRANS_BYTES_MATCH_SIZE);
+            static_cast<uint32_t>(match.size()), IFCONFIG_TRANS_BYTES_MATCH_SIZE);
         return;
     }
     constexpr int32_t ifaceRxPos = 0;

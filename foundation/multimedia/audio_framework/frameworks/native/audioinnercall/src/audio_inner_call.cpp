@@ -19,13 +19,13 @@
 #include "audio_inner_call.h"
 namespace OHOS {
 namespace AudioStandard {
-AudioInnerCall *AudioInnerCall::GetInstance()
+AudioInnerCall* AudioInnerCall::GetInstance()
 {
     static AudioInnerCall instance;
     return &instance;
 }
 
-IAudioServerInnerCall *AudioInnerCall::GetIAudioServerInnerCall()
+IAudioServerInnerCall* AudioInnerCall::GetIAudioServerInnerCall()
 {
     if (isAudioServerRegistered_) {
         return audioServer_;
@@ -35,7 +35,7 @@ IAudioServerInnerCall *AudioInnerCall::GetIAudioServerInnerCall()
     return audioServer_;
 }
 
-void AudioInnerCall::RegisterAudioServer(IAudioServerInnerCall *audioServer)
+void AudioInnerCall::RegisterAudioServer(IAudioServerInnerCall* audioServer)
 {
     audioServer_ = audioServer;
     isAudioServerRegistered_ = true;

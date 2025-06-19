@@ -101,7 +101,7 @@ HWTEST_F(FormatAgentPluginTest, BmpFormatAgentPluginTest003, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: BmpFormatAgentPluginTest003 start";
     ImagePlugin::BmpFormatAgent formatAgent;
     uint32_t datasize = formatAgent.GetHeaderSize();
-    void *headerData = nullptr;
+    void* headerData = nullptr;
     bool ret = formatAgent.CheckFormat(headerData, datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: BmpFormatAgentPluginTest003 end";
@@ -128,7 +128,7 @@ HWTEST_F(FormatAgentPluginTest, BmpFormatAgentPluginTest004, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    
+
     bool ret = formatAgent.CheckFormat(pixelMap->GetPixels(), datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: BmpFormatAgentPluginTest004 end";
@@ -170,7 +170,7 @@ HWTEST_F(FormatAgentPluginTest, BmpFormatAgentPluginTest006, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    
+
     bool ret = formatAgent.CheckFormat(pixelMap->GetPixels(), datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: BmpFormatAgentPluginTest006 end";
@@ -214,7 +214,7 @@ HWTEST_F(FormatAgentPluginTest, GifFormatAgentPluginTest003, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: GifFormatAgentPluginTest003 start";
     ImagePlugin::GifFormatAgent formatAgent;
     uint32_t datasize = formatAgent.GetHeaderSize();
-    void *headerData = nullptr;
+    void* headerData = nullptr;
     bool ret = formatAgent.CheckFormat(headerData, datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: GifFormatAgentPluginTest003 end";
@@ -273,7 +273,7 @@ HWTEST_F(FormatAgentPluginTest, JpegFormatAgentPluginTest003, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: JpegFormatAgentPluginTest003 start";
     ImagePlugin::JpegFormatAgent formatAgent;
     uint32_t datasize = formatAgent.GetHeaderSize();
-    void *headerData = nullptr;
+    void* headerData = nullptr;
     bool ret = formatAgent.CheckFormat(headerData, datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: JpegFormatAgentPluginTest003 end";
@@ -300,7 +300,7 @@ HWTEST_F(FormatAgentPluginTest, JpegFormatAgentPluginTest004, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    
+
     bool ret = formatAgent.CheckFormat(pixelMap->GetPixels(), datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: JpegFormatAgentPluginTest004 end";
@@ -342,7 +342,7 @@ HWTEST_F(FormatAgentPluginTest, JpegFormatAgentPluginTest006, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    
+
     bool ret = formatAgent.CheckFormat(pixelMap->GetPixels(), datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: JpegFormatAgentPluginTest006 end";
@@ -386,7 +386,7 @@ HWTEST_F(FormatAgentPluginTest, PngFormatAgentPluginTest003, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: PngFormatAgentPluginTest003 start";
     ImagePlugin::PngFormatAgent formatAgent;
     uint32_t datasize = formatAgent.GetHeaderSize();
-    void *headerData = nullptr;
+    void* headerData = nullptr;
     bool ret = formatAgent.CheckFormat(headerData, datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: PngFormatAgentPluginTest003 end";
@@ -413,7 +413,7 @@ HWTEST_F(FormatAgentPluginTest, PngFormatAgentPluginTest004, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    
+
     bool ret = formatAgent.CheckFormat(pixelMap->GetPixels(), datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: PngFormatAgentPluginTest004 end";
@@ -455,7 +455,7 @@ HWTEST_F(FormatAgentPluginTest, PngFormatAgentPluginTest006, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    
+
     bool ret = formatAgent.CheckFormat(pixelMap->GetPixels(), datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: PngFormatAgentPluginTest006 end";
@@ -499,7 +499,7 @@ HWTEST_F(FormatAgentPluginTest, RawFormatAgentPluginTest003, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: RawFormatAgentPluginTest003 start";
     ImagePlugin::RawFormatAgent formatAgent;
     uint32_t datasize = formatAgent.GetHeaderSize();
-    void *headerData = nullptr;
+    void* headerData = nullptr;
     bool ret = formatAgent.CheckFormat(headerData, datasize);
     ASSERT_EQ(ret, true);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: RawFormatAgentPluginTest003 end";
@@ -543,7 +543,7 @@ HWTEST_F(FormatAgentPluginTest, WbmpFormatAgentPluginTest003, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: WbmpFormatAgentPluginTest003 start";
     ImagePlugin::WbmpFormatAgent formatAgent;
     uint32_t datasize = formatAgent.GetHeaderSize();
-    void *headerData = nullptr;
+    void* headerData = nullptr;
     bool ret = formatAgent.CheckFormat(headerData, datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: WbmpFormatAgentPluginTest003 end";
@@ -602,7 +602,7 @@ HWTEST_F(FormatAgentPluginTest, WebpFormatAgentPluginTest003, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: WebpFormatAgentPluginTest003 start";
     ImagePlugin::WebpFormatAgent formatAgent;
     uint32_t datasize = formatAgent.GetHeaderSize();
-    void *headerData = nullptr;
+    void* headerData = nullptr;
     bool ret = formatAgent.CheckFormat(headerData, datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: WebpFormatAgentPluginTest003 end";
@@ -629,7 +629,7 @@ HWTEST_F(FormatAgentPluginTest, WebpFormatAgentPluginTest004, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    
+
     bool ret = formatAgent.CheckFormat(pixelMap->GetPixels(), datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: WebpFormatAgentPluginTest004 end";
@@ -656,7 +656,7 @@ HWTEST_F(FormatAgentPluginTest, WebpFormatAgentPluginTest0045, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    
+
     bool ret = formatAgent.CheckFormat(pixelMap->GetPixels(), datasize);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: WebpFormatAgentPluginTest005 end";
@@ -671,7 +671,7 @@ HWTEST_F(FormatAgentPluginTest, read_byte001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: read_byte001 start";
     auto formatAgent = std::make_shared<ImagePlugin::WbmpFormatAgent>();
-    uint8_t *stream = new uint8_t(1);
+    uint8_t* stream = new uint8_t(1);
     uint8_t value = 1;
     uint32_t offset = 1;
     uint32_t dataSize = 0;
@@ -693,7 +693,7 @@ HWTEST_F(FormatAgentPluginTest, read_mbf001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: read_mbf001 start";
     ImagePlugin::WbmpFormatAgent formatAgent;
-    uint8_t *stream = new uint8_t(1);
+    uint8_t* stream = new uint8_t(1);
     uint64_t value = 1;
     uint32_t offset = 1;
     uint32_t dataSize = 0;
@@ -715,7 +715,7 @@ HWTEST_F(FormatAgentPluginTest, GifFormatAgentPluginTest004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: GifFormatAgentPluginTest004 start";
     ImagePlugin::GifFormatAgent formatAgent;
-    void *headerData = nullptr;
+    void* headerData = nullptr;
     uint32_t dataSize = 1;
     bool ret = formatAgent.CheckFormat(headerData, dataSize);
     ASSERT_EQ(ret, false);
@@ -746,7 +746,7 @@ HWTEST_F(FormatAgentPluginTest, BmpFormatAgentPluginTest007, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: BmpFormatAgentPluginTest007 start";
     ImagePlugin::BmpFormatAgent formatAgent;
-    void *headerData = nullptr;
+    void* headerData = nullptr;
     uint32_t dataSize = 1;
     bool ret = formatAgent.CheckFormat(headerData, dataSize);
     ASSERT_EQ(ret, false);
@@ -779,7 +779,7 @@ HWTEST_F(FormatAgentPluginTest, PngFormatAgentPluginTest007, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: PngFormatAgentPluginTest007 start";
     ImagePlugin::PngFormatAgent formatAgent;
     uint32_t data = 0;
-    void *headerData = &data;
+    void* headerData = &data;
     ASSERT_NE(headerData, nullptr);
     uint32_t dataSize = 1;
     ASSERT_EQ(sizeof(PNG_HEADER), 8);
@@ -798,7 +798,7 @@ HWTEST_F(FormatAgentPluginTest, JpegFormatAgentPluginTest007, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: JpegFormatAgentPluginTest007 start";
     ImagePlugin::JpegFormatAgent formatAgent;
     uint32_t data = 0;
-    void *headerData = &data;
+    void* headerData = &data;
     ASSERT_NE(headerData, nullptr);
     uint32_t dataSize = 2;
     ASSERT_EQ(sizeof(JPEG_HEADER), 3);
@@ -806,5 +806,5 @@ HWTEST_F(FormatAgentPluginTest, JpegFormatAgentPluginTest007, TestSize.Level3)
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginTest: JpegFormatAgentPluginTest007 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

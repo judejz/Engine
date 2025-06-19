@@ -38,7 +38,7 @@ public:
     void SetUp() override;
     void TearDown() override;
 
-    Status GetRemote(const Key &key, Value &value);
+    Status GetRemote(const Key& key, Value& value);
 
     static DistributedKvDataManager manager_;
     static std::shared_ptr<SingleKvStore> singleKvStore_;
@@ -58,10 +58,10 @@ public:
         return flag;
     }
 
-    void SyncCompleted(const std::map<std::string, Status> &results) override
+    void SyncCompleted(const std::map<std::string, Status>& results) override
     {
         ZLOGI("SyncCallback Called!");
-        for (const auto &result : results) {
+        for (const auto& result : results) {
             if (result.second == SUCCESS) {
                 completed_ = true;
             }
@@ -77,7 +77,7 @@ bool KvStoreSyncCallbackTestImpl::completed_ = false;
 
 void DistributedTest::SetUpTestCase()
 {
-    const char **perms = new const char *[1];
+    const char** perms = new const char*[1];
     perms[0] = "ohos.permission.DISTRIBUTED_DATASYNC";
     TokenInfoParams info = {
         .dcapsNum = 0,
@@ -94,8 +94,9 @@ void DistributedTest::SetUpTestCase()
     AccessTokenKit::ReloadNativeTokenInfo();
     delete[] perms;
 
-    Options options = { .createIfMissing = true, .encrypt = false, .autoSync = false,
-                        .kvStoreType = KvStoreType::SINGLE_VERSION };
+    Options options = {
+        .createIfMissing = true, .encrypt = false, .autoSync = false, .kvStoreType = KvStoreType::SINGLE_VERSION
+    };
     options.area = EL1;
     options.securityLevel = S1;
     options.baseDir = std::string("/data/service/el1/public/database/odmf");
@@ -121,43 +122,40 @@ void DistributedTest::TearDownTestCase()
     (void)remove("/data/service/el1/public/database/odmf");
 }
 
-void DistributedTest::SetUp()
-{}
+void DistributedTest::SetUp() {}
 
-void DistributedTest::TearDown()
-{}
+void DistributedTest::TearDown() {}
 
-Status DistributedTest::GetRemote(const Key &key, Value &value)
+Status DistributedTest::GetRemote(const Key& key, Value& value)
 {
     Status status = ERROR;
     std::string message = "get";
     message += ",";
     message += key.ToString();
-    (void)SendMessage(AGENT_NO::ONE, message, message.size(),
-        [&](const std::string &returnBuf, int length) -> bool {
-            auto index = returnBuf.find(",");
-            status = Status(std::stoi(returnBuf.substr(0, index)));
-            if (length > static_cast<int>(index + 1)) {
-                value = Value(returnBuf.substr(index + 1));
-            }
-            return true;
-        });
+    (void)SendMessage(AGENT_NO::ONE, message, message.size(), [&](const std::string& returnBuf, int length) -> bool {
+        auto index = returnBuf.find(",");
+        status = Status(std::stoi(returnBuf.substr(0, index)));
+        if (length > static_cast<int>(index + 1)) {
+            value = Value(returnBuf.substr(index + 1));
+        }
+        return true;
+    });
     return status;
 }
 
 /**
-* @tc.name: SendMessage001
-* @tc.desc: Verify distributed test framework SendMessage
-* @tc.type: FUNC
-*/
+ * @tc.name: SendMessage001
+ * @tc.desc: Verify distributed test framework SendMessage
+ * @tc.type: FUNC
+ */
 HWTEST_F(DistributedTest, SendMessage001, TestSize.Level1)
 {
     ZLOGI("SendMessage001 Start");
 
     std::string message = "SendMessage";
     std::string result = "";
-    auto flag = SendMessage(AGENT_NO::ONE, message, message.size(),
-        [&](const std::string &returnBuf, int length) -> bool {
+    auto flag =
+        SendMessage(AGENT_NO::ONE, message, message.size(), [&](const std::string& returnBuf, int length) -> bool {
             result = returnBuf;
             return true;
         });
@@ -168,10 +166,10 @@ HWTEST_F(DistributedTest, SendMessage001, TestSize.Level1)
 }
 
 /**
-* @tc.name: RunCommand001
-* @tc.desc: Verify distributed test framework RunCommand
-* @tc.type: FUNC
-*/
+ * @tc.name: RunCommand001
+ * @tc.desc: Verify distributed test framework RunCommand
+ * @tc.type: FUNC
+ */
 HWTEST_F(DistributedTest, RunCommand001, TestSize.Level1)
 {
     ZLOGI("RunCommand001 Start");
@@ -188,10 +186,10 @@ HWTEST_F(DistributedTest, RunCommand001, TestSize.Level1)
 }
 
 /**
-* @tc.name: SyncData001
-* @tc.desc: Sync data with push mode and get data from other device
-* @tc.type: FUNC
-*/
+ * @tc.name: SyncData001
+ * @tc.desc: Sync data with push mode and get data from other device
+ * @tc.type: FUNC
+ */
 HWTEST_F(DistributedTest, SyncData001, TestSize.Level1)
 {
     ZLOGI("SyncData001 begin");
@@ -219,10 +217,10 @@ HWTEST_F(DistributedTest, SyncData001, TestSize.Level1)
 }
 
 /**
-* @tc.name: SyncData002
-* @tc.desc: Sync data with pull mode by other device and get data from other device
-* @tc.type: FUNC
-*/
+ * @tc.name: SyncData002
+ * @tc.desc: Sync data with pull mode by other device and get data from other device
+ * @tc.type: FUNC
+ */
 HWTEST_F(DistributedTest, SyncData002, TestSize.Level1)
 {
     ZLOGI("SyncData002 begin");
@@ -248,7 +246,7 @@ HWTEST_F(DistributedTest, SyncData002, TestSize.Level1)
 }
 } // namespace OHOS::Test
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     g_pDistributetestEnv = new DistributeTestEnvironment("major.desc");
     testing::AddGlobalTestEnvironment(g_pDistributetestEnv);

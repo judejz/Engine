@@ -99,7 +99,7 @@ bool WindowSceneHelper::IsWindowScene(const RefPtr<FrameNode>& focusedFrameNode)
 
 int32_t WindowSceneHelper::GetFocusSystemWindowId(const RefPtr<FrameNode>& focusedFrameNode)
 {
-    int32_t  focusSystemWindowId = 0;
+    int32_t focusSystemWindowId = 0;
     bool isWindowScene = IsWindowScene(focusedFrameNode);
     sptr<Rosen::Session> window2patternSession = GetCurSession(focusedFrameNode);
     if (window2patternSession == nullptr) {
@@ -144,7 +144,7 @@ bool WindowSceneHelper::IsFocusWindowSceneCloseKeyboard(const RefPtr<FrameNode>&
 
 void WindowSceneHelper::IsWindowSceneCloseKeyboard(const RefPtr<FrameNode>& frameNode)
 {
-#if defined (ENABLE_STANDARD_INPUT)
+#if defined(ENABLE_STANDARD_INPUT)
     // If focus pattern does not need softkeyboard, close it, in windowScene.
     auto curPattern = frameNode->GetPattern<NG::Pattern>();
     CHECK_NULL_VOID(curPattern);
@@ -166,7 +166,7 @@ void WindowSceneHelper::IsWindowSceneCloseKeyboard(const RefPtr<FrameNode>& fram
 
 void WindowSceneHelper::IsCloseKeyboard(const RefPtr<FrameNode>& frameNode)
 {
-#if defined (ENABLE_STANDARD_INPUT)
+#if defined(ENABLE_STANDARD_INPUT)
     // If focus pattern does not need softkeyboard, close it, not in windowScene.
     auto curPattern = frameNode->GetPattern<NG::Pattern>();
     CHECK_NULL_VOID(curPattern);

@@ -122,8 +122,7 @@ static void TestDrawingDataSerializationWithCopy(size_t size)
 
 static std::shared_ptr<Drawing::Image> CreateDrawingImage()
 {
-    const Drawing::ImageInfo info =
-        Drawing::ImageInfo(200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE);
+    const Drawing::ImageInfo info = Drawing::ImageInfo(200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE);
     auto surface(Drawing::Surface::MakeRaster(info));
     auto canvas = surface->GetCanvas();
     canvas->Clear(Drawing::Color::COLOR_YELLOW);
@@ -134,8 +133,6 @@ static std::shared_ptr<Drawing::Image> CreateDrawingImage()
     canvas->DetachBrush();
     return surface->GetImageSnapshot();
 }
-
-
 
 static Drawing::Path CreateDrawingPath()
 {

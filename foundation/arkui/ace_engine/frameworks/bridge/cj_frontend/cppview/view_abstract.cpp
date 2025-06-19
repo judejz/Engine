@@ -173,8 +173,7 @@ void ReplaceHolder(std::string& originStr, std::unique_ptr<JsonValue>& params, i
 
 RefPtr<ResourceObject> GetResourceObjectByBundleAndModule(const NativeResourceObject& obj)
 {
-    auto resourceObject =
-        AceType::MakeRefPtr<ResourceObject>(obj.bundleName, obj.moduleName);
+    auto resourceObject = AceType::MakeRefPtr<ResourceObject>(obj.bundleName, obj.moduleName);
     return resourceObject;
 }
 

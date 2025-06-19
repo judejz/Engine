@@ -27,8 +27,7 @@ RSColorSpaceConvert::RSColorSpaceConvert()
     colorSpaceConverterDisplay_ = VPEConvert::Create();
 }
 
-RSColorSpaceConvert::~RSColorSpaceConvert()
-{}
+RSColorSpaceConvert::~RSColorSpaceConvert() {}
 
 RSColorSpaceConvert RSColorSpaceConvert::Instance()
 {
@@ -41,7 +40,8 @@ bool RSColorSpaceConvert::ColorSpaceConvertor(std::shared_ptr<Drawing::ShaderEff
     ScreenId screenId, uint32_t dynamicRangeMode)
 {
     RS_LOGD("RSColorSpaceConvertor targetColorSpace:%{public}d. screenId:%{public}" PRIu64 ". \
-        dynamicRangeMode%{public}u", targetColorSpace, screenId, dynamicRangeMode);
+        dynamicRangeMode%{public}u",
+        targetColorSpace, screenId, dynamicRangeMode);
     VPEParameter parameter;
 
     if (inputShader == nullptr) {
@@ -49,8 +49,8 @@ bool RSColorSpaceConvert::ColorSpaceConvertor(std::shared_ptr<Drawing::ShaderEff
         return false;
     }
 
-    if (!SetColorSpaceConverterDisplayParameter(surfaceBuffer, parameter, targetColorSpace, screenId,
-        dynamicRangeMode)) {
+    if (!SetColorSpaceConverterDisplayParameter(
+            surfaceBuffer, parameter, targetColorSpace, screenId, dynamicRangeMode)) {
         return false;
     }
 
@@ -105,20 +105,20 @@ bool RSColorSpaceConvert::SetColorSpaceConverterDisplayParameter(const sptr<Surf
     return true;
 }
 
-bool RSColorSpaceConvert::ConvertColorGamutToSpaceInfo(const GraphicColorGamut& colorGamut,
-    HDIV::CM_ColorSpaceInfo& colorSpaceInfo)
+bool RSColorSpaceConvert::ConvertColorGamutToSpaceInfo(
+    const GraphicColorGamut& colorGamut, HDIV::CM_ColorSpaceInfo& colorSpaceInfo)
 {
     using namespace HDIV;
     static const std::map<GraphicColorGamut, CM_ColorSpaceType> RS_TO_COMMON_COLOR_SPACE_TYPE_MAP {
-        {GRAPHIC_COLOR_GAMUT_STANDARD_BT601, CM_BT601_EBU_FULL},
-        {GRAPHIC_COLOR_GAMUT_STANDARD_BT709, CM_BT709_FULL},
-        {GRAPHIC_COLOR_GAMUT_SRGB, CM_SRGB_FULL},
-        {GRAPHIC_COLOR_GAMUT_ADOBE_RGB, CM_ADOBERGB_FULL},
-        {GRAPHIC_COLOR_GAMUT_DISPLAY_P3, CM_P3_FULL},
-        {GRAPHIC_COLOR_GAMUT_BT2020, CM_DISPLAY_BT2020_SRGB},
-        {GRAPHIC_COLOR_GAMUT_BT2100_PQ, CM_BT2020_PQ_FULL},
-        {GRAPHIC_COLOR_GAMUT_BT2100_HLG, CM_BT2020_HLG_FULL},
-        {GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020, CM_DISPLAY_BT2020_SRGB},
+        { GRAPHIC_COLOR_GAMUT_STANDARD_BT601, CM_BT601_EBU_FULL },
+        { GRAPHIC_COLOR_GAMUT_STANDARD_BT709, CM_BT709_FULL },
+        { GRAPHIC_COLOR_GAMUT_SRGB, CM_SRGB_FULL },
+        { GRAPHIC_COLOR_GAMUT_ADOBE_RGB, CM_ADOBERGB_FULL },
+        { GRAPHIC_COLOR_GAMUT_DISPLAY_P3, CM_P3_FULL },
+        { GRAPHIC_COLOR_GAMUT_BT2020, CM_DISPLAY_BT2020_SRGB },
+        { GRAPHIC_COLOR_GAMUT_BT2100_PQ, CM_BT2020_PQ_FULL },
+        { GRAPHIC_COLOR_GAMUT_BT2100_HLG, CM_BT2020_HLG_FULL },
+        { GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020, CM_DISPLAY_BT2020_SRGB },
     };
 
     CM_ColorSpaceType colorSpaceType = CM_COLORSPACE_NONE;

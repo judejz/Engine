@@ -38,12 +38,12 @@ uint32_t ValueSliceHashPacket::CalculateLen() const
     return len;
 }
 
-void ValueSliceHashPacket::SetValueSliceHash(ValueSliceHash &hash)
+void ValueSliceHashPacket::SetValueSliceHash(ValueSliceHash& hash)
 {
     valueSliceHash_ = std::move(hash);
 }
 
-void ValueSliceHashPacket::GetValueSliceHash(ValueSliceHash &hash) const
+void ValueSliceHashPacket::GetValueSliceHash(ValueSliceHash& hash) const
 {
     hash = valueSliceHash_;
 }
@@ -70,12 +70,12 @@ uint32_t ValueSlicePacket::CalculateLen() const
     return len;
 }
 
-void ValueSlicePacket::SetData(const ValueSlice &data)
+void ValueSlicePacket::SetData(const ValueSlice& data)
 {
     valueSlice_ = std::move(data);
 }
 
-void ValueSlicePacket::GetData(ValueSlice &data) const
+void ValueSlicePacket::GetData(ValueSlice& data) const
 {
     data = valueSlice_;
 }
@@ -85,7 +85,7 @@ void ValueSlicePacket::SetErrorCode(int32_t errCode)
     errorCode_ = errCode;
 }
 
-void ValueSlicePacket::GetErrorCode(int32_t &errCode) const
+void ValueSlicePacket::GetErrorCode(int32_t& errCode) const
 {
     errCode = errorCode_;
 }
@@ -97,7 +97,7 @@ ValueSliceSync::~ValueSliceSync()
     communicateHandle_ = nullptr;
 }
 
-int ValueSliceSync::Serialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int ValueSliceSync::Serialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if ((buffer == nullptr) || !(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return -E_INVALID_ARGS;
@@ -113,7 +113,7 @@ int ValueSliceSync::Serialization(uint8_t *buffer, uint32_t length, const Messag
     }
 }
 
-int ValueSliceSync::DeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int ValueSliceSync::DeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     if ((buffer == nullptr) || !(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return -E_INVALID_ARGS;
@@ -129,7 +129,7 @@ int ValueSliceSync::DeSerialization(const uint8_t *buffer, uint32_t length, Mess
     }
 }
 
-uint32_t ValueSliceSync::CalculateLen(const Message *inMsg)
+uint32_t ValueSliceSync::CalculateLen(const Message* inMsg)
 {
     if (!(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return 0;
@@ -156,17 +156,17 @@ uint32_t ValueSliceSync::CalculateLen(const Message *inMsg)
 int ValueSliceSync::RegisterTransformFunc()
 {
     TransformFunc func;
-    func.computeFunc = [](const Message *inMsg) { return CalculateLen(inMsg); };
-    func.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg) {
+    func.computeFunc = [](const Message* inMsg) { return CalculateLen(inMsg); };
+    func.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) {
         return Serialization(buffer, length, inMsg);
     };
-    func.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg) {
+    func.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) {
         return DeSerialization(buffer, length, inMsg);
     };
     return MessageTransform::RegTransformFunction(VALUE_SLICE_SYNC_MESSAGE, func);
 }
 
-int ValueSliceSync::Initialize(MultiVerKvDBSyncInterface *storagePtr, ICommunicator *communicateHandle)
+int ValueSliceSync::Initialize(MultiVerKvDBSyncInterface* storagePtr, ICommunicator* communicateHandle)
 {
     if ((storagePtr == nullptr) || (communicateHandle == nullptr)) {
         return -E_INVALID_ARGS;
@@ -176,7 +176,7 @@ int ValueSliceSync::Initialize(MultiVerKvDBSyncInterface *storagePtr, ICommunica
     return E_OK;
 }
 
-int ValueSliceSync::SyncStart(MultiVerSyncTaskContext *context)
+int ValueSliceSync::SyncStart(MultiVerSyncTaskContext* context)
 {
     if (context == nullptr) {
         return -E_INVALID_ARGS;
@@ -188,7 +188,7 @@ int ValueSliceSync::SyncStart(MultiVerSyncTaskContext *context)
         return -E_INVALID_ARGS;
     }
     while (entriesIndex < entriesSize) {
-        PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+        PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
         if (performance != nullptr) {
             performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_GET_VALUE_SLICE_NODE);
         }
@@ -205,7 +205,7 @@ int ValueSliceSync::SyncStart(MultiVerSyncTaskContext *context)
             return errCode;
         }
         // move to next entry
-        MultiVerKvEntry *entry = nullptr;
+        MultiVerKvEntry* entry = nullptr;
         entriesIndex++;
         if (entriesIndex < entriesSize) {
             LOGD("ValueSliceSync::SyncStart begin entriesIndex = %d, entriesSize = %d", entriesIndex, entriesSize);
@@ -228,13 +228,13 @@ int ValueSliceSync::SyncStart(MultiVerSyncTaskContext *context)
     return -E_NOT_FOUND;
 }
 
-int ValueSliceSync::RequestRecvCallback(const MultiVerSyncTaskContext *context, const Message *message)
+int ValueSliceSync::RequestRecvCallback(const MultiVerSyncTaskContext* context, const Message* message)
 {
     if (!IsPacketValid(message, TYPE_REQUEST) || context == nullptr) {
         return -E_INVALID_ARGS;
     }
 
-    const ValueSliceHashPacket *packet = message->GetObject<ValueSliceHashPacket>();
+    const ValueSliceHashPacket* packet = message->GetObject<ValueSliceHashPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -244,7 +244,7 @@ int ValueSliceSync::RequestRecvCallback(const MultiVerSyncTaskContext *context, 
         return -E_LAST_SYNC_FRAME;
     }
     ValueSlice valueSlice;
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_READ_VALUE_SLICE);
     }
@@ -257,20 +257,20 @@ int ValueSliceSync::RequestRecvCallback(const MultiVerSyncTaskContext *context, 
     }
     errCode = SendAckPacket(context, valueSlice, errCode, message);
     LOGD("ValueSliceSync::RequestRecvCallback : SendAckPacket, errno = %d, dst = %s{private}", errCode,
-         context->GetDeviceId().c_str());
+        context->GetDeviceId().c_str());
     if (packet->GetErrCode() == -E_LAST_SYNC_FRAME) {
         return -E_LAST_SYNC_FRAME;
     }
     return errCode;
 }
 
-int ValueSliceSync::AckRecvCallback(const MultiVerSyncTaskContext *context, const Message *message)
+int ValueSliceSync::AckRecvCallback(const MultiVerSyncTaskContext* context, const Message* message)
 {
     if (!IsPacketValid(message, TYPE_RESPONSE) || (context == nullptr)) {
         return -E_INVALID_ARGS;
     }
 
-    const ValueSlicePacket *packet = message->GetObject<ValueSlicePacket>();
+    const ValueSlicePacket* packet = message->GetObject<ValueSlicePacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -284,7 +284,7 @@ int ValueSliceSync::AckRecvCallback(const MultiVerSyncTaskContext *context, cons
     int index = context->GetValueSlicesIndex();
     ValueSliceHash hashValue;
     context->GetValueSliceHashNode(index, hashValue);
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_SAVE_VALUE_SLICE);
     }
@@ -297,19 +297,19 @@ int ValueSliceSync::AckRecvCallback(const MultiVerSyncTaskContext *context, cons
     return errCode;
 }
 
-void ValueSliceSync::SendFinishedRequest(const MultiVerSyncTaskContext *context)
+void ValueSliceSync::SendFinishedRequest(const MultiVerSyncTaskContext* context)
 {
     if (context == nullptr) {
         return;
     }
 
-    ValueSliceHashPacket *packet = new (std::nothrow) ValueSliceHashPacket();
+    ValueSliceHashPacket* packet = new (std::nothrow) ValueSliceHashPacket();
     if (packet == nullptr) {
         return;
     }
 
     packet->SetErrCode(-E_LAST_SYNC_FRAME);
-    Message *message = new (std::nothrow) Message(VALUE_SLICE_SYNC_MESSAGE);
+    Message* message = new (std::nothrow) Message(VALUE_SLICE_SYNC_MESSAGE);
     if (message == nullptr) {
         delete packet;
         packet = nullptr;
@@ -338,9 +338,9 @@ void ValueSliceSync::SendFinishedRequest(const MultiVerSyncTaskContext *context)
     LOGI("[ValueSliceSync][SendRequestPacket] SendRequestPacket dst=%s{private}", context->GetDeviceId().c_str());
 }
 
-int ValueSliceSync::RequestPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int ValueSliceSync::RequestPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
-    const ValueSliceHashPacket *packet = inMsg->GetObject<ValueSliceHashPacket>();
+    const ValueSliceHashPacket* packet = inMsg->GetObject<ValueSliceHashPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -349,9 +349,9 @@ int ValueSliceSync::RequestPacketCalculateLen(const Message *inMsg, uint32_t &le
     return E_OK;
 }
 
-int ValueSliceSync::RequestPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int ValueSliceSync::RequestPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
-    const ValueSliceHashPacket *packet = inMsg->GetObject<ValueSliceHashPacket>();
+    const ValueSliceHashPacket* packet = inMsg->GetObject<ValueSliceHashPacket>();
     if ((packet == nullptr) || (length != packet->CalculateLen())) {
         return -E_INVALID_ARGS;
     }
@@ -375,9 +375,9 @@ int ValueSliceSync::RequestPacketSerialization(uint8_t *buffer, uint32_t length,
     return errCode;
 }
 
-int ValueSliceSync::RequestPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int ValueSliceSync::RequestPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
 
     int ackCode = 0;
     // errCode DeSerialization
@@ -394,7 +394,7 @@ int ValueSliceSync::RequestPacketDeSerialization(const uint8_t *buffer, uint32_t
     if (packLen != length || parcel.IsError()) {
         return -E_INVALID_ARGS;
     }
-    ValueSliceHashPacket *packet = new (std::nothrow) ValueSliceHashPacket();
+    ValueSliceHashPacket* packet = new (std::nothrow) ValueSliceHashPacket();
     if (packet == nullptr) {
         LOGE("ValueSliceSync::AckPacketDeSerialization : new packet error");
         return -E_OUT_OF_MEMORY;
@@ -409,9 +409,9 @@ int ValueSliceSync::RequestPacketDeSerialization(const uint8_t *buffer, uint32_t
     return errCode;
 }
 
-int ValueSliceSync::AckPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int ValueSliceSync::AckPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
-    const ValueSlicePacket *packet = inMsg->GetObject<ValueSlicePacket>();
+    const ValueSlicePacket* packet = inMsg->GetObject<ValueSlicePacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -419,12 +419,12 @@ int ValueSliceSync::AckPacketCalculateLen(const Message *inMsg, uint32_t &len)
     return E_OK;
 }
 
-int ValueSliceSync::AckPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int ValueSliceSync::AckPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if ((buffer == nullptr) || !IsPacketValid(inMsg, TYPE_RESPONSE)) {
         return -E_INVALID_ARGS;
     }
-    const ValueSlicePacket *packet = inMsg->GetObject<ValueSlicePacket>();
+    const ValueSlicePacket* packet = inMsg->GetObject<ValueSlicePacket>();
     if ((packet == nullptr) || (length != packet->CalculateLen())) {
         return -E_INVALID_ARGS;
     }
@@ -450,9 +450,9 @@ int ValueSliceSync::AckPacketSerialization(uint8_t *buffer, uint32_t length, con
     return errCode;
 }
 
-int ValueSliceSync::AckPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int ValueSliceSync::AckPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     int32_t ackCode = 0;
     uint32_t packLen = 0;
     ValueSlice valueSlice;
@@ -467,11 +467,11 @@ int ValueSliceSync::AckPacketDeSerialization(const uint8_t *buffer, uint32_t len
     // valueSlice DeSerialization
     packLen += parcel.ReadVectorChar(valueSlice);
     if (packLen != length || parcel.IsError()) {
-        LOGE("ValueSliceSync::AckPacketSerialization data error, packLen = %" PRIu32 ", length = %" PRIu32,
-            packLen, length);
+        LOGE("ValueSliceSync::AckPacketSerialization data error, packLen = %" PRIu32 ", length = %" PRIu32, packLen,
+            length);
         return -E_INVALID_ARGS;
     }
-    ValueSlicePacket *packet = new (std::nothrow) ValueSlicePacket();
+    ValueSlicePacket* packet = new (std::nothrow) ValueSlicePacket();
     if (packet == nullptr) {
         LOGE("ValueSliceSync::AckPacketDeSerialization : new packet error");
         return -E_OUT_OF_MEMORY;
@@ -486,7 +486,7 @@ int ValueSliceSync::AckPacketDeSerialization(const uint8_t *buffer, uint32_t len
     return errCode;
 }
 
-bool ValueSliceSync::IsPacketValid(const Message *inMsg, uint16_t messageType)
+bool ValueSliceSync::IsPacketValid(const Message* inMsg, uint16_t messageType)
 {
     if ((inMsg == nullptr) || (inMsg->GetMessageId() != VALUE_SLICE_SYNC_MESSAGE)) {
         return false;
@@ -497,7 +497,7 @@ bool ValueSliceSync::IsPacketValid(const Message *inMsg, uint16_t messageType)
     return true;
 }
 
-int ValueSliceSync::GetValidValueSliceHashNode(MultiVerSyncTaskContext *context, ValueSliceHash &valueHashNode)
+int ValueSliceSync::GetValidValueSliceHashNode(MultiVerSyncTaskContext* context, ValueSliceHash& valueHashNode)
 {
     int index = context->GetValueSlicesIndex();
     int valueNodesSize = context->GetValueSlicesSize();
@@ -525,9 +525,9 @@ int ValueSliceSync::GetValidValueSliceHashNode(MultiVerSyncTaskContext *context,
     return -E_NOT_FOUND;
 }
 
-int ValueSliceSync::Send(const DeviceID &deviceId, const Message *inMsg)
+int ValueSliceSync::Send(const DeviceID& deviceId, const Message* inMsg)
 {
-    SendConfig conf = {false, false, SEND_TIME_OUT, {}};
+    SendConfig conf = { false, false, SEND_TIME_OUT, {} };
     int errCode = communicateHandle_->SendMessage(deviceId, inMsg, conf);
     if (errCode != E_OK) {
         LOGE("ValueSliceSync::Send ERR! err = %d", errCode);
@@ -535,16 +535,16 @@ int ValueSliceSync::Send(const DeviceID &deviceId, const Message *inMsg)
     return errCode;
 }
 
-int ValueSliceSync::SendRequestPacket(const MultiVerSyncTaskContext *context, ValueSliceHash &valueSliceHash)
+int ValueSliceSync::SendRequestPacket(const MultiVerSyncTaskContext* context, ValueSliceHash& valueSliceHash)
 {
-    ValueSliceHashPacket *packet = new (std::nothrow) ValueSliceHashPacket();
+    ValueSliceHashPacket* packet = new (std::nothrow) ValueSliceHashPacket();
     if (packet == nullptr) {
         LOGE("ValueSliceSync::SendRequestPacket : new packet error");
         return -E_OUT_OF_MEMORY;
     }
 
     packet->SetValueSliceHash(valueSliceHash);
-    Message *message = new (std::nothrow) Message(VALUE_SLICE_SYNC_MESSAGE);
+    Message* message = new (std::nothrow) Message(VALUE_SLICE_SYNC_MESSAGE);
     if (message == nullptr) {
         delete packet;
         packet = nullptr;
@@ -565,7 +565,7 @@ int ValueSliceSync::SendRequestPacket(const MultiVerSyncTaskContext *context, Va
     message->SetTarget(context->GetDeviceId());
     message->SetSessionId(context->GetRequestSessionId());
     message->SetSequenceId(context->GetSequenceId());
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_VALUE_SLICE_SEND_REQUEST_TO_ACK_RECV);
     }
@@ -577,16 +577,16 @@ int ValueSliceSync::SendRequestPacket(const MultiVerSyncTaskContext *context, Va
     return errCode;
 }
 
-int ValueSliceSync::SendAckPacket(const MultiVerSyncTaskContext *context, const ValueSlice &value,
-    int ackCode, const Message *message)
+int ValueSliceSync::SendAckPacket(
+    const MultiVerSyncTaskContext* context, const ValueSlice& value, int ackCode, const Message* message)
 {
-    ValueSlicePacket *packet = new (std::nothrow) ValueSlicePacket();
+    ValueSlicePacket* packet = new (std::nothrow) ValueSlicePacket();
     if (packet == nullptr) {
         LOGE("ValueSliceSync::SendAckPacket : packet is nullptr");
         return -E_OUT_OF_MEMORY;
     }
 
-    Message *ackMessage = new (std::nothrow) Message(VALUE_SLICE_SYNC_MESSAGE);
+    Message* ackMessage = new (std::nothrow) Message(VALUE_SLICE_SYNC_MESSAGE);
     if (ackMessage == nullptr) {
         delete packet;
         packet = nullptr;
@@ -618,17 +618,17 @@ int ValueSliceSync::SendAckPacket(const MultiVerSyncTaskContext *context, const 
     return errCode;
 }
 
-bool ValueSliceSync::IsValueSliceExisted(const ValueSliceHash &value)
+bool ValueSliceSync::IsValueSliceExisted(const ValueSliceHash& value)
 {
     return storagePtr_->IsValueSliceExisted(value);
 }
 
-int ValueSliceSync::GetValueSlice(const ValueSliceHash &hashValue, ValueSlice &sliceValue)
+int ValueSliceSync::GetValueSlice(const ValueSliceHash& hashValue, ValueSlice& sliceValue)
 {
     return storagePtr_->GetValueSlice(hashValue, sliceValue);
 }
 
-int ValueSliceSync::PutValueSlice(const ValueSliceHash &hashValue, const ValueSlice &sliceValue)
+int ValueSliceSync::PutValueSlice(const ValueSliceHash& hashValue, const ValueSlice& sliceValue)
 {
     return storagePtr_->PutValueSlice(hashValue, sliceValue);
 }

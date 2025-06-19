@@ -26,10 +26,10 @@
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    static constexpr int64_t NANO_COUNT_PER_SECOND = 1000000000;
-    static constexpr int32_t MAX_SUPPORT_SAMPLE_RETE = 384000;
-    static constexpr int64_t REASONABLE_BOUND_IN_NANO = 10000000; // 10ms
-}
+static constexpr int64_t NANO_COUNT_PER_SECOND = 1000000000;
+static constexpr int32_t MAX_SUPPORT_SAMPLE_RETE = 384000;
+static constexpr int64_t REASONABLE_BOUND_IN_NANO = 10000000; // 10ms
+} // namespace
 LinearPosTimeModel::LinearPosTimeModel()
 {
     AUDIO_INFO_LOG("New LinearPosTimeModel");
@@ -52,7 +52,7 @@ bool LinearPosTimeModel::ConfigSampleRate(int32_t sampleRate)
 
 void LinearPosTimeModel::ResetFrameStamp(uint64_t frame, int64_t nanoTime)
 {
-    AUDIO_INFO_LOG("Reset frame:%{public}" PRIu64" with time:%{public}" PRId64".", frame, nanoTime);
+    AUDIO_INFO_LOG("Reset frame:%{public}" PRIu64 " with time:%{public}" PRId64 ".", frame, nanoTime);
     stampFrame_ = frame;
     stampNanoTime_ = nanoTime;
     return;
@@ -83,18 +83,19 @@ bool LinearPosTimeModel::IsReasonable(uint64_t frame, int64_t nanoTime)
 bool LinearPosTimeModel::UpdataFrameStamp(uint64_t frame, int64_t nanoTime)
 {
     if (IsReasonable(frame, nanoTime)) {
-        AUDIO_DEBUG_LOG("Updata frame:%{public}" PRIu64" with time:%{public}" PRId64".", frame, nanoTime);
+        AUDIO_DEBUG_LOG("Updata frame:%{public}" PRIu64 " with time:%{public}" PRId64 ".", frame, nanoTime);
         stampFrame_ = frame;
         stampNanoTime_ = nanoTime;
         return true;
     }
-    AUDIO_WARNING_LOG("Unreasonable pos-time[ %{public}" PRIu64" %{public}" PRId64"] "
-        " stamp pos-time[ %{public}" PRIu64" %{public}" PRId64"].", frame, nanoTime, stampFrame_, stampNanoTime_);
+    AUDIO_WARNING_LOG("Unreasonable pos-time[ %{public}" PRIu64 " %{public}" PRId64 "] "
+                      " stamp pos-time[ %{public}" PRIu64 " %{public}" PRId64 "].",
+        frame, nanoTime, stampFrame_, stampNanoTime_);
     // note: keep it in queue.
     return false;
 }
 
-bool LinearPosTimeModel::GetFrameStamp(uint64_t &frame, int64_t &nanoTime)
+bool LinearPosTimeModel::GetFrameStamp(uint64_t& frame, int64_t& nanoTime)
 {
     CHECK_AND_RETURN_RET_LOG(isConfiged, false, "GetFrameStamp is not configed!");
     frame = stampFrame_;
@@ -104,7 +105,7 @@ bool LinearPosTimeModel::GetFrameStamp(uint64_t &frame, int64_t &nanoTime)
 
 void LinearPosTimeModel::SetSpanCount(uint64_t spanCountInFrame)
 {
-    AUDIO_INFO_LOG("New spanCountInFrame:%{public}" PRIu64".", spanCountInFrame);
+    AUDIO_INFO_LOG("New spanCountInFrame:%{public}" PRIu64 ".", spanCountInFrame);
     spanCountInFrame_ = spanCountInFrame;
     return;
 }
@@ -116,15 +117,17 @@ int64_t LinearPosTimeModel::GetTimeOfPos(uint64_t posInFrame)
     CHECK_AND_RETURN_RET_LOG(isConfiged, invalidTime, "SampleRate is not configed!");
     if (posInFrame >= stampFrame_) {
         if (posInFrame - stampFrame_ >= (uint64_t)sampleRate_) {
-            AUDIO_WARNING_LOG("posInFrame %{public}" PRIu64" is too"
-                " large, stampFrame: %{public}" PRIu64"", posInFrame, stampFrame_);
+            AUDIO_WARNING_LOG("posInFrame %{public}" PRIu64 " is too"
+                              " large, stampFrame: %{public}" PRIu64 "",
+                posInFrame, stampFrame_);
         }
         deltaFrame = static_cast<int64_t>(posInFrame - stampFrame_);
         return stampNanoTime_ + deltaFrame * NANO_COUNT_PER_SECOND / (int64_t)sampleRate_;
     } else {
         if (stampFrame_ - posInFrame >= (uint64_t)sampleRate_) {
-            AUDIO_WARNING_LOG("posInFrame %{public}" PRIu64" is too"
-                " small, stampFrame: %{public}" PRIu64"", posInFrame, stampFrame_);
+            AUDIO_WARNING_LOG("posInFrame %{public}" PRIu64 " is too"
+                              " small, stampFrame: %{public}" PRIu64 "",
+                posInFrame, stampFrame_);
         }
         deltaFrame = static_cast<int64_t>(stampFrame_ - posInFrame);
         return stampNanoTime_ - deltaFrame * NANO_COUNT_PER_SECOND / (int64_t)sampleRate_;
@@ -133,4 +136,3 @@ int64_t LinearPosTimeModel::GetTimeOfPos(uint64_t posInFrame)
 }
 } // namespace AudioStandard
 } // namespace OHOS
-

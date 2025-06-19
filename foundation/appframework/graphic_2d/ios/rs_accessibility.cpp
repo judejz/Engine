@@ -22,14 +22,12 @@ public:
     void ListenHighContrastChange(OnHighContrastChange callback) override;
 };
 
-RSAccessibility &RSAccessibility::GetInstance()
+RSAccessibility& RSAccessibility::GetInstance()
 {
     static RSAccessibilityIOS instance;
     return instance;
 }
 
-void RSAccessibilityIOS::ListenHighContrastChange(OnHighContrastChange callback)
-{
-}
+void RSAccessibilityIOS::ListenHighContrastChange(OnHighContrastChange callback) {}
 } // namespace Rosen
 } // namespace OHOS

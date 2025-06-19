@@ -303,7 +303,7 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_023, TestSize.Level1)
     std::vector<FormRequest> requests;
     group->RecoverRenderer(requests, 0);
     EXPECT_EQ(true, group->GetAllRendererFormRequests().empty());
-    for (auto compId: compIdPair.first) {
+    for (auto compId : compIdPair.first) {
         FormRequest formRequest;
         formRequest.compId = compId;
         requests.emplace_back(formRequest);
@@ -316,4 +316,4 @@ HWTEST_F(FormRenderGroupTest, FormRenderGroupTest_023, TestSize.Level1)
     EXPECT_EQ(compId2, compIdPair.second);
     GTEST_LOG_(INFO) << "FormRenderGroupTest_023 end";
 }
-}
+} // namespace OHOS::Ace

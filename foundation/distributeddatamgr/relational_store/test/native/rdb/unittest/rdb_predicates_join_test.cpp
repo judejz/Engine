@@ -43,7 +43,7 @@ public:
     void GenerateAllTables();
     void InsertUserDates();
     void InsertBookDates();
-    int ResultSize(std::shared_ptr<ResultSet> &resultSet);
+    int ResultSize(std::shared_ptr<ResultSet>& resultSet);
 
     static const std::string DATABASE_NAME;
     static std::shared_ptr<RdbStore> store;
@@ -61,27 +61,23 @@ const std::string CREATE_TABLE_BOOK_SQL = "CREATE TABLE IF NOT EXISTS book "
 
 class PredicateJoinTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
 };
 
-int PredicateJoinTestOpenCallback::OnCreate(RdbStore &store)
+int PredicateJoinTestOpenCallback::OnCreate(RdbStore& store)
 {
     return E_OK;
 }
 
-int PredicateJoinTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int PredicateJoinTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
-void RdbStorePredicateJoinTest::SetUpTestCase(void)
-{
-}
+void RdbStorePredicateJoinTest::SetUpTestCase(void) {}
 
-void RdbStorePredicateJoinTest::TearDownTestCase(void)
-{
-}
+void RdbStorePredicateJoinTest::TearDownTestCase(void) {}
 
 void RdbStorePredicateJoinTest::SetUp(void)
 {
@@ -175,7 +171,7 @@ void RdbStorePredicateJoinTest::InsertBookDates()
     store->Insert(id, "book", values);
 }
 
-int RdbStorePredicateJoinTest::ResultSize(std::shared_ptr<ResultSet> &resultSet)
+int RdbStorePredicateJoinTest::ResultSize(std::shared_ptr<ResultSet>& resultSet)
 {
     if (resultSet->GoToFirstRow() != E_OK) {
         return 0;
@@ -474,7 +470,7 @@ HWTEST_F(RdbStorePredicateJoinTest, RdbStore_LeftOuterJoin_009, TestSize.Level1)
     EXPECT_EQ(2, predicates.GetJoinCount());
     predicates.Using(fields)->EqualTo("name", "SanGuo");
 
-    std::vector<std::string> joinTypes{ "LEFT OUTER JOIN", "LEFT OUTER JOIN" };
+    std::vector<std::string> joinTypes { "LEFT OUTER JOIN", "LEFT OUTER JOIN" };
     EXPECT_EQ(joinTypes, predicates.GetJoinTypes());
     EXPECT_EQ(0, predicates.GetJoinCount());
 

@@ -28,17 +28,19 @@
 namespace OHOS {
 namespace AudioStandard {
 class AudioManagerDeviceChangeCallbackTest : public AudioManagerDeviceChangeCallback {
-    virtual void OnDeviceChange(const DeviceChangeAction &deviceChangeAction) {}
+    virtual void OnDeviceChange(const DeviceChangeAction& deviceChangeAction) {}
 };
 
 class AudioRendererStateChangeCallbackTest : public AudioRendererStateChangeCallback {
     virtual void OnRendererStateChange(
-        const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) {}
+        const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos)
+    {}
 };
 
 class AudioCapturerStateChangeCallbackTest : public AudioCapturerStateChangeCallback {
     virtual void OnCapturerStateChange(
-        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) {}
+        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos)
+    {}
 };
 
 class AudioRingerModeCallbackTest : public AudioRingerModeCallback {
@@ -50,7 +52,7 @@ public:
      * @param ringerMode Indicates the updated ringer mode value.
      * For details, refer RingerMode enum in audio_info.h
      */
-    virtual void OnRingerModeUpdated(const AudioRingerMode &ringerMode) {};
+    virtual void OnRingerModeUpdated(const AudioRingerMode& ringerMode) {};
 };
 
 class AudioManagerMicStateChangeCallbackTest : public AudioManagerMicStateChangeCallback {
@@ -61,7 +63,7 @@ public:
      *
      * @param micStateChangeEvent Microphone Status Information.
      */
-    virtual void OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent) {};
+    virtual void OnMicStateUpdated(const MicStateChangeEvent& micStateChangeEvent) {};
 };
 
 class AudioClientTrackerTest : public AudioClientTracker {
@@ -72,16 +74,16 @@ public:
      *
      * @param streamSetStateEventInternal Contains the set even information.
      */
-    virtual void PausedStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal) {};
-     /**
+    virtual void PausedStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal) {};
+    /**
      * Resumed Stream was controlled by system application
      *
      * @param streamSetStateEventInternal Contains the set even information.
      */
-    virtual void ResumeStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal) {};
+    virtual void ResumeStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal) {};
     virtual void SetLowPowerVolumeImpl(float volume) {};
-    virtual void GetLowPowerVolumeImpl(float &volume) {};
-    virtual void GetSingleStreamVolumeImpl(float &volume) {};
+    virtual void GetLowPowerVolumeImpl(float& volume) {};
+    virtual void GetSingleStreamVolumeImpl(float& volume) {};
     virtual void SetOffloadModeImpl(int32_t state, bool isAppBack) {};
     virtual void UnsetOffloadModeImpl() {};
 };
@@ -96,8 +98,8 @@ public:
     void SetUp(void);
     // TearDown: Called after each test cases
     void TearDown(void);
-    static void InitAudioPolicyProxy(std::shared_ptr<AudioPolicyProxy> &audioPolicyProxy);
-    static void GetIRemoteObject(sptr<IRemoteObject> &object);
+    static void InitAudioPolicyProxy(std::shared_ptr<AudioPolicyProxy>& audioPolicyProxy);
+    static void GetIRemoteObject(sptr<IRemoteObject>& object);
 };
 } // namespace AudioStandard
 } // namespace OHOS

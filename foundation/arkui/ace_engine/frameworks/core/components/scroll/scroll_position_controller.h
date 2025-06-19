@@ -29,6 +29,7 @@ using OnScrollFunc = std::function<void(const std::string&)>;
 
 class ScrollEventInfo : public BaseEventInfo, public EventToJSONStringAdapter {
     DECLARE_RELATIONSHIP_OF_CLASSES(ScrollEventInfo, BaseEventInfo, EventToJSONStringAdapter);
+
 public:
     ScrollEventInfo(ScrollEvent type, double scrollX, double scrollY, int32_t scrollState);
 
@@ -123,9 +124,7 @@ public:
     void ScrollPage(bool reverse, bool smooth) override;
     Offset GetCurrentOffset() const override;
 
-
-    void SetScrollEvent(
-        ScrollEvent event, const ScrollEventFunc& scrollEvent)
+    void SetScrollEvent(ScrollEvent event, const ScrollEventFunc& scrollEvent)
     {
         switch (event) {
             case ScrollEvent::SCROLL_TOP:
@@ -241,7 +240,7 @@ public:
 
     bool IsScrollNeedRotation()
     {
-        return  !(indexerRotationCallback_ && indexerRotationCallback_());
+        return !(indexerRotationCallback_ && indexerRotationCallback_());
     }
 
     void SetFirstItemIndex(int32_t firstIndex)

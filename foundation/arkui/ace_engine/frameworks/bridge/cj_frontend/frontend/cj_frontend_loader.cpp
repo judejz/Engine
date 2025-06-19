@@ -50,5 +50,5 @@ void* OHOS_ACE_CreateCJFrontend(bool useNewPipeline, bool isStageModel)
     frontend_->SetStageModel(isStageModel);
     return frontend_;
 }
-}
-}
+} // namespace Framework
+} // namespace OHOS::Ace

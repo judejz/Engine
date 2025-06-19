@@ -47,10 +47,10 @@ enum struct State : int32_t {
  * @version 1.0
  */
 enum struct SeekMode : uint32_t {
-    SEEK_NEXT_SYNC = 0,     ///> sync to keyframes after the time point.
-    SEEK_PREVIOUS_SYNC,     ///> sync to keyframes before the time point.
-    SEEK_CLOSEST_SYNC,      ///> sync to closest keyframes.
-    SEEK_CLOSEST,           ///> seek to frames closest the time point.
+    SEEK_NEXT_SYNC = 0, ///> sync to keyframes after the time point.
+    SEEK_PREVIOUS_SYNC, ///> sync to keyframes before the time point.
+    SEEK_CLOSEST_SYNC,  ///> sync to closest keyframes.
+    SEEK_CLOSEST,       ///> seek to frames closest the time point.
 };
 
 /**
@@ -59,11 +59,7 @@ enum struct SeekMode : uint32_t {
  * @since 1.0
  * @version 1.0
  */
-enum class Seekable : int32_t {
-    INVALID = -1,
-    UNSEEKABLE = 0,
-    SEEKABLE = 1
-};
+enum class Seekable : int32_t { INVALID = -1, UNSEEKABLE = 0, SEEKABLE = 1 };
 
 enum struct CodecMode {
     HARDWARE, ///<  HARDWARE CODEC
@@ -76,10 +72,10 @@ enum struct CodecMode {
  * @version 1.0
  */
 enum struct Status : int32_t {
-    END_OF_STREAM = 1,         ///< Read source when end of stream
-    OK = 0,                    ///< The execution result is correct.
-    NO_ERROR = OK,             ///< Same as Status::OK
-    ERROR_UNKNOWN = -1,        ///< An unknown error occurred.
+    END_OF_STREAM = 1,                ///< Read source when end of stream
+    OK = 0,                           ///< The execution result is correct.
+    NO_ERROR = OK,                    ///< Same as Status::OK
+    ERROR_UNKNOWN = -1,               ///< An unknown error occurred.
     ERROR_PLUGIN_ALREADY_EXISTS = -2, ///< The plugin already exists, usually occurs when in plugin registered.
     ERROR_INCOMPATIBLE_VERSION =
         -3,                         ///< Incompatible version, may occur during plugin registration or function calling.
@@ -128,15 +124,12 @@ enum struct PluginType : int32_t {
  *        combined into AudioStreamType::STREAM_MUSIC.
  */
 struct AudioRenderInfo {
-    int32_t contentType {0};
-    int32_t streamUsage {0};
-    int32_t rendererFlags {0};
+    int32_t contentType { 0 };
+    int32_t streamUsage { 0 };
+    int32_t rendererFlags { 0 };
 };
 
-enum class AudioInterruptMode {
-    SHARE_MODE,
-    INDEPENDENT_MODE
-};
+enum class AudioInterruptMode { SHARE_MODE, INDEPENDENT_MODE };
 
 enum class VideoScaleType {
     VIDEO_SCALE_TYPE_FIT,

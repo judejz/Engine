@@ -30,21 +30,21 @@ using namespace DistributedDBTest;
 
 namespace OHOS {
 const std::string VALID_SCHEMA_STRICT_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
-    "\"SCHEMA_MODE\":\"STRICT\","
-    "\"SCHEMA_DEFINE\":{"
-        "\"field_name1\":\"BOOL\","
-        "\"field_name2\":\"INTEGER, NOT NULL\""
-    "},"
-    "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
+                                               "\"SCHEMA_MODE\":\"STRICT\","
+                                               "\"SCHEMA_DEFINE\":{"
+                                               "\"field_name1\":\"BOOL\","
+                                               "\"field_name2\":\"INTEGER, NOT NULL\""
+                                               "},"
+                                               "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
 const std::string VALID_SCHEMA_COMPA_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
-    "\"SCHEMA_MODE\":\"COMPATIBLE\","
-    "\"SCHEMA_DEFINE\":{"
-        "\"field_name1\":\"BOOL\","
-        "\"field_name2\":\"INTEGER, NOT NULL\""
-    "},"
-    "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
+                                              "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                              "\"SCHEMA_DEFINE\":{"
+                                              "\"field_name1\":\"BOOL\","
+                                              "\"field_name2\":\"INTEGER, NOT NULL\""
+                                              "},"
+                                              "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
 
-void SchemaFuzzCURD(FuzzerData &fuzz, KvStoreNbDelegate *delegate)
+void SchemaFuzzCURD(FuzzerData& fuzz, KvStoreNbDelegate* delegate)
 {
     if (delegate == nullptr) {
         return;
@@ -66,7 +66,7 @@ void SchemaFuzzCURD(FuzzerData &fuzz, KvStoreNbDelegate *delegate)
         Value val1 = fuzz.GetSequence(fuzz.GetInt());
         keys.push_back(key1);
         values.push_back(val1);
-        entries.emplace_back(Entry {key1, val1});
+        entries.emplace_back(Entry { key1, val1 });
     }
 
     delegate->PutBatch(entries);
@@ -78,7 +78,7 @@ void SchemaFuzzCURD(FuzzerData &fuzz, KvStoreNbDelegate *delegate)
     std::vector<Entry> entriesGotByQuery;
     delegate->GetEntries(Query::Select(), entriesGotByQuery);
 
-    KvStoreResultSet *readResultSet = nullptr;
+    KvStoreResultSet* readResultSet = nullptr;
     delegate->GetEntries(keyPrefix, readResultSet);
     delegate->CloseResultSet(readResultSet);
 
@@ -95,17 +95,17 @@ bool SchemaFuzzTest(const uint8_t* data, size_t size)
     KvStoreConfig config;
     DistributedDBToolsTest::TestDirInit(config.dataDir);
     kvManager.SetKvStoreConfig(config);
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
+    KvStoreNbDelegate* kvNbDelegatePtr = nullptr;
 
-    DistributedDB::KvStoreNbDelegate::Option option = {true, false, false};
+    DistributedDB::KvStoreNbDelegate::Option option = { true, false, false };
     if (fuzz.GetInt() % 2 == 0) { // 2: schema mode count
         option.schema = VALID_SCHEMA_STRICT_DEFINE;
     } else {
         option.schema = VALID_SCHEMA_COMPA_DEFINE;
     }
 
-    kvManager.GetKvStore("distributed_nb_delegate_test", option,
-        [&kvNbDelegatePtr] (DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
+    kvManager.GetKvStore(
+        "distributed_nb_delegate_test", option, [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
             if (status == DBStatus::OK) {
                 kvNbDelegatePtr = kvNbDelegate;
             }
@@ -119,7 +119,7 @@ bool SchemaFuzzTest(const uint8_t* data, size_t size)
     DistributedDBToolsTest::RemoveTestDbFiles(config.dataDir);
     return true;
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -128,4 +128,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::SchemaFuzzTest(data, size);
     return 0;
 }
-

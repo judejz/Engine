@@ -35,7 +35,7 @@ UnifiedData::UnifiedData(std::shared_ptr<UnifiedDataProperties> properties)
 int64_t UnifiedData::GetSize()
 {
     int64_t totalSize = 0;
-    for (const auto &record : this->records_) {
+    for (const auto& record : this->records_) {
         totalSize += record->GetSize();
     }
     return totalSize;
@@ -51,12 +51,12 @@ std::shared_ptr<Runtime> UnifiedData::GetRuntime() const
     return this->runtime_;
 }
 
-void UnifiedData::SetRuntime(Runtime &runtime)
+void UnifiedData::SetRuntime(Runtime& runtime)
 {
     this->runtime_ = std::make_shared<Runtime>(runtime);
 }
 
-void UnifiedData::AddRecord(const std::shared_ptr<UnifiedRecord> &record)
+void UnifiedData::AddRecord(const std::shared_ptr<UnifiedRecord>& record)
 {
     if (record == nullptr) {
         return;
@@ -64,9 +64,9 @@ void UnifiedData::AddRecord(const std::shared_ptr<UnifiedRecord> &record)
     this->records_.push_back(record);
 }
 
-void UnifiedData::AddRecords(const std::vector<std::shared_ptr<UnifiedRecord>> &records)
+void UnifiedData::AddRecords(const std::vector<std::shared_ptr<UnifiedRecord>>& records)
 {
-    for (auto &record :records) {
+    for (auto& record : records) {
         if (record == nullptr) {
             return;
         }
@@ -95,7 +95,7 @@ std::vector<std::shared_ptr<UnifiedRecord>> UnifiedData::GetRecords() const
 std::vector<UDType> UnifiedData::GetUDTypes() const
 {
     std::vector<UDType> typeSet;
-    for (const std::shared_ptr<UnifiedRecord> &record : records_) {
+    for (const std::shared_ptr<UnifiedRecord>& record : records_) {
         typeSet.push_back(record->GetType());
     }
     return typeSet;
@@ -104,7 +104,7 @@ std::vector<UDType> UnifiedData::GetUDTypes() const
 std::string UnifiedData::GetTypes()
 {
     std::string types;
-    for (const std::shared_ptr<UnifiedRecord> &record : records_) {
+    for (const std::shared_ptr<UnifiedRecord>& record : records_) {
         types.append("-").append(UtdUtils::GetUtdIdFromUtdEnum(record->GetType()));
     }
     return types;
@@ -113,15 +113,15 @@ std::string UnifiedData::GetTypes()
 std::vector<std::string> UnifiedData::GetTypesLabels() const
 {
     std::vector<std::string> types;
-    for (const std::shared_ptr<UnifiedRecord> &record : records_) {
+    for (const std::shared_ptr<UnifiedRecord>& record : records_) {
         types.push_back(UtdUtils::GetUtdIdFromUtdEnum(record->GetType()));
     }
     return types;
 }
 
-bool UnifiedData::HasType(const std::string &type) const
+bool UnifiedData::HasType(const std::string& type) const
 {
-    for (const std::shared_ptr<UnifiedRecord> &record : records_) {
+    for (const std::shared_ptr<UnifiedRecord>& record : records_) {
         if (UtdUtils::GetUtdIdFromUtdEnum(record->GetType()) == type) {
             return true;
         }

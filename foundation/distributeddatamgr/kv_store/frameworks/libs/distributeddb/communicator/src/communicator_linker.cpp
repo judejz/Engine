@@ -26,14 +26,14 @@
 
 namespace DistributedDB {
 namespace {
-constexpr uint32_t TIME_LAPSE_FOR_WAITING_ACK = 5000; // 5s
-constexpr uint32_t TIME_LAPSE_FOR_RETRY_SEND = 1000; // 1s
-constexpr uint32_t RETRANSMIT_LIMIT = 20; // Currently we do at most 20 retransmission if no ack received
+constexpr uint32_t TIME_LAPSE_FOR_WAITING_ACK = 5000;   // 5s
+constexpr uint32_t TIME_LAPSE_FOR_RETRY_SEND = 1000;    // 1s
+constexpr uint32_t RETRANSMIT_LIMIT = 20;               // Currently we do at most 20 retransmission if no ack received
 constexpr uint32_t RETRANSMIT_LIMIT_EQUAL_INTERVAL = 5; // First 5 retransmission will be equal interval
-}
+} // namespace
 
-CommunicatorLinker::CommunicatorLinker(CommunicatorAggregator *inAggregator,
-    std::shared_ptr<DBStatusAdapter> statusAdapter)
+CommunicatorLinker::CommunicatorLinker(
+    CommunicatorAggregator* inAggregator, std::shared_ptr<DBStatusAdapter> statusAdapter)
     : incSequenceId_(0), incAckTriggerId_(0)
 {
     aggregator_ = inAggregator;
@@ -62,7 +62,7 @@ void CommunicatorLinker::Initialize()
 
 // Create async task to send out label_exchange and waiting for label_exchange_ack.
 // If waiting timeout, pass the send&wait task to overrall timing retry task.
-int CommunicatorLinker::TargetOnline(const std::string &inTarget, std::set<LabelType> &outRelatedLabels)
+int CommunicatorLinker::TargetOnline(const std::string& inTarget, std::set<LabelType>& outRelatedLabels)
 {
     {
         std::lock_guard<std::mutex> entireInfoLockGuard(entireInfoMutex_);
@@ -79,7 +79,7 @@ int CommunicatorLinker::TargetOnline(const std::string &inTarget, std::set<Label
 
 // Clear all labels related to this target. Let no longer waiting for ack of this target.
 // The caller should notify all related communicator about this target offline.
-void CommunicatorLinker::TargetOffline(const std::string &inTarget, std::set<LabelType> &outRelatedLabels)
+void CommunicatorLinker::TargetOffline(const std::string& inTarget, std::set<LabelType>& outRelatedLabels)
 {
     if (statusAdapter_ != nullptr) {
         statusAdapter_->TargetOffline(inTarget);
@@ -101,12 +101,12 @@ void CommunicatorLinker::TargetOffline(const std::string &inTarget, std::set<Lab
 // If waiting timeout, pass the send&wait task to overrall timing retry task.
 // Find out targets for this label that is already online.
 // The caller should notify communicator of this label about already online target.
-int CommunicatorLinker::IncreaseLocalLabel(const LabelType &inLabel, std::set<std::string> &outOnlineTarget)
+int CommunicatorLinker::IncreaseLocalLabel(const LabelType& inLabel, std::set<std::string>& outOnlineTarget)
 {
     {
         std::lock_guard<std::mutex> entireInfoLockGuard(entireInfoMutex_);
         localOnlineLabels_.insert(inLabel);
-        for (auto &entry : targetMapOnlineLabels_) {
+        for (auto& entry : targetMapOnlineLabels_) {
             if (remoteOnlineTarget_.count(entry.first) == 0) { // Ignore offline target
                 continue;
             }
@@ -120,7 +120,7 @@ int CommunicatorLinker::IncreaseLocalLabel(const LabelType &inLabel, std::set<st
 
 // Del local label. Create async task to send out label_exchange and waiting for label_exchange_ack.
 // If waiting timeout, pass the send&wait task to overrall timing retry task.
-int CommunicatorLinker::DecreaseLocalLabel(const LabelType &inLabel)
+int CommunicatorLinker::DecreaseLocalLabel(const LabelType& inLabel)
 {
     {
         std::lock_guard<std::mutex> entireInfoLockGuard(entireInfoMutex_);
@@ -132,8 +132,8 @@ int CommunicatorLinker::DecreaseLocalLabel(const LabelType &inLabel)
 // Compare the latest labels with previous Label, find out label changes.
 // The caller should notify the target changes according to label changes.
 // Update the online labels of this target. Send out label_exchange_ack.
-int CommunicatorLinker::ReceiveLabelExchange(const std::string &inTarget, const std::set<LabelType> &inLatestLabels,
-    uint64_t inDistinctValue, uint64_t inSequenceId, std::map<LabelType, bool> &outChangeLabels)
+int CommunicatorLinker::ReceiveLabelExchange(const std::string& inTarget, const std::set<LabelType>& inLatestLabels,
+    uint64_t inDistinctValue, uint64_t inSequenceId, std::map<LabelType, bool>& outChangeLabels)
 {
     {
         std::lock_guard<std::mutex> entireInfoLockGuard(entireInfoMutex_);
@@ -145,20 +145,21 @@ int CommunicatorLinker::ReceiveLabelExchange(const std::string &inTarget, const 
             // inSequenceId can be equal to topRecvLabelSeq, in this case, the ack of this sequence send to this target
             // may be lost, this target resend LabelExchange, and we should resend ack to this target
             LOGW("[Linker][RecvLabel] inSequenceId=%" PRIu64 " smaller than topRecvLabelSeq=%" PRIu64
-                ". Frame Ignored.", ULL(inSequenceId), ULL(topRecvLabelSeq_[inTarget]));
+                 ". Frame Ignored.",
+                ULL(inSequenceId), ULL(topRecvLabelSeq_[inTarget]));
             return -E_OUT_OF_DATE;
         } else {
             // Update top sequenceId of received LabelExchange
             topRecvLabelSeq_[inTarget] = inSequenceId;
         }
         // Find out online labels by check difference
-        for (auto &entry : inLatestLabels) {
+        for (auto& entry : inLatestLabels) {
             if (targetMapOnlineLabels_[inTarget].count(entry) == 0) {
                 outChangeLabels[entry] = true;
             }
         }
         // Find out offline labels by check difference
-        for (const auto &entry : targetMapOnlineLabels_[inTarget]) {
+        for (const auto& entry : targetMapOnlineLabels_[inTarget]) {
             if (inLatestLabels.count(entry) == 0) {
                 outChangeLabels[entry] = false;
             }
@@ -177,8 +178,8 @@ int CommunicatorLinker::ReceiveLabelExchange(const std::string &inTarget, const 
 
 // Waiting finish if the ack is what linker wait by check inSequenceId
 // Similarly, stop the retry task of this Target.
-int CommunicatorLinker::ReceiveLabelExchangeAck(const std::string &inTarget, uint64_t inDistinctValue,
-    uint64_t inSequenceId)
+int CommunicatorLinker::ReceiveLabelExchangeAck(
+    const std::string& inTarget, uint64_t inDistinctValue, uint64_t inSequenceId)
 {
     std::lock_guard<std::mutex> entireInfoLockGuard(entireInfoMutex_);
     DetectDistinctValueChange(inTarget, inDistinctValue);
@@ -214,7 +215,7 @@ std::set<std::string> CommunicatorLinker::GetOnlineRemoteTarget() const
     return remoteOnlineTarget_;
 }
 
-bool CommunicatorLinker::IsRemoteTargetOnline(const std::string &inTarget) const
+bool CommunicatorLinker::IsRemoteTargetOnline(const std::string& inTarget) const
 {
     std::lock_guard<std::mutex> entireInfoLockGuard(entireInfoMutex_);
     if (remoteOnlineTarget_.count(inTarget) != 0) {
@@ -224,15 +225,18 @@ bool CommunicatorLinker::IsRemoteTargetOnline(const std::string &inTarget) const
 }
 
 // inCountDown is in millisecond
-void CommunicatorLinker::SuspendByOnceTimer(const std::function<void(void)> &inAction, uint32_t inCountDown)
+void CommunicatorLinker::SuspendByOnceTimer(const std::function<void(void)>& inAction, uint32_t inCountDown)
 {
     TimerId thisTimerId = 0;
-    RuntimeContext *context = RuntimeContext::GetInstance();
-    int errCode = context->SetTimer(static_cast<int>(inCountDown), [inAction](TimerId inTimerId)->int{
-        // Note: inAction should be captured by value (must not by reference)
-        inAction();
-        return -E_END_TIMER;
-    }, nullptr, thisTimerId);
+    RuntimeContext* context = RuntimeContext::GetInstance();
+    int errCode = context->SetTimer(
+        static_cast<int>(inCountDown),
+        [inAction](TimerId inTimerId) -> int {
+            // Note: inAction should be captured by value (must not by reference)
+            inAction();
+            return -E_END_TIMER;
+        },
+        nullptr, thisTimerId);
     if (errCode == E_OK) {
         return;
     }
@@ -245,7 +249,7 @@ void CommunicatorLinker::SuspendByOnceTimer(const std::function<void(void)> &inA
 }
 
 // This function should be called under protection of entireInfoMutex_
-void CommunicatorLinker::DetectDistinctValueChange(const std::string &inTarget, uint64_t inDistinctValue)
+void CommunicatorLinker::DetectDistinctValueChange(const std::string& inTarget, uint64_t inDistinctValue)
 {
     // Firstly received distinctValue from this target ever or after offline
     if (targetDistinctValue_.count(inTarget) == 0) {
@@ -259,8 +263,8 @@ void CommunicatorLinker::DetectDistinctValueChange(const std::string &inTarget, 
     }
 
     // DistinctValue change detected !!! This must be caused by malfunctioning of underlayer communication component.
-    LOGE("[Linker][Detect] DISTINCT VALUE CHANGE DETECTED : %" PRIu64 " VS %" PRIu64 "",
-        ULL(inDistinctValue), ULL(targetDistinctValue_[inTarget]));
+    LOGE("[Linker][Detect] DISTINCT VALUE CHANGE DETECTED : %" PRIu64 " VS %" PRIu64 "", ULL(inDistinctValue),
+        ULL(targetDistinctValue_[inTarget]));
     targetDistinctValue_[inTarget] = inDistinctValue;
     // The process of remote target must have undergone a quit and restart, the remote sequenceId will start from zero.
     topRecvLabelSeq_.erase(inTarget);
@@ -276,7 +280,7 @@ void CommunicatorLinker::DetectDistinctValueChange(const std::string &inTarget, 
     }
 }
 
-int CommunicatorLinker::TriggerLabelExchangeEvent(const std::string &toTarget)
+int CommunicatorLinker::TriggerLabelExchangeEvent(const std::string& toTarget)
 {
     if (statusAdapter_ != nullptr && statusAdapter_->IsSupport(toTarget)) {
         return E_OK;
@@ -287,7 +291,7 @@ int CommunicatorLinker::TriggerLabelExchangeEvent(const std::string &toTarget)
     std::set<LabelType> onlineLabels;
     std::vector<DBInfo> dbInfos;
     if (statusAdapter_ != nullptr && statusAdapter_->GetLocalDBInfos(dbInfos) == E_OK) {
-        for (const auto &dbInfo: dbInfos) {
+        for (const auto& dbInfo : dbInfos) {
             std::string label = DBCommon::GenerateHashLabel(dbInfo);
             LabelType labelType(label.begin(), label.end());
             onlineLabels.insert(labelType);
@@ -298,7 +302,7 @@ int CommunicatorLinker::TriggerLabelExchangeEvent(const std::string &toTarget)
     }
     // Build LabelExchange Frame
     int error = E_OK;
-    SerialBuffer *buffer = ProtocolProto::BuildLabelExchange(localDistinctValue_, sequenceId, onlineLabels, error);
+    SerialBuffer* buffer = ProtocolProto::BuildLabelExchange(localDistinctValue_, sequenceId, onlineLabels, error);
     if (error != E_OK) {
         LOGE("[Linker][TriggerLabel] BuildLabel fail, error=%d", error);
         return error;
@@ -312,7 +316,8 @@ int CommunicatorLinker::TriggerLabelExchangeEvent(const std::string &toTarget)
         } else if (waitAckSeq_[toTarget] > sequenceId) {
             // New LabelExchangeEvent had been trigger for this target, so this event can be abort
             LOGI("[Linker][TriggerLabel] Detect newSeqId=%" PRIu64 " than thisSeqId=%" PRIu64
-                " be triggered for target=%s{private}", ULL(waitAckSeq_[toTarget]), ULL(sequenceId), toTarget.c_str());
+                 " be triggered for target=%s{private}",
+                ULL(waitAckSeq_[toTarget]), ULL(sequenceId), toTarget.c_str());
             delete buffer;
             buffer = nullptr;
             return E_OK;
@@ -326,11 +331,11 @@ int CommunicatorLinker::TriggerLabelExchangeEvent(const std::string &toTarget)
     return E_OK;
 }
 
-int CommunicatorLinker::TriggerLabelExchangeAckEvent(const std::string &toTarget, uint64_t inSequenceId)
+int CommunicatorLinker::TriggerLabelExchangeAckEvent(const std::string& toTarget, uint64_t inSequenceId)
 {
     // Build LabelExchangeAck Frame
     int errCode = E_OK;
-    SerialBuffer *buffer = ProtocolProto::BuildLabelExchangeAck(localDistinctValue_, inSequenceId, errCode);
+    SerialBuffer* buffer = ProtocolProto::BuildLabelExchangeAck(localDistinctValue_, inSequenceId, errCode);
     if (errCode != E_OK) {
         LOGE("[Linker][TriggerAck] BuildAck fail, error=%d", errCode);
         return errCode;
@@ -357,10 +362,10 @@ inline uint32_t GetDynamicTimeLapseForWaitingAck(uint32_t inRetransmitCount)
     uint32_t subsequentRetransmit = inRetransmitCount - RETRANSMIT_LIMIT_EQUAL_INTERVAL;
     return subsequentRetransmit * subsequentRetransmit * TIME_LAPSE_FOR_WAITING_ACK;
 }
-}
+} // namespace
 
-void CommunicatorLinker::SendLabelExchange(const std::string &toTarget, SerialBuffer *inBuff, uint64_t inSequenceId,
-    uint32_t inRetransmitCount)
+void CommunicatorLinker::SendLabelExchange(
+    const std::string& toTarget, SerialBuffer* inBuff, uint64_t inSequenceId, uint32_t inRetransmitCount)
 {
     // Check whether have the need to send
     bool noNeedToSend = inRetransmitCount > RETRANSMIT_LIMIT;
@@ -380,9 +385,9 @@ void CommunicatorLinker::SendLabelExchange(const std::string &toTarget, SerialBu
         }
         if (noNeedToSend) { // ATTENTION: This Log should be inside the protection of entireInfoLockGuard!!!
             LOGI("[Linker][SendLabel] NoNeedSend:target=%s{private}, thisSeqId=%" PRIu64 ", waitAckSeq=%" PRIu64
-                ", recvAckSeq=%" PRIu64 ",retrans=%u.", toTarget.c_str(), ULL(inSequenceId),
-                ULL(waitAckSeq_[toTarget]), ULL((recvAckSeq_.count(toTarget) != 0) ? recvAckSeq_[toTarget] : ~ULL(0)),
-                inRetransmitCount);
+                 ", recvAckSeq=%" PRIu64 ",retrans=%u.",
+                toTarget.c_str(), ULL(inSequenceId), ULL(waitAckSeq_[toTarget]),
+                ULL((recvAckSeq_.count(toTarget) != 0) ? recvAckSeq_[toTarget] : ~ULL(0)), inRetransmitCount);
         } // ~0 indicate no ack ever recv
     }
     if (noNeedToSend) {
@@ -393,26 +398,31 @@ void CommunicatorLinker::SendLabelExchange(const std::string &toTarget, SerialBu
     }
 
     int error = E_OK;
-    SerialBuffer *cloneBuffer = inBuff->Clone(error);
-    TaskConfig config{true, 0, Priority::HIGH};
+    SerialBuffer* cloneBuffer = inBuff->Clone(error);
+    TaskConfig config { true, 0, Priority::HIGH };
     int errCode = aggregator_->ScheduleSendTask(toTarget, inBuff, FrameType::COMMUNICATION_LABEL_EXCHANGE, config);
     if (errCode == E_OK) {
         // Send ok, go on to wait ack, and maybe resend
         if (error == E_OK) {
-            SuspendByOnceTimer([this, toTarget, cloneBuffer, inSequenceId, inRetransmitCount]() {
-                // Note: toTarget and cloneBuffer and inSequenceId should be captured by value (must not by reference)
-                SendLabelExchange(toTarget, cloneBuffer, inSequenceId, inRetransmitCount + 1); // Do retransmission
-            }, GetDynamicTimeLapseForWaitingAck(inRetransmitCount));
+            SuspendByOnceTimer(
+                [this, toTarget, cloneBuffer, inSequenceId, inRetransmitCount]() {
+                    // Note: toTarget and cloneBuffer and inSequenceId should be captured by value (must not by
+                    // reference)
+                    SendLabelExchange(toTarget, cloneBuffer, inSequenceId, inRetransmitCount + 1); // Do retransmission
+                },
+                GetDynamicTimeLapseForWaitingAck(inRetransmitCount));
         } else {
-            LOGE("[Linker][SendLabel] CloneFail: target=%s{private}, SeqId=%" PRIu64 ".",
-            toTarget.c_str(), ULL(inSequenceId));
+            LOGE("[Linker][SendLabel] CloneFail: target=%s{private}, SeqId=%" PRIu64 ".", toTarget.c_str(),
+                ULL(inSequenceId));
         }
     } else {
         // Send fail, go on to retry send
-        SuspendByOnceTimer([this, toTarget, inBuff, inSequenceId, inRetransmitCount]() {
-            // Note: toTarget and inBuff and inSequenceId should be captured by value (must not by reference)
-            SendLabelExchange(toTarget, inBuff, inSequenceId, inRetransmitCount); // Just do retry send
-            }, TIME_LAPSE_FOR_RETRY_SEND);
+        SuspendByOnceTimer(
+            [this, toTarget, inBuff, inSequenceId, inRetransmitCount]() {
+                // Note: toTarget and inBuff and inSequenceId should be captured by value (must not by reference)
+                SendLabelExchange(toTarget, inBuff, inSequenceId, inRetransmitCount); // Just do retry send
+            },
+            TIME_LAPSE_FOR_RETRY_SEND);
         if (error == E_OK) {
             delete cloneBuffer;
             cloneBuffer = nullptr;
@@ -420,8 +430,8 @@ void CommunicatorLinker::SendLabelExchange(const std::string &toTarget, SerialBu
     }
 }
 
-void CommunicatorLinker::SendLabelExchangeAck(const std::string &toTarget, SerialBuffer *inBuff,
-    uint64_t inSequenceId, uint64_t inAckTriggerId)
+void CommunicatorLinker::SendLabelExchangeAck(
+    const std::string& toTarget, SerialBuffer* inBuff, uint64_t inSequenceId, uint64_t inAckTriggerId)
 {
     // Check whether have the need to send
     bool noNeedToSend = false;
@@ -439,7 +449,7 @@ void CommunicatorLinker::SendLabelExchangeAck(const std::string &toTarget, Seria
         }
         if (noNeedToSend) { // ATTENTION: This Log should be inside the protection of entireInfoLockGuard!!!
             LOGI("[Linker][SendAck] NoNeedSend:target=%s{private}, thisSeqId=%" PRIu64 ", topRecLabelSeq=%" PRIu64
-                ", thisAckId=%" PRIu64 ",ackTriggerId=%" PRIu64 ".",
+                 ", thisAckId=%" PRIu64 ",ackTriggerId=%" PRIu64 ".",
                 toTarget.c_str(), ULL(inSequenceId), // ~0 indacate no label ever recv
                 ULL((topRecvLabelSeq_.count(toTarget) != 0) ? topRecvLabelSeq_[toTarget] : ~ULL(0)),
                 ULL(inAckTriggerId), ULL(ackTriggerId_[toTarget]));
@@ -452,24 +462,27 @@ void CommunicatorLinker::SendLabelExchangeAck(const std::string &toTarget, Seria
         return;
     }
 
-    TaskConfig config{true, 0, Priority::HIGH};
+    TaskConfig config { true, 0, Priority::HIGH };
     int errCode = aggregator_->ScheduleSendTask(toTarget, inBuff, FrameType::COMMUNICATION_LABEL_EXCHANGE_ACK, config);
     if (errCode == E_OK) {
         // Send ok, finish event
         RefObject::DecObjRef(this); // ATTENTION: The DecObjRef should be outside entireInfoLockGuard!!!
     } else {
         // Send fail, go on to retry send
-        SuspendByOnceTimer([this, toTarget, inBuff, inSequenceId, inAckTriggerId]() {
-            // Note: toTarget, inBuff, inSequenceId, inAckTriggerId should be captured by value (must not by reference)
-            SendLabelExchangeAck(toTarget, inBuff, inSequenceId, inAckTriggerId);
-            }, TIME_LAPSE_FOR_RETRY_SEND);
+        SuspendByOnceTimer(
+            [this, toTarget, inBuff, inSequenceId, inAckTriggerId]() {
+                // Note: toTarget, inBuff, inSequenceId, inAckTriggerId should be captured by value (must not by
+                // reference)
+                SendLabelExchangeAck(toTarget, inBuff, inSequenceId, inAckTriggerId);
+            },
+            TIME_LAPSE_FOR_RETRY_SEND);
     }
 }
 
-void CommunicatorLinker::UpdateOnlineLabels(const std::string &device, const std::map<LabelType, bool> &labels)
+void CommunicatorLinker::UpdateOnlineLabels(const std::string& device, const std::map<LabelType, bool>& labels)
 {
     std::lock_guard<std::mutex> entireInfoLockGuard(entireInfoMutex_);
-    for (const auto &[label, isOnline]: labels) {
+    for (const auto& [label, isOnline] : labels) {
         if (isOnline) {
             targetMapOnlineLabels_[device].insert(label);
         } else {
@@ -489,7 +502,7 @@ bool CommunicatorLinker::TriggerLabelExchangeEvent(bool checkAdapter)
         std::lock_guard<std::mutex> entireInfoLockGuard(entireInfoMutex_);
         totalOnlineTargets = remoteOnlineTarget_;
     }
-    for (auto &entry : totalOnlineTargets) {
+    for (auto& entry : totalOnlineTargets) {
         if (TriggerLabelExchangeEvent(entry) != E_OK) {
             everFail = true;
         }

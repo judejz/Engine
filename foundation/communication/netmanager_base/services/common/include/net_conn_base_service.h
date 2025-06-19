@@ -28,16 +28,16 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetConnBaseService : public virtual RefBase {
 public:
-    virtual int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string> &ifaceNames) = 0;
-    virtual int32_t GetIfaceNameByType(NetBearType bearerType, const std::string &ident, std::string &ifaceName) = 0;
-    virtual int32_t RegisterNetSupplier(NetBearType bearerType, const std::string &ident,
-                                        const std::set<NetCap> &netCaps, uint32_t &supplierId) = 0;
+    virtual int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string>& ifaceNames) = 0;
+    virtual int32_t GetIfaceNameByType(NetBearType bearerType, const std::string& ident, std::string& ifaceName) = 0;
+    virtual int32_t RegisterNetSupplier(
+        NetBearType bearerType, const std::string& ident, const std::set<NetCap>& netCaps, uint32_t& supplierId) = 0;
     virtual int32_t UnregisterNetSupplier(uint32_t supplierId) = 0;
-    virtual int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo> &netLinkInfo) = 0;
-    virtual int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo) = 0;
+    virtual int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo>& netLinkInfo) = 0;
+    virtual int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo>& netSupplierInfo) = 0;
     virtual int32_t RestrictBackgroundChanged(bool isRestrictBackground) = 0;
-    virtual int32_t RegisterNetConnCallback(const sptr<INetConnCallback> &callback) = 0;
-    virtual int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback) = 0;
+    virtual int32_t RegisterNetConnCallback(const sptr<INetConnCallback>& callback) = 0;
+    virtual int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback>& callback) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

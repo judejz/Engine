@@ -38,10 +38,10 @@ public:
     virtual ~TextBlobBuilder() = default;
 
     struct RunBuffer {
-        uint16_t*  glyphs;
-        scalar*    pos;
-        char*      utf8text;
-        uint32_t*  clusters;
+        uint16_t* glyphs;
+        scalar* pos;
+        char* utf8text;
+        uint32_t* clusters;
     };
 
     /**
@@ -57,8 +57,7 @@ public:
      * @param bounds  Optional run bounding box
      * @return        Run with storage for glyphs and point positions.
      */
-    const RunBuffer& AllocRunPos(const Font& font, int count,
-                                 const Rect* bounds = nullptr);
+    const RunBuffer& AllocRunPos(const Font& font, int count, const Rect* bounds = nullptr);
 
     /**
      * @brief         Alloc run with storage for glyphs and affine matrix.

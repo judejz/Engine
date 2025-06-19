@@ -61,7 +61,7 @@ void ProgressTestNg::TearDown()
     layoutProperty_ = nullptr;
     paintProperty_ = nullptr;
     accessibilityProperty_ = nullptr;
-    ClearOldNodes();  // Each testcase will create new node at begin
+    ClearOldNodes(); // Each testcase will create new node at begin
 }
 
 void ProgressTestNg::GetProgress()

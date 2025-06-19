@@ -63,10 +63,10 @@ void TextDragOverlayModifier::PaintShadow(const RSPath& path, const Shadow& shad
     canvas.Restore();
 }
 
-void TextDragOverlayModifier::PaintBackground(const RSPath& path, RSCanvas& canvas,
-    RefPtr<TextDragPattern> textDragPattern)
+void TextDragOverlayModifier::PaintBackground(
+    const RSPath& path, RSCanvas& canvas, RefPtr<TextDragPattern> textDragPattern)
 {
-    auto shadow = Shadow(DEFAULT_ELEVATION, {0.0, 0.0}, Color(DEFAULT_SHADOW_COLOR), ShadowStyle::OuterFloatingSM);
+    auto shadow = Shadow(DEFAULT_ELEVATION, { 0.0, 0.0 }, Color(DEFAULT_SHADOW_COLOR), ShadowStyle::OuterFloatingSM);
     PaintShadow(path, shadow, canvas);
     auto pattern = DynamicCast<TextDragPattern>(pattern_.Upgrade());
     CHECK_NULL_VOID(pattern);

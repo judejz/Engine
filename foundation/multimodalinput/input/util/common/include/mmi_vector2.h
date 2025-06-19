@@ -279,6 +279,6 @@ bool Vector2<T>::IsNaN() const
 {
     return IsNan(data_[0]) || IsNan(data_[1]);
 }
-} // namespace Rosen
+} // namespace MMI
 } // namespace OHOS
 #endif // RENDER_SERVICE_CLIENT_CORE_COMMON_RS_VECTOR2_H

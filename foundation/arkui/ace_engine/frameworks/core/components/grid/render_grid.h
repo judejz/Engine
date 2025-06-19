@@ -200,9 +200,9 @@ protected:
     bool triggerTouchUp_ = false;
     int32_t focusIndex_ = -1;
     int32_t focused_ = false;
-    ChildRelationsMap childRelations_; // Key:index Value:Relations
+    ChildRelationsMap childRelations_;          // Key:index Value:Relations
     std::map<int32_t, int32_t> indexPositions_; // Key:Child index Value:Grid
-    std::map<int32_t, int32_t> gridPositions_; // Key:Grid Value:Child index
+    std::map<int32_t, int32_t> gridPositions_;  // Key:Grid Value:Child index
 
     double totalMainSize_ = 0.0; // Width When vertical, Height when horizontal
     double mainSize_ = 0.0;

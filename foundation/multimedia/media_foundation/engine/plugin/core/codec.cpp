@@ -23,8 +23,7 @@ namespace Media {
 namespace Plugin {
 Codec::Codec(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<CodecPlugin> plugin)
     : Base(pkgVer, apiVer, plugin), codec_(std::move(plugin))
-{
-}
+{}
 
 Status Codec::QueueInputBuffer(const std::shared_ptr<Buffer>& inputBuffer, int32_t timeoutMs)
 {
@@ -42,22 +41,21 @@ Status Codec::Flush()
 }
 
 struct DataCallbackWrapper : DataCallback {
-DataCallbackWrapper(uint32_t pkgVersion, DataCallbackHelper* dataCallback)
-    : version(pkgVersion), dataCallbackHelper(dataCallback)
-{
-}
+    DataCallbackWrapper(uint32_t pkgVersion, DataCallbackHelper* dataCallback)
+        : version(pkgVersion), dataCallbackHelper(dataCallback)
+    {}
 
-~DataCallbackWrapper() override = default;
+    ~DataCallbackWrapper() override = default;
 
-void OnInputBufferDone(const std::shared_ptr<Buffer>& input) override
-{
-    dataCallbackHelper->OnInputBufferDone(input);
-}
+    void OnInputBufferDone(const std::shared_ptr<Buffer>& input) override
+    {
+        dataCallbackHelper->OnInputBufferDone(input);
+    }
 
-void OnOutputBufferDone(const std::shared_ptr<Buffer>& output) override
-{
-    dataCallbackHelper->OnOutputBufferDone(output);
-}
+    void OnOutputBufferDone(const std::shared_ptr<Buffer>& output) override
+    {
+        dataCallbackHelper->OnOutputBufferDone(output);
+    }
 
 private:
     MEDIA_UNUSED uint32_t version;

@@ -34,20 +34,21 @@ public:
     int32_t SetSpeed(float speed);
     float GetSpeed();
 
-    int32_t ChangeSpeedFor8Bit(uint8_t *buffer, int32_t bufferSize,
-        std::unique_ptr<uint8_t []> &outBuffer, int32_t &outBufferSize);
-    int32_t ChangeSpeedFor16Bit(uint8_t *buffer, int32_t bufferSize,
-        std::unique_ptr<uint8_t []> &outBuffer, int32_t &outBufferSize);
-    int32_t ChangeSpeedFor24Bit(uint8_t *buffer, int32_t bufferSize,
-        std::unique_ptr<uint8_t []> &outBuffer, int32_t &outBufferSize);
-    int32_t ChangeSpeedFor32Bit(uint8_t *buffer, int32_t bufferSize,
-        std::unique_ptr<uint8_t []> &outBuffer, int32_t &outBufferSize);
-    int32_t ChangeSpeedForFloat(float *buffer, int32_t bufferSize, float* outBuffer, int32_t &outBufferSize);
+    int32_t ChangeSpeedFor8Bit(
+        uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize);
+    int32_t ChangeSpeedFor16Bit(
+        uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize);
+    int32_t ChangeSpeedFor24Bit(
+        uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize);
+    int32_t ChangeSpeedFor32Bit(
+        uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize);
+    int32_t ChangeSpeedForFloat(float* buffer, int32_t bufferSize, float* outBuffer, int32_t& outBufferSize);
 
-    std::function<int32_t(uint8_t *, int32_t, std::unique_ptr<uint8_t []>&, int32_t&)> ChangeSpeedFunc;
+    std::function<int32_t(uint8_t*, int32_t, std::unique_ptr<uint8_t[]>&, int32_t&)> ChangeSpeedFunc;
 
-    int32_t ChangeSpeed(uint8_t *buffer, int32_t bufferSize,
-        std::unique_ptr<uint8_t []> &outBuffer, int32_t &outBufferSize);
+    int32_t ChangeSpeed(
+        uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize);
+
 private:
     float speed_ = 0.0f;
     size_t rate_;

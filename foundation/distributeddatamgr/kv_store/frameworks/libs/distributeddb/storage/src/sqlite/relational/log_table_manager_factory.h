@@ -30,5 +30,5 @@ private:
     LogTableManagerFactory() {}
     ~LogTableManagerFactory() {}
 };
-}
+} // namespace DistributedDB
 #endif // LOG_TABLE_MANAGER_FACTORY_H

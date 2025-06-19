@@ -114,8 +114,8 @@ void AceDataAbility::OnStart(const OHOS::AAFwk::Want& want, sptr<AAFwk::SessionI
     options.hapPath = moduleInfo->hapPath;
     options.workerPath = workerPath;
 
-    Platform::PaContainer::CreateContainer(abilityId_, this, options,
-        std::make_unique<DataPlatformEventCallback>([this]() { TerminateAbility(); }));
+    Platform::PaContainer::CreateContainer(
+        abilityId_, this, options, std::make_unique<DataPlatformEventCallback>([this]() { TerminateAbility(); }));
     Platform::PaContainer::AddAssetPath(abilityId_, packagePathStr, moduleInfo->hapPath, assetBasePathStr);
 
     // run data ability
@@ -137,16 +137,15 @@ int32_t AceDataAbility::Insert(const Uri& uri, const NativeRdb::ValuesBucket& va
 }
 
 std::shared_ptr<NativeRdb::AbsSharedResultSet> AceDataAbility::Query(
-    const Uri& uri, const std::vector<std::string>& columns,
-    const NativeRdb::DataAbilityPredicates& predicates)
+    const Uri& uri, const std::vector<std::string>& columns, const NativeRdb::DataAbilityPredicates& predicates)
 {
     LOGI("AceDataAbility Query called");
     auto resultSet = Platform::PaContainer::Query(abilityId_, uri, columns, predicates);
     return resultSet;
 }
 
-int32_t AceDataAbility::Update(const Uri& uri, const NativeRdb::ValuesBucket& value,
-    const NativeRdb::DataAbilityPredicates& predicates)
+int32_t AceDataAbility::Update(
+    const Uri& uri, const NativeRdb::ValuesBucket& value, const NativeRdb::DataAbilityPredicates& predicates)
 {
     LOGI("AceDataAbility Update called");
     int32_t ret = Platform::PaContainer::Update(abilityId_, uri, value, predicates);
@@ -209,8 +208,8 @@ Uri AceDataAbility::DenormalizeUri(const Uri& uri)
     return ret;
 }
 
-std::shared_ptr<AppExecFwk::PacMap> AceDataAbility::Call(const Uri& uri,
-    const std::string& method, const std::string& arg, const AppExecFwk::PacMap& pacMap)
+std::shared_ptr<AppExecFwk::PacMap> AceDataAbility::Call(
+    const Uri& uri, const std::string& method, const std::string& arg, const AppExecFwk::PacMap& pacMap)
 {
     std::shared_ptr<AppExecFwk::PacMap> ret = Platform::PaContainer::Call(abilityId_, uri, method, arg, pacMap);
     return ret;

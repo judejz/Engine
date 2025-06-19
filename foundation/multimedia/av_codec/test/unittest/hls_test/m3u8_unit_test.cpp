@@ -93,7 +93,7 @@ HWTEST_F(M3u8UnitTest, UPDATE_FROM_TAGS_TEST, TestSize.Level1)
     EXPECT_EQ(m3u8.files_.size(), 0);
     m3u8.isDecryptAble_ = false;
     m3u8.UpdateFromTags(tags);
-    
+
     //
     EXPECT_TRUE(m3u8.bLive_);
     EXPECT_EQ(m3u8.files_.size(), 0);
@@ -107,7 +107,7 @@ HWTEST_F(M3u8UnitTest, TEST_CONSTRUCTOR_WITH_NULL_KEY_AND_IV, TestSize.Level1)
     EXPECT_EQ(fragment.sequence_, 1);
     EXPECT_EQ(fragment.discont_, false);
     //
-    
+
     for (int i = 0; i < static_cast<int>(MAX_LOOP); i++) {
         EXPECT_NE(fragment.iv_[i], -1);
         EXPECT_NE(fragment.key_[i], -1);
@@ -117,8 +117,8 @@ HWTEST_F(M3u8UnitTest, TEST_CONSTRUCTOR_WITH_NULL_KEY_AND_IV, TestSize.Level1)
 HWTEST_F(M3u8UnitTest, TEST_CONSTRUCTOR_WITH_VALID_KEY_AND_IV, TestSize.Level1)
 {
     M3U8Fragment m3u8("http://example.com", 10.0, 1, false);
-    uint8_t key[MAX_LOOP] = {1, 2, 3, 4, 5};
-    uint8_t iv[MAX_LOOP] = {6, 7, 8, 9, 10};
+    uint8_t key[MAX_LOOP] = { 1, 2, 3, 4, 5 };
+    uint8_t iv[MAX_LOOP] = { 6, 7, 8, 9, 10 };
     M3U8Fragment fragment(m3u8, key, iv);
     EXPECT_EQ(fragment.uri_, "http://example.com");
     EXPECT_EQ(fragment.duration_, 10.0);
@@ -137,10 +137,10 @@ HWTEST_F(M3u8UnitTest, TEST_CONSTRUCTOR, TestSize.Level1)
     // check url
     EXPECT_EQ(m3u8.uri_, "http://example.com/test.m3u8");
 
-    //check name
+    // check name
     EXPECT_EQ(m3u8.name_, "Test M3U8");
 
-    //check updaters map
+    // check updaters map
     EXPECT_FALSE(m3u8.tagUpdatersMap_.empty());
 }
 
@@ -151,10 +151,10 @@ HWTEST_F(M3u8UnitTest, TEST_EMPTY_URI, TestSize.Level1)
     // check url
     EXPECT_EQ(m3u8.uri_, "");
 
-    //check name
+    // check name
     EXPECT_EQ(m3u8.name_, "Test M3U8");
 
-    //check updaters map
+    // check updaters map
     EXPECT_FALSE(m3u8.tagUpdatersMap_.empty());
 }
 
@@ -165,10 +165,10 @@ HWTEST_F(M3u8UnitTest, TEST_EMPTY_NAME, TestSize.Level1)
     // check url
     EXPECT_EQ(m3u8.uri_, "http://example.com/test.m3u8");
 
-    //check name
+    // check name
     EXPECT_EQ(m3u8.name_, "");
 
-    //check updaters map
+    // check updaters map
     EXPECT_FALSE(m3u8.tagUpdatersMap_.empty());
 }
 
@@ -177,11 +177,11 @@ HWTEST_F(M3u8UnitTest, GET_EXT_INF_TEST, TestSize.Level1)
 {
     M3U8 m3u8("http://example.com/test.m3u8", "");
     auto tag = std::make_shared<AttributesTag>(HlsTag::EXTXDISCONTINUITY, "123");
-    auto attr1 =  std::make_shared<Attribute>("DURATION", "3.5");
+    auto attr1 = std::make_shared<Attribute>("DURATION", "3.5");
     tag->AddAttribute(attr1);
     double duration;
     m3u8.GetExtInf(tag, duration);
-    //check name
+    // check name
     EXPECT_DOUBLE_EQ(3.5, duration);
 }
 
@@ -189,7 +189,7 @@ HWTEST_F(M3u8UnitTest, PARSE_KEY_METHOD_ATTRIBUTE, TestSize.Level1)
 {
     M3U8 m3u8("http://example.com/test.m3u8", "");
     auto tag = std::make_shared<AttributesTag>(HlsTag::EXTXDISCONTINUITY, "123");
-    auto attr1 =  std::make_shared<Attribute>("METHOD", "AES-128");
+    auto attr1 = std::make_shared<Attribute>("METHOD", "AES-128");
     tag->AddAttribute(attr1);
     m3u8.ParseKey(tag);
     EXPECT_EQ(*m3u8.method_, "AES-128");
@@ -199,7 +199,7 @@ HWTEST_F(M3u8UnitTest, PARSE_KEY_URI_ATTRIBUTE, TestSize.Level1)
 {
     M3U8 m3u8("http://example.com/test.m3u8", "");
     auto tag = std::make_shared<AttributesTag>(HlsTag::EXTXDISCONTINUITY, "123");
-    auto attr1 =  std::make_shared<Attribute>("URI", "http://example.com/key.bin");
+    auto attr1 = std::make_shared<Attribute>("URI", "http://example.com/key.bin");
     tag->AddAttribute(attr1);
     m3u8.ParseKey(tag);
     EXPECT_EQ(*m3u8.keyUri_, "http://example.com/key.bin");
@@ -209,10 +209,10 @@ HWTEST_F(M3u8UnitTest, PARSE_KEY_IV_ATTRIBUTE, TestSize.Level1)
 {
     M3U8 m3u8("http://example.com/test.m3u8", "");
     auto tag = std::make_shared<AttributesTag>(HlsTag::EXTXDISCONTINUITY, "123");
-    auto attr1 =  std::make_shared<Attribute>("IV", "0x12345678");
+    auto attr1 = std::make_shared<Attribute>("IV", "0x12345678");
     tag->AddAttribute(attr1);
     m3u8.ParseKey(tag);
-    uint8_t vec[4] {0x12, 0x34, 0x56, 0x78};
+    uint8_t vec[4] { 0x12, 0x34, 0x56, 0x78 };
     EXPECT_NE(m3u8.iv_, vec);
 }
 
@@ -223,14 +223,14 @@ HWTEST_F(M3u8UnitTest, PARSE_KEY_NO_ATTRIBUTE, TestSize.Level1)
     m3u8.ParseKey(tag);
     EXPECT_EQ(m3u8.method_, nullptr);
     EXPECT_EQ(m3u8.keyUri_, nullptr);
-    uint8_t vec[4] {0, 0, 0, 0};
+    uint8_t vec[4] { 0, 0, 0, 0 };
     EXPECT_NE(m3u8.iv_, vec);
 }
 
 HWTEST_F(M3u8UnitTest, SAVE_DATA_VALID_DATA, TestSize.Level1)
 {
     M3U8 m3u8("http://example.com/test.m3u8", "");
-    uint8_t data[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    uint8_t data[10] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
     uint32_t len = 10;
 
     bool result = m3u8.SaveData(data, len);
@@ -243,7 +243,7 @@ HWTEST_F(M3u8UnitTest, SAVE_DATA_VALID_DATA, TestSize.Level1)
 HWTEST_F(M3u8UnitTest, SAVE_DATA_INVALID_DATA, TestSize.Level1)
 {
     M3U8 m3u8("http://example.com/test.m3u8", "");
-    uint8_t data[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    uint8_t data[10] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
     uint32_t len = 10;
 
     bool result = m3u8.SaveData(data, len);
@@ -315,7 +315,7 @@ HWTEST_F(M3u8UnitTest, SET_DRM_INFOS, TestSize.Level1)
     EXPECT_TRUE(m3u8.localDrmInfos_.empty());
 
     // test new drm info
-    std::vector<uint8_t> pssh = {1, 2, 3, 4, 5};
+    std::vector<uint8_t> pssh = { 1, 2, 3, 4, 5 };
     drmInfo.insert(std::make_pair("uuid1", pssh));
     m3u8.StoreDrmInfos(drmInfo);
     EXPECT_EQ(1, m3u8.localDrmInfos_.size());
@@ -328,7 +328,7 @@ HWTEST_F(M3u8UnitTest, SET_DRM_INFOS, TestSize.Level1)
     EXPECT_EQ(pssh, m3u8.localDrmInfos_.begin()->second);
 
     // test diff drm info
-    std::vector<uint8_t> pssh2 = {6, 7, 8, 9, 10};
+    std::vector<uint8_t> pssh2 = { 6, 7, 8, 9, 10 };
     drmInfo.insert(std::make_pair("uuid1", pssh2));
     m3u8.StoreDrmInfos(drmInfo);
     EXPECT_EQ(2, m3u8.localDrmInfos_.size());
@@ -427,7 +427,7 @@ HWTEST_F(M3u8UnitTest, ParseKeyTest, TestSize.Level1)
 
 HWTEST_F(M3u8UnitTest, SaveDataTest, TestSize.Level1)
 {
-    uint8_t data[] = {0x01, 0x02, 0x03, 0x04};
+    uint8_t data[] = { 0x01, 0x02, 0x03, 0x04 };
     bool result = testM3u8->SaveData(data, sizeof(data));
     ASSERT_TRUE(result);
 
@@ -457,7 +457,7 @@ HWTEST_F(M3u8UnitTest, StoreDrmInfosTest, TestSize.Level1)
     std::multimap<std::string, std::vector<uint8_t>> drmInfo = { { "uuid1", { 1, 2, 3 } }, { "uuid2", { 4, 5, 6 } } };
     testM3u8->StoreDrmInfos(drmInfo);
     // 验证 localDrmInfos_ 是否正确包含了 drmInfo 的内容
-    for (const auto &item : drmInfo) {
+    for (const auto& item : drmInfo) {
         auto range = testM3u8->localDrmInfos_.equal_range(item.first);
         ASSERT_NE(range.first, testM3u8->localDrmInfos_.end());
         ASSERT_EQ(range.first->second, item.second);
@@ -472,4 +472,4 @@ HWTEST_F(M3u8UnitTest, ProcessDrmInfosTest, TestSize.Level1)
     ASSERT_EQ(testM3u8->isDecryptAble_, testM3u8->localDrmInfos_.empty());
 }
 
-}
+} // namespace OHOS::Media::Plugins::HttpPlugin

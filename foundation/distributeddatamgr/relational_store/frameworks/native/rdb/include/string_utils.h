@@ -23,11 +23,11 @@ namespace OHOS {
 namespace NativeRdb {
 class StringUtils {
 public:
-    static std::string SurroundWithQuote(const std::string &value, const std::string &quote);
+    static std::string SurroundWithQuote(const std::string& value, const std::string& quote);
     static std::string SurroundWithFunction(
-        const std::string &function, const std::string &separator, const std::vector<std::string> &array);
+        const std::string& function, const std::string& separator, const std::vector<std::string>& array);
 
-    static std::vector<std::string> Split(const std::string &str, const std::string &delim);
+    static std::vector<std::string> Split(const std::string& str, const std::string& delim);
     static std::string ExtractFilePath(const std::string& fileFullName);
     static std::string ExtractFileName(const std::string& fileFullName);
     static bool IsEmpty(std::string source)
@@ -35,7 +35,7 @@ public:
         return (source.empty());
     }
 
-    static std::string Trim(const std::string &source)
+    static std::string Trim(const std::string& source)
     {
         if (source.empty()) {
             return "";

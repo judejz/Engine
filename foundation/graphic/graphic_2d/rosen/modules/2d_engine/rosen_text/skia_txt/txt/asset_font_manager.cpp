@@ -94,8 +94,7 @@ sk_sp<SkTypeface> AssetFontManager::onLegacyMakeTypeface(const char familyName[]
     return nullptr;
 }
 
-TestFontManager::TestFontManager(
-    std::unique_ptr<FontAssetProvider> fontProvider, std::vector<std::string> familyNames)
+TestFontManager::TestFontManager(std::unique_ptr<FontAssetProvider> fontProvider, std::vector<std::string> familyNames)
     : AssetFontManager(std::move(fontProvider)), testFontFamilyNames_(familyNames)
 {}
 

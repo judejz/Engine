@@ -29,8 +29,8 @@ std::vector<Entry> CreateEntries(const uint8_t* data, size_t size)
     auto count = static_cast<int>(std::min(size, size_t(1024)));
     for (int i = 1; i < count; i++) {
         Entry entry;
-        entry.key = std::vector<uint8_t> (data, data + i);
-        entry.value = std::vector<uint8_t> (data, data + size);
+        entry.key = std::vector<uint8_t>(data, data + i);
+        entry.value = std::vector<uint8_t>(data, data + size);
         entries.push_back(entry);
     }
     return entries;
@@ -42,11 +42,11 @@ void SingerVerReKey(const uint8_t* data, size_t size)
     // div 2 -> half
     passwd.SetValue(data, (size / 2));
 
-    KvStoreNbDelegate::Option nbOption = {true, false, true, CipherType::DEFAULT, passwd};
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
+    KvStoreNbDelegate::Option nbOption = { true, false, true, CipherType::DEFAULT, passwd };
+    KvStoreNbDelegate* kvNbDelegatePtr = nullptr;
 
-    g_kvManager.GetKvStore("distributed_nb_rekey_test", nbOption,
-        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate * kvNbDelegate) {
+    g_kvManager.GetKvStore(
+        "distributed_nb_rekey_test", nbOption, [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
             if (status == DBStatus::OK) {
                 kvNbDelegatePtr = kvNbDelegate;
             }
@@ -66,11 +66,11 @@ void MultiVerVerReKey(const uint8_t* data, size_t size)
     // div 2 -> half
     passwd.SetValue(data, (size / 2));
 
-    KvStoreNbDelegate::Option nbOption = {true, false, true, CipherType::DEFAULT, passwd};
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
+    KvStoreNbDelegate::Option nbOption = { true, false, true, CipherType::DEFAULT, passwd };
+    KvStoreNbDelegate* kvNbDelegatePtr = nullptr;
 
-    g_kvManager.GetKvStore("distributed_rekey_test", nbOption,
-        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate * kvNbDelegate) {
+    g_kvManager.GetKvStore(
+        "distributed_rekey_test", nbOption, [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
             if (status == DBStatus::OK) {
                 kvNbDelegatePtr = kvNbDelegate;
             }
@@ -84,7 +84,7 @@ void MultiVerVerReKey(const uint8_t* data, size_t size)
         g_kvManager.CloseKvStore(kvNbDelegatePtr);
     }
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -97,4 +97,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     DistributedDBToolsTest::RemoveTestDbFiles(config.dataDir);
     return 0;
 }
-

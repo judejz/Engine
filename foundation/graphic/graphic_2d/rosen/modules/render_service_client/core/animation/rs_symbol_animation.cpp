@@ -25,13 +25,13 @@ static const Vector2f CENTER_NODE_COORDINATE = { 0.5f, 0.5f }; // scale center n
 static const std::string SCALE_PROP_X = "sx";
 static const std::string SCALE_PROP_Y = "sy";
 static const std::string ALPHA_PROP = "alpha";
-static const size_t PROPERTIES = 2; // symbol animation property contains two values, change from one to the other
+static const size_t PROPERTIES = 2;       // symbol animation property contains two values, change from one to the other
 static const unsigned int PROP_START = 0; // symbol animation property contains two values, change from START to the END
-static const unsigned int PROP_END = 1; // symbol animation property contains two values, change from START to the END
+static const unsigned int PROP_END = 1;   // symbol animation property contains two values, change from START to the END
 static const unsigned int NODE_WIDTH = 2;
 static const unsigned int NODE_HEIGHT = 3;
 static const int INVALID_STATUS = -1; // invalid status label
-static const int APPEAR_STATUS = 1 ; // appear status label
+static const int APPEAR_STATUS = 1;   // appear status label
 
 namespace SymbolAnimation {
 template<typename T>
@@ -72,10 +72,10 @@ void CreateAnimationTimingCurve(const OHOS::Rosen::Drawing::DrawingCurveType typ
         float scaleMass = CurveArgsInMap("mass", curveArgs);
         float scaleStiffness = CurveArgsInMap("stiffness", curveArgs);
         float scaleDamping = CurveArgsInMap("damping", curveArgs);
-        curve = RSAnimationTimingCurve::CreateInterpolatingSpring(scaleMass, scaleStiffness, scaleDamping,
-                                                                  scaleVelocity);
+        curve =
+            RSAnimationTimingCurve::CreateInterpolatingSpring(scaleMass, scaleStiffness, scaleDamping, scaleVelocity);
     } else if (type == OHOS::Rosen::Drawing::DrawingCurveType::FRICTION ||
-        type == OHOS::Rosen::Drawing::DrawingCurveType::SHARP) {
+               type == OHOS::Rosen::Drawing::DrawingCurveType::SHARP) {
         float ctrlX1 = CurveArgsInMap("ctrlX1", curveArgs);
         float ctrlY1 = CurveArgsInMap("ctrlY1", curveArgs);
         float ctrlX2 = CurveArgsInMap("ctrlX2", curveArgs);
@@ -128,8 +128,7 @@ bool RSSymbolAnimation::SetSymbolAnimation(
 void RSSymbolAnimation::NodeProcessBeforeAnimation(
     const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig)
 {
-    if (symbolAnimationConfig->effectStrategy ==
-        Drawing::DrawingEffectStrategy::REPLACE_APPEAR) {
+    if (symbolAnimationConfig->effectStrategy == Drawing::DrawingEffectStrategy::REPLACE_APPEAR) {
         PopNodeFromReplaceList(symbolAnimationConfig->symbolSpanId);
         return;
     }
@@ -209,8 +208,7 @@ bool RSSymbolAnimation::SetReplaceAnimation(
     if (SetDisappearConfig(symbolAnimationConfig, disappearConfig)) {
         SetReplaceDisappear(disappearConfig);
     }
-    SetReplaceAppear(symbolAnimationConfig,
-        !rsNode_->replaceNodesSwapMap[INVALID_STATUS].empty());
+    SetReplaceAppear(symbolAnimationConfig, !rsNode_->replaceNodesSwapMap[INVALID_STATUS].empty());
     return true;
 }
 
@@ -237,8 +235,8 @@ bool RSSymbolAnimation::SetReplaceDisappear(
             continue;
         }
         auto canvasNode = rsNode_->canvasNodesListMap[symbolAnimationConfig->symbolSpanId][id];
-        SpliceAnimation(canvasNode, parameters[config.symbolNode.animationIndex],
-            Drawing::DrawingEffectStrategy::DISAPPEAR);
+        SpliceAnimation(
+            canvasNode, parameters[config.symbolNode.animationIndex], Drawing::DrawingEffectStrategy::DISAPPEAR);
     }
     {
         std::lock_guard<std::mutex> lock(rsNode_->childrenNodeLock_);
@@ -247,10 +245,8 @@ bool RSSymbolAnimation::SetReplaceDisappear(
     return true;
 }
 
-
 bool RSSymbolAnimation::SetReplaceAppear(
-    const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig,
-    bool isStartAnimation)
+    const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig, bool isStartAnimation)
 {
     auto nodeNum = symbolAnimationConfig->numNodes;
     if (nodeNum <= 0) {
@@ -258,27 +254,27 @@ bool RSSymbolAnimation::SetReplaceAppear(
     }
     auto symbolSpanId = symbolAnimationConfig->symbolSpanId;
     const auto& symbolFirstNode = symbolAnimationConfig->symbolNodes[0]; // calculate offset by the first node
-    Vector4f offsets = CalculateOffset(symbolFirstNode.symbolData.path_,
-        symbolFirstNode.nodeBoundary[0], symbolFirstNode.nodeBoundary[1]); // index 0 offsetX and 1 offsetY of layout
+    Vector4f offsets = CalculateOffset(symbolFirstNode.symbolData.path_, symbolFirstNode.nodeBoundary[0],
+        symbolFirstNode.nodeBoundary[1]); // index 0 offsetX and 1 offsetY of layout
     std::vector<std::vector<Drawing::DrawingPiecewiseParameter>> parameters;
     Drawing::DrawingEffectStrategy effectStrategy = Drawing::DrawingEffectStrategy::REPLACE_APPEAR;
-    bool res = GetAnimationGroupParameters(symbolAnimationConfig, parameters,
-        effectStrategy);
+    bool res = GetAnimationGroupParameters(symbolAnimationConfig, parameters, effectStrategy);
     for (uint32_t n = 0; n < nodeNum; n++) {
         auto& symbolNode = symbolAnimationConfig->symbolNodes[n];
         auto canvasNode = RSCanvasNode::Create();
         {
             std::lock_guard<std::mutex> lock(rsNode_->childrenNodeLock_);
             if (rsNode_->canvasNodesListMap.count(symbolSpanId) == 0) {
-                rsNode_->canvasNodesListMap.insert({symbolSpanId, {}});
+                rsNode_->canvasNodesListMap.insert({ symbolSpanId, {} });
             }
             rsNode_->canvasNodesListMap[symbolSpanId].insert((std::make_pair(canvasNode->GetId(), canvasNode)));
-            AnimationNodeConfig appearNodeConfig = {.symbolNode = symbolNode,
-                                                    .animationIndex = symbolNode.animationIndex};
+            AnimationNodeConfig appearNodeConfig = { .symbolNode = symbolNode,
+                .animationIndex = symbolNode.animationIndex };
             rsNode_->replaceNodesSwapMap[APPEAR_STATUS].insert((std::make_pair(canvasNode->GetId(), appearNodeConfig)));
         }
-        if (!SetSymbolGeometry(canvasNode, Vector4f(offsets[0], offsets[1], // 0: offsetX of newNode 1: offsetY
-            symbolNode.nodeBoundary[NODE_WIDTH], symbolNode.nodeBoundary[NODE_HEIGHT]))) {
+        if (!SetSymbolGeometry(
+                canvasNode, Vector4f(offsets[0], offsets[1], // 0: offsetX of newNode 1: offsetY
+                                symbolNode.nodeBoundary[NODE_WIDTH], symbolNode.nodeBoundary[NODE_HEIGHT]))) {
             continue;
         }
         rsNode_->AddChild(canvasNode, -1);
@@ -300,14 +296,11 @@ void RSSymbolAnimation::InitSupportAnimationTable()
 {
     // Init public animation list
     if (publicSupportAnimations_.empty()) {
-        publicSupportAnimations_ = {Drawing::DrawingEffectStrategy::BOUNCE,
-                                    Drawing::DrawingEffectStrategy::APPEAR,
-                                    Drawing::DrawingEffectStrategy::DISAPPEAR,
-                                    Drawing::DrawingEffectStrategy::SCALE};
+        publicSupportAnimations_ = { Drawing::DrawingEffectStrategy::BOUNCE, Drawing::DrawingEffectStrategy::APPEAR,
+            Drawing::DrawingEffectStrategy::DISAPPEAR, Drawing::DrawingEffectStrategy::SCALE };
     }
     if (upAndDownSupportAnimations_.empty()) {
-        upAndDownSupportAnimations_ = {Drawing::DrawingEffectStrategy::BOUNCE,
-                                       Drawing::DrawingEffectStrategy::SCALE};
+        upAndDownSupportAnimations_ = { Drawing::DrawingEffectStrategy::BOUNCE, Drawing::DrawingEffectStrategy::SCALE };
     }
 }
 
@@ -331,17 +324,13 @@ bool RSSymbolAnimation::GetAnimationGroupParameters(
     animationLevelNum = animationLevelNum + 1;
 
     // get animation group paramaters
-    if (std::count(upAndDownSupportAnimations_.begin(), upAndDownSupportAnimations_.end(),
-        effectStrategy) != 0) {
-        parameters = Drawing::HmSymbolConfigOhos::GetGroupParameters(
-            Drawing::DrawingAnimationType(effectStrategy),
-            static_cast<uint16_t>(animationLevelNum),
-            symbolAnimationConfig->animationMode, symbolAnimationConfig->commonSubType);
+    if (std::count(upAndDownSupportAnimations_.begin(), upAndDownSupportAnimations_.end(), effectStrategy) != 0) {
+        parameters = Drawing::HmSymbolConfigOhos::GetGroupParameters(Drawing::DrawingAnimationType(effectStrategy),
+            static_cast<uint16_t>(animationLevelNum), symbolAnimationConfig->animationMode,
+            symbolAnimationConfig->commonSubType);
     } else {
-        parameters = Drawing::HmSymbolConfigOhos::GetGroupParameters(
-            Drawing::DrawingAnimationType(effectStrategy),
-            static_cast<uint16_t>(animationLevelNum),
-            symbolAnimationConfig->animationMode);
+        parameters = Drawing::HmSymbolConfigOhos::GetGroupParameters(Drawing::DrawingAnimationType(effectStrategy),
+            static_cast<uint16_t>(animationLevelNum), symbolAnimationConfig->animationMode);
     }
     if (parameters.empty()) {
         return false;
@@ -353,8 +342,8 @@ bool RSSymbolAnimation::ChooseAnimation(const std::shared_ptr<RSNode>& rsNode,
     std::vector<Drawing::DrawingPiecewiseParameter>& parameters,
     const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig)
 {
-    if (std::count(publicSupportAnimations_.begin(),
-        publicSupportAnimations_.end(), symbolAnimationConfig->effectStrategy) != 0) {
+    if (std::count(publicSupportAnimations_.begin(), publicSupportAnimations_.end(),
+            symbolAnimationConfig->effectStrategy) != 0) {
         SpliceAnimation(rsNode, parameters, symbolAnimationConfig->effectStrategy);
         return true;
     }
@@ -398,8 +387,9 @@ bool RSSymbolAnimation::SetPublicAnimation(
             }
             rsNode_->canvasNodesListMap[symbolSpanId][canvasNode->GetId()] = canvasNode;
         }
-        if (!SetSymbolGeometry(canvasNode, Vector4f(offsets[0], offsets[1], // 0: offsetX of newNode 1: offsetY
-            symbolNode.nodeBoundary[NODE_WIDTH], symbolNode.nodeBoundary[NODE_HEIGHT]))) {
+        if (!SetSymbolGeometry(
+                canvasNode, Vector4f(offsets[0], offsets[1], // 0: offsetX of newNode 1: offsetY
+                                symbolNode.nodeBoundary[NODE_WIDTH], symbolNode.nodeBoundary[NODE_HEIGHT]))) {
             return false;
         }
         rsNode_->AddChild(canvasNode, -1);
@@ -454,8 +444,7 @@ void RSSymbolAnimation::SetNodePivot(const std::shared_ptr<RSNode>& rsNode)
 }
 
 void RSSymbolAnimation::SpliceAnimation(const std::shared_ptr<RSNode>& rsNode,
-    std::vector<Drawing::DrawingPiecewiseParameter>& parameters,
-    const Drawing::DrawingEffectStrategy& effectStrategy)
+    std::vector<Drawing::DrawingPiecewiseParameter>& parameters, const Drawing::DrawingEffectStrategy& effectStrategy)
 {
     if (rsNode == nullptr) {
         ROSEN_LOGD("RsNode is null, failed to SpliceAnimation.");
@@ -465,7 +454,7 @@ void RSSymbolAnimation::SpliceAnimation(const std::shared_ptr<RSNode>& rsNode,
         effectStrategy == Drawing::DrawingEffectStrategy::APPEAR) {
         AppearAnimation(rsNode, parameters);
     } else if (effectStrategy == Drawing::DrawingEffectStrategy::BOUNCE ||
-        effectStrategy == Drawing::DrawingEffectStrategy::SCALE) {
+               effectStrategy == Drawing::DrawingEffectStrategy::SCALE) {
         BounceAnimation(rsNode, parameters);
     } else {
         return;
@@ -538,8 +527,8 @@ void RSSymbolAnimation::GroupDrawing(const std::shared_ptr<RSCanvasNode>& canvas
     }
 
     // drawing a symbol or a path group
-    auto recordingCanvas = canvasNode->BeginRecording(symbolNode.nodeBoundary[NODE_WIDTH],
-                                                      symbolNode.nodeBoundary[NODE_HEIGHT]);
+    auto recordingCanvas =
+        canvasNode->BeginRecording(symbolNode.nodeBoundary[NODE_WIDTH], symbolNode.nodeBoundary[NODE_HEIGHT]);
     if (isMultiLayer) {
         DrawPathOnCanvas(recordingCanvas, symbolNode, offsets);
     } else {
@@ -578,7 +567,7 @@ void RSSymbolAnimation::DrawPathOnCanvas(
         brush.SetBlendMode(Drawing::BlendMode::CLEAR);
         pen.SetBlendMode(Drawing::BlendMode::CLEAR);
     }
-    for (auto& pathInfo: symbolNode.pathsInfo) {
+    for (auto& pathInfo : symbolNode.pathsInfo) {
         SetIconProperty(brush, pen, pathInfo.color);
         pathInfo.path.Offset(offsets[2], offsets[3]); // index 2 offsetX 3 offsetY
         recordingCanvas->AttachBrush(brush);
@@ -646,8 +635,7 @@ bool RSSymbolAnimation::SetKeyframeAlphaAnimation(const std::shared_ptr<RSNode>&
     return true;
 }
 
-bool RSSymbolAnimation::GetKeyframeAlphaAnimationParas(
-    std::vector<Drawing::DrawingPiecewiseParameter>& oneGroupParas,
+bool RSSymbolAnimation::GetKeyframeAlphaAnimationParas(std::vector<Drawing::DrawingPiecewiseParameter>& oneGroupParas,
     uint32_t& totalDuration, std::vector<float>& timePercents)
 {
     if (oneGroupParas.empty()) {
@@ -658,8 +646,8 @@ bool RSSymbolAnimation::GetKeyframeAlphaAnimationParas(
     for (size_t i = 0; i < oneGroupParas.size(); i++) {
         int interval = 0;
         if (i + 1 < oneGroupParas.size()) {
-            interval = oneGroupParas[i + 1].delay -
-                       (static_cast<int>(oneGroupParas[i].duration) + oneGroupParas[i].delay);
+            interval =
+                oneGroupParas[i + 1].delay - (static_cast<int>(oneGroupParas[i].duration) + oneGroupParas[i].delay);
         } else {
             interval = 0;
         }
@@ -697,8 +685,7 @@ bool RSSymbolAnimation::CalcTimePercents(std::vector<float>& timePercents, const
         int interval = 0; // Interval between two animations
         duration = duration + oneGroupParas[i].duration;
         SymbolAnimation::CalcOneTimePercent(timePercents, totalDuration, duration);
-        interval = oneGroupParas[i + 1].delay -
-                   (static_cast<int>(oneGroupParas[i].duration) + oneGroupParas[i].delay);
+        interval = oneGroupParas[i + 1].delay - (static_cast<int>(oneGroupParas[i].duration) + oneGroupParas[i].delay);
         if (interval < 0) {
             return false;
         }
@@ -753,8 +740,7 @@ std::shared_ptr<RSAnimation> RSSymbolAnimation::KeyframeAlphaSymbolAnimation(con
  * @return true if add scale modifer success
  */
 bool RSSymbolAnimation::AddScaleBaseModifier(const std::shared_ptr<RSNode>& rsNode,
-    Drawing::DrawingPiecewiseParameter& scaleParameter,
-    std::shared_ptr<RSAnimatableProperty<Vector2f>>& scaleProperty)
+    Drawing::DrawingPiecewiseParameter& scaleParameter, std::shared_ptr<RSAnimatableProperty<Vector2f>>& scaleProperty)
 {
     // validation input
     if (rsNode == nullptr) {
@@ -770,8 +756,8 @@ bool RSSymbolAnimation::AddScaleBaseModifier(const std::shared_ptr<RSNode>& rsNo
 
     SetNodePivot(rsNode);
 
-    const Vector2f scaleValueBegin = {scaleParameter.properties[SCALE_PROP_X][0],
-        scaleParameter.properties[SCALE_PROP_Y][0]};
+    const Vector2f scaleValueBegin = { scaleParameter.properties[SCALE_PROP_X][0],
+        scaleParameter.properties[SCALE_PROP_Y][0] };
 
     bool isCreate = SymbolAnimation::CreateOrSetModifierValue(scaleProperty, scaleValueBegin);
     if (!isCreate) {
@@ -800,8 +786,8 @@ void RSSymbolAnimation::ScaleAnimationBase(std::shared_ptr<RSAnimatableProperty<
         return;
     }
 
-    const Vector2f scaleValueEnd = {scaleParameter.properties[SCALE_PROP_X][PROP_END],
-        scaleParameter.properties[SCALE_PROP_Y][PROP_END]};
+    const Vector2f scaleValueEnd = { scaleParameter.properties[SCALE_PROP_X][PROP_END],
+        scaleParameter.properties[SCALE_PROP_Y][PROP_END] };
 
     // set animation curve and protocol
     RSAnimationTimingCurve scaleCurve;

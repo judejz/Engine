@@ -38,18 +38,17 @@ int32_t AVMuxerCapiMock::Stop()
     return OH_AVMuxer_Stop(muxer_);
 }
 
-int32_t AVMuxerCapiMock::AddTrack(int32_t &trackIndex, std::shared_ptr<FormatMock> &trackFormat)
+int32_t AVMuxerCapiMock::AddTrack(int32_t& trackIndex, std::shared_ptr<FormatMock>& trackFormat)
 {
     auto formatMock = std::static_pointer_cast<AVFormatCapiMock>(trackFormat);
     return OH_AVMuxer_AddTrack(muxer_, &trackIndex, formatMock->GetFormat());
 }
 
-int32_t AVMuxerCapiMock::WriteSample(uint32_t trackIndex,
-    const uint8_t *sample, const OH_AVCodecBufferAttr &info)
+int32_t AVMuxerCapiMock::WriteSample(uint32_t trackIndex, const uint8_t* sample, const OH_AVCodecBufferAttr& info)
 {
     int32_t ret = AV_ERR_NO_MEMORY;
-    OH_AVMemory *avSample = OH_AVMemory_Create(info.size);
-    uint8_t *data = OH_AVMemory_GetAddr(avSample);
+    OH_AVMemory* avSample = OH_AVMemory_Create(info.size);
+    uint8_t* data = OH_AVMemory_GetAddr(avSample);
     int32_t size = OH_AVMemory_GetSize(avSample);
     if (memcpy_s(data, size, sample, info.size) == EOK) {
         OH_AVCodecBufferAttr bufferAttr;
@@ -63,7 +62,7 @@ int32_t AVMuxerCapiMock::WriteSample(uint32_t trackIndex,
     return ret;
 }
 
-int32_t AVMuxerCapiMock::WriteSampleBuffer(uint32_t trackIndex, const OH_AVBuffer *sample)
+int32_t AVMuxerCapiMock::WriteSampleBuffer(uint32_t trackIndex, const OH_AVBuffer* sample)
 {
     if (muxer_ != nullptr) {
         return OH_AVMuxer_WriteSampleBuffer(muxer_, trackIndex, sample);

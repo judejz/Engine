@@ -21,32 +21,30 @@
 
 namespace DistributedDB {
 namespace {
-    const std::string CLEAR_SQL = "DELETE FROM data;";
-    const std::string SELECT_SQL = "SELECT value FROM data WHERE key=?;";
-    const std::string SELECT_BATCH_SQL =
-        "SELECT key, value FROM data WHERE key>=? AND key<=? ORDER BY key ASC;";
-    const std::string INSERT_SQL = "INSERT OR REPLACE INTO data VALUES(?,?);";
-    const std::string DELETE_SQL = "DELETE FROM data WHERE key=?;";
+const std::string CLEAR_SQL = "DELETE FROM data;";
+const std::string SELECT_SQL = "SELECT value FROM data WHERE key=?;";
+const std::string SELECT_BATCH_SQL = "SELECT key, value FROM data WHERE key>=? AND key<=? ORDER BY key ASC;";
+const std::string INSERT_SQL = "INSERT OR REPLACE INTO data VALUES(?,?);";
+const std::string DELETE_SQL = "DELETE FROM data WHERE key=?;";
 
-    const int BIND_KEY_INDEX = 1;
-    const int BIND_VAL_INDEX = 2;
+const int BIND_KEY_INDEX = 1;
+const int BIND_VAL_INDEX = 2;
 
-    const int SELECT_BIND_KEY_INDEX = 1; // index of the binding key index for select one entry.
+const int SELECT_BIND_KEY_INDEX = 1; // index of the binding key index for select one entry.
 
-    const int SELECT_RESULT_KEY_INDEX = 0;
-    const int SELECT_RESULT_VAL_INDEX = 1;
-}
+const int SELECT_RESULT_KEY_INDEX = 0;
+const int SELECT_RESULT_VAL_INDEX = 1;
+} // namespace
 
-SQLiteLocalStorageExecutor::SQLiteLocalStorageExecutor(sqlite3 *dbHandle, bool writable, bool isMemDb)
+SQLiteLocalStorageExecutor::SQLiteLocalStorageExecutor(sqlite3* dbHandle, bool writable, bool isMemDb)
     : SQLiteStorageExecutor(dbHandle, writable, isMemDb)
 {}
 
-SQLiteLocalStorageExecutor::~SQLiteLocalStorageExecutor()
-{}
+SQLiteLocalStorageExecutor::~SQLiteLocalStorageExecutor() {}
 
-int SQLiteLocalStorageExecutor::Get(const Key &key, Value &value) const
+int SQLiteLocalStorageExecutor::Get(const Key& key, Value& value) const
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, SELECT_SQL, statement);
     if (errCode != E_OK) {
         return CheckCorruptedStatus(errCode);
@@ -78,10 +76,9 @@ int SQLiteLocalStorageExecutor::Clear()
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteLocalStorageExecutor::GetEntries(const Key &keyPrefix,
-    std::vector<Entry> &entries) const
+int SQLiteLocalStorageExecutor::GetEntries(const Key& keyPrefix, std::vector<Entry>& entries) const
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, SELECT_BATCH_SQL, statement);
     if (errCode != E_OK) {
         return CheckCorruptedStatus(errCode);
@@ -127,13 +124,13 @@ END:
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteLocalStorageExecutor::PutBatch(const std::vector<Entry> &entries)
+int SQLiteLocalStorageExecutor::PutBatch(const std::vector<Entry>& entries)
 {
     if (entries.empty()) {
         return -E_INVALID_ARGS;
     }
 
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         // first argument is key and second argument is value.
         int errCode = Put(entry.key, entry.value);
         if (errCode != E_OK) {
@@ -145,7 +142,7 @@ int SQLiteLocalStorageExecutor::PutBatch(const std::vector<Entry> &entries)
     return E_OK;
 }
 
-int SQLiteLocalStorageExecutor::DeleteBatch(const std::vector<Key> &keys)
+int SQLiteLocalStorageExecutor::DeleteBatch(const std::vector<Key>& keys)
 {
     if (keys.empty()) {
         return -E_INVALID_ARGS;
@@ -153,7 +150,7 @@ int SQLiteLocalStorageExecutor::DeleteBatch(const std::vector<Key> &keys)
 
     bool isAllNoExisted = true;
 
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         int errCode = Delete(key);
         if (errCode != E_OK && errCode != -E_NOT_FOUND) {
             return CheckCorruptedStatus(errCode);
@@ -188,9 +185,9 @@ int SQLiteLocalStorageExecutor::RollBack()
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteLocalStorageExecutor::Put(const Key &key, const Value &value)
+int SQLiteLocalStorageExecutor::Put(const Key& key, const Value& value)
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, INSERT_SQL, statement);
     if (errCode != E_OK) {
         return CheckCorruptedStatus(errCode);
@@ -220,9 +217,9 @@ END:
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteLocalStorageExecutor::Delete(const Key &key)
+int SQLiteLocalStorageExecutor::Delete(const Key& key)
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, DELETE_SQL, statement);
     if (errCode != E_OK) {
         LOGE("Failed to get the delete statememt.");

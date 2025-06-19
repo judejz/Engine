@@ -30,10 +30,7 @@
 
 namespace OHOS::Ace::NG {
 
-enum RectHeightPolicy {
-    COVER_TEXT,
-    COVER_LINE
-};
+enum RectHeightPolicy { COVER_TEXT, COVER_LINE };
 
 class LeadingMarginSize {
 public:

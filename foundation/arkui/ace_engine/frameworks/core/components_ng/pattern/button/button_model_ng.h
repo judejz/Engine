@@ -21,15 +21,14 @@
 
 namespace OHOS::Ace::NG {
 class ButtonConfiguration : public CommonConfiguration {
-    public:
-        ButtonConfiguration(const std::string& label, bool pressed, bool enabled)
-            : CommonConfiguration(enabled), label_(label), pressed_(pressed)
-        {}
-        std::string label_;
-        bool pressed_;
+public:
+    ButtonConfiguration(const std::string& label, bool pressed, bool enabled)
+        : CommonConfiguration(enabled), label_(label), pressed_(pressed)
+    {}
+    std::string label_;
+    bool pressed_;
 };
-using ButtonMakeCallback =
-    std::function<RefPtr<FrameNode>(const ButtonConfiguration& buttonConfiguration)>;
+using ButtonMakeCallback = std::function<RefPtr<FrameNode>(const ButtonConfiguration& buttonConfiguration)>;
 class ACE_EXPORT ButtonModelNG : public OHOS::Ace::ButtonModel {
 public:
     void SetFontSize(const Dimension& fontSize) override;

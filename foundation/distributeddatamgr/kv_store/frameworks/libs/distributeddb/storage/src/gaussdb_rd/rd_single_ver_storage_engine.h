@@ -31,28 +31,28 @@ public:
     RdSingleVerStorageEngine();
     ~RdSingleVerStorageEngine() override;
 
-    int InitRdStorageEngine(const StorageEngineAttr &poolSize, const OpenDbProperties &option,
-        const std::string &identifier = std::string());
+    int InitRdStorageEngine(const StorageEngineAttr& poolSize, const OpenDbProperties& option,
+        const std::string& identifier = std::string());
 
 protected:
-    int CreateNewExecutor(bool isWrite, StorageExecutor *&handle) override;
+    int CreateNewExecutor(bool isWrite, StorageExecutor*& handle) override;
 
 private:
     int PreCreateExecutor(bool isWrite);
 
-    int GetExistedSecOption(SecurityOption &secOption) const;
+    int GetExistedSecOption(SecurityOption& secOption) const;
 
-    int CheckDatabaseSecOpt(const SecurityOption &secOption) const;
+    int CheckDatabaseSecOpt(const SecurityOption& secOption) const;
 
     int CreateNewDirsAndSetSecOpt() const;
 
-    int TryToOpenMainDatabase(bool isWrite, GRD_DB *&db);
+    int TryToOpenMainDatabase(bool isWrite, GRD_DB*& db);
 
-    int GetDbHandle(bool isWrite, const SecurityOption &secOpt, GRD_DB *&dbHandle);
+    int GetDbHandle(bool isWrite, const SecurityOption& secOpt, GRD_DB*& dbHandle);
 
-    int OpenGrdDb(const OpenDbProperties &option, GRD_DB *&db);
+    int OpenGrdDb(const OpenDbProperties& option, GRD_DB*& db);
 
-    int IndexPreLoad(GRD_DB *&db, const char *collectionName);
+    int IndexPreLoad(GRD_DB*& db, const char* collectionName);
 
     std::atomic<bool> crcCheck_ = false;
 };

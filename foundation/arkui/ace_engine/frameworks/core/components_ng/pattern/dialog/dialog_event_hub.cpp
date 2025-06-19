@@ -30,8 +30,7 @@ void DialogEventHub::FireSuccessEvent(int32_t buttonIdx)
     CHECK_NULL_VOID(onSuccess_);
     auto pipelineContext = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipelineContext);
-    pipelineContext->GetTaskExecutor()->PostTask(
-        [onSuccess = onSuccess_, buttonIdx] { onSuccess(0, buttonIdx); },
+    pipelineContext->GetTaskExecutor()->PostTask([onSuccess = onSuccess_, buttonIdx] { onSuccess(0, buttonIdx); },
         TaskExecutor::TaskType::JS, "ArkUIDialogSuccessEvent");
 }
 

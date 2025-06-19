@@ -23,10 +23,10 @@ namespace OHOS {
 namespace Media {
 class TransCoderServiceProxy : public IRemoteProxy<IStandardTransCoderService>, public NoCopyable {
 public:
-    explicit TransCoderServiceProxy(const sptr<IRemoteObject> &impl);
+    explicit TransCoderServiceProxy(const sptr<IRemoteObject>& impl);
     virtual ~TransCoderServiceProxy();
 
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
+    int32_t SetListenerObject(const sptr<IRemoteObject>& object) override;
     int32_t SetVideoEncoder(VideoCodecFormat encoder) override;
     int32_t SetVideoSize(int32_t width, int32_t height) override;
     int32_t SetVideoEncodingBitRate(int32_t rate) override;

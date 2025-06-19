@@ -16,10 +16,7 @@
 #include "virtual_cloud_syncer.h"
 
 namespace DistributedDB {
-VirtualCloudSyncer::VirtualCloudSyncer(std::shared_ptr<StorageProxy> storageProxy)
-    : CloudSyncer(storageProxy)
-{
-}
+VirtualCloudSyncer::VirtualCloudSyncer(std::shared_ptr<StorageProxy> storageProxy) : CloudSyncer(storageProxy) {}
 
 int VirtualCloudSyncer::DoDownload(CloudSyncer::TaskId taskId, bool isFirstDownload)
 {
@@ -33,7 +30,7 @@ int VirtualCloudSyncer::DoDownload(CloudSyncer::TaskId taskId, bool isFirstDownl
     return CloudSyncer::DoDownload(taskId, isFirstDownload);
 }
 
-int VirtualCloudSyncer::DoDownloadInNeed(const CloudTaskInfo &taskInfo, const bool needUpload, bool isFirstDownload)
+int VirtualCloudSyncer::DoDownloadInNeed(const CloudTaskInfo& taskInfo, const bool needUpload, bool isFirstDownload)
 {
     if (!doDownload_) {
         LOGI("[VirtualCloudSyncer] download just return ok");
@@ -63,12 +60,12 @@ void VirtualCloudSyncer::SetSyncAction(bool doDownload, bool doUpload)
     doUpload_ = doUpload;
 }
 
-void VirtualCloudSyncer::SetDownloadFunc(const std::function<int()> &function)
+void VirtualCloudSyncer::SetDownloadFunc(const std::function<int()>& function)
 {
     downloadFunc_ = function;
 }
 
-void VirtualCloudSyncer::SetDownloadInNeedFunc(const std::function<int()> &function)
+void VirtualCloudSyncer::SetDownloadInNeedFunc(const std::function<int()>& function)
 {
     downloadInNeedFunc_ = function;
 }
@@ -78,7 +75,7 @@ void VirtualCloudSyncer::SetTaskNeedUpload()
     currentContext_.isNeedUpload = true;
 }
 
-void VirtualCloudSyncer::SetUploadFunc(const std::function<int()> &function)
+void VirtualCloudSyncer::SetUploadFunc(const std::function<int()>& function)
 {
     uploadFunc_ = function;
 }
@@ -96,8 +93,7 @@ size_t VirtualCloudSyncer::GetQueueCount()
     return taskQueue_.size();
 }
 
-void VirtualCloudSyncer::SetCurrentTaskInfo(const SyncProcessCallback &callback,
-    CloudSyncer::TaskId taskId)
+void VirtualCloudSyncer::SetCurrentTaskInfo(const SyncProcessCallback& callback, CloudSyncer::TaskId taskId)
 {
     std::lock_guard<std::mutex> autoLock(dataLock_);
     currentContext_.currentTaskId = taskId;
@@ -107,8 +103,8 @@ void VirtualCloudSyncer::SetCurrentTaskInfo(const SyncProcessCallback &callback,
     cloudTaskInfos_[taskId] = taskInfo;
 }
 
-int VirtualCloudSyncer::CallTagStatusByStrategy(bool isExist, const DataInfoWithLog &localInfo,
-    const LogInfo &cloudInfo, OpType &strategyOpResult)
+int VirtualCloudSyncer::CallTagStatusByStrategy(
+    bool isExist, const DataInfoWithLog& localInfo, const LogInfo& cloudInfo, OpType& strategyOpResult)
 {
     SyncParam param;
     DataInfo dataInfo;
@@ -126,4 +122,4 @@ void VirtualCloudSyncer::PauseCurrentTask()
     cloudTaskInfos_[currentContext_.currentTaskId].pause = true;
     LOGD("[CloudSyncer] Mark taskId %" PRIu64 " paused success", currentContext_.currentTaskId);
 }
-}
+} // namespace DistributedDB

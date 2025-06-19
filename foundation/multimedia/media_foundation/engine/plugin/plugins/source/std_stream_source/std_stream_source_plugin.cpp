@@ -22,10 +22,10 @@ namespace Media {
 namespace Plugin {
 namespace StdStreamSource {
 namespace {
-    constexpr uint32_t INIT_MEM_CNT = 10;
-    constexpr int32_t MEM_SIZE = 10240;
-    constexpr uint32_t MAX_MEM_CNT = 100;
-}
+constexpr uint32_t INIT_MEM_CNT = 10;
+constexpr int32_t MEM_SIZE = 10240;
+constexpr uint32_t MAX_MEM_CNT = 100;
+} // namespace
 std::shared_ptr<SourcePlugin> StdStreamSourcePluginCreator(const std::string& name)
 {
     return std::make_shared<StdStreamSourcePlugin>(name);
@@ -44,8 +44,7 @@ Status StdStreamSourceRegister(const std::shared_ptr<Register>& reg)
 
 PLUGIN_DEFINITION(StdStreamSource, LicenseType::APACHE_V2, StdStreamSourceRegister, [] {});
 
-StdStreamSourcePlugin::StdStreamSourcePlugin(std::string name)
-    : SourcePlugin(std::move(name))
+StdStreamSourcePlugin::StdStreamSourcePlugin(std::string name) : SourcePlugin(std::move(name))
 {
     MEDIA_LOG_D("ctor called");
     pool_ = std::make_shared<AVSharedMemoryPool>("pool");
@@ -125,12 +124,12 @@ Status StdStreamSourcePlugin::SetSource(std::shared_ptr<MediaSource> source)
     return Status::OK;
 }
 
-std::shared_ptr<Buffer> StdStreamSourcePlugin::WrapAVSharedMemory(const std::shared_ptr<AVSharedMemory>& avSharedMemory,
-                                                                  int32_t realLen)
+std::shared_ptr<Buffer> StdStreamSourcePlugin::WrapAVSharedMemory(
+    const std::shared_ptr<AVSharedMemory>& avSharedMemory, int32_t realLen)
 {
     std::shared_ptr<Buffer> buffer = std::make_shared<Buffer>();
-    std::shared_ptr<uint8_t> address = std::shared_ptr<uint8_t>(avSharedMemory->GetBase(),
-                                                                [avSharedMemory](uint8_t* ptr) { ptr = nullptr; });
+    std::shared_ptr<uint8_t> address =
+        std::shared_ptr<uint8_t>(avSharedMemory->GetBase(), [avSharedMemory](uint8_t* ptr) { ptr = nullptr; });
     buffer->WrapMemoryPtr(address, avSharedMemory->GetSize(), realLen);
     return buffer;
 }

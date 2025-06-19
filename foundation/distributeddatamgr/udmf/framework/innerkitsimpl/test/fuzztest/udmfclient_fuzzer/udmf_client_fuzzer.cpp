@@ -42,37 +42,24 @@ namespace OHOS {
 void AllocHapToken()
 {
     HapInfoParams info = {
-        .userID = 100,
-        .bundleName = "ohos.test.demo",
-        .instIndex = 0,
-        .appIDDesc = "ohos.test.demo"
+        .userID = 100, .bundleName = "ohos.test.demo", .instIndex = 0, .appIDDesc = "ohos.test.demo"
     };
 
-    HapPolicyParams policy = {
-        .apl = APL_NORMAL,
+    HapPolicyParams policy = { .apl = APL_NORMAL,
         .domain = "test.domain",
-        .permList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .bundleName = "ohos.test.demo",
-                .grantMode = 1,
-                .availableLevel = APL_NORMAL,
-                .label = "label",
-                .labelId = 1,
-                .description = "test",
-                .descriptionId = 1
-            }
-        },
-        .permStateList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .isGeneral = true,
-                .resDeviceID = {"local"},
-                .grantStatus = {PermissionState::PERMISSION_GRANTED},
-                .grantFlags = {1}
-            }
-        }
-    };
+        .permList = { { .permissionName = "ohos.permission.test",
+            .bundleName = "ohos.test.demo",
+            .grantMode = 1,
+            .availableLevel = APL_NORMAL,
+            .label = "label",
+            .labelId = 1,
+            .description = "test",
+            .descriptionId = 1 } },
+        .permStateList = { { .permissionName = "ohos.permission.test",
+            .isGeneral = true,
+            .resDeviceID = { "local" },
+            .grantStatus = { PermissionState::PERMISSION_GRANTED },
+            .grantFlags = { 1 } } } };
     auto tokenID = AccessTokenKit::AllocHapToken(info, policy);
     SetSelfTokenID(tokenID.tokenIDEx);
 }
@@ -82,9 +69,7 @@ void SetUpTestCase()
     AllocHapToken();
 }
 
-void TearDown()
-{
-}
+void TearDown() {}
 
 void SetNativeToken()
 {
@@ -109,15 +94,15 @@ void SetHapToken()
     SetSelfTokenID(tokenId);
 }
 
-void SetDataTextFuzz(const uint8_t *data, size_t size)
+void SetDataTextFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
     UnifiedData unifiedData;
-    CustomOption option = {.intention = Intention::UD_INTENTION_BUTT};
+    CustomOption option = { .intention = Intention::UD_INTENTION_BUTT };
     Text text;
     UDDetails details;
-    details.insert({skey, svalue});
+    details.insert({ skey, svalue });
     text.SetDetails(details);
     std::shared_ptr<UnifiedRecord> record = std::make_shared<Text>(text);
     unifiedData.AddRecord(record);
@@ -126,7 +111,7 @@ void SetDataTextFuzz(const uint8_t *data, size_t size)
 
     SetNativeToken();
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Privilege privilege;
     privilege.readPermission = "readPermission";
     privilege.writePermission = "writePermission";
@@ -138,15 +123,15 @@ void SetDataTextFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void SetDataPlainTextFuzz(const uint8_t *data, size_t size)
+void SetDataPlainTextFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
-    CustomOption option1 = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption option1 = { .intention = Intention::UD_INTENTION_DRAG };
     UnifiedData data1;
     PlainText plainText1;
     UDDetails details1;
-    details1.insert({skey, svalue});
+    details1.insert({ skey, svalue });
     plainText1.SetDetails(details1);
     plainText1.SetContent(svalue + "content");
     plainText1.SetAbstract(svalue + "abstract");
@@ -159,7 +144,7 @@ void SetDataPlainTextFuzz(const uint8_t *data, size_t size)
 
     SetNativeToken();
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Privilege privilege;
     privilege.readPermission = "readPermission";
     privilege.writePermission = "writePermission";
@@ -171,16 +156,16 @@ void SetDataPlainTextFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void SetDataHtmlFuzz(const uint8_t *data, size_t size)
+void SetDataHtmlFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
-    CustomOption option1 = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption option1 = { .intention = Intention::UD_INTENTION_DRAG };
     UnifiedData data1;
     std::string key;
     Html html1;
     UDDetails details1;
-    details1.insert({skey, svalue});
+    details1.insert({ skey, svalue });
     html1.SetDetails(details1);
     html1.SetHtmlContent(svalue + "htmlcontent");
     html1.SetPlainContent(svalue + "plainContent");
@@ -192,7 +177,7 @@ void SetDataHtmlFuzz(const uint8_t *data, size_t size)
 
     SetNativeToken();
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Privilege privilege;
     privilege.readPermission = "readPermission";
     privilege.writePermission = "writePermission";
@@ -204,16 +189,16 @@ void SetDataHtmlFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void SetDataLinkFuzz(const uint8_t *data, size_t size)
+void SetDataLinkFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
-    CustomOption option1 = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption option1 = { .intention = Intention::UD_INTENTION_DRAG };
     UnifiedData data1;
     std::string key;
     Link link1;
     UDDetails details1;
-    details1.insert({skey, svalue});
+    details1.insert({ skey, svalue });
     link1.SetDetails(details1);
     link1.SetUrl(svalue + "url");
     link1.SetDescription(svalue + "description");
@@ -225,7 +210,7 @@ void SetDataLinkFuzz(const uint8_t *data, size_t size)
 
     SetNativeToken();
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Privilege privilege;
     privilege.readPermission = "readPermission";
     privilege.writePermission = "writePermission";
@@ -237,10 +222,10 @@ void SetDataLinkFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void SetDataFileFuzz(const uint8_t *data, size_t size)
+void SetDataFileFuzz(const uint8_t* data, size_t size)
 {
     std::string svalue(data, data + size);
-    CustomOption option1 = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption option1 = { .intention = Intention::UD_INTENTION_DRAG };
     UnifiedData data1;
     std::string key;
     File file1;
@@ -255,7 +240,7 @@ void SetDataFileFuzz(const uint8_t *data, size_t size)
 
     SetNativeToken();
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Privilege privilege;
     privilege.readPermission = "readPermission";
     privilege.writePermission = "writePermission";
@@ -267,10 +252,10 @@ void SetDataFileFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void SetDataImageFuzz(const uint8_t *data, size_t size)
+void SetDataImageFuzz(const uint8_t* data, size_t size)
 {
     std::string svalue(data, data + size);
-    CustomOption option1 = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption option1 = { .intention = Intention::UD_INTENTION_DRAG };
     UnifiedData data1;
     std::string key;
     Image image1;
@@ -282,7 +267,7 @@ void SetDataImageFuzz(const uint8_t *data, size_t size)
 
     SetNativeToken();
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Privilege privilege;
     privilege.readPermission = "readPermission";
     privilege.writePermission = "writePermission";
@@ -294,10 +279,10 @@ void SetDataImageFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void SetDataVideoFuzz(const uint8_t *data, size_t size)
+void SetDataVideoFuzz(const uint8_t* data, size_t size)
 {
     std::string svalue(data, data + size);
-    CustomOption option1 = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption option1 = { .intention = Intention::UD_INTENTION_DRAG };
     UnifiedData data1;
     std::string key;
     Video video1;
@@ -309,7 +294,7 @@ void SetDataVideoFuzz(const uint8_t *data, size_t size)
 
     SetNativeToken();
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Privilege privilege;
     privilege.readPermission = "readPermission";
     privilege.writePermission = "writePermission";
@@ -321,16 +306,16 @@ void SetDataVideoFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void SetDataSystemDefinedRecordFuzz(const uint8_t *data, size_t size)
+void SetDataSystemDefinedRecordFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
-    CustomOption option1 = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption option1 = { .intention = Intention::UD_INTENTION_DRAG };
     UnifiedData data1;
     std::string key;
     SystemDefinedRecord systemDefinedRecord1;
     UDDetails details1;
-    details1.insert({skey, svalue});
+    details1.insert({ skey, svalue });
     systemDefinedRecord1.SetDetails(details1);
     std::shared_ptr<UnifiedRecord> record1 = std::make_shared<SystemDefinedRecord>(systemDefinedRecord1);
     data1.AddRecord(record1);
@@ -338,7 +323,7 @@ void SetDataSystemDefinedRecordFuzz(const uint8_t *data, size_t size)
 
     SetNativeToken();
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Privilege privilege;
     privilege.readPermission = "readPermission";
     privilege.writePermission = "writePermission";
@@ -350,16 +335,16 @@ void SetDataSystemDefinedRecordFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void SetDataSystemDefinedFormFuzz(const uint8_t *data, size_t size)
+void SetDataSystemDefinedFormFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
-    CustomOption option1 = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption option1 = { .intention = Intention::UD_INTENTION_DRAG };
     UnifiedData data1;
     std::string key;
     SystemDefinedForm systemDefinedForm1;
     UDDetails details1;
-    details1.insert({skey, svalue});
+    details1.insert({ skey, svalue });
     systemDefinedForm1.SetDetails(details1);
     auto formId = 123;
     systemDefinedForm1.SetFormId(formId);
@@ -378,7 +363,7 @@ void SetDataSystemDefinedFormFuzz(const uint8_t *data, size_t size)
 
     SetNativeToken();
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Privilege privilege;
     privilege.readPermission = "readPermission";
     privilege.writePermission = "writePermission";
@@ -390,16 +375,16 @@ void SetDataSystemDefinedFormFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void SetDataSystemDefinedAppItemFuzz(const uint8_t *data, size_t size)
+void SetDataSystemDefinedAppItemFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
-    CustomOption option1 = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption option1 = { .intention = Intention::UD_INTENTION_DRAG };
     UnifiedData data1;
     std::string key;
     SystemDefinedAppItem systemDefinedAppItem1;
     UDDetails details1;
-    details1.insert({skey, svalue});
+    details1.insert({ skey, svalue });
     systemDefinedAppItem1.SetDetails(details1);
     systemDefinedAppItem1.SetAppId(svalue + "appId");
     systemDefinedAppItem1.SetAppName(svalue + "appName");
@@ -419,7 +404,7 @@ void SetDataSystemDefinedAppItemFuzz(const uint8_t *data, size_t size)
 
     SetNativeToken();
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Privilege privilege;
     privilege.readPermission = "readPermission";
     privilege.writePermission = "writePermission";
@@ -431,18 +416,18 @@ void SetDataSystemDefinedAppItemFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void SetDataSystemDefinedPixelMapFuzz(const uint8_t *data, size_t size)
+void SetDataSystemDefinedPixelMapFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
-    CustomOption option1 = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption option1 = { .intention = Intention::UD_INTENTION_DRAG };
     UnifiedData data1;
     std::string key;
     SystemDefinedPixelMap systemDefinedPixelMap1;
     UDDetails details1;
-    details1.insert({skey, svalue});
+    details1.insert({ skey, svalue });
     systemDefinedPixelMap1.SetDetails(details1);
-    std::vector<uint8_t> rawData1 = {1, 2, 3, 4, 5};
+    std::vector<uint8_t> rawData1 = { 1, 2, 3, 4, 5 };
     systemDefinedPixelMap1.SetRawData(rawData1);
     std::shared_ptr<UnifiedRecord> record1 = std::make_shared<SystemDefinedPixelMap>(systemDefinedPixelMap1);
     data1.AddRecord(record1);
@@ -450,7 +435,7 @@ void SetDataSystemDefinedPixelMapFuzz(const uint8_t *data, size_t size)
 
     SetNativeToken();
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Privilege privilege;
     privilege.readPermission = "readPermission";
     privilege.writePermission = "writePermission";
@@ -462,16 +447,16 @@ void SetDataSystemDefinedPixelMapFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void GetSummaryFuzz(const uint8_t *data, size_t size)
+void GetSummaryFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
-    CustomOption option1 = {.intention = Intention::UD_INTENTION_DRAG};
+    CustomOption option1 = { .intention = Intention::UD_INTENTION_DRAG };
     UnifiedData UData;
     std::string key;
 
     UDDetails details;
-    details.insert({skey, svalue});
+    details.insert({ skey, svalue });
 
     Text text;
     text.SetDetails(details);
@@ -515,14 +500,14 @@ void GetSummaryFuzz(const uint8_t *data, size_t size)
 
     UdmfClient::GetInstance().SetData(option1, UData, key);
 
-    QueryOption option2 = {.key = key};
+    QueryOption option2 = { .key = key };
     Summary summary;
     UdmfClient::GetInstance().GetSummary(option2, summary);
     UnifiedData data2;
     UdmfClient::GetInstance().GetData(option2, data2);
 }
 
-void GetBatchDataByKeyFuzz(const uint8_t *data, size_t size)
+void GetBatchDataByKeyFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     CustomOption option1 = { .intention = UD_INTENTION_DATA_HUB };
@@ -544,7 +529,7 @@ void GetBatchDataByKeyFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetBatchData(option3, dataSet3);
 }
 
-void GetBatchDataByIntentionFuzz(const uint8_t *data, size_t size)
+void GetBatchDataByIntentionFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     CustomOption option1 = { .intention = UD_INTENTION_DATA_HUB };
@@ -562,7 +547,7 @@ void GetBatchDataByIntentionFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().GetBatchData(option2, dataSet);
 }
 
-void DeleteDataByKeyFuzz(const uint8_t *data, size_t size)
+void DeleteDataByKeyFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     CustomOption option1 = { .intention = UD_INTENTION_DATA_HUB };
@@ -584,7 +569,7 @@ void DeleteDataByKeyFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().DeleteData(option3, dataSet3);
 }
 
-void DeleteDataByIntentionFuzz(const uint8_t *data, size_t size)
+void DeleteDataByIntentionFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     CustomOption option1 = { .intention = UD_INTENTION_DATA_HUB };
@@ -602,7 +587,7 @@ void DeleteDataByIntentionFuzz(const uint8_t *data, size_t size)
     UdmfClient::GetInstance().DeleteData(option2, dataSet);
 }
 
-void UpdateDataFuzz(const uint8_t *data, size_t size)
+void UpdateDataFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     CustomOption option1 = { .intention = UD_INTENTION_DATA_HUB };
@@ -629,10 +614,10 @@ void UpdateDataFuzz(const uint8_t *data, size_t size)
     QueryOption option3 = { .key = skey };
     UdmfClient::GetInstance().UpdateData(option3, data3);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::SetUpTestCase();

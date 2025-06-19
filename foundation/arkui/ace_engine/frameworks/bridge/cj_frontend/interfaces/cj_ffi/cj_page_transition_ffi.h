@@ -21,8 +21,8 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-CJ_EXPORT void FfiPageTransitionEnterCreate(int type, int duration, char *curve, int delay);
-CJ_EXPORT void FfiPageTransitionExitCreate(int type, int duration, char *curve, int delay);
+CJ_EXPORT void FfiPageTransitionEnterCreate(int type, int duration, char* curve, int delay);
+CJ_EXPORT void FfiPageTransitionExitCreate(int type, int duration, char* curve, int delay);
 CJ_EXPORT void FfiPageTransitionSlideEffect(int slideEffect);
 CJ_EXPORT void FfiPageTransitionTranslate(double x, double y, double z);
 CJ_EXPORT void FfiPageTransitionScalePointer(double x, double y, double z, double centerX, double centerY);

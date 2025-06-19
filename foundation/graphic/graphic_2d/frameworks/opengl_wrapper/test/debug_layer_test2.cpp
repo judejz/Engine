@@ -20,12 +20,12 @@
 #include "wrapper_log.h"
 
 namespace {
-constexpr const char *MY_LOG_TAG = "DebugLayerTest2";
+constexpr const char* MY_LOG_TAG = "DebugLayerTest2";
 }
 static GetNextLayerAddr gGetNextLayerAddr = nullptr;
-static void *gFuncTbl = nullptr;
+static void* gFuncTbl = nullptr;
 
-static void *GetNextLayerProc(const char *name)
+static void* GetNextLayerProc(const char* name)
 {
     if (gGetNextLayerAddr && gFuncTbl) {
         return gGetNextLayerAddr(gFuncTbl, name);
@@ -53,16 +53,16 @@ static bool EglSwapBuffers(EGLDisplay dpy, EGLSurface surface)
     return EGL_NO_DISPLAY;
 }
 
-__eglMustCastToProperFunctionPointerType DebugLayerInitialize(const void *funcTbl, GetNextLayerAddr getAddr)
+__eglMustCastToProperFunctionPointerType DebugLayerInitialize(const void* funcTbl, GetNextLayerAddr getAddr)
 {
     WLOGD("-%{public}s-", MY_LOG_TAG);
-    gFuncTbl = const_cast<void *>(funcTbl);
+    gFuncTbl = const_cast<void*>(funcTbl);
     gGetNextLayerAddr = getAddr;
     return nullptr;
 }
 
-__eglMustCastToProperFunctionPointerType DebugLayerGetProcAddr(const char *name,
-    __eglMustCastToProperFunctionPointerType next)
+__eglMustCastToProperFunctionPointerType DebugLayerGetProcAddr(
+    const char* name, __eglMustCastToProperFunctionPointerType next)
 {
     WLOGD("-%{public}s- ===name[%{public}s]===", MY_LOG_TAG, name);
     std::string func(name);

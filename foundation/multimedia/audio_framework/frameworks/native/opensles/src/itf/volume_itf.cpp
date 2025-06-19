@@ -22,27 +22,27 @@ static SLresult SetVolumeLevel(SLVolumeItf self, SLmillibel level)
     if (self == nullptr) {
         return SL_RESULT_PARAMETER_INVALID;
     }
-    IVolume *thiz = (IVolume *)self;
+    IVolume* thiz = (IVolume*)self;
     AudioPlayerAdapter::GetInstance()->SetVolumeLevelAdapter(thiz->mId, level);
     return SL_RESULT_SUCCESS;
 }
 
-static SLresult GetVolumeLevel(SLVolumeItf self, SLmillibel *level)
+static SLresult GetVolumeLevel(SLVolumeItf self, SLmillibel* level)
 {
     if (self == nullptr || level == nullptr) {
         return SL_RESULT_PARAMETER_INVALID;
     }
-    IVolume *thiz = (IVolume *)self;
+    IVolume* thiz = (IVolume*)self;
     AudioPlayerAdapter::GetInstance()->GetVolumeLevelAdapter(thiz->mId, level);
     return SL_RESULT_SUCCESS;
 }
 
-static SLresult GetMaxVolumeLevel(SLVolumeItf self, SLmillibel *maxLevel)
+static SLresult GetMaxVolumeLevel(SLVolumeItf self, SLmillibel* maxLevel)
 {
     if (self == nullptr || maxLevel == nullptr) {
         return SL_RESULT_PARAMETER_INVALID;
     }
-    IVolume *thiz = (IVolume *)self;
+    IVolume* thiz = (IVolume*)self;
     AudioPlayerAdapter::GetInstance()->GetMaxVolumeLevelAdapter(thiz->mId, maxLevel);
     return SL_RESULT_SUCCESS;
 }
@@ -52,7 +52,7 @@ static SLresult SetMute(SLVolumeItf self, SLboolean state)
     return SL_RESULT_FEATURE_UNSUPPORTED;
 }
 
-static SLresult GetMute(SLVolumeItf self, SLboolean *state)
+static SLresult GetMute(SLVolumeItf self, SLboolean* state)
 {
     return SL_RESULT_FEATURE_UNSUPPORTED;
 }
@@ -62,7 +62,7 @@ static SLresult EnableStereoPosition(SLVolumeItf self, SLboolean enable)
     return SL_RESULT_FEATURE_UNSUPPORTED;
 }
 
-static SLresult IsEnabledStereoPosition(SLVolumeItf self, SLboolean *pEnable)
+static SLresult IsEnabledStereoPosition(SLVolumeItf self, SLboolean* pEnable)
 {
     return SL_RESULT_FEATURE_UNSUPPORTED;
 }
@@ -72,26 +72,17 @@ static SLresult SetStereoPosition(SLVolumeItf self, SLpermille stereoPosition)
     return SL_RESULT_FEATURE_UNSUPPORTED;
 }
 
-static SLresult GetStereoPosition(SLVolumeItf self, SLpermille *pStereoPosition)
+static SLresult GetStereoPosition(SLVolumeItf self, SLpermille* pStereoPosition)
 {
     return SL_RESULT_FEATURE_UNSUPPORTED;
 }
 
-static const struct SLVolumeItf_ VolumeItf = {
-    SetVolumeLevel,
-    GetVolumeLevel,
-    GetMaxVolumeLevel,
-    SetMute,
-    GetMute,
-    EnableStereoPosition,
-    IsEnabledStereoPosition,
-    SetStereoPosition,
-    GetStereoPosition
-};
+static const struct SLVolumeItf_ VolumeItf = { SetVolumeLevel, GetVolumeLevel, GetMaxVolumeLevel, SetMute, GetMute,
+    EnableStereoPosition, IsEnabledStereoPosition, SetStereoPosition, GetStereoPosition };
 
-void IVolumeInit(void *self, SLuint32 id)
+void IVolumeInit(void* self, SLuint32 id)
 {
-    IVolume *thiz = (IVolume *) self;
+    IVolume* thiz = (IVolume*)self;
     thiz->mItf = &VolumeItf;
     thiz->mId = id;
 }

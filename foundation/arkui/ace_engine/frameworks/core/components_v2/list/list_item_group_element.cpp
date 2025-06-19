@@ -77,8 +77,8 @@ void ListItemGroupElement::OnPostFlush()
     ReleaseRedundantComposeIds();
 }
 
-RefPtr<Element> ListItemGroupElement::OnUpdateElement(const RefPtr<Element>& element,
-    const RefPtr<Component>& component)
+RefPtr<Element> ListItemGroupElement::OnUpdateElement(
+    const RefPtr<Element>& element, const RefPtr<Component>& component)
 {
     return UpdateChild(element, component);
 }

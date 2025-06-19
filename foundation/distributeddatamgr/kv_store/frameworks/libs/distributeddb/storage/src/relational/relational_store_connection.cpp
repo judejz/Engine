@@ -17,18 +17,15 @@
 #include "db_errno.h"
 
 namespace DistributedDB {
-RelationalStoreConnection::RelationalStoreConnection() : isExclusive_(false)
-{}
+RelationalStoreConnection::RelationalStoreConnection() : isExclusive_(false) {}
 
-RelationalStoreConnection::RelationalStoreConnection(IRelationalStore *store)
-    : store_(store), isExclusive_(false)
-{}
+RelationalStoreConnection::RelationalStoreConnection(IRelationalStore* store) : store_(store), isExclusive_(false) {}
 
-int RelationalStoreConnection::Pragma(int cmd, void *parameter)
+int RelationalStoreConnection::Pragma(int cmd, void* parameter)
 {
-    (void) cmd;
-    (void) parameter;
+    (void)cmd;
+    (void)parameter;
     return E_OK;
 }
-}
+} // namespace DistributedDB
 #endif

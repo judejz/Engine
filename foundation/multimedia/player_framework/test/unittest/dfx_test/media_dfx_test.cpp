@@ -24,9 +24,9 @@ using namespace testing::ext;
 using namespace OHOS::Media;
 
 namespace {
-    constexpr uint32_t TEST_UID_ID_1 = 1;
-    constexpr int32_t ERROR_CODE = 5;
-}
+constexpr uint32_t TEST_UID_ID_1 = 1;
+constexpr int32_t ERROR_CODE = 5;
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -43,7 +43,7 @@ HWTEST_F(MediaDfxTest, CREATE_MEDIA_INFO, TestSize.Level1)
     uint64_t instanceId = 1;
     int32_t ret = CreateMediaInfo(CallType::AVPLAYER, TEST_UID_ID_1, instanceId);
     ASSERT_EQ(ret, MSERR_OK);
-    
+
     std::shared_ptr<Meta> meta = std::make_shared<Meta>();
     meta->SetData(Tag::SCREEN_CAPTURE_ERR_MSG, "SCREEN_CAPTURE_ERR_MSG");
     meta->SetData(Tag::SCREEN_CAPTURE_ERR_CODE, ERROR_CODE);
@@ -59,7 +59,7 @@ HWTEST_F(MediaDfxTest, CREATE_MEDIA_INFO_1, TestSize.Level1)
     uint64_t instanceId = 1;
     int32_t ret = CreateMediaInfo(CallType::AVPLAYER, TEST_UID_ID_1, instanceId);
     ASSERT_EQ(ret, MSERR_OK);
-    
+
     std::shared_ptr<Meta> meta = std::make_shared<Meta>();
     meta->SetData(Tag::SCREEN_CAPTURE_ERR_MSG, "SCREEN_CAPTURE_ERR_MSG");
     meta->SetData(Tag::SCREEN_CAPTURE_ERR_CODE, ERROR_CODE);
@@ -80,7 +80,7 @@ HWTEST_F(MediaDfxTest, CREATE_MEDIA_INFO_2, TestSize.Level1)
     uint64_t instanceId = 1;
     int32_t ret = CreateMediaInfo(CallType::AVPLAYER, TEST_UID_ID_1, instanceId);
     ASSERT_EQ(ret, MSERR_OK);
-    
+
     std::shared_ptr<Meta> meta = std::make_shared<Meta>();
     meta->SetData(Tag::SCREEN_CAPTURE_ERR_MSG, "SCREEN_CAPTURE_ERR_MSG");
     meta->SetData(Tag::SCREEN_CAPTURE_ERR_CODE, ERROR_CODE);
@@ -115,5 +115,5 @@ HWTEST_F(MediaDfxTest, FAULT_SCREEN_CAPTURE_EVENT, TestSize.Level1)
     std::string errorMessage = "errorMessage";
     FaultScreenCaptureEventWrite(appName, instanceId, captureMode, dataMode, errorCode, errorMessage);
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

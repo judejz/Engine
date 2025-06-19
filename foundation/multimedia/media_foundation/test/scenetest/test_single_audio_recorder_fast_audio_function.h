@@ -49,7 +49,7 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastAudioFunction)
         return true;
     }
 
-    bool CheckTrackInfo(std::vector<OHOS::Media::Format> &audioTrack, AudioRecordSource recordSource)
+    bool CheckTrackInfo(std::vector<OHOS::Media::Format> & audioTrack, AudioRecordSource recordSource)
     {
         int32_t audioSampleRate;
         int32_t audioBitRate;
@@ -91,10 +91,10 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastAudioFunction)
 
     // file name: 44100_2_02.pcm,  44100 - sample rate, 2 - channel count, 02 - file index
     DATA_PROVIDER(pcmSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
 
     DATA_PROVIDER(pcm_2_22050_22050_Sources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/22050_2_01.pcm"), 22050, 2, 22050)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/22050_2_01.pcm"), 22050, 2, 22050)));
 
     // The recorder prepare fd source, start, stop, release
     // @test(data="pcmSources", tags=audio_record_fast)
@@ -384,4 +384,4 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastAudioFunction)
     }
 };
 
-#endif //HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_AUDIO_FUNCTION_H
+#endif // HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_AUDIO_FUNCTION_H

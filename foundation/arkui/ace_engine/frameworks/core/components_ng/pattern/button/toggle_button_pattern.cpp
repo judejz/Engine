@@ -34,7 +34,7 @@ constexpr int32_t TOUCH_DURATION = 100;
 constexpr int32_t TYPE_TOUCH = 0;
 constexpr int32_t TYPE_HOVER = 1;
 constexpr int32_t TYPE_CANCEL = 2;
-}
+} // namespace
 
 void ToggleButtonPattern::OnAttachToFrameNode()
 {

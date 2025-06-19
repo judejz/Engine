@@ -34,27 +34,27 @@ constexpr uint32_t S24LE_TO_BYTE = 3;
 constexpr uint32_t S32LE_TO_BYTE = 4;
 
 static std::map<std::string, uint32_t> layoutStrToChannels = {
-    {"CH_LAYOUT_MONO", LAYOUT_MONO_CHANNEL_ENUM},
-    {"CH_LAYOUT_STEREO", LAYOUT_STEREO_CHANNEL_ENUM},
-    {"CH_LAYOUT_5POINT1", LAYOUT_5POINT1_CHANNEL_ENUM},
-    {"CH_LAYOUT_QUAD", LAYOUT_QUAD_CHANNEL_ENUM},
-    {"CH_LAYOUT_7POINT1", LAYOUT_7POINT1_CHANNEL_ENUM},
+    { "CH_LAYOUT_MONO", LAYOUT_MONO_CHANNEL_ENUM },
+    { "CH_LAYOUT_STEREO", LAYOUT_STEREO_CHANNEL_ENUM },
+    { "CH_LAYOUT_5POINT1", LAYOUT_5POINT1_CHANNEL_ENUM },
+    { "CH_LAYOUT_QUAD", LAYOUT_QUAD_CHANNEL_ENUM },
+    { "CH_LAYOUT_7POINT1", LAYOUT_7POINT1_CHANNEL_ENUM },
 };
 
 static std::map<std::string, uint32_t> formatStrToEnum = {
-    {"s16le", S16LE_TO_BYTE},
-    {"s24le", S24LE_TO_BYTE},
-    {"s32le", S32LE_TO_BYTE},
+    { "s16le", S16LE_TO_BYTE },
+    { "s24le", S24LE_TO_BYTE },
+    { "s32le", S32LE_TO_BYTE },
 };
 
 static std::map<std::string, uint32_t> audioFlagStrToEnum = {
-    {"AUDIO_FLAG_NORMAL", AUDIO_FLAG_NORMAL},
-    {"AUDIO_FLAG_MMAP", AUDIO_FLAG_MMAP},
+    { "AUDIO_FLAG_NORMAL", AUDIO_FLAG_NORMAL },
+    { "AUDIO_FLAG_MMAP", AUDIO_FLAG_MMAP },
 };
 
 static std::map<std::string, uint32_t> audioUsageStrToEnum = {
-    {"AUDIO_USAGE_NORMAL", AUDIO_USAGE_NORMAL},
-    {"AUDIO_USAGE_VOIP", AUDIO_USAGE_VOIP},
+    { "AUDIO_USAGE_NORMAL", AUDIO_USAGE_NORMAL },
+    { "AUDIO_USAGE_VOIP", AUDIO_USAGE_VOIP },
 };
 
 bool AudioPolicyParser::LoadConfiguration()
@@ -76,7 +76,7 @@ bool AudioPolicyParser::LoadConfiguration()
 bool AudioPolicyParser::Parse()
 {
     AUDIO_INFO_LOG("Enter");
-    xmlNode *root = xmlDocGetRootElement(doc_);
+    xmlNode* root = xmlDocGetRootElement(doc_);
     if (root == nullptr) {
         AUDIO_ERR_LOG("xmlDocGetRootElement Failed");
         return false;
@@ -111,9 +111,9 @@ void AudioPolicyParser::Destroy()
     }
 }
 
-bool AudioPolicyParser::ParseInternal(xmlNode &node)
+bool AudioPolicyParser::ParseInternal(xmlNode& node)
 {
-    xmlNode *currNode = &node;
+    xmlNode* currNode = &node;
     for (; currNode; currNode = currNode->next) {
         if (XML_ELEMENT_NODE == currNode->type) {
             switch (GetXmlNodeTypeAsInt(*currNode)) {
@@ -138,9 +138,9 @@ bool AudioPolicyParser::ParseInternal(xmlNode &node)
     return true;
 }
 
-void AudioPolicyParser::ParseAdapters(xmlNode &node)
+void AudioPolicyParser::ParseAdapters(xmlNode& node)
 {
-    xmlNode *currNode = nullptr;
+    xmlNode* currNode = nullptr;
     currNode = node.xmlChildrenNode;
 
     while (currNode != nullptr) {
@@ -151,19 +151,19 @@ void AudioPolicyParser::ParseAdapters(xmlNode &node)
     }
 }
 
-void AudioPolicyParser::ConvertAdapterInfoToGroupInfo(std::unordered_map<std::string, std::string> &volumeGroupMap,
-    std::unordered_map<std::string, std::string> &interruptGroupMap)
+void AudioPolicyParser::ConvertAdapterInfoToGroupInfo(std::unordered_map<std::string, std::string>& volumeGroupMap,
+    std::unordered_map<std::string, std::string>& interruptGroupMap)
 {
-    for (auto &[sinkName, groupName] : volumeGroupMap_) {
+    for (auto& [sinkName, groupName] : volumeGroupMap_) {
         volumeGroupMap["Speaker"] = groupName;
     }
 
-    for (auto &[sinkName, groupName] : interruptGroupMap_) {
+    for (auto& [sinkName, groupName] : interruptGroupMap_) {
         interruptGroupMap["Speaker"] = groupName;
     }
 }
 
-void AudioPolicyParser::GetCommontAudioModuleInfo(PipeInfo &pipeInfo, AudioModuleInfo &audioModuleInfo)
+void AudioPolicyParser::GetCommontAudioModuleInfo(PipeInfo& pipeInfo, AudioModuleInfo& audioModuleInfo)
 {
     audioModuleInfo.role = pipeInfo.paPropRole_;
 
@@ -183,7 +183,7 @@ void AudioPolicyParser::GetCommontAudioModuleInfo(PipeInfo &pipeInfo, AudioModul
         audioModuleInfo.bufferSize = std::to_string((*pipeInfo.streamPropInfos_.begin()).bufferSize_);
     }
 
-    for (auto &config : pipeInfo.configInfos_) {
+    for (auto& config : pipeInfo.configInfos_) {
         if (config.name_ == "filePath") {
             audioModuleInfo.fileName = config.value_;
         }
@@ -205,7 +205,7 @@ ClassType AudioPolicyParser::GetClassTypeByAdapterType(AdaptersType adapterType)
         return ClassType::TYPE_FILE_IO;
     } else if (adapterType == AdaptersType::TYPE_USB) {
         return ClassType::TYPE_USB;
-    }  else if (adapterType == AdaptersType::TYPE_DP) {
+    } else if (adapterType == AdaptersType::TYPE_DP) {
         return ClassType::TYPE_DP;
     } else {
         return ClassType::TYPE_INVALID;
@@ -213,21 +213,19 @@ ClassType AudioPolicyParser::GetClassTypeByAdapterType(AdaptersType adapterType)
 }
 
 // LCOV_EXCL_STOP
-void AudioPolicyParser::GetOffloadAndOpenMicState(AudioAdapterInfo &adapterInfo,
-    bool &shouldEnableOffload)
+void AudioPolicyParser::GetOffloadAndOpenMicState(AudioAdapterInfo& adapterInfo, bool& shouldEnableOffload)
 {
-    for (auto &pipeInfo : adapterInfo.pipeInfos_) {
-        if (pipeInfo.paPropRole_ == MODULE_TYPE_SINK &&
-            pipeInfo.name_.find(MODULE_SINK_OFFLOAD) != std::string::npos) {
+    for (auto& pipeInfo : adapterInfo.pipeInfos_) {
+        if (pipeInfo.paPropRole_ == MODULE_TYPE_SINK && pipeInfo.name_.find(MODULE_SINK_OFFLOAD) != std::string::npos) {
             shouldEnableOffload = true;
         }
     }
 }
 
-std::string AudioPolicyParser::GetAudioModuleInfoName(std::string &pipeInfoName,
-    std::list<AudioPipeDeviceInfo> &deviceInfos)
+std::string AudioPolicyParser::GetAudioModuleInfoName(
+    std::string& pipeInfoName, std::list<AudioPipeDeviceInfo>& deviceInfos)
 {
-    for (auto &deviceInfo : deviceInfos) {
+    for (auto& deviceInfo : deviceInfos) {
         if (std::find(deviceInfo.supportPipes_.begin(), deviceInfo.supportPipes_.end(), pipeInfoName) !=
             deviceInfo.supportPipes_.end()) {
             return deviceInfo.name_;
@@ -239,7 +237,7 @@ std::string AudioPolicyParser::GetAudioModuleInfoName(std::string &pipeInfoName,
 // LCOV_EXCL_START
 void AudioPolicyParser::ConvertAdapterInfoToAudioModuleInfo()
 {
-    for (auto &[adapterType, adapterInfo] : adapterInfoMap_) {
+    for (auto& [adapterType, adapterInfo] : adapterInfoMap_) {
         std::list<AudioModuleInfo> audioModuleList = {};
         bool shouldEnableOffload = false;
         if (adapterType == AdaptersType::TYPE_PRIMARY) {
@@ -247,13 +245,13 @@ void AudioPolicyParser::ConvertAdapterInfoToAudioModuleInfo()
         }
 
         std::string currentRole = "";
-        for (auto &pipeInfo : adapterInfo.pipeInfos_) {
+        for (auto& pipeInfo : adapterInfo.pipeInfos_) {
             if (currentRole == pipeInfo.pipeRole_) {
                 continue;
             }
             currentRole = pipeInfo.pipeRole_;
-            CHECK_AND_CONTINUE_LOG(pipeInfo.name_.find(MODULE_SINK_OFFLOAD) == std::string::npos,
-                "skip offload out sink.");
+            CHECK_AND_CONTINUE_LOG(
+                pipeInfo.name_.find(MODULE_SINK_OFFLOAD) == std::string::npos, "skip offload out sink.");
             AudioModuleInfo audioModuleInfo = {};
             GetCommontAudioModuleInfo(pipeInfo, audioModuleInfo);
 
@@ -274,8 +272,8 @@ void AudioPolicyParser::ConvertAdapterInfoToAudioModuleInfo()
             audioModuleInfo.sinkLatency = globalConfigs_.globalPaConfigs_.sinkLatency_;
 
             shouldOpenMicSpeaker_ ? audioModuleInfo.OpenMicSpeaker = "1" : audioModuleInfo.OpenMicSpeaker = "0";
-            if (adapterType == AdaptersType::TYPE_PRIMARY &&
-                shouldEnableOffload && pipeInfo.paPropRole_ == MODULE_TYPE_SINK) {
+            if (adapterType == AdaptersType::TYPE_PRIMARY && shouldEnableOffload &&
+                pipeInfo.paPropRole_ == MODULE_TYPE_SINK) {
                 audioModuleInfo.offloadEnable = "1";
             }
             audioModuleList.push_back(audioModuleInfo);
@@ -293,7 +291,7 @@ void AudioPolicyParser::ConvertAdapterInfoToAudioModuleInfo()
     }
 }
 
-void AudioPolicyParser::ParseAdapter(xmlNode &node)
+void AudioPolicyParser::ParseAdapter(xmlNode& node)
 {
     std::string adapterName = ExtractPropertyValue("name", node);
     if (adapterName.empty()) {
@@ -308,7 +306,7 @@ void AudioPolicyParser::ParseAdapter(xmlNode &node)
     adapterInfo.adapterName_ = adapterName;
     adapterInfo.adaptersupportScene_ = ExtractPropertyValue("supportScene", node);
 
-    xmlNode *currNode = node.xmlChildrenNode;
+    xmlNode* currNode = node.xmlChildrenNode;
     while (currNode != nullptr) {
         if (currNode->type == XML_ELEMENT_NODE) {
             switch (GetAdapterTypeAsInt(*currNode)) {
@@ -328,9 +326,9 @@ void AudioPolicyParser::ParseAdapter(xmlNode &node)
     adapterInfoMap_[adaptersType] = adapterInfo;
 }
 
-void AudioPolicyParser::ParsePipes(xmlNode &node, AudioAdapterInfo &adapterInfo)
+void AudioPolicyParser::ParsePipes(xmlNode& node, AudioAdapterInfo& adapterInfo)
 {
-    xmlNode *currNode = node.xmlChildrenNode;
+    xmlNode* currNode = node.xmlChildrenNode;
     std::list<PipeInfo> pipeInfos;
 
     while (currNode != nullptr) {
@@ -347,7 +345,7 @@ void AudioPolicyParser::ParsePipes(xmlNode &node, AudioAdapterInfo &adapterInfo)
     adapterInfo.pipeInfos_ = pipeInfos;
 }
 
-void AudioPolicyParser::SplitChannelStringToSet(std::string &str, std::set<uint32_t> &result)
+void AudioPolicyParser::SplitChannelStringToSet(std::string& str, std::set<uint32_t>& result)
 {
     std::stringstream ss(str);
     std::string token;
@@ -357,9 +355,9 @@ void AudioPolicyParser::SplitChannelStringToSet(std::string &str, std::set<uint3
     }
 }
 
-void AudioPolicyParser::ParsePipeInfos(xmlNode &node, PipeInfo &pipeInfo)
+void AudioPolicyParser::ParsePipeInfos(xmlNode& node, PipeInfo& pipeInfo)
 {
-    xmlNode *currNode = node.xmlChildrenNode;
+    xmlNode* currNode = node.xmlChildrenNode;
     while (currNode != nullptr) {
         if (currNode->type == XML_ELEMENT_NODE) {
             switch (GetPipeInfoTypeAsInt(*currNode)) {
@@ -385,7 +383,7 @@ void AudioPolicyParser::ParsePipeInfos(xmlNode &node, PipeInfo &pipeInfo)
     }
 }
 
-AdapterType AudioPolicyParser::GetAdapterTypeAsInt(xmlNode &node)
+AdapterType AudioPolicyParser::GetAdapterTypeAsInt(xmlNode& node)
 {
     if (!xmlStrcmp(node.name, reinterpret_cast<const xmlChar*>("pipes"))) {
         return AdapterType::PIPES;
@@ -396,7 +394,7 @@ AdapterType AudioPolicyParser::GetAdapterTypeAsInt(xmlNode &node)
     }
 }
 
-PipeType AudioPolicyParser::GetPipeInfoTypeAsInt(xmlNode &node)
+PipeType AudioPolicyParser::GetPipeInfoTypeAsInt(xmlNode& node)
 {
     if (!xmlStrcmp(node.name, reinterpret_cast<const xmlChar*>("paProp"))) {
         return PipeType::PA_PROP;
@@ -409,9 +407,9 @@ PipeType AudioPolicyParser::GetPipeInfoTypeAsInt(xmlNode &node)
     }
 }
 
-void AudioPolicyParser::ParseStreamProps(xmlNode &node, PipeInfo &pipeInfo)
+void AudioPolicyParser::ParseStreamProps(xmlNode& node, PipeInfo& pipeInfo)
 {
-    xmlNode *currNode = node.xmlChildrenNode;
+    xmlNode* currNode = node.xmlChildrenNode;
     std::list<StreamPropInfo> streamPropInfos;
 
     while (currNode != nullptr) {
@@ -438,7 +436,8 @@ void AudioPolicyParser::ParseStreamProps(xmlNode &node, PipeInfo &pipeInfo)
                 streamPropInfo.bufferSize_ = (uint32_t)std::stoi(bufferSizeStr);
             } else {
                 streamPropInfo.bufferSize_ = formatStrToEnum[streamPropInfo.format_] * streamPropInfo.sampleRate_ *
-                    streamPropInfo.periodInMs_ * streamPropInfo.channelLayout_ / AUDIO_MS_PER_S;
+                                             streamPropInfo.periodInMs_ * streamPropInfo.channelLayout_ /
+                                             AUDIO_MS_PER_S;
             }
 
             streamPropInfos.push_back(streamPropInfo);
@@ -448,9 +447,9 @@ void AudioPolicyParser::ParseStreamProps(xmlNode &node, PipeInfo &pipeInfo)
     pipeInfo.streamPropInfos_ = streamPropInfos;
 }
 
-void AudioPolicyParser::ParseConfigs(xmlNode &node, PipeInfo &pipeInfo)
+void AudioPolicyParser::ParseConfigs(xmlNode& node, PipeInfo& pipeInfo)
 {
-    xmlNode *configNode = nullptr;
+    xmlNode* configNode = nullptr;
     configNode = node.xmlChildrenNode;
     std::list<ConfigInfo> configInfos;
 
@@ -470,7 +469,7 @@ void AudioPolicyParser::ParseConfigs(xmlNode &node, PipeInfo &pipeInfo)
     pipeInfo.configInfos_ = configInfos;
 }
 
-void AudioPolicyParser::HandleConfigFlagAndUsage(ConfigInfo &configInfo, PipeInfo &pipeInfo)
+void AudioPolicyParser::HandleConfigFlagAndUsage(ConfigInfo& configInfo, PipeInfo& pipeInfo)
 {
     if (configInfo.name_ == "flag") {
         auto it = audioFlagStrToEnum.find(configInfo.value_);
@@ -485,9 +484,9 @@ void AudioPolicyParser::HandleConfigFlagAndUsage(ConfigInfo &configInfo, PipeInf
     }
 }
 
-void AudioPolicyParser::ParseDevices(xmlNode &node, AudioAdapterInfo &adapterInfo)
+void AudioPolicyParser::ParseDevices(xmlNode& node, AudioAdapterInfo& adapterInfo)
 {
-    xmlNode *currNode = nullptr;
+    xmlNode* currNode = nullptr;
     currNode = node.xmlChildrenNode;
     std::list<AudioPipeDeviceInfo> deviceInfos = {};
 
@@ -507,18 +506,18 @@ void AudioPolicyParser::ParseDevices(xmlNode &node, AudioAdapterInfo &adapterInf
     adapterInfo.deviceInfos_ = deviceInfos;
 }
 
-void AudioPolicyParser::SplitStringToList(std::string &str, std::list<std::string> &result)
+void AudioPolicyParser::SplitStringToList(std::string& str, std::list<std::string>& result)
 {
-    char *token = std::strtok(&str[0], ",");
+    char* token = std::strtok(&str[0], ",");
     while (token != nullptr) {
         result.push_back(token);
         token = std::strtok(nullptr, ",");
     }
 }
 
-void AudioPolicyParser::ParseGroups(xmlNode &node, XmlNodeType type)
+void AudioPolicyParser::ParseGroups(xmlNode& node, XmlNodeType type)
 {
-    xmlNode *currNode = nullptr;
+    xmlNode* currNode = nullptr;
     currNode = node.xmlChildrenNode;
 
     while (currNode != nullptr) {
@@ -529,9 +528,9 @@ void AudioPolicyParser::ParseGroups(xmlNode &node, XmlNodeType type)
     }
 }
 
-void AudioPolicyParser::ParseGroup(xmlNode &node, XmlNodeType type)
+void AudioPolicyParser::ParseGroup(xmlNode& node, XmlNodeType type)
 {
-    xmlNode *currNode = nullptr;
+    xmlNode* currNode = nullptr;
     currNode = node.xmlChildrenNode;
 
     while (currNode != nullptr) {
@@ -543,9 +542,9 @@ void AudioPolicyParser::ParseGroup(xmlNode &node, XmlNodeType type)
     }
 }
 
-void AudioPolicyParser::ParseGroupSink(xmlNode &node, XmlNodeType type, std::string &groupName)
+void AudioPolicyParser::ParseGroupSink(xmlNode& node, XmlNodeType type, std::string& groupName)
 {
-    xmlNode *currNode = nullptr;
+    xmlNode* currNode = nullptr;
     currNode = node.xmlChildrenNode;
 
     while (currNode != nullptr) {
@@ -561,9 +560,9 @@ void AudioPolicyParser::ParseGroupSink(xmlNode &node, XmlNodeType type, std::str
     }
 }
 
-void AudioPolicyParser::ParseGlobalConfigs(xmlNode &node)
+void AudioPolicyParser::ParseGlobalConfigs(xmlNode& node)
 {
-    xmlNode *currNode = node.xmlChildrenNode;
+    xmlNode* currNode = node.xmlChildrenNode;
     while (currNode != nullptr) {
         if (currNode->type == XML_ELEMENT_NODE) {
             switch (GetGlobalConfigTypeAsInt(*currNode)) {
@@ -590,7 +589,7 @@ void AudioPolicyParser::ParseGlobalConfigs(xmlNode &node)
     }
 }
 
-GlobalConfigType AudioPolicyParser::GetGlobalConfigTypeAsInt(xmlNode &node)
+GlobalConfigType AudioPolicyParser::GetGlobalConfigTypeAsInt(xmlNode& node)
 {
     if (!xmlStrcmp(node.name, reinterpret_cast<const xmlChar*>("defaultOutput"))) {
         return GlobalConfigType::DEFAULT_OUTPUT;
@@ -605,9 +604,9 @@ GlobalConfigType AudioPolicyParser::GetGlobalConfigTypeAsInt(xmlNode &node)
     }
 }
 
-void AudioPolicyParser::ParsePAConfigs(xmlNode &node)
+void AudioPolicyParser::ParsePAConfigs(xmlNode& node)
 {
-    xmlNode *currNode = nullptr;
+    xmlNode* currNode = nullptr;
     currNode = node.xmlChildrenNode;
 
     while (currNode != nullptr) {
@@ -633,13 +632,13 @@ void AudioPolicyParser::ParsePAConfigs(xmlNode &node)
     }
 }
 
-void AudioPolicyParser::ParseDefaultMaxInstances(xmlNode &node)
+void AudioPolicyParser::ParseDefaultMaxInstances(xmlNode& node)
 {
-    xmlNode *currNode = node.xmlChildrenNode;
+    xmlNode* currNode = node.xmlChildrenNode;
     while (currNode != nullptr) {
         if (currNode->type == XML_ELEMENT_NODE) {
-            xmlChar *extendInfo = xmlNodeGetContent(currNode);
-            std::string sExtendInfo(reinterpret_cast<char *>(extendInfo));
+            xmlChar* extendInfo = xmlNodeGetContent(currNode);
+            std::string sExtendInfo(reinterpret_cast<char*>(extendInfo));
             switch (GetDefaultMaxInstanceTypeAsInt(*currNode)) {
                 case DefaultMaxInstanceType::OUTPUT:
                     ParseOutputMaxInstances(*currNode);
@@ -656,9 +655,9 @@ void AudioPolicyParser::ParseDefaultMaxInstances(xmlNode &node)
     }
 }
 
-void AudioPolicyParser::ParseOutputMaxInstances(xmlNode &node)
+void AudioPolicyParser::ParseOutputMaxInstances(xmlNode& node)
 {
-    xmlNode *currNode = nullptr;
+    xmlNode* currNode = nullptr;
     currNode = node.xmlChildrenNode;
     std::list<ConfigInfo> configInfos;
 
@@ -675,9 +674,9 @@ void AudioPolicyParser::ParseOutputMaxInstances(xmlNode &node)
     globalConfigs_.outputConfigInfos_ = configInfos;
 }
 
-void AudioPolicyParser::ParseInputMaxInstances(xmlNode &node)
+void AudioPolicyParser::ParseInputMaxInstances(xmlNode& node)
 {
-    xmlNode *currNode = nullptr;
+    xmlNode* currNode = nullptr;
     currNode = node.xmlChildrenNode;
     std::list<ConfigInfo> configInfos;
 
@@ -694,9 +693,9 @@ void AudioPolicyParser::ParseInputMaxInstances(xmlNode &node)
     globalConfigs_.inputConfigInfos_ = configInfos;
 }
 
-void AudioPolicyParser::ParseCommonConfigs(xmlNode &node)
+void AudioPolicyParser::ParseCommonConfigs(xmlNode& node)
 {
-    xmlNode *currNode = nullptr;
+    xmlNode* currNode = nullptr;
     currNode = node.xmlChildrenNode;
     std::list<ConfigInfo> configInfos;
 
@@ -716,7 +715,7 @@ void AudioPolicyParser::ParseCommonConfigs(xmlNode &node)
     globalConfigs_.commonConfigs_ = configInfos;
 }
 
-void AudioPolicyParser::HandleUpdateRouteSupportParsed(std::string &value)
+void AudioPolicyParser::HandleUpdateRouteSupportParsed(std::string& value)
 {
     if (value == "true") {
         portObserver_.OnUpdateRouteSupport(true);
@@ -727,7 +726,7 @@ void AudioPolicyParser::HandleUpdateRouteSupportParsed(std::string &value)
     }
 }
 
-XmlNodeType AudioPolicyParser::GetXmlNodeTypeAsInt(xmlNode &node)
+XmlNodeType AudioPolicyParser::GetXmlNodeTypeAsInt(xmlNode& node)
 {
     if (!xmlStrcmp(node.name, reinterpret_cast<const xmlChar*>("adapters"))) {
         return XmlNodeType::ADAPTERS;
@@ -742,10 +741,10 @@ XmlNodeType AudioPolicyParser::GetXmlNodeTypeAsInt(xmlNode &node)
     }
 }
 
-std::string AudioPolicyParser::ExtractPropertyValue(const std::string &propName, xmlNode &node)
+std::string AudioPolicyParser::ExtractPropertyValue(const std::string& propName, xmlNode& node)
 {
     std::string propValue = "";
-    xmlChar *tempValue = nullptr;
+    xmlChar* tempValue = nullptr;
 
     if (xmlHasProp(&node, reinterpret_cast<const xmlChar*>(propName.c_str()))) {
         tempValue = xmlGetProp(&node, reinterpret_cast<const xmlChar*>(propName.c_str()));
@@ -759,7 +758,7 @@ std::string AudioPolicyParser::ExtractPropertyValue(const std::string &propName,
     return propValue;
 }
 
-AdaptersType AudioPolicyParser::GetAdaptersType(const std::string &adapterName)
+AdaptersType AudioPolicyParser::GetAdaptersType(const std::string& adapterName)
 {
     if (adapterName == ADAPTER_PRIMARY_TYPE)
         return AdaptersType::TYPE_PRIMARY;
@@ -777,18 +776,18 @@ AdaptersType AudioPolicyParser::GetAdaptersType(const std::string &adapterName)
         return AdaptersType::TYPE_INVALID;
 }
 
-PAConfigType AudioPolicyParser::GetPaConfigType(std::string &name)
+PAConfigType AudioPolicyParser::GetPaConfigType(std::string& name)
 {
-    if (name =="audioLatency") {
+    if (name == "audioLatency") {
         return PAConfigType::AUDIO_LATENCY;
-    } else if (name =="sinkLatency") {
+    } else if (name == "sinkLatency") {
         return PAConfigType::SINK_LATENCY;
     } else {
         return PAConfigType::UNKNOWN;
     }
 }
 
-DefaultMaxInstanceType AudioPolicyParser::GetDefaultMaxInstanceTypeAsInt(xmlNode &node)
+DefaultMaxInstanceType AudioPolicyParser::GetDefaultMaxInstanceTypeAsInt(xmlNode& node)
 {
     if (!xmlStrcmp(node.name, reinterpret_cast<const xmlChar*>("output"))) {
         return DefaultMaxInstanceType::OUTPUT;
@@ -799,7 +798,7 @@ DefaultMaxInstanceType AudioPolicyParser::GetDefaultMaxInstanceTypeAsInt(xmlNode
     }
 }
 
-StreamType AudioPolicyParser::GetStreamTypeAsInt(xmlNode &node)
+StreamType AudioPolicyParser::GetStreamTypeAsInt(xmlNode& node)
 {
     if (!xmlStrcmp(node.name, reinterpret_cast<const xmlChar*>("normal"))) {
         return StreamType::NORMAL;

@@ -63,17 +63,17 @@ void StylusKeyHandler::IsLaunchAbility()
     }
 }
 
-void StylusKeyHandler::LaunchAbility(const Ability &ability)
+void StylusKeyHandler::LaunchAbility(const Ability& ability)
 {
     AAFwk::Want want;
     want.SetElementName(ability.deviceId, ability.bundleName, ability.abilityName);
     want.SetAction(ability.action);
     want.SetUri(ability.uri);
     want.SetType(ability.type);
-    for (const auto &entity : ability.entities) {
+    for (const auto& entity : ability.entities) {
         want.AddEntity(entity);
     }
-    for (const auto &item : ability.params) {
+    for (const auto& item : ability.params) {
         want.SetParam(item.first, item.second);
     }
 
@@ -90,5 +90,5 @@ void StylusKeyHandler::SetLastEventState(bool state)
 }
 
 #endif // OHOS_BUILD_ENABLE_FINGERSENSE_WRAPPER
-} // namespace AppExecFwk
+} // namespace MMI
 } // namespace OHOS

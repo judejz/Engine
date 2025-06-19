@@ -37,8 +37,8 @@ using namespace std;
 
 std::unique_ptr<RSSurfaceFrame> framePtr;
 
-void DrawSurface(Drawing::Rect surfaceGeometry,
-    uint32_t color, Drawing::Rect shapeGeometry, std::shared_ptr<RSSurfaceNode> surfaceNode)
+void DrawSurface(Drawing::Rect surfaceGeometry, uint32_t color, Drawing::Rect shapeGeometry,
+    std::shared_ptr<RSSurfaceNode> surfaceNode)
 {
     auto x = surfaceGeometry.GetLeft();
     auto y = surfaceGeometry.GetTop();
@@ -121,8 +121,8 @@ void DrawPixelmap(std::shared_ptr<RSSurfaceNode> surfaceNode, std::shared_ptr<Me
     int height = pixelmap->GetHeight();
     int sWidth = surfaceNode->GetStagingProperties().GetBoundsWidth();
     int sHeight = surfaceNode->GetStagingProperties().GetBoundsHeight();
-    ROSEN_LOGD("SurfaceCaptureTest: DrawPxielmap [%{public}u][%{public}u][%{public}u][%{public}u]",
-        width, height, sWidth, sHeight);
+    ROSEN_LOGD("SurfaceCaptureTest: DrawPxielmap [%{public}u][%{public}u][%{public}u][%{public}u]", width, height,
+        sWidth, sHeight);
     auto frame = rsSurface->RequestFrame(sWidth, sHeight);
     if (frame == nullptr) {
         ROSEN_LOGE("***SurfaceCaptureTest*** : frame == nullptr");
@@ -136,8 +136,8 @@ void DrawPixelmap(std::shared_ptr<RSSurfaceNode> surfaceNode, std::shared_ptr<Me
     }
     canvas->DrawColor(0xFF87CEEB);
     Drawing::Bitmap bitmap;
-    bitmap.Build(width, height, Drawing::BitmapFormat{
-        Drawing::ColorType::COLORTYPE_RGBA_8888, Drawing::AlphaType::ALPHATYPE_PREMUL});
+    bitmap.Build(width, height,
+        Drawing::BitmapFormat { Drawing::ColorType::COLORTYPE_RGBA_8888, Drawing::AlphaType::ALPHATYPE_PREMUL });
     auto addr = const_cast<uint32_t*>(pixelmap->GetPixel32(0, 0));
     if (addr == nullptr) {
         ROSEN_LOGE("***SurfaceCaptureTest*** : addr == nullptr");
@@ -152,7 +152,6 @@ void DrawPixelmap(std::shared_ptr<RSSurfaceNode> surfaceNode, std::shared_ptr<Me
     auto framePtr1 = std::move(framePtr);
     rsSurface->FlushFrame(framePtr1);
 }
-
 
 std::shared_ptr<RSSurfaceNode> CreateSurface()
 {
@@ -211,7 +210,7 @@ public:
         }
     }
 
-    private:
+private:
     struct Display {
         DisplayId id;
         RSScreenModeInfo activeMode;
@@ -276,6 +275,7 @@ int main()
         {
             DrawPixelmap(showNode_, pixelmap);
         }
+
     private:
         std::shared_ptr<RSSurfaceNode> showNode_;
     };

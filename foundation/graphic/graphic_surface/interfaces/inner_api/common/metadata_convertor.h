@@ -25,7 +25,7 @@
 namespace OHOS {
 namespace MetadataManager {
 // GSERROR_OK for success, GSERROR_API_FAILED for fail
-template <typename T>
+template<typename T>
 static GSError ConvertMetadataToVec(const T& metadata, std::vector<uint8_t>& data)
 {
     data.resize(sizeof(T));
@@ -35,7 +35,7 @@ static GSError ConvertMetadataToVec(const T& metadata, std::vector<uint8_t>& dat
     return GSERROR_OK;
 }
 
-template <typename T>
+template<typename T>
 static int32_t ConvertVecToMetadata(const std::vector<uint8_t>& data, T& metadata)
 {
     if (data.size() != sizeof(T)) {

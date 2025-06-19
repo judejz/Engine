@@ -27,18 +27,18 @@ namespace ImagePlugin {
 class BmpStream : public SkStream {
 public:
     BmpStream() = default;
-    explicit BmpStream(InputDataStream *stream);
+    explicit BmpStream(InputDataStream* stream);
     virtual ~BmpStream() override {};
     /**
      * Reads or skips size number of bytes.
      * if buffer is null, skip size bytes, return how many bytes skipped.
      * else copy size bytes into buffer, return how many bytes copied.
      */
-    size_t read(void *buffer, size_t size) override;
+    size_t read(void* buffer, size_t size) override;
     /**
      * Peeks size number of bytes.
      */
-    size_t peek(void *buffer, size_t size) const override;
+    size_t peek(void* buffer, size_t size) const override;
     /**
      * Returns true when all the bytes in the stream have been read.
      */
@@ -46,7 +46,7 @@ public:
 
 private:
     DISALLOW_COPY_AND_MOVE(BmpStream);
-    ImagePlugin::InputDataStream *inputStream_ = nullptr;
+    ImagePlugin::InputDataStream* inputStream_ = nullptr;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

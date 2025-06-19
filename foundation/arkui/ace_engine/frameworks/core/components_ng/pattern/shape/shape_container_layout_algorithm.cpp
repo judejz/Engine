@@ -89,17 +89,17 @@ SizeF ShapeContainerLayoutAlgorithm::GetChildrenSize(LayoutWrapper* layoutWrappe
         CHECK_NULL_RETURN(node, maxSize);
         const auto& layoutConstraint = node->GetGeometryNode()->GetParentLayoutConstraint();
         auto widthPercentReference = layoutConstraint.has_value() ? layoutConstraint->percentReference.Width()
-                                                                : PipelineContext::GetCurrentRootWidth();
+                                                                  : PipelineContext::GetCurrentRootWidth();
         auto heightPercentReference = layoutConstraint.has_value() ? layoutConstraint->percentReference.Height()
-                                                                : PipelineContext::GetCurrentRootHeight();
+                                                                   : PipelineContext::GetCurrentRootHeight();
         auto context = node->GetRenderContext();
         CHECK_NULL_RETURN(context, maxSize);
         if (context->HasOffset()) {
             auto offset = context->GetOffsetValue({});
-            offsetX = ConvertToPx(offset.GetX(), ScaleProperty::CreateScaleProperty(),
-                widthPercentReference).value_or(0.0f);
-            offsetY = ConvertToPx(offset.GetY(), ScaleProperty::CreateScaleProperty(),
-                heightPercentReference).value_or(0.0f);
+            offsetX =
+                ConvertToPx(offset.GetX(), ScaleProperty::CreateScaleProperty(), widthPercentReference).value_or(0.0f);
+            offsetY =
+                ConvertToPx(offset.GetY(), ScaleProperty::CreateScaleProperty(), heightPercentReference).value_or(0.0f);
         }
 
         if (maxWidth < childSize.Width() + offsetX) {

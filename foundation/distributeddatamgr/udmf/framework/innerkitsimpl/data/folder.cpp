@@ -17,11 +17,9 @@
 
 namespace OHOS {
 namespace UDMF {
-Folder::Folder() : Folder("")
-{
-}
+Folder::Folder() : Folder("") {}
 
-Folder::Folder(const std::string &uri) : File(uri)
+Folder::Folder(const std::string& uri) : File(uri)
 {
     this->dataType_ = FOLDER;
 }

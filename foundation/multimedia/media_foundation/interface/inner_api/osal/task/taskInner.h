@@ -27,19 +27,18 @@
 #include "osal/task/pipeline_threadpool.h"
 
 #ifdef MEDIA_FOUNDATION_FFRT
-    #include "ffrt.h"
+#include "ffrt.h"
 #else
-    #include <map>
+#include <map>
 #endif
-
 
 namespace OHOS {
 namespace Media {
 
 class TaskInner : public std::enable_shared_from_this<TaskInner> {
 public:
-    explicit TaskInner(const std::string& name, const std::string& groupId, TaskType type,
-        TaskPriority priority, bool singleLoop);
+    explicit TaskInner(
+        const std::string& name, const std::string& groupId, TaskType type, TaskPriority priority, bool singleLoop);
 
     virtual ~TaskInner();
 
@@ -60,14 +59,20 @@ public:
     virtual void RegisterJob(const std::function<int64_t()>& job);
 
     virtual void SubmitJobOnce(const std::function<void()>& job, int64_t delay, bool wait);
-    
+
     virtual void SubmitJob(const std::function<void()>& job, int64_t delay, bool wait);
 
-    virtual bool IsTaskRunning() { return runningState_ == RunningState::STARTED; }
+    virtual bool IsTaskRunning()
+    {
+        return runningState_ == RunningState::STARTED;
+    }
 
     virtual void UpdateDelayTime(int64_t delayUs);
 
-    void SetEnableStateChangeLog(bool enable) { isStateLogEnabled_ = enable; }
+    void SetEnableStateChangeLog(bool enable)
+    {
+        isStateLogEnabled_ = enable;
+    }
 
     int64_t NextJobUs();
 
@@ -85,14 +90,14 @@ private:
     };
 
     const std::string name_;
-    std::atomic<RunningState> runningState_{RunningState::PAUSED};
-    std::atomic<bool> jobState_{false};
+    std::atomic<RunningState> runningState_ { RunningState::PAUSED };
+    std::atomic<bool> jobState_ { false };
     std::function<int64_t()> job_;
     bool singleLoop_ = false;
-    int64_t topProcessUs_ {-1};
+    int64_t topProcessUs_ { -1 };
     bool topIsJob_ = false;
     std::shared_ptr<PipeLineThread> pipelineThread_;
-    std::atomic<bool> isStateLogEnabled_{true};
+    std::atomic<bool> isStateLogEnabled_ { true };
 #ifdef MEDIA_FOUNDATION_FFRT
     void DoJob(const std::function<void()>& job);
     std::shared_ptr<ffrt::queue> jobQueue_;
@@ -104,15 +109,14 @@ private:
 
     int64_t InsertJob(const std::function<void()>& job, int64_t delayUs, bool inJobQueue);
 
-    Mutex stateMutex_{};
-    FairMutex jobMutex_{};
-    ConditionVariable syncCond_{};
-    ConditionVariable replyCond_{};
-    std::map<int64_t, std::function<void()>> msgQueue_;  // msg will be sorted by timeUs
-    std::map<int64_t, std::function<void()>> jobQueue_;  // msg will be sorted by timeUs
+    Mutex stateMutex_ {};
+    FairMutex jobMutex_ {};
+    ConditionVariable syncCond_ {};
+    ConditionVariable replyCond_ {};
+    std::map<int64_t, std::function<void()>> msgQueue_; // msg will be sorted by timeUs
+    std::map<int64_t, std::function<void()>> jobQueue_; // msg will be sorted by timeUs
 #endif
 };
 } // namespace Media
 } // namespace OHOS
 #endif // HISTREAMER_FOUNDATION_OSAL_TASK_H
-

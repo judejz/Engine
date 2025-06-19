@@ -32,6 +32,7 @@ using NavigationInterceptionEvent = std::function<void(const OHOS::Ace::RefPtr<O
     const OHOS::Ace::RefPtr<OHOS::Ace::NG::NavDestinationContext>, OHOS::Ace::NG::NavigationOperation, bool)>;
 class MockNavigationStack : public OHOS::Ace::NG::NavigationStack {
     DECLARE_ACE_TYPE(MockNavigationStack, NavigationStack);
+
 public:
     void UpdateReplaceValue(int32_t isReplace) const override
     {
@@ -58,7 +59,7 @@ public:
         return onStateChangedCallback_;
     }
 
-        void SetInterceptionBeforeCallback(NavigationInterceptionEvent callback)
+    void SetInterceptionBeforeCallback(NavigationInterceptionEvent callback)
     {
         beforeCallback_ = callback;
     }
@@ -98,16 +99,15 @@ public:
     MOCK_METHOD1(OnAttachToParent, void(OHOS::Ace::RefPtr<OHOS::Ace::NG::NavigationStack>));
     MOCK_METHOD0(OnDetachFromParent, void());
 
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::UINode> CreateNodeByIndex(int32_t index,
-        const OHOS::Ace::WeakPtr<OHOS::Ace::NG::UINode>& customNode) override
+    OHOS::Ace::RefPtr<OHOS::Ace::NG::UINode> CreateNodeByIndex(
+        int32_t index, const OHOS::Ace::WeakPtr<OHOS::Ace::NG::UINode>& customNode) override
     {
         auto* stack = OHOS::Ace::NG::ViewStackProcessor::GetInstance();
         // navDestination node
         int32_t nodeId = stack->ClaimNodeId();
-        auto frameNode = OHOS::Ace::NG::NavDestinationGroupNode::GetOrCreateGroupNode(
-            OHOS::Ace::V2::NAVDESTINATION_VIEW_ETS_TAG, nodeId, []() {
-                return OHOS::Ace::AceType::MakeRefPtr<OHOS::Ace::NG::NavDestinationPattern>();
-            });
+        auto frameNode =
+            OHOS::Ace::NG::NavDestinationGroupNode::GetOrCreateGroupNode(OHOS::Ace::V2::NAVDESTINATION_VIEW_ETS_TAG,
+                nodeId, []() { return OHOS::Ace::AceType::MakeRefPtr<OHOS::Ace::NG::NavDestinationPattern>(); });
         EXPECT_NE(frameNode, nullptr);
         auto name = names_[index];
         auto container = OHOS::Ace::MockContainer::Current();
@@ -186,7 +186,7 @@ private:
     NavigationInterceptionEvent beforeCallback_;
     NavigationInterceptionEvent afterCallback_;
     std::function<void(OHOS::Ace::NG::NavigationMode)> modeCallback_;
-    MockReplace *mockReplace_ = new MockReplace();
+    MockReplace* mockReplace_ = new MockReplace();
     std::vector<std::string> names_;
 };
 #endif

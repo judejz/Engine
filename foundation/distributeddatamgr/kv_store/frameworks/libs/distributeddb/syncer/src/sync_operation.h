@@ -44,7 +44,7 @@ public:
         OP_PERMISSION_CHECK_FAILED,
         OP_COMM_ABNORMAL,
         OP_SECURITY_OPTION_CHECK_FAILURE, // remote device's SecurityOption not equal to local
-        OP_EKEYREVOKED_FAILURE, // EKEYREVOKED error
+        OP_EKEYREVOKED_FAILURE,           // EKEYREVOKED error
         OP_BUSY_FAILURE,
         OP_SCHEMA_INCOMPATIBLE,
         OP_QUERY_FORMAT_FAILURE,
@@ -63,8 +63,8 @@ public:
     using OnSyncFinished = std::function<void(int)>;
     using OnSyncFinalize = std::function<void(void)>;
 
-    SyncOperation(uint32_t syncId, const std::vector<std::string> &devices, int mode,
-        const UserCallback &userCallback, bool isBlockSync);
+    SyncOperation(uint32_t syncId, const std::vector<std::string>& devices, int mode, const UserCallback& userCallback,
+        bool isBlockSync);
 
     DISABLE_COPY_ASSIGN_MOVE(SyncOperation);
 
@@ -72,22 +72,22 @@ public:
     int Initialize();
 
     // Set the OnSyncFinalize callback
-    void SetOnSyncFinalize(const OnSyncFinalize &callback);
+    void SetOnSyncFinalize(const OnSyncFinalize& callback);
 
     // Set the OnSyncFinished callback, it will be called either success or failed.
-    void SetOnSyncFinished(const OnSyncFinished &callback);
+    void SetOnSyncFinished(const OnSyncFinished& callback);
 
     // Set the sync status, running or finished
-    void SetStatus(const std::string &deviceId, int status);
+    void SetStatus(const std::string& deviceId, int status);
 
     // Set the unfinished devices sync status, running or finished
     void SetUnfinishedDevStatus(int status);
 
     // Set the identifier, used in SyncOperation::Finished
-    void SetIdentifier(const std::vector<uint8_t> &identifier);
+    void SetIdentifier(const std::vector<uint8_t>& identifier);
 
     // Get the sync status, running or finished
-    int GetStatus(const std::string &deviceId) const;
+    int GetStatus(const std::string& deviceId) const;
 
     // Get the sync id.
     uint32_t GetSyncId() const;
@@ -99,7 +99,7 @@ public:
     void Finished();
 
     // Get the deviceId of this sync status
-    const std::vector<std::string> &GetDevices() const;
+    const std::vector<std::string>& GetDevices() const;
 
     // Wait if it's a block sync
     void WaitIfNeed();
@@ -120,8 +120,8 @@ public:
     bool CheckIsAllFinished() const;
 
     // For query sync
-    void SetQuery(const QuerySyncObject &query);
-    void GetQuery(QuerySyncObject &targetObject) const;
+    void SetQuery(const QuerySyncObject& query);
+    void GetQuery(QuerySyncObject& targetObject) const;
     bool IsQuerySync() const;
     std::string GetQueryId() const;
     static SyncType GetSyncType(int mode);
@@ -129,19 +129,20 @@ public:
 
     static DBStatus DBStatusTrans(int operationStatus);
 
-    void SetSyncContext(RefObject *context);
+    void SetSyncContext(RefObject* context);
 
 protected:
     virtual ~SyncOperation();
 
-    RefObject *context_ = nullptr;
+    RefObject* context_ = nullptr;
+
 private:
     DECLARE_OBJECT_TAG(SyncOperation);
 
     // called by destruction
     void Finalize();
 
-    static std::string GetFinishDetailMsg(const std::map<std::string, int> &finishStatus);
+    static std::string GetFinishDetailMsg(const std::map<std::string, int>& finishStatus);
 
     // The device list
     const std::vector<std::string> devices_;
@@ -187,4 +188,4 @@ private:
 };
 } // namespace DistributedDB
 
-#endif  // SYNC_OPERATION_H
+#endif // SYNC_OPERATION_H

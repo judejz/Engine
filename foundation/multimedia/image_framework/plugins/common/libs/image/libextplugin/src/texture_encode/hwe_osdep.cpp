@@ -65,12 +65,12 @@ HWE_KernelType HWE_DetectSimdCapibility(void)
 #ifdef _WIN32
 static HWE_Win32ThreadControl g_threadPool;
 
-int32_t HWE_PthreadMutexInit(HWE_PthreadMutex *mutex)
+int32_t HWE_PthreadMutexInit(HWE_PthreadMutex* mutex)
 {
     return !InitializeCriticalSectionAndSpinCount(mutex, HWE_SPIN_COUNT);
 }
 
-int32_t HWE_PthreadMutexLock(HWE_PthreadMutex *mutex)
+int32_t HWE_PthreadMutexLock(HWE_PthreadMutex* mutex)
 {
     static HWE_PthreadMutex init = HWE_PTHREAD_MUTEX_INITIALIZER;
     if (!memcmp(mutex, &init, sizeof(HWE_PthreadMutex))) {
@@ -80,26 +80,26 @@ int32_t HWE_PthreadMutexLock(HWE_PthreadMutex *mutex)
     return 0;
 }
 
-int32_t HWE_PthreadMutexUnLock(HWE_PthreadMutex *mutex)
+int32_t HWE_PthreadMutexUnLock(HWE_PthreadMutex* mutex)
 {
     LeaveCriticalSection(mutex);
     return 0;
 }
 
-int32_t HWE_PthreadMutexDestroy(HWE_PthreadMutex *mutex)
+int32_t HWE_PthreadMutexDestroy(HWE_PthreadMutex* mutex)
 {
     LeaveCriticalSection(mutex);
     return 0;
 }
 
-int32_t HWE_PthreadCondInit(HWE_PthreadCond *cond)
+int32_t HWE_PthreadCondInit(HWE_PthreadCond* cond)
 {
-    HWE_Win32Cond *win32Cond = nullptr;
+    HWE_Win32Cond* win32Cond = nullptr;
     if (g_threadPool.condInit) {
         g_threadPool.condInit(cond);
         return 0;
     }
-    win32Cond = (HWE_Win32Cond *)calloc(1, sizeof(HWE_Win32Cond));
+    win32Cond = (HWE_Win32Cond*)calloc(1, sizeof(HWE_Win32Cond));
     if (!win32Cond) {
         return -1;
     }
@@ -121,13 +121,13 @@ int32_t HWE_PthreadCondInit(HWE_PthreadCond *cond)
     return 0;
 }
 
-int32_t HWE_PthreadCondDestroy(HWE_PthreadCond *cond)
+int32_t HWE_PthreadCondDestroy(HWE_PthreadCond* cond)
 {
-    HWE_Win32Cond *win32Cond = nullptr;
+    HWE_Win32Cond* win32Cond = nullptr;
     if (g_threadPool.condInit) {
         return 0;
     }
-    win32Cond = (HWE_Win32Cond *)cond->ptr;
+    win32Cond = (HWE_Win32Cond*)cond->ptr;
     CloseHandle(win32Cond->semaphore);
     CloseHandle(win32Cond->waitersDone);
     HWE_PthreadMutexDestroy(&win32Cond->mtxBroadcast);
@@ -136,44 +136,44 @@ int32_t HWE_PthreadCondDestroy(HWE_PthreadCond *cond)
     return 0;
 }
 
-int32_t HWE_PthreadCondWait(HWE_PthreadCond *cond, HWE_PthreadMutex *mutex)
+int32_t HWE_PthreadCondWait(HWE_PthreadCond* cond, HWE_PthreadMutex* mutex)
 {
-    HWE_Win32Cond *win32Cond = nullptr;
+    HWE_Win32Cond* win32Cond = nullptr;
     int32_t iLastWaiter;
     if (g_threadPool.condWait) {
         return !g_threadPool.condWait(cond, mutex, INFINITE);
     }
-    win32Cond = (HWE_Win32Cond *)cond->ptr;
-    (VOID)HWE_PthreadMutexLock(&win32Cond->mtxBroadcast);
-    (VOID)HWE_PthreadMutexLock(&win32Cond->mtxWaiterCount);
+    win32Cond = (HWE_Win32Cond*)cond->ptr;
+    (VOID) HWE_PthreadMutexLock(&win32Cond->mtxBroadcast);
+    (VOID) HWE_PthreadMutexLock(&win32Cond->mtxWaiterCount);
     win32Cond->waiterCount++;
-    (VOID)HWE_PthreadMutexUnLock(&win32Cond->mtxWaiterCount);
-    (VOID)HWE_PthreadMutexUnLock(&win32Cond->mtxBroadcast);
-    (VOID)HWE_PthreadMutexUnLock(mutex);
+    (VOID) HWE_PthreadMutexUnLock(&win32Cond->mtxWaiterCount);
+    (VOID) HWE_PthreadMutexUnLock(&win32Cond->mtxBroadcast);
+    (VOID) HWE_PthreadMutexUnLock(mutex);
     WaitForSingleObject(win32Cond->semaphore, INFINITE);
-    (VOID)HWE_PthreadMutexLock(&win32Cond->mtxWaiterCount);
+    (VOID) HWE_PthreadMutexLock(&win32Cond->mtxWaiterCount);
     win32Cond->waiterCount--;
     iLastWaiter = !win32Cond->waiterCount || !win32Cond->isBroadcast;
-    (VOID)HWE_PthreadMutexUnLock(&win32Cond->mtxWaiterCount);
+    (VOID) HWE_PthreadMutexUnLock(&win32Cond->mtxWaiterCount);
     if (iLastWaiter) {
         SetEvent(win32Cond->waitersDone);
     }
     return HWE_PthreadMutexLock(mutex);
 }
 
-int32_t HWE_PthreadCondSignal(HWE_PthreadCond *cond)
+int32_t HWE_PthreadCondSignal(HWE_PthreadCond* cond)
 {
-    HWE_Win32Cond *win32Cond = nullptr;
+    HWE_Win32Cond* win32Cond = nullptr;
     int32_t haveWaiter;
     if (g_threadPool.condSignal) {
         g_threadPool.condSignal(cond);
         return 0;
     }
-    win32Cond = (HWE_Win32Cond *)cond->ptr;
-    (VOID)HWE_PthreadMutexLock(&win32Cond->mtxBroadcast);
-    (VOID)HWE_PthreadMutexLock(&win32Cond->mtxWaiterCount);
+    win32Cond = (HWE_Win32Cond*)cond->ptr;
+    (VOID) HWE_PthreadMutexLock(&win32Cond->mtxBroadcast);
+    (VOID) HWE_PthreadMutexLock(&win32Cond->mtxWaiterCount);
     haveWaiter = win32Cond->waiterCount;
-    (VOID)HWE_PthreadMutexUnLock(&win32Cond->mtxWaiterCount);
+    (VOID) HWE_PthreadMutexUnLock(&win32Cond->mtxWaiterCount);
     if (haveWaiter) {
         ReleaseSemaphore(win32Cond->semaphore, 1, nullptr);
         WaitForSingleObject(win32Cond->waitersDone, INFINITE);
@@ -181,35 +181,35 @@ int32_t HWE_PthreadCondSignal(HWE_PthreadCond *cond)
     return HWE_PthreadMutexUnLock(&win32Cond->mtxBroadcast);
 }
 
-int32_t HWE_PthreadCondBroadcast(HWE_PthreadCond *cond)
+int32_t HWE_PthreadCondBroadcast(HWE_PthreadCond* cond)
 {
-    HWE_Win32Cond *win32Cond = nullptr;
+    HWE_Win32Cond* win32Cond = nullptr;
     int32_t haveWaiter = 0;
     if (g_threadPool.condBroadcast) {
         g_threadPool.condBroadcast(cond);
         return 0;
     }
-    win32Cond = (HWE_Win32Cond *)cond->ptr;
-    (VOID)HWE_PthreadMutexLock(&win32Cond->mtxBroadcast);
-    (VOID)HWE_PthreadMutexLock(&win32Cond->mtxWaiterCount);
+    win32Cond = (HWE_Win32Cond*)cond->ptr;
+    (VOID) HWE_PthreadMutexLock(&win32Cond->mtxBroadcast);
+    (VOID) HWE_PthreadMutexLock(&win32Cond->mtxWaiterCount);
     if (win32Cond->waiterCount) {
         win32Cond->isBroadcast = 1;
         haveWaiter = 1;
     }
     if (haveWaiter) {
         ReleaseSemaphore(win32Cond->semaphore, win32Cond->waiterCount, nullptr);
-        (VOID)HWE_PthreadMutexUnLock(&win32Cond->mtxWaiterCount);
+        (VOID) HWE_PthreadMutexUnLock(&win32Cond->mtxWaiterCount);
         WaitForSingleObject(win32Cond->waitersDone, INFINITE);
         win32Cond->isBroadcast = 0;
     } else {
-        (VOID)HWE_PthreadMutexUnLock(&win32Cond->mtxWaiterCount);
+        (VOID) HWE_PthreadMutexUnLock(&win32Cond->mtxWaiterCount);
     }
     return HWE_PthreadMutexUnLock(&win32Cond->mtxBroadcast);
 }
 
-static unsigned __stdcall HWE_Win32ThreadWorker(void *arg)
+static unsigned __stdcall HWE_Win32ThreadWorker(void* arg)
 {
-    HWE_Pthread *enc = (HWE_Pthread *)arg;
+    HWE_Pthread* enc = (HWE_Pthread*)arg;
     enc->ret = enc->func(enc->arg);
     return 0;
 }
@@ -228,7 +228,7 @@ int32_t HWE_PthreadJoin(HWE_Pthread thread)
 #endif
 
 #if !HWE_IANDROID_ARM
-int32_t HWE_SetThreadAffinityMask(const HWE_Pthread *thread, uint32_t cpuNum, const uint32_t *cpuIdxArray)
+int32_t HWE_SetThreadAffinityMask(const HWE_Pthread* thread, uint32_t cpuNum, const uint32_t* cpuIdxArray)
 {
     if (cpuNum == 0) {
         return 0;
@@ -236,7 +236,7 @@ int32_t HWE_SetThreadAffinityMask(const HWE_Pthread *thread, uint32_t cpuNum, co
     if (thread->isInit) {
 #if defined(_WIN32)
         DWORD_PTR threadAffinityMask;
-        if (memset_s((void *)&threadAffinityMask, sizeof(DWORD_PTR), 0, sizeof(DWORD_PTR)) != 0) {
+        if (memset_s((void*)&threadAffinityMask, sizeof(DWORD_PTR), 0, sizeof(DWORD_PTR)) != 0) {
             return -1;
         }
         for (uint32_t idx = 0; idx < cpuNum; idx++) {
@@ -263,7 +263,7 @@ int32_t HWE_SetThreadAffinityMask(const HWE_Pthread *thread, uint32_t cpuNum, co
     }
 }
 
-int32_t HWE_SetThreadPriority(const HWE_Pthread *thread, int32_t schedPriority)
+int32_t HWE_SetThreadPriority(const HWE_Pthread* thread, int32_t schedPriority)
 {
     if (thread->isInit) {
 #if defined(_WIN32)

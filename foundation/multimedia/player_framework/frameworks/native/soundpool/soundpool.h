@@ -51,13 +51,13 @@ public:
 
     int32_t Release() override;
 
-    int32_t SetSoundPoolCallback(const std::shared_ptr<ISoundPoolCallback> &soundPoolCallback) override;
+    int32_t SetSoundPoolCallback(const std::shared_ptr<ISoundPoolCallback>& soundPoolCallback) override;
 
     int32_t SetSoundPoolFrameWriteCallback(
-        const std::shared_ptr<ISoundPoolFrameWriteCallback> &frameWriteCallback) override;
+        const std::shared_ptr<ISoundPoolFrameWriteCallback>& frameWriteCallback) override;
 
 private:
-    bool CheckVolumeVaild(float *leftVol, float *rightVol);
+    bool CheckVolumeVaild(float* leftVol, float* rightVol);
     int32_t ReleaseInner();
     std::shared_ptr<SoundIDManager> soundIDManager_;
     std::shared_ptr<StreamIDManager> streamIdManager_;

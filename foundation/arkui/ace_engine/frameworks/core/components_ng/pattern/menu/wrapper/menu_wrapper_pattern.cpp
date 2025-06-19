@@ -326,27 +326,26 @@ void MenuWrapperPattern::HideStackExpandMenu(const RefPtr<UINode>& subMenu)
     auto menuNode = host->GetFirstChild();
     CHECK_NULL_VOID(menuNode);
     AnimationOption option;
-    option.SetOnFinishEvent(
-        [weak = WeakClaim(RawPtr(host)), subMenuWk = WeakClaim(RawPtr(subMenu))] {
-            auto pipeline = PipelineBase::GetCurrentContext();
-            CHECK_NULL_VOID(pipeline);
-            auto taskExecutor = pipeline->GetTaskExecutor();
-            CHECK_NULL_VOID(taskExecutor);
-            taskExecutor->PostTask(
-                [weak, subMenuWk]() {
-                    auto subMenuNode = subMenuWk.Upgrade();
-                    CHECK_NULL_VOID(subMenuNode);
-                    auto menuWrapper = weak.Upgrade();
-                    CHECK_NULL_VOID(menuWrapper);
-                    menuWrapper->RemoveChild(subMenuNode);
-                    menuWrapper->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF_AND_CHILD);
-                },
-                TaskExecutor::TaskType::UI, "HideStackExpandMenu");
+    option.SetOnFinishEvent([weak = WeakClaim(RawPtr(host)), subMenuWk = WeakClaim(RawPtr(subMenu))] {
+        auto pipeline = PipelineBase::GetCurrentContext();
+        CHECK_NULL_VOID(pipeline);
+        auto taskExecutor = pipeline->GetTaskExecutor();
+        CHECK_NULL_VOID(taskExecutor);
+        taskExecutor->PostTask(
+            [weak, subMenuWk]() {
+                auto subMenuNode = subMenuWk.Upgrade();
+                CHECK_NULL_VOID(subMenuNode);
+                auto menuWrapper = weak.Upgrade();
+                CHECK_NULL_VOID(menuWrapper);
+                menuWrapper->RemoveChild(subMenuNode);
+                menuWrapper->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF_AND_CHILD);
+            },
+            TaskExecutor::TaskType::UI, "HideStackExpandMenu");
     });
     auto menuNodePattern = DynamicCast<FrameNode>(menuNode)->GetPattern<MenuPattern>();
     CHECK_NULL_VOID(menuNodePattern);
-    menuNodePattern->ShowStackExpandDisappearAnimation(DynamicCast<FrameNode>(menuNode),
-        DynamicCast<FrameNode>(subMenu), option);
+    menuNodePattern->ShowStackExpandDisappearAnimation(
+        DynamicCast<FrameNode>(menuNode), DynamicCast<FrameNode>(subMenu), option);
     menuNodePattern->SetDisappearAnimation(true);
 }
 
@@ -420,8 +419,8 @@ void MenuWrapperPattern::OnTouchEvent(const TouchEventInfo& info)
     }
 }
 
-void MenuWrapperPattern::HideMenu(const RefPtr<MenuPattern>& menuPattern, const RefPtr<FrameNode>& menu,
-    const OffsetF& position)
+void MenuWrapperPattern::HideMenu(
+    const RefPtr<MenuPattern>& menuPattern, const RefPtr<FrameNode>& menu, const OffsetF& position)
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);

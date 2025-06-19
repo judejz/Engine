@@ -25,14 +25,14 @@
 #include "media_dfx.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "TransCoderServiceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "TransCoderServiceStub" };
 }
 
 namespace OHOS {
 namespace Media {
 sptr<TransCoderServiceStub> TransCoderServiceStub::Create()
 {
-    sptr<TransCoderServiceStub> transCoderStub = new(std::nothrow) TransCoderServiceStub();
+    sptr<TransCoderServiceStub> transCoderStub = new (std::nothrow) TransCoderServiceStub();
     CHECK_AND_RETURN_RET_LOG(transCoderStub != nullptr, nullptr, "failed to new TransCoderServiceStub");
 
     int32_t ret = transCoderStub->Init();
@@ -92,14 +92,14 @@ int32_t TransCoderServiceStub::DestroyStub()
     return MSERR_OK;
 }
 
-int TransCoderServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int TransCoderServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     MEDIA_LOGI("Stub: OnRemoteRequest of code: %{public}d is received", code);
 
     auto remoteDescriptor = data.ReadInterfaceToken();
-    CHECK_AND_RETURN_RET_LOG(TransCoderServiceStub::GetDescriptor() == remoteDescriptor,
-        MSERR_INVALID_OPERATION, "Invalid descriptor");
+    CHECK_AND_RETURN_RET_LOG(
+        TransCoderServiceStub::GetDescriptor() == remoteDescriptor, MSERR_INVALID_OPERATION, "Invalid descriptor");
 
     auto itFunc = recFuncs_.find(code);
     if (itFunc != recFuncs_.end()) {
@@ -117,7 +117,7 @@ int TransCoderServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, M
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t TransCoderServiceStub::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t TransCoderServiceStub::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     CHECK_AND_RETURN_RET_LOG(object != nullptr, MSERR_NO_MEMORY, "set listener object is nullptr");
 
@@ -230,14 +230,14 @@ int32_t TransCoderServiceStub::DoIpcRecovery(bool fromMonitor)
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::SetListenerObject(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::SetListenerObject(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     reply.WriteInt32(SetListenerObject(object));
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::SetVideoEncoder(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::SetVideoEncoder(MessageParcel& data, MessageParcel& reply)
 {
     int32_t encoder = data.ReadInt32();
     VideoCodecFormat codecFormat = static_cast<VideoCodecFormat>(encoder);
@@ -245,7 +245,7 @@ int32_t TransCoderServiceStub::SetVideoEncoder(MessageParcel &data, MessageParce
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::SetVideoSize(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::SetVideoSize(MessageParcel& data, MessageParcel& reply)
 {
     int32_t width = data.ReadInt32();
     int32_t height = data.ReadInt32();
@@ -253,14 +253,14 @@ int32_t TransCoderServiceStub::SetVideoSize(MessageParcel &data, MessageParcel &
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::SetVideoEncodingBitRate(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::SetVideoEncodingBitRate(MessageParcel& data, MessageParcel& reply)
 {
     int32_t rate = data.ReadInt32();
     reply.WriteInt32(SetVideoEncodingBitRate(rate));
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::SetAudioEncoder(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::SetAudioEncoder(MessageParcel& data, MessageParcel& reply)
 {
     int32_t format = data.ReadInt32();
     AudioCodecFormat encoderFormat = static_cast<AudioCodecFormat>(format);
@@ -268,14 +268,14 @@ int32_t TransCoderServiceStub::SetAudioEncoder(MessageParcel &data, MessageParce
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::SetAudioEncodingBitRate(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::SetAudioEncodingBitRate(MessageParcel& data, MessageParcel& reply)
 {
     int32_t bitRate = data.ReadInt32();
     reply.WriteInt32(SetAudioEncodingBitRate(bitRate));
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::SetOutputFormat(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::SetOutputFormat(MessageParcel& data, MessageParcel& reply)
 {
     int32_t type = data.ReadInt32();
     OutputFormatType formatType = static_cast<OutputFormatType>(type);
@@ -283,7 +283,7 @@ int32_t TransCoderServiceStub::SetOutputFormat(MessageParcel &data, MessageParce
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::SetInputFileFd(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::SetInputFileFd(MessageParcel& data, MessageParcel& reply)
 {
     int32_t fd = data.ReadFileDescriptor();
     int64_t offset = data.ReadInt64();
@@ -293,7 +293,7 @@ int32_t TransCoderServiceStub::SetInputFileFd(MessageParcel &data, MessageParcel
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::SetOutputFile(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::SetOutputFile(MessageParcel& data, MessageParcel& reply)
 {
     int32_t fd = data.ReadFileDescriptor();
     reply.WriteInt32(SetOutputFile(fd));
@@ -301,49 +301,49 @@ int32_t TransCoderServiceStub::SetOutputFile(MessageParcel &data, MessageParcel 
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::Prepare(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::Prepare(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Prepare());
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::Start(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::Start(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Start());
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::Pause(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::Pause(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Pause());
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::Resume(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::Resume(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Resume());
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::Cancel(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::Cancel(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Cancel());
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::Release(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::Release(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Release());
     return MSERR_OK;
 }
 
-int32_t TransCoderServiceStub::DestroyStub(MessageParcel &data, MessageParcel &reply)
+int32_t TransCoderServiceStub::DestroyStub(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(DestroyStub());

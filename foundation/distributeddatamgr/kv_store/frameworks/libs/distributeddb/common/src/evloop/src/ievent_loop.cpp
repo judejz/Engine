@@ -25,9 +25,9 @@ using EventLoop = DistributedDB::EventLoopSelect;
 #endif
 
 namespace DistributedDB {
-IEventLoop *IEventLoop::CreateEventLoop(int &errCode)
+IEventLoop* IEventLoop::CreateEventLoop(int& errCode)
 {
-    EventLoopImpl *loop = new (std::nothrow) EventLoop;
+    EventLoopImpl* loop = new (std::nothrow) EventLoop;
     if (loop == nullptr) {
         errCode = -E_OUT_OF_MEMORY;
         return nullptr;
@@ -40,4 +40,4 @@ IEventLoop *IEventLoop::CreateEventLoop(int &errCode)
     }
     return loop;
 }
-}
+} // namespace DistributedDB

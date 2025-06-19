@@ -31,14 +31,13 @@ IMediaDataSourceImpl::IMediaDataSourceImpl(std::string url, Plugin::Seekable see
     size_ = ReadDataFromFile();
 }
 
-
-int32_t IMediaDataSourceImpl::ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length, int64_t pos)
+int32_t IMediaDataSourceImpl::ReadAt(const std::shared_ptr<AVSharedMemory>& mem, uint32_t length, int64_t pos)
 {
     readPos_ = pos;
     return GetDataFromSource(mem, length);
 }
 
-int32_t IMediaDataSourceImpl::ReadAt(int64_t pos, uint32_t length, const std::shared_ptr<AVSharedMemory> &mem)
+int32_t IMediaDataSourceImpl::ReadAt(int64_t pos, uint32_t length, const std::shared_ptr<AVSharedMemory>& mem)
 {
     readPos_ = pos;
     return GetDataFromSource(mem, length);
@@ -64,7 +63,7 @@ int IMediaDataSourceImpl::ReadDataFromFile()
     std::string data = ss.str();
     uint32_t formatData;
     const char* split = ",";
-    char* p = strtok(const_cast<char *>(data.c_str()), split);
+    char* p = strtok(const_cast<char*>(data.c_str()), split);
     while (p != nullptr) {
         if (sscanf_s(p, "%x", &formatData) != -1) {
             data_.push_back(formatData);
@@ -74,7 +73,7 @@ int IMediaDataSourceImpl::ReadDataFromFile()
     return data_.size() * 4; // 4
 }
 
-uint32_t IMediaDataSourceImpl::GetDataFromSource(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length)
+uint32_t IMediaDataSourceImpl::GetDataFromSource(const std::shared_ptr<AVSharedMemory>& mem, uint32_t length)
 {
     if (readPos_ >= size_) {
         return SOURCE_ERROR_EOF;
@@ -86,12 +85,12 @@ uint32_t IMediaDataSourceImpl::GetDataFromSource(const std::shared_ptr<AVSharedM
     return length;
 }
 
-int32_t IMediaDataSourceImpl::ReadAt(uint32_t length, const std::shared_ptr<AVSharedMemory> &mem)
+int32_t IMediaDataSourceImpl::ReadAt(uint32_t length, const std::shared_ptr<AVSharedMemory>& mem)
 {
     return GetDataFromSource(mem, length);
 }
 
-int32_t IMediaDataSourceImpl::GetSize(int64_t &size)
+int32_t IMediaDataSourceImpl::GetSize(int64_t& size)
 {
     if (seekable_ == Plugin::Seekable::UNSEEKABLE) {
         size = -1;
@@ -100,5 +99,5 @@ int32_t IMediaDataSourceImpl::GetSize(int64_t &size)
     size = size_;
     return MSERR_OK;
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

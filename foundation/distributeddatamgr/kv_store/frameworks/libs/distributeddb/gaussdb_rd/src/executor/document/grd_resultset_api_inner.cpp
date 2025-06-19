@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 #include "grd_resultset_api_inner.h"
 
 #include "doc_errno.h"
@@ -21,7 +21,7 @@
 #include "rd_log_print.h"
 
 namespace DocumentDB {
-int32_t GRD_NextInner(GRD_ResultSet *resultSet)
+int32_t GRD_NextInner(GRD_ResultSet* resultSet)
 {
     if (resultSet == nullptr) {
         GLOGE("resultSet is nullptr");
@@ -31,13 +31,13 @@ int32_t GRD_NextInner(GRD_ResultSet *resultSet)
     return TransferDocErr(ret);
 }
 
-int32_t GRD_GetValueInner(GRD_ResultSet *resultSet, char **value)
+int32_t GRD_GetValueInner(GRD_ResultSet* resultSet, char** value)
 {
     if (resultSet == nullptr || value == nullptr) {
         GLOGE("resultSet is nullptr,cant get value from it");
         return GRD_INVALID_ARGS;
     };
-    char *val = nullptr;
+    char* val = nullptr;
     int ret = resultSet->resultSet_.GetValue(&val);
     if (val == nullptr) {
         GLOGE("Value that get from resultSet is nullptr");
@@ -47,7 +47,7 @@ int32_t GRD_GetValueInner(GRD_ResultSet *resultSet, char **value)
     return TransferDocErr(ret);
 }
 
-int32_t GRD_FreeValueInner(char *value)
+int32_t GRD_FreeValueInner(char* value)
 {
     if (value == nullptr) {
         return GRD_INVALID_ARGS;
@@ -56,7 +56,7 @@ int32_t GRD_FreeValueInner(char *value)
     return GRD_OK;
 }
 
-int32_t GRD_FreeResultSetInner(GRD_ResultSet *resultSet)
+int32_t GRD_FreeResultSetInner(GRD_ResultSet* resultSet)
 {
     if (resultSet == nullptr) {
         return GRD_INVALID_ARGS;
@@ -66,12 +66,12 @@ int32_t GRD_FreeResultSetInner(GRD_ResultSet *resultSet)
     return GRD_OK;
 }
 
-int32_t GRD_PrevInner(GRD_ResultSet *resultSet)
+int32_t GRD_PrevInner(GRD_ResultSet* resultSet)
 {
     return GRD_NOT_SUPPORT;
 }
 
-int32_t GRD_FetchInner(GRD_ResultSet *resultSet, GRD_KVItemT *key, GRD_KVItemT *value)
+int32_t GRD_FetchInner(GRD_ResultSet* resultSet, GRD_KVItemT* key, GRD_KVItemT* value)
 {
     return GRD_NOT_SUPPORT;
 }

@@ -24,14 +24,15 @@ namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
 namespace {
-const uint8_t *g_baseFuzzData = nullptr;
+const uint8_t* g_baseFuzzData = nullptr;
 size_t g_baseFuzzSize = 0;
 size_t g_baseFuzzPos;
 constexpr size_t STR_LEN = 10;
-}
-template <class T> T GetData()
+} // namespace
+template<class T>
+T GetData()
 {
-    T object{};
+    T object {};
     size_t objectSize = sizeof(object);
     if (g_baseFuzzData == nullptr || objectSize > g_baseFuzzSize - g_baseFuzzPos) {
         return object;
@@ -54,7 +55,7 @@ std::string GetStringFromData(int strlen)
     return str;
 }
 
-void BindFuzzTest(const uint8_t *data, size_t size)
+void BindFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("BindFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -73,23 +74,23 @@ void BindFuzzTest(const uint8_t *data, size_t size)
     netAddress.SetFamilyBySaFamily(GetData<sa_family_t>());
     netAddress.SetPort(GetData<uint16_t>());
     tlsSocket.Close([](int32_t errorNumber) {});
-    tlsSocket.GetRemoteAddress([](int32_t errorNumber, const Socket::NetAddress &address) {});
-    tlsSocket.GetCertificate([](int32_t errorNumber, const X509CertRawData &cert) {});
-    tlsSocket.GetRemoteCertificate([](int32_t errorNumber, const X509CertRawData &cert) {});
-    tlsSocket.GetProtocol([](int32_t errorNumber, const std::string &protocol) {});
-    tlsSocket.GetCipherSuite([](int32_t errorNumber, const std::vector<std::string> &suite) {});
-    tlsSocket.GetSignatureAlgorithms([](int32_t errorNumber, const std::vector<std::string> &algorithms) {});
-    tlsSocket.OnMessage([](const std::string &data, const Socket::SocketRemoteInfo &remoteInfo) {});
+    tlsSocket.GetRemoteAddress([](int32_t errorNumber, const Socket::NetAddress& address) {});
+    tlsSocket.GetCertificate([](int32_t errorNumber, const X509CertRawData& cert) {});
+    tlsSocket.GetRemoteCertificate([](int32_t errorNumber, const X509CertRawData& cert) {});
+    tlsSocket.GetProtocol([](int32_t errorNumber, const std::string& protocol) {});
+    tlsSocket.GetCipherSuite([](int32_t errorNumber, const std::vector<std::string>& suite) {});
+    tlsSocket.GetSignatureAlgorithms([](int32_t errorNumber, const std::vector<std::string>& algorithms) {});
+    tlsSocket.OnMessage([](const std::string& data, const Socket::SocketRemoteInfo& remoteInfo) {});
     tlsSocket.OnConnect([]() {});
     tlsSocket.OnClose([]() {});
-    tlsSocket.OnError([](int32_t errorNumber, const std::string &errorString) {});
+    tlsSocket.OnError([](int32_t errorNumber, const std::string& errorString) {});
     tlsSocket.OffMessage();
     tlsSocket.OffConnect();
     tlsSocket.OffClose();
     tlsSocket.OffError();
 }
 
-void ConnectFuzzTest(const uint8_t *data, size_t size)
+void ConnectFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("ConnectFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -109,7 +110,7 @@ void ConnectFuzzTest(const uint8_t *data, size_t size)
     netAddress.SetPort(GetData<uint16_t>());
     TLSConnectOptions options;
     options.SetNetAddress(netAddress);
-    options.SetCheckServerIdentity([](const std::string &hostName, const std::vector<std::string> &x509Certificates) {
+    options.SetCheckServerIdentity([](const std::string& hostName, const std::vector<std::string>& x509Certificates) {
         NETSTACK_LOGD("Calback received");
     });
     std::vector<std::string> alpnProtocols(STR_LEN, str);
@@ -117,7 +118,7 @@ void ConnectFuzzTest(const uint8_t *data, size_t size)
     tlsSocket.Connect(options, [](bool ok) { NETSTACK_LOGD("Calback received"); });
 }
 
-void SendFuzzTest(const uint8_t *data, size_t size)
+void SendFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -130,20 +131,20 @@ void SendFuzzTest(const uint8_t *data, size_t size)
     tlsSocket.Send(options, [](bool ok) { NETSTACK_LOGD("Calback received"); });
 }
 
-void SetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
+void SetExtraOptionsFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
     }
     TLSSocket tlsSocket;
     Socket::TCPExtraOptions options;
-    options.SetKeepAlive(*(reinterpret_cast<const bool *>(data)));
-    options.SetOOBInline(*(reinterpret_cast<const bool *>(data)));
-    options.SetTCPNoDelay(*(reinterpret_cast<const bool *>(data)));
+    options.SetKeepAlive(*(reinterpret_cast<const bool*>(data)));
+    options.SetOOBInline(*(reinterpret_cast<const bool*>(data)));
+    options.SetTCPNoDelay(*(reinterpret_cast<const bool*>(data)));
     tlsSocket.SetExtraOptions(options, [](bool ok) { NETSTACK_LOGD("Calback received"); });
 }
 
-void SetCaChainFuzzTest(const uint8_t *data, size_t size)
+void SetCaChainFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetCaChainFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -164,7 +165,7 @@ void SetCaChainFuzzTest(const uint8_t *data, size_t size)
     auto ret = option.GetCaChain();
 }
 
-void SetCertFuzzTest(const uint8_t *data, size_t size)
+void SetCertFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetCertFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -179,7 +180,7 @@ void SetCertFuzzTest(const uint8_t *data, size_t size)
     auto ret = option.GetCert();
 }
 
-void SetKeyFuzzTest(const uint8_t *data, size_t size)
+void SetKeyFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetKeyFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -195,7 +196,7 @@ void SetKeyFuzzTest(const uint8_t *data, size_t size)
     auto ret = option.GetKey();
 }
 
-void SetKeyPassFuzzTest(const uint8_t *data, size_t size)
+void SetKeyPassFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetKeyPassFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -211,7 +212,7 @@ void SetKeyPassFuzzTest(const uint8_t *data, size_t size)
     auto ret = option.GetKeyPass();
 }
 
-void SetProtocolChainFuzzTest(const uint8_t *data, size_t size)
+void SetProtocolChainFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetProtocolChainFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -232,7 +233,7 @@ void SetProtocolChainFuzzTest(const uint8_t *data, size_t size)
     auto ret = option.GetProtocolChain();
 }
 
-void SetUseRemoteCipherPreferFuzzTest(const uint8_t *data, size_t size)
+void SetUseRemoteCipherPreferFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetUseRemoteCipherPreferFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -248,7 +249,7 @@ void SetUseRemoteCipherPreferFuzzTest(const uint8_t *data, size_t size)
     NETSTACK_LOGD("ret:%{public}s", ret ? "true" : "false");
 }
 
-void SetSignatureAlgorithmsFuzzTest(const uint8_t *data, size_t size)
+void SetSignatureAlgorithmsFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetSignatureAlgorithmsFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -263,7 +264,7 @@ void SetSignatureAlgorithmsFuzzTest(const uint8_t *data, size_t size)
     auto ret = option.GetSignatureAlgorithms();
 }
 
-void SetCipherSuiteFuzzTest(const uint8_t *data, size_t size)
+void SetCipherSuiteFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetCipherSuiteFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -278,7 +279,7 @@ void SetCipherSuiteFuzzTest(const uint8_t *data, size_t size)
     auto ret = option.GetCipherSuite();
 }
 
-void SetCrlChainFuzzTest(const uint8_t *data, size_t size)
+void SetCrlChainFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetCrlChainFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -299,7 +300,7 @@ void SetCrlChainFuzzTest(const uint8_t *data, size_t size)
     auto ret = option.GetCrlChain();
 }
 
-void SetNetAddressFuzzTest(const uint8_t *data, size_t size)
+void SetNetAddressFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetNetAddressFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -319,7 +320,7 @@ void SetNetAddressFuzzTest(const uint8_t *data, size_t size)
     auto ret = option.GetNetAddress();
 }
 
-void SetTlsSecureOptionsFuzzTest(const uint8_t *data, size_t size)
+void SetTlsSecureOptionsFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetTlsSecureOptionsFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -339,7 +340,7 @@ void SetTlsSecureOptionsFuzzTest(const uint8_t *data, size_t size)
     option.SetCheckServerIdentity([](const std::string, const std::vector<std::string>) {});
 }
 
-void SetAlpnProtocolsFuzzTest(const uint8_t *data, size_t size)
+void SetAlpnProtocolsFuzzTest(const uint8_t* data, size_t size)
 {
     NETSTACK_LOGD("SetAlpnProtocolsFuzzTest:enter");
     if ((data == nullptr) || (size == 0)) {
@@ -359,12 +360,12 @@ void SetAlpnProtocolsFuzzTest(const uint8_t *data, size_t size)
     option.SetAlpnProtocols(strs);
     auto ret = option.GetCheckServerIdentity();
 }
-} // TlsSocket
-} // NetStack
-} // OHOS
+} // namespace TlsSocket
+} // namespace NetStack
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetStack::TlsSocket::BindFuzzTest(data, size);

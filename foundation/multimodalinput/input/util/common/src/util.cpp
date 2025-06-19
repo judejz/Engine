@@ -104,7 +104,7 @@ uint64_t GetThisThreadId()
     return tid;
 }
 
-static size_t StringToken(std::string &str, const std::string &sep, std::string &token)
+static size_t StringToken(std::string& str, const std::string& sep, std::string& token)
 {
     token = "";
     if (str.empty()) {
@@ -112,7 +112,7 @@ static size_t StringToken(std::string &str, const std::string &sep, std::string 
     }
     size_t pos = str.npos;
     size_t tmp = 0;
-    for (auto &item : sep) {
+    for (auto& item : sep) {
         tmp = str.find(item);
         if (str.npos != tmp) {
             pos = (std::min)(pos, tmp);
@@ -133,7 +133,7 @@ static size_t StringToken(std::string &str, const std::string &sep, std::string 
     return token.size();
 }
 
-size_t StringSplit(const std::string &str, const std::string &sep, std::vector<std::string> &vecList)
+size_t StringSplit(const std::string& str, const std::string& sep, std::vector<std::string>& vecList)
 {
     size_t size;
     auto strs = str;
@@ -144,10 +144,10 @@ size_t StringSplit(const std::string &str, const std::string &sep, std::vector<s
     return vecList.size();
 }
 
-std::string IdsListToString(const std::vector<int32_t> &list, const std::string &sep)
+std::string IdsListToString(const std::vector<int32_t>& list, const std::string& sep)
 {
     std::string str;
-    for (const auto &it : list) {
+    for (const auto& it : list) {
         str += std::to_string(it) + sep;
     }
     if (str.size() > 0) {
@@ -161,7 +161,7 @@ int32_t GetPid()
     return static_cast<int32_t>(getpid());
 }
 
-static std::string GetFileName(const std::string &strPath)
+static std::string GetFileName(const std::string& strPath)
 {
     size_t nPos = strPath.find_last_of('/');
     if (strPath.npos == nPos) {
@@ -174,7 +174,7 @@ static std::string GetFileName(const std::string &strPath)
     return strPath.substr(nPos + 1, strPath.npos);
 }
 
-const char *GetProgramName()
+const char* GetProgramName()
 {
     static char programName[PROGRAM_NAME_SIZE] = {};
     if (programName[0] != '\0') {
@@ -186,7 +186,7 @@ const char *GetProgramName()
         KMSG_LOGE("GetProcessInfo sprintf_s /proc/.../cmdline error");
         return "";
     }
-    FILE *fp = fopen(buf, "rb");
+    FILE* fp = fopen(buf, "rb");
     if (fp == nullptr) {
         KMSG_LOGE("The fp is nullptr, filename = %s.", buf);
         return "";
@@ -226,17 +226,17 @@ const char *GetProgramName()
     return programName;
 }
 
-void SetThreadName(const std::string &name)
+void SetThreadName(const std::string& name)
 {
     prctl(PR_SET_NAME, name.c_str());
 }
 
-static bool IsFileExists(const std::string &fileName)
+static bool IsFileExists(const std::string& fileName)
 {
     return (access(fileName.c_str(), F_OK) == 0);
 }
 
-static bool CheckFileExtendName(const std::string &filePath, const std::string &checkExtension)
+static bool CheckFileExtendName(const std::string& filePath, const std::string& checkExtension)
 {
     std::string::size_type pos = filePath.find_last_of('.');
     if (pos == std::string::npos) {
@@ -246,7 +246,7 @@ static bool CheckFileExtendName(const std::string &filePath, const std::string &
     return (filePath.substr(pos + 1, filePath.npos) == checkExtension);
 }
 
-static int32_t GetFileSize(const std::string &filePath)
+static int32_t GetFileSize(const std::string& filePath)
 {
     struct stat statbuf = { 0 };
     if (stat(filePath.c_str(), &statbuf) != 0) {
@@ -256,9 +256,9 @@ static int32_t GetFileSize(const std::string &filePath)
     return statbuf.st_size;
 }
 
-static std::string ReadFile(const std::string &filePath)
+static std::string ReadFile(const std::string& filePath)
 {
-    FILE *fp = fopen(filePath.c_str(), "r");
+    FILE* fp = fopen(filePath.c_str(), "r");
     CHKPS(fp);
     std::string dataStr;
     char buf[256] = {};
@@ -271,28 +271,28 @@ static std::string ReadFile(const std::string &filePath)
     return dataStr;
 }
 
-static bool IsValidPath(const std::string &rootDir, const std::string &filePath)
+static bool IsValidPath(const std::string& rootDir, const std::string& filePath)
 {
     return (filePath.compare(0, rootDir.size(), rootDir) == 0);
 }
 
-bool IsValidJsonPath(const std::string &filePath)
+bool IsValidJsonPath(const std::string& filePath)
 {
     return IsValidPath(DATA_PATH, filePath) || IsValidPath(INPUT_PATH, filePath);
 }
 
-static bool IsValidProPath(const std::string &filePath)
+static bool IsValidProPath(const std::string& filePath)
 {
     return IsValidPath(KEY_PATH, filePath);
 }
 
-static bool IsValidTomlPath(const std::string &filePath)
+static bool IsValidTomlPath(const std::string& filePath)
 {
     return IsValidPath(KEY_PATH, filePath);
 }
 
-void ReadProFile(const std::string &filePath, int32_t deviceId,
-    std::map<int32_t, std::map<int32_t, int32_t>> &configMap)
+void ReadProFile(
+    const std::string& filePath, int32_t deviceId, std::map<int32_t, std::map<int32_t, int32_t>>& configMap)
 {
     CALL_DEBUG_ENTER;
     if (filePath.empty()) {
@@ -324,15 +324,15 @@ void ReadProFile(const std::string &filePath, int32_t deviceId,
     ReadProConfigFile(realPath, deviceId, configMap);
 }
 
-static inline bool IsNum(const std::string &str)
+static inline bool IsNum(const std::string& str)
 {
     std::istringstream sin(str);
     double num;
     return (sin >> num) && sin.eof();
 }
 
-void ReadProConfigFile(const std::string &realPath, int32_t deviceId,
-    std::map<int32_t, std::map<int32_t, int32_t>> &configKey)
+void ReadProConfigFile(
+    const std::string& realPath, int32_t deviceId, std::map<int32_t, std::map<int32_t, int32_t>>& configKey)
 {
     CALL_DEBUG_ENTER;
     std::ifstream reader(realPath);
@@ -382,7 +382,7 @@ void ReadProConfigFile(const std::string &realPath, int32_t deviceId,
     }
 }
 
-std::string ReadJsonFile(const std::string &filePath)
+std::string ReadJsonFile(const std::string& filePath)
 {
     if (filePath.empty()) {
         MMI_HILOGE("FilePath is empty");
@@ -413,7 +413,7 @@ std::string ReadJsonFile(const std::string &filePath)
     return ReadFile(filePath);
 }
 
-static int32_t ConfigItemSwitch(const std::string &configItem, const std::string &value, DeviceConfig &devConf)
+static int32_t ConfigItemSwitch(const std::string& configItem, const std::string& value, DeviceConfig& devConf)
 {
     CALL_DEBUG_ENTER;
     if (configItem.empty() || value.empty()) {
@@ -444,7 +444,7 @@ static int32_t ConfigItemSwitch(const std::string &configItem, const std::string
     return RET_OK;
 }
 
-static int32_t ReadConfigFile(const std::string &realPath, DeviceConfig &devConf)
+static int32_t ReadConfigFile(const std::string& realPath, DeviceConfig& devConf)
 {
     CALL_DEBUG_ENTER;
     std::ifstream cfgFile(realPath);
@@ -482,7 +482,7 @@ static int32_t ReadConfigFile(const std::string &realPath, DeviceConfig &devConf
     return RET_OK;
 }
 
-int32_t ReadTomlFile(const std::string &filePath, DeviceConfig &devConf)
+int32_t ReadTomlFile(const std::string& filePath, DeviceConfig& devConf)
 {
     if (filePath.empty()) {
         MMI_HILOGE("FilePath is empty");
@@ -517,7 +517,7 @@ int32_t ReadTomlFile(const std::string &filePath, DeviceConfig &devConf)
     return RET_OK;
 }
 
-int32_t ReadCursorStyleFile(const std::string &filePath)
+int32_t ReadCursorStyleFile(const std::string& filePath)
 {
     CALL_DEBUG_ENTER;
     if (filePath.empty()) {
@@ -541,7 +541,7 @@ int32_t ReadCursorStyleFile(const std::string &filePath)
     return RET_OK;
 }
 
-std::string StringPrintf(const char *format, ...)
+std::string StringPrintf(const char* format, ...)
 {
     char space[1024];
 
@@ -558,7 +558,7 @@ std::string StringPrintf(const char *format, ...)
     return result;
 }
 
-std::string FileVerification(std::string &filePath, const std::string &checkExtension)
+std::string FileVerification(std::string& filePath, const std::string& checkExtension)
 {
     if (filePath.empty()) {
         MMI_HILOGE("FilePath is empty");

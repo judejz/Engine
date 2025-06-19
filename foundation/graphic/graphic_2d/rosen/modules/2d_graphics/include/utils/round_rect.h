@@ -27,13 +27,7 @@ namespace Rosen {
 namespace Drawing {
 class DRAWING_API RoundRect {
 public:
-    enum CornerPos : int {
-        TOP_LEFT_POS,
-        TOP_RIGHT_POS,
-        BOTTOM_RIGHT_POS,
-        BOTTOM_LEFT_POS,
-        CORNER_NUMBER
-    };
+    enum CornerPos : int { TOP_LEFT_POS, TOP_RIGHT_POS, BOTTOM_RIGHT_POS, BOTTOM_LEFT_POS, CORNER_NUMBER };
 
     inline RoundRect() noexcept;
     inline ~RoundRect() {}
@@ -70,7 +64,7 @@ public:
 private:
     Rect rect_;
     // Four radii are stored: top-left/top-right/bottom-left/bottom-right corner radii.
-    Point radiusXY_[CORNER_NUMBER] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}};
+    Point radiusXY_[CORNER_NUMBER] = { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } };
     bool isSimple_ = false;
 };
 

@@ -32,7 +32,7 @@ struct RawFrameInfoPtr {
     uint32_t offset;
     uint32_t length;
     uint32_t clen;
-    uint8_t *mem;
+    uint8_t* mem;
 };
 
 struct RawHeaderInfo {
@@ -52,7 +52,7 @@ struct RawFrameInfo {
 class RawParser {
 public:
     // 0 for success
-    int32_t Parse(const std::string &file);
+    int32_t Parse(const std::string& file);
 
     uint32_t GetWidth() const
     {
@@ -75,14 +75,14 @@ public:
     }
 
     // 0 for success
-    int32_t GetNextData(uint32_t *addr);
-    int32_t GetNowData(uint32_t *addr);
+    int32_t GetNextData(uint32_t* addr);
+    int32_t GetNowData(uint32_t* addr);
 
 private:
-    int32_t ReadFile(const std::string &file, std::unique_ptr<uint8_t[]> &ptr);
+    int32_t ReadFile(const std::string& file, std::unique_ptr<uint8_t[]>& ptr);
 
     // 0 for success
-    int32_t Uncompress(std::unique_ptr<uint8_t[]> &dst, uint32_t dstlen, uint8_t *cmem, uint32_t clen);
+    int32_t Uncompress(std::unique_ptr<uint8_t[]>& dst, uint32_t dstlen, uint8_t* cmem, uint32_t clen);
 
     std::unique_ptr<uint8_t[]> compressed = nullptr;
     uint32_t clength = 0;

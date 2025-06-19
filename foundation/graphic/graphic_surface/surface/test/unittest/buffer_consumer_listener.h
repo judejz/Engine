@@ -21,9 +21,7 @@
 namespace OHOS {
 class BufferConsumerListener : public ::OHOS::IBufferConsumerListener {
 public:
-    void OnBufferAvailable() override
-    {
-    }
+    void OnBufferAvailable() override {}
 };
 } // namespace OHOS
 

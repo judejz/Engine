@@ -23,19 +23,19 @@ namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
 namespace {
-    constexpr int RETRY_TIMES_TO_REPORT_ERROR = 10;
-    constexpr int RETRY_THRESHOLD = 1;
-    constexpr int SERVER_ERROR_THRESHOLD = 500;
-    constexpr int32_t READ_LOG_FEQUENCE = 50;
-    constexpr int64_t MICROSECONDS_TO_MILLISECOND = 1000;
-    constexpr int64_t RETRY_SEG = 50;
-}
+constexpr int RETRY_TIMES_TO_REPORT_ERROR = 10;
+constexpr int RETRY_THRESHOLD = 1;
+constexpr int SERVER_ERROR_THRESHOLD = 500;
+constexpr int32_t READ_LOG_FEQUENCE = 50;
+constexpr int64_t MICROSECONDS_TO_MILLISECOND = 1000;
+constexpr int64_t RETRY_SEG = 50;
+} // namespace
 
 DownloadMonitor::DownloadMonitor(std::shared_ptr<MediaDownloader> downloader) noexcept
     : downloader_(std::move(downloader))
 {
-    auto statusCallback = [this] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
+    auto statusCallback = [this](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {
         OnDownloadStatus(std::forward<decltype(downloader)>(downloader), std::forward<decltype(request)>(request));
     };
     downloader_->SetStatusCallback(statusCallback);
@@ -165,9 +165,7 @@ void DownloadMonitor::SetCallback(Callback* cb)
     downloader_->SetCallback(cb);
 }
 
-void DownloadMonitor::SetStatusCallback(StatusCallbackFunc cb)
-{
-}
+void DownloadMonitor::SetStatusCallback(StatusCallbackFunc cb) {}
 
 bool DownloadMonitor::GetStartedStatus()
 {
@@ -179,12 +177,12 @@ bool DownloadMonitor::NeedRetry(const std::shared_ptr<DownloadRequest>& request)
     auto clientError = request->GetClientError();
     int serverError = static_cast<int>(request->GetServerError());
     auto retryTimes = request->GetRetryTimes();
-    std::set<int> notRetryErrorSet = {400, 401, 403};
+    std::set<int> notRetryErrorSet = { 400, 401, 403 };
     MEDIA_LOG_I("NeedRetry: clientError = " PUBLIC_LOG_D32 ", serverError = " PUBLIC_LOG_D32
-        ", retryTimes = " PUBLIC_LOG_D32 ",", clientError, serverError, retryTimes);
+                ", retryTimes = " PUBLIC_LOG_D32 ",",
+        clientError, serverError, retryTimes);
     if (clientError == NetworkClientErrorCode::ERROR_NOT_RETRY ||
-        notRetryErrorSet.find(serverError) != notRetryErrorSet.end() ||
-        serverError >= SERVER_ERROR_THRESHOLD) {
+        notRetryErrorSet.find(serverError) != notRetryErrorSet.end() || serverError >= SERVER_ERROR_THRESHOLD) {
         if (retryTimes > RETRY_THRESHOLD) {
             if (callback_ != nullptr) {
                 MEDIA_LOG_I("Send http client error, code " PUBLIC_LOG_D32, static_cast<int32_t>(clientError));
@@ -195,8 +193,8 @@ bool DownloadMonitor::NeedRetry(const std::shared_ptr<DownloadRequest>& request)
         }
         return true;
     }
-    if ((clientError != NetworkClientErrorCode::ERROR_OK && clientError != NetworkClientErrorCode::ERROR_NOT_RETRY)
-        || serverError != 0) {
+    if ((clientError != NetworkClientErrorCode::ERROR_OK && clientError != NetworkClientErrorCode::ERROR_NOT_RETRY) ||
+        serverError != 0) {
         if (retryTimes > RETRY_TIMES_TO_REPORT_ERROR) { // Report error to upper layer
             if (clientError != NetworkClientErrorCode::ERROR_OK && callback_ != nullptr) {
                 MEDIA_LOG_I("Send http client error, code " PUBLIC_LOG_D32, static_cast<int32_t>(clientError));
@@ -214,17 +212,16 @@ bool DownloadMonitor::NeedRetry(const std::shared_ptr<DownloadRequest>& request)
     return false;
 }
 
-void DownloadMonitor::OnDownloadStatus(std::shared_ptr<Downloader>& downloader,
-                                       std::shared_ptr<DownloadRequest>& request)
+void DownloadMonitor::OnDownloadStatus(
+    std::shared_ptr<Downloader>& downloader, std::shared_ptr<DownloadRequest>& request)
 {
     FALSE_RETURN_MSG(downloader != nullptr, "downloader is nullptr.");
     if (NeedRetry(request)) {
         AutoLock lock(taskMutex_);
-        bool exists = CppExt::AnyOf(retryTasks_.begin(), retryTasks_.end(), [&](const RetryRequest& item) {
-            return item.request->IsSame(request);
-        });
+        bool exists = CppExt::AnyOf(retryTasks_.begin(), retryTasks_.end(),
+            [&](const RetryRequest& item) { return item.request->IsSame(request); });
         if (!exists) {
-            RetryRequest retryRequest {request, [downloader, request] { downloader->Retry(request); }};
+            RetryRequest retryRequest { request, [downloader, request] { downloader->Retry(request); } };
             retryTasks_.emplace_back(std::move(retryRequest));
         }
     }
@@ -304,7 +301,7 @@ Status DownloadMonitor::SetCurrentBitRate(int32_t bitRate, int32_t streamID)
     }
     return downloader_->SetCurrentBitRate(bitRate, streamID);
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

@@ -72,7 +72,7 @@ static const std::string IMAGE_INPUT_WRITE20_WEBP_PATH = "/data/local/tmp/image/
 
 static const std::string IMAGE_INPUT_WRITE22_WEBP_PATH = "/data/local/tmp/image/test_webp_writeexifblob001.webp";
 static const std::string IMAGE_INPUT_WRITE23_WEBP_PATH = "/data/local/tmp/image/test_webp_writeexifblob002.webp";
-}
+} // namespace
 
 class WebpExifMetadataAccessorTest : public testing::Test {
 public:
@@ -81,8 +81,8 @@ public:
     std::string GetProperty(const std::shared_ptr<ExifMetadata>& metadata, const std::string& prop);
 };
 
-std::string WebpExifMetadataAccessorTest::GetProperty(const std::shared_ptr<ExifMetadata>& metadata,
-    const std::string& prop)
+std::string WebpExifMetadataAccessorTest::GetProperty(
+    const std::shared_ptr<ExifMetadata>& metadata, const std::string& prop)
 {
     std::string value;
     metadata->GetValue(prop, value);
@@ -298,8 +298,8 @@ HWTEST_F(WebpExifMetadataAccessorTest, Read004, TestSize.Level3)
     EXPECT_EQ(GetProperty(exifMetadata, "SubsecTimeDigitized"), "427000");
     EXPECT_EQ(GetProperty(exifMetadata, "SubsecTimeOriginal"), "427000");
     EXPECT_EQ(GetProperty(exifMetadata, "SubfileType"), "1");
-    EXPECT_EQ(GetProperty(exifMetadata, "SubjectArea"),
-        "Within rectangle (width 183, height 259) around (x,y) = (10,20)");
+    EXPECT_EQ(
+        GetProperty(exifMetadata, "SubjectArea"), "Within rectangle (width 183, height 259) around (x,y) = (10,20)");
     EXPECT_EQ(GetProperty(exifMetadata, "SubjectDistanceRange"), "Unknown");
     EXPECT_EQ(GetProperty(exifMetadata, "BodySerialNumber"), "bodyserialnumber");
     EXPECT_EQ(GetProperty(exifMetadata, "BrightnessValue"), "0.00 EV (3.43 cd/m^2)");
@@ -507,7 +507,6 @@ HWTEST_F(WebpExifMetadataAccessorTest, Read009, TestSize.Level3)
     ASSERT_EQ(exifBuf.Size(), 0);
 }
 
-
 /**
  * @tc.name: WriteBlob001
  * @tc.desc: test WriteBlob from webp image and rewrite file to full chunks
@@ -572,7 +571,6 @@ HWTEST_F(WebpExifMetadataAccessorTest, WriteBlob003, TestSize.Level3)
     ASSERT_EQ(outputBuf.Size(), inputBuf.Size());
 }
 
-
 /**
  * @tc.name: Write001
  * @tc.desc: Add exif feature to webp images without any exif information
@@ -625,7 +623,6 @@ HWTEST_F(WebpExifMetadataAccessorTest, Write001, TestSize.Level3)
     ASSERT_EQ(GetProperty(exifMetadata, "YResolution"), "72");
     ASSERT_EQ(GetProperty(exifMetadata, "PlanarConfiguration"), "Chunky format");
 }
-
 
 /**
  * @tc.name: Write002
@@ -1393,7 +1390,7 @@ HWTEST_F(WebpExifMetadataAccessorTest, Write016, TestSize.Level3)
     ASSERT_NE(exifMetadata, nullptr);
     ASSERT_EQ(GetProperty(exifMetadata, "BitsPerSample"), "8, 8, 8");
     ASSERT_EQ(GetProperty(exifMetadata, "GPSLatitude"),
-              "38.0, 0.4706822422, 2.690550837, 0.1649189067, 0.7691442537, 1755226327/0, 0.0000000000, 553648128/0");
+        "38.0, 0.4706822422, 2.690550837, 0.1649189067, 0.7691442537, 1755226327/0, 0.0000000000, 553648128/0");
     ASSERT_EQ(GetProperty(exifMetadata, "GPSLatitudeRef"), "N");
     ASSERT_EQ(GetProperty(exifMetadata, "SceneType"), "Directly photographed");
     ASSERT_EQ(GetProperty(exifMetadata, "ImageLength"), "4608");
@@ -1422,7 +1419,7 @@ HWTEST_F(WebpExifMetadataAccessorTest, Write016, TestSize.Level3)
     ASSERT_EQ(imageAccessor.Read(), 0);
     ASSERT_EQ(GetProperty(exifMetadata, "BitsPerSample"), "9, 6, 9");
     ASSERT_EQ(GetProperty(exifMetadata, "GPSLatitude"),
-              "39, 54, 20, 0.1649189067, 0.7691442537, 1755226327/0, 0.0000000000, 553648128/0");
+        "39, 54, 20, 0.1649189067, 0.7691442537, 1755226327/0, 0.0000000000, 553648128/0");
     ASSERT_EQ(GetProperty(exifMetadata, "GPSLatitudeRef"), "S");
     ASSERT_EQ(GetProperty(exifMetadata, "SceneType"), "Directly photographed");
     ASSERT_EQ(GetProperty(exifMetadata, "ImageLength"), "4628");
@@ -1681,7 +1678,7 @@ HWTEST_F(WebpExifMetadataAccessorTest, GetExifEncodeBlob001, TestSize.Level3)
     std::shared_ptr<MetadataStream> readStream = std::make_shared<FileMetadataStream>(IMAGE_INPUT_WRITE20_WEBP_PATH);
     ASSERT_TRUE(readStream->Open(OpenMode::ReadWrite));
     WebpExifMetadataAccessor imageAccessor(readStream);
-    uint8_t *dataBlob = nullptr;
+    uint8_t* dataBlob = nullptr;
     uint32_t size = 0;
     bool ret = imageAccessor.GetExifEncodeBlob(&dataBlob, size);
     ASSERT_EQ(ret, false);
@@ -1744,7 +1741,7 @@ HWTEST_F(WebpExifMetadataAccessorTest, GetKeywordFromChunk001, TestSize.Level3)
 HWTEST_F(WebpExifMetadataAccessorTest, DecompressText001, TestSize.Level3)
 {
     std::shared_ptr<PngImageChunkUtils> png = std::make_shared<PngImageChunkUtils>();
-    
+
     const byte sourceData = 'a';
     unsigned int sourceDataLen = 65538;
     DataBuf textOut;
@@ -1760,7 +1757,7 @@ HWTEST_F(WebpExifMetadataAccessorTest, DecompressText001, TestSize.Level3)
 HWTEST_F(WebpExifMetadataAccessorTest, ConvertAsciiToInt, TestSize.Level3)
 {
     std::shared_ptr<PngImageChunkUtils> png = std::make_shared<PngImageChunkUtils>();
-    
+
     const char sourcePtr = '\0';
     size_t exifInfoLength = 1;
     unsigned char destPtr = 'a';

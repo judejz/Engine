@@ -31,33 +31,33 @@ class AbsResultSet : public ResultSet {
 public:
     AbsResultSet();
     virtual ~AbsResultSet();
-    int GetRowCount(int &count) override;
-    int GetAllColumnNames(std::vector<std::string> &columnNames) override;
-    int GetBlob(int columnIndex, std::vector<uint8_t> &blob) override;
-    int GetString(int columnIndex, std::string &value) override;
-    int GetInt(int columnIndex, int &value) override;
-    int GetLong(int columnIndex, int64_t &value) override;
-    int GetDouble(int columnIndex, double &value) override;
-    int GetAsset(int32_t col, ValueObject::Asset &value) override;
-    int GetAssets(int32_t col, ValueObject::Assets &value) override;
-    int GetFloat32Array(int32_t index, ValueObject::FloatVector &vecs) override;
-    int IsColumnNull(int columnIndex, bool &isNull) override;
-    int GetRow(RowEntity &rowEntity) override;
+    int GetRowCount(int& count) override;
+    int GetAllColumnNames(std::vector<std::string>& columnNames) override;
+    int GetBlob(int columnIndex, std::vector<uint8_t>& blob) override;
+    int GetString(int columnIndex, std::string& value) override;
+    int GetInt(int columnIndex, int& value) override;
+    int GetLong(int columnIndex, int64_t& value) override;
+    int GetDouble(int columnIndex, double& value) override;
+    int GetAsset(int32_t col, ValueObject::Asset& value) override;
+    int GetAssets(int32_t col, ValueObject::Assets& value) override;
+    int GetFloat32Array(int32_t index, ValueObject::FloatVector& vecs) override;
+    int IsColumnNull(int columnIndex, bool& isNull) override;
+    int GetRow(RowEntity& rowEntity) override;
     int GoToRow(int position) override;
-    int GetColumnType(int columnIndex, ColumnType &columnType) override;
-    int GetRowIndex(int &position) const override;
+    int GetColumnType(int columnIndex, ColumnType& columnType) override;
+    int GetRowIndex(int& position) const override;
     int GoTo(int offset) override;
     int GoToFirstRow() override;
     int GoToLastRow() override;
     int GoToNextRow() override;
     int GoToPreviousRow() override;
-    int IsAtFirstRow(bool &result) const override;
-    int IsAtLastRow(bool &result) override;
-    int IsStarted(bool &result) const override;
-    int IsEnded(bool &result) override;
-    int GetColumnCount(int &count) override;
-    int GetColumnIndex(const std::string &columnName, int &columnIndex) override;
-    int GetColumnName(int columnIndex, std::string &columnName) override;
+    int IsAtFirstRow(bool& result) const override;
+    int IsAtLastRow(bool& result) override;
+    int IsStarted(bool& result) const override;
+    int IsEnded(bool& result) override;
+    int GetColumnCount(int& count) override;
+    int GetColumnIndex(const std::string& columnName, int& columnIndex) override;
+    int GetColumnName(int columnIndex, std::string& columnName) override;
     bool IsClosed() const override;
     int Close() override;
 
@@ -110,6 +110,7 @@ protected:
     bool isClosed_ = false;
     int rowCount_ = NO_COUNT;
     int32_t lastErr_;
+
 private:
     int InitColumnNames();
 

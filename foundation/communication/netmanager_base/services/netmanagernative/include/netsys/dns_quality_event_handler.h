@@ -30,10 +30,10 @@ public:
     static constexpr int32_t MSG_DNS_REPORT_LOOP = 3;
     static constexpr int32_t MSG_DNS_NEW_REPORT = 4;
 
-    DnsQualityEventHandler(const std::shared_ptr<AppExecFwk::EventRunner> &runner);
+    DnsQualityEventHandler(const std::shared_ptr<AppExecFwk::EventRunner>& runner);
     virtual ~DnsQualityEventHandler() override;
 
-    void ProcessEvent(const AppExecFwk::InnerEvent::Pointer &event) override;
+    void ProcessEvent(const AppExecFwk::InnerEvent::Pointer& event) override;
 };
 } // namespace OHOS::nmd
 #endif // DNS_QUALITY_EVENT_HANDLER_H

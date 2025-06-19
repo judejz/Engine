@@ -34,8 +34,7 @@ class CommunicatorAggregator; // Forward Declaration
 
 class CommunicatorLinker : public virtual RefObject {
 public:
-    explicit CommunicatorLinker(CommunicatorAggregator *inAggregator,
-        std::shared_ptr<DBStatusAdapter> statusAdapter);
+    explicit CommunicatorLinker(CommunicatorAggregator* inAggregator, std::shared_ptr<DBStatusAdapter> statusAdapter);
     ~CommunicatorLinker();
 
     DISABLE_COPY_ASSIGN_MOVE(CommunicatorLinker);
@@ -44,60 +43,61 @@ public:
 
     // Create async task to send out label_exchange and waiting for label_exchange_ack.
     // If waiting timeout, pass the send&wait task to overrall timing retry task.
-    int TargetOnline(const std::string &inTarget, std::set<LabelType> &outRelatedLabels);
+    int TargetOnline(const std::string& inTarget, std::set<LabelType>& outRelatedLabels);
 
     // Clear all labels related to this target. Let no longer waiting for ack of this target.
     // The caller should notify all related communicator about this target offline.
-    void TargetOffline(const std::string &inTarget, std::set<LabelType> &outRelatedLabels);
+    void TargetOffline(const std::string& inTarget, std::set<LabelType>& outRelatedLabels);
 
     // Add local label. Create async task to send out label_exchange and waiting for label_exchange_ack.
     // If waiting timeout, pass the send&wait task to overrall timing retry task.
     // Find out targets for this label that is already online.
     // The caller should notify communicator of this label about already online target.
-    int IncreaseLocalLabel(const LabelType &inLabel, std::set<std::string> &outOnlineTarget);
+    int IncreaseLocalLabel(const LabelType& inLabel, std::set<std::string>& outOnlineTarget);
 
     // Del local label. Create async task to send out label_exchange and waiting for label_exchange_ack.
     // If waiting timeout, pass the send&wait task to overrall timing retry task.
-    int DecreaseLocalLabel(const LabelType &inLabel);
+    int DecreaseLocalLabel(const LabelType& inLabel);
 
     // Compare the latest labels with previous Label, find out label changes.
     // The caller should notify the target changes according to label changes.
     // Update the online labels of this target. Send out label_exchange_ack.
-    int ReceiveLabelExchange(const std::string &inTarget, const std::set<LabelType> &inLatestLabels,
-        uint64_t inDistinctValue, uint64_t inSequenceId, std::map<LabelType, bool> &outChangeLabels);
+    int ReceiveLabelExchange(const std::string& inTarget, const std::set<LabelType>& inLatestLabels,
+        uint64_t inDistinctValue, uint64_t inSequenceId, std::map<LabelType, bool>& outChangeLabels);
 
     // Waiting finish if the ack is what linker wait by check inSequenceId
     // Similarly, stop the retry task of this Target.
-    int ReceiveLabelExchangeAck(const std::string &inTarget, uint64_t inDistinctValue, uint64_t inSequenceId);
+    int ReceiveLabelExchangeAck(const std::string& inTarget, uint64_t inDistinctValue, uint64_t inSequenceId);
 
     std::set<std::string> GetOnlineRemoteTarget() const;
 
-    bool IsRemoteTargetOnline(const std::string &inTarget) const;
+    bool IsRemoteTargetOnline(const std::string& inTarget) const;
 
-    void UpdateOnlineLabels(const std::string &device, const std::map<LabelType, bool> &labels);
+    void UpdateOnlineLabels(const std::string& device, const std::map<LabelType, bool>& labels);
 
     bool TriggerLabelExchangeEvent(bool checkAdapter = true);
+
 private:
     DECLARE_OBJECT_TAG(CommunicatorLinker);
 
     // inCountDown is in millisecond
-    void SuspendByOnceTimer(const std::function<void(void)> &inAction, uint32_t inCountDown);
+    void SuspendByOnceTimer(const std::function<void(void)>& inAction, uint32_t inCountDown);
 
     // This function should be called under protection of entireInfoMutex_
-    void DetectDistinctValueChange(const std::string &inTarget, uint64_t inDistinctValue);
+    void DetectDistinctValueChange(const std::string& inTarget, uint64_t inDistinctValue);
 
-    int TriggerLabelExchangeEvent(const std::string &toTarget);
-    int TriggerLabelExchangeAckEvent(const std::string &toTarget, uint64_t inSequenceId);
+    int TriggerLabelExchangeEvent(const std::string& toTarget);
+    int TriggerLabelExchangeAckEvent(const std::string& toTarget, uint64_t inSequenceId);
 
-    void SendLabelExchange(const std::string &toTarget, SerialBuffer *inBuff, uint64_t inSequenceId,
-        uint32_t inRetransmitCount);
-    void SendLabelExchangeAck(const std::string &toTarget, SerialBuffer *inBuff, uint64_t inSequenceId,
-        uint64_t inAckTriggerId);
+    void SendLabelExchange(
+        const std::string& toTarget, SerialBuffer* inBuff, uint64_t inSequenceId, uint32_t inRetransmitCount);
+    void SendLabelExchangeAck(
+        const std::string& toTarget, SerialBuffer* inBuff, uint64_t inSequenceId, uint64_t inAckTriggerId);
 
     uint64_t localDistinctValue_ = 0;
     std::atomic<uint64_t> incSequenceId_;
     std::atomic<uint64_t> incAckTriggerId_;
-    CommunicatorAggregator *aggregator_ = nullptr;
+    CommunicatorAggregator* aggregator_ = nullptr;
 
     mutable std::mutex entireInfoMutex_;
 
@@ -125,6 +125,6 @@ private:
 
     std::shared_ptr<DBStatusAdapter> statusAdapter_;
 };
-}
+} // namespace DistributedDB
 
 #endif

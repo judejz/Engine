@@ -45,8 +45,8 @@ public:
     };
     void CheckMeta(std::string uri, std::unordered_map<int32_t, std::string> expectMeta);
     void GetThumbnail(const std::string uri);
-    const ::testing::TestInfo *testInfo_ = nullptr;
+    const ::testing::TestInfo* testInfo_ = nullptr;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif

@@ -22,13 +22,13 @@ namespace OHOS {
 namespace MediaAVCodec {
 class HCodecLoader : public VideoCodecLoader {
 public:
-    static std::shared_ptr<CodecBase> CreateByName(const std::string &name);
-    static int32_t GetCapabilityList(std::vector<CapabilityData> &caps);
+    static std::shared_ptr<CodecBase> CreateByName(const std::string& name);
+    static int32_t GetCapabilityList(std::vector<CapabilityData>& caps);
 
 private:
     HCodecLoader();
     ~HCodecLoader() = default;
-    static HCodecLoader &GetInstance();
+    static HCodecLoader& GetInstance();
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

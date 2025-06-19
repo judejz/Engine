@@ -33,19 +33,19 @@ namespace OHOS {
 namespace Media {
 class AVThumbnailGenerator : public NoCopyable {
 public:
-    explicit AVThumbnailGenerator(std::shared_ptr<MediaDemuxer> &mediaDemuxer);
+    explicit AVThumbnailGenerator(std::shared_ptr<MediaDemuxer>& mediaDemuxer);
     ~AVThumbnailGenerator();
-    std::shared_ptr<AVSharedMemory> FetchFrameAtTime(int64_t timeUs, int32_t option, const OutputConfiguration &param);
-    std::shared_ptr<AVBuffer> FetchFrameYuv(int64_t timeUs, int32_t option, const OutputConfiguration &param);
+    std::shared_ptr<AVSharedMemory> FetchFrameAtTime(int64_t timeUs, int32_t option, const OutputConfiguration& param);
+    std::shared_ptr<AVBuffer> FetchFrameYuv(int64_t timeUs, int32_t option, const OutputConfiguration& param);
     std::shared_ptr<AVSharedMemory> FetchArtPicture();
 
     void Reset();
     void Destroy();
-    void OnEvent(const Event &event);
+    void OnEvent(const Event& event);
     void OnCallback(std::shared_ptr<OHOS::Media::Pipeline::Filter> filter,
         const OHOS::Media::Pipeline::FilterCallBackCommand cmd, OHOS::Media::Pipeline::StreamType outType);
     void OnError(MediaAVCodec::AVCodecErrorType errorType, int32_t errorCode);
-    void OnOutputFormatChanged(const MediaAVCodec::Format &format);
+    void OnOutputFormatChanged(const MediaAVCodec::Format& format);
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
     void OnFetchedFrameBufferAvailable();
@@ -53,12 +53,12 @@ public:
 private:
     OutputConfiguration outputConfig_;
     Format outputFormat_;
-    int64_t seekTime_{0};
-    std::atomic_bool hasFetchedFrame_{false};
-    std::atomic_bool stopProcessing_{false};
+    int64_t seekTime_ { 0 };
+    std::atomic_bool hasFetchedFrame_ { false };
+    std::atomic_bool stopProcessing_ { false };
     std::string trackMime_;
     Plugins::VideoRotation rotation_ = Plugins::VideoRotation::VIDEO_ROTATION_0;
-    size_t trackIndex_{0};
+    size_t trackIndex_ { 0 };
     std::shared_ptr<Meta> trackInfo_;
     std::mutex mutex_;
     std::condition_variable cond_;
@@ -73,8 +73,8 @@ private:
     std::shared_ptr<Meta> GetVideoTrackInfo();
     void ConvertToAVSharedMemory();
     void ConvertP010ToNV12(
-        const sptr<SurfaceBuffer> &surfaceBuffer, uint8_t *dstNV12, int32_t strideWidth, int32_t strideHeight);
-    int32_t GetYuvDataAlignStride(const sptr<SurfaceBuffer> &surfaceBuffer);
+        const sptr<SurfaceBuffer>& surfaceBuffer, uint8_t* dstNV12, int32_t strideWidth, int32_t strideHeight);
+    int32_t GetYuvDataAlignStride(const sptr<SurfaceBuffer>& surfaceBuffer);
     Status SeekToTime(int64_t timeMs, Plugins::SeekMode option, int64_t realSeekTime);
     int32_t width_ = 0;
     int32_t height_ = 0;
@@ -82,15 +82,15 @@ private:
 
     std::shared_ptr<AVBuffer> GenerateAlignmentAvBuffer();
     std::shared_ptr<AVBuffer> GenerateAvBufferFromFCodec();
-    int32_t CopySurfaceBufferPixels(const sptr<SurfaceBuffer> &surfaceBuffer, std::shared_ptr<AVBuffer> &avBuffer);
-    void CopySurfaceBufferInfo(sptr<SurfaceBuffer> &source, sptr<SurfaceBuffer> &dst);
-    bool GetSbStaticMetadata(const sptr<SurfaceBuffer> &buffer, std::vector<uint8_t> &staticMetadata);
-    bool GetSbDynamicMetadata(const sptr<SurfaceBuffer> &buffer, std::vector<uint8_t> &dynamicMetadata);
-    bool SetSbStaticMetadata(sptr<SurfaceBuffer> &buffer, const std::vector<uint8_t> &staticMetadata);
-    bool SetSbDynamicMetadata(sptr<SurfaceBuffer> &buffer, const std::vector<uint8_t> &dynamicMetadata);
+    int32_t CopySurfaceBufferPixels(const sptr<SurfaceBuffer>& surfaceBuffer, std::shared_ptr<AVBuffer>& avBuffer);
+    void CopySurfaceBufferInfo(sptr<SurfaceBuffer>& source, sptr<SurfaceBuffer>& dst);
+    bool GetSbStaticMetadata(const sptr<SurfaceBuffer>& buffer, std::vector<uint8_t>& staticMetadata);
+    bool GetSbDynamicMetadata(const sptr<SurfaceBuffer>& buffer, std::vector<uint8_t>& dynamicMetadata);
+    bool SetSbStaticMetadata(sptr<SurfaceBuffer>& buffer, const std::vector<uint8_t>& staticMetadata);
+    bool SetSbDynamicMetadata(sptr<SurfaceBuffer>& buffer, const std::vector<uint8_t>& dynamicMetadata);
 
     void PauseFetchFrame();
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // AV_THUMBNAIL_GENERATOR
+} // namespace Media
+} // namespace OHOS
+#endif // AV_THUMBNAIL_GENERATOR

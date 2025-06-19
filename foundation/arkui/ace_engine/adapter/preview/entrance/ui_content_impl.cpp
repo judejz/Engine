@@ -308,8 +308,7 @@ void UIContentImpl::DestroyCallback() const
     pipelineContext->SetNextFrameLayoutCallback(nullptr);
 }
 
-UIContentErrorCode UIContentImpl::Initialize(OHOS::Rosen::Window* window, const std::string& url,
-    napi_value storage)
+UIContentErrorCode UIContentImpl::Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage)
 {
     auto errorCode = UIContentErrorCode::NO_ERRORS;
     errorCode = CommonInitialize(window, url, storage);
@@ -323,8 +322,8 @@ std::string UIContentImpl::GetContentInfo() const
     return AceContainer::GetContentInfo(instanceId_);
 }
 
-UIContentErrorCode UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window,
-    const std::string& contentInfo, napi_value storage)
+UIContentErrorCode UIContentImpl::CommonInitialize(
+    OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage)
 {
     static std::once_flag onceFlag;
     std::call_once(onceFlag, []() {
@@ -398,7 +397,7 @@ UIContentErrorCode UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window,
         auto container = AceContainer::GetContainerInstance(id);
         CHECK_NULL_VOID(container);
         auto func = [taskExecutor = container->GetTaskExecutor(), id](
-            const std::function<void()>& task, uint32_t delay) {
+                        const std::function<void()>& task, uint32_t delay) {
             CHECK_NULL_VOID(taskExecutor);
             ContainerScope scope(id);
             taskExecutor->PostDelayedTask(
@@ -414,8 +413,7 @@ UIContentErrorCode UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window,
     auto pipelineContext = container->GetPipelineContext();
     if (pipelineContext) {
         pipelineContext->SetMinPlatformVersion(compatibleVersion_);
-        pipelineContext->SetDisplayWindowRectInfo(
-            Rect(Offset(0.0f, 0.0f), Size(deviceWidth_, deviceHeight_)));
+        pipelineContext->SetDisplayWindowRectInfo(Rect(Offset(0.0f, 0.0f), Size(deviceWidth_, deviceHeight_)));
     }
     container->InitializeAppConfig(assetPath_, bundleName_, moduleName_, compileMode_);
     AceContainer::AddRouterChangeCallback(instanceId_, onRouterChange_);
@@ -525,8 +523,7 @@ void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Ros
     CHECK_NULL_VOID(container);
     auto context = container->GetPipelineContext();
     CHECK_NULL_VOID(context);
-    context->SetDisplayWindowRectInfo(
-        Rect(Offset(config.Left(), config.Top()), Size(config.Width(), config.Height())));
+    context->SetDisplayWindowRectInfo(Rect(Offset(config.Left(), config.Top()), Size(config.Width(), config.Height())));
     auto viewPtr = AceType::DynamicCast<AceViewPreview>(container->GetAceView());
     CHECK_NULL_VOID(viewPtr);
     SystemProperties::InitDeviceInfo(

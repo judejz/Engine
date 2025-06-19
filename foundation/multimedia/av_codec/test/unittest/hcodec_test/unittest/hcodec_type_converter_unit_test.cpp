@@ -36,16 +36,14 @@ HWTEST(HCodecTypeConverterUnitTest, hdi_codec_type_to_inner_codec_type_not_find,
 
 HWTEST(HCodecTypeConverterUnitTest, hdi_role_to_omx_coding_type_find, TestSize.Level1)
 {
-    optional<OMX_VIDEO_CODINGTYPE> ret = TypeConverter::HdiRoleToOmxCodingType(
-        CodecHDI::MEDIA_ROLETYPE_VIDEO_AVC);
+    optional<OMX_VIDEO_CODINGTYPE> ret = TypeConverter::HdiRoleToOmxCodingType(CodecHDI::MEDIA_ROLETYPE_VIDEO_AVC);
     ASSERT_TRUE(ret.has_value());
     EXPECT_EQ(ret.value(), OMX_VIDEO_CodingAVC);
 }
 
 HWTEST(HCodecTypeConverterUnitTest, hdi_role_to_omx_coding_type_not_find, TestSize.Level1)
 {
-    optional<OMX_VIDEO_CODINGTYPE> ret = TypeConverter::HdiRoleToOmxCodingType(
-        CodecHDI::MEDIA_ROLETYPE_INVALID);
+    optional<OMX_VIDEO_CODINGTYPE> ret = TypeConverter::HdiRoleToOmxCodingType(CodecHDI::MEDIA_ROLETYPE_INVALID);
     ASSERT_FALSE(ret.has_value());
 }
 
@@ -254,16 +252,14 @@ HWTEST(HCodecTypeConverterUnitTest, inner_hevc_profile_to_omx_profile_not_find, 
 
 HWTEST(HCodecTypeConverterUnitTest, hdi_bitrate_mode_to_inner_mode_find, TestSize.Level1)
 {
-    optional<VideoEncodeBitrateMode> ret =
-        TypeConverter::HdiBitrateModeToInnerMode(CodecHDI::BIT_RATE_MODE_VBR);
+    optional<VideoEncodeBitrateMode> ret = TypeConverter::HdiBitrateModeToInnerMode(CodecHDI::BIT_RATE_MODE_VBR);
     ASSERT_TRUE(ret.has_value());
     EXPECT_EQ(ret.value(), VBR);
 }
 
 HWTEST(HCodecTypeConverterUnitTest, hdi_bitrate_mode_to_inner_mode_not_find, TestSize.Level1)
 {
-    optional<VideoEncodeBitrateMode> ret =
-        TypeConverter::HdiBitrateModeToInnerMode(CodecHDI::BIT_RATE_MODE_INVALID);
+    optional<VideoEncodeBitrateMode> ret = TypeConverter::HdiBitrateModeToInnerMode(CodecHDI::BIT_RATE_MODE_INVALID);
     ASSERT_FALSE(ret.has_value());
 }
-} // OHOS::MediaAVCodec
+} // namespace OHOS::MediaAVCodec

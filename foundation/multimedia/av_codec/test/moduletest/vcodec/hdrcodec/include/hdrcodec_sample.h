@@ -46,8 +46,8 @@ public:
     std::queue<uint32_t> inIdxQueue_;
     std::queue<uint32_t> outIdxQueue_;
     std::queue<OH_AVCodecBufferAttr> attrQueue_;
-    std::queue<OH_AVMemory *> inBufferQueue_;
-    std::queue<OH_AVMemory *> outBufferQueue_;
+    std::queue<OH_AVMemory*> inBufferQueue_;
+    std::queue<OH_AVMemory*> outBufferQueue_;
 };
 
 class HDRCodecNdkSample : public NoCopyable {
@@ -66,7 +66,7 @@ public:
     void SwitchInputFile();
     int32_t ReConfigure();
     int32_t RepeatCall();
-    const char *INP_DIR = "/data/test/media/1920_1080_10_30Mb.h264";
+    const char* INP_DIR = "/data/test/media/1920_1080_10_30Mb.h264";
     bool needEncode = false;
     bool needTransCode = false;
     uint32_t DEFAULT_WIDTH = 3840;
@@ -82,13 +82,14 @@ public:
     uint32_t frameCountEnc = 0;
     int32_t DEFAULT_PROFILE = HEVC_PROFILE_MAIN_10;
     bool needOutputFile;
-    VSignal *decSignal;
+    VSignal* decSignal;
     std::unique_ptr<std::thread> inputLoop_;
-    OH_AVCodec *vdec_;
-    OH_AVCodec *venc_;
+    OH_AVCodec* vdec_;
+    OH_AVCodec* venc_;
     uint32_t errorCount = 0;
+
 private:
-    OHNativeWindow *window = nullptr;
+    OHNativeWindow* window = nullptr;
     OH_AVCodecAsyncCallback encCb_;
     OH_AVCodecAsyncCallback decCb_;
 };

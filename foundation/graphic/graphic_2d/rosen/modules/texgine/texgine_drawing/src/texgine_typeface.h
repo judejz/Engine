@@ -30,9 +30,9 @@ namespace TextEngine {
 class TexgineTypeface {
 public:
     TexgineTypeface();
-    explicit TexgineTypeface(void *context);
+    explicit TexgineTypeface(void* context);
     std::shared_ptr<RSTypeface> GetTypeface() const;
-    explicit TexgineTypeface(std::shared_ptr<RSTypeface>  typeface);
+    explicit TexgineTypeface(std::shared_ptr<RSTypeface> typeface);
 
     /*
      * @brief Return the table contents that accroding table tag
@@ -48,7 +48,7 @@ public:
      * @param data The table data copied to this address
      * @return the number of bytes actually copied into data
      */
-    size_t GetTableData(uint32_t tag, size_t offset, size_t length, void *data) const;
+    size_t GetTableData(uint32_t tag, size_t offset, size_t length, void* data) const;
 
     /*
      * @brief Returns the unit/em value of this font, and returns zero if there are errors
@@ -58,7 +58,7 @@ public:
     /*
      * @brief Return the family name of this typeface
      */
-    void GetFamilyName(TexgineString *name) const;
+    void GetFamilyName(TexgineString* name) const;
 
     /*
      * @brief Return the typeface`s font style
@@ -76,7 +76,7 @@ public:
      * @path The typeface file path
      * @index The ttc index, default is 0
      */
-    static std::shared_ptr<TexgineTypeface> MakeFromFile(const std::string &path, int index = 0);
+    static std::shared_ptr<TexgineTypeface> MakeFromFile(const std::string& path, int index = 0);
 
     bool DetectRawInformation() const;
 

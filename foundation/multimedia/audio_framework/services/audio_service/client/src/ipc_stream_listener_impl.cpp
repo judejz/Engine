@@ -36,7 +36,8 @@ int32_t IpcStreamListenerImpl::OnOperationHandled(Operation operation, int64_t r
     std::shared_ptr<IStreamListener> listener = innerListener_.lock();
     if (listener == nullptr) {
         AUDIO_WARNING_LOG("OnOperationHandled() find innerListener_ is null, operation:%{public}d result:"
-            "%{public}" PRId64".", operation, result);
+                          "%{public}" PRId64 ".",
+            operation, result);
         return ERR_ILLEGAL_STATE;
     }
     return listener->OnOperationHandled(operation, result);

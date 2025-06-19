@@ -22,22 +22,22 @@
 namespace OHOS::Ace::NG {
 class ACE_FORCE_EXPORT SheetManager : public Singleton<SheetManager> {
     DECLARE_SINGLETON(SheetManager);
+
 public:
     static RefPtr<OverlayManager> FindPageNodeOverlay(
         const RefPtr<FrameNode>& targetNode, bool isShow, bool isStartByUIContext = false);
     static RefPtr<OverlayManager> GetOverlayFromPage(int32_t rootNodeId, RootNodeType rootNodeType);
 
     int32_t OpenBindSheetByUIContext(const RefPtr<NG::FrameNode>& sheetContentNode,
-         std::function<void()>&& titleBuildFunc, NG::SheetStyle& sheetStyle,
-        std::function<void()>&& onAppear, std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
+        std::function<void()>&& titleBuildFunc, NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear,
+        std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
         std::function<void(const int32_t info)>&& onWillDismiss, std::function<void()>&& onWillAppear,
         std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
         std::function<void(const float)>&& onDetentsDidChange, std::function<void(const float)>&& onWidthDidChange,
         std::function<void(const float)>&& onTypeDidChange, std::function<void()>&& sheetSpringBack,
         int32_t currentInstanceId, int32_t targetId);
-    int32_t UpdateBindSheetByUIContext(
-        const RefPtr<NG::FrameNode>& sheetContentNode, NG::SheetStyle& sheetStyle, bool isPartialUpdate,
-        int32_t currentInstanceId);
+    int32_t UpdateBindSheetByUIContext(const RefPtr<NG::FrameNode>& sheetContentNode, NG::SheetStyle& sheetStyle,
+        bool isPartialUpdate, int32_t currentInstanceId);
     int32_t CloseBindSheetByUIContext(const RefPtr<NG::FrameNode>& sheetContentNode, int32_t currentInstanceId);
     void CleanBindSheetMap(int32_t instanceId, int32_t sheetContentNodeId)
     {
@@ -59,10 +59,12 @@ private:
     struct SheetContentKey {
         SheetContentKey() {}
         SheetContentKey(int32_t inputInstanceId, int32_t inputContentNodeId)
-            : instanceId(inputInstanceId), contentNodeId(inputContentNodeId) {}
+            : instanceId(inputInstanceId), contentNodeId(inputContentNodeId)
+        {}
         int32_t instanceId;
         int32_t contentNodeId;
-        bool operator<(const SheetContentKey& other) const {
+        bool operator<(const SheetContentKey& other) const
+        {
             if (instanceId == other.instanceId) {
                 return contentNodeId < other.contentNodeId;
             }

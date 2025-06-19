@@ -819,8 +819,8 @@ void SetTransform(ArkUINodeHandle node, const ArkUI_Float32* matrix, ArkUI_Int32
     }
     NG::ViewAbstract::SetTransformMatrix(
         frameNode, Matrix4(matrix[NUM_0], matrix[NUM_4], matrix[NUM_8], matrix[NUM_12], matrix[NUM_1], matrix[NUM_5],
-            matrix[NUM_9], matrix[NUM_13], matrix[NUM_2], matrix[NUM_6], matrix[NUM_10], matrix[NUM_14],
-                matrix[NUM_3], matrix[NUM_7], matrix[NUM_11], matrix[NUM_15]));
+                       matrix[NUM_9], matrix[NUM_13], matrix[NUM_2], matrix[NUM_6], matrix[NUM_10], matrix[NUM_14],
+                       matrix[NUM_3], matrix[NUM_7], matrix[NUM_11], matrix[NUM_15]));
 }
 
 void ResetTransform(ArkUINodeHandle node)
@@ -836,8 +836,8 @@ void ResetTransform(ArkUINodeHandle node)
     }
     NG::ViewAbstract::SetTransformMatrix(
         frameNode, Matrix4(matrix[NUM_0], matrix[NUM_4], matrix[NUM_8], matrix[NUM_12], matrix[NUM_1], matrix[NUM_5],
-            matrix[NUM_9], matrix[NUM_13], matrix[NUM_2], matrix[NUM_6], matrix[NUM_10], matrix[NUM_14],
-                matrix[NUM_3], matrix[NUM_7], matrix[NUM_11], matrix[NUM_15]));
+                       matrix[NUM_9], matrix[NUM_13], matrix[NUM_2], matrix[NUM_6], matrix[NUM_10], matrix[NUM_14],
+                       matrix[NUM_3], matrix[NUM_7], matrix[NUM_11], matrix[NUM_15]));
 }
 
 void SetBorderColor(
@@ -2245,8 +2245,8 @@ void SetGeometryTransition(ArkUINodeHandle node, ArkUI_CharPtr id, const ArkUIGe
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::string idStr(id);
-    ViewAbstract::SetGeometryTransition(frameNode, idStr,
-        static_cast<bool>(options->follow), static_cast<bool>(options->hierarchyStrategy));
+    ViewAbstract::SetGeometryTransition(
+        frameNode, idStr, static_cast<bool>(options->follow), static_cast<bool>(options->hierarchyStrategy));
 }
 
 ArkUI_CharPtr GetGeometryTransition(ArkUINodeHandle node, ArkUIGeometryTransitionOptions* options)
@@ -2567,7 +2567,6 @@ void ResetMotionPath(ArkUINodeHandle node)
     OHOS::Ace::MotionPathOption motionPathOption = MotionPathOption();
     ViewAbstract::SetMotionPath(frameNode, motionPathOption);
 }
-
 
 void SetMotionBlur(ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 anchorX, ArkUI_Float32 anchorY)
 {
@@ -3234,9 +3233,9 @@ void GetAlignRules(ArkUINodeHandle node, ArkUI_CharPtr* anchors, ArkUI_Int32* di
     auto alignRules = ViewAbstract::GetAlignRules(frameNode);
 
     ArkUI_Int32 index = 0;
-    for (const AlignDirection alignDirection : { AlignDirection::LEFT, AlignDirection::MIDDLE, AlignDirection::RIGHT,
-         AlignDirection::TOP, AlignDirection::CENTER, AlignDirection::BOTTOM, AlignDirection::START,
-         AlignDirection::END }) {
+    for (const AlignDirection alignDirection :
+        { AlignDirection::LEFT, AlignDirection::MIDDLE, AlignDirection::RIGHT, AlignDirection::TOP,
+            AlignDirection::CENTER, AlignDirection::BOTTOM, AlignDirection::START, AlignDirection::END }) {
         if (index >= length) {
             return;
         }
@@ -3475,17 +3474,17 @@ void ResetBackgroundBrightness(ArkUINodeHandle node)
 }
 
 void SetBackgroundBrightnessInternal(ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree,
-    ArkUI_Float32 cubicCoeff, ArkUI_Float32 quadCoeff, ArkUI_Float32 saturation,
-    const ArkUI_Float32* posRGBValues, ArkUI_Int32 posRGBValuesSize,
-    const ArkUI_Float32* negRGBValues, ArkUI_Int32 negRGBValuesSize, ArkUI_Float32 fraction)
+    ArkUI_Float32 cubicCoeff, ArkUI_Float32 quadCoeff, ArkUI_Float32 saturation, const ArkUI_Float32* posRGBValues,
+    ArkUI_Int32 posRGBValuesSize, const ArkUI_Float32* negRGBValues, ArkUI_Int32 negRGBValuesSize,
+    ArkUI_Float32 fraction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     std::vector<float> posRGB;
     posRGB.assign(posRGBValues, posRGBValues + posRGBValuesSize);
     std::vector<float> negRGB;
     negRGB.assign(negRGBValues, negRGBValues + negRGBValuesSize);
-    BrightnessOption brightnessOption = { rate, lightUpDegree, cubicCoeff, quadCoeff,
-        saturation, posRGB, negRGB, fraction };
+    BrightnessOption brightnessOption = { rate, lightUpDegree, cubicCoeff, quadCoeff, saturation, posRGB, negRGB,
+        fraction };
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetBgDynamicBrightness(frameNode, brightnessOption);
 }
@@ -3502,23 +3501,23 @@ void ResetBackgroundBrightnessInternal(ArkUINodeHandle node)
     std::vector<float> posRGB(3, 0.0);
     std::vector<float> negRGB(3, 0.0);
     float fraction = 1.0;
-    BrightnessOption brightnessOption = { rate, lightUpDegree, cubicCoeff, quadCoeff,
-        saturation, posRGB, negRGB, fraction };
+    BrightnessOption brightnessOption = { rate, lightUpDegree, cubicCoeff, quadCoeff, saturation, posRGB, negRGB,
+        fraction };
     ViewAbstract::SetBgDynamicBrightness(frameNode, brightnessOption);
 }
- 
+
 void SetForegroundBrightness(ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree,
-    ArkUI_Float32 cubicCoeff, ArkUI_Float32 quadCoeff, ArkUI_Float32 saturation,
-    const ArkUI_Float32* posRGBValues, ArkUI_Int32 posRGBValuesSize,
-    const ArkUI_Float32* negRGBValues, ArkUI_Int32 negRGBValuesSize, ArkUI_Float32 fraction)
+    ArkUI_Float32 cubicCoeff, ArkUI_Float32 quadCoeff, ArkUI_Float32 saturation, const ArkUI_Float32* posRGBValues,
+    ArkUI_Int32 posRGBValuesSize, const ArkUI_Float32* negRGBValues, ArkUI_Int32 negRGBValuesSize,
+    ArkUI_Float32 fraction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     std::vector<float> posRGB;
     posRGB.assign(posRGBValues, posRGBValues + posRGBValuesSize);
     std::vector<float> negRGB;
     negRGB.assign(negRGBValues, negRGBValues + negRGBValuesSize);
-    BrightnessOption brightnessOption = { rate, lightUpDegree, cubicCoeff, quadCoeff,
-        saturation, posRGB, negRGB, fraction };
+    BrightnessOption brightnessOption = { rate, lightUpDegree, cubicCoeff, quadCoeff, saturation, posRGB, negRGB,
+        fraction };
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetFgDynamicBrightness(frameNode, brightnessOption);
 }
@@ -3535,8 +3534,8 @@ void ResetForegroundBrightness(ArkUINodeHandle node)
     std::vector<float> posRGB(3, 0.0);
     std::vector<float> negRGB(3, 0.0);
     float fraction = 1.0;
-    BrightnessOption brightnessOption = { rate, lightUpDegree, cubicCoeff, quadCoeff,
-        saturation, posRGB, negRGB, fraction };
+    BrightnessOption brightnessOption = { rate, lightUpDegree, cubicCoeff, quadCoeff, saturation, posRGB, negRGB,
+        fraction };
     ViewAbstract::SetFgDynamicBrightness(frameNode, brightnessOption);
 }
 
@@ -3589,8 +3588,8 @@ void ResetDragPreviewOptions(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    ViewAbstract::SetDragPreviewOptions(frameNode,
-        { true, false, false, false, false, false, { .isShowBadge = true } });
+    ViewAbstract::SetDragPreviewOptions(
+        frameNode, { true, false, false, false, false, false, { .isShowBadge = true } });
 }
 
 void SetMouseResponseRegion(
@@ -4617,8 +4616,8 @@ void SetOutlineWidth(ArkUINodeHandle node, const ArkUI_Float32* values, int32_t 
     ViewAbstract::SetOuterBorderWidth(frameNode, borderWidth);
 }
 
-void SetOutlineWidthFloat(ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top,
-    ArkUI_Float32 right, ArkUI_Float32 bottom)
+void SetOutlineWidthFloat(
+    ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right, ArkUI_Float32 bottom)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4639,14 +4638,14 @@ void GetOutlineWidthFloat(ArkUINodeHandle node, ArkUI_Float32* borderWidthVector
         return;
     }
     NG::BorderWidthProperty borderWidth = ViewAbstract::GetOuterBorderWidth(frameNode);
-    borderWidthVector[OUTLINE_LEFT_WIDTH_INDEX] = borderWidth.leftDimen.has_value() ?
-        borderWidth.leftDimen->Value() : 0.0f;
-    borderWidthVector[OUTLINE_TOP_WIDTH_INDEX] = borderWidth.topDimen.has_value() ?
-        borderWidth.topDimen->Value() : 0.0f;
-    borderWidthVector[OUTLINE_RIGHT_WIDTH_INDEX] = borderWidth.rightDimen.has_value() ?
-        borderWidth.rightDimen->Value() : 0.0f;
-    borderWidthVector[OUTLINE_BOTTOM_WIDTH_INDEX] = borderWidth.bottomDimen.has_value() ?
-        borderWidth.bottomDimen->Value() : 0.0f;
+    borderWidthVector[OUTLINE_LEFT_WIDTH_INDEX] =
+        borderWidth.leftDimen.has_value() ? borderWidth.leftDimen->Value() : 0.0f;
+    borderWidthVector[OUTLINE_TOP_WIDTH_INDEX] =
+        borderWidth.topDimen.has_value() ? borderWidth.topDimen->Value() : 0.0f;
+    borderWidthVector[OUTLINE_RIGHT_WIDTH_INDEX] =
+        borderWidth.rightDimen.has_value() ? borderWidth.rightDimen->Value() : 0.0f;
+    borderWidthVector[OUTLINE_BOTTOM_WIDTH_INDEX] =
+        borderWidth.bottomDimen.has_value() ? borderWidth.bottomDimen->Value() : 0.0f;
 }
 
 void ResetOutlineWidth(ArkUINodeHandle node)
@@ -4773,7 +4772,7 @@ ArkUI_Int32 GetResponseRegion(ArkUINodeHandle node, ArkUI_Float32 (*values)[32])
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     std::vector<DimensionRect> responseRegions = ViewAbstract::GetResponseRegion(frameNode);
-    //set int default
+    // set int default
     int index = 0;
     for (auto& element : responseRegions) {
         (*values)[index++] = element.GetOffset().GetX().Value();
@@ -4781,7 +4780,7 @@ ArkUI_Int32 GetResponseRegion(ArkUINodeHandle node, ArkUI_Float32 (*values)[32])
         (*values)[index++] = element.GetWidth().Value() * PERCENT_100;
         (*values)[index++] = element.GetHeight().Value() * PERCENT_100;
     }
-    //values size
+    // values size
     return index;
 }
 
@@ -4898,9 +4897,8 @@ void BindCustomPopup(FrameNode* frameNode, ArkUIPopupParam* value, UINode* custo
     auto popupParam = AceType::MakeRefPtr<PopupParam>();
     std::function<void(bool)> onStateChangeFunc =
         (value->onStateChange == nullptr) ? std::function<void(bool)>([](bool) -> void {})
-        : ([stateChangeCallBack = value->onStateChange, id = value->onStateChangeId](bool input) -> void {
-            stateChangeCallBack(id, input);
-        });
+                                          : ([stateChangeCallBack = value->onStateChange, id = value->onStateChangeId](
+                                                 bool input) -> void { stateChangeCallBack(id, input); });
     auto onStateChangeCallback = [onStateChangeFunc](const std::string& param) {
         auto paramData = JsonUtil::ParseJsonString(param);
         onStateChangeFunc(paramData->GetBool("isVisible"));
@@ -4915,8 +4913,7 @@ void BindCustomPopup(FrameNode* frameNode, ArkUIPopupParam* value, UINode* custo
     popupParam->SetHasAction(!value->autoCancel);
     popupParam->SetOnStateChange(onStateChangeCallback);
     if (popupParam->IsShow()) {
-        ViewAbstract::BindPopup(popupParam, AceType::Claim(frameNode),
-            AceType::Claim(customNode));
+        ViewAbstract::BindPopup(popupParam, AceType::Claim(frameNode), AceType::Claim(customNode));
     } else {
         ViewAbstract::BindPopup(popupParam, AceType::Claim(frameNode), nullptr);
     }
@@ -4928,19 +4925,18 @@ void BindBasePopup(FrameNode* frameNode, ArkUIPopupParam* value)
 
     std::function<void(bool)> onStateChangeFunc =
         (value->onStateChange == nullptr) ? std::function<void(bool)>([](bool) -> void {})
-        : ([stateChangeCallBack = value->onStateChange, id = value->onStateChangeId](bool input) -> void {
-            stateChangeCallBack(id, input);
-        });
+                                          : ([stateChangeCallBack = value->onStateChange, id = value->onStateChangeId](
+                                                 bool input) -> void { stateChangeCallBack(id, input); });
     std::function<void()> primaryActionFunc =
         (value->primaryAction == nullptr) ? std::function<void()>([]() -> void {})
-        : ([primaryActionCallBack = value->primaryAction, id = value->primaryActionId]() -> void {
-            primaryActionCallBack(id);
-        });
+                                          : ([primaryActionCallBack = value->primaryAction,
+                                                 id = value->primaryActionId]() -> void { primaryActionCallBack(id); });
     std::function<void()> secondaryActionFunc =
-        (value->secondaryAction == nullptr) ? std::function<void()>([]() -> void {})
-        : ([secondaryActionCallBack = value->secondaryAction, id = value->secondaryActionId]() -> void {
-            secondaryActionCallBack(id);
-        });
+        (value->secondaryAction == nullptr)
+            ? std::function<void()>([]() -> void {})
+            : ([secondaryActionCallBack = value->secondaryAction, id = value->secondaryActionId]() -> void {
+                  secondaryActionCallBack(id);
+              });
     auto onStateChangeCallback = [onStateChangeFunc](const std::string& param) {
         auto paramData = JsonUtil::ParseJsonString(param);
         onStateChangeFunc(paramData->GetBool("isVisible"));
@@ -4953,8 +4949,8 @@ void BindBasePopup(FrameNode* frameNode, ArkUIPopupParam* value)
     if (!primaryString.empty()) {
         ButtonProperties propertiesPrimary;
         propertiesPrimary.value = primaryString;
-        auto touchPrimaryCallback = [primaryActionFunc](TouchEventInfo&) {primaryActionFunc();};
-        auto onNewClick = [primaryActionFunc](const GestureEvent& info) {primaryActionFunc();};
+        auto touchPrimaryCallback = [primaryActionFunc](TouchEventInfo&) { primaryActionFunc(); };
+        auto onNewClick = [primaryActionFunc](const GestureEvent& info) { primaryActionFunc(); };
         propertiesPrimary.touchFunc = touchPrimaryCallback;
         propertiesPrimary.action = AceType::MakeRefPtr<NG::ClickEvent>(onNewClick);
         propertiesPrimary.showButton = true;
@@ -4965,8 +4961,8 @@ void BindBasePopup(FrameNode* frameNode, ArkUIPopupParam* value)
     if (!secondaryString.empty()) {
         ButtonProperties propertiesSecondary;
         propertiesSecondary.value = secondaryString;
-        auto touchSecondaryCallback = [secondaryActionFunc](TouchEventInfo&) {secondaryActionFunc();};
-        auto onNewClick = [secondaryActionFunc](const GestureEvent& info) {secondaryActionFunc();};
+        auto touchSecondaryCallback = [secondaryActionFunc](TouchEventInfo&) { secondaryActionFunc(); };
+        auto onNewClick = [secondaryActionFunc](const GestureEvent& info) { secondaryActionFunc(); };
         propertiesSecondary.touchFunc = touchSecondaryCallback;
         propertiesSecondary.action = AceType::MakeRefPtr<NG::ClickEvent>(onNewClick);
         propertiesSecondary.showButton = true;
@@ -5099,22 +5095,22 @@ void GetClipShape(ArkUINodeHandle node, ArkUIClipShapeOptions* options, ArkUI_In
         }
         case BasicShapeType::RECT: {
             auto shapeRect = AceType::DynamicCast<ShapeRect>(basicShape);
-            //radiusWidth
+            // radiusWidth
             options->radiusWidth =
                 shapeRect->GetTopLeftRadius().GetX().GetNativeValue(static_cast<DimensionUnit>(unit));
-            //radiusHeight
+            // radiusHeight
             options->radiusHeight =
                 shapeRect->GetTopLeftRadius().GetY().GetNativeValue(static_cast<DimensionUnit>(unit));
-            //topLeftRadius
+            // topLeftRadius
             options->topLeftRadius =
                 shapeRect->GetTopLeftRadius().GetX().GetNativeValue(static_cast<DimensionUnit>(unit));
-            //bottomLeftRadius
+            // bottomLeftRadius
             options->bottomLeftRadius =
                 shapeRect->GetBottomLeftRadius().GetX().GetNativeValue(static_cast<DimensionUnit>(unit));
-            //topRightRadius
+            // topRightRadius
             options->topRightRadius =
                 shapeRect->GetTopRightRadius().GetX().GetNativeValue(static_cast<DimensionUnit>(unit));
-            //bottomRightRadius
+            // bottomRightRadius
             options->bottomRightRadius =
                 shapeRect->GetBottomRightRadius().GetX().GetNativeValue(static_cast<DimensionUnit>(unit));
             break;
@@ -5188,7 +5184,7 @@ ArkUI_Int32 GetSweepGradient(ArkUINodeHandle node, ArkUI_Float32 (*values)[6], A
     (*values)[NUM_5] = gradient.GetRepeat();
 
     std::vector<GradientColor> gradientColors = gradient.GetColors();
-    //0 start index
+    // 0 start index
     int index = 0;
     for (auto& gradientColor : gradientColors) {
         (*colors)[index] = gradientColor.GetColor().GetValue();
@@ -5214,7 +5210,7 @@ ArkUI_Int32 GetRadialGradient(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], 
     (*values)[NUM_3] = gradient.GetRepeat();
 
     std::vector<GradientColor> gradientColors = gradient.GetColors();
-    //0 start index
+    // 0 start index
     int index = 0;
     for (auto& gradientColor : gradientColors) {
         (*colors)[index] = gradientColor.GetColor().GetValue();
@@ -5240,12 +5236,9 @@ void GetMask(ArkUINodeHandle node, ArkUIMaskOptions* options, ArkUI_Int32 unit)
         options->commands = path->GetValue().c_str();
     } else if (basicShape->GetBasicShapeType() == BasicShapeType::RECT) {
         auto shapeRect = AceType::DynamicCast<ShapeRect>(basicShape);
-        options->radiusWidth =
-            shapeRect->GetTopLeftRadius().GetX().GetNativeValue(static_cast<DimensionUnit>(unit));
-        options->radiusHeight =
-            shapeRect->GetTopLeftRadius().GetY().GetNativeValue(static_cast<DimensionUnit>(unit));
-        options->topLeftRadius =
-            shapeRect->GetTopLeftRadius().GetX().GetNativeValue(static_cast<DimensionUnit>(unit));
+        options->radiusWidth = shapeRect->GetTopLeftRadius().GetX().GetNativeValue(static_cast<DimensionUnit>(unit));
+        options->radiusHeight = shapeRect->GetTopLeftRadius().GetY().GetNativeValue(static_cast<DimensionUnit>(unit));
+        options->topLeftRadius = shapeRect->GetTopLeftRadius().GetX().GetNativeValue(static_cast<DimensionUnit>(unit));
         options->bottomLeftRadius =
             shapeRect->GetBottomLeftRadius().GetX().GetNativeValue(static_cast<DimensionUnit>(unit));
         options->topRightRadius =
@@ -5364,15 +5357,15 @@ ArkUI_Int32 GetLinearGradient(
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     auto gradient = ViewAbstract::GetLinearGradient(frameNode);
     auto angle = gradient.GetLinearGradient()->angle;
-    //0 angle
+    // 0 angle
     (*values)[0] = angle.has_value() ? angle.value().Value() : DEFAULT_ANGLE;
-    //1 Direction
+    // 1 Direction
     (*values)[1] = static_cast<int32_t>(convertToLinearGradientDirection(gradient.GetLinearGradient()));
-    //2 Repeat
+    // 2 Repeat
     (*values)[2] = gradient.GetRepeat();
 
     std::vector<GradientColor> gradientColors = gradient.GetColors();
-    //0 start index
+    // 0 start index
     int index = 0;
     for (auto& gradientColor : gradientColors) {
         (*colors)[index] = gradientColor.GetColor().GetValue();
@@ -5580,9 +5573,9 @@ void GetBias(ArkUINodeHandle node, ArkUI_Float32* values)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto bias = ViewAbstract::GetBias(frameNode);
-    //horizontal
+    // horizontal
     values[0] = bias.first;
-    //vertical
+    // vertical
     values[1] = bias.second;
 }
 
@@ -5625,7 +5618,7 @@ void GetLayoutRect(ArkUINodeHandle node, ArkUI_Int32 (*values)[4])
     auto rect = ViewAbstract::GetLayoutRect(frameNode);
     (*values)[0] = rect.GetX();
     (*values)[1] = rect.GetY();
-    (*values)[2] = rect.Width(); // 2:index of width
+    (*values)[2] = rect.Width();  // 2:index of width
     (*values)[3] = rect.Height(); // 3:index of height
 }
 
@@ -5980,8 +5973,9 @@ RefPtr<NG::ChainedTransitionEffect> ParseTransition(ArkUITransitionEffectOption*
         animationOption.SetDelay(animation.delay);
         animationOption.SetIteration(animation.iterations);
         animationOption.SetTempo(animation.tempo);
-        animationOption.SetAnimationDirection(DIRECTION_LIST[
-            static_cast<ArkUI_Uint32>(animation.playMode) > DIRECTION_LIST.size() ? 0 : animation.playMode]);
+        animationOption.SetAnimationDirection(
+            DIRECTION_LIST[static_cast<ArkUI_Uint32>(animation.playMode) > DIRECTION_LIST.size() ? 0
+                                                                                                 : animation.playMode]);
 
         // curve
         if (animation.iCurve) {
@@ -6191,10 +6185,9 @@ const ArkUICommonModifier* GetCommonModifier()
         SetMoveTransition, GetMoveTransition, ResetMask, GetAspectRatio, SetBackgroundImageResizable,
         ResetBackgroundImageResizable, SetBackgroundImageSizeWithUnit, GetRenderFit, GetOutlineColor, GetSize,
         GetRenderGroup, SetOnVisibleAreaChange, GetGeometryTransition, SetChainStyle, GetChainStyle, ResetChainStyle,
-        SetBias, GetBias, ResetBias, GetColorBlend, GetForegroundBlurStyle,
-        SetBackgroundImagePixelMap, SetBackgroundImagePixelMapByPixelMapPtr,
-        SetLayoutRect, GetLayoutRect, ResetLayoutRect, GetFocusOnTouch, SetSystemBarEffect,
-        GetAccessibilityID, SetAccessibilityState, GetAccessibilityState, ResetAccessibilityState,
+        SetBias, GetBias, ResetBias, GetColorBlend, GetForegroundBlurStyle, SetBackgroundImagePixelMap,
+        SetBackgroundImagePixelMapByPixelMapPtr, SetLayoutRect, GetLayoutRect, ResetLayoutRect, GetFocusOnTouch,
+        SetSystemBarEffect, GetAccessibilityID, SetAccessibilityState, GetAccessibilityState, ResetAccessibilityState,
         SetAccessibilityValue, GetAccessibilityValue, ResetAccessibilityValue, SetAccessibilityActions,
         ResetAccessibilityActions, GetAccessibilityActions, SetAccessibilityRole, ResetAccessibilityRole,
         GetAccessibilityRole, SetFocusScopeId, ResetFocusScopeId, SetFocusScopePriority, ResetFocusScopePriority,
@@ -6264,10 +6257,9 @@ const CJUICommonModifier* GetCJUICommonModifier()
         SetMoveTransition, GetMoveTransition, ResetMask, GetAspectRatio, SetBackgroundImageResizable,
         ResetBackgroundImageResizable, SetBackgroundImageSizeWithUnit, GetRenderFit, GetOutlineColor, GetSize,
         GetRenderGroup, SetOnVisibleAreaChange, GetGeometryTransition, SetChainStyle, GetChainStyle, ResetChainStyle,
-        SetBias, GetBias, ResetBias, GetColorBlend, GetForegroundBlurStyle,
-        SetBackgroundImagePixelMap, SetBackgroundImagePixelMapByPixelMapPtr,
-        SetLayoutRect, GetLayoutRect, ResetLayoutRect, GetFocusOnTouch, SetSystemBarEffect,
-        GetAccessibilityID, SetAccessibilityState, GetAccessibilityState, ResetAccessibilityState,
+        SetBias, GetBias, ResetBias, GetColorBlend, GetForegroundBlurStyle, SetBackgroundImagePixelMap,
+        SetBackgroundImagePixelMapByPixelMapPtr, SetLayoutRect, GetLayoutRect, ResetLayoutRect, GetFocusOnTouch,
+        SetSystemBarEffect, GetAccessibilityID, SetAccessibilityState, GetAccessibilityState, ResetAccessibilityState,
         SetAccessibilityValue, GetAccessibilityValue, ResetAccessibilityValue, SetAccessibilityActions,
         ResetAccessibilityActions, GetAccessibilityActions, SetAccessibilityRole, ResetAccessibilityRole,
         GetAccessibilityRole, SetFocusScopeId, ResetFocusScopeId, SetFocusScopePriority, ResetFocusScopePriority,
@@ -6443,26 +6435,26 @@ void SetOnClick(ArkUINodeHandle node, void* extraParam)
         Offset localOffset = info.GetLocalLocation();
         Offset screenOffset = info.GetScreenLocation();
         bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
-        //x
+        // x
         event.componentAsyncEvent.data[0].f32 =
             usePx ? PipelineBase::Px2VpWithCurrentDensity(localOffset.GetX()) : localOffset.GetX();
-        //y
+        // y
         event.componentAsyncEvent.data[1].f32 =
             usePx ? PipelineBase::Px2VpWithCurrentDensity(localOffset.GetY()) : localOffset.GetY();
-        //timestamp
+        // timestamp
         event.componentAsyncEvent.data[2].f32 = static_cast<double>(info.GetTimeStamp().time_since_epoch().count());
-        //source
+        // source
         event.componentAsyncEvent.data[3].i32 = static_cast<int32_t>(info.GetSourceDevice());
-        //windowX
+        // windowX
         event.componentAsyncEvent.data[4].f32 =
             usePx ? PipelineBase::Px2VpWithCurrentDensity(globalOffset.GetX()) : globalOffset.GetX();
-        //windowY
+        // windowY
         event.componentAsyncEvent.data[5].f32 =
             usePx ? PipelineBase::Px2VpWithCurrentDensity(globalOffset.GetY()) : globalOffset.GetY();
-        //displayX
+        // displayX
         event.componentAsyncEvent.data[6].f32 =
             usePx ? PipelineBase::Px2VpWithCurrentDensity(screenOffset.GetX()) : screenOffset.GetX();
-        //displayY
+        // displayY
         event.componentAsyncEvent.data[7].f32 =
             usePx ? PipelineBase::Px2VpWithCurrentDensity(screenOffset.GetY()) : screenOffset.GetY();
         SendArkUIAsyncEvent(&event);
@@ -6471,7 +6463,7 @@ void SetOnClick(ArkUINodeHandle node, void* extraParam)
         SpanModelNG::SetOnClick(uiNode, std::move(onEvent));
     } else if (uiNode->GetTag() == V2::TEXT_ETS_TAG) {
         TextModelNG::SetOnClick(reinterpret_cast<FrameNode*>(node), std::move(onEvent));
-    }  else {
+    } else {
         ViewAbstract::SetOnClick(reinterpret_cast<FrameNode*>(node), std::move(onEvent));
     }
 }
@@ -6498,8 +6490,8 @@ void ConvertTouchLocationInfoToPoint(const TouchLocationInfo& locationInfo, ArkU
     touchPoint.pressedTime = locationInfo.GetTimeStamp().time_since_epoch().count();
 }
 
-void ConvertTouchPointsToPoints(std::vector<TouchPoint>& touchPointes,
-    std::array<ArkUITouchPoint, MAX_POINTS>& points, const TouchLocationInfo& historyLoaction, bool usePx)
+void ConvertTouchPointsToPoints(std::vector<TouchPoint>& touchPointes, std::array<ArkUITouchPoint, MAX_POINTS>& points,
+    const TouchLocationInfo& historyLoaction, bool usePx)
 {
     if (touchPointes.empty()) {
         return;
@@ -6511,18 +6503,12 @@ void ConvertTouchPointsToPoints(std::vector<TouchPoint>& touchPointes,
         }
         double density = usePx ? 1 : PipelineBase::GetCurrentDensity();
         points[i].id = touchPoint.id;
-        points[i].nodeX = NearEqual(density, 0.0) ? 0.0f :
-            historyLoaction.GetLocalLocation().GetX() / density;
-        points[i].nodeY = NearEqual(density, 0.0) ? 0.0f :
-            historyLoaction.GetLocalLocation().GetY() / density;
-        points[i].windowX = NearEqual(density, 0.0) ? 0.0f :
-            historyLoaction.GetGlobalLocation().GetX() / density;
-        points[i].windowY = NearEqual(density, 0.0) ? 0.0f :
-            historyLoaction.GetGlobalLocation().GetY() / density;
-        points[i].screenX = NearEqual(density, 0.0) ? 0.0f :
-            historyLoaction.GetScreenLocation().GetX() / density;
-        points[i].screenY = NearEqual(density, 0.0) ? 0.0f :
-            historyLoaction.GetScreenLocation().GetY() / density;
+        points[i].nodeX = NearEqual(density, 0.0) ? 0.0f : historyLoaction.GetLocalLocation().GetX() / density;
+        points[i].nodeY = NearEqual(density, 0.0) ? 0.0f : historyLoaction.GetLocalLocation().GetY() / density;
+        points[i].windowX = NearEqual(density, 0.0) ? 0.0f : historyLoaction.GetGlobalLocation().GetX() / density;
+        points[i].windowY = NearEqual(density, 0.0) ? 0.0f : historyLoaction.GetGlobalLocation().GetY() / density;
+        points[i].screenX = NearEqual(density, 0.0) ? 0.0f : historyLoaction.GetScreenLocation().GetX() / density;
+        points[i].screenY = NearEqual(density, 0.0) ? 0.0f : historyLoaction.GetScreenLocation().GetY() / density;
         points[i].contactAreaWidth = touchPoint.size;
         points[i].contactAreaHeight = touchPoint.size;
         points[i].pressure = touchPoint.force;
@@ -6549,16 +6535,12 @@ void SetOnTouch(ArkUINodeHandle node, void* extraParam)
         auto target = eventInfo.GetTarget();
         event.touchEvent.target.id = target.id.c_str();
         event.touchEvent.target.type = target.type.c_str();
-        event.touchEvent.target.area = {
-            static_cast<ArkUI_Int32>(target.area.GetOffset().GetX().Value()),
+        event.touchEvent.target.area = { static_cast<ArkUI_Int32>(target.area.GetOffset().GetX().Value()),
             static_cast<ArkUI_Int32>(target.area.GetOffset().GetY().Value()),
             static_cast<ArkUI_Int32>(target.area.GetWidth().Value()),
-            static_cast<ArkUI_Int32>(target.area.GetHeight().Value())
-        };
-        event.touchEvent.target.origin = {
-            static_cast<ArkUI_Int32>(target.origin.GetX().Value()),
-            static_cast<ArkUI_Int32>(target.origin.GetY().Value())
-        };
+            static_cast<ArkUI_Int32>(target.area.GetHeight().Value()) };
+        event.touchEvent.target.origin = { static_cast<ArkUI_Int32>(target.origin.GetX().Value()),
+            static_cast<ArkUI_Int32>(target.origin.GetY().Value()) };
         const std::list<TouchLocationInfo>& changeTouch = eventInfo.GetChangedTouches();
         if (changeTouch.size() > 0) {
             TouchLocationInfo front = changeTouch.front();
@@ -6660,15 +6642,15 @@ void SetOnTouchIntercept(ArkUINodeHandle node, void* extraParam)
         std::array<ArkUITouchPoint, MAX_POINTS> touchPoints;
         if (!eventInfo.GetTouches().empty()) {
             size_t index = 0;
-            for (auto& touchLocationInfo: eventInfo.GetTouches()) {
+            for (auto& touchLocationInfo : eventInfo.GetTouches()) {
                 if (index >= MAX_POINTS) {
                     break;
                 }
                 ConvertTouchLocationInfoToPoint(touchLocationInfo, touchPoints[index++], usePx);
             }
             touchEvent.touchEvent.touchPointes = &touchPoints[0];
-            touchEvent.touchEvent.touchPointSize = eventInfo.GetTouches().size() < MAX_POINTS ?
-            eventInfo.GetTouches().size() : MAX_POINTS;
+            touchEvent.touchEvent.touchPointSize =
+                eventInfo.GetTouches().size() < MAX_POINTS ? eventInfo.GetTouches().size() : MAX_POINTS;
         } else {
             touchEvent.touchEvent.touchPointes = nullptr;
             touchEvent.touchEvent.touchPointSize = 0;

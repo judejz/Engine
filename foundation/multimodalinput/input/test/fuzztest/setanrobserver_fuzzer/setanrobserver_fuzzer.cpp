@@ -40,8 +40,8 @@ void SetAnrObserverFuzzTest(const uint8_t* data, size_t /* size */)
     MMI_HILOGD("Set anr success");
     InputManager::GetInstance()->SetAnrObserver(observer);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -50,4 +50,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::MMI::SetAnrObserverFuzzTest(data, size);
     return 0;
 }
-

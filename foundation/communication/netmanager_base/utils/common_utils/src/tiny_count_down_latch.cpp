@@ -35,7 +35,7 @@ void TinyCountDownLatch::Await()
 {
     std::unique_lock<std::mutex> lock(mtx_);
     if (count_ > 0) {
-        conditionVar_.wait(lock, [this] {return count_ == 0;});
+        conditionVar_.wait(lock, [this] { return count_ == 0; });
     }
 }
 
@@ -45,5 +45,5 @@ int32_t TinyCountDownLatch::GetCount()
     return count_;
 }
 
-} // NetManagerStandard
-} // OHOS
+} // namespace NetManagerStandard
+} // namespace OHOS

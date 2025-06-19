@@ -61,7 +61,10 @@ public:
     // void DoCleanWorkAfterStageCleaned() override {};
     // void SetModuleLoadChecker(const std::shared_ptr<ModuleCheckerDelegate> moduleCheckerDelegate) const override {}
     // void SetDeviceDisconnectCallback(const std::function<bool()> &cb) override {};
-    bool IsAppLibLoaded() const { return appLibLoaded_; }
+    bool IsAppLibLoaded() const
+    {
+        return appLibLoaded_;
+    }
     void UnLoadCJAppLibrary();
     // void DestroyHeapProfiler() override {};
     // void ForceFullGC() override {};

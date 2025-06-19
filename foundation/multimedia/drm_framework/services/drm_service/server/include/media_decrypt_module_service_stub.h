@@ -32,10 +32,10 @@ class MediaDecryptModuleServiceStub : public IRemoteStub<IMediaDecryptModuleServ
 public:
     MediaDecryptModuleServiceStub();
     ~MediaDecryptModuleServiceStub();
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-        MessageOption &option) override;
+    virtual int32_t OnRemoteRequest(
+        uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
+    int32_t SetListenerObject(const sptr<IRemoteObject>& object) override;
 
 private:
     void MediaDecryptModuleClientDied(pid_t pid);

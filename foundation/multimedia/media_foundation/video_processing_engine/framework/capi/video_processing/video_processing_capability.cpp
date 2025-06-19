@@ -20,16 +20,14 @@
 using namespace OHOS::Media::VideoProcessingEngine;
 
 bool VideoProcessingCapability::IsColorSpaceConversionSupported(
-    const VideoProcessing_ColorSpaceInfo* sourceVideoInfo,
-    const VideoProcessing_ColorSpaceInfo* destinationVideoInfo)
+    const VideoProcessing_ColorSpaceInfo* sourceVideoInfo, const VideoProcessing_ColorSpaceInfo* destinationVideoInfo)
 {
     (void)sourceVideoInfo;
     (void)destinationVideoInfo;
     return false;
 }
 
-bool VideoProcessingCapability::IsMetadataGenerationSupported(
-    const VideoProcessing_ColorSpaceInfo* sourceVideoInfo)
+bool VideoProcessingCapability::IsMetadataGenerationSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo)
 {
     (void)sourceVideoInfo;
     return false;

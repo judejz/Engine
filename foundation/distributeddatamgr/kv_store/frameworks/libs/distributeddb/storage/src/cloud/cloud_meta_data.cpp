@@ -21,12 +21,9 @@
 
 namespace DistributedDB {
 
-CloudMetaData::CloudMetaData(ICloudSyncStorageInterface *store)
-    : store_(store)
-{
-}
+CloudMetaData::CloudMetaData(ICloudSyncStorageInterface* store) : store_(store) {}
 
-int CloudMetaData::GetLocalWaterMark(const TableName &tableName, Timestamp &localMark)
+int CloudMetaData::GetLocalWaterMark(const TableName& tableName, Timestamp& localMark)
 {
     std::lock_guard<std::mutex> lock(cloudMetaMutex_);
     if (cloudMetaVals_.count(tableName) == 0) {
@@ -39,7 +36,7 @@ int CloudMetaData::GetLocalWaterMark(const TableName &tableName, Timestamp &loca
     return E_OK;
 }
 
-int CloudMetaData::GetLocalWaterMarkByType(const TableName &tableName, CloudWaterType type, Timestamp &localMark)
+int CloudMetaData::GetLocalWaterMarkByType(const TableName& tableName, CloudWaterType type, Timestamp& localMark)
 {
     std::lock_guard<std::mutex> lock(cloudMetaMutex_);
     if (cloudMetaVals_.count(tableName) == 0) {
@@ -59,7 +56,7 @@ int CloudMetaData::GetLocalWaterMarkByType(const TableName &tableName, CloudWate
     return E_OK;
 }
 
-int CloudMetaData::GetCloudWaterMark(const TableName &tableName, std::string &cloudMark)
+int CloudMetaData::GetCloudWaterMark(const TableName& tableName, std::string& cloudMark)
 {
     std::lock_guard<std::mutex> lock(cloudMetaMutex_);
     if (cloudMetaVals_.count(tableName) == 0) {
@@ -73,7 +70,7 @@ int CloudMetaData::GetCloudWaterMark(const TableName &tableName, std::string &cl
     return E_OK;
 }
 
-int CloudMetaData::SetLocalWaterMark(const TableName &tableName, Timestamp localMark)
+int CloudMetaData::SetLocalWaterMark(const TableName& tableName, Timestamp localMark)
 {
     std::lock_guard<std::mutex> lock(cloudMetaMutex_);
     std::string cloudMark;
@@ -96,7 +93,7 @@ int CloudMetaData::SetLocalWaterMark(const TableName &tableName, Timestamp local
     return E_OK;
 }
 
-int CloudMetaData::SetLocalWaterMarkByType(const TableName &tableName, CloudWaterType type, Timestamp localMark)
+int CloudMetaData::SetLocalWaterMarkByType(const TableName& tableName, CloudWaterType type, Timestamp localMark)
 {
     std::lock_guard<std::mutex> lock(cloudMetaMutex_);
     CloudMetaValue cloudMetaVal;
@@ -127,7 +124,7 @@ int CloudMetaData::SetLocalWaterMarkByType(const TableName &tableName, CloudWate
     return E_OK;
 }
 
-int CloudMetaData::SetCloudWaterMark(const TableName &tableName, std::string &cloudMark)
+int CloudMetaData::SetCloudWaterMark(const TableName& tableName, std::string& cloudMark)
 {
     std::lock_guard<std::mutex> lock(cloudMetaMutex_);
     Timestamp localMark = 0;
@@ -151,7 +148,7 @@ int CloudMetaData::SetCloudWaterMark(const TableName &tableName, std::string &cl
     return E_OK;
 }
 
-int CloudMetaData::ReadMarkFromMeta(const TableName &tableName)
+int CloudMetaData::ReadMarkFromMeta(const TableName& tableName)
 {
     if (store_ == nullptr) {
         return -E_INVALID_DB;
@@ -170,7 +167,7 @@ int CloudMetaData::ReadMarkFromMeta(const TableName &tableName)
     return E_OK;
 }
 
-int CloudMetaData::WriteMarkToMeta(const TableName &tableName, Timestamp localmark, std::string &cloudMark)
+int CloudMetaData::WriteMarkToMeta(const TableName& tableName, Timestamp localmark, std::string& cloudMark)
 {
     Value blobMetaVal;
     int ret = DBCommon::SerializeWaterMark(localmark, cloudMark, blobMetaVal);
@@ -183,7 +180,7 @@ int CloudMetaData::WriteMarkToMeta(const TableName &tableName, Timestamp localma
     return store_->PutMetaData(DBCommon::GetPrefixTableName(tableName), blobMetaVal);
 }
 
-int CloudMetaData::WriteTypeMarkToMeta(const TableName &tableName, CloudMetaValue &cloudMetaValue)
+int CloudMetaData::WriteTypeMarkToMeta(const TableName& tableName, CloudMetaValue& cloudMetaValue)
 {
     Value blobMetaVal;
     int ret = SerializeWaterMark(cloudMetaValue, blobMetaVal);
@@ -196,13 +193,13 @@ int CloudMetaData::WriteTypeMarkToMeta(const TableName &tableName, CloudMetaValu
     return store_->PutMetaData(DBCommon::GetPrefixTableName(tableName), blobMetaVal);
 }
 
-uint64_t CloudMetaData::GetParcelCurrentLength(CloudMetaValue &cloudMetaValue)
+uint64_t CloudMetaData::GetParcelCurrentLength(CloudMetaValue& cloudMetaValue)
 {
     return Parcel::GetUInt64Len() + Parcel::GetStringLen(cloudMetaValue.cloudMark) + Parcel::GetUInt64Len() +
            Parcel::GetUInt64Len() + Parcel::GetUInt64Len();
 }
 
-int CloudMetaData::SerializeWaterMark(CloudMetaValue &cloudMetaValue, Value &blobMetaVal)
+int CloudMetaData::SerializeWaterMark(CloudMetaValue& cloudMetaValue, Value& blobMetaVal)
 {
     uint64_t length = GetParcelCurrentLength(cloudMetaValue);
     blobMetaVal.resize(length);
@@ -219,7 +216,7 @@ int CloudMetaData::SerializeWaterMark(CloudMetaValue &cloudMetaValue, Value &blo
     return E_OK;
 }
 
-int CloudMetaData::DeserializeMark(Value &blobMark, CloudMetaValue &cloudMetaValue)
+int CloudMetaData::DeserializeMark(Value& blobMark, CloudMetaValue& cloudMetaValue)
 {
     if (blobMark.empty()) {
         cloudMetaValue.localMark = 0;
@@ -249,7 +246,7 @@ int CloudMetaData::DeserializeMark(Value &blobMark, CloudMetaValue &cloudMetaVal
     return E_OK;
 }
 
-int CloudMetaData::CleanWaterMark(const TableName &tableName)
+int CloudMetaData::CleanWaterMark(const TableName& tableName)
 {
     std::lock_guard<std::mutex> lock(cloudMetaMutex_);
     std::string cloudWaterMark;
@@ -269,7 +266,7 @@ void CloudMetaData::CleanAllWaterMark()
     LOGD("[Meta] clean cloud water mark");
 }
 
-void CloudMetaData::CleanWaterMarkInMemory(const TableName &tableName)
+void CloudMetaData::CleanWaterMarkInMemory(const TableName& tableName)
 {
     std::lock_guard<std::mutex> lock(cloudMetaMutex_);
     cloudMetaVals_[tableName] = {};

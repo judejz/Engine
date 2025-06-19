@@ -18,10 +18,7 @@
 
 namespace OHOS {
 namespace Utils {
-RWLock::RWLock(bool writeFirst)
-    : writeFirst_(writeFirst), writeThreadID_(), lockCount_(0), writeWaitCount_(0)
-{
-}
+RWLock::RWLock(bool writeFirst) : writeFirst_(writeFirst), writeThreadID_(), lockCount_(0), writeWaitCount_(0) {}
 
 void RWLock::LockRead()
 {
@@ -36,7 +33,8 @@ void RWLock::LockRead()
         } else {
             do {
                 // If it is not write priority, you only need the current state to be non-write-locked.
-                while ((count = lockCount_) == LOCK_STATUS_WRITE) {}
+                while ((count = lockCount_) == LOCK_STATUS_WRITE) {
+                }
             } while (!lockCount_.compare_exchange_weak(count, count + 1));
         }
     }
@@ -61,7 +59,7 @@ void RWLock::LockWrite()
         // Only when no thread has acquired a read lock or a write lock (the lock counter status is FREE)
         // can the write lock be acquired and the counter set to WRITE; otherwise wait
         for (int status = LOCK_STATUS_FREE; !lockCount_.compare_exchange_weak(status, LOCK_STATUS_WRITE);
-            status = LOCK_STATUS_FREE) {
+             status = LOCK_STATUS_FREE) {
         }
 
         // After the write lock is successfully acquired, the write wait counter is decremented by 1.

@@ -252,8 +252,8 @@ struct RetHapModuleInfoV2 {
     char* codePath;
     char* nativeLibraryPath;
 };
-}
-}
-}
+} // namespace Platform
+} // namespace AbilityRuntime
+} // namespace OHOS
 
 #endif // OHOS_ABILITY_RUNTIME_CJ_BUNDLE_INFO_H

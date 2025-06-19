@@ -45,7 +45,7 @@ int32_t AVMuxerInnerMock::Stop()
     return AV_ERR_UNKNOWN;
 }
 
-int32_t AVMuxerInnerMock::AddTrack(int32_t &trackIndex, std::shared_ptr<FormatMock> &trackFormat)
+int32_t AVMuxerInnerMock::AddTrack(int32_t& trackIndex, std::shared_ptr<FormatMock>& trackFormat)
 {
     if (muxer_ != nullptr) {
         auto formatMock = std::static_pointer_cast<AVFormatInnerMock>(trackFormat);
@@ -54,8 +54,7 @@ int32_t AVMuxerInnerMock::AddTrack(int32_t &trackIndex, std::shared_ptr<FormatMo
     return AV_ERR_UNKNOWN;
 }
 
-int32_t AVMuxerInnerMock::WriteSample(uint32_t trackIndex,
-    const uint8_t *sample, const OH_AVCodecBufferAttr &info)
+int32_t AVMuxerInnerMock::WriteSample(uint32_t trackIndex, const uint8_t* sample, const OH_AVCodecBufferAttr& info)
 {
     if (muxer_ != nullptr) {
         auto alloc = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
@@ -68,7 +67,7 @@ int32_t AVMuxerInnerMock::WriteSample(uint32_t trackIndex,
     return AV_ERR_UNKNOWN;
 }
 
-int32_t AVMuxerInnerMock::WriteSampleBuffer(uint32_t trackIndex, const OH_AVBuffer *sample)
+int32_t AVMuxerInnerMock::WriteSampleBuffer(uint32_t trackIndex, const OH_AVBuffer* sample)
 {
     if (muxer_ != nullptr && sample != nullptr) {
         return muxer_->WriteSample(trackIndex, sample->buffer_);

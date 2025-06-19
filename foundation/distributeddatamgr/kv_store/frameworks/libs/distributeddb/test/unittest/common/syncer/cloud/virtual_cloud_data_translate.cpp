@@ -17,7 +17,7 @@
 #include "parcel.h"
 
 namespace DistributedDB {
-uint32_t CalculateLens(const Asset &asset)
+uint32_t CalculateLens(const Asset& asset)
 {
     uint32_t len = 0;
     len += Parcel::GetUInt32Len();
@@ -33,16 +33,16 @@ uint32_t CalculateLens(const Asset &asset)
     return len;
 }
 
-uint32_t CalculateLens(const Assets &assets)
+uint32_t CalculateLens(const Assets& assets)
 {
     uint32_t len = 0;
-    for (const auto &asset : assets) {
+    for (const auto& asset : assets) {
         len += CalculateLens(asset);
     }
     return len;
 }
 
-void WriteAsset(Parcel &parcel, const Asset &asset)
+void WriteAsset(Parcel& parcel, const Asset& asset)
 {
     parcel.WriteUInt32(asset.version);
     parcel.WriteString(asset.name);
@@ -56,7 +56,7 @@ void WriteAsset(Parcel &parcel, const Asset &asset)
     parcel.WriteInt64(asset.timestamp);
 }
 
-void ReadAsset(Parcel &parcel, Asset &asset)
+void ReadAsset(Parcel& parcel, Asset& asset)
 {
     parcel.ReadUInt32(asset.version);
     parcel.ReadString(asset.name);
@@ -70,7 +70,7 @@ void ReadAsset(Parcel &parcel, Asset &asset)
     parcel.ReadInt64(asset.timestamp);
 }
 
-std::vector<uint8_t> VirtualCloudDataTranslate::AssetToBlob(const Asset &asset)
+std::vector<uint8_t> VirtualCloudDataTranslate::AssetToBlob(const Asset& asset)
 {
     uint32_t srcLen = CalculateLens(asset);
     std::vector<uint8_t> result(srcLen, 0);
@@ -79,7 +79,7 @@ std::vector<uint8_t> VirtualCloudDataTranslate::AssetToBlob(const Asset &asset)
     return result;
 }
 
-std::vector<uint8_t> VirtualCloudDataTranslate::AssetsToBlob(const Assets &assets)
+std::vector<uint8_t> VirtualCloudDataTranslate::AssetsToBlob(const Assets& assets)
 {
     // first is vector size
     uint32_t srcLen = 0;
@@ -88,19 +88,19 @@ std::vector<uint8_t> VirtualCloudDataTranslate::AssetsToBlob(const Assets &asset
     std::vector<uint8_t> result(srcLen, 0);
     Parcel parcel(result.data(), result.size());
     parcel.WriteUInt32(assets.size());
-    for (const auto &asset : assets) {
+    for (const auto& asset : assets) {
         WriteAsset(parcel, asset);
     }
     return result;
 }
-Asset VirtualCloudDataTranslate::BlobToAsset(const std::vector<uint8_t> &blob)
+Asset VirtualCloudDataTranslate::BlobToAsset(const std::vector<uint8_t>& blob)
 {
-    Parcel parcel(const_cast<uint8_t *>(blob.data()), blob.size());
+    Parcel parcel(const_cast<uint8_t*>(blob.data()), blob.size());
     Asset asset;
     ReadAsset(parcel, asset);
     return asset;
 }
-Assets VirtualCloudDataTranslate::BlobToAssets(const std::vector<uint8_t> &blob)
+Assets VirtualCloudDataTranslate::BlobToAssets(const std::vector<uint8_t>& blob)
 {
     std::vector<uint8_t> inputData = blob;
     Parcel parcel(inputData.data(), inputData.size());
@@ -113,4 +113,4 @@ Assets VirtualCloudDataTranslate::BlobToAssets(const std::vector<uint8_t> &blob)
     }
     return assets;
 }
-}
+} // namespace DistributedDB

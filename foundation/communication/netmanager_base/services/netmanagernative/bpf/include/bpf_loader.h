@@ -35,8 +35,8 @@ enum ElfLoadError {
     ELF_LOAD_ERR_UNLOAD_PROGS_FAIL,
 };
 
-ElfLoadError LoadElf(const std::string &elfPath);
+ElfLoadError LoadElf(const std::string& elfPath);
 
-ElfLoadError UnloadElf(const std::string &elfPath);
+ElfLoadError UnloadElf(const std::string& elfPath);
 } // namespace OHOS::NetManagerStandard
 #endif /* CONNECTIVITY_EXT_BPF_LOADER_H */

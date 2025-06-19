@@ -25,14 +25,14 @@
 using namespace DocumentDB;
 namespace DocumentDB {
 namespace {
-constexpr const char *KEY_ID = "_id";
-constexpr const char *COLLECTION_PREFIX_GRD = "GRD_";
-constexpr const char *COLLECTION_PREFIX_GM_SYS = "GM_SYS";
+constexpr const char* KEY_ID = "_id";
+constexpr const char* COLLECTION_PREFIX_GRD = "GRD_";
+constexpr const char* COLLECTION_PREFIX_GM_SYS = "GM_SYS";
 const int MAX_COLLECTION_NAME = 512;
 const int MAX_ID_LENS = 900;
 const int JSON_DEEP_MAX = 4;
 
-bool CheckCollectionNamePrefix(const std::string &name, const std::string &prefix)
+bool CheckCollectionNamePrefix(const std::string& name, const std::string& prefix)
 {
     if (name.length() < prefix.length()) {
         return false;
@@ -41,9 +41,9 @@ bool CheckCollectionNamePrefix(const std::string &name, const std::string &prefi
     return (strncasecmp(name.c_str(), prefix.c_str(), prefix.length()) == 0);
 }
 
-void ReplaceAll(std::string &inout, const std::string &what, const std::string &with)
+void ReplaceAll(std::string& inout, const std::string& what, const std::string& with)
 {
-    std::string::size_type pos{};
+    std::string::size_type pos {};
     while ((pos = inout.find(what.data(), pos, what.length())) != std::string::npos) {
         inout.replace(pos, what.length(), with.data(), with.length());
         pos += with.length();
@@ -51,7 +51,7 @@ void ReplaceAll(std::string &inout, const std::string &what, const std::string &
 }
 } // namespace
 
-bool CheckCommon::CheckCollectionName(const std::string &collectionName, std::string &formattedName, int &errCode)
+bool CheckCommon::CheckCollectionName(const std::string& collectionName, std::string& formattedName, int& errCode)
 {
     if (collectionName.empty()) {
         errCode = -E_INVALID_ARGS;
@@ -69,15 +69,14 @@ bool CheckCommon::CheckCollectionName(const std::string &collectionName, std::st
     }
 
     formattedName = collectionName;
-    std::transform(formattedName.begin(), formattedName.end(), formattedName.begin(), [](unsigned char c) {
-        return std::tolower(c);
-    });
+    std::transform(formattedName.begin(), formattedName.end(), formattedName.begin(),
+        [](unsigned char c) { return std::tolower(c); });
 
     ReplaceAll(formattedName, "'", R"('')");
     return true;
 }
 
-static int CheckSingleFilterPath(std::vector<std::string> &singleFilterPath)
+static int CheckSingleFilterPath(std::vector<std::string>& singleFilterPath)
 {
     if (singleFilterPath.empty()) {
         return -E_INVALID_JSON_FORMAT;
@@ -98,7 +97,7 @@ static int CheckSingleFilterPath(std::vector<std::string> &singleFilterPath)
     return E_OK;
 }
 
-int CheckCommon::CheckFilter(JsonObject &filterObj, std::vector<std::vector<std::string>> &filterPath, bool &isIdExist)
+int CheckCommon::CheckFilter(JsonObject& filterObj, std::vector<std::vector<std::string>>& filterPath, bool& isIdExist)
 {
     for (size_t i = 0; i < filterPath.size(); i++) {
         if (filterPath[i].size() > JSON_DEEP_MAX) {
@@ -121,7 +120,7 @@ int CheckCommon::CheckFilter(JsonObject &filterObj, std::vector<std::vector<std:
     return ret;
 }
 
-int CheckCommon::CheckIdFormat(JsonObject &idObj, bool &isIdExisit)
+int CheckCommon::CheckIdFormat(JsonObject& idObj, bool& isIdExisit)
 {
     JsonObject idObjChild = idObj.GetChild();
     ValueObject idValue = JsonCommon::GetValueInSameLevel(idObjChild, KEY_ID, isIdExisit);
@@ -137,7 +136,7 @@ int CheckCommon::CheckIdFormat(JsonObject &idObj, bool &isIdExisit)
     return E_OK;
 }
 
-int CheckCommon::CheckDocument(JsonObject &documentObj, bool &isIdExist)
+int CheckCommon::CheckDocument(JsonObject& documentObj, bool& isIdExist)
 {
     if (documentObj.GetDeep() > JSON_DEEP_MAX) {
         GLOGE("documentObj's json deep is deeper than JSON_DEEP_MAX");
@@ -155,7 +154,7 @@ int CheckCommon::CheckDocument(JsonObject &documentObj, bool &isIdExist)
     return E_OK;
 }
 
-int SplitFieldName(const std::string &fieldName, std::vector<std::string> &allFieldsName)
+int SplitFieldName(const std::string& fieldName, std::vector<std::string>& allFieldsName)
 {
     std::string tempParseName;
     std::string priFieldName = fieldName;
@@ -175,9 +174,9 @@ int SplitFieldName(const std::string &fieldName, std::vector<std::string> &allFi
     return E_OK;
 }
 
-static int CheckSingleUpdataDocPath(std::vector<std::string> &singleUpdataPath)
+static int CheckSingleUpdataDocPath(std::vector<std::string>& singleUpdataPath)
 {
-    for (const auto &fieldName : singleUpdataPath) {
+    for (const auto& fieldName : singleUpdataPath) {
         for (auto oneChar : fieldName) {
             if (!((isalpha(oneChar)) || (isdigit(oneChar)) || (oneChar == '_'))) {
                 GLOGE("updata fieldName is illegal");
@@ -188,7 +187,7 @@ static int CheckSingleUpdataDocPath(std::vector<std::string> &singleUpdataPath)
     return E_OK;
 }
 
-int CheckCommon::CheckUpdata(JsonObject &updataObj)
+int CheckCommon::CheckUpdata(JsonObject& updataObj)
 {
     JsonObject jsonTemp = updataObj.GetChild();
     size_t maxDeep = 0;
@@ -217,9 +216,9 @@ int CheckCommon::CheckUpdata(JsonObject &updataObj)
     return E_OK;
 }
 
-static int CheckSingleProjectionDocPath(std::vector<std::string> &singleProjectionPath)
+static int CheckSingleProjectionDocPath(std::vector<std::string>& singleProjectionPath)
 {
-    for (const auto &fieldName : singleProjectionPath) {
+    for (const auto& fieldName : singleProjectionPath) {
         if (fieldName.empty()) {
             return -E_INVALID_ARGS;
         }
@@ -235,7 +234,7 @@ static int CheckSingleProjectionDocPath(std::vector<std::string> &singleProjecti
     return E_OK;
 }
 
-int CheckCommon::CheckProjection(JsonObject &projectionObj, std::vector<std::vector<std::string>> &path)
+int CheckCommon::CheckProjection(JsonObject& projectionObj, std::vector<std::vector<std::string>>& path)
 {
     if (projectionObj.GetDeep() > JSON_DEEP_MAX) {
         GLOGE("projectionObj's json deep is deeper than JSON_DEEP_MAX");

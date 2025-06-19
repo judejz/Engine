@@ -28,18 +28,9 @@ public:
     std::shared_ptr<Filter> GetFilter(std::string filterType);
 
 private:
-    std::unordered_set<std::string> filterSet_ {
-        "Input",
-        "Output",
-        "GaussianBlur",
-        "HorizontalBlur",
-        "VerticalBlur",
-        "Scale",
-        "Saturation",
-        "Contrast",
-        "Brightness"
-    };
+    std::unordered_set<std::string> filterSet_ { "Input", "Output", "GaussianBlur", "HorizontalBlur", "VerticalBlur",
+        "Scale", "Saturation", "Contrast", "Brightness" };
 };
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS
 #endif // FILTER_FACTORY_H

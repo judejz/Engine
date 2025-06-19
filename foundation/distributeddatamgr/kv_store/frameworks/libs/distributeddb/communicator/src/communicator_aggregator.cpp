@@ -34,16 +34,11 @@ inline std::string GetThreadId()
     stream << std::this_thread::get_id();
     return stream.str();
 }
-}
+} // namespace
 
-std::atomic<bool> CommunicatorAggregator::isCommunicatorNotFoundFeedbackEnable_{true};
+std::atomic<bool> CommunicatorAggregator::isCommunicatorNotFoundFeedbackEnable_ { true };
 
-CommunicatorAggregator::CommunicatorAggregator()
-    : shutdown_(false),
-      incFrameId_(0),
-      localSourceId_(0)
-{
-}
+CommunicatorAggregator::CommunicatorAggregator() : shutdown_(false), incFrameId_(0), localSourceId_(0) {}
 
 CommunicatorAggregator::~CommunicatorAggregator()
 {
@@ -52,7 +47,7 @@ CommunicatorAggregator::~CommunicatorAggregator()
     commLinker_ = nullptr;
 }
 
-int CommunicatorAggregator::Initialize(IAdapter *inAdapter, const std::shared_ptr<DBStatusAdapter> &statusAdapter)
+int CommunicatorAggregator::Initialize(IAdapter* inAdapter, const std::shared_ptr<DBStatusAdapter>& statusAdapter)
 {
     if (inAdapter == nullptr) {
         return -E_INVALID_ARGS;
@@ -115,9 +110,7 @@ void CommunicatorAggregator::Finalize()
     } else {
         LOGI("[CommAggr][Final] Begin wait send task exit.");
         std::unique_lock<std::mutex> scheduleSendTaskLock(scheduleSendTaskMutex_);
-        finalizeCv_.wait(scheduleSendTaskLock, [this]() {
-            return !sendTaskStart_;
-        });
+        finalizeCv_.wait(scheduleSendTaskLock, [this]() { return !sendTaskStart_; });
         LOGI("[CommAggr][Final] End wait send task exit.");
     }
     scheduler_.Finalize(); // scheduler_ must finalize here to make space for linker to dump residual frame
@@ -134,10 +127,10 @@ void CommunicatorAggregator::Finalize()
     dbStatusAdapter_ = nullptr;
 }
 
-ICommunicator *CommunicatorAggregator::AllocCommunicator(uint64_t commLabel, int &outErrorNo)
+ICommunicator* CommunicatorAggregator::AllocCommunicator(uint64_t commLabel, int& outErrorNo)
 {
     uint64_t netOrderLabel = HostToNet(commLabel);
-    uint8_t *eachByte = reinterpret_cast<uint8_t *>(&netOrderLabel);
+    uint8_t* eachByte = reinterpret_cast<uint8_t*>(&netOrderLabel);
     std::vector<uint8_t> realLabel(COMM_LABEL_LENGTH, 0);
     for (int i = 0; i < static_cast<int>(sizeof(uint64_t)); i++) {
         realLabel[i] = eachByte[i];
@@ -145,7 +138,7 @@ ICommunicator *CommunicatorAggregator::AllocCommunicator(uint64_t commLabel, int
     return AllocCommunicator(realLabel, outErrorNo);
 }
 
-ICommunicator *CommunicatorAggregator::AllocCommunicator(const std::vector<uint8_t> &commLabel, int &outErrorNo)
+ICommunicator* CommunicatorAggregator::AllocCommunicator(const std::vector<uint8_t>& commLabel, int& outErrorNo)
 {
     std::lock_guard<std::mutex> commMapLockGuard(commMapMutex_);
     LOGI("[CommAggr][Alloc] Label=%.3s.", VEC_TO_STR(commLabel));
@@ -159,21 +152,21 @@ ICommunicator *CommunicatorAggregator::AllocCommunicator(const std::vector<uint8
         return nullptr;
     }
 
-    Communicator *commPtr = new (std::nothrow) Communicator(this, commLabel);
+    Communicator* commPtr = new (std::nothrow) Communicator(this, commLabel);
     if (commPtr == nullptr) {
         outErrorNo = -E_OUT_OF_MEMORY;
         return nullptr;
     }
-    commMap_[commLabel] = {commPtr, false}; // Communicator is not activated when allocated
+    commMap_[commLabel] = { commPtr, false }; // Communicator is not activated when allocated
     return commPtr;
 }
 
-void CommunicatorAggregator::ReleaseCommunicator(ICommunicator *inCommunicator)
+void CommunicatorAggregator::ReleaseCommunicator(ICommunicator* inCommunicator)
 {
     if (inCommunicator == nullptr) {
         return;
     }
-    Communicator *commPtr = static_cast<Communicator *>(inCommunicator);
+    Communicator* commPtr = static_cast<Communicator*>(inCommunicator);
     LabelType commLabel = commPtr->GetCommunicatorLabel();
     LOGI("[CommAggr][Release] Label=%.3s.", VEC_TO_STR(commLabel));
 
@@ -191,21 +184,21 @@ void CommunicatorAggregator::ReleaseCommunicator(ICommunicator *inCommunicator)
     }
 }
 
-int CommunicatorAggregator::RegCommunicatorLackCallback(const CommunicatorLackCallback &onCommLack,
-    const Finalizer &inOper)
+int CommunicatorAggregator::RegCommunicatorLackCallback(
+    const CommunicatorLackCallback& onCommLack, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> onCommLackLockGuard(onCommLackMutex_);
     return RegCallBack(onCommLack, onCommLackHandle_, inOper, onCommLackFinalizer_);
 }
 
-int CommunicatorAggregator::RegOnConnectCallback(const OnConnectCallback &onConnect, const Finalizer &inOper)
+int CommunicatorAggregator::RegOnConnectCallback(const OnConnectCallback& onConnect, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> onConnectLockGuard(onConnectMutex_);
     int errCode = RegCallBack(onConnect, onConnectHandle_, inOper, onConnectFinalizer_);
     if (onConnect && errCode == E_OK) {
         // Register action and success
         std::set<std::string> onlineTargets = commLinker_->GetOnlineRemoteTarget();
-        for (auto &entry : onlineTargets) {
+        for (auto& entry : onlineTargets) {
             LOGI("[CommAggr][RegConnect] Online target=%s{private}.", entry.c_str());
             onConnectHandle_(entry, true);
         }
@@ -218,7 +211,7 @@ uint32_t CommunicatorAggregator::GetCommunicatorAggregatorMtuSize() const
     return adapterHandle_->GetMtuSize() - ProtocolProto::GetLengthBeforeSerializedData();
 }
 
-uint32_t CommunicatorAggregator::GetCommunicatorAggregatorMtuSize(const std::string &target) const
+uint32_t CommunicatorAggregator::GetCommunicatorAggregatorMtuSize(const std::string& target) const
 {
     return adapterHandle_->GetMtuSize(target) - ProtocolProto::GetLengthBeforeSerializedData();
 }
@@ -228,22 +221,22 @@ uint32_t CommunicatorAggregator::GetCommunicatorAggregatorTimeout() const
     return adapterHandle_->GetTimeout();
 }
 
-uint32_t CommunicatorAggregator::GetCommunicatorAggregatorTimeout(const std::string &target) const
+uint32_t CommunicatorAggregator::GetCommunicatorAggregatorTimeout(const std::string& target) const
 {
     return adapterHandle_->GetTimeout(target);
 }
 
-bool CommunicatorAggregator::IsDeviceOnline(const std::string &device) const
+bool CommunicatorAggregator::IsDeviceOnline(const std::string& device) const
 {
     return adapterHandle_->IsDeviceOnline(device);
 }
 
-int CommunicatorAggregator::GetLocalIdentity(std::string &outTarget) const
+int CommunicatorAggregator::GetLocalIdentity(std::string& outTarget) const
 {
     return adapterHandle_->GetLocalIdentity(outTarget);
 }
 
-void CommunicatorAggregator::ActivateCommunicator(const LabelType &commLabel)
+void CommunicatorAggregator::ActivateCommunicator(const LabelType& commLabel)
 {
     std::lock_guard<std::mutex> commMapLockGuard(commMapMutex_);
     LOGI("[CommAggr][Activate] Label=%.3s.", VEC_TO_STR(commLabel));
@@ -264,19 +257,19 @@ void CommunicatorAggregator::ActivateCommunicator(const LabelType &commLabel)
         LOGE("[CommAggr][Activate] IncreaseLocalLabel Fail, Just Log, errCode=%d.", errCode);
         // Do not return here
     }
-    for (auto &entry : onlineTargets) {
+    for (auto& entry : onlineTargets) {
         LOGI("[CommAggr][Activate] Already Online Target=%s{private}.", entry.c_str());
         commMap_.at(commLabel).first->OnConnectChange(entry, true);
     }
     // Do Redeliver, the communicator is responsible to deal with the frame
     std::list<FrameInfo> framesToRedeliver = retainer_.FetchFramesForSpecificCommunicator(commLabel);
-    for (auto &entry : framesToRedeliver) {
+    for (auto& entry : framesToRedeliver) {
         commMap_.at(commLabel).first->OnBufferReceive(entry.srcTarget, entry.buffer);
     }
 }
 
 namespace {
-void DoOnSendEndByTaskIfNeed(const OnSendEnd &onEnd, int result)
+void DoOnSendEndByTaskIfNeed(const OnSendEnd& onEnd, int result)
 {
     if (onEnd) {
         TaskAction onSendEndTask = [onEnd, result]() {
@@ -290,10 +283,10 @@ void DoOnSendEndByTaskIfNeed(const OnSendEnd &onEnd, int result)
         }
     }
 }
-}
+} // namespace
 
-int CommunicatorAggregator::ScheduleSendTask(const std::string &dstTarget, SerialBuffer *inBuff,
-    FrameType inType, const TaskConfig &inConfig, const OnSendEnd &onEnd)
+int CommunicatorAggregator::ScheduleSendTask(const std::string& dstTarget, SerialBuffer* inBuff, FrameType inType,
+    const TaskConfig& inConfig, const OnSendEnd& onEnd)
 {
     if (inBuff == nullptr) {
         return -E_INVALID_ARGS;
@@ -310,8 +303,8 @@ int CommunicatorAggregator::ScheduleSendTask(const std::string &dstTarget, Seria
     if (dbStatusAdapter_ != nullptr) {
         sendLabelExchange = dbStatusAdapter_->IsSendLabelExchange();
     }
-    PhyHeaderInfo info{localSourceId_, incFrameId_.fetch_add(1, std::memory_order_seq_cst), inType,
-        sendLabelExchange};
+    PhyHeaderInfo info { localSourceId_, incFrameId_.fetch_add(1, std::memory_order_seq_cst), inType,
+        sendLabelExchange };
     int errCode = ProtocolProto::SetPhyHeader(inBuff, info);
     if (errCode != E_OK) {
         LOGE("[CommAggr][Create] Set phyHeader fail, thread=%s, errCode=%d", GetThreadId().c_str(), errCode);
@@ -321,7 +314,7 @@ int CommunicatorAggregator::ScheduleSendTask(const std::string &dstTarget, Seria
         std::lock_guard<std::mutex> autoLock(sendRecordMutex_);
         sendRecord_[info.frameId] = {};
     }
-    SendTask task{inBuff, dstTarget, onEnd, info.frameId, true};
+    SendTask task { inBuff, dstTarget, onEnd, info.frameId, true };
     if (inConfig.nonBlock) {
         errCode = scheduler_.AddSendTaskIntoSchedule(task, inConfig.prio);
     } else {
@@ -341,7 +334,7 @@ void CommunicatorAggregator::EnableCommunicatorNotFoundFeedback(bool isEnable)
     isCommunicatorNotFoundFeedbackEnable_ = isEnable;
 }
 
-int CommunicatorAggregator::GetRemoteCommunicatorVersion(const std::string &target, uint16_t &outVersion) const
+int CommunicatorAggregator::GetRemoteCommunicatorVersion(const std::string& target, uint16_t& outVersion) const
 {
     std::lock_guard<std::mutex> versionMapLockGuard(versionMapMutex_);
     auto pair = versionMap_.find(target);
@@ -367,8 +360,8 @@ void CommunicatorAggregator::SendDataRoutine()
     }
 }
 
-void CommunicatorAggregator::SendPacketsAndDisposeTask(const SendTask &inTask, uint32_t mtu,
-    const std::vector<std::pair<const uint8_t *, std::pair<uint32_t, uint32_t>>> &eachPacket, uint32_t totalLength)
+void CommunicatorAggregator::SendPacketsAndDisposeTask(const SendTask& inTask, uint32_t mtu,
+    const std::vector<std::pair<const uint8_t*, std::pair<uint32_t, uint32_t>>>& eachPacket, uint32_t totalLength)
 {
     bool taskNeedFinalize = true;
     int errCode = E_OK;
@@ -380,9 +373,10 @@ void CommunicatorAggregator::SendPacketsAndDisposeTask(const SendTask &inTask, u
     }
     uint64_t currentSendSequenceId = IncreaseSendSequenceId(inTask.dstTarget);
     for (uint32_t index = startIndex; index < static_cast<uint32_t>(eachPacket.size()) && inTask.isValid; ++index) {
-        auto &entry = eachPacket[index];
+        auto& entry = eachPacket[index];
         LOGI("[CommAggr][SendPackets] DoSendBytes, dstTarget=%s{private}, extendHeadLength=%" PRIu32
-            ", packetLength=%" PRIu32 ".", inTask.dstTarget.c_str(), entry.second.first, entry.second.second);
+             ", packetLength=%" PRIu32 ".",
+            inTask.dstTarget.c_str(), entry.second.first, entry.second.second);
         ProtocolProto::DisplayPacketInformation(entry.first + entry.second.first, entry.second.second);
         errCode = adapterHandle_->SendBytes(inTask.dstTarget, entry.first, entry.second.second, totalLength);
         {
@@ -411,12 +405,12 @@ void CommunicatorAggregator::SendPacketsAndDisposeTask(const SendTask &inTask, u
     }
 }
 
-int CommunicatorAggregator::RetryUntilTimeout(SendTask &inTask, uint32_t timeout, Priority inPrio)
+int CommunicatorAggregator::RetryUntilTimeout(SendTask& inTask, uint32_t timeout, Priority inPrio)
 {
     int errCode = scheduler_.AddSendTaskIntoSchedule(inTask, inPrio);
     if (errCode != E_OK) {
         bool notTimeout = true;
-        auto retryFunc = [this, inPrio, &inTask]()->bool {
+        auto retryFunc = [this, inPrio, &inTask]() -> bool {
             if (this->shutdown_) {
                 delete inTask.buffer;
                 inTask.buffer = nullptr;
@@ -447,7 +441,7 @@ int CommunicatorAggregator::RetryUntilTimeout(SendTask &inTask, uint32_t timeout
     return E_OK;
 }
 
-void CommunicatorAggregator::TaskFinalizer(const SendTask &inTask, int result)
+void CommunicatorAggregator::TaskFinalizer(const SendTask& inTask, int result)
 {
     // Call the OnSendEnd if need
     if (inTask.onEnd) {
@@ -468,7 +462,7 @@ void CommunicatorAggregator::TaskFinalizer(const SendTask &inTask, int result)
 void CommunicatorAggregator::NotifySendableToAllCommunicator()
 {
     std::lock_guard<std::mutex> commMapLockGuard(commMapMutex_);
-    for (auto &entry : commMap_) {
+    for (auto& entry : commMap_) {
         // Ignore nonactivated communicator
         if (entry.second.second) {
             entry.second.first->OnSendAvailable();
@@ -476,8 +470,8 @@ void CommunicatorAggregator::NotifySendableToAllCommunicator()
     }
 }
 
-void CommunicatorAggregator::OnBytesReceive(const std::string &srcTarget, const uint8_t *bytes, uint32_t length,
-    const std::string &userId)
+void CommunicatorAggregator::OnBytesReceive(
+    const std::string& srcTarget, const uint8_t* bytes, uint32_t length, const std::string& userId)
 {
     ProtocolProto::DisplayPacketInformation(bytes, length);
     ParseResult packetResult;
@@ -515,7 +509,7 @@ void CommunicatorAggregator::OnBytesReceive(const std::string &srcTarget, const 
     }
 }
 
-void CommunicatorAggregator::OnTargetChange(const std::string &target, bool isConnect)
+void CommunicatorAggregator::OnTargetChange(const std::string& target, bool isConnect)
 {
     if (target.empty()) {
         LOGE("[CommAggr][OnTarget] Target empty string.");
@@ -543,7 +537,7 @@ void CommunicatorAggregator::OnTargetChange(const std::string &target, bool isCo
     }
     // All related communicator online or offline this target, no matter TargetOnline or TargetOffline fail or not
     std::lock_guard<std::mutex> commMapLockGuard(commMapMutex_);
-    for (auto &entry : commMap_) {
+    for (auto& entry : commMap_) {
         // Ignore nonactivated communicator
         if (entry.second.second && (!isConnect || (relatedLabels.count(entry.first) != 0))) {
             entry.second.first->OnConnectChange(target, isConnect);
@@ -551,7 +545,7 @@ void CommunicatorAggregator::OnTargetChange(const std::string &target, bool isCo
     }
 }
 
-void CommunicatorAggregator::OnSendable(const std::string &target)
+void CommunicatorAggregator::OnSendable(const std::string& target)
 {
     int errCode = scheduler_.NoDelayTaskByTarget(target);
     if (errCode != E_OK) {
@@ -561,12 +555,12 @@ void CommunicatorAggregator::OnSendable(const std::string &target)
     TriggerSendData();
 }
 
-void CommunicatorAggregator::OnFragmentReceive(const std::string &srcTarget, const uint8_t *bytes, uint32_t length,
-    const ParseResult &inResult, const std::string &userId)
+void CommunicatorAggregator::OnFragmentReceive(const std::string& srcTarget, const uint8_t* bytes, uint32_t length,
+    const ParseResult& inResult, const std::string& userId)
 {
     int errorNo = E_OK;
     ParseResult frameResult;
-    SerialBuffer *frameBuffer = combiner_.AssembleFrameFragment(bytes, length, inResult, frameResult, errorNo);
+    SerialBuffer* frameBuffer = combiner_.AssembleFrameFragment(bytes, length, inResult, frameResult, errorNo);
     if (errorNo != E_OK) {
         LOGE("[CommAggr][Receive] Combine fail, errCode=%d.", errorNo);
         return;
@@ -602,11 +596,11 @@ void CommunicatorAggregator::OnFragmentReceive(const std::string &srcTarget, con
     }
 }
 
-int CommunicatorAggregator::OnCommLayerFrameReceive(const std::string &srcTarget, const ParseResult &inResult)
+int CommunicatorAggregator::OnCommLayerFrameReceive(const std::string& srcTarget, const ParseResult& inResult)
 {
     if (inResult.GetFrameTypeInfo() == FrameType::COMMUNICATION_LABEL_EXCHANGE_ACK) {
-        int errCode = commLinker_->ReceiveLabelExchangeAck(srcTarget, inResult.GetLabelExchangeDistinctValue(),
-            inResult.GetLabelExchangeSequenceId());
+        int errCode = commLinker_->ReceiveLabelExchangeAck(
+            srcTarget, inResult.GetLabelExchangeDistinctValue(), inResult.GetLabelExchangeSequenceId());
         if (errCode != E_OK) {
             LOGE("[CommAggr][CommReceive] Receive LabelExchangeAck Fail.");
             return errCode;
@@ -624,16 +618,16 @@ int CommunicatorAggregator::OnCommLayerFrameReceive(const std::string &srcTarget
     return E_OK;
 }
 
-int CommunicatorAggregator::OnAppLayerFrameReceive(const std::string &srcTarget, const uint8_t *bytes,
-    uint32_t length, const ParseResult &inResult, const std::string &userId)
+int CommunicatorAggregator::OnAppLayerFrameReceive(const std::string& srcTarget, const uint8_t* bytes, uint32_t length,
+    const ParseResult& inResult, const std::string& userId)
 {
-    SerialBuffer *buffer = new (std::nothrow) SerialBuffer();
+    SerialBuffer* buffer = new (std::nothrow) SerialBuffer();
     if (buffer == nullptr) {
         LOGE("[CommAggr][AppReceive] New SerialBuffer fail.");
         return -E_OUT_OF_MEMORY;
     }
-    int errCode = buffer->SetExternalBuff(bytes, length - inResult.GetPaddingLen(),
-        ProtocolProto::GetAppLayerFrameHeaderLength());
+    int errCode = buffer->SetExternalBuff(
+        bytes, length - inResult.GetPaddingLen(), ProtocolProto::GetAppLayerFrameHeaderLength());
     if (errCode != E_OK) {
         LOGE("[CommAggr][AppReceive] SetExternalBuff fail, errCode=%d.", errCode);
         delete buffer;
@@ -661,8 +655,8 @@ int CommunicatorAggregator::OnAppLayerFrameReceive(const std::string &srcTarget,
 // Note: during this period, commMap_ maybe changed, and communicator not found before may exist now.
 // 3:Search communicator under commMapMutex_ again, if found then deliver frame to that communicator and end.
 // 4:If still not found, retain this frame if need or otherwise send CommunicatorNotFound feedback.
-int CommunicatorAggregator::OnAppLayerFrameReceive(const std::string &srcTarget, SerialBuffer *&inFrameBuffer,
-    const ParseResult &inResult, const std::string &userId)
+int CommunicatorAggregator::OnAppLayerFrameReceive(
+    const std::string& srcTarget, SerialBuffer*& inFrameBuffer, const ParseResult& inResult, const std::string& userId)
 {
     LabelType toLabel = inResult.GetCommLabel();
     {
@@ -698,13 +692,13 @@ int CommunicatorAggregator::OnAppLayerFrameReceive(const std::string &srcTarget,
         return errCode; // The caller will display errCode in log
     }
     // Do Retention, the retainer is responsible to deal with the frame
-    retainer_.RetainFrame(FrameInfo{inFrameBuffer, srcTarget, toLabel, inResult.GetFrameId()});
+    retainer_.RetainFrame(FrameInfo { inFrameBuffer, srcTarget, toLabel, inResult.GetFrameId() });
     inFrameBuffer = nullptr;
     return E_OK;
 }
 
-int CommunicatorAggregator::TryDeliverAppLayerFrameToCommunicatorNoMutex(const std::string &srcTarget,
-    SerialBuffer *&inFrameBuffer, const LabelType &toLabel)
+int CommunicatorAggregator::TryDeliverAppLayerFrameToCommunicatorNoMutex(
+    const std::string& srcTarget, SerialBuffer*& inFrameBuffer, const LabelType& toLabel)
 {
     // Ignore nonactivated communicator, which is regarded as inexistent
     if (commMap_.count(toLabel) != 0 && commMap_.at(toLabel).second) {
@@ -720,17 +714,9 @@ int CommunicatorAggregator::RegCallbackToAdapter()
 {
     RefObject::IncObjRef(this); // Reference to be hold by adapter
     int errCode = adapterHandle_->RegBytesReceiveCallback(
-        [this](const std::string &srcTarget, const uint8_t *bytes, uint32_t length, const std::string &userId) {
+        [this](const std::string& srcTarget, const uint8_t* bytes, uint32_t length, const std::string& userId) {
             OnBytesReceive(srcTarget, bytes, length, userId);
-        }, [this]() { RefObject::DecObjRef(this); });
-    if (errCode != E_OK) {
-        RefObject::DecObjRef(this); // Rollback in case reg failed
-        return errCode;
-    }
-
-    RefObject::IncObjRef(this); // Reference to be hold by adapter
-    errCode = adapterHandle_->RegTargetChangeCallback(
-        [this](const std::string &target, bool isConnect) { OnTargetChange(target, isConnect); },
+        },
         [this]() { RefObject::DecObjRef(this); });
     if (errCode != E_OK) {
         RefObject::DecObjRef(this); // Rollback in case reg failed
@@ -738,7 +724,17 @@ int CommunicatorAggregator::RegCallbackToAdapter()
     }
 
     RefObject::IncObjRef(this); // Reference to be hold by adapter
-    errCode = adapterHandle_->RegSendableCallback([this](const std::string &target) {
+    errCode = adapterHandle_->RegTargetChangeCallback(
+        [this](const std::string& target, bool isConnect) { OnTargetChange(target, isConnect); },
+        [this]() { RefObject::DecObjRef(this); });
+    if (errCode != E_OK) {
+        RefObject::DecObjRef(this); // Rollback in case reg failed
+        return errCode;
+    }
+
+    RefObject::IncObjRef(this); // Reference to be hold by adapter
+    errCode = adapterHandle_->RegSendableCallback(
+        [this](const std::string& target) {
             LOGI("[CommAggr] Send able dev=%.3s", target.c_str());
             (void)IncreaseSendSequenceId(target);
             OnSendable(target);
@@ -785,17 +781,17 @@ bool CommunicatorAggregator::ReGenerateLocalSourceIdIfNeed()
     return (localSourceId_ != 0);
 }
 
-void CommunicatorAggregator::TriggerVersionNegotiation(const std::string &dstTarget)
+void CommunicatorAggregator::TriggerVersionNegotiation(const std::string& dstTarget)
 {
     LOGI("[CommAggr][TrigVer] Do version negotiate with target=%s{private}.", dstTarget.c_str());
     int errCode = E_OK;
-    SerialBuffer *buffer = ProtocolProto::BuildEmptyFrameForVersionNegotiate(errCode);
+    SerialBuffer* buffer = ProtocolProto::BuildEmptyFrameForVersionNegotiate(errCode);
     if (errCode != E_OK) {
         LOGE("[CommAggr][TrigVer] Build empty frame fail, errCode=%d", errCode);
         return;
     }
 
-    TaskConfig config{true, 0, Priority::HIGH};
+    TaskConfig config { true, 0, Priority::HIGH };
     errCode = ScheduleSendTask(dstTarget, buffer, FrameType::EMPTY, config);
     if (errCode != E_OK) {
         LOGE("[CommAggr][TrigVer] Send empty frame fail, errCode=%d", errCode);
@@ -805,14 +801,14 @@ void CommunicatorAggregator::TriggerVersionNegotiation(const std::string &dstTar
     }
 }
 
-void CommunicatorAggregator::TryToFeedbackWhenCommunicatorNotFound(const std::string &dstTarget,
-    const LabelType &dstLabel, const SerialBuffer *inOriFrame)
+void CommunicatorAggregator::TryToFeedbackWhenCommunicatorNotFound(
+    const std::string& dstTarget, const LabelType& dstLabel, const SerialBuffer* inOriFrame)
 {
     if (!isCommunicatorNotFoundFeedbackEnable_ || dstTarget.empty() || inOriFrame == nullptr) {
         return;
     }
     int errCode = E_OK;
-    Message *message = ProtocolProto::ToMessage(inOriFrame, errCode, true);
+    Message* message = ProtocolProto::ToMessage(inOriFrame, errCode, true);
     if (message == nullptr) {
         if (errCode == -E_VERSION_NOT_SUPPORT) {
             TriggerVersionNegotiation(dstTarget);
@@ -823,8 +819,8 @@ void CommunicatorAggregator::TryToFeedbackWhenCommunicatorNotFound(const std::st
     TriggerCommunicatorNotFoundFeedback(dstTarget, dstLabel, message);
 }
 
-void CommunicatorAggregator::TriggerCommunicatorNotFoundFeedback(const std::string &dstTarget,
-    const LabelType &dstLabel, Message* &oriMsg)
+void CommunicatorAggregator::TriggerCommunicatorNotFoundFeedback(
+    const std::string& dstTarget, const LabelType& dstLabel, Message*& oriMsg)
 {
     if (oriMsg == nullptr || oriMsg->GetMessageType() != TYPE_REQUEST) {
         LOGI("[CommAggr][TrigNotFound] Do nothing for message with type not request.");
@@ -839,7 +835,7 @@ void CommunicatorAggregator::TriggerCommunicatorNotFoundFeedback(const std::stri
     oriMsg->SetErrorNo(E_FEEDBACK_COMMUNICATOR_NOT_FOUND);
 
     int errCode = E_OK;
-    SerialBuffer *buffer = ProtocolProto::BuildFeedbackMessageFrame(oriMsg, dstLabel, errCode);
+    SerialBuffer* buffer = ProtocolProto::BuildFeedbackMessageFrame(oriMsg, dstLabel, errCode);
     delete oriMsg;
     oriMsg = nullptr;
     if (errCode != E_OK) {
@@ -847,7 +843,7 @@ void CommunicatorAggregator::TriggerCommunicatorNotFoundFeedback(const std::stri
         return;
     }
 
-    TaskConfig config{true, 0, Priority::HIGH};
+    TaskConfig config { true, 0, Priority::HIGH };
     errCode = ScheduleSendTask(dstTarget, buffer, FrameType::APPLICATION_MESSAGE, config);
     if (errCode != E_OK) {
         LOGE("[CommAggr][TrigNotFound] Send communicator not found feedback frame fail, errCode=%d", errCode);
@@ -857,13 +853,13 @@ void CommunicatorAggregator::TriggerCommunicatorNotFoundFeedback(const std::stri
     }
 }
 
-void CommunicatorAggregator::SetRemoteCommunicatorVersion(const std::string &target, uint16_t version)
+void CommunicatorAggregator::SetRemoteCommunicatorVersion(const std::string& target, uint16_t version)
 {
     std::lock_guard<std::mutex> versionMapLockGuard(versionMapMutex_);
     versionMap_[target] = version;
 }
 
-std::shared_ptr<ExtendHeaderHandle> CommunicatorAggregator::GetExtendHeaderHandle(const ExtendInfo &paramInfo)
+std::shared_ptr<ExtendHeaderHandle> CommunicatorAggregator::GetExtendHeaderHandle(const ExtendInfo& paramInfo)
 {
     if (adapterHandle_ == nullptr) {
         return nullptr;
@@ -871,10 +867,10 @@ std::shared_ptr<ExtendHeaderHandle> CommunicatorAggregator::GetExtendHeaderHandl
     return adapterHandle_->GetExtendHeaderHandle(paramInfo);
 }
 
-void CommunicatorAggregator::OnRemoteDBStatusChange(const std::string &devInfo, const std::vector<DBInfo> &dbInfos)
+void CommunicatorAggregator::OnRemoteDBStatusChange(const std::string& devInfo, const std::vector<DBInfo>& dbInfos)
 {
     std::map<LabelType, bool> changedLabels;
-    for (const auto &dbInfo: dbInfos) {
+    for (const auto& dbInfo : dbInfos) {
         std::string label = DBCommon::GenerateHashLabel(dbInfo);
         LabelType labelType(label.begin(), label.end());
         changedLabels[labelType] = dbInfo.isNeedSync;
@@ -885,23 +881,23 @@ void CommunicatorAggregator::OnRemoteDBStatusChange(const std::string &devInfo, 
     NotifyConnectChange(devInfo, changedLabels);
 }
 
-void CommunicatorAggregator::NotifyConnectChange(const std::string &srcTarget,
-    const std::map<LabelType, bool> &changedLabels)
+void CommunicatorAggregator::NotifyConnectChange(
+    const std::string& srcTarget, const std::map<LabelType, bool>& changedLabels)
 {
     if (commLinker_ != nullptr && !commLinker_->IsRemoteTargetOnline(srcTarget)) {
         LOGW("[CommAggr][NotifyConnectChange] from offline target=%s{private}.", srcTarget.c_str());
-        for (const auto &entry : changedLabels) {
+        for (const auto& entry : changedLabels) {
             LOGW("[CommAggr] REMEMBER: label=%s, inOnline=%d.", VEC_TO_STR(entry.first), entry.second);
         }
         return;
     }
     // Do target change notify
     std::lock_guard<std::mutex> commMapLockGuard(commMapMutex_);
-    for (auto &entry : changedLabels) {
+    for (auto& entry : changedLabels) {
         // Ignore nonactivated communicator
         if (commMap_.count(entry.first) != 0 && commMap_.at(entry.first).second) {
             LOGI("[CommAggr][NotifyConnectChange] label=%s, srcTarget=%s{private}, isOnline=%d.",
-                 VEC_TO_STR(entry.first), srcTarget.c_str(), entry.second);
+                VEC_TO_STR(entry.first), srcTarget.c_str(), entry.second);
             commMap_.at(entry.first).first->OnConnectChange(srcTarget, entry.second);
         }
     }
@@ -911,7 +907,7 @@ void CommunicatorAggregator::RegDBChangeCallback()
 {
     if (dbStatusAdapter_ != nullptr) {
         dbStatusAdapter_->SetDBStatusChangeCallback(
-            [this](const std::string &devInfo, const std::vector<DBInfo> &dbInfos) {
+            [this](const std::string& devInfo, const std::vector<DBInfo>& dbInfos) {
                 OnRemoteDBStatusChange(devInfo, dbInfos);
             },
             [this]() {
@@ -919,7 +915,7 @@ void CommunicatorAggregator::RegDBChangeCallback()
                     (void)commLinker_->TriggerLabelExchangeEvent(false);
                 }
             },
-            [this](const std::string &dev) {
+            [this](const std::string& dev) {
                 if (commLinker_ != nullptr) {
                     std::set<LabelType> relatedLabels;
                     (void)commLinker_->TargetOnline(dev, relatedLabels);
@@ -954,19 +950,19 @@ void CommunicatorAggregator::SendOnceData()
         return;
     }
     // <addr, <extendHeadSize, totalLen>>
-    std::vector<std::pair<const uint8_t *, std::pair<uint32_t, uint32_t>>> eachPacket;
+    std::vector<std::pair<const uint8_t*, std::pair<uint32_t, uint32_t>>> eachPacket;
     if (piecePackets.empty()) {
         // Case that no need to split a frame, just use original buffer as a packet
-        std::pair<const uint8_t *, uint32_t> tmpEntry = taskToSend.buffer->GetReadOnlyBytesForEntireBuffer();
-        std::pair<const uint8_t *, std::pair<uint32_t, uint32_t>> entry;
+        std::pair<const uint8_t*, uint32_t> tmpEntry = taskToSend.buffer->GetReadOnlyBytesForEntireBuffer();
+        std::pair<const uint8_t*, std::pair<uint32_t, uint32_t>> entry;
         entry.first = tmpEntry.first - taskToSend.buffer->GetExtendHeadLength();
         entry.second.first = taskToSend.buffer->GetExtendHeadLength();
         entry.second.second = tmpEntry.second + entry.second.first;
         eachPacket.push_back(entry);
     } else {
-        for (auto &entry : piecePackets) {
-            std::pair<const uint8_t *, std::pair<uint32_t, uint32_t>> tmpEntry = {&(entry.first[0]),
-                {entry.second, entry.first.size()}};
+        for (auto& entry : piecePackets) {
+            std::pair<const uint8_t*, std::pair<uint32_t, uint32_t>> tmpEntry = { &(entry.first[0]),
+                { entry.second, entry.first.size() } };
             eachPacket.push_back(tmpEntry);
         }
     }
@@ -1021,7 +1017,7 @@ void CommunicatorAggregator::ResetFrameRecordIfNeed(const uint32_t frameId, cons
     }
 }
 
-void CommunicatorAggregator::RetrySendTaskIfNeed(const std::string &target, uint64_t sendSequenceId)
+void CommunicatorAggregator::RetrySendTaskIfNeed(const std::string& target, uint64_t sendSequenceId)
 {
     if (IsRetryOutOfLimit(target)) {
         LOGD("[CommAggr] Retry send task is out of limit! target is %s{private}", target.c_str());
@@ -1038,7 +1034,7 @@ void CommunicatorAggregator::RetrySendTaskIfNeed(const std::string &target, uint
     }
 }
 
-void CommunicatorAggregator::RetrySendTask(const std::string &target, uint64_t sendSequenceId)
+void CommunicatorAggregator::RetrySendTask(const std::string& target, uint64_t sendSequenceId)
 {
     int32_t currentRetryCount = 0;
     {
@@ -1049,25 +1045,27 @@ void CommunicatorAggregator::RetrySendTask(const std::string &target, uint64_t s
     }
     TimerId timerId = 0u;
     RefObject::IncObjRef(this);
-    (void)RuntimeContext::GetInstance()->SetTimer(GetNextRetryInterval(target, currentRetryCount),
+    (void)RuntimeContext::GetInstance()->SetTimer(
+        GetNextRetryInterval(target, currentRetryCount),
         [this, target, sendSequenceId](TimerId id) {
-        if (sendSequenceId == GetSendSequenceId(target)) {
-            OnSendable(target);
-        } else {
-            LOGD("[CommAggr] %.3s Send sequence id has changed in timer", target.c_str());
-        }
-        RefObject::DecObjRef(this);
-        return -E_END_TIMER;
-    }, nullptr, timerId);
+            if (sendSequenceId == GetSendSequenceId(target)) {
+                OnSendable(target);
+            } else {
+                LOGD("[CommAggr] %.3s Send sequence id has changed in timer", target.c_str());
+            }
+            RefObject::DecObjRef(this);
+            return -E_END_TIMER;
+        },
+        nullptr, timerId);
 }
 
-bool CommunicatorAggregator::IsRetryOutOfLimit(const std::string &target)
+bool CommunicatorAggregator::IsRetryOutOfLimit(const std::string& target)
 {
     std::lock_guard<std::mutex> autoLock(retryCountMutex_);
     return retryCount_[target] >= MAX_SEND_RETRY;
 }
 
-int32_t CommunicatorAggregator::GetNextRetryInterval(const std::string &target, int32_t currentRetryCount)
+int32_t CommunicatorAggregator::GetNextRetryInterval(const std::string& target, int32_t currentRetryCount)
 {
     uint32_t timeout = DBConstant::MIN_TIMEOUT;
     if (adapterHandle_ != nullptr) {
@@ -1076,13 +1074,13 @@ int32_t CommunicatorAggregator::GetNextRetryInterval(const std::string &target, 
     return static_cast<int32_t>(timeout) * currentRetryCount / RETRY_TIME_SPLIT;
 }
 
-uint64_t CommunicatorAggregator::GetSendSequenceId(const std::string &target)
+uint64_t CommunicatorAggregator::GetSendSequenceId(const std::string& target)
 {
     std::lock_guard<std::mutex> autoLock(sendSequenceMutex_);
     return sendSequence_[target];
 }
 
-uint64_t CommunicatorAggregator::IncreaseSendSequenceId(const std::string &target)
+uint64_t CommunicatorAggregator::IncreaseSendSequenceId(const std::string& target)
 {
     std::lock_guard<std::mutex> autoLock(sendSequenceMutex_);
     return ++sendSequence_[target];

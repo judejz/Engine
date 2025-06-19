@@ -25,23 +25,24 @@ namespace OHOS {
 namespace Media {
 class CommonEventReceiver {
 public:
-    virtual void OnCommonEventReceived(const std::string &event) {};
+    virtual void OnCommonEventReceived(const std::string& event) {};
     virtual ~CommonEventReceiver() = default;
 };
 
 class AccountSubscriber : public EventFwk::CommonEventSubscriber,
                           public std::enable_shared_from_this<AccountSubscriber> {
 public:
-    explicit AccountSubscriber(const EventFwk::CommonEventSubscribeInfo &subscribeInfo);
+    explicit AccountSubscriber(const EventFwk::CommonEventSubscribeInfo& subscribeInfo);
     virtual ~AccountSubscriber();
-    void OnReceiveEvent(const EventFwk::CommonEventData &eventData) override;
-    void RegisterCommonEventReceiver(int32_t userId, const std::shared_ptr<CommonEventReceiver> &receiver);
-    void UnregisterCommonEventReceiver(int32_t userId, const std::shared_ptr<CommonEventReceiver> &receiver);
+    void OnReceiveEvent(const EventFwk::CommonEventData& eventData) override;
+    void RegisterCommonEventReceiver(int32_t userId, const std::shared_ptr<CommonEventReceiver>& receiver);
+    void UnregisterCommonEventReceiver(int32_t userId, const std::shared_ptr<CommonEventReceiver>& receiver);
 
     static std::shared_ptr<AccountSubscriber> GetInstance();
+
 private:
     AccountSubscriber() = default;
-    void DispatchEvent(int32_t userId, const std::string &action);
+    void DispatchEvent(int32_t userId, const std::string& action);
 
     static std::shared_ptr<AccountSubscriber> instance_;
     std::mutex userMutex_;

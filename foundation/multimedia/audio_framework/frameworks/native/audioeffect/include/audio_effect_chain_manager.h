@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef AUDIO_EFFECT_CHAIN_MANAGER_H
 #define AUDIO_EFFECT_CHAIN_MANAGER_H
 
@@ -67,73 +66,66 @@ struct SessionEffectInfo {
     uint32_t volume;
 };
 
-const std::vector<AudioChannelLayout> AUDIO_EFFECT_SUPPORTED_CHANNELLAYOUTS {
-    CH_LAYOUT_STEREO,
-    CH_LAYOUT_5POINT1,
-    CH_LAYOUT_5POINT1POINT2,
-    CH_LAYOUT_7POINT1,
-    CH_LAYOUT_5POINT1POINT4,
-    CH_LAYOUT_7POINT1POINT2,
-    CH_LAYOUT_7POINT1POINT4
-};
+const std::vector<AudioChannelLayout> AUDIO_EFFECT_SUPPORTED_CHANNELLAYOUTS { CH_LAYOUT_STEREO, CH_LAYOUT_5POINT1,
+    CH_LAYOUT_5POINT1POINT2, CH_LAYOUT_7POINT1, CH_LAYOUT_5POINT1POINT4, CH_LAYOUT_7POINT1POINT2,
+    CH_LAYOUT_7POINT1POINT4 };
 
 struct EffectBufferAttr {
-    float *bufIn;
-    float *bufOut;
+    float* bufIn;
+    float* bufOut;
     int numChans;
     int frameLen;
 
-    EffectBufferAttr(float *bufIn, float *bufOut, int numChans, int frameLen)
+    EffectBufferAttr(float* bufIn, float* bufOut, int numChans, int frameLen)
         : bufIn(bufIn), bufOut(bufOut), numChans(numChans), frameLen(frameLen)
-    {
-    }
+    {}
 };
 
 class AudioEffectChainManager {
 public:
     AudioEffectChainManager();
     ~AudioEffectChainManager();
-    static AudioEffectChainManager *GetInstance();
-    void InitAudioEffectChainManager(std::vector<EffectChain> &effectChains,
-        std::unordered_map<std::string, std::string> &map,
-        std::vector<std::shared_ptr<AudioEffectLibEntry>> &effectLibraryList);
-    bool CheckAndAddSessionID(const std::string &sessionID);
-    int32_t CreateAudioEffectChainDynamic(const std::string &sceneType);
-    bool CheckAndRemoveSessionID(const std::string &sessionID);
-    int32_t ReleaseAudioEffectChainDynamic(const std::string &sceneType);
-    bool ExistAudioEffectChain(const std::string &sceneType, const std::string &effectMode,
-        const std::string &spatializationEnabled);
-    int32_t ApplyAudioEffectChain(const std::string &sceneType, const std::unique_ptr<EffectBufferAttr> &bufferAttr);
-    void SetOutputDeviceSink(int32_t device, const std::string &sinkName);
+    static AudioEffectChainManager* GetInstance();
+    void InitAudioEffectChainManager(std::vector<EffectChain>& effectChains,
+        std::unordered_map<std::string, std::string>& map,
+        std::vector<std::shared_ptr<AudioEffectLibEntry>>& effectLibraryList);
+    bool CheckAndAddSessionID(const std::string& sessionID);
+    int32_t CreateAudioEffectChainDynamic(const std::string& sceneType);
+    bool CheckAndRemoveSessionID(const std::string& sessionID);
+    int32_t ReleaseAudioEffectChainDynamic(const std::string& sceneType);
+    bool ExistAudioEffectChain(
+        const std::string& sceneType, const std::string& effectMode, const std::string& spatializationEnabled);
+    int32_t ApplyAudioEffectChain(const std::string& sceneType, const std::unique_ptr<EffectBufferAttr>& bufferAttr);
+    void SetOutputDeviceSink(int32_t device, const std::string& sinkName);
     std::string GetDeviceTypeName();
     bool GetOffloadEnabled();
     void Dump();
-    int32_t UpdateMultichannelConfig(const std::string &sceneType);
-    int32_t InitAudioEffectChainDynamic(const std::string &sceneType);
+    int32_t UpdateMultichannelConfig(const std::string& sceneType);
+    int32_t InitAudioEffectChainDynamic(const std::string& sceneType);
     int32_t UpdateSpatializationState(AudioSpatializationState spatializationState);
     int32_t UpdateSpatialDeviceType(AudioSpatialDeviceType spatialDeviceType);
-    int32_t SetHdiParam(const std::string &sceneType, const std::string &effectMode, bool enabled);
-    int32_t SessionInfoMapAdd(const std::string &sessionID, const SessionEffectInfo &info);
-    int32_t SessionInfoMapDelete(const std::string &sceneType, const std::string &sessionID);
-    int32_t ReturnEffectChannelInfo(const std::string &sceneType, uint32_t &channels, uint64_t &channelLayout);
-    int32_t ReturnMultiChannelInfo(uint32_t *channels, uint64_t *channelLayout);
-    void RegisterEffectChainCountBackupMap(const std::string &sceneType, const std::string &operation);
+    int32_t SetHdiParam(const std::string& sceneType, const std::string& effectMode, bool enabled);
+    int32_t SessionInfoMapAdd(const std::string& sessionID, const SessionEffectInfo& info);
+    int32_t SessionInfoMapDelete(const std::string& sceneType, const std::string& sessionID);
+    int32_t ReturnEffectChannelInfo(const std::string& sceneType, uint32_t& channels, uint64_t& channelLayout);
+    int32_t ReturnMultiChannelInfo(uint32_t* channels, uint64_t* channelLayout);
+    void RegisterEffectChainCountBackupMap(const std::string& sceneType, const std::string& operation);
     int32_t EffectRotationUpdate(const uint32_t rotationState);
     int32_t EffectVolumeUpdate(const std::string sessionIDString, const uint32_t volume);
-    uint32_t GetLatency(const std::string &sessionId);
+    uint32_t GetLatency(const std::string& sessionId);
     int32_t SetSpatializationSceneType(AudioSpatializationSceneType spatializationSceneType);
     bool GetCurSpatializationEnabled();
     void ResetEffectBuffer();
-    void ResetInfo();  // Use for testing temporarily.
+    void ResetInfo(); // Use for testing temporarily.
     void UpdateRealAudioEffect();
-    bool CheckSceneTypeMatch(const std::string &sinkSceneType, const std::string &sceneType);
+    bool CheckSceneTypeMatch(const std::string& sinkSceneType, const std::string& sceneType);
     void UpdateSpatializationEnabled(AudioSpatializationState spatializationState);
-    void UpdateExtraSceneType(const std::string &extraSceneType);
+    void UpdateExtraSceneType(const std::string& extraSceneType);
     void InitHdiState();
-    void UpdateEffectBtOffloadSupported(const bool &isSupported);
+    void UpdateEffectBtOffloadSupported(const bool& isSupported);
 
 private:
-    int32_t SetAudioEffectChainDynamic(const std::string &sceneType, const std::string &effectMode);
+    int32_t SetAudioEffectChainDynamic(const std::string& sceneType, const std::string& effectMode);
     void UpdateSensorState();
     void DeleteAllChains();
     void RecoverAllChains();
@@ -142,20 +134,20 @@ private:
     AudioEffectScene GetSceneTypeFromSpatializationSceneType(AudioEffectScene sceneType);
     void UpdateEffectChainParams(AudioEffectScene sceneType);
     void SetSpkOffloadState();
-    void UpdateCurrSceneType(AudioEffectScene &currSceneType, std::string &sceneType);
-    void ChangeEffectChainCountMapForCreate(const std::string &sceneType);
-    void EraseEffectChainSetAndMapForCreate(const std::string &sceneType);
-    void FindMaxEffectChannels(const std::string &sceneType, const std::set<std::string> &sessions, uint32_t &channels,
-        uint64_t &channelLayout);
-    int32_t UpdateDeviceInfo(int32_t device, const std::string &sinkName);
-    std::shared_ptr<AudioEffectChain> CreateAudioEffectChain(const std::string &sceneType);
+    void UpdateCurrSceneType(AudioEffectScene& currSceneType, std::string& sceneType);
+    void ChangeEffectChainCountMapForCreate(const std::string& sceneType);
+    void EraseEffectChainSetAndMapForCreate(const std::string& sceneType);
+    void FindMaxEffectChannels(const std::string& sceneType, const std::set<std::string>& sessions, uint32_t& channels,
+        uint64_t& channelLayout);
+    int32_t UpdateDeviceInfo(int32_t device, const std::string& sinkName);
+    std::shared_ptr<AudioEffectChain> CreateAudioEffectChain(const std::string& sceneType);
     bool CheckIfSpkDsp();
-    void CheckAndReleaseCommonEffectChain(const std::string &sceneType);
+    void CheckAndReleaseCommonEffectChain(const std::string& sceneType);
 #ifdef WINDOW_MANAGER_ENABLE
-    int32_t EffectDspRotationUpdate(std::shared_ptr<AudioEffectRotation> audioEffectRotation,
-        const uint32_t rotationState);
-    int32_t EffectApRotationUpdate(std::shared_ptr<AudioEffectRotation> audioEffectRotation,
-        const uint32_t rotationState);
+    int32_t EffectDspRotationUpdate(
+        std::shared_ptr<AudioEffectRotation> audioEffectRotation, const uint32_t rotationState);
+    int32_t EffectApRotationUpdate(
+        std::shared_ptr<AudioEffectRotation> audioEffectRotation, const uint32_t rotationState);
 #endif
     std::map<std::string, std::shared_ptr<AudioEffectLibEntry>> EffectToLibraryEntryMap_;
     std::map<std::string, std::string> EffectToLibraryNameMap_;
@@ -186,7 +178,7 @@ private:
     bool isCommonEffectChainExisted_ = false;
     bool debugArmFlag_ = false;
     int32_t commonEffectChainCount_ = 0;
-    AudioSpatialDeviceType spatialDeviceType_{ EARPHONE_TYPE_OTHERS };
+    AudioSpatialDeviceType spatialDeviceType_ { EARPHONE_TYPE_OTHERS };
 
 #ifdef SENSOR_ENABLE
     std::shared_ptr<HeadTracker> headTracker_;
@@ -206,6 +198,6 @@ private:
     std::shared_ptr<AudioEffectHdiParam> audioEffectHdiParam_;
     int8_t effectHdiInput_[SEND_HDI_COMMAND_LEN];
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_EFFECT_CHAIN_MANAGER_H

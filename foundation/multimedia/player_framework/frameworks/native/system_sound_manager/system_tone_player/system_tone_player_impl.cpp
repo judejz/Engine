@@ -30,7 +30,7 @@ using namespace std;
 using namespace OHOS::AbilityRuntime;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemTonePlayer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemTonePlayer" };
 }
 
 namespace OHOS {
@@ -41,11 +41,9 @@ const std::string HAPTIC_FORMAT_STR = ".json";
 const int32_t MAX_STREAM_ID = 128;
 const std::string NON_SYNC_HAPTICS_PATH = "resource/media/haptics/standard/non-synchronized/";
 
-SystemTonePlayerImpl::SystemTonePlayerImpl(const shared_ptr<Context> &context,
-    SystemSoundManagerImpl &systemSoundMgr, SystemToneType systemToneType)
-    : context_(context),
-      systemSoundMgr_(systemSoundMgr),
-      systemToneType_(systemToneType)
+SystemTonePlayerImpl::SystemTonePlayerImpl(
+    const shared_ptr<Context>& context, SystemSoundManagerImpl& systemSoundMgr, SystemToneType systemToneType)
+    : context_(context), systemSoundMgr_(systemSoundMgr), systemToneType_(systemToneType)
 {
     audioHapticManager_ = AudioHapticManagerFactory::CreateAudioHapticManager();
     CHECK_AND_RETURN_LOG(audioHapticManager_ != nullptr, "Failed to get audio haptic manager");
@@ -66,7 +64,7 @@ SystemTonePlayerImpl::~SystemTonePlayerImpl()
 std::string SystemTonePlayerImpl::GetDefaultNonSyncHapticsPath()
 {
     char buf[MAX_PATH_LEN];
-    char *path = GetOneCfgFile(NON_SYNC_HAPTICS_PATH.c_str(), buf, MAX_PATH_LEN);
+    char* path = GetOneCfgFile(NON_SYNC_HAPTICS_PATH.c_str(), buf, MAX_PATH_LEN);
     if (path == nullptr || *path == '\0') {
         MEDIA_LOGE("Failed to get default non-sync haptics path");
         return "";
@@ -77,7 +75,7 @@ std::string SystemTonePlayerImpl::GetDefaultNonSyncHapticsPath()
     return filePath;
 }
 
-int32_t SystemTonePlayerImpl::InitPlayer(const std::string &audioUri)
+int32_t SystemTonePlayerImpl::InitPlayer(const std::string& audioUri)
 {
     MEDIA_LOGI("Enter InitPlayer() with audio uri %{public}s", audioUri.c_str());
 
@@ -101,8 +99,8 @@ int32_t SystemTonePlayerImpl::InitPlayer(const std::string &audioUri)
     }
 
     sourceId_ = audioHapticManager_->RegisterSource(ChangeUri(audioUri), hapticUri_);
-    CHECK_AND_RETURN_RET_LOG(sourceId_ != -1, MSERR_OPEN_FILE_FAILED,
-        "Failed to register source for audio haptic manager");
+    CHECK_AND_RETURN_RET_LOG(
+        sourceId_ != -1, MSERR_OPEN_FILE_FAILED, "Failed to register source for audio haptic manager");
     (void)audioHapticManager_->SetAudioLatencyMode(sourceId_, AUDIO_LATENCY_MODE_NORMAL);
     (void)audioHapticManager_->SetStreamUsage(sourceId_, AudioStandard::StreamUsage::STREAM_USAGE_NOTIFICATION);
 
@@ -111,11 +109,11 @@ int32_t SystemTonePlayerImpl::InitPlayer(const std::string &audioUri)
     return MSERR_OK;
 }
 
-int32_t SystemTonePlayerImpl::CreatePlayerWithOptions(const AudioHapticPlayerOptions &options)
+int32_t SystemTonePlayerImpl::CreatePlayerWithOptions(const AudioHapticPlayerOptions& options)
 {
     playerMap_[streamId_] = audioHapticManager_->CreatePlayer(sourceId_, options);
-    CHECK_AND_RETURN_RET_LOG(playerMap_[streamId_] != nullptr, MSERR_OPEN_FILE_FAILED,
-        "Failed to create system tone player instance");
+    CHECK_AND_RETURN_RET_LOG(
+        playerMap_[streamId_] != nullptr, MSERR_OPEN_FILE_FAILED, "Failed to create system tone player instance");
 
     callbackMap_[streamId_] = std::make_shared<SystemTonePlayerCallback>(streamId_, shared_from_this());
     CHECK_AND_RETURN_RET_LOG(callbackMap_[streamId_] != nullptr, MSERR_OPEN_FILE_FAILED,
@@ -123,8 +121,8 @@ int32_t SystemTonePlayerImpl::CreatePlayerWithOptions(const AudioHapticPlayerOpt
     (void)playerMap_[streamId_]->SetAudioHapticPlayerCallback(callbackMap_[streamId_]);
 
     int32_t result = playerMap_[streamId_]->Prepare();
-    CHECK_AND_RETURN_RET_LOG(result == MSERR_OK, result,
-        "Failed to prepare for system tone player: %{public}d", result);
+    CHECK_AND_RETURN_RET_LOG(
+        result == MSERR_OK, result, "Failed to prepare for system tone player: %{public}d", result);
     return MSERR_OK;
 }
 
@@ -142,7 +140,7 @@ void SystemTonePlayerImpl::UpdateStreamId()
 
 SystemToneOptions SystemTonePlayerImpl::GetOptionsFromRingerMode()
 {
-    SystemToneOptions options = {false, false};
+    SystemToneOptions options = { false, false };
     AudioStandard::AudioRingerMode ringerMode = systemSoundMgr_.GetRingerMode();
     MEDIA_LOGI("Current ringer mode is %{public}d", ringerMode);
     if (ringerMode == AudioStandard::AudioRingerMode::RINGER_MODE_SILENT) {
@@ -154,7 +152,7 @@ SystemToneOptions SystemTonePlayerImpl::GetOptionsFromRingerMode()
     return options;
 }
 
-std::string SystemTonePlayerImpl::GetHapticUriForAudioUri(const std::string &audioUri)
+std::string SystemTonePlayerImpl::GetHapticUriForAudioUri(const std::string& audioUri)
 {
     std::string hapticUri = "";
     if (audioUri.length() > AUDIO_FORMAT_STR.length() &&
@@ -180,7 +178,7 @@ std::string SystemTonePlayerImpl::GetHapticUriForAudioUri(const std::string &aud
     return hapticUri;
 }
 
-bool SystemTonePlayerImpl::IsFileExisting(const std::string &fileUri)
+bool SystemTonePlayerImpl::IsFileExisting(const std::string& fileUri)
 {
     struct stat buffer;
     return (stat(fileUri.c_str(), &buffer) == 0);
@@ -199,18 +197,17 @@ static shared_ptr<DataShare::DataShareHelper> CreateDataShareHelper(int32_t syst
     return DataShare::DataShareHelper::Creator(remoteObj, RINGTONE_URI);
 }
 
-std::string SystemTonePlayerImpl::ChangeUri(const std::string &uri)
+std::string SystemTonePlayerImpl::ChangeUri(const std::string& uri)
 {
     std::string systemtoneUri = uri;
     size_t found = uri.find(RINGTONE_CUSTOMIZED_BASE_PATH);
     if (found != std::string::npos) {
-        std::shared_ptr<DataShare::DataShareHelper> dataShareHelper =
-            CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
+        std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
         CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, uri, "Failed to create dataShareHelper.");
         DataShare::DatashareBusinessError businessError;
         DataShare::DataSharePredicates queryPredicates;
         Uri ringtonePathUri(RINGTONE_PATH_URI);
-        vector<string> columns = {{RINGTONE_COLUMN_TONE_ID}, {RINGTONE_COLUMN_DATA}};
+        vector<string> columns = { { RINGTONE_COLUMN_TONE_ID }, { RINGTONE_COLUMN_DATA } };
         queryPredicates.EqualTo(RINGTONE_COLUMN_DATA, uri);
         auto resultSet = dataShareHelper->Query(ringtonePathUri, queryPredicates, columns, &businessError);
         auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
@@ -223,7 +220,7 @@ std::string SystemTonePlayerImpl::ChangeUri(const std::string &uri)
                 systemtoneUri = FDHEAD + to_string(fd);
             }
         }
-        resultSet == nullptr ? : resultSet->Close();
+        resultSet == nullptr ?: resultSet->Close();
         dataShareHelper->Release();
     }
     MEDIA_LOGI("SystemTonePlayerImpl::ChangeUri systemtoneUri is %{public}s", systemtoneUri.c_str());
@@ -246,8 +243,8 @@ int32_t SystemTonePlayerImpl::Prepare()
 
     // reload audio haptic player for system tone.
     int32_t result = InitPlayer(systemToneUri);
-    CHECK_AND_RETURN_RET_LOG(result == MSERR_OK, result,
-        "Failed to init player for system tone player: %{public}d", result);
+    CHECK_AND_RETURN_RET_LOG(
+        result == MSERR_OK, result, "Failed to init player for system tone player: %{public}d", result);
     systemToneState_ = SystemToneState::STATE_PREPARED;
     return result;
 }
@@ -255,11 +252,11 @@ int32_t SystemTonePlayerImpl::Prepare()
 int32_t SystemTonePlayerImpl::Start()
 {
     MEDIA_LOGI("Enter Start()");
-    SystemToneOptions systemToneOptions = {false, false};
+    SystemToneOptions systemToneOptions = { false, false };
     return Start(systemToneOptions);
 }
 
-int32_t SystemTonePlayerImpl::Start(const SystemToneOptions &systemToneOptions)
+int32_t SystemTonePlayerImpl::Start(const SystemToneOptions& systemToneOptions)
 {
     MEDIA_LOGI("Enter Start() with systemToneOptions: muteAudio %{public}d, muteHaptics %{public}d",
         systemToneOptions.muteAudio, systemToneOptions.muteHaptics);
@@ -270,29 +267,27 @@ int32_t SystemTonePlayerImpl::Start(const SystemToneOptions &systemToneOptions)
     int32_t result = MSERR_OK;
     UpdateStreamId();
     SystemToneOptions ringerModeOptions = GetOptionsFromRingerMode();
-    bool actualMuteAudio = ringerModeOptions.muteAudio || systemToneOptions.muteAudio ||
-        configuredUri_ == NO_SYSTEM_SOUND;
+    bool actualMuteAudio =
+        ringerModeOptions.muteAudio || systemToneOptions.muteAudio || configuredUri_ == NO_SYSTEM_SOUND;
     bool actualMuteHaptics = ringerModeOptions.muteHaptics || systemToneOptions.muteHaptics || isHapticUriEmpty_;
     if (actualMuteAudio) {
         // the audio of system tone player has been muted. Only start vibrator.
         if (!actualMuteHaptics) {
-            std::string hapticUri = (configuredUri_ == NO_SYSTEM_SOUND) ?
-                defaultNonSyncHapticUri_ : hapticUri_;
+            std::string hapticUri = (configuredUri_ == NO_SYSTEM_SOUND) ? defaultNonSyncHapticUri_ : hapticUri_;
             SystemSoundVibrator::StartVibratorForSystemTone(hapticUri);
         }
         return streamId_;
     }
-    result = CreatePlayerWithOptions({actualMuteAudio, actualMuteHaptics});
+    result = CreatePlayerWithOptions({ actualMuteAudio, actualMuteHaptics });
     CHECK_AND_RETURN_RET_LOG((result == MSERR_OK && playerMap_[streamId_] != nullptr), -1,
         "Failed to create audio haptic player: %{public}d", result);
 
     result = playerMap_[streamId_]->Start();
-    CHECK_AND_RETURN_RET_LOG(result == MSERR_OK, -1,
-        "Failed to start audio haptic player: %{public}d", result);
+    CHECK_AND_RETURN_RET_LOG(result == MSERR_OK, -1, "Failed to start audio haptic player: %{public}d", result);
     return streamId_;
 }
 
-int32_t SystemTonePlayerImpl::Stop(const int32_t &streamId)
+int32_t SystemTonePlayerImpl::Stop(const int32_t& streamId)
 {
     MEDIA_LOGI("Enter Stop() with streamId %{public}d", streamId);
     std::lock_guard<std::mutex> lock(systemTonePlayerMutex_);
@@ -306,8 +301,8 @@ int32_t SystemTonePlayerImpl::Stop(const int32_t &streamId)
 
     int32_t result = playerMap_[streamId]->Stop();
     DeletePlayer(streamId);
-    CHECK_AND_RETURN_RET_LOG(result == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Failed to stop audio haptic player: %{public}d", result);
+    CHECK_AND_RETURN_RET_LOG(
+        result == MSERR_OK, MSERR_INVALID_OPERATION, "Failed to stop audio haptic player: %{public}d", result);
     return result;
 }
 
@@ -339,7 +334,7 @@ std::string SystemTonePlayerImpl::GetTitle() const
     return uri.substr(uri.find_last_of("/") + 1);
 }
 
-void SystemTonePlayerImpl::DeletePlayer(const int32_t &streamId)
+void SystemTonePlayerImpl::DeletePlayer(const int32_t& streamId)
 {
     MEDIA_LOGI("DeletePlayer for streamId %{public}d", streamId);
     if (playerMap_.count(streamId) > 0) {
@@ -351,8 +346,8 @@ void SystemTonePlayerImpl::DeletePlayer(const int32_t &streamId)
     if (callbackMap_.count(streamId) > 0) {
         callbackMap_.erase(streamId);
     }
-    MEDIA_LOGI("DeletePlayer. playerMap_.size() %{public}zu  callbackMap_.size() %{public}zu ",
-        playerMap_.size(), callbackMap_.size());
+    MEDIA_LOGI("DeletePlayer. playerMap_.size() %{public}zu  callbackMap_.size() %{public}zu ", playerMap_.size(),
+        callbackMap_.size());
 }
 
 void SystemTonePlayerImpl::DeleteAllPlayer()
@@ -367,28 +362,28 @@ void SystemTonePlayerImpl::DeleteAllPlayer()
     callbackMap_.clear();
 }
 
-void SystemTonePlayerImpl::NotifyEndofStreamEvent(const int32_t &streamId)
+void SystemTonePlayerImpl::NotifyEndofStreamEvent(const int32_t& streamId)
 {
     std::lock_guard<std::mutex> lock(systemTonePlayerMutex_);
     // onPlayFinished for a stream.
     DeletePlayer(streamId);
 }
 
-void SystemTonePlayerImpl::NotifyInterruptEvent(const int32_t &streamId,
-    const AudioStandard::InterruptEvent &interruptEvent)
+void SystemTonePlayerImpl::NotifyInterruptEvent(
+    const int32_t& streamId, const AudioStandard::InterruptEvent& interruptEvent)
 {
     MEDIA_LOGW("Interrupt event is not supported for system tone player!");
 }
 
 // Callback class symbols
-SystemTonePlayerCallback::SystemTonePlayerCallback(int32_t streamId,
-    std::shared_ptr<SystemTonePlayerImpl> systemTonePlayerImpl)
+SystemTonePlayerCallback::SystemTonePlayerCallback(
+    int32_t streamId, std::shared_ptr<SystemTonePlayerImpl> systemTonePlayerImpl)
 {
     streamId_ = streamId;
     systemTonePlayerImpl_ = systemTonePlayerImpl;
 }
 
-void SystemTonePlayerCallback::OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent)
+void SystemTonePlayerCallback::OnInterrupt(const AudioStandard::InterruptEvent& interruptEvent)
 {
     MEDIA_LOGI("OnInterrupt from audio haptic player: hintTye %{public}d", interruptEvent.hintType);
     std::shared_ptr<SystemTonePlayerImpl> player = systemTonePlayerImpl_.lock();
@@ -414,5 +409,5 @@ void SystemTonePlayerCallback::OnError(int32_t errorCode)
 {
     MEDIA_LOGI("OnError from audio haptic player. errorCode %{public}d", errorCode);
 }
-} // namesapce AudioStandard
+} // namespace Media
 } // namespace OHOS

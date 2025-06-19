@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "i_network_message.h"
 
 #include "netstack_common_utils.h"
@@ -23,9 +22,7 @@ namespace {
 constexpr const size_t STATUS_LINE_SIZE = 3;
 }
 
-INetworkMessage::INetworkMessage(std::string requestId)
-    : requestId_(std::move(requestId)),
-      requestBeginTime_(0) {}
+INetworkMessage::INetworkMessage(std::string requestId) : requestId_(std::move(requestId)), requestBeginTime_(0) {}
 
 INetworkMessage::~INetworkMessage() = default;
 
@@ -35,12 +32,12 @@ void INetworkMessage::SetRequestBeginTime(uint64_t bootTime)
 }
 
 #if HAS_NETMANAGER_BASE
-uint32_t INetworkMessage::GetIpAddressFromCurlHandle(std::string &ip, CURL *handle)
+uint32_t INetworkMessage::GetIpAddressFromCurlHandle(std::string& ip, CURL* handle)
 {
     if (handle == nullptr) {
         return static_cast<uint32_t>(CURLE_FAILED_INIT);
     }
-    char *tmp = nullptr;
+    char* tmp = nullptr;
     CURL_GET_INFO(handle, CURLINFO_PRIMARY_IP, &tmp);
     if (tmp != nullptr) {
         ip.append(tmp);
@@ -48,12 +45,12 @@ uint32_t INetworkMessage::GetIpAddressFromCurlHandle(std::string &ip, CURL *hand
     return static_cast<uint32_t>(CURLE_OK);
 }
 
-uint32_t INetworkMessage::GetEffectiveUrlFromCurlHandle(std::string &effectiveUrl, CURL *handle)
+uint32_t INetworkMessage::GetEffectiveUrlFromCurlHandle(std::string& effectiveUrl, CURL* handle)
 {
     if (handle == nullptr) {
         return static_cast<uint32_t>(CURLE_FAILED_INIT);
     }
-    char *tmp = nullptr;
+    char* tmp = nullptr;
     CURL_GET_INFO(handle, CURLINFO_EFFECTIVE_URL, &tmp);
     if (tmp != nullptr) {
         effectiveUrl.append(tmp);
@@ -61,7 +58,7 @@ uint32_t INetworkMessage::GetEffectiveUrlFromCurlHandle(std::string &effectiveUr
     return static_cast<uint32_t>(CURLE_OK);
 }
 
-uint32_t INetworkMessage::GetHttpVersionFromCurlHandle(std::string &httpVersion, CURL *handle)
+uint32_t INetworkMessage::GetHttpVersionFromCurlHandle(std::string& httpVersion, CURL* handle)
 {
     if (handle == nullptr) {
         return static_cast<uint32_t>(CURLE_FAILED_INIT);
@@ -72,7 +69,7 @@ uint32_t INetworkMessage::GetHttpVersionFromCurlHandle(std::string &httpVersion,
     return static_cast<uint32_t>(CURLE_OK);
 }
 
-uint32_t INetworkMessage::GetTimeInfoFromCurlHandle(TimeInfo &timeInfo, CURL *handle)
+uint32_t INetworkMessage::GetTimeInfoFromCurlHandle(TimeInfo& timeInfo, CURL* handle)
 {
     if (handle == nullptr) {
         return static_cast<uint32_t>(CURLE_FAILED_INIT);
@@ -95,14 +92,14 @@ uint32_t INetworkMessage::GetTimeInfoFromCurlHandle(TimeInfo &timeInfo, CURL *ha
 }
 #endif
 
-std::string INetworkMessage::GetReasonParse(const std::string &rawHeader)
+std::string INetworkMessage::GetReasonParse(const std::string& rawHeader)
 {
     std::vector<std::string> vec = CommonUtils::Split(rawHeader, "\r\n");
     if (vec.empty()) {
         return {};
     }
     std::vector<std::string> resVec;
-    for (const auto &s: vec) {
+    for (const auto& s : vec) {
         if (s.find(":") != std::string::npos) {
             continue;
         }
@@ -128,12 +125,11 @@ std::string INetworkMessage::GetReasonParse(const std::string &rawHeader)
     return *(resVec.end() - 1);
 }
 
-std::string INetworkMessage::GetRawHeader(const std::map<std::string, std::string> &headers)
+std::string INetworkMessage::GetRawHeader(const std::map<std::string, std::string>& headers)
 {
     std::string result;
-    std::for_each(headers.begin(), headers.end(), [&result](const auto &item) {
-        result += item.first + ":" + item.second + "\r\n";
-    });
+    std::for_each(headers.begin(), headers.end(),
+        [&result](const auto& item) { result += item.first + ":" + item.second + "\r\n"; });
     return result;
 }
 
@@ -155,4 +151,4 @@ std::string INetworkMessage::GetHttpVersion(long httpVersion)
 #endif
     return "unknown";
 }
-}
+} // namespace OHOS::NetStack

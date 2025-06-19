@@ -29,35 +29,23 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureAudioSourceTypeFuzzer::ScreenCaptureAudioSourceTypeFuzzer()
-{
-}
+ScreenCaptureAudioSourceTypeFuzzer::ScreenCaptureAudioSourceTypeFuzzer() {}
 
-ScreenCaptureAudioSourceTypeFuzzer::~ScreenCaptureAudioSourceTypeFuzzer()
-{
-}
+ScreenCaptureAudioSourceTypeFuzzer::~ScreenCaptureAudioSourceTypeFuzzer() {}
 
-void SetConfig(AVScreenCaptureConfig &config)
+void SetConfig(AVScreenCaptureConfig& config)
 {
-    AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = SOURCE_DEFAULT
-    };
+    AudioCaptureInfo miccapinfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = SOURCE_DEFAULT };
 
     VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1280, .videoSource = VIDEO_SOURCE_SURFACE_RGBA
     };
 
     AudioInfo audioinfo = {
         .micCapInfo = miccapinfo,
     };
 
-    VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
+    VideoInfo videoinfo = { .videoCapInfo = videocapinfo };
 
     config = {
         .captureMode = CAPTURE_HOME_SCREEN,
@@ -67,7 +55,7 @@ void SetConfig(AVScreenCaptureConfig &config)
     };
 }
 
-bool ScreenCaptureAudioSourceTypeFuzzer::FuzzScreenCaptureAudioSourceType(uint8_t *data, size_t size)
+bool ScreenCaptureAudioSourceTypeFuzzer::FuzzScreenCaptureAudioSourceType(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(AudioCaptureSourceType)) {
         return false;
@@ -86,11 +74,10 @@ bool ScreenCaptureAudioSourceTypeFuzzer::FuzzScreenCaptureAudioSourceType(uint8_
         ALL_PLAYBACK,
         APP_PLAYBACK,
     };
-    int32_t asourcesubscript = abs(*reinterpret_cast<int32_t *>(data) % (audioSourceTypesList));
+    int32_t asourcesubscript = abs(*reinterpret_cast<int32_t*>(data) % (audioSourceTypesList));
     config.audioInfo.micCapInfo.audioSource = audioSourceType[asourcesubscript];
 
-    std::shared_ptr<TestScreenCaptureCallbackTest> callbackobj
-        = std::make_shared<TestScreenCaptureCallbackTest>();
+    std::shared_ptr<TestScreenCaptureCallbackTest> callbackobj = std::make_shared<TestScreenCaptureCallbackTest>();
     TestScreenCapture::SetMicrophoneEnabled(true);
     TestScreenCapture::SetCanvasRotation(true);
     TestScreenCapture::SetScreenCaptureCallback(callbackobj);
@@ -103,7 +90,7 @@ bool ScreenCaptureAudioSourceTypeFuzzer::FuzzScreenCaptureAudioSourceType(uint8_
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureAudioSourceType(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureAudioSourceType(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -118,7 +105,7 @@ bool FuzzTestScreenCaptureAudioSourceType(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestScreenCaptureAudioSourceType(data, size);

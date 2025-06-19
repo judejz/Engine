@@ -79,6 +79,7 @@ public:
     void SetSkewX();
 
     void SetBold();
+
 private:
     std::shared_ptr<RSFont> font_ = std::make_shared<RSFont>();
 };

@@ -31,9 +31,9 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioProcess {
 public:
-    virtual int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer) = 0;
+    virtual int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer) = 0;
 
-    virtual int32_t GetSessionId(uint32_t &sessionId) = 0;
+    virtual int32_t GetSessionId(uint32_t& sessionId) = 0;
 
     virtual int32_t Start() = 0;
 
@@ -57,10 +57,7 @@ public:
     virtual int32_t OnEndpointChange(int32_t status) = 0;
 
     // IPC code.
-    enum IProcessCbMsg : uint32_t {
-        ON_ENDPOINT_CHANGE = 0,
-        PROCESS_CB_MAX_MSG
-    };
+    enum IProcessCbMsg : uint32_t { ON_ENDPOINT_CHANGE = 0, PROCESS_CB_MAX_MSG };
     DECLARE_INTERFACE_DESCRIPTOR(u"IProcessCb");
 };
 
@@ -69,7 +66,7 @@ public:
     virtual ~IAudioProcess() = default;
 
     virtual int32_t RegisterProcessCb(sptr<IRemoteObject> object) = 0;
-    virtual int32_t RegisterThreadPriority(uint32_t tid, const std::string &bundleName) = 0;
+    virtual int32_t RegisterThreadPriority(uint32_t tid, const std::string& bundleName) = 0;
 
     // IPC code.
     enum IAudioProcessMsg : uint32_t {

@@ -42,7 +42,7 @@ constexpr float EXPECT_MOCK_HEIGHT = 50.f;
 constexpr float EXPECT_MOCK_LONGEST_LINE = 460.f;
 constexpr float EXPECT_MOCK_MAX_TEXT_WIDTH = 460.f;
 constexpr float EXPECT_MOCK_LINE_COUNT = 1;
-constexpr float EXPECT_MOCK_TEXT_WIDTH  = 120.f;
+constexpr float EXPECT_MOCK_TEXT_WIDTH = 120.f;
 constexpr int32_t PARAGRAPHSIZE_START = -1;
 constexpr int32_t PARAGRAPHSIZE_END = 1000;
 const RectF DEFAULT_TEXT_CONTENT_RECTF(80.f, 80.f, 100.f, 200.f);
@@ -65,7 +65,7 @@ void TextDragTestNg::TearDownTestSuite()
 
 void TextDragTestNg::SetUp()
 {
-    paragraph_  = MockParagraph::GetOrCreateMockParagraph();
+    paragraph_ = MockParagraph::GetOrCreateMockParagraph();
 }
 
 void TextDragTestNg::TearDown()
@@ -135,8 +135,8 @@ void TextDragTestNg::SetTextProperty(TextModelNG& textModel, const TextProperty&
         textModel.SetWordBreak(textProperty.wordBreak.value());
     }
     if (textProperty.textSelectionValue.has_value()) {
-        textModel.SetTextSelection(textProperty.textSelectionValue.value().first,
-            textProperty.textSelectionValue.value().second);
+        textModel.SetTextSelection(
+            textProperty.textSelectionValue.value().first, textProperty.textSelectionValue.value().second);
     }
 }
 
@@ -218,8 +218,8 @@ HWTEST_F(TextDragTestNg, TextDragCreateNodeTestNg001, TestSize.Level1)
      * @tc.expected: call C and result is expected.
      */
     CreateTextWithDragNode(TEXT_CONTENT1, textProperty);
-    EXPECT_EQ(dragPattern_->GetContentOffset(),  OffsetF(0.f, 0.f));
-    EXPECT_EQ(dragPattern_->GetTextRect(),  RectF(0.f, 0.f, 0.f, 0.f));
+    EXPECT_EQ(dragPattern_->GetContentOffset(), OffsetF(0.f, 0.f));
+    EXPECT_EQ(dragPattern_->GetTextRect(), RectF(0.f, 0.f, 0.f, 0.f));
 }
 
 /**
@@ -256,8 +256,8 @@ HWTEST_F(TextDragTestNg, TextDragCreateNodeTestNg002, TestSize.Level1)
      * @tc.steps: step2. construct drageNode.
      * @tc.expected: dragNode lastLineHeight, textRect as expected
      */
-    EXPECT_EQ(dragPattern_->GetContentOffset(),  OffsetF(32.f, 32.f));
-    EXPECT_EQ(dragPattern_->GetTextRect(),  RectF(-32.f, -32.f, 60.f, 80.f));
+    EXPECT_EQ(dragPattern_->GetContentOffset(), OffsetF(32.f, 32.f));
+    EXPECT_EQ(dragPattern_->GetTextRect(), RectF(-32.f, -32.f, 60.f, 80.f));
 }
 
 /**

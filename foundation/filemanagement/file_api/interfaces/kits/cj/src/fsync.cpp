@@ -19,7 +19,6 @@
 #include <cstring>
 #include <unistd.h>
 
-
 namespace OHOS {
 namespace CJSystemapi {
 
@@ -28,8 +27,8 @@ using namespace std;
 int FsyncImpl::Fsync(int32_t fd)
 {
     LOGI("FS_TEST::FsyncImpl::Fsync start");
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> fsync_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> fsync_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!fsync_req) {
         LOGE("Failed to request heap memory.");
         return ENOMEM;

@@ -22,15 +22,11 @@
 namespace OHOS {
 namespace NetManagerStandard {
 EventListener::EventListener(napi_env env, std::string type, napi_value callback, bool once, bool asyncCallback)
-    : env_(env),
-      type_(std::move(type)),
-      callbackRef_(NapiUtils::CreateReference(env, callback)),
-      once_(once),
+    : env_(env), type_(std::move(type)), callbackRef_(NapiUtils::CreateReference(env, callback)), once_(once),
       asyncCallback_(asyncCallback)
-{
-}
+{}
 
-EventListener::EventListener(const EventListener &listener)
+EventListener::EventListener(const EventListener& listener)
 {
     env_ = listener.env_;
     type_ = listener.type_;
@@ -54,7 +50,7 @@ EventListener::~EventListener()
     callbackRef_ = nullptr;
 }
 
-EventListener &EventListener::operator=(const EventListener &listener)
+EventListener& EventListener::operator=(const EventListener& listener)
 {
     env_ = listener.env_;
     type_ = listener.type_;
@@ -70,7 +66,7 @@ EventListener &EventListener::operator=(const EventListener &listener)
     return *this;
 }
 
-void EventListener::Emit(const std::string &eventType, size_t argc, napi_value *argv) const
+void EventListener::Emit(const std::string& eventType, size_t argc, napi_value* argv) const
 {
     if (type_ != eventType || callbackRef_ == nullptr) {
         return;
@@ -82,7 +78,7 @@ void EventListener::Emit(const std::string &eventType, size_t argc, napi_value *
     }
 }
 
-bool EventListener::Match(const std::string &type, napi_value callback) const
+bool EventListener::Match(const std::string& type, napi_value callback) const
 {
     if (type_ != type) {
         return false;
@@ -94,12 +90,12 @@ bool EventListener::Match(const std::string &type, napi_value callback) const
     return ret;
 }
 
-bool EventListener::MatchOnce(const std::string &type) const
+bool EventListener::MatchOnce(const std::string& type) const
 {
     return (type_ == type) ? once_ : false;
 }
 
-bool EventListener::MatchType(const std::string &type) const
+bool EventListener::MatchType(const std::string& type) const
 {
     return type_ == type;
 }
@@ -109,7 +105,7 @@ bool EventListener::IsAsyncCallback() const
     return asyncCallback_;
 }
 
-void EventListener::EmitByUv(const std::string &type, void *data, void(handler)(uv_work_t *, int status)) const
+void EventListener::EmitByUv(const std::string& type, void* data, void(handler)(uv_work_t*, int status)) const
 {
     NETMANAGER_BASE_LOGD("to EmitByUv");
 

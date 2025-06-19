@@ -21,9 +21,9 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-    constexpr static int32_t CLICKABLE_AREA_VIEW_INDEX = 2;
-    constexpr static int32_t EXPANDABLE_AREA_VIEW_INDEX = 3;
-}
+constexpr static int32_t CLICKABLE_AREA_VIEW_INDEX = 2;
+constexpr static int32_t EXPANDABLE_AREA_VIEW_INDEX = 3;
+} // namespace
 class ACE_EXPORT MenuItemLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(MenuItemLayoutAlgorithm, BoxLayoutAlgorithm);
 
@@ -35,10 +35,8 @@ public:
     void Layout(LayoutWrapper* layoutWrapper) override;
 
 private:
-    void CheckNeedMatchParent(LayoutWrapper* layoutWrapper,
-        std::optional<LayoutConstraintF>& layoutConstraint);
-    void MeasureItemViews(LayoutConstraintF& childConstraint,
-        std::optional<LayoutConstraintF>& layoutConstraint,
+    void CheckNeedMatchParent(LayoutWrapper* layoutWrapper, std::optional<LayoutConstraintF>& layoutConstraint);
+    void MeasureItemViews(LayoutConstraintF& childConstraint, std::optional<LayoutConstraintF>& layoutConstraint,
         PaddingPropertyF padding, LayoutWrapper* layoutWrapper);
     void MeasureRow(const RefPtr<LayoutWrapper>& row, const LayoutConstraintF& constraint);
     void CheckNeedExpandContent(LayoutWrapper* layoutWrapper, LayoutConstraintF& childConstraint);

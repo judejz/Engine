@@ -27,7 +27,7 @@ typedef struct NativeHandle {
     int numFds;
     int numInts;
     int data[0];
-}NativeHandleT;
+} NativeHandleT;
 
 class TransactSurfaceDelegatorStub : public IRemoteStub<ITransactSurfaceDelegator> {
 public:
@@ -37,9 +37,9 @@ public:
 
 protected:
     TransactSurfaceDelegatorStub() = default;
-    NativeHandleT *ReadNativeHandle(MessageParcel &input);
-    NativeHandleT *ReadNativeHandleWithoutVersion(MessageParcel &input);
-    int32_t SendMessage(int32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
+    NativeHandleT* ReadNativeHandle(MessageParcel& input);
+    NativeHandleT* ReadNativeHandleWithoutVersion(MessageParcel& input);
+    int32_t SendMessage(int32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
     sptr<Surface> surface_ = nullptr;
 
 private:
@@ -48,4 +48,4 @@ private:
 };
 } // namespace OHOS
 
-#endif //TRANSACT_SURFACE_DELEGATOR_STUB
+#endif // TRANSACT_SURFACE_DELEGATOR_STUB

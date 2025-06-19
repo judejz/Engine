@@ -63,8 +63,8 @@ private:
     void ReadLoop();
     bool GetProtocolByUri();
     bool ParseProtocol(const std::shared_ptr<MediaSource>& source);
-    ErrorCode CreatePlugin(const std::shared_ptr<Plugin::PluginInfo>& info, const std::string& name,
-                           Plugin::PluginManager& manager);
+    ErrorCode CreatePlugin(
+        const std::shared_ptr<Plugin::PluginInfo>& info, const std::string& name, Plugin::PluginManager& manager);
     ErrorCode FindPlugin(const std::shared_ptr<MediaSource>& source);
     void OnEvent(const Plugin::PluginEvent& event) override;
     void ClearData();
@@ -74,12 +74,12 @@ private:
     std::string uri_;
     Plugin::Seekable seekable_;
     uint64_t position_;
-    int64_t mediaOffset_ {0}; // offset used in push mode
+    int64_t mediaOffset_ { 0 }; // offset used in push mode
     size_t bufferSize_;
     std::shared_ptr<Plugin::Source> plugin_;
     std::shared_ptr<Allocator> pluginAllocator_;
-    bool isPluginReady_ {false};
-    bool isAboveWaterline_ {false};
+    bool isPluginReady_ { false };
+    bool isAboveWaterline_ { false };
 };
 } // namespace Pipeline
 } // namespace Media

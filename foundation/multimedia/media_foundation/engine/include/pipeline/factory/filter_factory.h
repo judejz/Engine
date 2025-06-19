@@ -44,7 +44,7 @@ public:
 
     std::shared_ptr<Pipeline::Filter> CreateFilter(const std::string& filterName, const std::string& aliasName);
 
-    template <typename T>
+    template<typename T>
     std::shared_ptr<T> CreateFilterWithType(const std::string& filterName, const std::string& aliasName)
     {
         auto filter = CreateFilter(filterName, aliasName);
@@ -52,7 +52,7 @@ public:
         return typedFilter;
     }
 
-    template <typename T>
+    template<typename T>
     void RegisterFilter(const std::string& name)
     {
         RegisterGenerator(name, [](const std::string& aliaName) { return std::make_shared<T>(aliaName); });
@@ -64,7 +64,7 @@ private:
     std::unordered_map<std::string, InstanceGenerator> generators;
 };
 
-template <typename T>
+template<typename T>
 class AutoRegisterFilter {
 public:
     explicit AutoRegisterFilter(const std::string& name)

@@ -30,8 +30,8 @@ const std::unordered_map<std::string, std::function<std::string(const SelectComp
     { "fontColor", [](const SelectComposedElement& inspector) { return inspector.GetFontColor(); } },
     { "selectedOptionBgColor", [](const SelectComposedElement& inspector) { return inspector.GetSelectBgColor(); } },
     { "selectedOptionFont", [](const SelectComposedElement& inspector) { return inspector.GetSelectFont(); } },
-    { "selectedOptionFontColor", [](const SelectComposedElement& inspector)
-        { return inspector.GetSelectFontColor(); } },
+    { "selectedOptionFontColor",
+        [](const SelectComposedElement& inspector) { return inspector.GetSelectFontColor(); } },
     { "optionBgColor", [](const SelectComposedElement& inspector) { return inspector.GetOptionBgColor(); } },
     { "optionFont", [](const SelectComposedElement& inspector) { return inspector.GetOptionFont(); } },
     { "optionFontColor", [](const SelectComposedElement& inspector) { return inspector.GetOptionFontColor(); } }

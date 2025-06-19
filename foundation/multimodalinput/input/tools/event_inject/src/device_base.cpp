@@ -26,7 +26,7 @@ constexpr int32_t FIFTH_FINGER { 5 };
 constexpr int32_t EV_ABS_MISC_DEFAULT_VALUE { 15 };
 } // namespace
 
-void DeviceBase::SetTimeToLibinputEvent(InjectEvent &injectEvent)
+void DeviceBase::SetTimeToLibinputEvent(InjectEvent& injectEvent)
 {
     struct timeval tm;
     gettimeofday(&tm, 0);
@@ -34,7 +34,7 @@ void DeviceBase::SetTimeToLibinputEvent(InjectEvent &injectEvent)
     injectEvent.event.input_event_usec = tm.tv_usec;
 }
 
-void DeviceBase::SetSynConfigReport(InputEventArray &inputEventArray, int64_t blockTime)
+void DeviceBase::SetSynConfigReport(InputEventArray& inputEventArray, int64_t blockTime)
 {
     InjectEvent injectEvent = {};
     injectEvent.blockTime = blockTime;
@@ -200,8 +200,8 @@ void DeviceBase::SetEvAbsY(InputEventArray& inputEventArray, int64_t blockTime, 
     inputEventArray.events.push_back(injectEvent);
 }
 
-void DeviceBase::SetMtTouchFingerType(InputEventArray& inputEventArray, int64_t blockTime,
-    int32_t value, int32_t status)
+void DeviceBase::SetMtTouchFingerType(
+    InputEventArray& inputEventArray, int64_t blockTime, int32_t value, int32_t status)
 {
     InjectEvent injectEvent = {};
     injectEvent.blockTime = blockTime;
@@ -426,8 +426,7 @@ void DeviceBase::SetBtnPen(InputEventArray& inputEventArray, int64_t blockTime, 
     inputEventArray.events.push_back(injectEvent);
 }
 
-void DeviceBase::SetBtnStylus(InputEventArray& inputEventArray, int64_t blockTime, uint16_t code,
-    int32_t value)
+void DeviceBase::SetBtnStylus(InputEventArray& inputEventArray, int64_t blockTime, uint16_t code, int32_t value)
 {
     InjectEvent injectEvent = {};
     injectEvent.blockTime = blockTime;

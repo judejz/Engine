@@ -64,7 +64,7 @@ private:
     float startPosition_ = 0.0f;
     float endPosition_ = 0.0f;
     RefPtr<SpringProperty> property_; // Contain: mass & stiffness & damping
-    RefPtr<SpringModel> solution_; // Maybe: CriticalDamped or Overdamped or Underdamped
+    RefPtr<SpringModel> solution_;    // Maybe: CriticalDamped or Overdamped or Underdamped
 };
 
 } // namespace OHOS::Ace

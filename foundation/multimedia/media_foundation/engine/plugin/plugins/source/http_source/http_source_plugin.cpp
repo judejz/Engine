@@ -49,10 +49,7 @@ Status HttpSourceRegister(std::shared_ptr<Register> reg)
 PLUGIN_DEFINITION(HttpSource, LicenseType::APACHE_V2, HttpSourceRegister, [] {});
 
 HttpSourcePlugin::HttpSourcePlugin(std::string name) noexcept
-    : SourcePlugin(std::move(name)),
-      bufferSize_(DEFAULT_BUFFER_SIZE),
-      waterline_(0),
-      downloader_(nullptr)
+    : SourcePlugin(std::move(name)), bufferSize_(DEFAULT_BUFFER_SIZE), waterline_(0), downloader_(nullptr)
 {
     MEDIA_LOG_D("HttpSourcePlugin enter.");
 }
@@ -187,7 +184,7 @@ Status HttpSourcePlugin::Read(std::shared_ptr<Buffer>& buffer, size_t expectedLe
         buffer = std::make_shared<Buffer>();
     }
 
-    std::shared_ptr<Memory>bufData;
+    std::shared_ptr<Memory> bufData;
     if (buffer->IsEmpty()) {
         bufData = buffer->AllocMemory(GetAllocator(), expectedLen);
     } else {
@@ -240,7 +237,6 @@ Status HttpSourcePlugin::SeekToTime(int64_t offset)
     return Status::OK;
 }
 
-
 void HttpSourcePlugin::CloseUri()
 {
     OSAL::ScopedLock lock(mutex_);
@@ -252,14 +248,14 @@ void HttpSourcePlugin::CloseUri()
 }
 
 Status HttpSourcePlugin::GetDuration(int64_t& duration)
-{   
+{
     FALSE_RETURN_V(downloader_ != nullptr, Status::ERROR_NULL_POINTER);
     duration = downloader_->GetDuration();
     return Status::OK;
 }
 
 Status HttpSourcePlugin::GetBitRates(std::vector<uint32_t>& bitRates)
-{   
+{
     MEDIA_LOG_I("HttpSourcePlugin::GetBitRates() enter.\n");
     FALSE_RETURN_V(downloader_ != nullptr, Status::ERROR_NULL_POINTER);
     bitRates = downloader_->GetBitRates();
@@ -268,10 +264,10 @@ Status HttpSourcePlugin::GetBitRates(std::vector<uint32_t>& bitRates)
 
 Status HttpSourcePlugin::SelectBitRate(uint32_t bitRate)
 {
-    return  static_cast<Status>(downloader_->SelectBitRate(bitRate));
+    return static_cast<Status>(downloader_->SelectBitRate(bitRate));
 }
 
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

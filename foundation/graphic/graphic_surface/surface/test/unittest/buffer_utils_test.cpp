@@ -23,7 +23,6 @@
 #include "surface_buffer_impl.h"
 #include "sandbox_utils.h"
 
-
 using namespace testing;
 using namespace testing::ext;
 
@@ -70,12 +69,12 @@ void BufferUtilsTest::TearDownTestCase()
 }
 
 /*
-* Function: WriteToFile
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call DumpToFileAsync
-*                  2. check ret
+ * Function: WriteToFile
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call DumpToFileAsync
+ *                  2. check ret
  */
 HWTEST_F(BufferUtilsTest, DumpToFileAsyncTest001, Function | MediumTest | Level2)
 {
@@ -101,8 +100,8 @@ HWTEST_F(BufferUtilsTest, DumpToFileAsyncTest001, Function | MediumTest | Level2
         if (entry.is_regular_file() && entry.path().filename().string().find(prefix) == 0) {
             // Open the file to create a stream
             std::ifstream dumpFile(entry.path(), std::ios::binary);
-            std::vector<uint8_t> file_data((std::istreambuf_iterator<char>(dumpFile)),
-                std::istreambuf_iterator<char>());
+            std::vector<uint8_t> file_data(
+                (std::istreambuf_iterator<char>(dumpFile)), std::istreambuf_iterator<char>());
             // Get fileSize from the file stream
             dumpFileSize = file_data.size();
             dumpFile.close();
@@ -113,4 +112,4 @@ HWTEST_F(BufferUtilsTest, DumpToFileAsyncTest001, Function | MediumTest | Level2
 
     ASSERT_EQ(dumpFileSize, buffer->GetSize());
 }
-}
+} // namespace OHOS::Rosen

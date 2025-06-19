@@ -24,7 +24,7 @@ const char ATTR_NAME_POLYGON_POINTS[] = "points";
 
 } // namespace
 
-void RenderSvgPolygon::Update(const RefPtr<Component> &component)
+void RenderSvgPolygon::Update(const RefPtr<Component>& component)
 {
     auto polygonComponent = AceType::DynamicCast<SvgPolygonComponent>(component);
     if (!polygonComponent) {
@@ -44,14 +44,14 @@ void RenderSvgPolygon::PerformLayout()
     SetLayoutSize(layoutParam.GetMaxSize());
 }
 
-void RenderSvgPolygon::PrepareAnimations(const RefPtr<Component> &component)
+void RenderSvgPolygon::PrepareAnimations(const RefPtr<Component>& component)
 {
     const RefPtr<SvgPolygonComponent> polygonComponent = AceType::DynamicCast<SvgPolygonComponent>(component);
     if (!polygonComponent) {
         LOGW("polygon component is null");
         return;
     }
-    const auto &componentChildren = polygonComponent->GetChildren();
+    const auto& componentChildren = polygonComponent->GetChildren();
     RenderSvgBase::PrepareAnimation(componentChildren);
 }
 

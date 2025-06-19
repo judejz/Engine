@@ -50,7 +50,7 @@ struct OHOS::NetStack::Ssl::CertBlob SwitchToCertBlob(const struct NetStack_Cert
     return cb;
 }
 
-uint32_t VerifyCert_With_RootCa(const struct NetStack_CertBlob *cert)
+uint32_t VerifyCert_With_RootCa(const struct NetStack_CertBlob* cert)
 {
     uint32_t verifyResult = X509_V_ERR_UNSPECIFIED;
     OHOS::NetStack::Ssl::CertBlob cb = SwitchToCertBlob(*cert);
@@ -58,7 +58,7 @@ uint32_t VerifyCert_With_RootCa(const struct NetStack_CertBlob *cert)
     return verifyResult;
 }
 
-uint32_t VerifyCert_With_DesignatedCa(const struct NetStack_CertBlob *cert, const struct NetStack_CertBlob *caCert)
+uint32_t VerifyCert_With_DesignatedCa(const struct NetStack_CertBlob* cert, const struct NetStack_CertBlob* caCert)
 {
     uint32_t verifyResult = X509_V_ERR_UNSPECIFIED;
     OHOS::NetStack::Ssl::CertBlob cb = SwitchToCertBlob(*cert);
@@ -67,7 +67,7 @@ uint32_t VerifyCert_With_DesignatedCa(const struct NetStack_CertBlob *cert, cons
     return verifyResult;
 }
 
-uint32_t OH_NetStack_CertVerification(const struct NetStack_CertBlob *cert, const struct NetStack_CertBlob *caCert)
+uint32_t OH_NetStack_CertVerification(const struct NetStack_CertBlob* cert, const struct NetStack_CertBlob* caCert)
 {
     if (cert == nullptr) {
         return X509_V_ERR_INVALID_CALL;
@@ -79,7 +79,7 @@ uint32_t OH_NetStack_CertVerification(const struct NetStack_CertBlob *cert, cons
     }
 }
 
-int32_t OH_NetStack_GetPinSetForHostName(const char *hostname, NetStack_CertificatePinning *pin)
+int32_t OH_NetStack_GetPinSetForHostName(const char* hostname, NetStack_CertificatePinning* pin)
 {
     if (hostname == nullptr || pin == nullptr) {
         NETSTACK_LOGE("OH_NetStack_GetPinSetForHostName received invalid parameters");
@@ -93,7 +93,7 @@ int32_t OH_NetStack_GetPinSetForHostName(const char *hostname, NetStack_Certific
     if (ret != OHOS::NetManagerStandard::NETMANAGER_SUCCESS) {
         return ret;
     }
-    
+
     if (innerPins.length() <= 0) {
         pin->hashAlgorithm = NetStack_HashAlgorithm::SHA_256;
         pin->kind = NetStack_CertificatePinningKind::PUBLIC_KEY;
@@ -102,7 +102,7 @@ int32_t OH_NetStack_GetPinSetForHostName(const char *hostname, NetStack_Certific
     }
 
     size_t size = innerPins.length() + 1;
-    char *key = (char *)malloc(size);
+    char* key = (char*)malloc(size);
     if (key == nullptr) {
         NETSTACK_LOGE("OH_NetStack_GetPinSetForHostName malloc failed");
         return OHOS::NetStack::Ssl::SslErrorCode::SSL_X509_V_ERR_OUT_OF_MEMORY;
@@ -120,7 +120,7 @@ int32_t OH_NetStack_GetPinSetForHostName(const char *hostname, NetStack_Certific
     return OHOS::NetManagerStandard::NETMANAGER_SUCCESS;
 }
 
-int32_t OH_NetStack_GetCertificatesForHostName(const char *hostname, NetStack_Certificates *certs)
+int32_t OH_NetStack_GetCertificatesForHostName(const char* hostname, NetStack_Certificates* certs)
 {
     if (hostname == nullptr || certs == nullptr) {
         NETSTACK_LOGE("OH_NetStack_GetCertificatesForHostName received invalid parameters");
@@ -130,8 +130,8 @@ int32_t OH_NetStack_GetCertificatesForHostName(const char *hostname, NetStack_Ce
     std::string innerHostname = std::string(hostname);
     std::vector<std::string> innerCerts;
 
-    int32_t ret = OHOS::NetManagerStandard::NetConnClient::GetInstance()
-                  .GetTrustAnchorsForHostName(innerHostname, innerCerts);
+    int32_t ret =
+        OHOS::NetManagerStandard::NetConnClient::GetInstance().GetTrustAnchorsForHostName(innerHostname, innerCerts);
     if (ret != OHOS::NetManagerStandard::NETMANAGER_SUCCESS) {
         return ret;
     }
@@ -143,18 +143,18 @@ int32_t OH_NetStack_GetCertificatesForHostName(const char *hostname, NetStack_Ce
         return OHOS::NetManagerStandard::NETMANAGER_SUCCESS;
     }
 
-    size_t contentPtrSize = innerCertsLength * sizeof(char *);
+    size_t contentPtrSize = innerCertsLength * sizeof(char*);
     size_t totalMallocSize = contentPtrSize;
     for (size_t i = 0; i < innerCertsLength; ++i) {
         totalMallocSize += innerCerts[i].size() + 1;
     }
-    char *ptr = (char *)malloc(totalMallocSize);
+    char* ptr = (char*)malloc(totalMallocSize);
     if (ptr == nullptr) {
         NETSTACK_LOGE("OH_NetStack_GetCertificatesForHostName malloc failed");
         return OHOS::NetStack::Ssl::SslErrorCode::SSL_X509_V_ERR_OUT_OF_MEMORY;
     }
-    char **contentPtr = reinterpret_cast<char **>(ptr);
-    char *certPtr = ptr + contentPtrSize;
+    char** contentPtr = reinterpret_cast<char**>(ptr);
+    char* certPtr = ptr + contentPtrSize;
 
     for (size_t i = 0; i < innerCertsLength; ++i) {
         size_t certLen = innerCerts[i].size() + 1;
@@ -172,7 +172,7 @@ int32_t OH_NetStack_GetCertificatesForHostName(const char *hostname, NetStack_Ce
     return OHOS::NetManagerStandard::NETMANAGER_SUCCESS;
 }
 
-void OH_Netstack_DestroyCertificatesContent(NetStack_Certificates *certs)
+void OH_Netstack_DestroyCertificatesContent(NetStack_Certificates* certs)
 {
     if (certs == nullptr) {
         NETSTACK_LOGE("OH_Netstack_DestroyCertificatesContent received invalid parameters");

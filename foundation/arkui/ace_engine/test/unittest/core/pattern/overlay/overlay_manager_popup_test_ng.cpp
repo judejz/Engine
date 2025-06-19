@@ -36,18 +36,13 @@ public:
 
 protected:
     static RefPtr<FrameNode> CreateTargetNode();
-    static void CreatePopupNodes(std::vector<RefPtr<FrameNode>> &targetNodes, std::vector<PopupInfo> &popups,
-        int32_t nodeNum);
+    static void CreatePopupNodes(
+        std::vector<RefPtr<FrameNode>>& targetNodes, std::vector<PopupInfo>& popups, int32_t nodeNum);
 };
 
-void OverlayManagerPopupTestNg::SetUpTestCase()
-{
-}
+void OverlayManagerPopupTestNg::SetUpTestCase() {}
 
-void OverlayManagerPopupTestNg::TearDownTestCase()
-{
-}
-
+void OverlayManagerPopupTestNg::TearDownTestCase() {}
 
 RefPtr<FrameNode> OverlayManagerPopupTestNg::CreateTargetNode()
 {
@@ -56,8 +51,8 @@ RefPtr<FrameNode> OverlayManagerPopupTestNg::CreateTargetNode()
     return frameNode;
 }
 
-void OverlayManagerPopupTestNg::CreatePopupNodes(std::vector<RefPtr<FrameNode>> &targetNodes,
-    std::vector<PopupInfo> &popups, int32_t nodeNum)
+void OverlayManagerPopupTestNg::CreatePopupNodes(
+    std::vector<RefPtr<FrameNode>>& targetNodes, std::vector<PopupInfo>& popups, int32_t nodeNum)
 {
     for (int i = 0; i < nodeNum; i++) {
         auto targetNode = CreateTargetNode();
@@ -67,8 +62,8 @@ void OverlayManagerPopupTestNg::CreatePopupNodes(std::vector<RefPtr<FrameNode>> 
         auto targetTag = targetNodes[i]->GetTag();
 
         auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-        auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                                                    AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+        auto popupNode = FrameNode::CreateFrameNode(
+            V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
         PopupInfo popupInfo;
         popupInfo.popupId = popupId;
         popupInfo.popupNode = popupNode;
@@ -1255,8 +1250,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest022, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;
@@ -1299,8 +1294,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest023, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;
@@ -1343,8 +1338,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest024, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;
@@ -1386,8 +1381,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest025, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;
@@ -1429,8 +1424,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest026, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;
@@ -1472,8 +1467,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest027, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;
@@ -1516,8 +1511,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest028, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;
@@ -1560,8 +1555,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest029, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;
@@ -1604,8 +1599,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest030, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;
@@ -1647,8 +1642,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest031, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;
@@ -1690,8 +1685,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest033, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;
@@ -1733,8 +1728,8 @@ HWTEST_F(OverlayManagerPopupTestNg, PopupTest034, TestSize.Level1)
     auto targetId = targetNode->GetId();
     auto targetTag = targetNode->GetTag();
     auto popupId = ElementRegister::GetInstance()->MakeUniqueId();
-    auto popupNode = FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId,
-                        AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
+    auto popupNode =
+        FrameNode::CreateFrameNode(V2::POPUP_ETS_TAG, popupId, AceType::MakeRefPtr<BubblePattern>(targetId, targetTag));
     PopupInfo popupInfo;
     popupInfo.popupId = popupId;
     popupInfo.popupNode = popupNode;

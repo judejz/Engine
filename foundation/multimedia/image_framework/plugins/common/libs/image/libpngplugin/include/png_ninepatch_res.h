@@ -22,24 +22,23 @@
 namespace OHOS {
 namespace ImagePlugin {
 struct alignas(uintptr_t) PngNinePatchRes {
-    PngNinePatchRes() : wasDeserialized(false), xDivsOffset(0), yDivsOffset(0), colorsOffset(0)
-    {}
+    PngNinePatchRes() : wasDeserialized(false), xDivsOffset(0), yDivsOffset(0), colorsOffset(0) {}
     ~PngNinePatchRes() = default;
     void DeviceToFile();
     void FileToDevice();
-    static PngNinePatchRes *Deserialize(void *data);
+    static PngNinePatchRes* Deserialize(void* data);
     size_t SerializedSize() const;
-    inline int32_t *GetXDivs() const
+    inline int32_t* GetXDivs() const
     {
-        return reinterpret_cast<int32_t *>(reinterpret_cast<uintptr_t>(this) + xDivsOffset);
+        return reinterpret_cast<int32_t*>(reinterpret_cast<uintptr_t>(this) + xDivsOffset);
     }
-    inline int32_t *GetYDivs() const
+    inline int32_t* GetYDivs() const
     {
-        return reinterpret_cast<int32_t *>(reinterpret_cast<uintptr_t>(this) + yDivsOffset);
+        return reinterpret_cast<int32_t*>(reinterpret_cast<uintptr_t>(this) + yDivsOffset);
     }
-    inline uint32_t *GetColors() const
+    inline uint32_t* GetColors() const
     {
-        return reinterpret_cast<uint32_t *>(reinterpret_cast<uintptr_t>(this) + colorsOffset);
+        return reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(this) + colorsOffset);
     }
     int8_t wasDeserialized;
     uint8_t numXDivs;

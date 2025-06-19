@@ -31,7 +31,7 @@ inline int64_t HstTime2Ns(int64_t hTime)
     return hTime / HST_NSECOND;
 }
 
-inline bool Ns2HstTime (int64_t ns, int64_t& hTime)
+inline bool Ns2HstTime(int64_t ns, int64_t& hTime)
 {
     hTime = ns * HST_NSECOND;
     return true;
@@ -42,7 +42,7 @@ inline int64_t HstTime2Us(int64_t hTime)
     return hTime / HST_USECOND;
 }
 
-inline bool Us2HstTime (int64_t us, int64_t& hTime)
+inline bool Us2HstTime(int64_t us, int64_t& hTime)
 {
     if (INT64_MAX / HST_USECOND < us || INT64_MIN / HST_USECOND > us) { // overflow
         return false;
@@ -56,7 +56,7 @@ inline int64_t HstTime2Ms(int64_t hTime)
     return hTime / HST_MSECOND;
 }
 
-inline bool Ms2HstTime (int64_t ms, int64_t& hTime)
+inline bool Ms2HstTime(int64_t ms, int64_t& hTime)
 {
     if (INT64_MAX / HST_MSECOND < ms || INT64_MIN / HST_MSECOND > ms) { // overflow
         return false;
@@ -70,7 +70,7 @@ inline int64_t HstTime2Sec(int64_t hTime)
     return hTime / HST_SECOND;
 }
 
-inline bool Sec2HstTime (int64_t sec, int64_t& hTime)
+inline bool Sec2HstTime(int64_t sec, int64_t& hTime)
 {
     if (INT64_MAX / HST_SECOND < sec || INT64_MIN / HST_SECOND > sec) { // overflow
         return false;
@@ -78,7 +78,7 @@ inline bool Sec2HstTime (int64_t sec, int64_t& hTime)
     hTime = sec * HST_SECOND;
     return true;
 }
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PLUGIN_COMMON_TIME_H

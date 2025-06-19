@@ -36,34 +36,34 @@ class MediaKeySystemImplCallback : public RefBase {
 public:
     MediaKeySystemImplCallback() = default;
     virtual ~MediaKeySystemImplCallback() = default;
-    virtual void SendEvent(const std::string &event, int32_t extra, const std::vector<uint8_t> &data) = 0;
+    virtual void SendEvent(const std::string& event, int32_t extra, const std::vector<uint8_t>& data) = 0;
 };
 
 class MediaKeySystemImpl : public RefBase {
 public:
-    explicit MediaKeySystemImpl(sptr<IMediaKeySystemService> &mediaKeysystem);
+    explicit MediaKeySystemImpl(sptr<IMediaKeySystemService>& mediaKeysystem);
     ~MediaKeySystemImpl();
 
-    int32_t SetConfigurationString(std::string &configName, std::string &value);
-    int32_t GetConfigurationString(std::string &configName, std::string &value);
-    int32_t SetConfigurationByteArray(std::string &configName, std::vector<uint8_t> &value);
-    int32_t GetConfigurationByteArray(std::string &configName, std::vector<uint8_t> &value);
-    int32_t CreateMediaKeySession(IMediaKeySessionService::ContentProtectionLevel securityLevel,
-        sptr<MediaKeySessionImpl> *keySessionImpl);
-    int32_t GetStatistics(std::vector<IMediaKeySystemService::MetircKeyValue> &metrics);
-    int32_t GetMaxContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel *securityLevel);
+    int32_t SetConfigurationString(std::string& configName, std::string& value);
+    int32_t GetConfigurationString(std::string& configName, std::string& value);
+    int32_t SetConfigurationByteArray(std::string& configName, std::vector<uint8_t>& value);
+    int32_t GetConfigurationByteArray(std::string& configName, std::vector<uint8_t>& value);
+    int32_t CreateMediaKeySession(
+        IMediaKeySessionService::ContentProtectionLevel securityLevel, sptr<MediaKeySessionImpl>* keySessionImpl);
+    int32_t GetStatistics(std::vector<IMediaKeySystemService::MetircKeyValue>& metrics);
+    int32_t GetMaxContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel* securityLevel);
 
-    int32_t GenerateKeySystemRequest(std::vector<uint8_t> &request, std::string &defaultUrl);
-    int32_t ProcessKeySystemResponse(const std::vector<uint8_t> &response);
+    int32_t GenerateKeySystemRequest(std::vector<uint8_t>& request, std::string& defaultUrl);
+    int32_t ProcessKeySystemResponse(const std::vector<uint8_t>& response);
 
-    int32_t GetOfflineMediaKeyIds(std::vector<std::vector<uint8_t>> &licenseIds);
-    int32_t GetOfflineMediaKeyStatus(std::vector<uint8_t> &licenseId,
-        IMediaKeySessionService::OfflineMediaKeyStatus &status);
-    int32_t ClearOfflineMediaKeys(std::vector<uint8_t> &licenseId);
+    int32_t GetOfflineMediaKeyIds(std::vector<std::vector<uint8_t>>& licenseIds);
+    int32_t GetOfflineMediaKeyStatus(
+        std::vector<uint8_t>& licenseId, IMediaKeySessionService::OfflineMediaKeyStatus& status);
+    int32_t ClearOfflineMediaKeys(std::vector<uint8_t>& licenseId);
 
-    int32_t GetCertificateStatus(IMediaKeySystemService::CertificateStatus *certStatus);
+    int32_t GetCertificateStatus(IMediaKeySystemService::CertificateStatus* certStatus);
     sptr<MediaKeySystemImplCallback> GetApplicationCallback();
-    int32_t SetCallback(const sptr<MediaKeySystemImplCallback> &callback);
+    int32_t SetCallback(const sptr<MediaKeySystemImplCallback>& callback);
     int32_t Release();
 
 private:
@@ -83,20 +83,20 @@ public:
     {
         InitEventMap();
     };
-    explicit MediaKeySystemCallback(MediaKeySystemImpl *systemImpl) : systemImpl_(systemImpl)
+    explicit MediaKeySystemCallback(MediaKeySystemImpl* systemImpl) : systemImpl_(systemImpl)
     {
         InitEventMap();
     };
     ~MediaKeySystemCallback();
     void InitEventMap();
     std::string GetEventName(DrmEventType event);
-    int32_t SendEvent(DrmEventType event, int32_t extra, const std::vector<uint8_t> &data) override;
+    int32_t SendEvent(DrmEventType event, int32_t extra, const std::vector<uint8_t>& data) override;
 
 private:
     std::recursive_mutex mutex_;
-    MediaKeySystemImpl *systemImpl_;
+    MediaKeySystemImpl* systemImpl_;
     std::unordered_map<int32_t, std::string> eventMap_;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 #endif // OHOS_DRM_MEDIA_KEY_SYSTEMP_IMPL_H

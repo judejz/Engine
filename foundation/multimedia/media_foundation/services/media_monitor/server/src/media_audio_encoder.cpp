@@ -25,7 +25,7 @@
 #include "monitor_utils.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION, "HiStreamer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "HiStreamer" };
 }
 
 namespace OHOS {
@@ -40,17 +40,13 @@ enum SampleFormat : uint8_t {
     F32LE = 4,
 };
 
-static std::map<SampleFormat, AVSampleFormat> AudioSampleMap = {
-    {SampleFormat::U8, AV_SAMPLE_FMT_U8},
-    {SampleFormat::S16LE, AV_SAMPLE_FMT_S16},
-    {SampleFormat::S24LE, AV_SAMPLE_FMT_S16},
-    {SampleFormat::S32LE, AV_SAMPLE_FMT_S32},
-    {SampleFormat::F32LE, AV_SAMPLE_FMT_FLT}
-};
+static std::map<SampleFormat, AVSampleFormat> AudioSampleMap = { { SampleFormat::U8, AV_SAMPLE_FMT_U8 },
+    { SampleFormat::S16LE, AV_SAMPLE_FMT_S16 }, { SampleFormat::S24LE, AV_SAMPLE_FMT_S16 },
+    { SampleFormat::S32LE, AV_SAMPLE_FMT_S32 }, { SampleFormat::F32LE, AV_SAMPLE_FMT_FLT } };
 
-const std::vector<std::string> SupportedSampleRates = {"16000", "32000", "44100", "48000", "96000"};
-const std::vector<std::string> SupportedChannels = {"1", "2"};
-const std::vector<std::string> SupportedSampleFormats = {"1", "3", "4"};
+const std::vector<std::string> SupportedSampleRates = { "16000", "32000", "44100", "48000", "96000" };
+const std::vector<std::string> SupportedChannels = { "1", "2" };
+const std::vector<std::string> SupportedSampleFormats = { "1", "3", "4" };
 const size_t MAX_AUDIO_ARGS = 3;
 const size_t ARGS_SAMPLERATE_POS = 3;
 const size_t ARGS_CHANNEL_POS = 2;
@@ -70,15 +66,14 @@ int32_t SampleConvert::Init(const ResamplePara& param)
         MEDIA_LOG_E("cannot allocate swr context");
         return ERROR;
     }
-    swrContext = swr_alloc_set_opts(swrContext,
-                                    resamplePara_.channelLayout, resamplePara_.destFmt, resamplePara_.sampleRate,
-                                    resamplePara_.channelLayout, resamplePara_.srcFfFmt, resamplePara_.sampleRate,
-                                    0, nullptr);
+    swrContext =
+        swr_alloc_set_opts(swrContext, resamplePara_.channelLayout, resamplePara_.destFmt, resamplePara_.sampleRate,
+            resamplePara_.channelLayout, resamplePara_.srcFfFmt, resamplePara_.sampleRate, 0, nullptr);
     if (swr_init(swrContext) != 0) {
         MEDIA_LOG_E("swr init error");
         return ERROR;
     }
-    swrCtx_ = std::shared_ptr<SwrContext>(swrContext, [](SwrContext *ptr) {
+    swrCtx_ = std::shared_ptr<SwrContext>(swrContext, [](SwrContext* ptr) {
         if (ptr) {
             swr_free(&ptr);
         }
@@ -94,12 +89,11 @@ int32_t SampleConvert::Convert(const uint8_t* src, size_t size, std::shared_ptr<
     tmpInput[0] = src;
     if (av_sample_fmt_is_planar(resamplePara_.srcFfFmt)) {
         for (size_t i = 1; i < tmpInput.size(); ++i) {
-            tmpInput[i] = tmpInput[i-1] + lineSize;
+            tmpInput[i] = tmpInput[i - 1] + lineSize;
         }
     }
-    auto res = swr_convert(swrCtx_.get(),
-        dstFrame->extended_data, dstFrame->nb_samples,
-        tmpInput.data(), dstFrame->nb_samples);
+    auto res = swr_convert(
+        swrCtx_.get(), dstFrame->extended_data, dstFrame->nb_samples, tmpInput.data(), dstFrame->nb_samples);
     if (res < 0) {
         MEDIA_LOG_E("resample input failed");
         return ERROR;
@@ -141,11 +135,11 @@ int32_t MediaAudioEncoder::EncodePcmToFlac(const std::string& in)
     if (bufferLen <= 0 || bufferLen > MAX_BUFFER_LEN) {
         return ERROR;
     }
-    uint8_t* buffer = reinterpret_cast<uint8_t *>(malloc(bufferLen));
+    uint8_t* buffer = reinterpret_cast<uint8_t*>(malloc(bufferLen));
     FALSE_RETURN_V_MSG_E(buffer != nullptr, ERROR, "alloc buffer failed");
 
     while (!feof(pcmFile)) {
-        errno_t err = memset_s(static_cast<void *>(buffer), bufferLen, 0, bufferLen);
+        errno_t err = memset_s(static_cast<void*>(buffer), bufferLen, 0, bufferLen);
         if (err != EOK) {
             MEDIA_LOG_E("memset error");
             status = ERROR;
@@ -215,22 +209,20 @@ int32_t MediaAudioEncoder::ParseAudioArgs(std::string& filename, AudioEncodeConf
     while (std::getline(iss, str, '_')) {
         res.push_back(str);
     }
-    FALSE_RETURN_V_MSG_E(res.size() >= MAX_AUDIO_ARGS, ERROR,
-        "parse args error, %{public}s", filename.c_str());
+    FALSE_RETURN_V_MSG_E(res.size() >= MAX_AUDIO_ARGS, ERROR, "parse args error, %{public}s", filename.c_str());
 
     // xxx_sampleRate_channel_sampleFormat.flac
     sampleRate = res[res.size() - ARGS_SAMPLERATE_POS];
     channel = res[res.size() - ARGS_CHANNEL_POS];
     sampleFormat = res[res.size() - ARGS_SAMPLEFORMAT_POS];
-    if (IsSupportAudioArgs(sampleRate, SupportedSampleRates) &&
-        IsSupportAudioArgs(channel, SupportedChannels) &&
+    if (IsSupportAudioArgs(sampleRate, SupportedSampleRates) && IsSupportAudioArgs(channel, SupportedChannels) &&
         IsSupportAudioArgs(sampleFormat, SupportedSampleFormats)) {
         config.sampleRate = std::stoi(sampleRate);
         config.channelLayout = av_get_default_channel_layout(std::stoi(channel));
         formatType = (SampleFormat)std::stoi(sampleFormat);
         config.sampleFmt = AudioSampleMap[formatType];
-        MEDIA_LOG_I("parser success %{public}s %{public}s %{public}s",
-            sampleRate.c_str(), channel.c_str(), sampleFormat.c_str());
+        MEDIA_LOG_I("parser success %{public}s %{public}s %{public}s", sampleRate.c_str(), channel.c_str(),
+            sampleFormat.c_str());
         return SUCCESS;
     }
     return ERROR;
@@ -250,7 +242,7 @@ AudioEncodeConfig MediaAudioEncoder::GetAudioConfig()
     return config;
 }
 
-int32_t MediaAudioEncoder::InitMux(const std::string &url)
+int32_t MediaAudioEncoder::InitMux(const std::string& url)
 {
     int32_t ret = SUCCESS;
     AVFormatContext* formatCtx = nullptr;
@@ -259,7 +251,7 @@ int32_t MediaAudioEncoder::InitMux(const std::string &url)
         MEDIA_LOG_E("could not deduce output format from file extension %{public}s", url.c_str());
         return ERROR;
     }
-    formatContext_ = std::shared_ptr<AVFormatContext>(formatCtx, [](AVFormatContext *ptr) {
+    formatContext_ = std::shared_ptr<AVFormatContext>(formatCtx, [](AVFormatContext* ptr) {
         if (ptr) {
             avformat_free_context(ptr);
         }
@@ -286,10 +278,10 @@ int32_t MediaAudioEncoder::InitMux(const std::string &url)
         FALSE_RETURN_V_MSG_E(ret >= 0, ERROR, "could not copy the stream parameters");
         videoStream->codecpar->codec_tag = 0;
     }
-    AVDictionary *opt = nullptr;
+    AVDictionary* opt = nullptr;
     if (!(formatContext_->oformat->flags & AVFMT_NOFILE)) {
-        ret = avio_open2(&formatContext_->pb, url.c_str(), AVIO_FLAG_WRITE,
-            &formatContext_->interrupt_callback, nullptr);
+        ret =
+            avio_open2(&formatContext_->pb, url.c_str(), AVIO_FLAG_WRITE, &formatContext_->interrupt_callback, nullptr);
         FALSE_RETURN_V_MSG_E(ret >= 0, ERROR, "open fail %{public}s", url.c_str());
     }
     ret = avformat_write_header(formatContext_.get(), &opt);
@@ -356,7 +348,7 @@ int32_t MediaAudioEncoder::InitFrame(std::shared_ptr<AVFrame>& frame)
     AVFrame* ffFrame = nullptr;
     ffFrame = av_frame_alloc();
     FALSE_RETURN_V_MSG_E(ffFrame != nullptr, ERROR, "init frame failed");
-    frame = std::shared_ptr<AVFrame>(ffFrame, [](AVFrame *ptr) {
+    frame = std::shared_ptr<AVFrame>(ffFrame, [](AVFrame* ptr) {
         if (ptr) {
             av_frame_free(&ptr);
         }
@@ -376,7 +368,7 @@ int32_t MediaAudioEncoder::InitPacket(std::shared_ptr<AVPacket>& packet)
     AVPacket* ffPacket = nullptr;
     ffPacket = av_packet_alloc();
     FALSE_RETURN_V_MSG_E(ffPacket != nullptr, ERROR, "init packet failed");
-    packet = std::shared_ptr<AVPacket>(ffPacket, [](AVPacket *ptr) {
+    packet = std::shared_ptr<AVPacket>(ffPacket, [](AVPacket* ptr) {
         if (ptr) {
             av_packet_free(&ptr);
         }
@@ -395,11 +387,11 @@ int32_t MediaAudioEncoder::InitSampleConvert()
 
     sampleConvert_ = std::make_shared<SampleConvert>();
     ResamplePara param {
-            avFrame_->channels,
-            avFrame_->sample_rate,
-            avFrame_->channel_layout,
-            srcSampleFormat_,
-            (AVSampleFormat)avFrame_->format,
+        avFrame_->channels,
+        avFrame_->sample_rate,
+        avFrame_->channel_layout,
+        srcSampleFormat_,
+        (AVSampleFormat)avFrame_->format,
     };
     int32_t ret = sampleConvert_->Init(param);
     return ret;
@@ -482,9 +474,8 @@ size_t MediaAudioEncoder::PcmDataSize()
 {
     size_t size = DEFALUT_BUFFER_LEN;
     if (audioCodecContext_ != nullptr) {
-        size = audioCodecContext_->frame_size
-        * av_get_channel_layout_nb_channels(audioCodecContext_->channel_layout)
-        * av_get_bytes_per_sample(srcSampleFormat_);
+        size = audioCodecContext_->frame_size * av_get_channel_layout_nb_channels(audioCodecContext_->channel_layout) *
+               av_get_bytes_per_sample(srcSampleFormat_);
     }
     return size;
 }

@@ -29,20 +29,20 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    const std::string DATA_FILE_PATH = "/data/test/";
-    SecurityOption g_option = {0, 0};
-    const std::string DEV_ID = "devId";
-    std::shared_ptr<ProcessSystemApiAdapterImpl> g_adapter;
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    string g_testDir;
-    KvStoreConfig g_config;
+const std::string DATA_FILE_PATH = "/data/test/";
+SecurityOption g_option = { 0, 0 };
+const std::string DEV_ID = "devId";
+std::shared_ptr<ProcessSystemApiAdapterImpl> g_adapter;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+string g_testDir;
+KvStoreConfig g_config;
 
-    // define the g_kvDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
-}
+// define the g_kvDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+} // namespace
 
 class RuntimeContextProcessSystemApiAdapterImplTest : public testing::Test {
 public:
@@ -135,21 +135,21 @@ HWTEST_F(RuntimeContextProcessSystemApiAdapterImplTest, RegisterLockStatusLister
 {
     int errCode = E_OK;
     bool lockStatus = false;
-    auto onEventFunction1 = [&lockStatus](void *isLock) {
-        LOGI("lock status 1 changed %d", *(static_cast<bool *>(isLock)));
-        lockStatus = *(static_cast<bool *>(isLock));
+    auto onEventFunction1 = [&lockStatus](void* isLock) {
+        LOGI("lock status 1 changed %d", *(static_cast<bool*>(isLock)));
+        lockStatus = *(static_cast<bool*>(isLock));
     };
 
-    auto onEventFunction2 = [&lockStatus](void *isLock) {
-        LOGI("lock status 2 changed %d", *(static_cast<bool *>(isLock)));
-        lockStatus = *(static_cast<bool *>(isLock));
+    auto onEventFunction2 = [&lockStatus](void* isLock) {
+        LOGI("lock status 2 changed %d", *(static_cast<bool*>(isLock)));
+        lockStatus = *(static_cast<bool*>(isLock));
     };
     /**
      * @tc.steps: step1. call RegisterLockStatusLister to register a listener before set adapter
      * @tc.expected: step1. function return ok
      */
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(nullptr);
-    NotificationChain::Listener *listener =
+    NotificationChain::Listener* listener =
         RuntimeContext::GetInstance()->RegisterLockStatusLister(onEventFunction1, errCode);
     EXPECT_NE(listener, nullptr);
     EXPECT_EQ(errCode, E_OK);
@@ -255,7 +255,7 @@ void CheckDeviceSecurityAbility002()
     std::thread t2([&]() {
         for (int i = 0; i < 100; i++) { // open close 100 times
             LOGI("open store!!");
-            KvStoreNbDelegate::Option option1 = {true, false, false};
+            KvStoreNbDelegate::Option option1 = { true, false, false };
             g_mgr.GetKvStore(storeId, option1, g_kvNbDelegateCallback);
             EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
         }
@@ -264,7 +264,7 @@ void CheckDeviceSecurityAbility002()
     t1.join();
     t2.join();
 }
-}
+} // namespace
 
 /**
  * @tc.name: CheckDeviceSecurityAbility002

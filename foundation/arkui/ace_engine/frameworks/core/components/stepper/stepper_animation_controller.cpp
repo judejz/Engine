@@ -122,39 +122,31 @@ void StepperAnimationController::CreateAnimation()
 void StepperAnimationController::CreateOpacityAnimation()
 {
     auto weak = AceType::WeakClaim(this);
-    fromIndexOpacityAnimation_ = AceType::MakeRefPtr<StepperAnimation>(context_, MAX_OPACITY, MIN_OPACITY,
-        0, FROM_INDEX_OPACITY_DURATION, Curves::FRICTION, [weak](double value) {
-            UpdateStepperItemOpacity(weak, value, true);
-        });
+    fromIndexOpacityAnimation_ =
+        AceType::MakeRefPtr<StepperAnimation>(context_, MAX_OPACITY, MIN_OPACITY, 0, FROM_INDEX_OPACITY_DURATION,
+            Curves::FRICTION, [weak](double value) { UpdateStepperItemOpacity(weak, value, true); });
 
-    toIndexOpacityAnimation_ = AceType::MakeRefPtr<StepperAnimation>(context_, MIN_OPACITY, MAX_OPACITY,
-        0, TO_INDEX_OPACITY_DURATION, Curves::SMOOTH, [weak](double value) {
-            UpdateStepperItemOpacity(weak, value, false);
-        });
+    toIndexOpacityAnimation_ =
+        AceType::MakeRefPtr<StepperAnimation>(context_, MIN_OPACITY, MAX_OPACITY, 0, TO_INDEX_OPACITY_DURATION,
+            Curves::SMOOTH, [weak](double value) { UpdateStepperItemOpacity(weak, value, false); });
 }
 
 void StepperAnimationController::CreateTranslateAnimation()
 {
     auto weak = AceType::WeakClaim(this);
-    fromIndexTranslateAnimationNext_ = AceType::MakeRefPtr<StepperAnimation>(context_, RATIO_ZERO,
-        RATIO_NEGATIVE, 0, TRANSLATE_DURATION, Curves::FRICTION, [weak](double value) {
-            UpdateStepperItemPosition(weak, value, true);
-        });
+    fromIndexTranslateAnimationNext_ = AceType::MakeRefPtr<StepperAnimation>(context_, RATIO_ZERO, RATIO_NEGATIVE, 0,
+        TRANSLATE_DURATION, Curves::FRICTION, [weak](double value) { UpdateStepperItemPosition(weak, value, true); });
 
-    toIndexTranslateAnimationNext_ = AceType::MakeRefPtr<StepperAnimation>(context_, RATIO_POSITIVE,
-        RATIO_ZERO, 0, TRANSLATE_DURATION, Curves::FAST_OUT_SLOW_IN, [weak](double value) {
-            UpdateStepperItemPosition(weak, value, false);
-        });
+    toIndexTranslateAnimationNext_ =
+        AceType::MakeRefPtr<StepperAnimation>(context_, RATIO_POSITIVE, RATIO_ZERO, 0, TRANSLATE_DURATION,
+            Curves::FAST_OUT_SLOW_IN, [weak](double value) { UpdateStepperItemPosition(weak, value, false); });
 
-    fromIndexTranslateAnimationBack_ = AceType::MakeRefPtr<StepperAnimation>(context_, RATIO_ZERO,
-        RATIO_POSITIVE, 0, TRANSLATE_DURATION, Curves::FRICTION, [weak](double value) {
-            UpdateStepperItemPosition(weak, value, true);
-        });
+    fromIndexTranslateAnimationBack_ = AceType::MakeRefPtr<StepperAnimation>(context_, RATIO_ZERO, RATIO_POSITIVE, 0,
+        TRANSLATE_DURATION, Curves::FRICTION, [weak](double value) { UpdateStepperItemPosition(weak, value, true); });
 
-    toIndexTranslateAnimationBack_ = AceType::MakeRefPtr<StepperAnimation>(context_, RATIO_NEGATIVE,
-        RATIO_ZERO, 0, TRANSLATE_DURATION, Curves::FAST_OUT_SLOW_IN, [weak](double value) {
-            UpdateStepperItemPosition(weak, value, false);
-        });
+    toIndexTranslateAnimationBack_ =
+        AceType::MakeRefPtr<StepperAnimation>(context_, RATIO_NEGATIVE, RATIO_ZERO, 0, TRANSLATE_DURATION,
+            Curves::FAST_OUT_SLOW_IN, [weak](double value) { UpdateStepperItemPosition(weak, value, false); });
 }
 
 void StepperAnimationController::PlayNextAnimation()

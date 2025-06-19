@@ -28,63 +28,84 @@ constexpr int32_t MAX_VNIC_UID_ARRAY_SIZE = 20;
 constexpr uint32_t MAX_IFACE_NUM = 16;
 constexpr uint32_t MAX_NET_CAP_NUM = 32;
 constexpr uint32_t UID_FOUNDATION = 5523;
-const std::vector<uint32_t> SYSTEM_CODE{static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_AIRPLANE_MODE),
-                                        static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_GLOBAL_HTTP_PROXY),
-                                        static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_GLOBAL_HTTP_PROXY),
-                                        static_cast<uint32_t>(ConnInterfaceCode::CMD_GET_IFACENAME_IDENT_MAPS),
-                                        static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_FACTORYRESET_NETWORK)};
-const std::vector<uint32_t> PERMISSION_NEED_CACHE_CODES{
-    static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GETDEFAULTNETWORK),
-    static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_HASDEFAULTNET)};
+const std::vector<uint32_t> SYSTEM_CODE { static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_AIRPLANE_MODE),
+    static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_GLOBAL_HTTP_PROXY),
+    static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_GLOBAL_HTTP_PROXY),
+    static_cast<uint32_t>(ConnInterfaceCode::CMD_GET_IFACENAME_IDENT_MAPS),
+    static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_FACTORYRESET_NETWORK) };
+const std::vector<uint32_t> PERMISSION_NEED_CACHE_CODES { static_cast<uint32_t>(
+                                                              ConnInterfaceCode::CMD_NM_GETDEFAULTNETWORK),
+    static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_HASDEFAULTNET) };
 } // namespace
 NetConnServiceStub::NetConnServiceStub()
 {
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SYSTEM_READY)] = {
-        &NetConnServiceStub::OnSystemReady, {}};
+        &NetConnServiceStub::OnSystemReady, {}
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_CONN_CALLBACK)] = {
-        &NetConnServiceStub::OnRegisterNetConnCallback, {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnRegisterNetConnCallback, { Permission::GET_NETWORK_INFO }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_CONN_CALLBACK_BY_SPECIFIER)] = {
-        &NetConnServiceStub::OnRegisterNetConnCallbackBySpecifier, {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnRegisterNetConnCallbackBySpecifier, { Permission::GET_NETWORK_INFO }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REQUEST_NET_CONNECTION)] = {
-        &NetConnServiceStub::OnRequestNetConnectionBySpecifier, {}};
+        &NetConnServiceStub::OnRequestNetConnectionBySpecifier, {}
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UNREGISTER_NET_CONN_CALLBACK)] = {
-        &NetConnServiceStub::OnUnregisterNetConnCallback, {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnUnregisterNetConnCallback, { Permission::GET_NETWORK_INFO }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UPDATE_NET_STATE_FOR_TEST)] = {
-        &NetConnServiceStub::OnUpdateNetStateForTest, {}};
+        &NetConnServiceStub::OnUpdateNetStateForTest, {}
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REG_NET_SUPPLIER)] = {
-        &NetConnServiceStub::OnRegisterNetSupplier, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnRegisterNetSupplier, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UNREG_NETWORK)] = {
-        &NetConnServiceStub::OnUnregisterNetSupplier, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnUnregisterNetSupplier, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_NET_SUPPLIER_INFO)] = {
-        &NetConnServiceStub::OnUpdateNetSupplierInfo, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnUpdateNetSupplierInfo, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_NET_LINK_INFO)] = {
-        &NetConnServiceStub::OnUpdateNetLinkInfo, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnUpdateNetLinkInfo, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_DETECTION_RET_CALLBACK)] = {
-        &NetConnServiceStub::OnRegisterNetDetectionCallback, {}};
+        &NetConnServiceStub::OnRegisterNetDetectionCallback, {}
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UNREGISTER_NET_DETECTION_RET_CALLBACK)] = {
-        &NetConnServiceStub::OnUnRegisterNetDetectionCallback, {}};
+        &NetConnServiceStub::OnUnRegisterNetDetectionCallback, {}
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_NET_DETECTION)] = {
-        &NetConnServiceStub::OnNetDetection, {Permission::GET_NETWORK_INFO, Permission::INTERNET}};
-    memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_BIND_SOCKET)] = {&NetConnServiceStub::OnBindSocket,
-                                                                                    {}};
+        &NetConnServiceStub::OnNetDetection, { Permission::GET_NETWORK_INFO, Permission::INTERNET }
+    };
+    memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_BIND_SOCKET)] = { &NetConnServiceStub::OnBindSocket,
+        {} };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_SUPPLIER_CALLBACK)] = {
-        &NetConnServiceStub::OnRegisterNetSupplierCallback, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnRegisterNetSupplierCallback, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_AIRPLANE_MODE)] = {
-        &NetConnServiceStub::OnSetAirplaneMode, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnSetAirplaneMode, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_GLOBAL_HTTP_PROXY)] = {
-        &NetConnServiceStub::OnSetGlobalHttpProxy, {Permission::CONNECTIVITY_INTERNAL}};
-    memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_APP_NET)] = {&NetConnServiceStub::OnSetAppNet,
-                                                                                    {Permission::INTERNET}};
+        &NetConnServiceStub::OnSetGlobalHttpProxy, { Permission::CONNECTIVITY_INTERNAL }
+    };
+    memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_APP_NET)] = { &NetConnServiceStub::OnSetAppNet,
+        { Permission::INTERNET } };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_INTERNET_PERMISSION)] = {
-        &NetConnServiceStub::OnSetInternetPermission, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnSetInternetPermission, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_INTERFACE_CALLBACK)] = {
-        &NetConnServiceStub::OnRegisterNetInterfaceCallback, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnRegisterNetInterfaceCallback, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_ADD_NET_ROUTE)] = {
-        &NetConnServiceStub::OnAddNetworkRoute, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnAddNetworkRoute, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REMOVE_NET_ROUTE)] = {
-        &NetConnServiceStub::OnRemoveNetworkRoute, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnRemoveNetworkRoute, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_IS_PREFER_CELLULAR_URL)] = {
-        &NetConnServiceStub::OnIsPreferCellularUrl, {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnIsPreferCellularUrl, { Permission::GET_NETWORK_INFO }
+    };
     InitAll();
 }
 
@@ -100,92 +121,121 @@ void NetConnServiceStub::InitAll()
 void NetConnServiceStub::InitInterfaceFuncToInterfaceMap()
 {
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_ADD_NET_ADDRESS)] = {
-        &NetConnServiceStub::OnAddInterfaceAddress, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnAddInterfaceAddress, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REMOVE_NET_ADDRESS)] = {
-        &NetConnServiceStub::OnDelInterfaceAddress, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnDelInterfaceAddress, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_PREAIRPLANE_CALLBACK)] = {
-        &NetConnServiceStub::OnRegisterPreAirplaneCallback, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnRegisterPreAirplaneCallback, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UNREGISTER_PREAIRPLANE_CALLBACK)] = {
-        &NetConnServiceStub::OnUnregisterPreAirplaneCallback, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnUnregisterPreAirplaneCallback, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UPDATE_SUPPLIER_SCORE)] = {
-        &NetConnServiceStub::OnUpdateSupplierScore, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnUpdateSupplierScore, { Permission::CONNECTIVITY_INTERNAL }
+    };
 }
 
 void NetConnServiceStub::InitResetNetFuncToInterfaceMap()
 {
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_FACTORYRESET_NETWORK)] = {
-        &NetConnServiceStub::OnFactoryResetNetwork, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnFactoryResetNetwork, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_FACTORYRESET_CALLBACK)] = {
-        &NetConnServiceStub::OnRegisterNetFactoryResetCallback, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnRegisterNetFactoryResetCallback, { Permission::CONNECTIVITY_INTERNAL }
+    };
 }
 
 void NetConnServiceStub::InitStaticArpToInterfaceMap()
 {
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_ADD_STATIC_ARP)] = {
-        &NetConnServiceStub::OnAddStaticArp, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnAddStaticArp, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_DEL_STATIC_ARP)] = {
-        &NetConnServiceStub::OnDelStaticArp, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnDelStaticArp, { Permission::CONNECTIVITY_INTERNAL }
+    };
 }
 
 void NetConnServiceStub::InitQueryFuncToInterfaceMap()
 {
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_IFACE_NAMES)] = {
-        &NetConnServiceStub::OnGetIfaceNames, {}};
+        &NetConnServiceStub::OnGetIfaceNames, {}
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_IFACENAME_BY_TYPE)] = {
-        &NetConnServiceStub::OnGetIfaceNameByType, {}};
+        &NetConnServiceStub::OnGetIfaceNameByType, {}
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_GET_IFACENAME_IDENT_MAPS)] = {
-        &NetConnServiceStub::OnGetIfaceNameIdentMaps, {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnGetIfaceNameIdentMaps, { Permission::GET_NETWORK_INFO }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GETDEFAULTNETWORK)] = {
-        &NetConnServiceStub::OnGetDefaultNet, {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnGetDefaultNet, { Permission::GET_NETWORK_INFO }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_HASDEFAULTNET)] = {
-        &NetConnServiceStub::OnHasDefaultNet, {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnHasDefaultNet, { Permission::GET_NETWORK_INFO }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_SPECIFIC_NET)] = {
-        &NetConnServiceStub::OnGetSpecificNet, {}};
-    memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_ALL_NETS)] = {&NetConnServiceStub::OnGetAllNets,
-                                                                                     {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnGetSpecificNet, {}
+    };
+    memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_ALL_NETS)] = { &NetConnServiceStub::OnGetAllNets,
+        { Permission::GET_NETWORK_INFO } };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_SPECIFIC_UID_NET)] = {
-        &NetConnServiceStub::OnGetSpecificUidNet, {}};
+        &NetConnServiceStub::OnGetSpecificUidNet, {}
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_CONNECTION_PROPERTIES)] = {
-        &NetConnServiceStub::OnGetConnectionProperties, {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnGetConnectionProperties, { Permission::GET_NETWORK_INFO }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_NET_CAPABILITIES)] = {
-        &NetConnServiceStub::OnGetNetCapabilities, {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnGetNetCapabilities, { Permission::GET_NETWORK_INFO }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_ADDRESSES_BY_NAME)] = {
-        &NetConnServiceStub::OnGetAddressesByName, {Permission::INTERNET}};
+        &NetConnServiceStub::OnGetAddressesByName, { Permission::INTERNET }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_ADDRESS_BY_NAME)] = {
-        &NetConnServiceStub::OnGetAddressByName, {Permission::INTERNET}};
+        &NetConnServiceStub::OnGetAddressByName, { Permission::INTERNET }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_IS_DEFAULT_NET_METERED)] = {
-        &NetConnServiceStub::OnIsDefaultNetMetered, {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnIsDefaultNetMetered, { Permission::GET_NETWORK_INFO }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_GLOBAL_HTTP_PROXY)] = {
-        &NetConnServiceStub::OnGetGlobalHttpProxy, {}};
+        &NetConnServiceStub::OnGetGlobalHttpProxy, {}
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_DEFAULT_HTTP_PROXY)] = {
-        &NetConnServiceStub::OnGetDefaultHttpProxy, {}};
+        &NetConnServiceStub::OnGetDefaultHttpProxy, {}
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_NET_ID_BY_IDENTIFIER)] = {
-        &NetConnServiceStub::OnGetNetIdByIdentifier, {}};
+        &NetConnServiceStub::OnGetNetIdByIdentifier, {}
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_INTERFACE_CONFIGURATION)] = {
-        &NetConnServiceStub::OnGetNetInterfaceConfiguration, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnGetNetInterfaceConfiguration, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_SLOT_TYPE)] = {
-        &NetConnServiceStub::OnRegisterSlotType, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnRegisterSlotType, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_SLOT_TYPE)] = {
-        &NetConnServiceStub::OnGetSlotType, {Permission::GET_NETWORK_INFO}};
+        &NetConnServiceStub::OnGetSlotType, { Permission::GET_NETWORK_INFO }
+    };
 }
 
 void NetConnServiceStub::InitVnicFuncToInterfaceMap()
 {
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_ENABLE_VNIC_NET_WORK)] = {
-        &NetConnServiceStub::OnEnableVnicNetwork, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnEnableVnicNetwork, { Permission::CONNECTIVITY_INTERNAL }
+    };
     memberFuncMap_[static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_DISABLE_VNIC_NET_WORK)] = {
-        &NetConnServiceStub::OnDisableVnicNetwork, {Permission::CONNECTIVITY_INTERNAL}};
+        &NetConnServiceStub::OnDisableVnicNetwork, { Permission::CONNECTIVITY_INTERNAL }
+    };
 }
 
 NetConnServiceStub::~NetConnServiceStub() {}
 
 std::string ToUtf8(std::u16string str16)
 {
-    return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.to_bytes(str16);
+    return std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.to_bytes(str16);
 }
 
-int32_t NetConnServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                            MessageOption &option)
+int32_t NetConnServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETMGR_LOG_D("stub call start, code = [%{public}d]", code);
 
@@ -193,7 +243,7 @@ int32_t NetConnServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, 
     std::u16string remoteDescripter = data.ReadInterfaceToken();
     if (myDescripter != remoteDescripter) {
         NETMGR_LOG_E("descriptor checked fail. my Descriptor: [%{public}s], remote Descriptor: [%{public}s]",
-                     ToUtf8(myDescripter).c_str(), ToUtf8(remoteDescripter).c_str());
+            ToUtf8(myDescripter).c_str(), ToUtf8(remoteDescripter).c_str());
         if (!reply.WriteInt32(NETMANAGER_ERR_DESCRIPTOR_MISMATCH)) {
             return IPC_STUB_WRITE_PARCEL_ERR;
         }
@@ -213,7 +263,7 @@ int32_t NetConnServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, 
     if (code == static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_INTERNET_PERMISSION)) {
         // get uid should be called in this function
         auto uid = IPCSkeleton::GetCallingUid();
-        if (uid != UID_FOUNDATION && !CheckPermission({Permission::CONNECTIVITY_INTERNAL})) {
+        if (uid != UID_FOUNDATION && !CheckPermission({ Permission::CONNECTIVITY_INTERNAL })) {
             if (!reply.WriteInt32(NETMANAGER_ERR_PERMISSION_DENIED)) {
                 return IPC_STUB_WRITE_PARCEL_ERR;
             }
@@ -223,7 +273,7 @@ int32_t NetConnServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, 
 
     int32_t ret = OnRequestCheck(code, itFunc->second.second);
     if (ret == NETMANAGER_SUCCESS) {
-        ret =(this->*requestFunc)(data, reply);
+        ret = (this->*requestFunc)(data, reply);
         NETMGR_LOG_D("stub call end, code = [%{public}d]", code);
         return ret;
     }
@@ -234,7 +284,7 @@ int32_t NetConnServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, 
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetConnServiceStub::OnRequestCheck(uint32_t code, const std::set<std::string> &permissions)
+int32_t NetConnServiceStub::OnRequestCheck(uint32_t code, const std::set<std::string>& permissions)
 {
     if (std::find(SYSTEM_CODE.begin(), SYSTEM_CODE.end(), code) != SYSTEM_CODE.end()) {
         if (!NetManagerPermission::IsSystemCaller()) {
@@ -256,9 +306,9 @@ int32_t NetConnServiceStub::OnRequestCheck(uint32_t code, const std::set<std::st
     return NETMANAGER_ERR_PERMISSION_DENIED;
 }
 
-bool NetConnServiceStub::CheckPermission(const std::set<std::string> &permissions)
+bool NetConnServiceStub::CheckPermission(const std::set<std::string>& permissions)
 {
-    for (const auto &permission : permissions) {
+    for (const auto& permission : permissions) {
         if (!NetManagerPermission::CheckPermission(permission)) {
             return false;
         }
@@ -266,9 +316,9 @@ bool NetConnServiceStub::CheckPermission(const std::set<std::string> &permission
     return true;
 }
 
-bool NetConnServiceStub::CheckPermissionWithCache(const std::set<std::string> &permissions)
+bool NetConnServiceStub::CheckPermissionWithCache(const std::set<std::string>& permissions)
 {
-    for (const auto &permission : permissions) {
+    for (const auto& permission : permissions) {
         if (!NetManagerPermission::CheckPermissionWithCache(permission)) {
             return false;
         }
@@ -276,7 +326,7 @@ bool NetConnServiceStub::CheckPermissionWithCache(const std::set<std::string> &p
     return true;
 }
 
-int32_t NetConnServiceStub::OnSystemReady(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnSystemReady(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = SystemReady();
     if (!reply.WriteInt32(ret)) {
@@ -286,7 +336,7 @@ int32_t NetConnServiceStub::OnSystemReady(MessageParcel &data, MessageParcel &re
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnSetInternetPermission(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnSetInternetPermission(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t uid;
     if (!data.ReadUint32(uid)) {
@@ -306,7 +356,7 @@ int32_t NetConnServiceStub::OnSetInternetPermission(MessageParcel &data, Message
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnEnableVnicNetwork(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnEnableVnicNetwork(MessageParcel& data, MessageParcel& reply)
 {
     sptr<NetLinkInfo> netLinkInfo = NetLinkInfo::Unmarshalling(data);
     if (netLinkInfo == nullptr) {
@@ -341,7 +391,7 @@ int32_t NetConnServiceStub::OnEnableVnicNetwork(MessageParcel &data, MessageParc
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnDisableVnicNetwork(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnDisableVnicNetwork(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = DisableVnicNetwork();
     if (!reply.WriteInt32(ret)) {
@@ -350,7 +400,7 @@ int32_t NetConnServiceStub::OnDisableVnicNetwork(MessageParcel &data, MessagePar
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnRegisterNetSupplier(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnRegisterNetSupplier(MessageParcel& data, MessageParcel& reply)
 {
     NETMGR_LOG_D("stub processing");
     NetBearType bearerType;
@@ -398,7 +448,7 @@ int32_t NetConnServiceStub::OnRegisterNetSupplier(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnUnregisterNetSupplier(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnUnregisterNetSupplier(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t supplierId;
     if (!data.ReadUint32(supplierId)) {
@@ -413,7 +463,7 @@ int32_t NetConnServiceStub::OnUnregisterNetSupplier(MessageParcel &data, Message
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnRegisterNetSupplierCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnRegisterNetSupplierCallback(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t supplierId;
     data.ReadUint32(supplierId);
@@ -442,7 +492,7 @@ int32_t NetConnServiceStub::OnRegisterNetSupplierCallback(MessageParcel &data, M
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnRegisterNetConnCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnRegisterNetConnCallback(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
     if (remote == nullptr) {
@@ -469,7 +519,7 @@ int32_t NetConnServiceStub::OnRegisterNetConnCallback(MessageParcel &data, Messa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnRegisterNetConnCallbackBySpecifier(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnRegisterNetConnCallbackBySpecifier(MessageParcel& data, MessageParcel& reply)
 {
     sptr<NetSpecifier> netSpecifier = NetSpecifier::Unmarshalling(data);
     uint32_t timeoutMS = data.ReadUint32();
@@ -498,7 +548,7 @@ int32_t NetConnServiceStub::OnRegisterNetConnCallbackBySpecifier(MessageParcel &
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnRequestNetConnectionBySpecifier(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnRequestNetConnectionBySpecifier(MessageParcel& data, MessageParcel& reply)
 {
     sptr<NetSpecifier> netSpecifier = NetSpecifier::Unmarshalling(data);
     uint32_t timeoutMS = data.ReadUint32();
@@ -527,7 +577,7 @@ int32_t NetConnServiceStub::OnRequestNetConnectionBySpecifier(MessageParcel &dat
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnUnregisterNetConnCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnUnregisterNetConnCallback(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
     if (remote == nullptr) {
@@ -554,7 +604,7 @@ int32_t NetConnServiceStub::OnUnregisterNetConnCallback(MessageParcel &data, Mes
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnUpdateNetStateForTest(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnUpdateNetStateForTest(MessageParcel& data, MessageParcel& reply)
 {
     NETMGR_LOG_D("Test NetConnServiceStub::OnUpdateNetStateForTest(), begin");
     sptr<NetSpecifier> netSpecifier = NetSpecifier::Unmarshalling(data);
@@ -573,7 +623,7 @@ int32_t NetConnServiceStub::OnUpdateNetStateForTest(MessageParcel &data, Message
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnUpdateNetSupplierInfo(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnUpdateNetSupplierInfo(MessageParcel& data, MessageParcel& reply)
 {
     NETMGR_LOG_D("OnUpdateNetSupplierInfo in.");
     uint32_t supplierId;
@@ -594,7 +644,7 @@ int32_t NetConnServiceStub::OnUpdateNetSupplierInfo(MessageParcel &data, Message
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnUpdateNetLinkInfo(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnUpdateNetLinkInfo(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t supplierId;
 
@@ -612,7 +662,7 @@ int32_t NetConnServiceStub::OnUpdateNetLinkInfo(MessageParcel &data, MessageParc
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnRegisterNetDetectionCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnRegisterNetDetectionCallback(MessageParcel& data, MessageParcel& reply)
 {
     if (!data.ContainFileDescriptors()) {
         NETMGR_LOG_E("Execute ContainFileDescriptors failed");
@@ -647,7 +697,7 @@ int32_t NetConnServiceStub::OnRegisterNetDetectionCallback(MessageParcel &data, 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnUnRegisterNetDetectionCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnUnRegisterNetDetectionCallback(MessageParcel& data, MessageParcel& reply)
 {
     if (!data.ContainFileDescriptors()) {
         NETMGR_LOG_E("Execute ContainFileDescriptors failed");
@@ -682,7 +732,7 @@ int32_t NetConnServiceStub::OnUnRegisterNetDetectionCallback(MessageParcel &data
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnNetDetection(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnNetDetection(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = 0;
     if (!data.ReadInt32(netId)) {
@@ -695,7 +745,7 @@ int32_t NetConnServiceStub::OnNetDetection(MessageParcel &data, MessageParcel &r
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetIfaceNames(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetIfaceNames(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t netType = 0;
     if (!data.ReadUint32(netType)) {
@@ -715,7 +765,7 @@ int32_t NetConnServiceStub::OnGetIfaceNames(MessageParcel &data, MessageParcel &
             return NETMANAGER_ERR_WRITE_REPLY_FAIL;
         }
 
-        for (const auto &ifaceName : ifaceNames) {
+        for (const auto& ifaceName : ifaceNames) {
             if (!reply.WriteString(ifaceName)) {
                 return NETMANAGER_ERR_WRITE_REPLY_FAIL;
             }
@@ -724,7 +774,7 @@ int32_t NetConnServiceStub::OnGetIfaceNames(MessageParcel &data, MessageParcel &
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetIfaceNameByType(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetIfaceNameByType(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t netType = 0;
     if (!data.ReadUint32(netType)) {
@@ -753,7 +803,7 @@ int32_t NetConnServiceStub::OnGetIfaceNameByType(MessageParcel &data, MessagePar
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetIfaceNameIdentMaps(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetIfaceNameIdentMaps(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t netType = 0;
     if (!data.ReadUint32(netType)) {
@@ -773,7 +823,7 @@ int32_t NetConnServiceStub::OnGetIfaceNameIdentMaps(MessageParcel &data, Message
             return NETMANAGER_ERR_WRITE_REPLY_FAIL;
         }
         int32_t err = NETMANAGER_SUCCESS;
-        ifaceNameIdentMaps.Iterate([&err, &reply](const std::string &k, const std::string &v) -> void {
+        ifaceNameIdentMaps.Iterate([&err, &reply](const std::string& k, const std::string& v) -> void {
             if (!reply.WriteString(k) || !reply.WriteString(v)) {
                 err = NETMANAGER_ERR_WRITE_REPLY_FAIL;
             }
@@ -785,7 +835,7 @@ int32_t NetConnServiceStub::OnGetIfaceNameIdentMaps(MessageParcel &data, Message
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetDefaultNet(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetDefaultNet(MessageParcel& data, MessageParcel& reply)
 {
     NETMGR_LOG_D("OnGetDefaultNet Begin...");
     int32_t netId;
@@ -802,7 +852,7 @@ int32_t NetConnServiceStub::OnGetDefaultNet(MessageParcel &data, MessageParcel &
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnHasDefaultNet(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnHasDefaultNet(MessageParcel& data, MessageParcel& reply)
 {
     NETMGR_LOG_D("OnHasDefaultNet Begin...");
     bool flag = false;
@@ -819,7 +869,7 @@ int32_t NetConnServiceStub::OnHasDefaultNet(MessageParcel &data, MessageParcel &
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetSpecificNet(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetSpecificNet(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t type;
     if (!data.ReadUint32(type)) {
@@ -858,7 +908,7 @@ int32_t NetConnServiceStub::OnGetSpecificNet(MessageParcel &data, MessageParcel 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetAllNets(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetAllNets(MessageParcel& data, MessageParcel& reply)
 {
     NETMGR_LOG_D("stub execute GetAllNets");
     std::list<int32_t> netIdList;
@@ -881,7 +931,7 @@ int32_t NetConnServiceStub::OnGetAllNets(MessageParcel &data, MessageParcel &rep
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetSpecificUidNet(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetSpecificUidNet(MessageParcel& data, MessageParcel& reply)
 {
     int32_t uid = 0;
     if (!data.ReadInt32(uid)) {
@@ -902,7 +952,7 @@ int32_t NetConnServiceStub::OnGetSpecificUidNet(MessageParcel &data, MessageParc
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetConnectionProperties(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetConnectionProperties(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = 0;
     if (!data.ReadInt32(netId)) {
@@ -925,7 +975,7 @@ int32_t NetConnServiceStub::OnGetConnectionProperties(MessageParcel &data, Messa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetNetCapabilities(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetNetCapabilities(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = 0;
     if (!data.ReadInt32(netId)) {
@@ -977,7 +1027,7 @@ int32_t NetConnServiceStub::OnGetNetCapabilities(MessageParcel &data, MessagePar
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetAddressesByName(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetAddressesByName(MessageParcel& data, MessageParcel& reply)
 {
     std::string host;
     if (!data.ReadString(host)) {
@@ -1014,7 +1064,7 @@ int32_t NetConnServiceStub::OnGetAddressesByName(MessageParcel &data, MessagePar
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetAddressByName(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetAddressByName(MessageParcel& data, MessageParcel& reply)
 {
     std::string host;
     if (!data.ReadString(host)) {
@@ -1040,7 +1090,7 @@ int32_t NetConnServiceStub::OnGetAddressByName(MessageParcel &data, MessageParce
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnBindSocket(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnBindSocket(MessageParcel& data, MessageParcel& reply)
 {
     int32_t socketFd;
     if (!data.ReadInt32(socketFd)) {
@@ -1059,7 +1109,7 @@ int32_t NetConnServiceStub::OnBindSocket(MessageParcel &data, MessageParcel &rep
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnSetAirplaneMode(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnSetAirplaneMode(MessageParcel& data, MessageParcel& reply)
 {
     bool state = false;
     if (!data.ReadBool(state)) {
@@ -1072,7 +1122,7 @@ int32_t NetConnServiceStub::OnSetAirplaneMode(MessageParcel &data, MessageParcel
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnIsDefaultNetMetered(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnIsDefaultNetMetered(MessageParcel& data, MessageParcel& reply)
 {
     NETMGR_LOG_D("stub execute IsDefaultNetMetered");
     bool flag = false;
@@ -1088,7 +1138,7 @@ int32_t NetConnServiceStub::OnIsDefaultNetMetered(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnSetGlobalHttpProxy(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnSetGlobalHttpProxy(MessageParcel& data, MessageParcel& reply)
 {
     NETMGR_LOG_D("stub execute SetGlobalHttpProxy");
 
@@ -1104,7 +1154,7 @@ int32_t NetConnServiceStub::OnSetGlobalHttpProxy(MessageParcel &data, MessagePar
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetGlobalHttpProxy(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetGlobalHttpProxy(MessageParcel& data, MessageParcel& reply)
 {
     HttpProxy httpProxy;
     int32_t result = GetGlobalHttpProxy(httpProxy);
@@ -1122,7 +1172,7 @@ int32_t NetConnServiceStub::OnGetGlobalHttpProxy(MessageParcel &data, MessagePar
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetDefaultHttpProxy(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetDefaultHttpProxy(MessageParcel& data, MessageParcel& reply)
 {
     NETMGR_LOG_D("stub execute OnGetDefaultHttpProxy");
     int32_t bindNetId = 0;
@@ -1145,7 +1195,7 @@ int32_t NetConnServiceStub::OnGetDefaultHttpProxy(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetNetIdByIdentifier(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetNetIdByIdentifier(MessageParcel& data, MessageParcel& reply)
 {
     NETMGR_LOG_D("stub execute OnGetNetIdByIdentifier");
     std::string ident;
@@ -1173,7 +1223,7 @@ int32_t NetConnServiceStub::OnGetNetIdByIdentifier(MessageParcel &data, MessageP
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnSetAppNet(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnSetAppNet(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = 0;
     if (!data.ReadInt32(netId)) {
@@ -1186,7 +1236,7 @@ int32_t NetConnServiceStub::OnSetAppNet(MessageParcel &data, MessageParcel &repl
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnRegisterNetInterfaceCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnRegisterNetInterfaceCallback(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
     if (remote == nullptr) {
@@ -1205,7 +1255,7 @@ int32_t NetConnServiceStub::OnRegisterNetInterfaceCallback(MessageParcel &data, 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetNetInterfaceConfiguration(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetNetInterfaceConfiguration(MessageParcel& data, MessageParcel& reply)
 {
     std::string iface;
     if (!data.ReadString(iface)) {
@@ -1226,7 +1276,7 @@ int32_t NetConnServiceStub::OnGetNetInterfaceConfiguration(MessageParcel &data, 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnAddNetworkRoute(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnAddNetworkRoute(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = 0;
     if (!data.ReadInt32(netId)) {
@@ -1256,8 +1306,7 @@ int32_t NetConnServiceStub::OnAddNetworkRoute(MessageParcel &data, MessageParcel
     return NETMANAGER_SUCCESS;
 }
 
-
-int32_t NetConnServiceStub::OnRemoveNetworkRoute(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnRemoveNetworkRoute(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = 0;
     if (!data.ReadInt32(netId)) {
@@ -1287,7 +1336,7 @@ int32_t NetConnServiceStub::OnRemoveNetworkRoute(MessageParcel &data, MessagePar
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnAddInterfaceAddress(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnAddInterfaceAddress(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName = "";
     if (!data.ReadString(ifName)) {
@@ -1312,7 +1361,7 @@ int32_t NetConnServiceStub::OnAddInterfaceAddress(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnDelInterfaceAddress(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnDelInterfaceAddress(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName = "";
     if (!data.ReadString(ifName)) {
@@ -1337,7 +1386,7 @@ int32_t NetConnServiceStub::OnDelInterfaceAddress(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnAddStaticArp(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnAddStaticArp(MessageParcel& data, MessageParcel& reply)
 {
     std::string ipAddr = "";
     if (!data.ReadString(ipAddr)) {
@@ -1362,7 +1411,7 @@ int32_t NetConnServiceStub::OnAddStaticArp(MessageParcel &data, MessageParcel &r
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnDelStaticArp(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnDelStaticArp(MessageParcel& data, MessageParcel& reply)
 {
     std::string ipAddr = "";
     if (!data.ReadString(ipAddr)) {
@@ -1387,7 +1436,7 @@ int32_t NetConnServiceStub::OnDelStaticArp(MessageParcel &data, MessageParcel &r
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnRegisterSlotType(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnRegisterSlotType(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t supplierId = 0;
     if (!data.ReadUint32(supplierId)) {
@@ -1407,7 +1456,7 @@ int32_t NetConnServiceStub::OnRegisterSlotType(MessageParcel &data, MessageParce
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnGetSlotType(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnGetSlotType(MessageParcel& data, MessageParcel& reply)
 {
     std::string type = "";
     int32_t ret = GetSlotType(type);
@@ -1420,7 +1469,7 @@ int32_t NetConnServiceStub::OnGetSlotType(MessageParcel &data, MessageParcel &re
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnFactoryResetNetwork(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnFactoryResetNetwork(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = FactoryResetNetwork();
     if (!reply.WriteInt32(ret)) {
@@ -1430,7 +1479,7 @@ int32_t NetConnServiceStub::OnFactoryResetNetwork(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnRegisterNetFactoryResetCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnRegisterNetFactoryResetCallback(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
     if (remote == nullptr) {
@@ -1457,8 +1506,8 @@ int32_t NetConnServiceStub::OnRegisterNetFactoryResetCallback(MessageParcel &dat
 
     return NETMANAGER_SUCCESS;
 }
- 
-int32_t NetConnServiceStub::OnIsPreferCellularUrl(MessageParcel &data, MessageParcel &reply)
+
+int32_t NetConnServiceStub::OnIsPreferCellularUrl(MessageParcel& data, MessageParcel& reply)
 {
     std::string url;
     if (!data.ReadString(url)) {
@@ -1472,11 +1521,11 @@ int32_t NetConnServiceStub::OnIsPreferCellularUrl(MessageParcel &data, MessagePa
     if (!reply.WriteBool(preferCellular)) {
         return NETMANAGER_ERR_WRITE_REPLY_FAIL;
     }
- 
+
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnUpdateSupplierScore(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnUpdateSupplierScore(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t type = 0;
     bool isBetter;
@@ -1507,7 +1556,7 @@ int32_t NetConnServiceStub::OnUpdateSupplierScore(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnRegisterPreAirplaneCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnRegisterPreAirplaneCallback(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
     if (remote == nullptr) {
@@ -1535,7 +1584,7 @@ int32_t NetConnServiceStub::OnRegisterPreAirplaneCallback(MessageParcel &data, M
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceStub::OnUnregisterPreAirplaneCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnServiceStub::OnUnregisterPreAirplaneCallback(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
     if (remote == nullptr) {
@@ -1559,7 +1608,7 @@ int32_t NetConnServiceStub::OnUnregisterPreAirplaneCallback(MessageParcel &data,
     if (!reply.WriteInt32(result)) {
         return NETMANAGER_ERR_WRITE_REPLY_FAIL;
     }
-    
+
     return NETMANAGER_SUCCESS;
 }
 } // namespace NetManagerStandard

@@ -41,7 +41,7 @@ using SharedConns = std::vector<std::shared_ptr<Connection>>;
 using SqlStatistic = DistributedRdb::SqlStatistic;
 constexpr int32_t TRANSACTION_TIMEOUT(2);
 
-std::shared_ptr<ConnPool> ConnPool::Create(const RdbStoreConfig &storeConfig, int &errCode)
+std::shared_ptr<ConnPool> ConnPool::Create(const RdbStoreConfig& storeConfig, int& errCode)
 {
     std::shared_ptr<ConnPool> pool(new (std::nothrow) ConnPool(storeConfig));
     if (pool == nullptr) {
@@ -60,11 +60,11 @@ std::shared_ptr<ConnPool> ConnPool::Create(const RdbStoreConfig &storeConfig, in
     return errCode == E_OK ? pool : nullptr;
 }
 
-std::pair<RebuiltType, std::shared_ptr<ConnectionPool>> ConnPool::HandleDataCorruption
-    (const RdbStoreConfig &storeConfig, int &errCode)
+std::pair<RebuiltType, std::shared_ptr<ConnectionPool>> ConnPool::HandleDataCorruption(
+    const RdbStoreConfig& storeConfig, int& errCode)
 {
     std::pair<RebuiltType, std::shared_ptr<ConnectionPool>> result;
-    auto &[rebuiltType, pool] = result;
+    auto& [rebuiltType, pool] = result;
 
     errCode = Connection::Repair(storeConfig);
     if (errCode == E_OK) {
@@ -82,7 +82,7 @@ std::pair<RebuiltType, std::shared_ptr<ConnectionPool>> ConnPool::HandleDataCorr
     return result;
 }
 
-ConnPool::ConnectionPool(const RdbStoreConfig &storeConfig)
+ConnPool::ConnectionPool(const RdbStoreConfig& storeConfig)
     : config_(storeConfig), attachConfig_(storeConfig), writers_(), readers_(), transactionStack_(),
       transactionUsed_(false)
 {
@@ -91,9 +91,9 @@ ConnPool::ConnectionPool(const RdbStoreConfig &storeConfig)
 
 std::pair<int32_t, std::shared_ptr<Connection>> ConnPool::Init(bool isAttach, bool needWriter)
 {
-    const RdbStoreConfig &config = isAttach ? attachConfig_ : config_;
+    const RdbStoreConfig& config = isAttach ? attachConfig_ : config_;
     std::pair<int32_t, std::shared_ptr<Connection>> result;
-    auto &[errCode, conn] = result;
+    auto& [errCode, conn] = result;
     errCode = config.Initialize();
     if (errCode != E_OK) {
         return result;
@@ -104,7 +104,7 @@ std::pair<int32_t, std::shared_ptr<Connection>> ConnPool::Init(bool isAttach, bo
         std::shared_ptr<ConnPool::ConnNode> node;
         std::tie(errCode, node) = writers_.Initialize(
             [this, isAttach]() {
-                const RdbStoreConfig &config = isAttach ? attachConfig_ : config_;
+                const RdbStoreConfig& config = isAttach ? attachConfig_ : config_;
                 return Connection::Create(config, true);
             },
             1, config.GetWriteTime(), true, needWriter);
@@ -121,7 +121,7 @@ std::pair<int32_t, std::shared_ptr<Connection>> ConnPool::Init(bool isAttach, bo
     }
     auto [ret, node] = readers_.Initialize(
         [this, isAttach]() {
-            const RdbStoreConfig &config = isAttach ? attachConfig_ : config_;
+            const RdbStoreConfig& config = isAttach ? attachConfig_ : config_;
             return Connection::Create(config, false);
         },
         maxReader_, config.GetReadTime(), maxReader_ == 0);
@@ -134,7 +134,7 @@ ConnPool::~ConnectionPool()
     CloseAllConnections();
 }
 
-int32_t ConnPool::GetMaxReaders(const RdbStoreConfig &config)
+int32_t ConnPool::GetMaxReaders(const RdbStoreConfig& config)
 {
     if (config.GetStorageMode() != StorageMode::MODE_MEMORY &&
         config.GetJournalMode() == RdbStoreConfig::GetJournalModeValue(JournalMode::MODE_WAL)) {
@@ -154,7 +154,7 @@ std::shared_ptr<Connection> ConnPool::Convert2AutoConn(std::shared_ptr<ConnNode>
     if (conn == nullptr) {
         return nullptr;
     }
-    return std::shared_ptr<Connection>(conn.get(), [pool = weak_from_this(), node](Connection *) {
+    return std::shared_ptr<Connection>(conn.get(), [pool = weak_from_this(), node](Connection*) {
         auto realPool = pool.lock();
         if (realPool == nullptr) {
             return;
@@ -195,7 +195,7 @@ std::pair<SharedConn, SharedConns> ConnPool::AcquireAll(int32_t time)
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_WAIT);
     using namespace std::chrono;
     std::pair<SharedConn, SharedConns> result;
-    auto &[writer, readers] = result;
+    auto& [writer, readers] = result;
     auto interval = duration_cast<milliseconds>(seconds(time));
     auto start = steady_clock::now();
     auto writerNodes = writers_.AcquireAll(interval);
@@ -232,10 +232,10 @@ std::pair<SharedConn, SharedConns> ConnPool::AcquireAll(int32_t time)
 
 std::shared_ptr<Conn> ConnPool::Acquire(bool isReadOnly, std::chrono::milliseconds ms)
 {
-    Container *container = (isReadOnly && maxReader_ != 0) ? &readers_ : &writers_;
+    Container* container = (isReadOnly && maxReader_ != 0) ? &readers_ : &writers_;
     auto node = container->Acquire(ms);
     if (node == nullptr) {
-        const char *header = (isReadOnly && maxReader_ != 0) ? "readers_" : "writers_";
+        const char* header = (isReadOnly && maxReader_ != 0) ? "readers_" : "writers_";
         container->Dump(header);
         return nullptr;
     }
@@ -255,7 +255,7 @@ SharedConn ConnPool::AcquireRef(bool isReadOnly, std::chrono::milliseconds ms)
     }
     auto conn = node->connect_;
     writers_.Release(node);
-    return std::shared_ptr<Connection>(conn.get(), [pool = weak_from_this(), conn](Connection *) {
+    return std::shared_ptr<Connection>(conn.get(), [pool = weak_from_this(), conn](Connection*) {
         auto realPool = pool.lock();
         if (realPool == nullptr) {
             return;
@@ -280,9 +280,8 @@ void ConnPool::ReleaseNode(std::shared_ptr<ConnNode> node)
 int ConnPool::AcquireTransaction()
 {
     std::unique_lock<std::mutex> lock(transMutex_);
-    if (transCondition_.wait_for(lock, std::chrono::seconds(TRANSACTION_TIMEOUT), [this] {
-            return !transactionUsed_;
-        })) {
+    if (transCondition_.wait_for(
+            lock, std::chrono::seconds(TRANSACTION_TIMEOUT), [this] { return !transactionUsed_; })) {
         transactionUsed_ = true;
         return E_OK;
     }
@@ -303,17 +302,14 @@ int ConnPool::RestartReaders()
 {
     readers_.Clear();
     auto [errCode, node] = readers_.Initialize(
-        [this]() {
-            return Connection::Create(config_, false);
-        },
-        maxReader_, config_.GetReadTime(), maxReader_ == 0);
+        [this]() { return Connection::Create(config_, false); }, maxReader_, config_.GetReadTime(), maxReader_ == 0);
     return errCode;
 }
 
 /**
  * The database locale.
  */
-int ConnPool::ConfigLocale(const std::string &localeStr)
+int ConnPool::ConfigLocale(const std::string& localeStr)
 {
     auto errCode = readers_.ConfigLocale(localeStr);
     if (errCode != E_OK) {
@@ -325,8 +321,8 @@ int ConnPool::ConfigLocale(const std::string &localeStr)
 /**
  * Rename the backed up database.
  */
-int ConnPool::ChangeDbFileForRestore(const std::string &newPath, const std::string &backupPath,
-    const std::vector<uint8_t> &newKey, SlaveStatus &slaveStatus)
+int ConnPool::ChangeDbFileForRestore(const std::string& newPath, const std::string& backupPath,
+    const std::vector<uint8_t>& newKey, SlaveStatus& slaveStatus)
 {
     if (!writers_.IsFull() || config_.GetPath() == backupPath || newPath == backupPath) {
         LOG_ERROR("Connection pool is busy now!");
@@ -352,7 +348,7 @@ int ConnPool::ChangeDbFileForRestore(const std::string &newPath, const std::stri
     return RestoreByDbSqliteType(newPath, backupPath, slaveStatus);
 }
 
-int ConnPool::RestoreByDbSqliteType(const std::string &newPath, const std::string &backupPath, SlaveStatus &slaveStatus)
+int ConnPool::RestoreByDbSqliteType(const std::string& newPath, const std::string& backupPath, SlaveStatus& slaveStatus)
 {
     int ret = E_OK;
     if (SqliteUtils::IsSlaveDbName(backupPath) && config_.GetHaMode() != HAMode::SINGLE) {
@@ -378,12 +374,12 @@ int ConnPool::RestoreByDbSqliteType(const std::string &newPath, const std::strin
     return ret == E_OK ? errCode : ret;
 }
 
-std::stack<BaseTransaction> &ConnPool::GetTransactionStack()
+std::stack<BaseTransaction>& ConnPool::GetTransactionStack()
 {
     return transactionStack_;
 }
 
-std::mutex &ConnPool::GetTransactionStackMutex()
+std::mutex& ConnPool::GetTransactionStackMutex()
 {
     return transactionStackMutex_;
 }
@@ -399,9 +395,7 @@ int ConnPool::EnableWal()
     return errCode;
 }
 
-ConnPool::ConnNode::ConnNode(std::shared_ptr<Conn> conn) : connect_(std::move(conn))
-{
-}
+ConnPool::ConnNode::ConnNode(std::shared_ptr<Conn> conn) : connect_(std::move(conn)) {}
 
 std::shared_ptr<Conn> ConnPool::ConnNode::GetConnect()
 {
@@ -434,8 +428,8 @@ bool ConnPool::ConnNode::IsWriter() const
     return false;
 }
 
-std::pair<int32_t, std::shared_ptr<ConnPool::ConnNode>> ConnPool::Container::Initialize(Creator creator, int32_t max,
-    int32_t timeout, bool disable, bool acquire)
+std::pair<int32_t, std::shared_ptr<ConnPool::ConnNode>> ConnPool::Container::Initialize(
+    Creator creator, int32_t max, int32_t timeout, bool disable, bool acquire)
 {
     std::shared_ptr<ConnNode> connNode = nullptr;
     {
@@ -463,7 +457,7 @@ std::pair<int32_t, std::shared_ptr<ConnPool::ConnNode>> ConnPool::Container::Ini
     return { E_OK, connNode };
 }
 
-int32_t ConnPool::Container::ConfigLocale(const std::string &locale)
+int32_t ConnPool::Container::ConfigLocale(const std::string& locale)
 {
     std::unique_lock<decltype(mutex_)> lock(mutex_);
     if (total_ != count_) {
@@ -499,8 +493,7 @@ std::shared_ptr<ConnPool::ConnNode> ConnPool::Container::Acquire(std::chrono::mi
     };
     if (cond_.wait_for(lock, interval, waiter)) {
         if (nodes_.empty()) {
-            LOG_ERROR(
-                "nodes is empty.count %{public}d max %{public}d total %{public}d left %{public}d right%{public}d",
+            LOG_ERROR("nodes is empty.count %{public}d max %{public}d total %{public}d left %{public}d right%{public}d",
                 count_, max_, total_, left_, right_);
             count_ = 0;
             return nullptr;
@@ -539,9 +532,7 @@ std::list<std::shared_ptr<ConnPool::ConnNode>> ConnPool::Container::AcquireAll(s
     auto interval = (milliS == INVALID_TIME) ? timeout_ : milliS;
     auto time = std::chrono::steady_clock::now() + interval;
     std::unique_lock<decltype(mutex_)> lock(mutex_);
-    while (count < total_ && cond_.wait_until(lock, time, [this]() {
-        return count_ > 0;
-    })) {
+    while (count < total_ && cond_.wait_until(lock, time, [this]() { return count_ > 0; })) {
         nodes.merge(std::move(nodes_));
         nodes_.clear();
         count += count_;
@@ -554,8 +545,8 @@ std::list<std::shared_ptr<ConnPool::ConnNode>> ConnPool::Container::AcquireAll(s
         nodes.clear();
         return nodes;
     }
-    auto func = [](const std::list<std::shared_ptr<ConnNode>> &nodes) -> bool {
-        for (auto &node : nodes) {
+    auto func = [](const std::list<std::shared_ptr<ConnNode>>& nodes) -> bool {
+        for (auto& node : nodes) {
             if (node->connect_ == nullptr) {
                 continue;
             }
@@ -648,14 +639,14 @@ bool ConnPool::Container::IsFull()
     return total_ == count_;
 }
 
-int32_t ConnPool::Container::Dump(const char *header)
+int32_t ConnPool::Container::Dump(const char* header)
 {
     std::string info;
     std::vector<std::shared_ptr<ConnNode>> details;
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
         details.reserve(details_.size());
-        for (auto &detail : details_) {
+        for (auto& detail : details_) {
             auto node = detail.lock();
             if (node == nullptr) {
                 continue;
@@ -664,7 +655,7 @@ int32_t ConnPool::Container::Dump(const char *header)
         }
     }
 
-    for (auto &node : details) {
+    for (auto& node : details) {
         info.append("<")
             .append(std::to_string(node->id_))
             .append(",")

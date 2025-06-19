@@ -56,7 +56,7 @@ public:
      * For details, refer InterruptEvent struct in audio_info.h
      * @since 8
      */
-    virtual void OnInterrupt(const InterruptEvent &interruptEvent) = 0;
+    virtual void OnInterrupt(const InterruptEvent& interruptEvent) = 0;
 
     /**
      * Called when renderer state is updated.
@@ -77,7 +77,7 @@ public:
      * @param framePosition requested frame position.
      * @since 8
      */
-    virtual void OnMarkReached(const int64_t &framePosition) = 0;
+    virtual void OnMarkReached(const int64_t& framePosition) = 0;
 };
 
 class RendererPeriodPositionCallback {
@@ -90,7 +90,7 @@ public:
      * @param frameCount requested frame frame count for callback.
      * @since 8
      */
-    virtual void OnPeriodReached(const int64_t &frameNumber) = 0;
+    virtual void OnPeriodReached(const int64_t& frameNumber) = 0;
 };
 
 class AudioRendererWriteCallback {
@@ -125,7 +125,7 @@ public:
      * @param state Indicates updated device of the renderer.
      * since 10
      */
-    virtual void OnStateChange(const DeviceInfo &deviceInfo) = 0;
+    virtual void OnStateChange(const DeviceInfo& deviceInfo) = 0;
     virtual void RemoveAllCallbacks() = 0;
 };
 
@@ -140,7 +140,7 @@ public:
      * @param Audio stream device change reason.
      * since 11
      */
-    virtual void OnOutputDeviceChange(const DeviceInfo &deviceInfo, const AudioStreamDeviceChangeReason reason) = 0;
+    virtual void OnOutputDeviceChange(const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReason reason) = 0;
 };
 
 class AudioRendererErrorCallback {
@@ -171,7 +171,7 @@ public:
      * refer AudioStreamType in audio_info.h.
      * @return Returns unique pointer to the AudioRenderer object
      * @since 8
-    */
+     */
     static std::unique_ptr<AudioRenderer> Create(AudioStreamType audioStreamType);
 
     /**
@@ -182,8 +182,8 @@ public:
      * @param appInfo Originating application's uid and token id can be passed here
      * @return Returns unique pointer to the AudioRenderer object
      * @since 9
-    */
-    static std::unique_ptr<AudioRenderer> Create(AudioStreamType audioStreamType, const AppInfo &appInfo);
+     */
+    static std::unique_ptr<AudioRenderer> Create(AudioStreamType audioStreamType, const AppInfo& appInfo);
 
     /**
      * @brief create renderer instance.
@@ -192,8 +192,8 @@ public:
      * refer AudioRendererOptions in audio_info.h.
      * @return Returns unique pointer to the AudioRenderer object
      * @since 8
-    */
-    static std::unique_ptr<AudioRenderer> Create(const AudioRendererOptions &rendererOptions);
+     */
+    static std::unique_ptr<AudioRenderer> Create(const AudioRendererOptions& rendererOptions);
 
     /**
      * @brief create renderer instance.
@@ -203,8 +203,8 @@ public:
      * @param appInfo Originating application's uid and token id can be passed here
      * @return Returns unique pointer to the AudioRenderer object
      * @since 9
-    */
-    static std::unique_ptr<AudioRenderer> Create(const AudioRendererOptions &options, const AppInfo &appInfo);
+     */
+    static std::unique_ptr<AudioRenderer> Create(const AudioRendererOptions& options, const AppInfo& appInfo);
 
     /**
      * @brief create renderer instance.
@@ -214,9 +214,9 @@ public:
      * refer AudioRendererOptions in audio_info.h.
      * @return Returns unique pointer to the AudioRenderer object
      * @since 8
-    */
-    static std::unique_ptr<AudioRenderer> Create(const std::string cachePath,
-        const AudioRendererOptions &rendererOptions);
+     */
+    static std::unique_ptr<AudioRenderer> Create(
+        const std::string cachePath, const AudioRendererOptions& rendererOptions);
 
     /**
      * @brief create renderer instance.
@@ -227,9 +227,9 @@ public:
      * @param appInfo Originating application's uid and token id can be passed here
      * @return Returns unique pointer to the AudioRenderer object
      * @since 9
-    */
-    static std::unique_ptr<AudioRenderer> Create(const std::string cachePath,
-        const AudioRendererOptions &rendererOptions, const AppInfo &appInfo);
+     */
+    static std::unique_ptr<AudioRenderer> Create(
+        const std::string cachePath, const AudioRendererOptions& rendererOptions, const AppInfo& appInfo);
 
     /**
      * @brief Sets audio privacy type.
@@ -270,7 +270,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t SetRendererCallback(const std::shared_ptr<AudioRendererCallback> &callback) = 0;
+    virtual int32_t SetRendererCallback(const std::shared_ptr<AudioRendererCallback>& callback) = 0;
 
     /**
      * @brief Obtains audio renderer parameters.
@@ -283,7 +283,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t GetParams(AudioRendererParams &params) const = 0;
+    virtual int32_t GetParams(AudioRendererParams& params) const = 0;
 
     /**
      * @brief Obtains audio renderer information.
@@ -296,7 +296,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t GetRendererInfo(AudioRendererInfo &rendererInfo) const = 0;
+    virtual int32_t GetRendererInfo(AudioRendererInfo& rendererInfo) const = 0;
 
     /**
      * @brief Obtains renderer stream information.
@@ -309,7 +309,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t GetStreamInfo(AudioStreamInfo &streamInfo) const = 0;
+    virtual int32_t GetStreamInfo(AudioStreamInfo& streamInfo) const = 0;
 
     /**
      * @brief Starts audio rendering.
@@ -333,7 +333,7 @@ public:
      * <b>ERR_WRITE_FAILED</b>: The audio data write failed .
      * @since 8
      */
-    virtual int32_t Write(uint8_t *buffer, size_t bufferSize) = 0;
+    virtual int32_t Write(uint8_t* buffer, size_t bufferSize) = 0;
 
     /**
      * @brief Writes audio PCM data and associated metadata.
@@ -343,10 +343,10 @@ public:
      *
      * @param pcmBuffer Pointer to the PCM data buffer to be written.
      * @param pcmBufferSize Size of the PCM data buffer, in bytes.
-	 * The buffer must exactly contain 1024 samples, which is the length of one frame.
+     * The buffer must exactly contain 1024 samples, which is the length of one frame.
      * @param metaBuffer Pointer to the metadata buffer to be written.
      * @param metaBufferSize Size of the metadata buffer, in bytes.
-	 * The buffer must exactly contain one metadata, which matches pcm buffer.
+     * The buffer must exactly contain one metadata, which matches pcm buffer.
      * @return The number of bytes successfully written, ranging from 0 to pcmBufferSize.
      * If the operation fails, an error code is returned:
      * - ERR_INVALID_PARAM: The input parameters are invalid.
@@ -355,7 +355,7 @@ public:
      * - ERR_WRITE_FAILED: Writing the audio data failed.
      * @since 11
      */
-    virtual int32_t Write(uint8_t *pcmBuffer, size_t pcmBufferSize, uint8_t *metaBuffer, size_t metaBufferSize) = 0;
+    virtual int32_t Write(uint8_t* pcmBuffer, size_t pcmBufferSize, uint8_t* metaBuffer, size_t metaBufferSize) = 0;
 
     /**
      * @brief Obtains the audio renderer state.
@@ -374,7 +374,7 @@ public:
      * @return Returns <b>true</b> if the timestamp is successfully obtained; returns <b>false</b> otherwise.
      * @since 8
      */
-    virtual bool GetAudioTime(Timestamp &timestamp, Timestamp::Timestampbase base) const = 0;
+    virtual bool GetAudioTime(Timestamp& timestamp, Timestamp::Timestampbase base) const = 0;
 
     /**
      * @brief Obtains the position info.
@@ -385,7 +385,7 @@ public:
      * @return Returns <b>true</b> if the timestamp is successfully obtained; returns <b>false</b> otherwise.
      * @since 11
      */
-    virtual bool GetAudioPosition(Timestamp &timestamp, Timestamp::Timestampbase base) const = 0;
+    virtual bool GetAudioPosition(Timestamp& timestamp, Timestamp::Timestampbase base) const = 0;
 
     /**
      * @brief Obtains the latency in microseconds.
@@ -395,7 +395,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t GetLatency(uint64_t &latency) const = 0;
+    virtual int32_t GetLatency(uint64_t& latency) const = 0;
 
     /**
      * @brief drain renderer buffer.
@@ -454,7 +454,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t GetBufferSize(size_t &bufferSize) const = 0;
+    virtual int32_t GetBufferSize(size_t& bufferSize) const = 0;
 
     /**
      * @brief Obtains the renderer stream id.
@@ -464,7 +464,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 10
      */
-    virtual int32_t GetAudioStreamId(uint32_t &sessionID) const = 0;
+    virtual int32_t GetAudioStreamId(uint32_t& sessionID) const = 0;
 
     /**
      * @brief Obtains the number of frames required in the current condition, in bytes per sample.
@@ -474,7 +474,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t GetFrameCount(uint32_t &frameCount) const = 0;
+    virtual int32_t GetFrameCount(uint32_t& frameCount) const = 0;
 
     /**
      * @brief Set audio renderer descriptors
@@ -557,8 +557,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t SetRendererPositionCallback(int64_t markPosition,
-        const std::shared_ptr<RendererPositionCallback> &callback) = 0;
+    virtual int32_t SetRendererPositionCallback(
+        int64_t markPosition, const std::shared_ptr<RendererPositionCallback>& callback) = 0;
 
     /**
      * @brief Unregisters the renderer position callback listener
@@ -574,8 +574,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t SetRendererPeriodPositionCallback(int64_t frameNumber,
-        const std::shared_ptr<RendererPeriodPositionCallback> &callback) = 0;
+    virtual int32_t SetRendererPeriodPositionCallback(
+        int64_t frameNumber, const std::shared_ptr<RendererPeriodPositionCallback>& callback) = 0;
 
     /**
      * @brief Unregisters the renderer period position callback listener
@@ -654,10 +654,10 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t SetRendererWriteCallback(const std::shared_ptr<AudioRendererWriteCallback> &callback) = 0;
+    virtual int32_t SetRendererWriteCallback(const std::shared_ptr<AudioRendererWriteCallback>& callback) = 0;
 
     virtual int32_t SetRendererFirstFrameWritingCallback(
-        const std::shared_ptr<AudioRendererFirstFrameWritingCallback> &callback) = 0;
+        const std::shared_ptr<AudioRendererFirstFrameWritingCallback>& callback) = 0;
 
     /**
      * @brief Gets the BufferDesc to fill the data.
@@ -669,7 +669,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t GetBufferDesc(BufferDesc &bufDesc) const = 0;
+    virtual int32_t GetBufferDesc(BufferDesc& bufDesc) const = 0;
 
     /**
      * @brief Enqueues the buffer to the bufferQueue.
@@ -681,7 +681,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t Enqueue(const BufferDesc &bufDesc) const = 0;
+    virtual int32_t Enqueue(const BufferDesc& bufDesc) const = 0;
 
     /**
      * @brief Clears the bufferQueue.
@@ -703,7 +703,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t GetBufQueueState(BufferQueueState &bufState) const = 0;
+    virtual int32_t GetBufQueueState(BufferQueueState& bufState) const = 0;
 
     /**
      * @brief Set the application cache path to access the application resources
@@ -824,8 +824,8 @@ public:
      * @return Returns {@link SUCCESS} if callback registration is successful; returns an error code
      * defined in {@link audio_errors.h} otherwise.
      * @since 10
-    */
-    virtual int32_t GetCurrentOutputDevices(DeviceInfo &deviceInfo) const = 0;
+     */
+    virtual int32_t GetCurrentOutputDevices(DeviceInfo& deviceInfo) const = 0;
 
     /**
      * @brief Gets the audio effect mode.
@@ -861,12 +861,12 @@ public:
     virtual void SetAudioRendererErrorCallback(std::shared_ptr<AudioRendererErrorCallback> errorCallback) = 0;
 
     virtual int32_t RegisterOutputDeviceChangeWithInfoCallback(
-        const std::shared_ptr<AudioRendererOutputDeviceChangeCallback> &callback) = 0;
+        const std::shared_ptr<AudioRendererOutputDeviceChangeCallback>& callback) = 0;
 
     virtual int32_t UnregisterOutputDeviceChangeWithInfoCallback() = 0;
 
     virtual int32_t UnregisterOutputDeviceChangeWithInfoCallback(
-        const std::shared_ptr<AudioRendererOutputDeviceChangeCallback> &callback) = 0;
+        const std::shared_ptr<AudioRendererOutputDeviceChangeCallback>& callback) = 0;
 
     /**
      * @brief Register audio policy service died callback.
@@ -876,8 +876,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 10
      */
-    virtual int32_t RegisterAudioPolicyServerDiedCb(const int32_t clientPid,
-        const std::shared_ptr<AudioRendererPolicyServiceDiedCallback> &callback) = 0;
+    virtual int32_t RegisterAudioPolicyServerDiedCb(
+        const int32_t clientPid, const std::shared_ptr<AudioRendererPolicyServiceDiedCallback>& callback) = 0;
 
     /**
      * @brief Unregister audio policy service died callback.
@@ -940,12 +940,10 @@ public:
     virtual int32_t SetDefaultOutputDevice(DeviceType deviceType) = 0;
 
 private:
-    static int32_t CreateCheckParam(const AudioRendererOptions &rendererOptions,
-        const AppInfo &appInfo);
-    static void SendRendererCreateError(const StreamUsage &sreamUsage,
-        const int32_t &errorCode);
+    static int32_t CreateCheckParam(const AudioRendererOptions& rendererOptions, const AppInfo& appInfo);
+    static void SendRendererCreateError(const StreamUsage& sreamUsage, const int32_t& errorCode);
     static std::mutex createRendererMutex_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
-#endif  // AUDIO_RENDERER_H
+} // namespace AudioStandard
+} // namespace OHOS
+#endif // AUDIO_RENDERER_H

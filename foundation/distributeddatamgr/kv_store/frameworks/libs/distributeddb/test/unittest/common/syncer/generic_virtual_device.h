@@ -31,33 +31,34 @@ public:
     explicit GenericVirtualDevice(std::string deviceId);
     virtual ~GenericVirtualDevice();
 
-    int Initialize(VirtualCommunicatorAggregator *comAggregator, ISyncInterface *syncInterface);
-    void SetDeviceId(const std::string &deviceId);
+    int Initialize(VirtualCommunicatorAggregator* comAggregator, ISyncInterface* syncInterface);
+    void SetDeviceId(const std::string& deviceId);
     std::string GetDeviceId() const;
-    int MessageCallback(const std::string &deviceId, Message *inMsg);
-    void OnRemoteDataChanged(const std::function<void(const std::string &)> &callback);
+    int MessageCallback(const std::string& deviceId, Message* inMsg);
+    void OnRemoteDataChanged(const std::function<void(const std::string&)>& callback);
     void Online();
     void Offline();
     int StartResponseTask();
     TimeOffset GetLocalTimeOffset() const;
     virtual int Sync(SyncMode mode, bool wait);
-    virtual int Sync(SyncMode mode, const Query &query, bool wait);
-    virtual int Sync(SyncMode mode, const Query &query, const SyncOperation::UserCallback &callBack, bool wait);
-    virtual int RemoteQuery(const std::string &device, const RemoteCondition &condition,
-        uint64_t timeout, std::shared_ptr<ResultSet> &result);
+    virtual int Sync(SyncMode mode, const Query& query, bool wait);
+    virtual int Sync(SyncMode mode, const Query& query, const SyncOperation::UserCallback& callBack, bool wait);
+    virtual int RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+        std::shared_ptr<ResultSet>& result);
     void SetClearRemoteStaleData(bool isStaleData);
+
 protected:
-    ICommunicator *communicateHandle_;
-    VirtualCommunicatorAggregator *communicatorAggregator_;
-    ISyncInterface *storage_;
+    ICommunicator* communicateHandle_;
+    VirtualCommunicatorAggregator* communicatorAggregator_;
+    ISyncInterface* storage_;
     std::shared_ptr<Metadata> metadata_;
     std::string deviceId_;
     std::string remoteDeviceId_;
-    SyncTaskContext *context_;
-    std::function<void(const std::string &)> onRemoteDataChanged_;
+    SyncTaskContext* context_;
+    std::function<void(const std::string&)> onRemoteDataChanged_;
 
     std::shared_ptr<SubscribeManager> subManager_;
-    RemoteExecutor *executor_;
+    RemoteExecutor* executor_;
 };
-}
+} // namespace DistributedDB
 #endif // GENERIC_VIRTUAL_DEVICE_H

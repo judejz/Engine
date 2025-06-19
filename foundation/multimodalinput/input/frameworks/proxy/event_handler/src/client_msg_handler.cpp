@@ -49,20 +49,20 @@ void ClientMsgHandler::Init()
     MsgCallback funs[] = {
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
         { MmiMessageId::ON_KEY_EVENT, MsgCallbackBind2(&ClientMsgHandler::OnKeyEvent, this) },
-        { MmiMessageId::ON_SUBSCRIBE_KEY, std::bind(&ClientMsgHandler::OnSubscribeKeyEventCallback,
-            this, std::placeholders::_1, std::placeholders::_2) },
+        { MmiMessageId::ON_SUBSCRIBE_KEY, std::bind(&ClientMsgHandler::OnSubscribeKeyEventCallback, this,
+                                              std::placeholders::_1, std::placeholders::_2) },
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 #ifdef OHOS_BUILD_ENABLE_SWITCH
-        { MmiMessageId::ON_SUBSCRIBE_SWITCH, std::bind(&ClientMsgHandler::OnSubscribeSwitchEventCallback,
-            this, std::placeholders::_1, std::placeholders::_2) },
+        { MmiMessageId::ON_SUBSCRIBE_SWITCH, std::bind(&ClientMsgHandler::OnSubscribeSwitchEventCallback, this,
+                                                 std::placeholders::_1, std::placeholders::_2) },
 #endif // OHOS_BUILD_ENABLE_SWITCH
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
         { MmiMessageId::ON_POINTER_EVENT, MsgCallbackBind2(&ClientMsgHandler::OnPointerEvent, this) },
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
         { MmiMessageId::ADD_INPUT_DEVICE_LISTENER, MsgCallbackBind2(&ClientMsgHandler::OnDevListener, this) },
         { MmiMessageId::NOTICE_ANR, MsgCallbackBind2(&ClientMsgHandler::OnAnr, this) },
-#if defined(OHOS_BUILD_ENABLE_KEYBOARD) && (defined(OHOS_BUILD_ENABLE_INTERCEPTOR) || \
-    defined(OHOS_BUILD_ENABLE_MONITOR))
+#if defined(OHOS_BUILD_ENABLE_KEYBOARD) && \
+    (defined(OHOS_BUILD_ENABLE_INTERCEPTOR) || defined(OHOS_BUILD_ENABLE_MONITOR))
         { MmiMessageId::REPORT_KEY_EVENT, MsgCallbackBind2(&ClientMsgHandler::ReportKeyEvent, this) },
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 #if (defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)) && \
@@ -71,7 +71,7 @@ void ClientMsgHandler::Init()
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
         { MmiMessageId::NOTIFY_BUNDLE_NAME, MsgCallbackBind2(&ClientMsgHandler::NotifyBundleName, this) },
     };
-    for (auto &it : funs) {
+    for (auto& it : funs) {
         if (!RegistrationEvent(it)) {
             MMI_HILOGW("Failed to register event errCode:%{public}d", EVENT_REG_FAIL);
             continue;
@@ -85,8 +85,8 @@ void ClientMsgHandler::InitProcessedCallback()
     int32_t tokenType = MULTIMODAL_INPUT_CONNECT_MGR->GetTokenType();
     if (tokenType == TokenType::TOKEN_HAP) {
         MMI_HILOGD("Current session is hap");
-        dispatchCallback_ = std::bind(&ClientMsgHandler::OnDispatchEventProcessed, std::placeholders::_1,
-            std::placeholders::_2);
+        dispatchCallback_ =
+            std::bind(&ClientMsgHandler::OnDispatchEventProcessed, std::placeholders::_1, std::placeholders::_2);
     } else if (tokenType == static_cast<int32_t>(TokenType::TOKEN_NATIVE)) {
         MMI_HILOGD("Current session is native");
     } else {
@@ -152,8 +152,8 @@ int32_t ClientMsgHandler::NotifyBundleName(const UDSClient& client, NetPacket& p
     std::string bundleName;
     pkt >> pid >> uid >> bundleName >> syncStatus;
     InputMgrImpl.NotifyBundleName(pid, uid, bundleName, syncStatus);
-    MMI_HILOGD("client info in NotifyBundleName is : %{public}d, %{public}d, %{public}s, %{public}d",
-        pid, uid, bundleName.c_str(), syncStatus);
+    MMI_HILOGD("client info in NotifyBundleName is : %{public}d, %{public}d, %{public}s, %{public}d", pid, uid,
+        bundleName.c_str(), syncStatus);
     return RET_OK;
 }
 
@@ -173,8 +173,8 @@ int32_t ClientMsgHandler::OnPointerEvent(const UDSClient& client, NetPacket& pkt
         return RET_ERR;
     }
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-    MMI_HILOGI("InputTracking id:%{public}d action:%{public}d PointerEvent ReceivedMsg",
-        pointerEvent->GetId(), pointerEvent->GetPointerAction());
+    MMI_HILOGI("InputTracking id:%{public}d action:%{public}d PointerEvent ReceivedMsg", pointerEvent->GetId(),
+        pointerEvent->GetPointerAction());
     EventLogHelper::PrintEventData(pointerEvent);
     if (PointerEvent::POINTER_ACTION_CANCEL == pointerEvent->GetPointerAction()) {
         MMI_HILOGI("Operation canceled.");
@@ -190,7 +190,7 @@ int32_t ClientMsgHandler::OnPointerEvent(const UDSClient& client, NetPacket& pkt
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
 
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-int32_t ClientMsgHandler::OnSubscribeKeyEventCallback(const UDSClient &client, NetPacket &pkt)
+int32_t ClientMsgHandler::OnSubscribeKeyEventCallback(const UDSClient& client, NetPacket& pkt)
 {
     std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
     CHKPR(keyEvent, ERROR_NULL_POINTER);
@@ -208,18 +208,18 @@ int32_t ClientMsgHandler::OnSubscribeKeyEventCallback(const UDSClient &client, N
     }
     if (keyEvent->GetKeyCode() == KeyEvent::KEYCODE_POWER) {
         MMI_HILOGI("Subscribe:%{public}d,Fd:%{public}d,KeyEvent:%{public}d,"
-            "KeyCode:%{public}d,ActionTime:%{public}" PRId64 ",ActionStartTime:%{public}" PRId64 ","
-            "Action:%{public}d,KeyAction:%{public}d,EventType:%{public}d,Flag:%{public}u",
-        subscribeId, fd, keyEvent->GetId(), keyEvent->GetKeyCode(), keyEvent->GetActionTime(),
-        keyEvent->GetActionStartTime(), keyEvent->GetAction(), keyEvent->GetKeyAction(),
-        keyEvent->GetEventType(), keyEvent->GetFlag());
+                   "KeyCode:%{public}d,ActionTime:%{public}" PRId64 ",ActionStartTime:%{public}" PRId64 ","
+                   "Action:%{public}d,KeyAction:%{public}d,EventType:%{public}d,Flag:%{public}u",
+            subscribeId, fd, keyEvent->GetId(), keyEvent->GetKeyCode(), keyEvent->GetActionTime(),
+            keyEvent->GetActionStartTime(), keyEvent->GetAction(), keyEvent->GetKeyAction(), keyEvent->GetEventType(),
+            keyEvent->GetFlag());
     } else {
         MMI_HILOGD("Subscribe:%{public}d,Fd:%{public}d,KeyEvent:%{public}d,"
-            "KeyCode:%{public}d,ActionTime:%{public}" PRId64 ",ActionStartTime:%{public}" PRId64 ","
-            "Action:%{public}d,KeyAction:%{public}d,EventType:%{public}d,Flag:%{public}u",
-        subscribeId, fd, keyEvent->GetId(), keyEvent->GetKeyCode(), keyEvent->GetActionTime(),
-        keyEvent->GetActionStartTime(), keyEvent->GetAction(), keyEvent->GetKeyAction(),
-        keyEvent->GetEventType(), keyEvent->GetFlag());
+                   "KeyCode:%{public}d,ActionTime:%{public}" PRId64 ",ActionStartTime:%{public}" PRId64 ","
+                   "Action:%{public}d,KeyAction:%{public}d,EventType:%{public}d,Flag:%{public}u",
+            subscribeId, fd, keyEvent->GetId(), keyEvent->GetKeyCode(), keyEvent->GetActionTime(),
+            keyEvent->GetActionStartTime(), keyEvent->GetAction(), keyEvent->GetKeyAction(), keyEvent->GetEventType(),
+            keyEvent->GetFlag());
     }
 
     BytraceAdapter::StartBytrace(keyEvent, BytraceAdapter::TRACE_START, BytraceAdapter::KEY_SUBSCRIBE_EVENT);
@@ -228,7 +228,7 @@ int32_t ClientMsgHandler::OnSubscribeKeyEventCallback(const UDSClient &client, N
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 
 #ifdef OHOS_BUILD_ENABLE_SWITCH
-int32_t ClientMsgHandler::OnSubscribeSwitchEventCallback(const UDSClient &client, NetPacket &pkt)
+int32_t ClientMsgHandler::OnSubscribeSwitchEventCallback(const UDSClient& client, NetPacket& pkt)
 {
     std::shared_ptr<SwitchEvent> switchEvent = std::make_shared<SwitchEvent>(0);
     int32_t ret = InputEventDataTransformation::NetPacketToSwitchEvent(pkt, switchEvent);
@@ -261,8 +261,8 @@ int32_t ClientMsgHandler::OnDevListener(const UDSClient& client, NetPacket& pkt)
     return RET_OK;
 }
 
-#if defined(OHOS_BUILD_ENABLE_KEYBOARD) && (defined(OHOS_BUILD_ENABLE_INTERCEPTOR) || \
-    defined(OHOS_BUILD_ENABLE_MONITOR))
+#if defined(OHOS_BUILD_ENABLE_KEYBOARD) && \
+    (defined(OHOS_BUILD_ENABLE_INTERCEPTOR) || defined(OHOS_BUILD_ENABLE_MONITOR))
 int32_t ClientMsgHandler::ReportKeyEvent(const UDSClient& client, NetPacket& pkt)
 {
     CALL_DEBUG_ENTER;

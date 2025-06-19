@@ -32,7 +32,7 @@ public:
      * @param flags the memory's accessible flags, refer to {@AVSharedMemory::Flags}.
      * @param name the debug string
      */
-    static std::shared_ptr<AVSharedMemory> CreateFromLocal(int32_t size, uint32_t flags, const std::string &name);
+    static std::shared_ptr<AVSharedMemory> CreateFromLocal(int32_t size, uint32_t flags, const std::string& name);
 
     /**
      * @brief Construct a new AVSharedMemoryBase object. This function should only be used in the
@@ -43,8 +43,8 @@ public:
      * @param flags the memory's accessible flags, refer to {@AVSharedMemory::Flags}.
      * @param name the debug string
      */
-    static std::shared_ptr<AVSharedMemory> CreateFromRemote(int32_t fd, int32_t size, uint32_t flags,
-                                                            const std::string &name);
+    static std::shared_ptr<AVSharedMemory> CreateFromRemote(
+        int32_t fd, int32_t size, uint32_t flags, const std::string& name);
 
     ~AVSharedMemoryBase();
 
@@ -56,7 +56,7 @@ public:
      * @param flags the memory's accessible flags, refer to {@AVSharedMemory::Flags}.
      * @param name the debug string
      */
-    AVSharedMemoryBase(int32_t size, uint32_t flags, const std::string &name);
+    AVSharedMemoryBase(int32_t size, uint32_t flags, const std::string& name);
 
     /**
      * @brief Intialize the memory. Call this interface firstly before the other interface.
@@ -80,9 +80,9 @@ public:
         return name_;
     }
 
-    int32_t Write(const uint8_t *in, int32_t writeSize, int32_t position = INVALID_POSITION);
+    int32_t Write(const uint8_t* in, int32_t writeSize, int32_t position = INVALID_POSITION);
 
-    int32_t Read(uint8_t *out, int32_t readSize, int32_t position = INVALID_POSITION);
+    int32_t Read(uint8_t* out, int32_t readSize, int32_t position = INVALID_POSITION);
 
     int32_t GetUsedSize() const;
 
@@ -92,7 +92,7 @@ public:
      * @brief Get the memory's virtual address
      * @return the memory's virtual address if the memory is valid, otherwise nullptr.
      */
-    virtual uint8_t *GetBase() const override
+    virtual uint8_t* GetBase() const override
     {
         return base_;
     }
@@ -116,13 +116,13 @@ public:
     }
 
 protected:
-    AVSharedMemoryBase(int32_t fd, int32_t size, uint32_t flags, const std::string &name);
+    AVSharedMemoryBase(int32_t fd, int32_t size, uint32_t flags, const std::string& name);
 
 private:
     int32_t MapMemory(bool isRemote);
     void Close() noexcept;
 
-    uint8_t *base_;
+    uint8_t* base_;
     int32_t capacity_;
     uint32_t flags_;
     std::string name_;

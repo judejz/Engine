@@ -19,7 +19,7 @@
 #include "common/log_common.h"
 
 union drawFloatIntUnion {
-    float   fFloat;
+    float fFloat;
     int32_t fSignBitInt;
 };
 
@@ -32,7 +32,7 @@ static inline float drawBits2Float(int32_t floatAsBits)
 
 uint32_t TestRend::next(uint32_t seed)
 {
-    return TMUL*seed + TADD;
+    return TMUL * seed + TADD;
 }
 
 void TestRend::init(uint32_t seed)
@@ -49,25 +49,25 @@ void TestRend::init(uint32_t seed)
 
 uint32_t TestRend::nextU()
 {
-    a = 30345*(a & 0xffff) + (a >> 16); // 16, 30345 for rand
-    b = 18000*(b & 0xffff) + (b >> 16); // 16, 18000 for rand
+    a = 30345 * (a & 0xffff) + (a >> 16); // 16, 30345 for rand
+    b = 18000 * (b & 0xffff) + (b >> 16); // 16, 18000 for rand
     return (((a << 16) | (a >> 16)) + b); // 16 for rand
 }
 
 float_t TestRend::nextUScalar1()
 {
-    return (this->nextU()>>16) * 1.52587890625e-5f; // 1.52587890625e-5f:int to float, high 16 bits
+    return (this->nextU() >> 16) * 1.52587890625e-5f; // 1.52587890625e-5f:int to float, high 16 bits
 }
 
 uint32_t TestRend::nextULessThan(uint32_t count)
 {
     uint32_t min = 0;
-    uint32_t max = count-1;
-    uint32_t range = max-min+1;
+    uint32_t max = count - 1;
+    uint32_t range = max - min + 1;
     if (0 == range) {
         return this->nextU();
     } else {
-        return (min+this->nextU()%range);
+        return (min + this->nextU() % range);
     }
 }
 
@@ -118,7 +118,7 @@ OH_Drawing_Rect* DrawCreateRect(DrawRect r)
 
 void DrawPathAddCircle(OH_Drawing_Path* path, float centerX, float centerY, float radius)
 {
-    OH_Drawing_Rect *rc = DrawCreateRect({centerX - radius, centerY - radius, centerX + radius, centerY + radius});
+    OH_Drawing_Rect* rc = DrawCreateRect({ centerX - radius, centerY - radius, centerX + radius, centerY + radius });
     OH_Drawing_PathAddArc(path, rc, 0, 360); // 0,360 arc param
     OH_Drawing_RectDestroy(rc);
 }
@@ -128,7 +128,7 @@ uint8_t* DrawBitmapGetAddr8(OH_Drawing_Bitmap* bitmap, int x, int y)
     uint32_t H = OH_Drawing_BitmapGetHeight(bitmap);
     uint32_t W = OH_Drawing_BitmapGetWidth(bitmap);
     void* pixel = OH_Drawing_BitmapGetPixels(bitmap);
-    uint8_t* ptr = (uint8_t*)pixel + (size_t)y*W +x;
+    uint8_t* ptr = (uint8_t*)pixel + (size_t)y * W + x;
     return ptr;
 }
 
@@ -137,7 +137,7 @@ uint16_t* DrawBitmapGetAddr16(OH_Drawing_Bitmap* bitmap, int x, int y)
     uint32_t H = OH_Drawing_BitmapGetHeight(bitmap);
     uint32_t W = OH_Drawing_BitmapGetWidth(bitmap);
     void* pixel = OH_Drawing_BitmapGetPixels(bitmap);
-    uint16_t* ptr = (uint16_t*)pixel + (uint16_t)(y*W) +(x);
+    uint16_t* ptr = (uint16_t*)pixel + (uint16_t)(y * W) + (x);
     return ptr;
 }
 
@@ -146,7 +146,7 @@ uint32_t* DrawBitmapGetAddr32(OH_Drawing_Bitmap* bitmap, int x, int y)
     uint32_t H = OH_Drawing_BitmapGetHeight(bitmap);
     uint32_t W = OH_Drawing_BitmapGetWidth(bitmap);
     void* pixel = OH_Drawing_BitmapGetPixels(bitmap);
-    uint32_t* ptr = (uint32_t*)pixel + (uint32_t)(y*W) +(x);
+    uint32_t* ptr = (uint32_t*)pixel + (uint32_t)(y * W) + (x);
     return ptr;
 }
 
@@ -167,8 +167,7 @@ void DrawPathGetBound(DrawRect& r, float x, float y)
     }
 }
 
-
-bool ConvertStringFromJsValue(napi_env env, napi_value jsValue, std::string &value)
+bool ConvertStringFromJsValue(napi_env env, napi_value jsValue, std::string& value)
 {
     size_t len = 0;
     if (napi_get_value_string_utf8(env, jsValue, nullptr, 0, &len) != napi_ok) {
@@ -183,7 +182,7 @@ bool ConvertStringFromJsValue(napi_env env, napi_value jsValue, std::string &val
     return false;
 }
 
-bool ConvertIntFromJsValue(napi_env env, napi_value jsValue, uint32_t &value)
+bool ConvertIntFromJsValue(napi_env env, napi_value jsValue, uint32_t& value)
 {
     return napi_get_value_uint32(env, jsValue, &value) == napi_ok;
 }

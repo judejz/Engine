@@ -51,7 +51,7 @@ public:
     size_t GetContentLength() const override;
     int64_t GetDuration() const override;
     Seekable GetSeekable() const override;
-    void SetCallback(Callback *cb) override;
+    void SetCallback(Callback* cb) override;
     void SetStatusCallback(StatusCallbackFunc cb) override;
     bool GetStartedStatus() override;
     bool SeekToTime(int64_t seekTime, SeekMode mode) override;
@@ -77,15 +77,15 @@ private:
 
     std::shared_ptr<MediaDownloader> downloader_;
     std::list<RetryRequest> retryTasks_;
-    std::atomic<bool> isPlaying_ {false};
+    std::atomic<bool> isPlaying_ { false };
     std::shared_ptr<Task> task_;
-    time_t lastReadTime_ {0};
-    Callback* callback_ {nullptr};
+    time_t lastReadTime_ { 0 };
+    Callback* callback_ { nullptr };
     Mutex taskMutex_ {};
-    uint64_t haveReadData_ {0};
+    uint64_t haveReadData_ { 0 };
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

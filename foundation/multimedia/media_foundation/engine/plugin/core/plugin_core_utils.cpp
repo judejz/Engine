@@ -37,6 +37,6 @@ const char* GetStateString(State state)
             return "Invalid";
     }
 }
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

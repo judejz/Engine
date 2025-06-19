@@ -50,4 +50,4 @@ HWTEST(RSEffectRenderNodeDrawableTest, CreateEffectRenderNodeDrawable, TestSize.
     auto drawable = RSEffectRenderNodeDrawable::OnGenerate(effectNode);
     ASSERT_NE(drawable, nullptr);
 }
-}
+} // namespace OHOS::Rosen

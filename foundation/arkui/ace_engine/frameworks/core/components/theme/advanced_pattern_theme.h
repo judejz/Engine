@@ -341,7 +341,6 @@ protected:
     AdvancedPatternTheme() = default;
 
 private:
-
     Color primaryTextColor_;
     Color secondaryTextColor_;
     Color activatedColor_;

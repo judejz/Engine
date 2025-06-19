@@ -24,13 +24,13 @@ namespace OHOS {
 namespace Media {
 class DngExifMetadataAccessor : public AbstractExifMetadataAccessor {
 public:
-    DngExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream);
+    DngExifMetadataAccessor(std::shared_ptr<MetadataStream>& stream);
     ~DngExifMetadataAccessor();
 
     virtual uint32_t Read() override;
-    bool ReadBlob(DataBuf &blob) override;
+    bool ReadBlob(DataBuf& blob) override;
     virtual uint32_t Write() override;
-    uint32_t WriteBlob(DataBuf &blob) override;
+    uint32_t WriteBlob(DataBuf& blob) override;
 };
 } // namespace Media
 } // namespace OHOS

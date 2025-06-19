@@ -42,8 +42,8 @@ SystemDefinedAppItem::SystemDefinedAppItem(UDType type, ValueType value) : Syste
 
 int64_t SystemDefinedAppItem::GetSize()
 {
-    return UnifiedDataUtils::GetDetailsSize(this->details_) + this->appId_.size() + this->appName_.size()
-           + this->appIconId_.size() + this->appLabelId_.size() + this->bundleName_.size() + this->abilityName_.size();
+    return UnifiedDataUtils::GetDetailsSize(this->details_) + this->appId_.size() + this->appName_.size() +
+           this->appIconId_.size() + this->appLabelId_.size() + this->bundleName_.size() + this->abilityName_.size();
 }
 
 std::string SystemDefinedAppItem::GetAppId() const
@@ -51,7 +51,7 @@ std::string SystemDefinedAppItem::GetAppId() const
     return this->appId_;
 }
 
-void SystemDefinedAppItem::SetAppId(const std::string &appId)
+void SystemDefinedAppItem::SetAppId(const std::string& appId)
 {
     this->appId_ = appId;
     InitObject();
@@ -62,7 +62,7 @@ std::string SystemDefinedAppItem::GetAppName() const
     return this->appName_;
 }
 
-void SystemDefinedAppItem::SetAppName(const std::string &appName)
+void SystemDefinedAppItem::SetAppName(const std::string& appName)
 {
     this->appName_ = appName;
     InitObject();
@@ -73,7 +73,7 @@ std::string SystemDefinedAppItem::GetAppIconId() const
     return this->appIconId_;
 }
 
-void SystemDefinedAppItem::SetAppIconId(const std::string &appIconId)
+void SystemDefinedAppItem::SetAppIconId(const std::string& appIconId)
 {
     this->appIconId_ = appIconId;
     InitObject();
@@ -84,7 +84,7 @@ std::string SystemDefinedAppItem::GetAppLabelId() const
     return this->appLabelId_;
 }
 
-void SystemDefinedAppItem::SetAppLabelId(const std::string &appLabelId)
+void SystemDefinedAppItem::SetAppLabelId(const std::string& appLabelId)
 {
     this->appLabelId_ = appLabelId;
     InitObject();
@@ -95,7 +95,7 @@ std::string SystemDefinedAppItem::GetBundleName() const
     return this->bundleName_;
 }
 
-void SystemDefinedAppItem::SetBundleName(const std::string &bundleName)
+void SystemDefinedAppItem::SetBundleName(const std::string& bundleName)
 {
     this->bundleName_ = bundleName;
     InitObject();
@@ -106,15 +106,15 @@ std::string SystemDefinedAppItem::GetAbilityName() const
     return this->abilityName_;
 }
 
-void SystemDefinedAppItem::SetAbilityName(const std::string &abilityName)
+void SystemDefinedAppItem::SetAbilityName(const std::string& abilityName)
 {
     this->abilityName_ = abilityName;
     InitObject();
 }
 
-void SystemDefinedAppItem::SetItems(UDDetails &details)
+void SystemDefinedAppItem::SetItems(UDDetails& details)
 {
-    for (auto &item : details) {
+    for (auto& item : details) {
         auto* value = std::get_if<std::string>(&item.second);
         if (value == nullptr) {
             continue;

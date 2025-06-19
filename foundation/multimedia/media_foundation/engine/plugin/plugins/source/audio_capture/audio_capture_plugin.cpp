@@ -83,7 +83,7 @@ void UpdateSupportedSampleFormat(Capability& outCaps)
     }
 }
 
-Status AudioCaptureRegister(const std::shared_ptr<Register> &reg)
+Status AudioCaptureRegister(const std::shared_ptr<Register>& reg)
 {
     SourcePluginDef definition;
     definition.name = "AudioCapture";
@@ -102,20 +102,20 @@ Status AudioCaptureRegister(const std::shared_ptr<Register> &reg)
     return reg->AddPlugin(definition);
 }
 PLUGIN_DEFINITION(StdAudioCapture, LicenseType::APACHE_V2, AudioCaptureRegister, [] {});
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace AuCapturePlugin {
-#define FAIL_LOG_RETURN(exec, msg) \
-do { \
-    auto ret = exec; \
-    if (ret != OHOS::AudioStandard::SUCCESS) { \
-        MEDIA_LOG_E(msg " failed return " PUBLIC_LOG_D32, ret); \
-        return Error2Status(ret); \
-    } \
-} while (0)
+#define FAIL_LOG_RETURN(exec, msg)                                  \
+    do {                                                            \
+        auto ret = exec;                                            \
+        if (ret != OHOS::AudioStandard::SUCCESS) {                  \
+            MEDIA_LOG_E(msg " failed return " PUBLIC_LOG_D32, ret); \
+            return Error2Status(ret);                               \
+        }                                                           \
+    } while (0)
 
 AudioCapturePlugin::AudioCapturePlugin(std::string name) : SourcePlugin(std::move(name)) {}
 
@@ -183,7 +183,7 @@ Status AudioCapturePlugin::Prepare()
     capturerParams_.audioEncoding = AudioStandard::ENCODING_PCM;
     size_t size;
     {
-        OSAL::ScopedLock lock (captureMutex_);
+        OSAL::ScopedLock lock(captureMutex_);
         FALSE_RETURN_V_MSG_E(audioCapturer_ != nullptr, Status::ERROR_WRONG_STATE, "no available audio capture");
         FAIL_LOG_RETURN(audioCapturer_->SetParams(capturerParams_), "audioCapturer SetParam");
         FAIL_LOG_RETURN(audioCapturer_->GetBufferSize(size), "audioCapturer GetBufferSize");
@@ -201,7 +201,7 @@ Status AudioCapturePlugin::Reset()
 {
     MEDIA_LOG_D("Reset");
     {
-        OSAL::ScopedLock lock (captureMutex_);
+        OSAL::ScopedLock lock(captureMutex_);
         FALSE_RETURN_V_MSG_E(audioCapturer_ != nullptr, Status::ERROR_WRONG_STATE, "no available audio capture");
         if (audioCapturer_->GetStatus() == AudioStandard::CapturerState::CAPTURER_RUNNING) {
             if (!audioCapturer_->Stop()) {
@@ -218,7 +218,7 @@ Status AudioCapturePlugin::Reset()
 Status AudioCapturePlugin::Start()
 {
     MEDIA_LOG_D("start capture");
-    OSAL::ScopedLock lock (captureMutex_);
+    OSAL::ScopedLock lock(captureMutex_);
     FALSE_RETURN_V_MSG_E(audioCapturer_ != nullptr, Status::ERROR_WRONG_STATE, "no available audio capture");
     if (audioCapturer_->GetStatus() != AudioStandard::CapturerState::CAPTURER_RUNNING) {
         if (!audioCapturer_->Start()) {
@@ -232,7 +232,7 @@ Status AudioCapturePlugin::Start()
 Status AudioCapturePlugin::Stop()
 {
     MEDIA_LOG_D("stop capture");
-    OSAL::ScopedLock lock (captureMutex_);
+    OSAL::ScopedLock lock(captureMutex_);
     if (audioCapturer_ && audioCapturer_->GetStatus() == AudioStandard::CAPTURER_RUNNING) {
         if (!audioCapturer_->Stop()) {
             MEDIA_LOG_E("Stop audioCapturer fail");
@@ -247,7 +247,7 @@ Status AudioCapturePlugin::GetParameter(Tag tag, ValueType& value)
     MEDIA_LOG_D("GetParameter");
     AudioStandard::AudioCapturerParams params;
     {
-        OSAL::ScopedLock lock (captureMutex_);
+        OSAL::ScopedLock lock(captureMutex_);
         if (!audioCapturer_) {
             return Plugin::Status::ERROR_WRONG_STATE;
         }
@@ -257,7 +257,7 @@ Status AudioCapturePlugin::GetParameter(Tag tag, ValueType& value)
         case Tag::AUDIO_SAMPLE_RATE: {
             if (params.samplingRate != capturerParams_.samplingRate) {
                 MEDIA_LOG_W("samplingRate has changed from " PUBLIC_LOG_U32 " to " PUBLIC_LOG_U32,
-                            capturerParams_.samplingRate, params.samplingRate);
+                    capturerParams_.samplingRate, params.samplingRate);
             }
             value = params.samplingRate;
             break;
@@ -265,7 +265,7 @@ Status AudioCapturePlugin::GetParameter(Tag tag, ValueType& value)
         case Tag::AUDIO_CHANNELS: {
             if (params.audioChannel != capturerParams_.audioChannel) {
                 MEDIA_LOG_W("audioChannel has changed from " PUBLIC_LOG_U32 " to " PUBLIC_LOG_U32,
-                            capturerParams_.audioChannel, params.audioChannel);
+                    capturerParams_.audioChannel, params.audioChannel);
             }
             value = params.audioChannel;
             break;
@@ -277,7 +277,7 @@ Status AudioCapturePlugin::GetParameter(Tag tag, ValueType& value)
         case Tag::AUDIO_SAMPLE_FORMAT: {
             if (params.audioSampleFormat != capturerParams_.audioSampleFormat) {
                 MEDIA_LOG_W("audioSampleFormat has changed from " PUBLIC_LOG_U32 " to " PUBLIC_LOG_U32,
-                            capturerParams_.audioSampleFormat, params.audioSampleFormat);
+                    capturerParams_.audioSampleFormat, params.audioSampleFormat);
             }
             value = params.audioSampleFormat;
             break;
@@ -294,8 +294,8 @@ bool AudioCapturePlugin::AssignSampleRateIfSupported(const ValueType& value)
     FALSE_RETURN_V_MSG_E(Plugin::Any::IsSameTypeWith<uint32_t>(value), false, "Check sample rate value fail.");
     uint32_t sampleRate = AnyCast<uint32_t>(value);
     AudioStandard::AudioSamplingRate aRate = AudioStandard::SAMPLE_RATE_8000;
-    FALSE_RETURN_V_MSG_E(AuCapturePlugin::SampleRateNum2Enum(sampleRate, aRate), false, "sample rate " PUBLIC_LOG_U32
-                         "not supported", sampleRate);
+    FALSE_RETURN_V_MSG_E(AuCapturePlugin::SampleRateNum2Enum(sampleRate, aRate), false,
+        "sample rate " PUBLIC_LOG_U32 "not supported", sampleRate);
     for (const auto& rate : AudioStandard::AudioCapturer::GetSupportedSamplingRates()) {
         if (rate == sampleRate) {
             capturerParams_.samplingRate = rate;
@@ -314,8 +314,8 @@ bool AudioCapturePlugin::AssignChannelNumIfSupported(const ValueType& value)
         return false;
     }
     AudioStandard::AudioChannel aChannel = AudioStandard::MONO;
-    FALSE_RETURN_V_MSG_E(AuCapturePlugin::ChannelNumNum2Enum(channelNum, aChannel), false, "Channel num "
-                         PUBLIC_LOG_U32 "not supported", channelNum);
+    FALSE_RETURN_V_MSG_E(AuCapturePlugin::ChannelNumNum2Enum(channelNum, aChannel), false,
+        "Channel num " PUBLIC_LOG_U32 "not supported", channelNum);
     for (const auto& channel : AudioStandard::AudioCapturer::GetSupportedChannels()) {
         if (channel == channelNum) {
             capturerParams_.audioChannel = channel;
@@ -327,12 +327,12 @@ bool AudioCapturePlugin::AssignChannelNumIfSupported(const ValueType& value)
 
 bool AudioCapturePlugin::AssignSampleFmtIfSupported(const ValueType& value)
 {
-    FALSE_RETURN_V_MSG_E(Plugin::Any::IsSameTypeWith<AudioSampleFormat>(value), false,
-                         "Check sample format value fail.");
+    FALSE_RETURN_V_MSG_E(
+        Plugin::Any::IsSameTypeWith<AudioSampleFormat>(value), false, "Check sample format value fail.");
     AudioSampleFormat sampleFormat = AnyCast<AudioSampleFormat>(value);
     AudioStandard::AudioSampleFormat aFmt = AudioStandard::AudioSampleFormat::INVALID_WIDTH;
     FALSE_RETURN_V_MSG_E(AuCapturePlugin::PluginFmt2SampleFmt(sampleFormat, aFmt), false,
-                         "sample format " PUBLIC_LOG_U8 " not supported", static_cast<uint8_t>(sampleFormat));
+        "sample format " PUBLIC_LOG_U8 " not supported", static_cast<uint8_t>(sampleFormat));
     for (const auto& fmt : AudioStandard::AudioCapturer::GetSupportedFormats()) {
         if (fmt == aFmt) {
             capturerParams_.audioSampleFormat = fmt;
@@ -347,12 +347,12 @@ Status AudioCapturePlugin::SetParameter(Tag tag, const ValueType& value)
     switch (tag) {
         case Tag::AUDIO_SAMPLE_RATE: {
             FALSE_RETURN_V_MSG_E(AssignSampleRateIfSupported(value), Status::ERROR_INVALID_PARAMETER,
-                                 "SampleRate is unsupported by audiocapturer");
+                "SampleRate is unsupported by audiocapturer");
             break;
         }
         case Tag::AUDIO_CHANNELS: {
             FALSE_RETURN_V_MSG_E(AssignChannelNumIfSupported(value), Status::ERROR_INVALID_PARAMETER,
-                                 "ChannelNum is unsupported by audiocapturer");
+                "ChannelNum is unsupported by audiocapturer");
             break;
         }
         case Tag::MEDIA_BITRATE: {
@@ -364,7 +364,7 @@ Status AudioCapturePlugin::SetParameter(Tag tag, const ValueType& value)
         }
         case Tag::AUDIO_SAMPLE_FORMAT: {
             FALSE_RETURN_V_MSG_E(AssignSampleFmtIfSupported(value), Status::ERROR_INVALID_PARAMETER,
-                                 "SampleFormat is unsupported by audiocapturer");
+                "SampleFormat is unsupported by audiocapturer");
             break;
         }
         case Tag::APP_TOKEN_ID: {

@@ -29,51 +29,51 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-constexpr const char *MOCK_NETWORKCREATEPHYSICAL_API = "NetworkCreatePhysical";
-constexpr const char *MOCK_NETWORKDESTROY_API = "NetworkDestroy";
-constexpr const char *MOCK_NETWORKADDINTERFACE_API = "NetworkAddInterface";
-constexpr const char *MOCK_NETWORKREMOVEINTERFACE_API = "NetworkRemoveInterface";
-constexpr const char *MOCK_NETWORKADDROUTE_API = "NetworkAddRoute";
-constexpr const char *MOCK_NETWORKREMOVEROUTE_API = "NetworkRemoveRoute";
-constexpr const char *MOCK_SETINTERFACEDOWN_API = "SetInterfaceDown";
-constexpr const char *MOCK_SETINTERFACEUP_API = "SetInterfaceUp";
-constexpr const char *MOCK_INTERFACECLEARADDRS_API = "ClearInterfaceAddrs";
-constexpr const char *MOCK_INTERFACEGETMTU_API = "GetInterfaceMtu";
-constexpr const char *MOCK_INTERFACESETMTU_API = "SetInterfaceMtu";
-constexpr const char *MOCK_INTERFACEADDADDRESS_API = "AddInterfaceAddress";
-constexpr const char *MOCK_INTERFACEDELADDRESS_API = "DelInterfaceAddress";
-constexpr const char *MOCK_SETRESOLVERCONFIG_API = "SetResolverConfig";
-constexpr const char *MOCK_GETRESOLVERICONFIG_API = "GetResolverConfig";
-constexpr const char *MOCK_CREATENETWORKCACHE_API = "CreateNetworkCache";
-constexpr const char *MOCK_DESTROYNETWORKCACHE_API = "DestroyNetworkCache";
-constexpr const char *MOCK_GETCELLULARRXBYTES_API = "GetCellularRxBytes";
-constexpr const char *MOCK_GETCELLULARTXBYTES_API = "GetCellularTxBytes";
-constexpr const char *MOCK_GETALLRXBYTES_API = "GetAllRxBytes";
-constexpr const char *MOCK_GETALLTXBYTES_API = "GetAllTxBytes";
-constexpr const char *MOCK_GETUIDRXBYTES_API = "GetUidRxBytes";
-constexpr const char *MOCK_GETUIDTXBYTES_API = "GetUidTxBytes";
-constexpr const char *MOCK_GETUIDONIFACERXBYTES_API = "GetUidOnIfaceRxBytes";
-constexpr const char *MOCK_GETUIDONIFACETXBYTES_API = "GetUidOnIfaceTxBytes";
-constexpr const char *MOCK_GETIFACERXBYTES_API = "GetIfaceRxBytes";
-constexpr const char *MOCK_GETIFACETXBYTES_API = "GetIfaceTxBytes";
-constexpr const char *MOCK_INTERFACEGETLIST_API = "InterfaceGetList";
-constexpr const char *MOCK_UIDGETLIST_API = "UidGetList";
-constexpr const char *MOCK_GETIFACERXPACKETS_API = "GetIfaceRxPackets";
-constexpr const char *MOCK_GETIFACETXPACKETS_API = "GetIfaceTxPackets";
-constexpr const char *MOCK_SETDEFAULTNETWORK_API = "SetDefaultNetWork";
-constexpr const char *MOCK_CLEARDEFAULTNETWORK_API = "ClearDefaultNetWorkNetId";
-constexpr const char *MOCK_BINDSOCKET_API = "BindSocket";
-constexpr const char *MOCK_SHAREDNSSET_API = "ShareDnsSet";
-constexpr const char *MOCK_REGISTERNETSYSNOTIFYCALLBACK_API = "RegisterNetsysNotifyCallback";
-constexpr const char *MOCK_BINDNETWORKSERVICEVPN_API = "BindNetworkServiceVpn";
-constexpr const char *MOCK_ENABLEVIRTUALNETIFACECARD_API = "EnableVirtualNetIfaceCard";
-constexpr const char *MOCK_SETIPADDRESS_API = "SetIpAddress";
-constexpr const char *MOCK_SETBLOCKING_API = "SetBlocking";
-constexpr const char *MOCK_STARTDHCPCLIENT_API = "StartDhcpClient";
-constexpr const char *MOCK_STOPDHCPCLIENT_API = "StopDhcpClient";
-constexpr const char *MOCK_REGISTERNOTIFYCALLBACK_API = "RegisterNotifyCallback";
-constexpr const char *MOCK_STARTDHCPSERVICE_API = "StartDhcpService";
-constexpr const char *MOCK_STOPDHCPSERVICE_API = "StopDhcpService";
+constexpr const char* MOCK_NETWORKCREATEPHYSICAL_API = "NetworkCreatePhysical";
+constexpr const char* MOCK_NETWORKDESTROY_API = "NetworkDestroy";
+constexpr const char* MOCK_NETWORKADDINTERFACE_API = "NetworkAddInterface";
+constexpr const char* MOCK_NETWORKREMOVEINTERFACE_API = "NetworkRemoveInterface";
+constexpr const char* MOCK_NETWORKADDROUTE_API = "NetworkAddRoute";
+constexpr const char* MOCK_NETWORKREMOVEROUTE_API = "NetworkRemoveRoute";
+constexpr const char* MOCK_SETINTERFACEDOWN_API = "SetInterfaceDown";
+constexpr const char* MOCK_SETINTERFACEUP_API = "SetInterfaceUp";
+constexpr const char* MOCK_INTERFACECLEARADDRS_API = "ClearInterfaceAddrs";
+constexpr const char* MOCK_INTERFACEGETMTU_API = "GetInterfaceMtu";
+constexpr const char* MOCK_INTERFACESETMTU_API = "SetInterfaceMtu";
+constexpr const char* MOCK_INTERFACEADDADDRESS_API = "AddInterfaceAddress";
+constexpr const char* MOCK_INTERFACEDELADDRESS_API = "DelInterfaceAddress";
+constexpr const char* MOCK_SETRESOLVERCONFIG_API = "SetResolverConfig";
+constexpr const char* MOCK_GETRESOLVERICONFIG_API = "GetResolverConfig";
+constexpr const char* MOCK_CREATENETWORKCACHE_API = "CreateNetworkCache";
+constexpr const char* MOCK_DESTROYNETWORKCACHE_API = "DestroyNetworkCache";
+constexpr const char* MOCK_GETCELLULARRXBYTES_API = "GetCellularRxBytes";
+constexpr const char* MOCK_GETCELLULARTXBYTES_API = "GetCellularTxBytes";
+constexpr const char* MOCK_GETALLRXBYTES_API = "GetAllRxBytes";
+constexpr const char* MOCK_GETALLTXBYTES_API = "GetAllTxBytes";
+constexpr const char* MOCK_GETUIDRXBYTES_API = "GetUidRxBytes";
+constexpr const char* MOCK_GETUIDTXBYTES_API = "GetUidTxBytes";
+constexpr const char* MOCK_GETUIDONIFACERXBYTES_API = "GetUidOnIfaceRxBytes";
+constexpr const char* MOCK_GETUIDONIFACETXBYTES_API = "GetUidOnIfaceTxBytes";
+constexpr const char* MOCK_GETIFACERXBYTES_API = "GetIfaceRxBytes";
+constexpr const char* MOCK_GETIFACETXBYTES_API = "GetIfaceTxBytes";
+constexpr const char* MOCK_INTERFACEGETLIST_API = "InterfaceGetList";
+constexpr const char* MOCK_UIDGETLIST_API = "UidGetList";
+constexpr const char* MOCK_GETIFACERXPACKETS_API = "GetIfaceRxPackets";
+constexpr const char* MOCK_GETIFACETXPACKETS_API = "GetIfaceTxPackets";
+constexpr const char* MOCK_SETDEFAULTNETWORK_API = "SetDefaultNetWork";
+constexpr const char* MOCK_CLEARDEFAULTNETWORK_API = "ClearDefaultNetWorkNetId";
+constexpr const char* MOCK_BINDSOCKET_API = "BindSocket";
+constexpr const char* MOCK_SHAREDNSSET_API = "ShareDnsSet";
+constexpr const char* MOCK_REGISTERNETSYSNOTIFYCALLBACK_API = "RegisterNetsysNotifyCallback";
+constexpr const char* MOCK_BINDNETWORKSERVICEVPN_API = "BindNetworkServiceVpn";
+constexpr const char* MOCK_ENABLEVIRTUALNETIFACECARD_API = "EnableVirtualNetIfaceCard";
+constexpr const char* MOCK_SETIPADDRESS_API = "SetIpAddress";
+constexpr const char* MOCK_SETBLOCKING_API = "SetBlocking";
+constexpr const char* MOCK_STARTDHCPCLIENT_API = "StartDhcpClient";
+constexpr const char* MOCK_STOPDHCPCLIENT_API = "StopDhcpClient";
+constexpr const char* MOCK_REGISTERNOTIFYCALLBACK_API = "RegisterNotifyCallback";
+constexpr const char* MOCK_STARTDHCPSERVICE_API = "StartDhcpService";
+constexpr const char* MOCK_STOPDHCPSERVICE_API = "StopDhcpService";
 
 class MockNetsysNativeClient {
 public:
@@ -82,7 +82,7 @@ public:
     void Init();
 
     void RegisterMockApi();
-    bool CheckMockApi(const std::string &api);
+    bool CheckMockApi(const std::string& api);
 
     /**
      * @brief Create a physical network
@@ -108,7 +108,7 @@ public:
      * @param iface Network port device name
      * @return Return the return value of the netsys interface call
      */
-    int32_t NetworkAddInterface(int32_t netId, const std::string &iface, NetBearType netBearerType);
+    int32_t NetworkAddInterface(int32_t netId, const std::string& iface, NetBearType netBearerType);
 
     /**
      * @brief Delete network port device
@@ -117,7 +117,7 @@ public:
      * @param iface Network port device name
      * @return Return the return value of the netsys interface call
      */
-    int32_t NetworkRemoveInterface(int32_t netId, const std::string &iface);
+    int32_t NetworkRemoveInterface(int32_t netId, const std::string& iface);
 
     /**
      * @brief Add route
@@ -128,8 +128,8 @@ public:
      * @param nextHop Next hop address
      * @return Return the return value of the netsys interface call
      */
-    int32_t NetworkAddRoute(int32_t netId, const std::string &ifName, const std::string &destination,
-        const std::string &nextHop);
+    int32_t NetworkAddRoute(
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop);
 
     /**
      * @brief Remove route
@@ -140,8 +140,8 @@ public:
      * @param nextHop Next hop address
      * @return Return the return value of the netsys interface call
      */
-    int32_t NetworkRemoveRoute(int32_t netId, const std::string &ifName, const std::string &destination,
-        const std::string &nextHop);
+    int32_t NetworkRemoveRoute(
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop);
 
     /**
      * @brief Turn off the device
@@ -149,7 +149,7 @@ public:
      * @param iface Network port device name
      * @return Return the result of this action
      */
-    int32_t SetInterfaceDown(const std::string &iface);
+    int32_t SetInterfaceDown(const std::string& iface);
 
     /**
      * @brief Turn on the device
@@ -157,14 +157,14 @@ public:
      * @param iface Network port device name
      * @return Return the result of this action
      */
-    int32_t SetInterfaceUp(const std::string &iface);
+    int32_t SetInterfaceUp(const std::string& iface);
 
     /**
      * @brief Clear the network interface ip address
      *
      * @param ifName Network port device name
      */
-    void ClearInterfaceAddrs(const std::string &ifName);
+    void ClearInterfaceAddrs(const std::string& ifName);
 
     /**
      * @brief Obtain mtu from the network interface device
@@ -172,7 +172,7 @@ public:
      * @param ifName Network port device name
      * @return Return the return value of the netsys interface call
      */
-    int32_t GetInterfaceMtu(const std::string &ifName);
+    int32_t GetInterfaceMtu(const std::string& ifName);
 
     /**
      * @brief Set mtu to network interface device
@@ -181,7 +181,7 @@ public:
      * @param mtu
      * @return Return the return value of the netsys interface call
      */
-    int32_t SetInterfaceMtu(const std::string &ifName, int32_t mtu);
+    int32_t SetInterfaceMtu(const std::string& ifName, int32_t mtu);
 
     /**
      * @brief Add ip address
@@ -191,7 +191,7 @@ public:
      * @param prefixLength  subnet mask
      * @return Return the return value of the netsys interface call
      */
-    int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength);
+    int32_t AddInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength);
 
     /**
      * @brief Delete ip address
@@ -201,7 +201,7 @@ public:
      * @param prefixLength subnet mask
      * @return Return the return value of the netsys interface call
      */
-    int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength);
+    int32_t DelInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength);
 
     /**
      * @brief Set dns
@@ -214,7 +214,7 @@ public:
      * @return Return the return value of the netsys interface call
      */
     int32_t SetResolverConfig(uint16_t netId, uint16_t baseTimeoutMsec, uint8_t retryCount,
-        const std::vector<std::string> &servers, const std::vector<std::string> &domains);
+        const std::vector<std::string>& servers, const std::vector<std::string>& domains);
     /**
      * @brief Get dns server param info
      *
@@ -225,8 +225,8 @@ public:
      * @param retryCount
      * @return Return the return value of the netsys interface call
      */
-    int32_t GetResolverConfig(uint16_t netId, std::vector<std::string> &servers,
-        std::vector<std::string> &domains, uint16_t &baseTimeoutMsec, uint8_t &retryCount);
+    int32_t GetResolverConfig(uint16_t netId, std::vector<std::string>& servers, std::vector<std::string>& domains,
+        uint16_t& baseTimeoutMsec, uint8_t& retryCount);
 
     /**
      * @brief Create dns cache before set dns
@@ -295,7 +295,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of received bytes.
      */
-    int64_t GetUidOnIfaceRxBytes(uint32_t uid, const std::string &interfaceName);
+    int64_t GetUidOnIfaceRxBytes(uint32_t uid, const std::string& interfaceName);
 
     /**
      * @brief Obtains the bytes sent through a specified UID on Iface.
@@ -304,7 +304,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of sent bytes.
      */
-    int64_t GetUidOnIfaceTxBytes(uint32_t uid, const std::string &interfaceName);
+    int64_t GetUidOnIfaceTxBytes(uint32_t uid, const std::string& interfaceName);
 
     /**
      * @brief Obtains the bytes received through a specified NIC.
@@ -312,7 +312,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of received bytes.
      */
-    int64_t GetIfaceRxBytes(const std::string &interfaceName);
+    int64_t GetIfaceRxBytes(const std::string& interfaceName);
 
     /**
      * @brief Obtains the bytes sent through a specified NIC.
@@ -320,7 +320,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of sent bytes.
      */
-    int64_t GetIfaceTxBytes(const std::string &interfaceName);
+    int64_t GetIfaceTxBytes(const std::string& interfaceName);
 
     /**
      * @brief Obtains the NIC list.
@@ -342,7 +342,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of received packets.
      */
-    int64_t GetIfaceRxPackets(const std::string &interfaceName);
+    int64_t GetIfaceRxPackets(const std::string& interfaceName);
 
     /**
      * @brief Obtains the packets sent through a specified NIC.
@@ -350,21 +350,21 @@ public:
      * @param iface The name of the interface.
      * @return The number of sent packets.
      */
-    int64_t GetIfaceTxPackets(const std::string &interfaceName);
+    int64_t GetIfaceTxPackets(const std::string& interfaceName);
 
     /**
      * @brief  set default network.
      *
      * @return Return the return value of the netsys interface call
      */
-    int32_t  SetDefaultNetWork(int32_t   netId);
+    int32_t SetDefaultNetWork(int32_t netId);
 
     /**
      * @brief clear default network netId.
      *
      * @return Return the return value of the netsys interface call
      */
-    int32_t  ClearDefaultNetWorkNetId();
+    int32_t ClearDefaultNetWorkNetId();
 
     /**
      * @brief Obtains the NIC list.
@@ -390,7 +390,7 @@ public:
      * @param callback callbackfuction class
      * @return Return the return value of the netsys interface call.
      */
-    int32_t RegisterNetsysNotifyCallback(const NetsysNotifyCallback &callback);
+    int32_t RegisterNetsysNotifyCallback(const NetsysNotifyCallback& callback);
 
     /**
      * @brief protect tradition network to connect VPN.
@@ -407,7 +407,7 @@ public:
      * @param ifRequest interface request
      * @return Return the return value of the netsys interface call.
      */
-    int32_t EnableVirtualNetIfaceCard(int32_t socketFd, struct ifreq &ifRequest, int32_t &ifaceFd);
+    int32_t EnableVirtualNetIfaceCard(int32_t socketFd, struct ifreq& ifRequest, int32_t& ifaceFd);
 
     /**
      * @brief Set ip address.
@@ -418,7 +418,7 @@ public:
      * @param ifRequest interface request
      * @return Return the return value of the netsys interface call.
      */
-    int32_t SetIpAddress(int32_t socketFd, const std::string &ipAddress, int32_t prefixLen, struct ifreq &ifRequest);
+    int32_t SetIpAddress(int32_t socketFd, const std::string& ipAddress, int32_t prefixLen, struct ifreq& ifRequest);
 
     /**
      * @brief Set network blocking.
@@ -429,13 +429,13 @@ public:
      */
     int32_t SetBlocking(int32_t ifaceFd, bool isBlock);
     /**
-    * @brief Start Dhcp Client.
-    *
-    * @param iface interface file description
-    * @param bIpv6 network blocking
-    * @return.
-    */
-    int32_t StartDhcpClient(const std::string &iface, bool bIpv6);
+     * @brief Start Dhcp Client.
+     *
+     * @param iface interface file description
+     * @param bIpv6 network blocking
+     * @return.
+     */
+    int32_t StartDhcpClient(const std::string& iface, bool bIpv6);
     /**
      * @brief Stop Dhcp Client.
      *
@@ -443,13 +443,13 @@ public:
      * @param bIpv6 network blocking
      * @return .
      */
-    int32_t StopDhcpClient(const std::string &iface, bool bIpv6);
+    int32_t StopDhcpClient(const std::string& iface, bool bIpv6);
     /**
-    * @brief Register Notify Callback
-    *
-    * @param callback
-    * @return .
-    */
+     * @brief Register Notify Callback
+     *
+     * @param callback
+     * @return .
+     */
     int32_t RegisterCallback(sptr<NetsysControllerCallback> callback);
     /**
      * @brief start dhcpservice.
@@ -458,7 +458,7 @@ public:
      * @param ipv4addr ipv4 addr
      * @return Return the return value of the netsys interface call.
      */
-    int32_t StartDhcpService(const std::string &iface, const std::string &ipv4addr);
+    int32_t StartDhcpService(const std::string& iface, const std::string& ipv4addr);
 
     /**
      * @brief stop dhcpservice.
@@ -466,15 +466,16 @@ public:
      * @param iface interface name
      * @return Return the return value of the netsys interface call.
      */
-    int32_t StopDhcpService(const std::string &iface);
+    int32_t StopDhcpService(const std::string& iface);
 
-    int32_t SetIpv6PrivacyExtensions(const std::string &interfaceName, const uint32_t on);
-    int32_t SetEnableIpv6(const std::string &interfaceName, const uint32_t on);
+    int32_t SetIpv6PrivacyExtensions(const std::string& interfaceName, const uint32_t on);
+    int32_t SetEnableIpv6(const std::string& interfaceName, const uint32_t on);
+
 private:
-    int64_t GetIfaceBytes(const std::string &interfaceName, const std::string &filename);
-    int64_t GetAllBytes(const std::string &filename);
-    int32_t AddRoute(const std::string &ip, const std::string &mask, const std::string &gateWay,
-        const std::string &devName);
+    int64_t GetIfaceBytes(const std::string& interfaceName, const std::string& filename);
+    int64_t GetAllBytes(const std::string& filename);
+    int32_t AddRoute(
+        const std::string& ip, const std::string& mask, const std::string& gateWay, const std::string& devName);
 
 private:
     std::unordered_set<std::string> mockApi_;

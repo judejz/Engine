@@ -21,8 +21,8 @@
 #include "relational_schema_object.h"
 
 namespace DistributedDB {
-int DataTransformer::TransformTableData(const TableDataWithLog &tableDataWithLog,
-    const std::vector<FieldInfo> &fieldInfoList, std::vector<DataItem> &dataItems)
+int DataTransformer::TransformTableData(const TableDataWithLog& tableDataWithLog,
+    const std::vector<FieldInfo>& fieldInfoList, std::vector<DataItem>& dataItems)
 {
     if (tableDataWithLog.dataList.empty()) {
         return E_OK;
@@ -38,13 +38,13 @@ int DataTransformer::TransformTableData(const TableDataWithLog &tableDataWithLog
     return E_OK;
 }
 
-int DataTransformer::TransformDataItem(const std::vector<DataItem> &dataItems,
-    const std::vector<FieldInfo> &remoteFieldInfo, OptTableDataWithLog &tableDataWithLog)
+int DataTransformer::TransformDataItem(const std::vector<DataItem>& dataItems,
+    const std::vector<FieldInfo>& remoteFieldInfo, OptTableDataWithLog& tableDataWithLog)
 {
     if (dataItems.empty()) {
         return E_OK;
     }
-    for (const DataItem &dataItem : dataItems) {
+    for (const DataItem& dataItem : dataItems) {
         OptRowDataWithLog dataWithLog;
         int errCode = DeSerializeDataItem(dataItem, dataWithLog, remoteFieldInfo);
         if (errCode != E_OK) {
@@ -55,14 +55,14 @@ int DataTransformer::TransformDataItem(const std::vector<DataItem> &dataItems,
     return E_OK;
 }
 
-int DataTransformer::SerializeDataItem(const RowDataWithLog &data,
-    const std::vector<FieldInfo> &fieldInfo, DataItem &dataItem)
+int DataTransformer::SerializeDataItem(
+    const RowDataWithLog& data, const std::vector<FieldInfo>& fieldInfo, DataItem& dataItem)
 {
     int errCode = SerializeValue(dataItem.value, data.rowData, fieldInfo);
     if (errCode != E_OK) {
         return errCode;
     }
-    const LogInfo &logInfo = data.logInfo;
+    const LogInfo& logInfo = data.logInfo;
     dataItem.timestamp = logInfo.timestamp;
     dataItem.dev = logInfo.device;
     dataItem.origDev = logInfo.originDev;
@@ -72,8 +72,8 @@ int DataTransformer::SerializeDataItem(const RowDataWithLog &data,
     return E_OK;
 }
 
-int DataTransformer::DeSerializeDataItem(const DataItem &dataItem, OptRowDataWithLog &data,
-    const std::vector<FieldInfo> &remoteFieldInfo)
+int DataTransformer::DeSerializeDataItem(
+    const DataItem& dataItem, OptRowDataWithLog& data, const std::vector<FieldInfo>& remoteFieldInfo)
 {
     if ((dataItem.flag & DataItem::DELETE_FLAG) == 0 &&
         (dataItem.flag & DataItem::REMOTE_DEVICE_DATA_MISS_QUERY) == 0) {
@@ -83,7 +83,7 @@ int DataTransformer::DeSerializeDataItem(const DataItem &dataItem, OptRowDataWit
         }
     }
 
-    LogInfo &logInfo = data.logInfo;
+    LogInfo& logInfo = data.logInfo;
     logInfo.timestamp = dataItem.timestamp;
     logInfo.device = dataItem.dev;
     logInfo.originDev = dataItem.origDev;
@@ -93,7 +93,7 @@ int DataTransformer::DeSerializeDataItem(const DataItem &dataItem, OptRowDataWit
     return E_OK;
 }
 
-uint32_t DataTransformer::CalDataValueLength(const DataValue &dataValue)
+uint32_t DataTransformer::CalDataValueLength(const DataValue& dataValue)
 {
     switch (dataValue.GetType()) {
         case StorageType::STORAGE_TYPE_NULL:
@@ -127,12 +127,12 @@ uint32_t DataTransformer::CalDataValueLength(const DataValue &dataValue)
 }
 
 namespace {
-int SerializeNullValue(const DataValue &dataValue, Parcel &parcel)
+int SerializeNullValue(const DataValue& dataValue, Parcel& parcel)
 {
     return parcel.WriteUInt32(0u);
 }
 
-int DeSerializeNullValue(DataValue &dataValue, Parcel &parcel)
+int DeSerializeNullValue(DataValue& dataValue, Parcel& parcel)
 {
     uint32_t dataLength = -1;
     (void)parcel.ReadUInt32(dataLength);
@@ -143,14 +143,14 @@ int DeSerializeNullValue(DataValue &dataValue, Parcel &parcel)
     return E_OK;
 }
 
-int SerializeIntValue(const DataValue &dataValue, Parcel &parcel)
+int SerializeIntValue(const DataValue& dataValue, Parcel& parcel)
 {
     int64_t val = 0;
     (void)dataValue.GetInt64(val);
     return parcel.WriteInt64(val);
 }
 
-int DeSerializeIntValue(DataValue &dataValue, Parcel &parcel)
+int DeSerializeIntValue(DataValue& dataValue, Parcel& parcel)
 {
     int64_t val = 0;
     (void)parcel.ReadInt64(val);
@@ -161,14 +161,14 @@ int DeSerializeIntValue(DataValue &dataValue, Parcel &parcel)
     return E_OK;
 }
 
-int SerializeDoubleValue(const DataValue &dataValue, Parcel &parcel)
+int SerializeDoubleValue(const DataValue& dataValue, Parcel& parcel)
 {
     double val = 0;
     (void)dataValue.GetDouble(val);
     return parcel.WriteDouble(val);
 }
 
-int DeSerializeDoubleValue(DataValue &dataValue, Parcel &parcel)
+int DeSerializeDoubleValue(DataValue& dataValue, Parcel& parcel)
 {
     double val = 0;
     (void)parcel.ReadDouble(val);
@@ -179,7 +179,7 @@ int DeSerializeDoubleValue(DataValue &dataValue, Parcel &parcel)
     return E_OK;
 }
 
-int SerializeBlobValue(const DataValue &dataValue, Parcel &parcel)
+int SerializeBlobValue(const DataValue& dataValue, Parcel& parcel)
 {
     Blob val;
     (void)dataValue.GetBlob(val);
@@ -189,19 +189,19 @@ int SerializeBlobValue(const DataValue &dataValue, Parcel &parcel)
         return errCode;
     }
     if (size != 0u) {
-        errCode = parcel.WriteBlob(reinterpret_cast<const char *>(val.GetData()), size);
+        errCode = parcel.WriteBlob(reinterpret_cast<const char*>(val.GetData()), size);
     }
     return errCode;
 }
 
-int DeSerializeBlobByType(DataValue &dataValue, Parcel &parcel, StorageType type)
+int DeSerializeBlobByType(DataValue& dataValue, Parcel& parcel, StorageType type)
 {
     uint32_t blobLength = 0;
     (void)parcel.ReadUInt32(blobLength);
     if (blobLength >= DBConstant::MAX_VALUE_SIZE || parcel.IsError()) { // One blob cannot be over one value size.
         return -E_PARSE_FAIL;
     }
-    char *array = nullptr;
+    char* array = nullptr;
     if (blobLength != 0u) {
         array = new (std::nothrow) char[blobLength]();
         if (array == nullptr) {
@@ -209,46 +209,49 @@ int DeSerializeBlobByType(DataValue &dataValue, Parcel &parcel, StorageType type
         }
         (void)parcel.ReadBlob(array, blobLength);
         if (parcel.IsError()) {
-            delete []array;
+            delete[] array;
             return -E_PARSE_FAIL;
         }
     }
 
     int errCode = -E_NOT_SUPPORT;
     if (type == StorageType::STORAGE_TYPE_TEXT) {
-        errCode = dataValue.SetText(reinterpret_cast<const uint8_t *>(array), blobLength);
+        errCode = dataValue.SetText(reinterpret_cast<const uint8_t*>(array), blobLength);
     } else if (type == StorageType::STORAGE_TYPE_BLOB) {
         Blob val;
-        errCode = val.WriteBlob(reinterpret_cast<const uint8_t *>(array), blobLength);
+        errCode = val.WriteBlob(reinterpret_cast<const uint8_t*>(array), blobLength);
         if (errCode == E_OK) {
             errCode = dataValue.SetBlob(val);
         }
     }
-    delete []array;
+    delete[] array;
     return errCode;
 }
 
-int DeSerializeBlobValue(DataValue &dataValue, Parcel &parcel)
+int DeSerializeBlobValue(DataValue& dataValue, Parcel& parcel)
 {
     return DeSerializeBlobByType(dataValue, parcel, StorageType::STORAGE_TYPE_BLOB);
 }
 
-int SerializeTextValue(const DataValue &dataValue, Parcel &parcel)
+int SerializeTextValue(const DataValue& dataValue, Parcel& parcel)
 {
     return SerializeBlobValue(dataValue, parcel);
 }
 
-int DeSerializeTextValue(DataValue &dataValue, Parcel &parcel)
+int DeSerializeTextValue(DataValue& dataValue, Parcel& parcel)
 {
     return DeSerializeBlobByType(dataValue, parcel, StorageType::STORAGE_TYPE_TEXT);
 }
-}
+} // namespace
 
-int DataTransformer::SerializeDataValue(const DataValue &dataValue, Parcel &parcel)
+int DataTransformer::SerializeDataValue(const DataValue& dataValue, Parcel& parcel)
 {
     static const std::function<int(const DataValue&, Parcel&)> funcs[] = {
-        SerializeNullValue, SerializeIntValue,
-        SerializeDoubleValue, SerializeTextValue, SerializeBlobValue,
+        SerializeNullValue,
+        SerializeIntValue,
+        SerializeDoubleValue,
+        SerializeTextValue,
+        SerializeBlobValue,
     };
     StorageType type = dataValue.GetType();
     parcel.WriteUInt32(static_cast<uint32_t>(type));
@@ -259,11 +262,14 @@ int DataTransformer::SerializeDataValue(const DataValue &dataValue, Parcel &parc
     return funcs[static_cast<uint32_t>(type) - 1](dataValue, parcel);
 }
 
-int DataTransformer::DeserializeDataValue(DataValue &dataValue, Parcel &parcel)
+int DataTransformer::DeserializeDataValue(DataValue& dataValue, Parcel& parcel)
 {
     static const std::function<int(DataValue&, Parcel&)> funcs[] = {
-        DeSerializeNullValue, DeSerializeIntValue,
-        DeSerializeDoubleValue, DeSerializeTextValue, DeSerializeBlobValue,
+        DeSerializeNullValue,
+        DeSerializeIntValue,
+        DeSerializeDoubleValue,
+        DeSerializeTextValue,
+        DeSerializeBlobValue,
     };
     uint32_t type = 0;
     parcel.ReadUInt32(type);
@@ -275,7 +281,7 @@ int DataTransformer::DeserializeDataValue(DataValue &dataValue, Parcel &parcel)
     return funcs[type - 1](dataValue, parcel);
 }
 
-int DataTransformer::SerializeValue(Value &value, const RowData &rowData, const std::vector<FieldInfo> &fieldInfoList)
+int DataTransformer::SerializeValue(Value& value, const RowData& rowData, const std::vector<FieldInfo>& fieldInfoList)
 {
     if (rowData.size() != fieldInfoList.size()) {
         LOGE("[DataTransformer][SerializeValue] unequal field counts!");
@@ -284,7 +290,7 @@ int DataTransformer::SerializeValue(Value &value, const RowData &rowData, const 
 
     uint64_t totalLength = Parcel::GetUInt64Len(); // first record field count
     for (uint32_t i = 0; i < rowData.size(); ++i) {
-        const auto &dataValue = rowData[i];
+        const auto& dataValue = rowData[i];
         totalLength += Parcel::GetUInt32Len(); // For save the dataValue's type.
         uint32_t dataLength = CalDataValueLength(dataValue);
         totalLength += dataLength;
@@ -299,7 +305,7 @@ int DataTransformer::SerializeValue(Value &value, const RowData &rowData, const 
     }
     Parcel parcel(value.data(), value.size());
     (void)parcel.WriteUInt64(rowData.size());
-    for (const auto &dataValue : rowData) {
+    for (const auto& dataValue : rowData) {
         int errCode = SerializeDataValue(dataValue, parcel);
         if (errCode != E_OK) {
             value.clear();
@@ -309,10 +315,10 @@ int DataTransformer::SerializeValue(Value &value, const RowData &rowData, const 
     return E_OK;
 }
 
-int DataTransformer::DeSerializeValue(const Value &value, OptRowData &optionalData,
-    const std::vector<FieldInfo> &remoteFieldInfo)
+int DataTransformer::DeSerializeValue(
+    const Value& value, OptRowData& optionalData, const std::vector<FieldInfo>& remoteFieldInfo)
 {
-    Parcel parcel(const_cast<uint8_t *>(value.data()), value.size());
+    Parcel parcel(const_cast<uint8_t*>(value.data()), value.size());
     uint64_t fieldCount = 0;
     (void)parcel.ReadUInt64(fieldCount);
     if (fieldCount > DBConstant::MAX_COLUMN || parcel.IsError()) {

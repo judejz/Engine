@@ -22,7 +22,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE INetAddr final : public Parcelable {
     typedef enum {
         UNKNOWN = 0x00,
@@ -38,12 +38,12 @@ struct NET_SYMBOL_VISIBLE INetAddr final : public Parcelable {
     std::string hostName_;
     uint8_t port_ = 0;
 
-    bool operator==(const INetAddr &obj) const;
+    bool operator==(const INetAddr& obj) const;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<INetAddr> Unmarshalling(Parcel &parcel);
-    static bool Marshalling(Parcel &parcel, const sptr<INetAddr> &object);
-    std::string ToString(const std::string &tab) const;
+    bool Marshalling(Parcel& parcel) const override;
+    static sptr<INetAddr> Unmarshalling(Parcel& parcel);
+    static bool Marshalling(Parcel& parcel, const sptr<INetAddr>& object);
+    std::string ToString(const std::string& tab) const;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

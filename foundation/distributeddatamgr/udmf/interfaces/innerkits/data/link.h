@@ -24,24 +24,25 @@ namespace UDMF {
 class API_EXPORT Link : public Text {
 public:
     Link();
-    explicit Link(const std::string &url);
-    explicit Link(const std::string &url, const std::string &description);
+    explicit Link(const std::string& url);
+    explicit Link(const std::string& url, const std::string& description);
     Link(UDType type, ValueType value);
 
     int64_t GetSize() override;
 
     std::string GetUrl() const;
-    void SetUrl(const std::string &url);
+    void SetUrl(const std::string& url);
     std::string GetDescription() const;
-    void SetDescription(const std::string &description);
+    void SetDescription(const std::string& description);
     ValueType GetValue() override;
 
-    static bool CheckValue(const ValueType &value);
+    static bool CheckValue(const ValueType& value);
+
 private:
     void InitObject();
 
-    constexpr static const char *URL = "url";
-    constexpr static const char *DESCRIPTION = "description";
+    constexpr static const char* URL = "url";
+    constexpr static const char* DESCRIPTION = "description";
     std::string url_;
     std::string description_;
 };

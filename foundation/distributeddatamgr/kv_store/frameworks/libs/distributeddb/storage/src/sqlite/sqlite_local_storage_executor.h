@@ -24,31 +24,31 @@
 namespace DistributedDB {
 class SQLiteLocalStorageExecutor : public SQLiteStorageExecutor {
 public:
-    SQLiteLocalStorageExecutor(sqlite3 *dbHandle, bool writable, bool isMemDb);
+    SQLiteLocalStorageExecutor(sqlite3* dbHandle, bool writable, bool isMemDb);
     ~SQLiteLocalStorageExecutor() override;
 
     // Delete the copy and assign constructors
     DISABLE_COPY_ASSIGN_MOVE(SQLiteLocalStorageExecutor);
 
-    int Get(const Key &key, Value &value) const;
+    int Get(const Key& key, Value& value) const;
 
     // Put the value to the sqlite database
-    int Put(const Key &key, const Value &value);
+    int Put(const Key& key, const Value& value);
 
     // Delete the value from the sqlite database
-    int Delete(const Key &key);
+    int Delete(const Key& key);
 
     // Clear all the data from the sqlite database
     int Clear();
 
     // Get all the data which have the prefix key from the sqlite database
-    int GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const;
+    int GetEntries(const Key& keyPrefix, std::vector<Entry>& entries) const;
 
     // Put the batch data to the sqlite database
-    int PutBatch(const std::vector<Entry> &entries);
+    int PutBatch(const std::vector<Entry>& entries);
 
     // Delete the batch data from the sqlite database according to the key from the set
-    int DeleteBatch(const std::vector<Key> &keys);
+    int DeleteBatch(const std::vector<Key>& keys);
 
     // Next step interface
     // Start the transaction

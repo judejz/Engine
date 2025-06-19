@@ -29,14 +29,14 @@ public:
     NetStatsCallbackStub();
     virtual ~NetStatsCallbackStub();
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
 private:
-    using NetStatsCallbackFunc = int32_t (NetStatsCallbackStub::*)(MessageParcel &, MessageParcel &);
+    using NetStatsCallbackFunc = int32_t (NetStatsCallbackStub::*)(MessageParcel&, MessageParcel&);
 
 private:
-    int32_t OnNetIfaceStatsChanged(MessageParcel &data, MessageParcel &reply);
-    int32_t OnNetUidStatsChanged(MessageParcel &data, MessageParcel &reply);
+    int32_t OnNetIfaceStatsChanged(MessageParcel& data, MessageParcel& reply);
+    int32_t OnNetUidStatsChanged(MessageParcel& data, MessageParcel& reply);
 
 private:
     std::map<uint32_t, NetStatsCallbackFunc> memberFuncMap_;

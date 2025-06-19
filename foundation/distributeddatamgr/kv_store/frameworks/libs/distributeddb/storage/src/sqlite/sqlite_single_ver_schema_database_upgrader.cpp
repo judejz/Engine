@@ -20,13 +20,12 @@
 #include "db_constant.h"
 
 namespace DistributedDB {
-SQLiteSingleVerSchemaDatabaseUpgrader::SQLiteSingleVerSchemaDatabaseUpgrader(sqlite3 *db,
-    const SchemaObject &newSchema, const SecurityOption &securityOpt, bool isMemDB)
+SQLiteSingleVerSchemaDatabaseUpgrader::SQLiteSingleVerSchemaDatabaseUpgrader(
+    sqlite3* db, const SchemaObject& newSchema, const SecurityOption& securityOpt, bool isMemDB)
     : SQLiteSingleVerDatabaseUpgrader(db, securityOpt, isMemDB), SingleVerSchemaDatabaseUpgrader(newSchema)
-{
-}
+{}
 
-int SQLiteSingleVerSchemaDatabaseUpgrader::GetDatabaseSchema(std::string &dbSchema) const
+int SQLiteSingleVerSchemaDatabaseUpgrader::GetDatabaseSchema(std::string& dbSchema) const
 {
     int errCode = SQLiteUtils::GetSchema(db_, dbSchema);
     if (errCode != E_OK && errCode != -E_NOT_FOUND) {
@@ -36,7 +35,7 @@ int SQLiteSingleVerSchemaDatabaseUpgrader::GetDatabaseSchema(std::string &dbSche
     return E_OK;
 }
 
-int SQLiteSingleVerSchemaDatabaseUpgrader::SetDatabaseSchema(const std::string &dbSchema)
+int SQLiteSingleVerSchemaDatabaseUpgrader::SetDatabaseSchema(const std::string& dbSchema)
 {
     int errCode = SQLiteUtils::SaveSchema(db_, dbSchema);
     if (errCode != E_OK) {
@@ -62,11 +61,11 @@ const std::string FUNC_NAME_GET_AMENDED_VALUE = "get_amended_value";
 // that after filtering at first, then call get_amended_value for each value of rowid later.
 // Finally we can only parse value the twice in get_amended_value.
 const std::string VALUE_UPGRADE_SQL = "UPDATE sync_data SET value=get_amended_value(value) "
-    "WHERE (flag&0x01=0) AND check_amend_value(value) != 0;";
+                                      "WHERE (flag&0x01=0) AND check_amend_value(value) != 0;";
 constexpr int USING_STR_LEN = -1;
 
-void CheckGetForJsonSchema(sqlite3_context *ctx, ValueUpgradeContext &context, const RawValue &inValue,
-    bool checkTrueGetFalse)
+void CheckGetForJsonSchema(
+    sqlite3_context* ctx, ValueUpgradeContext& context, const RawValue& inValue, bool checkTrueGetFalse)
 {
     ValueObject valueObj;
     int errCode = valueObj.Parse(inValue.first, inValue.first + inValue.second, context.schema.GetSkipSize());
@@ -107,8 +106,8 @@ void CheckGetForJsonSchema(sqlite3_context *ctx, ValueUpgradeContext &context, c
     }
 }
 
-void CheckGetForFlatBufferSchema(sqlite3_context *ctx, ValueUpgradeContext &context, const RawValue &inValue,
-    bool checkTrueGetFalse)
+void CheckGetForFlatBufferSchema(
+    sqlite3_context* ctx, ValueUpgradeContext& context, const RawValue& inValue, bool checkTrueGetFalse)
 {
     if (!checkTrueGetFalse) {
         sqlite3_result_error(ctx, "[SqlSingleSchemaUp][CheckGet] FlatBuffer value no need amend.", USING_STR_LEN);
@@ -126,19 +125,19 @@ void CheckGetForFlatBufferSchema(sqlite3_context *ctx, ValueUpgradeContext &cont
 }
 
 // SQLiteResult 0 for check_ok_no_amend, SQLiteResult not 0 for check_ok_and_amend, SQLiteResult error for check_fail
-void CheckValueOrGetAmendValue(sqlite3_context *ctx, int argc, sqlite3_value **argv, bool checkTrueGetFalse)
+void CheckValueOrGetAmendValue(sqlite3_context* ctx, int argc, sqlite3_value** argv, bool checkTrueGetFalse)
 {
     if (ctx == nullptr || argc != 1 || argv == nullptr) { // 1 parameters, which are value. Unlikely
         LOGE("[SqlSingleSchemaUp][CheckGet] Invalid parameter, argc=%d.", argc);
         return;
     }
-    auto context = static_cast<ValueUpgradeContext *>(sqlite3_user_data(ctx));
+    auto context = static_cast<ValueUpgradeContext*>(sqlite3_user_data(ctx));
     if (context == nullptr || !context->schema.IsSchemaValid()) { // Unlikely
         sqlite3_result_error(ctx, "[SqlSingleSchemaUp][CheckGet] No context or schema invalid.", USING_STR_LEN);
         LOGE("[SqlSingleSchemaUp][CheckGet] No context or schema invalid.");
         return;
     }
-    auto valueBlob = static_cast<const uint8_t *>(sqlite3_value_blob(argv[0]));
+    auto valueBlob = static_cast<const uint8_t*>(sqlite3_value_blob(argv[0]));
     int valueBlobLen = sqlite3_value_bytes(argv[0]);
     if ((valueBlob == nullptr) || (valueBlobLen <= 0)) { // Is delete record, Unlikely
         // Currently delete records are filtered out of value upgrade sql, so not allowed here.
@@ -148,9 +147,9 @@ void CheckValueOrGetAmendValue(sqlite3_context *ctx, int argc, sqlite3_value **a
     }
 
     if (context->schema.GetSchemaType() == SchemaType::JSON) {
-        CheckGetForJsonSchema(ctx, *context, RawValue{valueBlob, valueBlobLen}, checkTrueGetFalse);
+        CheckGetForJsonSchema(ctx, *context, RawValue { valueBlob, valueBlobLen }, checkTrueGetFalse);
     } else {
-        CheckGetForFlatBufferSchema(ctx, *context, RawValue{valueBlob, valueBlobLen}, checkTrueGetFalse);
+        CheckGetForFlatBufferSchema(ctx, *context, RawValue { valueBlob, valueBlobLen }, checkTrueGetFalse);
     }
     // Count only for non-delete value in check_func or get_func
     if (checkTrueGetFalse) {
@@ -160,31 +159,31 @@ void CheckValueOrGetAmendValue(sqlite3_context *ctx, int argc, sqlite3_value **a
     }
 }
 
-void CheckAmendValue(sqlite3_context *ctx, int argc, sqlite3_value **argv)
+void CheckAmendValue(sqlite3_context* ctx, int argc, sqlite3_value** argv)
 {
     CheckValueOrGetAmendValue(ctx, argc, argv, true);
 }
 
-void GetAmendedValue(sqlite3_context *ctx, int argc, sqlite3_value **argv)
+void GetAmendedValue(sqlite3_context* ctx, int argc, sqlite3_value** argv)
 {
     CheckValueOrGetAmendValue(ctx, argc, argv, false);
 }
-}
+} // namespace
 
 int SQLiteSingleVerSchemaDatabaseUpgrader::UpgradeValues()
 {
     ValueUpgradeContext context;
     context.schema = newSchema_;
     LOGD("[SqlSingleSchemaUp][UpValue] Begin.");
-    int errCode = sqlite3_create_function_v2(db_, FUNC_NAME_CHECK_AMEND_VALUE.c_str(),
-        1, SQLITE_UTF8 | SQLITE_DETERMINISTIC, &context, &CheckAmendValue, nullptr, nullptr, nullptr); // 1 args
+    int errCode = sqlite3_create_function_v2(db_, FUNC_NAME_CHECK_AMEND_VALUE.c_str(), 1,
+        SQLITE_UTF8 | SQLITE_DETERMINISTIC, &context, &CheckAmendValue, nullptr, nullptr, nullptr); // 1 args
     if (errCode != SQLITE_OK) {
         LOGE("[SqlSingleSchemaUp][UpValue] Create func=check_amend_value return=%d.", errCode);
         return SQLiteUtils::MapSQLiteErrno(errCode);
     }
     // GetAmendedValue is better not be of deterministic type, otherwise sqlite may take it as constant
-    errCode = sqlite3_create_function_v2(db_, FUNC_NAME_GET_AMENDED_VALUE.c_str(),
-        1, SQLITE_UTF8, &context, &GetAmendedValue, nullptr, nullptr, nullptr); // 1 args
+    errCode = sqlite3_create_function_v2(db_, FUNC_NAME_GET_AMENDED_VALUE.c_str(), 1, SQLITE_UTF8, &context,
+        &GetAmendedValue, nullptr, nullptr, nullptr); // 1 args
     if (errCode != SQLITE_OK) {
         LOGE("[SqlSingleSchemaUp][UpValue] Create func=get_amended_value return=%d.", errCode);
         return SQLiteUtils::MapSQLiteErrno(errCode);
@@ -199,28 +198,28 @@ int SQLiteSingleVerSchemaDatabaseUpgrader::UpgradeValues()
     return errCode;
 }
 
-int SQLiteSingleVerSchemaDatabaseUpgrader::UpgradeIndexes(const IndexDifference &indexDiffer)
+int SQLiteSingleVerSchemaDatabaseUpgrader::UpgradeIndexes(const IndexDifference& indexDiffer)
 {
     uint32_t skipSize = newSchema_.GetSkipSize();
     SchemaType theType = newSchema_.GetSchemaType();
     // The order of index upgrade is not compulsory, we think order "decrease, change, increase" may be better.
     LOGD("[SqlSingleSchemaUp][UpIndex] DecreaseIndex: %zu, ChangeIndex: %zu, IncreaseIndex: %zu",
         indexDiffer.decrease.size(), indexDiffer.change.size(), indexDiffer.increase.size());
-    for (const auto &entry : indexDiffer.decrease) {
+    for (const auto& entry : indexDiffer.decrease) {
         int errCode = SQLiteUtils::DecreaseIndex(db_, entry);
         if (errCode != E_OK) {
             LOGE("[SqlSingleSchemaUp][UpIndex] DecreaseIndex fail, errCode=%d.", errCode);
             return errCode;
         }
     }
-    for (const auto &entry : indexDiffer.change) {
+    for (const auto& entry : indexDiffer.change) {
         int errCode = SQLiteUtils::ChangeIndex(db_, entry.first, entry.second, theType, skipSize);
         if (errCode != E_OK) {
             LOGE("[SqlSingleSchemaUp][UpIndex] ChangeIndex fail, errCode=%d.", errCode);
             return errCode;
         }
     }
-    for (const auto &entry : indexDiffer.increase) {
+    for (const auto& entry : indexDiffer.increase) {
         int errCode = SQLiteUtils::IncreaseIndex(db_, entry.first, entry.second, theType, skipSize);
         if (errCode != E_OK) {
             LOGE("[SqlSingleSchemaUp][UpIndex] IncreaseIndex fail, errCode=%d.", errCode);

@@ -141,7 +141,7 @@ protected:
     bool autoReverse_ { false };
     FillMode fillMode_ { FillMode::FORWARDS };
     bool isForward_ { true };
-    FrameRateRange range_ = {0, 0, 0};
+    FrameRateRange range_ = { 0, 0, 0 };
     FinishCallbackType finishCallbackType_ { FinishCallbackType::TIME_SENSITIVE };
 };
 } // namespace Rosen

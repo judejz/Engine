@@ -102,7 +102,7 @@ void BadgeLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
             badgeSizeInit = GetBadgeSizeInit(badgeCircleSize);
         }
     }
-    
+
     textLayoutProperty->UpdateFontSize(Dimension(fontSizeInit, DimensionUnit::VP));
     auto circleSize = std::make_optional(Dimension(badgeSizeInit, DimensionUnit::VP));
     auto badgeCircleDiameter = Dimension(badgeSizeInit, DimensionUnit::VP).ConvertToPx();
@@ -162,7 +162,7 @@ void BadgeLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 }
 
 static OffsetF GetTextDataOffset(const RefPtr<BadgeLayoutProperty> layoutProperty, float badgeCircleDiameter,
-                                 float badgeCircleRadius, const RefPtr<GeometryNode>& geometryNode, bool textIsSpace)
+    float badgeCircleRadius, const RefPtr<GeometryNode>& geometryNode, bool textIsSpace)
 {
     auto offset = geometryNode->GetFrameOffset();
     auto parentSize = geometryNode->GetFrameSize();
@@ -200,14 +200,13 @@ static OffsetF GetTextDataOffset(const RefPtr<BadgeLayoutProperty> layoutPropert
     return textOffset;
 }
 
-static void LayoutIsPositionXy(const RefPtr<BadgeLayoutProperty> layoutProperty,
-                               const RefPtr<GeometryNode>&geometryNode, OffsetF& textOffset)
+static void LayoutIsPositionXy(
+    const RefPtr<BadgeLayoutProperty> layoutProperty, const RefPtr<GeometryNode>& geometryNode, OffsetF& textOffset)
 {
     auto offset = geometryNode->GetFrameOffset();
     auto badgePositionX = layoutProperty->GetBadgePositionX();
     auto badgePositionY = layoutProperty->GetBadgePositionY();
-    textOffset =
-        OffsetF(offset.GetX() + badgePositionX->ConvertToPx(), offset.GetY() + badgePositionY->ConvertToPx());
+    textOffset = OffsetF(offset.GetX() + badgePositionX->ConvertToPx(), offset.GetY() + badgePositionY->ConvertToPx());
 }
 
 void BadgeLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
@@ -306,8 +305,8 @@ void BadgeLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
 
     OffsetF textOffset;
     if (!layoutProperty->GetIsPositionXy().value()) {
-        textOffset = GetTextDataOffset(layoutProperty, badgeCircleDiameter, badgeCircleRadius,
-            geometryNode, textData == " ");
+        textOffset =
+            GetTextDataOffset(layoutProperty, badgeCircleDiameter, badgeCircleRadius, geometryNode, textData == " ");
     } else {
         LayoutIsPositionXy(layoutProperty, geometryNode, textOffset);
     }

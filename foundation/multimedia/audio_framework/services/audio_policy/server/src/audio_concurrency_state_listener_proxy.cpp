@@ -22,7 +22,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-AudioConcurrencyStateListenerProxy::AudioConcurrencyStateListenerProxy(const sptr<IRemoteObject> &impl)
+AudioConcurrencyStateListenerProxy::AudioConcurrencyStateListenerProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardConcurrencyStateListener>(impl)
 {
     AUDIO_DEBUG_LOG("instances create");
@@ -50,7 +50,8 @@ void AudioConcurrencyStateListenerProxy::OnConcedeStream()
 }
 
 AudioConcurrencyListenerCallback::AudioConcurrencyListenerCallback(
-    const sptr<IStandardConcurrencyStateListener> &listener) : listener_(listener)
+    const sptr<IStandardConcurrencyStateListener>& listener)
+    : listener_(listener)
 {
     AUDIO_DEBUG_LOG("instance create");
 }

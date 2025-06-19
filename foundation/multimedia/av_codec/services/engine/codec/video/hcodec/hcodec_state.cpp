@@ -25,7 +25,7 @@ using namespace std;
 using namespace CodecHDI;
 
 /**************************** BaseState Start ****************************/
-void HCodec::BaseState::OnMsgReceived(const MsgInfo &info)
+void HCodec::BaseState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::GET_HIDUMPER_INFO: {
@@ -84,16 +84,15 @@ void HCodec::BaseState::ReplyErrorCode(MsgId id, int32_t err)
     codec_->PostReply(id, reply);
 }
 
-void HCodec::BaseState::OnCodecEvent(const MsgInfo &info)
+void HCodec::BaseState::OnCodecEvent(const MsgInfo& info)
 {
-    CodecEventType event{};
+    CodecEventType event {};
     uint32_t data1 = 0;
     uint32_t data2 = 0;
     (void)info.param->GetValue("event", event);
     (void)info.param->GetValue("data1", data1);
     (void)info.param->GetValue("data2", data2);
-    if (event == CODEC_EVENT_CMD_COMPLETE &&
-        data1 == static_cast<uint32_t>(CODEC_COMMAND_FLUSH) &&
+    if (event == CODEC_EVENT_CMD_COMPLETE && data1 == static_cast<uint32_t>(CODEC_COMMAND_FLUSH) &&
         data2 == static_cast<uint32_t>(OMX_ALL)) {
         SLOGD("ignore flush all complete event");
     } else {
@@ -111,10 +110,9 @@ void HCodec::BaseState::OnCodecEvent(CodecEventType event, uint32_t data1, uint3
     }
 }
 
-void HCodec::BaseState::OnGetFormat(const MsgInfo &info)
+void HCodec::BaseState::OnGetFormat(const MsgInfo& info)
 {
-    shared_ptr<Format> fmt = (info.type == MsgWhat::GET_INPUT_FORMAT) ?
-        codec_->inputFormat_ : codec_->outputFormat_;
+    shared_ptr<Format> fmt = (info.type == MsgWhat::GET_INPUT_FORMAT) ? codec_->inputFormat_ : codec_->outputFormat_;
     ParamSP reply = make_shared<ParamBundle>();
     if (fmt) {
         reply->SetValue<int32_t>("err", AVCS_ERR_OK);
@@ -125,7 +123,7 @@ void HCodec::BaseState::OnGetFormat(const MsgInfo &info)
     }
 }
 
-void HCodec::BaseState::OnCheckIfStuck(const MsgInfo &info)
+void HCodec::BaseState::OnCheckIfStuck(const MsgInfo& info)
 {
     int32_t generation = 0;
     (void)info.param->GetValue("generation", generation);
@@ -136,7 +134,7 @@ void HCodec::BaseState::OnCheckIfStuck(const MsgInfo &info)
     }
 }
 
-void HCodec::BaseState::OnForceShutDown(const MsgInfo &info)
+void HCodec::BaseState::OnForceShutDown(const MsgInfo& info)
 {
     int32_t generation = 0;
     bool isNeedNotifyCaller;
@@ -146,7 +144,6 @@ void HCodec::BaseState::OnForceShutDown(const MsgInfo &info)
 }
 /**************************** BaseState End ******************************/
 
-
 /**************************** UninitializedState start ****************************/
 void HCodec::UninitializedState::OnStateEntered()
 {
@@ -154,7 +151,7 @@ void HCodec::UninitializedState::OnStateEntered()
     codec_->ReleaseComponent();
 }
 
-void HCodec::UninitializedState::OnMsgReceived(const MsgInfo &info)
+void HCodec::UninitializedState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::INIT: {
@@ -171,7 +168,7 @@ void HCodec::UninitializedState::OnMsgReceived(const MsgInfo &info)
     }
 }
 
-void HCodec::UninitializedState::OnShutDown(const MsgInfo &info)
+void HCodec::UninitializedState::OnShutDown(const MsgInfo& info)
 {
     ReplyErrorCode(info.id, AVCS_ERR_OK);
 }
@@ -221,7 +218,7 @@ void HCodec::InitializedState::ProcessShutDownFromRunning()
     codec_->keepComponentAllocated_ = false;
 }
 
-void HCodec::InitializedState::OnMsgReceived(const MsgInfo &info)
+void HCodec::InitializedState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::SET_CALLBACK: {
@@ -262,7 +259,7 @@ void HCodec::InitializedState::OnMsgReceived(const MsgInfo &info)
     }
 }
 
-void HCodec::InitializedState::OnSetCallBack(const MsgInfo &info)
+void HCodec::InitializedState::OnSetCallBack(const MsgInfo& info)
 {
     int32_t err;
     shared_ptr<MediaCodecCallback> cb;
@@ -277,14 +274,14 @@ void HCodec::InitializedState::OnSetCallBack(const MsgInfo &info)
     ReplyErrorCode(info.id, err);
 }
 
-void HCodec::InitializedState::OnConfigure(const MsgInfo &info)
+void HCodec::InitializedState::OnConfigure(const MsgInfo& info)
 {
     Format fmt;
     (void)info.param->GetValue("format", fmt);
     ReplyErrorCode(info.id, codec_->OnConfigure(fmt));
 }
 
-void HCodec::InitializedState::OnStart(const MsgInfo &info)
+void HCodec::InitializedState::OnStart(const MsgInfo& info)
 {
     if (!codec_->ReadyToStart()) {
         SLOGE("callback not set or format is not configured, can't start");
@@ -302,7 +299,7 @@ void HCodec::InitializedState::OnStart(const MsgInfo &info)
     }
 }
 
-void HCodec::InitializedState::OnShutDown(const MsgInfo &info)
+void HCodec::InitializedState::OnShutDown(const MsgInfo& info)
 {
     if (info.type == MsgWhat::STOP) {
         SLOGI("receive STOP");
@@ -314,7 +311,6 @@ void HCodec::InitializedState::OnShutDown(const MsgInfo &info)
     ReplyErrorCode(info.id, AVCS_ERR_OK);
 }
 /**************************** InitializedState End ******************************/
-
 
 /**************************** StartingState Start ******************************/
 void HCodec::StartingState::OnStateEntered()
@@ -348,7 +344,7 @@ int32_t HCodec::StartingState::AllocateBuffers()
     return AVCS_ERR_OK;
 }
 
-void HCodec::StartingState::OnMsgReceived(const MsgInfo &info)
+void HCodec::StartingState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::GET_BUFFER_FROM_SURFACE:
@@ -365,8 +361,7 @@ void HCodec::StartingState::OnMsgReceived(const MsgInfo &info)
         }
         case MsgWhat::CHECK_IF_STUCK: {
             int32_t generation = 0;
-            if (info.param->GetValue("generation", generation) &&
-                generation == codec_->stateGeneration_) {
+            if (info.param->GetValue("generation", generation) && generation == codec_->stateGeneration_) {
                 SLOGE("stucked, force state transition");
                 hasError_ = true;
                 ReplyStartMsg(AVCS_ERR_UNKNOWN);
@@ -406,14 +401,14 @@ void HCodec::StartingState::OnCodecEvent(CodecEventType event, uint32_t data1, u
     }
 }
 
-void HCodec::StartingState::OnShutDown(const MsgInfo &info)
+void HCodec::StartingState::OnShutDown(const MsgInfo& info)
 {
     codec_->DeferMessage(info);
 }
 
 void HCodec::StartingState::ReplyStartMsg(int32_t errCode)
 {
-    MsgInfo msg {MsgWhat::START, 0, nullptr};
+    MsgInfo msg { MsgWhat::START, 0, nullptr };
     if (codec_->GetFirstSyncMsgToReply(msg)) {
         SLOGI("start %s", (errCode == 0) ? "succ" : "failed");
         ReplyErrorCode(msg.id, errCode);
@@ -446,7 +441,7 @@ void HCodec::RunningState::OnStateEntered()
     codec_->ProcessDeferredMessages();
 }
 
-void HCodec::RunningState::OnMsgReceived(const MsgInfo &info)
+void HCodec::RunningState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::START:
@@ -509,8 +504,7 @@ void HCodec::RunningState::OnCodecEvent(CodecEventType event, uint32_t data1, ui
             if (data2 == 0 || data2 == OMX_IndexParamPortDefinition) {
                 SLOGI("output port settings changed, begin to ask omx to disable out port");
                 codec_->UpdateOutPortFormat();
-                int32_t ret = codec_->compNode_->SendCommand(
-                    CODEC_COMMAND_PORT_DISABLE, OMX_DirOutput, {});
+                int32_t ret = codec_->compNode_->SendCommand(CODEC_COMMAND_PORT_DISABLE, OMX_DirOutput, {});
                 if (ret == HDF_SUCCESS) {
                     codec_->EraseOutBuffersOwnedByUsOrSurface();
                     codec_->ChangeStateTo(codec_->outputPortChangedState_);
@@ -531,7 +525,7 @@ void HCodec::RunningState::OnCodecEvent(CodecEventType event, uint32_t data1, ui
     }
 }
 
-void HCodec::RunningState::OnShutDown(const MsgInfo &info)
+void HCodec::RunningState::OnShutDown(const MsgInfo& info)
 {
     codec_->isShutDownFromRunning_ = true;
     codec_->notifyCallerAfterShutdownComplete_ = true;
@@ -549,7 +543,7 @@ void HCodec::RunningState::OnShutDown(const MsgInfo &info)
     }
 }
 
-void HCodec::RunningState::OnFlush(const MsgInfo &info)
+void HCodec::RunningState::OnFlush(const MsgInfo& info)
 {
     codec_->isBufferCirculating_ = false;
     SLOGI("begin to ask omx to flush");
@@ -563,14 +557,13 @@ void HCodec::RunningState::OnFlush(const MsgInfo &info)
     }
 }
 
-void HCodec::RunningState::OnSetParameters(const MsgInfo &info)
+void HCodec::RunningState::OnSetParameters(const MsgInfo& info)
 {
     Format params;
     (void)info.param->GetValue("params", params);
     ReplyErrorCode(info.id, codec_->OnSetParameters(params));
 }
 /**************************** RunningState End ********************************/
-
 
 /**************************** OutputPortChangedState Start ********************************/
 void HCodec::OutputPortChangedState::OnStateEntered()
@@ -580,7 +573,7 @@ void HCodec::OutputPortChangedState::OnStateEntered()
     codec_->SendAsyncMsg(MsgWhat::CHECK_IF_STUCK, msg, THREE_SECONDS_IN_US);
 }
 
-void HCodec::OutputPortChangedState::OnMsgReceived(const MsgInfo &info)
+void HCodec::OutputPortChangedState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::FLUSH: {
@@ -632,7 +625,7 @@ void HCodec::OutputPortChangedState::OnMsgReceived(const MsgInfo &info)
     }
 }
 
-void HCodec::OutputPortChangedState::OnShutDown(const MsgInfo &info)
+void HCodec::OutputPortChangedState::OnShutDown(const MsgInfo& info)
 {
     if (codec_->hasFatalError_) {
         ParamSP stopMsg = make_shared<ParamBundle>();
@@ -644,7 +637,7 @@ void HCodec::OutputPortChangedState::OnShutDown(const MsgInfo &info)
     codec_->DeferMessage(info);
 }
 
-void HCodec::OutputPortChangedState::OnCheckIfStuck(const MsgInfo &info)
+void HCodec::OutputPortChangedState::OnCheckIfStuck(const MsgInfo& info)
 {
     int32_t generation = 0;
     (void)info.param->GetValue("generation", generation);
@@ -652,9 +645,8 @@ void HCodec::OutputPortChangedState::OnCheckIfStuck(const MsgInfo &info)
         return;
     }
 
-    if (std::none_of(codec_->outputBufferPool_.begin(), codec_->outputBufferPool_.end(), [](const BufferInfo& info) {
-            return info.owner == BufferOwner::OWNED_BY_OMX;
-        })) {
+    if (std::none_of(codec_->outputBufferPool_.begin(), codec_->outputBufferPool_.end(),
+            [](const BufferInfo& info) { return info.owner == BufferOwner::OWNED_BY_OMX; })) {
         SLOGI("output buffers owned by omx has been returned");
         return;
     }
@@ -727,7 +719,7 @@ void HCodec::OutputPortChangedState::HandleOutputPortEnabled()
     codec_->ChangeStateTo(codec_->runningState_);
 }
 
-void HCodec::OutputPortChangedState::OnFlush(const MsgInfo &info)
+void HCodec::OutputPortChangedState::OnFlush(const MsgInfo& info)
 {
     if (codec_->hasFatalError_) {
         ParamSP stopMsg = make_shared<ParamBundle>();
@@ -739,7 +731,6 @@ void HCodec::OutputPortChangedState::OnFlush(const MsgInfo &info)
     codec_->DeferMessage(info);
 }
 /**************************** OutputPortChangedState End ********************************/
-
 
 /**************************** FlushingState Start ********************************/
 void HCodec::FlushingState::OnStateEntered()
@@ -755,7 +746,7 @@ void HCodec::FlushingState::OnStateEntered()
     codec_->SendAsyncMsg(MsgWhat::CHECK_IF_STUCK, msg, THREE_SECONDS_IN_US);
 }
 
-void HCodec::FlushingState::OnMsgReceived(const MsgInfo &info)
+void HCodec::FlushingState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::GET_BUFFER_FROM_SURFACE: {
@@ -800,7 +791,7 @@ void HCodec::FlushingState::OnCodecEvent(CodecEventType event, uint32_t data1, u
             portSettingChangedMsg->SetValue("event", event);
             portSettingChangedMsg->SetValue("data1", data1);
             portSettingChangedMsg->SetValue("data2", data2);
-            codec_->DeferMessage(MsgInfo {MsgWhat::CODEC_EVENT, 0, portSettingChangedMsg});
+            codec_->DeferMessage(MsgInfo { MsgWhat::CODEC_EVENT, 0, portSettingChangedMsg });
             SLOGI("deferring CODEC_EVENT_PORT_SETTINGS_CHANGED");
             return;
         }
@@ -840,7 +831,7 @@ void HCodec::FlushingState::ChangeStateIfWeOwnAllBuffers()
     if (!IsFlushCompleteOnAllPorts() || !codec_->IsAllBufferOwnedByUsOrSurface()) {
         return;
     }
-    MsgInfo msg {MsgWhat::FLUSH, 0, nullptr};
+    MsgInfo msg { MsgWhat::FLUSH, 0, nullptr };
     if (codec_->GetFirstSyncMsgToReply(msg)) {
         ReplyErrorCode(msg.id, AVCS_ERR_OK);
     }
@@ -849,7 +840,7 @@ void HCodec::FlushingState::ChangeStateIfWeOwnAllBuffers()
     codec_->ChangeStateTo(codec_->runningState_);
 }
 
-void HCodec::FlushingState::OnShutDown(const MsgInfo &info)
+void HCodec::FlushingState::OnShutDown(const MsgInfo& info)
 {
     codec_->DeferMessage(info);
     if (codec_->hasFatalError_) {
@@ -860,7 +851,6 @@ void HCodec::FlushingState::OnShutDown(const MsgInfo &info)
     }
 }
 /**************************** FlushingState End ********************************/
-
 
 /**************************** StoppingState Start ********************************/
 void HCodec::StoppingState::OnStateEntered()
@@ -876,7 +866,7 @@ void HCodec::StoppingState::OnStateEntered()
     codec_->SendAsyncMsg(MsgWhat::CHECK_IF_STUCK, msg, THREE_SECONDS_IN_US);
 }
 
-void HCodec::StoppingState::OnMsgReceived(const MsgInfo &info)
+void HCodec::StoppingState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::CHECK_IF_STUCK: {
@@ -950,10 +940,10 @@ void HCodec::StoppingState::ChangeOmxNodeToLoadedState(bool forceToFreeBuffer)
     codec_->SignalError(AVCODEC_ERROR_INTERNAL, AVCS_ERR_UNKNOWN);
 }
 
-void HCodec::StoppingState::OnShutDown(const MsgInfo &info)
+void HCodec::StoppingState::OnShutDown(const MsgInfo& info)
 {
     codec_->DeferMessage(info);
 }
 
 /**************************** StoppingState End ********************************/
-}
+} // namespace OHOS::MediaAVCodec

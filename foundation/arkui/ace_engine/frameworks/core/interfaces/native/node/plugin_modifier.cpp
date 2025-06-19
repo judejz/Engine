@@ -40,8 +40,8 @@ void SetPluginHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 heig
     PluginModelNG::SetHeight(frameNode, height);
 }
 
-void SetPluginSize(ArkUINodeHandle node, ArkUI_Float32 widthVal, ArkUI_Float32 heightVal,
-    ArkUI_Int32 widthUnit, ArkUI_Int32 heightUnit)
+void SetPluginSize(ArkUINodeHandle node, ArkUI_Float32 widthVal, ArkUI_Float32 heightVal, ArkUI_Int32 widthUnit,
+    ArkUI_Int32 heightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -78,18 +78,18 @@ void ResetPluginSize(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIPluginModifier* GetPluginModifier()
 {
-    static const ArkUIPluginModifier modifier = {SetPluginWidth, SetPluginHeight, SetPluginSize,
-        ResetPluginWidth, ResetPluginHeight, ResetPluginSize };
+    static const ArkUIPluginModifier modifier = { SetPluginWidth, SetPluginHeight, SetPluginSize, ResetPluginWidth,
+        ResetPluginHeight, ResetPluginSize };
 
     return &modifier;
 }
 
 const CJUIPluginModifier* GetCJUIPluginModifier()
 {
-    static const CJUIPluginModifier modifier = {SetPluginWidth, SetPluginHeight, SetPluginSize,
-        ResetPluginWidth, ResetPluginHeight, ResetPluginSize };
+    static const CJUIPluginModifier modifier = { SetPluginWidth, SetPluginHeight, SetPluginSize, ResetPluginWidth,
+        ResetPluginHeight, ResetPluginSize };
 
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

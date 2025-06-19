@@ -20,11 +20,11 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetStatsCallbackProxy::NetStatsCallbackProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<INetStatsCallback>(impl) {}
+NetStatsCallbackProxy::NetStatsCallbackProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<INetStatsCallback>(impl) {}
 
 NetStatsCallbackProxy::~NetStatsCallbackProxy() = default;
 
-int32_t NetStatsCallbackProxy::NetIfaceStatsChanged(const std::string &iface)
+int32_t NetStatsCallbackProxy::NetIfaceStatsChanged(const std::string& iface)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -44,15 +44,15 @@ int32_t NetStatsCallbackProxy::NetIfaceStatsChanged(const std::string &iface)
 
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(StatsCallBackInterfaceCode::NET_STATS_IFACE_CHANGED), data,
-                                      reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(StatsCallBackInterfaceCode::NET_STATS_IFACE_CHANGED), data, reply, option);
     if (ret != NETMANAGER_SUCCESS) {
         NETMGR_LOG_E("Proxy SendRequest failed, ret code:[%{public}d]", ret);
     }
     return ret;
 }
 
-int32_t NetStatsCallbackProxy::NetUidStatsChanged(const std::string &iface, uint32_t uid)
+int32_t NetStatsCallbackProxy::NetUidStatsChanged(const std::string& iface, uint32_t uid)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -76,15 +76,15 @@ int32_t NetStatsCallbackProxy::NetUidStatsChanged(const std::string &iface, uint
 
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(StatsCallBackInterfaceCode::NET_STATS_UID_CHANGED), data,
-                                      reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(StatsCallBackInterfaceCode::NET_STATS_UID_CHANGED), data, reply, option);
     if (ret != NETMANAGER_SUCCESS) {
         NETMGR_LOG_E("Proxy SendRequest failed, ret code:[%{public}d]", ret);
     }
     return ret;
 }
 
-bool NetStatsCallbackProxy::WriteInterfaceToken(MessageParcel &data)
+bool NetStatsCallbackProxy::WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(NetStatsCallbackProxy::GetDescriptor())) {
         NETMGR_LOG_E("WriteInterfaceToken failed");

@@ -17,18 +17,18 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetCommonEventTest::NetCommonEventTest(const EventFwk::CommonEventSubscribeInfo &sp) : CommonEventSubscriber(sp) {}
+NetCommonEventTest::NetCommonEventTest(const EventFwk::CommonEventSubscribeInfo& sp) : CommonEventSubscriber(sp) {}
 
 NetCommonEventTest::~NetCommonEventTest()
 {
     std::cout << "~NetCommonEventTest" << std::endl;
 }
 
-void NetCommonEventTest::OnReceiveEvent(const EventFwk::CommonEventData &eventData)
+void NetCommonEventTest::OnReceiveEvent(const EventFwk::CommonEventData& eventData)
 {
-    const auto &action = eventData.GetWant().GetAction();
-    const auto &data = eventData.GetData();
-    const auto &code = eventData.GetCode();
+    const auto& action = eventData.GetWant().GetAction();
+    const auto& data = eventData.GetData();
+    const auto& code = eventData.GetCode();
     std::cout << "OnReceiveEvent action:" << action << " , data:" << data << ", code:" << code << std::endl;
     if (action == EventFwk::CommonEventSupport::COMMON_EVENT_HTTP_PROXY_CHANGE) {
         std::string param = eventData.GetWant().GetStringParam("HttpProxy");

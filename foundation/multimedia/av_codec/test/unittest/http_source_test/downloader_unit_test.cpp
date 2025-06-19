@@ -30,17 +30,14 @@ public:
     static void TearDownTestCase(void);
     void SetUp(void);
     void TearDown(void);
+
 protected:
     std::shared_ptr<Downloader> downloader;
 };
 
-void DownloaderUnitTest::SetUpTestCase(void)
-{
-}
+void DownloaderUnitTest::SetUpTestCase(void) {}
 
-void DownloaderUnitTest::TearDownTestCase(void)
-{
-}
+void DownloaderUnitTest::TearDownTestCase(void) {}
 
 void DownloaderUnitTest::SetUp(void)
 {
@@ -66,7 +63,7 @@ HWTEST_F(DownloaderUnitTest, ToString_EmptyList, TestSize.Level1)
 
 HWTEST_F(DownloaderUnitTest, ToString_NoEmptyList, TestSize.Level1)
 {
-    list<string> lists = {"Hello", "World"};
+    list<string> lists = { "Hello", "World" };
     string result = ToString(lists);
     EXPECT_EQ(result, "Hello,World");
 }
@@ -267,7 +264,7 @@ HWTEST_F(DownloaderUnitTest, IsExcluded_04, TestSize.Level1)
     EXPECT_FALSE(IsExcluded(str, exclusions, split));
 }
 
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

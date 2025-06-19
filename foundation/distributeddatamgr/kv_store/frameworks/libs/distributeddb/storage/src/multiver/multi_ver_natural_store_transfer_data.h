@@ -29,13 +29,13 @@ public:
 
     DISABLE_COPY_ASSIGN_MOVE(MultiVerNaturalStoreTransferData);
 
-    int SegmentAndTransferValueToHash(const Value &oriValue, std::vector<Value> &partValues) const;
+    int SegmentAndTransferValueToHash(const Value& oriValue, std::vector<Value>& partValues) const;
 
 private:
     size_t sliceLengthThreshold_ = 4194304; // 4MB
-    size_t blockSizeByte_ = 4194304; // 4MB
+    size_t blockSizeByte_ = 4194304;        // 4MB
 };
 } // namespace DistributedDB
 
-#endif  // MULTI_VER_NATURAL_STORE_CONNECTION_H
+#endif // MULTI_VER_NATURAL_STORE_CONNECTION_H
 #endif

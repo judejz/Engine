@@ -35,7 +35,7 @@ namespace ImagePlugin {
 #define LOG_TAG "TextureEncode"
 
 #define MAX_CHAR_LEN (256)
-#define HWE_HANDLE int32_t *
+#define HWE_HANDLE int32_t*
 #ifndef DFX_FILE
 #define DFX_FILE (strrchr(__FILE__, '/') ? (strrchr(__FILE__, '/') + 1) : __FILE__)
 #endif
@@ -91,22 +91,17 @@ typedef enum HWE_ReturnVal {
 #define HWE_FILE __FILE__
 #define HWE_LINE __LINE__
 #define HWE_FUNC __FUNCTION__
-void HWE_Log(const char *fileName, int line, HWELogLevel level.const char *msg, ...);
+void HWE_Log(const char* fileName, int line, HWELogLevel level.const char* msg, ...);
 
-#define HWE_LOGE(...) \
-    IMAGE_LOGE(__VA_ARGS__)
+#define HWE_LOGE(...) IMAGE_LOGE(__VA_ARGS__)
 
-#define HWE_LOGW(...) \
-    IMAGE_LOGW(__VA_ARGS__)
+#define HWE_LOGW(...) IMAGE_LOGW(__VA_ARGS__)
 
-#define HWE_LOGI(...) \
-    IMAGE_LOGI(__VA_ARGS__)
+#define HWE_LOGI(...) IMAGE_LOGI(__VA_ARGS__)
 
-#define HWE_LOGD(...) \
-    IMAGE_LOGD(__VA_ARGS__)
+#define HWE_LOGD(...) IMAGE_LOGD(__VA_ARGS__)
 
-#define HWE_LOGF(...) \
-    IMAGE_LOGF(__VA_ARGS__)
+#define HWE_LOGF(...) IMAGE_LOGF(__VA_ARGS__)
 
 int HWE_ReturnIfCheck(int32_t ret, int32_t exp, const char* msg)
 {

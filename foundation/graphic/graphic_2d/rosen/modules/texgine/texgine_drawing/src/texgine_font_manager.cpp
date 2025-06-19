@@ -41,19 +41,19 @@ void TexgineFontManager::SetFontMgr(const std::shared_ptr<RSFontMgr> mgr)
     fontMgr_ = mgr;
 }
 
-std::shared_ptr<TexgineTypeface> TexgineFontManager::MatchFamilyStyleCharacter(const std::string &familyName,
-    const TexgineFontStyle &style, const char* bcp47[], int bcp47Count, int32_t character)
+std::shared_ptr<TexgineTypeface> TexgineFontManager::MatchFamilyStyleCharacter(const std::string& familyName,
+    const TexgineFontStyle& style, const char* bcp47[], int bcp47Count, int32_t character)
 {
     if (fontMgr_ == nullptr || style.GetFontStyle() == nullptr) {
         return nullptr;
     }
 
-    RSTypeface* tf = fontMgr_->MatchFamilyStyleCharacter(familyName.c_str(),
-        *style.GetFontStyle(), bcp47, bcp47Count, character);
+    RSTypeface* tf =
+        fontMgr_->MatchFamilyStyleCharacter(familyName.c_str(), *style.GetFontStyle(), bcp47, bcp47Count, character);
     return std::make_shared<TexgineTypeface>(std::shared_ptr<RSTypeface>(tf));
 }
 
-std::shared_ptr<TexgineFontStyleSet> TexgineFontManager::MatchFamily(const std::string &familyName)
+std::shared_ptr<TexgineFontStyleSet> TexgineFontManager::MatchFamily(const std::string& familyName)
 {
     if (fontMgr_ == nullptr) {
         return nullptr;
@@ -63,8 +63,8 @@ std::shared_ptr<TexgineFontStyleSet> TexgineFontManager::MatchFamily(const std::
     return std::make_shared<TexgineFontStyleSet>(set);
 }
 
-std::shared_ptr<TexgineTypeface> TexgineFontManager::MatchFamilyStyle(const std::string &familyName,
-    const TexgineFontStyle &style)
+std::shared_ptr<TexgineTypeface> TexgineFontManager::MatchFamilyStyle(
+    const std::string& familyName, const TexgineFontStyle& style)
 {
     if (fontMgr_ == nullptr) {
         return nullptr;

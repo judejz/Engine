@@ -25,19 +25,19 @@
 #include "box/item_property_transform_box.h"
 #include "box/item_ref_box.h"
 
-#define MAKE_BOX_CASE(box_type, box_class_type)    \
-case fourcc_to_code(box_type):                     \
-    box = std::make_shared<box_class_type>();      \
-    break
+#define MAKE_BOX_CASE(box_type, box_class_type)   \
+    case fourcc_to_code(box_type):                \
+        box = std::make_shared<box_class_type>(); \
+        break
 
 namespace {
-    const uint8_t UUID_TYPE_BYTE_NUM = 16;
-    const uint8_t LARGE_BOX_SIZE_TAG = 1;
-}
+const uint8_t UUID_TYPE_BYTE_NUM = 16;
+const uint8_t LARGE_BOX_SIZE_TAG = 1;
+} // namespace
 
 namespace OHOS {
 namespace ImagePlugin {
-heif_error HeifBox::ParseHeader(HeifStreamReader &reader)
+heif_error HeifBox::ParseHeader(HeifStreamReader& reader)
 {
     // box size bytes + box type bytes
     if (!reader.CheckSize(UINT64_BYTES_NUM)) {
@@ -79,8 +79,7 @@ int HeifBox::InferHeaderSize() const
     return headerSize;
 }
 
-
-size_t HeifBox::ReserveHeader(HeifStreamWriter &writer) const
+size_t HeifBox::ReserveHeader(HeifStreamWriter& writer) const
 {
     size_t startPos = writer.GetPos();
     int header_size = InferHeaderSize();
@@ -88,16 +87,14 @@ size_t HeifBox::ReserveHeader(HeifStreamWriter &writer) const
     return startPos;
 }
 
-
-size_t HeifFullBox::ReserveHeader(HeifStreamWriter &writer) const
+size_t HeifFullBox::ReserveHeader(HeifStreamWriter& writer) const
 {
     size_t startPos = HeifBox::ReserveHeader(writer);
     writer.Skip(UINT32_BYTES_NUM);
     return startPos;
 }
 
-
-heif_error HeifFullBox::WriteHeader(HeifStreamWriter &writer, size_t boxSize) const
+heif_error HeifFullBox::WriteHeader(HeifStreamWriter& writer, size_t boxSize) const
 {
     auto err = HeifBox::WriteHeader(writer, boxSize);
     if (err) {
@@ -107,8 +104,7 @@ heif_error HeifFullBox::WriteHeader(HeifStreamWriter &writer, size_t boxSize) co
     return heif_error_ok;
 }
 
-
-heif_error HeifBox::WriteCalculatedHeader(HeifStreamWriter &writer, size_t startPos) const
+heif_error HeifBox::WriteCalculatedHeader(HeifStreamWriter& writer, size_t startPos) const
 {
     size_t boxSize = writer.GetDataSize() - startPos;
     writer.SetPos(startPos);
@@ -117,8 +113,7 @@ heif_error HeifBox::WriteCalculatedHeader(HeifStreamWriter &writer, size_t start
     return err;
 }
 
-
-heif_error HeifBox::WriteHeader(HeifStreamWriter &writer, size_t boxSize) const
+heif_error HeifBox::WriteHeader(HeifStreamWriter& writer, size_t boxSize) const
 {
     bool isSizeNeed64Bit = (boxSize > 0xFFFFFFFF);
     if (isSizeNeed64Bit) {
@@ -126,7 +121,7 @@ heif_error HeifBox::WriteHeader(HeifStreamWriter &writer, size_t boxSize) const
         writer.Insert(UINT64_BYTES_NUM);
         writer.Write32(LARGE_BOX_SIZE_TAG);
     } else {
-        writer.Write32((uint32_t) boxSize);
+        writer.Write32((uint32_t)boxSize);
     }
 
     writer.Write32(GetBoxType());
@@ -142,7 +137,7 @@ heif_error HeifBox::WriteHeader(HeifStreamWriter &writer, size_t boxSize) const
     return heif_error_ok;
 }
 
-heif_error HeifBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifBox::ParseContent(HeifStreamReader& reader)
 {
     uint64_t contentSize = GetBoxSize() - GetHeaderSize();
     if (reader.CheckSize(contentSize)) {
@@ -152,7 +147,7 @@ heif_error HeifBox::ParseContent(HeifStreamReader &reader)
     return reader.GetError();
 }
 
-heif_error HeifFullBox::ParseFullHeader(HeifStreamReader &reader)
+heif_error HeifFullBox::ParseFullHeader(HeifStreamReader& reader)
 {
     uint32_t data = reader.Read32();
     version_ = static_cast<uint8_t>(data >> THREE_BYTES_SHIFT);
@@ -161,7 +156,7 @@ heif_error HeifFullBox::ParseFullHeader(HeifStreamReader &reader)
     return reader.GetError();
 }
 
-heif_error HeifBox::MakeFromReader(HeifStreamReader &reader, std::shared_ptr<HeifBox> *result)
+heif_error HeifBox::MakeFromReader(HeifStreamReader& reader, std::shared_ptr<HeifBox>* result)
 {
     HeifBox headerBox;
     heif_error err = headerBox.ParseHeader(reader);
@@ -213,7 +208,7 @@ heif_error HeifBox::MakeFromReader(HeifStreamReader &reader, std::shared_ptr<Hei
     return err;
 }
 
-heif_error HeifBox::Write(HeifStreamWriter &writer) const
+heif_error HeifBox::Write(HeifStreamWriter& writer) const
 {
     if (boxType_ == BOX_TYPE_MDAT || boxType_ == BOX_TYPE_IDAT) {
         return heif_error_ok;
@@ -228,7 +223,7 @@ heif_error HeifBox::Write(HeifStreamWriter &writer) const
     return err;
 }
 
-heif_error HeifBox::ReadChildren(HeifStreamReader &reader)
+heif_error HeifBox::ReadChildren(HeifStreamReader& reader)
 {
     int count = 0;
     while (!reader.IsAtEnd() && !reader.HasError()) {
@@ -243,9 +238,9 @@ heif_error HeifBox::ReadChildren(HeifStreamReader &reader)
     return reader.GetError();
 }
 
-heif_error HeifBox::WriteChildren(HeifStreamWriter &writer) const
+heif_error HeifBox::WriteChildren(HeifStreamWriter& writer) const
 {
-    for (const auto &child: children_) {
+    for (const auto& child : children_) {
         heif_error err = child->Write(writer);
         if (err) {
             return err;
@@ -254,7 +249,7 @@ heif_error HeifBox::WriteChildren(HeifStreamWriter &writer) const
     return heif_error_ok;
 }
 
-void HeifBox::SetHeaderInfo(const HeifBox &box)
+void HeifBox::SetHeaderInfo(const HeifBox& box)
 {
     boxSize_ = box.boxSize_;
     boxType_ = box.boxType_;
@@ -266,7 +261,7 @@ void HeifBox::InferAllFullBoxVersion()
 {
     InferFullBoxVersion();
 
-    for (auto &child: children_) {
+    for (auto& child : children_) {
         child->InferAllFullBoxVersion();
     }
 }

@@ -36,7 +36,7 @@ void FfiOHOSAceFrameworkMenuItemGroupCreateByString(const char* header, const ch
     }
 }
 
-void FfiOHOSAceFrameworkMenuItemGroupCreateByBuilder(void(*header)(), void(*footer)())
+void FfiOHOSAceFrameworkMenuItemGroupCreateByBuilder(void (*header)(), void (*footer)())
 {
     NG::MenuItemGroupView::Create();
     RefPtr<NG::UINode> rheader;

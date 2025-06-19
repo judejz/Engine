@@ -25,11 +25,11 @@
 extern "C" {
 #endif
 
-int32_t EnhanceChainManagerCreateCb(const char *sceneType, const char *enhanceMode, const char *upDevice,
-    const char *downDevice);
-int32_t EnhanceChainManagerReleaseCb(const char *sceneType, const char *upDevice, const char *downDevice);
-bool EnhanceChainManagerExist(const char *sceneKey);
-pa_sample_spec EnhanceChainManagerGetAlgoConfig(const char *sceneType, const char *upDevice, const char *downDevice);
+int32_t EnhanceChainManagerCreateCb(
+    const char* sceneType, const char* enhanceMode, const char* upDevice, const char* downDevice);
+int32_t EnhanceChainManagerReleaseCb(const char* sceneType, const char* upDevice, const char* downDevice);
+bool EnhanceChainManagerExist(const char* sceneKey);
+pa_sample_spec EnhanceChainManagerGetAlgoConfig(const char* sceneType, const char* upDevice, const char* downDevice);
 int32_t EnhanceChainManagerInitEnhanceBuffer();
 
 #ifdef __cplusplus

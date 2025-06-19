@@ -46,7 +46,7 @@ void MsgHandleLoop::Stop()
     }
 }
 
-void MsgHandleLoop::SendAsyncMsg(MsgType type, const ParamSP &msg, uint32_t delayUs)
+void MsgHandleLoop::SendAsyncMsg(MsgType type, const ParamSP& msg, uint32_t delayUs)
 {
     lock_guard<mutex> lock(m_mtx);
     TimeUs nowUs = GetNowUs();
@@ -55,11 +55,11 @@ void MsgHandleLoop::SendAsyncMsg(MsgType type, const ParamSP &msg, uint32_t dela
         LOGW("DUPLICATIVE MSG TIMESTAMP!!!");
         msgProcessTime++;
     }
-    m_msgQueue[msgProcessTime] = MsgInfo {type, ASYNC_MSG_ID, msg};
+    m_msgQueue[msgProcessTime] = MsgInfo { type, ASYNC_MSG_ID, msg };
     m_threadCond.notify_all();
 }
 
-bool MsgHandleLoop::SendSyncMsg(MsgType type, const ParamSP &msg, ParamSP &reply, uint32_t waitMs)
+bool MsgHandleLoop::SendSyncMsg(MsgType type, const ParamSP& msg, ParamSP& reply, uint32_t waitMs)
 {
     MsgId id = GenerateMsgId();
     {
@@ -69,14 +69,12 @@ bool MsgHandleLoop::SendSyncMsg(MsgType type, const ParamSP &msg, ParamSP &reply
             LOGW("DUPLICATIVE MSG TIMESTAMP!!!");
             time++;
         }
-        m_msgQueue[time] = MsgInfo {type, id, msg};
+        m_msgQueue[time] = MsgInfo { type, id, msg };
         m_threadCond.notify_all();
     }
 
     unique_lock<mutex> lock(m_replyMtx);
-    const auto pred = [this, id]() {
-        return m_replies.find(id) != m_replies.end();
-    };
+    const auto pred = [this, id]() { return m_replies.find(id) != m_replies.end(); };
     if (waitMs == 0) {
         m_replyCond.wait(lock, pred);
     } else {
@@ -90,7 +88,7 @@ bool MsgHandleLoop::SendSyncMsg(MsgType type, const ParamSP &msg, ParamSP &reply
     return true;
 }
 
-void MsgHandleLoop::PostReply(MsgId id, const ParamSP &reply)
+void MsgHandleLoop::PostReply(MsgId id, const ParamSP& reply)
 {
     if (id == ASYNC_MSG_ID) {
         return;
@@ -118,9 +116,7 @@ void MsgHandleLoop::MainLoop()
         MsgInfo info;
         {
             unique_lock<mutex> lock(m_mtx);
-            m_threadCond.wait(lock, [this] {
-                return m_threadNeedStop || !m_msgQueue.empty();
-            });
+            m_threadCond.wait(lock, [this] { return m_threadNeedStop || !m_msgQueue.empty(); });
             if (m_threadNeedStop) {
                 LOGI("stopped, remain %zu msg unprocessed", m_msgQueue.size());
                 break;
@@ -143,4 +139,3 @@ MsgHandleLoop::TimeUs MsgHandleLoop::GetNowUs()
     auto now = chrono::steady_clock::now();
     return chrono::duration_cast<chrono::microseconds>(now.time_since_epoch()).count();
 }
-

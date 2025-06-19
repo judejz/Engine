@@ -51,13 +51,13 @@ void ADecInnerDemo::RunCase()
     // extradata for vorbis
     char buffer[TMP_BUFFER_SIZE]; // 临时buffer，仅测试vorbis时需要
     int64_t extradataSize;
-    inputFile_.read((char *)&extradataSize, sizeof(int64_t));
+    inputFile_.read((char*)&extradataSize, sizeof(int64_t));
     DEMO_CHECK_AND_RETURN_LOG(inputFile_.gcount() == sizeof(int64_t), "Fatal: read extradataSize bytes error");
 
     DEMO_CHECK_AND_RETURN_LOG(extradataSize <= TMP_BUFFER_SIZE, "Fatal: buffer not large enough");
     inputFile_.read(buffer, extradataSize);
     DEMO_CHECK_AND_RETURN_LOG(inputFile_.gcount() == extradataSize, "Fatal: read extradata bytes error");
-    format.PutBuffer(MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t *)buffer, extradataSize);
+    format.PutBuffer(MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t*)buffer, extradataSize);
 
     DEMO_CHECK_AND_RETURN_LOG(Configure(format) == AVCS_ERR_OK, "Fatal: Configure fail");
 
@@ -79,13 +79,13 @@ int32_t ADecInnerDemo::CreateDec()
 
     cb_ = make_unique<ADecDemoCallback>(signal_);
     DEMO_CHECK_AND_RETURN_RET_LOG(cb_ != nullptr, AVCS_ERR_UNKNOWN, "Fatal: No memory");
-    DEMO_CHECK_AND_RETURN_RET_LOG(audioDec_->SetCallback(cb_) == AVCS_ERR_OK, AVCS_ERR_UNKNOWN,
-                                  "Fatal: SetCallback fail");
+    DEMO_CHECK_AND_RETURN_RET_LOG(
+        audioDec_->SetCallback(cb_) == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Fatal: SetCallback fail");
 
     return AVCS_ERR_OK;
 }
 
-int32_t ADecInnerDemo::Configure(const Format &format)
+int32_t ADecInnerDemo::Configure(const Format& format)
 {
     return audioDec_->Configure(format);
 }
@@ -145,7 +145,7 @@ int32_t ADecInnerDemo::Release()
     return audioDec_->Release();
 }
 
-void ADecInnerDemo::HandleInputEOS(const uint32_t &index)
+void ADecInnerDemo::HandleInputEOS(const uint32_t& index)
 {
     AVCodecBufferInfo attr;
     AVCodecBufferFlag flag;
@@ -159,7 +159,7 @@ void ADecInnerDemo::HandleInputEOS(const uint32_t &index)
     std::cout << "end buffer\n";
 }
 
-int32_t ADecInnerDemo::HandleNormalInput(const uint32_t &index, const int64_t &pts, const size_t &size)
+int32_t ADecInnerDemo::HandleNormalInput(const uint32_t& index, const int64_t& pts, const size_t& size)
 {
     AVCodecBufferInfo attr;
     AVCodecBufferFlag flag;
@@ -192,7 +192,7 @@ void ADecInnerDemo::InputFunc()
             break;
         }
 
-        inputFile_.read((char *)&size, sizeof(size));
+        inputFile_.read((char*)&size, sizeof(size));
         if (inputFile_.eof() || inputFile_.gcount() == 0) {
             std::cout << "eof reached" << std::endl;
             HandleInputEOS(index);
@@ -200,9 +200,9 @@ void ADecInnerDemo::InputFunc()
         }
         DEMO_CHECK_AND_BREAK_LOG(inputFile_.gcount() == sizeof(size), "Fatal: read size fail");
 
-        inputFile_.read((char *)&pts, sizeof(pts));
+        inputFile_.read((char*)&pts, sizeof(pts));
         DEMO_CHECK_AND_BREAK_LOG(inputFile_.gcount() == sizeof(pts), "Fatal: read pts fail");
-        inputFile_.read((char *)buffer->GetBase(), size);
+        inputFile_.read((char*)buffer->GetBase(), size);
         DEMO_CHECK_AND_BREAK_LOG(inputFile_.gcount() == size, "Fatal: read buffer fail");
 
         auto result = HandleNormalInput(index, pts, size);
@@ -239,7 +239,7 @@ void ADecInnerDemo::OutputFunc()
             isRunning_.store(false);
             signal_->startCond_.notify_all();
         }
-        outputFile.write(reinterpret_cast<char *>(buffer->GetBase()), attr.size);
+        outputFile.write(reinterpret_cast<char*>(buffer->GetBase()), attr.size);
         if (audioDec_->ReleaseOutputBuffer(index) != AVCS_ERR_OK) {
             cout << "Fatal: ReleaseOutputBuffer fail" << endl;
             break;
@@ -259,7 +259,7 @@ void ADecDemoCallback::OnError(AVCodecErrorType errorType, int32_t errorCode)
     cout << "Error received, errorType:" << errorType << " errorCode:" << errorCode << endl;
 }
 
-void ADecDemoCallback::OnOutputFormatChanged(const Format &format)
+void ADecDemoCallback::OnOutputFormatChanged(const Format& format)
 {
     (void)format;
     cout << "OnOutputFormatChanged received" << endl;
@@ -274,8 +274,8 @@ void ADecDemoCallback::OnInputBufferAvailable(uint32_t index, std::shared_ptr<AV
     signal_->inCond_.notify_all();
 }
 
-void ADecDemoCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                               std::shared_ptr<AVSharedMemory> buffer)
+void ADecDemoCallback::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     (void)info;
     (void)flag;

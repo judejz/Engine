@@ -112,6 +112,6 @@ private:
     U preValue_;
 };
 
-}  // namespace OHOS::Ace
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_VALUE_CHANGE_NOTIFIER_H

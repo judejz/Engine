@@ -34,17 +34,16 @@ Render3D::HapInfo ModelAdapterWrapper::SetHapInfo()
     return hapInfo;
 }
 
-ModelAdapterWrapper::ModelAdapterWrapper(uint32_t key, const ModelViewContext& context) : key_(key),
-    surfaceType_(context.surfaceType_), bundleName_(context.bundleName_),
+ModelAdapterWrapper::ModelAdapterWrapper(uint32_t key, const ModelViewContext& context)
+    : key_(key), surfaceType_(context.surfaceType_), bundleName_(context.bundleName_),
 #if defined(KIT_3D_ENABLE)
-    moduleName_(context.moduleName_), sceneAdapter_(context.sceneAdapter_)
+      moduleName_(context.moduleName_), sceneAdapter_(context.sceneAdapter_)
 #else
-    moduleName_(context.moduleName_)
+      moduleName_(context.moduleName_)
 #endif
 {
     touchHandler_ = MakeRefPtr<ModelTouchHandler>();
-    touchHandler_->SetCameraEventCallback([weak = WeakClaim(this)]
-        (const Render3D::PointerEvent& event) {
+    touchHandler_->SetCameraEventCallback([weak = WeakClaim(this)](const Render3D::PointerEvent& event) {
         auto adapter = weak.Upgrade();
         CHECK_NULL_VOID(adapter);
         adapter->HandleCameraMove(event);
@@ -75,7 +74,7 @@ std::shared_future<void> ModelAdapterWrapper::Deinit()
     auto key = key_;
     return Render3D::GraphicsTask::GetInstance().PushAsyncMessage([widgetAdapter, textureLayer, key] {
         ACE_SCOPED_TRACE("ModelAdapterWrapper::Deinit render");
-        
+
         CHECK_NULL_VOID(widgetAdapter);
         widgetAdapter->DeInitEngine();
         Render3D::GraphicsManager::GetInstance().UnRegister(key);
@@ -118,8 +117,7 @@ void ModelAdapterWrapper::CreateWidgetAdapter()
 
         adapter->widgetAdapter_ = std::make_shared<Render3D::WidgetAdapter>(key);
         auto& gfxManager = Render3D::GraphicsManager::GetInstance();
-        auto&& engine = gfxManager.GetEngine(Render3D::EngineFactory::EngineType::LUME, adapter->GetKey(),
-            hapInfo);
+        auto&& engine = gfxManager.GetEngine(Render3D::EngineFactory::EngineType::LUME, adapter->GetKey(), hapInfo);
         adapter->widgetAdapter_->Initialize(std::move(engine));
     });
 }
@@ -200,7 +198,7 @@ void ModelAdapterWrapper::OnPaint3D(const RefPtr<ModelPaintProperty>& modelPaint
     if (modelPaintProperty->NeedsModelBackgroundSetup()) {
         UpdateEnviroment(modelPaintProperty);
     }
-    
+
     if (modelPaintProperty->NeedsCustomRenderSetup()) {
         UpdateCustomRender(modelPaintProperty);
     }
@@ -248,7 +246,7 @@ void ModelAdapterWrapper::DrawFrame()
     };
 
     if (needsSyncPaint_) {
-#if !defined (MULTI_ECS_UPDATE_AT_ONCE) || (MULTI_ECS_UPDATE_AT_ONCE == 0)
+#if !defined(MULTI_ECS_UPDATE_AT_ONCE) || (MULTI_ECS_UPDATE_AT_ONCE == 0)
         needsSyncPaint_ = false;
 #endif
         Render3D::GraphicsTask::GetInstance().PushSyncMessage(msg);
@@ -301,8 +299,8 @@ void ModelAdapterWrapper::SetPaintFinishCallback(PaintFinishCallback callback)
     callback_ = std::move(callback);
 }
 
-bool ModelAdapterWrapper::HandleTouchEvent(const TouchEventInfo& info,
-    const RefPtr<ModelPaintProperty>& modelPaintProperty)
+bool ModelAdapterWrapper::HandleTouchEvent(
+    const TouchEventInfo& info, const RefPtr<ModelPaintProperty>& modelPaintProperty)
 {
     CHECK_NULL_RETURN(touchHandler_, false);
     CHECK_NULL_RETURN(textureLayer_, false);
@@ -348,12 +346,12 @@ void ModelAdapterWrapper::UpdateEnviroment(const RefPtr<ModelPaintProperty>& mod
         return;
     }
 
-    Render3D::BackgroundType backgroundType = modelPaintProperty->GetModelTransparent().value_or(false) ?
-        Render3D::BackgroundType::TRANSPARENT : Render3D::BackgroundType::CUBE_MAP;
+    Render3D::BackgroundType backgroundType = modelPaintProperty->GetModelTransparent().value_or(false)
+                                                  ? Render3D::BackgroundType::TRANSPARENT
+                                                  : Render3D::BackgroundType::CUBE_MAP;
     auto& backgroundPath = modelPaintProperty->GetModelBackground().value();
 
-    Render3D::GraphicsTask::GetInstance().PushSyncMessage([weak = WeakClaim(this), &backgroundPath,
-        &backgroundType] {
+    Render3D::GraphicsTask::GetInstance().PushSyncMessage([weak = WeakClaim(this), &backgroundPath, &backgroundType] {
         auto adapter = weak.Upgrade();
         CHECK_NULL_VOID(adapter);
         CHECK_NULL_VOID(adapter->widgetAdapter_);

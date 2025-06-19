@@ -38,7 +38,7 @@ static sptr<ICodecImage> g_codecMgr;
 
 class CodecJpegDeathRecipient : public IRemoteObject::DeathRecipient {
 public:
-    void OnRemoteDied(const wptr<IRemoteObject> &object) override
+    void OnRemoteDied(const wptr<IRemoteObject>& object) override
     {
         JPEG_HW_LOGW("codec_image_service died");
         std::lock_guard<std::mutex> lk(g_codecMtx);
@@ -58,7 +58,7 @@ static sptr<ICodecImage> GetCodecManager()
         return nullptr;
     }
     bool isDeathRecipientAdded = false;
-    const sptr<OHOS::IRemoteObject> &remote = OHOS::HDI::hdi_objcast<ICodecImage>(g_codecMgr);
+    const sptr<OHOS::IRemoteObject>& remote = OHOS::HDI::hdi_objcast<ICodecImage>(g_codecMgr);
     if (remote) {
         sptr<CodecJpegDeathRecipient> deathCallBack(new CodecJpegDeathRecipient());
         isDeathRecipientAdded = remote->AddDeathRecipient(deathCallBack);
@@ -78,8 +78,8 @@ JpegHardwareDecoder::LifeSpanTimer::~LifeSpanTimer()
 {
     static constexpr float MILLISEC_TO_MICROSEC = 1000.0f;
     int64_t timeSpanInUs = GetCurrentTimeInUs() - startTimeInUs_;
-    JPEG_HW_LOGD("%{public}s cost: %{public}.2f ms",
-                 desc_.c_str(), static_cast<float>(timeSpanInUs / MILLISEC_TO_MICROSEC));
+    JPEG_HW_LOGD(
+        "%{public}s cost: %{public}.2f ms", desc_.c_str(), static_cast<float>(timeSpanInUs / MILLISEC_TO_MICROSEC));
 }
 
 int64_t JpegHardwareDecoder::LifeSpanTimer::GetCurrentTimeInUs()
@@ -120,13 +120,14 @@ bool JpegHardwareDecoder::IsHardwareDecodeSupported(const std::string& srcImgFor
     }
 
     for (const CodecImageCapability& cap : capList) {
-        JPEG_HW_LOGD("cap info: isSoftwareCodec=%{public}d, role=%{public}d, type=%{public}d, " \
+        JPEG_HW_LOGD("cap info: isSoftwareCodec=%{public}d, role=%{public}d, type=%{public}d, "
                      "maxSize=[%{public}u*%{public}u], minSize=[%{public}u*%{public}u]",
-                     cap.isSoftwareCodec, cap.role, cap.type, cap.maxWidth, cap.maxHeight,
-                     cap.minWidth, cap.minHeight);
+            cap.isSoftwareCodec, cap.role, cap.type, cap.maxWidth, cap.maxHeight, cap.minWidth, cap.minHeight);
         if (!cap.isSoftwareCodec && cap.role == CODEC_IMAGE_JPEG && cap.type == CODEC_IMAGE_TYPE_DECODER &&
-            srcImgSize.width >= static_cast<int32_t>(cap.minWidth) && srcImgSize.width <= static_cast<int32_t>(cap.maxWidth)
-            && srcImgSize.height >= static_cast<int32_t>(cap.minHeight) && srcImgSize.height <= static_cast<int32_t>(cap.maxHeight)) {
+            srcImgSize.width >= static_cast<int32_t>(cap.minWidth) &&
+            srcImgSize.width <= static_cast<int32_t>(cap.maxWidth) &&
+            srcImgSize.height >= static_cast<int32_t>(cap.minHeight) &&
+            srcImgSize.height <= static_cast<int32_t>(cap.maxHeight)) {
             JPEG_HW_LOGD("decoder(%{public}s) selected", cap.name.c_str());
             return true;
         }
@@ -136,7 +137,7 @@ bool JpegHardwareDecoder::IsHardwareDecodeSupported(const std::string& srcImgFor
 }
 // LCOV_EXCL_STOP
 
-static jpeg_decompress_struct* GetJpegCompressInfo(SkCodec *codec)
+static jpeg_decompress_struct* GetJpegCompressInfo(SkCodec* codec)
 {
     if (codec == nullptr) {
         JPEG_HW_LOGE("invalid input codec!");
@@ -154,27 +155,25 @@ static jpeg_decompress_struct* GetJpegCompressInfo(SkCodec *codec)
     return jpegCodec->decoderMgr()->dinfo();
 }
 
-bool JpegHardwareDecoder::CheckInputColorFmt(SkCodec *codec)
+bool JpegHardwareDecoder::CheckInputColorFmt(SkCodec* codec)
 {
     jpeg_decompress_struct* jpegCompressInfo = GetJpegCompressInfo(codec);
     if (jpegCompressInfo == nullptr) {
         JPEG_HW_LOGE("failed to get jpeg info");
         return false;
     }
-    if (jpegCompressInfo->jpeg_color_space != JCS_YCbCr &&
-        jpegCompressInfo->jpeg_color_space != JCS_GRAYSCALE) {
+    if (jpegCompressInfo->jpeg_color_space != JCS_YCbCr && jpegCompressInfo->jpeg_color_space != JCS_GRAYSCALE) {
         JPEG_HW_LOGI("unsupported in color: %{public}d", jpegCompressInfo->jpeg_color_space);
         return false;
     }
     return true;
 }
 
-uint32_t JpegHardwareDecoder::Decode(SkCodec *codec, ImagePlugin::InputDataStream *srcStream,
-                                     OHOS::Media::Size srcImgSize, uint32_t sampleSize, CodecImageBuffer& outputBuffer)
+uint32_t JpegHardwareDecoder::Decode(SkCodec* codec, ImagePlugin::InputDataStream* srcStream,
+    OHOS::Media::Size srcImgSize, uint32_t sampleSize, CodecImageBuffer& outputBuffer)
 {
     LifeSpanTimer decodeTimer("jpeg hardware decode");
-    JPEG_HW_LOGD("img=[%{public}ux%{public}u], sampleSize=%{public}u",
-                 srcImgSize.width, srcImgSize.height, sampleSize);
+    JPEG_HW_LOGD("img=[%{public}ux%{public}u], sampleSize=%{public}u", srcImgSize.width, srcImgSize.height, sampleSize);
     if (hwDecoder_ == nullptr || bufferMgr_ == nullptr) {
         JPEG_HW_LOGE("failed to get hardware decoder or failed to get buffer manager!");
         return Media::ERR_IMAGE_DECODE_ABNORMAL;
@@ -199,23 +198,21 @@ bool JpegHardwareDecoder::AssembleComponentInfo(jpeg_decompress_struct* jpegComp
 {
     static constexpr int ONE_COMPONENT = 1;
     static constexpr int THREE_COMPONENTS = 3;
-    if (jpegCompressInfo->num_components != ONE_COMPONENT &&
-        jpegCompressInfo->num_components != THREE_COMPONENTS) {
+    if (jpegCompressInfo->num_components != ONE_COMPONENT && jpegCompressInfo->num_components != THREE_COMPONENTS) {
         JPEG_HW_LOGE("unsupported component number: %{public}d!", jpegCompressInfo->num_components);
         return false;
     }
     decodeInfo_.numComponents = jpegCompressInfo->num_components;
     for (int i = 0; i < jpegCompressInfo->num_components; ++i) {
-        decodeInfo_.compInfo.emplace_back(CodecJpegCompInfo {
-            .componentId = jpegCompressInfo->comp_info[i].component_id,
-            .componentIndex = jpegCompressInfo->comp_info[i].component_index,
-            .hSampFactor = jpegCompressInfo->comp_info[i].h_samp_factor,
-            .vSampFactor = jpegCompressInfo->comp_info[i].v_samp_factor,
-            .quantTableNo = jpegCompressInfo->comp_info[i].quant_tbl_no,
-            .dcTableNo = jpegCompressInfo->comp_info[i].dc_tbl_no,
-            .acTableNo = jpegCompressInfo->comp_info[i].ac_tbl_no,
-            .infoFlag = true
-        });
+        decodeInfo_.compInfo.emplace_back(
+            CodecJpegCompInfo { .componentId = jpegCompressInfo->comp_info[i].component_id,
+                .componentIndex = jpegCompressInfo->comp_info[i].component_index,
+                .hSampFactor = jpegCompressInfo->comp_info[i].h_samp_factor,
+                .vSampFactor = jpegCompressInfo->comp_info[i].v_samp_factor,
+                .quantTableNo = jpegCompressInfo->comp_info[i].quant_tbl_no,
+                .dcTableNo = jpegCompressInfo->comp_info[i].dc_tbl_no,
+                .acTableNo = jpegCompressInfo->comp_info[i].ac_tbl_no,
+                .infoFlag = true });
     }
     return true;
 }
@@ -240,8 +237,7 @@ bool JpegHardwareDecoder::HuffmanTblTransform(JHUFF_TBL* huffTbl, CodecJpegHuffT
         return false;
     }
     tbl.tableFlag = true;
-    tbl.bits = std::vector<uint8_t>(&huffTbl->bits[LIST_BITS_OFFSET],
-                                    &huffTbl->bits[LIST_BITS_OFFSET] + LIST_BITS_LEN);
+    tbl.bits = std::vector<uint8_t>(&huffTbl->bits[LIST_BITS_OFFSET], &huffTbl->bits[LIST_BITS_OFFSET] + LIST_BITS_LEN);
     tbl.huffVal = std::vector<uint8_t>(huffTbl->huffval, &huffTbl->huffval[actualHuffValLen]);
     return true;
 }
@@ -266,16 +262,11 @@ void JpegHardwareDecoder::AssembleQuantizationTable(jpeg_decompress_struct* jpeg
 {
     for (int i = 0; i < NUM_QUANT_TBLS; ++i) {
         if (jpegCompressInfo->quant_tbl_ptrs[i]) {
-            uint16_t* quantStart = reinterpret_cast<uint16_t *>(jpegCompressInfo->quant_tbl_ptrs[i]->quantval);
+            uint16_t* quantStart = reinterpret_cast<uint16_t*>(jpegCompressInfo->quant_tbl_ptrs[i]->quantval);
             decodeInfo_.quantTbl.emplace_back(CodecJpegQuantTable {
-                .quantVal = std::vector<uint16_t>(quantStart, quantStart + DCTSIZE2),
-                .tableFlag = true
-            });
+                .quantVal = std::vector<uint16_t>(quantStart, quantStart + DCTSIZE2), .tableFlag = true });
         } else {
-            decodeInfo_.quantTbl.emplace_back(CodecJpegQuantTable {
-                .quantVal = {},
-                .tableFlag = false
-            });
+            decodeInfo_.quantTbl.emplace_back(CodecJpegQuantTable { .quantVal = {}, .tableFlag = false });
         }
     }
 }
@@ -299,7 +290,7 @@ bool JpegHardwareDecoder::AssembleJpegImgHeader(jpeg_decompress_struct* jpegComp
 }
 
 // LCOV_EXCL_START
-bool JpegHardwareDecoder::CopySrcImgToDecodeInputBuffer(ImagePlugin::InputDataStream *srcStream)
+bool JpegHardwareDecoder::CopySrcImgToDecodeInputBuffer(ImagePlugin::InputDataStream* srcStream)
 {
     size_t fileSize = srcStream->GetStreamSize();
     uint32_t positionRecord = srcStream->Tell();
@@ -309,7 +300,7 @@ bool JpegHardwareDecoder::CopySrcImgToDecodeInputBuffer(ImagePlugin::InputDataSt
         JPEG_HW_LOGE("failed to allocate input buffer, err=%{public}d", ret);
         return false;
     }
-    BufferHandle *inputBufferHandle = inputBuffer_.buffer->GetBufferHandle();
+    BufferHandle* inputBufferHandle = inputBuffer_.buffer->GetBufferHandle();
     if (inputBufferHandle == nullptr) {
         JPEG_HW_LOGE("inputBufferHandle is nullptr");
         return false;
@@ -319,7 +310,7 @@ bool JpegHardwareDecoder::CopySrcImgToDecodeInputBuffer(ImagePlugin::InputDataSt
     srcStream->Seek(0);
     uint32_t readSize = 0;
     bool flag = srcStream->Read(static_cast<uint32_t>(fileSize), static_cast<uint8_t*>(inputBufferHandle->virAddr),
-                                static_cast<uint32_t>(inputBufferHandle->size), readSize);
+        static_cast<uint32_t>(inputBufferHandle->size), readSize);
     (void)bufferMgr_->FlushCache(*inputBufferHandle);
     ret = bufferMgr_->Unmap(*inputBufferHandle);
     if (ret != 0) {
@@ -340,13 +331,13 @@ bool JpegHardwareDecoder::IsStandAloneJpegMarker(uint16_t marker)
     return (iter != JpegMarker::STAND_ALONE_MARKER.end());
 }
 
-bool JpegHardwareDecoder::JumpOverCurrentJpegMarker(const uint8_t* data, unsigned int& curPos,
-                                                    unsigned int totalLen, uint16_t marker)
+bool JpegHardwareDecoder::JumpOverCurrentJpegMarker(
+    const uint8_t* data, unsigned int& curPos, unsigned int totalLen, uint16_t marker)
 {
     curPos += JpegMarker::MARKER_LEN;
     if (curPos + JpegMarker::MARKER_LEN > totalLen) {
-        JPEG_HW_LOGE("invalid pos(cur=%{public}u, total=%{public}u) after jump over marker(%{public}u)",
-                     curPos, totalLen, marker);
+        JPEG_HW_LOGE("invalid pos(cur=%{public}u, total=%{public}u) after jump over marker(%{public}u)", curPos,
+            totalLen, marker);
         return false;
     }
     if (IsStandAloneJpegMarker(marker)) {
@@ -355,8 +346,9 @@ bool JpegHardwareDecoder::JumpOverCurrentJpegMarker(const uint8_t* data, unsigne
     // jump over related parameters for those who are not stand alone markers
     curPos += static_cast<unsigned int>(CombineTwoBytes(data, curPos));
     if (curPos > totalLen) {
-        JPEG_HW_LOGE("invalid pos(cur=%{public}u, total=%{public}u) after jump over related parameters " \
-                     "for marker(%{public}u)", curPos, totalLen, marker);
+        JPEG_HW_LOGE("invalid pos(cur=%{public}u, total=%{public}u) after jump over related parameters "
+                     "for marker(%{public}u)",
+            curPos, totalLen, marker);
         return false;
     }
     return true;
@@ -364,7 +356,7 @@ bool JpegHardwareDecoder::JumpOverCurrentJpegMarker(const uint8_t* data, unsigne
 
 bool JpegHardwareDecoder::GetCompressedDataStart()
 {
-    BufferHandle *inputBufferHandle = inputBuffer_.buffer->GetBufferHandle();
+    BufferHandle* inputBufferHandle = inputBuffer_.buffer->GetBufferHandle();
     bufferMgr_->Mmap(*inputBufferHandle);
     (void)bufferMgr_->InvalidateCache(*inputBufferHandle);
     const uint8_t* data = static_cast<const uint8_t*>(inputBufferHandle->virAddr);
@@ -398,7 +390,7 @@ bool JpegHardwareDecoder::GetCompressedDataStart()
     return findFlag;
 }
 
-bool JpegHardwareDecoder::PrepareInputData(SkCodec *codec, ImagePlugin::InputDataStream *srcStream)
+bool JpegHardwareDecoder::PrepareInputData(SkCodec* codec, ImagePlugin::InputDataStream* srcStream)
 {
     LifeSpanTimer decodeTimer("prepare input data");
     jpeg_decompress_struct* jpegCompressInfo = GetJpegCompressInfo(codec);

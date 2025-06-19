@@ -25,10 +25,7 @@ namespace OHOS {
 namespace MMI {
 class BytraceAdapter final {
 public:
-    enum TraceBtn {
-        TRACE_STOP = 0,
-        TRACE_START = 1
-    };
+    enum TraceBtn { TRACE_STOP = 0, TRACE_START = 1 };
     enum HandlerType {
         KEY_INTERCEPT_EVENT = 1,
         KEY_LAUNCH_EVENT = 2,
@@ -37,11 +34,7 @@ public:
         POINT_INTERCEPT_EVENT = 5,
         POINT_DISPATCH_EVENT = 6
     };
-    enum EventType {
-        START_EVENT = 1,
-        LAUNCH_EVENT = 2,
-        STOP_EVENT = 3
-    };
+    enum EventType { START_EVENT = 1, LAUNCH_EVENT = 2, STOP_EVENT = 3 };
 
     static void StartBytrace(std::shared_ptr<KeyEvent> keyEvent);
     static void StartBytrace(std::shared_ptr<KeyEvent> key, HandlerType handlerType);

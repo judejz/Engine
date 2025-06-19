@@ -283,7 +283,8 @@ protected:
 class TabContentItemElementProxy : public RenderElementProxy {
 public:
     explicit TabContentItemElementProxy(const WeakPtr<ElementProxyHost>& host, bool forceRender = false)
-        : RenderElementProxy(host, forceRender) {}
+        : RenderElementProxy(host, forceRender)
+    {}
 
     ~TabContentItemElementProxy() override
     {
@@ -338,8 +339,8 @@ public:
         // Update TabBar element
         auto tabContentProxyElement = AceType::DynamicCast<TabContentProxyElement>(host_.Upgrade());
         if (tabContentProxyElement) {
-            auto tabContentItemComponent = TabsHelper::TraverseComponentTo<TabContentItemComponent>(
-                inwardWrappingComponent);
+            auto tabContentItemComponent =
+                TabsHelper::TraverseComponentTo<TabContentItemComponent>(inwardWrappingComponent);
             auto oldComponent = TabsHelper::TraverseComponentTo<TabContentItemComponent>(component_);
             tabContentItemComponent->SetBarElementId(oldComponent->GetBarElementId());
             TabsHelper::UpdateTabBarElement(tabContentProxyElement, element_, inwardWrappingComponent);
@@ -351,8 +352,8 @@ public:
     void UpdateIndex(size_t startIndex) override
     {
         startIndex_ = startIndex;
-        TabsHelper::SetTabBarElementIndex(element_,
-            TabsHelper::TraverseComponentTo<TabContentItemComponent>(component_), startIndex);
+        TabsHelper::SetTabBarElementIndex(
+            element_, TabsHelper::TraverseComponentTo<TabContentItemComponent>(component_), startIndex);
         RenderElementProxy::UpdateIndex(startIndex);
     }
 };

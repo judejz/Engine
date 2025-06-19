@@ -41,13 +41,12 @@ public:
 
 class NetActivate : public std::enable_shared_from_this<NetActivate> {
 public:
-    using TimeOutHandler = std::function<int32_t(uint32_t &reqId)>;
+    using TimeOutHandler = std::function<int32_t(uint32_t& reqId)>;
 
 public:
-    NetActivate(const sptr<NetSpecifier> &specifier, const sptr<INetConnCallback> &callback,
-                std::weak_ptr<INetActivateCallback> timeoutCallback, const uint32_t &timeoutMS,
-                const std::shared_ptr<AppExecFwk::EventHandler> &netActEventHandler,
-                const int32_t registerType = REGISTER);
+    NetActivate(const sptr<NetSpecifier>& specifier, const sptr<INetConnCallback>& callback,
+        std::weak_ptr<INetActivateCallback> timeoutCallback, const uint32_t& timeoutMS,
+        const std::shared_ptr<AppExecFwk::EventHandler>& netActEventHandler, const int32_t registerType = REGISTER);
     ~NetActivate();
     bool MatchRequestAndNetwork(sptr<NetSupplier> supplier, bool skipCheckIdent = false);
     void SetRequestId(uint32_t reqId);
@@ -59,13 +58,14 @@ public:
     int32_t GetRegisterType() const;
     std::set<NetBearType> GetBearType() const;
     void StartTimeOutNetAvailable();
+
 private:
-    bool CompareByNetworkIdent(const std::string &ident, NetBearType bearerType, bool skipCheckIdent);
-    bool CompareByNetworkCapabilities(const NetCaps &netCaps);
+    bool CompareByNetworkIdent(const std::string& ident, NetBearType bearerType, bool skipCheckIdent);
+    bool CompareByNetworkCapabilities(const NetCaps& netCaps);
     bool CompareByNetworkNetType(NetBearType bearerType);
     bool CompareByNetworkBand(uint32_t netLinkUpBand, uint32_t netLinkDownBand);
     bool HaveCapability(NetCap netCap) const;
-    bool HaveTypes(const std::set<NetBearType> &bearerTypes) const;
+    bool HaveTypes(const std::set<NetBearType>& bearerTypes) const;
     void TimeOutNetAvailable();
 
 private:

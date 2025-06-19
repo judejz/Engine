@@ -40,7 +40,7 @@ int32_t NetPolicyClient::SetPolicyByUid(uint32_t uid, uint32_t policy)
     return proxy->SetPolicyByUid(uid, policy);
 }
 
-int32_t NetPolicyClient::GetPolicyByUid(uint32_t uid, uint32_t &policy)
+int32_t NetPolicyClient::GetPolicyByUid(uint32_t uid, uint32_t& policy)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -50,7 +50,7 @@ int32_t NetPolicyClient::GetPolicyByUid(uint32_t uid, uint32_t &policy)
     return proxy->GetPolicyByUid(uid, policy);
 }
 
-int32_t NetPolicyClient::GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> &uids)
+int32_t NetPolicyClient::GetUidsByPolicy(uint32_t policy, std::vector<uint32_t>& uids)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -61,7 +61,7 @@ int32_t NetPolicyClient::GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> 
     return proxy->GetUidsByPolicy(policy, uids);
 }
 
-int32_t NetPolicyClient::IsUidNetAllowed(uint32_t uid, bool metered, bool &isAllowed)
+int32_t NetPolicyClient::IsUidNetAllowed(uint32_t uid, bool metered, bool& isAllowed)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -71,7 +71,7 @@ int32_t NetPolicyClient::IsUidNetAllowed(uint32_t uid, bool metered, bool &isAll
     return proxy->IsUidNetAllowed(uid, metered, isAllowed);
 }
 
-int32_t NetPolicyClient::IsUidNetAllowed(uint32_t uid, const std::string &ifaceName, bool &isAllowed)
+int32_t NetPolicyClient::IsUidNetAllowed(uint32_t uid, const std::string& ifaceName, bool& isAllowed)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -82,12 +82,12 @@ int32_t NetPolicyClient::IsUidNetAllowed(uint32_t uid, const std::string &ifaceN
     return proxy->IsUidNetAllowed(uid, ifaceName, isAllowed);
 }
 
-int32_t NetPolicyClient::IsUidNetAccess(uint32_t uid, bool isMetered, bool &isAllowed)
+int32_t NetPolicyClient::IsUidNetAccess(uint32_t uid, bool isMetered, bool& isAllowed)
 {
     return IsUidNetAllowed(uid, isMetered, isAllowed);
 }
 
-int32_t NetPolicyClient::IsUidNetAccess(uint32_t uid, const std::string &ifaceName, bool &isAllowed)
+int32_t NetPolicyClient::IsUidNetAccess(uint32_t uid, const std::string& ifaceName, bool& isAllowed)
 {
     return IsUidNetAllowed(uid, ifaceName, isAllowed);
 }
@@ -148,7 +148,7 @@ void NetPolicyClient::RecoverCallback()
     }
 }
 
-void NetPolicyClient::OnRemoteDied(const wptr<IRemoteObject> &remote)
+void NetPolicyClient::OnRemoteDied(const wptr<IRemoteObject>& remote)
 {
     NETMGR_LOG_D("on remote died");
     if (remote == nullptr) {
@@ -174,16 +174,14 @@ void NetPolicyClient::OnRemoteDied(const wptr<IRemoteObject> &remote)
 
     if (callback_ != nullptr) {
         NETMGR_LOG_D("on remote died recover callback");
-        std::thread t([this]() {
-            RecoverCallback();
-        });
+        std::thread t([this]() { RecoverCallback(); });
         std::string threadName = "netpolicyRecoverCallback";
         pthread_setname_np(t.native_handle(), threadName.c_str());
         t.detach();
     }
 }
 
-int32_t NetPolicyClient::RegisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback)
+int32_t NetPolicyClient::RegisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback)
 {
     NETMGR_LOG_D("RegisterNetPolicyCallback client in");
     sptr<INetPolicyService> proxy = GetProxy();
@@ -196,11 +194,11 @@ int32_t NetPolicyClient::RegisterNetPolicyCallback(const sptr<INetPolicyCallback
         NETMGR_LOG_D("RegisterNetPolicyCallback success, save callback");
         callback_ = callback;
     }
-    
+
     return ret;
 }
 
-int32_t NetPolicyClient::UnregisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback)
+int32_t NetPolicyClient::UnregisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -216,7 +214,7 @@ int32_t NetPolicyClient::UnregisterNetPolicyCallback(const sptr<INetPolicyCallba
     return ret;
 }
 
-int32_t NetPolicyClient::SetNetQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies)
+int32_t NetPolicyClient::SetNetQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     if (quotaPolicies.empty()) {
         NETMGR_LOG_E("quotaPolicies is empty");
@@ -237,7 +235,7 @@ int32_t NetPolicyClient::SetNetQuotaPolicies(const std::vector<NetQuotaPolicy> &
     return proxy->SetNetQuotaPolicies(quotaPolicies);
 }
 
-int32_t NetPolicyClient::GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quotaPolicies)
+int32_t NetPolicyClient::GetNetQuotaPolicies(std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -248,12 +246,12 @@ int32_t NetPolicyClient::GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quotaP
     return proxy->GetNetQuotaPolicies(quotaPolicies);
 }
 
-NetPolicyResultCode NetPolicyClient::SetFactoryPolicy(const std::string &simId)
+NetPolicyResultCode NetPolicyClient::SetFactoryPolicy(const std::string& simId)
 {
     return static_cast<NetPolicyResultCode>(ResetPolicies(simId));
 }
 
-int32_t NetPolicyClient::ResetPolicies(const std::string &simId)
+int32_t NetPolicyClient::ResetPolicies(const std::string& simId)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -275,7 +273,7 @@ int32_t NetPolicyClient::SetBackgroundPolicy(bool isBackgroundPolicyAllow)
     return proxy->SetBackgroundPolicy(isBackgroundPolicyAllow);
 }
 
-int32_t NetPolicyClient::GetBackgroundPolicy(bool &backgroundPolicy)
+int32_t NetPolicyClient::GetBackgroundPolicy(bool& backgroundPolicy)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -286,7 +284,7 @@ int32_t NetPolicyClient::GetBackgroundPolicy(bool &backgroundPolicy)
     return proxy->GetBackgroundPolicy(backgroundPolicy);
 }
 
-int32_t NetPolicyClient::GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backgroundPolicyOfUid)
+int32_t NetPolicyClient::GetBackgroundPolicyByUid(uint32_t uid, uint32_t& backgroundPolicyOfUid)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -296,12 +294,12 @@ int32_t NetPolicyClient::GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backgr
     return proxy->GetBackgroundPolicyByUid(uid, backgroundPolicyOfUid);
 }
 
-NetPolicyResultCode NetPolicyClient::SetSnoozePolicy(int8_t netType, const std::string &simId)
+NetPolicyResultCode NetPolicyClient::SetSnoozePolicy(int8_t netType, const std::string& simId)
 {
     return static_cast<NetPolicyResultCode>(UpdateRemindPolicy(netType, simId, RemindType::REMIND_TYPE_LIMIT));
 }
 
-int32_t NetPolicyClient::UpdateRemindPolicy(int32_t netType, const std::string &simId, uint32_t remindType)
+int32_t NetPolicyClient::UpdateRemindPolicy(int32_t netType, const std::string& simId, uint32_t remindType)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -314,10 +312,10 @@ int32_t NetPolicyClient::UpdateRemindPolicy(int32_t netType, const std::string &
 
 NetPolicyResultCode NetPolicyClient::SetIdleTrustlist(uint32_t uid, bool isTrustlist)
 {
-    return static_cast<NetPolicyResultCode>(SetDeviceIdleTrustlist({uid}, isTrustlist));
+    return static_cast<NetPolicyResultCode>(SetDeviceIdleTrustlist({ uid }, isTrustlist));
 }
 
-int32_t NetPolicyClient::SetDeviceIdleTrustlist(const std::vector<uint32_t> &uids, bool isAllowed)
+int32_t NetPolicyClient::SetDeviceIdleTrustlist(const std::vector<uint32_t>& uids, bool isAllowed)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -328,12 +326,12 @@ int32_t NetPolicyClient::SetDeviceIdleTrustlist(const std::vector<uint32_t> &uid
     return proxy->SetDeviceIdleTrustlist(uids, isAllowed);
 }
 
-NetPolicyResultCode NetPolicyClient::GetIdleTrustlist(std::vector<uint32_t> &uids)
+NetPolicyResultCode NetPolicyClient::GetIdleTrustlist(std::vector<uint32_t>& uids)
 {
     return static_cast<NetPolicyResultCode>(GetDeviceIdleTrustlist(uids));
 }
 
-int32_t NetPolicyClient::GetDeviceIdleTrustlist(std::vector<uint32_t> &uids)
+int32_t NetPolicyClient::GetDeviceIdleTrustlist(std::vector<uint32_t>& uids)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -355,7 +353,7 @@ int32_t NetPolicyClient::SetDeviceIdlePolicy(bool enable)
     return proxy->SetDeviceIdlePolicy(enable);
 }
 
-int32_t NetPolicyClient::GetPowerSaveTrustlist(std::vector<uint32_t> &uids)
+int32_t NetPolicyClient::GetPowerSaveTrustlist(std::vector<uint32_t>& uids)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -366,7 +364,7 @@ int32_t NetPolicyClient::GetPowerSaveTrustlist(std::vector<uint32_t> &uids)
     return proxy->GetPowerSaveTrustlist(uids);
 }
 
-int32_t NetPolicyClient::SetPowerSaveTrustlist(const std::vector<uint32_t> &uids, bool isAllowed)
+int32_t NetPolicyClient::SetPowerSaveTrustlist(const std::vector<uint32_t>& uids, bool isAllowed)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {
@@ -431,7 +429,7 @@ int32_t NetPolicyClient::NotifyNetAccessPolicyDiag(uint32_t uid)
     return proxy->NotifyNetAccessPolicyDiag(uid);
 }
 
-int32_t NetPolicyClient::SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status)
+int32_t NetPolicyClient::SetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {

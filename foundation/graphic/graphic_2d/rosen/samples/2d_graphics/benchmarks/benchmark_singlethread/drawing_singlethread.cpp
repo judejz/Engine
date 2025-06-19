@@ -36,8 +36,6 @@ void DrawingSinglethread::Test(Drawing::Canvas* canvas, int width, int height)
     std::cout << "DrawingSinglethread::Test bypass-" << std::endl;
 }
 
-void DrawingSinglethread::Output()
-{
-}
-}
-}
+void DrawingSinglethread::Output() {}
+} // namespace Rosen
+} // namespace OHOS

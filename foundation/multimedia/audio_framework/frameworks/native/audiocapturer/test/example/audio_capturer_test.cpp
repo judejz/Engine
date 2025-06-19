@@ -34,22 +34,23 @@ using namespace OHOS;
 using namespace OHOS::AudioStandard;
 int32_t bufferMsec = 0;
 namespace AudioTestConstants {
-    constexpr int32_t FIRST_ARG_IDX = 1;
-    constexpr int32_t SECOND_ARG_IDX = 2;
-    constexpr int32_t THIRD_ARG_IDX = 3;
-    constexpr int32_t FOURTH_ARG_IDX = 4;
-    constexpr int32_t NUM_BASE = 10;
-    constexpr int32_t PAUSE_BUFFER_POSITION = 128;
-    constexpr int32_t PAUSE_READ_TIME_SECONDS = 2;
-    constexpr int32_t SUCCESS = 0;
-}
+constexpr int32_t FIRST_ARG_IDX = 1;
+constexpr int32_t SECOND_ARG_IDX = 2;
+constexpr int32_t THIRD_ARG_IDX = 3;
+constexpr int32_t FOURTH_ARG_IDX = 4;
+constexpr int32_t NUM_BASE = 10;
+constexpr int32_t PAUSE_BUFFER_POSITION = 128;
+constexpr int32_t PAUSE_READ_TIME_SECONDS = 2;
+constexpr int32_t SUCCESS = 0;
+} // namespace AudioTestConstants
 
 class AudioCapturerCallbackTestImpl : public AudioCapturerCallback {
 public:
-    void OnInterrupt(const InterruptEvent &interruptEvent) override
+    void OnInterrupt(const InterruptEvent& interruptEvent) override
     {
         AUDIO_DEBUG_LOG("AudioCapturerCallbackTestImpl: OnInterrupt Hint : %{public}d eventType : %{public}d,\
-            forceType : %{public}d", interruptEvent.hintType, interruptEvent.eventType, interruptEvent.forceType);
+            forceType : %{public}d",
+            interruptEvent.hintType, interruptEvent.eventType, interruptEvent.forceType);
     }
 
     void OnStateChange(const CapturerState state) override
@@ -92,8 +93,7 @@ public:
             AUDIO_INFO_LOG("channel %{public}d", *i);
         }
 
-        vector<AudioEncodingType> supportedEncodingTypes
-                                    = AudioCapturer::GetSupportedEncodingTypes();
+        vector<AudioEncodingType> supportedEncodingTypes = AudioCapturer::GetSupportedEncodingTypes();
         AUDIO_INFO_LOG("Supported encoding types:");
         for (auto i = supportedEncodingTypes.begin(); i != supportedEncodingTypes.end(); ++i) {
             AUDIO_INFO_LOG("encoding type %{public}d", *i);
@@ -106,7 +106,7 @@ public:
         }
     }
 
-    bool InitCapture(const unique_ptr<AudioCapturer> &audioCapturer) const
+    bool InitCapture(const unique_ptr<AudioCapturer>& audioCapturer) const
     {
         AUDIO_INFO_LOG("Starting Stream");
         if (!audioCapturer->Start()) {
@@ -127,7 +127,7 @@ public:
         return true;
     }
 
-    bool StartCapture(const unique_ptr<AudioCapturer> &audioCapturer, bool isBlocking, FILE *pFile) const
+    bool StartCapture(const unique_ptr<AudioCapturer>& audioCapturer, bool isBlocking, FILE* pFile) const
     {
         size_t bufferLen;
         if (audioCapturer->GetBufferSize(bufferLen) < 0) {
@@ -150,8 +150,8 @@ public:
                 int32_t len = audioCapturer->Read(*(buffer.get() + bytesRead), bufferLen - bytesRead, isBlocking);
                 auto stop = high_resolution_clock::now();
                 auto duration = duration_cast<microseconds>(stop - start);
-                AUDIO_INFO_LOG("AudioPerf Capturer Read in microseconds TimeTaken =%{public}lld",
-                    (long long)duration.count());
+                AUDIO_INFO_LOG(
+                    "AudioPerf Capturer Read in microseconds TimeTaken =%{public}lld", (long long)duration.count());
                 if (len >= 0) {
                     bytesRead += len;
                 } else {
@@ -170,10 +170,9 @@ public:
                 AUDIO_ERR_LOG("error occurred in fwrite");
             }
             numBuffersToCapture--;
-            if ((numBuffersToCapture == AudioTestConstants::PAUSE_BUFFER_POSITION)
-                && (audioCapturer->Stop())) {
-                AUDIO_INFO_LOG("Audio capture stopped for %{public}d seconds",
-                               AudioTestConstants::PAUSE_READ_TIME_SECONDS);
+            if ((numBuffersToCapture == AudioTestConstants::PAUSE_BUFFER_POSITION) && (audioCapturer->Stop())) {
+                AUDIO_INFO_LOG(
+                    "Audio capture stopped for %{public}d seconds", AudioTestConstants::PAUSE_READ_TIME_SECONDS);
                 sleep(AudioTestConstants::PAUSE_READ_TIME_SECONDS);
                 if (!audioCapturer->Start()) {
                     AUDIO_ERR_LOG("resume stream failed");
@@ -221,7 +220,7 @@ public:
         }
 
         AUDIO_INFO_LOG("Is blocking read: %{public}s", isBlocking ? "true" : "false");
-        FILE *pFile = fopen(filePath.c_str(), "wb");
+        FILE* pFile = fopen(filePath.c_str(), "wb");
         if (pFile == nullptr) {
             AUDIO_INFO_LOG("AudioCapturerTest: Unable to open file");
             return false;
@@ -252,7 +251,7 @@ public:
     }
 };
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     AUDIO_INFO_LOG("capture test in");
 

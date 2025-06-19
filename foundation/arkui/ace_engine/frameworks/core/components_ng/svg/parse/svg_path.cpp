@@ -20,7 +20,6 @@
 #include "base/utils/utils.h"
 #include "frameworks/core/components/declaration/svg/svg_path_declaration.h"
 
-
 namespace OHOS::Ace::NG {
 
 SvgPath::SvgPath() : SvgGraphic() {}

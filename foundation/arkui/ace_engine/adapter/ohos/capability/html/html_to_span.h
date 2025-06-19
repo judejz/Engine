@@ -119,7 +119,7 @@ private:
     bool IsTextShadowAttr(const std::string& key);
     std::pair<std::string, double> GetUnitAndSize(const std::string& str);
     bool IsLength(const std::string& str);
-    void InitShadow(Shadow &textShadow, std::vector<std::string> &attribute);
+    void InitShadow(Shadow& textShadow, std::vector<std::string>& attribute);
     void InitLineHeight(const std::string& key, const std::string& value, StyleValues& values);
     Dimension FromString(const std::string& str);
     TextAlign StringToTextAlign(const std::string& value);
@@ -148,18 +148,17 @@ private:
     void ToDefalutSpan(xmlNodePtr node, size_t len, size_t& pos, std::vector<SpanInfo>& spanInfos);
     std::map<std::string, HtmlToSpan::StyleValue> ToTextSpanStyle(xmlAttrPtr curNode);
     void AddStyleSpan(const std::string& element, SpanInfo& info);
-    void ToTextSpan(const std::string& element, xmlNodePtr node, size_t len,
-        size_t& pos, std::vector<SpanInfo>& spanInfos);
+    void ToTextSpan(
+        const std::string& element, xmlNodePtr node, size_t len, size_t& pos, std::vector<SpanInfo>& spanInfos);
 
     void ToImageOptions(const std::map<std::string, std::string>& styles, ImageSpanOptions& option);
-    void ToImage(xmlNodePtr node, size_t len, size_t& pos, std::vector<SpanInfo>& spanInfos,
-        bool isProcessImageOptions = true);
+    void ToImage(
+        xmlNodePtr node, size_t len, size_t& pos, std::vector<SpanInfo>& spanInfos, bool isProcessImageOptions = true);
 
     void ToParagraphStyle(const Styles& styleMap, SpanParagraphStyle& style);
     void ToParagraphSpan(xmlNodePtr node, size_t len, size_t& pos, std::vector<SpanInfo>& spanInfos);
 
-    void ParaseHtmlToSpanInfo(
-        xmlNodePtr node, size_t& pos, std::string& allContent, std::vector<SpanInfo>& spanInfos,
+    void ParaseHtmlToSpanInfo(xmlNodePtr node, size_t& pos, std::string& allContent, std::vector<SpanInfo>& spanInfos,
         bool isNeedLoadPixelMap = true);
     void ToSpan(xmlNodePtr curNode, size_t& pos, std::string& allContent, std::vector<SpanInfo>& spanInfos,
         bool isNeedLoadPixelMap = true);

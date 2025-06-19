@@ -22,7 +22,7 @@
 #include "codec_ability_singleton.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecAbilitySingleton"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecAbilitySingleton" };
 }
 
 namespace OHOS {
@@ -41,7 +41,7 @@ std::unordered_map<CodecType, std::shared_ptr<CodecListBase>> GetCodecLists()
     return codecLists;
 }
 
-CodecAbilitySingleton &CodecAbilitySingleton::GetInstance()
+CodecAbilitySingleton& CodecAbilitySingleton::GetInstance()
 {
     static CodecAbilitySingleton instance;
     return instance;
@@ -72,7 +72,7 @@ CodecAbilitySingleton::~CodecAbilitySingleton()
     AVCODEC_LOGI("Succeed");
 }
 
-void CodecAbilitySingleton::RegisterCapabilityArray(std::vector<CapabilityData> &capaArray, CodecType codecType)
+void CodecAbilitySingleton::RegisterCapabilityArray(std::vector<CapabilityData>& capaArray, CodecType codecType)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     size_t beginIdx = capabilityDataArray_.size();
@@ -113,11 +113,10 @@ std::vector<CapabilityData> CodecAbilitySingleton::GetCapabilityArray()
     return capabilityDataArray_;
 }
 
-std::optional<CapabilityData> CodecAbilitySingleton::GetCapabilityByName(const std::string &name)
+std::optional<CapabilityData> CodecAbilitySingleton::GetCapabilityByName(const std::string& name)
 {
-    auto it = std::find_if(capabilityDataArray_.begin(), capabilityDataArray_.end(), [&](const CapabilityData &cap) {
-        return cap.codecName == name;
-    });
+    auto it = std::find_if(capabilityDataArray_.begin(), capabilityDataArray_.end(),
+        [&](const CapabilityData& cap) { return cap.codecName == name; });
     return it == capabilityDataArray_.end() ? std::nullopt : std::make_optional<CapabilityData>(*it);
 }
 

@@ -40,11 +40,11 @@ public:
     ~MultiVerSyncStateMachine() override;
 
     // Init the MultiVerSyncStateMachine
-    int Initialize(ISyncTaskContext *context, ISyncInterface *syncInterface, const std::shared_ptr<Metadata> &metadata,
-        ICommunicator *communicator) override;
+    int Initialize(ISyncTaskContext* context, ISyncInterface* syncInterface, const std::shared_ptr<Metadata>& metadata,
+        ICommunicator* communicator) override;
 
     // send Message to the StateMachine
-    int ReceiveMessageCallback(Message *inMsg) override;
+    int ReceiveMessageCallback(Message* inMsg) override;
 
     // Called by CommErrHandler, used to abort sync when handle err
     void CommErrAbort(uint32_t sessionId = 0) override;
@@ -66,7 +66,7 @@ protected:
 
     int StartSyncInner() override;
 
-    const std::vector<StateSwitchTable> &GetStateSwitchTables() const override;
+    const std::vector<StateSwitchTable>& GetStateSwitchTables() const override;
 
     // Do some init for run a next sync task
     int PrepareNextSyncTask() override;
@@ -74,7 +74,7 @@ protected:
     // Called by StartSaveDataNotifyTimer, used to send a save data notify packet
     void SendNotifyPacket(uint32_t sessionId, uint32_t sequenceId, uint32_t inMsgId) override;
 
-    bool IsNeedTriggerQueryAutoSync(Message *inMsg, QuerySyncObject &query) override;
+    bool IsNeedTriggerQueryAutoSync(Message* inMsg, QuerySyncObject& query) override;
 
 private:
     enum State {
@@ -89,7 +89,7 @@ private:
 
     void StepToIdle();
 
-    int MessageCallbackCheck(const Message *inMsg);
+    int MessageCallbackCheck(const Message* inMsg);
 
     int CommitHistorySyncStepInner(void);
 
@@ -97,19 +97,19 @@ private:
 
     int ValueSliceSyncStepInner(void);
 
-    int TimeSyncPacketRecvCallback(const MultiVerSyncTaskContext *context, const Message *inMsg);
+    int TimeSyncPacketRecvCallback(const MultiVerSyncTaskContext* context, const Message* inMsg);
 
-    int CommitHistorySyncPktRecvCallback(MultiVerSyncTaskContext *context, const Message *inMsg);
+    int CommitHistorySyncPktRecvCallback(MultiVerSyncTaskContext* context, const Message* inMsg);
 
-    int MultiVerDataPktRecvCallback(MultiVerSyncTaskContext *context, const Message *inMsg);
+    int MultiVerDataPktRecvCallback(MultiVerSyncTaskContext* context, const Message* inMsg);
 
-    int ValueSlicePktRecvCallback(MultiVerSyncTaskContext *context, const Message *inMsg);
+    int ValueSlicePktRecvCallback(MultiVerSyncTaskContext* context, const Message* inMsg);
 
     void Finish();
 
     int OneCommitSyncFinish();
 
-    bool IsPacketValid(const Message *inMsg) const;
+    bool IsPacketValid(const Message* inMsg) const;
 
     void Clear();
 
@@ -125,8 +125,8 @@ private:
     static const int RESPONSE_TIME_OUT = 30 * 1000; // 30s
 
     static std::vector<StateSwitchTable> stateSwitchTables_;
-    MultiVerSyncTaskContext *context_;
-    MultiVerKvDBSyncInterface *multiVerStorage_;
+    MultiVerSyncTaskContext* context_;
+    MultiVerKvDBSyncInterface* multiVerStorage_;
     std::mutex responseInfosLock_;
     std::list<ResponseInfo> responseInfos_;
     std::unique_ptr<TimeSync> timeSync_;

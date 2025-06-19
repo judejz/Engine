@@ -30,20 +30,18 @@ public:
     static int32_t RegisterSecurityComponent(RefPtr<FrameNode>& node, int32_t& scId);
     static int32_t UpdateSecurityComponent(RefPtr<FrameNode>& node, int32_t& scId);
     static int32_t UnregisterSecurityComponent(int32_t& scId);
-    static int32_t ReportSecurityComponentClickEvent(int32_t& scId,
-        RefPtr<FrameNode>& node, GestureEvent& event,
+    static int32_t ReportSecurityComponentClickEvent(int32_t& scId, RefPtr<FrameNode>& node, GestureEvent& event,
         Security::SecurityComponent::OnFirstUseDialogCloseFunc&& callback);
-    static int32_t ReportSecurityComponentClickEvent(int32_t& scId,
-        RefPtr<FrameNode>& node, const KeyEvent& event,
+    static int32_t ReportSecurityComponentClickEvent(int32_t& scId, RefPtr<FrameNode>& node, const KeyEvent& event,
         Security::SecurityComponent::OnFirstUseDialogCloseFunc&& callback);
-    static bool InitButtonInfo(std::string& componentInfo,
-        RefPtr<FrameNode>& node, Security::SecurityComponent::SecCompType& scType);
+    static bool InitButtonInfo(
+        std::string& componentInfo, RefPtr<FrameNode>& node, Security::SecurityComponent::SecCompType& scType);
     static bool GetDisplayOffset(RefPtr<FrameNode>& node, double& offsetX, double& offsetY);
     static bool GetWindowRect(RefPtr<FrameNode>& node, OHOS::Security::SecurityComponent::SecCompRect& winRect);
     static OHOS::Security::SecurityComponent::SecCompUiRegister uiRegister;
     static SecurityComponentProbe probe;
-    static int32_t ReportSecurityComponentClickEventInner(int32_t& scId,
-        RefPtr<FrameNode>& node, Security::SecurityComponent::SecCompClickEvent& event,
+    static int32_t ReportSecurityComponentClickEventInner(int32_t& scId, RefPtr<FrameNode>& node,
+        Security::SecurityComponent::SecCompClickEvent& event,
         Security::SecurityComponent::OnFirstUseDialogCloseFunc&& callback);
     static bool IsSecurityComponentServiceExist();
     static bool LoadSecurityComponentService();
@@ -78,8 +76,7 @@ private:
         std::unordered_map<int32_t, NG::RectF>& nodeId2Rect, int32_t secNodeId,
         std::unordered_map<int32_t, int32_t>& nodeId2Zindex);
     static bool CheckRectIntersect(const RectF& dest, int32_t secNodeId,
-        const std::unordered_map<int32_t, NG::RectF>& nodeId2Rect,
-        std::unordered_map<int32_t, int32_t>& nodeId2Zindex);
+        const std::unordered_map<int32_t, NG::RectF>& nodeId2Rect, std::unordered_map<int32_t, int32_t>& nodeId2Zindex);
     static bool IsSecurityComponent(RefPtr<FrameNode>& node);
     static bool CheckComponentCoveredStatus(int32_t secNodeId);
     static bool IsContextTransparent(const RefPtr<FrameNode>& frameNode);
@@ -88,5 +85,5 @@ private:
     static int32_t GetNodeZIndex(const RefPtr<UINode>& root);
     static void UpdateAllZindex(const RefPtr<UINode>& root, std::unordered_map<int32_t, int32_t>& nodeId2Zindex);
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SECURITY_COMPONENT_HANDLER_H

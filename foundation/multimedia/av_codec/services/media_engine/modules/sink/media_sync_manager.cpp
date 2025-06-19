@@ -1,18 +1,17 @@
 /*
-* Copyright (c) 2023-2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
-
+ * Copyright (c) 2023-2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #define HST_LOG_TAG "MediaSyncManager"
 
@@ -33,7 +32,7 @@ namespace {
 using namespace std::chrono;
 constexpr int MEDIA_TUPLE_START_INDEX = 1;
 constexpr int MEDIA_TUPLE_END_INDEX = 2;
-}
+} // namespace
 
 MediaSyncManager::~MediaSyncManager()
 {
@@ -69,16 +68,16 @@ Status MediaSyncManager::SetPlaybackRate(float rate)
     }
     OHOS::Media::AutoLock lock(clockMutex_);
     MEDIA_LOG_I_SHORT("set play rate " PUBLIC_LOG_F, rate);
-    if (currentAbsMediaTime_ == HST_TIME_NONE || currentAnchorClockTime_ == HST_TIME_NONE
-        || currentAnchorMediaTime_ == HST_TIME_NONE || delayTime_ == HST_TIME_NONE) {
+    if (currentAbsMediaTime_ == HST_TIME_NONE || currentAnchorClockTime_ == HST_TIME_NONE ||
+        currentAnchorMediaTime_ == HST_TIME_NONE || delayTime_ == HST_TIME_NONE) {
         SimpleUpdatePlayRate(rate);
         return Status::OK;
     }
     int64_t now = GetSystemClock();
-    int64_t currentMedia = SimpleGetMediaTimeExactly(currentAnchorClockTime_, delayTime_, now,
-        currentAnchorMediaTime_, playRate_);
-    int64_t currentAbsMedia = SimpleGetMediaTimeExactly(currentAnchorClockTime_, delayTime_, now,
-        currentAbsMediaTime_, playRate_);
+    int64_t currentMedia =
+        SimpleGetMediaTimeExactly(currentAnchorClockTime_, delayTime_, now, currentAnchorMediaTime_, playRate_);
+    int64_t currentAbsMedia =
+        SimpleGetMediaTimeExactly(currentAnchorClockTime_, delayTime_, now, currentAbsMediaTime_, playRate_);
     SimpleUpdateTimeAnchor(now, currentMedia, currentAbsMedia);
     SimpleUpdatePlayRate(rate);
     return Status::OK;
@@ -92,13 +91,10 @@ float MediaSyncManager::GetPlaybackRate()
 
 void MediaSyncManager::SetMediaTimeStartEnd(int32_t trackId, int32_t index, int64_t val)
 {
-    auto target = std::find_if(trackMediaTimeRange_.begin(), trackMediaTimeRange_.end(), [&trackId]
-        (const std::tuple<int32_t, int64_t, int64_t>& item) -> bool {
-            return std::get<0>(item) == trackId;
-        });
+    auto target = std::find_if(trackMediaTimeRange_.begin(), trackMediaTimeRange_.end(),
+        [&trackId](const std::tuple<int32_t, int64_t, int64_t>& item) -> bool { return std::get<0>(item) == trackId; });
     if (target == trackMediaTimeRange_.end()) {
-        trackMediaTimeRange_.emplace_back(std::tuple<int32_t, int64_t, int64_t>(trackId,
-            HST_TIME_NONE, HST_TIME_NONE));
+        trackMediaTimeRange_.emplace_back(std::tuple<int32_t, int64_t, int64_t>(trackId, HST_TIME_NONE, HST_TIME_NONE));
         if (index == MEDIA_TUPLE_START_INDEX) {
             std::get<MEDIA_TUPLE_START_INDEX>(*trackMediaTimeRange_.rbegin()) = val;
         } else if (index == MEDIA_TUPLE_END_INDEX) {
@@ -157,7 +153,7 @@ void MediaSyncManager::SetAllSyncShouldWaitNoLock()
         {
             OHOS::Media::AutoLock lock1(syncersMutex_);
             if (syncers_.size() > 1) {
-                for (const auto &supplier: syncers_) {
+                for (const auto& supplier : syncers_) {
                     supplier->WaitAllPrerolled(true);
                 }
             }
@@ -170,8 +166,8 @@ Status MediaSyncManager::Resume()
 {
     OHOS::Media::AutoLock lock(clockMutex_);
     // update time anchor after a pause during normal playing
-    if (clockState_ == State::PAUSED && pausedExactAbsMediaTime_ != HST_TIME_NONE
-        && pausedExactMediaTime_ != HST_TIME_NONE && alreadySetSyncersShouldWait_) {
+    if (clockState_ == State::PAUSED && pausedExactAbsMediaTime_ != HST_TIME_NONE &&
+        pausedExactMediaTime_ != HST_TIME_NONE && alreadySetSyncersShouldWait_) {
         SimpleUpdateTimeAnchor(GetSystemClock(), pausedExactMediaTime_, pausedExactAbsMediaTime_);
         pausedMediaTime_ = HST_TIME_NONE;
         pausedExactMediaTime_ = HST_TIME_NONE;
@@ -201,14 +197,14 @@ Status MediaSyncManager::Pause()
     }
     pausedClockTime_ = GetSystemClock();
     if (currentAnchorMediaTime_ != HST_TIME_NONE && currentAnchorClockTime_ != HST_TIME_NONE) {
-        pausedMediaTime_ = SimpleGetMediaTime(currentAnchorClockTime_, delayTime_, pausedClockTime_,
-            currentAnchorMediaTime_, playRate_);
-        pausedExactMediaTime_ = SimpleGetMediaTimeExactly(currentAnchorClockTime_, delayTime_, pausedClockTime_,
-            currentAnchorMediaTime_, playRate_);
-        pausedAbsMediaTime_ = SimpleGetMediaTime(currentAnchorClockTime_, delayTime_, pausedClockTime_,
-            currentAbsMediaTime_, playRate_);
-        pausedExactAbsMediaTime_ = SimpleGetMediaTimeExactly(currentAnchorClockTime_, delayTime_, pausedClockTime_,
-            currentAbsMediaTime_, playRate_);
+        pausedMediaTime_ = SimpleGetMediaTime(
+            currentAnchorClockTime_, delayTime_, pausedClockTime_, currentAnchorMediaTime_, playRate_);
+        pausedExactMediaTime_ = SimpleGetMediaTimeExactly(
+            currentAnchorClockTime_, delayTime_, pausedClockTime_, currentAnchorMediaTime_, playRate_);
+        pausedAbsMediaTime_ =
+            SimpleGetMediaTime(currentAnchorClockTime_, delayTime_, pausedClockTime_, currentAbsMediaTime_, playRate_);
+        pausedExactAbsMediaTime_ = SimpleGetMediaTimeExactly(
+            currentAnchorClockTime_, delayTime_, pausedClockTime_, currentAbsMediaTime_, playRate_);
     } else {
         pausedMediaTime_ = HST_TIME_NONE;
         pausedExactMediaTime_ = HST_TIME_NONE;
@@ -219,8 +215,9 @@ Status MediaSyncManager::Pause()
     pausedExactMediaTime_ = ClipMediaTime(pausedExactMediaTime_);
     pausedAbsMediaTime_ = ClipMediaTime(pausedAbsMediaTime_);
     pausedExactAbsMediaTime_ = ClipMediaTime(pausedExactAbsMediaTime_);
-    MEDIA_LOG_I_SHORT("pause with clockTime " PUBLIC_LOG_D64 ", mediaTime " PUBLIC_LOG_D64 ", exactMediaTime "
-        PUBLIC_LOG_D64, pausedClockTime_, pausedAbsMediaTime_, pausedExactAbsMediaTime_);
+    MEDIA_LOG_I_SHORT("pause with clockTime " PUBLIC_LOG_D64 ", mediaTime " PUBLIC_LOG_D64
+                      ", exactMediaTime " PUBLIC_LOG_D64,
+        pausedClockTime_, pausedAbsMediaTime_, pausedExactAbsMediaTime_);
     clockState_ = State::PAUSED;
     return Status::OK;
 }
@@ -235,8 +232,8 @@ Status MediaSyncManager::Seek(int64_t mediaTime, bool isClosest)
     MEDIA_LOG_I_SHORT("isSeeking_ mediaTime: %{public}" PRId64, mediaTime);
     seekingMediaTime_ = mediaTime;
     alreadySetSyncersShouldWait_ = false; // set already as false
-    SetAllSyncShouldWaitNoLock(); // all suppliers should sync preroll again after seek
-    ResetTimeAnchorNoLock(); // reset the time anchor
+    SetAllSyncShouldWaitNoLock();         // all suppliers should sync preroll again after seek
+    ResetTimeAnchorNoLock();              // reset the time anchor
     frameAfterSeeked_ = true;
     if (isClosest) {
         firstMediaTimeAfterSeek_ = mediaTime;
@@ -277,7 +274,7 @@ Status MediaSyncManager::Stop()
     trackMediaTimeRange_.clear();
     minRangeStartOfMediaTime_ = HST_TIME_NONE;
     maxRangeEndOfMediaTime_ = HST_TIME_NONE;
-    
+
     return Status::OK;
 }
 
@@ -334,13 +331,12 @@ void MediaSyncManager::UpdateFirstPtsAfterSeek(int64_t mediaTime)
     }
 }
 
-bool MediaSyncManager::UpdateTimeAnchor(int64_t clockTime, int64_t delayTime, int64_t mediaTime,
-    int64_t absMediaTime, int64_t maxMediaTime, IMediaSynchronizer* supplier)
+bool MediaSyncManager::UpdateTimeAnchor(int64_t clockTime, int64_t delayTime, int64_t mediaTime, int64_t absMediaTime,
+    int64_t maxMediaTime, IMediaSynchronizer* supplier)
 {
     OHOS::Media::AutoLock lock(clockMutex_);
     bool render = true;
-    if (clockTime == HST_TIME_NONE || mediaTime == HST_TIME_NONE
-        || delayTime == HST_TIME_NONE || supplier == nullptr) {
+    if (clockTime == HST_TIME_NONE || mediaTime == HST_TIME_NONE || delayTime == HST_TIME_NONE || supplier == nullptr) {
         return render;
     }
     clockTime += delayTime;
@@ -348,8 +344,9 @@ bool MediaSyncManager::UpdateTimeAnchor(int64_t clockTime, int64_t delayTime, in
     if (IsSupplierValid(supplier) && supplier->GetPriority() >= currentSyncerPriority_) {
         currentSyncerPriority_ = supplier->GetPriority();
         SimpleUpdateTimeAnchor(clockTime, mediaTime, absMediaTime);
-        MEDIA_LOG_D_SHORT("update time anchor to priority " PUBLIC_LOG_D32 ", mediaTime " PUBLIC_LOG_D64 ", clockTime "
-        PUBLIC_LOG_D64, currentSyncerPriority_, currentAnchorMediaTime_, currentAnchorClockTime_);
+        MEDIA_LOG_D_SHORT("update time anchor to priority " PUBLIC_LOG_D32 ", mediaTime " PUBLIC_LOG_D64
+                          ", clockTime " PUBLIC_LOG_D64,
+            currentSyncerPriority_, currentAnchorMediaTime_, currentAnchorClockTime_);
         if (isSeeking_) {
             MEDIA_LOG_I_SHORT("leaving seeking_");
             isSeeking_ = false;
@@ -360,27 +357,27 @@ bool MediaSyncManager::UpdateTimeAnchor(int64_t clockTime, int64_t delayTime, in
     return render;
 }
 
-int64_t MediaSyncManager::SimpleGetMediaTime(int64_t anchorClockTime, int64_t delayTime, int64_t nowClockTime,
-    int64_t anchorMediaTime, float playRate)
+int64_t MediaSyncManager::SimpleGetMediaTime(
+    int64_t anchorClockTime, int64_t delayTime, int64_t nowClockTime, int64_t anchorMediaTime, float playRate)
 {
     if (std::fabs(playRate - 0) < 1e-9) { // 0 threshold
         return HST_TIME_NONE;
     }
-    if (anchorClockTime == HST_TIME_NONE || nowClockTime == HST_TIME_NONE
-        || anchorMediaTime == HST_TIME_NONE || delayTime== HST_TIME_NONE) {
+    if (anchorClockTime == HST_TIME_NONE || nowClockTime == HST_TIME_NONE || anchorMediaTime == HST_TIME_NONE ||
+        delayTime == HST_TIME_NONE) {
         return HST_TIME_NONE;
     }
     return anchorMediaTime;
 }
 
-int64_t MediaSyncManager::SimpleGetMediaTimeExactly(int64_t anchorClockTime, int64_t delayTime, int64_t nowClockTime,
-    int64_t anchorMediaTime, float playRate)
+int64_t MediaSyncManager::SimpleGetMediaTimeExactly(
+    int64_t anchorClockTime, int64_t delayTime, int64_t nowClockTime, int64_t anchorMediaTime, float playRate)
 {
     if (std::fabs(playRate - 0) < 1e-9) { // 0 threshold
         return HST_TIME_NONE;
     }
-    if (anchorClockTime == HST_TIME_NONE || nowClockTime == HST_TIME_NONE
-        || anchorMediaTime == HST_TIME_NONE || delayTime== HST_TIME_NONE) {
+    if (anchorClockTime == HST_TIME_NONE || nowClockTime == HST_TIME_NONE || anchorMediaTime == HST_TIME_NONE ||
+        delayTime == HST_TIME_NONE) {
         return HST_TIME_NONE;
     }
     return anchorMediaTime + (nowClockTime - anchorClockTime + delayTime) * static_cast<double>(playRate) - delayTime;
@@ -410,8 +407,8 @@ int64_t MediaSyncManager::GetMediaTimeNow()
     if (clockState_ == State::PAUSED) {
         currentMediaTime = pausedExactAbsMediaTime_;
     } else {
-        currentMediaTime = SimpleGetMediaTimeExactly(currentAnchorClockTime_, delayTime_, GetSystemClock(),
-            currentAbsMediaTime_, playRate_);
+        currentMediaTime = SimpleGetMediaTimeExactly(
+            currentAnchorClockTime_, delayTime_, GetSystemClock(), currentAbsMediaTime_, playRate_);
     }
     if (currentMediaTime == HST_TIME_NONE) {
         return 0;
@@ -438,8 +435,8 @@ int64_t MediaSyncManager::GetClockTimeNow()
     }
     return GetSystemClock();
 }
-int64_t MediaSyncManager::SimpleGetClockTime(int64_t anchorClockTime, int64_t nowMediaTime,
-    int64_t anchorMediaTime, float playRate)
+int64_t MediaSyncManager::SimpleGetClockTime(
+    int64_t anchorClockTime, int64_t nowMediaTime, int64_t anchorMediaTime, float playRate)
 {
     if (std::fabs(playRate - 0) < 1e-9) { // 0 threshold
         return HST_TIME_NONE;
@@ -454,12 +451,12 @@ int64_t MediaSyncManager::GetClockTime(int64_t mediaTime)
 {
     OHOS::Media::AutoLock lock(clockMutex_);
     if (minRangeStartOfMediaTime_ != HST_TIME_NONE && mediaTime < minRangeStartOfMediaTime_) {
-        MEDIA_LOG_D_SHORT("media time " PUBLIC_LOG_D64 " less than min media time " PUBLIC_LOG_D64,
-                mediaTime, minRangeStartOfMediaTime_);
+        MEDIA_LOG_D_SHORT("media time " PUBLIC_LOG_D64 " less than min media time " PUBLIC_LOG_D64, mediaTime,
+            minRangeStartOfMediaTime_);
     }
     if (maxRangeEndOfMediaTime_ != HST_TIME_NONE && mediaTime > maxRangeEndOfMediaTime_) {
-        MEDIA_LOG_D_SHORT("media time " PUBLIC_LOG_D64 " exceed max media time " PUBLIC_LOG_D64,
-                mediaTime, maxRangeEndOfMediaTime_);
+        MEDIA_LOG_D_SHORT(
+            "media time " PUBLIC_LOG_D64 " exceed max media time " PUBLIC_LOG_D64, mediaTime, maxRangeEndOfMediaTime_);
     }
     return SimpleGetClockTime(currentAnchorClockTime_, mediaTime, currentAnchorMediaTime_, playRate_);
 }

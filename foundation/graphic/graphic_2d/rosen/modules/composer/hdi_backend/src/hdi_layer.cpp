@@ -70,7 +70,7 @@ HdiLayer::~HdiLayer()
     CloseLayer();
 }
 
-bool HdiLayer::Init(const LayerInfoPtr &layerInfo)
+bool HdiLayer::Init(const LayerInfoPtr& layerInfo)
 {
     if (layerInfo == nullptr) {
         return false;
@@ -113,7 +113,7 @@ int32_t HdiLayer::SetHdiDeviceMock(HdiDevice* hdiDeviceMock)
     return GRAPHIC_DISPLAY_SUCCESS;
 }
 
-int32_t HdiLayer::CreateLayer(const LayerInfoPtr &layerInfo)
+int32_t HdiLayer::CreateLayer(const LayerInfoPtr& layerInfo)
 {
     int32_t retCode = InitDevice();
     if (retCode != GRAPHIC_DISPLAY_SUCCESS) {
@@ -145,7 +145,7 @@ int32_t HdiLayer::CreateLayer(const LayerInfoPtr &layerInfo)
     HLOGD("Create hwc layer succeed, layerId is %{public}u", layerId_);
 
     CheckRet(device_->GetSupportedPresentTimestampType(screenId_, layerId_, supportedPresentTimestamptype_),
-             "GetSupportedPresentTimestamp");
+        "GetSupportedPresentTimestamp");
     return ret;
 }
 
@@ -199,8 +199,8 @@ int32_t HdiLayer::SetLayerSize()
 
 int32_t HdiLayer::SetTransformMode()
 {
-    if (layerInfo_->GetTransformType() == GraphicTransformType::GRAPHIC_ROTATE_BUTT || (doLayerInfoCompare_ &&
-        layerInfo_->GetTransformType() == prevLayerInfo_->GetTransformType())) {
+    if (layerInfo_->GetTransformType() == GraphicTransformType::GRAPHIC_ROTATE_BUTT ||
+        (doLayerInfoCompare_ && layerInfo_->GetTransformType() == prevLayerInfo_->GetTransformType())) {
         return GRAPHIC_DISPLAY_SUCCESS;
     }
 
@@ -245,8 +245,7 @@ int32_t HdiLayer::SetLayerDirtyRegion()
     return GRAPHIC_DISPLAY_SUCCESS;
 }
 
-bool HdiLayer::CheckAndUpdateLayerBufferCahce(uint32_t sequence, uint32_t& index,
-                                              std::vector<uint32_t>& deletingList)
+bool HdiLayer::CheckAndUpdateLayerBufferCahce(uint32_t sequence, uint32_t& index, std::vector<uint32_t>& deletingList)
 {
     uint32_t bufferCacheSize = (uint32_t)bufferCache_.size();
     for (uint32_t i = 0; i < bufferCacheSize; i++) {
@@ -356,10 +355,10 @@ int32_t HdiLayer::SetLayerPreMulti()
 
 int32_t HdiLayer::SetLayerColor()
 {
-    if (doLayerInfoCompare_ && layerInfo_->GetLayerColor().r == prevLayerInfo_->GetLayerColor().r
-    && layerInfo_->GetLayerColor().g == prevLayerInfo_->GetLayerColor().g
-    && layerInfo_->GetLayerColor().b == prevLayerInfo_->GetLayerColor().b
-    && layerInfo_->GetLayerColor().a == prevLayerInfo_->GetLayerColor().a) {
+    if (doLayerInfoCompare_ && layerInfo_->GetLayerColor().r == prevLayerInfo_->GetLayerColor().r &&
+        layerInfo_->GetLayerColor().g == prevLayerInfo_->GetLayerColor().g &&
+        layerInfo_->GetLayerColor().b == prevLayerInfo_->GetLayerColor().b &&
+        layerInfo_->GetLayerColor().a == prevLayerInfo_->GetLayerColor().a) {
         return GRAPHIC_DISPLAY_SUCCESS;
     }
 
@@ -429,14 +428,12 @@ int32_t HdiLayer::SetLayerMetaData()
     return GRAPHIC_DISPLAY_SUCCESS;
 }
 
-
 bool HdiLayer::IsSameLayerMetaDataSet()
 {
     bool isSame = false;
-    GraphicHDRMetaDataSet &metaDataSet = layerInfo_->GetMetaDataSet();
-    GraphicHDRMetaDataSet &prevMetaDataSet = prevLayerInfo_->GetMetaDataSet();
-    if (metaDataSet.key == prevMetaDataSet.key &&
-        metaDataSet.metaData.size() == prevMetaDataSet.metaData.size()) {
+    GraphicHDRMetaDataSet& metaDataSet = layerInfo_->GetMetaDataSet();
+    GraphicHDRMetaDataSet& prevMetaDataSet = prevLayerInfo_->GetMetaDataSet();
+    if (metaDataSet.key == prevMetaDataSet.key && metaDataSet.metaData.size() == prevMetaDataSet.metaData.size()) {
         isSame = true;
         size_t metaDeataSetSize = metaDataSet.metaData.size();
         for (size_t i = 0; i < metaDeataSetSize; i++) {
@@ -459,8 +456,8 @@ int32_t HdiLayer::SetLayerMetaDataSet()
     }
 
     // because hdi interface func is not implemented, delete CheckRet to avoid excessive print of log
-    device_->SetLayerMetaDataSet(screenId_, layerId_, layerInfo_->GetMetaDataSet().key,
-                                 layerInfo_->GetMetaDataSet().metaData);
+    device_->SetLayerMetaDataSet(
+        screenId_, layerId_, layerInfo_->GetMetaDataSet().key, layerInfo_->GetMetaDataSet().metaData);
     return GRAPHIC_DISPLAY_SUCCESS;
 }
 
@@ -484,7 +481,7 @@ int32_t HdiLayer::SetLayerPresentTimestamp()
         return GRAPHIC_DISPLAY_SUCCESS;
     }
     layerInfo_->SetIsSupportedPresentTimestamp(true);
-    GraphicPresentTimestamp timestamp = {GRAPHIC_DISPLAY_PTS_UNSUPPORTED, 0};
+    GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_UNSUPPORTED, 0 };
     int32_t ret = device_->GetPresentTimestamp(screenId_, layerId_, timestamp);
     GraphicPresentTimestamp graphicTimestamp = {
         .type = static_cast<GraphicPresentTimestampType>(timestamp.type),
@@ -583,7 +580,7 @@ bool HdiLayer::GetLayerStatus() const
     return isInUsing_;
 }
 
-void HdiLayer::UpdateLayerInfo(const LayerInfoPtr &layerInfo)
+void HdiLayer::UpdateLayerInfo(const LayerInfoPtr& layerInfo)
 {
     if (layerInfo == nullptr) {
         return;
@@ -600,7 +597,7 @@ void HdiLayer::UpdateLayerInfo(const LayerInfoPtr &layerInfo)
     currBufferInfo_->sbuffer_ = layerInfo_->GetBuffer();
 }
 
-void HdiLayer::SetReleaseFence(const sptr<SyncFence> &layerReleaseFence)
+void HdiLayer::SetReleaseFence(const sptr<SyncFence>& layerReleaseFence)
 {
     if (currBufferInfo_ == nullptr || layerReleaseFence == nullptr) {
         return;
@@ -628,7 +625,7 @@ bool HdiLayer::RecordPresentTime(int64_t timestamp)
     return false;
 }
 
-void HdiLayer::SelectHitchsInfo(std::string windowName, std::string &result)
+void HdiLayer::SelectHitchsInfo(std::string windowName, std::string& result)
 {
     int sixtySixTimes = 0;
     int thirtyThreeTimes = 0;
@@ -670,7 +667,7 @@ void HdiLayer::RecordMergedPresentTime(int64_t timestamp)
     mergedCount_ = (mergedCount_ + 1) % FRAME_RECORDS_NUM;
 }
 
-void HdiLayer::MergeWithFramebufferFence(const sptr<SyncFence> &fbAcquireFence)
+void HdiLayer::MergeWithFramebufferFence(const sptr<SyncFence>& fbAcquireFence)
 {
     if (currBufferInfo_ == nullptr || fbAcquireFence == nullptr) {
         return;
@@ -678,7 +675,7 @@ void HdiLayer::MergeWithFramebufferFence(const sptr<SyncFence> &fbAcquireFence)
     currBufferInfo_->releaseFence_ = Merge(currBufferInfo_->releaseFence_, fbAcquireFence);
 }
 
-void HdiLayer::MergeWithLayerFence(const sptr<SyncFence> &layerReleaseFence)
+void HdiLayer::MergeWithLayerFence(const sptr<SyncFence>& layerReleaseFence)
 {
     if (currBufferInfo_ == nullptr || layerReleaseFence == nullptr) {
         return;
@@ -696,7 +693,7 @@ void HdiLayer::UpdateCompositionType(GraphicCompositionType type)
 }
 /* backend get layer info end */
 
-sptr<SyncFence> HdiLayer::Merge(const sptr<SyncFence> &fence1, const sptr<SyncFence> &fence2)
+sptr<SyncFence> HdiLayer::Merge(const sptr<SyncFence>& fence1, const sptr<SyncFence>& fence2)
 {
     return SyncFence::MergeFence("ReleaseFence", fence1, fence2);
 }
@@ -716,7 +713,7 @@ void HdiLayer::SavePrevLayerInfo()
     prevLayerInfo_->CopyLayerInfo(layerInfo_);
 }
 
-void HdiLayer::Dump(std::string &result)
+void HdiLayer::Dump(std::string& result)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     const uint32_t offset = count_;
@@ -726,7 +723,7 @@ void HdiLayer::Dump(std::string &result)
     }
 }
 
-void HdiLayer::DumpByName(std::string windowName, std::string &result)
+void HdiLayer::DumpByName(std::string windowName, std::string& result)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     const uint32_t offset = count_;
@@ -740,7 +737,7 @@ void HdiLayer::DumpByName(std::string windowName, std::string &result)
     }
 }
 
-void HdiLayer::DumpMergedResult(std::string &result)
+void HdiLayer::DumpMergedResult(std::string& result)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     const uint32_t offset = mergedCount_;
@@ -753,7 +750,7 @@ void HdiLayer::DumpMergedResult(std::string &result)
 void HdiLayer::ClearDump()
 {
     std::vector<std::string> windowName = {};
-    FPSInfo defaultFPSInfo = {0, windowName};
+    FPSInfo defaultFPSInfo = { 0, windowName };
 
     std::unique_lock<std::mutex> lock(mutex_);
     presentTimeRecords_.fill(defaultFPSInfo);

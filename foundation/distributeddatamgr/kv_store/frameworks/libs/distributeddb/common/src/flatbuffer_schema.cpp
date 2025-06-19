@@ -37,9 +37,9 @@ inline bool IsDoubleNearlyEqual(double left, double right)
     return relativeDiff < EPSILON;
 }
 #endif // OMIT_FLATBUFFER
-}
+} // namespace
 
-void SchemaObject::FlatBufferSchema::CopyFrom(const FlatBufferSchema &other)
+void SchemaObject::FlatBufferSchema::CopyFrom(const FlatBufferSchema& other)
 {
     // The SchemaObject guarantee not CopyFrom "Self"; owner_ can only be set at construction.
     description_ = other.description_;
@@ -51,7 +51,7 @@ std::string SchemaObject::FlatBufferSchema::GetDescription() const
 }
 
 #ifndef OMIT_FLATBUFFER
-bool SchemaObject::FlatBufferSchema::IsFlatBufferSchema(const std::string &inOriginal, std::string &outDecoded)
+bool SchemaObject::FlatBufferSchema::IsFlatBufferSchema(const std::string& inOriginal, std::string& outDecoded)
 {
     if (inOriginal.empty()) {
         LOGE("[FBSchema][Is] OriSchema empty.");
@@ -62,7 +62,7 @@ bool SchemaObject::FlatBufferSchema::IsFlatBufferSchema(const std::string &inOri
         LOGE("[FBSchema][Is] OriSchemaSize=%zu too large even after base64 encode.", inOriginal.size());
         return false;
     }
-    auto oriSchemaBuf = reinterpret_cast<const uint8_t *>(inOriginal.c_str());
+    auto oriSchemaBuf = reinterpret_cast<const uint8_t*>(inOriginal.c_str());
     flatbuffers::Verifier oriVerifier(oriSchemaBuf, inOriginal.size());
     if (reflection::VerifySizePrefixedSchemaBuffer(oriVerifier)) {
         outDecoded = inOriginal; // The original one is the decoded one
@@ -74,8 +74,8 @@ bool SchemaObject::FlatBufferSchema::IsFlatBufferSchema(const std::string &inOri
 
 // A macro check pointer get from flatbuffer that won't be nullptr(required field) in fact after verified by flatbuffer
 #define CHECK_NULL_UNLIKELY_RETURN_ERROR(pointer) \
-    if ((pointer) == nullptr) { \
-        return -E_INTERNAL_ERROR; \
+    if ((pointer) == nullptr) {                   \
+        return -E_INTERNAL_ERROR;                 \
     }
 
 namespace {
@@ -83,7 +83,7 @@ constexpr uint32_t ROOT_DEFINE_DEPTH = 0;
 constexpr uint32_t SIZE_PREFIX_SIZE = sizeof(flatbuffers::uoffset_t);
 constexpr int32_t INDEX_OF_NOT_ENUM = -1;
 
-inline bool AttributeExistAndHasValue(const reflection::KeyValue *inAttr)
+inline bool AttributeExistAndHasValue(const reflection::KeyValue* inAttr)
 {
     return (inAttr != nullptr) && (inAttr->value() != nullptr) && (inAttr->value()->size() > 0);
 }
@@ -142,9 +142,9 @@ inline bool IsConflict(bool deprecated, bool required)
 {
     return deprecated && required;
 }
-}
+} // namespace
 
-int SchemaObject::FlatBufferSchema::ParseFlatBufferSchema(const std::string &inDecoded)
+int SchemaObject::FlatBufferSchema::ParseFlatBufferSchema(const std::string& inDecoded)
 {
     description_.clear(); // For recovering from a fail parse
     // The upper logic had guaranteed that the inDecoded be verified OK
@@ -174,7 +174,7 @@ int SchemaObject::FlatBufferSchema::ParseFlatBufferSchema(const std::string &inD
     return ParseCheckIndexes(indexCollect);
 }
 
-int SchemaObject::FlatBufferSchema::CompareFlatBufferDefine(const FlatBufferSchema &other) const
+int SchemaObject::FlatBufferSchema::CompareFlatBufferDefine(const FlatBufferSchema& other) const
 {
     // Schema had been parsed and constraint checked before this function is called, so as we assumed.
     // Here in the compare procedure, we only check null-point, do not check or suspect of constraint any more.
@@ -199,12 +199,12 @@ int SchemaObject::FlatBufferSchema::CompareFlatBufferDefine(const FlatBufferSche
     }
     // We don't have to compare rootTableAttribute or index here, they are done by SchemaObject
     std::set<std::string> comparedTypeNameSet;
-    return CompareTableOrStructDefine({selfSchema, otherSchema}, {selfRootTable, otherRootTable}, true,
-        comparedTypeNameSet);
+    return CompareTableOrStructDefine(
+        { selfSchema, otherSchema }, { selfRootTable, otherRootTable }, true, comparedTypeNameSet);
 }
 
 namespace {
-int CheckSizePrefixRawValue(const RawValue &inValue)
+int CheckSizePrefixRawValue(const RawValue& inValue)
 {
     if (inValue.first == nullptr) { // Unlikely
         return -E_INVALID_ARGS;
@@ -220,9 +220,9 @@ int CheckSizePrefixRawValue(const RawValue &inValue)
     }
     return E_OK;
 }
-}
+} // namespace
 
-int SchemaObject::FlatBufferSchema::VerifyFlatBufferValue(const RawValue &inValue, bool tryNoSizePrefix) const
+int SchemaObject::FlatBufferSchema::VerifyFlatBufferValue(const RawValue& inValue, bool tryNoSizePrefix) const
 {
     (void)tryNoSizePrefix; // Use it in the future, currently we demand value is sizePrefixed
     int errCode = CheckSizePrefixRawValue(inValue);
@@ -233,8 +233,8 @@ int SchemaObject::FlatBufferSchema::VerifyFlatBufferValue(const RawValue &inValu
     CHECK_NULL_UNLIKELY_RETURN_ERROR(schema);
     auto rootTable = schema->root_table();
     CHECK_NULL_UNLIKELY_RETURN_ERROR(rootTable);
-    if (!flatbuffers::Verify(*schema, *rootTable, inValue.first + SIZE_PREFIX_SIZE,
-        inValue.second - SIZE_PREFIX_SIZE)) {
+    if (!flatbuffers::Verify(
+            *schema, *rootTable, inValue.first + SIZE_PREFIX_SIZE, inValue.second - SIZE_PREFIX_SIZE)) {
         return -E_FLATBUFFER_VERIFY_FAIL;
     }
     return E_OK;
@@ -248,25 +248,22 @@ struct BaseTypeNode {
 
 FieldType MapFieldType(reflection::BaseType inType)
 {
-    static const BaseTypeNode baseTypeNodes[] = {
-        {reflection::BaseType::Bool, FieldType::LEAF_FIELD_BOOL},
-        {reflection::BaseType::Byte, FieldType::LEAF_FIELD_INTEGER},
-        {reflection::BaseType::UByte, FieldType::LEAF_FIELD_INTEGER},
-        {reflection::BaseType::Short, FieldType::LEAF_FIELD_INTEGER},
-        {reflection::BaseType::UShort, FieldType::LEAF_FIELD_INTEGER},
-        {reflection::BaseType::Int, FieldType::LEAF_FIELD_INTEGER},
-        {reflection::BaseType::UInt, FieldType::LEAF_FIELD_LONG},
-        {reflection::BaseType::Long, FieldType::LEAF_FIELD_LONG},
-        {reflection::BaseType::ULong, FieldType::LEAF_FIELD_DOUBLE},
-        {reflection::BaseType::Float, FieldType::LEAF_FIELD_DOUBLE},
-        {reflection::BaseType::Double, FieldType::LEAF_FIELD_DOUBLE},
-        {reflection::BaseType::String, FieldType::LEAF_FIELD_STRING},
-        {reflection::BaseType::Vector, FieldType::LEAF_FIELD_ARRAY},
-        {reflection::BaseType::Obj, FieldType::INTERNAL_FIELD_OBJECT}
-    };
-    const auto &result = std::find_if(std::begin(baseTypeNodes), std::end(baseTypeNodes), [inType](const auto &node) {
-        return node.type == inType;
-    });
+    static const BaseTypeNode baseTypeNodes[] = { { reflection::BaseType::Bool, FieldType::LEAF_FIELD_BOOL },
+        { reflection::BaseType::Byte, FieldType::LEAF_FIELD_INTEGER },
+        { reflection::BaseType::UByte, FieldType::LEAF_FIELD_INTEGER },
+        { reflection::BaseType::Short, FieldType::LEAF_FIELD_INTEGER },
+        { reflection::BaseType::UShort, FieldType::LEAF_FIELD_INTEGER },
+        { reflection::BaseType::Int, FieldType::LEAF_FIELD_INTEGER },
+        { reflection::BaseType::UInt, FieldType::LEAF_FIELD_LONG },
+        { reflection::BaseType::Long, FieldType::LEAF_FIELD_LONG },
+        { reflection::BaseType::ULong, FieldType::LEAF_FIELD_DOUBLE },
+        { reflection::BaseType::Float, FieldType::LEAF_FIELD_DOUBLE },
+        { reflection::BaseType::Double, FieldType::LEAF_FIELD_DOUBLE },
+        { reflection::BaseType::String, FieldType::LEAF_FIELD_STRING },
+        { reflection::BaseType::Vector, FieldType::LEAF_FIELD_ARRAY },
+        { reflection::BaseType::Obj, FieldType::INTERNAL_FIELD_OBJECT } };
+    const auto& result = std::find_if(
+        std::begin(baseTypeNodes), std::end(baseTypeNodes), [inType](const auto& node) { return node.type == inType; });
     return result == std::end(baseTypeNodes) ? FieldType::LEAF_FIELD_NULL : (*result).fieldType;
 }
 
@@ -288,7 +285,7 @@ RawString CheckDollarDotAndSkipIt(RawString inPath)
     return pathStr;
 }
 
-const reflection::Field *GetFieldInfoFromSchemaByPath(const reflection::Schema &schema, RawString pathStr)
+const reflection::Field* GetFieldInfoFromSchemaByPath(const reflection::Schema& schema, RawString pathStr)
 {
     auto rootTable = schema.root_table();
     if (rootTable == nullptr) { // Unlikely
@@ -302,8 +299,8 @@ const reflection::Field *GetFieldInfoFromSchemaByPath(const reflection::Schema &
     return rootFields->LookupByKey(pathStr);
 }
 
-int DoVerifyBeforeExtract(const flatbuffers::Table &rootValue, const reflection::Field &fieldInfo,
-    const flatbuffers::Verifier &verifier)
+int DoVerifyBeforeExtract(
+    const flatbuffers::Table& rootValue, const reflection::Field& fieldInfo, const flatbuffers::Verifier& verifier)
 {
     auto type = fieldInfo.type();
     CHECK_NULL_UNLIKELY_RETURN_ERROR(type);
@@ -333,7 +330,8 @@ int DoVerifyBeforeExtract(const flatbuffers::Table &rootValue, const reflection:
             verifyResult = rootValue.VerifyField<double>(verifier, fieldInfo.offset());
             break;
         case reflection::String:
-            verifyResult = rootValue.VerifyField<flatbuffers::uoffset_t>(verifier, fieldInfo.offset()) &&
+            verifyResult =
+                rootValue.VerifyField<flatbuffers::uoffset_t>(verifier, fieldInfo.offset()) &&
                 verifier.VerifyString(flatbuffers::GetFieldS(rootValue, fieldInfo)); // VerifyString can accept null
             break;
         default:
@@ -342,7 +340,7 @@ int DoVerifyBeforeExtract(const flatbuffers::Table &rootValue, const reflection:
     return (verifyResult ? E_OK : -E_FLATBUFFER_VERIFY_FAIL);
 }
 
-inline std::string DoExtractString(const flatbuffers::Table &rootValue, const reflection::Field &fieldInfo)
+inline std::string DoExtractString(const flatbuffers::Table& rootValue, const reflection::Field& fieldInfo)
 {
     auto strVal = flatbuffers::GetFieldS(rootValue, fieldInfo);
     if (strVal == nullptr) {
@@ -351,7 +349,7 @@ inline std::string DoExtractString(const flatbuffers::Table &rootValue, const re
     return strVal->str();
 }
 
-int DoExtractValue(const flatbuffers::Table &rootValue, const reflection::Field &fieldInfo, TypeValue &outExtract)
+int DoExtractValue(const flatbuffers::Table& rootValue, const reflection::Field& fieldInfo, TypeValue& outExtract)
 {
     auto type = fieldInfo.type();
     CHECK_NULL_UNLIKELY_RETURN_ERROR(type);
@@ -398,8 +396,8 @@ int DoExtractValue(const flatbuffers::Table &rootValue, const reflection::Field 
     return E_OK;
 }
 
-int ExtractFlatBufferValueFinal(const flatbuffers::Table &rootValue, const reflection::Field &fieldInfo,
-    const flatbuffers::Verifier &verifier, TypeValue &outExtract)
+int ExtractFlatBufferValueFinal(const flatbuffers::Table& rootValue, const reflection::Field& fieldInfo,
+    const flatbuffers::Verifier& verifier, TypeValue& outExtract)
 {
     auto type = fieldInfo.type();
     CHECK_NULL_UNLIKELY_RETURN_ERROR(type);
@@ -421,10 +419,10 @@ int ExtractFlatBufferValueFinal(const flatbuffers::Table &rootValue, const refle
     }
     return E_OK;
 }
-}
+} // namespace
 
-int SchemaObject::FlatBufferSchema::ExtractFlatBufferValue(RawString inPath, const RawValue &inValue,
-    TypeValue &outExtract, bool tryNoSizePrefix) const
+int SchemaObject::FlatBufferSchema::ExtractFlatBufferValue(
+    RawString inPath, const RawValue& inValue, TypeValue& outExtract, bool tryNoSizePrefix) const
 {
     // NOTE!!! This function is performance sensitive !!! Carefully not to allocate memory often!!!
     (void)tryNoSizePrefix; // Use it in the future, currently we demand value is sizePrefixed
@@ -473,13 +471,13 @@ int SchemaObject::FlatBufferSchema::ExtractFlatBufferValue(RawString inPath, con
     return E_OK;
 }
 
-const reflection::Schema *SchemaObject::FlatBufferSchema::GetSchema() const
+const reflection::Schema* SchemaObject::FlatBufferSchema::GetSchema() const
 {
     // This function is called after schemaString_ had been verified by flatbuffer
     return reflection::GetSizePrefixedSchema(owner_.schemaString_.c_str());
 }
 
-int SchemaObject::FlatBufferSchema::ParseCheckRootTableAttribute(const reflection::Object &rootTable)
+int SchemaObject::FlatBufferSchema::ParseCheckRootTableAttribute(const reflection::Object& rootTable)
 {
     auto rootTableAttr = rootTable.attributes();
     if (rootTableAttr == nullptr) {
@@ -517,8 +515,8 @@ int SchemaObject::FlatBufferSchema::ParseCheckRootTableAttribute(const reflectio
     return E_OK;
 }
 
-int SchemaObject::FlatBufferSchema::ParseCheckRootTableDefine(const reflection::Schema &schema,
-    const reflection::Object &rootTable, RawIndexInfos &indexCollect)
+int SchemaObject::FlatBufferSchema::ParseCheckRootTableDefine(
+    const reflection::Schema& schema, const reflection::Object& rootTable, RawIndexInfos& indexCollect)
 {
     // Clear schemaDefine_ to recover from a fail parse
     owner_.schemaDefine_.clear();
@@ -538,7 +536,7 @@ int SchemaObject::FlatBufferSchema::ParseCheckRootTableDefine(const reflection::
             LOGE("[FBSchema][ParseRootDefine] Invalid fieldName, errCode=%d.", errCode);
             return -E_SCHEMA_PARSE_FAIL;
         }
-        FieldPath path{name->str()};
+        FieldPath path { name->str() };
         if (owner_.schemaDefine_[ROOT_DEFINE_DEPTH].count(path) != 0) { // Unlikely
             LOGE("[FBSchema][ParseRootDefine] FieldPath already exist at root.");
             return -E_SCHEMA_PARSE_FAIL;
@@ -564,7 +562,7 @@ int SchemaObject::FlatBufferSchema::ParseCheckRootTableDefine(const reflection::
 }
 
 namespace {
-bool CheckFieldTypeSupport(const reflection::Type &inType, bool isRootField)
+bool CheckFieldTypeSupport(const reflection::Type& inType, bool isRootField)
 {
     auto baseType = inType.base_type();
     if (isRootField) {
@@ -593,10 +591,10 @@ bool CheckFieldTypeSupport(const reflection::Type &inType, bool isRootField)
     }
     return true;
 }
-}
+} // namespace
 
-int SchemaObject::FlatBufferSchema::ParseCheckFieldInfo(const reflection::Schema &schema,
-    const reflection::Field &field, const FieldPath &path, RawIndexInfos &indexCollect)
+int SchemaObject::FlatBufferSchema::ParseCheckFieldInfo(const reflection::Schema& schema,
+    const reflection::Field& field, const FieldPath& path, RawIndexInfos& indexCollect)
 {
     if (path.empty() || path.size() > SchemaConstant::SCHEMA_FEILD_PATH_DEPTH_MAX) {
         LOGE("[FBSchema][ParseField] FieldPath size=%zu invalid.", path.size());
@@ -604,7 +602,7 @@ int SchemaObject::FlatBufferSchema::ParseCheckFieldInfo(const reflection::Schema
     }
     uint32_t depth = path.size() - 1; // Depth count from zero
     bool isRootField = (depth == ROOT_DEFINE_DEPTH);
-    SchemaAttribute &fieldInfo = owner_.schemaDefine_[depth][path]; // Create new entry in schemaDefine_
+    SchemaAttribute& fieldInfo = owner_.schemaDefine_[depth][path]; // Create new entry in schemaDefine_
 
     auto type = field.type();
     CHECK_NULL_UNLIKELY_RETURN_ERROR(type);
@@ -635,8 +633,8 @@ int SchemaObject::FlatBufferSchema::ParseCheckFieldInfo(const reflection::Schema
     return E_OK;
 }
 
-void SchemaObject::FlatBufferSchema::CollectRawIndexInfos(const reflection::Field &field,
-    RawIndexInfos &indexCollect) const
+void SchemaObject::FlatBufferSchema::CollectRawIndexInfos(
+    const reflection::Field& field, RawIndexInfos& indexCollect) const
 {
     auto name = field.name();
     if (name == nullptr) { // Not possible
@@ -657,8 +655,8 @@ void SchemaObject::FlatBufferSchema::CollectRawIndexInfos(const reflection::Fiel
     indexCollect[name->str()] = indexAttr->value()->str(); // May still be empty string
 }
 
-int SchemaObject::FlatBufferSchema::ParseCheckStructDefine(const reflection::Schema &schema,
-    const reflection::Field &field, const FieldPath &path)
+int SchemaObject::FlatBufferSchema::ParseCheckStructDefine(
+    const reflection::Schema& schema, const reflection::Field& field, const FieldPath& path)
 {
     if (path.size() >= SchemaConstant::SCHEMA_FEILD_PATH_DEPTH_MAX) {
         LOGE("[FBSchema][ParseStruct] Struct define at depth limitation.");
@@ -709,18 +707,20 @@ int SchemaObject::FlatBufferSchema::ParseCheckStructDefine(const reflection::Sch
 }
 
 namespace {
-inline bool IsNotCompositeIndex(const std::string &indexStr)
+inline bool IsNotCompositeIndex(const std::string& indexStr)
 {
     // In fact, test found that attrValue will be "0" if not exist
     return indexStr.empty() || indexStr == std::string("0");
 }
-}
+} // namespace
 
-int SchemaObject::FlatBufferSchema::ParseCheckIndexes(const RawIndexInfos &indexCollect)
+int SchemaObject::FlatBufferSchema::ParseCheckIndexes(const RawIndexInfos& indexCollect)
 {
-    for (const auto &entry : indexCollect) {
-        std::vector<std::string> indexStrArray{entry.first}; // Entry.first is fieldName at root that was checked valid
-        const std::string &rawIndexStr = entry.second;
+    for (const auto& entry : indexCollect) {
+        std::vector<std::string> indexStrArray {
+            entry.first
+        }; // Entry.first is fieldName at root that was checked valid
+        const std::string& rawIndexStr = entry.second;
         if (IsNotCompositeIndex(rawIndexStr)) {
             int errCode = owner_.ParseCheckEachIndexFromStringArray(indexStrArray);
             if (errCode != E_OK) {
@@ -761,7 +761,7 @@ namespace {
 inline bool IsNotEqualNotCompatible(int errCode)
 {
     return (errCode != -E_SCHEMA_EQUAL_EXACTLY) && (errCode != -E_SCHEMA_UNEQUAL_COMPATIBLE) &&
-        (errCode != -E_SCHEMA_UNEQUAL_COMPATIBLE_UPGRADE);
+           (errCode != -E_SCHEMA_UNEQUAL_COMPATIBLE_UPGRADE);
 }
 
 int CompareFieldCount(bool isRoot, uint32_t selfCount, uint32_t otherCount)
@@ -780,8 +780,8 @@ int CompareFieldCount(bool isRoot, uint32_t selfCount, uint32_t otherCount)
     return (selfCount == otherCount) ? -E_SCHEMA_EQUAL_EXACTLY : -E_SCHEMA_UNEQUAL_COMPATIBLE_UPGRADE;
 }
 
-int CompareFieldInfoBesideType(const reflection::Field &selfField, const reflection::Field &otherField,
-    reflection::BaseType theType)
+int CompareFieldInfoBesideType(
+    const reflection::Field& selfField, const reflection::Field& otherField, reflection::BaseType theType)
 {
     // Compare offset
     if (selfField.offset() != otherField.offset()) {
@@ -808,7 +808,7 @@ int CompareFieldInfoBesideType(const reflection::Field &selfField, const reflect
     return -E_SCHEMA_EQUAL_EXACTLY;
 }
 
-int CompareFieldInfo(const reflection::Field &selfField, const reflection::Field &otherField, bool &isStruct)
+int CompareFieldInfo(const reflection::Field& selfField, const reflection::Field& otherField, bool& isStruct)
 {
     auto selfType = selfField.type();
     auto otherType = otherField.type();
@@ -826,8 +826,8 @@ int CompareFieldInfo(const reflection::Field &selfField, const reflection::Field
         auto selfElementType = selfType->element();
         auto otherElementType = otherType->element();
         if (selfElementType != otherElementType) {
-            LOGE("[FBSchema][CompareField] ElementType diff:%" PRIu32 " vs %" PRIu32, selfElementType,
-                otherElementType);
+            LOGE(
+                "[FBSchema][CompareField] ElementType diff:%" PRIu32 " vs %" PRIu32, selfElementType, otherElementType);
             return -E_SCHEMA_UNEQUAL_INCOMPATIBLE;
         }
     }
@@ -838,7 +838,7 @@ int CompareFieldInfo(const reflection::Field &selfField, const reflection::Field
 }
 
 // Split from original functions which would be longer than 50 line
-int CompareExtraField(const PairConstPointer<reflection::Object> &bothObject)
+int CompareExtraField(const PairConstPointer<reflection::Object>& bothObject)
 {
     // This is private function, the caller guarantee that inputParameter not nullptr
     auto selfFields = bothObject.first->fields();
@@ -862,10 +862,10 @@ int CompareExtraField(const PairConstPointer<reflection::Object> &bothObject)
     }
     return -E_SCHEMA_UNEQUAL_COMPATIBLE_UPGRADE;
 }
-}
+} // namespace
 
-int SchemaObject::FlatBufferSchema::CompareTableOrStructDefine(const PairConstPointer<reflection::Schema> &bothSchema,
-    const PairConstPointer<reflection::Object> &bothObject, bool isRoot, std::set<std::string> &compared) const
+int SchemaObject::FlatBufferSchema::CompareTableOrStructDefine(const PairConstPointer<reflection::Schema>& bothSchema,
+    const PairConstPointer<reflection::Object>& bothObject, bool isRoot, std::set<std::string>& compared) const
 {
     // This is private function, the caller guarantee that inputParameter not nullptr
     auto selfFields = bothObject.first->fields();
@@ -895,7 +895,7 @@ int SchemaObject::FlatBufferSchema::CompareTableOrStructDefine(const PairConstPo
         }
         if (isStruct) {
             // Previous parse guarantee that recursion will not be unlimited, don't be afraid.
-            errCode = CompareStruct(bothSchema, {eachSelfField, correspondOtherField}, compared);
+            errCode = CompareStruct(bothSchema, { eachSelfField, correspondOtherField }, compared);
             if (IsNotEqualNotCompatible(errCode)) {
                 return errCode;
             }
@@ -907,8 +907,8 @@ int SchemaObject::FlatBufferSchema::CompareTableOrStructDefine(const PairConstPo
     return CompareExtraField(bothObject);
 }
 
-int SchemaObject::FlatBufferSchema::CompareStruct(const PairConstPointer<reflection::Schema> &bothSchema,
-    const PairConstPointer<reflection::Field> &bothField, std::set<std::string> &compared) const
+int SchemaObject::FlatBufferSchema::CompareStruct(const PairConstPointer<reflection::Schema>& bothSchema,
+    const PairConstPointer<reflection::Field>& bothField, std::set<std::string>& compared) const
 {
     // This is private function, the caller guarantee that inputParameter not nullptr
     auto selfObjects = bothSchema.first->objects();
@@ -948,20 +948,20 @@ int SchemaObject::FlatBufferSchema::CompareStruct(const PairConstPointer<reflect
     compared.insert(selfName);
     // Compare struct detail
     if (selfStructObj->minalign() != otherStructObj->minalign()) {
-        LOGE("[FBSchema][CompareStruct] The struct minalign differ, self=%d, other=%d.",
-            selfStructObj->minalign(), otherStructObj->minalign());
+        LOGE("[FBSchema][CompareStruct] The struct minalign differ, self=%d, other=%d.", selfStructObj->minalign(),
+            otherStructObj->minalign());
         return -E_SCHEMA_UNEQUAL_INCOMPATIBLE;
     }
     if (selfStructObj->bytesize() != otherStructObj->bytesize()) {
-        LOGE("[FBSchema][CompareStruct] The struct bytesize differ, self=%d, other=%d.",
-            selfStructObj->bytesize(), otherStructObj->bytesize());
+        LOGE("[FBSchema][CompareStruct] The struct bytesize differ, self=%d, other=%d.", selfStructObj->bytesize(),
+            otherStructObj->bytesize());
         return -E_SCHEMA_UNEQUAL_INCOMPATIBLE;
     }
     // Previous parse guarantee that recursion will not be unlimited, don't be afraid.
-    return CompareTableOrStructDefine(bothSchema, {selfStructObj, otherStructObj}, false, compared);
+    return CompareTableOrStructDefine(bothSchema, { selfStructObj, otherStructObj }, false, compared);
 }
-#else // OMIT_FLATBUFFER
-bool SchemaObject::FlatBufferSchema::IsFlatBufferSchema(const std::string &inOriginal, std::string &outDecoded)
+#else  // OMIT_FLATBUFFER
+bool SchemaObject::FlatBufferSchema::IsFlatBufferSchema(const std::string& inOriginal, std::string& outDecoded)
 {
     (void)inOriginal;
     (void)outDecoded;
@@ -969,28 +969,28 @@ bool SchemaObject::FlatBufferSchema::IsFlatBufferSchema(const std::string &inOri
     return false;
 }
 
-int SchemaObject::FlatBufferSchema::ParseFlatBufferSchema(const std::string &inDecoded)
+int SchemaObject::FlatBufferSchema::ParseFlatBufferSchema(const std::string& inDecoded)
 {
     (void)inDecoded;
     owner_.schemaType_ = SchemaType::FLATBUFFER; // For fix compile warning
     return -E_NOT_PERMIT;
 }
 
-int SchemaObject::FlatBufferSchema::CompareFlatBufferDefine(const FlatBufferSchema &other) const
+int SchemaObject::FlatBufferSchema::CompareFlatBufferDefine(const FlatBufferSchema& other) const
 {
     (void)other;
     return -E_NOT_PERMIT;
 }
 
-int SchemaObject::FlatBufferSchema::VerifyFlatBufferValue(const RawValue &inValue, bool tryNoSizePrefix) const
+int SchemaObject::FlatBufferSchema::VerifyFlatBufferValue(const RawValue& inValue, bool tryNoSizePrefix) const
 {
     (void)inValue;
     (void)tryNoSizePrefix;
     return -E_NOT_PERMIT;
 }
 
-int SchemaObject::FlatBufferSchema::ExtractFlatBufferValue(RawString inPath, const RawValue &inValue,
-    TypeValue &outExtract, bool tryNoSizePrefix) const
+int SchemaObject::FlatBufferSchema::ExtractFlatBufferValue(
+    RawString inPath, const RawValue& inValue, TypeValue& outExtract, bool tryNoSizePrefix) const
 {
     (void)inPath;
     (void)inValue;

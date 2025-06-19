@@ -31,7 +31,7 @@ class RdbStoreUpdateTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
     static void TearDownTestCase(void);
-    static void ExpectValue(const std::shared_ptr<OHOS::NativeRdb::ResultSet> &resultSet, const RowData &expect);
+    static void ExpectValue(const std::shared_ptr<OHOS::NativeRdb::ResultSet>& resultSet, const RowData& expect);
     void SetUp();
     void TearDown();
 
@@ -44,8 +44,8 @@ std::shared_ptr<RdbStore> RdbStoreUpdateTest::store = nullptr;
 
 class UpdateTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -54,12 +54,12 @@ const std::string UpdateTestOpenCallback::CREATE_TABLE_TEST =
                                                                   "name TEXT UNIQUE, age INTEGER, salary "
                                                                   "REAL, blobType BLOB)");
 
-int UpdateTestOpenCallback::OnCreate(RdbStore &store)
+int UpdateTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int UpdateTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int UpdateTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -97,7 +97,7 @@ void RdbStoreUpdateTest::TearDown(void)
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_001, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     ValuesBucket values;
     int changedRows;
@@ -112,8 +112,8 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_001, TestSize.Level1)
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 20);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 4, 5, 6 });
-    ret = store->Update(changedRows, "test", values, "id = ?", std::vector<std::string>{ "1" });
+    values.PutBlob("blobType", std::vector<uint8_t> { 4, 5, 6 });
+    ret = store->Update(changedRows, "test", values, "id = ?", std::vector<std::string> { "1" });
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, changedRows);
 
@@ -122,7 +122,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_001, TestSize.Level1)
 
     ret = resultSet->GoToFirstRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 2, "lisi", 20, 200.5, std::vector<uint8_t>{ 4, 5, 6 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 2, "lisi", 20, 200.5, std::vector<uint8_t> { 4, 5, 6 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
@@ -138,7 +138,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_001, TestSize.Level1)
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_002, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -154,7 +154,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_002, TestSize.Level1)
 
     values.Clear();
     values.PutDouble("salary", 300.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 4, 5, 6 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 4, 5, 6 });
     ret = store->Update(changedRows, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(2, changedRows);
@@ -164,11 +164,11 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_002, TestSize.Level1)
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 1, "zhangsan", 18, 300.5, std::vector<uint8_t>{ 4, 5, 6 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 1, "zhangsan", 18, 300.5, std::vector<uint8_t> { 4, 5, 6 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 2, "lisi", 19, 300.5, std::vector<uint8_t>{ 4, 5, 6 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 2, "lisi", 19, 300.5, std::vector<uint8_t> { 4, 5, 6 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
@@ -184,7 +184,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_002, TestSize.Level1)
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_003, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     int changedRows;
     ValuesBucket values;
@@ -192,7 +192,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_003, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Update(changedRows, "", values, "", std::vector<std::string>()); // empty table name
     EXPECT_EQ(ret, E_EMPTY_TABLE_NAME);
 
@@ -207,7 +207,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_003, TestSize.Level1)
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_004, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     int changedRows;
     ValuesBucket emptyBucket;
@@ -219,7 +219,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_004, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("wrongColumn", 100.5); // no such column
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->Update(changedRows, "test", values, "", std::vector<std::string>());
     EXPECT_EQ(ret, E_SQLITE_ERROR);
 }
@@ -231,7 +231,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_004, TestSize.Level1)
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_005, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     ValuesBucket values;
     int changedRows;
@@ -241,7 +241,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_005, TestSize.Level1)
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
 
-    ret = store->Update(changedRows, "test", values, "id = ?", std::vector<std::string>{ "1" });
+    ret = store->Update(changedRows, "test", values, "id = ?", std::vector<std::string> { "1" });
     EXPECT_EQ(ret, E_EMPTY_VALUES_BUCKET);
 }
 
@@ -252,7 +252,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_005, TestSize.Level1)
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_006, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     ValuesBucket values;
     int changedRows;
@@ -263,12 +263,12 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_006, TestSize.Level1)
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 20);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 4, 5, 6 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 4, 5, 6 });
     int ret = store->Insert(id, "test", UTUtils::SetRowData(UTUtils::g_rowData[0]));
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
 
-    ret = store->Update(changedRows, "test", values, "id = ?", std::vector<std::string>{ "1" });
+    ret = store->Update(changedRows, "test", values, "id = ?", std::vector<std::string> { "1" });
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, changedRows);
 
@@ -277,7 +277,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_006, TestSize.Level1)
 
     ret = resultSet->GoToFirstRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 2, "lisi", 20, 200.5, std::vector<uint8_t>{ 4, 5, 6 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 2, "lisi", 20, 200.5, std::vector<uint8_t> { 4, 5, 6 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
@@ -293,7 +293,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_Update_006, TestSize.Level1)
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_001, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     ValuesBucket values;
     int changedRows;
@@ -312,7 +312,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_001, TestSize
     values.PutString("name", std::string("wangjing"));
     values.PutInt("age", 20);
     values.PutDouble("salary", 300.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 7, 8, 9 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 7, 8, 9 });
     ret = store->UpdateWithConflictResolution(changedRows, "test", values, "age = 19");
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, changedRows);
@@ -322,11 +322,11 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_001, TestSize
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 1, "zhangsan", 18, 100.5, std::vector<uint8_t>{ 1, 2, 3 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 1, "zhangsan", 18, 100.5, std::vector<uint8_t> { 1, 2, 3 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 3, "wangjing", 20, 300.5, std::vector<uint8_t>{ 7, 8, 9 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 3, "wangjing", 20, 300.5, std::vector<uint8_t> { 7, 8, 9 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
@@ -342,7 +342,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_001, TestSize
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_002, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     ValuesBucket values;
     int changedRows;
@@ -361,8 +361,8 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_002, TestSize
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 20);
     values.PutDouble("salary", 300.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 7, 8, 9 });
-    ret = store->UpdateWithConflictResolution(changedRows, "test", values, "age = ?", std::vector<std::string>{ "19" },
+    values.PutBlob("blobType", std::vector<uint8_t> { 7, 8, 9 });
+    ret = store->UpdateWithConflictResolution(changedRows, "test", values, "age = ?", std::vector<std::string> { "19" },
         ConflictResolution::ON_CONFLICT_NONE);
     EXPECT_EQ(ret, E_SQLITE_CONSTRAINT);
 
@@ -371,11 +371,11 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_002, TestSize
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 1, "zhangsan", 18, 100.5, std::vector<uint8_t>{ 1, 2, 3 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 1, "zhangsan", 18, 100.5, std::vector<uint8_t> { 1, 2, 3 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 2, "lisi", 19, 200.5, std::vector<uint8_t>{ 4, 5, 6 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 2, "lisi", 19, 200.5, std::vector<uint8_t> { 4, 5, 6 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
@@ -391,7 +391,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_002, TestSize
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_003, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     ValuesBucket values;
     int changedRows;
@@ -410,8 +410,8 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_003, TestSize
     values.PutString("name", std::string("wangjing"));
     values.PutInt("age", 20);
     values.PutDouble("salary", 300.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 7, 8, 9 });
-    ret = store->UpdateWithConflictResolution(changedRows, "test", values, "age = ?", std::vector<std::string>{ "19" },
+    values.PutBlob("blobType", std::vector<uint8_t> { 7, 8, 9 });
+    ret = store->UpdateWithConflictResolution(changedRows, "test", values, "age = ?", std::vector<std::string> { "19" },
         ConflictResolution::ON_CONFLICT_ROLLBACK);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, changedRows);
@@ -421,11 +421,11 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_003, TestSize
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 1, "zhangsan", 18, 100.5, std::vector<uint8_t>{ 1, 2, 3 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 1, "zhangsan", 18, 100.5, std::vector<uint8_t> { 1, 2, 3 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 3, "wangjing", 20, 300.5, std::vector<uint8_t>{ 7, 8, 9 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 3, "wangjing", 20, 300.5, std::vector<uint8_t> { 7, 8, 9 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
@@ -441,7 +441,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_003, TestSize
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_004, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     ValuesBucket values;
     int changedRows;
@@ -460,8 +460,8 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_004, TestSize
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 20);
     values.PutDouble("salary", 300.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 7, 8, 9 });
-    ret = store->UpdateWithConflictResolution(changedRows, "test", values, "age = ?", std::vector<std::string>{ "19" },
+    values.PutBlob("blobType", std::vector<uint8_t> { 7, 8, 9 });
+    ret = store->UpdateWithConflictResolution(changedRows, "test", values, "age = ?", std::vector<std::string> { "19" },
         ConflictResolution::ON_CONFLICT_ROLLBACK);
     EXPECT_EQ(ret, E_SQLITE_CONSTRAINT);
 
@@ -470,11 +470,11 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_004, TestSize
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 1, "zhangsan", 18, 100.5, std::vector<uint8_t>{ 1, 2, 3 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 1, "zhangsan", 18, 100.5, std::vector<uint8_t> { 1, 2, 3 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 2, "lisi", 19, 200.5, std::vector<uint8_t>{ 4, 5, 6 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 2, "lisi", 19, 200.5, std::vector<uint8_t> { 4, 5, 6 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
@@ -490,7 +490,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_004, TestSize
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_005, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     ValuesBucket values;
     int changedRows;
@@ -509,8 +509,8 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_005, TestSize
     values.PutString("name", std::string("wangjing"));
     values.PutInt("age", 20);
     values.PutDouble("salary", 300.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 7, 8, 9 });
-    ret = store->UpdateWithConflictResolution(changedRows, "test", values, "age = ?", std::vector<std::string>{ "19" },
+    values.PutBlob("blobType", std::vector<uint8_t> { 7, 8, 9 });
+    ret = store->UpdateWithConflictResolution(changedRows, "test", values, "age = ?", std::vector<std::string> { "19" },
         ConflictResolution::ON_CONFLICT_REPLACE);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, changedRows);
@@ -520,11 +520,11 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_005, TestSize
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 1, "zhangsan", 18, 100.5, std::vector<uint8_t>{ 1, 2, 3 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 1, "zhangsan", 18, 100.5, std::vector<uint8_t> { 1, 2, 3 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 3, "wangjing", 20, 300.5, std::vector<uint8_t>{ 7, 8, 9 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 3, "wangjing", 20, 300.5, std::vector<uint8_t> { 7, 8, 9 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
@@ -540,7 +540,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_005, TestSize
  */
 HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_006, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbStoreUpdateTest::store;
+    std::shared_ptr<RdbStore>& store = RdbStoreUpdateTest::store;
 
     ValuesBucket values;
     int changedRows;
@@ -558,7 +558,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_006, TestSize
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 20);
     values.PutDouble("salary", 300.5);
-    ret = store->UpdateWithConflictResolution(changedRows, "test", values, "age = ?", std::vector<std::string>{ "19" },
+    ret = store->UpdateWithConflictResolution(changedRows, "test", values, "age = ?", std::vector<std::string> { "19" },
         ConflictResolution::ON_CONFLICT_REPLACE);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(changedRows, 1);
@@ -569,7 +569,7 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateWithConflictResolution_006, TestSize
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_OK);
 
-    RdbStoreUpdateTest::ExpectValue(resultSet, RowData{ 2, "zhangsan", 20, 300.5, std::vector<uint8_t>{ 4, 5, 6 } });
+    RdbStoreUpdateTest::ExpectValue(resultSet, RowData { 2, "zhangsan", 20, 300.5, std::vector<uint8_t> { 4, 5, 6 } });
 
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
@@ -591,17 +591,17 @@ HWTEST_F(RdbStoreUpdateTest, RdbStore_UpdateSqlBuilder_001, TestSize.Level1)
     values.PutDouble("salary", 300.5);
 
     std::vector<ValueObject> bindArgs;
-    std::string updateSql = SqliteSqlBuilder::BuildUpdateString(values, "test", std::vector<std::string>{ "19" }, "",
+    std::string updateSql = SqliteSqlBuilder::BuildUpdateString(values, "test", std::vector<std::string> { "19" }, "",
         "age = ?", "", "", INT_MIN, INT_MIN, bindArgs, ConflictResolution::ON_CONFLICT_NONE);
     EXPECT_EQ(updateSql, "UPDATE test SET age=?,name=?,salary=? WHERE age = ?");
 
-    updateSql = SqliteSqlBuilder::BuildUpdateString(values, "test", std::vector<std::string>{}, "", "", "", "",
+    updateSql = SqliteSqlBuilder::BuildUpdateString(values, "test", std::vector<std::string> {}, "", "", "", "",
         INT_MIN, INT_MIN, bindArgs, ConflictResolution::ON_CONFLICT_NONE);
     EXPECT_EQ(updateSql, "UPDATE test SET age=?,name=?,salary=?");
 }
 
 void RdbStoreUpdateTest::ExpectValue(
-    const std::shared_ptr<OHOS::NativeRdb::ResultSet> &resultSet, const RowData &expect)
+    const std::shared_ptr<OHOS::NativeRdb::ResultSet>& resultSet, const RowData& expect)
 {
     EXPECT_NE(nullptr, resultSet);
     int columnIndex;

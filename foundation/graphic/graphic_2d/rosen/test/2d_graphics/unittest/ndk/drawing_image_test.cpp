@@ -49,7 +49,7 @@ HWTEST_F(NativeImageTest, NativeImageTest_BuildFromBitmap001, TestSize.Level1)
     EXPECT_NE(image, nullptr);
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
     OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
@@ -74,7 +74,7 @@ HWTEST_F(NativeImageTest, NativeImageTest_GetWidth001, TestSize.Level1)
     EXPECT_NE(image, nullptr);
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
     OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
@@ -98,7 +98,7 @@ HWTEST_F(NativeImageTest, NativeImageTest_GetHeight001, TestSize.Level1)
     EXPECT_NE(image, nullptr);
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
     OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
@@ -123,7 +123,7 @@ HWTEST_F(NativeImageTest, NativeImageTest_GetImageInfo001, TestSize.Level1)
     EXPECT_NE(image, nullptr);
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
     OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);

@@ -45,7 +45,7 @@ RowModel* RowModel::GetInstance()
     return instance_.get();
 }
 } // namespace OHOS::Ace
-    
+
 namespace OHOS::Ace::NG {
 
 void RowModelNG::Create(const std::optional<Dimension>& space, AlignDeclaration*, const std::string& tag)
@@ -78,8 +78,8 @@ void RowModelNG::SetSpace(FrameNode* frameNode, const std::optional<Dimension>& 
 
 RefPtr<FrameNode> RowModelNG::CreateFrameNode(int32_t nodeId)
 {
-    auto frameNode = FrameNode::CreateFrameNode(
-        V2::ROW_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(false));
+    auto frameNode =
+        FrameNode::CreateFrameNode(V2::ROW_ETS_TAG, nodeId, AceType::MakeRefPtr<LinearLayoutPattern>(false));
     auto castLinearLayoutProperty = frameNode->GetLayoutProperty<LinearLayoutProperty>();
     if (castLinearLayoutProperty) {
         castLinearLayoutProperty->UpdateFlexDirection(FlexDirection::ROW);

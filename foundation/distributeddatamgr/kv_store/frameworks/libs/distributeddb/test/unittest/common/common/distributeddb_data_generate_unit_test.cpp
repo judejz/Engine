@@ -19,7 +19,7 @@
 using namespace DistributedDB;
 
 namespace DistributedDBUnitTest {
-void GenerateKey(int keyCount, int startPosition, Key &keyTest)
+void GenerateKey(int keyCount, int startPosition, Key& keyTest)
 {
     if (keyCount <= 0) {
         return;
@@ -30,7 +30,7 @@ void GenerateKey(int keyCount, int startPosition, Key &keyTest)
     }
 }
 
-void GenerateValue(int valueCount, int startPosition, Value &valueTest)
+void GenerateValue(int valueCount, int startPosition, Value& valueTest)
 {
     if (valueCount <= 0) {
         return;
@@ -41,7 +41,7 @@ void GenerateValue(int valueCount, int startPosition, Value &valueTest)
     }
 }
 
-void GenerateEntry(int entryCount, int startPosition, Entry &entryTest)
+void GenerateEntry(int entryCount, int startPosition, Entry& entryTest)
 {
     if (entryCount <= 0) {
         return;
@@ -50,7 +50,7 @@ void GenerateEntry(int entryCount, int startPosition, Entry &entryTest)
     GenerateValue(entryCount, startPosition, entryTest.value);
 }
 
-void GenerateEntryVector(int entryVectorCount, int entryCount, std::vector<Entry> &entrysTest)
+void GenerateEntryVector(int entryVectorCount, int entryCount, std::vector<Entry>& entrysTest)
 {
     if (entryVectorCount <= 0 || entryCount <= 0) {
         return;
@@ -63,7 +63,7 @@ void GenerateEntryVector(int entryVectorCount, int entryCount, std::vector<Entry
     }
 }
 
-void GenerateRecords(int recordNum, std::vector<Entry> &entries, std::vector<Key> &keys, int keySize, int valSize)
+void GenerateRecords(int recordNum, std::vector<Entry>& entries, std::vector<Key>& keys, int keySize, int valSize)
 {
     Entry entry;
     // start from index 1

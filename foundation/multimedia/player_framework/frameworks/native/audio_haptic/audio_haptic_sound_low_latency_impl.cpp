@@ -22,7 +22,7 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticSoundLowLatencyImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticSoundLowLatencyImpl" };
 }
 
 namespace OHOS {
@@ -30,13 +30,10 @@ namespace Media {
 const int32_t MAX_SOUND_POOL_STREAMS = 1; // ensure that only one stream for sound pool is playing.
 const int32_t LOAD_WAIT_SECONDS = 2;
 
-AudioHapticSoundLowLatencyImpl::AudioHapticSoundLowLatencyImpl(const std::string &audioUri, const bool &muteAudio,
-    const AudioStandard::StreamUsage &streamUsage)
-    : audioUri_(audioUri),
-      muteAudio_(muteAudio),
-      streamUsage_(streamUsage)
-{
-}
+AudioHapticSoundLowLatencyImpl::AudioHapticSoundLowLatencyImpl(
+    const std::string& audioUri, const bool& muteAudio, const AudioStandard::StreamUsage& streamUsage)
+    : audioUri_(audioUri), muteAudio_(muteAudio), streamUsage_(streamUsage)
+{}
 
 AudioHapticSoundLowLatencyImpl::~AudioHapticSoundLowLatencyImpl()
 {
@@ -55,8 +52,8 @@ int32_t AudioHapticSoundLowLatencyImpl::LoadSoundPoolPlayer()
     audioRendererInfo.rendererFlags = 1;
 
     soundPoolPlayer_ = SoundPoolFactory::CreateSoundPool(MAX_SOUND_POOL_STREAMS, audioRendererInfo);
-    CHECK_AND_RETURN_RET_LOG(soundPoolPlayer_ != nullptr, MSERR_INVALID_VAL,
-        "Failed to create sound pool player instance");
+    CHECK_AND_RETURN_RET_LOG(
+        soundPoolPlayer_ != nullptr, MSERR_INVALID_VAL, "Failed to create sound pool player instance");
 
     soundPoolCallback_ = std::make_shared<AHSoundLowLatencyCallback>(shared_from_this());
     CHECK_AND_RETURN_RET_LOG(soundPoolCallback_ != nullptr, MSERR_INVALID_VAL, "Failed to create callback object");
@@ -85,9 +82,10 @@ int32_t AudioHapticSoundLowLatencyImpl::PrepareSound()
     }
 
     MEDIA_LOGI("Set audio source to soundpool. audioUri [%{public}s]", audioUri_.c_str());
-    char realPathRes[PATH_MAX + 1] = {'\0'};
-    CHECK_AND_RETURN_RET_LOG((strlen(audioUri_.c_str()) < PATH_MAX) &&
-        (realpath(audioUri_.c_str(), realPathRes) != nullptr), MSERR_UNSUPPORT_FILE, "Invalid file path length");
+    char realPathRes[PATH_MAX + 1] = { '\0' };
+    CHECK_AND_RETURN_RET_LOG(
+        (strlen(audioUri_.c_str()) < PATH_MAX) && (realpath(audioUri_.c_str(), realPathRes) != nullptr),
+        MSERR_UNSUPPORT_FILE, "Invalid file path length");
     std::string realPathStr(realPathRes);
 
     if (fileDes_ != -1) {
@@ -169,8 +167,8 @@ int32_t AudioHapticSoundLowLatencyImpl::ReleaseSound()
         prepareCond_.notify_one();
     }
     std::lock_guard<std::mutex> lock(audioHapticPlayerLock_);
-    CHECK_AND_RETURN_RET_LOG(playerState_ != AudioHapticPlayerState::STATE_RELEASED, MSERR_OK,
-        "The audio haptic player has been released.");
+    CHECK_AND_RETURN_RET_LOG(
+        playerState_ != AudioHapticPlayerState::STATE_RELEASED, MSERR_OK, "The audio haptic player has been released.");
     ReleaseSoundPoolPlayer();
     playerState_ = AudioHapticPlayerState::STATE_RELEASED;
 
@@ -240,7 +238,7 @@ int32_t AudioHapticSoundLowLatencyImpl::GetAudioCurrentTime()
 }
 
 int32_t AudioHapticSoundLowLatencyImpl::SetAudioHapticSoundCallback(
-    const std::shared_ptr<AudioHapticSoundCallback> &callback)
+    const std::shared_ptr<AudioHapticSoundCallback>& callback)
 {
     if (callback == nullptr) {
         MEDIA_LOGE("The audio haptic player callback is nullptr.");
@@ -304,7 +302,8 @@ void AudioHapticSoundLowLatencyImpl::NotifyEndOfStreamEvent()
 // Callback class symbols
 AHSoundLowLatencyCallback::AHSoundLowLatencyCallback(
     std::shared_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl)
-    : soundLowLatencyImpl_(soundLowLatencyImpl) {}
+    : soundLowLatencyImpl_(soundLowLatencyImpl)
+{}
 
 void AHSoundLowLatencyCallback::OnLoadCompleted(int32_t soundId)
 {
@@ -341,9 +340,10 @@ void AHSoundLowLatencyCallback::OnError(int32_t errorCode)
 
 AHSoundFirstFrameCallback::AHSoundFirstFrameCallback(
     std::shared_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl)
-    : soundLowLatencyImpl_(soundLowLatencyImpl) {}
+    : soundLowLatencyImpl_(soundLowLatencyImpl)
+{}
 
-void AHSoundFirstFrameCallback::OnFirstAudioFrameWritingCallback(uint64_t &latency)
+void AHSoundFirstFrameCallback::OnFirstAudioFrameWritingCallback(uint64_t& latency)
 {
     MEDIA_LOGI("OnFirstAudioFrameWritingCallback from Soundpool. Latency %{public}" PRIu64 "", latency);
     std::shared_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl = soundLowLatencyImpl_.lock();
@@ -353,5 +353,5 @@ void AHSoundFirstFrameCallback::OnFirstAudioFrameWritingCallback(uint64_t &laten
     }
     soundLowLatencyImpl->NotifyFirstFrameEvent(latency);
 }
-} // namesapce AudioStandard
+} // namespace Media
 } // namespace OHOS

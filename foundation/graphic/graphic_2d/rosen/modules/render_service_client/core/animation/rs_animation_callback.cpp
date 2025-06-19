@@ -52,8 +52,8 @@ void AnimationRepeatCallback::Execute()
     }
 }
 
-InteractiveAnimatorFinishCallback::InteractiveAnimatorFinishCallback(
-    std::function<void()> callback) : AnimationCallback(std::move(callback))
+InteractiveAnimatorFinishCallback::InteractiveAnimatorFinishCallback(std::function<void()> callback)
+    : AnimationCallback(std::move(callback))
 {}
 } // namespace Rosen
 } // namespace OHOS

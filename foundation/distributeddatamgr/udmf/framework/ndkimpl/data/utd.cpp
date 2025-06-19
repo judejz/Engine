@@ -28,7 +28,7 @@ static constexpr const int32_t MAX_UTD_SIZE = 50;
 
 typedef Status (UtdClient::*GetUtdByConditionPtr)(const std::string&, std::string&, std::string);
 
-static void DestroyArrayPtr(const char** &arrayPtr, unsigned int& count)
+static void DestroyArrayPtr(const char**& arrayPtr, unsigned int& count)
 {
     if (arrayPtr == nullptr) {
         LOG_ERROR(UDMF_CAPI, "Cannot delete arrayPtr because it's a nullptr.");
@@ -54,7 +54,7 @@ static const char** CreateStrArrByVector(const std::vector<std::string>& paramVe
         *count = 0;
         return nullptr;
     }
-    auto charPtr = new (std::nothrow) char* [size];
+    auto charPtr = new (std::nothrow) char*[size];
     if (charPtr == nullptr) {
         *count = 0;
         return nullptr;
@@ -108,7 +108,7 @@ static const char** GetTypesByCondition(const char* condition, unsigned int* cou
         return nullptr;
     }
     *count = 1;
-    auto typeIds = new char* [*count];
+    auto typeIds = new char*[*count];
     typeIds[0] = typeId;
     return const_cast<const char**>(typeIds);
 }
@@ -221,7 +221,7 @@ bool OH_Utd_BelongsTo(const char* srcTypeId, const char* destTypeId)
         LOG_ERROR(UDMF_CAPI, "Failed to create by invoking the native function.");
         return false;
     }
-    bool checkResult{false};
+    bool checkResult { false };
     if (typeDescriptor->BelongsTo(destTypeId, checkResult) != Status::E_OK) {
         LOG_ERROR(UDMF_CAPI, "invoke the native function error.");
     }
@@ -239,7 +239,7 @@ bool OH_Utd_IsLower(const char* srcTypeId, const char* destTypeId)
         LOG_ERROR(UDMF_CAPI, "Failed to create by invoking the native function.");
         return false;
     }
-    bool checkResult{false};
+    bool checkResult { false };
     if (typeDescriptor->IsLowerLevelType(destTypeId, checkResult) != Status::E_OK) {
         LOG_ERROR(UDMF_CAPI, "Failed to create by invoking the native function.");
     }
@@ -257,7 +257,7 @@ bool OH_Utd_IsHigher(const char* srcTypeId, const char* destTypeId)
         LOG_ERROR(UDMF_CAPI, "Failed to create by invoking the native function.");
         return false;
     }
-    bool checkResult{false};
+    bool checkResult { false };
     if (typeDescriptor->IsHigherLevelType(destTypeId, checkResult) != Status::E_OK) {
         LOG_ERROR(UDMF_CAPI, "Failed to create by invoking the native function.");
     }

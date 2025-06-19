@@ -45,15 +45,15 @@ public:
     AudioEffectChain(std::string scene);
 #endif
     ~AudioEffectChain();
-    void SetEffectMode(const std::string &mode);
-    void SetExtraSceneType(const std::string &extraSceneType);
+    void SetEffectMode(const std::string& mode);
+    void SetExtraSceneType(const std::string& extraSceneType);
     void SetEffectCurrSceneType(AudioEffectScene currSceneType);
-    void AddEffectHandle(AudioEffectHandle effectHandle, AudioEffectLibrary *libHandle, AudioEffectScene currSceneType);
-    void ApplyEffectChain(float *bufIn, float *bufOut, uint32_t frameLen, AudioEffectProcInfo procInfo);
+    void AddEffectHandle(AudioEffectHandle effectHandle, AudioEffectLibrary* libHandle, AudioEffectScene currSceneType);
+    void ApplyEffectChain(float* bufIn, float* bufOut, uint32_t frameLen, AudioEffectProcInfo procInfo);
     bool IsEmptyEffectHandles();
     void Dump();
-    int32_t UpdateMultichannelIoBufferConfig(const uint32_t &channels, const uint64_t &channelLayout);
-    void StoreOldEffectChainInfo(std::string &sceneMode, AudioEffectConfig &ioBufferConfig);
+    int32_t UpdateMultichannelIoBufferConfig(const uint32_t& channels, const uint64_t& channelLayout);
+    void StoreOldEffectChainInfo(std::string& sceneMode, AudioEffectConfig& ioBufferConfig);
     void InitEffectChain();
     void SetHeadTrackingDisabled();
     uint32_t GetLatency();
@@ -64,8 +64,8 @@ public:
 private:
     AudioEffectConfig GetIoBufferConfig();
     void ReleaseEffectChain();
-    int32_t SetEffectParamToHandle(AudioEffectHandle handle, int32_t &replyData);
-    void DumpEffectProcessData(std::string fileName, void *buffer, size_t len);
+    int32_t SetEffectParamToHandle(AudioEffectHandle handle, int32_t& replyData);
+    void DumpEffectProcessData(std::string fileName, void* buffer, size_t len);
 
     std::mutex reloadMutex_;
     std::string sceneType_ = "";
@@ -74,15 +74,15 @@ private:
     uint32_t extraEffectChainType_ = 0;
     AudioEffectScene currSceneType_ = SCENE_MUSIC;
     std::vector<AudioEffectHandle> standByEffectHandles_;
-    std::vector<AudioEffectLibrary *> libHandles_;
+    std::vector<AudioEffectLibrary*> libHandles_;
     AudioEffectConfig ioBufferConfig_ = {};
     AudioBuffer audioBufIn_ = {};
     AudioBuffer audioBufOut_ = {};
-    FILE *dumpFileInput_ = nullptr;
-    FILE *dumpFileOutput_ = nullptr;
+    FILE* dumpFileInput_ = nullptr;
+    FILE* dumpFileOutput_ = nullptr;
     std::string dumpNameIn_ = "";
     std::string dumpNameOut_ = "";
-    AudioSpatialDeviceType spatialDeviceType_{ EARPHONE_TYPE_OTHERS };
+    AudioSpatialDeviceType spatialDeviceType_ { EARPHONE_TYPE_OTHERS };
 
 #ifdef SENSOR_ENABLE
     std::shared_ptr<HeadTracker> headTracker_;

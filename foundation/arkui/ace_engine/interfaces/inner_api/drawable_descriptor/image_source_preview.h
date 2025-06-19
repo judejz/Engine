@@ -112,7 +112,7 @@ public:
     {
         return 0;
     }
-    
+
     void* GetWritablePixels()
     {
         return nullptr;

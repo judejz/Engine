@@ -32,7 +32,7 @@ const int DRAWING_FLUSH_NUM = 4;
 bool PerformanceCaculate::performanceCaculateSwitch_ = false;
 
 #ifdef ROSEN_OHOS
-PerformanceCaculate::TestFlag PerformanceCaculate::drawingTestFlag_ = static_cast<PerformanceCaculate::TestFlag> (
+PerformanceCaculate::TestFlag PerformanceCaculate::drawingTestFlag_ = static_cast<PerformanceCaculate::TestFlag>(
     std::atoi(OHOS::system::GetParameter("persist.sys.graphic.drawing.test", "0").c_str()));
 #else
 PerformanceCaculate::TestFlag PerformanceCaculate::drawingTestFlag_ = PerformanceCaculate::TestFlag::TSET_ALL;
@@ -58,7 +58,7 @@ bool PerformanceCaculate::GetDrawingTestSkiaEnabled()
 bool PerformanceCaculate::GetDrawingTestRecordingEnabled()
 {
     return (drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_RECORDING ||
-        drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_SKIA);
+            drawingTestFlag_ == PerformanceCaculate::TestFlag::TEST_SKIA);
 }
 
 long long PerformanceCaculate::GetUpTime(bool addCount)
@@ -91,7 +91,7 @@ void PerformanceCaculate::SetCaculateSwitch(bool start)
     performanceCaculateSwitch_ = start;
 #ifdef ROSEN_OHOS
     if (performanceCaculateSwitch_) {
-        drawingTestFlag_ = static_cast<PerformanceCaculate::TestFlag> (
+        drawingTestFlag_ = static_cast<PerformanceCaculate::TestFlag>(
             std::atoi(OHOS::system::GetParameter("persist.sys.graphic.drawing.test", "0").c_str()));
     }
 #endif

@@ -63,8 +63,8 @@ private:
     static RefPtr<FrameNode> CreateCalendarNode(const RefPtr<FrameNode>& calendarDialogNode,
         const CalendarSettingData& settingData, const std::map<std::string, NG::DialogEvent>& dialogEvent);
     static RefPtr<FrameNode> CreateCalendarSwiperNode();
-    static RefPtr<FrameNode> CreateCalendarMonthNode(int32_t calendarNodeId,
-        const CalendarSettingData& settingData, const DialogEvent& changeEvent);
+    static RefPtr<FrameNode> CreateCalendarMonthNode(
+        int32_t calendarNodeId, const CalendarSettingData& settingData, const DialogEvent& changeEvent);
     static void UpdateCalendarMonthData(const RefPtr<FrameNode>& calendarDialogNode,
         const RefPtr<FrameNode>& calendarNode, const CalendarMonth& currentMonth);
     static void SetDialogChange(const RefPtr<FrameNode>& frameNode, DialogEvent&& onChange);
@@ -93,20 +93,19 @@ private:
         const RefPtr<ButtonTheme>& buttonTheme);
     static void DisableResetOptionButtonColor(
         const RefPtr<CalendarDialogPattern>& calendarDialogPattern, const std::vector<ButtonInfo>& buttonInfos);
-    static void UpdateButtonDefaultFocus(const std::vector<ButtonInfo>& buttonInfos,
-        const RefPtr<FrameNode>& buttonNode, bool isConfirm);
-    static void UpdateDialogDefaultFocus(const RefPtr<FrameNode>& contentRow,
-        const RefPtr<FrameNode>& contentColumn);
-    static void UpdateDefaultFocusByButtonInfo(const RefPtr<FrameNode>& optionsNode,
-        const RefPtr<FrameNode>& accept, const RefPtr<FrameNode>& cancel);
+    static void UpdateButtonDefaultFocus(
+        const std::vector<ButtonInfo>& buttonInfos, const RefPtr<FrameNode>& buttonNode, bool isConfirm);
+    static void UpdateDialogDefaultFocus(const RefPtr<FrameNode>& contentRow, const RefPtr<FrameNode>& contentColumn);
+    static void UpdateDefaultFocusByButtonInfo(
+        const RefPtr<FrameNode>& optionsNode, const RefPtr<FrameNode>& accept, const RefPtr<FrameNode>& cancel);
     static void UpdateButtonLayoutProperty(const RefPtr<FrameNode>& buttonNode, bool isConfirm,
         const std::vector<ButtonInfo>& buttonInfos, const RefPtr<PipelineContext>& pipeline);
     static void UpdateOptionLayoutProps(
         const RefPtr<FrameNode>& contentRow, const RefPtr<PipelineContext>& pipelineContext);
     static void OperationsToPattern(const RefPtr<FrameNode>& frameNode, const CalendarSettingData& settingData,
         const DialogProperties& dialogProperties, const std::vector<ButtonInfo>& buttonInfos);
-    static void CreateChildNode(const RefPtr<FrameNode>& contentColumn,
-        const RefPtr<FrameNode>& dialogNode, const DialogProperties& dialogProperties);
+    static void CreateChildNode(const RefPtr<FrameNode>& contentColumn, const RefPtr<FrameNode>& dialogNode,
+        const DialogProperties& dialogProperties);
     static void InitCalendarProperty(const RefPtr<FrameNode>& calendarNode);
     static void SetCalendarIdealSize(
         const RefPtr<CalendarTheme>& theme, const RefPtr<LayoutProperty>& calendarLayoutProperty);

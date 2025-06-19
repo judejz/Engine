@@ -24,7 +24,7 @@ using namespace std;
 using namespace OHOS::AbilityRuntime;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "RingtonePlayer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "RingtonePlayer" };
 }
 
 namespace OHOS {
@@ -34,13 +34,9 @@ const float LOW_VOL = 0.0f;
 const std::string AUDIO_FORMAT_STR = ".ogg";
 const std::string HAPTIC_FORMAT_STR = ".json";
 
-RingtonePlayerImpl::RingtonePlayerImpl(const shared_ptr<Context> &context,
-    SystemSoundManagerImpl &sysSoundMgr, RingtoneType type)
-    : volume_(HIGH_VOL),
-      loop_(false),
-      context_(context),
-      systemSoundMgr_(sysSoundMgr),
-      type_(type)
+RingtonePlayerImpl::RingtonePlayerImpl(
+    const shared_ptr<Context>& context, SystemSoundManagerImpl& sysSoundMgr, RingtoneType type)
+    : volume_(HIGH_VOL), loop_(false), context_(context), systemSoundMgr_(sysSoundMgr), type_(type)
 {
     audioHapticManager_ = AudioHapticManagerFactory::CreateAudioHapticManager();
     CHECK_AND_RETURN_LOG(audioHapticManager_ != nullptr, "Failed to get audio haptic manager");
@@ -63,13 +59,13 @@ RingtonePlayerImpl::~RingtonePlayerImpl()
     }
 }
 
-bool RingtonePlayerImpl::IsFileExisting(const std::string &fileUri)
+bool RingtonePlayerImpl::IsFileExisting(const std::string& fileUri)
 {
     struct stat buffer;
     return (stat(fileUri.c_str(), &buffer) == 0);
 }
 
-std::string RingtonePlayerImpl::GetHapticUriForAudioUri(const std::string &audioUri)
+std::string RingtonePlayerImpl::GetHapticUriForAudioUri(const std::string& audioUri)
 {
     std::string hapticUri = "";
     if (audioUri.length() > AUDIO_FORMAT_STR.length() &&
@@ -108,19 +104,18 @@ static shared_ptr<DataShare::DataShareHelper> CreateDataShareHelper(int32_t syst
     return DataShare::DataShareHelper::Creator(remoteObj, RINGTONE_URI);
 }
 
-std::string RingtonePlayerImpl::ChangeUri(const std::string &audioUri)
+std::string RingtonePlayerImpl::ChangeUri(const std::string& audioUri)
 {
     const std::string FDHEAD = "fd://";
     std::string ringtoneUri = audioUri;
     size_t found = audioUri.find(RINGTONE_CUSTOMIZED_BASE_PATH);
     if (found != std::string::npos) {
-        std::shared_ptr<DataShare::DataShareHelper> dataShareHelper =
-            CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
+        std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
         CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, audioUri, "Failed to create dataShareHelper.");
         DataShare::DatashareBusinessError businessError;
         DataShare::DataSharePredicates queryPredicates;
         Uri ringtonePathUri(RINGTONE_PATH_URI);
-        vector<string> columns = {{RINGTONE_COLUMN_TONE_ID}, {RINGTONE_COLUMN_DATA}};
+        vector<string> columns = { { RINGTONE_COLUMN_TONE_ID }, { RINGTONE_COLUMN_DATA } };
         queryPredicates.EqualTo(RINGTONE_COLUMN_DATA, audioUri);
         auto resultSet = dataShareHelper->Query(ringtonePathUri, queryPredicates, columns, &businessError);
         auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
@@ -133,21 +128,21 @@ std::string RingtonePlayerImpl::ChangeUri(const std::string &audioUri)
                 ringtoneUri = FDHEAD + to_string(fd);
             }
         }
-        resultSet == nullptr ? : resultSet->Close();
+        resultSet == nullptr ?: resultSet->Close();
         dataShareHelper->Release();
     }
     MEDIA_LOGI("RingtonePlayerImpl::ChangeUri ringtoneUri is %{public}s", ringtoneUri.c_str());
     return ringtoneUri;
 }
 
-void RingtonePlayerImpl::InitPlayer(std::string &audioUri)
+void RingtonePlayerImpl::InitPlayer(std::string& audioUri)
 {
     if (sourceId_ != -1) {
         (void)audioHapticManager_->UnregisterSource(sourceId_);
         sourceId_ = -1;
     }
 
-    AudioHapticPlayerOptions options = {false, false};
+    AudioHapticPlayerOptions options = { false, false };
     // Get the haptic file uri according to the audio file uri.
     std::string hapticUri = GetHapticUriForAudioUri(audioUri);
     if (hapticUri == "") {
@@ -180,11 +175,10 @@ void RingtonePlayerImpl::InitPlayer(std::string &audioUri)
     ringtoneState_ = STATE_NEW;
 }
 
-int32_t RingtonePlayerImpl::Configure(const float &volume, const bool &loop)
+int32_t RingtonePlayerImpl::Configure(const float& volume, const bool& loop)
 {
     MEDIA_LOGI("RingtonePlayerImpl::Configure with volume %{public}f, loop %{public}d", volume, loop);
-    CHECK_AND_RETURN_RET_LOG(volume >= LOW_VOL && volume <= HIGH_VOL,
-        MSERR_INVALID_VAL, "Volume level invalid");
+    CHECK_AND_RETURN_RET_LOG(volume >= LOW_VOL && volume <= HIGH_VOL, MSERR_INVALID_VAL, "Volume level invalid");
 
     std::lock_guard<std::mutex> lock(playerMutex_);
     CHECK_AND_RETURN_RET_LOG(player_ != nullptr && ringtoneState_ != STATE_INVALID, MSERR_INVALID_VAL, "no player_");
@@ -219,8 +213,8 @@ int32_t RingtonePlayerImpl::Stop()
 {
     MEDIA_LOGI("RingtonePlayerImpl::Stop");
     std::lock_guard<std::mutex> lock(playerMutex_);
-    CHECK_AND_RETURN_RET_LOG(ringtoneState_ != STATE_STOPPED, MSERR_INVALID_OPERATION,
-        "ringtone player has been stopped");
+    CHECK_AND_RETURN_RET_LOG(
+        ringtoneState_ != STATE_STOPPED, MSERR_INVALID_OPERATION, "ringtone player has been stopped");
     CHECK_AND_RETURN_RET_LOG(player_ != nullptr && ringtoneState_ != STATE_INVALID, MSERR_INVALID_VAL, "no player_");
 
     (void)player_->Stop();
@@ -233,8 +227,8 @@ int32_t RingtonePlayerImpl::Release()
 {
     MEDIA_LOGI("RingtonePlayerImpl::Release");
     std::lock_guard<std::mutex> lock(playerMutex_);
-    CHECK_AND_RETURN_RET_LOG(ringtoneState_ != STATE_RELEASED, MSERR_INVALID_OPERATION,
-        "ringtone player has been released");
+    CHECK_AND_RETURN_RET_LOG(
+        ringtoneState_ != STATE_RELEASED, MSERR_INVALID_OPERATION, "ringtone player has been released");
     CHECK_AND_RETURN_RET_LOG(player_ != nullptr && ringtoneState_ != STATE_INVALID, MSERR_INVALID_VAL, "no player_");
 
     (void)player_->Release();
@@ -259,7 +253,7 @@ RingtoneState RingtonePlayerImpl::GetRingtoneState()
     return ringtoneState_;
 }
 
-int32_t RingtonePlayerImpl::GetAudioRendererInfo(AudioStandard::AudioRendererInfo &rendererInfo) const
+int32_t RingtonePlayerImpl::GetAudioRendererInfo(AudioStandard::AudioRendererInfo& rendererInfo) const
 {
     MEDIA_LOGI("RingtonePlayerImpl::GetAudioRendererInfo");
     rendererInfo.contentType = AudioStandard::ContentType::CONTENT_TYPE_UNKNOWN;
@@ -276,7 +270,7 @@ std::string RingtonePlayerImpl::GetTitle()
 }
 
 int32_t RingtonePlayerImpl::SetRingtonePlayerInterruptCallback(
-    const std::shared_ptr<RingtonePlayerInterruptCallback> &interruptCallback)
+    const std::shared_ptr<RingtonePlayerInterruptCallback>& interruptCallback)
 {
     MEDIA_LOGI("RingtonePlayerImpl::SetRingtonePlayerInterruptCallback");
     std::lock_guard<std::mutex> lock(playerMutex_);
@@ -290,7 +284,7 @@ void RingtonePlayerImpl::NotifyEndofStreamEvent()
     ringtoneState_ = RingtoneState::STATE_STOPPED;
 }
 
-void RingtonePlayerImpl::NotifyInterruptEvent(const AudioStandard::InterruptEvent &interruptEvent)
+void RingtonePlayerImpl::NotifyInterruptEvent(const AudioStandard::InterruptEvent& interruptEvent)
 {
     if (interruptCallback_ != nullptr) {
         interruptCallback_->OnInterrupt(interruptEvent);
@@ -301,10 +295,11 @@ void RingtonePlayerImpl::NotifyInterruptEvent(const AudioStandard::InterruptEven
 }
 
 // Callback class symbols
-RingtonePlayerCallback::RingtonePlayerCallback(RingtonePlayerImpl &ringtonePlayerImpl)
-    : ringtonePlayerImpl_(ringtonePlayerImpl) {}
+RingtonePlayerCallback::RingtonePlayerCallback(RingtonePlayerImpl& ringtonePlayerImpl)
+    : ringtonePlayerImpl_(ringtonePlayerImpl)
+{}
 
-void RingtonePlayerCallback::OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent)
+void RingtonePlayerCallback::OnInterrupt(const AudioStandard::InterruptEvent& interruptEvent)
 {
     MEDIA_LOGI("RingtonePlayerCallback::OnInterrupt: hintTye %{public}d", interruptEvent.hintType);
     ringtonePlayerImpl_.NotifyInterruptEvent(interruptEvent);
@@ -320,5 +315,5 @@ void RingtonePlayerCallback::OnError(int32_t errorCode)
 {
     MEDIA_LOGI("OnError from audio haptic player. errorCode %{public}d", errorCode);
 }
-} // namesapce AudioStandard
+} // namespace Media
 } // namespace OHOS

@@ -55,13 +55,13 @@ public:
     bool IsAfterLast() const override;
 
     // Get the entry of current position.
-    int GetEntry(Entry &entry) const override;
+    int GetEntry(Entry& entry) const override;
 
     // Finalize logic
     int Close() override;
 
 private:
-    ResultEntriesWindow *window_;
+    ResultEntriesWindow* window_;
 };
 } // namespace DistributedDB
 

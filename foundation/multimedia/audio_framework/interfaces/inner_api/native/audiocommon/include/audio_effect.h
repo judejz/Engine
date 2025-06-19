@@ -35,8 +35,8 @@ constexpr int32_t AUDIO_EFFECT_COUNT_UPPER_LIMIT = 20;
 constexpr int32_t AUDIO_EFFECT_COUNT_STREAM_USAGE_UPPER_LIMIT = 200;
 constexpr int32_t AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT = 1;
 constexpr int32_t AUDIO_EFFECT_COUNT_POST_SECOND_NODE_UPPER_LIMIT = 1;
-constexpr int32_t AUDIO_EFFECT_CHAIN_CONFIG_UPPER_LIMIT = 64; // max conf for sceneType + effectMode + deviceType
-constexpr int32_t AUDIO_EFFECT_CHAIN_COUNT_UPPER_LIMIT = 32; // max num of effectChain
+constexpr int32_t AUDIO_EFFECT_CHAIN_CONFIG_UPPER_LIMIT = 64;    // max conf for sceneType + effectMode + deviceType
+constexpr int32_t AUDIO_EFFECT_CHAIN_COUNT_UPPER_LIMIT = 32;     // max num of effectChain
 constexpr int32_t AUDIO_EFFECT_COUNT_PER_CHAIN_UPPER_LIMIT = 16; // max num of effect per effectChain
 
 constexpr int32_t HDI_EFFECT_NUM = 2;
@@ -142,10 +142,9 @@ struct SupportedEffectConfig {
     std::vector<SceneMappingItem> postProcessSceneMap;
 };
 
-
 /**
-* Enumerates the audio scene effect type.
-*/
+ * Enumerates the audio scene effect type.
+ */
 enum AudioEffectScene {
     SCENE_OTHERS = 0,
     SCENE_MUSIC = 1,
@@ -156,73 +155,58 @@ enum AudioEffectScene {
 };
 
 /**
-* Enumerates the audio enhance scene effect type.
-*/
-enum AudioEnhanceScene {
-    SCENE_VOIP_3A = 0,
-    SCENE_RECORD = 1
-};
+ * Enumerates the audio enhance scene effect type.
+ */
+enum AudioEnhanceScene { SCENE_VOIP_3A = 0, SCENE_RECORD = 1 };
 
 /**
-* Enumerates the audio scene effct mode.
-*/
-enum AudioEffectMode {
-    EFFECT_NONE = 0,
-    EFFECT_DEFAULT = 1
-};
+ * Enumerates the audio scene effct mode.
+ */
+enum AudioEffectMode { EFFECT_NONE = 0, EFFECT_DEFAULT = 1 };
 
 /**
-* Enumerates the audio enhance scene effct mode.
-*/
-enum AudioEnhanceMode {
-    ENHANCE_NONE = 0,
-    ENHANCE_DEFAULT = 1
-};
+ * Enumerates the audio enhance scene effct mode.
+ */
+enum AudioEnhanceMode { ENHANCE_NONE = 0, ENHANCE_DEFAULT = 1 };
 
 struct AudioSceneEffectInfo {
     std::vector<AudioEffectMode> mode;
 };
 
-const std::unordered_map<AudioEffectScene, std::string> AUDIO_SUPPORTED_SCENE_TYPES {
-    {SCENE_OTHERS, "SCENE_OTHERS"},
-    {SCENE_MUSIC, "SCENE_MUSIC"},
-    {SCENE_MOVIE, "SCENE_MOVIE"},
-    {SCENE_GAME, "SCENE_GAME"},
-    {SCENE_SPEECH, "SCENE_SPEECH"},
-    {SCENE_RING, "SCENE_RING"}
-};
+const std::unordered_map<AudioEffectScene, std::string> AUDIO_SUPPORTED_SCENE_TYPES { { SCENE_OTHERS, "SCENE_OTHERS" },
+    { SCENE_MUSIC, "SCENE_MUSIC" }, { SCENE_MOVIE, "SCENE_MOVIE" }, { SCENE_GAME, "SCENE_GAME" },
+    { SCENE_SPEECH, "SCENE_SPEECH" }, { SCENE_RING, "SCENE_RING" } };
 
 const std::unordered_map<AudioEnhanceScene, std::string> AUDIO_ENHANCE_SUPPORTED_SCENE_TYPES {
-    {SCENE_VOIP_3A, "SCENE_VOIP_3A"},
-    {SCENE_RECORD, "SCENE_RECORD"}
+    { SCENE_VOIP_3A, "SCENE_VOIP_3A" }, { SCENE_RECORD, "SCENE_RECORD" }
 };
 
 const std::unordered_map<AudioEffectMode, std::string> AUDIO_SUPPORTED_SCENE_MODES {
-    {EFFECT_NONE, "EFFECT_NONE"},
-    {EFFECT_DEFAULT, "EFFECT_DEFAULT"},
+    { EFFECT_NONE, "EFFECT_NONE" },
+    { EFFECT_DEFAULT, "EFFECT_DEFAULT" },
 };
 
 const std::unordered_map<AudioEnhanceMode, std::string> AUDIO_ENHANCE_SUPPORTED_SCENE_MODES {
-    {ENHANCE_NONE, "ENHANCE_NONE"},
-    {ENHANCE_DEFAULT, "ENHANCE_DEFAULT"},
+    { ENHANCE_NONE, "ENHANCE_NONE" },
+    { ENHANCE_DEFAULT, "ENHANCE_DEFAULT" },
 };
 
 const std::unordered_map<DeviceType, std::string> SUPPORTED_DEVICE_TYPE {
-    {DEVICE_TYPE_NONE, "DEVICE_TYPE_NONE"},
-    {DEVICE_TYPE_INVALID, "DEVICE_TYPE_INVALID"},
-    {DEVICE_TYPE_EARPIECE, "DEVICE_TYPE_EARPIECE"},
-    {DEVICE_TYPE_SPEAKER, "DEVICE_TYPE_SPEAKER"},
-    {DEVICE_TYPE_WIRED_HEADSET, "DEVICE_TYPE_WIRED_HEADSET"},
-    {DEVICE_TYPE_WIRED_HEADPHONES, "DEVICE_TYPE_WIRED_HEADPHONES"},
-    {DEVICE_TYPE_BLUETOOTH_SCO, "DEVICE_TYPE_BLUETOOTH_SCO"},
-    {DEVICE_TYPE_BLUETOOTH_A2DP, "DEVICE_TYPE_BLUETOOTH_A2DP"},
-    {DEVICE_TYPE_MIC, "DEVICE_TYPE_MIC"},
-    {DEVICE_TYPE_WAKEUP, "DEVICE_TYPE_WAKEUP"},
-    {DEVICE_TYPE_USB_HEADSET, "DEVICE_TYPE_USB_HEADSET"},
-    {DEVICE_TYPE_FILE_SINK, "DEVICE_TYPE_FILE_SINK"},
-    {DEVICE_TYPE_FILE_SOURCE, "DEVICE_TYPE_FILE_SOURCE"},
-    {DEVICE_TYPE_EXTERN_CABLE, "DEVICE_TYPE_EXTERN_CABLE"},
-    {DEVICE_TYPE_DEFAULT, "DEVICE_TYPE_DEFAULT"},
+    { DEVICE_TYPE_NONE, "DEVICE_TYPE_NONE" },
+    { DEVICE_TYPE_INVALID, "DEVICE_TYPE_INVALID" },
+    { DEVICE_TYPE_EARPIECE, "DEVICE_TYPE_EARPIECE" },
+    { DEVICE_TYPE_SPEAKER, "DEVICE_TYPE_SPEAKER" },
+    { DEVICE_TYPE_WIRED_HEADSET, "DEVICE_TYPE_WIRED_HEADSET" },
+    { DEVICE_TYPE_WIRED_HEADPHONES, "DEVICE_TYPE_WIRED_HEADPHONES" },
+    { DEVICE_TYPE_BLUETOOTH_SCO, "DEVICE_TYPE_BLUETOOTH_SCO" },
+    { DEVICE_TYPE_BLUETOOTH_A2DP, "DEVICE_TYPE_BLUETOOTH_A2DP" },
+    { DEVICE_TYPE_MIC, "DEVICE_TYPE_MIC" },
+    { DEVICE_TYPE_WAKEUP, "DEVICE_TYPE_WAKEUP" },
+    { DEVICE_TYPE_USB_HEADSET, "DEVICE_TYPE_USB_HEADSET" },
+    { DEVICE_TYPE_FILE_SINK, "DEVICE_TYPE_FILE_SINK" },
+    { DEVICE_TYPE_FILE_SOURCE, "DEVICE_TYPE_FILE_SOURCE" },
+    { DEVICE_TYPE_EXTERN_CABLE, "DEVICE_TYPE_EXTERN_CABLE" },
+    { DEVICE_TYPE_DEFAULT, "DEVICE_TYPE_DEFAULT" },
 };
 
 enum AudioEffectCommandCode {
@@ -258,13 +242,13 @@ struct AudioEffectParam {
 struct AudioBuffer {
     size_t frameLength;
     union {
-        void*     raw;
-        float*    f32;
-        int32_t*  s32;
-        int16_t*  s16;
-        uint8_t*  u8;
+        void* raw;
+        float* f32;
+        int32_t* s32;
+        int16_t* s16;
+        uint8_t* u8;
     };
-    void *metaData = nullptr;
+    void* metaData = nullptr;
 };
 
 struct AudioBufferConfig {
@@ -282,7 +266,7 @@ struct AudioEffectConfig {
 
 struct AudioEffectTransInfo {
     uint32_t size;
-    void *data;
+    void* data;
 };
 
 struct AudioEffectDescriptor {
@@ -290,25 +274,25 @@ struct AudioEffectDescriptor {
     std::string effectName;
 };
 
-typedef struct AudioEffectInterface **AudioEffectHandle;
+typedef struct AudioEffectInterface** AudioEffectHandle;
 
 struct AudioEffectInterface {
-    int32_t (*process) (AudioEffectHandle self, AudioBuffer *inBuffer, AudioBuffer *outBuffer);
-    int32_t (*command) (AudioEffectHandle self, uint32_t cmdCode,
-        AudioEffectTransInfo *cmdInfo, AudioEffectTransInfo *replyInfo);
+    int32_t (*process)(AudioEffectHandle self, AudioBuffer* inBuffer, AudioBuffer* outBuffer);
+    int32_t (*command)(
+        AudioEffectHandle self, uint32_t cmdCode, AudioEffectTransInfo* cmdInfo, AudioEffectTransInfo* replyInfo);
 };
 
 struct AudioEffectLibrary {
     uint32_t version;
-    const char *name;
-    const char *implementor;
-    bool (*checkEffect) (const AudioEffectDescriptor descriptor);
-    int32_t (*createEffect) (const AudioEffectDescriptor descriptor, AudioEffectHandle *handle);
-    int32_t (*releaseEffect) (AudioEffectHandle handle);
+    const char* name;
+    const char* implementor;
+    bool (*checkEffect)(const AudioEffectDescriptor descriptor);
+    int32_t (*createEffect)(const AudioEffectDescriptor descriptor, AudioEffectHandle* handle);
+    int32_t (*releaseEffect)(AudioEffectHandle handle);
 };
 
 struct AudioEffectLibEntry {
-    AudioEffectLibrary *audioEffectLibHandle;
+    AudioEffectLibrary* audioEffectLibHandle;
     std::string libraryName;
     std::vector<std::string> effectName;
 };
@@ -333,20 +317,13 @@ enum AudioSpatializationSceneType {
 };
 
 const std::unordered_map<DeviceType, std::vector<std::string>> HDI_EFFECT_LIB_MAP {
-    {DEVICE_TYPE_SPEAKER, {"libspeaker_processing_dsp", "aaaabbbb-8888-9999-6666-aabbccdd9966oo"}},
-    {DEVICE_TYPE_BLUETOOTH_A2DP, {"libspatialization_processing_dsp", "aaaabbbb-8888-9999-6666-aabbccdd9966gg"}},
+    { DEVICE_TYPE_SPEAKER, { "libspeaker_processing_dsp", "aaaabbbb-8888-9999-6666-aabbccdd9966oo" } },
+    { DEVICE_TYPE_BLUETOOTH_A2DP, { "libspatialization_processing_dsp", "aaaabbbb-8888-9999-6666-aabbccdd9966gg" } },
 };
 
-const std::unordered_map<std::string, uint8_t> EFFECT_CHAIN_TYPE_MAP {
-    {"UNKNOWN", 0},
-    {"NONE", 1},
-    {"SCENE_MUSIC", 2},
-    {"SCENE_MOVIE", 3},
-    {"SCENE_GAME", 4},
-    {"SCENE_SPEECH", 5},
-    {"SCENE_RING", 6},
-    {"SCENE_OTHERS", 7}
-} ;
+const std::unordered_map<std::string, uint8_t> EFFECT_CHAIN_TYPE_MAP { { "UNKNOWN", 0 }, { "NONE", 1 },
+    { "SCENE_MUSIC", 2 }, { "SCENE_MOVIE", 3 }, { "SCENE_GAME", 4 }, { "SCENE_SPEECH", 5 }, { "SCENE_RING", 6 },
+    { "SCENE_OTHERS", 7 } };
 
 struct AudioRendererInfoForSpatialization {
     RendererState rendererState;

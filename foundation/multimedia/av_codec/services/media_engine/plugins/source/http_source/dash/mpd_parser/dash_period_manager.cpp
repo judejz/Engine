@@ -28,10 +28,10 @@ namespace HttpPlugin {
  *
  * @return  bool
  */
-static bool ContainType(DashList<DashContentCompInfo *> contentComp, const std::string &pattern)
+static bool ContainType(DashList<DashContentCompInfo*> contentComp, const std::string& pattern)
 {
     bool flag = false;
-    for (DashList<DashContentCompInfo *>::iterator it = contentComp.begin(); it != contentComp.end(); ++it) {
+    for (DashList<DashContentCompInfo*>::iterator it = contentComp.begin(); it != contentComp.end(); ++it) {
         std::string type((*it)->contentType_);
         if (!type.empty() && type == pattern) {
             flag = true;
@@ -42,10 +42,10 @@ static bool ContainType(DashList<DashContentCompInfo *> contentComp, const std::
     return flag;
 }
 
-static void GetMimeTypeFromRepresentation(const DashAdptSetInfo *adptSetInfo, std::string &mimeType)
+static void GetMimeTypeFromRepresentation(const DashAdptSetInfo* adptSetInfo, std::string& mimeType)
 {
-    DashList<DashRepresentationInfo *> representationList = adptSetInfo->representationList_;
-    for (DashRepresentationInfo *representationInfo : representationList) {
+    DashList<DashRepresentationInfo*> representationList = adptSetInfo->representationList_;
+    for (DashRepresentationInfo* representationInfo : representationList) {
         mimeType = representationInfo->commonAttrsAndElements_.mimeType_;
         if (!mimeType.empty()) {
             break;
@@ -53,7 +53,7 @@ static void GetMimeTypeFromRepresentation(const DashAdptSetInfo *adptSetInfo, st
     }
 }
 
-DashPeriodManager::DashPeriodManager(DashPeriodInfo *period)
+DashPeriodManager::DashPeriodManager(DashPeriodInfo* period)
 {
     SetPeriodInfo(period);
 }
@@ -81,7 +81,7 @@ void DashPeriodManager::Init()
         return;
     }
 
-    DashList<DashAdptSetInfo *> adptSets = this->periodInfo_->adptSetList_;
+    DashList<DashAdptSetInfo*> adptSets = this->periodInfo_->adptSetList_;
     if (adptSets.size() == 0) {
         return;
     }
@@ -108,15 +108,15 @@ void DashPeriodManager::Clear()
     subtitleMimeType_.clear();
 }
 
-void DashPeriodManager::ParseAdptSetList(DashList<DashAdptSetInfo *> adptSetList)
+void DashPeriodManager::ParseAdptSetList(DashList<DashAdptSetInfo*> adptSetList)
 {
-    for (DashList<DashAdptSetInfo *>::iterator it = adptSetList.begin(); it != adptSetList.end(); ++it) {
+    for (DashList<DashAdptSetInfo*>::iterator it = adptSetList.begin(); it != adptSetList.end(); ++it) {
         // get the AdaptationSet type by parse attribute mimeType/contentType, if the both attributes disappear, parse
         // element ContentComponent
         std::string mimeType((*it)->commonAttrsAndElements_.mimeType_);
         std::string contentType((*it)->contentType_);
 
-        DashList<DashContentCompInfo *> contentCompList((*it)->contentCompList_);
+        DashList<DashContentCompInfo*> contentCompList((*it)->contentCompList_);
 
         // if mimeType of AdaptationSet disappear, get mimeType from AdaptationSet.Representation
         if (mimeType.empty()) {
@@ -140,7 +140,7 @@ void DashPeriodManager::ParseAdptSetList(DashList<DashAdptSetInfo *> adptSetList
     }
 }
 
-void DashPeriodManager::ParseAdptSetTypeByMime(std::string mimeType, DashAdptSetInfo *adptSetInfo)
+void DashPeriodManager::ParseAdptSetTypeByMime(std::string mimeType, DashAdptSetInfo* adptSetInfo)
 {
     if (adptSetInfo->mimeType_.empty()) {
         adptSetInfo->mimeType_.append(mimeType);
@@ -169,8 +169,8 @@ void DashPeriodManager::ParseAdptSetTypeByMime(std::string mimeType, DashAdptSet
     }
 }
 
-void DashPeriodManager::ParseAdptSetTypeByComp(DashList<DashContentCompInfo *> contentCompList,
-                                               DashAdptSetInfo *adptSetInfo)
+void DashPeriodManager::ParseAdptSetTypeByComp(
+    DashList<DashContentCompInfo*> contentCompList, DashAdptSetInfo* adptSetInfo)
 {
     if (ContainType(contentCompList, VIDEO_MIME_TYPE)) {
         videoAdptSetsVector_.push_back(adptSetInfo);
@@ -228,7 +228,7 @@ void DashPeriodManager::ParseInitSegmentBySegTmplt()
     }
 }
 
-void DashPeriodManager::SetPeriodInfo(DashPeriodInfo *period)
+void DashPeriodManager::SetPeriodInfo(DashPeriodInfo* period)
 {
     periodInfo_ = period;
 
@@ -239,15 +239,15 @@ void DashPeriodManager::SetPeriodInfo(DashPeriodInfo *period)
     }
 }
 
-void DashPeriodManager::GetBaseUrlList(std::list<std::string> &baseUrlList)
+void DashPeriodManager::GetBaseUrlList(std::list<std::string>& baseUrlList)
 {
     if (this->periodInfo_ != nullptr) {
         baseUrlList = this->periodInfo_->baseUrl_;
     }
 }
 
-void DashPeriodManager::GetAdptSetsByStreamType(DashVector<DashAdptSetInfo *> &adptSetInfo,
-                                                MediaAVCodec::MediaType streamType)
+void DashPeriodManager::GetAdptSetsByStreamType(
+    DashVector<DashAdptSetInfo*>& adptSetInfo, MediaAVCodec::MediaType streamType)
 {
     switch (streamType) {
         case MediaAVCodec::MediaType::MEDIA_TYPE_VID:
@@ -265,22 +265,22 @@ void DashPeriodManager::GetAdptSetsByStreamType(DashVector<DashAdptSetInfo *> &a
     }
 }
 
-DashUrlType *DashPeriodManager::GetInitSegment(int32_t &flag)
+DashUrlType* DashPeriodManager::GetInitSegment(int32_t& flag)
 {
     flag = this->segTmpltFlag_;
     return this->initSegment_;
 }
 
-DashPeriodInfo *DashPeriodManager::GetPeriod()
+DashPeriodInfo* DashPeriodManager::GetPeriod()
 {
     return this->periodInfo_;
 }
 
-DashPeriodInfo *DashPeriodManager::GetPreviousPeriod()
+DashPeriodInfo* DashPeriodManager::GetPreviousPeriod()
 {
     return this->previousPeriodInfo_;
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

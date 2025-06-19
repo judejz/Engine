@@ -61,8 +61,8 @@ static inline bool IsBase64Char(const char c)
     return (isalnum(c) || (c == '+') || (c == '/'));
 }
 
-static inline void MakeCharFour(const std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> &charArrayThree,
-                                std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> &charArrayFour)
+static inline void MakeCharFour(const std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE>& charArrayThree,
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR>& charArrayFour)
 {
     const uint8_t table[CHAR_ARRAY_LENGTH_FOUR] = {
         static_cast<uint8_t>((charArrayThree[BASE64_ENCODE_INDEX0] & BASE64_ENCODE_MASK1) >> BASE64_ENCODE_OFFSET2),
@@ -77,8 +77,8 @@ static inline void MakeCharFour(const std::array<uint8_t, CHAR_ARRAY_LENGTH_THRE
     }
 }
 
-static inline void MakeCharTree(const std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> &charArrayFour,
-                                std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> &charArrayThree)
+static inline void MakeCharTree(const std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR>& charArrayFour,
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE>& charArrayThree)
 {
     const uint8_t table[CHAR_ARRAY_LENGTH_THREE] = {
         static_cast<uint8_t>((charArrayFour[BASE64_DECODE_INDEX0] << BASE64_DECODE_OFFSET2) +
@@ -93,13 +93,13 @@ static inline void MakeCharTree(const std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR
     }
 }
 
-std::string Encode(const std::string &source)
+std::string Encode(const std::string& source)
 {
     auto it = source.begin();
     std::string ret;
     size_t index = 0;
-    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> charArrayThree = {0};
-    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> charArrayFour = {0};
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> charArrayThree = { 0 };
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> charArrayFour = { 0 };
 
     while (it != source.end()) {
         charArrayThree[index] = *it;
@@ -109,9 +109,7 @@ std::string Encode(const std::string &source)
             continue;
         }
         MakeCharFour(charArrayThree, charArrayFour);
-        std::for_each(charArrayFour.begin(), charArrayFour.end(), [&ret](uint8_t idx) {
-            ret += BASE64_CHARS[idx];
-        });
+        std::for_each(charArrayFour.begin(), charArrayFour.end(), [&ret](uint8_t idx) { ret += BASE64_CHARS[idx]; });
         index = 0;
     }
     if (index == 0) {
@@ -134,12 +132,12 @@ std::string Encode(const std::string &source)
     return ret;
 }
 
-std::string Decode(const std::string &encoded)
+std::string Decode(const std::string& encoded)
 {
     auto it = encoded.begin();
     size_t index = 0;
-    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> charArrayThree = {0};
-    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> charArrayFour = {0};
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> charArrayThree = { 0 };
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> charArrayFour = { 0 };
     std::string ret;
 
     while (it != encoded.end() && IsBase64Char(*it)) {
@@ -153,9 +151,8 @@ std::string Decode(const std::string &encoded)
             charArrayFour[index] = BASE64_CHARS.find(static_cast<char>(charArrayFour[index]));
         }
         MakeCharTree(charArrayFour, charArrayThree);
-        std::for_each(charArrayThree.begin(), charArrayThree.end(), [&ret](uint8_t idx) {
-            ret += static_cast<char>(idx);
-        });
+        std::for_each(
+            charArrayThree.begin(), charArrayThree.end(), [&ret](uint8_t idx) { ret += static_cast<char>(idx); });
         index = 0;
     }
     if (index == 0) {
@@ -165,7 +162,7 @@ std::string Decode(const std::string &encoded)
     for (auto i = index; i < CHAR_ARRAY_LENGTH_FOUR; ++i) {
         charArrayFour[i] = 0;
     }
-    for (unsigned char &i : charArrayFour) {
+    for (unsigned char& i : charArrayFour) {
         std::string::size_type idx = BASE64_CHARS.find(static_cast<char>(i));
         if (idx != std::string::npos) {
             i = static_cast<unsigned char>(idx);

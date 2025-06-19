@@ -40,14 +40,14 @@ class AVDemuxerDemo {
 public:
     AVDemuxerDemo();
     ~AVDemuxerDemo();
-    int32_t CreateWithSource(OH_AVSource *avsource);
+    int32_t CreateWithSource(OH_AVSource* avsource);
     int32_t Destroy();
-    int32_t ReadAllSamples(OH_AVMemory *sample, int32_t tracks);
+    int32_t ReadAllSamples(OH_AVMemory* sample, int32_t tracks);
     int32_t SelectTrackByID(uint32_t trackIndex);
     int32_t UnselectTrackByID(uint32_t trackIndex);
     int32_t PrintInfo(int32_t tracks);
     bool isEOS(std::map<uint32_t, bool>& countFlag);
-    int32_t ReadSample(uint32_t trackIndex, OH_AVMemory *sample, OH_AVCodecBufferAttr *bufferAttr);
+    int32_t ReadSample(uint32_t trackIndex, OH_AVMemory* sample, OH_AVCodecBufferAttr* bufferAttr);
     int32_t SeekToTime(int64_t millisecond, OH_AVSeekMode mode);
     // for drm test
     int32_t SetDrmAppCallback();
@@ -56,10 +56,11 @@ public:
     OH_AVCodecBufferAttr bufferInfo;
     std::map<int32_t, int64_t> frames_;
     std::map<int32_t, int64_t> key_frames_;
+
 private:
     OH_AVSource* avsource_ = nullptr;
     OH_AVDemuxer* avdemxuer_ = nullptr;
 };
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif

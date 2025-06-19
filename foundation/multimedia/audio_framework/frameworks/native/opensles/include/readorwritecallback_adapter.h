@@ -26,7 +26,7 @@ namespace OHOS {
 namespace AudioStandard {
 class ReadOrWriteCallbackAdapter : public AudioRendererWriteCallback, public AudioCapturerReadCallback {
 public:
-    ReadOrWriteCallbackAdapter (SlOHBufferQueueCallback callback, SLOHBufferQueueItf itf, void *pContext);
+    ReadOrWriteCallbackAdapter(SlOHBufferQueueCallback callback, SLOHBufferQueueItf itf, void* pContext);
     ~ReadOrWriteCallbackAdapter();
     void OnWriteData(size_t length) override;
     void OnReadData(size_t length) override;
@@ -34,8 +34,8 @@ public:
 private:
     SlOHBufferQueueCallback callback_;
     SLOHBufferQueueItf itf_;
-    void *context_;
+    void* context_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // READORWRITECALLBACK_ADAPTER_H

@@ -28,7 +28,7 @@ RefPtr<RenderNode> ListItemElement::CreateRenderNode()
         return nullptr;
     }
     renderListItem->RegisterGetChildCallback(
-        [weak = AceType::WeakClaim(this)] (ListItemChildType type) -> RefPtr<RenderNode> {
+        [weak = AceType::WeakClaim(this)](ListItemChildType type) -> RefPtr<RenderNode> {
             auto element = weak.Upgrade();
             if (!element) {
                 return nullptr;
@@ -43,8 +43,7 @@ RefPtr<RenderNode> ListItemElement::CreateRenderNode()
                 return element->swiperEndElement_ ? element->swiperEndElement_->GetRenderNode() : nullptr;
             }
             return nullptr;
-        }
-    );
+        });
     return renderListItem;
 }
 

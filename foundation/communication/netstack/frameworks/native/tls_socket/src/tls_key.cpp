@@ -23,11 +23,11 @@ namespace NetStack {
 namespace TlsSocket {
 namespace {
 constexpr int FILE_READ_KEY_LEN = 4096;
-constexpr const char *FILE_OPEN_FLAG = "rb";
+constexpr const char* FILE_OPEN_FLAG = "rb";
 } // namespace
 
-TLSKey::TLSKey(const std::string &fileName, KeyAlgorithm algorithm, const SecureData &passPhrase,
-               EncodingFormat encoding, KeyType type)
+TLSKey::TLSKey(const std::string& fileName, KeyAlgorithm algorithm, const SecureData& passPhrase,
+    EncodingFormat encoding, KeyType type)
 {
     if (encoding == DER) {
         DecodeDer(type, algorithm, fileName, passPhrase);
@@ -36,7 +36,7 @@ TLSKey::TLSKey(const std::string &fileName, KeyAlgorithm algorithm, const Secure
     }
 }
 
-TLSKey::TLSKey(const SecureData &data, KeyAlgorithm algorithm, const SecureData &passPhrase)
+TLSKey::TLSKey(const SecureData& data, KeyAlgorithm algorithm, const SecureData& passPhrase)
 {
     if (data.Length() == 0) {
         NETSTACK_LOGD("data is empty");
@@ -45,7 +45,7 @@ TLSKey::TLSKey(const SecureData &data, KeyAlgorithm algorithm, const SecureData 
     }
 }
 
-TLSKey::TLSKey(const SecureData &data, const SecureData &passPhrase)
+TLSKey::TLSKey(const SecureData& data, const SecureData& passPhrase)
 {
     if (data.Length() == 0) {
         NETSTACK_LOGD("data is empty");
@@ -54,12 +54,12 @@ TLSKey::TLSKey(const SecureData &data, const SecureData &passPhrase)
     }
 }
 
-TLSKey::TLSKey(const TLSKey &other)
+TLSKey::TLSKey(const TLSKey& other)
 {
     *this = other;
 }
 
-TLSKey &TLSKey::operator=(const TLSKey &other)
+TLSKey& TLSKey::operator=(const TLSKey& other)
 {
     if (other.rsa_ != nullptr) {
         rsa_ = RSA_new();
@@ -89,7 +89,7 @@ TLSKey &TLSKey::operator=(const TLSKey &other)
     return *this;
 }
 
-void TLSKey::DecodeData(const SecureData &data, const SecureData &passPhrase)
+void TLSKey::DecodeData(const SecureData& data, const SecureData& passPhrase)
 {
     if (data.Length() == 0) {
         NETSTACK_LOGE("The parameter data is empty");
@@ -97,12 +97,12 @@ void TLSKey::DecodeData(const SecureData &data, const SecureData &passPhrase)
     }
     keyData_ = data;
     keyPass_ = passPhrase;
-    BIO *bio = BIO_new_mem_buf(data.Data(), -1);
+    BIO* bio = BIO_new_mem_buf(data.Data(), -1);
     if (!bio) {
         NETSTACK_LOGE("Failed to create bio buffer");
         return;
     }
-    EVP_PKEY *evp_pkey = PEM_read_bio_PrivateKey(bio, nullptr, nullptr, nullptr);
+    EVP_PKEY* evp_pkey = PEM_read_bio_PrivateKey(bio, nullptr, nullptr, nullptr);
     if (evp_pkey != nullptr) {
         int alg_id = EVP_PKEY_base_id(evp_pkey);
 
@@ -139,7 +139,7 @@ void TLSKey::DecodeData(const SecureData &data, const SecureData &passPhrase)
     }
 }
 
-void TLSKey::DecodeData(const SecureData &data, KeyAlgorithm algorithm, const SecureData &passPhrase)
+void TLSKey::DecodeData(const SecureData& data, KeyAlgorithm algorithm, const SecureData& passPhrase)
 {
     if (data.Length() == 0) {
         NETSTACK_LOGE("The parameter data is empty");
@@ -148,7 +148,7 @@ void TLSKey::DecodeData(const SecureData &data, KeyAlgorithm algorithm, const Se
     keyAlgorithm_ = algorithm;
     keyData_ = data;
     keyPass_ = passPhrase;
-    BIO *bio = BIO_new_mem_buf(data.Data(), -1);
+    BIO* bio = BIO_new_mem_buf(data.Data(), -1);
     if (!bio) {
         NETSTACK_LOGE("Failed to create bio buffer");
         return;
@@ -159,7 +159,7 @@ void TLSKey::DecodeData(const SecureData &data, KeyAlgorithm algorithm, const Se
     }
 }
 
-void TLSKey::DecodeDer(KeyType type, KeyAlgorithm algorithm, const std::string &fileName, const SecureData &passPhrase)
+void TLSKey::DecodeDer(KeyType type, KeyAlgorithm algorithm, const std::string& fileName, const SecureData& passPhrase)
 {
     if (fileName.empty()) {
         NETSTACK_LOGI("The parameter filename is empty");
@@ -174,12 +174,12 @@ void TLSKey::DecodeDer(KeyType type, KeyAlgorithm algorithm, const std::string &
         return;
     }
 
-    FILE *fp = fopen(realPath.c_str(), FILE_OPEN_FLAG);
+    FILE* fp = fopen(realPath.c_str(), FILE_OPEN_FLAG);
     if (!fp) {
         NETSTACK_LOGE("open file false");
         return;
     }
-    char keyDer[FILE_READ_KEY_LEN] = {0};
+    char keyDer[FILE_READ_KEY_LEN] = { 0 };
     size_t keyLen = fread(keyDer, 1, FILE_READ_KEY_LEN, fp);
     (void)fclose(fp);
     if (!keyLen) {
@@ -187,7 +187,7 @@ void TLSKey::DecodeDer(KeyType type, KeyAlgorithm algorithm, const std::string &
         return;
     }
 
-    const auto *key_data = reinterpret_cast<const unsigned char *>(keyDer);
+    const auto* key_data = reinterpret_cast<const unsigned char*>(keyDer);
     if (type == PUBLIC_KEY) {
         rsa_ = d2i_RSA_PUBKEY(nullptr, &key_data, static_cast<long>(keyLen));
     } else {
@@ -200,7 +200,7 @@ void TLSKey::DecodeDer(KeyType type, KeyAlgorithm algorithm, const std::string &
     keyIsNull_ = false;
 }
 
-void TLSKey::SwitchAlgorithm(KeyType type, KeyAlgorithm algorithm, BIO *bio)
+void TLSKey::SwitchAlgorithm(KeyType type, KeyAlgorithm algorithm, BIO* bio)
 {
     switch (algorithm) {
         case ALGORITHM_RSA:
@@ -218,7 +218,7 @@ void TLSKey::SwitchAlgorithm(KeyType type, KeyAlgorithm algorithm, BIO *bio)
             }
             break;
         case ALGORITHM_DH: {
-            EVP_PKEY *result = (type == PUBLIC_KEY) ? PEM_read_bio_PUBKEY(bio, nullptr, nullptr, nullptr)
+            EVP_PKEY* result = (type == PUBLIC_KEY) ? PEM_read_bio_PUBKEY(bio, nullptr, nullptr, nullptr)
                                                     : PEM_read_bio_PrivateKey(bio, nullptr, nullptr, nullptr);
             if (result) {
                 dh_ = EVP_PKEY_get1_DH(result);
@@ -241,7 +241,7 @@ void TLSKey::SwitchAlgorithm(KeyType type, KeyAlgorithm algorithm, BIO *bio)
     }
 }
 
-void TLSKey::DecodePem(KeyType type, KeyAlgorithm algorithm, const std::string &fileName, const SecureData &passPhrase)
+void TLSKey::DecodePem(KeyType type, KeyAlgorithm algorithm, const std::string& fileName, const SecureData& passPhrase)
 {
     if (fileName.empty()) {
         NETSTACK_LOGE("filename is empty");
@@ -255,20 +255,20 @@ void TLSKey::DecodePem(KeyType type, KeyAlgorithm algorithm, const std::string &
         return;
     }
 
-    FILE *fp = fopen(realPath.c_str(), FILE_OPEN_FLAG);
+    FILE* fp = fopen(realPath.c_str(), FILE_OPEN_FLAG);
     if (!fp) {
         NETSTACK_LOGE("open file failed");
         return;
     }
-    char privateKey[FILE_READ_KEY_LEN] = {0};
+    char privateKey[FILE_READ_KEY_LEN] = { 0 };
     if (!fread(privateKey, 1, FILE_READ_KEY_LEN, fp)) {
         NETSTACK_LOGE("read file failed");
         (void)fclose(fp);
         return;
     }
     (void)fclose(fp);
-    const char *privateKeyData = static_cast<const char *>(privateKey);
-    BIO *bio = BIO_new_mem_buf(privateKeyData, -1);
+    const char* privateKeyData = static_cast<const char*>(privateKey);
+    BIO* bio = BIO_new_mem_buf(privateKeyData, -1);
     if (!bio) {
         NETSTACK_LOGE("bio is null");
         return;
@@ -337,12 +337,12 @@ Handle TLSKey::handle() const
     }
 }
 
-const SecureData &TLSKey::GetKeyPass() const
+const SecureData& TLSKey::GetKeyPass() const
 {
     return keyPass_;
 }
 
-const SecureData &TLSKey::GetKeyData() const
+const SecureData& TLSKey::GetKeyData() const
 {
     return keyData_;
 }

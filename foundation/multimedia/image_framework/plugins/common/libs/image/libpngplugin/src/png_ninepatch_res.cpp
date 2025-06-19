@@ -22,16 +22,16 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-static void Fill9patchOffsets(PngNinePatchRes *patch)
+static void Fill9patchOffsets(PngNinePatchRes* patch)
 {
     patch->xDivsOffset = sizeof(PngNinePatchRes);
     patch->yDivsOffset = patch->xDivsOffset + (patch->numXDivs * sizeof(int32_t));
     patch->colorsOffset = patch->yDivsOffset + (patch->numYDivs * sizeof(int32_t));
 }
 
-PngNinePatchRes *PngNinePatchRes::Deserialize(void *inData)
+PngNinePatchRes* PngNinePatchRes::Deserialize(void* inData)
 {
-    PngNinePatchRes *patch = static_cast<PngNinePatchRes *>(inData);
+    PngNinePatchRes* patch = static_cast<PngNinePatchRes*>(inData);
     patch->wasDeserialized = true;
     Fill9patchOffsets(patch);
 
@@ -40,11 +40,11 @@ PngNinePatchRes *PngNinePatchRes::Deserialize(void *inData)
 
 void PngNinePatchRes::DeviceToFile()
 {
-    int32_t *xDivs = GetXDivs();
+    int32_t* xDivs = GetXDivs();
     for (int i = 0; i < numXDivs; i++) {
         xDivs[i] = htonl(xDivs[i]);
     }
-    int32_t *yDivs = GetYDivs();
+    int32_t* yDivs = GetYDivs();
     for (int i = 0; i < numYDivs; i++) {
         yDivs[i] = htonl(yDivs[i]);
     }
@@ -52,7 +52,7 @@ void PngNinePatchRes::DeviceToFile()
     paddingBottom = htonl(paddingBottom);
     paddingLeft = htonl(paddingLeft);
     paddingRight = htonl(paddingRight);
-    uint32_t *colors = GetColors();
+    uint32_t* colors = GetColors();
     for (int i = 0; i < numColors; i++) {
         colors[i] = htonl(colors[i]);
     }
@@ -60,11 +60,11 @@ void PngNinePatchRes::DeviceToFile()
 
 void PngNinePatchRes::FileToDevice()
 {
-    int32_t *xDivs = GetXDivs();
+    int32_t* xDivs = GetXDivs();
     for (int i = 0; i < numXDivs; i++) {
         xDivs[i] = ntohl(xDivs[i]);
     }
-    int32_t *yDivs = GetYDivs();
+    int32_t* yDivs = GetYDivs();
     for (int i = 0; i < numYDivs; i++) {
         yDivs[i] = ntohl(yDivs[i]);
     }
@@ -72,7 +72,7 @@ void PngNinePatchRes::FileToDevice()
     paddingBottom = ntohl(paddingBottom);
     paddingLeft = ntohl(paddingLeft);
     paddingRight = ntohl(paddingRight);
-    uint32_t *colors = GetColors();
+    uint32_t* colors = GetColors();
     for (int i = 0; i < numColors; i++) {
         colors[i] = ntohl(colors[i]);
     }

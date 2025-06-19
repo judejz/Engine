@@ -24,7 +24,7 @@ class NetHttpProbeResult {
 public:
     NetHttpProbeResult() = default;
     ~NetHttpProbeResult() = default;
-    NetHttpProbeResult(int32_t code, const std::string &redirectUrl);
+    NetHttpProbeResult(int32_t code, const std::string& redirectUrl);
 
     int32_t GetCode() const;
     std::string GetRedirectUrl() const;
@@ -32,9 +32,9 @@ public:
     bool IsNeedPortal() const;
     bool IsFailed() const;
 
-    bool operator==(const NetHttpProbeResult &result) const;
-    bool operator!=(const NetHttpProbeResult &result) const;
-    NetHttpProbeResult &operator=(const NetHttpProbeResult &result);
+    bool operator==(const NetHttpProbeResult& result) const;
+    bool operator!=(const NetHttpProbeResult& result) const;
+    NetHttpProbeResult& operator=(const NetHttpProbeResult& result);
 
 private:
     int32_t responseCode_ = 0;

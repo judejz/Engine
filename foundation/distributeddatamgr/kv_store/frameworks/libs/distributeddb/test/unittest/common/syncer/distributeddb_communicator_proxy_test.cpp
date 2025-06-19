@@ -31,24 +31,23 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    const string STORE_ID = "kv_store_sync_test";
-    const std::string DEVICE_B = "deviceB";
-    const std::string DEVICE_C = "deviceC";
-    const std::string DEVICE_D = "deviceD";
-    const std::string DEVICE_E = "deviceE";
+string g_testDir;
+const string STORE_ID = "kv_store_sync_test";
+const std::string DEVICE_B = "deviceB";
+const std::string DEVICE_C = "deviceC";
+const std::string DEVICE_D = "deviceD";
+const std::string DEVICE_E = "deviceE";
 
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
+DistributedDBToolsUnitTest g_tool;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
 
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    DistributedDBToolsUnitTest g_tool;
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
-
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
-}
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+} // namespace
 
 class DistributedDBCommunicatorProxyTest : public testing::Test {
 public:
@@ -60,7 +59,7 @@ public:
 protected:
     MockCommunicator extComm_;
     MockCommunicator mainComm_;
-    CommunicatorProxy *commProxy_ = nullptr;
+    CommunicatorProxy* commProxy_ = nullptr;
 };
 
 void DistributedDBCommunicatorProxyTest::SetUpTestCase(void)
@@ -310,7 +309,7 @@ HWTEST_F(DistributedDBCommunicatorProxyTest, SendMessage001, TestSize.Level1)
      * @tc.steps: step1. Call SendMessage from CommProxy with param DEVICE_B.
      * @tc.expected: step1. MainComm's SendMessage willed called and return E_OK.
      */
-    SendConfig conf = {true, false, 0};
+    SendConfig conf = { true, false, 0 };
     EXPECT_CALL(mainComm_, SendMessage(DEVICE_B, _, _, _)).WillOnce(Return(E_OK));
     EXPECT_EQ(commProxy_->SendMessage(DEVICE_B, nullptr, conf, nullptr), E_OK);
 

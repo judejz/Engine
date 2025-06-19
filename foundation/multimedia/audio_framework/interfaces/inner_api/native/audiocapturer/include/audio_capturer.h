@@ -56,10 +56,10 @@ public:
      * For details, refer InterruptEvent struct in audio_info.h
      * @since 10
      */
-    virtual void OnInterrupt(const InterruptEvent &interruptEvent) = 0;
+    virtual void OnInterrupt(const InterruptEvent& interruptEvent) = 0;
 
     /**
-    * Called when renderer state is updated.
+     * Called when renderer state is updated.
      *
      * @param state Indicates updated state of the capturer.
      * For details, refer enum CapturerState.
@@ -78,7 +78,7 @@ public:
      * @param framePosition requested frame position.
      * @since 8
      */
-    virtual void OnMarkReached(const int64_t &framePosition) = 0;
+    virtual void OnMarkReached(const int64_t& framePosition) = 0;
 };
 
 class CapturerPeriodPositionCallback {
@@ -91,7 +91,7 @@ public:
      * @param frameCount requested frame frame count for callback.
      * @since 8
      */
-    virtual void OnPeriodReached(const int64_t &frameNumber) = 0;
+    virtual void OnPeriodReached(const int64_t& frameNumber) = 0;
 };
 
 class AudioCapturerReadCallback {
@@ -117,7 +117,7 @@ public:
      * @param state Indicates updated device of the capturer.
      * since 11
      */
-    virtual void OnStateChange(const DeviceInfo &deviceInfo) = 0;
+    virtual void OnStateChange(const DeviceInfo& deviceInfo) = 0;
 };
 
 class AudioCapturerInfoChangeCallback {
@@ -130,7 +130,7 @@ public:
      * @param state Indicates info of the capturer.
      * since 11
      */
-    virtual void OnStateChange(const AudioCapturerChangeInfo &capturerChangeInfo) = 0;
+    virtual void OnStateChange(const AudioCapturerChangeInfo& capturerChangeInfo) = 0;
 };
 
 /**
@@ -157,7 +157,7 @@ public:
      * @return Returns unique pointer to the AudioCapturer object
      * @since 9
      */
-    static std::unique_ptr<AudioCapturer> Create(AudioStreamType audioStreamType, const AppInfo &appInfo);
+    static std::unique_ptr<AudioCapturer> Create(AudioStreamType audioStreamType, const AppInfo& appInfo);
 
     /**
      * @brief create capturer instance.
@@ -167,7 +167,7 @@ public:
      * @return Returns unique pointer to the AudioCapturer object
      * @since 8
      */
-    static std::unique_ptr<AudioCapturer> Create(const AudioCapturerOptions &options);
+    static std::unique_ptr<AudioCapturer> Create(const AudioCapturerOptions& options);
 
     /**
      * @brief create capturer instance.
@@ -178,7 +178,7 @@ public:
      * @return Returns unique pointer to the AudioCapturer object
      * @since 9
      */
-    static std::unique_ptr<AudioCapturer> Create(const AudioCapturerOptions &options, const AppInfo &appInfo);
+    static std::unique_ptr<AudioCapturer> Create(const AudioCapturerOptions& options, const AppInfo& appInfo);
 
     /**
      * @brief create capturer instance.
@@ -189,7 +189,7 @@ public:
      * @return Returns unique pointer to the AudioCapturer object
      * @since 9
      */
-    static std::unique_ptr<AudioCapturer> Create(const AudioCapturerOptions &options, const std::string cachePath);
+    static std::unique_ptr<AudioCapturer> Create(const AudioCapturerOptions& options, const std::string cachePath);
 
     /**
      * @brief create capturer instance.
@@ -201,8 +201,8 @@ public:
      * @return Returns unique pointer to the AudioCapturer object
      * @since 9
      */
-    static std::unique_ptr<AudioCapturer> Create(const AudioCapturerOptions &options, const std::string cachePath,
-        const AppInfo &appInfo);
+    static std::unique_ptr<AudioCapturer> Create(
+        const AudioCapturerOptions& options, const std::string cachePath, const AppInfo& appInfo);
 
     /**
      * @brief Sets audio capture parameters.
@@ -224,7 +224,7 @@ public:
      * in {@link audio_errors.h} otherwise.
      * @since 12
      */
-    virtual int32_t UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config) = 0;
+    virtual int32_t UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig& config) = 0;
 
     /**
      * @brief Registers the capturer callback listener.
@@ -237,7 +237,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t SetCapturerCallback(const std::shared_ptr<AudioCapturerCallback> &callback) = 0;
+    virtual int32_t SetCapturerCallback(const std::shared_ptr<AudioCapturerCallback>& callback) = 0;
 
     /**
      * @brief Obtains audio capturer parameters.
@@ -250,7 +250,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t GetParams(AudioCapturerParams &params) const = 0;
+    virtual int32_t GetParams(AudioCapturerParams& params) const = 0;
 
     /**
      * @brief Obtains audio capturer information.
@@ -263,7 +263,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t GetCapturerInfo(AudioCapturerInfo &capturerInfo) const = 0;
+    virtual int32_t GetCapturerInfo(AudioCapturerInfo& capturerInfo) const = 0;
 
     /**
      * @brief Obtains audio stream information.
@@ -276,7 +276,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t GetStreamInfo(AudioStreamInfo &streamInfo) const = 0;
+    virtual int32_t GetStreamInfo(AudioStreamInfo& streamInfo) const = 0;
 
     /**
      * @brief Starts audio capturing.
@@ -301,7 +301,7 @@ public:
      * <b>ERR_INVALID_READ</b>: The read size < 0.
      * @since 8
      */
-    virtual int32_t Read(uint8_t &buffer, size_t userSize, bool isBlockingRead) const = 0;
+    virtual int32_t Read(uint8_t& buffer, size_t userSize, bool isBlockingRead) const = 0;
 
     /**
      * @brief Obtains the audio capture state.
@@ -320,7 +320,7 @@ public:
      * @return Returns <b>true</b> if the timestamp is successfully obtained; returns <b>false</b> otherwise.
      * @since 8
      */
-    virtual bool GetAudioTime(Timestamp &timestamp, Timestamp::Timestampbase base) const = 0;
+    virtual bool GetAudioTime(Timestamp& timestamp, Timestamp::Timestampbase base) const = 0;
 
     /**
      * @brief Pause audio capturing.
@@ -362,7 +362,7 @@ public:
      * @since 8
      * defined in {@link audio_errors.h} otherwise.
      */
-    virtual int32_t GetBufferSize(size_t &bufferSize) const = 0;
+    virtual int32_t GetBufferSize(size_t& bufferSize) const = 0;
 
     /**
      * @brief Obtains the capturer stream id.
@@ -372,7 +372,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 10
      */
-    virtual int32_t GetAudioStreamId(uint32_t &sessionID) const = 0;
+    virtual int32_t GetAudioStreamId(uint32_t& sessionID) const = 0;
 
     /* @brief Obtains the number of frames required in the current condition, in bytes per sample.
      *
@@ -382,7 +382,7 @@ public:
      * @since 8
      */
 
-    virtual int32_t GetFrameCount(uint32_t &frameCount) const = 0;
+    virtual int32_t GetFrameCount(uint32_t& frameCount) const = 0;
     /**
      * @brief Registers the capturer position callback listener
      *
@@ -391,8 +391,8 @@ public:
      * @since 8
      */
 
-    virtual int32_t SetCapturerPositionCallback(int64_t markPosition,
-        const std::shared_ptr<CapturerPositionCallback> &callback) = 0;
+    virtual int32_t SetCapturerPositionCallback(
+        int64_t markPosition, const std::shared_ptr<CapturerPositionCallback>& callback) = 0;
 
     /**
      * @brief Unregisters the capturer position callback listener
@@ -408,8 +408,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 8
      */
-    virtual int32_t SetCapturerPeriodPositionCallback(int64_t frameNumber,
-        const std::shared_ptr<CapturerPeriodPositionCallback> &callback) = 0;
+    virtual int32_t SetCapturerPeriodPositionCallback(
+        int64_t frameNumber, const std::shared_ptr<CapturerPeriodPositionCallback>& callback) = 0;
 
     /**
      * @brief Unregisters the capturer period position callback listener
@@ -497,7 +497,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 9
      */
-    virtual int32_t SetCapturerReadCallback(const std::shared_ptr<AudioCapturerReadCallback> &callback) = 0;
+    virtual int32_t SetCapturerReadCallback(const std::shared_ptr<AudioCapturerReadCallback>& callback) = 0;
 
     /**
      * @brief Gets the BufferDesc to read the data.
@@ -509,7 +509,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 9
      */
-    virtual int32_t GetBufferDesc(BufferDesc &bufDesc) const = 0;
+    virtual int32_t GetBufferDesc(BufferDesc& bufDesc) const = 0;
 
     /**
      * @brief Enqueues used buffer to the bufferQueue for recording new data.
@@ -519,7 +519,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 9
      */
-    virtual int32_t Enqueue(const BufferDesc &bufDesc) const = 0;
+    virtual int32_t Enqueue(const BufferDesc& bufDesc) const = 0;
 
     /**
      * @brief Clears the bufferQueue.
@@ -541,7 +541,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 9
      */
-    virtual int32_t GetBufQueueState(BufferQueueState &bufState) const = 0;
+    virtual int32_t GetBufQueueState(BufferQueueState& bufState) const = 0;
 
     /**
      * @brief Set audiocapture valid state.
@@ -567,7 +567,7 @@ public:
      * @since 11
      */
     virtual int32_t SetAudioCapturerDeviceChangeCallback(
-        const std::shared_ptr<AudioCapturerDeviceChangeCallback> &callback) = 0;
+        const std::shared_ptr<AudioCapturerDeviceChangeCallback>& callback) = 0;
 
     /**
      * @brief Unsets the audio device change callback.
@@ -577,7 +577,7 @@ public:
      * @since 11
      */
     virtual int32_t RemoveAudioCapturerDeviceChangeCallback(
-        const std::shared_ptr<AudioCapturerDeviceChangeCallback> &callback) = 0;
+        const std::shared_ptr<AudioCapturerDeviceChangeCallback>& callback) = 0;
 
     /**
      * @brief Sets the audio capturer info change callback.
@@ -587,7 +587,7 @@ public:
      * @since 11
      */
     virtual int32_t SetAudioCapturerInfoChangeCallback(
-        const std::shared_ptr<AudioCapturerInfoChangeCallback> &callback) = 0;
+        const std::shared_ptr<AudioCapturerInfoChangeCallback>& callback) = 0;
 
     /**
      * @brief Removes the audio capturer info change callback.
@@ -597,7 +597,7 @@ public:
      * @since 11
      */
     virtual int32_t RemoveAudioCapturerInfoChangeCallback(
-        const std::shared_ptr<AudioCapturerInfoChangeCallback> &callback) = 0;
+        const std::shared_ptr<AudioCapturerInfoChangeCallback>& callback) = 0;
 
     /**
      * @brief Register the audio capturer event change callback.
@@ -623,7 +623,7 @@ public:
      * @return Returns current input device info.
      * @since 11
      */
-    virtual int32_t GetCurrentInputDevices(DeviceInfo &deviceInfo) const = 0;
+    virtual int32_t GetCurrentInputDevices(DeviceInfo& deviceInfo) const = 0;
 
     /**
      * @brief Gets the current audio capturer change info.
@@ -631,7 +631,7 @@ public:
      * @return Returns the audio capturer change info.
      * @since 11
      */
-    virtual int32_t GetCurrentCapturerChangeInfo(AudioCapturerChangeInfo &changeInfo) const = 0;
+    virtual int32_t GetCurrentCapturerChangeInfo(AudioCapturerChangeInfo& changeInfo) const = 0;
 
     /**
      * @brief Obtains microphones this capturer used currently.
@@ -652,7 +652,7 @@ public:
 
     virtual uint32_t GetOverflowCount() const = 0;
 
-    virtual int32_t SetAudioSourceConcurrency(const std::vector<SourceType> &targetSources) = 0;
+    virtual int32_t SetAudioSourceConcurrency(const std::vector<SourceType>& targetSources) = 0;
 
     virtual ~AudioCapturer();
 
@@ -660,9 +660,8 @@ protected:
     static AudioStreamType FindStreamTypeBySourceType(SourceType sourceType);
 
 private:
-    static void SendCapturerCreateError(const SourceType &sourceType,
-        const int32_t &errorCode);
+    static void SendCapturerCreateError(const SourceType& sourceType, const int32_t& errorCode);
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
-#endif  // AUDIO_CAPTURER_H
+} // namespace AudioStandard
+} // namespace OHOS
+#endif // AUDIO_CAPTURER_H

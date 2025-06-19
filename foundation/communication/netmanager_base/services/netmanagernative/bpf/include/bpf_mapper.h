@@ -39,13 +39,14 @@
 #include "securec.h"
 
 namespace OHOS::NetManagerStandard {
-template <class Key, class Value> class BpfMapperImplement {
+template<class Key, class Value>
+class BpfMapperImplement {
 public:
     BpfMapperImplement<Key, Value>() = default;
 
-    static int32_t GetFirstKey(const int32_t mapFd, Key &key)
+    static int32_t GetFirstKey(const int32_t mapFd, Key& key)
     {
-        bpf_attr bpfAttr{};
+        bpf_attr bpfAttr {};
         if (memset_s(&bpfAttr, sizeof(bpfAttr), 0, sizeof(bpfAttr)) != EOK) {
             return NETMANAGER_ERROR;
         }
@@ -63,9 +64,9 @@ public:
      * @param next_key the key of Bpf Map
      * @return int32_t return next key
      */
-    static int32_t GetNextKey(const int32_t mapFd, const Key &key, Key &nextKey)
+    static int32_t GetNextKey(const int32_t mapFd, const Key& key, Key& nextKey)
     {
-        bpf_attr bpfAttr{};
+        bpf_attr bpfAttr {};
         if (memset_s(&bpfAttr, sizeof(bpfAttr), 0, sizeof(bpfAttr)) != EOK) {
             return NETMANAGER_ERROR;
         }
@@ -82,7 +83,7 @@ public:
      * @param attr union consists of various anonymous structures
      * @return int32_t return the result of executing the command
      */
-    static int32_t BpfSyscall(int32_t cmd, const bpf_attr &attr)
+    static int32_t BpfSyscall(int32_t cmd, const bpf_attr& attr)
     {
         return static_cast<int32_t>(syscall(__NR_bpf, cmd, &attr, sizeof(attr)));
     }
@@ -96,9 +97,9 @@ public:
      * @param flags map flag
      * @return int32_t 0:write success -1:failure
      */
-    static int32_t UpdateElem(const int32_t mapFd, const Key &key, const Value &value, uint64_t flags)
+    static int32_t UpdateElem(const int32_t mapFd, const Key& key, const Value& value, uint64_t flags)
     {
-        bpf_attr bpfAttr{};
+        bpf_attr bpfAttr {};
         if (memset_s(&bpfAttr, sizeof(bpfAttr), 0, sizeof(bpfAttr)) != EOK) {
             return NETMANAGER_ERROR;
         }
@@ -117,9 +118,9 @@ public:
      * @param value the value of Bpf Map
      * @return int32_t 0:find success -1:failure
      */
-    static int32_t LookUpElem(const int32_t mapFd, const Key &key, const Value &value)
+    static int32_t LookUpElem(const int32_t mapFd, const Key& key, const Value& value)
     {
-        bpf_attr bpfAttr{};
+        bpf_attr bpfAttr {};
         if (memset_s(&bpfAttr, sizeof(bpfAttr), 0, sizeof(bpfAttr)) != EOK) {
             return NETMANAGER_ERROR;
         }
@@ -136,9 +137,9 @@ public:
      * @param key the key of Bpf Map
      * @return int32_t 0:delete success -1:failure
      */
-    static int32_t DeleteElem(const int32_t mapFd, const Key &key)
+    static int32_t DeleteElem(const int32_t mapFd, const Key& key)
     {
-        bpf_attr bpfAttr{};
+        bpf_attr bpfAttr {};
         if (memset_s(&bpfAttr, sizeof(bpfAttr), 0, sizeof(bpfAttr)) != EOK) {
             return NETMANAGER_ERROR;
         }
@@ -154,9 +155,9 @@ public:
      * @param fileFlags file flags
      * @return int32_t return map file descriptor
      */
-    static int32_t BpfObjGet(const std::string &pathName, uint32_t fileFlags)
+    static int32_t BpfObjGet(const std::string& pathName, uint32_t fileFlags)
     {
-        bpf_attr bpfAttr{};
+        bpf_attr bpfAttr {};
         if (memset_s(&bpfAttr, sizeof(bpfAttr), 0, sizeof(bpfAttr)) != EOK) {
             return NETMANAGER_ERROR;
         }
@@ -172,7 +173,7 @@ public:
      * @param objFlags obj flags
      * @return int32_t return map file descriptor
      */
-    static int32_t GetMap(const std::string &pathName, uint32_t objFlags)
+    static int32_t GetMap(const std::string& pathName, uint32_t objFlags)
     {
         return BpfObjGet(pathName, objFlags);
     }
@@ -183,23 +184,24 @@ private:
         return static_cast<uint32_t>(mapFd);
     }
 
-    static uint64_t BpfMapPathNameToU64(const std::string &pathName)
+    static uint64_t BpfMapPathNameToU64(const std::string& pathName)
     {
         return static_cast<uint64_t>(reinterpret_cast<uintptr_t>(pathName.c_str()));
     }
 
-    static uint64_t BpfMapKeyToU64(const Key &key)
+    static uint64_t BpfMapKeyToU64(const Key& key)
     {
         return static_cast<uint64_t>(reinterpret_cast<uintptr_t>(&key));
     }
 
-    static uint64_t BpfMapValueToU64(const Value &value)
+    static uint64_t BpfMapValueToU64(const Value& value)
     {
         return static_cast<uint64_t>(reinterpret_cast<uintptr_t>(&value));
     }
 };
 
-template <class Key, class Value> class BpfMapper {
+template<class Key, class Value>
+class BpfMapper {
 public:
     BpfMapper<Key, Value>() = default;
     ~BpfMapper<Key, Value>()
@@ -209,7 +211,7 @@ public:
             mapFd_ = NETMANAGER_ERROR;
         }
     }
-    BpfMapper<Key, Value>(const std::string &pathName, uint32_t flags)
+    BpfMapper<Key, Value>(const std::string& pathName, uint32_t flags)
     {
         mapFd_ = NETMANAGER_ERROR;
         int32_t mapFd = BpfMapperImplement<Key, Value>::GetMap(pathName, flags);
@@ -234,9 +236,9 @@ public:
      * @param key the key of map
      * @return Value value corresponding to key
      */
-    [[nodiscard]] int32_t Read(const Key &key, Value &val) const
+    [[nodiscard]] int32_t Read(const Key& key, Value& val) const
     {
-        Value value{};
+        Value value {};
         if (BpfMapperImplement<Key, Value>::LookUpElem(mapFd_, key, value) < 0) {
             return NETMANAGER_ERROR;
         }
@@ -252,7 +254,7 @@ public:
      * @param flags map flag
      * @return int32_t 0 if OK
      */
-    [[nodiscard]] int32_t Write(const Key &key, const Value &value, uint64_t flags) const
+    [[nodiscard]] int32_t Write(const Key& key, const Value& value, uint64_t flags) const
     {
         return BpfMapperImplement<Key, Value>::UpdateElem(mapFd_, key, value, flags);
     }
@@ -264,14 +266,14 @@ public:
      */
     [[nodiscard]] std::vector<Key> GetAllKeys() const
     {
-        Key key{};
+        Key key {};
         if (BpfMapperImplement<Key, Value>::GetFirstKey(mapFd_, key) < 0) {
             return {};
         }
         std::vector<Key> keys;
         keys.emplace_back(key);
 
-        Key nextKey{};
+        Key nextKey {};
         while (BpfMapperImplement<Key, Value>::GetNextKey(mapFd_, key, nextKey) >= 0) {
             key = nextKey;
             keys.emplace_back(key);
@@ -279,9 +281,9 @@ public:
         return keys;
     }
 
-    [[nodiscard]] int32_t Clear(const std::vector<Key> &keys) const
+    [[nodiscard]] int32_t Clear(const std::vector<Key>& keys) const
     {
-        for (const auto &k : keys) {
+        for (const auto& k : keys) {
             if (Delete(k) < NETSYS_SUCCESS) {
                 return NETMANAGER_ERROR;
             }
@@ -295,7 +297,7 @@ public:
      * @param deleteKey the key need to delete
      * @return int32_t 0 if OK
      */
-    [[nodiscard]] int32_t Delete(const Key &deleteKey) const
+    [[nodiscard]] int32_t Delete(const Key& deleteKey) const
     {
         return BpfMapperImplement<Key, Value>::DeleteElem(mapFd_, deleteKey);
     }

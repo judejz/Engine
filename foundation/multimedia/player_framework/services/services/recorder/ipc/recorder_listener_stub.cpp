@@ -18,7 +18,7 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderListenerStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderListenerStub" };
 }
 
 namespace OHOS {
@@ -33,8 +33,8 @@ RecorderListenerStub::~RecorderListenerStub()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int RecorderListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int RecorderListenerStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     auto remoteDescriptor = data.ReadInterfaceToken();
     if (RecorderListenerStub::GetDescriptor() != remoteDescriptor) {
@@ -91,26 +91,26 @@ void RecorderListenerStub::OnInfo(int32_t type, int32_t extra)
     }
 }
 
-void RecorderListenerStub::OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo)
+void RecorderListenerStub::OnAudioCaptureChange(const AudioRecorderChangeInfo& audioRecorderChangeInfo)
 {
     if (callback_ != nullptr) {
         callback_->OnAudioCaptureChange(audioRecorderChangeInfo);
     }
 }
 
-void RecorderListenerStub::OnPhotoAssertAvailable(const std::string &uri)
+void RecorderListenerStub::OnPhotoAssertAvailable(const std::string& uri)
 {
     if (callback_ != nullptr) {
         callback_->OnPhotoAssertAvailable(uri);
     }
 }
 
-void RecorderListenerStub::SetRecorderCallback(const std::shared_ptr<RecorderCallback> &callback)
+void RecorderListenerStub::SetRecorderCallback(const std::shared_ptr<RecorderCallback>& callback)
 {
     callback_ = callback;
 }
 
-void RecorderListenerStub::SetMonitor(const std::weak_ptr<MonitorClientObject> &monitor)
+void RecorderListenerStub::SetMonitor(const std::weak_ptr<MonitorClientObject>& monitor)
 {
     MEDIA_LOGI("SetMonitor");
     monitor_ = monitor;

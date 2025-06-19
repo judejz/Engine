@@ -35,8 +35,8 @@ public:
 
 class MyOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -45,31 +45,23 @@ const std::string MyOpenCallback::CREATE_TABLE_TEST =
                                                                   "TEXT, "
                                                                   "age INTEGER, salary REAL, blobType BLOB)");
 
-int MyOpenCallback::OnCreate(RdbStore &store)
+int MyOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int MyOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int MyOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
-void RdbStoreInterfaceTest::SetUpTestCase(void)
-{
-}
+void RdbStoreInterfaceTest::SetUpTestCase(void) {}
 
-void RdbStoreInterfaceTest::TearDownTestCase(void)
-{
-}
+void RdbStoreInterfaceTest::TearDownTestCase(void) {}
 
-void RdbStoreInterfaceTest::SetUp(void)
-{
-}
+void RdbStoreInterfaceTest::SetUp(void) {}
 
-void RdbStoreInterfaceTest::TearDown(void)
-{
-}
+void RdbStoreInterfaceTest::TearDown(void) {}
 
 /**
  * @tc.name: ValueObject_TEST_001
@@ -183,7 +175,7 @@ HWTEST_F(RdbStoreInterfaceTest, ValuesBucket_001, TestSize.Level1)
     values.PutNull("name");
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
 
     int size = values.Size();
     EXPECT_EQ(size, 5);
@@ -232,7 +224,7 @@ HWTEST_F(RdbStoreInterfaceTest, ValuesBucket_002, TestSize.Level1)
     values.PutNull("name");
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);

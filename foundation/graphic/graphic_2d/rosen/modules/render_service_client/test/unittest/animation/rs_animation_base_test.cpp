@@ -154,5 +154,5 @@ void RSAnimationBaseTest::NotifyStartAnimation()
     }
     sleep(DELAY_TIME_ONE);
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

@@ -33,35 +33,35 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    const string ANTI_DOS_STORE_ID = "anti_dos_sync_test";
+string g_testDir;
+const string ANTI_DOS_STORE_ID = "anti_dos_sync_test";
 #ifndef RELATIONAL_STORE
-    const int NUM = 108;
+const int NUM = 108;
 #else
-    const int NUM = 120;
+const int NUM = 120;
 #endif
-    const int WAIT_LONG_TIME = 26000;
-    const int WAIT_SHORT_TIME = 18000;
-    const int TEST_ONE = 2;
-    const int TEST_TWO = 10;
-    const int TEST_THREE_THREAD = 20;
-    const int TEST_THREE_OUTDATA = 2048;
-    const int TEST_THREE_DATATIEM = 1024;
-    const int LIMIT_QUEUE_CACHE_SIZE = 1024 * 1024;
-    const int DEFAULT_CACHE_SIZE = 160 * 1024 * 1024; // Initial the default cache size of queue as 160MB
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
-    VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-    std::shared_ptr<Metadata> g_metaData = nullptr;
-    SingleVerSyncEngine *g_syncEngine = nullptr;
-    VirtualCommunicator *g_communicator = nullptr;
-    VirtualSingleVerSyncDBInterface *g_syncInterface = nullptr;
+const int WAIT_LONG_TIME = 26000;
+const int WAIT_SHORT_TIME = 18000;
+const int TEST_ONE = 2;
+const int TEST_TWO = 10;
+const int TEST_THREE_THREAD = 20;
+const int TEST_THREE_OUTDATA = 2048;
+const int TEST_THREE_DATATIEM = 1024;
+const int LIMIT_QUEUE_CACHE_SIZE = 1024 * 1024;
+const int DEFAULT_CACHE_SIZE = 160 * 1024 * 1024; // Initial the default cache size of queue as 160MB
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
+std::shared_ptr<Metadata> g_metaData = nullptr;
+SingleVerSyncEngine* g_syncEngine = nullptr;
+VirtualCommunicator* g_communicator = nullptr;
+VirtualSingleVerSyncDBInterface* g_syncInterface = nullptr;
 
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
-}
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+} // namespace
 
 class DistributeddbAntiDosSyncTest : public testing::Test {
 public:
@@ -104,7 +104,7 @@ void DistributeddbAntiDosSyncTest::SetUp(void)
      * and set maximum cache of queue.
      */
     const std::string remoteDeviceId = "real_device";
-    KvStoreNbDelegate::Option option = {true};
+    KvStoreNbDelegate::Option option = { true };
     g_mgr.GetKvStore(ANTI_DOS_STORE_ID, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegateStatus == OK);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
@@ -120,7 +120,7 @@ void DistributeddbAntiDosSyncTest::SetUp(void)
     ISyncEngine::InitCallbackParam param = { nullptr, nullptr, nullptr };
     int errCodeSyncEngine = g_syncEngine->Initialize(g_syncInterface, g_metaData, param);
     ASSERT_TRUE(errCodeSyncEngine == E_OK);
-    g_communicator = static_cast<VirtualCommunicator *>(g_communicatorAggregator->GetCommunicator(remoteDeviceId));
+    g_communicator = static_cast<VirtualCommunicator*>(g_communicatorAggregator->GetCommunicator(remoteDeviceId));
     ASSERT_TRUE(g_communicator != nullptr);
     g_syncEngine->SetMaxQueueCacheSize(LIMIT_QUEUE_CACHE_SIZE);
 }
@@ -171,12 +171,12 @@ HWTEST_F(DistributeddbAntiDosSyncTest, AntiDosAttackSync001, TestSize.Level3)
     std::vector<SendDataItem> outData;
 
     for (unsigned int index = 0; index < g_syncEngine->GetMaxExecNum() - TEST_ONE; index++) {
-        DataRequestPacket *packet = new (std::nothrow) DataRequestPacket;
+        DataRequestPacket* packet = new (std::nothrow) DataRequestPacket;
         ASSERT_TRUE(packet != nullptr);
-        Message *message = new (std::nothrow) Message(DATA_SYNC_MESSAGE);
+        Message* message = new (std::nothrow) Message(DATA_SYNC_MESSAGE);
         ASSERT_TRUE(message != nullptr);
 
-        GenericSingleVerKvEntry *kvEntry = new (std::nothrow) GenericSingleVerKvEntry();
+        GenericSingleVerKvEntry* kvEntry = new (std::nothrow) GenericSingleVerKvEntry();
         ASSERT_TRUE(kvEntry != nullptr);
         outData.push_back(kvEntry);
         packet->SetData(outData);
@@ -191,9 +191,9 @@ HWTEST_F(DistributeddbAntiDosSyncTest, AntiDosAttackSync001, TestSize.Level3)
         message->SetSessionId(sessionId);
         message->SetSequenceId(sequenceId);
         g_communicator->CallbackOnMessage(srcTarget, message);
-    /**
-     * @tc.expected: step1. no message was found to be enqueued and discarded.
-     */
+        /**
+         * @tc.expected: step1. no message was found to be enqueued and discarded.
+         */
         EXPECT_TRUE(g_syncEngine->GetQueueCacheSize() == 0);
     }
     EXPECT_TRUE(g_syncEngine->GetDiscardMsgNum() == 0);
@@ -222,12 +222,12 @@ HWTEST_F(DistributeddbAntiDosSyncTest, AntiDosAttackSync002, TestSize.Level3)
 
     for (unsigned int index = 0; index < g_syncEngine->GetMaxExecNum() + TEST_TWO; index++) {
         std::vector<SendDataItem> outData;
-        DataRequestPacket *packet = new (std::nothrow) DataRequestPacket;
+        DataRequestPacket* packet = new (std::nothrow) DataRequestPacket;
         ASSERT_TRUE(packet != nullptr);
-        Message *message = new (std::nothrow) Message(DATA_SYNC_MESSAGE);
+        Message* message = new (std::nothrow) Message(DATA_SYNC_MESSAGE);
         ASSERT_TRUE(message != nullptr);
 
-        GenericSingleVerKvEntry *kvEntry = new (std::nothrow) GenericSingleVerKvEntry();
+        GenericSingleVerKvEntry* kvEntry = new (std::nothrow) GenericSingleVerKvEntry();
         ASSERT_TRUE(kvEntry != nullptr);
         outData.push_back(kvEntry);
         packet->SetData(outData);
@@ -286,12 +286,12 @@ HWTEST_F(DistributeddbAntiDosSyncTest, AntiDosAttackSync003, TestSize.Level3)
 
     for (unsigned int index = 0; index < g_syncEngine->GetMaxExecNum() + TEST_THREE_THREAD; index++) {
         std::vector<SendDataItem> outData;
-        DataRequestPacket *packet = new (std::nothrow) DataRequestPacket;
+        DataRequestPacket* packet = new (std::nothrow) DataRequestPacket;
         ASSERT_TRUE(packet != nullptr);
-        Message *message = new (std::nothrow) Message(DATA_SYNC_MESSAGE);
+        Message* message = new (std::nothrow) Message(DATA_SYNC_MESSAGE);
         ASSERT_TRUE(message != nullptr);
         for (int outIndex = 0; outIndex < TEST_THREE_OUTDATA; outIndex++) {
-            GenericSingleVerKvEntry *kvEntry = new (std::nothrow) GenericSingleVerKvEntry();
+            GenericSingleVerKvEntry* kvEntry = new (std::nothrow) GenericSingleVerKvEntry();
             ASSERT_TRUE(kvEntry != nullptr);
             outData.push_back(kvEntry);
         }

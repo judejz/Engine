@@ -34,7 +34,7 @@ using namespace ImagePlugin;
 
 const auto EXIF_ID = "Exif\0\0";
 
-HeifExifMetadataAccessor::HeifExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream)
+HeifExifMetadataAccessor::HeifExifMetadataAccessor(std::shared_ptr<MetadataStream>& stream)
     : AbstractExifMetadataAccessor(stream)
 {}
 
@@ -56,11 +56,11 @@ uint32_t HeifExifMetadataAccessor::Read()
     }
 
     size_t byteOrderPos;
-    if (!CheckTiffPos(const_cast<byte *>(dataBuf.CData()), dataBuf.Size(), byteOrderPos)) {
+    if (!CheckTiffPos(const_cast<byte*>(dataBuf.CData()), dataBuf.Size(), byteOrderPos)) {
         IMAGE_LOGE("Failed to parse Exif metadata: cannot find tiff byte order");
         return ERR_IMAGE_SOURCE_DATA;
     }
-    ExifData *exifData = nullptr;
+    ExifData* exifData = nullptr;
     TiffParser::Decode(dataBuf.CData(byteOrderPos), dataBuf.Size() - byteOrderPos, &exifData);
     if (exifData == nullptr) {
         IMAGE_LOGE("Decode tiffBuf error.");
@@ -71,7 +71,7 @@ uint32_t HeifExifMetadataAccessor::Read()
     return SUCCESS;
 }
 
-bool HeifExifMetadataAccessor::ReadBlob(DataBuf &blob)
+bool HeifExifMetadataAccessor::ReadBlob(DataBuf& blob)
 {
     return false;
 }
@@ -84,13 +84,13 @@ uint32_t HeifExifMetadataAccessor::Write()
         return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
     }
 
-    ExifData *exifData = exfiMetadata->GetExifData();
+    ExifData* exifData = exfiMetadata->GetExifData();
     if (exifData == nullptr) {
         IMAGE_LOGE("Heif Exif format are not supported.");
         return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
     }
 
-    uint_8 *dataBlob = nullptr;
+    uint_8* dataBlob = nullptr;
     uint32_t size = 0;
     TiffParser::Encode(&dataBlob, size, exifData);
 
@@ -101,7 +101,7 @@ uint32_t HeifExifMetadataAccessor::Write()
 
     size_t byteOrderPos;
     DataBuf dataBuf(dataBlob, size);
-    if (!CheckTiffPos(const_cast<byte *>(dataBuf.CData()), dataBuf.Size(), byteOrderPos)) {
+    if (!CheckTiffPos(const_cast<byte*>(dataBuf.CData()), dataBuf.Size(), byteOrderPos)) {
         return ERR_MEDIA_WRITE_PARCEL_FAIL;
     }
     if (dataBlob != nullptr) {
@@ -111,7 +111,7 @@ uint32_t HeifExifMetadataAccessor::Write()
     return WriteMetadata(dataBuf);
 }
 
-uint32_t HeifExifMetadataAccessor::WriteMetadata(DataBuf &dataBuf)
+uint32_t HeifExifMetadataAccessor::WriteMetadata(DataBuf& dataBuf)
 {
     std::shared_ptr<ImagePlugin::HeifParser> parser;
     heif_error parseRet = HeifParser::MakeFromMemory(imageStream_->GetAddr(), imageStream_->GetSize(), false, &parser);
@@ -124,14 +124,13 @@ uint32_t HeifExifMetadataAccessor::WriteMetadata(DataBuf &dataBuf)
     ImagePlugin::heif_item_id exifItemId;
 
     if (GetExifItemIdByHeifParser(parser, exifItemId)) {
-        if (parser->UpdateExifMetadata(image, dataBuf.CData(), dataBuf.Size(), exifItemId)
-                        != heif_error::heif_error_ok) {
+        if (parser->UpdateExifMetadata(image, dataBuf.CData(), dataBuf.Size(), exifItemId) !=
+            heif_error::heif_error_ok) {
             IMAGE_LOGE("The EXIF data failed to update values.");
             return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
         }
     } else {
-        if (parser->SetExifMetadata(image, dataBuf.CData(), dataBuf.Size())
-                        != heif_error::heif_error_ok) {
+        if (parser->SetExifMetadata(image, dataBuf.CData(), dataBuf.Size()) != heif_error::heif_error_ok) {
             IMAGE_LOGE("The EXIF data failed to set values.");
             return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
         }
@@ -145,24 +144,24 @@ uint32_t HeifExifMetadataAccessor::WriteMetadata(DataBuf &dataBuf)
         return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
     }
 
-    const uint8_t *buf = writer.GetData().data();
+    const uint8_t* buf = writer.GetData().data();
     if (buf == nullptr) {
         return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
     }
 
     BufferMetadataStream tmpBufStream;
-    tmpBufStream.Write(const_cast<uint8_t *>(buf), dataSize);
+    tmpBufStream.Write(const_cast<uint8_t*>(buf), dataSize);
     imageStream_->Seek(0, SeekPos::BEGIN);
     imageStream_->CopyFrom(tmpBufStream);
     return SUCCESS;
 }
 
-uint32_t HeifExifMetadataAccessor::WriteBlob(DataBuf &blob)
+uint32_t HeifExifMetadataAccessor::WriteBlob(DataBuf& blob)
 {
     return SUCCESS;
 }
 
-bool HeifExifMetadataAccessor::CheckTiffPos(byte *buff, size_t size, size_t &byteOrderPos)
+bool HeifExifMetadataAccessor::CheckTiffPos(byte* buff, size_t size, size_t& byteOrderPos)
 {
     if (buff == nullptr) {
         return false;
@@ -176,7 +175,7 @@ bool HeifExifMetadataAccessor::CheckTiffPos(byte *buff, size_t size, size_t &byt
     return true;
 }
 
-bool HeifExifMetadataAccessor::GetExifItemData(std::shared_ptr<HeifParser> &parser, DataBuf &dataBuf)
+bool HeifExifMetadataAccessor::GetExifItemData(std::shared_ptr<HeifParser>& parser, DataBuf& dataBuf)
 {
     ImagePlugin::heif_item_id exifItemId = 0xffff;
     if (!GetExifItemIdByHeifParser(parser, exifItemId)) {
@@ -192,12 +191,12 @@ bool HeifExifMetadataAccessor::GetExifItemData(std::shared_ptr<HeifParser> &pars
     return true;
 }
 
-bool HeifExifMetadataAccessor::GetExifItemIdByHeifParser(std::shared_ptr<ImagePlugin::HeifParser> &parser,
-    ImagePlugin::heif_item_id &exifItemId)
+bool HeifExifMetadataAccessor::GetExifItemIdByHeifParser(
+    std::shared_ptr<ImagePlugin::HeifParser>& parser, ImagePlugin::heif_item_id& exifItemId)
 {
     auto image = parser->GetPrimaryImage();
     const std::vector<std::shared_ptr<HeifMetadata>> metadata = image->GetAllMetadata();
-    for (auto meta: metadata) {
+    for (auto meta : metadata) {
         if (meta == nullptr) {
             continue;
         }

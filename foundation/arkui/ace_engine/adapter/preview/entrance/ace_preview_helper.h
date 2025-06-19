@@ -35,7 +35,7 @@ public:
 
     void SetCallbackFlushEmpty(const CallbackFlushEmpty&& flushEmpty)
     {
-        flushEmpty_ =  flushEmpty;
+        flushEmpty_ = flushEmpty;
     }
 
     CallbackFlushEmpty GetCallbackFlushEmpty()

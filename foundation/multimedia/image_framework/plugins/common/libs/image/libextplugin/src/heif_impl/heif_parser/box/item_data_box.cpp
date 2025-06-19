@@ -16,13 +16,13 @@
 #include "box/item_data_box.h"
 
 namespace {
-    const uint8_t CONSTRUCTION_METHOD_FILE_OFFSET = 0;
-    const uint8_t CONSTRUCTION_METHOD_IDAT_OFFSET = 1;
-}
+const uint8_t CONSTRUCTION_METHOD_FILE_OFFSET = 0;
+const uint8_t CONSTRUCTION_METHOD_IDAT_OFFSET = 1;
+} // namespace
 
 namespace OHOS {
 namespace ImagePlugin {
-void HeifIlocBox::ParseExtents(Item& item, HeifStreamReader &reader, int indexSize, int offsetSize, int lengthSize)
+void HeifIlocBox::ParseExtents(Item& item, HeifStreamReader& reader, int indexSize, int offsetSize, int lengthSize)
 {
     uint16_t extentNum = reader.Read16();
     item.extents.resize(extentNum);
@@ -55,7 +55,7 @@ void HeifIlocBox::ParseExtents(Item& item, HeifStreamReader &reader, int indexSi
     }
 }
 
-heif_error HeifIlocBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifIlocBox::ParseContent(HeifStreamReader& reader)
 {
     ParseFullHeader(reader);
 
@@ -77,7 +77,7 @@ heif_error HeifIlocBox::ParseContent(HeifStreamReader &reader)
         }
         item.dataReferenceIndex = reader.Read16();
 
-         // baseOffsetSize is taken from the set {0, 4, 8} and indicates the length in bytes of 'baseOffset'
+        // baseOffsetSize is taken from the set {0, 4, 8} and indicates the length in bytes of 'baseOffset'
         item.baseOffset = 0;
         if (baseOffsetSize == UINT32_BYTES_NUM) {
             item.baseOffset = reader.Read32();
@@ -92,10 +92,10 @@ heif_error HeifIlocBox::ParseContent(HeifStreamReader &reader)
     return reader.GetError();
 }
 
-heif_error HeifIlocBox::ReadData(const Item &item, const std::shared_ptr<HeifInputStream> &stream,
-    const std::shared_ptr<HeifIdatBox> &idat, std::vector<uint8_t> *dest) const
+heif_error HeifIlocBox::ReadData(const Item& item, const std::shared_ptr<HeifInputStream>& stream,
+    const std::shared_ptr<HeifIdatBox>& idat, std::vector<uint8_t>* dest) const
 {
-    for (const auto &extent: item.extents) {
+    for (const auto& extent : item.extents) {
         if (item.constructionMethod == CONSTRUCTION_METHOD_FILE_OFFSET) {
             stream->Seek(extent.offset + item.baseOffset);
 
@@ -116,7 +116,7 @@ heif_error HeifIlocBox::ReadData(const Item &item, const std::shared_ptr<HeifInp
     return heif_error_ok;
 }
 
-heif_error HeifIlocBox::AppendData(heif_item_id itemId, const std::vector<uint8_t> &data, uint8_t constructionMethod)
+heif_error HeifIlocBox::AppendData(heif_item_id itemId, const std::vector<uint8_t>& data, uint8_t constructionMethod)
 {
     size_t idx;
     for (idx = 0; idx < items_.size(); idx++) {
@@ -143,7 +143,7 @@ heif_error HeifIlocBox::AppendData(heif_item_id itemId, const std::vector<uint8_
     return heif_error_ok;
 }
 
-heif_error HeifIlocBox::UpdateData(heif_item_id itemID, const std::vector<uint8_t> &data, uint8_t constructionMethod)
+heif_error HeifIlocBox::UpdateData(heif_item_id itemID, const std::vector<uint8_t>& data, uint8_t constructionMethod)
 {
     if (0 != constructionMethod) {
         return heif_invalid_exif_data;
@@ -182,10 +182,11 @@ void HeifIlocBox::InferFullBoxVersion()
     baseOffsetSize_ = 0;
     indexSize_ = 0;
 
-    for (const auto &item: items_) {
+    for (const auto& item : items_) {
         minVersion = (item.itemId < 0xFFFF) ? minVersion : std::max(minVersion, (int)HEIF_BOX_VERSION_TWO);
-        minVersion = (item.constructionMethod == CONSTRUCTION_METHOD_FILE_OFFSET) ?
-            minVersion : std::max(minVersion, (int)HEIF_BOX_VERSION_ONE);
+        minVersion = (item.constructionMethod == CONSTRUCTION_METHOD_FILE_OFFSET)
+                         ? minVersion
+                         : std::max(minVersion, (int)HEIF_BOX_VERSION_ONE);
     }
 
     offsetSize_ = UINT32_BYTES_NUM;
@@ -196,22 +197,22 @@ void HeifIlocBox::InferFullBoxVersion()
     SetVersion((uint8_t)minVersion);
 }
 
-heif_error HeifIlocBox::Write(HeifStreamWriter &writer) const
+heif_error HeifIlocBox::Write(HeifStreamWriter& writer) const
 {
     size_t idatTotalSize = 0;
-    for (const auto &item: items_) {
+    for (const auto& item : items_) {
         idatTotalSize += (item.constructionMethod == CONSTRUCTION_METHOD_IDAT_OFFSET) ? item.GetExtentsTotalSize() : 0;
     }
     if (idatTotalSize > 0) {
         // need add header bytes size
-        writer.Write32((uint32_t) (idatTotalSize + UINT64_BYTES_NUM));
+        writer.Write32((uint32_t)(idatTotalSize + UINT64_BYTES_NUM));
         writer.Write32(BOX_TYPE_IDAT);
 
-        for (auto &item: items_) {
+        for (auto& item : items_) {
             if (item.constructionMethod != CONSTRUCTION_METHOD_IDAT_OFFSET) {
                 continue;
             }
-            for (auto &extent: item.extents) {
+            for (auto& extent : item.extents) {
                 writer.Write(extent.data);
             }
         }
@@ -222,12 +223,12 @@ heif_error HeifIlocBox::Write(HeifStreamWriter &writer) const
     int nSkip = 0;
     nSkip += UINT16_BYTES_NUM;
     nSkip += (GetVersion() < HEIF_BOX_VERSION_TWO) ? UINT16_BYTES_NUM : UINT32_BYTES_NUM;
-    for (const auto &item: items_) {
+    for (const auto& item : items_) {
         nSkip += (GetVersion() < HEIF_BOX_VERSION_TWO) ? UINT16_BYTES_NUM : UINT32_BYTES_NUM;
         nSkip += (GetVersion() >= HEIF_BOX_VERSION_ONE) ? UINT16_BYTES_NUM : 0;
         nSkip += UINT32_BYTES_NUM + baseOffsetSize_;
-        for (const auto &extent: item.extents) {
-            (void) extent;
+        for (const auto& extent : item.extents) {
+            (void)extent;
             if (GetVersion() >= HEIF_BOX_VERSION_ONE) {
                 nSkip += indexSize_;
             }
@@ -239,25 +240,24 @@ heif_error HeifIlocBox::Write(HeifStreamWriter &writer) const
     return heif_error_ok;
 }
 
-heif_error HeifIlocBox::WriteMdatBox(HeifStreamWriter &writer)
+heif_error HeifIlocBox::WriteMdatBox(HeifStreamWriter& writer)
 {
     // all mdat data size
     size_t mdatTotalSize = 0;
 
-    for (const auto &item: items_) {
-        mdatTotalSize += (item.constructionMethod != CONSTRUCTION_METHOD_FILE_OFFSET) ?
-            0 : item.GetExtentsTotalSize();
+    for (const auto& item : items_) {
+        mdatTotalSize += (item.constructionMethod != CONSTRUCTION_METHOD_FILE_OFFSET) ? 0 : item.GetExtentsTotalSize();
     }
 
     // need add header bytes
-    writer.Write32((uint32_t) (mdatTotalSize + UINT64_BYTES_NUM));
+    writer.Write32((uint32_t)(mdatTotalSize + UINT64_BYTES_NUM));
     writer.Write32(BOX_TYPE_MDAT);
 
-    for (auto &item: items_) {
+    for (auto& item : items_) {
         if (item.constructionMethod != CONSTRUCTION_METHOD_FILE_OFFSET) {
             continue;
         }
-        for (auto &extent: item.extents) {
+        for (auto& extent : item.extents) {
             extent.offset = writer.GetPos();
             extent.length = extent.data.size();
 
@@ -269,10 +269,10 @@ heif_error HeifIlocBox::WriteMdatBox(HeifStreamWriter &writer)
     return heif_error_ok;
 }
 
-heif_error HeifIlocBox::ReadToExtentData(Item &item, const std::shared_ptr<HeifInputStream> &stream,
-    const std::shared_ptr<HeifIdatBox> &idatBox)
+heif_error HeifIlocBox::ReadToExtentData(
+    Item& item, const std::shared_ptr<HeifInputStream>& stream, const std::shared_ptr<HeifIdatBox>& idatBox)
 {
-    for (auto &extent: item.extents) {
+    for (auto& extent : item.extents) {
         if (!extent.data.empty()) {
             continue;
         }
@@ -301,25 +301,25 @@ heif_error HeifIlocBox::ReadToExtentData(Item &item, const std::shared_ptr<HeifI
     return heif_error_ok;
 }
 
-void HeifIlocBox::PackIlocHeader(HeifStreamWriter &writer) const
+void HeifIlocBox::PackIlocHeader(HeifStreamWriter& writer) const
 {
     size_t oldPos = writer.GetPos();
     writer.SetPos(startPos_);
     const uint8_t offsetSizeShift = 4;
-    writer.Write8((uint8_t) ((offsetSize_ << offsetSizeShift) | (lengthSize_)));
-    writer.Write8((uint8_t) ((baseOffsetSize_ << offsetSizeShift) | (indexSize_)));
+    writer.Write8((uint8_t)((offsetSize_ << offsetSizeShift) | (lengthSize_)));
+    writer.Write8((uint8_t)((baseOffsetSize_ << offsetSizeShift) | (indexSize_)));
 
     if (GetVersion() < HEIF_BOX_VERSION_TWO) {
-        writer.Write16((uint16_t) items_.size());
+        writer.Write16((uint16_t)items_.size());
     } else {
-        writer.Write32((uint32_t) items_.size());
+        writer.Write32((uint32_t)items_.size());
     }
 
-    for (const auto &item: items_) {
+    for (const auto& item : items_) {
         if (GetVersion() < HEIF_BOX_VERSION_TWO) {
-            writer.Write16((uint16_t) item.itemId);
+            writer.Write16((uint16_t)item.itemId);
         } else {
-            writer.Write32((uint32_t) item.itemId);
+            writer.Write32((uint32_t)item.itemId);
         }
 
         if (GetVersion() >= HEIF_BOX_VERSION_ONE) {
@@ -328,9 +328,9 @@ void HeifIlocBox::PackIlocHeader(HeifStreamWriter &writer) const
 
         writer.Write16(item.dataReferenceIndex);
         writer.Write(baseOffsetSize_, item.baseOffset);
-        writer.Write16((uint16_t) item.extents.size());
+        writer.Write16((uint16_t)item.extents.size());
 
-        for (const auto &extent: item.extents) {
+        for (const auto& extent : item.extents) {
             if (GetVersion() >= HEIF_BOX_VERSION_ONE && indexSize_ > 0) {
                 writer.Write(indexSize_, extent.index);
             }
@@ -343,14 +343,14 @@ void HeifIlocBox::PackIlocHeader(HeifStreamWriter &writer) const
     writer.SetPos(oldPos);
 }
 
-heif_error HeifIdatBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifIdatBox::ParseContent(HeifStreamReader& reader)
 {
     startPos_ = reader.GetStream()->Tell();
 
     return reader.GetError();
 }
 
-heif_error HeifIdatBox::Write(HeifStreamWriter &writer) const
+heif_error HeifIdatBox::Write(HeifStreamWriter& writer) const
 {
     if (dataForWriting_.empty()) {
         return heif_error_ok;
@@ -365,21 +365,21 @@ heif_error HeifIdatBox::Write(HeifStreamWriter &writer) const
     return heif_error_ok;
 }
 
-heif_error HeifIdatBox::ReadData(const std::shared_ptr<HeifInputStream> &stream,
-    uint64_t start, uint64_t length, std::vector<uint8_t> &outData) const
+heif_error HeifIdatBox::ReadData(const std::shared_ptr<HeifInputStream>& stream, uint64_t start, uint64_t length,
+    std::vector<uint8_t>& outData) const
 {
     auto currSize = outData.size();
-    if (start > (uint64_t) startPos_ + GetBoxSize()) {
+    if (start > (uint64_t)startPos_ + GetBoxSize()) {
         return heif_error_eof;
     } else if (length > GetBoxSize() || start + length > GetBoxSize()) {
         return heif_error_eof;
     }
 
-    stream->Seek(startPos_ + (std::streampos) start);
+    stream->Seek(startPos_ + (std::streampos)start);
 
     if (length > 0) {
         outData.resize(static_cast<size_t>(currSize + length));
-        uint8_t *data = &outData[currSize];
+        uint8_t* data = &outData[currSize];
 
         stream->Read(reinterpret_cast<char*>(data), static_cast<size_t>(length));
     }

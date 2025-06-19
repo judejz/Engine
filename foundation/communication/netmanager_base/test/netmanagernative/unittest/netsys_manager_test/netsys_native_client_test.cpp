@@ -29,16 +29,16 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
-static constexpr const char *DESTINATION = "192.168.1.3/24";
-static constexpr const char *NEXT_HOP = "192.168.1.1";
-static constexpr const char *LOCALIP = "127.0.0.1";
-static constexpr const char *IF_NAME = "iface0";
-static constexpr const char *ETH0 = "eth0";
-static constexpr const char *IFACE = "test0";
-static constexpr const char *IP_ADDR = "172.17.5.245";
-static constexpr const char *INTERFACE_NAME = "interface_name";
-static constexpr const char *REQUESTOR = "requestor";
-static constexpr const char *TCP_BUFFER_SIZES = "524288,1048576,2097152,262144,524288,1048576";
+static constexpr const char* DESTINATION = "192.168.1.3/24";
+static constexpr const char* NEXT_HOP = "192.168.1.1";
+static constexpr const char* LOCALIP = "127.0.0.1";
+static constexpr const char* IF_NAME = "iface0";
+static constexpr const char* ETH0 = "eth0";
+static constexpr const char* IFACE = "test0";
+static constexpr const char* IP_ADDR = "172.17.5.245";
+static constexpr const char* INTERFACE_NAME = "interface_name";
+static constexpr const char* REQUESTOR = "requestor";
+static constexpr const char* TCP_BUFFER_SIZES = "524288,1048576,2097152,262144,524288,1048576";
 static constexpr uint64_t TEST_COOKIE = 1;
 static constexpr uint32_t TEST_STATS_TYPE1 = 0;
 static constexpr uint32_t TEST_STATS_TYPE2 = 2;
@@ -243,7 +243,7 @@ HWTEST_F(NetsysNativeClientTest, NetsysNativeClientTest004, TestSize.Level1)
 
     ret = nativeClient_.FirewallEnableChain(CHAIN, true);
     EXPECT_EQ(ret, -1);
-    ret = nativeClient_.FirewallSetUidRule(CHAIN, {NET_ID}, FIREWALL_RULE);
+    ret = nativeClient_.FirewallSetUidRule(CHAIN, { NET_ID }, FIREWALL_RULE);
     EXPECT_EQ(ret, -1);
 }
 
@@ -343,7 +343,7 @@ HWTEST_F(NetsysNativeClientTest, NetsysNativeClientTest013, TestSize.Level1)
     sptr<IRemoteObject> result = nullptr;
     std::u16string descriptor = std::u16string();
     result = new (std::nothrow) IPCObjectProxy(handle, descriptor);
-    IRemoteObject *object = result.GetRefPtr();
+    IRemoteObject* object = result.GetRefPtr();
     remote = object;
     nativeClient_.OnRemoteDied(remote);
     uint32_t uid = 0;

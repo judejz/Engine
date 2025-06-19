@@ -20,8 +20,7 @@
 
 namespace OHOS::Ace {
 
-struct SvgFeMergeAttribute : SvgFeAttribute {
-};
+struct SvgFeMergeAttribute : SvgFeAttribute {};
 
 class SvgFeMergeDeclaration : public SvgFeDeclaration {
     DECLARE_ACE_TYPE(SvgFeMergeDeclaration, SvgFeDeclaration);

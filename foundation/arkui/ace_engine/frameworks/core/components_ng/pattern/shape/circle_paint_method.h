@@ -31,8 +31,7 @@ class ACE_EXPORT CirclePaintMethod : public ShapePaintMethod {
 public:
     CirclePaintMethod() = default;
     CirclePaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
+        const RefPtr<ShapePaintProperty>& shapePaintProperty, const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
         : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
     {}
     ~CirclePaintMethod() override = default;
@@ -60,14 +59,13 @@ public:
         float height = paintWrapper->GetContentSize().Height();
         float width = paintWrapper->GetContentSize().Width();
         float radius = (width > height ? height : width) * 0.5;
-        return
-            [radiusValue = radius, offsetValue = paintWrapper->GetContentOffset(), shapePaintProperty, paintWrapper](
-                RSCanvas& canvas) {
-                    CirclePainter::DrawCircle(canvas, radiusValue, offsetValue, *shapePaintProperty);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+        return [radiusValue = radius, offsetValue = paintWrapper->GetContentOffset(), shapePaintProperty, paintWrapper](
+                   RSCanvas& canvas) {
+            CirclePainter::DrawCircle(canvas, radiusValue, offsetValue, *shapePaintProperty);
+            if (paintWrapper) {
+                paintWrapper->FlushOverlayModifier();
+            }
+        };
     }
 
     ACE_DISALLOW_COPY_AND_MOVE(CirclePaintMethod);

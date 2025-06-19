@@ -33,9 +33,9 @@ public:
 
     virtual std::vector<std::unique_ptr<Run>> GetGlyphRuns() const = 0;
 
-    virtual Range<size_t> GetTextRange() const= 0;
+    virtual Range<size_t> GetTextRange() const = 0;
 
-    virtual void Paint(Drawing::Canvas *canvas, double x, double y) = 0;
+    virtual void Paint(Drawing::Canvas* canvas, double x, double y) = 0;
 };
 } // namespace SPText
 } // namespace Rosen

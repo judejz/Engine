@@ -30,9 +30,9 @@ public:
 
     virtual std::vector<std::unique_ptr<Run>> GetGlyphRuns() const = 0;
 
-    virtual Boundary GetTextRange() const= 0;
+    virtual Boundary GetTextRange() const = 0;
 
-    virtual void Paint(Drawing::Canvas *canvas, double x, double y) = 0;
+    virtual void Paint(Drawing::Canvas* canvas, double x, double y) = 0;
 };
 } // namespace Rosen
 } // namespace OHOS

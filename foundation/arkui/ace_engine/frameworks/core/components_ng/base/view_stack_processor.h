@@ -37,29 +37,29 @@
         auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(target, name, value, frameNode);        \
     } while (false)
-#define ACE_UPDATE_NODE_LAYOUT_PROPERTY(target, name, value, frameNode)         \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        auto cast##target = (frameNode)->GetLayoutPropertyPtr<target>();        \
-        if (cast##target) {                                                     \
-            cast##target->Update##name(value);                                  \
-        }                                                                       \
+#define ACE_UPDATE_NODE_LAYOUT_PROPERTY(target, name, value, frameNode)  \
+    do {                                                                 \
+        CHECK_NULL_VOID(frameNode);                                      \
+        auto cast##target = (frameNode)->GetLayoutPropertyPtr<target>(); \
+        if (cast##target) {                                              \
+            cast##target->Update##name(value);                           \
+        }                                                                \
     } while (false)
 
-#define ACE_GET_NODE_LAYOUT_PROPERTY(target, name, value, frameNode)            \
-    do {                                                                        \
-        auto cast##target = frameNode->GetLayoutPropertyPtr<target>();          \
-        if (cast##target) {                                                     \
-            value = cast##target->Get##name##Value();                           \
-        }                                                                       \
+#define ACE_GET_NODE_LAYOUT_PROPERTY(target, name, value, frameNode)   \
+    do {                                                               \
+        auto cast##target = frameNode->GetLayoutPropertyPtr<target>(); \
+        if (cast##target) {                                            \
+            value = cast##target->Get##name##Value();                  \
+        }                                                              \
     } while (false)
 
-#define ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(target, name, value, frameNode, defaultValue)   \
-    do {                                                                                                \
-        auto cast##target = frameNode->GetLayoutPropertyPtr<target>();                                  \
-        if (cast##target) {                                                                             \
-            value = cast##target->Get##name##Value(defaultValue);                                       \
-        }                                                                                               \
+#define ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(target, name, value, frameNode, defaultValue) \
+    do {                                                                                              \
+        auto cast##target = frameNode->GetLayoutPropertyPtr<target>();                                \
+        if (cast##target) {                                                                           \
+            value = cast##target->Get##name##Value(defaultValue);                                     \
+        }                                                                                             \
     } while (false)
 
 #define ACE_UPDATE_PAINT_PROPERTY(target, name, value)                          \
@@ -67,21 +67,21 @@
         auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
         ACE_UPDATE_NODE_PAINT_PROPERTY(target, name, value, frameNode);         \
     } while (false)
-#define ACE_UPDATE_NODE_PAINT_PROPERTY(target, name, value, frameNode)          \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        auto cast##target = (frameNode)->GetPaintPropertyPtr<target>();         \
-        if (cast##target) {                                                     \
-            cast##target->Update##name(value);                                  \
-        }                                                                       \
+#define ACE_UPDATE_NODE_PAINT_PROPERTY(target, name, value, frameNode)  \
+    do {                                                                \
+        CHECK_NULL_VOID(frameNode);                                     \
+        auto cast##target = (frameNode)->GetPaintPropertyPtr<target>(); \
+        if (cast##target) {                                             \
+            cast##target->Update##name(value);                          \
+        }                                                               \
     } while (false)
 
-#define ACE_GET_NODE_PAINT_PROPERTY(target, name, value, frameNode)             \
-    do {                                                                        \
-        auto cast##target = frameNode->GetPaintPropertyPtr<target>();           \
-        if (cast##target) {                                                     \
-            value = cast##target->Get##name##Value();                           \
-        }                                                                       \
+#define ACE_GET_NODE_PAINT_PROPERTY(target, name, value, frameNode)   \
+    do {                                                              \
+        auto cast##target = frameNode->GetPaintPropertyPtr<target>(); \
+        if (cast##target) {                                           \
+            value = cast##target->Get##name##Value();                 \
+        }                                                             \
     } while (false)
 
 #define ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(target, name, value, frameNode, defaultValue) \
@@ -97,13 +97,13 @@
         auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
         ACE_UPDATE_NODE_RENDER_CONTEXT(name, value, frameNode);                 \
     } while (false)
-#define ACE_UPDATE_NODE_RENDER_CONTEXT(name, value, frameNode)                  \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        const auto& target = (frameNode)->GetRenderContext();                   \
-        if (target) {                                                           \
-            target->Update##name(value);                                        \
-        }                                                                       \
+#define ACE_UPDATE_NODE_RENDER_CONTEXT(name, value, frameNode) \
+    do {                                                       \
+        CHECK_NULL_VOID(frameNode);                            \
+        const auto& target = (frameNode)->GetRenderContext();  \
+        if (target) {                                          \
+            target->Update##name(value);                       \
+        }                                                      \
     } while (false)
 
 #define ACE_RESET_LAYOUT_PROPERTY(target, name)                                 \
@@ -111,28 +111,28 @@
         auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
         ACE_RESET_NODE_LAYOUT_PROPERTY(target, name, frameNode);                \
     } while (false)
-#define ACE_RESET_NODE_LAYOUT_PROPERTY(target, name, frameNode)                 \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        auto cast##target = frameNode->GetLayoutPropertyPtr<target>();          \
-        CHECK_NULL_VOID(cast##target);                                          \
-        cast##target->Reset##name();                                            \
+#define ACE_RESET_NODE_LAYOUT_PROPERTY(target, name, frameNode)        \
+    do {                                                               \
+        CHECK_NULL_VOID(frameNode);                                    \
+        auto cast##target = frameNode->GetLayoutPropertyPtr<target>(); \
+        CHECK_NULL_VOID(cast##target);                                 \
+        cast##target->Reset##name();                                   \
     } while (false)
 
-#define ACE_RESET_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag)                      \
-    do {                                                                                   \
-        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();            \
-        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode);     \
+#define ACE_RESET_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag)                  \
+    do {                                                                               \
+        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();        \
+        ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode); \
     } while (false)
-#define ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode)      \
-    do {                                                                                   \
-        CHECK_NULL_VOID(frameNode);                                                        \
-        auto cast##target = frameNode->GetLayoutPropertyPtr<target>();                     \
-        CHECK_NULL_VOID(cast##target);                                                     \
-        if (cast##target->Has##name()) {                                                   \
-            cast##target->Reset##name();                                                   \
-            cast##target->UpdatePropertyChangeFlag(changeFlag);                            \
-        }                                                                                  \
+#define ACE_RESET_NODE_LAYOUT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode) \
+    do {                                                                              \
+        CHECK_NULL_VOID(frameNode);                                                   \
+        auto cast##target = frameNode->GetLayoutPropertyPtr<target>();                \
+        CHECK_NULL_VOID(cast##target);                                                \
+        if (cast##target->Has##name()) {                                              \
+            cast##target->Reset##name();                                              \
+            cast##target->UpdatePropertyChangeFlag(changeFlag);                       \
+        }                                                                             \
     } while (false)
 
 #define ACE_RESET_PAINT_PROPERTY(target, name)                                  \
@@ -140,26 +140,26 @@
         auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
         ACE_RESET_NODE_PAINT_PROPERTY(target, name, frameNode);                 \
     } while (false)
-#define ACE_RESET_NODE_PAINT_PROPERTY(target, name, frameNode)                  \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        auto cast##target = frameNode->GetPaintPropertyPtr<target>();           \
-        CHECK_NULL_VOID(cast##target);                                          \
-        cast##target->Reset##name();                                            \
+#define ACE_RESET_NODE_PAINT_PROPERTY(target, name, frameNode)        \
+    do {                                                              \
+        CHECK_NULL_VOID(frameNode);                                   \
+        auto cast##target = frameNode->GetPaintPropertyPtr<target>(); \
+        CHECK_NULL_VOID(cast##target);                                \
+        cast##target->Reset##name();                                  \
     } while (false)
 
-#define ACE_RESET_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag)                      \
-    do {                                                                                  \
-        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();           \
-        ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode);     \
+#define ACE_RESET_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag)                  \
+    do {                                                                              \
+        auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();       \
+        ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode); \
     } while (false)
-#define ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode)      \
-    do {                                                                                  \
-        CHECK_NULL_VOID(frameNode);                                                       \
-        auto cast##target = frameNode->GetPaintPropertyPtr<target>();                     \
-        CHECK_NULL_VOID(cast##target);                                                    \
-        cast##target->Reset##name();                                                      \
-        cast##target->UpdatePropertyChangeFlag(changeFlag);                               \
+#define ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(target, name, changeFlag, frameNode) \
+    do {                                                                             \
+        CHECK_NULL_VOID(frameNode);                                                  \
+        auto cast##target = frameNode->GetPaintPropertyPtr<target>();                \
+        CHECK_NULL_VOID(cast##target);                                               \
+        cast##target->Reset##name();                                                 \
+        cast##target->UpdatePropertyChangeFlag(changeFlag);                          \
     } while (false)
 
 #define ACE_RESET_RENDER_CONTEXT(target, name)                                  \
@@ -167,12 +167,12 @@
         auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode(); \
         ACE_RESET_NODE_RENDER_CONTEXT(target, name, frameNode);                 \
     } while (false)
-#define ACE_RESET_NODE_RENDER_CONTEXT(target, name, frameNode)                  \
-    do {                                                                        \
-        CHECK_NULL_VOID(frameNode);                                             \
-        const auto& cast##target = (frameNode)->GetRenderContext();             \
-        CHECK_NULL_VOID(cast##target);                                          \
-        cast##target->Reset##name();                                            \
+#define ACE_RESET_NODE_RENDER_CONTEXT(target, name, frameNode)      \
+    do {                                                            \
+        CHECK_NULL_VOID(frameNode);                                 \
+        const auto& cast##target = (frameNode)->GetRenderContext(); \
+        CHECK_NULL_VOID(cast##target);                              \
+        cast##target->Reset##name();                                \
     } while (false)
 
 namespace OHOS::Ace::NG {
@@ -247,12 +247,12 @@ public:
         }
         return frameNode->GetFocusHub();
     }
-    
+
     ACE_FORCE_EXPORT FrameNode* GetMainFrameNode() const;
 
-   // Get main component include composed component created by js view.
+    // Get main component include composed component created by js view.
     const RefPtr<UINode>& GetMainElementNode() const;
-    
+
     // create wrappingComponentsMap and the component to map and then Push
     // the map to the render component stack.
     ACE_FORCE_EXPORT void Push(const RefPtr<UINode>& element, bool isCustomView = false);
@@ -469,6 +469,7 @@ public:
     {
         return elementsStack_.empty();
     }
+
 private:
     ViewStackProcessor();
 

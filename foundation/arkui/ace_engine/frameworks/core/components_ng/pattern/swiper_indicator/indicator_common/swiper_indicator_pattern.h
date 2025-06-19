@@ -33,6 +33,7 @@
 namespace OHOS::Ace::NG {
 class SwiperIndicatorPattern : public Pattern {
     DECLARE_ACE_TYPE(SwiperIndicatorPattern, Pattern);
+
 public:
     SwiperIndicatorPattern() = default;
     ~SwiperIndicatorPattern() override = default;
@@ -80,8 +81,7 @@ public:
     }
 
     void SetDotIndicatorPaintMethodInfo(const RefPtr<SwiperPattern>& swiperPattern,
-        RefPtr<DotIndicatorPaintMethod>& paintMethod,
-        RefPtr<SwiperLayoutProperty>& swiperLayoutProperty)
+        RefPtr<DotIndicatorPaintMethod>& paintMethod, RefPtr<SwiperLayoutProperty>& swiperLayoutProperty)
     {
         paintMethod->SetAxis(swiperPattern->GetDirection());
         paintMethod->SetCurrentIndex(swiperPattern->GetLoopIndex(swiperPattern->GetCurrentFirstIndex()));
@@ -186,8 +186,7 @@ private:
     void GetMouseClickIndex();
     void UpdateTextContent(const RefPtr<SwiperIndicatorLayoutProperty>& layoutProperty,
         const RefPtr<FrameNode>& firstTextNode, const RefPtr<FrameNode>& lastTextNode);
-    void UpdateTextContentSub(
-        const RefPtr<SwiperIndicatorLayoutProperty>& layoutProperty,
+    void UpdateTextContentSub(const RefPtr<SwiperIndicatorLayoutProperty>& layoutProperty,
         const RefPtr<FrameNode>& firstTextNode, const RefPtr<FrameNode>& lastTextNode);
     bool CheckIsTouchBottom(const GestureEvent& info);
     void InitLongPressEvent(const RefPtr<GestureEventHub>& gestureHub);

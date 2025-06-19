@@ -67,7 +67,7 @@ HWTEST_F(TLSSecureOptionsBranchTest, TLSSecureOptionsBranchTest001, testing::ext
     auto identity = connectOptions.GetCheckServerIdentity();
     EXPECT_TRUE(identity == nullptr);
 
-    sockaddr *addr = nullptr;
+    sockaddr* addr = nullptr;
     TLSSocket server;
     auto testString = server.MakeAddressString(addr);
     EXPECT_TRUE(testString.empty());
@@ -235,7 +235,7 @@ HWTEST_F(TLSSecureOptionsBranchTest, TLSSecureOptionsBranchTest004, testing::ext
 HWTEST_F(TLSSecureOptionsBranchTest, TLSSecureOptionsBranchTest005, testing::ext::TestSize.Level2)
 {
     TLSConnectOptions connectOptions;
-    TLSSocket::TLSSocketInternal *tlsSocketInternal = new TLSSocket::TLSSocketInternal();
+    TLSSocket::TLSSocketInternal* tlsSocketInternal = new TLSSocket::TLSSocketInternal();
     tlsSocketInternal->ssl_ = nullptr;
     bool ret = tlsSocketInternal->StartShakingHands(connectOptions);
     NETSTACK_LOGI("TLSSecureOptionsBranchTest005 StartShakingHands = %{public}s", std::to_string(ret).c_str());

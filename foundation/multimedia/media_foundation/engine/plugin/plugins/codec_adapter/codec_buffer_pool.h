@@ -44,8 +44,8 @@ public:
      * Decoder:
      * inBuf is sharedBuf (READ_ONLY_TYPE),  outBuf is surfaceBuf and pre-allocation
      */
-    Status UseBuffers(OHOS::Media::BlockingQueue<std::shared_ptr<Buffer>>& bufQue, MemoryType bufMemType,
-                      bool isInput, uint32_t bufferSize);
+    Status UseBuffers(OHOS::Media::BlockingQueue<std::shared_ptr<Buffer>>& bufQue, MemoryType bufMemType, bool isInput,
+        uint32_t bufferSize);
 
     Status FreeBuffers(); // 释放所有buffer
 
@@ -60,12 +60,12 @@ private:
 
 private:
     OSAL::Mutex mutex_;
-    CodecComponentType* codecComp_ {nullptr};
+    CodecComponentType* codecComp_ { nullptr };
     CompVerInfo verInfo_;
 
     uint32_t portIndex_;
     OHOS::Media::BlockingQueue<uint32_t> freeBufferId_;
-    std::map<uint32_t, std::shared_ptr<CodecBuffer>> codecBufMap_;  // key is buffer id
+    std::map<uint32_t, std::shared_ptr<CodecBuffer>> codecBufMap_; // key is buffer id
 };
 } // namespace CodecAdapter
 } // namespace Plugin

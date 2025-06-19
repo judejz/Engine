@@ -32,7 +32,6 @@
 
 namespace OHOS::Ace::StringUtils {
 
-
 constexpr auto DEFAULT_STRING = "error";
 constexpr auto DEFAULT_WSTRING = L"error";
 constexpr auto DEFAULT_USTRING = u"error";
@@ -41,8 +40,8 @@ constexpr auto DEFAULT_U32STRING = U"error";
 constexpr int32_t TEXT_CASE_LOWERCASE = 1;
 constexpr int32_t TEXT_CASE_UPPERCASE = 2;
 constexpr double PERCENT_VALUE = 100.0;
-constexpr double DEGREES_VALUE = 360.0; // one turn means 360 deg
-constexpr double GRADIANS_VALUE = 400.0; // one turn means 400 grad
+constexpr double DEGREES_VALUE = 360.0;    // one turn means 360 deg
+constexpr double GRADIANS_VALUE = 400.0;   // one turn means 400 grad
 constexpr double RADIANS_VALUE = 2 * M_PI; // one turn means 2*pi rad
 constexpr auto ELLIPSIS = "...";
 
@@ -175,7 +174,7 @@ inline void ReplaceTabAndNewLine(std::string& data)
 inline std::string RestoreEscape(const std::string& src)
 {
     std::string res;
-    for (auto &c : src) {
+    for (auto& c : src) {
         switch (c) {
             case '\n':
                 res += "\\n";
@@ -197,7 +196,7 @@ inline std::string RestoreEscape(const std::string& src)
 inline std::string RestoreBackslash(const std::string& src)
 {
     std::string res;
-    for (auto &c : src) {
+    for (auto& c : src) {
         if (c != '\\') {
             res.push_back(c);
         }
@@ -432,8 +431,7 @@ static bool StringToDimensionWithUnitNG(const std::string& value, Dimension& dim
 }
 
 inline bool StringToCalcDimensionNG(
-    const std::string& value, CalcDimension& result, bool useVp = false,
-    DimensionUnit defaultUnit = DimensionUnit::PX)
+    const std::string& value, CalcDimension& result, bool useVp = false, DimensionUnit defaultUnit = DimensionUnit::PX)
 {
     if (value.find("calc") != std::string::npos) {
         result = CalcDimension(value, DimensionUnit::CALC);

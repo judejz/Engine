@@ -27,10 +27,10 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetCommonEventTest : public EventFwk::CommonEventSubscriber {
 public:
-    explicit NetCommonEventTest(const EventFwk::CommonEventSubscribeInfo &sp);
+    explicit NetCommonEventTest(const EventFwk::CommonEventSubscribeInfo& sp);
     ~NetCommonEventTest();
 
-    void OnReceiveEvent(const EventFwk::CommonEventData &eventData) override;
+    void OnReceiveEvent(const EventFwk::CommonEventData& eventData) override;
 
 private:
     std::mutex mutex_;

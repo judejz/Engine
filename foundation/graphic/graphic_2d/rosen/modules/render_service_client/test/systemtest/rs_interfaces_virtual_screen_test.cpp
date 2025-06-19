@@ -54,9 +54,8 @@ uint32_t RSInterfacesVirtualScreenTest::defaultWidth_ = 480;
 uint32_t RSInterfacesVirtualScreenTest::defaultHeight_ = 320;
 float RSInterfacesVirtualScreenTest::defaultDensity_ = 2.0;
 int32_t RSInterfacesVirtualScreenTest::defaultFlags_ = 0;
-VirtualScreenOption RSInterfacesVirtualScreenTest::defaultOption_ = {
-    defaultName_, defaultWidth_, defaultHeight_, defaultDensity_, nullptr, defaultFlags_
-};
+VirtualScreenOption RSInterfacesVirtualScreenTest::defaultOption_ = { defaultName_, defaultWidth_, defaultHeight_,
+    defaultDensity_, nullptr, defaultFlags_ };
 
 void RSInterfacesVirtualScreenTest::SetUpTestCase()
 {
@@ -69,17 +68,11 @@ void RSInterfacesVirtualScreenTest::SetUpTestCase()
     defaultOption_.height_ = defaultHeight_;
 }
 
-void RSInterfacesVirtualScreenTest::TearDownTestCase()
-{
-}
+void RSInterfacesVirtualScreenTest::TearDownTestCase() {}
 
-void RSInterfacesVirtualScreenTest::SetUp()
-{
-}
+void RSInterfacesVirtualScreenTest::SetUp() {}
 
-void RSInterfacesVirtualScreenTest::TearDown()
-{
-}
+void RSInterfacesVirtualScreenTest::TearDown() {}
 
 namespace {
 /**
@@ -128,6 +121,6 @@ HWTEST_F(RSInterfacesVirtualScreenTest, VirtualScreenTest, Function | MediumTest
     auto res = ScreenManager::GetInstance().DestroyVirtualScreen(virtualScreenId);
     ASSERT_EQ(DMError::DM_OK, res);
 }
-}
+} // namespace
 } // namespace Rosen
 } // namespace OHOS

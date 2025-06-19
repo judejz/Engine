@@ -25,7 +25,7 @@ namespace OHOS {
 namespace AudioStandard {
 struct AudioResample::SpeexResample {
 #ifdef SPEEX_ENABLE
-    SpeexResamplerState *resampler;
+    SpeexResamplerState* resampler;
     uint32_t channelCount_;
 #endif
 };
@@ -65,7 +65,7 @@ AudioResample::~AudioResample()
 #endif
 }
 
-int32_t AudioResample::ProcessFloatResample(const std::vector<float> &input, std::vector<float> &output)
+int32_t AudioResample::ProcessFloatResample(const std::vector<float>& input, std::vector<float>& output)
 {
     int32_t ret = 0;
     if (!speex_) {

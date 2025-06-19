@@ -75,10 +75,10 @@ constexpr uint32_t SAFE_AREA_EDGE_LIMIT = 4;
 constexpr uint32_t SAFE_AREA_EDGE_SYSTEM = 0;
 constexpr uint32_t SAFE_AREA_EDGE_TOP = 0;
 constexpr uint32_t SAFE_AREA_EDGE_BOTTOM = 1;
-constexpr int32_t PARAMETER_LENGTH_ONE  = 1;
-constexpr int32_t PARAMETER_LENGTH_TWO  = 2;
-constexpr int32_t FIRST_INDEX  = 0;
-constexpr int32_t SECOND_INDEX  = 1;
+constexpr int32_t PARAMETER_LENGTH_ONE = 1;
+constexpr int32_t PARAMETER_LENGTH_TWO = 2;
+constexpr int32_t FIRST_INDEX = 0;
+constexpr int32_t SECOND_INDEX = 1;
 
 JSRef<JSVal> TitleModeChangeEventToJSValue(const NavigationTitleModeChangeEvent& eventInfo)
 {
@@ -184,8 +184,8 @@ void JSNavigation::ParseBarItems(
     }
 }
 
-void JSNavigation::ParseSymbolAndIcon(const JSCallbackInfo& info, NG::BarItem& toolBarItem,
-    const JSRef<JSObject>& itemObject)
+void JSNavigation::ParseSymbolAndIcon(
+    const JSCallbackInfo& info, NG::BarItem& toolBarItem, const JSRef<JSObject>& itemObject)
 {
     std::string icon;
     std::string activeIcon;
@@ -919,14 +919,13 @@ void JSNavigation::SetCustomNavContentTransition(const JSCallbackInfo& info)
 
 void JSNavigation::SetIgnoreLayoutSafeArea(const JSCallbackInfo& info)
 {
-    NG::SafeAreaExpandOpts opts { .type = NG::SAFE_AREA_TYPE_SYSTEM, .edges = NG::SAFE_AREA_EDGE_ALL};
+    NG::SafeAreaExpandOpts opts { .type = NG::SAFE_AREA_TYPE_SYSTEM, .edges = NG::SAFE_AREA_EDGE_ALL };
     if (info.Length() >= PARAMETER_LENGTH_ONE && info[FIRST_INDEX]->IsArray()) {
         auto paramArray = JSRef<JSArray>::Cast(info[0]);
         uint32_t safeAreaType = NG::SAFE_AREA_TYPE_NONE;
         for (size_t i = 0; i < paramArray->Length(); ++i) {
             auto value = paramArray->GetValueAt(i);
-            if (!value->IsNumber() ||
-                value->ToNumber<uint32_t>() >= SAFE_AREA_TYPE_LIMIT ||
+            if (!value->IsNumber() || value->ToNumber<uint32_t>() >= SAFE_AREA_TYPE_LIMIT ||
                 value->ToNumber<uint32_t>() == SAFE_AREA_EDGE_SYSTEM) {
                 safeAreaType = NG::SAFE_AREA_TYPE_SYSTEM;
                 break;
@@ -940,15 +939,14 @@ void JSNavigation::SetIgnoreLayoutSafeArea(const JSCallbackInfo& info)
         uint32_t safeAreaEdge = NG::SAFE_AREA_EDGE_NONE;
         for (size_t i = 0; i < paramArray->Length(); ++i) {
             auto value = paramArray->GetValueAt(i);
-            if (!value->IsNumber() ||
-                value->ToNumber<uint32_t>() >= SAFE_AREA_EDGE_LIMIT) {
+            if (!value->IsNumber() || value->ToNumber<uint32_t>() >= SAFE_AREA_EDGE_LIMIT) {
                 safeAreaEdge = NG::SAFE_AREA_EDGE_ALL;
                 break;
             }
             if (value->ToNumber<uint32_t>() == SAFE_AREA_EDGE_TOP ||
                 value->ToNumber<uint32_t>() == SAFE_AREA_EDGE_BOTTOM) {
-                    safeAreaEdge |= (1 << value->ToNumber<uint32_t>());
-                }
+                safeAreaEdge |= (1 << value->ToNumber<uint32_t>());
+            }
         }
         opts.edges = safeAreaEdge;
     }

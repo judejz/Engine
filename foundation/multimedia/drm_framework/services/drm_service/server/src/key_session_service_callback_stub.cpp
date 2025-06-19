@@ -19,8 +19,8 @@
 
 namespace OHOS {
 namespace DrmStandard {
-int32_t MediaKeySessionServiceCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int32_t MediaKeySessionServiceCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     int32_t ret = DRM_ERROR;
     if (data.ReadInterfaceToken() != GetDescriptor()) {
@@ -41,7 +41,7 @@ int32_t MediaKeySessionServiceCallbackStub::OnRemoteRequest(uint32_t code, Messa
     return ret;
 }
 
-int32_t MediaKeySessionServiceCallbackStub::HandleSendEvent(MessageParcel &data)
+int32_t MediaKeySessionServiceCallbackStub::HandleSendEvent(MessageParcel& data)
 {
     DRM_INFO_LOG("HandleSendEvent enter.");
     int32_t event = data.ReadInt32();
@@ -49,7 +49,7 @@ int32_t MediaKeySessionServiceCallbackStub::HandleSendEvent(MessageParcel &data)
     uint32_t dataSize = data.ReadUint32();
     std::vector<uint8_t> customizedData;
     if (dataSize != 0) {
-        const uint8_t *dataBuf = static_cast<const uint8_t *>(data.ReadUnpadBuffer(dataSize));
+        const uint8_t* dataBuf = static_cast<const uint8_t*>(data.ReadUnpadBuffer(dataSize));
         if (dataBuf == nullptr) {
             DRM_ERR_LOG("HandleSendEvent read data failed.");
             return IPC_STUB_WRITE_PARCEL_ERR;
@@ -61,18 +61,17 @@ int32_t MediaKeySessionServiceCallbackStub::HandleSendEvent(MessageParcel &data)
     return SendEvent(eventType, extra, customizedData);
 }
 
-int32_t MediaKeySessionServiceCallbackStub::HandleSendEventKeyChanged(MessageParcel &data)
+int32_t MediaKeySessionServiceCallbackStub::HandleSendEventKeyChanged(MessageParcel& data)
 {
     DRM_INFO_LOG("HandleSendEventKeyChanged enter.");
     std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable;
     uint32_t mapSize = data.ReadUint32();
-    DRM_CHECK_AND_RETURN_RET_LOG(mapSize < DATA_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of event data is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(mapSize < DATA_MAX_LEN, DRM_MEMORY_ERROR, "The size of event data is too large.");
     for (uint32_t index = 0; index < mapSize; index++) {
         std::vector<uint8_t> item;
         uint32_t idSize = data.ReadUint32();
         if (idSize != 0) {
-            const uint8_t *idBuf = static_cast<const uint8_t *>(data.ReadUnpadBuffer(idSize));
+            const uint8_t* idBuf = static_cast<const uint8_t*>(data.ReadUnpadBuffer(idSize));
             if (idBuf == nullptr) {
                 DRM_ERR_LOG("HandleSendEventKeyChanged read data failed.");
                 return IPC_STUB_WRITE_PARCEL_ERR;

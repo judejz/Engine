@@ -24,41 +24,41 @@
 using namespace std;
 using namespace OHOS::Media;
 
-#define AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cond, ret)                   \
-    do {                                                                    \
-        if (!(cond)) {                                                      \
-            return ret;                                                     \
-        }                                                                   \
+#define AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cond, ret) \
+    do {                                                  \
+        if (!(cond)) {                                    \
+            return ret;                                   \
+        }                                                 \
     } while (0)
 
-#define AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(cond, label)                       \
-    do {                                                                    \
-        if (!(cond)) {                                                      \
-            goto label;                                                     \
-        }                                                                   \
+#define AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(cond, label) \
+    do {                                              \
+        if (!(cond)) {                                \
+            goto label;                               \
+        }                                             \
     } while (0)
 
 namespace OHOS {
 namespace AvCencInfoFuzzer {
 
-bool CencInfoCreateFuzzTest(const uint8_t *data, size_t size)
+bool CencInfoCreateFuzzTest(const uint8_t* data, size_t size)
 {
     (void)data;
     (void)size;
     OH_AVErrCode errNo = AV_ERR_OK;
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cencInfo != nullptr, false);
     errNo = OH_AVCencInfo_Destroy(cencInfo);
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(errNo == AV_ERR_OK, false);
     return true;
 }
 
-bool CencInfoDestroyFuzzTest(const uint8_t *data, size_t size)
+bool CencInfoDestroyFuzzTest(const uint8_t* data, size_t size)
 {
     (void)data;
     (void)size;
     OH_AVErrCode errNo = AV_ERR_OK;
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cencInfo != nullptr, false);
     errNo = OH_AVCencInfo_Destroy(cencInfo);
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(errNo == AV_ERR_OK, false);
@@ -68,7 +68,7 @@ bool CencInfoDestroyFuzzTest(const uint8_t *data, size_t size)
 bool CencInfoSetAlgorithm(void)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cencInfo != nullptr, false);
 
     errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, DRM_ALG_CENC_UNENCRYPTED);
@@ -97,7 +97,7 @@ _EXIT:
     return true;
 }
 
-bool CencInfoSetAlgorithmFuzzTest(const uint8_t *data, size_t size)
+bool CencInfoSetAlgorithmFuzzTest(const uint8_t* data, size_t size)
 {
     (void)size;
     OH_AVErrCode errNo = AV_ERR_OK;
@@ -107,7 +107,7 @@ bool CencInfoSetAlgorithmFuzzTest(const uint8_t *data, size_t size)
         CencInfoSetAlgorithm();
         cencInfoSetAlgorithmFuzzTestFlag = 1;
     }
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cencInfo != nullptr, false);
 
     errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, algo);
@@ -122,15 +122,12 @@ bool CencInfoSetKeyIdAndIv(void)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
     uint32_t keyIdLen = DRM_KEY_ID_SIZE;
-    uint8_t keyId[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t keyId[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+        0x01 };
     uint32_t ivLen = DRM_KEY_IV_SIZE;
-    uint8_t iv[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t iv[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01 };
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cencInfo != nullptr, false);
     errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, iv, ivLen);
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(errNo == AV_ERR_OK, _EXIT);
@@ -140,7 +137,7 @@ _EXIT:
     return true;
 }
 
-bool CencInfoSetKeyIdAndIvFuzzTest(const uint8_t *data, size_t size)
+bool CencInfoSetKeyIdAndIvFuzzTest(const uint8_t* data, size_t size)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
     static uint8_t cencInfoSetKeyIdAndIvFuzzTestFlag = 0;
@@ -148,11 +145,11 @@ bool CencInfoSetKeyIdAndIvFuzzTest(const uint8_t *data, size_t size)
         CencInfoSetKeyIdAndIv();
         cencInfoSetKeyIdAndIvFuzzTestFlag = 1;
     }
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cencInfo != nullptr, false);
 
-    errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, const_cast<uint8_t *>(data), static_cast<uint32_t>(size),
-        const_cast<uint8_t *>(data), static_cast<uint32_t>(size));
+    errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, const_cast<uint8_t*>(data), static_cast<uint32_t>(size),
+        const_cast<uint8_t*>(data), static_cast<uint32_t>(size));
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(errNo == AV_ERR_OK, _EXIT);
 _EXIT:
     errNo = OH_AVCencInfo_Destroy(cencInfo);
@@ -167,12 +164,12 @@ bool CencInfoSetSubsampleInfo(void)
     uint32_t skippedBlockCount = 0;
     uint32_t firstEncryptedOffset = 0;
     uint32_t subsampleCount = 1;
-    DrmSubsample subsamples[1] = { {0x10, 0x16} };
+    DrmSubsample subsamples[1] = { { 0x10, 0x16 } };
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cencInfo != nullptr, false);
-    errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-        subsampleCount, subsamples);
+    errNo = OH_AVCencInfo_SetSubsampleInfo(
+        cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset, subsampleCount, subsamples);
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(errNo == AV_ERR_OK, _EXIT);
 _EXIT:
     errNo = OH_AVCencInfo_Destroy(cencInfo);
@@ -180,7 +177,7 @@ _EXIT:
     return true;
 }
 
-bool CencInfoSetSubsampleInfoFuzzTest(const uint8_t *data, size_t size)
+bool CencInfoSetSubsampleInfoFuzzTest(const uint8_t* data, size_t size)
 {
     (void)size;
     OH_AVErrCode errNo = AV_ERR_OK;
@@ -199,11 +196,11 @@ bool CencInfoSetSubsampleInfoFuzzTest(const uint8_t *data, size_t size)
         CencInfoSetSubsampleInfo();
         cencInfoSetSubsampleInfoFuzzTestFlag = 1;
     }
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cencInfo != nullptr, false);
 
-    errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-        subsampleCount, subsamples);
+    errNo = OH_AVCencInfo_SetSubsampleInfo(
+        cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset, subsampleCount, subsamples);
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(errNo == AV_ERR_OK, _EXIT);
 _EXIT:
     errNo = OH_AVCencInfo_Destroy(cencInfo);
@@ -215,7 +212,7 @@ bool CencInfoSetMode(void)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cencInfo != nullptr, false);
 
     errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET);
@@ -224,8 +221,8 @@ bool CencInfoSetMode(void)
     errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_NOT_SET);
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(errNo == AV_ERR_OK, _EXIT);
 
-    errNo = OH_AVCencInfo_SetMode(cencInfo,
-        static_cast<enum DrmCencInfoMode>(DRM_CENC_INFO_KEY_IV_SUBSAMPLES_NOT_SET + 1));
+    errNo =
+        OH_AVCencInfo_SetMode(cencInfo, static_cast<enum DrmCencInfoMode>(DRM_CENC_INFO_KEY_IV_SUBSAMPLES_NOT_SET + 1));
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(errNo == AV_ERR_OK, _EXIT);
 _EXIT:
     errNo = OH_AVCencInfo_Destroy(cencInfo);
@@ -233,7 +230,7 @@ _EXIT:
     return true;
 }
 
-bool CencInfoSetModeFuzzTest(const uint8_t *data, size_t size)
+bool CencInfoSetModeFuzzTest(const uint8_t* data, size_t size)
 {
     (void)size;
     OH_AVErrCode errNo = AV_ERR_OK;
@@ -243,7 +240,7 @@ bool CencInfoSetModeFuzzTest(const uint8_t *data, size_t size)
         CencInfoSetMode();
         cencInfoSetModeFuzzTestFlag = 1;
     }
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(cencInfo != nullptr, false);
 
     errNo = OH_AVCencInfo_SetMode(cencInfo, mode);
@@ -257,18 +254,15 @@ _EXIT:
 bool CencInfoSetAVBuffer(void)
 {
     uint32_t keyIdLen = DRM_KEY_ID_SIZE;
-    uint8_t keyId[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t keyId[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+        0x01 };
     uint32_t ivLen = DRM_KEY_IV_SIZE;
-    uint8_t iv[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t iv[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01 };
     uint32_t encryptedBlockCount = 0;
     uint32_t skippedBlockCount = 0;
     uint32_t firstEncryptedOffset = 0;
     uint32_t subsampleCount = 1;
-    DrmSubsample subsamples[1] = { {0x10, 0x16} };
+    DrmSubsample subsamples[1] = { { 0x10, 0x16 } };
     OH_AVErrCode errNo = AV_ERR_OK;
     MemoryFlag memFlag = MEMORY_READ_WRITE;
 
@@ -280,10 +274,10 @@ bool CencInfoSetAVBuffer(void)
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(inBuf->memory_ != nullptr, false);
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(inBuf->memory_->GetCapacity() == DRM_KEY_ID_SIZE, false);
 
-    struct OH_AVBuffer *buffer = new (std::nothrow) OH_AVBuffer(inBuf);
+    struct OH_AVBuffer* buffer = new (std::nothrow) OH_AVBuffer(inBuf);
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(buffer != nullptr, false);
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(cencInfo != nullptr, _EXIT1);
 
     errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, DRM_ALG_CENC_AES_CTR);
@@ -292,8 +286,8 @@ bool CencInfoSetAVBuffer(void)
     errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, iv, ivLen);
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(errNo == AV_ERR_OK, _EXIT);
 
-    errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-        subsampleCount, subsamples);
+    errNo = OH_AVCencInfo_SetSubsampleInfo(
+        cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset, subsampleCount, subsamples);
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(errNo == AV_ERR_OK, _EXIT);
 
     errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET);
@@ -308,7 +302,7 @@ _EXIT1:
     return true;
 }
 
-bool CencInfoSetAVBufferFuzzTest(const uint8_t *data, size_t size)
+bool CencInfoSetAVBufferFuzzTest(const uint8_t* data, size_t size)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
     MemoryFlag memFlag = MEMORY_READ_WRITE;
@@ -338,21 +332,21 @@ bool CencInfoSetAVBufferFuzzTest(const uint8_t *data, size_t size)
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(inBuf->memory_ != nullptr, false);
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(inBuf->memory_->GetCapacity() == DRM_KEY_ID_SIZE, false);
 
-    struct OH_AVBuffer *buffer = new (std::nothrow) OH_AVBuffer(inBuf);
+    struct OH_AVBuffer* buffer = new (std::nothrow) OH_AVBuffer(inBuf);
     AV_CENC_INFO_FUZZ_CHECK_AND_RETURN_RET(buffer != nullptr, false);
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(cencInfo != nullptr, _EXIT1);
 
     errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, algo);
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(errNo == AV_ERR_OK, _EXIT);
 
-    errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, const_cast<uint8_t *>(data), static_cast<uint32_t>(size),
-        const_cast<uint8_t *>(data), static_cast<uint32_t>(size));
+    errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, const_cast<uint8_t*>(data), static_cast<uint32_t>(size),
+        const_cast<uint8_t*>(data), static_cast<uint32_t>(size));
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(errNo == AV_ERR_OK, _EXIT);
 
-    errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-        subsampleCount, subsamples);
+    errNo = OH_AVCencInfo_SetSubsampleInfo(
+        cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset, subsampleCount, subsamples);
     AV_CENC_INFO_FUZZ_CHECK_AND_GOTO(errNo == AV_ERR_OK, _EXIT);
 
     errNo = OH_AVCencInfo_SetMode(cencInfo, mode);
@@ -371,7 +365,7 @@ _EXIT1:
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     if (data == nullptr) {

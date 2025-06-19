@@ -38,7 +38,10 @@ public:
     void InitDrawContext() override {}
     void MakeCurrent() override {}
     void SwapBuffers() override {}
-    void* CreateSurface(void* window) override {return nullptr;}
+    void* CreateSurface(void* window) override
+    {
+        return nullptr;
+    }
     void SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) override {}
 #if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
     GrDirectContext* GetGrContext() const
@@ -51,11 +54,15 @@ public:
         return grContext_.get();
     }
 #endif
-    bool SetUpGrContext() {return true;}
+    bool SetUpGrContext()
+    {
+        return true;
+    }
     void Destroy() override;
     void RenderFrame() override;
     SkCanvas* AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
     Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
+
 private:
 #if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
     sk_sp<GrDirectContext> grContext_ = nullptr;
@@ -65,6 +72,6 @@ private:
     SkSurface* skSurface_ = nullptr;
     Drawing::Surface* drSurface_ = nullptr;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

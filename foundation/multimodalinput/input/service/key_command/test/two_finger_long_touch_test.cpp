@@ -70,49 +70,48 @@ class TestCommandHandler final : public IInputEventHandler {
 #endif // OHOS_BUILD_ENABLE_TOUCH
 };
 
-const std::string ABILITY_CONFIG_JSON = \
-"{\n" \
-"    \"Shortkeys\": [\n" \
-"    ],\n" \
-"    \"Sequences\" : [\n" \
-"    ],\n" \
-"    \"TwoFingerGesture\" : {\n" \
-"        \"abilityStartDelay\" : 20,\n" \
-"        \"ability\" : {\n" \
-"            \"bundleName\" : \"bindle_name\",\n" \
-"            \"abilityName\" : \"test_ability\",\n" \
-"            \"action\" : \"some_action\",\n" \
-"            \"type\" : \"some_type\",\n" \
-"            \"deviceId\" : \"device_id\",\n" \
-"            \"uri\" : \"uri\",\n" \
-"            \"entities\" : [\n" \
-"                \"entity1\",\n" \
-"                \"entity2\"\n" \
-"            ],\n" \
-"            \"params\" : [\n" \
-"                {\n" \
-"                    \"key\" : \"key1\",\n" \
-"                    \"value\" : \"value1\"\n" \
-"                },\n" \
-"                {\n" \
-"                    \"key\" : \"key2\",\n" \
-"                    \"value\" : \"value2\"\n" \
-"                }\n" \
-"            ]\n" \
-"        }\n" \
-"    }\n" \
-"}\n";
+const std::string ABILITY_CONFIG_JSON = "{\n"
+                                        "    \"Shortkeys\": [\n"
+                                        "    ],\n"
+                                        "    \"Sequences\" : [\n"
+                                        "    ],\n"
+                                        "    \"TwoFingerGesture\" : {\n"
+                                        "        \"abilityStartDelay\" : 20,\n"
+                                        "        \"ability\" : {\n"
+                                        "            \"bundleName\" : \"bindle_name\",\n"
+                                        "            \"abilityName\" : \"test_ability\",\n"
+                                        "            \"action\" : \"some_action\",\n"
+                                        "            \"type\" : \"some_type\",\n"
+                                        "            \"deviceId\" : \"device_id\",\n"
+                                        "            \"uri\" : \"uri\",\n"
+                                        "            \"entities\" : [\n"
+                                        "                \"entity1\",\n"
+                                        "                \"entity2\"\n"
+                                        "            ],\n"
+                                        "            \"params\" : [\n"
+                                        "                {\n"
+                                        "                    \"key\" : \"key1\",\n"
+                                        "                    \"value\" : \"value1\"\n"
+                                        "                },\n"
+                                        "                {\n"
+                                        "                    \"key\" : \"key2\",\n"
+                                        "                    \"value\" : \"value2\"\n"
+                                        "                }\n"
+                                        "            ]\n"
+                                        "        }\n"
+                                        "    }\n"
+                                        "}\n";
 
 class TwoFingerLongTouchTest : public testing::Test {
 public:
     std::shared_ptr<TestCommandHandler> eventTestCommandHandler_ { nullptr };
     std::shared_ptr<KeyCommandHandler> eventKeyCommandHandler_ { nullptr };
     void SetupKeyCommandHandler();
-    std::shared_ptr<PointerEvent> SetupPointerEvent(int32_t action, int32_t pointerId, int32_t finger_num,
-                                                    int32_t dispX = DEFX, int32_t dispY = DEFY);
-    bool CreateTestJson(const std::string &contentJson);
+    std::shared_ptr<PointerEvent> SetupPointerEvent(
+        int32_t action, int32_t pointerId, int32_t finger_num, int32_t dispX = DEFX, int32_t dispY = DEFY);
+    bool CreateTestJson(const std::string& contentJson);
     void Delay(std::chrono::milliseconds delayMs);
-    static void AbilityCallback(const AAFwk::Want &want, ErrCode err);
+    static void AbilityCallback(const AAFwk::Want& want, ErrCode err);
 
     static void SetUpTestCase(void) {}
     static void TearDownTestCase(void) {}
@@ -141,10 +140,8 @@ void TwoFingerLongTouchTest::SetupKeyCommandHandler()
     err_ = ERR_OK;
 }
 
-std::shared_ptr<PointerEvent> TwoFingerLongTouchTest::SetupPointerEvent(int32_t action,
-                                                                        int32_t pointerId,
-                                                                        int32_t finger_num,
-                                                                        int32_t dispX, int32_t dispY)
+std::shared_ptr<PointerEvent> TwoFingerLongTouchTest::SetupPointerEvent(
+    int32_t action, int32_t pointerId, int32_t finger_num, int32_t dispX, int32_t dispY)
 {
     constexpr int32_t twoFinger = 2;
     constexpr int32_t coordOffset = 25;
@@ -172,7 +169,7 @@ std::shared_ptr<PointerEvent> TwoFingerLongTouchTest::SetupPointerEvent(int32_t 
     return pointerEvent;
 }
 
-bool TwoFingerLongTouchTest::CreateTestJson(const std::string &contentJson)
+bool TwoFingerLongTouchTest::CreateTestJson(const std::string& contentJson)
 {
     // Check test directory presence and create it if required
     if (!std::filesystem::exists(TEST_DIR)) {
@@ -199,7 +196,7 @@ void TwoFingerLongTouchTest::Delay(std::chrono::milliseconds delayMs)
     std::this_thread::sleep_for(delayMs);
 }
 
-void TwoFingerLongTouchTest::AbilityCallback(const AAFwk::Want &want, ErrCode err)
+void TwoFingerLongTouchTest::AbilityCallback(const AAFwk::Want& want, ErrCode err)
 {
     EXPECT_EQ(want.bundleName_, BINDLE_NAME);
     EXPECT_EQ(want.abilityName_, ABILITY_NAME);
@@ -340,13 +337,13 @@ HWTEST_F(TwoFingerLongTouchTest, TwoFingerLongTouchTest_004, TestSize.Level1)
     ASSERT_NE(pointerEvent2, nullptr);
     eventKeyCommandHandler_->HandleTouchEvent(pointerEvent2);
 
-    auto pointerEvent3 = SetupPointerEvent(PointerEvent::POINTER_ACTION_MOVE, 0, 2,
-                                           DEFX + LESS_THEN_THRESHOLD, DEFY + LESS_THEN_THRESHOLD);
+    auto pointerEvent3 = SetupPointerEvent(
+        PointerEvent::POINTER_ACTION_MOVE, 0, 2, DEFX + LESS_THEN_THRESHOLD, DEFY + LESS_THEN_THRESHOLD);
     ASSERT_NE(pointerEvent3, nullptr);
     eventKeyCommandHandler_->HandleTouchEvent(pointerEvent3);
 
-    auto pointerEvent4 = SetupPointerEvent(PointerEvent::POINTER_ACTION_MOVE, 2, 1,
-                                           DEFX + GREATER_THEN_THRESHOLD, DEFY + GREATER_THEN_THRESHOLD);
+    auto pointerEvent4 = SetupPointerEvent(
+        PointerEvent::POINTER_ACTION_MOVE, 2, 1, DEFX + GREATER_THEN_THRESHOLD, DEFY + GREATER_THEN_THRESHOLD);
     ASSERT_NE(pointerEvent4, nullptr);
     eventKeyCommandHandler_->HandleTouchEvent(pointerEvent4);
 
@@ -378,8 +375,8 @@ HWTEST_F(TwoFingerLongTouchTest, TwoFingerLongTouchTest_005, TestSize.Level1)
     ASSERT_NE(pointerEvent2, nullptr);
     eventKeyCommandHandler_->HandleTouchEvent(pointerEvent2);
 
-    auto pointerEvent3 = SetupPointerEvent(PointerEvent::POINTER_ACTION_MOVE, 0, 2,
-                                           DEFX + GREATER_THEN_THRESHOLD, DEFY + GREATER_THEN_THRESHOLD);
+    auto pointerEvent3 = SetupPointerEvent(
+        PointerEvent::POINTER_ACTION_MOVE, 0, 2, DEFX + GREATER_THEN_THRESHOLD, DEFY + GREATER_THEN_THRESHOLD);
     ASSERT_NE(pointerEvent3, nullptr);
     eventKeyCommandHandler_->HandleTouchEvent(pointerEvent3);
 
@@ -422,18 +419,12 @@ HWTEST_F(TwoFingerLongTouchTest, TwoFingerLongTouchTest_006, TestSize.Level1)
 }
 
 const std::string TEST_JSON_1 = "";
-const std::string TEST_JSON_2 =
-    "{ \"TwoFingerGesture\" : [] }\n";
-const std::string TEST_JSON_3 =
-    "{ \"TwoFingerGesture\" : {} }\n";
-const std::string TEST_JSON_4 =
-    "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : 200} }\n";
-const std::string TEST_JSON_5 =
-    "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : -1} }\n";
-const std::string TEST_JSON_6 =
-    "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : \"abc\"} }\n";
-const std::string TEST_JSON_7 =
-    "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : 200, \"ability\" : []} }\n";
+const std::string TEST_JSON_2 = "{ \"TwoFingerGesture\" : [] }\n";
+const std::string TEST_JSON_3 = "{ \"TwoFingerGesture\" : {} }\n";
+const std::string TEST_JSON_4 = "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : 200} }\n";
+const std::string TEST_JSON_5 = "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : -1} }\n";
+const std::string TEST_JSON_6 = "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : \"abc\"} }\n";
+const std::string TEST_JSON_7 = "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : 200, \"ability\" : []} }\n";
 const std::string TEST_JSON_8 =
     "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : 200, \"ability\" : {\"bundleName\"}} }\n";
 const std::string TEST_JSON_9 =
@@ -448,8 +439,7 @@ const std::string TEST_JSON_13 =
     "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : 200, \"ability\" : {\"params\" : [{}]}} }\n";
 const std::string TEST_JSON_14 =
     "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : 200, \"ability\" : {\"params\" : [{\"key\" : \"key1\"}]}} }\n";
-const std::string TEST_JSON_15 =
-    "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : 200, \"ability\" : {}} }\n";
+const std::string TEST_JSON_15 = "{ \"TwoFingerGesture\" : {\"abilityStartDelay\" : 200, \"ability\" : {}} }\n";
 
 /**
  * @tc.name: TwoFingerLongTouchTest_007

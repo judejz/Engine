@@ -30,10 +30,10 @@ namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
 namespace {
-    constexpr unsigned int DEFAULT_YEAR = 1900;
-    constexpr unsigned int DEFAULT_YEAR_LEN = 70;
-    constexpr unsigned int DEFAULT_DAY = 2;
-}
+constexpr unsigned int DEFAULT_YEAR = 1900;
+constexpr unsigned int DEFAULT_YEAR_LEN = 70;
+constexpr unsigned int DEFAULT_DAY = 2;
+} // namespace
 
 DashMpdParser::~DashMpdParser()
 {
@@ -54,7 +54,7 @@ time_t DashMpdParser::String2Time(const std::string szTime)
     time_t tBase;
 
     if (-1 == sscanf_s(szTime.c_str(), "%4d-%2d-%2dT%2d:%2d:%2d", &tm1.tm_year, &tm1.tm_mon, &tm1.tm_mday, &tm1.tm_hour,
-                       &tm1.tm_min, &tm1.tm_sec)) {
+                  &tm1.tm_min, &tm1.tm_sec)) {
         MEDIA_LOG_E("String2Time format error " PUBLIC_LOG_S, szTime.c_str());
     }
 
@@ -77,9 +77,9 @@ time_t DashMpdParser::String2Time(const std::string szTime)
 
 void DashMpdParser::ParsePeriod(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement)
 {
-    DashPeriodInfo *periodInfo = new DashPeriodInfo;
+    DashPeriodInfo* periodInfo = new DashPeriodInfo;
     if (periodInfo != nullptr) {
-        IDashMpdNode *periodNode = IDashMpdNode::CreateNode("Period");
+        IDashMpdNode* periodNode = IDashMpdNode::CreateNode("Period");
         if (periodNode == nullptr) {
             delete periodInfo;
             return;
@@ -97,7 +97,7 @@ void DashMpdParser::ParsePeriod(std::shared_ptr<XmlParser> xmlParser, std::share
     }
 }
 
-void DashMpdParser::GetPeriodAttr(IDashMpdNode *periodNode, DashPeriodInfo *periodInfo)
+void DashMpdParser::GetPeriodAttr(IDashMpdNode* periodNode, DashPeriodInfo* periodInfo)
 {
     std::string tempStr;
     periodNode->GetAttr("id", periodInfo->id_);
@@ -116,8 +116,8 @@ void DashMpdParser::GetPeriodAttr(IDashMpdNode *periodNode, DashPeriodInfo *peri
     }
 }
 
-void DashMpdParser::GetPeriodElement(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement,
-                                     DashPeriodInfo *periodInfo)
+void DashMpdParser::GetPeriodElement(
+    std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement, DashPeriodInfo* periodInfo)
 {
     DashList<std::shared_ptr<XmlElement>> adptSetElementList;
     DashElementList dashElementList;
@@ -161,9 +161,9 @@ void DashMpdParser::GetPeriodElement(std::shared_ptr<XmlParser> xmlParser, std::
     }
 }
 
-void DashMpdParser::ProcessPeriodElement(const std::shared_ptr<XmlParser> &xmlParser, DashPeriodInfo *periodInfo,
-                                         DashList<std::shared_ptr<XmlElement>> &adptSetElementList,
-                                         std::shared_ptr<XmlElement> &childElement, DashElementList &dashElementList)
+void DashMpdParser::ProcessPeriodElement(const std::shared_ptr<XmlParser>& xmlParser, DashPeriodInfo* periodInfo,
+    DashList<std::shared_ptr<XmlElement>>& adptSetElementList, std::shared_ptr<XmlElement>& childElement,
+    DashElementList& dashElementList)
 {
     std::string elementNameStr = childElement->GetName();
     if (!elementNameStr.empty()) {
@@ -188,12 +188,12 @@ void DashMpdParser::ProcessPeriodElement(const std::shared_ptr<XmlParser> &xmlPa
     }
 }
 
-void DashMpdParser::ParseAdaptationSet(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement,
-                                       DashPeriodInfo *periodInfo)
+void DashMpdParser::ParseAdaptationSet(
+    std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement, DashPeriodInfo* periodInfo)
 {
-    DashAdptSetInfo *adptSetInfo = new DashAdptSetInfo;
+    DashAdptSetInfo* adptSetInfo = new DashAdptSetInfo;
     if (adptSetInfo != nullptr) {
-        IDashMpdNode *adptSetNode = IDashMpdNode::CreateNode(MPD_LABEL_ADAPTATIONSET);
+        IDashMpdNode* adptSetNode = IDashMpdNode::CreateNode(MPD_LABEL_ADAPTATIONSET);
         if (adptSetNode == nullptr) {
             delete adptSetInfo;
             return;
@@ -210,7 +210,7 @@ void DashMpdParser::ParseAdaptationSet(std::shared_ptr<XmlParser> xmlParser, std
     }
 }
 
-void DashMpdParser::GetAdaptationSetAttr(IDashMpdNode *adptSetNode, DashAdptSetInfo *adptSetInfo)
+void DashMpdParser::GetAdaptationSetAttr(IDashMpdNode* adptSetNode, DashAdptSetInfo* adptSetInfo)
 {
     GetAdptSetCommonAttr(adptSetNode, adptSetInfo);
 
@@ -267,7 +267,7 @@ void DashMpdParser::GetAdaptationSetAttr(IDashMpdNode *adptSetNode, DashAdptSetI
     }
 }
 
-void DashMpdParser::GetAdptSetCommonAttr(IDashMpdNode *adptSetNode, DashAdptSetInfo *adptSetInfo) const
+void DashMpdParser::GetAdptSetCommonAttr(IDashMpdNode* adptSetNode, DashAdptSetInfo* adptSetInfo) const
 {
     adptSetNode->GetAttr("width", adptSetInfo->commonAttrsAndElements_.width_);
     adptSetNode->GetAttr("height", adptSetInfo->commonAttrsAndElements_.height_);
@@ -281,8 +281,7 @@ void DashMpdParser::GetAdptSetCommonAttr(IDashMpdNode *adptSetNode, DashAdptSetI
 }
 
 void DashMpdParser::GetAdaptationSetElement(std::shared_ptr<XmlParser> xmlParser,
-                                            std::shared_ptr<XmlElement> rootElement, const DashPeriodInfo *periodInfo,
-                                            DashAdptSetInfo *adptSetInfo)
+    std::shared_ptr<XmlElement> rootElement, const DashPeriodInfo* periodInfo, DashAdptSetInfo* adptSetInfo)
 {
     // parse element in AdaptationSet
     DashList<std::shared_ptr<XmlElement>> representationElementList;
@@ -314,13 +313,13 @@ void DashMpdParser::GetAdaptationSetElement(std::shared_ptr<XmlParser> xmlParser
 
     // (segmentTemplate/segmentList/segmentBase) in adaptationset inherit from period
     if (adptSetInfo->adptSetSegTmplt_ != nullptr && periodInfo->periodSegTmplt_ != nullptr) {
-        InheritMultSegBase(&adptSetInfo->adptSetSegTmplt_->multSegBaseInfo_,
-                           &periodInfo->periodSegTmplt_->multSegBaseInfo_);
+        InheritMultSegBase(
+            &adptSetInfo->adptSetSegTmplt_->multSegBaseInfo_, &periodInfo->periodSegTmplt_->multSegBaseInfo_);
     }
 
     if (adptSetInfo->adptSetSegList_ != nullptr && periodInfo->periodSegList_ != nullptr) {
-        InheritMultSegBase(&adptSetInfo->adptSetSegList_->multSegBaseInfo_,
-                           &periodInfo->periodSegList_->multSegBaseInfo_);
+        InheritMultSegBase(
+            &adptSetInfo->adptSetSegList_->multSegBaseInfo_, &periodInfo->periodSegList_->multSegBaseInfo_);
     }
 
     if (adptSetInfo->adptSetSegBase_ != nullptr && periodInfo->periodSegBase_ != nullptr) {
@@ -342,9 +341,9 @@ void DashMpdParser::GetAdaptationSetElement(std::shared_ptr<XmlParser> xmlParser
     }
 }
 
-void DashMpdParser::ProcessAdpSetElement(std::shared_ptr<XmlParser> &xmlParser, DashAdptSetInfo *adptSetInfo,
-                                         DashList<std::shared_ptr<XmlElement>> &representationElementList,
-                                         std::shared_ptr<XmlElement> &childElement, DashElementList &dashElementList)
+void DashMpdParser::ProcessAdpSetElement(std::shared_ptr<XmlParser>& xmlParser, DashAdptSetInfo* adptSetInfo,
+    DashList<std::shared_ptr<XmlElement>>& representationElementList, std::shared_ptr<XmlElement>& childElement,
+    DashElementList& dashElementList)
 {
     std::string elementNameStr = childElement->GetName();
     if (!elementNameStr.empty()) {
@@ -370,24 +369,24 @@ void DashMpdParser::ProcessAdpSetElement(std::shared_ptr<XmlParser> &xmlParser, 
             representationElementList.push_back(childElement);
         } else if (elementNameStr == MPD_LABEL_CONTENT_PROTECTION) {
             // parse element ContentProtection
-            ParseContentProtection(xmlParser, childElement,
-                                   adptSetInfo->commonAttrsAndElements_.contentProtectionList_);
+            ParseContentProtection(
+                xmlParser, childElement, adptSetInfo->commonAttrsAndElements_.contentProtectionList_);
         } else if (elementNameStr == MPD_LABEL_ESSENTIAL_PROPERTY) {
-            ParseEssentialProperty(xmlParser, childElement,
-                                   adptSetInfo->commonAttrsAndElements_.essentialPropertyList_);
+            ParseEssentialProperty(
+                xmlParser, childElement, adptSetInfo->commonAttrsAndElements_.essentialPropertyList_);
         }
     }
 }
 
-void DashMpdParser::ParseSegmentUrl(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement,
-                                    DashList<DashSegUrl *> &segUrlList)
+void DashMpdParser::ParseSegmentUrl(
+    std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement, DashList<DashSegUrl*>& segUrlList)
 {
-    DashSegUrl *segUrl = new (std::nothrow) DashSegUrl;
+    DashSegUrl* segUrl = new (std::nothrow) DashSegUrl;
     if (segUrl == nullptr) {
         return;
     }
 
-    IDashMpdNode *segUrlNode = IDashMpdNode::CreateNode(MPD_LABEL_SEGMENT_URL);
+    IDashMpdNode* segUrlNode = IDashMpdNode::CreateNode(MPD_LABEL_SEGMENT_URL);
     if (segUrlNode == nullptr) {
         delete segUrl;
         return;
@@ -404,14 +403,14 @@ void DashMpdParser::ParseSegmentUrl(std::shared_ptr<XmlParser> xmlParser, std::s
 }
 
 void DashMpdParser::ParseContentComponent(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement,
-                                          DashList<DashContentCompInfo *> &contentCompInfoList)
+    DashList<DashContentCompInfo*>& contentCompInfoList)
 {
-    DashContentCompInfo *contentCompInfo = new (std::nothrow) DashContentCompInfo;
+    DashContentCompInfo* contentCompInfo = new (std::nothrow) DashContentCompInfo;
     if (contentCompInfo == nullptr) {
         return;
     }
 
-    IDashMpdNode *contentCompNode = IDashMpdNode::CreateNode(MPD_LABEL_CONTENT_COMPONENT);
+    IDashMpdNode* contentCompNode = IDashMpdNode::CreateNode(MPD_LABEL_CONTENT_COMPONENT);
     if (contentCompNode != nullptr) {
         contentCompNode->ParseNode(xmlParser, rootElement);
         contentCompNode->GetAttr("id", contentCompInfo->id_);
@@ -427,20 +426,20 @@ void DashMpdParser::ParseContentComponent(std::shared_ptr<XmlParser> xmlParser, 
     }
 }
 
-void DashMpdParser::ParseSegmentBase(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement,
-                                     DashSegBaseInfo **segBaseInfo)
+void DashMpdParser::ParseSegmentBase(
+    std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement, DashSegBaseInfo** segBaseInfo)
 {
     if (segBaseInfo == nullptr) {
         MEDIA_LOG_E("ParseSegmentBase segBaseInfo == nullptr");
         return;
     }
 
-    DashSegBaseInfo *segBase = new (std::nothrow) DashSegBaseInfo;
+    DashSegBaseInfo* segBase = new (std::nothrow) DashSegBaseInfo;
     if (segBase == nullptr) {
         return;
     }
 
-    IDashMpdNode *segBaseNode = IDashMpdNode::CreateNode(MPD_LABEL_SEGMENT_BASE);
+    IDashMpdNode* segBaseNode = IDashMpdNode::CreateNode(MPD_LABEL_SEGMENT_BASE);
     if (segBaseNode != nullptr) {
         segBaseNode->ParseNode(xmlParser, rootElement);
         segBaseNode->GetAttr("timescale", segBase->timeScale_);
@@ -473,8 +472,8 @@ void DashMpdParser::ParseSegmentBase(std::shared_ptr<XmlParser> xmlParser, std::
     }
 }
 
-void DashMpdParser::ParseElementUrlType(std::shared_ptr<XmlParser> &xmlParser, DashSegBaseInfo *segBase,
-                                        std::shared_ptr<XmlElement> &childElement)
+void DashMpdParser::ParseElementUrlType(
+    std::shared_ptr<XmlParser>& xmlParser, DashSegBaseInfo* segBase, std::shared_ptr<XmlElement>& childElement)
 {
     std::string elementNameStr = childElement->GetName();
     if (!elementNameStr.empty()) {
@@ -490,27 +489,26 @@ void DashMpdParser::ParseElementUrlType(std::shared_ptr<XmlParser> &xmlParser, D
     }
 }
 
-void DashMpdParser::ParseSegmentList(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement,
-                                     DashSegListInfo **segListInfo)
+void DashMpdParser::ParseSegmentList(
+    std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement, DashSegListInfo** segListInfo)
 {
     if (segListInfo == nullptr) {
         MEDIA_LOG_E("ParseSegmentList segListInfo == nullptr");
         return;
     }
 
-    DashSegListInfo *segList = new (std::nothrow) DashSegListInfo;
+    DashSegListInfo* segList = new (std::nothrow) DashSegListInfo;
     if (segList == nullptr) {
         return;
     }
 
-    IDashMpdNode *segListNode = IDashMpdNode::CreateNode(MPD_LABEL_SEGMENT_LIST);
+    IDashMpdNode* segListNode = IDashMpdNode::CreateNode(MPD_LABEL_SEGMENT_LIST);
     if (segListNode != nullptr) {
         segListNode->ParseNode(xmlParser, rootElement);
         segListNode->GetAttr("duration", segList->multSegBaseInfo_.duration_);
         segListNode->GetAttr("startNumber", segList->multSegBaseInfo_.startNumber_);
         segListNode->GetAttr("timescale", segList->multSegBaseInfo_.segBaseInfo_.timeScale_);
-        segListNode->GetAttr("presentationTimeOffset",
-                             segList->multSegBaseInfo_.segBaseInfo_.presentationTimeOffset_);
+        segListNode->GetAttr("presentationTimeOffset", segList->multSegBaseInfo_.segBaseInfo_.presentationTimeOffset_);
         // parse element SegmentList
         std::shared_ptr<XmlElement> childElement = rootElement->GetChild();
         while (childElement != nullptr) {
@@ -530,8 +528,8 @@ void DashMpdParser::ParseSegmentList(std::shared_ptr<XmlParser> xmlParser, std::
     }
 }
 
-void DashMpdParser::ParseSegmentListElement(std::shared_ptr<XmlParser> &xmlParser, DashSegListInfo *segList,
-                                            std::shared_ptr<XmlElement> &childElement)
+void DashMpdParser::ParseSegmentListElement(
+    std::shared_ptr<XmlParser>& xmlParser, DashSegListInfo* segList, std::shared_ptr<XmlElement>& childElement)
 {
     std::string elementNameStr = childElement->GetName();
     if (!elementNameStr.empty()) {
@@ -542,16 +540,15 @@ void DashMpdParser::ParseSegmentListElement(std::shared_ptr<XmlParser> &xmlParse
             ParseSegmentTimeline(xmlParser, childElement, segList->multSegBaseInfo_.segTimeline_);
         } else if (elementNameStr == MPD_LABEL_BITSTREAM_SWITCHING) {
             // parse element BitstreamSwitching
-            ParseUrlType(xmlParser, childElement, elementNameStr,
-                         &segList->multSegBaseInfo_.bitstreamSwitching_);
+            ParseUrlType(xmlParser, childElement, elementNameStr, &segList->multSegBaseInfo_.bitstreamSwitching_);
         } else if (elementNameStr == MPD_LABEL_INITIALIZATION) {
             // parse element Initialization
-            ParseUrlType(xmlParser, childElement, elementNameStr,
-                         &segList->multSegBaseInfo_.segBaseInfo_.initialization_);
+            ParseUrlType(
+                xmlParser, childElement, elementNameStr, &segList->multSegBaseInfo_.segBaseInfo_.initialization_);
         } else if (elementNameStr == MPD_LABEL_REPRESENTATION_INDEX) {
             // parse element RepresentationIndex
-            ParseUrlType(xmlParser, childElement, elementNameStr,
-                         &segList->multSegBaseInfo_.segBaseInfo_.representationIndex_);
+            ParseUrlType(
+                xmlParser, childElement, elementNameStr, &segList->multSegBaseInfo_.segBaseInfo_.representationIndex_);
         } else if (elementNameStr == MPD_LABEL_SEGMENT_URL) {
             // parse element SegmentURL
             ParseSegmentUrl(xmlParser, childElement, segList->segmentUrl_);
@@ -559,8 +556,8 @@ void DashMpdParser::ParseSegmentListElement(std::shared_ptr<XmlParser> &xmlParse
     }
 }
 
-void DashMpdParser::InheritMultSegBase(DashMultSegBaseInfo *lowerMultSegBaseInfo,
-                                       const DashMultSegBaseInfo *higherMultSegBaseInfo)
+void DashMpdParser::InheritMultSegBase(
+    DashMultSegBaseInfo* lowerMultSegBaseInfo, const DashMultSegBaseInfo* higherMultSegBaseInfo)
 {
     if (lowerMultSegBaseInfo->duration_ == 0 && higherMultSegBaseInfo->duration_ > 0) {
         lowerMultSegBaseInfo->duration_ = higherMultSegBaseInfo->duration_;
@@ -575,24 +572,24 @@ void DashMpdParser::InheritMultSegBase(DashMultSegBaseInfo *lowerMultSegBaseInfo
     }
 }
 
-void DashMpdParser::InheritSegBase(DashSegBaseInfo *lowerSegBaseInfo, const DashSegBaseInfo *higherSegBaseInfo) const
+void DashMpdParser::InheritSegBase(DashSegBaseInfo* lowerSegBaseInfo, const DashSegBaseInfo* higherSegBaseInfo) const
 {
     if (lowerSegBaseInfo->timeScale_ == 0 && higherSegBaseInfo->timeScale_ > 0) {
         lowerSegBaseInfo->timeScale_ = higherSegBaseInfo->timeScale_;
     }
 }
 
-void DashMpdParser::ParseSegmentTemplate(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement,
-                                         DashSegTmpltInfo **segTmpltInfo)
+void DashMpdParser::ParseSegmentTemplate(
+    std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement, DashSegTmpltInfo** segTmpltInfo)
 {
     if (segTmpltInfo == nullptr) {
         MEDIA_LOG_E("ParseSegmentTemplate segTmpltInfo == nullptr");
         return;
     }
 
-    DashSegTmpltInfo *segTmplt = new DashSegTmpltInfo;
+    DashSegTmpltInfo* segTmplt = new DashSegTmpltInfo;
     if (segTmplt != nullptr) {
-        IDashMpdNode *segTmpltNode = IDashMpdNode::CreateNode(MPD_LABEL_SEGMENT_TEMPLATE);
+        IDashMpdNode* segTmpltNode = IDashMpdNode::CreateNode(MPD_LABEL_SEGMENT_TEMPLATE);
         if (segTmpltNode == nullptr) {
             delete segTmplt;
             return;
@@ -600,8 +597,8 @@ void DashMpdParser::ParseSegmentTemplate(std::shared_ptr<XmlParser> xmlParser, s
 
         segTmpltNode->ParseNode(xmlParser, rootElement);
         segTmpltNode->GetAttr("timescale", segTmplt->multSegBaseInfo_.segBaseInfo_.timeScale_);
-        segTmpltNode->GetAttr("presentationTimeOffset",
-                              segTmplt->multSegBaseInfo_.segBaseInfo_.presentationTimeOffset_);
+        segTmpltNode->GetAttr(
+            "presentationTimeOffset", segTmplt->multSegBaseInfo_.segBaseInfo_.presentationTimeOffset_);
         segTmpltNode->GetAttr("duration", segTmplt->multSegBaseInfo_.duration_);
         segTmpltNode->GetAttr("startNumber", segTmplt->multSegBaseInfo_.startNumber_);
         segTmpltNode->GetAttr("media", segTmplt->segTmpltMedia_);
@@ -625,8 +622,8 @@ void DashMpdParser::ParseSegmentTemplate(std::shared_ptr<XmlParser> xmlParser, s
     }
 }
 
-void DashMpdParser::ParseElement(std::shared_ptr<XmlParser> &xmlParser, DashSegTmpltInfo *segTmplt,
-                                 std::shared_ptr<XmlElement> &childElement)
+void DashMpdParser::ParseElement(
+    std::shared_ptr<XmlParser>& xmlParser, DashSegTmpltInfo* segTmplt, std::shared_ptr<XmlElement>& childElement)
 {
     std::string elementNameStr = childElement->GetName();
     if (!elementNameStr.empty()) {
@@ -637,30 +634,28 @@ void DashMpdParser::ParseElement(std::shared_ptr<XmlParser> &xmlParser, DashSegT
             ParseSegmentTimeline(xmlParser, childElement, segTmplt->multSegBaseInfo_.segTimeline_);
         } else if (elementNameStr == MPD_LABEL_BITSTREAM_SWITCHING) {
             // parse element BitstreamSwitching
-            ParseUrlType(xmlParser, childElement, elementNameStr,
-                         &segTmplt->multSegBaseInfo_.bitstreamSwitching_);
+            ParseUrlType(xmlParser, childElement, elementNameStr, &segTmplt->multSegBaseInfo_.bitstreamSwitching_);
         } else if (elementNameStr == MPD_LABEL_INITIALIZATION) {
             // parse element Initialization
-            ParseUrlType(xmlParser, childElement, elementNameStr,
-                         &segTmplt->multSegBaseInfo_.segBaseInfo_.initialization_);
+            ParseUrlType(
+                xmlParser, childElement, elementNameStr, &segTmplt->multSegBaseInfo_.segBaseInfo_.initialization_);
         } else if (elementNameStr == MPD_LABEL_REPRESENTATION_INDEX) {
             // parse element RepresentationIndex
-            ParseUrlType(xmlParser, childElement, elementNameStr,
-                         &segTmplt->multSegBaseInfo_.segBaseInfo_.representationIndex_);
+            ParseUrlType(
+                xmlParser, childElement, elementNameStr, &segTmplt->multSegBaseInfo_.segBaseInfo_.representationIndex_);
         }
     }
 }
 
 void DashMpdParser::ParseRepresentation(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement,
-                                        const DashPeriodInfo *periodInfo,
-                                        DashAdptSetInfo *adptSetInfo)
+    const DashPeriodInfo* periodInfo, DashAdptSetInfo* adptSetInfo)
 {
-    DashRepresentationInfo *representationInfo = new (std::nothrow) DashRepresentationInfo;
+    DashRepresentationInfo* representationInfo = new (std::nothrow) DashRepresentationInfo;
     if (representationInfo == nullptr) {
         return;
     }
 
-    IDashMpdNode *representationNode = IDashMpdNode::CreateNode(MPD_LABEL_REPRESENTATION);
+    IDashMpdNode* representationNode = IDashMpdNode::CreateNode(MPD_LABEL_REPRESENTATION);
     if (representationNode != nullptr) {
         representationNode->ParseNode(xmlParser, rootElement);
 
@@ -675,7 +670,7 @@ void DashMpdParser::ParseRepresentation(std::shared_ptr<XmlParser> xmlParser, st
     }
 }
 
-void DashMpdParser::GetRepresentationAttr(IDashMpdNode *representationNode, DashRepresentationInfo *representationInfo)
+void DashMpdParser::GetRepresentationAttr(IDashMpdNode* representationNode, DashRepresentationInfo* representationInfo)
 {
     representationNode->GetAttr("id", representationInfo->id_);
     representationNode->GetAttr("volumeAdjust_", representationInfo->volumeAdjust_);
@@ -691,9 +686,8 @@ void DashMpdParser::GetRepresentationAttr(IDashMpdNode *representationNode, Dash
 }
 
 void DashMpdParser::GetRepresentationElement(std::shared_ptr<XmlParser> xmlParser,
-                                             std::shared_ptr<XmlElement> rootElement,
-                                             const DashPeriodInfo *periodInfo, const DashAdptSetInfo *adptSetInfo,
-                                             DashRepresentationInfo *representationInfo)
+    std::shared_ptr<XmlElement> rootElement, const DashPeriodInfo* periodInfo, const DashAdptSetInfo* adptSetInfo,
+    DashRepresentationInfo* representationInfo)
 {
     // parse element Representation
     DashElementList dashElementList;
@@ -725,18 +719,18 @@ void DashMpdParser::GetRepresentationElement(std::shared_ptr<XmlParser> xmlParse
     // (segmentTemplate/segmentList/segmentBase) in representation inherit from adaptationset or period
     if (representationInfo->representationSegTmplt_ != nullptr && adptSetInfo->adptSetSegTmplt_ != nullptr) {
         InheritMultSegBase(&representationInfo->representationSegTmplt_->multSegBaseInfo_,
-                           &adptSetInfo->adptSetSegTmplt_->multSegBaseInfo_);
+            &adptSetInfo->adptSetSegTmplt_->multSegBaseInfo_);
     } else if (representationInfo->representationSegTmplt_ != nullptr && periodInfo->periodSegTmplt_ != nullptr) {
         InheritMultSegBase(&representationInfo->representationSegTmplt_->multSegBaseInfo_,
-                           &periodInfo->periodSegTmplt_->multSegBaseInfo_);
+            &periodInfo->periodSegTmplt_->multSegBaseInfo_);
     }
 
     if (representationInfo->representationSegList_ != nullptr && adptSetInfo->adptSetSegList_ != nullptr) {
         InheritMultSegBase(&representationInfo->representationSegList_->multSegBaseInfo_,
-                           &adptSetInfo->adptSetSegList_->multSegBaseInfo_);
+            &adptSetInfo->adptSetSegList_->multSegBaseInfo_);
     } else if (representationInfo->representationSegList_ != nullptr && periodInfo->periodSegList_ != nullptr) {
         InheritMultSegBase(&representationInfo->representationSegList_->multSegBaseInfo_,
-                           &periodInfo->periodSegList_->multSegBaseInfo_);
+            &periodInfo->periodSegList_->multSegBaseInfo_);
     }
 
     if (representationInfo->representationSegBase_ != nullptr && adptSetInfo->adptSetSegBase_ != nullptr) {
@@ -746,10 +740,9 @@ void DashMpdParser::GetRepresentationElement(std::shared_ptr<XmlParser> xmlParse
     }
 }
 
-void DashMpdParser::ProcessRepresentationElement(std::shared_ptr<XmlParser> &xmlParser,
-                                                 DashRepresentationInfo *representationInfo,
-                                                 std::shared_ptr<XmlElement> &childElement,
-                                                 DashElementList &dashElementList)
+void DashMpdParser::ProcessRepresentationElement(std::shared_ptr<XmlParser>& xmlParser,
+    DashRepresentationInfo* representationInfo, std::shared_ptr<XmlElement>& childElement,
+    DashElementList& dashElementList)
 {
     std::string elementNameStr = childElement->GetName();
     if (!elementNameStr.empty()) {
@@ -769,29 +762,27 @@ void DashMpdParser::ProcessRepresentationElement(std::shared_ptr<XmlParser> &xml
             dashElementList.segTmplElement_ = childElement;
         } else if (elementNameStr == MPD_LABEL_CONTENT_PROTECTION) {
             // parse element ContentProtection
-            ParseContentProtection(xmlParser, childElement,
-                                   representationInfo->commonAttrsAndElements_.contentProtectionList_);
+            ParseContentProtection(
+                xmlParser, childElement, representationInfo->commonAttrsAndElements_.contentProtectionList_);
         } else if (elementNameStr == MPD_LABEL_ESSENTIAL_PROPERTY) {
-            ParseEssentialProperty(xmlParser, childElement,
-                                   representationInfo->commonAttrsAndElements_.essentialPropertyList_);
+            ParseEssentialProperty(
+                xmlParser, childElement, representationInfo->commonAttrsAndElements_.essentialPropertyList_);
         } else if (elementNameStr == MPD_LABEL_AUDIO_CHANNEL_CONFIGURATION) {
             ParseAudioChannelConfiguration(
-                xmlParser, childElement,
-                representationInfo->commonAttrsAndElements_.audioChannelConfigurationList_);
+                xmlParser, childElement, representationInfo->commonAttrsAndElements_.audioChannelConfigurationList_);
         }
     }
 }
 
 void DashMpdParser::ParseContentProtection(std::shared_ptr<XmlParser> xmlParser,
-                                           std::shared_ptr<XmlElement> rootElement,
-                                           DashList<DashDescriptor *> &contentProtectionList)
+    std::shared_ptr<XmlElement> rootElement, DashList<DashDescriptor*>& contentProtectionList)
 {
-    DashDescriptor *contentProtection = new (std::nothrow) DashDescriptor;
+    DashDescriptor* contentProtection = new (std::nothrow) DashDescriptor;
     if (contentProtection == nullptr) {
         return;
     }
 
-    IDashMpdNode *contentProtectionNode = IDashMpdNode::CreateNode(MPD_LABEL_CONTENT_PROTECTION);
+    IDashMpdNode* contentProtectionNode = IDashMpdNode::CreateNode(MPD_LABEL_CONTENT_PROTECTION);
     if (contentProtectionNode != nullptr) {
         contentProtectionNode->ParseNode(xmlParser, rootElement);
         contentProtectionNode->GetAttr("schemeIdUri", contentProtection->schemeIdUrl_);
@@ -816,8 +807,8 @@ void DashMpdParser::ParseContentProtection(std::shared_ptr<XmlParser> xmlParser,
     }
 }
 
-void DashMpdParser::GetContentProtection(const std::shared_ptr<XmlParser> &xmlParser, DashDescriptor *contentProtection,
-                                         std::shared_ptr<XmlElement> &childElement) const
+void DashMpdParser::GetContentProtection(const std::shared_ptr<XmlParser>& xmlParser, DashDescriptor* contentProtection,
+    std::shared_ptr<XmlElement>& childElement) const
 {
     std::string elementNameStr = childElement->GetName();
     if (!elementNameStr.empty()) {
@@ -828,23 +819,21 @@ void DashMpdParser::GetContentProtection(const std::shared_ptr<XmlParser> &xmlPa
             std::string psshValue = childElement->GetText();
             if (!psshValue.empty()) {
                 std::string pssh(MPD_LABEL_PSSH);
-                contentProtection->elementMap_.insert(
-                    std::map<std::string, std::string>::value_type(pssh, psshValue));
+                contentProtection->elementMap_.insert(std::map<std::string, std::string>::value_type(pssh, psshValue));
             }
         }
     }
 }
 
 void DashMpdParser::ParseEssentialProperty(std::shared_ptr<XmlParser> xmlParser,
-                                           std::shared_ptr<XmlElement> rootElement,
-                                           DashList<DashDescriptor *> &essentialPropertyList)
+    std::shared_ptr<XmlElement> rootElement, DashList<DashDescriptor*>& essentialPropertyList)
 {
-    DashDescriptor *essentialProperty = new (std::nothrow) DashDescriptor;
+    DashDescriptor* essentialProperty = new (std::nothrow) DashDescriptor;
     if (essentialProperty == nullptr) {
         return;
     }
 
-    IDashMpdNode *essentialPropertyNode = IDashMpdNode::CreateNode(MPD_LABEL_ESSENTIAL_PROPERTY);
+    IDashMpdNode* essentialPropertyNode = IDashMpdNode::CreateNode(MPD_LABEL_ESSENTIAL_PROPERTY);
     if (essentialPropertyNode != nullptr) {
         essentialPropertyNode->ParseNode(xmlParser, rootElement);
         essentialPropertyNode->GetAttr("schemeIdUri", essentialProperty->schemeIdUrl_);
@@ -859,15 +848,14 @@ void DashMpdParser::ParseEssentialProperty(std::shared_ptr<XmlParser> xmlParser,
 }
 
 void DashMpdParser::ParseAudioChannelConfiguration(std::shared_ptr<XmlParser> xmlParser,
-                                                   std::shared_ptr<XmlElement> rootElement,
-                                                   DashList<DashDescriptor *> &propertyList)
+    std::shared_ptr<XmlElement> rootElement, DashList<DashDescriptor*>& propertyList)
 {
-    DashDescriptor *channelProperty = new (std::nothrow) DashDescriptor;
+    DashDescriptor* channelProperty = new (std::nothrow) DashDescriptor;
     if (channelProperty == nullptr) {
         return;
     }
 
-    IDashMpdNode *node = IDashMpdNode::CreateNode(MPD_LABEL_AUDIO_CHANNEL_CONFIGURATION);
+    IDashMpdNode* node = IDashMpdNode::CreateNode(MPD_LABEL_AUDIO_CHANNEL_CONFIGURATION);
     if (node != nullptr) {
         node->ParseNode(xmlParser, rootElement);
         node->GetAttr("schemeIdUri", channelProperty->schemeIdUrl_);
@@ -882,7 +870,7 @@ void DashMpdParser::ParseAudioChannelConfiguration(std::shared_ptr<XmlParser> xm
 }
 
 void DashMpdParser::ParseSegmentTimeline(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement,
-                                         DashList<DashSegTimeline *> &segTmlineList)
+    DashList<DashSegTimeline*>& segTmlineList)
 {
     // parse element SegmentTimeliness
     std::shared_ptr<XmlElement> childElement = rootElement->GetChild();
@@ -899,13 +887,13 @@ void DashMpdParser::ParseSegmentTimeline(std::shared_ptr<XmlParser> xmlParser, s
                 continue;
             }
 
-            DashSegTimeline *segTimeLine = new (std::nothrow) DashSegTimeline;
+            DashSegTimeline* segTimeLine = new (std::nothrow) DashSegTimeline;
             if (segTimeLine == nullptr) {
                 MEDIA_LOG_E("segTimeLine == nullptr");
                 break;
             }
 
-            IDashMpdNode *node = IDashMpdNode::CreateNode("SegmentTimeline");
+            IDashMpdNode* node = IDashMpdNode::CreateNode("SegmentTimeline");
             if (node != nullptr) {
                 node->ParseNode(xmlParser, childElement);
                 node->GetAttr("t", segTimeLine->t_);
@@ -926,8 +914,7 @@ void DashMpdParser::ParseSegmentTimeline(std::shared_ptr<XmlParser> xmlParser, s
 }
 
 void DashMpdParser::ParseUrlType(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement,
-                                 const std::string urlTypeName,
-                                 DashUrlType **urlTypeInfo)
+    const std::string urlTypeName, DashUrlType** urlTypeInfo)
 {
     if (urlTypeInfo == nullptr) {
         MEDIA_LOG_E("ParseUrlType urlTypeInfo == nullptr");
@@ -939,12 +926,12 @@ void DashMpdParser::ParseUrlType(std::shared_ptr<XmlParser> xmlParser, std::shar
         return;
     }
 
-    DashUrlType *urlType = new (std::nothrow) DashUrlType;
+    DashUrlType* urlType = new (std::nothrow) DashUrlType;
     if (urlType == nullptr) {
         return;
     }
 
-    IDashMpdNode *urlTypeNode = IDashMpdNode::CreateNode(urlTypeName);
+    IDashMpdNode* urlTypeNode = IDashMpdNode::CreateNode(urlTypeName);
     if (urlTypeNode != nullptr) {
         urlTypeNode->ParseNode(xmlParser, rootElement);
         urlTypeNode->GetAttr("sourceURL", urlType->sourceUrl_);
@@ -956,15 +943,15 @@ void DashMpdParser::ParseUrlType(std::shared_ptr<XmlParser> xmlParser, std::shar
     *urlTypeInfo = urlType;
 }
 
-void DashMpdParser::ParseProgramInfo(std::list<std::string> &programStrList) const {}
+void DashMpdParser::ParseProgramInfo(std::list<std::string>& programStrList) const {}
 
-void DashMpdParser::ParseBaseUrl(std::list<std::string> &baseUrlStrList) const {}
+void DashMpdParser::ParseBaseUrl(std::list<std::string>& baseUrlStrList) const {}
 
-void DashMpdParser::ParseLocation(std::list<std::string> &locationStrlist) const {}
+void DashMpdParser::ParseLocation(std::list<std::string>& locationStrlist) const {}
 
-void DashMpdParser::ParseMetrics(std::list<std::string> &metricsStrList) const {}
+void DashMpdParser::ParseMetrics(std::list<std::string>& metricsStrList) const {}
 
-void DashMpdParser::GetMpdAttr(IDashMpdNode *mpdNode)
+void DashMpdParser::GetMpdAttr(IDashMpdNode* mpdNode)
 {
     mpdNode->GetAttr("profiles", dashMpdInfo_.profile_);
     mpdNode->GetAttr("mediaType", dashMpdInfo_.mediaType_);
@@ -1022,9 +1009,8 @@ void DashMpdParser::GetMpdElement(std::shared_ptr<XmlParser> xmlParser, std::sha
     ParsePeriodElement(xmlParser, periodElementList);
 }
 
-void DashMpdParser::ProcessMpdElement(const std::shared_ptr<XmlParser> &xmlParser,
-                                      DashList <std::shared_ptr<XmlElement>> &periodElementList,
-                                      std::shared_ptr<XmlElement> &childElement)
+void DashMpdParser::ProcessMpdElement(const std::shared_ptr<XmlParser>& xmlParser,
+    DashList<std::shared_ptr<XmlElement>>& periodElementList, std::shared_ptr<XmlElement>& childElement)
 {
     std::string elementNameStr = childElement->GetName();
     if (!elementNameStr.empty()) {
@@ -1041,8 +1027,8 @@ void DashMpdParser::ProcessMpdElement(const std::shared_ptr<XmlParser> &xmlParse
     }
 }
 
-void DashMpdParser::ParsePeriodElement(std::shared_ptr<XmlParser> &xmlParser,
-                                       DashList<std::shared_ptr<XmlElement>> &periodElementList)
+void DashMpdParser::ParsePeriodElement(
+    std::shared_ptr<XmlParser>& xmlParser, DashList<std::shared_ptr<XmlElement>>& periodElementList)
 {
     // parse Period label last
     while (periodElementList.size() > 0) {
@@ -1059,7 +1045,7 @@ void DashMpdParser::ParsePeriodElement(std::shared_ptr<XmlParser> &xmlParser,
     }
 }
 
-void DashMpdParser::ParseMPD(const char *mpdData, uint32_t length)
+void DashMpdParser::ParseMPD(const char* mpdData, uint32_t length)
 {
     if (this->stopFlag_) {
         return;
@@ -1073,7 +1059,7 @@ void DashMpdParser::ParseMPD(const char *mpdData, uint32_t length)
         return;
     }
 
-    IDashMpdNode *mpdNode = IDashMpdNode::CreateNode(MPD_LABEL_MPD);
+    IDashMpdNode* mpdNode = IDashMpdNode::CreateNode(MPD_LABEL_MPD);
     if (mpdNode == nullptr) {
         return;
     }
@@ -1088,7 +1074,7 @@ void DashMpdParser::ParseMPD(const char *mpdData, uint32_t length)
     IDashMpdNode::DestroyNode(mpdNode);
 }
 
-void DashMpdParser::GetMPD(DashMpdInfo *&mpdInfo)
+void DashMpdParser::GetMPD(DashMpdInfo*& mpdInfo)
 {
     mpdInfo = &dashMpdInfo_;
 }
@@ -1096,7 +1082,7 @@ void DashMpdParser::GetMPD(DashMpdInfo *&mpdInfo)
 void DashMpdParser::Clear()
 {
     while (dashMpdInfo_.periodInfoList_.size() > 0) {
-        DashPeriodInfo *periodInfo = dashMpdInfo_.periodInfoList_.front();
+        DashPeriodInfo* periodInfo = dashMpdInfo_.periodInfoList_.front();
         if (periodInfo != nullptr) {
             ClearAdaptationSet(periodInfo->adptSetList_);
             FreeSegmentBase(periodInfo->periodSegBase_);
@@ -1133,7 +1119,7 @@ void DashMpdParser::StopParseMpd()
     this->stopFlag_ = 1;
 }
 
-void DashMpdParser::FreeSegmentBase(DashSegBaseInfo *segBaseInfo) const
+void DashMpdParser::FreeSegmentBase(DashSegBaseInfo* segBaseInfo) const
 {
     if (segBaseInfo != nullptr) {
         ClearSegmentBase(segBaseInfo);
@@ -1142,13 +1128,13 @@ void DashMpdParser::FreeSegmentBase(DashSegBaseInfo *segBaseInfo) const
     }
 }
 
-void DashMpdParser::FreeSegmentList(DashSegListInfo *segListInfo)
+void DashMpdParser::FreeSegmentList(DashSegListInfo* segListInfo)
 {
     if (segListInfo != nullptr) {
         ClearMultSegBase(&segListInfo->multSegBaseInfo_);
 
         while (segListInfo->segmentUrl_.size() > 0) {
-            DashSegUrl *segUrl = segListInfo->segmentUrl_.front();
+            DashSegUrl* segUrl = segListInfo->segmentUrl_.front();
             if (segUrl != nullptr) {
                 delete segUrl;
             }
@@ -1160,7 +1146,7 @@ void DashMpdParser::FreeSegmentList(DashSegListInfo *segListInfo)
     }
 }
 
-void DashMpdParser::FreeSegmentTemplate(DashSegTmpltInfo *segTmpltInfo)
+void DashMpdParser::FreeSegmentTemplate(DashSegTmpltInfo* segTmpltInfo)
 {
     if (segTmpltInfo != nullptr) {
         ClearMultSegBase(&segTmpltInfo->multSegBaseInfo_);
@@ -1169,10 +1155,10 @@ void DashMpdParser::FreeSegmentTemplate(DashSegTmpltInfo *segTmpltInfo)
     }
 }
 
-void DashMpdParser::ClearAdaptationSet(DashList<DashAdptSetInfo *> &adptSetInfoList)
+void DashMpdParser::ClearAdaptationSet(DashList<DashAdptSetInfo*>& adptSetInfoList)
 {
     while (adptSetInfoList.size() > 0) {
-        DashAdptSetInfo *adptSetInfo = adptSetInfoList.front();
+        DashAdptSetInfo* adptSetInfo = adptSetInfoList.front();
         if (adptSetInfo != nullptr) {
             ClearContentComp(adptSetInfo->contentCompList_);
             ClearRepresentation(adptSetInfo->representationList_);
@@ -1190,10 +1176,10 @@ void DashMpdParser::ClearAdaptationSet(DashList<DashAdptSetInfo *> &adptSetInfoL
     }
 }
 
-void DashMpdParser::ClearContentComp(DashList<DashContentCompInfo *> &contentCompList)
+void DashMpdParser::ClearContentComp(DashList<DashContentCompInfo*>& contentCompList)
 {
     while (contentCompList.size() > 0) {
-        DashContentCompInfo *contentCompInfo = contentCompList.front();
+        DashContentCompInfo* contentCompInfo = contentCompList.front();
         if (contentCompInfo != nullptr) {
             ClearRoleList(contentCompInfo->roleList_);
 
@@ -1204,10 +1190,10 @@ void DashMpdParser::ClearContentComp(DashList<DashContentCompInfo *> &contentCom
     }
 }
 
-void DashMpdParser::ClearRepresentation(DashList<DashRepresentationInfo *> &representationList)
+void DashMpdParser::ClearRepresentation(DashList<DashRepresentationInfo*>& representationList)
 {
     while (representationList.size() > 0) {
-        DashRepresentationInfo *representationInfo = representationList.front();
+        DashRepresentationInfo* representationInfo = representationList.front();
         if (representationInfo != nullptr) {
             ClearCommonAttrsAndElements(&representationInfo->commonAttrsAndElements_);
 
@@ -1222,7 +1208,7 @@ void DashMpdParser::ClearRepresentation(DashList<DashRepresentationInfo *> &repr
     }
 }
 
-void DashMpdParser::ClearSegmentBase(DashSegBaseInfo *segBaseInfo) const
+void DashMpdParser::ClearSegmentBase(DashSegBaseInfo* segBaseInfo) const
 {
     if (segBaseInfo != nullptr) {
         if (segBaseInfo->initialization_ != nullptr) {
@@ -1237,7 +1223,7 @@ void DashMpdParser::ClearSegmentBase(DashSegBaseInfo *segBaseInfo) const
     }
 }
 
-void DashMpdParser::ClearMultSegBase(DashMultSegBaseInfo *multSegBaseInfo)
+void DashMpdParser::ClearMultSegBase(DashMultSegBaseInfo* multSegBaseInfo)
 {
     if (multSegBaseInfo != nullptr) {
         if (multSegBaseInfo->bitstreamSwitching_ != nullptr) {
@@ -1246,7 +1232,7 @@ void DashMpdParser::ClearMultSegBase(DashMultSegBaseInfo *multSegBaseInfo)
         }
 
         while (multSegBaseInfo->segTimeline_.size() > 0) {
-            DashSegTimeline *segTimeline = multSegBaseInfo->segTimeline_.front();
+            DashSegTimeline* segTimeline = multSegBaseInfo->segTimeline_.front();
             if (segTimeline != nullptr) {
                 delete segTimeline;
             }
@@ -1258,10 +1244,10 @@ void DashMpdParser::ClearMultSegBase(DashMultSegBaseInfo *multSegBaseInfo)
     }
 }
 
-static void ClearPropertyList(DashList<DashDescriptor *> &propertyList)
+static void ClearPropertyList(DashList<DashDescriptor*>& propertyList)
 {
     while (propertyList.size() > 0) {
-        DashDescriptor *property = propertyList.front();
+        DashDescriptor* property = propertyList.front();
         if (property != nullptr) {
             delete property;
         }
@@ -1269,7 +1255,7 @@ static void ClearPropertyList(DashList<DashDescriptor *> &propertyList)
     }
 }
 
-void DashMpdParser::ClearCommonAttrsAndElements(DashCommonAttrsAndElements *commonAttrsAndElements)
+void DashMpdParser::ClearCommonAttrsAndElements(DashCommonAttrsAndElements* commonAttrsAndElements)
 {
     if (commonAttrsAndElements == nullptr) {
         return;
@@ -1279,10 +1265,10 @@ void DashMpdParser::ClearCommonAttrsAndElements(DashCommonAttrsAndElements *comm
     ClearPropertyList(commonAttrsAndElements->essentialPropertyList_);
 }
 
-void DashMpdParser::ClearRoleList(DashList<DashDescriptor *> &roleList)
+void DashMpdParser::ClearRoleList(DashList<DashDescriptor*>& roleList)
 {
     while (roleList.size() > 0) {
-        DashDescriptor *role = roleList.front();
+        DashDescriptor* role = roleList.front();
         if (role != nullptr) {
             delete role;
         }
@@ -1290,7 +1276,7 @@ void DashMpdParser::ClearRoleList(DashList<DashDescriptor *> &roleList)
         roleList.pop_front();
     }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

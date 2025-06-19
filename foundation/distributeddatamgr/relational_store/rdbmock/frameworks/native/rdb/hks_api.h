@@ -30,8 +30,8 @@ extern "C" {
  * @param token token
  * @return error code, see hks_type.h
  */
-static int32_t HksInit(const struct HksBlob *keyAlias, const struct HksParamSet *paramSet,
-    struct HksBlob *handle, struct HksBlob *token)
+static int32_t HksInit(
+    const struct HksBlob* keyAlias, const struct HksParamSet* paramSet, struct HksBlob* handle, struct HksBlob* token)
 {
     return HKS_SUCCESS;
 }
@@ -44,8 +44,8 @@ static int32_t HksInit(const struct HksBlob *keyAlias, const struct HksParamSet 
  * @param outData output data
  * @return error code, see hks_type.h
  */
-static int32_t HksUpdate(const struct HksBlob *handle, const struct HksParamSet *paramSet,
-    const struct HksBlob *inData, struct HksBlob *outData)
+static int32_t HksUpdate(const struct HksBlob* handle, const struct HksParamSet* paramSet, const struct HksBlob* inData,
+    struct HksBlob* outData)
 {
     return HKS_SUCCESS;
 }
@@ -58,8 +58,8 @@ static int32_t HksUpdate(const struct HksBlob *handle, const struct HksParamSet 
  * @param outData output data
  * @return error code, see hks_type.h
  */
-static int32_t HksFinish(const struct HksBlob *handle, const struct HksParamSet *paramSet,
-    const struct HksBlob *inData, struct HksBlob *outData)
+static int32_t HksFinish(const struct HksBlob* handle, const struct HksParamSet* paramSet, const struct HksBlob* inData,
+    struct HksBlob* outData)
 {
     return HKS_SUCCESS;
 }
@@ -71,8 +71,8 @@ static int32_t HksFinish(const struct HksBlob *handle, const struct HksParamSet 
  * @param paramSetOut output parameter set
  * @return error code, see hks_type.h
  */
-static int32_t HksGenerateKey(const struct HksBlob *keyAlias,
-    const struct HksParamSet *paramSetIn, struct HksParamSet *paramSetOut)
+static int32_t HksGenerateKey(
+    const struct HksBlob* keyAlias, const struct HksParamSet* paramSetIn, struct HksParamSet* paramSetOut)
 {
     return HKS_SUCCESS;
 }
@@ -84,7 +84,7 @@ static int32_t HksGenerateKey(const struct HksBlob *keyAlias,
  * @param paramSetOut output parameter set
  * @return error code, see hks_type.h
  */
-static int32_t HksKeyExist(const struct HksBlob *keyAlias, const struct HksParamSet *paramSet)
+static int32_t HksKeyExist(const struct HksBlob* keyAlias, const struct HksParamSet* paramSet)
 {
     return HKS_SUCCESS;
 }

@@ -27,14 +27,14 @@ class AVCodecServiceStub : public IRemoteStub<IStandardAVCodecService>, public N
 public:
     AVCodecServiceStub();
     virtual ~AVCodecServiceStub();
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
 protected:
-    int32_t SetDeathListener(const sptr<IRemoteObject> &object);
+    int32_t SetDeathListener(const sptr<IRemoteObject>& object);
 
 private:
     void InitStub();
-    int32_t GetSystemAbility(MessageParcel &data, MessageParcel &reply);
+    int32_t GetSystemAbility(MessageParcel& data, MessageParcel& reply);
     void ClientDied(pid_t pid);
     int32_t DestroyStubForPid(pid_t pid);
 

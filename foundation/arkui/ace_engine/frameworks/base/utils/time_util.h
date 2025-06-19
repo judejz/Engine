@@ -28,15 +28,15 @@ namespace OHOS::Ace {
 constexpr int32_t DEFAULT_HOURS_WEST = -8;
 
 /**
-* The GetMicroTickCount function get current microseconds since the system was started.
-*/
+ * The GetMicroTickCount function get current microseconds since the system was started.
+ */
 ACE_FORCE_EXPORT int64_t GetMicroTickCount();
 
 int64_t GetSysTimestamp();
 
 /**
-* return milliseconds to 1970-1-1 0:0:0
-*/
+ * return milliseconds to 1970-1-1 0:0:0
+ */
 int64_t GetCurrentTimestamp();
 int64_t GetCurrentTimestampMicroSecond();
 std::string ConvertTimestampToStr(int64_t timestamp);

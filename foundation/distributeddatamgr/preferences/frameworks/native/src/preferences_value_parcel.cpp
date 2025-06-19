@@ -22,7 +22,7 @@
 namespace OHOS {
 namespace NativePreferences {
 
-uint8_t PreferencesValueParcel::GetTypeIndex(const PreferencesValue &value)
+uint8_t PreferencesValueParcel::GetTypeIndex(const PreferencesValue& value)
 {
     if (value.IsInt()) {
         return INT_TYPE;
@@ -70,18 +70,18 @@ uint32_t PreferencesValueParcel::CalSize(PreferencesValue value)
         case OBJECT_TYPE:
         case STRING_TYPE: {
             uint32_t strLen = sizeof(uint8_t) + sizeof(size_t);
-            strLen += (type == STRING_TYPE) ? std::get<std::string>(value.value_).size() :
-                std::get<Object>(value.value_).valueStr.size();
-            return  strLen;
+            strLen += (type == STRING_TYPE) ? std::get<std::string>(value.value_).size()
+                                            : std::get<Object>(value.value_).valueStr.size();
+            return strLen;
         }
         case BOOL_ARRAY_TYPE:
             return sizeof(uint8_t) + sizeof(size_t) + std::get<std::vector<bool>>(value.value_).size() * sizeof(bool);
         case DOUBLE_ARRAY_TYPE:
             return sizeof(uint8_t) + sizeof(size_t) +
-                std::get<std::vector<double>>(value.value_).size() * sizeof(double);
+                   std::get<std::vector<double>>(value.value_).size() * sizeof(double);
         case UINT8_ARRAY_TYPE:
             return sizeof(uint8_t) + sizeof(size_t) +
-                ((std::get<std::vector<uint8_t>>(value.value_).size()) * sizeof(uint8_t));
+                   ((std::get<std::vector<uint8_t>>(value.value_).size()) * sizeof(uint8_t));
         case STRING_ARRAY_TYPE: {
             uint32_t strArrBlobLen = sizeof(uint8_t) + sizeof(size_t);
             std::vector<std::string> strVec = std::get<std::vector<std::string>>(value.value_);
@@ -94,17 +94,17 @@ uint32_t PreferencesValueParcel::CalSize(PreferencesValue value)
         }
         case BIG_INT_TYPE:
             return sizeof(uint8_t) + sizeof(size_t) + sizeof(int64_t) +
-                std::get<BigInt>(value.value_).words_.size() * sizeof(uint64_t);
+                   std::get<BigInt>(value.value_).words_.size() * sizeof(uint64_t);
         default:
             break;
     }
     return 0;
 }
 
-int PreferencesValueParcel::MarshallingBasicValueInner(const PreferencesValue &value, const uint8_t type,
-    std::vector<uint8_t> &data)
+int PreferencesValueParcel::MarshallingBasicValueInner(
+    const PreferencesValue& value, const uint8_t type, std::vector<uint8_t>& data)
 {
-    uint8_t *startAddr = data.data();
+    uint8_t* startAddr = data.data();
     size_t basicDataLen = 0;
     if (data.size() <= sizeof(uint8_t)) {
         LOG_ERROR("memcpy error when marshalling basic value, type: %{public}d", type);
@@ -146,7 +146,7 @@ int PreferencesValueParcel::MarshallingBasicValueInner(const PreferencesValue &v
         default:
             break;
     }
-    
+
     if (errCode != E_OK) {
         LOG_ERROR("memcpy failed when marshalling basic value, %{public}d", errCode);
         return E_ERROR;
@@ -159,11 +159,11 @@ int PreferencesValueParcel::MarshallingBasicValueInner(const PreferencesValue &v
  *     |  type  |   BasicData   |
  *     ------------------------
  * len:  uint8_t   sizeof(int) or size of(Bool) e.g.
-*/
-int PreferencesValueParcel::MarshallingBasicValue(const PreferencesValue &value, const uint8_t type,
-    std::vector<uint8_t> &data)
+ */
+int PreferencesValueParcel::MarshallingBasicValue(
+    const PreferencesValue& value, const uint8_t type, std::vector<uint8_t>& data)
 {
-    uint8_t *startAddr = data.data();
+    uint8_t* startAddr = data.data();
     int errCode = memcpy_s(startAddr, data.size(), &type, sizeof(uint8_t));
     if (errCode != E_OK) {
         LOG_ERROR("memcpy failed when marshalling basic value's type, %{public}d", errCode);
@@ -177,9 +177,9 @@ int PreferencesValueParcel::MarshallingBasicValue(const PreferencesValue &value,
  *     |  type  |   strLen   |   strData   |
  *     -------------------------------------
  * len:  uint8_t   size_t        strLen
-*/
-int PreferencesValueParcel::MarshallingStringValue(const PreferencesValue &value, const uint8_t type,
-    std::vector<uint8_t> &data)
+ */
+int PreferencesValueParcel::MarshallingStringValue(
+    const PreferencesValue& value, const uint8_t type, std::vector<uint8_t>& data)
 {
     std::string stringValue;
     if (type == OBJECT_TYPE) {
@@ -189,7 +189,7 @@ int PreferencesValueParcel::MarshallingStringValue(const PreferencesValue &value
         // it's string type
         stringValue = std::get<std::string>(value.value_);
     }
-    uint8_t *startAddr = data.data();
+    uint8_t* startAddr = data.data();
     int errCode = memcpy_s(startAddr, sizeof(uint8_t), &type, sizeof(uint8_t));
     if (errCode != E_OK) {
         LOG_ERROR("memcpy failed when marshalling string value's type, %{public}d", errCode);
@@ -204,8 +204,7 @@ int PreferencesValueParcel::MarshallingStringValue(const PreferencesValue &value
     if (strLen == 0) {
         return E_OK;
     }
-    errCode = memcpy_s(startAddr + sizeof(uint8_t) + sizeof(size_t), strLen,
-        stringValue.c_str(), strLen);
+    errCode = memcpy_s(startAddr + sizeof(uint8_t) + sizeof(size_t), strLen, stringValue.c_str(), strLen);
     if (errCode != E_OK) {
         LOG_ERROR("memcpy failed when marshalling string value's str data, %{public}d", errCode);
         return -E_ERROR;
@@ -218,12 +217,12 @@ int PreferencesValueParcel::MarshallingStringValue(const PreferencesValue &value
  *     |  type  |   vec_num   |  len1  |  str1  |  len2  |  str2  |  ...  |
  *     --------------------------------------------------------------------
  * len:  uint8_t   size_t        sizet     len1    size_t   len2
-*/
-int PreferencesValueParcel::MarshallingStringArrayValue(const PreferencesValue &value, const uint8_t type,
-    std::vector<uint8_t> &data)
+ */
+int PreferencesValueParcel::MarshallingStringArrayValue(
+    const PreferencesValue& value, const uint8_t type, std::vector<uint8_t>& data)
 {
     std::vector<std::string> strVec = std::get<std::vector<std::string>>(value.value_);
-    uint8_t *startAddr = data.data();
+    uint8_t* startAddr = data.data();
     // write type into data
     int errCode = memcpy_s(startAddr, sizeof(uint8_t), &type, sizeof(uint8_t));
     if (errCode != E_OK) {
@@ -263,7 +262,7 @@ int PreferencesValueParcel::MarshallingStringArrayValue(const PreferencesValue &
     return E_OK;
 }
 
-int PreferencesValueParcel::MarshallingVecUInt8AfterType(const PreferencesValue &value, uint8_t *startAddr)
+int PreferencesValueParcel::MarshallingVecUInt8AfterType(const PreferencesValue& value, uint8_t* startAddr)
 {
     std::vector<uint8_t> vec = std::get<std::vector<uint8_t>>(value.value_);
     size_t vecNum = vec.size();
@@ -290,8 +289,8 @@ int PreferencesValueParcel::MarshallingVecUInt8AfterType(const PreferencesValue 
  *     |  type  |  vec_num  |    sign    |     data1     |     data2     | .... |
  *     --------------------------------------------------------------------------
  * len:  uint8_t   size_t   sizeof(int64_t)  sizeof(int64_t)    sizeof(int64_t)
-*/
-int PreferencesValueParcel::MarshallingVecBigIntAfterType(const PreferencesValue &value, uint8_t *startAddr)
+ */
+int PreferencesValueParcel::MarshallingVecBigIntAfterType(const PreferencesValue& value, uint8_t* startAddr)
 {
     BigInt bigIntValue = std::get<BigInt>(value.value_);
     int64_t sign = static_cast<int64_t>(bigIntValue.sign_);
@@ -327,7 +326,7 @@ int PreferencesValueParcel::MarshallingVecBigIntAfterType(const PreferencesValue
     return errCode;
 }
 
-int PreferencesValueParcel::MarshallingVecDoubleAfterType(const PreferencesValue &value, uint8_t *startAddr)
+int PreferencesValueParcel::MarshallingVecDoubleAfterType(const PreferencesValue& value, uint8_t* startAddr)
 {
     std::vector<double> vec = std::get<std::vector<double>>(value.value_);
     size_t vecNum = vec.size();
@@ -352,7 +351,7 @@ int PreferencesValueParcel::MarshallingVecDoubleAfterType(const PreferencesValue
     return errCode;
 }
 
-int PreferencesValueParcel::MarshallingVecBoolAfterType(const PreferencesValue &value, uint8_t *startAddr)
+int PreferencesValueParcel::MarshallingVecBoolAfterType(const PreferencesValue& value, uint8_t* startAddr)
 {
     const std::vector<bool> vec = std::get<std::vector<bool>>(value.value_);
     size_t vecNum = vec.size();
@@ -382,11 +381,11 @@ int PreferencesValueParcel::MarshallingVecBoolAfterType(const PreferencesValue &
  *     |  type  |  vec_num  |    data1    |    data2    |    data3    | .... |
  *     ----------------------------------------------------------------------
  * len:  uint8_t   size_t     sizeof(typ)    sizeof(typ)
-*/
-int PreferencesValueParcel::MarshallingBasicArrayValue(const PreferencesValue &value, const uint8_t type,
-    std::vector<uint8_t> &data)
+ */
+int PreferencesValueParcel::MarshallingBasicArrayValue(
+    const PreferencesValue& value, const uint8_t type, std::vector<uint8_t>& data)
 {
-    uint8_t *startAddr = data.data();
+    uint8_t* startAddr = data.data();
     int errCode = memcpy_s(startAddr, sizeof(uint8_t), &type, sizeof(uint8_t));
     if (errCode != E_OK) {
         LOG_ERROR("memcpy failed when marshalling basic array value's type, %{public}d", errCode);
@@ -415,7 +414,7 @@ int PreferencesValueParcel::MarshallingBasicArrayValue(const PreferencesValue &v
     return errCode;
 }
 
-int PreferencesValueParcel::MarshallingPreferenceValue(const PreferencesValue &value, std::vector<uint8_t> &data)
+int PreferencesValueParcel::MarshallingPreferenceValue(const PreferencesValue& value, std::vector<uint8_t>& data)
 {
     int errCode = E_OK;
     uint8_t type = GetTypeIndex(value);
@@ -448,29 +447,29 @@ int PreferencesValueParcel::MarshallingPreferenceValue(const PreferencesValue &v
     return errCode;
 }
 
-std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingBasicValue(const uint8_t type,
-    const std::vector<uint8_t> &data)
+std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingBasicValue(
+    const uint8_t type, const std::vector<uint8_t>& data)
 {
-    const uint8_t *startAddr = data.data();
+    const uint8_t* startAddr = data.data();
     switch (type) {
         case INT_TYPE: {
-            const int intValue = *(reinterpret_cast<const int *>(startAddr + sizeof(uint8_t)));
+            const int intValue = *(reinterpret_cast<const int*>(startAddr + sizeof(uint8_t)));
             return std::make_pair(E_OK, PreferencesValue(intValue));
         }
         case LONG_TYPE: {
-            const int64_t longValue = *(reinterpret_cast<const int64_t *>(startAddr + sizeof(uint8_t)));
+            const int64_t longValue = *(reinterpret_cast<const int64_t*>(startAddr + sizeof(uint8_t)));
             return std::make_pair(E_OK, PreferencesValue(longValue));
         }
         case FLOAT_TYPE: {
-            const float floatValue = *(reinterpret_cast<const float *>(startAddr + sizeof(uint8_t)));
+            const float floatValue = *(reinterpret_cast<const float*>(startAddr + sizeof(uint8_t)));
             return std::make_pair(E_OK, PreferencesValue(floatValue));
         }
         case DOUBLE_TYPE: {
-            const double doubleValue = *(reinterpret_cast<const double *>(startAddr + sizeof(uint8_t)));
+            const double doubleValue = *(reinterpret_cast<const double*>(startAddr + sizeof(uint8_t)));
             return std::make_pair(E_OK, PreferencesValue(doubleValue));
         }
         case BOOL_TYPE: {
-            const bool boolValue = *(reinterpret_cast<const bool *>(startAddr + sizeof(uint8_t)));
+            const bool boolValue = *(reinterpret_cast<const bool*>(startAddr + sizeof(uint8_t)));
             return std::make_pair(E_OK, PreferencesValue(boolValue));
         }
         default:
@@ -479,18 +478,18 @@ std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingBasicValue
     return std::make_pair(E_INVALID_ARGS, PreferencesValue(0));
 }
 
-std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingStringValue(const uint8_t type,
-    const std::vector<uint8_t> &data)
+std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingStringValue(
+    const uint8_t type, const std::vector<uint8_t>& data)
 {
-    const uint8_t *startAddr = data.data();
+    const uint8_t* startAddr = data.data();
     std::string strValue;
-    size_t strLen = *(reinterpret_cast<const size_t *>(startAddr + sizeof(uint8_t)));
+    size_t strLen = *(reinterpret_cast<const size_t*>(startAddr + sizeof(uint8_t)));
     if (strLen == 0) {
         strValue = "";
     } else {
         strValue.resize(strLen);
-        strValue.assign(startAddr + sizeof(uint8_t) + sizeof(size_t), startAddr + sizeof(uint8_t) + sizeof(size_t) +
-            strLen);
+        strValue.assign(
+            startAddr + sizeof(uint8_t) + sizeof(size_t), startAddr + sizeof(uint8_t) + sizeof(size_t) + strLen);
     }
 
     if (type == OBJECT_TYPE) {
@@ -503,21 +502,21 @@ std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingStringValu
     return std::make_pair(E_INVALID_ARGS, PreferencesValue(0));
 }
 
-std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingStringArrayValue(const uint8_t type,
-    const std::vector<uint8_t> &data)
+std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingStringArrayValue(
+    const uint8_t type, const std::vector<uint8_t>& data)
 {
     if (type != STRING_ARRAY_TYPE) {
         return std::make_pair(E_INVALID_ARGS, PreferencesValue(0));
     }
 
-    const uint8_t *startAddr = data.data() + sizeof(uint8_t);
-    size_t vecNum = *(reinterpret_cast<const size_t *>(startAddr));
+    const uint8_t* startAddr = data.data() + sizeof(uint8_t);
+    size_t vecNum = *(reinterpret_cast<const size_t*>(startAddr));
     startAddr += sizeof(size_t);
 
     std::vector<std::string> strVec;
     strVec.resize(vecNum);
     for (size_t i = 0; i < vecNum; i++) {
-        size_t strLen = *(reinterpret_cast<const size_t *>(startAddr));
+        size_t strLen = *(reinterpret_cast<const size_t*>(startAddr));
         startAddr += sizeof(size_t);
         std::string strValue;
         if (strLen == 0) {
@@ -532,67 +531,67 @@ std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingStringArra
     return std::make_pair(E_OK, PreferencesValue(strVec));
 }
 
-std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingVecUInt8(const std::vector<uint8_t> &data)
+std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingVecUInt8(const std::vector<uint8_t>& data)
 {
-    const uint8_t *startAddr = data.data() + sizeof(uint8_t);
-    size_t vecNum = *(reinterpret_cast<const size_t *>(startAddr));
+    const uint8_t* startAddr = data.data() + sizeof(uint8_t);
+    size_t vecNum = *(reinterpret_cast<const size_t*>(startAddr));
     startAddr += sizeof(size_t);
 
     std::vector<uint8_t> vec;
     vec.resize(vecNum);
     for (size_t i = 0; i < vecNum; i++) {
-        uint8_t element = *(reinterpret_cast<const uint8_t *>(startAddr));
+        uint8_t element = *(reinterpret_cast<const uint8_t*>(startAddr));
         vec[i] = element;
         startAddr += sizeof(uint8_t);
     }
     return std::make_pair(E_OK, PreferencesValue(vec));
 }
 
-std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingVecDouble(const std::vector<uint8_t> &data)
+std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingVecDouble(const std::vector<uint8_t>& data)
 {
-    const uint8_t *startAddr = data.data() + sizeof(uint8_t);
-    size_t vecNum = *(reinterpret_cast<const size_t *>(startAddr));
+    const uint8_t* startAddr = data.data() + sizeof(uint8_t);
+    size_t vecNum = *(reinterpret_cast<const size_t*>(startAddr));
     startAddr += sizeof(size_t);
 
     std::vector<double> vec;
     vec.resize(vecNum);
     for (size_t i = 0; i < vecNum; i++) {
-        double element = *(reinterpret_cast<const double *>(startAddr));
+        double element = *(reinterpret_cast<const double*>(startAddr));
         vec[i] = element;
         startAddr += sizeof(double);
     }
     return std::make_pair(E_OK, PreferencesValue(vec));
 }
 
-std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingVecBool(const std::vector<uint8_t> &data)
+std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingVecBool(const std::vector<uint8_t>& data)
 {
-    const uint8_t *startAddr = data.data() + sizeof(uint8_t);
-    size_t vecNum = *(reinterpret_cast<const size_t *>(startAddr));
+    const uint8_t* startAddr = data.data() + sizeof(uint8_t);
+    size_t vecNum = *(reinterpret_cast<const size_t*>(startAddr));
     startAddr += sizeof(size_t);
 
     std::vector<bool> vec;
     vec.resize(vecNum);
     for (size_t i = 0; i < vecNum; i++) {
-        bool element = *(reinterpret_cast<const bool *>(startAddr));
+        bool element = *(reinterpret_cast<const bool*>(startAddr));
         vec[i] = element;
         startAddr += sizeof(bool);
     }
     return std::make_pair(E_OK, PreferencesValue(vec));
 }
 
-std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingVecBigInt(const std::vector<uint8_t> &data)
+std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingVecBigInt(const std::vector<uint8_t>& data)
 {
-    const uint8_t *startAddr = data.data() + sizeof(uint8_t);
-    size_t vecNum = *(reinterpret_cast<const size_t *>(startAddr));
+    const uint8_t* startAddr = data.data() + sizeof(uint8_t);
+    size_t vecNum = *(reinterpret_cast<const size_t*>(startAddr));
     startAddr += sizeof(size_t);
 
-    int64_t sign = *(reinterpret_cast<const int64_t *>(startAddr));
+    int64_t sign = *(reinterpret_cast<const int64_t*>(startAddr));
     startAddr += sizeof(int64_t);
 
     std::vector<uint64_t> vec;
     vec.resize(vecNum);
     for (size_t i = 0; i < vecNum; i++) {
-        uint64_t element = *(reinterpret_cast<const uint64_t *>(startAddr));
+        uint64_t element = *(reinterpret_cast<const uint64_t*>(startAddr));
         vec[i] = element;
         startAddr += sizeof(uint64_t);
     }
@@ -600,8 +599,8 @@ std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingVecBigInt(
     return std::make_pair(E_OK, PreferencesValue(bigIntValue));
 }
 
-std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingBasicArrayValue(const uint8_t type,
-    const std::vector<uint8_t> &data)
+std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingBasicArrayValue(
+    const uint8_t type, const std::vector<uint8_t>& data)
 {
     switch (type) {
         case UINT8_ARRAY_TYPE:
@@ -622,7 +621,7 @@ std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingBasicArray
     return std::make_pair(E_INVALID_ARGS, PreferencesValue(0));
 }
 
-std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingPreferenceValue(const std::vector<uint8_t> &data)
+std::pair<int, PreferencesValue> PreferencesValueParcel::UnmarshallingPreferenceValue(const std::vector<uint8_t>& data)
 {
     PreferencesValue value(0);
     if (data.empty()) {

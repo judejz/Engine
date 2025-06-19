@@ -52,7 +52,7 @@ struct DeviceItem {
     std::string ToString() const;
 };
 typedef std::vector<DeviceItem> DeviceItems;
-DeviceItems DataInit(const std::string &fileData, bool logStatus);
+DeviceItems DataInit(const std::string& fileData, bool logStatus);
 } // namespace MMI
 } // namespace OHOS
 #endif // INPUT_PARSE_H

@@ -30,7 +30,7 @@ public:
     int32_t minVal;
     int32_t maxVal;
     CodecRange() : minVal(0), maxVal(0) {}
-    CodecRange(const int32_t &min, const int32_t &max)
+    CodecRange(const int32_t& min, const int32_t& max)
     {
         if (min <= max) {
             this->minVal = min;
@@ -41,18 +41,17 @@ public:
         }
     }
 
-    CodecRange Create(const int32_t &min, const int32_t &max)
+    CodecRange Create(const int32_t& min, const int32_t& max)
     {
         return CodecRange(min, max);
     }
 
-    bool Marshalling(Parcel &parcel) const
+    bool Marshalling(Parcel& parcel) const
     {
-        return parcel.WriteInt32(minVal)
-            && parcel.WriteInt32(maxVal);
+        return parcel.WriteInt32(minVal) && parcel.WriteInt32(maxVal);
     }
 
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         minVal = parcel.ReadInt32();
         maxVal = parcel.ReadInt32();
@@ -70,7 +69,7 @@ public:
     CodecRange channels;
     std::vector<int32_t> sampleRate;
 
-    bool Marshalling(Parcel &parcel) const
+    bool Marshalling(Parcel& parcel) const
     {
         if (!parcel.WriteString(mimeType)) {
             return false;
@@ -78,16 +77,15 @@ public:
         if (!parcel.WriteString(type)) {
             return false;
         }
-        if (!(bitrate.Marshalling(parcel) && frameRate.Marshalling(parcel)
-            && width.Marshalling(parcel) && height.Marshalling(parcel)
-            && channels.Marshalling(parcel))) {
+        if (!(bitrate.Marshalling(parcel) && frameRate.Marshalling(parcel) && width.Marshalling(parcel) &&
+                height.Marshalling(parcel) && channels.Marshalling(parcel))) {
             return false;
         }
         size_t size = sampleRate.size();
         if (!parcel.WriteUint64(size)) {
             return false;
         }
-        for (const auto &i : sampleRate) {
+        for (const auto& i : sampleRate) {
             if (!parcel.WriteInt32(i)) {
                 return false;
             }
@@ -95,7 +93,7 @@ public:
         return true;
     }
 
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         mimeType = parcel.ReadString();
         type = parcel.ReadString();

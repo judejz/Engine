@@ -20,8 +20,8 @@
 
 namespace OHOS {
 namespace MMI {
-int32_t ProcessingGamePadDevice::TransformJsonDataToInputData(const DeviceItem &originalEvent,
-    InputEventArray &inputEventArray)
+int32_t ProcessingGamePadDevice::TransformJsonDataToInputData(
+    const DeviceItem& originalEvent, InputEventArray& inputEventArray)
 {
     CALL_DEBUG_ENTER;
     if (originalEvent.events.empty()) {
@@ -37,10 +37,10 @@ int32_t ProcessingGamePadDevice::TransformJsonDataToInputData(const DeviceItem &
     return RET_OK;
 }
 
-void ProcessingGamePadDevice::TransformPadEventToInputEvent(const std::vector<DeviceEvent>& inputData,
-                                                            InputEventArray& inputEventArray)
+void ProcessingGamePadDevice::TransformPadEventToInputEvent(
+    const std::vector<DeviceEvent>& inputData, InputEventArray& inputEventArray)
 {
-    for (const auto &item : inputData) {
+    for (const auto& item : inputData) {
         if (item.eventType.empty()) {
             MMI_HILOGW("Not find eventType");
             return;
@@ -97,7 +97,7 @@ void ProcessingGamePadDevice::TransformRocker1Event(const DeviceEvent& padEvent,
         return;
     }
     std::string direction = padEvent.direction;
-    for (const auto &item : padEvent.event) {
+    for (const auto& item : padEvent.event) {
         uint32_t value;
         if (direction == "left") {
             value = ~item + 1;
@@ -213,7 +213,7 @@ void ProcessingGamePadDevice::TransformDirectionKeyEvent(const DeviceEvent& padE
         SetSynReport(inputEventArray);
         SetEvAbsHat0Y(inputEventArray, padEvent.blockTime, 0);
         SetSynReport(inputEventArray);
-    }  else {
+    } else {
         MMI_HILOGW("Unknown direction type");
     }
 }

@@ -20,13 +20,12 @@
 #include "surface_buffer.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_METADATA,
-                                               "AVMetadataHelperServiceProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_METADATA, "AVMetadataHelperServiceProxy" };
 }
 
 namespace OHOS {
 namespace Media {
-AVMetadataHelperServiceProxy::AVMetadataHelperServiceProxy(const sptr<IRemoteObject> &impl)
+AVMetadataHelperServiceProxy::AVMetadataHelperServiceProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardAVMetadataHelperService>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -47,13 +46,13 @@ int32_t AVMetadataHelperServiceProxy::DestroyStub()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(DESTROY, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "DestroyStub failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "DestroyStub failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t AVMetadataHelperServiceProxy::SetSource(const std::string &uri, int32_t usage)
+int32_t AVMetadataHelperServiceProxy::SetSource(const std::string& uri, int32_t usage)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -66,8 +65,7 @@ int32_t AVMetadataHelperServiceProxy::SetSource(const std::string &uri, int32_t 
     (void)data.WriteInt32(usage);
 
     int error = Remote()->SendRequest(SET_URI_SOURCE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "SetSource failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -87,13 +85,12 @@ int32_t AVMetadataHelperServiceProxy::SetSource(int32_t fd, int64_t offset, int6
     (void)data.WriteInt32(usage);
 
     int error = Remote()->SendRequest(SET_FD_SOURCE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "SetSource failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t AVMetadataHelperServiceProxy::SetSource(const sptr<IRemoteObject> &object)
+int32_t AVMetadataHelperServiceProxy::SetSource(const sptr<IRemoteObject>& object)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -104,13 +101,12 @@ int32_t AVMetadataHelperServiceProxy::SetSource(const sptr<IRemoteObject> &objec
 
     (void)data.WriteRemoteObject(object);
     int32_t error = Remote()->SendRequest(SET_MEDIA_DATA_SRC_OBJ, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "SetSource failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t AVMetadataHelperServiceProxy::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t AVMetadataHelperServiceProxy::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -121,8 +117,8 @@ int32_t AVMetadataHelperServiceProxy::SetListenerObject(const sptr<IRemoteObject
 
     (void)data.WriteRemoteObject(object);
     int32_t error = Remote()->SendRequest(SET_LISTENER_OBJ, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetListenerObject failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetListenerObject failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -139,8 +135,7 @@ std::string AVMetadataHelperServiceProxy::ResolveMetadata(int32_t key)
     (void)data.WriteInt32(key);
 
     int error = Remote()->SendRequest(RESOLVE_METADATA, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, "",
-        "ResolveMetadata failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, "", "ResolveMetadata failed, error: %{public}d", error);
 
     return reply.ReadString();
 }
@@ -157,8 +152,7 @@ std::shared_ptr<Meta> AVMetadataHelperServiceProxy::GetAVMetadata()
     CHECK_AND_RETURN_RET_LOG(token, metadata, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(GET_AVMETADATA, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, metadata,
-        "GetAVMetadata failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, metadata, "GetAVMetadata failed, error: %{public}d", error);
 
     bool ret = true;
     std::string key = reply.ReadString();
@@ -188,8 +182,7 @@ std::unordered_map<int32_t, std::string> AVMetadataHelperServiceProxy::ResolveMe
     CHECK_AND_RETURN_RET_LOG(token, metadata, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(RESOLVE_METADATA_MAP, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, metadata,
-        "ResolveMetadataMap failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, metadata, "ResolveMetadataMap failed, error: %{public}d", error);
 
     std::vector<int32_t> key;
     (void)reply.ReadInt32Vector(&key);
@@ -218,14 +211,13 @@ std::shared_ptr<AVSharedMemory> AVMetadataHelperServiceProxy::FetchArtPicture()
     CHECK_AND_RETURN_RET_LOG(token, nullptr, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(FETCH_ALBUM_COVER, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, nullptr,
-        "FetchArtPicture failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, nullptr, "FetchArtPicture failed, error: %{public}d", error);
 
     return ReadAVSharedMemoryFromParcel(reply);
 }
 
-std::shared_ptr<AVBuffer> AVMetadataHelperServiceProxy::FetchFrameYuv(int64_t timeUs, int32_t option,
-                                                                      const OutputConfiguration &param)
+std::shared_ptr<AVBuffer> AVMetadataHelperServiceProxy::FetchFrameYuv(
+    int64_t timeUs, int32_t option, const OutputConfiguration& param)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -249,8 +241,8 @@ std::shared_ptr<AVBuffer> AVMetadataHelperServiceProxy::FetchFrameYuv(int64_t ti
     return ret ? avBuffer : nullptr;
 }
 
-std::shared_ptr<AVSharedMemory> AVMetadataHelperServiceProxy::FetchFrameAtTime(int64_t timeUs,
-    int32_t option, const OutputConfiguration &param)
+std::shared_ptr<AVSharedMemory> AVMetadataHelperServiceProxy::FetchFrameAtTime(
+    int64_t timeUs, int32_t option, const OutputConfiguration& param)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -266,8 +258,7 @@ std::shared_ptr<AVSharedMemory> AVMetadataHelperServiceProxy::FetchFrameAtTime(i
     (void)data.WriteInt32(static_cast<int32_t>(param.colorFormat));
 
     int error = Remote()->SendRequest(FETCH_FRAME_AT_TIME, data, reply, opt);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, nullptr,
-        "FetchFrameAtTime failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, nullptr, "FetchFrameAtTime failed, error: %{public}d", error);
 
     return ReadAVSharedMemoryFromParcel(reply);
 }
@@ -295,13 +286,13 @@ int32_t AVMetadataHelperServiceProxy::SetHelperCallback()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = Remote()->SendRequest(SET_CALLBACK, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetHelperCallback failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetHelperCallback failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t AVMetadataHelperServiceProxy::GetTimeByFrameIndex(uint32_t index, uint64_t &time)
+int32_t AVMetadataHelperServiceProxy::GetTimeByFrameIndex(uint32_t index, uint64_t& time)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -313,13 +304,13 @@ int32_t AVMetadataHelperServiceProxy::GetTimeByFrameIndex(uint32_t index, uint64
     (void)data.WriteUint32(index);
 
     int32_t error = Remote()->SendRequest(GET_TIME_BY_FRAME_INDEX, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetTimeByFrameIndex failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetTimeByFrameIndex failed, error: %{public}d", error);
     time = reply.ReadUint64();
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServiceProxy::GetFrameIndexByTime(uint64_t time, uint32_t &index)
+int32_t AVMetadataHelperServiceProxy::GetFrameIndexByTime(uint64_t time, uint32_t& index)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -331,11 +322,10 @@ int32_t AVMetadataHelperServiceProxy::GetFrameIndexByTime(uint64_t time, uint32_
     (void)data.WriteUint64(time);
 
     int32_t error = Remote()->SendRequest(GET_FRAME_INDEX_BY_TIME, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetFrameIndexByTime failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetFrameIndexByTime failed, error: %{public}d", error);
     index = reply.ReadUint32();
     return MSERR_OK;
 }
 } // namespace Media
 } // namespace OHOS
-

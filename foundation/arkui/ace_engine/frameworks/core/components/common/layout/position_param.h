@@ -36,7 +36,7 @@ struct PositionParam {
     std::pair<AnimatableDimension, bool> right = { AnimatableDimension(0.0, DimensionUnit::PX), false };
     std::pair<AnimatableDimension, bool> top = { AnimatableDimension(0.0, DimensionUnit::PX), false };
     std::pair<AnimatableDimension, bool> bottom = { AnimatableDimension(0.0, DimensionUnit::PX), false };
-    std::pair<Dimension, Dimension> anchor = {0.0_px, 0.0_px};
+    std::pair<Dimension, Dimension> anchor = { 0.0_px, 0.0_px };
     PositionType type = PositionType::PTRELATIVE;
 };
 
@@ -101,7 +101,7 @@ struct AlignRule {
         HorizontalAlign horizontal;
         VerticalAlign vertical;
     };
-    
+
     bool operator==(const AlignRule& right) const
     {
         return ((this->anchor == right.anchor) && (this->vertical == right.vertical) &&
@@ -137,8 +137,8 @@ struct GuidelineInfo {
 
     bool operator==(const GuidelineInfo& right) const
     {
-        return ((this->id == right.id) && (this->direction == right.direction) &&
-                (this->start == right.start) && (this->end == right.end));
+        return ((this->id == right.id) && (this->direction == right.direction) && (this->start == right.start) &&
+                (this->end == right.end));
     }
 };
 

@@ -64,8 +64,8 @@ public:
 
     void PaintDivider(PaintWrapper* paintWrapper, RSCanvas& canvas);
 
-    void UpdateDividerList(const DividerGroupInfo& dividerInfo,
-        DividerPainter dividerPainter, OffsetF paddingOffset, RSCanvas& canvas);
+    void UpdateDividerList(
+        const DividerGroupInfo& dividerInfo, DividerPainter dividerPainter, OffsetF paddingOffset, RSCanvas& canvas);
 
 private:
     V2::ItemDivider divider_;

@@ -158,8 +158,8 @@ std::string EventUtilTest::GetEventDump()
     std::string str = "";
     if (strEventDump_.empty()) {
         MMI_HILOGD("Waiting for an event to fire");
-        if (conditionVariable_.wait_for(uniqueLock,
-            std::chrono::milliseconds(TIME_WAIT_FOR_EVENT)) == std::cv_status::timeout) {
+        if (conditionVariable_.wait_for(uniqueLock, std::chrono::milliseconds(TIME_WAIT_FOR_EVENT)) ==
+            std::cv_status::timeout) {
             MMI_HILOGD("Timeout");
             return str;
         }
@@ -198,40 +198,32 @@ std::string EventUtilTest::DumpInputEvent(const std::shared_ptr<PointerEvent>& p
         str += std::to_string(buff);
     }
     ostream << "ClientMsgHandler: in OnPointerEvent"
-         << ",EventType:" << pointerEvent->GetEventType()
-         << ",ActionTime:" << pointerEvent->GetActionTime()
-         << ",Action:" << pointerEvent->GetAction()
-         << ",ActionStartTime:" << pointerEvent->GetActionStartTime()
-         << ",Flag:" << pointerEvent->GetFlag()
-         << ",PointerAction:" << pointerEvent->DumpPointerAction()
-         << ",SourceType:" << pointerEvent->DumpSourceType()
-         << ",ButtonId:" << pointerEvent->GetButtonId()
-         << ",DeviceId:" << pointerEvent->GetDeviceId()
-         << ",VerticalAxisValue:" << std::fixed << std::setprecision(precision)
-         << pointerEvent->GetAxisValue(PointerEvent::AXIS_TYPE_SCROLL_VERTICAL)
-         << ",HorizontalAxisValue:" << std::fixed << std::setprecision(precision)
-         << pointerEvent->GetAxisValue(PointerEvent::AXIS_TYPE_SCROLL_HORIZONTAL)
-         <<",BufferCount:" << buffer.size()
-         <<",Buffer:" << str.c_str();
-    for (const auto &pointerId : pointerIds) {
+            << ",EventType:" << pointerEvent->GetEventType() << ",ActionTime:" << pointerEvent->GetActionTime()
+            << ",Action:" << pointerEvent->GetAction() << ",ActionStartTime:" << pointerEvent->GetActionStartTime()
+            << ",Flag:" << pointerEvent->GetFlag() << ",PointerAction:" << pointerEvent->DumpPointerAction()
+            << ",SourceType:" << pointerEvent->DumpSourceType() << ",ButtonId:" << pointerEvent->GetButtonId()
+            << ",DeviceId:" << pointerEvent->GetDeviceId() << ",VerticalAxisValue:" << std::fixed
+            << std::setprecision(precision) << pointerEvent->GetAxisValue(PointerEvent::AXIS_TYPE_SCROLL_VERTICAL)
+            << ",HorizontalAxisValue:" << std::fixed << std::setprecision(precision)
+            << pointerEvent->GetAxisValue(PointerEvent::AXIS_TYPE_SCROLL_HORIZONTAL) << ",BufferCount:" << buffer.size()
+            << ",Buffer:" << str.c_str();
+    for (const auto& pointerId : pointerIds) {
         PointerEvent::PointerItem item;
         if (!pointerEvent->GetPointerItem(pointerId, item)) {
             MMI_HILOGE("Invalid pointer:%{public}d.", pointerId);
             return ostream.str();
         }
-        ostream << ",pointerId:" << pointerId << ",DownTime:" << item.GetDownTime()
-            << ",IsPressed:" << std::boolalpha << item.IsPressed()
-            << ",DisplayX:" << item.GetDisplayX() << ",DisplayY:" << item.GetDisplayY()
-            << ",Width:" << item.GetWidth() << ",Height:" << item.GetHeight()
-            << ",TiltX:" << std::fixed << std::setprecision(precision) << item.GetTiltX()
-            << ",TiltY:" << std::fixed << std::setprecision(precision) << item.GetTiltY()
-            << ",ToolDisplayX:" << item.GetToolDisplayX() << ",ToolDisplayY:" << item.GetToolDisplayY()
-            << ",ToolWindowX:" << item.GetToolWindowX() << ",ToolWindowY:" << item.GetToolWindowY()
-            << ",ToolWidth:" << item.GetToolWidth() << ",ToolHeight:" << item.GetToolHeight()
-            << ",Pressure:" << item.GetPressure() << ",ToolType:" << item.GetToolType()
-            << ",LongAxis:" << item.GetLongAxis() << ",ShortAxis:" << item.GetShortAxis()
-            << ",DeviceId:" << item.GetDeviceId() << ",RawDx:" << item.GetRawDx()
-            << ",RawDy:" << item.GetRawDy();
+        ostream << ",pointerId:" << pointerId << ",DownTime:" << item.GetDownTime() << ",IsPressed:" << std::boolalpha
+                << item.IsPressed() << ",DisplayX:" << item.GetDisplayX() << ",DisplayY:" << item.GetDisplayY()
+                << ",Width:" << item.GetWidth() << ",Height:" << item.GetHeight() << ",TiltX:" << std::fixed
+                << std::setprecision(precision) << item.GetTiltX() << ",TiltY:" << std::fixed
+                << std::setprecision(precision) << item.GetTiltY() << ",ToolDisplayX:" << item.GetToolDisplayX()
+                << ",ToolDisplayY:" << item.GetToolDisplayY() << ",ToolWindowX:" << item.GetToolWindowX()
+                << ",ToolWindowY:" << item.GetToolWindowY() << ",ToolWidth:" << item.GetToolWidth()
+                << ",ToolHeight:" << item.GetToolHeight() << ",Pressure:" << item.GetPressure()
+                << ",ToolType:" << item.GetToolType() << ",LongAxis:" << item.GetLongAxis()
+                << ",ShortAxis:" << item.GetShortAxis() << ",DeviceId:" << item.GetDeviceId()
+                << ",RawDx:" << item.GetRawDx() << ",RawDy:" << item.GetRawDy();
     }
 
     return ostream.str();
@@ -241,22 +233,18 @@ std::string EventUtilTest::DumpInputEvent(const std::shared_ptr<KeyEvent>& keyEv
 {
     std::ostringstream strm;
     strm << "InputManagerTest: in OnKeyEvent"
-         << ", KeyCode:" << keyEvent->GetKeyCode()
-         << ", ActionTime:" << keyEvent->GetActionTime()
-         << ", Action:" << keyEvent->GetAction()
-         << ", ActionStartTime:" << keyEvent->GetActionStartTime()
-         << ", EventType:" << keyEvent->GetEventType()
-         << ", KeyAction:" << keyEvent->GetKeyAction();
+         << ", KeyCode:" << keyEvent->GetKeyCode() << ", ActionTime:" << keyEvent->GetActionTime()
+         << ", Action:" << keyEvent->GetAction() << ", ActionStartTime:" << keyEvent->GetActionStartTime()
+         << ", EventType:" << keyEvent->GetEventType() << ", KeyAction:" << keyEvent->GetKeyAction();
     std::vector<int32_t> pressedKeys = keyEvent->GetPressedKeys();
-    for (const int32_t &key : pressedKeys) {
+    for (const int32_t& key : pressedKeys) {
         std::optional<KeyEvent::KeyItem> keyItem = keyEvent->GetKeyItem(key);
         if (!keyItem) {
             MMI_HILOGE("keyItem is nullopt");
             return "";
         }
-        strm << ", KeyCode:" << keyItem->GetKeyCode()
-            << ", DeviceId:" << keyItem->GetDeviceId()
-            << ", Unicode:" << keyItem->GetUnicode();
+        strm << ", KeyCode:" << keyItem->GetKeyCode() << ", DeviceId:" << keyItem->GetDeviceId()
+             << ", Unicode:" << keyItem->GetUnicode();
     }
     return strm.str();
 }

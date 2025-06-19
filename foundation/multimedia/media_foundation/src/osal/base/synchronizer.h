@@ -27,12 +27,10 @@
 
 namespace OHOS {
 namespace Media {
-template <typename SyncIdType, typename ResultType = void>
+template<typename SyncIdType, typename ResultType = void>
 class Synchronizer {
 public:
-    explicit Synchronizer(std::string name) : name_(std::move(name))
-    {
-    }
+    explicit Synchronizer(std::string name) : name_(std::move(name)) {}
 
     Synchronizer(const Synchronizer<SyncIdType, ResultType>&) = delete;
 
@@ -42,8 +40,7 @@ public:
 
     void Wait(SyncIdType syncId, const std::function<void()>& asyncOps)
     {
-        MEDIA_LOG_I("Synchronizer " PUBLIC_LOG_S " Wait for " PUBLIC_LOG_D32,
-                    name_.c_str(), static_cast<int>(syncId));
+        MEDIA_LOG_I("Synchronizer " PUBLIC_LOG_S " Wait for " PUBLIC_LOG_D32, name_.c_str(), static_cast<int>(syncId));
         if (asyncOps) {
             OSAL::ScopedLock lock(mutex_);
             waitSet_.insert(syncId);
@@ -56,7 +53,7 @@ public:
     bool WaitFor(SyncIdType syncId, const std::function<void()>& asyncOps, int timeoutMs)
     {
         MEDIA_LOG_I("Synchronizer " PUBLIC_LOG_S " Wait for " PUBLIC_LOG_D32 ", timeout: " PUBLIC_LOG_D32,
-                    name_.c_str(), static_cast<int>(syncId), timeoutMs);
+            name_.c_str(), static_cast<int>(syncId), timeoutMs);
         if (!asyncOps) {
             return false;
         }
@@ -74,8 +71,7 @@ public:
 
     void Wait(SyncIdType syncId, const std::function<void()>& asyncOps, ResultType& result)
     {
-        MEDIA_LOG_I("Synchronizer " PUBLIC_LOG_S " Wait for " PUBLIC_LOG_D32,
-                    name_.c_str(), static_cast<int>(syncId));
+        MEDIA_LOG_I("Synchronizer " PUBLIC_LOG_S " Wait for " PUBLIC_LOG_D32, name_.c_str(), static_cast<int>(syncId));
         if (asyncOps) {
             OSAL::ScopedLock lock(mutex_);
             waitSet_.insert(syncId);
@@ -89,7 +85,7 @@ public:
     bool WaitFor(SyncIdType syncId, const std::function<bool()>& asyncOps, int timeoutMs, ResultType& result)
     {
         MEDIA_LOG_I("Synchronizer " PUBLIC_LOG_S " Wait for " PUBLIC_LOG_D32 ", timeout: " PUBLIC_LOG_D32,
-                    name_.c_str(), static_cast<int>(syncId), timeoutMs);
+            name_.c_str(), static_cast<int>(syncId), timeoutMs);
         if (!asyncOps) {
             return false;
         }
@@ -104,7 +100,7 @@ public:
             result = syncMap_[syncId];
             syncMap_.erase(syncId);
             MEDIA_LOG_D("Synchronizer " PUBLIC_LOG_S " Wait for " PUBLIC_LOG_D32 " return.", name_.c_str(),
-                        static_cast<int>(syncId));
+                static_cast<int>(syncId));
         } else {
             waitSet_.erase(syncId);
         }
@@ -113,12 +109,11 @@ public:
 
     void Notify(SyncIdType syncId, ResultType result = ResultType())
     {
-        MEDIA_LOG_I("Synchronizer " PUBLIC_LOG_S " Notify: " PUBLIC_LOG_D32,
-                    name_.c_str(), static_cast<int>(syncId));
+        MEDIA_LOG_I("Synchronizer " PUBLIC_LOG_S " Notify: " PUBLIC_LOG_D32, name_.c_str(), static_cast<int>(syncId));
         OSAL::ScopedLock lock(mutex_);
         if (waitSet_.find(syncId) != waitSet_.end()) {
             waitSet_.erase(syncId);
-            syncMap_.insert({syncId, result});
+            syncMap_.insert({ syncId, result });
             cv_.NotifyAll();
         }
     }

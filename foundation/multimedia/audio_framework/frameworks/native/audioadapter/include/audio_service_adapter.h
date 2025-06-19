@@ -48,7 +48,7 @@ public:
      *
      * @param cb callback reference for AudioServiceAdapterCallback class
      * @return Returns instance of class that extends AudioServiceAdapter
-    */
+     */
     static std::unique_ptr<AudioServiceAdapter> CreateAudioAdapter(std::unique_ptr<AudioServiceAdapterCallback> cb);
 
     /**
@@ -148,7 +148,7 @@ public:
      * @return Returns {@link SUCCESS} if suspend is success; returns an error code
      * defined in {@link audio_errors.h} otherwise.
      */
-    virtual int32_t SuspendAudioDevice(std::string &audioPortName, bool isSuspend) = 0;
+    virtual int32_t SuspendAudioDevice(std::string& audioPortName, bool isSuspend) = 0;
 
     /**
      * @brief mute the device or unmute
@@ -156,7 +156,7 @@ public:
      * @param sinkName Name of the audio sink
      * @return Returns {@link true} if mute is success; returns false otherwise.
      */
-    virtual bool SetSinkMute(const std::string &sinkName, bool isMute, bool isSync = false) = 0;
+    virtual bool SetSinkMute(const std::string& sinkName, bool isMute, bool isSync = false) = 0;
 
     /**
      * @brief returns the list of all sink inputs
@@ -184,8 +184,8 @@ public:
      *
      * @return int32_t the result.
      */
-    virtual int32_t MoveSourceOutputByIndexOrName(uint32_t sourceOutputId,
-        uint32_t sourceIndex, std::string sourceName) = 0;
+    virtual int32_t MoveSourceOutputByIndexOrName(
+        uint32_t sourceOutputId, uint32_t sourceIndex, std::string sourceName) = 0;
 
     /**
      * @brief Move one stream to target sink.
@@ -200,4 +200,4 @@ public:
 };
 } // namespace AudioStandard
 } // namespace OHOS
-#endif  // ST_AUDIO_SERVICE_ADAPTER_H
+#endif // ST_AUDIO_SERVICE_ADAPTER_H

@@ -23,7 +23,7 @@
 namespace OHOS {
 namespace MMI {
 namespace UtilNapiError {
-bool GetApiError(int32_t code, NapiError &codeMsg)
+bool GetApiError(int32_t code, NapiError& codeMsg)
 {
     auto iter = NAPI_ERRORS.find(code);
     if (iter == NAPI_ERRORS.end()) {

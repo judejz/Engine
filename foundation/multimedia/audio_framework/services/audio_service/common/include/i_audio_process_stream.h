@@ -27,7 +27,7 @@ class IAudioProcessStream {
 public:
     /**
      * Get buffer of client for AudioEndpoint.
-    */
+     */
     virtual std::shared_ptr<OHAudioBuffer> GetStreamBuffer() = 0;
 
     virtual AudioStreamInfo GetStreamInfo() = 0;
@@ -40,7 +40,7 @@ public:
 
     virtual AppInfo GetAppInfo() = 0;
 
-    virtual BufferDesc &GetConvertedBuffer() = 0;
+    virtual BufferDesc& GetConvertedBuffer() = 0;
 
     virtual ~IAudioProcessStream() = default;
 };

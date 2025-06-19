@@ -16,8 +16,8 @@
 
 #include "db_errno.h"
 namespace DistributedDB {
-int CloudLocker::BuildCloudLock(const AfterBuildAction &buildAction, const BeforeFinalize &finalize,
-    std::shared_ptr<CloudLocker> &locker)
+int CloudLocker::BuildCloudLock(
+    const AfterBuildAction& buildAction, const BeforeFinalize& finalize, std::shared_ptr<CloudLocker>& locker)
 {
     locker = std::make_shared<CloudLocker>();
     int errCode = buildAction();
@@ -35,4 +35,4 @@ CloudLocker::~CloudLocker()
         finalize_();
     }
 }
-}
+} // namespace DistributedDB

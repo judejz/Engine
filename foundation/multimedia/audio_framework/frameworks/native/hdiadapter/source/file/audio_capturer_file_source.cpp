@@ -30,9 +30,7 @@ using namespace std;
 
 namespace OHOS {
 namespace AudioStandard {
-AudioCapturerFileSource::AudioCapturerFileSource()
-{
-}
+AudioCapturerFileSource::AudioCapturerFileSource() {}
 
 AudioCapturerFileSource::~AudioCapturerFileSource()
 {
@@ -44,7 +42,7 @@ int32_t AudioCapturerFileSource::SetVolume(float left, float right)
     return SUCCESS;
 }
 
-int32_t AudioCapturerFileSource::GetVolume(float &left, float &right)
+int32_t AudioCapturerFileSource::GetVolume(float& left, float& right)
 {
     return SUCCESS;
 }
@@ -54,7 +52,7 @@ int32_t AudioCapturerFileSource::SetMute(bool isMute)
     return SUCCESS;
 }
 
-int32_t AudioCapturerFileSource::GetMute(bool &isMute)
+int32_t AudioCapturerFileSource::GetMute(bool& isMute)
 {
     return SUCCESS;
 }
@@ -64,7 +62,7 @@ int32_t AudioCapturerFileSource::SetInputRoute(DeviceType inputDevice)
     return SUCCESS;
 }
 
-void AudioCapturerFileSource::RegisterWakeupCloseCallback(IAudioSourceCallback *callback)
+void AudioCapturerFileSource::RegisterWakeupCloseCallback(IAudioSourceCallback* callback)
 {
     AUDIO_WARNING_LOG("RegisterWakeupCloseCallback FAILED");
 }
@@ -74,7 +72,7 @@ void AudioCapturerFileSource::RegisterAudioCapturerSourceCallback(std::unique_pt
     AUDIO_WARNING_LOG("RegisterAudioCapturerSourceCallback FAILED");
 }
 
-void AudioCapturerFileSource::RegisterParameterCallback(IAudioSourceCallback *callback)
+void AudioCapturerFileSource::RegisterParameterCallback(IAudioSourceCallback* callback)
 {
     AUDIO_WARNING_LOG("RegisterParameterCallback in file mode is not supported!");
 }
@@ -129,16 +127,16 @@ void AudioCapturerFileSource::DeInit()
     capturerInited_ = false;
 }
 
-int32_t AudioCapturerFileSource::Init(const IAudioSourceAttr &attr)
+int32_t AudioCapturerFileSource::Init(const IAudioSourceAttr& attr)
 {
-    const char *filePath = attr.filePath;
-    char realPath[PATH_MAX + 1] = {0x00};
+    const char* filePath = attr.filePath;
+    char realPath[PATH_MAX + 1] = { 0x00 };
     std::string sourceFilePath(filePath);
     std::string rootPath;
     std::string fileName;
 
     auto pos = sourceFilePath.rfind("/");
-    if (pos!= std::string::npos) {
+    if (pos != std::string::npos) {
         rootPath = sourceFilePath.substr(0, pos);
         fileName = sourceFilePath.substr(pos);
     }
@@ -154,7 +152,7 @@ int32_t AudioCapturerFileSource::Init(const IAudioSourceAttr &attr)
     return SUCCESS;
 }
 
-int32_t AudioCapturerFileSource::CaptureFrame(char *frame, uint64_t requestBytes, uint64_t &replyBytes)
+int32_t AudioCapturerFileSource::CaptureFrame(char* frame, uint64_t requestBytes, uint64_t& replyBytes)
 {
     CHECK_AND_RETURN_RET_LOG(filePtr != nullptr, ERROR, "Invalid filePtr!");
 
@@ -188,7 +186,7 @@ float AudioCapturerFileSource::GetMaxAmplitude()
     return 0;
 }
 
-std::string AudioCapturerFileSource::GetAudioParameter(const AudioParamKey key, const std::string &condition)
+std::string AudioCapturerFileSource::GetAudioParameter(const AudioParamKey key, const std::string& condition)
 {
     AUDIO_WARNING_LOG("not supported yet");
     return "";
@@ -200,7 +198,7 @@ int32_t AudioCapturerFileSource::UpdateAppsUid(const int32_t appsUid[PA_MAX_OUTP
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t AudioCapturerFileSource::UpdateAppsUid(const std::vector<int32_t> &appsUid)
+int32_t AudioCapturerFileSource::UpdateAppsUid(const std::vector<int32_t>& appsUid)
 {
     AUDIO_WARNING_LOG("not supported.");
     return ERR_NOT_SUPPORTED;

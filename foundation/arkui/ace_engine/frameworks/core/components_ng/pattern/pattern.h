@@ -36,7 +36,7 @@
 namespace OHOS::Accessibility {
 class AccessibilityElementInfo;
 class AccessibilityEventInfo;
-}
+} // namespace OHOS::Accessibility
 
 namespace OHOS::Ace::NG {
 class AccessibilitySessionAdapter;
@@ -94,7 +94,7 @@ public:
     {
         return false;
     }
-    
+
     virtual bool CheckCustomAvoidKeyboard() const
     {
         return false;
@@ -384,8 +384,9 @@ public:
     virtual void DumpInfo() {}
     virtual void DumpAdvanceInfo() {}
     virtual void DumpViewDataPageNode(RefPtr<ViewDataWrap> viewDataWrap, bool needsRecordData = false) {}
-    virtual void NotifyFillRequestSuccess(RefPtr<ViewDataWrap> viewDataWrap,
-        RefPtr<PageNodeInfoWrap> nodeWrap, AceAutoFillType autoFillType) {}
+    virtual void NotifyFillRequestSuccess(
+        RefPtr<ViewDataWrap> viewDataWrap, RefPtr<PageNodeInfoWrap> nodeWrap, AceAutoFillType autoFillType)
+    {}
     virtual void NotifyFillRequestFailed(int32_t errCode, const std::string& fillContent = "", bool isPopup = false) {}
     virtual bool CheckAutoSave()
     {
@@ -516,14 +517,18 @@ public:
         return -1;
     }
 
-    virtual void SearchExtensionElementInfoByAccessibilityId(int64_t elementId, int32_t mode,
-        int64_t baseParent, std::list<Accessibility::AccessibilityElementInfo>& output) {}
-    virtual void SearchElementInfosByText(int64_t elementId, const std::string& text,
-        int64_t baseParent, std::list<Accessibility::AccessibilityElementInfo>& output) {}
-    virtual void FindFocusedElementInfo(int64_t elementId, int32_t focusType,
-        int64_t baseParent, Accessibility::AccessibilityElementInfo& output) {}
-    virtual void FocusMoveSearch(int64_t elementId, int32_t direction,
-        int64_t baseParent, Accessibility::AccessibilityElementInfo& output) {}
+    virtual void SearchExtensionElementInfoByAccessibilityId(
+        int64_t elementId, int32_t mode, int64_t baseParent, std::list<Accessibility::AccessibilityElementInfo>& output)
+    {}
+    virtual void SearchElementInfosByText(int64_t elementId, const std::string& text, int64_t baseParent,
+        std::list<Accessibility::AccessibilityElementInfo>& output)
+    {}
+    virtual void FindFocusedElementInfo(
+        int64_t elementId, int32_t focusType, int64_t baseParent, Accessibility::AccessibilityElementInfo& output)
+    {}
+    virtual void FocusMoveSearch(
+        int64_t elementId, int32_t direction, int64_t baseParent, Accessibility::AccessibilityElementInfo& output)
+    {}
     virtual bool TransferExecuteAction(
         int64_t elementId, const std::map<std::string, std::string>& actionArguments, int32_t action, int64_t offset)
     {
@@ -577,8 +582,8 @@ public:
         return longPressCallback;
     }
 
-    virtual void OnAttachContext(PipelineContext *context) {}
-    virtual void OnDetachContext(PipelineContext *context) {}
+    virtual void OnAttachContext(PipelineContext* context) {}
+    virtual void OnDetachContext(PipelineContext* context) {}
     virtual void SetFrameRateRange(const RefPtr<FrameRateRange>& rateRange, SwiperDynamicSyncSceneType type) {}
 
     void CheckLocalized()
@@ -617,7 +622,7 @@ public:
     {
         return RectF();
     }
-    
+
     virtual void NotifyDataChange(int32_t index, int32_t count) {};
 
     virtual bool TriggerAutoSaveWhenInvisible()

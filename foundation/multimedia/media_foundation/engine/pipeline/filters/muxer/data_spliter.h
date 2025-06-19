@@ -66,10 +66,10 @@ protected:
     static const size_t DEFAULT_MAX_OUTPUT_SIZE = 0;
     std::shared_ptr<Filter> nextFilter_ {};
     std::shared_ptr<Plugin::Muxer> muxer_ {};
-    size_t maxOutputSize_{DEFAULT_MAX_OUTPUT_SIZE};
-    size_t maxDurationUs_{DEFAULT_MAX_DURATION_US};
+    size_t maxOutputSize_ { DEFAULT_MAX_OUTPUT_SIZE };
+    size_t maxDurationUs_ { DEFAULT_MAX_DURATION_US };
 };
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PIPELINE_DATA_SPLITER_H

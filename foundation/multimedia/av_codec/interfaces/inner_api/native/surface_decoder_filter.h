@@ -37,9 +37,8 @@ public:
     explicit SurfaceDecoderFilter(const std::string& name, FilterType type);
     ~SurfaceDecoderFilter() override;
 
-    void Init(const std::shared_ptr<EventReceiver> &receiver,
-        const std::shared_ptr<FilterCallback> &callback) override;
-    Status Configure(const std::shared_ptr<Meta> &parameter);
+    void Init(const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback) override;
+    Status Configure(const std::shared_ptr<Meta>& parameter);
     Status SetOutputSurface(sptr<Surface> surface);
     Status NotifyNextFilterEos(int64_t pts);
     Status DoPrepare() override;
@@ -51,20 +50,20 @@ public:
     Status DoRelease() override;
     void SetParameter(const std::shared_ptr<Meta>& parameter) override;
     void GetParameter(std::shared_ptr<Meta>& parameter) override;
-    Status LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
+    Status LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
     FilterType GetFilterType();
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue, std::shared_ptr<Meta> &meta);
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta);
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta);
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta);
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta);
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta);
     sptr<AVBufferQueueProducer> GetInputBufferQueue();
 
 protected:
-    Status OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
-    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
+    Status OnLinked(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
+    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
     Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback) override;
 
 private:

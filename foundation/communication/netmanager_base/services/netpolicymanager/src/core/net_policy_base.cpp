@@ -38,7 +38,7 @@ std::shared_ptr<NetsysPolicyWrapper> NetPolicyBase::GetNetsysInst()
     return DelayedSingleton<NetsysPolicyWrapper>::GetInstance();
 }
 
-NetManagerCenter &NetPolicyBase::GetNetCenterInst()
+NetManagerCenter& NetPolicyBase::GetNetCenterInst()
 {
     return NetManagerCenter::GetInstance();
 }
@@ -49,7 +49,7 @@ void NetPolicyBase::SendEvent(int32_t eventId, int64_t delayTime)
     SendEvent(eventId, policyEvent, delayTime);
 }
 
-void NetPolicyBase::SendEvent(int32_t eventId, std::shared_ptr<PolicyEvent> &policyEvent, int64_t delayTime)
+void NetPolicyBase::SendEvent(int32_t eventId, std::shared_ptr<PolicyEvent>& policyEvent, int64_t delayTime)
 {
     policyEvent->eventId = eventId;
     policyEvent->sender = shared_from_this();

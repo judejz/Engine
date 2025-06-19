@@ -30,7 +30,7 @@
 
 extern "C" {
 struct NativeCustomDialogControllerOptions {
-    void(*cancel)();
+    void (*cancel)();
     bool autoCancel;
     int32_t alignment;
     NativeOffset offset;
@@ -47,7 +47,7 @@ struct NativeCustomDialogControllerOptions {
 
 CJ_EXPORT int64_t FfiOHOSAceFrameworkCustomDialogControllerCtor(NativeCustomDialogControllerOptions options);
 CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerBindView(int64_t controllerId, int64_t nativeViewId);
-CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerSetBuilder(int64_t controllerId, void(*builder)());
+CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerSetBuilder(int64_t controllerId, void (*builder)());
 CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerOpen(int64_t id);
 CJ_EXPORT void FfiOHOSAceFrameworkCustomDialogControllerClose(int64_t id);
 }
@@ -74,7 +74,6 @@ public:
     };
 
 private:
-
     NativeView* ownerView_ = nullptr;
     bool isShown_ = false;
     bool pending_ = false;

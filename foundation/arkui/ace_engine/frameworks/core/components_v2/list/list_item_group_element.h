@@ -44,6 +44,7 @@ public:
     void RecycleListItem(size_t index) override;
     size_t TotalCount() override;
     void OnPostFlush() override;
+
 private:
     RefPtr<Element> OnUpdateElement(const RefPtr<Element>& element, const RefPtr<Component>& component) override;
     RefPtr<RenderNode> CreateRenderNode() override;

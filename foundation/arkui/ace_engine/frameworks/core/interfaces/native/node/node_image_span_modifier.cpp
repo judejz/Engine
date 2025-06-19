@@ -137,7 +137,7 @@ void ResetImageSpanBaselineOffset(ArkUINodeHandle node)
     ImageSpanView::SetBaselineOffset(frameNode, DEFAULT_BASELINE_OFFSET);
 }
 
-void SetImageSpanOnComplete(ArkUINodeHandle node, void *callback)
+void SetImageSpanOnComplete(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -156,7 +156,7 @@ void ResetImageSpanOnComplete(ArkUINodeHandle node)
     ImageSpanView::SetOnComplete(frameNode, nullptr);
 }
 
-void SetImageSpanOnError(ArkUINodeHandle node, void *callback)
+void SetImageSpanOnError(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -183,7 +183,7 @@ const ArkUIImageSpanModifier* GetImageSpanModifier()
         SetImageSpanObjectFit, ResetImageSpanObjectFit, GetImageSpanVerticalAlign, GetImageSpanObjectFit,
         SetImageSpanTextBackgroundStyle, ResetImageSpanTextBackgroundStyle, GetImageSpanTextBackgroundStyle,
         SetImageSpanBaselineOffset, ResetImageSpanBaselineOffset, SetImageSpanOnComplete, ResetImageSpanOnComplete,
-        SetImageSpanOnError, ResetImageSpanOnError};
+        SetImageSpanOnError, ResetImageSpanOnError };
     return &modifier;
 }
 
@@ -193,7 +193,7 @@ const CJUIImageSpanModifier* GetCJUIImageSpanModifier()
         SetImageSpanObjectFit, ResetImageSpanObjectFit, GetImageSpanVerticalAlign, GetImageSpanObjectFit,
         SetImageSpanTextBackgroundStyle, ResetImageSpanTextBackgroundStyle, GetImageSpanTextBackgroundStyle,
         SetImageSpanBaselineOffset, ResetImageSpanBaselineOffset, SetImageSpanOnComplete, ResetImageSpanOnComplete,
-        SetImageSpanOnError, ResetImageSpanOnError};
+        SetImageSpanOnError, ResetImageSpanOnError };
     return &modifier;
 }
 } // namespace NodeModifier

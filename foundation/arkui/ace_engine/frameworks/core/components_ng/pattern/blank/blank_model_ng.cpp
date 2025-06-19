@@ -51,7 +51,7 @@ BlankModel* BlankModel::GetInstance()
     return instance_.get();
 }
 } // namespace OHOS::Ace
-    
+
 namespace OHOS::Ace::NG {
 void BlankModelNG::Create()
 {

@@ -21,33 +21,33 @@
 
 namespace OHOS {
 namespace DistributedKVStore {
-    char* MallocCString(const std::string& origin);
-    enum CJErrorCode {
-        CJ_ERROR_PERMISSION_DENIED = 202,
+char* MallocCString(const std::string& origin);
+enum CJErrorCode {
+    CJ_ERROR_PERMISSION_DENIED = 202,
 
-        CJ_ERROR_INVALID_ARGUMENT = 401,
+    CJ_ERROR_INVALID_ARGUMENT = 401,
 
-        CJ_ERROR_OVER_MAX_LIMITS = 15100001,
+    CJ_ERROR_OVER_MAX_LIMITS = 15100001,
 
-        CJ_ERROR_STORE_META_CHANGED = 15100002,
+    CJ_ERROR_STORE_META_CHANGED = 15100002,
 
-        CJ_ERROR_CRYPT_ERROR = 15100003,
+    CJ_ERROR_CRYPT_ERROR = 15100003,
 
-        CJ_ERROR_NOT_FOUND = 15100004,
+    CJ_ERROR_NOT_FOUND = 15100004,
 
-        CJ_ERROR_ALREADY_CLOSED = 15100005,
-    };
+    CJ_ERROR_ALREADY_CLOSED = 15100005,
+};
 
-    enum TypeSymbol {
-        /* Blob's first byte is the blob's data ValueType */
-        STRING = 0,
-        INTEGER = 1,
-        FLOAT = 2,
-        BYTE_ARRAY = 3,
-        BOOLEAN = 4,
-        DOUBLE = 5,
-        INVALID = 255
-    };
-}
-}
+enum TypeSymbol {
+    /* Blob's first byte is the blob's data ValueType */
+    STRING = 0,
+    INTEGER = 1,
+    FLOAT = 2,
+    BYTE_ARRAY = 3,
+    BOOLEAN = 4,
+    DOUBLE = 5,
+    INVALID = 255
+};
+} // namespace DistributedKVStore
+} // namespace OHOS
 #endif

@@ -35,7 +35,7 @@ class AudioFocusParser {
 public:
     AudioFocusParser();
     virtual ~AudioFocusParser();
-    int32_t LoadConfig(std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap);
+    int32_t LoadConfig(std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap);
 
 private:
     static std::map<std::string, AudioFocusType> audioFocusMap;
@@ -43,21 +43,20 @@ private:
     static std::map<std::string, ActionTarget> targetMap;
     static std::map<std::string, InterruptForceType> forceMap;
 
-    void LoadDefaultConfig(std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap);
-    void ParseFocusChildrenMap(xmlNode *node, const std::string &curStream,
-        std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap);
-    void ParseFocusMap(xmlNode *node, const std::string &curStream, std::map<std::pair<AudioFocusType, AudioFocusType>,
-        AudioFocusEntry> &focusMap);
-    void ParseStreams(xmlNode *node, std::map<std::pair<AudioFocusType, AudioFocusType>,
-        AudioFocusEntry> &focusMap);
-    void AddAllowedFocusEntry(xmlNode *currNode, const std::string &curStream,
-        std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap);
-    void ParseAllowedStreams(xmlNode *node, const std::string &curStream,
-        std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap);
-    void AddRejectedFocusEntry(xmlNode *currNode, const std::string &curStream,
-        std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap);
-    void ParseRejectedStreams(xmlNode *node, const std::string &curStream,
-        std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry> &focusMap);
+    void LoadDefaultConfig(std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap);
+    void ParseFocusChildrenMap(xmlNode* node, const std::string& curStream,
+        std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap);
+    void ParseFocusMap(xmlNode* node, const std::string& curStream,
+        std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap);
+    void ParseStreams(xmlNode* node, std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap);
+    void AddAllowedFocusEntry(xmlNode* currNode, const std::string& curStream,
+        std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap);
+    void ParseAllowedStreams(xmlNode* node, const std::string& curStream,
+        std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap);
+    void AddRejectedFocusEntry(xmlNode* currNode, const std::string& curStream,
+        std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap);
+    void ParseRejectedStreams(xmlNode* node, const std::string& curStream,
+        std::map<std::pair<AudioFocusType, AudioFocusType>, AudioFocusEntry>& focusMap);
     void WriteConfigErrorEvent();
 };
 } // namespace AudioStandard

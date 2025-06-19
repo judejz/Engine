@@ -32,12 +32,12 @@ public:
     MockUIContent() = default;
     ~MockUIContent() override = default;
 
-    MOCK_METHOD3(Initialize, UIContentErrorCode(OHOS::Rosen::Window* window, const std::string& url,
-        napi_value storage));
+    MOCK_METHOD3(
+        Initialize, UIContentErrorCode(OHOS::Rosen::Window* window, const std::string& url, napi_value storage));
     MOCK_METHOD3(Initialize, UIContentErrorCode(OHOS::Rosen::Window* window,
-        const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage));
-    MOCK_METHOD3(InitializeByName, UIContentErrorCode(OHOS::Rosen::Window *window,
-        const std::string &name, napi_value storage));
+                                 const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage));
+    MOCK_METHOD3(
+        InitializeByName, UIContentErrorCode(OHOS::Rosen::Window* window, const std::string& name, napi_value storage));
     MOCK_METHOD4(Initialize,
         void(OHOS::Rosen::Window* window, const std::string& url, napi_value storage, uint32_t focusWindowID));
     MOCK_METHOD0(Foreground, void());
@@ -46,8 +46,8 @@ public:
     MOCK_METHOD0(UnFocus, void());
     MOCK_METHOD0(Destroy, void());
     MOCK_METHOD1(OnNewWant, void(const OHOS::AAFwk::Want& want));
-    MOCK_METHOD3(Restore, UIContentErrorCode(OHOS::Rosen::Window* window, const std::string& contentInfo,
-        napi_value storage));
+    MOCK_METHOD3(
+        Restore, UIContentErrorCode(OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage));
     MOCK_CONST_METHOD0(GetContentInfo, std::string());
     MOCK_METHOD0(DestroyUIDirector, void());
     MOCK_METHOD0(ProcessBackPressed, bool());
@@ -88,8 +88,8 @@ public:
     MOCK_METHOD1(ReloadForm, void(const std::string& url));
     MOCK_METHOD1(SetIsFocusActive, void(bool isFocusActive));
 
-    MOCK_METHOD3(CreateModalUIExtension, int32_t(const AAFwk::Want& want,
-        const ModalUIExtensionCallbacks& callbacks, const ModalUIExtensionConfig& config));
+    MOCK_METHOD3(CreateModalUIExtension, int32_t(const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks,
+                                             const ModalUIExtensionConfig& config));
     MOCK_METHOD1(CloseModalUIExtension, void(int32_t sessionId));
     MOCK_METHOD1(SetParentToken, void(sptr<IRemoteObject> token));
     MOCK_METHOD0(GetParentToken, sptr<IRemoteObject>());
@@ -98,8 +98,8 @@ public:
     MOCK_METHOD1(SetContainerModalTitleHeight, void(int height));
     MOCK_METHOD0(GetContainerModalTitleHeight, int());
     MOCK_METHOD2(GetContainerModalButtonsRect, bool(Rosen::Rect& containerModal, Rosen::Rect& buttons));
-    MOCK_METHOD1(SubscribeContainerModalButtonsRectChange, void(
-        std::function<void(Rosen::Rect& containerModal, Rosen::Rect& buttons)>&& callback));
+    MOCK_METHOD1(SubscribeContainerModalButtonsRectChange,
+        void(std::function<void(Rosen::Rect& containerModal, Rosen::Rect& buttons)>&& callback));
     MOCK_METHOD0(GetFormSerializedGesture, SerializedGesture());
     MOCK_METHOD1(SetUIExtensionSubWindow, void(bool isUIExtensionSubWindow));
     MOCK_METHOD1(SetUIExtensionAbilityProcess, void(bool isUIExtensionAbilityProcess));
@@ -110,23 +110,20 @@ public:
     MOCK_METHOD2(SetForceSplitEnable, void(bool isForceSplit, const std::string& homePage));
 
 #ifndef PREVIEW
-    MOCK_METHOD4(
-        SearchElementInfoByAccessibilityId, void(int64_t elementId,
-        int32_t mode, int64_t baseParent, std::list<Accessibility::AccessibilityElementInfo>& output));
-    MOCK_METHOD4(
-        SearchElementInfosByText, void(int64_t elementId,
-        const std::string& text, int64_t baseParent, std::list<Accessibility::AccessibilityElementInfo>& output));
-    MOCK_METHOD4(
-        FindFocusedElementInfo, void(int64_t elementId,
-        int32_t focusType, int64_t baseParent, Accessibility::AccessibilityElementInfo& output));
-    MOCK_METHOD4(
-        FocusMoveSearch, void(int64_t elementId, int32_t direction,
-        int64_t baseParent, Accessibility::AccessibilityElementInfo& output));
+    MOCK_METHOD4(SearchElementInfoByAccessibilityId, void(int64_t elementId, int32_t mode, int64_t baseParent,
+                                                         std::list<Accessibility::AccessibilityElementInfo>& output));
+    MOCK_METHOD4(SearchElementInfosByText, void(int64_t elementId, const std::string& text, int64_t baseParent,
+                                               std::list<Accessibility::AccessibilityElementInfo>& output));
+    MOCK_METHOD4(FindFocusedElementInfo, void(int64_t elementId, int32_t focusType, int64_t baseParent,
+                                             Accessibility::AccessibilityElementInfo& output));
+    MOCK_METHOD4(FocusMoveSearch, void(int64_t elementId, int32_t direction, int64_t baseParent,
+                                      Accessibility::AccessibilityElementInfo& output));
 #endif
     MOCK_METHOD1(GetAppPaintSize, void(OHOS::Rosen::Rect&));
     MOCK_METHOD1(GetWindowPaintSize, void(OHOS::Rosen::Rect&));
-    MOCK_METHOD3(CreateCustomPopupUIExtension, int32_t(const AAFwk::Want& want,
-        const ModalUIExtensionCallbacks& callbacks, const CustomPopupUIExtensionConfig& config));
+    MOCK_METHOD3(
+        CreateCustomPopupUIExtension, int32_t(const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks,
+                                          const CustomPopupUIExtensionConfig& config));
     MOCK_METHOD1(DestroyCustomPopupUIExtension, void(int32_t nodeId));
     MOCK_METHOD1(UpdateTransform, void(const OHOS::Rosen::Transform& transform));
     MOCK_METHOD1(SetContentNodeGrayScale, void(float grayscale));

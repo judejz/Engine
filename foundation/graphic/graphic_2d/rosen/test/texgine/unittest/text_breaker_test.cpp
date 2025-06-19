@@ -33,8 +33,8 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 std::vector<std::string> families_;
-std::shared_ptr<FontCollection> FontProviders::GenerateFontCollection(
-    const std::vector<std::string> &families) const noexcept(true)
+std::shared_ptr<FontCollection> FontProviders::GenerateFontCollection(const std::vector<std::string>& families) const
+    noexcept(true)
 {
     families_ = families;
     std::vector<std::shared_ptr<VariantFontStyleSet>> sets;
@@ -42,7 +42,7 @@ std::shared_ptr<FontCollection> FontProviders::GenerateFontCollection(
 }
 
 std::unique_ptr<Measurer> measurer = nullptr;
-std::unique_ptr<Measurer> Measurer::Create(const std::vector<uint16_t> &text, const FontCollection &fontCollection)
+std::unique_ptr<Measurer> Measurer::Create(const std::vector<uint16_t>& text, const FontCollection& fontCollection)
 {
     return std::move(measurer);
 }
@@ -52,20 +52,20 @@ std::vector<Boundary> boundaries;
 class MeasurerForTest : public Measurer {
 public:
     virtual ~MeasurerForTest() = default;
-    MeasurerForTest() : Measurer({}, {{}}) {}
-    void SetMeasurerArgs(int ret, const CharGroups &cgs)
+    MeasurerForTest() : Measurer({}, { {} }) {}
+    void SetMeasurerArgs(int ret, const CharGroups& cgs)
     {
         ret_ = ret;
         cgs_ = cgs;
     }
 
-    int Measure(CharGroups &cgs) override
+    int Measure(CharGroups& cgs) override
     {
         cgs = cgs_;
         return ret_;
     }
 
-    const std::vector<Boundary> &GetWordBoundary() const override
+    const std::vector<Boundary>& GetWordBoundary() const override
     {
         return boundaries;
     }
@@ -79,17 +79,37 @@ class TextBreakerTest : public testing::Test {
 public:
     static void SetUpTestCase()
     {
-        tpstyle_.fontFamilies = {"seguiemj"};
-        cgs1_.PushBack({.chars = TextConverter::ToUTF16("m"), .glyphs = {{0x013B, 13.664}}, .visibleWidth = 14,});
-        cgs1_.PushBack({.chars = TextConverter::ToUTF16("o"), .glyphs = {{0x0145, 9.456}}, .visibleWidth = 10,});
-        cgs1_.PushBack({.chars = TextConverter::ToUTF16("s"), .glyphs = {{0x0166, 7.28}}, .visibleWidth = 8,});
-        cgs1_.PushBack({.chars = TextConverter::ToUTF16("t"), .glyphs = {{0x016E, 5.88}}, .visibleWidth = 6,});
+        tpstyle_.fontFamilies = { "seguiemj" };
+        cgs1_.PushBack({
+            .chars = TextConverter::ToUTF16("m"),
+            .glyphs = { { 0x013B, 13.664 } },
+            .visibleWidth = 14,
+        });
+        cgs1_.PushBack({
+            .chars = TextConverter::ToUTF16("o"),
+            .glyphs = { { 0x0145, 9.456 } },
+            .visibleWidth = 10,
+        });
+        cgs1_.PushBack({
+            .chars = TextConverter::ToUTF16("s"),
+            .glyphs = { { 0x0166, 7.28 } },
+            .visibleWidth = 8,
+        });
+        cgs1_.PushBack({
+            .chars = TextConverter::ToUTF16("t"),
+            .glyphs = { { 0x016E, 5.88 } },
+            .visibleWidth = 6,
+        });
 
         cgs2_ = cgs1_;
-        cgs2_.PushBack({.chars = TextConverter::ToUTF16(" "), .glyphs = {{0x0002, 4.32}}, .invisibleWidth = 5,});
+        cgs2_.PushBack({
+            .chars = TextConverter::ToUTF16(" "),
+            .glyphs = { { 0x0002, 4.32 } },
+            .invisibleWidth = 5,
+        });
     }
 
-    void PrepareWordBreak(int ret, CharGroups &cgs, WordBreakType type = WordBreakType::BREAK_WORD)
+    void PrepareWordBreak(int ret, CharGroups& cgs, WordBreakType type = WordBreakType::BREAK_WORD)
     {
         tpstyle_.wordBreakType = type;
         auto m = std::make_unique<MeasurerForTest>();
@@ -106,7 +126,7 @@ public:
     CharGroups emptyCgs_ = CharGroups::CreateEmpty();
     static inline CharGroups cgs1_ = CharGroups::CreateEmpty();
     static inline CharGroups cgs2_ = CharGroups::CreateEmpty();
-    FontCollection fontCollection_ = std::vector<std::shared_ptr<VariantFontStyleSet>>{};
+    FontCollection fontCollection_ = std::vector<std::shared_ptr<VariantFontStyleSet>> {};
     std::vector<VariantSpan> spans_;
     TextBreaker breaker;
     std::vector<Boundary> boundaries_;
@@ -145,8 +165,8 @@ HWTEST_F(TextBreakerTest, GenerateFontCollection2, TestSize.Level1)
  */
 HWTEST_F(TextBreakerTest, GenerateFontCollection3, TestSize.Level1)
 {
-    tpstyle_.fontFamilies = {"seguiemj"};
-    textStyle_.fontFamilies = {"robot"};
+    tpstyle_.fontFamilies = { "seguiemj" };
+    textStyle_.fontFamilies = { "robot" };
 
     EXPECT_NO_THROW({
         auto ret = breaker.GenerateFontCollection(tpstyle_, textStyle_, FontProviders::Create());
@@ -164,7 +184,7 @@ HWTEST_F(TextBreakerTest, Measure1, TestSize.Level1)
 {
     size_t leftIndex = 0;
     size_t rightIndex = 5;
-    boundaries = {{ leftIndex, rightIndex }};
+    boundaries = { { leftIndex, rightIndex } };
     PrepareWordBreak(1, emptyCgs_);
 
     EXPECT_NO_THROW({
@@ -198,7 +218,7 @@ HWTEST_F(TextBreakerTest, Measure3, TestSize.Level1)
 {
     size_t leftIndex = 0;
     size_t rightIndex = 5;
-    boundaries = {{ leftIndex, rightIndex }};
+    boundaries = { { leftIndex, rightIndex } };
     PrepareWordBreak(0, emptyCgs_);
 
     EXPECT_NO_THROW({
@@ -297,8 +317,7 @@ HWTEST_F(TextBreakerTest, BreakWord5, TestSize.Level1)
  */
 HWTEST_F(TextBreakerTest, GenerateSpan1, TestSize.Level1)
 {
-    ASSERT_EXCEPTION(ExceptionType::INVALID_ARGUMENT,
-        breaker.GenerateSpan(emptyCgs_, tpstyle_, textStyle_, spans_));
+    ASSERT_EXCEPTION(ExceptionType::INVALID_ARGUMENT, breaker.GenerateSpan(emptyCgs_, tpstyle_, textStyle_, spans_));
 }
 
 /**
@@ -308,8 +327,7 @@ HWTEST_F(TextBreakerTest, GenerateSpan1, TestSize.Level1)
  */
 HWTEST_F(TextBreakerTest, GenerateSpan2, TestSize.Level1)
 {
-    ASSERT_EXCEPTION(ExceptionType::INVALID_ARGUMENT,
-        breaker.GenerateSpan({}, tpstyle_, textStyle_, spans_));
+    ASSERT_EXCEPTION(ExceptionType::INVALID_ARGUMENT, breaker.GenerateSpan({}, tpstyle_, textStyle_, spans_));
 }
 
 /**
@@ -332,7 +350,7 @@ HWTEST_F(TextBreakerTest, GenerateSpan3, TestSize.Level1)
  */
 HWTEST_F(TextBreakerTest, WordBreak1, TestSize.Level1)
 {
-    spans_ = {std::make_shared<MockAnySpan>()};
+    spans_ = { std::make_shared<MockAnySpan>() };
     EXPECT_NO_THROW({
         breaker.WordBreak(spans_, tpstyle_, FontProviders::Create());
         ASSERT_EQ(spans_.size(), 1);
@@ -351,7 +369,7 @@ HWTEST_F(TextBreakerTest, WordBreak2, TestSize.Level1)
     // 1: Set the Return value of Measurer
     PrepareWordBreak(1, cgs1_);
 
-    spans_ = {tsNormal_};
+    spans_ = { tsNormal_ };
     EXPECT_NO_THROW({
         breaker.WordBreak(spans_, tpstyle_, FontProviders::Create());
         ASSERT_EQ(spans_.size(), 0);
@@ -380,10 +398,10 @@ HWTEST_F(TextBreakerTest, WordBreak4, TestSize.Level1)
 {
     auto type = WordBreakType::BREAK_WORD;
     // {0, 4} is {leftIndex, rightIndex}
-    boundaries = {{ 0, 4 }};
+    boundaries = { { 0, 4 } };
     PrepareWordBreak(0, cgs1_, type);
 
-    spans_ = {tsNormal_};
+    spans_ = { tsNormal_ };
     EXPECT_NO_THROW({
         breaker.WordBreak(spans_, tpstyle_, FontProviders::Create());
         ASSERT_EQ(spans_.size(), 1);
@@ -398,10 +416,10 @@ HWTEST_F(TextBreakerTest, WordBreak4, TestSize.Level1)
 HWTEST_F(TextBreakerTest, WordBreak5, TestSize.Level1)
 {
     auto type = WordBreakType::BREAK_ALL;
-    boundaries = {{ 0, 4 }};
+    boundaries = { { 0, 4 } };
     PrepareWordBreak(0, cgs1_, type);
 
-    spans_ = {tsNormal_};
+    spans_ = { tsNormal_ };
     EXPECT_NO_THROW({
         breaker.WordBreak(spans_, tpstyle_, FontProviders::Create());
         ASSERT_EQ(spans_.size(), 4);
@@ -419,7 +437,7 @@ HWTEST_F(TextBreakerTest, WordBreak6, TestSize.Level1)
     boundaries = {};
     PrepareWordBreak(0, cgs1_, type);
 
-    spans_ = {tsNormal_};
+    spans_ = { tsNormal_ };
     EXPECT_NO_THROW({
         breaker.WordBreak(spans_, tpstyle_, FontProviders::Create());
         ASSERT_EQ(spans_.size(), 0);

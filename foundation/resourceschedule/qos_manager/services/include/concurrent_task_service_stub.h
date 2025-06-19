@@ -38,7 +38,7 @@ private:
 
     void Init();
 
-    using RequestFuncType = std::function<int32_t (MessageParcel& data, MessageParcel& reply)>;
+    using RequestFuncType = std::function<int32_t(MessageParcel& data, MessageParcel& reply)>;
     std::map<uint32_t, RequestFuncType> funcMap_;
 };
 } // namespace ConcurrentTask

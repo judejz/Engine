@@ -119,8 +119,8 @@ void TouchDrawingManager::UpdateDisplayInfo(const DisplayInfo& displayInfo)
     itemRectW_ = displayInfo_.width / RECT_COUNT;
 }
 
-void TouchDrawingManager::GetOriginalTouchScreenCoordinates(Direction direction, int32_t width, int32_t height,
-    int32_t &physicalX, int32_t &physicalY)
+void TouchDrawingManager::GetOriginalTouchScreenCoordinates(
+    Direction direction, int32_t width, int32_t height, int32_t& physicalX, int32_t& physicalY)
 {
     switch (direction) {
         case DIRECTION0: {
@@ -183,51 +183,26 @@ void TouchDrawingManager::CreateObserver()
     if (!hasPointerObserver_) {
         pointerMode_.SwitchName = pointerPositionSwitchName;
         CreatePointerObserver(pointerMode_);
-        SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).
-            GetBoolValue(pointerPositionSwitchName, pointerMode_.isShow);
+        SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID)
+            .GetBoolValue(pointerPositionSwitchName, pointerMode_.isShow);
         hasPointerObserver_ = true;
     }
 }
 
-template <class T>
-void TouchDrawingManager::CreateBubbleObserver(T &item)
+template<class T>
+void TouchDrawingManager::CreateBubbleObserver(T& item)
 {
     CALL_DEBUG_ENTER;
     SettingObserver::UpdateFunc updateFunc = [&item](const std::string& key) {
-        auto ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID)
-            .GetBoolValue(key, item.isShow);
+        auto ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).GetBoolValue(key, item.isShow);
         if (ret != RET_OK) {
             MMI_HILOGE("Get value from setting date fail");
             return;
         }
         MMI_HILOGI("key: %{public}s, statusValue: %{public}d", key.c_str(), item.isShow);
     };
-    sptr<SettingObserver> statusObserver = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID)
-        .CreateObserver(item.SwitchName, updateFunc);
-    ErrCode ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).
-        RegisterObserver(statusObserver);
-    if (ret != ERR_OK) {
-        MMI_HILOGE("register setting observer failed, ret=%{public}d", ret);
-        statusObserver = nullptr;
-    }
-}
-
-template <class T>
-void TouchDrawingManager::CreatePointerObserver(T &item)
-{
-    CALL_DEBUG_ENTER;
-    SettingObserver::UpdateFunc updateFunc = [&item](const std::string& key) {
-        auto ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID)
-            .GetBoolValue(key, item.isShow);
-        if (ret != RET_OK) {
-            MMI_HILOGE("Get value from setting date fail");
-            return;
-        }
-        TOUCH_DRAWING_MGR->UpdateLabels();
-        MMI_HILOGI("key: %{public}s, statusValue: %{public}d", key.c_str(), item.isShow);
-    };
-    sptr<SettingObserver> statusObserver = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID)
-        .CreateObserver(item.SwitchName, updateFunc);
+    sptr<SettingObserver> statusObserver =
+        SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).CreateObserver(item.SwitchName, updateFunc);
     ErrCode ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).RegisterObserver(statusObserver);
     if (ret != ERR_OK) {
         MMI_HILOGE("register setting observer failed, ret=%{public}d", ret);
@@ -235,7 +210,29 @@ void TouchDrawingManager::CreatePointerObserver(T &item)
     }
 }
 
-template <class T>
+template<class T>
+void TouchDrawingManager::CreatePointerObserver(T& item)
+{
+    CALL_DEBUG_ENTER;
+    SettingObserver::UpdateFunc updateFunc = [&item](const std::string& key) {
+        auto ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).GetBoolValue(key, item.isShow);
+        if (ret != RET_OK) {
+            MMI_HILOGE("Get value from setting date fail");
+            return;
+        }
+        TOUCH_DRAWING_MGR->UpdateLabels();
+        MMI_HILOGI("key: %{public}s, statusValue: %{public}d", key.c_str(), item.isShow);
+    };
+    sptr<SettingObserver> statusObserver =
+        SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).CreateObserver(item.SwitchName, updateFunc);
+    ErrCode ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).RegisterObserver(statusObserver);
+    if (ret != ERR_OK) {
+        MMI_HILOGE("register setting observer failed, ret=%{public}d", ret);
+        statusObserver = nullptr;
+    }
+}
+
+template<class T>
 std::string TouchDrawingManager::FormatNumber(T& number, int32_t precision)
 {
     std::string temp(".000");
@@ -317,13 +314,12 @@ void TouchDrawingManager::DrawBubble()
 {
     CHKPV(pointerEvent_);
     CHKPV(bubbleCanvasNode_);
-    auto canvas = static_cast<RosenCanvas *>
-        (bubbleCanvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
+    auto canvas = static_cast<RosenCanvas*>(bubbleCanvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
     CHKPV(canvas);
     auto pointerIdList = pointerEvent_->GetPointerIds();
     for (auto pointerId : pointerIdList) {
         if ((pointerEvent_->GetPointerAction() == PointerEvent::POINTER_ACTION_UP ||
-            pointerEvent_->GetPointerAction() == PointerEvent::POINTER_ACTION_PULL_UP) &&
+                pointerEvent_->GetPointerAction() == PointerEvent::POINTER_ACTION_PULL_UP) &&
             pointerEvent_->GetPointerId() == pointerId) {
             continue;
         }
@@ -335,8 +331,8 @@ void TouchDrawingManager::DrawBubble()
         int32_t physicalX = pointerItem.GetDisplayX();
         int32_t physicalY = pointerItem.GetDisplayY();
         if (displayInfo_.displayDirection == DIRECTION0) {
-            GetOriginalTouchScreenCoordinates(displayInfo_.direction, displayInfo_.width,
-                displayInfo_.height, physicalX, physicalY);
+            GetOriginalTouchScreenCoordinates(
+                displayInfo_.direction, displayInfo_.width, displayInfo_.height, physicalX, physicalY);
         }
         Rosen::Drawing::Point centerPt(physicalX, physicalY);
         bubblePen_.SetWidth(bubble_.outerCircleWidth);
@@ -355,8 +351,8 @@ void TouchDrawingManager::DrawPointerPositionHandler()
 {
     CALL_DEBUG_ENTER;
     CHKPV(pointerEvent_);
-    auto canvas = static_cast<RosenCanvas *>
-        (crosshairCanvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
+    auto canvas =
+        static_cast<RosenCanvas*>(crosshairCanvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
     CHKPV(canvas);
     auto pointerIdList = pointerEvent_->GetPointerIds();
     for (auto pointerId : pointerIdList) {
@@ -384,7 +380,7 @@ void TouchDrawingManager::DrawTracker(int32_t x, int32_t y, int32_t pointerId)
     int32_t lastPhysicalX = 0;
     int32_t lastPhysicalY = 0;
     bool find = false;
-    for (auto &item : lastPointerItem_) {
+    for (auto& item : lastPointerItem_) {
         if (item.GetPointerId() == pointerId) {
             lastPhysicalX = item.GetDisplayX();
             lastPhysicalY = item.GetDisplayY();
@@ -393,8 +389,8 @@ void TouchDrawingManager::DrawTracker(int32_t x, int32_t y, int32_t pointerId)
         }
     }
     CHKPV(trackerCanvasNode_);
-    auto canvas = static_cast<RosenCanvas *>
-        (trackerCanvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
+    auto canvas =
+        static_cast<RosenCanvas*>(trackerCanvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
     if (find) {
         Rosen::Drawing::Point lastCenterPt(lastPhysicalX, lastPhysicalY);
         pathPen_.SetWidth(PEN_WIDTH);
@@ -418,7 +414,7 @@ void TouchDrawingManager::DrawTracker(int32_t x, int32_t y, int32_t pointerId)
     trackerCanvasNode_->FinishRecording();
 }
 
-void TouchDrawingManager::DrawCrosshairs(RosenCanvas *canvas, int32_t x, int32_t y)
+void TouchDrawingManager::DrawCrosshairs(RosenCanvas* canvas, int32_t x, int32_t y)
 {
     CALL_DEBUG_ENTER;
     crosshairsPen_.SetWidth(PEN_WIDTH);
@@ -452,8 +448,7 @@ void TouchDrawingManager::DrawLabels()
     rect.top_ = RECT_TOP;
     rect.bottom_ = RECT_TOP + RECT_HEIGHT;
     Rosen::Drawing::Color color = LABELS_DEFAULT_COLOR;
-    auto canvas = static_cast<RosenCanvas *>
-        (labelsCanvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
+    auto canvas = static_cast<RosenCanvas*>(labelsCanvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
     CHKPV(canvas);
     DrawRectItem(canvas, viewP, rect, color);
     if (isDownAction_ || !lastPointerItem_.empty()) {
@@ -475,8 +470,8 @@ void TouchDrawingManager::DrawLabels()
     isFirstDraw_ = false;
 }
 
-void TouchDrawingManager::DrawRectItem(RosenCanvas* canvas, const std::string &text,
-    Rosen::Drawing::Rect &rect, const Rosen::Drawing::Color &color)
+void TouchDrawingManager::DrawRectItem(
+    RosenCanvas* canvas, const std::string& text, Rosen::Drawing::Rect& rect, const Rosen::Drawing::Color& color)
 {
     std::shared_ptr<Rosen::Drawing::TextBlob> textBlob = Rosen::Drawing::TextBlob::MakeFromString(text.c_str(),
         Rosen::Drawing::Font(nullptr, TEXT_SIZE, TEXT_SCALE, TEXT_SKEW), Rosen::Drawing::TextEncoding::UTF8);
@@ -526,13 +521,13 @@ void TouchDrawingManager::UpdatePointerPosition()
     UpdateDisplayCoord();
 }
 
-void TouchDrawingManager::UpdateLastPointerItem(int32_t pointerId, PointerEvent::PointerItem &pointerItem)
+void TouchDrawingManager::UpdateLastPointerItem(int32_t pointerId, PointerEvent::PointerItem& pointerItem)
 {
     CALL_DEBUG_ENTER;
     if (!pointerItem.IsPressed()) {
         return;
     }
-    for (auto &item : lastPointerItem_) {
+    for (auto& item : lastPointerItem_) {
         if (item.GetPointerId() == pointerId) {
             item = pointerItem;
             return;
@@ -589,8 +584,7 @@ void TouchDrawingManager::UpdateDisplayCoord()
 void TouchDrawingManager::ClearPointerPosition()
 {
     CHKPV(labelsCanvasNode_);
-    auto canvas = static_cast<RosenCanvas *>
-        (labelsCanvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
+    auto canvas = static_cast<RosenCanvas*>(labelsCanvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
     CHKPV(canvas);
     canvas->Clear();
     labelsCanvasNode_->FinishRecording();

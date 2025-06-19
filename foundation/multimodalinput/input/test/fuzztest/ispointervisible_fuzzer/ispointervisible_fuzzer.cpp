@@ -22,7 +22,8 @@
 
 namespace OHOS {
 namespace MMI {
-template <class T> size_t GetObject(T &object, const uint8_t *data, size_t size)
+template<class T>
+size_t GetObject(T& object, const uint8_t* data, size_t size)
 {
     size_t objectSize = sizeof(object);
     if (objectSize > size) {
@@ -35,7 +36,7 @@ template <class T> size_t GetObject(T &object, const uint8_t *data, size_t size)
     return objectSize;
 }
 
-void IsPointerVisibleFuzzTest(const uint8_t *data, size_t size)
+void IsPointerVisibleFuzzTest(const uint8_t* data, size_t size)
 {
     size_t startPos = 0;
     int32_t random;
@@ -43,11 +44,11 @@ void IsPointerVisibleFuzzTest(const uint8_t *data, size_t size)
     bool visible = (random % 2) ? false : true;
     InputManager::GetInstance()->IsPointerVisible(visible);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::MMI::IsPointerVisibleFuzzTest(data, size);

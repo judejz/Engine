@@ -51,7 +51,7 @@ void AudioToneplayerUnitTest::TearDown(void)
 
 class AudioRendererCallbackTest : public AudioRendererCallback {
 public:
-    void OnInterrupt(const InterruptEvent &interruptEvent) override {}
+    void OnInterrupt(const InterruptEvent& interruptEvent) override {}
     void OnStateChange(const RendererState state, const StateChangeCmdType cmdType) override {}
 };
 
@@ -80,7 +80,7 @@ HWTEST(AudioToneplayerUnitTest, Create_001, TestSize.Level1)
     rendererInfo.rendererFlags = 0;
     toneplayer = TonePlayer::Create(rendererInfo);
     ASSERT_NE(nullptr, toneplayer);
-    
+
     rendererInfo.streamUsage = StreamUsage::STREAM_USAGE_DTMF;
     toneplayer = TonePlayer::Create(rendererInfo);
     ASSERT_NE(nullptr, toneplayer);

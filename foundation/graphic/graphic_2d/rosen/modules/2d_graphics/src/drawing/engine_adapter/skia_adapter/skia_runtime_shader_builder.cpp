@@ -51,16 +51,16 @@ std::shared_ptr<ShaderEffect> SkiaRuntimeShaderBuilder::MakeShader(const Matrix*
     return shader;
 }
 
-std::shared_ptr<Image> SkiaRuntimeShaderBuilder::MakeImage(GPUContext* grContext, const Matrix* localMatrix,
-    ImageInfo resultInfo, bool mipmapped)
+std::shared_ptr<Image> SkiaRuntimeShaderBuilder::MakeImage(
+    GPUContext* grContext, const Matrix* localMatrix, ImageInfo resultInfo, bool mipmapped)
 {
     if (!skRuntimeShaderBuilder_ || !grContext) {
         return nullptr;
     }
-    sk_sp<SkImage> skImage = skRuntimeShaderBuilder_->makeImage(
-        grContext->GetImpl<SkiaGPUContext>()->GetGrContext().get(),
-        localMatrix ? &localMatrix->GetImpl<SkiaMatrix>()->ExportSkiaMatrix() : nullptr,
-        SkiaImageInfo::ConvertToSkImageInfo(resultInfo), mipmapped);
+    sk_sp<SkImage> skImage =
+        skRuntimeShaderBuilder_->makeImage(grContext->GetImpl<SkiaGPUContext>()->GetGrContext().get(),
+            localMatrix ? &localMatrix->GetImpl<SkiaMatrix>()->ExportSkiaMatrix() : nullptr,
+            SkiaImageInfo::ConvertToSkImageInfo(resultInfo), mipmapped);
     auto image = std::make_shared<Image>();
     image->GetImpl<SkiaImage>()->SetSkImage(skImage);
 
@@ -88,7 +88,7 @@ void SkiaRuntimeShaderBuilder::SetUniform(const std::string& name, float x, floa
     if (!skRuntimeShaderBuilder_) {
         return;
     }
-    skRuntimeShaderBuilder_->uniform(name.c_str()) = SkV2{x, y};
+    skRuntimeShaderBuilder_->uniform(name.c_str()) = SkV2 { x, y };
 }
 
 void SkiaRuntimeShaderBuilder::SetUniform(const std::string& name, float x, float y, float z)
@@ -96,7 +96,7 @@ void SkiaRuntimeShaderBuilder::SetUniform(const std::string& name, float x, floa
     if (!skRuntimeShaderBuilder_) {
         return;
     }
-    skRuntimeShaderBuilder_->uniform(name.c_str()) = SkV3{x, y, z};
+    skRuntimeShaderBuilder_->uniform(name.c_str()) = SkV3 { x, y, z };
 }
 
 void SkiaRuntimeShaderBuilder::SetUniform(const std::string& name, const float values[], size_t size)
@@ -140,11 +140,11 @@ void SkiaRuntimeShaderBuilder::SetUniform(const std::string& name, float x, floa
         return;
     }
     SkV2 offsets[5] = {
-        SkV2{0.0f, 0.0f},
-        SkV2{x / width, y / height},
-        SkV2{-x / width, y / height},
-        SkV2{x / width, -y / height},
-        SkV2{-x / width, -y / height},
+        SkV2 { 0.0f, 0.0f },
+        SkV2 { x / width, y / height },
+        SkV2 { -x / width, y / height },
+        SkV2 { x / width, -y / height },
+        SkV2 { -x / width, -y / height },
     };
 
     skRuntimeShaderBuilder_->uniform(name.c_str()) = offsets;

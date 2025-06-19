@@ -29,9 +29,9 @@
 
 namespace DistributedDB {
 namespace {
-void ChangeEntriesTimestamp(std::vector<MultiVerKvEntry *> &entries, TimeOffset outOffset, TimeOffset timefixOffset)
+void ChangeEntriesTimestamp(std::vector<MultiVerKvEntry*>& entries, TimeOffset outOffset, TimeOffset timefixOffset)
 {
-    for (MultiVerKvEntry *entry : entries) {
+    for (MultiVerKvEntry* entry : entries) {
         if (entry == nullptr) {
             continue;
         }
@@ -41,25 +41,20 @@ void ChangeEntriesTimestamp(std::vector<MultiVerKvEntry *> &entries, TimeOffset 
         entry->SetTimestamp(timestamp);
     }
 }
-}
+} // namespace
 std::vector<StateSwitchTable> MultiVerSyncStateMachine::stateSwitchTables_;
 MultiVerSyncStateMachine::MultiVerSyncStateMachine()
-    : context_(nullptr),
-      multiVerStorage_(nullptr),
-      timeSync_(nullptr),
-      commitHistorySync_(nullptr),
-      multiVerDataSync_(nullptr),
-      valueSliceSync_(nullptr)
-{
-}
+    : context_(nullptr), multiVerStorage_(nullptr), timeSync_(nullptr), commitHistorySync_(nullptr),
+      multiVerDataSync_(nullptr), valueSliceSync_(nullptr)
+{}
 
 MultiVerSyncStateMachine::~MultiVerSyncStateMachine()
 {
     Clear();
 }
 
-int MultiVerSyncStateMachine::Initialize(ISyncTaskContext *context, ISyncInterface *syncInterface,
-    const std::shared_ptr<Metadata> &metadata, ICommunicator *communicator)
+int MultiVerSyncStateMachine::Initialize(ISyncTaskContext* context, ISyncInterface* syncInterface,
+    const std::shared_ptr<Metadata>& metadata, ICommunicator* communicator)
 {
     if (context == nullptr || syncInterface == nullptr || metadata == nullptr || communicator == nullptr) {
         return -E_INVALID_ARGS;
@@ -82,12 +77,12 @@ int MultiVerSyncStateMachine::Initialize(ISyncTaskContext *context, ISyncInterfa
     LOGD("timeSync_->Initialize OK");
 
     // init functions below will never fail
-    multiVerStorage_ = static_cast<MultiVerKvDBSyncInterface *>(syncInterface);
+    multiVerStorage_ = static_cast<MultiVerKvDBSyncInterface*>(syncInterface);
     commitHistorySync_->Initialize(multiVerStorage_, communicator);
     multiVerDataSync_->Initialize(multiVerStorage_, communicator);
     valueSliceSync_->Initialize(multiVerStorage_, communicator);
 
-    context_ = static_cast<MultiVerSyncTaskContext *>(context);
+    context_ = static_cast<MultiVerSyncTaskContext*>(context);
     currentState_ = IDLE;
     (void)timeSync_->SyncStart();
     return E_OK;
@@ -118,7 +113,7 @@ void MultiVerSyncStateMachine::StepToIdle()
     LOGD("[MultiVerSyncStateMachine][%s] step to idle", STR_MASK(context_->GetDeviceId()));
 }
 
-int MultiVerSyncStateMachine::MessageCallbackCheck(const Message *inMsg)
+int MultiVerSyncStateMachine::MessageCallbackCheck(const Message* inMsg)
 {
     RefObject::AutoLock lock(context_);
     if (context_->IsKilled()) {
@@ -137,7 +132,7 @@ int MultiVerSyncStateMachine::MessageCallbackCheck(const Message *inMsg)
     return E_OK;
 }
 
-int MultiVerSyncStateMachine::ReceiveMessageCallback(Message *inMsg)
+int MultiVerSyncStateMachine::ReceiveMessageCallback(Message* inMsg)
 {
     if (inMsg == nullptr) {
         return -E_INVALID_ARGS;
@@ -264,15 +259,13 @@ SYNC_STEP_OUT:
     RefObject::DecObjRef(context_);
 }
 
-void MultiVerSyncStateMachine::SyncStepInner()
-{
-}
+void MultiVerSyncStateMachine::SyncStepInner() {}
 
 int MultiVerSyncStateMachine::StartSyncInner()
 {
     LOGI("[MultiVerSyncStateMachine] StartSync");
     currentState_ = COMMIT_HISTORY_SYNC;
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->TimeRecordStart();
     }
@@ -292,7 +285,7 @@ void MultiVerSyncStateMachine::AbortInner()
     ExecNextTask();
 }
 
-const std::vector<StateSwitchTable> &MultiVerSyncStateMachine::GetStateSwitchTables() const
+const std::vector<StateSwitchTable>& MultiVerSyncStateMachine::GetStateSwitchTables() const
 {
     return stateSwitchTables_;
 }
@@ -317,7 +310,7 @@ void MultiVerSyncStateMachine::CommErrAbort(uint32_t sessionId)
     RefObject::DecObjRef(context_);
 }
 
-int MultiVerSyncStateMachine::TimeSyncPacketRecvCallback(const MultiVerSyncTaskContext *context, const Message *inMsg)
+int MultiVerSyncStateMachine::TimeSyncPacketRecvCallback(const MultiVerSyncTaskContext* context, const Message* inMsg)
 {
     int errCode;
     if ((context == nullptr) || (inMsg == nullptr) || (inMsg->GetMessageId() != TIME_SYNC_MESSAGE)) {
@@ -338,12 +331,12 @@ int MultiVerSyncStateMachine::TimeSyncPacketRecvCallback(const MultiVerSyncTaskC
     }
 }
 
-int MultiVerSyncStateMachine::CommitHistorySyncPktRecvCallback(MultiVerSyncTaskContext *context, const Message *inMsg)
+int MultiVerSyncStateMachine::CommitHistorySyncPktRecvCallback(MultiVerSyncTaskContext* context, const Message* inMsg)
 {
     if ((context == nullptr) || (inMsg == nullptr) || (inMsg->GetMessageId() != COMMIT_HISTORY_SYNC_MESSAGE)) {
         return -E_INVALID_ARGS;
     }
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     int errCode;
     switch (inMsg->GetMessageType()) {
         case TYPE_REQUEST:
@@ -367,12 +360,12 @@ int MultiVerSyncStateMachine::CommitHistorySyncPktRecvCallback(MultiVerSyncTaskC
     }
 }
 
-int MultiVerSyncStateMachine::MultiVerDataPktRecvCallback(MultiVerSyncTaskContext *context, const Message *inMsg)
+int MultiVerSyncStateMachine::MultiVerDataPktRecvCallback(MultiVerSyncTaskContext* context, const Message* inMsg)
 {
     if ((context == nullptr) || (inMsg == nullptr) || (inMsg->GetMessageId() != MULTI_VER_DATA_SYNC_MESSAGE)) {
         return -E_INVALID_ARGS;
     }
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     int errCode;
     switch (inMsg->GetMessageType()) {
         case TYPE_REQUEST:
@@ -394,12 +387,12 @@ int MultiVerSyncStateMachine::MultiVerDataPktRecvCallback(MultiVerSyncTaskContex
     }
 }
 
-int MultiVerSyncStateMachine::ValueSlicePktRecvCallback(MultiVerSyncTaskContext *context, const Message *inMsg)
+int MultiVerSyncStateMachine::ValueSlicePktRecvCallback(MultiVerSyncTaskContext* context, const Message* inMsg)
 {
     if ((context == nullptr) || (inMsg == nullptr) || (inMsg->GetMessageId() != VALUE_SLICE_SYNC_MESSAGE)) {
         return -E_INVALID_ARGS;
     }
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     int errCode;
     switch (inMsg->GetMessageType()) {
         case TYPE_REQUEST:
@@ -430,7 +423,7 @@ void MultiVerSyncStateMachine::Finish()
         std::vector<MultiVerCommitNode> commits;
         context_->GetCommits(commits);
         LOGD("MultiVerSyncStateMachine::Finish merge src=%s", STR_MASK(context_->GetDeviceId()));
-        PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+        PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
         if (performance != nullptr) {
             performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_MERGE);
         }
@@ -459,7 +452,7 @@ int MultiVerSyncStateMachine::OneCommitSyncFinish()
     if (commitIndex > 0) {
         context_->GetCommit(commitIndex - 1, commit);
         std::string deviceName = context_->GetDeviceId();
-        std::vector<MultiVerKvEntry *> entries;
+        std::vector<MultiVerKvEntry*> entries;
         context_->GetEntries(entries);
         LOGD("MultiVerSyncStateMachine::OneCommitSyncFinish src=%s, entries size = %lu",
             STR_MASK(context_->GetDeviceId()), entries.size());
@@ -472,13 +465,13 @@ int MultiVerSyncStateMachine::OneCommitSyncFinish()
         commit.timestamp -= static_cast<Timestamp>(outOffset);
 
         // Due to time sync error, commit timestamp may bigger than currentLocalTime, we need to fix the timestamp
-        TimeOffset timefixOffset = (commit.timestamp < currentLocalTime) ? 0 : (commit.timestamp -
-            static_cast<Timestamp>(currentLocalTime));
+        TimeOffset timefixOffset =
+            (commit.timestamp < currentLocalTime) ? 0 : (commit.timestamp - static_cast<Timestamp>(currentLocalTime));
         LOGD("MultiVerSyncStateMachine::OneCommitSyncFinish src=%s, timefixOffset = %" PRId64,
             STR_MASK(context_->GetDeviceId()), timefixOffset);
         commit.timestamp -= static_cast<Timestamp>(timefixOffset);
         ChangeEntriesTimestamp(entries, outOffset, timefixOffset);
-        PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+        PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
         if (performance != nullptr) {
             performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_PUT_COMMIT_DATA);
         }
@@ -496,7 +489,7 @@ int MultiVerSyncStateMachine::OneCommitSyncFinish()
     return errCode;
 }
 
-bool MultiVerSyncStateMachine::IsPacketValid(const Message *inMsg) const
+bool MultiVerSyncStateMachine::IsPacketValid(const Message* inMsg) const
 {
     if (inMsg == nullptr) {
         return false;
@@ -514,8 +507,9 @@ bool MultiVerSyncStateMachine::IsPacketValid(const Message *inMsg) const
         if ((inMsg->GetSequenceId() != context_->GetSequenceId()) ||
             (inMsg->GetSessionId() != context_->GetRequestSessionId())) {
             LOGE("[MultiVerSyncStateMachine] Message is invalid, inMsg SequenceId = %d, context seq = %d,"
-                "msg session id = %d, context session = %d", inMsg->GetSequenceId(), context_->GetSequenceId(),
-                inMsg->GetSessionId(), context_->GetRequestSessionId());
+                 "msg session id = %d, context session = %d",
+                inMsg->GetSequenceId(), context_->GetSequenceId(), inMsg->GetSessionId(),
+                context_->GetRequestSessionId());
             return false;
         }
     }
@@ -536,9 +530,8 @@ void MultiVerSyncStateMachine::SyncResponseBegin(uint32_t sessionId)
 {
     {
         std::lock_guard<std::mutex> lock(responseInfosLock_);
-        auto iter = std::find_if(responseInfos_.begin(), responseInfos_.end(), [sessionId](const ResponseInfo &info) {
-            return info.sessionId == sessionId;
-        });
+        auto iter = std::find_if(responseInfos_.begin(), responseInfos_.end(),
+            [sessionId](const ResponseInfo& info) { return info.sessionId == sessionId; });
         if (iter != responseInfos_.end()) {
             LOGE("[MultiVerSyncStateMachine][SyncResponseEnd] sessionId existed! exit.");
             return;
@@ -561,7 +554,7 @@ void MultiVerSyncStateMachine::SyncResponseBegin(uint32_t sessionId)
             RefObject::DecObjRef(context_);
             return;
         }
-        ResponseInfo info{sessionId, timerId};
+        ResponseInfo info { sessionId, timerId };
         responseInfos_.push_back(info);
         LOGI("[MultiVerSyncStateMachine][SyncResponseBegin] begin");
     }
@@ -572,9 +565,8 @@ void MultiVerSyncStateMachine::SyncResponseEnd(uint32_t sessionId)
 {
     {
         std::lock_guard<std::mutex> lock(responseInfosLock_);
-        auto iter = std::find_if(responseInfos_.begin(), responseInfos_.end(), [sessionId](const ResponseInfo &info) {
-            return info.sessionId == sessionId;
-        });
+        auto iter = std::find_if(responseInfos_.begin(), responseInfos_.end(),
+            [sessionId](const ResponseInfo& info) { return info.sessionId == sessionId; });
         if (iter == responseInfos_.end()) {
             LOGW("[MultiVerSyncStateMachine][SyncResponseEnd] Can't find sync response %d", sessionId);
             return;
@@ -591,9 +583,8 @@ int MultiVerSyncStateMachine::SyncResponseTimeout(TimerId timerId)
     uint32_t sessionId;
     {
         std::lock_guard<std::mutex> lock(responseInfosLock_);
-        auto iter = std::find_if(responseInfos_.begin(), responseInfos_.end(), [timerId](const ResponseInfo &info) {
-            return info.timerId == timerId;
-        });
+        auto iter = std::find_if(responseInfos_.begin(), responseInfos_.end(),
+            [timerId](const ResponseInfo& info) { return info.timerId == timerId; });
         if (iter == responseInfos_.end()) {
             LOGW("[MultiVerSyncStateMachine][SyncResponseTimeout] Can't find sync response timerId %" PRIu64, timerId);
             return E_OK;
@@ -604,11 +595,11 @@ int MultiVerSyncStateMachine::SyncResponseTimeout(TimerId timerId)
     return E_OK;
 }
 
-bool MultiVerSyncStateMachine::IsNeedTriggerQueryAutoSync(Message *inMsg, QuerySyncObject &query)
+bool MultiVerSyncStateMachine::IsNeedTriggerQueryAutoSync(Message* inMsg, QuerySyncObject& query)
 {
-    (void) inMsg;
-    (void) query;
+    (void)inMsg;
+    (void)query;
     return false;
 }
-}
+} // namespace DistributedDB
 #endif

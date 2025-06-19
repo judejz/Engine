@@ -85,7 +85,7 @@ HWTEST_F(RSRSBinarizationDrawableTest, RSMaskDrawable, TestSize.Level1)
     RSRenderNode node(id);
     std::shared_ptr<RSDrawable> drawable = DrawableV2::RSMaskDrawable::OnGenerate(node);
     ASSERT_EQ(drawable, nullptr);
-    std::shared_ptr<RSMask> mask =  std::make_shared<RSMask>();
+    std::shared_ptr<RSMask> mask = std::make_shared<RSMask>();
     node.renderContent_->GetMutableRenderProperties().SetMask(mask);
     mask->type_ = MaskType::SVG;
     ASSERT_EQ(DrawableV2::RSMaskDrawable::OnGenerate(node), nullptr);
@@ -194,8 +194,8 @@ HWTEST_F(RSRSBinarizationDrawableTest, RSUseEffectDrawable, TestSize.Level1)
     std::shared_ptr<RSDrawable> drawable = DrawableV2::RSUseEffectDrawable::OnGenerate(node);
     ASSERT_EQ(drawable, nullptr);
     node.renderContent_->GetMutableRenderProperties().SetUseEffect(true);
-    auto drawableTwo = std::static_pointer_cast<DrawableV2::RSUseEffectDrawable>(
-        DrawableV2::RSUseEffectDrawable::OnGenerate(node));
+    auto drawableTwo =
+        std::static_pointer_cast<DrawableV2::RSUseEffectDrawable>(DrawableV2::RSUseEffectDrawable::OnGenerate(node));
     ASSERT_NE(drawableTwo, nullptr);
     ASSERT_TRUE(drawableTwo->OnUpdate(node));
     node.renderContent_->GetMutableRenderProperties().SetUseEffect(false);

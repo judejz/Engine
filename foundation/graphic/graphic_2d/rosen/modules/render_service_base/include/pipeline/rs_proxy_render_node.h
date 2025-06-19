@@ -57,6 +57,7 @@ public:
     void SetContextClipRegion(const std::optional<Drawing::Rect>& clipRegion);
 
     void ResetContextVariableCache();
+
 protected:
     void OnTreeStateChanged() override;
 

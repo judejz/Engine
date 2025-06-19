@@ -38,46 +38,46 @@ public:
 
     DISABLE_COPY_ASSIGN_MOVE(VirtualTimeSyncCommunicator);
 
-    int RegOnMessageCallback(const OnMessageCallback &onMessage, const Finalizer &inOper) override;
-    int RegOnConnectCallback(const OnConnectCallback &onConnect, const Finalizer &inOper) override;
-    int RegOnSendableCallback(const std::function<void(void)> &onSendable, const Finalizer &inOper) override;
+    int RegOnMessageCallback(const OnMessageCallback& onMessage, const Finalizer& inOper) override;
+    int RegOnConnectCallback(const OnConnectCallback& onConnect, const Finalizer& inOper) override;
+    int RegOnSendableCallback(const std::function<void(void)>& onSendable, const Finalizer& inOper) override;
 
     void Activate() override;
 
     // return maximum allowed data size
     uint32_t GetCommunicatorMtuSize() const override;
-    uint32_t GetCommunicatorMtuSize(const std::string &target) const override;
+    uint32_t GetCommunicatorMtuSize(const std::string& target) const override;
 
     // return timeout
     uint32_t GetTimeout() const override;
-    uint32_t GetTimeout(const std::string &target) const override;
+    uint32_t GetTimeout(const std::string& target) const override;
 
-    bool IsDeviceOnline(const std::string &device) const override;
+    bool IsDeviceOnline(const std::string& device) const override;
 
     // Get local target name for identify self
-    int GetLocalIdentity(std::string &outTarget) const override;
+    int GetLocalIdentity(std::string& outTarget) const override;
 
-    int SendMessage(const std::string &dstTarget, const Message *inMsg, const SendConfig &config) override;
-    int SendMessage(const std::string &dstTarget, const Message *inMsg, const SendConfig &config,
-        const OnSendEnd &onEnd) override;
+    int SendMessage(const std::string& dstTarget, const Message* inMsg, const SendConfig& config) override;
+    int SendMessage(
+        const std::string& dstTarget, const Message* inMsg, const SendConfig& config, const OnSendEnd& onEnd) override;
 
-    int GetRemoteCommunicatorVersion(const std::string &deviceId, uint16_t &version) const override;
+    int GetRemoteCommunicatorVersion(const std::string& deviceId, uint16_t& version) const override;
 
-    void SetTimeSync(TimeSync *srcTimeSync, TimeSync *dstTimeSync,
-        const std::string &deviceID, SyncTaskContext *syncTaskcontext);
+    void SetTimeSync(
+        TimeSync* srcTimeSync, TimeSync* dstTimeSync, const std::string& deviceID, SyncTaskContext* syncTaskcontext);
 
-    void GetTimeOffset(TimeOffset &timeOffset) const;
+    void GetTimeOffset(TimeOffset& timeOffset) const;
 
     void Disable();
 
     void SetRemoteVersion(uint16_t remoteVersion);
 
 private:
-    TimeSync *srcTimeSync_;
-    TimeSync *dstTimeSync_;
+    TimeSync* srcTimeSync_;
+    TimeSync* dstTimeSync_;
     TimeOffset timeOffset_;
     std::string deviceID_;
-    SyncTaskContext *syncTaskcontext_;
+    SyncTaskContext* syncTaskcontext_;
     bool isEnable_ = true;
     uint16_t version_ = 0;
 };

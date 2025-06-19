@@ -37,7 +37,7 @@ namespace {
 constexpr uint64_t OUTOFFRANGECODE = 100;
 constexpr uint32_t TEST_UINT32_VALUE = 100;
 constexpr uint64_t TEST_UINT64_VALUE = 100;
-constexpr const char *TEST_STRING = "test";
+constexpr const char* TEST_STRING = "test";
 
 constexpr uint32_t TEST_UID = 1001;
 constexpr int32_t TEST_TYPE = 0;
@@ -60,97 +60,97 @@ public:
     MockNetStatsServiceStub() = default;
     ~MockNetStatsServiceStub() {}
 
-    int32_t GetIfaceRxBytes(uint64_t &stats, const std::string &interfaceName) override
+    int32_t GetIfaceRxBytes(uint64_t& stats, const std::string& interfaceName) override
     {
         return 0;
     }
 
-    int32_t GetIfaceTxBytes(uint64_t &stats, const std::string &interfaceName) override
+    int32_t GetIfaceTxBytes(uint64_t& stats, const std::string& interfaceName) override
     {
         return 0;
     }
 
-    int32_t GetCellularRxBytes(uint64_t &stats) override
+    int32_t GetCellularRxBytes(uint64_t& stats) override
     {
         return 0;
     }
 
-    int32_t GetCellularTxBytes(uint64_t &stats) override
+    int32_t GetCellularTxBytes(uint64_t& stats) override
     {
         return 0;
     }
 
-    int32_t GetAllRxBytes(uint64_t &stats) override
+    int32_t GetAllRxBytes(uint64_t& stats) override
     {
         return 0;
     }
 
-    int32_t GetAllTxBytes(uint64_t &stats) override
+    int32_t GetAllTxBytes(uint64_t& stats) override
     {
         return 0;
     }
 
-    int32_t GetUidRxBytes(uint64_t &stats, uint32_t uid) override
+    int32_t GetUidRxBytes(uint64_t& stats, uint32_t uid) override
     {
         return 0;
     }
 
-    int32_t GetUidTxBytes(uint64_t &stats, uint32_t uid) override
+    int32_t GetUidTxBytes(uint64_t& stats, uint32_t uid) override
     {
         return 0;
     }
 
-    int32_t GetAllStatsInfo(std::vector<NetStatsInfo> &info) override
+    int32_t GetAllStatsInfo(std::vector<NetStatsInfo>& info) override
     {
         return 0;
     }
 
-    int32_t GetAllSimStatsInfo(std::vector<NetStatsInfo> &infos) override
+    int32_t GetAllSimStatsInfo(std::vector<NetStatsInfo>& infos) override
     {
         return 0;
     }
 
-    int32_t GetTrafficStatsByNetwork(std::unordered_map<uint32_t, NetStatsInfo> &infos,
-                                     const sptr<NetStatsNetwork> &network) override
+    int32_t GetTrafficStatsByNetwork(
+        std::unordered_map<uint32_t, NetStatsInfo>& infos, const sptr<NetStatsNetwork>& network) override
     {
         return 0;
     }
 
-    int32_t GetTrafficStatsByUidNetwork(std::vector<NetStatsInfoSequence> &infos, uint32_t uid,
-                                        const sptr<NetStatsNetwork> &network) override
+    int32_t GetTrafficStatsByUidNetwork(
+        std::vector<NetStatsInfoSequence>& infos, uint32_t uid, const sptr<NetStatsNetwork>& network) override
     {
         return 0;
     }
 
-    int32_t SetAppStats(const PushStatsInfo &info) override
+    int32_t SetAppStats(const PushStatsInfo& info) override
     {
         return 0;
     }
 
-    int32_t RegisterNetStatsCallback(const sptr<INetStatsCallback> &callback) override
+    int32_t RegisterNetStatsCallback(const sptr<INetStatsCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback) override
+    int32_t UnregisterNetStatsCallback(const sptr<INetStatsCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t GetIfaceStatsDetail(const std::string &iface, uint64_t start, uint64_t end,
-                                NetStatsInfo &statsInfo) override
+    int32_t GetIfaceStatsDetail(
+        const std::string& iface, uint64_t start, uint64_t end, NetStatsInfo& statsInfo) override
     {
         return 0;
     }
 
-    int32_t GetUidStatsDetail(const std::string &iface, uint32_t uid, uint64_t start, uint64_t end,
-                              NetStatsInfo &statsInfo) override
+    int32_t GetUidStatsDetail(
+        const std::string& iface, uint32_t uid, uint64_t start, uint64_t end, NetStatsInfo& statsInfo) override
     {
         return 0;
     }
 
-    int32_t UpdateIfacesStats(const std::string &iface, uint64_t start, uint64_t end,
-                                      const NetStatsInfo &stats) override
+    int32_t UpdateIfacesStats(
+        const std::string& iface, uint64_t start, uint64_t end, const NetStatsInfo& stats) override
     {
         return 0;
     }
@@ -165,12 +165,12 @@ public:
         return 0;
     }
 
-    int32_t GetCookieRxBytes(uint64_t &stats, uint64_t cookie) override
+    int32_t GetCookieRxBytes(uint64_t& stats, uint64_t cookie) override
     {
         return 0;
     }
 
-    int32_t GetCookieTxBytes(uint64_t &stats, uint64_t cookie) override
+    int32_t GetCookieTxBytes(uint64_t& stats, uint64_t cookie) override
     {
         return 0;
     }
@@ -270,8 +270,8 @@ HWTEST_F(TestNetStatsServiceStub, GetIfaceRxBytesTest001, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_RXBYTES), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_RXBYTES), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -291,8 +291,8 @@ HWTEST_F(TestNetStatsServiceStub, GetIfaceTxBytesTest001, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_TXBYTES), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_TXBYTES), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -309,8 +309,8 @@ HWTEST_F(TestNetStatsServiceStub, GetCellularRxBytesTest001, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_CELLULAR_RXBYTES), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_CELLULAR_RXBYTES), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -327,8 +327,8 @@ HWTEST_F(TestNetStatsServiceStub, GetCellularTxBytesTest001, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_CELLULAR_TXBYTES), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_CELLULAR_TXBYTES), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -433,8 +433,8 @@ HWTEST_F(TestNetStatsServiceStub, GetIfaceStatsDetailTest001, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_STATS_DETAIL),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_STATS_DETAIL), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -464,8 +464,8 @@ HWTEST_F(TestNetStatsServiceStub, GetUidStatsDetailTest001, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_UID_STATS_DETAIL), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_UID_STATS_DETAIL), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -494,8 +494,8 @@ HWTEST_F(TestNetStatsServiceStub, UpdateIfacesStatsTest001, TestSize.Level1)
     stats.Marshalling(data);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_UPDATE_IFACES_STATS), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_UPDATE_IFACES_STATS), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -524,8 +524,8 @@ HWTEST_F(TestNetStatsServiceStub, UpdateIfacesStatsTest002, TestSize.Level1)
     stats.Marshalling(data);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_UPDATE_IFACES_STATS), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_UPDATE_IFACES_STATS), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_ERR_NOT_SYSTEM_CALL);
 }
 
@@ -554,8 +554,8 @@ HWTEST_F(TestNetStatsServiceStub, UpdateIfacesStatsTest003, TestSize.Level1)
     stats.Marshalling(data);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_UPDATE_IFACES_STATS), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_UPDATE_IFACES_STATS), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_ERR_PERMISSION_DENIED);
 }
 
@@ -573,8 +573,8 @@ HWTEST_F(TestNetStatsServiceStub, ResetFactoryTest001, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_RESET_FACTORY), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_RESET_FACTORY), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -592,8 +592,8 @@ HWTEST_F(TestNetStatsServiceStub, ResetFactoryTest002, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_RESET_FACTORY), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_RESET_FACTORY), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_ERR_NOT_SYSTEM_CALL);
 }
 
@@ -611,8 +611,8 @@ HWTEST_F(TestNetStatsServiceStub, ResetFactoryTest003, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_RESET_FACTORY), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_RESET_FACTORY), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_ERR_PERMISSION_DENIED);
 }
 
@@ -630,8 +630,8 @@ HWTEST_F(TestNetStatsServiceStub, GetAllStatsInfoTest001, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_STATS_INFO), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_STATS_INFO), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -743,8 +743,8 @@ HWTEST_F(TestNetStatsServiceStub, GetCookieRxBytesTest001, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_RXBYTES), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_RXBYTES), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 
@@ -764,8 +764,8 @@ HWTEST_F(TestNetStatsServiceStub, GetCookieTxBytesTest001, TestSize.Level1)
     }
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_TXBYTES), data,
-                                             reply, option);
+    int32_t ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_TXBYTES), data, reply, option);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 }
 } // namespace

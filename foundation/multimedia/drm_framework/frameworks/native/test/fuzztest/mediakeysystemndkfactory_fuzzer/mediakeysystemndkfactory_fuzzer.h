@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef DRM_MEDIAKEYSYSTEMNDKFACTORY_FUZZER_H
 #define DRM_MEDIAKEYSYSTEMNDKFACTORY_FUZZER_H
 
@@ -32,16 +31,16 @@ private:
 public:
     MediaKeySystemFactoryNdkFuzzer();
     ~MediaKeySystemFactoryNdkFuzzer();
-    bool FuzzTestSystemFactoryNdk(uint8_t *rawData, size_t size);
+    bool FuzzTestSystemFactoryNdk(uint8_t* rawData, size_t size);
     void GetUuid();
     void IsWisePlay();
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     std::string uuid;
     std::string mimeType;
     DRM_ContentProtectionLevel ContentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
 };
 } // namespace DrmStandard
-bool FuzzSystemFactoryNdk(uint8_t *data, size_t size);
-} // namesapce OHOS
+bool FuzzSystemFactoryNdk(uint8_t* data, size_t size);
+} // namespace OHOS
 
 #endif // DRM_MEDIAKEYSYSTEMNDKFACTORY_FUZZER_H

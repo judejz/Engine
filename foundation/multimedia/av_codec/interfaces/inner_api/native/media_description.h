@@ -243,7 +243,7 @@ public:
      * Key for codec compression leve, value type is uint32_t
      */
     static constexpr std::string_view MD_KEY_COMPRESSION_LEVEL = "audio_compression_level";
-    
+
     /**
      * Key for encode level, value type is int32_t
      */
@@ -284,6 +284,7 @@ public:
      * value, and only OH_COLORSPACE_BT709_LIMIT is valid.
      */
     static constexpr std::string_view MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE = "video_decoder_output_colorspace";
+
 private:
     MediaDescriptionKey() = delete;
     ~MediaDescriptionKey() = delete;
@@ -366,8 +367,8 @@ enum MatrixCoefficient : int32_t {
  */
 enum ChromaLocation {
     CHROMA_LOC_UNSPECIFIED = 0,
-    CHROMA_LOC_LEFT = 1, ///< MPEG-2/4 4:2:0, H.264 default for 4:2:0
-    CHROMA_LOC_CENTER = 2, ///< MPEG-1 4:2:0, JPEG 4:2:0, H.263 4:2:0
+    CHROMA_LOC_LEFT = 1,    ///< MPEG-2/4 4:2:0, H.264 default for 4:2:0
+    CHROMA_LOC_CENTER = 2,  ///< MPEG-1 4:2:0, JPEG 4:2:0, H.263 4:2:0
     CHROMA_LOC_TOPLEFT = 3, ///< ITU-R 601, SMPTE 274M 296M S314M(DV 4:1:1), mpeg2 4:2:2
     CHROMA_LOC_TOP = 4,
     CHROMA_LOC_BOTTOMLEFT = 5,

@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "input_display_bind_helper.h"
 
 #include <algorithm>
@@ -43,7 +43,7 @@ const std::string EVENT = "event";
 const std::string NAME = "name";
 const int32_t DISPLAY_ID_MAIN = 0;
 const int32_t DISPLAY_ID_SUB = 5;
-}
+} // namespace
 
 namespace fs = std::filesystem;
 
@@ -82,14 +82,14 @@ public:
     {
         return (displayId_ == -1);
     }
-    bool AddInputDevice(int32_t deviceId, const std::string &deviceName);
+    bool AddInputDevice(int32_t deviceId, const std::string& deviceName);
     void RemoveInputDevice();
-    bool AddDisplay(int32_t id, const std::string &name);
+    bool AddDisplay(int32_t id, const std::string& name);
     void RemoveDisplay();
     std::string GetDesc() const;
-    friend bool operator < (const BindInfo &l, const BindInfo &r);
-    friend std::ostream &operator << (std::ostream &os, const BindInfo &r);
-    friend std::istream &operator >> (std::istream &is, BindInfo &r);
+    friend bool operator<(const BindInfo& l, const BindInfo& r);
+    friend std::ostream& operator<<(std::ostream& os, const BindInfo& r);
+    friend std::istream& operator>>(std::istream& is, BindInfo& r);
 
 private:
     int32_t inputDeviceId_ { -1 };
@@ -100,22 +100,22 @@ private:
 
 class BindInfos {
 public:
-    bool Add(const BindInfo &info);
+    bool Add(const BindInfo& info);
     void UnbindInputDevice(int32_t deviceId);
     void UnbindDisplay(int32_t displayId);
-    BindInfo GetUnbindInputDevice(const std::string &displayName);
-    BindInfo GetUnbindDisplay(const std::string &inputDeviceName);
-    std::string GetDisplayNameByInputDevice(const std::string &name) const;
+    BindInfo GetUnbindInputDevice(const std::string& displayName);
+    BindInfo GetUnbindDisplay(const std::string& inputDeviceName);
+    std::string GetDisplayNameByInputDevice(const std::string& name) const;
     int32_t GetBindDisplayIdByInputDevice(int32_t inputDeviceId) const;
     std::string GetBindDisplayNameByInputDevice(int32_t inputDeviceId) const;
-    std::string GetInputDeviceByDisplayName(const std::string &name) const;
+    std::string GetInputDeviceByDisplayName(const std::string& name) const;
     std::string GetDesc() const;
-    const std::list<BindInfo> &GetInfos() const
+    const std::list<BindInfo>& GetInfos() const
     {
         return infos_;
     }
-    friend std::ostream &operator << (std::ostream &os, const BindInfos &r);
-    friend std::istream &operator >> (std::istream &is, BindInfos &r);
+    friend std::ostream& operator<<(std::ostream& os, const BindInfos& r);
+    friend std::istream& operator>>(std::istream& is, BindInfos& r);
 
 private:
     BindInfo GetUnbindInputDevice();
@@ -124,7 +124,7 @@ private:
     std::list<BindInfo> infos_;
 };
 
-bool BindInfo::AddInputDevice(int32_t deviceId, const std::string &deviceName)
+bool BindInfo::AddInputDevice(int32_t deviceId, const std::string& deviceName)
 {
     if ((inputDeviceId_ != -1) || !inputDeviceName_.empty()) {
         return false;
@@ -139,7 +139,7 @@ void BindInfo::RemoveInputDevice()
     inputDeviceId_ = -1;
     inputDeviceName_.clear();
 }
-bool BindInfo::AddDisplay(int32_t id, const std::string &name)
+bool BindInfo::AddDisplay(int32_t id, const std::string& name)
 {
     if ((displayId_ != -1) || !displayName_.empty()) {
         return false;
@@ -156,12 +156,12 @@ void BindInfo::RemoveDisplay()
 std::string BindInfo::GetDesc() const
 {
     std::ostringstream oss;
-    oss << "InputDevice(id:" << inputDeviceId_ << ",name:" << inputDeviceName_ << "),Display(id:" << displayId_ <<
-        ",name:" << displayName_ << ")";
+    oss << "InputDevice(id:" << inputDeviceId_ << ",name:" << inputDeviceName_ << "),Display(id:" << displayId_
+        << ",name:" << displayName_ << ")";
     return oss.str();
 }
 
-bool operator < (const BindInfo &l, const BindInfo &r)
+bool operator<(const BindInfo& l, const BindInfo& r)
 {
     if (l.inputDeviceId_ != r.inputDeviceId_) {
         return (l.inputDeviceId_ < r.inputDeviceId_);
@@ -169,13 +169,13 @@ bool operator < (const BindInfo &l, const BindInfo &r)
     return (l.displayId_ < r.displayId_);
 }
 
-std::ostream &operator << (std::ostream &os, const BindInfo &r)
+std::ostream& operator<<(std::ostream& os, const BindInfo& r)
 {
     os << r.inputDeviceName_ << "<=>" << r.displayName_ << std::endl;
     return os;
 }
 
-std::istream &operator >> (std::istream &is, BindInfo &r)
+std::istream& operator>>(std::istream& is, BindInfo& r)
 {
     std::string line;
     std::getline(is, line);
@@ -195,7 +195,7 @@ std::string BindInfos::GetDesc() const
 {
     int32_t index = 0;
     std::ostringstream oss;
-    for (const auto &info : infos_) {
+    for (const auto& info : infos_) {
         oss << "index:" << index << "," << info.GetDesc() << std::endl;
     }
     return oss.str();
@@ -203,7 +203,7 @@ std::string BindInfos::GetDesc() const
 
 int32_t BindInfos::GetBindDisplayIdByInputDevice(int32_t inputDeviceId) const
 {
-    for (const auto &item : infos_) {
+    for (const auto& item : infos_) {
         if (item.GetInputDeviceId() == inputDeviceId) {
             if (!item.IsUnbind()) {
                 return item.GetDisplayId();
@@ -215,7 +215,7 @@ int32_t BindInfos::GetBindDisplayIdByInputDevice(int32_t inputDeviceId) const
 
 std::string BindInfos::GetBindDisplayNameByInputDevice(int32_t inputDeviceId) const
 {
-    for (const auto &item : infos_) {
+    for (const auto& item : infos_) {
         if (item.GetInputDeviceId() == inputDeviceId) {
             if (!item.IsUnbind()) {
                 return item.GetDisplayName();
@@ -225,9 +225,9 @@ std::string BindInfos::GetBindDisplayNameByInputDevice(int32_t inputDeviceId) co
     return "";
 }
 
-std::string BindInfos::GetDisplayNameByInputDevice(const std::string &name) const
+std::string BindInfos::GetDisplayNameByInputDevice(const std::string& name) const
 {
-    for (const auto &item : infos_) {
+    for (const auto& item : infos_) {
         if (item.GetInputDeviceName() == name) {
             return item.GetDisplayName();
         }
@@ -235,9 +235,9 @@ std::string BindInfos::GetDisplayNameByInputDevice(const std::string &name) cons
     return "";
 }
 
-std::string BindInfos::GetInputDeviceByDisplayName(const std::string &name) const
+std::string BindInfos::GetInputDeviceByDisplayName(const std::string& name) const
 {
-    for (const auto &item : infos_) {
+    for (const auto& item : infos_) {
         if (item.GetDisplayName() == name) {
             return item.GetInputDeviceName();
         }
@@ -245,7 +245,7 @@ std::string BindInfos::GetInputDeviceByDisplayName(const std::string &name) cons
     return "";
 }
 
-bool BindInfos::Add(const BindInfo &info)
+bool BindInfos::Add(const BindInfo& info)
 {
     auto it = infos_.begin();
     for (; it != infos_.end(); ++it) {
@@ -302,7 +302,7 @@ BindInfo BindInfos::GetUnbindInfo()
     return BindInfo();
 }
 
-BindInfo BindInfos::GetUnbindInputDevice(const std::string &displayName)
+BindInfo BindInfos::GetUnbindInputDevice(const std::string& displayName)
 {
     auto it = infos_.begin();
     while (it != infos_.end()) {
@@ -332,7 +332,7 @@ BindInfo BindInfos::GetUnbindDisplay()
     return BindInfo();
 }
 
-BindInfo BindInfos::GetUnbindDisplay(const std::string &inputDeviceName)
+BindInfo BindInfos::GetUnbindDisplay(const std::string& inputDeviceName)
 {
     auto it = infos_.begin();
     while (it != infos_.end()) {
@@ -348,10 +348,10 @@ BindInfo BindInfos::GetUnbindDisplay(const std::string &inputDeviceName)
     return GetUnbindDisplay();
 }
 
-std::ostream &operator << (std::ostream &os, const BindInfos &r)
+std::ostream& operator<<(std::ostream& os, const BindInfos& r)
 {
-    const auto &infos = r.GetInfos();
-    for (const auto &info : infos) {
+    const auto& infos = r.GetInfos();
+    for (const auto& info : infos) {
         if (!info.IsUnbind()) {
             os << info;
         }
@@ -359,7 +359,7 @@ std::ostream &operator << (std::ostream &os, const BindInfos &r)
     return os;
 }
 
-std::istream &operator >> (std::istream &is, BindInfos &r)
+std::istream& operator>>(std::istream& is, BindInfos& r)
 {
     while (!is.eof()) {
         BindInfo info;
@@ -385,7 +385,7 @@ std::string InputDisplayBindHelper::GetBindDisplayNameByInputDevice(int32_t inpu
     return infos_->GetBindDisplayNameByInputDevice(inputDeviceId);
 }
 
-void InputDisplayBindHelper::AddInputDevice(int32_t id, const std::string &name)
+void InputDisplayBindHelper::AddInputDevice(int32_t id, const std::string& name)
 {
     CALL_DEBUG_ENTER;
     MMI_HILOGD("Param: id:%{public}d, name:%{public}s", id, name.c_str());
@@ -403,10 +403,10 @@ void InputDisplayBindHelper::RemoveInputDevice(int32_t id)
     infos_->UnbindInputDevice(id);
 }
 
-bool InputDisplayBindHelper::IsDisplayAdd(int32_t id, const std::string &name)
+bool InputDisplayBindHelper::IsDisplayAdd(int32_t id, const std::string& name)
 {
-    const auto &infos = infos_->GetInfos();
-    for (const auto &info : infos) {
+    const auto& infos = infos_->GetInfos();
+    for (const auto& info : infos) {
         if ((info.GetDisplayName() == name) && (info.GetDisplayId() == id)) {
             return true;
         }
@@ -418,8 +418,8 @@ std::set<std::pair<int32_t, std::string>> InputDisplayBindHelper::GetDisplayIdNa
 {
     CALL_DEBUG_ENTER;
     std::set<std::pair<int32_t, std::string>> idNames;
-    const auto &infos = infos_->GetInfos();
-    for (const auto &info : infos) {
+    const auto& infos = infos_->GetInfos();
+    for (const auto& info : infos) {
         if (info.GetDisplayId() != -1) {
             idNames.insert(std::make_pair(info.GetDisplayId(), info.GetDisplayName()));
         }
@@ -427,7 +427,7 @@ std::set<std::pair<int32_t, std::string>> InputDisplayBindHelper::GetDisplayIdNa
     return idNames;
 }
 
-void InputDisplayBindHelper::AddDisplay(int32_t id, const std::string &name)
+void InputDisplayBindHelper::AddDisplay(int32_t id, const std::string& name)
 {
     CALL_DEBUG_ENTER;
     MMI_HILOGD("Param: id:%{public}d, name:%{public}s", id, name.c_str());
@@ -468,10 +468,13 @@ std::string InputDisplayBindHelper::GetInputDeviceById(int32_t id)
     }
 
     std::string inputDeviceName;
-    inputDeviceName.append(DIRECTORY).append(SEPARATOR)
-        .append(inputNode).append(SEPARATOR)
-        .append(inputEvent).append(SUFFIX);
-    
+    inputDeviceName.append(DIRECTORY)
+        .append(SEPARATOR)
+        .append(inputNode)
+        .append(SEPARATOR)
+        .append(inputEvent)
+        .append(SUFFIX);
+
     MMI_HILOGI("GetInputDeviceById, id:%{public}d, inputDevice:%{public}s", id, inputDeviceName.c_str());
     return inputDeviceName;
 }
@@ -491,9 +494,8 @@ std::string InputDisplayBindHelper::GetInputNodeNameByCfg(int32_t id)
             }
             std::string displayId = line.substr(0, pos);
             std::string inputNodeName = line.substr(pos + delim.length());
-            if (!displayId.empty() && !inputNodeName.empty()
-                && std::all_of(displayId.begin(), displayId.end(), ::isdigit)
-                && std::stoi(displayId) == id) {
+            if (!displayId.empty() && !inputNodeName.empty() &&
+                std::all_of(displayId.begin(), displayId.end(), ::isdigit) && std::stoi(displayId) == id) {
                 res = inputNodeName;
                 break;
             }
@@ -506,7 +508,7 @@ std::string InputDisplayBindHelper::GetInputNodeNameByCfg(int32_t id)
     return res;
 }
 
-std::string InputDisplayBindHelper::GetContent(const std::string &fileName)
+std::string InputDisplayBindHelper::GetContent(const std::string& fileName)
 {
     CALL_DEBUG_ENTER;
     std::string content;
@@ -526,7 +528,7 @@ std::string InputDisplayBindHelper::GetContent(const std::string &fileName)
     return content;
 }
 
-std::string InputDisplayBindHelper::GetInputNode(const std::string &inputNodeName)
+std::string InputDisplayBindHelper::GetInputNode(const std::string& inputNodeName)
 {
     CALL_DEBUG_ENTER;
     std::string inputNode;
@@ -534,9 +536,7 @@ std::string InputDisplayBindHelper::GetInputNode(const std::string &inputNodeNam
         for (const auto& entry : fs::directory_iterator(DIRECTORY)) {
             std::string node = fs::path(entry.path()).filename();
             std::string file;
-            file.append(DIRECTORY).append(SEPARATOR)
-                .append(node).append(SEPARATOR)
-                .append(NAME);
+            file.append(DIRECTORY).append(SEPARATOR).append(node).append(SEPARATOR).append(NAME);
             if (inputNodeName == GetContent(file)) {
                 inputNode = node;
                 break;
@@ -577,14 +577,14 @@ void InputDisplayBindHelper::Store()
     ofs.close();
 }
 
-int32_t InputDisplayBindHelper::GetDisplayBindInfo(DisplayBindInfos &infos)
+int32_t InputDisplayBindHelper::GetDisplayBindInfo(DisplayBindInfos& infos)
 {
     CALL_DEBUG_ENTER;
     if (infos_ == nullptr) {
         MMI_HILOGE("Infos_ is nullptr");
         return RET_ERR;
     }
-    for (const auto &item : infos_->GetInfos()) {
+    for (const auto& item : infos_->GetInfos()) {
         infos.push_back({
             .inputDeviceId = item.GetInputDeviceId(),
             .inputDeviceName = item.GetInputDeviceName(),
@@ -595,7 +595,7 @@ int32_t InputDisplayBindHelper::GetDisplayBindInfo(DisplayBindInfos &infos)
     return RET_OK;
 }
 
-int32_t InputDisplayBindHelper::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg)
+int32_t InputDisplayBindHelper::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string& msg)
 {
     CALL_DEBUG_ENTER;
     MMI_HILOGD("Param: deviceId:%{public}d, displayId:%{public}d", deviceId, displayId);
@@ -612,7 +612,7 @@ int32_t InputDisplayBindHelper::SetDisplayBind(int32_t deviceId, int32_t display
 
     BindInfo bindByDevice;
     BindInfo bindByDisplay;
-    for (const auto &item : infos_->GetInfos()) {
+    for (const auto& item : infos_->GetInfos()) {
         if (item.GetInputDeviceId() == deviceId) {
             bindByDevice = item;
         }

@@ -47,19 +47,13 @@ void PreferencesFuzzTest::SetUpTestCase(void)
     Preferences_ = PreferencesHelper::GetPreferences("/data/test/test", errCode);
 }
 
-void PreferencesFuzzTest::TearDownTestCase(void)
-{
-}
+void PreferencesFuzzTest::TearDownTestCase(void) {}
 
-void PreferencesFuzzTest::SetUp(void)
-{
-}
+void PreferencesFuzzTest::SetUp(void) {}
 
-void PreferencesFuzzTest::TearDown(void)
-{
-}
+void PreferencesFuzzTest::TearDown(void) {}
 
-bool PutIntFuzz(const uint8_t *data, size_t size)
+bool PutIntFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     auto svalue = static_cast<int>(size);
@@ -71,7 +65,7 @@ bool PutIntFuzz(const uint8_t *data, size_t size)
     }
 }
 
-bool GetIntFuzz(const uint8_t *data, size_t size)
+bool GetIntFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     auto svalue = static_cast<int>(size);
@@ -84,7 +78,7 @@ bool GetIntFuzz(const uint8_t *data, size_t size)
     }
 }
 
-bool PutStringFuzz(const uint8_t *data, size_t size)
+bool PutStringFuzz(const uint8_t* data, size_t size)
 {
     bool result = false;
     std::string skey(data, data + size);
@@ -96,7 +90,7 @@ bool PutStringFuzz(const uint8_t *data, size_t size)
     return result;
 }
 
-bool GetStringFuzz(const uint8_t *data, size_t size)
+bool GetStringFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
@@ -109,7 +103,7 @@ bool GetStringFuzz(const uint8_t *data, size_t size)
     }
 }
 
-bool PutBoolFuzz(const uint8_t *data, size_t size)
+bool PutBoolFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     auto svalue = ((size % 2) == 0);
@@ -121,7 +115,7 @@ bool PutBoolFuzz(const uint8_t *data, size_t size)
     }
 }
 
-bool GetBoolFuzz(const uint8_t *data, size_t size)
+bool GetBoolFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     auto svalue = ((size % 2) == 0);
@@ -134,7 +128,7 @@ bool GetBoolFuzz(const uint8_t *data, size_t size)
     }
 }
 
-bool PutFloatFuzz(const uint8_t *data, size_t size)
+bool PutFloatFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     auto svalue = static_cast<float>(size);
@@ -146,7 +140,7 @@ bool PutFloatFuzz(const uint8_t *data, size_t size)
     }
 }
 
-bool GetFloatFuzz(const uint8_t *data, size_t size)
+bool GetFloatFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     auto svalue = static_cast<float>(size);
@@ -159,7 +153,7 @@ bool GetFloatFuzz(const uint8_t *data, size_t size)
     }
 }
 
-bool PutDoubleFuzz(const uint8_t *data, size_t size)
+bool PutDoubleFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     auto svalue = static_cast<double>(size);
@@ -171,7 +165,7 @@ bool PutDoubleFuzz(const uint8_t *data, size_t size)
     }
 }
 
-bool GetDoubleFuzz(const uint8_t *data, size_t size)
+bool GetDoubleFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     auto svalue = static_cast<double>(size);
@@ -184,7 +178,7 @@ bool GetDoubleFuzz(const uint8_t *data, size_t size)
     }
 }
 
-bool PutLongFuzz(const uint8_t *data, size_t size)
+bool PutLongFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     auto svalue = static_cast<double>(size);
@@ -196,7 +190,7 @@ bool PutLongFuzz(const uint8_t *data, size_t size)
     }
 }
 
-bool GetLongFuzz(const uint8_t *data, size_t size)
+bool GetLongFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     auto svalue = static_cast<double>(size);
@@ -211,7 +205,7 @@ bool GetLongFuzz(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::PreferencesFuzzTest::SetUpTestCase();

@@ -50,13 +50,13 @@ struct Callback {
      *
      * @param event Event ID.
      */
-    virtual void OnEvent(const PluginEvent &event) = 0;
+    virtual void OnEvent(const PluginEvent& event) = 0;
 
     virtual void SetSelectBitRateFlag(bool flag)
     {
         (void)flag;
     }
- 
+
     virtual bool CanAutoSelectBitRate()
     {
         return false;
@@ -74,9 +74,9 @@ struct Callback {
  * @since 1.0
  * @version 1.0
  */
-    /// Constructor
+/// Constructor
 struct PluginBase {
-    explicit PluginBase(std::string name): pluginName_(std::move(name)) {}
+    explicit PluginBase(std::string name) : pluginName_(std::move(name)) {}
 
     /// Destructor
     virtual ~PluginBase() = default;
@@ -190,7 +190,7 @@ struct PluginBase {
      *  @retval OK: Plugin GetParameter succeeded.
      *  @retval ERROR_INVALID_PARAMETER: The plugin does not support this parameter.
      */
-    virtual Status GetParameter(std::shared_ptr<Meta> &meta)
+    virtual Status GetParameter(std::shared_ptr<Meta>& meta)
     {
         (void)meta;
         return Status::ERROR_UNIMPLEMENTED;
@@ -209,7 +209,7 @@ struct PluginBase {
      *  @retval ERROR_INVALID_DATA: The value is not in the valid range.
      *  @retval ERROR_MISMATCHED_TYPE: The data type is mismatched.
      */
-    virtual Status SetParameter(const std::shared_ptr<Meta> &meta)
+    virtual Status SetParameter(const std::shared_ptr<Meta>& meta)
     {
         (void)meta;
         return Status::ERROR_UNIMPLEMENTED;

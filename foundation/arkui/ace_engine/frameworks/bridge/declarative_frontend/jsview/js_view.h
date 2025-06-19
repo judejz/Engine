@@ -83,7 +83,7 @@ public:
         return "";
     }
 
-    void FireOnFormRecover(const std::string &statusData)
+    void FireOnFormRecover(const std::string& statusData)
     {
         if (jsViewFunction_) {
             ACE_SCORING_EVENT("OnFormRecover");

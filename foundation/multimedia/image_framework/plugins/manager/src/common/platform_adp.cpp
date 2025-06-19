@@ -37,7 +37,7 @@ const string PlatformAdp::DIR_SEPARATOR = "/";
 const string PlatformAdp::LIBRARY_FILE_SUFFIX = "so";
 
 #ifdef _WIN32
-HMODULE PlatformAdp::AdpLoadLibrary(const string &packageName)
+HMODULE PlatformAdp::AdpLoadLibrary(const string& packageName)
 {
     return LoadLibrary(packageName.c_str());
 }
@@ -47,28 +47,28 @@ void PlatformAdp::AdpFreeLibrary(HMODULE handle)
     FreeLibrary(handle);
 }
 
-FARPROC PlatformAdp::AdpGetSymAddress(HMODULE handle, const string &symbol)
+FARPROC PlatformAdp::AdpGetSymAddress(HMODULE handle, const string& symbol)
 {
     return GetProcAddress(handle, symbol.c_str());
 }
 #else
-void *PlatformAdp::LoadLibrary(const std::string &packageName)
+void* PlatformAdp::LoadLibrary(const std::string& packageName)
 {
     return dlopen(packageName.c_str(), RTLD_LAZY);
 }
 
-void PlatformAdp::FreeLibrary(void *handle)
+void PlatformAdp::FreeLibrary(void* handle)
 {
     dlclose(handle);
 }
 
-void *PlatformAdp::GetSymAddress(void *handle, const std::string &symbol)
+void* PlatformAdp::GetSymAddress(void* handle, const std::string& symbol)
 {
     return dlsym(handle, symbol.c_str());
 }
 #endif
 
-uint32_t PlatformAdp::CheckAndNormalizePath(string &path)
+uint32_t PlatformAdp::CheckAndNormalizePath(string& path)
 {
 #if !defined(_WIN32) && !defined(_APPLE)
     if (path.empty()) {

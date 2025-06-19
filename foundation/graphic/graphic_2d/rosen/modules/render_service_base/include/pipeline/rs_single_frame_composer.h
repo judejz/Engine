@@ -52,7 +52,7 @@ private:
     static std::map<pid_t, uint64_t> appPidMap_;
     static std::mutex appPidMapMutex_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

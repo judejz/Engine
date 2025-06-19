@@ -27,22 +27,18 @@ public:
     static void TearDownTestCase();
 };
 
-void FrameSchedTest::SetUpTestCase()
-{
-}
+void FrameSchedTest::SetUpTestCase() {}
 
-void FrameSchedTest::TearDownTestCase()
-{
-}
+void FrameSchedTest::TearDownTestCase() {}
 
 /*
-* Function: SetFrameParam
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetFrameParam
-*                  2. check ret
-*/
+ * Function: SetFrameParam
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetFrameParam
+ *                  2. check ret
+ */
 HWTEST_F(FrameSchedTest, SetFrameParam001, Function | MediumTest | Level2)
 {
     Rosen::FrameSched frameSched_;
@@ -50,13 +46,13 @@ HWTEST_F(FrameSchedTest, SetFrameParam001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: MonitorGpuStart
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call MonitorGpuStart
-*                  2. check ret
-*/
+ * Function: MonitorGpuStart
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call MonitorGpuStart
+ *                  2. check ret
+ */
 HWTEST_F(FrameSchedTest, MonitorGpuStart001, Function | MediumTest | Level2)
 {
     Rosen::FrameSched frameSched_;
@@ -64,16 +60,16 @@ HWTEST_F(FrameSchedTest, MonitorGpuStart001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: MonitorGpuEnd
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call MonitorGpuEnd
-*                  2. check ret
-*/
+ * Function: MonitorGpuEnd
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call MonitorGpuEnd
+ *                  2. check ret
+ */
 HWTEST_F(FrameSchedTest, MonitorGpuEnd001, Function | MediumTest | Level2)
 {
     Rosen::FrameSched frameSched_;
     frameSched_.MonitorGpuEnd();
 }
-}
+} // namespace OHOS

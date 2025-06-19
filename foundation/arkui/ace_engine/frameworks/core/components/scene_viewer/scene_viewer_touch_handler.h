@@ -28,6 +28,7 @@ using SceneViewerEventCallback = std::function<void(const OHOS::Render3D::SceneV
 
 class SceneViewerTouchHandler : public TouchEventTarget {
     DECLARE_ACE_TYPE(SceneViewerTouchHandler, TouchEventTarget);
+
 public:
     bool DispatchEvent(const TouchEvent& event) override;
     bool HandleEvent(const TouchEvent& event) override;

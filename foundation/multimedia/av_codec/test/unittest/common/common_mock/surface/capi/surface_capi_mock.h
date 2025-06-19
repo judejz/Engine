@@ -24,13 +24,13 @@ namespace OHOS {
 namespace MediaAVCodec {
 class SurfaceCapiMock : public SurfaceMock {
 public:
-    explicit SurfaceCapiMock(OHNativeWindow *nativeWindow) : nativeWindow_(nativeWindow) {}
+    explicit SurfaceCapiMock(OHNativeWindow* nativeWindow) : nativeWindow_(nativeWindow) {}
     SurfaceCapiMock() = default;
     ~SurfaceCapiMock();
-    OHNativeWindow *GetSurface();
+    OHNativeWindow* GetSurface();
 
 private:
-    OHNativeWindow *nativeWindow_ = nullptr;
+    OHNativeWindow* nativeWindow_ = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

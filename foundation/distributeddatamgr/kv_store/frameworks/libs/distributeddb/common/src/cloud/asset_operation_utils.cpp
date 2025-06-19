@@ -22,9 +22,9 @@ using RecordAssetOpType = AssetOperationUtils::RecordAssetOpType;
 using CloudSyncAction = AssetOperationUtils::CloudSyncAction;
 namespace {
 std::once_flag g_init;
-using Reaction = std::function<AssetOperationUtils::AssetOpType (const Asset &, const Assets &)>;
+using Reaction = std::function<AssetOperationUtils::AssetOpType(const Asset&, const Assets&)>;
 std::map<CloudSyncAction, Reaction> reactions;
-Reaction GetReaction(const CloudSyncAction &action)
+Reaction GetReaction(const CloudSyncAction& action)
 {
     if (reactions.find(action) != reactions.end()) {
         return reactions[action];
@@ -32,24 +32,24 @@ Reaction GetReaction(const CloudSyncAction &action)
         return reactions[CloudSyncAction::DEFAULT_ACTION];
     }
 }
-}
+} // namespace
 
-RecordAssetOpType AssetOperationUtils::CalAssetOperation(const VBucket &cacheAssets,
-    const VBucket &dbAssets, const CloudSyncAction &action)
+RecordAssetOpType AssetOperationUtils::CalAssetOperation(
+    const VBucket& cacheAssets, const VBucket& dbAssets, const CloudSyncAction& action)
 {
     std::call_once(g_init, Init);
     // switch produce function by action
     Reaction reaction = GetReaction(action);
     RecordAssetOpType res;
     // check each cache asset with db asset by same col name and asset name
-    for (const auto &[colName, colData] : cacheAssets) {
+    for (const auto& [colName, colData] : cacheAssets) {
         auto checkAssets = GetAssets(colName, dbAssets);
         if (TYPE_INDEX<Asset> == colData.index()) {
             auto asset = std::get<Asset>(colData);
             res[colName][asset.name] = reaction(asset, checkAssets);
         } else if (TYPE_INDEX<Assets> == colData.index()) {
             auto assets = std::get<Assets>(colData);
-            for (const auto &asset : assets) {
+            for (const auto& asset : assets) {
                 res[colName][asset.name] = reaction(asset, checkAssets);
             }
         }
@@ -57,8 +57,8 @@ RecordAssetOpType AssetOperationUtils::CalAssetOperation(const VBucket &cacheAss
     return res;
 }
 
-AssetOperationUtils::AssetOpType AssetOperationUtils::CalAssetOperation(const std::string &colName,
-    const Asset &cacheAsset, const VBucket &dbAssets, const AssetOperationUtils::CloudSyncAction &action)
+AssetOperationUtils::AssetOpType AssetOperationUtils::CalAssetOperation(const std::string& colName,
+    const Asset& cacheAsset, const VBucket& dbAssets, const AssetOperationUtils::CloudSyncAction& action)
 {
     std::call_once(g_init, Init);
     // switch produce function by action
@@ -71,31 +71,31 @@ uint32_t AssetOperationUtils::EraseBitMask(uint32_t status)
     return ((status << BIT_MASK_COUNT) >> BIT_MASK_COUNT);
 }
 
-void AssetOperationUtils::UpdateAssetsFlag(std::vector<VBucket> &from, std::vector<VBucket> &target)
+void AssetOperationUtils::UpdateAssetsFlag(std::vector<VBucket>& from, std::vector<VBucket>& target)
 {
     if (from.size() != target.size()) {
         LOGW("the num of VBucket are not equal when update assets flag.");
         return;
     }
     for (size_t i = 0; i < from.size(); ++i) {
-        VBucket &fromRecord = from[i];
-        VBucket &targetRecord = target[i];
+        VBucket& fromRecord = from[i];
+        VBucket& targetRecord = target[i];
         if (targetRecord.empty()) {
             continue;
         }
-        for (auto &[colName, colData] : targetRecord) {
+        for (auto& [colName, colData] : targetRecord) {
             auto fromAssets = GetAssets(colName, fromRecord);
             MergeAssetsFlag(fromAssets, colData);
         }
     }
 }
 
-void AssetOperationUtils::FilterDeleteAsset(VBucket &record)
+void AssetOperationUtils::FilterDeleteAsset(VBucket& record)
 {
     int filterCount = 0;
-    for (auto &item : record) {
+    for (auto& item : record) {
         if (item.second.index() == TYPE_INDEX<Asset>) {
-            auto &asset = std::get<Asset>(item.second);
+            auto& asset = std::get<Asset>(item.second);
             if (EraseBitMask(asset.status) == static_cast<uint32_t>(AssetStatus::DELETE)) {
                 item.second = Nil();
                 filterCount++;
@@ -105,7 +105,7 @@ void AssetOperationUtils::FilterDeleteAsset(VBucket &record)
         if (item.second.index() != TYPE_INDEX<Assets>) {
             continue;
         }
-        auto &assets = std::get<Assets>(item.second);
+        auto& assets = std::get<Assets>(item.second);
         auto it = assets.begin();
         while (it != assets.end()) {
             if (EraseBitMask(it->status) == static_cast<uint32_t>(AssetStatus::DELETE)) {
@@ -129,27 +129,27 @@ void AssetOperationUtils::Init()
     reactions[CloudSyncAction::END_UPLOAD] = CheckAfterUpload;
 }
 
-AssetOperationUtils::AssetOpType AssetOperationUtils::DefaultOperation(const Asset &, const Assets &)
+AssetOperationUtils::AssetOpType AssetOperationUtils::DefaultOperation(const Asset&, const Assets&)
 {
     return AssetOpType::HANDLE;
 }
 
-AssetOperationUtils::AssetOpType AssetOperationUtils::CheckBeforeDownload(const Asset &cacheAsset,
-    const Assets &dbAssets)
+AssetOperationUtils::AssetOpType AssetOperationUtils::CheckBeforeDownload(
+    const Asset& cacheAsset, const Assets& dbAssets)
 {
     return CheckWithDownload(true, cacheAsset, dbAssets);
 }
 
-AssetOperationUtils::AssetOpType AssetOperationUtils::CheckAfterDownload(const Asset &cacheAsset,
-    const Assets &dbAssets)
+AssetOperationUtils::AssetOpType AssetOperationUtils::CheckAfterDownload(
+    const Asset& cacheAsset, const Assets& dbAssets)
 {
     return CheckWithDownload(false, cacheAsset, dbAssets);
 }
 
-AssetOperationUtils::AssetOpType AssetOperationUtils::CheckWithDownload(bool before, const Asset &cacheAsset,
-    const Assets &dbAssets)
+AssetOperationUtils::AssetOpType AssetOperationUtils::CheckWithDownload(
+    bool before, const Asset& cacheAsset, const Assets& dbAssets)
 {
-    for (const auto &dbAsset : dbAssets) {
+    for (const auto& dbAsset : dbAssets) {
         if (dbAsset.name != cacheAsset.name) {
             continue;
         }
@@ -164,15 +164,16 @@ AssetOperationUtils::AssetOpType AssetOperationUtils::CheckWithDownload(bool bef
             return AssetOpType::NOT_HANDLE;
         }
         return (cacheAsset.flag == static_cast<uint32_t>(DistributedDB::AssetOpType::DELETE) &&
-            EraseBitMask(cacheAsset.status) != AssetStatus::DELETE) ?
-            AssetOpType::HANDLE : AssetOpType::NOT_HANDLE;
+                   EraseBitMask(cacheAsset.status) != AssetStatus::DELETE)
+                   ? AssetOpType::HANDLE
+                   : AssetOpType::NOT_HANDLE;
     }
     return AssetOpType::NOT_HANDLE;
 }
 
-AssetOperationUtils::AssetOpType AssetOperationUtils::CheckAfterUpload(const Asset &cacheAsset, const Assets &dbAssets)
+AssetOperationUtils::AssetOpType AssetOperationUtils::CheckAfterUpload(const Asset& cacheAsset, const Assets& dbAssets)
 {
-    for (const auto &dbAsset : dbAssets) {
+    for (const auto& dbAsset : dbAssets) {
         if (dbAsset.name != cacheAsset.name) {
             continue;
         }
@@ -185,7 +186,7 @@ AssetOperationUtils::AssetOpType AssetOperationUtils::CheckAfterUpload(const Ass
     return AssetOpType::NOT_HANDLE;
 }
 
-Assets AssetOperationUtils::GetAssets(const std::string &colName, const VBucket &rowData)
+Assets AssetOperationUtils::GetAssets(const std::string& colName, const VBucket& rowData)
 {
     if (rowData.find(colName) == rowData.end()) {
         return {};
@@ -195,17 +196,17 @@ Assets AssetOperationUtils::GetAssets(const std::string &colName, const VBucket 
     if (TYPE_INDEX<Asset> == value.index()) {
         res.push_back(std::get<Asset>(value));
     } else if (TYPE_INDEX<Assets> == value.index()) {
-        for (const auto &asset : std::get<Assets>(value)) {
+        for (const auto& asset : std::get<Assets>(value)) {
             res.push_back(asset);
         }
     }
     return res;
 }
 
-AssetOperationUtils::AssetOpType AssetOperationUtils::HandleIfExistAndSameStatus(const Asset &cacheAsset,
-    const Assets &dbAssets)
+AssetOperationUtils::AssetOpType AssetOperationUtils::HandleIfExistAndSameStatus(
+    const Asset& cacheAsset, const Assets& dbAssets)
 {
-    for (const auto &dbAsset : dbAssets) {
+    for (const auto& dbAsset : dbAssets) {
         if (dbAsset.name != cacheAsset.name) {
             continue;
         }
@@ -217,23 +218,23 @@ AssetOperationUtils::AssetOpType AssetOperationUtils::HandleIfExistAndSameStatus
     return AssetOpType::NOT_HANDLE;
 }
 
-void AssetOperationUtils::MergeAssetFlag(const Assets &from, Asset &target)
+void AssetOperationUtils::MergeAssetFlag(const Assets& from, Asset& target)
 {
-    for (const auto &fromAsset : from) {
+    for (const auto& fromAsset : from) {
         if (fromAsset.name == target.name) {
             target.flag = fromAsset.flag;
         }
     }
 }
 
-void AssetOperationUtils::MergeAssetsFlag(const Assets &from, Type &target)
+void AssetOperationUtils::MergeAssetsFlag(const Assets& from, Type& target)
 {
     if (TYPE_INDEX<Asset> == target.index()) {
         MergeAssetFlag(from, std::get<Asset>(target));
     } else if (TYPE_INDEX<Assets> == target.index()) {
-        for (auto &targetAsset : std::get<Assets>(target)) {
+        for (auto& targetAsset : std::get<Assets>(target)) {
             MergeAssetFlag(from, targetAsset);
         }
     }
 }
-}
+} // namespace DistributedDB

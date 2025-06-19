@@ -68,7 +68,7 @@ static const std::string IMAGE_INPUT_JPG_PATH1 = "/data/local/tmp/800-500.jpg";
 static const std::string IMAGE_INPUT_JPG_PATH2 = "/data/local/tmp/951-595.jpg";
 static const std::string IMAGE_INPUT_YUV_PATH3 = "/data/local/tmp/P010.yuv";
 
-void RgbConvertToYuv(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize)
+void RgbConvertToYuv(PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -98,8 +98,7 @@ void RgbConvertToYuv(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcS
     IMAGE_LOGI("RgbConvertToYuv: ConvertImageFormat succ");
 }
 
-void YuvConvertToRgb(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize,
-    uint32_t destBuffersize)
+void YuvConvertToRgb(PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize)
 {
     IMAGE_LOGI("YuvConvertToRgb: start");
     uint32_t errorCode = 0;
@@ -130,7 +129,7 @@ void YuvConvertToRgb(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcS
     IMAGE_LOGI("YuvConvertToRgb: succ");
 }
 
-bool ReadFile(void *chOrg, std::string path, int32_t totalsize, int32_t srcNum)
+bool ReadFile(void* chOrg, std::string path, int32_t totalsize, int32_t srcNum)
 {
     FILE* const fileOrg = fopen(path.c_str(), "rb");
     if (fileOrg == nullptr) {
@@ -150,8 +149,7 @@ bool ReadFile(void *chOrg, std::string path, int32_t totalsize, int32_t srcNum)
     return true;
 }
 
-void YuvP010ConvertToRgb(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize,
-    uint32_t destBuffersize)
+void YuvP010ConvertToRgb(PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize)
 {
     IMAGE_LOGI("YuvP010ConvertToRgb: start");
     ImageSize imageSize;
@@ -167,7 +165,7 @@ void YuvP010ConvertToRgb(PixelFormat &srcFormat, PixelFormat &destFormat, Size &
         return;
     }
     const uint32_t dataLength = totalSize * NUM_2;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = srcFormat;
     opts.pixelFormat = srcFormat;
@@ -397,7 +395,8 @@ void NV21ToNV12FuzzTest001()
     PixelFormat destFormat = PixelFormat::NV12;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     IMAGE_LOGI("NV21ToNV12FuzzTest001: end");
 }
@@ -410,7 +409,8 @@ void NV21ToNV12FuzzTest002()
     PixelFormat destFormat = PixelFormat::NV12;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     IMAGE_LOGI("NV21ToNV12FuzzTest002: end");
 }
@@ -423,7 +423,8 @@ void NV12ToNV21FuzzTest001()
     PixelFormat destFormat = PixelFormat::NV21;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     IMAGE_LOGI("NV12ToNV21FuzzTest001: end");
 }
@@ -436,7 +437,8 @@ void NV12ToNV21FuzzTest002()
     PixelFormat destFormat = PixelFormat::NV21;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     IMAGE_LOGI("NV12ToNV21FuzzTest002: end");
 }
@@ -544,8 +546,10 @@ void NV21ToNV12P010FuzzTest001()
     PixelFormat srcFormat = PixelFormat::NV21;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     IMAGE_LOGI("NV21ToNV12P010FuzzTest001: end");
 }
@@ -557,8 +561,10 @@ void NV21ToNV12P010FuzzTest002()
     PixelFormat srcFormat = PixelFormat::NV21;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     IMAGE_LOGI("NV21ToNV12P010FuzzTest002: end");
 }
@@ -571,7 +577,8 @@ void NV21ToNV12P010FuzzTest003()
     PixelFormat destFormat = PixelFormat::NV12;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvP010ConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     IMAGE_LOGI("NV21ToNV12P010FuzzTest003: end");
 }
@@ -583,8 +590,10 @@ void NV12ToNV12P010FuzzTest001()
     PixelFormat srcFormat = PixelFormat::NV12;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES)  * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     IMAGE_LOGI("NV12ToNV12P010FuzzTest001: end");
 }
@@ -596,8 +605,10 @@ void NV12ToNV12P010FuzzTest002()
     PixelFormat srcFormat = PixelFormat::NV12;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     IMAGE_LOGI("NV12ToNV12P010FuzzTest002: end");
 }
@@ -637,7 +648,7 @@ void YuvToRgbFuzzTest001()
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::Media::RgbToYuvFuzzTest001();

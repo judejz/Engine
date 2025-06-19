@@ -20,9 +20,8 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetPolicyCallbackProxy::NetPolicyCallbackProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<INetPolicyCallback>(impl)
-{
-}
+NetPolicyCallbackProxy::NetPolicyCallbackProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<INetPolicyCallback>(impl)
+{}
 
 NetPolicyCallbackProxy::~NetPolicyCallbackProxy() = default;
 
@@ -84,7 +83,7 @@ int32_t NetPolicyCallbackProxy::NetBackgroundPolicyChange(bool isBackgroundPolic
     return SendRequest(data, static_cast<uint32_t>(PolicyCallbackInterfaceCode::NOTIFY_BACKGROUND_POLICY_CHANGE));
 }
 
-int32_t NetPolicyCallbackProxy::NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies)
+int32_t NetPolicyCallbackProxy::NetQuotaPolicyChange(const std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     if (quotaPolicies.empty()) {
         NETMGR_LOG_E("NetQuotaPolicyChange proxy quotaPolicies empty");
@@ -105,7 +104,7 @@ int32_t NetPolicyCallbackProxy::NetQuotaPolicyChange(const std::vector<NetQuotaP
     return SendRequest(data, static_cast<uint32_t>(PolicyCallbackInterfaceCode::NOTIFY_NET_QUOTA_POLICY_CHANGE));
 }
 
-int32_t NetPolicyCallbackProxy::NetStrategySwitch(const std::string &simId, bool enable)
+int32_t NetPolicyCallbackProxy::NetStrategySwitch(const std::string& simId, bool enable)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -126,7 +125,7 @@ int32_t NetPolicyCallbackProxy::NetStrategySwitch(const std::string &simId, bool
     return SendRequest(data, static_cast<uint32_t>(PolicyCallbackInterfaceCode::NET_POLICY_STRATEGYSWITCH_CHANGE));
 }
 
-int32_t NetPolicyCallbackProxy::NetMeteredIfacesChange(std::vector<std::string> &ifaces)
+int32_t NetPolicyCallbackProxy::NetMeteredIfacesChange(std::vector<std::string>& ifaces)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -149,7 +148,7 @@ int32_t NetPolicyCallbackProxy::NetMeteredIfacesChange(std::vector<std::string> 
     return SendRequest(data, static_cast<uint32_t>(PolicyCallbackInterfaceCode::NOTIFY_NET_METERED_IFACES_CHANGE));
 }
 
-bool NetPolicyCallbackProxy::WriteInterfaceToken(MessageParcel &data)
+bool NetPolicyCallbackProxy::WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(NetPolicyCallbackProxy::GetDescriptor())) {
         NETMGR_LOG_E("WriteInterfaceToken failed");
@@ -158,7 +157,7 @@ bool NetPolicyCallbackProxy::WriteInterfaceToken(MessageParcel &data)
     return true;
 }
 
-int32_t NetPolicyCallbackProxy::SendRequest(MessageParcel &data, uint32_t code)
+int32_t NetPolicyCallbackProxy::SendRequest(MessageParcel& data, uint32_t code)
 {
     sptr<IRemoteObject> remote = Remote();
     if (remote == nullptr) {

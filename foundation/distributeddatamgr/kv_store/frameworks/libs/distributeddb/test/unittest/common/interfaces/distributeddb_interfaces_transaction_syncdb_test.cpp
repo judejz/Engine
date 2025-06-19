@@ -25,27 +25,27 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    const bool LOCAL_ONLY = false;
-    const string STORE_ID = STORE_ID_SYNC;
+string g_testDir;
+const bool LOCAL_ONLY = false;
+const string STORE_ID = STORE_ID_SYNC;
 
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
 
-    // define the g_kvDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreDelegate *g_kvDelegatePtr = nullptr;
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+// define the g_kvDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreDelegate* g_kvDelegatePtr = nullptr;
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
 
-    // define the g_snapshotDelegateCallback, used to get some information when open a kv snapshot.
-    DBStatus g_snapshotDelegateStatus = INVALID_ARGS;
-    KvStoreSnapshotDelegate *g_snapshotDelegatePtr = nullptr;
-    // the type of g_snapshotDelegateCallback is function<void(DBStatus, KvStoreSnapshotDelegate*)>
-    auto g_snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_snapshotDelegateStatus), std::ref(g_snapshotDelegatePtr));
-}
+// define the g_snapshotDelegateCallback, used to get some information when open a kv snapshot.
+DBStatus g_snapshotDelegateStatus = INVALID_ARGS;
+KvStoreSnapshotDelegate* g_snapshotDelegatePtr = nullptr;
+// the type of g_snapshotDelegateCallback is function<void(DBStatus, KvStoreSnapshotDelegate*)>
+auto g_snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_snapshotDelegateStatus), std::ref(g_snapshotDelegatePtr));
+} // namespace
 
 class DistributedDBInterfacesTransactionSyncDBTest : public testing::Test {
 public:
@@ -76,7 +76,7 @@ void DistributedDBInterfacesTransactionSyncDBTest::SetUp(void)
      * Here, we create STORE_ID before test,
      * and it will be closed in TearDown().
      */
-    KvStoreDelegate::Option option = {true, LOCAL_ONLY};
+    KvStoreDelegate::Option option = { true, LOCAL_ONLY };
     g_mgr.GetKvStore(STORE_ID, option, g_kvDelegateCallback);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
@@ -97,12 +97,12 @@ void DistributedDBInterfacesTransactionSyncDBTest::TearDown(void)
 }
 
 /**
-  * @tc.name: StartTransaction001
-  * @tc.desc: Test that can't call StartTransaction interface repeatedly.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StartTransaction001
+ * @tc.desc: Test that can't call StartTransaction interface repeatedly.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, StartTransaction001, TestSize.Level1)
 {
     /**
@@ -117,12 +117,12 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, StartTransaction001, Test
 }
 
 /**
-  * @tc.name: StartTransaction002
-  * @tc.desc: Test that call StartTransaction and commit interface normally.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StartTransaction002
+ * @tc.desc: Test that call StartTransaction and commit interface normally.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, StartTransaction002, TestSize.Level1)
 {
     /**
@@ -137,12 +137,12 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, StartTransaction002, Test
 }
 
 /**
-  * @tc.name: StartTransaction003
-  * @tc.desc: Test that call StartTransaction and rolback interface normally.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StartTransaction003
+ * @tc.desc: Test that call StartTransaction and rolback interface normally.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, StartTransaction003, TestSize.Level1)
 {
     /**
@@ -157,12 +157,12 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, StartTransaction003, Test
 }
 
 /**
-  * @tc.name: StartTransaction004
-  * @tc.desc: Test that call StartTransaction and rolback interface normally.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StartTransaction004
+ * @tc.desc: Test that call StartTransaction and rolback interface normally.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, StartTransaction004, TestSize.Level1)
 {
     /**
@@ -185,17 +185,17 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, StartTransaction004, Test
      * @tc.steps:step5. use snapshot interface to check the value of k1.
      * @tc.expected: step5. can't get the record of k1.
      */
-    DistributedDBInterfacesTransactionTestCase::StartTransaction004(g_kvDelegatePtr, STORE_ID, LOCAL_ONLY,
-        g_mgr, g_snapshotDelegatePtr);
+    DistributedDBInterfacesTransactionTestCase::StartTransaction004(
+        g_kvDelegatePtr, STORE_ID, LOCAL_ONLY, g_mgr, g_snapshotDelegatePtr);
 }
 
 /**
-  * @tc.name: Commit001
-  * @tc.desc: Test that can't commit Transaction before it start.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Commit001
+ * @tc.desc: Test that can't commit Transaction before it start.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit001, TestSize.Level1)
 {
     /**
@@ -206,12 +206,12 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit001, TestSize.Level
 }
 
 /**
-  * @tc.name: Commit002
-  * @tc.desc: Test that can't commit Transaction repeatedly even if it start normally.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Commit002
+ * @tc.desc: Test that can't commit Transaction repeatedly even if it start normally.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit002, TestSize.Level1)
 {
     /**
@@ -230,12 +230,12 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit002, TestSize.Level
 }
 
 /**
-  * @tc.name: Commit003
-  * @tc.desc: Test that can commit Transaction after put record.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Commit003
+ * @tc.desc: Test that can commit Transaction after put record.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit003, TestSize.Level1)
 {
     /**
@@ -258,12 +258,12 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit003, TestSize.Level
 }
 
 /**
-  * @tc.name: Commit004
-  * @tc.desc: Test that can commit Transaction after update record.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Commit004
+ * @tc.desc: Test that can commit Transaction after update record.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit004, TestSize.Level1)
 {
     /**
@@ -286,12 +286,12 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit004, TestSize.Level
 }
 
 /**
-  * @tc.name: Commit005
-  * @tc.desc: Test that can commit Transaction after delete record.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Commit005
+ * @tc.desc: Test that can commit Transaction after delete record.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit005, TestSize.Level1)
 {
     /**
@@ -314,12 +314,12 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit005, TestSize.Level
 }
 
 /**
-  * @tc.name: Commit006
-  * @tc.desc: Test that can commit Transaction after clear all the records.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Commit006
+ * @tc.desc: Test that can commit Transaction after clear all the records.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit006, TestSize.Level1)
 {
     /**
@@ -342,12 +342,12 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit006, TestSize.Level
 }
 
 /**
-  * @tc.name: Commit007
-  * @tc.desc: Test that can commit Transaction after delete and update db.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Commit007
+ * @tc.desc: Test that can commit Transaction after delete and update db.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit007, TestSize.Level1)
 {
     /**
@@ -374,12 +374,12 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit007, TestSize.Level
 }
 
 /**
-  * @tc.name: Commit008
-  * @tc.desc: Test that can commit Transaction after clear and new add records.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNK AR000CQDTO
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Commit008
+ * @tc.desc: Test that can commit Transaction after clear and new add records.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNK AR000CQDTO
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, Commit008, TestSize.Level1)
 {
     /**
@@ -423,12 +423,12 @@ HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, RollBack001, TestSize.Lev
 }
 
 /**
-* @tc.name: RollBack002
-* @tc.desc: rollback a transaction two times
-* @tc.type: FUNC
-* @tc.require: AR000BVRNM AR000CQDTQ
-* @tc.author: huangnaigu
-*/
+ * @tc.name: RollBack002
+ * @tc.desc: rollback a transaction two times
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNM AR000CQDTQ
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesTransactionSyncDBTest, RollBack002, TestSize.Level1)
 {
     /**

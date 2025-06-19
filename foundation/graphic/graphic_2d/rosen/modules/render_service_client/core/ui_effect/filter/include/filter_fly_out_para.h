@@ -17,7 +17,7 @@
 #include <iostream>
 #include "filter_para.h"
 #include "common/rs_vector2.h"
- 
+
 namespace OHOS {
 namespace Rosen {
 class FlyOutPara : public FilterPara {
@@ -27,27 +27,27 @@ public:
         this->type_ = FilterPara::ParaType::FLY_OUT;
     }
     ~FlyOutPara() override = default;
-    
+
     void SetDegree(float degree)
     {
         degree_ = degree;
     }
- 
+
     float GetDegree() const
     {
         return degree_;
     }
- 
+
     void SetFlyMode(uint32_t flyMode)
     {
         flyMode_ = flyMode;
     }
- 
-    uint32_t GetFlyMode () const
+
+    uint32_t GetFlyMode() const
     {
         return flyMode_;
     }
- 
+
 private:
     float degree_ = 0.0f;
     uint32_t flyMode_ = 0;

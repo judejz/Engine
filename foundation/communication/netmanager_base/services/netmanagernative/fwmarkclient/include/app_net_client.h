@@ -12,17 +12,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef NETMANAGER_BASE_APP_NET_CLIENT_H
 #define NETMANAGER_BASE_APP_NET_CLIENT_H
- 
+
 #ifdef __cplusplus
 extern "C" {
 #endif
- 
+
 void SetNetForApp(int netId);
 int GetNetForApp();
- 
+
 #ifdef __cplusplus
 }
 #endif

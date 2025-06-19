@@ -29,15 +29,11 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetLocationFuzzer::RecorderSetLocationFuzzer()
-{
-}
+RecorderSetLocationFuzzer::RecorderSetLocationFuzzer() {}
 
-RecorderSetLocationFuzzer::~RecorderSetLocationFuzzer()
-{
-}
+RecorderSetLocationFuzzer::~RecorderSetLocationFuzzer() {}
 
-bool RecorderSetLocationFuzzer::FuzzRecorderSetLocation(uint8_t *data, size_t size)
+bool RecorderSetLocationFuzzer::FuzzRecorderSetLocation(uint8_t* data, size_t size)
 {
     constexpr uint32_t recorderTime = 5;
     constexpr uint32_t setRotation = 90;
@@ -47,13 +43,13 @@ bool RecorderSetLocationFuzzer::FuzzRecorderSetLocation(uint8_t *data, size_t si
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = MPEG4;
     g_videoRecorderConfig.outputFd = open("/data/test/media/recorder_SetLocation.mp4", O_RDWR);
-    
+
     if (g_videoRecorderConfig.outputFd >= 0) {
         TestRecorder::SetVideoSource(g_videoRecorderConfig);
         TestRecorder::SetOutputFormat(g_videoRecorderConfig);
         TestRecorder::CameraServicesForVideo(g_videoRecorderConfig);
 
-        float latitudeValue = *reinterpret_cast<float *>(data);
+        float latitudeValue = *reinterpret_cast<float*>(data);
 
         recorder->SetLocation(latitudeValue, 0);
         recorder->SetOrientationHint(setRotation);
@@ -69,9 +65,9 @@ bool RecorderSetLocationFuzzer::FuzzRecorderSetLocation(uint8_t *data, size_t si
     close(g_videoRecorderConfig.outputFd);
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestRecorderSetLocation(uint8_t *data, size_t size)
+bool FuzzTestRecorderSetLocation(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -83,13 +79,12 @@ bool FuzzTestRecorderSetLocation(uint8_t *data, size_t size)
     RecorderSetLocationFuzzer testRecorder;
     return testRecorder.FuzzRecorderSetLocation(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestRecorderSetLocation(data, size);
     return 0;
 }
-

@@ -28,11 +28,11 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 #define DTEST_LOG std::cout << __func__ << ":" << __LINE__ << ":"
-constexpr const char *ETH_IFACE_NAME = "lo";
+constexpr const char* ETH_IFACE_NAME = "lo";
 constexpr int64_t TEST_UID = 1010;
 constexpr int32_t TEST_FD = 2;
 static constexpr uint64_t TEST_COOKIE = 1;
-void GetIfaceNamesFromManager(std::list<std::string> &ifaceNames)
+void GetIfaceNamesFromManager(std::list<std::string>& ifaceNames)
 {
     NetManagerCenter::GetInstance().GetIfaceNames(BEARER_CELLULAR, ifaceNames);
 }
@@ -256,8 +256,7 @@ HWTEST_F(NetStatsServiceTest, GetUidStatsDetail001, TestSize.Level1)
     NetStatsInfo info;
     std::string iface = "wlan0";
     uint32_t uid = 1234;
-    int32_t ret =
-        DelayedSingleton<NetStatsService>::GetInstance()->GetUidStatsDetail(iface, uid, 0, UINT32_MAX, info);
+    int32_t ret = DelayedSingleton<NetStatsService>::GetInstance()->GetUidStatsDetail(iface, uid, 0, UINT32_MAX, info);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 

@@ -40,6 +40,7 @@ public:
     void AddDecisionElement(PropertyId id, const PropertyValue& velocity, FrameRateRange range);
     void MakeDecision(const FrameRateGetFunc& func);
     const FrameRateRange& GetFrameRateRange() const;
+
 private:
     int32_t CalculatePreferredRate(const PropertyValue& property, const FrameRateGetFunc& func);
     int32_t ProcessVector4f(const PropertyValue& property, const FrameRateGetFunc& func);

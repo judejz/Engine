@@ -83,8 +83,7 @@ void RSTransition::StartRenderTransition()
     transition->SetInterpolator(interpolator);
     UpdateParamToRenderAnimation(transition);
 
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCreateTransition>(target->GetId(), transition);
+    std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCreateTransition>(target->GetId(), transition);
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy != nullptr) {
         transactionProxy->AddCommand(command, target->IsRenderServiceNode(), target->GetFollowType(), target->GetId());

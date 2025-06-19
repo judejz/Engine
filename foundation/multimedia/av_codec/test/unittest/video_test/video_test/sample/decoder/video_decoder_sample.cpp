@@ -27,7 +27,7 @@
 #include "sample_utils.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "VideoDecoderSample"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "VideoDecoderSample" };
 }
 
 namespace OHOS {
@@ -43,7 +43,7 @@ VideoDecoderSample::~VideoDecoderSample()
 
 int32_t VideoDecoderSample::Init()
 {
-    auto &info = *context_->sampleInfo;
+    auto& info = *context_->sampleInfo;
     if (!(info.codecRunMode & 0b01)) { // 0b01: Buffer mode mask
         int32_t ret = CreateWindow(info.window);
         CHECK_AND_RETURN_RET_LOG(ret == AVCODEC_SAMPLE_ERR_OK, ret, "Create window failed");
@@ -66,17 +66,17 @@ int32_t VideoDecoderSample::StartThread()
 void VideoDecoderSample::InputThread()
 {
     OHOS::MediaAVCodec::AVCodecTrace::TraceBegin("SampleWorkTime", FAKE_POINTER(this));
-    auto &info = *context_->sampleInfo;
+    auto& info = *context_->sampleInfo;
     while (true) {
         auto bufferInfoOpt = context_->inputBufferQueue.DequeueBuffer();
         CHECK_AND_CONTINUE_LOG(bufferInfoOpt != std::nullopt, "Buffer queue is empty, try dequeue again");
-        auto &bufferInfo = bufferInfoOpt.value();
+        auto& bufferInfo = bufferInfoOpt.value();
 
         int32_t ret = dataProducer_->ReadSample(bufferInfo);
         CHECK_AND_BREAK_LOG(ret == AVCODEC_SAMPLE_ERR_OK, "Read frame failed, thread out");
         AVCODEC_LOGV("In buffer count: %{public}u, size: %{public}d, flag: %{public}u, pts: %{public}" PRId64,
-            context_->inputBufferQueue.GetFrameCount(),
-            bufferInfo.attr.size, bufferInfo.attr.flags, bufferInfo.attr.pts);
+            context_->inputBufferQueue.GetFrameCount(), bufferInfo.attr.size, bufferInfo.attr.flags,
+            bufferInfo.attr.pts);
 
         ThreadSleep(info.threadSleepMode == THREAD_SLEEP_MODE_INPUT_SLEEP, info.frameInterval);
 
@@ -91,14 +91,14 @@ void VideoDecoderSample::InputThread()
 
 void VideoDecoderSample::OutputThread()
 {
-    auto &info = *context_->sampleInfo;
+    auto& info = *context_->sampleInfo;
     while (true) {
         auto bufferInfoOpt = context_->outputBufferQueue.DequeueBuffer();
         CHECK_AND_CONTINUE_LOG(bufferInfoOpt != std::nullopt, "Buffer queue is empty, try dequeue again");
-        auto &bufferInfo = bufferInfoOpt.value();
+        auto& bufferInfo = bufferInfoOpt.value();
         AVCODEC_LOGV("Out buffer count: %{public}u, size: %{public}d, flag: %{public}u, pts: %{public}" PRId64,
-            context_->outputBufferQueue.GetFrameCount(),
-            bufferInfo.attr.size, bufferInfo.attr.flags, bufferInfo.attr.pts);
+            context_->outputBufferQueue.GetFrameCount(), bufferInfo.attr.size, bufferInfo.attr.flags,
+            bufferInfo.attr.pts);
         CHECK_AND_BREAK_LOG(!(bufferInfo.attr.flags & AVCODEC_BUFFER_FLAGS_EOS), "Catch EOS frame, thread out");
 
         DumpOutput(bufferInfo);
@@ -112,7 +112,7 @@ void VideoDecoderSample::OutputThread()
     AVCODEC_LOGI("Exit, frame count: %{public}u", context_->outputBufferQueue.GetFrameCount());
 }
 
-int32_t VideoDecoderSample::CreateWindow(std::shared_ptr<NativeWindow> &window)
+int32_t VideoDecoderSample::CreateWindow(std::shared_ptr<NativeWindow>& window)
 {
     sptr<OHOS::Surface> surfaceProducer;
     if (context_->sampleInfo->codecConsumerType == CODEC_COMSUMER_TYPE_DEFAULT) {
@@ -133,8 +133,9 @@ int32_t VideoDecoderSample::CreateWindow(std::shared_ptr<NativeWindow> &window)
         rosenWindow_->Show();
         surfaceProducer = rosenWindow_->GetSurfaceNode()->GetSurface();
     }
-    window = std::shared_ptr<NativeWindow>(reinterpret_cast<NativeWindow *>(
-        CreateNativeWindowFromSurface(&surfaceProducer)), [](NativeWindow *window) -> void { (void)window; });
+    window =
+        std::shared_ptr<NativeWindow>(reinterpret_cast<NativeWindow*>(CreateNativeWindowFromSurface(&surfaceProducer)),
+            [](NativeWindow* window) -> void { (void)window; });
     CHECK_AND_RETURN_RET_LOG(window != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Create window failed!");
 
     return AVCODEC_SAMPLE_ERR_OK;
@@ -149,11 +150,11 @@ void VideoDecoderSample::OnBufferAvailable()
     surfaceConsumer_->AcquireBuffer(buffer, flushFence, timestamp, damage);
 
     if (context_->sampleInfo->needDumpOutput) {
-        CodecBufferInfo bufferInfo(reinterpret_cast<uint8_t *>(buffer->GetVirAddr()), buffer->GetSize());
+        CodecBufferInfo bufferInfo(reinterpret_cast<uint8_t*>(buffer->GetVirAddr()), buffer->GetSize());
         DumpOutput(bufferInfo);
     }
     surfaceConsumer_->ReleaseBuffer(buffer, flushFence);
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

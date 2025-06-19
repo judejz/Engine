@@ -65,13 +65,13 @@ const uint64_t MICROSECOND_TO_MILLISECOND = 1000;
 const uint32_t BIT_IN_BYTE = 8;
 const uint16_t GET_MAX_AMPLITUDE_FRAMES_THRESHOLD = 10;
 const unsigned int TIME_OUT_SECONDS = 10;
-}
+} // namespace
 
 struct AudioCallbackService {
     struct IAudioCallback interface;
-    void *cookie;
+    void* cookie;
     OnRenderCallback* renderCallback;
-    void *userdata;
+    void* userdata;
     bool registered = false;
 };
 
@@ -96,38 +96,39 @@ public:
     int32_t OffloadRunningLockLock(void) override;
     int32_t OffloadRunningLockUnlock(void) override;
 
-    int32_t RenderFrame(char &data, uint64_t len, uint64_t &writeLen) override;
+    int32_t RenderFrame(char& data, uint64_t len, uint64_t& writeLen) override;
     int32_t SetVolume(float left, float right) override;
-    int32_t GetVolume(float &left, float &right) override;
-    int32_t SetVolumeInner(float &left, float &right);
+    int32_t GetVolume(float& left, float& right) override;
+    int32_t SetVolumeInner(float& left, float& right);
     int32_t SetVoiceVolume(float volume) override;
-    int32_t GetLatency(uint32_t *latency) override;
-    int32_t GetTransactionId(uint64_t *transactionId) override;
-    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeDevices) override;
+    int32_t GetLatency(uint32_t* latency) override;
+    int32_t GetTransactionId(uint64_t* transactionId) override;
+    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeDevices) override;
 
     void SetAudioParameter(const AudioParamKey key, const std::string& condition, const std::string& value) override;
     std::string GetAudioParameter(const AudioParamKey key, const std::string& condition) override;
     void RegisterParameterCallback(IAudioSinkCallback* callback) override;
-    int32_t RegisterRenderCallback(OnRenderCallback (*callback), int8_t *userdata) override;
+    int32_t RegisterRenderCallback(OnRenderCallback(*callback), int8_t* userdata) override;
     int32_t GetPresentationPosition(uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec) override;
 
-    static int32_t RenderEventCallback(struct IAudioCallback *self, RenderCallbackType type, int8_t *reserved,
-        int8_t *cookie);
+    static int32_t RenderEventCallback(
+        struct IAudioCallback* self, RenderCallbackType type, int8_t* reserved, int8_t* cookie);
 
     void SetAudioMonoState(bool audioMono) override;
     void SetAudioBalanceValue(float audioBalance) override;
-    int32_t SetOutputRoutes(std::vector<DeviceType> &outputDevices) override;
+    int32_t SetOutputRoutes(std::vector<DeviceType>& outputDevices) override;
     void ResetOutputRouteForDisconnect(DeviceType device) override;
     float GetMaxAmplitude() override;
     int32_t SetPaPower(int32_t flag) override;
     int32_t SetPriPaPower() override;
 
     int32_t UpdateAppsUid(const int32_t appsUid[MAX_MIX_CHANNELS], const size_t size) final;
-    int32_t UpdateAppsUid(const std::vector<int32_t> &appsUid) final;
+    int32_t UpdateAppsUid(const std::vector<int32_t>& appsUid) final;
     int32_t SetSinkMuteForSwitchDevice(bool mute) final;
 
     OffloadAudioRendererSinkInner();
     ~OffloadAudioRendererSinkInner();
+
 private:
     IAudioSinkAttr attr_ = {};
     bool rendererInited_ = false;
@@ -142,9 +143,9 @@ private:
     bool switchDeviceMute_ = false;
     uint32_t renderId_ = 0;
     std::string adapterNameCase_ = "";
-    struct IAudioManager *audioManager_ = nullptr;
-    struct IAudioAdapter *audioAdapter_ = nullptr;
-    struct IAudioRender *audioRender_ = nullptr;
+    struct IAudioManager* audioManager_ = nullptr;
+    struct IAudioAdapter* audioAdapter_ = nullptr;
+    struct IAudioRender* audioRender_ = nullptr;
     struct AudioAdapterDescriptor adapterDesc_ = {};
     struct AudioPort audioPort_ = {};
     struct AudioCallbackService callbackServ = {};
@@ -164,29 +165,29 @@ private:
     std::shared_ptr<SignalDetectAgent> signalDetectAgent_ = nullptr;
     std::mutex renderMutex_;
 
-    int32_t CreateRender(const struct AudioPort &renderPort);
+    int32_t CreateRender(const struct AudioPort& renderPort);
     int32_t InitAudioManager();
     AudioFormat ConverToHdiFormat(HdiAdapterFormat format);
-    void AdjustStereoToMono(char *data, uint64_t len);
-    void AdjustAudioBalance(char *data, uint64_t len);
-    void CheckUpdateState(char *frame, uint64_t replyBytes);
+    void AdjustStereoToMono(char* data, uint64_t len);
+    void AdjustAudioBalance(char* data, uint64_t len);
+    void CheckUpdateState(char* frame, uint64_t replyBytes);
     void InitLatencyMeasurement();
     void DeinitLatencyMeasurement();
-    void CheckLatencySignal(uint8_t *data, size_t len);
+    void CheckLatencySignal(uint8_t* data, size_t len);
 
 #ifdef FEATURE_POWER_MANAGER
     std::shared_ptr<AudioRunningLockManager<PowerMgr::RunningLock>> offloadRunningLockManager_;
     bool runninglocked;
 #endif
 
-    FILE *dumpFile_ = nullptr;
+    FILE* dumpFile_ = nullptr;
     std::string dumpFileName_ = "";
 };
-    
+
 OffloadAudioRendererSinkInner::OffloadAudioRendererSinkInner()
     : rendererInited_(false), started_(false), isFlushing_(false), startDuringFlush_(false), renderPos_(0),
-      leftVolume_(DEFAULT_VOLUME_LEVEL), rightVolume_(DEFAULT_VOLUME_LEVEL),
-      audioManager_(nullptr), audioAdapter_(nullptr), audioRender_(nullptr)
+      leftVolume_(DEFAULT_VOLUME_LEVEL), rightVolume_(DEFAULT_VOLUME_LEVEL), audioManager_(nullptr),
+      audioAdapter_(nullptr), audioRender_(nullptr)
 {
 #ifdef FEATURE_POWER_MANAGER
     runninglocked = false;
@@ -198,7 +199,7 @@ OffloadAudioRendererSinkInner::~OffloadAudioRendererSinkInner()
     AUDIO_DEBUG_LOG("~OffloadAudioRendererSinkInner");
 }
 
-OffloadRendererSink *OffloadRendererSink::GetInstance()
+OffloadRendererSink* OffloadRendererSink::GetInstance()
 {
     static OffloadAudioRendererSinkInner audioRenderer;
 
@@ -235,11 +236,10 @@ int32_t OffloadAudioRendererSinkInner::SetSinkMuteForSwitchDevice(bool mute)
     return SUCCESS;
 }
 
-void OffloadAudioRendererSinkInner::SetAudioParameter(const AudioParamKey key, const std::string& condition,
-    const std::string& value)
+void OffloadAudioRendererSinkInner::SetAudioParameter(
+    const AudioParamKey key, const std::string& condition, const std::string& value)
 {
-    AUDIO_INFO_LOG("key %{public}d, condition: %{public}s, value: %{public}s", key,
-        condition.c_str(), value.c_str());
+    AUDIO_INFO_LOG("key %{public}d, condition: %{public}s, value: %{public}s", key, condition.c_str(), value.c_str());
     AudioExtParamKey hdiKey = AudioExtParamKey(key);
     CHECK_AND_RETURN_LOG(audioAdapter_ != nullptr, "SetAudioParameter failed, audioAdapter_ is null");
     int32_t ret = audioAdapter_->SetExtraParams(audioAdapter_, hdiKey, condition.c_str(), value.c_str());
@@ -250,8 +250,7 @@ void OffloadAudioRendererSinkInner::SetAudioParameter(const AudioParamKey key, c
 
 std::string OffloadAudioRendererSinkInner::GetAudioParameter(const AudioParamKey key, const std::string& condition)
 {
-    AUDIO_INFO_LOG("key %{public}d, condition: %{public}s", key,
-        condition.c_str());
+    AUDIO_INFO_LOG("key %{public}d, condition: %{public}s", key, condition.c_str());
     AudioExtParamKey hdiKey = AudioExtParamKey(key);
     char value[PARAM_VALUE_LENTH];
     CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, "", "GetAudioParameter failed, audioAdapter_ is null");
@@ -286,7 +285,7 @@ void OffloadAudioRendererSinkInner::SetAudioBalanceValue(float audioBalance)
     }
 }
 
-void OffloadAudioRendererSinkInner::AdjustStereoToMono(char *data, uint64_t len)
+void OffloadAudioRendererSinkInner::AdjustStereoToMono(char* data, uint64_t len)
 {
     // only stereo is surpported now (stereo channel count is 2)
     CHECK_AND_RETURN_LOG(attr_.channel == STEREO_CHANNEL_COUNT, "Unspport channel number: %{public}d", attr_.channel);
@@ -294,20 +293,20 @@ void OffloadAudioRendererSinkInner::AdjustStereoToMono(char *data, uint64_t len)
     switch (attr_.format) {
         case SAMPLE_U8: {
             // this function needs to be further tested for usability
-            AdjustStereoToMonoForPCM8Bit(reinterpret_cast<int8_t *>(data), len);
+            AdjustStereoToMonoForPCM8Bit(reinterpret_cast<int8_t*>(data), len);
             break;
         }
         case SAMPLE_S16LE: {
-            AdjustStereoToMonoForPCM16Bit(reinterpret_cast<int16_t *>(data), len);
+            AdjustStereoToMonoForPCM16Bit(reinterpret_cast<int16_t*>(data), len);
             break;
         }
         case SAMPLE_S24LE: {
             // this function needs to be further tested for usability
-            AdjustStereoToMonoForPCM24Bit(reinterpret_cast<uint8_t *>(data), len);
+            AdjustStereoToMonoForPCM24Bit(reinterpret_cast<uint8_t*>(data), len);
             break;
         }
         case SAMPLE_S32LE: {
-            AdjustStereoToMonoForPCM32Bit(reinterpret_cast<int32_t *>(data), len);
+            AdjustStereoToMonoForPCM32Bit(reinterpret_cast<int32_t*>(data), len);
             break;
         }
         default: {
@@ -318,7 +317,7 @@ void OffloadAudioRendererSinkInner::AdjustStereoToMono(char *data, uint64_t len)
     }
 }
 
-void OffloadAudioRendererSinkInner::AdjustAudioBalance(char *data, uint64_t len)
+void OffloadAudioRendererSinkInner::AdjustAudioBalance(char* data, uint64_t len)
 {
     // only stereo is surpported now (stereo channel count is 2)
     CHECK_AND_RETURN_LOG(attr_.channel == STEREO_CHANNEL_COUNT, "Unspport channel number: %{public}d", attr_.channel);
@@ -326,20 +325,20 @@ void OffloadAudioRendererSinkInner::AdjustAudioBalance(char *data, uint64_t len)
     switch (attr_.format) {
         case SAMPLE_U8: {
             // this function needs to be further tested for usability
-            AdjustAudioBalanceForPCM8Bit(reinterpret_cast<int8_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM8Bit(reinterpret_cast<int8_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         case SAMPLE_S16LE: {
-            AdjustAudioBalanceForPCM16Bit(reinterpret_cast<int16_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM16Bit(reinterpret_cast<int16_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         case SAMPLE_S24LE: {
             // this function needs to be further tested for usability
-            AdjustAudioBalanceForPCM24Bit(reinterpret_cast<uint8_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM24Bit(reinterpret_cast<uint8_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         case SAMPLE_S32LE: {
-            AdjustAudioBalanceForPCM32Bit(reinterpret_cast<int32_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM32Bit(reinterpret_cast<int32_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         default: {
@@ -360,10 +359,10 @@ void OffloadAudioRendererSinkInner::RegisterParameterCallback(IAudioSinkCallback
     AUDIO_WARNING_LOG("not supported.");
 }
 
-typedef int32_t (*RenderCallback)(struct IAudioCallback *self, enum AudioCallbackType type, int8_t* reserved,
-    int8_t* cookie);
+typedef int32_t (*RenderCallback)(
+    struct IAudioCallback* self, enum AudioCallbackType type, int8_t* reserved, int8_t* cookie);
 
-int32_t OffloadAudioRendererSinkInner::RegisterRenderCallback(OnRenderCallback (*callback), int8_t *userdata)
+int32_t OffloadAudioRendererSinkInner::RegisterRenderCallback(OnRenderCallback(*callback), int8_t* userdata)
 {
     callbackServ.renderCallback = callback;
     callbackServ.userdata = userdata;
@@ -372,7 +371,7 @@ int32_t OffloadAudioRendererSinkInner::RegisterRenderCallback(OnRenderCallback (
         return SUCCESS;
     }
     // register to adapter
-    auto renderCallback = (RenderCallback) &OffloadAudioRendererSinkInner::RenderEventCallback;
+    auto renderCallback = (RenderCallback)&OffloadAudioRendererSinkInner::RenderEventCallback;
     CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "audioRender_ is null");
     callbackServ.interface.RenderCallback = renderCallback;
     callbackServ.cookie = this;
@@ -385,20 +384,20 @@ int32_t OffloadAudioRendererSinkInner::RegisterRenderCallback(OnRenderCallback (
     return SUCCESS;
 }
 
-int32_t OffloadAudioRendererSinkInner::RenderEventCallback(struct IAudioCallback* self, RenderCallbackType type,
-    int8_t* reserved, int8_t* cookie)
+int32_t OffloadAudioRendererSinkInner::RenderEventCallback(
+    struct IAudioCallback* self, RenderCallbackType type, int8_t* reserved, int8_t* cookie)
 {
     // reserved and cookie should be null
     if (self == nullptr) {
         AUDIO_WARNING_LOG("self is null!");
     }
-    auto *impl = reinterpret_cast<struct AudioCallbackService *>(self);
+    auto* impl = reinterpret_cast<struct AudioCallbackService*>(self);
     CHECK_AND_RETURN_RET_LOG(impl != nullptr, ERROR, "The impl is null");
     if (!impl->registered || impl->cookie == nullptr || impl->renderCallback == nullptr) {
-        AUDIO_ERR_LOG("impl invalid, %{public}d, %{public}d, %{public}d",
-            impl->registered, impl->cookie == nullptr, impl->renderCallback == nullptr);
+        AUDIO_ERR_LOG("impl invalid, %{public}d, %{public}d, %{public}d", impl->registered, impl->cookie == nullptr,
+            impl->renderCallback == nullptr);
     }
-    auto *sink = reinterpret_cast<OffloadAudioRendererSinkInner *>(impl->cookie);
+    auto* sink = reinterpret_cast<OffloadAudioRendererSinkInner*>(impl->cookie);
     CHECK_AND_RETURN_RET_LOG(sink != nullptr, ERROR, "sink is null");
     if (!sink->started_ || sink->isFlushing_) {
         AUDIO_DEBUG_LOG("invalid renderCallback call, started_ %d, isFlushing_ %d", sink->started_, sink->isFlushing_);
@@ -422,7 +421,8 @@ int32_t OffloadAudioRendererSinkInner::GetPresentationPosition(uint64_t& frames,
     CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_OPERATION_FAILED, "offload failed");
     int64_t maxSec = 9223372036; // (9223372036 + 1) * 10^9 > INT64_MAX, seconds should not bigger than it;
     CHECK_AND_RETURN_RET_LOG(timestamp.tvSec >= 0 && timestamp.tvSec <= maxSec && timestamp.tvNSec >= 0 &&
-        timestamp.tvNSec <= SECOND_TO_NANOSECOND, ERR_OPERATION_FAILED,
+                                 timestamp.tvNSec <= SECOND_TO_NANOSECOND,
+        ERR_OPERATION_FAILED,
         "Hdi GetRenderPosition get invaild second:%{public}" PRIu64 " or nanosecond:%{public}" PRIu64 " !",
         timestamp.tvSec, timestamp.tvNSec);
     frames = frames_ * SECOND_TO_MICROSECOND / attr_.sampleRate;
@@ -452,7 +452,7 @@ void OffloadAudioRendererSinkInner::DeInit()
     DumpFileUtil::CloseDumpFile(&dumpFile_);
 }
 
-void InitAttrs(struct AudioSampleAttributes &attrs)
+void InitAttrs(struct AudioSampleAttributes& attrs)
 {
     /* Initialization of audio parameters for playback*/
     attrs.channelCount = AUDIO_CHANNELCOUNT;
@@ -472,14 +472,14 @@ void InitAttrs(struct AudioSampleAttributes &attrs)
     attrs.offloadInfo.bitWidth = PCM_32_BIT;
 }
 
-static int32_t SwitchAdapterRender(struct AudioAdapterDescriptor *descs, const string &adapterNameCase,
-    enum AudioPortDirection portFlag, struct AudioPort &renderPort, uint32_t size)
+static int32_t SwitchAdapterRender(struct AudioAdapterDescriptor* descs, const string& adapterNameCase,
+    enum AudioPortDirection portFlag, struct AudioPort& renderPort, uint32_t size)
 {
     if (descs == nullptr) {
         return ERROR;
     }
     for (uint32_t index = 0; index < size; index++) {
-        struct AudioAdapterDescriptor *desc = &descs[index];
+        struct AudioAdapterDescriptor* desc = &descs[index];
         if (desc == nullptr || desc->adapterName == nullptr) {
             continue;
         }
@@ -550,7 +550,7 @@ AudioFormat OffloadAudioRendererSinkInner::ConverToHdiFormat(HdiAdapterFormat fo
     return hdiFormat;
 }
 
-int32_t OffloadAudioRendererSinkInner::CreateRender(const struct AudioPort &renderPort)
+int32_t OffloadAudioRendererSinkInner::CreateRender(const struct AudioPort& renderPort)
 {
     Trace trace("OffloadSink::CreateRender");
     int32_t ret;
@@ -570,12 +570,12 @@ int32_t OffloadAudioRendererSinkInner::CreateRender(const struct AudioPort &rend
     param.startThreshold = DEEP_BUFFER_RENDER_PERIOD_SIZE / (param.frameSize);
 
     deviceDesc.portId = renderPort.portId;
-    deviceDesc.desc = const_cast<char *>("");
+    deviceDesc.desc = const_cast<char*>("");
     deviceDesc.pins = PIN_OUT_SPEAKER;
     AudioXCollie audioXCollie("audioAdapter_->CreateRender", TIME_OUT_SECONDS);
 
-    AUDIO_INFO_LOG("Create offload render format: %{public}d, sampleRate:%{public}u channel%{public}u",
-        param.format, param.sampleRate, param.channelCount);
+    AUDIO_INFO_LOG("Create offload render format: %{public}d, sampleRate:%{public}u channel%{public}u", param.format,
+        param.sampleRate, param.channelCount);
     ret = audioAdapter_->CreateRender(audioAdapter_, &deviceDesc, &param, &audioRender_, &renderId_);
     if (ret != 0 || audioRender_ == nullptr) {
         AUDIO_ERR_LOG("not started failed.");
@@ -587,11 +587,11 @@ int32_t OffloadAudioRendererSinkInner::CreateRender(const struct AudioPort &rend
     return 0;
 }
 
-int32_t OffloadAudioRendererSinkInner::Init(const IAudioSinkAttr &attr)
+int32_t OffloadAudioRendererSinkInner::Init(const IAudioSinkAttr& attr)
 {
     Trace trace("OffloadSink::Init");
     attr_ = attr;
-    adapterNameCase_ = attr_.adapterName; // Set sound card information
+    adapterNameCase_ = attr_.adapterName;    // Set sound card information
     enum AudioPortDirection port = PORT_OUT; // Set port information
 
     CHECK_AND_RETURN_RET_LOG(InitAudioManager() == 0, ERR_NOT_STARTED, "Init audio manager Fail.");
@@ -603,13 +603,13 @@ int32_t OffloadAudioRendererSinkInner::Init(const IAudioSinkAttr &attr)
         AUDIO_ERR_LOG("The audioManager is null!");
         return ERROR;
     }
-    ret = audioManager_->GetAllAdapters(audioManager_, (struct AudioAdapterDescriptor *)&descs, &size);
-    CHECK_AND_RETURN_RET_LOG(size <= MAX_AUDIO_ADAPTER_NUM && size != 0 && ret == 0, ERR_NOT_STARTED,
-        "Get adapters Fail.");
+    ret = audioManager_->GetAllAdapters(audioManager_, (struct AudioAdapterDescriptor*)&descs, &size);
+    CHECK_AND_RETURN_RET_LOG(
+        size <= MAX_AUDIO_ADAPTER_NUM && size != 0 && ret == 0, ERR_NOT_STARTED, "Get adapters Fail.");
 
     // Get qualified sound card and port
     int32_t index =
-        SwitchAdapterRender((struct AudioAdapterDescriptor *)&descs, adapterNameCase_, port, audioPort_, size);
+        SwitchAdapterRender((struct AudioAdapterDescriptor*)&descs, adapterNameCase_, port, audioPort_, size);
     CHECK_AND_RETURN_RET_LOG(index >= 0, ERR_NOT_STARTED, "Switch Adapter Fail.");
 
     adapterDesc_ = descs[index];
@@ -623,14 +623,14 @@ int32_t OffloadAudioRendererSinkInner::Init(const IAudioSinkAttr &attr)
     CHECK_AND_RETURN_RET_LOG(result == 0, ERR_NOT_STARTED, "InitAllPorts failed.");
 
     int32_t tmp = CreateRender(audioPort_);
-    CHECK_AND_RETURN_RET_LOG(tmp == 0, ERR_NOT_STARTED,
-        "Create render failed, Audio Port: %{public}d", audioPort_.portId);
+    CHECK_AND_RETURN_RET_LOG(
+        tmp == 0, ERR_NOT_STARTED, "Create render failed, Audio Port: %{public}d", audioPort_.portId);
     rendererInited_ = true;
 
     return SUCCESS;
 }
 
-int32_t OffloadAudioRendererSinkInner::RenderFrame(char &data, uint64_t len, uint64_t &writeLen)
+int32_t OffloadAudioRendererSinkInner::RenderFrame(char& data, uint64_t len, uint64_t& writeLen)
 {
     int64_t stamp = ClockTime::GetCurNano();
 
@@ -650,13 +650,13 @@ int32_t OffloadAudioRendererSinkInner::RenderFrame(char &data, uint64_t len, uin
     Trace::CountVolume("OffloadAudioRendererSinkInner::RenderFrame", static_cast<uint8_t>(data));
     Trace trace("OffloadSink::RenderFrame");
     CheckLatencySignal(reinterpret_cast<uint8_t*>(&data), len);
-    ret = audioRender_->RenderFrame(audioRender_, reinterpret_cast<int8_t*>(&data), static_cast<uint32_t>(len),
-        &writeLen);
+    ret = audioRender_->RenderFrame(
+        audioRender_, reinterpret_cast<int8_t*>(&data), static_cast<uint32_t>(len), &writeLen);
     if (ret == 0 && writeLen != 0) {
-        DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void *>(&data), writeLen);
+        DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void*>(&data), writeLen);
         if (AudioDump::GetInstance().GetVersionType() == BETA_VERSION) {
-            Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteAudioBuffer(dumpFileName_,
-                static_cast<void *>(&data), writeLen);
+            Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteAudioBuffer(
+                dumpFileName_, static_cast<void*>(&data), writeLen);
         }
         CheckUpdateState(&data, len);
     }
@@ -669,14 +669,14 @@ int32_t OffloadAudioRendererSinkInner::RenderFrame(char &data, uint64_t len, uin
     renderPos_ += writeLen;
 
     stamp = (ClockTime::GetCurNano() - stamp) / AUDIO_US_PER_SECOND;
-    int64_t stampThreshold = 50;  // 50ms
+    int64_t stampThreshold = 50; // 50ms
     if (stamp >= stampThreshold) {
         AUDIO_WARNING_LOG("RenderFrame len[%{public}" PRIu64 "] cost[%{public}" PRId64 "]ms", len, stamp);
     }
     return SUCCESS;
 }
 
-void OffloadAudioRendererSinkInner::CheckUpdateState(char *frame, uint64_t replyBytes)
+void OffloadAudioRendererSinkInner::CheckUpdateState(char* frame, uint64_t replyBytes)
 {
     if (startUpdate_) {
         if (renderFrameNum_ == 0) {
@@ -724,8 +724,8 @@ int32_t OffloadAudioRendererSinkInner::Start(void)
         return ERR_NOT_STARTED;
     }
 
-    dumpFileName_ = "offload_audiosink_" + std::to_string(attr_.sampleRate) + "_"
-        + std::to_string(attr_.channel) + "_" + std::to_string(attr_.format) + ".pcm";
+    dumpFileName_ = "offload_audiosink_" + std::to_string(attr_.sampleRate) + "_" + std::to_string(attr_.channel) +
+                    "_" + std::to_string(attr_.format) + ".pcm";
     DumpFileUtil::OpenDumpFile(DUMP_SERVER_PARA, dumpFileName_, &dumpFile_);
 
     started_ = true;
@@ -748,7 +748,7 @@ int32_t OffloadAudioRendererSinkInner::SetVolume(float left, float right)
     return SetVolumeInner(left, right);
 }
 
-int32_t OffloadAudioRendererSinkInner::SetVolumeInner(float &left, float &right)
+int32_t OffloadAudioRendererSinkInner::SetVolumeInner(float& left, float& right)
 {
     AUDIO_INFO_LOG("set offload vol left is %{public}f, right is %{public}f", left, right);
     float thevolume;
@@ -774,7 +774,7 @@ int32_t OffloadAudioRendererSinkInner::SetVolumeInner(float &left, float &right)
     return ret;
 }
 
-int32_t OffloadAudioRendererSinkInner::GetVolume(float &left, float &right)
+int32_t OffloadAudioRendererSinkInner::GetVolume(float& left, float& right)
 {
     std::lock_guard<std::mutex> lock(volumeMutex_);
     left = leftVolume_;
@@ -784,52 +784,47 @@ int32_t OffloadAudioRendererSinkInner::GetVolume(float &left, float &right)
 
 int32_t OffloadAudioRendererSinkInner::SetVoiceVolume(float volume)
 {
-    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE,
-        "failed, audioAdapter_ is null");
+    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE, "failed, audioAdapter_ is null");
     AUDIO_DEBUG_LOG("Set void volume %{public}f", volume);
     return audioAdapter_->SetVoiceVolume(audioAdapter_, volume);
 }
 
-int32_t OffloadAudioRendererSinkInner::GetLatency(uint32_t *latency)
+int32_t OffloadAudioRendererSinkInner::GetLatency(uint32_t* latency)
 {
     Trace trace("OffloadSink::GetLatency");
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "GetLatency failed audio render null");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "GetLatency failed audio render null");
 
-    CHECK_AND_RETURN_RET_LOG(latency, ERR_INVALID_PARAM,
-        "GetLatency failed latency null");
+    CHECK_AND_RETURN_RET_LOG(latency, ERR_INVALID_PARAM, "GetLatency failed latency null");
 
     // bytewidth is 4
     uint64_t hdiLatency = renderPos_ * SECOND_TO_MICROSECOND / (AUDIO_SAMPLE_RATE_48K * 4 * STEREO_CHANNEL_COUNT);
     uint64_t frames = 0;
     int64_t timeSec = 0;
     int64_t timeNanoSec = 0;
-    CHECK_AND_RETURN_RET_LOG(GetPresentationPosition(frames, timeSec, timeNanoSec) == SUCCESS, ERR_OPERATION_FAILED,
-        "get latency failed!");
+    CHECK_AND_RETURN_RET_LOG(
+        GetPresentationPosition(frames, timeSec, timeNanoSec) == SUCCESS, ERR_OPERATION_FAILED, "get latency failed!");
 
     *latency = hdiLatency > frames ? (hdiLatency - frames) / MICROSECOND_TO_MILLISECOND : 0;
     return SUCCESS;
 }
 
-int32_t OffloadAudioRendererSinkInner::SetOutputRoutes(std::vector<DeviceType> &outputDevices)
+int32_t OffloadAudioRendererSinkInner::SetOutputRoutes(std::vector<DeviceType>& outputDevices)
 {
     AUDIO_DEBUG_LOG("SetOutputRoutes not supported.");
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t OffloadAudioRendererSinkInner::SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeDevices)
+int32_t OffloadAudioRendererSinkInner::SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeDevices)
 {
     AUDIO_WARNING_LOG("not supported.");
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t OffloadAudioRendererSinkInner::GetTransactionId(uint64_t *transactionId)
+int32_t OffloadAudioRendererSinkInner::GetTransactionId(uint64_t* transactionId)
 {
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        " failed audio render null");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, " failed audio render null");
 
-    CHECK_AND_RETURN_RET_LOG(transactionId, ERR_INVALID_PARAM,
-        "failed transaction Id null");
+    CHECK_AND_RETURN_RET_LOG(transactionId, ERR_INVALID_PARAM, "failed transaction Id null");
 
     *transactionId = reinterpret_cast<uint64_t>(audioRender_);
     return SUCCESS;
@@ -839,8 +834,7 @@ int32_t OffloadAudioRendererSinkInner::Drain(AudioDrainType type)
 {
     Trace trace("OffloadSink::Drain");
     int32_t ret;
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "failed audio render null");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "failed audio render null");
 
     ret = audioRender_->DrainBuffer(audioRender_, (AudioDrainNotifyType*)&type);
     if (!ret) {
@@ -858,8 +852,7 @@ int32_t OffloadAudioRendererSinkInner::Stop(void)
     Trace trace("OffloadSink::Stop");
     AUDIO_INFO_LOG("Stop");
 
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "failed audio render null");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "failed audio render null");
 
     DeinitLatencyMeasurement();
 
@@ -913,18 +906,14 @@ int32_t OffloadAudioRendererSinkInner::Reset(void)
 int32_t OffloadAudioRendererSinkInner::Flush(void)
 {
     Trace trace("OffloadSink::Flush");
-    CHECK_AND_RETURN_RET_LOG(!isFlushing_, ERR_OPERATION_FAILED,
-        "failed call flush during flushing");
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "failed audio render null");
-    CHECK_AND_RETURN_RET_LOG(started_, ERR_INVALID_HANDLE,
-        "failed state is not started");
+    CHECK_AND_RETURN_RET_LOG(!isFlushing_, ERR_OPERATION_FAILED, "failed call flush during flushing");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "failed audio render null");
+    CHECK_AND_RETURN_RET_LOG(started_, ERR_INVALID_HANDLE, "failed state is not started");
     isFlushing_ = true;
     thread([&] {
         auto future = async(launch::async, [&] {
             std::lock_guard<std::mutex> lock(renderMutex_);
-            CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-                "failed audio render null");
+            CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "failed audio render null");
             return audioRender_->Flush(audioRender_);
         });
         if (future.wait_for(250ms) == future_status::timeout) { // max wait 250ms
@@ -961,13 +950,11 @@ int32_t OffloadAudioRendererSinkInner::SetBufferSize(uint32_t sizeMs)
     CHECK_AND_RETURN_RET_LOG(!isFlushing_, ERR_OPERATION_FAILED, "failed! during flushing");
     int32_t ret;
     // bytewidth is 4
-    uint32_t size = (uint64_t) sizeMs * AUDIO_SAMPLE_RATE_48K * 4 * STEREO_CHANNEL_COUNT / SECOND_TO_MILLISECOND;
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "failed audio render null");
+    uint32_t size = (uint64_t)sizeMs * AUDIO_SAMPLE_RATE_48K * 4 * STEREO_CHANNEL_COUNT / SECOND_TO_MILLISECOND;
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "failed audio render null");
 
     ret = audioRender_->SetBufferSize(audioRender_, size);
-    CHECK_AND_RETURN_RET_LOG(!ret, ERR_OPERATION_FAILED,
-        "SetBufferSize failed!");
+    CHECK_AND_RETURN_RET_LOG(!ret, ERR_OPERATION_FAILED, "SetBufferSize failed!");
 
     return SUCCESS;
 }
@@ -978,11 +965,11 @@ int32_t OffloadAudioRendererSinkInner::OffloadRunningLockInit(void)
     CHECK_AND_RETURN_RET_LOG(offloadRunningLockManager_ == nullptr, ERR_OPERATION_FAILED,
         "OffloadKeepRunningLock is not null, init failed!");
     std::shared_ptr<PowerMgr::RunningLock> keepRunningLock;
-    keepRunningLock = PowerMgr::PowerMgrClient::GetInstance().CreateRunningLock("AudioOffloadBackgroudPlay",
-        PowerMgr::RunningLockType::RUNNINGLOCK_BACKGROUND_AUDIO);
+    keepRunningLock = PowerMgr::PowerMgrClient::GetInstance().CreateRunningLock(
+        "AudioOffloadBackgroudPlay", PowerMgr::RunningLockType::RUNNINGLOCK_BACKGROUND_AUDIO);
 
     CHECK_AND_RETURN_RET_LOG(keepRunningLock != nullptr, ERR_OPERATION_FAILED, "keepRunningLock is nullptr");
-    offloadRunningLockManager_ = std::make_shared<AudioRunningLockManager<PowerMgr::RunningLock>> (keepRunningLock);
+    offloadRunningLockManager_ = std::make_shared<AudioRunningLockManager<PowerMgr::RunningLock>>(keepRunningLock);
 
 #endif
     return SUCCESS;
@@ -994,11 +981,11 @@ int32_t OffloadAudioRendererSinkInner::OffloadRunningLockLock(void)
     AUDIO_INFO_LOG("keepRunningLock Lock");
     std::shared_ptr<PowerMgr::RunningLock> keepRunningLock;
     if (offloadRunningLockManager_ == nullptr) {
-        keepRunningLock = PowerMgr::PowerMgrClient::GetInstance().CreateRunningLock("AudioOffloadBackgroudPlay",
-            PowerMgr::RunningLockType::RUNNINGLOCK_BACKGROUND_AUDIO);
+        keepRunningLock = PowerMgr::PowerMgrClient::GetInstance().CreateRunningLock(
+            "AudioOffloadBackgroudPlay", PowerMgr::RunningLockType::RUNNINGLOCK_BACKGROUND_AUDIO);
         if (keepRunningLock) {
             offloadRunningLockManager_ =
-                std::make_shared<AudioRunningLockManager<PowerMgr::RunningLock>> (keepRunningLock);
+                std::make_shared<AudioRunningLockManager<PowerMgr::RunningLock>>(keepRunningLock);
         }
     }
     CHECK_AND_RETURN_RET_LOG(offloadRunningLockManager_ != nullptr, ERR_OPERATION_FAILED,
@@ -1050,31 +1037,30 @@ void OffloadAudioRendererSinkInner::DeinitLatencyMeasurement()
     latencyMeasEnabled_ = false;
 }
 
-void OffloadAudioRendererSinkInner::CheckLatencySignal(uint8_t *data, size_t len)
+void OffloadAudioRendererSinkInner::CheckLatencySignal(uint8_t* data, size_t len)
 {
     if (!latencyMeasEnabled_) {
         return;
     }
     CHECK_AND_RETURN_LOG(signalDetectAgent_ != nullptr, "LatencyMeas signalDetectAgent_ is nullptr");
     size_t byteSize = static_cast<size_t>(GetFormatByteSize(attr_.format));
-    size_t newlyCheckedTime = len / (attr_.sampleRate / MILLISECOND_PER_SECOND) /
-        (byteSize * sizeof(uint8_t) * attr_.channel);
+    size_t newlyCheckedTime =
+        len / (attr_.sampleRate / MILLISECOND_PER_SECOND) / (byteSize * sizeof(uint8_t) * attr_.channel);
     detectedTime_ += newlyCheckedTime;
     if (detectedTime_ >= MILLISECOND_PER_SECOND && signalDetectAgent_->signalDetected_ &&
         !signalDetectAgent_->dspTimestampGot_) {
-            char value[GET_EXTRA_PARAM_LEN];
-            AudioParamKey key = NONE;
-            AudioExtParamKey hdiKey = AudioExtParamKey(key);
-            std::string condition = "debug_audio_latency_measurement";
-            int32_t ret = audioAdapter_->GetExtraParams(audioAdapter_, hdiKey,
-                condition.c_str(), value, GET_EXTRA_PARAM_LEN);
-            AUDIO_DEBUG_LOG("GetExtraParameter ret:%{public}d", ret);
-            LatencyMonitor::GetInstance().UpdateDspTime(value);
-            LatencyMonitor::GetInstance().UpdateSinkOrSourceTime(true,
-                signalDetectAgent_->lastPeakBufferTime_);
-            LatencyMonitor::GetInstance().ShowTimestamp(true);
-            signalDetectAgent_->dspTimestampGot_ = true;
-            signalDetectAgent_->signalDetected_ = false;
+        char value[GET_EXTRA_PARAM_LEN];
+        AudioParamKey key = NONE;
+        AudioExtParamKey hdiKey = AudioExtParamKey(key);
+        std::string condition = "debug_audio_latency_measurement";
+        int32_t ret =
+            audioAdapter_->GetExtraParams(audioAdapter_, hdiKey, condition.c_str(), value, GET_EXTRA_PARAM_LEN);
+        AUDIO_DEBUG_LOG("GetExtraParameter ret:%{public}d", ret);
+        LatencyMonitor::GetInstance().UpdateDspTime(value);
+        LatencyMonitor::GetInstance().UpdateSinkOrSourceTime(true, signalDetectAgent_->lastPeakBufferTime_);
+        LatencyMonitor::GetInstance().ShowTimestamp(true);
+        signalDetectAgent_->dspTimestampGot_ = true;
+        signalDetectAgent_->signalDetected_ = false;
     }
     signalDetected_ = signalDetectAgent_->CheckAudioData(data, len);
     if (signalDetected_) {
@@ -1107,7 +1093,7 @@ int32_t OffloadAudioRendererSinkInner::UpdateAppsUid(const int32_t appsUid[MAX_M
     return SUCCESS;
 }
 
-int32_t OffloadAudioRendererSinkInner::UpdateAppsUid(const std::vector<int32_t> &appsUid)
+int32_t OffloadAudioRendererSinkInner::UpdateAppsUid(const std::vector<int32_t>& appsUid)
 {
     AUDIO_WARNING_LOG("not supported.");
     return SUCCESS;

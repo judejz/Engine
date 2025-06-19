@@ -25,25 +25,21 @@ namespace RdbDataShareAdapter {
 using namespace OHOS::Rdb;
 using namespace OHOS::NativeRdb;
 
-RdbResultSetBridge::RdbResultSetBridge(std::shared_ptr<ResultSet> resultSet) : rdbResultSet_(resultSet)
-{
-}
+RdbResultSetBridge::RdbResultSetBridge(std::shared_ptr<ResultSet> resultSet) : rdbResultSet_(resultSet) {}
 
-RdbResultSetBridge::~RdbResultSetBridge()
-{
-}
+RdbResultSetBridge::~RdbResultSetBridge() {}
 
-int RdbResultSetBridge::GetRowCount(int &count)
+int RdbResultSetBridge::GetRowCount(int& count)
 {
     return rdbResultSet_->GetRowCount(count);
 }
 
-int RdbResultSetBridge::GetAllColumnNames(std::vector<std::string> &columnOrKeyNames)
+int RdbResultSetBridge::GetAllColumnNames(std::vector<std::string>& columnOrKeyNames)
 {
     return rdbResultSet_->GetAllColumnNames(columnOrKeyNames);
 }
 
-int RdbResultSetBridge::OnGo(int32_t start, int32_t target, Writer &writer)
+int RdbResultSetBridge::OnGo(int32_t start, int32_t target, Writer& writer)
 {
     int rowCount;
     rdbResultSet_->GetRowCount(rowCount);
@@ -75,7 +71,7 @@ int RdbResultSetBridge::OnGo(int32_t start, int32_t target, Writer &writer)
     return WriteBlock(start, target, columnCount, writer);
 }
 
-int32_t RdbResultSetBridge::WriteBlock(int32_t start, int32_t target, int columnCount, Writer &writer)
+int32_t RdbResultSetBridge::WriteBlock(int32_t start, int32_t target, int columnCount, Writer& writer)
 {
     int errCode = 0;
     int row = start;
@@ -94,7 +90,7 @@ int32_t RdbResultSetBridge::WriteBlock(int32_t start, int32_t target, int column
     return target;
 }
 
-void RdbResultSetBridge::WriteColumn(int columnCount, Writer &writer, int row)
+void RdbResultSetBridge::WriteColumn(int columnCount, Writer& writer, int row)
 {
     for (int i = 0; i < columnCount; i++) {
         ColumnType type;
@@ -134,7 +130,7 @@ void RdbResultSetBridge::WriteColumn(int columnCount, Writer &writer, int row)
     }
 }
 
-bool RdbResultSetBridge::WriteBlobData(int column, Writer &writer)
+bool RdbResultSetBridge::WriteBlobData(int column, Writer& writer)
 {
     std::vector<uint8_t> blobValue;
     rdbResultSet_->GetBlob(column, blobValue);

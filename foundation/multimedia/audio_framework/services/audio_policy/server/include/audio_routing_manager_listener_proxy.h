@@ -23,14 +23,14 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioRoutingManagerListenerProxy : public IRemoteProxy<IStandardAudioRoutingManagerListener> {
 public:
-    explicit AudioRoutingManagerListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit AudioRoutingManagerListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~AudioRoutingManagerListenerProxy();
     DISALLOW_COPY_AND_MOVE(AudioRoutingManagerListenerProxy);
     void OnDistributedRoutingRoleChange(const sptr<AudioDeviceDescriptor> desciptor, const CastType type) override;
-    int32_t OnAudioOutputDeviceRefined(std::vector<std::unique_ptr<AudioDeviceDescriptor>> &descs,
+    int32_t OnAudioOutputDeviceRefined(std::vector<std::unique_ptr<AudioDeviceDescriptor>>& descs,
         RouterType routerType, StreamUsage streamUsage, int32_t clientUid, AudioPipeType audioPipeType) override;
-    int32_t OnAudioInputDeviceRefined(std::vector<std::unique_ptr<AudioDeviceDescriptor>> &descs,
-        RouterType routerType, SourceType sourceType, int32_t clientUid, AudioPipeType audioPipeType) override;
+    int32_t OnAudioInputDeviceRefined(std::vector<std::unique_ptr<AudioDeviceDescriptor>>& descs, RouterType routerType,
+        SourceType sourceType, int32_t clientUid, AudioPipeType audioPipeType) override;
 
 private:
     static inline BrokerDelegator<AudioRoutingManagerListenerProxy> delegator_;

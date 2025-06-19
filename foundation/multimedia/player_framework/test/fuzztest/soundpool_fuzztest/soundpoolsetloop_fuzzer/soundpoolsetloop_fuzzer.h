@@ -33,11 +33,11 @@ class SoundPoolSetLoopFuzzer : public TestSoundPool {
 public:
     SoundPoolSetLoopFuzzer();
     ~SoundPoolSetLoopFuzzer();
-    bool FuzzSoundPoolSetLoop(uint8_t *data, size_t size);
+    bool FuzzSoundPoolSetLoop(uint8_t* data, size_t size);
     static const int32_t waitTime1 = 1;
     static const int32_t waitTime3 = 3;
 };
 } // namespace Media
-bool FuzzTestSoundPoolSetLoop(uint8_t *data, size_t size);
+bool FuzzTestSoundPoolSetLoop(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

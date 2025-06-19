@@ -39,27 +39,19 @@ public:
     void TearDown() override;
 };
 
-void UtdClientTest::SetUpTestCase()
-{
-}
+void UtdClientTest::SetUpTestCase() {}
 
-void UtdClientTest::TearDownTestCase()
-{
-}
+void UtdClientTest::TearDownTestCase() {}
 
-void UtdClientTest::SetUp()
-{
-}
+void UtdClientTest::SetUp() {}
 
-void UtdClientTest::TearDown()
-{
-}
+void UtdClientTest::TearDown() {}
 
 /**
-* @tc.name: GetTypeDescriptor001
-* @tc.desc: Normal testcase of GetTypeDescriptor
-* @tc.type: FUNC
-*/
+ * @tc.name: GetTypeDescriptor001
+ * @tc.desc: Normal testcase of GetTypeDescriptor
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetTypeDescriptor001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetTypeDescriptor001 begin.");
@@ -78,10 +70,10 @@ HWTEST_F(UtdClientTest, GetTypeDescriptor001, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetTypeDescriptor002
-* @tc.desc: Negative test case, invalid typeId argument, returns nullptr
-* @tc.type: FUNC
-*/
+ * @tc.name: GetTypeDescriptor002
+ * @tc.desc: Negative test case, invalid typeId argument, returns nullptr
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetTypeDescriptor002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetTypeDescriptor002 begin.");
@@ -95,10 +87,10 @@ HWTEST_F(UtdClientTest, GetTypeDescriptor002, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetTypeDescriptor003
-* @tc.desc: Negative test case, invalid typeId argument, returns nullptr
-* @tc.type: FUNC
-*/
+ * @tc.name: GetTypeDescriptor003
+ * @tc.desc: Negative test case, invalid typeId argument, returns nullptr
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetTypeDescriptor003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetTypeDescriptor003 begin.");
@@ -112,10 +104,10 @@ HWTEST_F(UtdClientTest, GetTypeDescriptor003, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetTypeDescriptor004
-* @tc.desc: Normal testcase of GetTypeDescriptor
-* @tc.type: FUNC
-*/
+ * @tc.name: GetTypeDescriptor004
+ * @tc.desc: Normal testcase of GetTypeDescriptor
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetTypeDescriptor004, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetTypeDescriptor004 begin.");
@@ -132,10 +124,10 @@ HWTEST_F(UtdClientTest, GetTypeDescriptor004, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetTypeDescriptor005
-* @tc.desc: Negative test case, invalid typeId argument, returns nullptr
-* @tc.type: FUNC
-*/
+ * @tc.name: GetTypeDescriptor005
+ * @tc.desc: Negative test case, invalid typeId argument, returns nullptr
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetTypeDescriptor005, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetTypeDescriptor005 begin.");
@@ -149,10 +141,10 @@ HWTEST_F(UtdClientTest, GetTypeDescriptor005, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetTypeDescriptor006
-* @tc.desc: Normal testcase of GetTypeDescriptor
-* @tc.type: FUNC
-*/
+ * @tc.name: GetTypeDescriptor006
+ * @tc.desc: Normal testcase of GetTypeDescriptor
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetTypeDescriptor006, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetTypeDescriptor006 begin.");
@@ -171,10 +163,10 @@ HWTEST_F(UtdClientTest, GetTypeDescriptor006, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetUniformDataTypeByFilenameExtension001
-* @tc.desc: Normal testcase of GetUniformDataTypeByFilenameExtension
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByFilenameExtension001
+ * @tc.desc: Normal testcase of GetUniformDataTypeByFilenameExtension
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByFilenameExtension001 begin.");
@@ -189,10 +181,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension001, TestSize.Level
 }
 
 /**
-* @tc.name: GetUniformDataTypeByFilenameExtension002
-* @tc.desc: Normal testcase of GetUniformDataTypeByFilenameExtension
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByFilenameExtension002
+ * @tc.desc: Normal testcase of GetUniformDataTypeByFilenameExtension
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByFilenameExtension002 begin.");
@@ -207,10 +199,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension002, TestSize.Level
 }
 
 /**
-* @tc.name: GetUniformDataTypeByFilenameExtension003
-* @tc.desc: Normal testcase of GetUniformDataTypeByFilenameExtension
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByFilenameExtension003
+ * @tc.desc: Normal testcase of GetUniformDataTypeByFilenameExtension
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByFilenameExtension003 begin.");
@@ -225,11 +217,11 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension003, TestSize.Level
 }
 
 /**
-* @tc.name: GetUniformDataTypeByFilenameExtension004
-* @tc.desc: Abnormal testcase of GetUniformDataTypeByFilenameExtension,
-* para empty string, return E_INVALID_PARAMETERS
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByFilenameExtension004
+ * @tc.desc: Abnormal testcase of GetUniformDataTypeByFilenameExtension,
+ * para empty string, return E_INVALID_PARAMETERS
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension004, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByFilenameExtension004 begin.");
@@ -243,10 +235,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension004, TestSize.Level
 }
 
 /**
-* @tc.name: GetUniformDataTypeByFilenameExtension005
-* @tc.desc: Abnormal testcase of GetUniformDataTypeByFilenameExtension, return invalid parameter
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByFilenameExtension005
+ * @tc.desc: Abnormal testcase of GetUniformDataTypeByFilenameExtension, return invalid parameter
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension005, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByFilenameExtension005 begin.");
@@ -260,10 +252,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension005, TestSize.Level
 }
 
 /**
-* @tc.name: GetUniformDataTypeByFilenameExtension006
-* @tc.desc: Normal testcase of GetUniformDataTypeByFilenameExtension
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByFilenameExtension006
+ * @tc.desc: Normal testcase of GetUniformDataTypeByFilenameExtension
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension006, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByFilenameExtension006 begin.");
@@ -278,10 +270,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension006, TestSize.Level
 }
 
 /**
-* @tc.name: GetUniformDataTypeByFilenameExtension007
-* @tc.desc: Abnormal testcase of GetUniformDataTypeByFilenameExtension, return invalid parameter
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByFilenameExtension007
+ * @tc.desc: Abnormal testcase of GetUniformDataTypeByFilenameExtension, return invalid parameter
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension007, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByFilenameExtension007 begin.");
@@ -294,12 +286,11 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension007, TestSize.Level
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByFilenameExtension007 end.");
 }
 
-
 /**
-* @tc.name: GetUniformDataTypeByFilenameExtension008
-* @tc.desc: Abnormal testcase of GetUniformDataTypeByFilenameExtension, return flexible type.
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByFilenameExtension008
+ * @tc.desc: Abnormal testcase of GetUniformDataTypeByFilenameExtension, return flexible type.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension008, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByFilenameExtension008 begin.");
@@ -322,10 +313,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByFilenameExtension008, TestSize.Level
 }
 
 /**
-* @tc.name: GetUniformDataTypeByMIMEType001
-* @tc.desc: Normal testcase of GetUniformDataTypeByMIMEType
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByMIMEType001
+ * @tc.desc: Normal testcase of GetUniformDataTypeByMIMEType
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMEType001 begin.");
@@ -339,10 +330,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType001, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetUniformDataTypeByMIMEType002
-* @tc.desc: Normal testcase of GetUniformDataTypeByMIMEType
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByMIMEType002
+ * @tc.desc: Normal testcase of GetUniformDataTypeByMIMEType
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMEType002 begin.");
@@ -356,10 +347,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType002, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetUniformDataTypeByMIMEType003
-* @tc.desc: Abnormal testcase of GetUniformDataTypeByMIMEType, return invalid parameter
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByMIMEType003
+ * @tc.desc: Abnormal testcase of GetUniformDataTypeByMIMEType, return invalid parameter
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMEType003 begin.");
@@ -372,10 +363,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType003, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetUniformDataTypeByMIMEType004
-* @tc.desc: BelongsTo is invalid, return invalid parameter
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByMIMEType004
+ * @tc.desc: BelongsTo is invalid, return invalid parameter
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType004, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMEType004 begin.");
@@ -388,10 +379,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType004, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetUniformDataTypeByMIMEType005
-* @tc.desc: BelongsTo is invalid, return invalid parameter
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByMIMEType005
+ * @tc.desc: BelongsTo is invalid, return invalid parameter
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType005, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMEType005 begin.");
@@ -404,11 +395,11 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType005, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetUniformDataTypeByMIMEType006
-* @tc.desc: Abnormal testcase of GetUniformDataTypeByMIMEType,
-* para empty string, return E_INVALID_PARAMETERS
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByMIMEType006
+ * @tc.desc: Abnormal testcase of GetUniformDataTypeByMIMEType,
+ * para empty string, return E_INVALID_PARAMETERS
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType006, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMEType006 begin.");
@@ -421,10 +412,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType006, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetUniformDataTypeByMIMEType007
-* @tc.desc: Abnormal testcase of GetUniformDataTypeByMIMEType, return flexible type.
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByMIMEType007
+ * @tc.desc: Abnormal testcase of GetUniformDataTypeByMIMEType, return flexible type.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType007, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMEType007 begin.");
@@ -445,12 +436,11 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMEType007, TestSize.Level1)
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMEType007 end.");
 }
 
-
 /**
-* @tc.name: BelongsTo001
-* @tc.desc: Normal testcase of BelongsTo
-* @tc.type: FUNC
-*/
+ * @tc.name: BelongsTo001
+ * @tc.desc: Normal testcase of BelongsTo
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, BelongsTo001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "BelongsTo001 begin.");
@@ -467,10 +457,10 @@ HWTEST_F(UtdClientTest, BelongsTo001, TestSize.Level1)
 }
 
 /**
-* @tc.name: BelongsTo002
-* @tc.desc: Normal testcase of BelongsTo
-* @tc.type: FUNC
-*/
+ * @tc.name: BelongsTo002
+ * @tc.desc: Normal testcase of BelongsTo
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, BelongsTo002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "BelongsTo002 begin.");
@@ -487,10 +477,10 @@ HWTEST_F(UtdClientTest, BelongsTo002, TestSize.Level1)
 }
 
 /**
-* @tc.name: BelongsTo003
-* @tc.desc: Normal testcase of BelongsTo
-* @tc.type: FUNC
-*/
+ * @tc.name: BelongsTo003
+ * @tc.desc: Normal testcase of BelongsTo
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, BelongsTo003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "BelongsTo003 begin.");
@@ -507,10 +497,10 @@ HWTEST_F(UtdClientTest, BelongsTo003, TestSize.Level1)
 }
 
 /**
-* @tc.name: BelongsTo004
-* @tc.desc: Normal testcase of BelongsTo
-* @tc.type: FUNC
-*/
+ * @tc.name: BelongsTo004
+ * @tc.desc: Normal testcase of BelongsTo
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, BelongsTo004, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "BelongsTo004 begin.");
@@ -527,10 +517,10 @@ HWTEST_F(UtdClientTest, BelongsTo004, TestSize.Level1)
 }
 
 /**
-* @tc.name: BelongsTo005
-* @tc.desc: Abnormal testcase of BelongsTo
-* @tc.type: FUNC
-*/
+ * @tc.name: BelongsTo005
+ * @tc.desc: Abnormal testcase of BelongsTo
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, BelongsTo005, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "BelongsTo005 begin.");
@@ -547,10 +537,10 @@ HWTEST_F(UtdClientTest, BelongsTo005, TestSize.Level1)
 }
 
 /**
-* @tc.name: BelongsTo006
-* @tc.desc: BelongsTo is invalid, return invalid parameter
-* @tc.type: FUNC
-*/
+ * @tc.name: BelongsTo006
+ * @tc.desc: BelongsTo is invalid, return invalid parameter
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, BelongsTo006, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "BelongsTo006 begin.");
@@ -567,10 +557,10 @@ HWTEST_F(UtdClientTest, BelongsTo006, TestSize.Level1)
 }
 
 /**
-* @tc.name: IsLowerLevelType001
-* @tc.desc: Normal testcase of IsLowerLevelType
-* @tc.type: FUNC
-*/
+ * @tc.name: IsLowerLevelType001
+ * @tc.desc: Normal testcase of IsLowerLevelType
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, IsLowerLevelType001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsLowerLevelType001 begin.");
@@ -587,10 +577,10 @@ HWTEST_F(UtdClientTest, IsLowerLevelType001, TestSize.Level1)
 }
 
 /**
-* @tc.name: IsLowerLevelType002
-* @tc.desc: TypeId is "', return invalid parameter
-* @tc.type: FUNC
-*/
+ * @tc.name: IsLowerLevelType002
+ * @tc.desc: TypeId is "', return invalid parameter
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, IsLowerLevelType002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsLowerLevelType002 begin.");
@@ -607,10 +597,10 @@ HWTEST_F(UtdClientTest, IsLowerLevelType002, TestSize.Level1)
 }
 
 /**
-* @tc.name: IsLowerLevelType003
-* @tc.desc: Normal testcase of IsLowerLevelType
-* @tc.type: FUNC
-*/
+ * @tc.name: IsLowerLevelType003
+ * @tc.desc: Normal testcase of IsLowerLevelType
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, IsLowerLevelType003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsLowerLevelType003 begin.");
@@ -627,10 +617,10 @@ HWTEST_F(UtdClientTest, IsLowerLevelType003, TestSize.Level1)
 }
 
 /**
-* @tc.name: IsLowerLevelType004
-* @tc.desc: Abnormal testcase of IsLowerLevelType, the two values are equal
-* @tc.type: FUNC
-*/
+ * @tc.name: IsLowerLevelType004
+ * @tc.desc: Abnormal testcase of IsLowerLevelType, the two values are equal
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, IsLowerLevelType004, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsLowerLevelType004 begin.");
@@ -647,10 +637,10 @@ HWTEST_F(UtdClientTest, IsLowerLevelType004, TestSize.Level1)
 }
 
 /**
-* @tc.name: IsHigherLevelType001
-* @tc.desc: Normal testcase of IsHigherLevelType
-* @tc.type: FUNC
-*/
+ * @tc.name: IsHigherLevelType001
+ * @tc.desc: Normal testcase of IsHigherLevelType
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, IsHigherLevelType001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsHigherLevelType001 begin.");
@@ -667,10 +657,10 @@ HWTEST_F(UtdClientTest, IsHigherLevelType001, TestSize.Level1)
 }
 
 /**
-* @tc.name: IsHigherLevelType002
-* @tc.desc: Abnormal testcase of IsHigherLevelType, the two values are equal
-* @tc.type: FUNC
-*/
+ * @tc.name: IsHigherLevelType002
+ * @tc.desc: Abnormal testcase of IsHigherLevelType, the two values are equal
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, IsHigherLevelType002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsHigherLevelType002 begin.");
@@ -687,10 +677,10 @@ HWTEST_F(UtdClientTest, IsHigherLevelType002, TestSize.Level1)
 }
 
 /**
-* @tc.name: IsHigherLevelType003
-* @tc.desc: Abnormal testcase of IsHigherLevelType
-* @tc.type: FUNC
-*/
+ * @tc.name: IsHigherLevelType003
+ * @tc.desc: Abnormal testcase of IsHigherLevelType
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, IsHigherLevelType003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsHigherLevelType003 begin.");
@@ -707,15 +697,15 @@ HWTEST_F(UtdClientTest, IsHigherLevelType003, TestSize.Level1)
 }
 
 /**
-* @tc.name: Equals001
-* @tc.desc: Abnormal testcase of Equals, two values are different
-* @tc.type: FUNC
-*/
+ * @tc.name: Equals001
+ * @tc.desc: Abnormal testcase of Equals, two values are different
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, Equals001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "Equals001 begin.");
     std::shared_ptr<TypeDescriptor> descriptor1;
-    std::string typeId1 =  "com.amazon.azw3";
+    std::string typeId1 = "com.amazon.azw3";
     auto status = UtdClient::GetInstance().GetTypeDescriptor(typeId1, descriptor1);
     EXPECT_EQ(status, E_OK);
     std::string typeId2 = "general.composite-object";
@@ -728,18 +718,18 @@ HWTEST_F(UtdClientTest, Equals001, TestSize.Level1)
 }
 
 /**
-* @tc.name: Equals002
-* @tc.desc: Normal testcase of Equals
-* @tc.type: FUNC
-*/
+ * @tc.name: Equals002
+ * @tc.desc: Normal testcase of Equals
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, Equals002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "Equals002 begin.");
     std::shared_ptr<TypeDescriptor> descriptor1;
-    std::string typeId1 =  "com.amazon.azw3";
+    std::string typeId1 = "com.amazon.azw3";
     auto status = UtdClient::GetInstance().GetTypeDescriptor(typeId1, descriptor1);
     EXPECT_EQ(status, E_OK);
-    std::string typeId2 =  "com.amazon.azw3";
+    std::string typeId2 = "com.amazon.azw3";
     std::shared_ptr<TypeDescriptor> descriptor2;
     status = UtdClient::GetInstance().GetTypeDescriptor(typeId2, descriptor2);
     EXPECT_EQ(status, E_OK);
@@ -749,10 +739,10 @@ HWTEST_F(UtdClientTest, Equals002, TestSize.Level1)
 }
 
 /**
-* @tc.name: TypeDescriptorGetAttr001
-* @tc.desc: Normal testcase of TypeDescriptorGetAttr
-* @tc.type: FUNC
-*/
+ * @tc.name: TypeDescriptorGetAttr001
+ * @tc.desc: Normal testcase of TypeDescriptorGetAttr
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, TypeDescriptorGetAttr001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "TypeDescriptorGetAttr001 begin.");
@@ -771,10 +761,10 @@ HWTEST_F(UtdClientTest, TypeDescriptorGetAttr001, TestSize.Level1)
 }
 
 /**
-* @tc.name: TypeDescriptorGetAttr002
-* @tc.desc: Normal testcase of TypeDescriptorGetAttr
-* @tc.type: FUNC
-*/
+ * @tc.name: TypeDescriptorGetAttr002
+ * @tc.desc: Normal testcase of TypeDescriptorGetAttr
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, TypeDescriptorGetAttr002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "TypeDescriptorGetAttr002 begin.");
@@ -793,10 +783,10 @@ HWTEST_F(UtdClientTest, TypeDescriptorGetAttr002, TestSize.Level1)
 }
 
 /**
-* @tc.name: TypeDescriptorGetAttr003
-* @tc.desc: Normal testcase of TypeDescriptorGetAttr
-* @tc.type: FUNC
-*/
+ * @tc.name: TypeDescriptorGetAttr003
+ * @tc.desc: Normal testcase of TypeDescriptorGetAttr
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, TypeDescriptorGetAttr003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "TypeDescriptorGetAttr003 begin.");
@@ -815,10 +805,10 @@ HWTEST_F(UtdClientTest, TypeDescriptorGetAttr003, TestSize.Level1)
 }
 
 /**
-* @tc.name: TypeDescriptorGetAttr004
-* @tc.desc: Normal testcase of TypeDescriptorGetAttr
-* @tc.type: FUNC
-*/
+ * @tc.name: TypeDescriptorGetAttr004
+ * @tc.desc: Normal testcase of TypeDescriptorGetAttr
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, TypeDescriptorGetAttr004, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "TypeDescriptorGetAttr004 begin.");
@@ -837,10 +827,10 @@ HWTEST_F(UtdClientTest, TypeDescriptorGetAttr004, TestSize.Level1)
 }
 
 /**
-* @tc.name: TypeDescriptorGetAttr005
-* @tc.desc: Normal testcase of TypeDescriptorGetAttr
-* @tc.type: FUNC
-*/
+ * @tc.name: TypeDescriptorGetAttr005
+ * @tc.desc: Normal testcase of TypeDescriptorGetAttr
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, TypeDescriptorGetAttr005, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "TypeDescriptorGetAttr005 begin.");
@@ -859,10 +849,10 @@ HWTEST_F(UtdClientTest, TypeDescriptorGetAttr005, TestSize.Level1)
 }
 
 /**
-* @tc.name: FlexibleType001
-* @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
-* @tc.type: FUNC
-*/
+ * @tc.name: FlexibleType001
+ * @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, FlexibleType001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "FlexibleType001 begin.");
@@ -884,17 +874,17 @@ HWTEST_F(UtdClientTest, FlexibleType001, TestSize.Level1)
     EXPECT_EQ(*(descriptor->GetFilenameExtensions().begin()), ".mytext");
     bool checkRet = false;
     ASSERT_NE(descriptor, nullptr);
-    status = descriptor->IsHigherLevelType("general.object", checkRet);    //  cmp with gengral type.
+    status = descriptor->IsHigherLevelType("general.object", checkRet); //  cmp with gengral type.
     EXPECT_EQ(status, E_OK);
     EXPECT_EQ(checkRet, false);
     LOG_INFO(UDMF_TEST, "FlexibleType001 end.");
 }
 
 /**
-* @tc.name: FlexibleType002
-* @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
-* @tc.type: FUNC
-*/
+ * @tc.name: FlexibleType002
+ * @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, FlexibleType002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "FlexibleType002 begin.");
@@ -908,7 +898,7 @@ HWTEST_F(UtdClientTest, FlexibleType002, TestSize.Level1)
     std::shared_ptr<TypeDescriptor> descriptor1;
     status = UtdClient::GetInstance().GetTypeDescriptor(flexTypeId1, descriptor1);
     EXPECT_EQ(status, E_OK);
-    
+
     std::string filenameExtension2 = ".myvideo";
     std::string blongsToType2 = "general.video";
     std::string flexTypeId2;
@@ -927,17 +917,17 @@ HWTEST_F(UtdClientTest, FlexibleType002, TestSize.Level1)
     EXPECT_EQ(*(descriptor2->GetFilenameExtensions().begin()), ".myvideo");
     bool checkRet = false;
     ASSERT_NE(descriptor2, nullptr);
-    status = descriptor2->IsHigherLevelType(flexTypeId2, checkRet);   //  cmp with flexbile type.
+    status = descriptor2->IsHigherLevelType(flexTypeId2, checkRet); //  cmp with flexbile type.
     EXPECT_EQ(status, E_OK);
     EXPECT_EQ(checkRet, false);
     LOG_INFO(UDMF_TEST, "FlexibleType002 end.");
 }
 
 /**
-* @tc.name: FlexibleType001
-* @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
-* @tc.type: FUNC
-*/
+ * @tc.name: FlexibleType001
+ * @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, FlexibleType003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "FlexibleType003 begin.");
@@ -959,18 +949,17 @@ HWTEST_F(UtdClientTest, FlexibleType003, TestSize.Level1)
     EXPECT_EQ(*(descriptor->GetFilenameExtensions().begin()), ".mytext");
     bool checkRet = false;
     ASSERT_NE(descriptor, nullptr);
-    status = descriptor->IsHigherLevelType("general.invildType", checkRet);    //  cmp with invildType type.
+    status = descriptor->IsHigherLevelType("general.invildType", checkRet); //  cmp with invildType type.
     EXPECT_EQ(status, E_INVALID_PARAMETERS);
     EXPECT_EQ(checkRet, false);
     LOG_INFO(UDMF_TEST, "FlexibleType003 end.");
 }
 
-
 /**
-* @tc.name: FlexibleType011
-* @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
-* @tc.type: FUNC
-*/
+ * @tc.name: FlexibleType011
+ * @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, FlexibleType011, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "FlexibleType011 begin.");
@@ -999,10 +988,10 @@ HWTEST_F(UtdClientTest, FlexibleType011, TestSize.Level1)
 }
 
 /**
-* @tc.name: FlexibleType012
-* @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
-* @tc.type: FUNC
-*/
+ * @tc.name: FlexibleType012
+ * @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, FlexibleType012, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "FlexibleType012 begin.");
@@ -1031,10 +1020,10 @@ HWTEST_F(UtdClientTest, FlexibleType012, TestSize.Level1)
 }
 
 /**
-* @tc.name: FlexibleType013
-* @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
-* @tc.type: FUNC
-*/
+ * @tc.name: FlexibleType013
+ * @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, FlexibleType013, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "FlexibleType013 begin.");
@@ -1048,7 +1037,7 @@ HWTEST_F(UtdClientTest, FlexibleType013, TestSize.Level1)
     std::shared_ptr<TypeDescriptor> descriptor1;
     status = UtdClient::GetInstance().GetTypeDescriptor(flexTypeId1, descriptor1);
     EXPECT_EQ(status, E_OK);
-    
+
     std::string filenameExtension2 = ".myvideo";
     std::string blongsToType2 = "general.video";
     std::string flexTypeId2;
@@ -1058,17 +1047,17 @@ HWTEST_F(UtdClientTest, FlexibleType013, TestSize.Level1)
     LOG_INFO(UDMF_TEST, "FlexibleType013, flexTypeId2 = %{public}s.", flexTypeId2.c_str());
     bool checkRet = false;
     ASSERT_NE(descriptor1, nullptr);
-    status = descriptor1->IsLowerLevelType(flexTypeId2, checkRet);   //  cmp with flexbile type.
+    status = descriptor1->IsLowerLevelType(flexTypeId2, checkRet); //  cmp with flexbile type.
     EXPECT_EQ(status, E_OK);
     EXPECT_EQ(checkRet, false);
     LOG_INFO(UDMF_TEST, "FlexibleType013 end.");
 }
 
 /**
-* @tc.name: FlexibleType014
-* @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
-* @tc.type: FUNC
-*/
+ * @tc.name: FlexibleType014
+ * @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, FlexibleType014, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "FlexibleType014 begin.");
@@ -1090,17 +1079,17 @@ HWTEST_F(UtdClientTest, FlexibleType014, TestSize.Level1)
     EXPECT_EQ(*(descriptor->GetFilenameExtensions().begin()), ".mytext");
     bool checkRet = false;
     ASSERT_NE(descriptor, nullptr);
-    status = descriptor->IsLowerLevelType("general.invaildType", checkRet);   // cmp with invaild type.
+    status = descriptor->IsLowerLevelType("general.invaildType", checkRet); // cmp with invaild type.
     EXPECT_EQ(status, E_INVALID_PARAMETERS);
     EXPECT_EQ(checkRet, false);
     LOG_INFO(UDMF_TEST, "FlexibleType014 end.");
 }
 
 /**
-* @tc.name: FlexibleType021
-* @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
-* @tc.type: FUNC
-*/
+ * @tc.name: FlexibleType021
+ * @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, FlexibleType021, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "FlexibleType021 begin.");
@@ -1129,10 +1118,10 @@ HWTEST_F(UtdClientTest, FlexibleType021, TestSize.Level1)
 }
 
 /**
-* @tc.name: FlexibleType022
-* @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
-* @tc.type: FUNC
-*/
+ * @tc.name: FlexibleType022
+ * @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, FlexibleType022, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "FlexibleType022 begin.");
@@ -1154,17 +1143,17 @@ HWTEST_F(UtdClientTest, FlexibleType022, TestSize.Level1)
     EXPECT_EQ(*(descriptor->GetFilenameExtensions().begin()), ".mytext");
     bool checkRet = false;
     ASSERT_NE(descriptor, nullptr);
-    status = descriptor->BelongsTo(flexTypeId, checkRet);   // cmp with self.
+    status = descriptor->BelongsTo(flexTypeId, checkRet); // cmp with self.
     EXPECT_EQ(status, E_OK);
     EXPECT_EQ(checkRet, true);
     LOG_INFO(UDMF_TEST, "FlexibleType022 end.");
 }
 
 /**
-* @tc.name: FlexibleType023
-* @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
-* @tc.type: FUNC
-*/
+ * @tc.name: FlexibleType023
+ * @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, FlexibleType023, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "FlexibleType023 begin.");
@@ -1178,7 +1167,7 @@ HWTEST_F(UtdClientTest, FlexibleType023, TestSize.Level1)
     std::shared_ptr<TypeDescriptor> descriptor1;
     status = UtdClient::GetInstance().GetTypeDescriptor(flexTypeId1, descriptor1);
     EXPECT_EQ(status, E_OK);
-    
+
     std::string filenameExtension2 = ".myvideo";
     std::string blongsToType2 = "general.video";
     std::string flexTypeId2;
@@ -1188,18 +1177,17 @@ HWTEST_F(UtdClientTest, FlexibleType023, TestSize.Level1)
     LOG_INFO(UDMF_TEST, "FlexibleType023, flexTypeId2 = %{public}s.", flexTypeId2.c_str());
     bool checkRet = false;
     ASSERT_NE(descriptor1, nullptr);
-    status = descriptor1->BelongsTo(flexTypeId2, checkRet);   //  cmp with flexbile type.
+    status = descriptor1->BelongsTo(flexTypeId2, checkRet); //  cmp with flexbile type.
     EXPECT_EQ(status, E_OK);
     EXPECT_EQ(checkRet, false);
     LOG_INFO(UDMF_TEST, "FlexibleType023 end.");
 }
 
-
 /**
-* @tc.name: FlexibleType024
-* @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
-* @tc.type: FUNC
-*/
+ * @tc.name: FlexibleType024
+ * @tc.desc: Normal testcase of flexibleType, flexibleType cmp with preset UTD.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, FlexibleType024, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "FlexibleType024 begin.");
@@ -1221,16 +1209,16 @@ HWTEST_F(UtdClientTest, FlexibleType024, TestSize.Level1)
     EXPECT_EQ(*(descriptor->GetFilenameExtensions().begin()), ".mytext");
     bool checkRet = false;
     ASSERT_NE(descriptor, nullptr);
-    status = descriptor->BelongsTo("general.invaildType", checkRet);   // cmp with invaild type.
+    status = descriptor->BelongsTo("general.invaildType", checkRet); // cmp with invaild type.
     EXPECT_EQ(status, E_INVALID_PARAMETERS);
     LOG_INFO(UDMF_TEST, "FlexibleType024 end.");
 }
 
 /**
-* @tc.name: IsUtd001
-* @tc.desc: IsUtd
-* @tc.type: FUNC
-*/
+ * @tc.name: IsUtd001
+ * @tc.desc: IsUtd
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, IsUtd001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsUtd001 begin.");
@@ -1278,10 +1266,10 @@ HWTEST_F(UtdClientTest, IsUtd001, TestSize.Level1)
 }
 
 /**
-* @tc.name: IsUtd002
-* @tc.desc: IsUtd
-* @tc.type: FUNC
-*/
+ * @tc.name: IsUtd002
+ * @tc.desc: IsUtd
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, IsUtd002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsUtd002 begin.");
@@ -1323,10 +1311,10 @@ HWTEST_F(UtdClientTest, IsUtd002, TestSize.Level1)
 }
 
 /**
-* @tc.name: IsUtd003
-* @tc.desc: IsUtd
-* @tc.type: FUNC
-*/
+ * @tc.name: IsUtd003
+ * @tc.desc: IsUtd
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, IsUtd003, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsUtd003 begin.");
@@ -1353,10 +1341,10 @@ HWTEST_F(UtdClientTest, IsUtd003, TestSize.Level1)
 }
 
 /**
-* @tc.name: IsUtd004
-* @tc.desc: IsUtd
-* @tc.type: FUNC
-*/
+ * @tc.name: IsUtd004
+ * @tc.desc: IsUtd
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, IsUtd004, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "IsUtd004 begin.");
@@ -1389,10 +1377,10 @@ HWTEST_F(UtdClientTest, IsUtd004, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetUniformDataTypeByMIMETypeByPrefix001
-* @tc.desc: normal testcase of GetUniformDataTypeByMIMEType by prefix.
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByMIMETypeByPrefix001
+ * @tc.desc: normal testcase of GetUniformDataTypeByMIMEType by prefix.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMETypeByPrefix001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMETypeByPrefix001 begin.");
@@ -1418,10 +1406,10 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMETypeByPrefix001, TestSize.Level1
 }
 
 /**
-* @tc.name: GetUniformDataTypeByMIMETypeByPrefix002
-* @tc.desc: normal testcase of GetUniformDataTypeByMIMEType by prefix.
-* @tc.type: FUNC
-*/
+ * @tc.name: GetUniformDataTypeByMIMETypeByPrefix002
+ * @tc.desc: normal testcase of GetUniformDataTypeByMIMEType by prefix.
+ * @tc.type: FUNC
+ */
 HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMETypeByPrefix002, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMETypeByPrefix002 begin.");
@@ -1445,4 +1433,4 @@ HWTEST_F(UtdClientTest, GetUniformDataTypeByMIMETypeByPrefix002, TestSize.Level1
     EXPECT_EQ(descriptor->GetTypeId(), currType2);
     LOG_INFO(UDMF_TEST, "GetUniformDataTypeByMIMETypeByPrefix002 end.");
 }
-} // OHOS::Test
+} // namespace OHOS::Test

@@ -26,7 +26,7 @@ const char ATTR_NAME_R[] = "r";
 
 } // namespace
 
-void RenderSvgCircle::Update(const RefPtr<Component> &component)
+void RenderSvgCircle::Update(const RefPtr<Component>& component)
 {
     const RefPtr<SvgCircleComponent> circleComponent = AceType::DynamicCast<SvgCircleComponent>(component);
     if (!circleComponent) {
@@ -41,7 +41,7 @@ void RenderSvgCircle::Update(const RefPtr<Component> &component)
     MarkNeedLayout();
 }
 
-void RenderSvgCircle::PrepareAnimations(const RefPtr<Component> &component)
+void RenderSvgCircle::PrepareAnimations(const RefPtr<Component>& component)
 {
     const RefPtr<SvgCircleComponent> circleComponent = AceType::DynamicCast<SvgCircleComponent>(component);
     if (!circleComponent) {
@@ -59,8 +59,7 @@ bool RenderSvgCircle::PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate)
         return false;
     }
     std::function<void(Dimension)> callback;
-    callback = [weak = AceType::WeakClaim(this), attributeName = svgAnimate->GetAttributeName()](
-            Dimension value) {
+    callback = [weak = AceType::WeakClaim(this), attributeName = svgAnimate->GetAttributeName()](Dimension value) {
         auto circle = weak.Upgrade();
         if (!circle) {
             LOGE("circle is null");

@@ -48,26 +48,22 @@ std::string g_codecNameHevc = "";
 
 void HwEncInnerFuncNdkTest::SetUpTestCase()
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(g_codecMime.c_str(), true, HARDWARE);
-    const char *tmpCodecName = OH_AVCapability_GetName(cap);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(g_codecMime.c_str(), true, HARDWARE);
+    const char* tmpCodecName = OH_AVCapability_GetName(cap);
     g_codecName = tmpCodecName;
     cout << "g_codecName: " << g_codecName << endl;
 
-    OH_AVCapability *capHevc = OH_AVCodec_GetCapabilityByCategory(g_codecMimeHevc.c_str(), true, HARDWARE);
-    const char *tmpCodecNameHevc = OH_AVCapability_GetName(capHevc);
+    OH_AVCapability* capHevc = OH_AVCodec_GetCapabilityByCategory(g_codecMimeHevc.c_str(), true, HARDWARE);
+    const char* tmpCodecNameHevc = OH_AVCapability_GetName(capHevc);
     g_codecNameHevc = tmpCodecNameHevc;
     cout << "g_codecNameHevc: " << g_codecNameHevc << endl;
 }
 
 void HwEncInnerFuncNdkTest::TearDownTestCase() {}
 
-void HwEncInnerFuncNdkTest::SetUp()
-{
-}
+void HwEncInnerFuncNdkTest::SetUp() {}
 
-void HwEncInnerFuncNdkTest::TearDown()
-{
-}
+void HwEncInnerFuncNdkTest::TearDown() {}
 } // namespace
 
 namespace {
@@ -364,8 +360,8 @@ HWTEST_F(HwEncInnerFuncNdkTest, VIDEO_ENCODE_DISCARD_FUNC_0100, TestSize.Level1)
 {
     std::shared_ptr<VEncInnerSignal> vencInnerSignal = std::make_shared<VEncInnerSignal>();
     auto vEncInnerSample = make_unique<VEncNdkInnerSample>(vencInnerSignal);
-    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_
-        = std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
+    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_ =
+        std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
     vEncInnerSample->INP_DIR = "/data/test/media/1280_720_nv.yuv";
     vEncInnerSample->OUT_DIR = "/data/test/media/VIDEO_ENCODE_DISCARD_FUNC_0100.h264";
     vEncInnerSample->DEFAULT_WIDTH = 1280;
@@ -395,8 +391,8 @@ HWTEST_F(HwEncInnerFuncNdkTest, VIDEO_ENCODE_DISCARD_FUNC_0200, TestSize.Level1)
 {
     std::shared_ptr<VEncInnerSignal> vencInnerSignal = std::make_shared<VEncInnerSignal>();
     auto vEncInnerSample = make_unique<VEncNdkInnerSample>(vencInnerSignal);
-    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_
-        = std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
+    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_ =
+        std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
     vEncInnerSample->INP_DIR = "/data/test/media/1280_720_nv.yuv";
     vEncInnerSample->OUT_DIR = "/data/test/media/VIDEO_ENCODE_DISCARD_FUNC_0200.h264";
     vEncInnerSample->DEFAULT_WIDTH = 1280;
@@ -425,8 +421,8 @@ HWTEST_F(HwEncInnerFuncNdkTest, VIDEO_ENCODE_DISCARD_FUNC_0300, TestSize.Level1)
 {
     std::shared_ptr<VEncInnerSignal> vencInnerSignal = std::make_shared<VEncInnerSignal>();
     auto vEncInnerSample = make_unique<VEncNdkInnerSample>(vencInnerSignal);
-    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_
-        = std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
+    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_ =
+        std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
     vEncInnerSample->INP_DIR = "/data/test/media/1280_720_nv.yuv";
     vEncInnerSample->OUT_DIR = "/data/test/media/VIDEO_ENCODE_DISCARD_FUNC_0300.h264";
     vEncInnerSample->DEFAULT_WIDTH = 1280;
@@ -455,8 +451,8 @@ HWTEST_F(HwEncInnerFuncNdkTest, VIDEO_ENCODE_DISCARD_FUNC_0400, TestSize.Level1)
 {
     std::shared_ptr<VEncInnerSignal> vencInnerSignal = std::make_shared<VEncInnerSignal>();
     auto vEncInnerSample = make_unique<VEncNdkInnerSample>(vencInnerSignal);
-    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_
-        = std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
+    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_ =
+        std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
     vEncInnerSample->INP_DIR = "/data/test/media/1280_720_nv.yuv";
     vEncInnerSample->OUT_DIR = "/data/test/media/VIDEO_ENCODE_DISCARD_FUNC_0400.h264";
     vEncInnerSample->DEFAULT_WIDTH = 1280;
@@ -484,8 +480,8 @@ HWTEST_F(HwEncInnerFuncNdkTest, VIDEO_ENCODE_DISCARD_FUNC_0500, TestSize.Level1)
 {
     std::shared_ptr<VEncInnerSignal> vencInnerSignal = std::make_shared<VEncInnerSignal>();
     auto vEncInnerSample = make_unique<VEncNdkInnerSample>(vencInnerSignal);
-    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_
-        = std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
+    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_ =
+        std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
     vEncInnerSample->INP_DIR = "/data/test/media/1280_720_nv.yuv";
     vEncInnerSample->OUT_DIR = "/data/test/media/VIDEO_ENCODE_DISCARD_FUNC_0500.h264";
     vEncInnerSample->DEFAULT_WIDTH = 1280;
@@ -513,8 +509,8 @@ HWTEST_F(HwEncInnerFuncNdkTest, VIDEO_ENCODE_DISCARD_FUNC_0600, TestSize.Level1)
 {
     std::shared_ptr<VEncInnerSignal> vencInnerSignal = std::make_shared<VEncInnerSignal>();
     auto vEncInnerSample = make_unique<VEncNdkInnerSample>(vencInnerSignal);
-    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_
-        = std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
+    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_ =
+        std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
     vEncInnerSample->INP_DIR = "/data/test/media/1280_720_nv.yuv";
     vEncInnerSample->OUT_DIR = "/data/test/media/VIDEO_ENCODE_DISCARD_FUNC_0600.h264";
     vEncInnerSample->DEFAULT_WIDTH = 1280;
@@ -543,8 +539,8 @@ HWTEST_F(HwEncInnerFuncNdkTest, VIDEO_ENCODE_DISCARD_FUNC_0700, TestSize.Level1)
 {
     std::shared_ptr<VEncInnerSignal> vencInnerSignal = std::make_shared<VEncInnerSignal>();
     auto vEncInnerSample = make_unique<VEncNdkInnerSample>(vencInnerSignal);
-    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_
-        = std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
+    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_ =
+        std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
     vEncInnerSample->INP_DIR = "/data/test/media/1280_720_nv.yuv";
     vEncInnerSample->OUT_DIR = "/data/test/media/VIDEO_ENCODE_DISCARD_FUNC_0700.h264";
     vEncInnerSample->DEFAULT_WIDTH = 1280;
@@ -573,8 +569,8 @@ HWTEST_F(HwEncInnerFuncNdkTest, VIDEO_ENCODE_DISCARD_FUNC_0800, TestSize.Level1)
 {
     std::shared_ptr<VEncInnerSignal> vencInnerSignal = std::make_shared<VEncInnerSignal>();
     auto vEncInnerSample = make_unique<VEncNdkInnerSample>(vencInnerSignal);
-    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_
-        = std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
+    std::shared_ptr<VEncParamWithAttrCallbackTest> VencParamWithAttrCallback_ =
+        std::make_shared<VEncParamWithAttrCallbackTest>(vencInnerSignal);
     vEncInnerSample->INP_DIR = "/data/test/media/1280_720_nv.yuv";
     vEncInnerSample->OUT_DIR = "/data/test/media/VIDEO_ENCODE_DISCARD_FUNC_0800.h264";
     vEncInnerSample->DEFAULT_WIDTH = 1280;

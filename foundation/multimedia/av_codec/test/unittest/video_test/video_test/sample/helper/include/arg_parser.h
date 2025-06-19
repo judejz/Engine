@@ -21,9 +21,9 @@
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
-SampleInfo ParseDemoArg(int argc, char *argv[]);
-} // Sample
-} // MediaAVCodec
-} // OHOS
+SampleInfo ParseDemoArg(int argc, char* argv[]);
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 
 #endif // AVCODEC_SAMPLE_ARG_PARSER_H

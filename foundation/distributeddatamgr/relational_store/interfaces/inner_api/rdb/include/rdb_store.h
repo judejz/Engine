@@ -93,7 +93,7 @@ public:
      * @param table Indicates the target table.
      * @param values Indicates the row of data {@link ValuesBucket} to be inserted into the table.
      */
-    virtual int Insert(int64_t &outRowId, const std::string &table, const ValuesBucket &values) = 0;
+    virtual int Insert(int64_t& outRowId, const std::string& table, const ValuesBucket& values) = 0;
 
     /**
      * @brief Inserts a batch of data into the target table.
@@ -102,7 +102,7 @@ public:
      * @param initialBatchValue Indicates the rows of data {@link ValuesBucket} to be inserted into the table.
      */
     virtual int BatchInsert(
-        int64_t &outInsertNum, const std::string &table, const std::vector<ValuesBucket> &values) = 0;
+        int64_t& outInsertNum, const std::string& table, const std::vector<ValuesBucket>& values) = 0;
 
     /**
      * @brief Replaces a row of data into the target table.
@@ -110,7 +110,7 @@ public:
      * @param table Indicates the target table.
      * @param initialBatchValue Indicates the row of data {@link ValuesBucket} to be replaced into the table.
      */
-    virtual int Replace(int64_t &outRowId, const std::string &table, const ValuesBucket &values) = 0;
+    virtual int Replace(int64_t& outRowId, const std::string& table, const ValuesBucket& values) = 0;
 
     /**
      * @brief Inserts a row of data into the target table.
@@ -119,8 +119,8 @@ public:
      * @param initialValues Indicates the row of data {@link ValuesBucket} to be inserted into the table.
      * @param conflictResolution Indicates the {@link ConflictResolution} to insert data into the table.
      */
-    virtual int InsertWithConflictResolution(int64_t &outRowId, const std::string &table,
-        const ValuesBucket &initialValues,
+    virtual int InsertWithConflictResolution(int64_t& outRowId, const std::string& table,
+        const ValuesBucket& initialValues,
         ConflictResolution conflictResolution = ConflictResolution::ON_CONFLICT_NONE) = 0;
 
     /**
@@ -133,9 +133,9 @@ public:
      * @param whereArgs Indicates the where arguments.
      */
     [[deprecated("Use Update(int &, const std::string &, const ValuesBucket &, const std::string &,"
-                 " const std::vector<ValueObject> &) instead.")]]
-    virtual int Update(int &changedRows, const std::string &table, const ValuesBucket &values,
-        const std::string &whereClause, const std::vector<std::string> &whereArgs) = 0;
+                 " const std::vector<ValueObject> &) instead.")]] virtual int
+    Update(int& changedRows, const std::string& table, const ValuesBucket& values, const std::string& whereClause,
+        const std::vector<std::string>& whereArgs) = 0;
 
     /**
      * @brief Updates data in the database based on specified conditions.
@@ -146,8 +146,8 @@ public:
      * @param whereClause Indicates the where clause.
      * @param bindArgs Indicates the where arguments.
      */
-    virtual int Update(int &changedRows, const std::string &table, const ValuesBucket &values,
-        const std::string &whereClause = "", const std::vector<ValueObject> &bindArgs = {}) = 0;
+    virtual int Update(int& changedRows, const std::string& table, const ValuesBucket& values,
+        const std::string& whereClause = "", const std::vector<ValueObject>& bindArgs = {}) = 0;
 
     /**
      * @brief Updates data in the database based on a a specified instance object of RdbPredicates.
@@ -161,9 +161,9 @@ public:
      */
     [[deprecated("Use UpdateWithConflictResolution(int &, const std::string &, const ValuesBucket &, "
                  "const std::string &, const std::vector<ValueObject> &,"
-                 " ConflictResolution conflictResolution) instead.")]]
-    virtual int UpdateWithConflictResolution(int &changedRows, const std::string &table, const ValuesBucket &values,
-        const std::string &whereClause, const std::vector<std::string> &whereArgs,
+                 " ConflictResolution conflictResolution) instead.")]] virtual int
+    UpdateWithConflictResolution(int& changedRows, const std::string& table, const ValuesBucket& values,
+        const std::string& whereClause, const std::vector<std::string>& whereArgs,
         ConflictResolution conflictResolution = ConflictResolution::ON_CONFLICT_NONE) = 0;
 
     /**
@@ -176,8 +176,8 @@ public:
      * @param whereArgs Indicates the where arguments.
      * @param conflictResolution Indicates the {@link ConflictResolution} to insert data into the table.
      */
-    virtual int UpdateWithConflictResolution(int &changedRows, const std::string &table,
-        const ValuesBucket &values, const std::string &whereClause = "", const std::vector<ValueObject> &bindArgs = {},
+    virtual int UpdateWithConflictResolution(int& changedRows, const std::string& table, const ValuesBucket& values,
+        const std::string& whereClause = "", const std::vector<ValueObject>& bindArgs = {},
         ConflictResolution conflictResolution = ConflictResolution::ON_CONFLICT_NONE) = 0;
 
     /**
@@ -188,9 +188,9 @@ public:
      * @param whereArgs Indicates the where arguments.
      */
     [[deprecated("Use Delete(int &, const std::string &, const std::string &, const std::vector<ValueObject> &) "
-                 "instead.")]]
-    virtual int Delete(int &deletedRows, const std::string &table, const std::string &whereClause,
-        const std::vector<std::string> &whereArgs) = 0;
+                 "instead.")]] virtual int
+    Delete(int& deletedRows, const std::string& table, const std::string& whereClause,
+        const std::vector<std::string>& whereArgs) = 0;
 
     /**
      * @brief Deletes data from the database based on specified conditions.
@@ -199,8 +199,8 @@ public:
      * @param whereClause Indicates the where clause.
      * @param bindArgs Indicates the where arguments.
      */
-    virtual int Delete(int &deletedRows, const std::string &table, const std::string &whereClause = "",
-        const std::vector<ValueObject> &bindArgs = {}) = 0;
+    virtual int Delete(int& deletedRows, const std::string& table, const std::string& whereClause = "",
+        const std::vector<ValueObject>& bindArgs = {}) = 0;
 
     /**
      * @brief Queries data in the database based on specified conditions.
@@ -215,11 +215,11 @@ public:
      * @param orderBy Indicates the orderBy argument.
      * @param limit Indicates the limit argument.
      */
-    virtual std::shared_ptr<AbsSharedResultSet> Query(int &errCode, bool distinct, const std::string &table,
-        const std::vector<std::string> &columns, const std::string &whereClause = "",
-        const std::vector<ValueObject> &bindArgs = {}, const std::string &groupBy = "",
-        const std::string &indexName = "", const std::string &orderBy = "",
-        const int &limit = AbsPredicates::INIT_LIMIT_VALUE, const int &offset = AbsPredicates::INIT_LIMIT_VALUE) = 0;
+    virtual std::shared_ptr<AbsSharedResultSet> Query(int& errCode, bool distinct, const std::string& table,
+        const std::vector<std::string>& columns, const std::string& whereClause = "",
+        const std::vector<ValueObject>& bindArgs = {}, const std::string& groupBy = "",
+        const std::string& indexName = "", const std::string& orderBy = "",
+        const int& limit = AbsPredicates::INIT_LIMIT_VALUE, const int& offset = AbsPredicates::INIT_LIMIT_VALUE) = 0;
 
     /**
      * @brief Queries data in the database based on SQL statement.
@@ -227,9 +227,9 @@ public:
      * @param sql Indicates the SQL statement to execute.
      * @param sqlArgs Indicates the selection arguments.
      */
-    [[deprecated("Use QuerySql(const std::string &, const std::vector<ValueObject> &) instead.")]]
-    virtual std::shared_ptr<AbsSharedResultSet> QuerySql(
-        const std::string &sql, const std::vector<std::string> &sqlArgs) = 0;
+    [[deprecated("Use QuerySql(const std::string &, const std::vector<ValueObject> &) instead.")]] virtual std::
+        shared_ptr<AbsSharedResultSet>
+        QuerySql(const std::string& sql, const std::vector<std::string>& sqlArgs) = 0;
 
     /**
      * @brief Queries data in the database based on SQL statement.
@@ -238,7 +238,7 @@ public:
      * @param bindArgs Indicates the selection arguments.
      */
     virtual std::shared_ptr<AbsSharedResultSet> QuerySql(
-        const std::string &sql, const std::vector<ValueObject> &bindArgs = {}) = 0;
+        const std::string& sql, const std::vector<ValueObject>& bindArgs = {}) = 0;
 
     /**
      * @brief Queries data in the database based on SQL statement.
@@ -246,8 +246,9 @@ public:
      * @param sql Indicates the SQL statement to execute.
      * @param sqlArgs Indicates the selection arguments.
      */
-    [[deprecated("Use ExecuteSql(const std::string &, const std::vector<ValueObject> &) instead.")]]
-    virtual std::shared_ptr<ResultSet> QueryByStep(const std::string &sql, const std::vector<std::string> &sqlArgs) = 0;
+    [[deprecated("Use ExecuteSql(const std::string &, const std::vector<ValueObject> &) instead.")]] virtual std::
+        shared_ptr<ResultSet>
+        QueryByStep(const std::string& sql, const std::vector<std::string>& sqlArgs) = 0;
 
     /**
      * @brief Queries data in the database based on SQL statement.
@@ -255,8 +256,8 @@ public:
      * @param sql Indicates the SQL statement to execute.
      * @param args Indicates the selection arguments.
      */
-    virtual std::shared_ptr<ResultSet> QueryByStep(const std::string &sql,
-        const std::vector<ValueObject> &args = {}) = 0;
+    virtual std::shared_ptr<ResultSet> QueryByStep(
+        const std::string& sql, const std::vector<ValueObject>& args = {}) = 0;
 
     /**
      * @brief Executes an SQL statement that contains specified parameters.
@@ -264,7 +265,7 @@ public:
      * @param sql Indicates the SQL statement to execute.
      * @param bindArgs Indicates the {@link ValueObject} values of the parameters in the SQL statement.
      */
-    virtual int ExecuteSql(const std::string &sql, const std::vector<ValueObject> &bindArgs = {}) = 0;
+    virtual int ExecuteSql(const std::string& sql, const std::vector<ValueObject>& bindArgs = {}) = 0;
 
     /**
      * @brief Executes an SQL statement that contains specified parameters and
@@ -273,8 +274,8 @@ public:
      * @param sql Indicates the SQL statement to execute.
      * @param bindArgs Indicates the {@link ValueObject} values of the parameters in the SQL statement.
      */
-    virtual std::pair<int32_t, ValueObject> Execute(const std::string &sql,
-        const std::vector<ValueObject> &bindArgs = {}, int64_t trxId = 0)
+    virtual std::pair<int32_t, ValueObject> Execute(
+        const std::string& sql, const std::vector<ValueObject>& bindArgs = {}, int64_t trxId = 0)
     {
         return { E_NOT_SUPPORT, ValueObject() };
     }
@@ -285,8 +286,8 @@ public:
      * @param sql Indicates the SQL statement to execute.
      * @param bindArgs Indicates the {@link ValueObject} values of the parameters in the SQL statement.
      */
-    virtual int ExecuteAndGetLong(int64_t &outValue, const std::string &sql,
-        const std::vector<ValueObject> &bindArgs = {}) = 0;
+    virtual int ExecuteAndGetLong(
+        int64_t& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs = {}) = 0;
 
     /**
      * @brief Executes an SQL statement that contains specified parameters.
@@ -294,8 +295,8 @@ public:
      * @param sql Indicates the SQL statement to execute.
      * @param bindArgs Indicates the {@link ValueObject} values of the parameters in the SQL statement.
      */
-    virtual int ExecuteAndGetString(std::string &outValue, const std::string &sql,
-        const std::vector<ValueObject> &bindArgs = {}) = 0;
+    virtual int ExecuteAndGetString(
+        std::string& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs = {}) = 0;
 
     /**
      * @brief Executes for last insert row id that contains specified parameters.
@@ -303,8 +304,8 @@ public:
      * @param sql Indicates the SQL statement to execute.
      * @param bindArgs Indicates the {@link ValueObject} values of the parameters in the SQL statement.
      */
-    virtual int ExecuteForLastInsertedRowId(int64_t &outValue, const std::string &sql,
-        const std::vector<ValueObject> &bindArgs = {}) = 0;
+    virtual int ExecuteForLastInsertedRowId(
+        int64_t& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs = {}) = 0;
 
     /**
      * @brief Executes for change row count that contains specified parameters.
@@ -312,8 +313,8 @@ public:
      * @param sql Indicates the SQL statement to execute.
      * @param bindArgs Indicates the {@link ValueObject} values of the parameters in the SQL statement.
      */
-    virtual int ExecuteForChangedRowCount(int64_t &outValue, const std::string &sql,
-        const std::vector<ValueObject> &bindArgs = {}) = 0;
+    virtual int ExecuteForChangedRowCount(
+        int64_t& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs = {}) = 0;
 
     /**
      * @brief Restores a database from a specified encrypted or unencrypted database file.
@@ -321,7 +322,7 @@ public:
      * @param databasePath Indicates the database file path.
      * @param destEncryptKey Indicates the database encrypt key.
      */
-    virtual int Backup(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey = {}) = 0;
+    virtual int Backup(const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey = {}) = 0;
 
     /**
      * @brief Attaches a database.
@@ -331,9 +332,8 @@ public:
      * @param destEncryptKey Indicates the database encrypt key.
      */
     [[deprecated("Use Attach(const RdbStoreConfig &config, const std::string &attachName, int32_t waitTime = 2) "
-                 "instead.")]]
-    virtual int Attach(
-        const std::string &alias, const std::string &pathName, const std::vector<uint8_t> destEncryptKey)
+                 "instead.")]] virtual int
+    Attach(const std::string& alias, const std::string& pathName, const std::vector<uint8_t> destEncryptKey)
     {
         return E_OK;
     }
@@ -343,7 +343,7 @@ public:
      *
      * @param predicates Indicates the {@link AbsRdbPredicates} AbsRdbPredicates object.
      */
-    virtual int Count(int64_t &outValue, const AbsRdbPredicates &predicates) = 0;
+    virtual int Count(int64_t& outValue, const AbsRdbPredicates& predicates) = 0;
 
     /**
      * @brief Queries data in the database based on specified conditions.
@@ -352,7 +352,7 @@ public:
      * @param columns Indicates the columns to query. If the value is empty array, the query applies to all columns.
      */
     virtual std::shared_ptr<AbsSharedResultSet> Query(
-        const AbsRdbPredicates &predicates, const std::vector<std::string> &columns) = 0;
+        const AbsRdbPredicates& predicates, const std::vector<std::string>& columns) = 0;
 
     /**
      * @brief Queries data in the database based on specified conditions.
@@ -361,7 +361,7 @@ public:
      * @param columns Indicates the columns to query. If the value is empty array, the query applies to all columns.
      */
     virtual std::pair<int32_t, std::shared_ptr<ResultSet>> QuerySharingResource(
-        const AbsRdbPredicates &predicates, const std::vector<std::string> &columns)
+        const AbsRdbPredicates& predicates, const std::vector<std::string>& columns)
     {
         return { E_NOT_SUPPORT, nullptr };
     }
@@ -373,7 +373,7 @@ public:
      * @param columns Indicates the columns to query. If the value is empty array, the query applies to all columns.
      */
     virtual std::shared_ptr<ResultSet> QueryByStep(
-        const AbsRdbPredicates &predicates, const std::vector<std::string> &columns) = 0;
+        const AbsRdbPredicates& predicates, const std::vector<std::string>& columns) = 0;
 
     /**
      * @brief Queries remote data in the database based on specified conditions before Synchronizing Data.
@@ -382,8 +382,8 @@ public:
      * @param predicates Indicates the specified query condition by the instance object of {@link AbsRdbPredicates}.
      * @param columns Indicates the columns to query. If the value is empty array, the query applies to all columns.
      */
-    virtual std::shared_ptr<ResultSet> RemoteQuery(const std::string &device,
-        const AbsRdbPredicates &predicates, const std::vector<std::string> &columns, int &errCode) = 0;
+    virtual std::shared_ptr<ResultSet> RemoteQuery(const std::string& device, const AbsRdbPredicates& predicates,
+        const std::vector<std::string>& columns, int& errCode) = 0;
 
     /**
      * @brief Updates data in the database based on a a specified instance object of AbsRdbPredicates.
@@ -392,19 +392,19 @@ public:
      * The key-value pairs are associated with column names of the database table.
      * @param predicates Indicates the specified update condition by the instance object of {@link AbsRdbPredicates}.
      */
-    virtual int Update(int &changedRows, const ValuesBucket &values, const AbsRdbPredicates &predicates) = 0;
+    virtual int Update(int& changedRows, const ValuesBucket& values, const AbsRdbPredicates& predicates) = 0;
 
     /**
      * @brief Deletes data from the database based on a specified instance object of AbsRdbPredicates.
      *
      * @param predicates Indicates the specified update condition by the instance object of {@link AbsRdbPredicates}.
      */
-    virtual int Delete(int &deletedRows, const AbsRdbPredicates &predicates) = 0;
+    virtual int Delete(int& deletedRows, const AbsRdbPredicates& predicates) = 0;
 
     /**
      * @brief Gets the version of the database.
      */
-    virtual int GetVersion(int &version) = 0;
+    virtual int GetVersion(int& version) = 0;
 
     /**
      * @brief Sets the version of a new database.
@@ -474,16 +474,16 @@ public:
      * @param backupPath  Indicates the name that saves the database file path.
      * @param newKey Indicates the database new key.
      */
-    virtual int Restore(const std::string &backupPath, const std::vector<uint8_t> &newKey = {}) = 0;
+    virtual int Restore(const std::string& backupPath, const std::vector<uint8_t>& newKey = {}) = 0;
 
     /**
      * @brief Set table to be distributed table.
      *
      * @param tables Indicates the tables name you want to set.
      */
-    virtual int SetDistributedTables(const std::vector<std::string> &tables,
+    virtual int SetDistributedTables(const std::vector<std::string>& tables,
         int32_t type = DistributedRdb::DistributedTableType::DISTRIBUTED_DEVICE,
-        const DistributedRdb::DistributedConfig &distributedConfig = { true }) = 0;
+        const DistributedRdb::DistributedConfig& distributedConfig = { true }) = 0;
 
     /**
      * @brief Obtain distributed table name of specified remote device according to local table name.
@@ -494,7 +494,7 @@ public:
      * @return Returns the distributed table name.
      */
     virtual std::string ObtainDistributedTableName(
-        const std::string &device, const std::string &table, int &errCode) = 0;
+        const std::string& device, const std::string& table, int& errCode) = 0;
 
     /**
      * @brief Sync data between devices or cloud.
@@ -502,8 +502,7 @@ public:
      * @param device Indicates the remote device.
      * @param predicate Indicates the AbsRdbPredicates {@link AbsRdbPredicates} object.
      */
-    virtual int Sync(
-        const SyncOption &option, const AbsRdbPredicates &predicate, const AsyncBrief &async) = 0;
+    virtual int Sync(const SyncOption& option, const AbsRdbPredicates& predicate, const AsyncBrief& async) = 0;
 
     /**
      * @brief Sync data between devices or cloud.
@@ -511,8 +510,7 @@ public:
      * @param device Indicates the remote device.
      * @param predicate Indicates the AbsRdbPredicates {@link AbsRdbPredicates} object.
      */
-    virtual int Sync(
-        const SyncOption &option, const std::vector<std::string> &tables, const AsyncDetail &async) = 0;
+    virtual int Sync(const SyncOption& option, const std::vector<std::string>& tables, const AsyncDetail& async) = 0;
 
     /**
      * @brief Sync data between devices or cloud.
@@ -520,22 +518,22 @@ public:
      * @param device Indicates the remote device.
      * @param predicate Indicates the AbsRdbPredicates {@link AbsRdbPredicates} object.
      */
-    virtual int Sync(const SyncOption &option, const AbsRdbPredicates &predicate, const AsyncDetail &async) = 0;
+    virtual int Sync(const SyncOption& option, const AbsRdbPredicates& predicate, const AsyncDetail& async) = 0;
 
     /**
      * @brief Subscribe to event changes.
      */
-    virtual int Subscribe(const SubscribeOption& option, RdbStoreObserver *observer) = 0;
+    virtual int Subscribe(const SubscribeOption& option, RdbStoreObserver* observer) = 0;
 
     /**
      * @brief UnSubscribe to event changes.
      */
-    virtual int UnSubscribe(const SubscribeOption& option, RdbStoreObserver *observer) = 0;
+    virtual int UnSubscribe(const SubscribeOption& option, RdbStoreObserver* observer) = 0;
 
     /**
      * @brief SubscribeObserver to event changes.
      */
-    virtual int SubscribeObserver(const SubscribeOption& option, const std::shared_ptr<RdbStoreObserver> &observer)
+    virtual int SubscribeObserver(const SubscribeOption& option, const std::shared_ptr<RdbStoreObserver>& observer)
     {
         return E_OK;
     }
@@ -543,7 +541,7 @@ public:
     /**
      * @brief UnsubscribeObserver to event changes.
      */
-    virtual int UnsubscribeObserver(const SubscribeOption& option, const std::shared_ptr<RdbStoreObserver> &observer)
+    virtual int UnsubscribeObserver(const SubscribeOption& option, const std::shared_ptr<RdbStoreObserver>& observer)
     {
         return E_OK;
     }
@@ -561,7 +559,7 @@ public:
     /**
      * @brief When SubscribeMode is LOCAL or LOCALSHARED, this function needs to be called to trigger callback.
      */
-    virtual int Notify(const std::string &event) = 0;
+    virtual int Notify(const std::string& event) = 0;
 
     /**
      * @brief Check the slave database is different from current database.
@@ -599,8 +597,8 @@ public:
     class ModifyTime {
     public:
         ModifyTime() = default;
-        ModifyTime(std::shared_ptr<ResultSet> result, std::map<std::vector<uint8_t>, PRIKey> hashKeys,
-            bool isFromRowId);
+        ModifyTime(
+            std::shared_ptr<ResultSet> result, std::map<std::vector<uint8_t>, PRIKey> hashKeys, bool isFromRowId);
         operator std::map<PRIKey, Date>();
         operator std::shared_ptr<ResultSet>();
         PRIKey GetOriginKey(const std::vector<uint8_t>& hash);
@@ -611,7 +609,7 @@ public:
         std::shared_ptr<ResultSet> result_;
         std::map<std::vector<uint8_t>, PRIKey> hash_;
         size_t maxOriginKeySize_ = sizeof(int64_t);
-        bool isFromRowId_{ false };
+        bool isFromRowId_ { false };
     };
     /**
      * @brief Get the the specified column modify time.
@@ -622,8 +620,8 @@ public:
      *
      * @return Returns the specified column modify time.
      */
-    virtual ModifyTime GetModifyTime(const std::string& table, const std::string& columnName,
-        std::vector<PRIKey>& keys) = 0;
+    virtual ModifyTime GetModifyTime(
+        const std::string& table, const std::string& columnName, std::vector<PRIKey>& keys) = 0;
 
     /**
      * @brief Cleans dirty data deleted in the cloud.
@@ -633,12 +631,12 @@ public:
      *
      * @param table Indicates the specified table.
      */
-    virtual int CleanDirtyData(const std::string &table, uint64_t cursor = UINT64_MAX) = 0;
+    virtual int CleanDirtyData(const std::string& table, uint64_t cursor = UINT64_MAX) = 0;
 
     /**
      * @brief Gets the rebuilt_ status of the database.
      */
-    virtual int GetRebuilt(RebuiltType &rebuilt) = 0;
+    virtual int GetRebuilt(RebuiltType& rebuilt) = 0;
     /**
      * @brief Attaches a database file to the currently linked database.
      *
@@ -647,7 +645,7 @@ public:
      * @param waitTime Indicates the maximum time allowed for attaching the database file.
      */
     virtual std::pair<int32_t, int32_t> Attach(
-        const RdbStoreConfig &config, const std::string &attachName, int32_t waitTime = 2)
+        const RdbStoreConfig& config, const std::string& attachName, int32_t waitTime = 2)
     {
         return std::pair<int32_t, int32_t>(0, E_OK);
     }
@@ -658,7 +656,7 @@ public:
      * @param attachName Indicates the alias of the database.
      * @param waitTime Indicates the maximum time allowed for attaching the database file.
      */
-    virtual std::pair<int32_t, int32_t> Detach(const std::string &attachName, int32_t waitTime = 2)
+    virtual std::pair<int32_t, int32_t> Detach(const std::string& attachName, int32_t waitTime = 2)
     {
         return std::pair<int32_t, int32_t>(0, E_OK);
     }
@@ -668,7 +666,7 @@ public:
      *
      * @param predicates Indicates the specified update condition by the instance object of {@link AbsRdbPredicates}.
      */
-    virtual int ModifyLockStatus(const AbsRdbPredicates &predicates, bool isLock)
+    virtual int ModifyLockStatus(const AbsRdbPredicates& predicates, bool isLock)
     {
         return E_ERROR;
     }

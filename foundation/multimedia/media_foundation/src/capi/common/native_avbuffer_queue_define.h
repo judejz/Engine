@@ -24,7 +24,7 @@
 
 #define AV_BUFFER_QUEUE_MAGIC(a, b, c, d) (((a) << 24) + ((b) << 16) + ((c) << 8) + ((d) << 0))
 
-using NativeAVBufferQueueObjectMagic = enum NativeAVBufferQueueObjectMagic: uint32_t {
+using NativeAVBufferQueueObjectMagic = enum NativeAVBufferQueueObjectMagic : uint32_t {
     NATIVE_ABQ_OBJECT_MAGIC_QUEUE = AV_BUFFER_QUEUE_MAGIC('Q', 'U', 'E', 'E'),
     NATIVE_ABQ_OBJECT_MAGIC_PRODUCER = AV_BUFFER_QUEUE_MAGIC('Q', 'P', 'D', 'C'),
     NATIVE_ABQ_OBJECT_MAGIC_CONSUMER = AV_BUFFER_QUEUE_MAGIC('Q', 'C', 'S', 'M'),
@@ -39,13 +39,15 @@ std::list<NativeAVBufferQueueObjectMagic> NativeAVBufferQueueObjectMagicList = {
 
 struct NativeAVBufferQueueMagic : public OHOS::RefBase {
     explicit NativeAVBufferQueueMagic(NativeAVBufferQueueObjectMagic m) : magic_(m) {}
-    ~NativeAVBufferQueueMagic() override { magic_ = NATIVE_ABQ_OBJECT_MAGIC_INVALID; }
+    ~NativeAVBufferQueueMagic() override
+    {
+        magic_ = NATIVE_ABQ_OBJECT_MAGIC_INVALID;
+    }
     NativeAVBufferQueueObjectMagic magic_;
 };
 
-struct OH_AVBufferQueue: public NativeAVBufferQueueMagic {
-    explicit OH_AVBufferQueue(
-            std::shared_ptr<OHOS::Media::AVBufferQueue>& bufferQueue, uint32_t maxBufferCount);
+struct OH_AVBufferQueue : public NativeAVBufferQueueMagic {
+    explicit OH_AVBufferQueue(std::shared_ptr<OHOS::Media::AVBufferQueue>& bufferQueue, uint32_t maxBufferCount);
     ~OH_AVBufferQueue() override = default;
 
     std::shared_ptr<OHOS::Media::AVBufferQueue> bufferQueue_;
@@ -55,18 +57,20 @@ struct OH_AVBufferQueue: public NativeAVBufferQueueMagic {
     std::mutex lock_;
 
     OH_AVBuffer* FindAndBindNativeBuffer(std::shared_ptr<OHOS::Media::AVBuffer>& buffer);
-    OH_AVErrCode UnbindNativeBuffer(const OH_AVBuffer *nativeBuffer);
+    OH_AVErrCode UnbindNativeBuffer(const OH_AVBuffer* nativeBuffer);
 };
 
 struct OH_AVBufferQueueConsumer : public NativeAVBufferQueueMagic {
     explicit OH_AVBufferQueueConsumer(
-        OHOS::sptr<OH_AVBufferQueue>& nativeBufferQueue,
-        OHOS::sptr<OHOS::Media::AVBufferQueueConsumer>& consumer)
-        : NativeAVBufferQueueMagic(NATIVE_ABQ_OBJECT_MAGIC_CONSUMER),
-          nativeBufferQueue_(nativeBufferQueue),
-          consumer_(consumer) { }
+        OHOS::sptr<OH_AVBufferQueue>& nativeBufferQueue, OHOS::sptr<OHOS::Media::AVBufferQueueConsumer>& consumer)
+        : NativeAVBufferQueueMagic(NATIVE_ABQ_OBJECT_MAGIC_CONSUMER), nativeBufferQueue_(nativeBufferQueue),
+          consumer_(consumer)
+    {}
 
-    ~OH_AVBufferQueueConsumer() override { nativeBufferQueue_ = nullptr; }
+    ~OH_AVBufferQueueConsumer() override
+    {
+        nativeBufferQueue_ = nullptr;
+    }
 
     OHOS::sptr<OH_AVBufferQueue> nativeBufferQueue_;
     OHOS::sptr<OHOS::Media::AVBufferQueueConsumer> consumer_;
@@ -74,13 +78,15 @@ struct OH_AVBufferQueueConsumer : public NativeAVBufferQueueMagic {
 
 struct OH_AVBufferQueueProducer : public NativeAVBufferQueueMagic {
     explicit OH_AVBufferQueueProducer(
-        OHOS::sptr<OH_AVBufferQueue>& nativeBufferQueue,
-        OHOS::sptr<OHOS::Media::AVBufferQueueProducer>& producer)
-        : NativeAVBufferQueueMagic(NATIVE_ABQ_OBJECT_MAGIC_PRODUCER),
-          nativeBufferQueue_(nativeBufferQueue),
-          producer_(producer) { }
+        OHOS::sptr<OH_AVBufferQueue>& nativeBufferQueue, OHOS::sptr<OHOS::Media::AVBufferQueueProducer>& producer)
+        : NativeAVBufferQueueMagic(NATIVE_ABQ_OBJECT_MAGIC_PRODUCER), nativeBufferQueue_(nativeBufferQueue),
+          producer_(producer)
+    {}
 
-    ~OH_AVBufferQueueProducer() override { nativeBufferQueue_ = nullptr; }
+    ~OH_AVBufferQueueProducer() override
+    {
+        nativeBufferQueue_ = nullptr;
+    }
 
     OHOS::sptr<OH_AVBufferQueue> nativeBufferQueue_;
     OHOS::sptr<OHOS::Media::AVBufferQueueProducer> producer_;

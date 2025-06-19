@@ -31,117 +31,116 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    // define some variables to init a KvStoreDelegateManager object.
-    const std::string APP_ID1 = "app1";
-    const std::string USER_ID1 = "user1";
-    const Key KEY_1 = {'K', '1'};
-    KvStoreDelegateManager g_mgr(APP_ID1, USER_ID1);
-    std::string g_testDir;
+// define some variables to init a KvStoreDelegateManager object.
+const std::string APP_ID1 = "app1";
+const std::string USER_ID1 = "user1";
+const Key KEY_1 = { 'K', '1' };
+KvStoreDelegateManager g_mgr(APP_ID1, USER_ID1);
+std::string g_testDir;
 
-    constexpr int MAX_AUTO_LAUNCH_NUM = 8;
-    constexpr uint32_t AUTO_LAUNCH_CYCLE_TIME = 6000;
-    constexpr uint32_t AUTO_LAUNCH_CHECK_TIME = (AUTO_LAUNCH_CYCLE_TIME / 2) + 500; // 500ms more than half.
-    constexpr int WAIT_FOR_RESPONSE_TIME = 200;
-    // define the g_kvDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvStoreStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvStore = nullptr;
-    auto g_kvNbDelegateCallback = std::bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        std::placeholders::_1, std::placeholders::_2, std::ref(g_kvStoreStatus), std::ref(g_kvStore));
+constexpr int MAX_AUTO_LAUNCH_NUM = 8;
+constexpr uint32_t AUTO_LAUNCH_CYCLE_TIME = 6000;
+constexpr uint32_t AUTO_LAUNCH_CHECK_TIME = (AUTO_LAUNCH_CYCLE_TIME / 2) + 500; // 500ms more than half.
+constexpr int WAIT_FOR_RESPONSE_TIME = 200;
+// define the g_kvDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvStoreStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvStore = nullptr;
+auto g_kvNbDelegateCallback = std::bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, std::placeholders::_1,
+    std::placeholders::_2, std::ref(g_kvStoreStatus), std::ref(g_kvStore));
 
-    const std::string SCHEMA_DEFINE1 = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\","
-            "\"field_name2\":\"INTEGER, NOT NULL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
-    const std::string SCHEMA_DEFINE2 = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\","
-            "\"field_name3\":\"INTEGER, NOT NULL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
-    class StoreCommunicatorAggregator : public ICommunicatorAggregator {
-    public:
-        // Return 0 as success. Return negative as error
-        int Initialize(IAdapter *inAdapter, const std::shared_ptr<DBStatusAdapter> &statusAdapter) override
-        {
-            return E_OK;
-        }
-
-        void Finalize() override
-        {}
-
-        // If not success, return nullptr and set outErrorNo
-        ICommunicator *AllocCommunicator(uint64_t commLabel, int &outErrorNo) override
-        {
-            outErrorNo = -E_OUT_OF_MEMORY;
-            return nullptr;
-        }
-        ICommunicator *AllocCommunicator(const LabelType &commLabel, int &outErrorNo) override
-        {
-            outErrorNo = -E_OUT_OF_MEMORY;
-            return nullptr;
-        }
-
-        void ReleaseCommunicator(ICommunicator *inCommunicator) override
-        {}
-
-        int RegCommunicatorLackCallback(const CommunicatorLackCallback &onCommLack, const Finalizer &inOper) override
-        {
-            lackCallback_ = onCommLack;
-            return E_OK;
-        }
-        int RegOnConnectCallback(const OnConnectCallback &onConnect, const Finalizer &inOper) override
-        {
-            return E_OK;
-        }
-
-        void PutCommLackInfo(const std::string &identifier) const
-        {
-            if (lackCallback_) {
-                std::vector<uint8_t> vect(identifier.begin(), identifier.end());
-                lackCallback_(vect, USER_ID1);
-            }
-        }
-
-        int GetLocalIdentity(std::string &outTarget) const override
-        {
-            return E_OK;
-        }
-    private:
-        CommunicatorLackCallback lackCallback_;
-    };
-
-    struct AutoLaunchNotifyInfo {
-        void Reset()
-        {
-            triggerTimes = 0;
-        }
-        int triggerTimes = 0;
-        std::string userId;
-        std::string appId;
-        std::string storeId;
-        AutoLaunchStatus status = WRITE_CLOSED;
-    };
-    AutoLaunchNotifyInfo g_autoLaunchNotifyInfo;
-
-    void AutoLaunchNotifierCallback(AutoLaunchNotifyInfo &info, const std::string &userId, const std::string &appId,
-        const std::string &storeId, AutoLaunchStatus status)
+const std::string SCHEMA_DEFINE1 = "{\"SCHEMA_VERSION\":\"1.0\","
+                                   "\"SCHEMA_MODE\":\"STRICT\","
+                                   "\"SCHEMA_DEFINE\":{"
+                                   "\"field_name1\":\"BOOL\","
+                                   "\"field_name2\":\"INTEGER, NOT NULL\""
+                                   "},"
+                                   "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
+const std::string SCHEMA_DEFINE2 = "{\"SCHEMA_VERSION\":\"1.0\","
+                                   "\"SCHEMA_MODE\":\"STRICT\","
+                                   "\"SCHEMA_DEFINE\":{"
+                                   "\"field_name1\":\"BOOL\","
+                                   "\"field_name3\":\"INTEGER, NOT NULL\""
+                                   "},"
+                                   "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
+class StoreCommunicatorAggregator : public ICommunicatorAggregator {
+public:
+    // Return 0 as success. Return negative as error
+    int Initialize(IAdapter* inAdapter, const std::shared_ptr<DBStatusAdapter>& statusAdapter) override
     {
-        info.triggerTimes++;
-        info.userId = userId;
-        info.appId = appId;
-        info.storeId = storeId;
-        info.status = status;
+        return E_OK;
     }
 
-    auto g_autoLaunchNotifyFunc = std::bind(&AutoLaunchNotifierCallback, std::ref(g_autoLaunchNotifyInfo),
-        std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, std::placeholders::_4);
+    void Finalize() override {}
 
-    StoreCommunicatorAggregator *g_aggregator = nullptr;
+    // If not success, return nullptr and set outErrorNo
+    ICommunicator* AllocCommunicator(uint64_t commLabel, int& outErrorNo) override
+    {
+        outErrorNo = -E_OUT_OF_MEMORY;
+        return nullptr;
+    }
+    ICommunicator* AllocCommunicator(const LabelType& commLabel, int& outErrorNo) override
+    {
+        outErrorNo = -E_OUT_OF_MEMORY;
+        return nullptr;
+    }
+
+    void ReleaseCommunicator(ICommunicator* inCommunicator) override {}
+
+    int RegCommunicatorLackCallback(const CommunicatorLackCallback& onCommLack, const Finalizer& inOper) override
+    {
+        lackCallback_ = onCommLack;
+        return E_OK;
+    }
+    int RegOnConnectCallback(const OnConnectCallback& onConnect, const Finalizer& inOper) override
+    {
+        return E_OK;
+    }
+
+    void PutCommLackInfo(const std::string& identifier) const
+    {
+        if (lackCallback_) {
+            std::vector<uint8_t> vect(identifier.begin(), identifier.end());
+            lackCallback_(vect, USER_ID1);
+        }
+    }
+
+    int GetLocalIdentity(std::string& outTarget) const override
+    {
+        return E_OK;
+    }
+
+private:
+    CommunicatorLackCallback lackCallback_;
+};
+
+struct AutoLaunchNotifyInfo {
+    void Reset()
+    {
+        triggerTimes = 0;
+    }
+    int triggerTimes = 0;
+    std::string userId;
+    std::string appId;
+    std::string storeId;
+    AutoLaunchStatus status = WRITE_CLOSED;
+};
+AutoLaunchNotifyInfo g_autoLaunchNotifyInfo;
+
+void AutoLaunchNotifierCallback(AutoLaunchNotifyInfo& info, const std::string& userId, const std::string& appId,
+    const std::string& storeId, AutoLaunchStatus status)
+{
+    info.triggerTimes++;
+    info.userId = userId;
+    info.appId = appId;
+    info.storeId = storeId;
+    info.status = status;
 }
+
+auto g_autoLaunchNotifyFunc = std::bind(&AutoLaunchNotifierCallback, std::ref(g_autoLaunchNotifyInfo),
+    std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, std::placeholders::_4);
+
+StoreCommunicatorAggregator* g_aggregator = nullptr;
+} // namespace
 
 class DistributedDBInterfacesAutoLaunchTest : public testing::Test {
 public:
@@ -184,12 +183,12 @@ void DistributedDBInterfacesAutoLaunchTest::TearDown(void)
 }
 #if !defined(OMIT_ENCRYPT) && !defined(OMIT_JSON)
 /**
-  * @tc.name: EnableKvStoreAutoLaunch001
-  * @tc.desc: Enable the kvstore with the diff parameters.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9KU
-  * @tc.author: sunpeng
-  */
+ * @tc.name: EnableKvStoreAutoLaunch001
+ * @tc.desc: Enable the kvstore with the diff parameters.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9KU
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch001, TestSize.Level1)
 {
     /**
@@ -197,9 +196,9 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch001, Test
      * @tc.expected: step1. Returns a non-null kvstore.
      */
     CipherPassword passwd;
-    std::vector<uint8_t> passwdVect = {'p', 's', 'd', '1'};
+    std::vector<uint8_t> passwdVect = { 'p', 's', 'd', '1' };
     passwd.SetValue(passwdVect.data(), passwdVect.size());
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, passwd, SCHEMA_DEFINE1, false};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, passwd, SCHEMA_DEFINE1, false };
     std::string storeId = "test1";
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvStore != nullptr);
@@ -210,12 +209,12 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch001, Test
      * @tc.steps: step2. Enable the kv store with different password.
      * @tc.expected: step2. Returns INVALID_PASSWD_OR_CORRUPTED_DB.
      */
-    passwdVect = {'p', 's', 'd', '2'};
+    passwdVect = { 'p', 's', 'd', '2' };
     CipherPassword passwdOther;
     passwdOther.SetValue(passwdVect.data(), passwdVect.size());
-    AutoLaunchOption launchOption = {true, true, CipherType::DEFAULT, passwdOther, "", false, g_testDir, nullptr};
-    DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId,
-        launchOption, nullptr);
+    AutoLaunchOption launchOption = { true, true, CipherType::DEFAULT, passwdOther, "", false, g_testDir, nullptr };
+    DBStatus status =
+        KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption, nullptr);
     EXPECT_NE(status, OK);
 
     /**
@@ -224,8 +223,7 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch001, Test
      */
     launchOption.passwd = passwd;
     launchOption.schema = SCHEMA_DEFINE2;
-    status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId,
-        launchOption, nullptr);
+    status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption, nullptr);
     EXPECT_NE(status, OK);
 
     /**
@@ -234,20 +232,19 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch001, Test
      */
     launchOption.passwd = passwd;
     launchOption.schema = SCHEMA_DEFINE1;
-    status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId,
-        launchOption, nullptr);
+    status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption, nullptr);
     EXPECT_EQ(status, OK);
     KvStoreDelegateManager::DisableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId);
     g_mgr.DeleteKvStore(storeId);
 }
 #endif
 /**
-  * @tc.name: EnableKvStoreAutoLaunch002
-  * @tc.desc: Enable the kv store auto launch for the change of createIfNecessary.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9KU
-  * @tc.author: sunpeng
-  */
+ * @tc.name: EnableKvStoreAutoLaunch002
+ * @tc.desc: Enable the kv store auto launch for the change of createIfNecessary.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9KU
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch002, TestSize.Level1)
 {
     /**
@@ -256,9 +253,9 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch002, Test
      */
     CipherPassword passwd;
     std::string storeId = "test2";
-    AutoLaunchOption launchOption = {false, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr};
-    DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId,
-        launchOption, nullptr);
+    AutoLaunchOption launchOption = { false, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr };
+    DBStatus status =
+        KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption, nullptr);
     EXPECT_NE(status, OK);
     EXPECT_EQ(g_mgr.DeleteKvStore(storeId), NOT_FOUND);
 
@@ -267,15 +264,14 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch002, Test
      * @tc.expected: step2. Returns OK.
      */
     launchOption.createIfNecessary = true;
-    status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId,
-        launchOption, nullptr);
+    status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption, nullptr);
     EXPECT_EQ(status, OK);
     EXPECT_EQ(KvStoreDelegateManager::DisableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId), OK);
     EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
 }
 
 namespace {
-IKvDB *GetKvDB(const std::string &storeId)
+IKvDB* GetKvDB(const std::string& storeId)
 {
     KvDBProperties prop;
     prop.SetStringProp(KvDBProperties::USER_ID, USER_ID1);
@@ -293,12 +289,12 @@ IKvDB *GetKvDB(const std::string &storeId)
     return KvDBManager::OpenDatabase(prop, errCode);
 }
 
-void PutSyncData(const std::string &storeId, const Key &key, const Value &value, bool isCover)
+void PutSyncData(const std::string& storeId, const Key& key, const Value& value, bool isCover)
 {
-    auto kvStore = static_cast<SQLiteSingleVerNaturalStore *>(GetKvDB(storeId));
+    auto kvStore = static_cast<SQLiteSingleVerNaturalStore*>(GetKvDB(storeId));
     ASSERT_NE(kvStore, nullptr);
     int errCode;
-    auto *connection = kvStore->GetDBConnection(errCode);
+    auto* connection = kvStore->GetDBConnection(errCode);
     ASSERT_NE(connection, nullptr);
     std::vector<DataItem> vect;
     Timestamp time = 100; // initial valid timestamp.
@@ -308,24 +304,24 @@ void PutSyncData(const std::string &storeId, const Key &key, const Value &value,
     } else {
         time -= 10; // add the diff for -10.
     }
-    vect.push_back({key, value, time, 0, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ key, value, time, 0, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(kvStore, vect, "deviceB"), E_OK);
     RefObject::DecObjRef(kvStore);
     connection->Close();
     connection = nullptr;
 }
 
-void GetSyncData(const std::string &storeId)
+void GetSyncData(const std::string& storeId)
 {
-    auto kvStore = static_cast<SQLiteSingleVerNaturalStore *>(GetKvDB(storeId));
+    auto kvStore = static_cast<SQLiteSingleVerNaturalStore*>(GetKvDB(storeId));
     ASSERT_NE(kvStore, nullptr);
     int errCode;
-    auto *connection = kvStore->GetDBConnection(errCode);
+    auto* connection = kvStore->GetDBConnection(errCode);
     ASSERT_NE(connection, nullptr);
 
-    std::vector<SingleVerKvEntry *> entries;
+    std::vector<SingleVerKvEntry*> entries;
     ContinueToken token = nullptr;
-    DataSizeSpecInfo syncDataSizeInfo = {DBConstant::MAX_VALUE_SIZE, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
+    DataSizeSpecInfo syncDataSizeInfo = { DBConstant::MAX_VALUE_SIZE, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
     kvStore->GetSyncData(0, UINT64_MAX / 2, entries, token, syncDataSizeInfo); // half of the max timestamp.
     SingleVerKvEntry::Release(entries);
     if (token != nullptr) {
@@ -337,9 +333,9 @@ void GetSyncData(const std::string &storeId)
     connection = nullptr;
 }
 
-void PrePutDataIntoDatabase(const std::string &storeId)
+void PrePutDataIntoDatabase(const std::string& storeId)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvStore != nullptr);
     EXPECT_TRUE(g_kvStoreStatus == OK);
@@ -351,7 +347,7 @@ void PrePutDataIntoDatabase(const std::string &storeId)
     EXPECT_EQ(g_mgr.CloseKvStore(g_kvStore), OK);
 }
 
-void TriggerAutoLaunch(const std::string &storeId, bool isWriteCovered)
+void TriggerAutoLaunch(const std::string& storeId, bool isWriteCovered)
 {
     /**
      * @tc.steps: step1. Enable the auto launch of the database.
@@ -359,12 +355,12 @@ void TriggerAutoLaunch(const std::string &storeId, bool isWriteCovered)
      */
     PrePutDataIntoDatabase(storeId);
     CipherPassword passwd;
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_NE(observer, nullptr);
 
-    AutoLaunchOption launchOption = {true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, observer};
-    DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption,
-        g_autoLaunchNotifyFunc);
+    AutoLaunchOption launchOption = { true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, observer };
+    DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(
+        USER_ID1, APP_ID1, storeId, launchOption, g_autoLaunchNotifyFunc);
     EXPECT_EQ(status, OK);
 
     /**
@@ -394,15 +390,15 @@ void TriggerAutoLaunch(const std::string &storeId, bool isWriteCovered)
     observer = nullptr;
     EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
 }
-}
+} // namespace
 
 /**
-  * @tc.name: EnableKvStoreAutoLaunch003
-  * @tc.desc: test the data change and the notifier of the auto open for no data changed.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9KU
-  * @tc.author: sunpeng
-  */
+ * @tc.name: EnableKvStoreAutoLaunch003
+ * @tc.desc: test the data change and the notifier of the auto open for no data changed.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9KU
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch003, TestSize.Level2)
 {
     /**
@@ -417,12 +413,12 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch003, Test
 }
 
 /**
-  * @tc.name: EnableKvStoreAutoLaunch004
-  * @tc.desc: test the data change and the notifier of the auto open for data changed.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9KU
-  * @tc.author: sunpeng
-  */
+ * @tc.name: EnableKvStoreAutoLaunch004
+ * @tc.desc: test the data change and the notifier of the auto open for data changed.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9KU
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch004, TestSize.Level2)
 {
     /**
@@ -437,12 +433,12 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch004, Test
 }
 
 /**
-  * @tc.name: EnableKvStoreAutoLaunch005
-  * @tc.desc: Test enable the same database twice.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9KU
-  * @tc.author: sunpeng
-  */
+ * @tc.name: EnableKvStoreAutoLaunch005
+ * @tc.desc: Test enable the same database twice.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9KU
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch005, TestSize.Level1)
 {
     /**
@@ -451,29 +447,28 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch005, Test
      */
     std::string storeId = "test5";
     CipherPassword passwd;
-    AutoLaunchOption launchOption = {true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr};
-    DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption,
-        nullptr);
+    AutoLaunchOption launchOption = { true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr };
+    DBStatus status =
+        KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption, nullptr);
     EXPECT_EQ(status, OK);
 
     /**
      * @tc.steps: step2. Ee-enable the kv store auto launch.
      * @tc.expected: step2. Returns not OK.
      */
-    status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption,
-        nullptr);
+    status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption, nullptr);
     EXPECT_NE(status, OK);
     EXPECT_EQ(KvStoreDelegateManager::DisableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId), OK);
     EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
 }
 
 /**
-  * @tc.name: EnableKvStoreAutoLaunch005
-  * @tc.desc: test the over limits for the enable list.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9KU
-  * @tc.author: sunpeng
-  */
+ * @tc.name: EnableKvStoreAutoLaunch005
+ * @tc.desc: test the over limits for the enable list.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9KU
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch006, TestSize.Level2)
 {
     /**
@@ -481,11 +476,11 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch006, Test
      * @tc.expected: step1. Returns OK.
      */
     CipherPassword passwd;
-    AutoLaunchOption launchOption = {true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr};
+    AutoLaunchOption launchOption = { true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr };
     for (int i = 0; i < MAX_AUTO_LAUNCH_NUM; i++) {
         std::string storeId = "store_" + std::to_string(i + 1);
-        DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId,
-            launchOption, nullptr);
+        DBStatus status =
+            KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption, nullptr);
         EXPECT_EQ(status, OK);
     }
 
@@ -493,8 +488,8 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch006, Test
      * @tc.steps: step2. Enable the 9th kv store auto launch.
      * @tc.expected: step2. Returns OK.
      */
-    DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, "store_9",
-        launchOption, nullptr);
+    DBStatus status =
+        KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, "store_9", launchOption, nullptr);
     EXPECT_EQ(status, OVER_MAX_LIMITS);
 
     /**
@@ -506,8 +501,7 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch006, Test
      * @tc.steps: step4. Enable the 9th kv store auto launch.
      * @tc.expected: step4. Returns OK.
      */
-    status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, "store_9",
-        launchOption, nullptr);
+    status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, "store_9", launchOption, nullptr);
     EXPECT_EQ(status, OK);
 
     /**
@@ -526,27 +520,27 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, EnableKvStoreAutoLaunch006, Test
 }
 
 namespace {
-void SetAutoLaunchLifeCycleTime(const std::string &storeId, uint32_t time)
+void SetAutoLaunchLifeCycleTime(const std::string& storeId, uint32_t time)
 {
     LOGI("SetAutoLifeTime:%u", time);
-    auto kvStore = static_cast<SQLiteSingleVerNaturalStore *>(GetKvDB(storeId));
+    auto kvStore = static_cast<SQLiteSingleVerNaturalStore*>(GetKvDB(storeId));
     ASSERT_NE(kvStore, nullptr);
     int errCode;
-    auto *connection = kvStore->GetDBConnection(errCode);
+    auto* connection = kvStore->GetDBConnection(errCode);
     ASSERT_NE(connection, nullptr);
     EXPECT_EQ(connection->Pragma(PRAGMA_SET_AUTO_LIFE_CYCLE, static_cast<PragmaData>(&time)), E_OK);
     RefObject::DecObjRef(kvStore);
     connection->Close();
     connection = nullptr;
 }
-}
+} // namespace
 /**
-  * @tc.name: EnableKvStoreAutoLaunch007
-  * @tc.desc: test the over limits for the enable list.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9KU
-  * @tc.author: sunpeng
-  */
+ * @tc.name: EnableKvStoreAutoLaunch007
+ * @tc.desc: test the over limits for the enable list.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9KU
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesAutoLaunchTest, DisableKvStoreAutoLaunch001, TestSize.Level3)
 {
     /**
@@ -554,10 +548,10 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, DisableKvStoreAutoLaunch001, Tes
      * @tc.expected: step1. Returns OK.
      */
     CipherPassword passwd;
-    AutoLaunchOption launchOption = {true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr};
+    AutoLaunchOption launchOption = { true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr };
     std::string storeId = "test7";
-    DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption,
-        g_autoLaunchNotifyFunc);
+    DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(
+        USER_ID1, APP_ID1, storeId, launchOption, g_autoLaunchNotifyFunc);
     EXPECT_EQ(status, OK);
     /**
      * @tc.steps: step2. Disable the auto launch for 'test7'.
@@ -582,12 +576,12 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, DisableKvStoreAutoLaunch001, Tes
 }
 
 /**
-  * @tc.name: AutoLaunchLifeCycle001
-  * @tc.desc: test the auto closed for the database auto launched by the msg.
-  * @tc.type: FUNC
-  * @tc.require: AR000E8S2T
-  * @tc.author: sunpeng
-  */
+ * @tc.name: AutoLaunchLifeCycle001
+ * @tc.desc: test the auto closed for the database auto launched by the msg.
+ * @tc.type: FUNC
+ * @tc.require: AR000E8S2T
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesAutoLaunchTest, AutoLaunchLifeCycle001, TestSize.Level3)
 {
     /**
@@ -595,10 +589,10 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, AutoLaunchLifeCycle001, TestSize
      * @tc.expected: step1. Returns OK.
      */
     CipherPassword passwd;
-    AutoLaunchOption launchOption = {true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr};
+    AutoLaunchOption launchOption = { true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr };
     std::string storeId = "test8";
-    DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption,
-        g_autoLaunchNotifyFunc);
+    DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(
+        USER_ID1, APP_ID1, storeId, launchOption, g_autoLaunchNotifyFunc);
     EXPECT_EQ(status, OK);
 
     /**
@@ -636,16 +630,16 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, AutoLaunchLifeCycle001, TestSize
 }
 
 namespace {
-void DelayAutoLaunchCycle(const std::string &storeId, bool isWrite)
+void DelayAutoLaunchCycle(const std::string& storeId, bool isWrite)
 {
     CipherPassword passwd;
-    AutoLaunchOption launchOption = {true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr};
+    AutoLaunchOption launchOption = { true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, nullptr };
     /**
      * @tc.steps: step1. Enable the auto launch for 'test8'.
      * @tc.expected: step1. Returns OK.
      */
-    DBStatus status = KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption,
-        nullptr);
+    DBStatus status =
+        KvStoreDelegateManager::EnableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId, launchOption, nullptr);
     EXPECT_EQ(status, OK);
 
     /**
@@ -682,15 +676,15 @@ void DelayAutoLaunchCycle(const std::string &storeId, bool isWrite)
 
     EXPECT_EQ(KvStoreDelegateManager::DisableKvStoreAutoLaunch(USER_ID1, APP_ID1, storeId), OK);
 }
-}
+} // namespace
 
 /**
-  * @tc.name: AutoLaunchLifeCycle002
-  * @tc.desc: test the over limits for the enable list.
-  * @tc.type: FUNC
-  * @tc.require: AR000E8S2T
-  * @tc.author: sunpeng
-  */
+ * @tc.name: AutoLaunchLifeCycle002
+ * @tc.desc: test the over limits for the enable list.
+ * @tc.type: FUNC
+ * @tc.require: AR000E8S2T
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesAutoLaunchTest, AutoLaunchLifeCycle002, TestSize.Level3)
 {
     /**
@@ -705,12 +699,12 @@ HWTEST_F(DistributedDBInterfacesAutoLaunchTest, AutoLaunchLifeCycle002, TestSize
 }
 
 /**
-  * @tc.name: AutoLaunchLifeCycle003
-  * @tc.desc: test the life cycle of the auto launched database in the sync reading scene.
-  * @tc.type: FUNC
-  * @tc.require: AR000E8S2T
-  * @tc.author: sunpeng
-  */
+ * @tc.name: AutoLaunchLifeCycle003
+ * @tc.desc: test the life cycle of the auto launched database in the sync reading scene.
+ * @tc.type: FUNC
+ * @tc.require: AR000E8S2T
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesAutoLaunchTest, AutoLaunchLifeCycle003, TestSize.Level3)
 {
     /**

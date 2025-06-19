@@ -82,48 +82,46 @@ const std::map<PixelFormat, GraphicPixelFormat> SURFACE_FORMAT_MAP = {
 #endif
 
 namespace {
-    constexpr static uint32_t PRIMARY_IMAGE_ITEM_ID = 1;
-    constexpr static uint32_t GAINMAP_IMAGE_ITEM_ID = 2;
-    constexpr static uint32_t TMAP_IMAGE_ITEM_ID = 3;
-    constexpr static uint32_t EXIF_META_ITEM_ID = 4;
-    const static std::string COMPRESS_TYPE_TMAP = "tmap";
-    const static std::string COMPRESS_TYPE_HEVC = "hevc";
-    const static std::string DEFAULT_ASHMEM_TAG = "Heif Encoder Default";
-    const static std::string ICC_ASHMEM_TAG = "Heif Encoder Property";
-    const static std::string IT35_ASHMEM_TAG = "Heif Encoder IT35";
-    const static std::string OUTPUT_ASHMEM_TAG = "Heif Encoder Output";
-    const static std::string IMAGE_DATA_TAG = "Heif Encoder Image";
-    const static std::string HDR_GAINMAP_TAG = "Heif Encoder Gainmap";
-    const static std::string EXIF_ASHMEM_TAG = "Heif Encoder Exif";
-    const static size_t DEFAULT_OUTPUT_SIZE = 35 * 1024 * 1024; // 35M
-    const static uint16_t STATIC_METADATA_COLOR_SCALE = 50000;
-    const static uint16_t STATIC_METADATA_LUM_SCALE = 10000;
-    const static uint8_t INDEX_ZERO = 0;
-    const static uint8_t INDEX_ONE = 1;
-    const static uint8_t INDEX_TWO = 2;
-    constexpr uint32_t DEFAULT_DENOMINATOR = 1000000;
-    constexpr uint8_t GAINMAP_CHANNEL_MULTI = 3;
-    constexpr uint8_t GAINMAP_CHANNEL_SINGLE = 1;
-    constexpr uint8_t EXIF_PRE_SIZE = 6;
+constexpr static uint32_t PRIMARY_IMAGE_ITEM_ID = 1;
+constexpr static uint32_t GAINMAP_IMAGE_ITEM_ID = 2;
+constexpr static uint32_t TMAP_IMAGE_ITEM_ID = 3;
+constexpr static uint32_t EXIF_META_ITEM_ID = 4;
+const static std::string COMPRESS_TYPE_TMAP = "tmap";
+const static std::string COMPRESS_TYPE_HEVC = "hevc";
+const static std::string DEFAULT_ASHMEM_TAG = "Heif Encoder Default";
+const static std::string ICC_ASHMEM_TAG = "Heif Encoder Property";
+const static std::string IT35_ASHMEM_TAG = "Heif Encoder IT35";
+const static std::string OUTPUT_ASHMEM_TAG = "Heif Encoder Output";
+const static std::string IMAGE_DATA_TAG = "Heif Encoder Image";
+const static std::string HDR_GAINMAP_TAG = "Heif Encoder Gainmap";
+const static std::string EXIF_ASHMEM_TAG = "Heif Encoder Exif";
+const static size_t DEFAULT_OUTPUT_SIZE = 35 * 1024 * 1024; // 35M
+const static uint16_t STATIC_METADATA_COLOR_SCALE = 50000;
+const static uint16_t STATIC_METADATA_LUM_SCALE = 10000;
+const static uint8_t INDEX_ZERO = 0;
+const static uint8_t INDEX_ONE = 1;
+const static uint8_t INDEX_TWO = 2;
+constexpr uint32_t DEFAULT_DENOMINATOR = 1000000;
+constexpr uint8_t GAINMAP_CHANNEL_MULTI = 3;
+constexpr uint8_t GAINMAP_CHANNEL_SINGLE = 1;
+constexpr uint8_t EXIF_PRE_SIZE = 6;
 
-    // exif/0/0
-    constexpr uint8_t EXIF_PRE_TAG[EXIF_PRE_SIZE] = {
-        0x45, 0x78, 0x69, 0x66, 0x00, 0x00
-    };
-}
+// exif/0/0
+constexpr uint8_t EXIF_PRE_TAG[EXIF_PRE_SIZE] = { 0x45, 0x78, 0x69, 0x66, 0x00, 0x00 };
+} // namespace
 static const std::map<SkEncodedImageFormat, std::string> FORMAT_NAME = {
-    {SkEncodedImageFormat::kBMP, IMAGE_BMP_FORMAT},
-    {SkEncodedImageFormat::kGIF, IMAGE_GIF_FORMAT},
-    {SkEncodedImageFormat::kICO, IMAGE_ICO_FORMAT},
-    {SkEncodedImageFormat::kJPEG, IMAGE_JPEG_FORMAT},
-    {SkEncodedImageFormat::kPNG, IMAGE_PNG_FORMAT},
-    {SkEncodedImageFormat::kWBMP, IMAGE_BMP_FORMAT},
-    {SkEncodedImageFormat::kWEBP, IMAGE_WEBP_FORMAT},
-    {SkEncodedImageFormat::kPKM, ""},
-    {SkEncodedImageFormat::kKTX, ""},
-    {SkEncodedImageFormat::kASTC, ""},
-    {SkEncodedImageFormat::kDNG, ""},
-    {SkEncodedImageFormat::kHEIF, IMAGE_HEIF_FORMAT},
+    { SkEncodedImageFormat::kBMP, IMAGE_BMP_FORMAT },
+    { SkEncodedImageFormat::kGIF, IMAGE_GIF_FORMAT },
+    { SkEncodedImageFormat::kICO, IMAGE_ICO_FORMAT },
+    { SkEncodedImageFormat::kJPEG, IMAGE_JPEG_FORMAT },
+    { SkEncodedImageFormat::kPNG, IMAGE_PNG_FORMAT },
+    { SkEncodedImageFormat::kWBMP, IMAGE_BMP_FORMAT },
+    { SkEncodedImageFormat::kWEBP, IMAGE_WEBP_FORMAT },
+    { SkEncodedImageFormat::kPKM, "" },
+    { SkEncodedImageFormat::kKTX, "" },
+    { SkEncodedImageFormat::kASTC, "" },
+    { SkEncodedImageFormat::kDNG, "" },
+    { SkEncodedImageFormat::kHEIF, IMAGE_HEIF_FORMAT },
 };
 
 static const uint8_t NUM_3 = 3;
@@ -156,7 +154,7 @@ static sptr<ICodecImage> GetCodecManager()
         return nullptr;
     }
     bool isDeathRecipientAdded = false;
-    const sptr<OHOS::IRemoteObject> &remote = OHOS::HDI::hdi_objcast<ICodecImage>(g_codecMgr);
+    const sptr<OHOS::IRemoteObject>& remote = OHOS::HDI::hdi_objcast<ICodecImage>(g_codecMgr);
     if (remote) {
         sptr<CodecHeifDeathRecipient> deathCallBack(new CodecHeifDeathRecipient());
         isDeathRecipientAdded = remote->AddDeathRecipient(deathCallBack);
@@ -168,22 +166,18 @@ static sptr<ICodecImage> GetCodecManager()
 }
 #endif
 
-ExtEncoder::ExtEncoder()
-{
-}
+ExtEncoder::ExtEncoder() {}
 
-ExtEncoder::~ExtEncoder()
-{
-}
+ExtEncoder::~ExtEncoder() {}
 
-uint32_t ExtEncoder::StartEncode(OutputDataStream &outputStream, PlEncodeOptions &option)
+uint32_t ExtEncoder::StartEncode(OutputDataStream& outputStream, PlEncodeOptions& option)
 {
     output_ = &outputStream;
     opts_ = option;
     return SUCCESS;
 }
 
-uint32_t ExtEncoder::AddImage(PixelMap &pixelMap)
+uint32_t ExtEncoder::AddImage(PixelMap& pixelMap)
 {
     pixelmap_ = &pixelMap;
     return SUCCESS;
@@ -194,12 +188,12 @@ struct TmpBufferHolder {
 };
 
 struct ImageData {
-    uint8_t *dst;
-    uint8_t *pixels;
+    uint8_t* dst;
+    uint8_t* pixels;
     ImageInfo info;
 };
 
-static sk_sp<SkColorSpace> ToSkColorSpace(PixelMap *pixelmap)
+static sk_sp<SkColorSpace> ToSkColorSpace(PixelMap* pixelmap)
 {
 #ifdef IMAGE_COLORSPACE_FLAG
     if (pixelmap->InnerGetGrColorSpacePtr() == nullptr) {
@@ -214,7 +208,7 @@ static sk_sp<SkColorSpace> ToSkColorSpace(PixelMap *pixelmap)
 #endif
 }
 
-static SkImageInfo ToSkInfo(Media::PixelMap *pixelMap)
+static SkImageInfo ToSkInfo(Media::PixelMap* pixelMap)
 {
     ImageInfo info;
     pixelMap->GetImageInfo(info);
@@ -230,15 +224,18 @@ static SkImageInfo ToSkInfo(Media::PixelMap *pixelMap)
     return SkImageInfo::Make(info.size.width, info.size.height, colorType, alphaType, colorSpace);
 }
 
-static uint32_t RGBToRGBx(PixelMap *pixelMap, SkImageInfo &skInfo, TmpBufferHolder &holder)
+static uint32_t RGBToRGBx(PixelMap* pixelMap, SkImageInfo& skInfo, TmpBufferHolder& holder)
 {
     holder.buf = std::make_unique<uint8_t[]>(skInfo.computeMinByteSize());
     ExtPixels src = {
         static_cast<uint8_t*>(pixelMap->GetWritablePixels()),
-        pixelMap->GetCapacity(), pixelMap->GetWidth()*pixelMap->GetHeight(),
+        pixelMap->GetCapacity(),
+        pixelMap->GetWidth() * pixelMap->GetHeight(),
     };
     ExtPixels dst = {
-        holder.buf.get(), skInfo.computeMinByteSize(), skInfo.width()*skInfo.height(),
+        holder.buf.get(),
+        skInfo.computeMinByteSize(),
+        skInfo.width() * skInfo.height(),
     };
     return ExtPixelConvert::RGBToRGBx(src, dst);
 }
@@ -248,14 +245,14 @@ static bool IsYuvImage(PixelFormat format)
     return format == PixelFormat::NV21 || format == PixelFormat::NV12;
 }
 
-static uint32_t YuvToRgbaSkInfo(ImageInfo info, SkImageInfo &skInfo, uint8_t * dstData, Media::PixelMap *pixelMap)
+static uint32_t YuvToRgbaSkInfo(ImageInfo info, SkImageInfo& skInfo, uint8_t* dstData, Media::PixelMap* pixelMap)
 {
-    uint8_t *srcData = static_cast<uint8_t*>(pixelMap->GetWritablePixels());
+    uint8_t* srcData = static_cast<uint8_t*>(pixelMap->GetWritablePixels());
     YUVDataInfo yuvInfo;
     pixelMap->GetImageYUVInfo(yuvInfo);
-    YuvImageInfo srcInfo = {PixelYuvUtils::ConvertFormat(info.pixelFormat),
-        info.size.width, info.size.height, info.pixelFormat, yuvInfo};
-    YuvImageInfo dstInfo = {PixelYuvUtils::ConvertFormat(PixelFormat::RGBA_8888), info.size.width, info.size.height};
+    YuvImageInfo srcInfo = { PixelYuvUtils::ConvertFormat(info.pixelFormat), info.size.width, info.size.height,
+        info.pixelFormat, yuvInfo };
+    YuvImageInfo dstInfo = { PixelYuvUtils::ConvertFormat(PixelFormat::RGBA_8888), info.size.width, info.size.height };
     if (!PixelConvertAdapter::YUV420ToRGB888(srcData, srcInfo, dstData, dstInfo)) {
         IMAGE_LOGE("YuvToSkInfo Support YUV format RGB convert failed ");
         return ERR_IMAGE_ENCODE_FAILED;
@@ -266,18 +263,17 @@ static uint32_t YuvToRgbaSkInfo(ImageInfo info, SkImageInfo &skInfo, uint8_t * d
     SkAlphaType alphaType = ImageTypeConverter::ToSkAlphaType(alpha);
     auto cs = ToSkColorSpace(pixelMap);
     skInfo = SkImageInfo::Make(info.size.width, info.size.height, SkColorType::kRGBA_8888_SkColorType, alphaType, cs);
-    IMAGE_LOGD(" YuvToSkInfo: width:%{public}d, height:%{public}d, alpha:%{public}d \n ",
-        info.size.width, info.size.height, (int32_t)alphaType);
+    IMAGE_LOGD(" YuvToSkInfo: width:%{public}d, height:%{public}d, alpha:%{public}d \n ", info.size.width,
+        info.size.height, (int32_t)alphaType);
     return SUCCESS;
 }
 
-static uint32_t pixelToSkInfo(ImageData &image, SkImageInfo &skInfo, Media::PixelMap *pixelMap,
-    TmpBufferHolder &holder, SkEncodedImageFormat format)
+static uint32_t pixelToSkInfo(ImageData& image, SkImageInfo& skInfo, Media::PixelMap* pixelMap, TmpBufferHolder& holder,
+    SkEncodedImageFormat format)
 {
     skInfo = ToSkInfo(pixelMap);
     image.pixels = static_cast<uint8_t*>(pixelMap->GetWritablePixels());
-    if (format == SkEncodedImageFormat::kJPEG &&
-        skInfo.colorType() == SkColorType::kRGB_888x_SkColorType &&
+    if (format == SkEncodedImageFormat::kJPEG && skInfo.colorType() == SkColorType::kRGB_888x_SkColorType &&
         pixelMap->GetCapacity() < skInfo.computeMinByteSize()) {
         uint32_t res = RGBToRGBx(pixelMap, skInfo, holder);
         if (res != SUCCESS) {
@@ -290,13 +286,13 @@ static uint32_t pixelToSkInfo(ImageData &image, SkImageInfo &skInfo, Media::Pixe
     return SUCCESS;
 }
 
-bool IsAstc(const std::string &format)
+bool IsAstc(const std::string& format)
 {
     return format.find("image/astc") == 0;
 }
 
-static uint32_t CreateAndWriteBlob(MetadataWStream &tStream, PixelMap *pixelmap, SkWStream& outStream,
-    ImageInfo &imageInfo, PlEncodeOptions &opts)
+static uint32_t CreateAndWriteBlob(
+    MetadataWStream& tStream, PixelMap* pixelmap, SkWStream& outStream, ImageInfo& imageInfo, PlEncodeOptions& opts)
 {
     ImageFuncTimer imageFuncTimer("insert exit data (%d, %d)", imageInfo.size.width, imageInfo.size.height);
     auto metadataAccessor =
@@ -356,8 +352,8 @@ uint32_t ExtEncoder::FinalizeEncode()
     if (pixelmap_ == nullptr || output_ == nullptr) {
         return ERR_IMAGE_INVALID_PARAMETER;
     }
-    ImageDataStatistics imageDataStatistics("[ExtEncoder]FinalizeEncode imageFormat = %s, quality = %d",
-        opts_.format.c_str(), opts_.quality);
+    ImageDataStatistics imageDataStatistics(
+        "[ExtEncoder]FinalizeEncode imageFormat = %s, quality = %d", opts_.format.c_str(), opts_.quality);
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (IsAstc(opts_.format)) {
         AstcCodec astcEncoder;
@@ -368,7 +364,7 @@ uint32_t ExtEncoder::FinalizeEncode()
     auto iter = std::find_if(FORMAT_NAME.begin(), FORMAT_NAME.end(),
         [this](const std::map<SkEncodedImageFormat, std::string>::value_type item) {
             return IsSameTextStr(item.second, opts_.format);
-    });
+        });
     if (iter == FORMAT_NAME.end()) {
         IMAGE_LOGE("ExtEncoder::FinalizeEncode unsupported format %{public}s", opts_.format.c_str());
         ReportEncodeFault(0, 0, opts_.format, "Unsupported format:" + opts_.format);
@@ -383,7 +379,7 @@ uint32_t ExtEncoder::FinalizeEncode()
     return PixelmapEncode(wStream);
 }
 
-bool ExtEncoder::IsHardwareEncodeSupported(const PlEncodeOptions &opts, Media::PixelMap* pixelMap)
+bool ExtEncoder::IsHardwareEncodeSupported(const PlEncodeOptions& opts, Media::PixelMap* pixelMap)
 {
     if (pixelMap == nullptr) {
         IMAGE_LOGE("pixelMap is nullptr");
@@ -391,15 +387,16 @@ bool ExtEncoder::IsHardwareEncodeSupported(const PlEncodeOptions &opts, Media::P
     }
     static const int32_t maxImageSize = 8196;
     static const int32_t minImageSize = 128;
-    bool isSupport = ImageSystemProperties::GetHardWareEncodeEnabled() && opts.format == "image/jpeg" &&
+    bool isSupport =
+        ImageSystemProperties::GetHardWareEncodeEnabled() && opts.format == "image/jpeg" &&
         (pixelMap->GetWidth() % 2 == 0) && (pixelMap->GetHeight() % 2 == 0) &&
         (pixelMap->GetPixelFormat() == PixelFormat::NV12 || pixelMap->GetPixelFormat() == PixelFormat::NV21) &&
         pixelMap->GetWidth() <= maxImageSize && pixelMap->GetHeight() <= maxImageSize &&
         pixelMap->GetWidth() >= minImageSize && pixelMap->GetHeight() >= minImageSize;
     if (!isSupport) {
         IMAGE_LOGD("hardware encode is not support, dstEncodeFormat:%{public}s, pixelWidth:%{public}d, "
-            "pixelHeight:%{public}d, pixelFormat:%{public}d", opts.format.c_str(), pixelMap->GetWidth(),
-            pixelMap->GetHeight(), pixelMap->GetPixelFormat());
+                   "pixelHeight:%{public}d, pixelFormat:%{public}d",
+            opts.format.c_str(), pixelMap->GetWidth(), pixelMap->GetHeight(), pixelMap->GetPixelFormat());
     }
     return isSupport;
 }
@@ -435,15 +432,15 @@ uint32_t ExtEncoder::DoEncode(SkWStream* skStream, const SkBitmap& src, const Sk
     return SUCCESS;
 }
 
-bool ExtEncoder::HardwareEncode(SkWStream &skStream, bool needExif)
+bool ExtEncoder::HardwareEncode(SkWStream& skStream, bool needExif)
 {
     uint32_t retCode = ERR_IMAGE_ENCODE_FAILED;
     if (IsHardwareEncodeSupported(opts_, pixelmap_)) {
         if (!needExif || pixelmap_->GetExifMetadata() == nullptr ||
             pixelmap_->GetExifMetadata()->GetExifData() == nullptr) {
-                retCode = DoHardWareEncode(&skStream);
-                IMAGE_LOGD("HardwareEncode retCode:%{public}d", retCode);
-                return (retCode == SUCCESS);
+            retCode = DoHardWareEncode(&skStream);
+            IMAGE_LOGD("HardwareEncode retCode:%{public}d", retCode);
+            return (retCode == SUCCESS);
         }
         MetadataWStream tStream;
         retCode = DoHardWareEncode(&tStream);
@@ -466,7 +463,7 @@ uint32_t ExtEncoder::EncodeImageByBitmap(SkBitmap& bitmap, bool needExif, SkWStr
     pixelmap_->GetImageInfo(imageInfo);
     if (!needExif || pixelmap_->GetExifMetadata() == nullptr ||
         pixelmap_->GetExifMetadata()->GetExifData() == nullptr) {
-            return DoEncode(&outStream, bitmap, encodeFormat_);
+        return DoEncode(&outStream, bitmap, encodeFormat_);
     }
 
     MetadataWStream tStream;
@@ -487,7 +484,7 @@ uint32_t ExtEncoder::EncodeImageByPixelMap(PixelMap* pixelMap, bool needExif, Sk
     SkImageInfo skInfo;
     ImageData imageData;
     pixelMap->GetImageInfo(imageData.info);
-    uint32_t width  = static_cast<uint32_t>(imageData.info.size.width);
+    uint32_t width = static_cast<uint32_t>(imageData.info.size.width);
     uint32_t height = static_cast<uint32_t>(imageData.info.size.height);
 
     if (HardwareEncode(outputStream, needExif) == true) {
@@ -517,7 +514,7 @@ uint32_t ExtEncoder::EncodeImageByPixelMap(PixelMap* pixelMap, bool needExif, Sk
         rowStride = skInfo.minRowBytes64();
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
         if (pixelMap->GetAllocatorType() == AllocatorType::DMA_ALLOC) {
-            SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*> (pixelMap->GetFd());
+            SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*>(pixelMap->GetFd());
             rowStride = static_cast<uint64_t>(sbBuffer->GetStride());
             IMAGE_LOGD("rowStride DMA: %{public}llu", static_cast<unsigned long long>(rowStride));
         }
@@ -582,7 +579,7 @@ uint32_t ExtEncoder::EncodeHeifByPixelmap(PixelMap* pixelmap, const PlEncodeOpti
 
 void ExtEncoder::RecycleResources()
 {
-    for (std::shared_ptr<AbsMemory> &memory: tmpMemoryList_) {
+    for (std::shared_ptr<AbsMemory>& memory : tmpMemoryList_) {
         if (memory == nullptr) {
             continue;
         }
@@ -592,8 +589,8 @@ void ExtEncoder::RecycleResources()
 }
 
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-static sptr<SurfaceBuffer> AllocSurfaceBuffer(int32_t width, int32_t height,
-    uint32_t format = GRAPHIC_PIXEL_FMT_RGBA_8888)
+static sptr<SurfaceBuffer> AllocSurfaceBuffer(
+    int32_t width, int32_t height, uint32_t format = GRAPHIC_PIXEL_FMT_RGBA_8888)
 {
     sptr<SurfaceBuffer> sb = SurfaceBuffer::Create();
     BufferRequestConfig requestConfig = {
@@ -676,18 +673,15 @@ static HdrMetadata GetHdrMetadata(sptr<SurfaceBuffer>& hdr, sptr<SurfaceBuffer>&
     VpeUtils::GetSbDynamicMetadata(hdr, dynamicMetadata);
     std::vector<uint8_t> staticMetadata = {};
     VpeUtils::GetSbStaticMetadata(hdr, staticMetadata);
-    HdrMetadata metadata = {
-        .staticMetadata = staticMetadata,
-        .dynamicMetadata = dynamicMetadata
-    };
+    HdrMetadata metadata = { .staticMetadata = staticMetadata, .dynamicMetadata = dynamicMetadata };
     std::vector<uint8_t> extendMetadataVec = {};
     VpeUtils::GetSbDynamicMetadata(gainmap, extendMetadataVec);
     if (extendMetadataVec.size() != sizeof(HDRVividExtendMetadata)) {
         metadata.extendMetaFlag = false;
         return metadata;
     }
-    if (memcpy_s(&metadata.extendMeta, sizeof(HDRVividExtendMetadata),
-        extendMetadataVec.data(), extendMetadataVec.size()) != EOK) {
+    if (memcpy_s(&metadata.extendMeta, sizeof(HDRVividExtendMetadata), extendMetadataVec.data(),
+            extendMetadataVec.size()) != EOK) {
         metadata.extendMetaFlag = false;
     } else {
         metadata.extendMetaFlag = true;
@@ -695,8 +689,8 @@ static HdrMetadata GetHdrMetadata(sptr<SurfaceBuffer>& hdr, sptr<SurfaceBuffer>&
     return metadata;
 }
 
-uint32_t ExtEncoder::EncodeImageBySurfaceBuffer(sptr<SurfaceBuffer>& surfaceBuffer, SkImageInfo info,
-    bool needExif, SkWStream& outputStream)
+uint32_t ExtEncoder::EncodeImageBySurfaceBuffer(
+    sptr<SurfaceBuffer>& surfaceBuffer, SkImageInfo info, bool needExif, SkWStream& outputStream)
 {
     SkBitmap bitmap;
     ImageInfo imageInfo;
@@ -798,8 +792,8 @@ static SkImageInfo GetSkInfo(PixelMap* pixelMap, bool isGainmap, bool isSRGB = f
             colorSpace = pixelMap->InnerGetGrColorSpacePtr()->ToSkColorSpace();
         }
         skcms_CICP cicp;
-        ColorUtils::ColorSpaceGetCicp(pixelMap->InnerGetGrColorSpace().GetColorSpaceName(),
-            cicp.colour_primaries, cicp.transfer_characteristics, cicp.matrix_coefficients, cicp.full_range_flag);
+        ColorUtils::ColorSpaceGetCicp(pixelMap->InnerGetGrColorSpace().GetColorSpaceName(), cicp.colour_primaries,
+            cicp.transfer_characteristics, cicp.matrix_coefficients, cicp.full_range_flag);
         colorSpace->SetIccCicp(cicp);
 #endif
     }
@@ -813,8 +807,8 @@ uint32_t ExtEncoder::EncodeSingleVivid(ExtWStream& outputStream)
 
 #ifdef HEIF_HW_ENCODE_ENABLE
 // format: enum + struct
-static bool FillLitePropertyItem(std::vector<uint8_t>& properties, size_t& offset, PropertyType type,
-    const void* payloadData, size_t payloadSize)
+static bool FillLitePropertyItem(
+    std::vector<uint8_t>& properties, size_t& offset, PropertyType type, const void* payloadData, size_t payloadSize)
 {
     uint8_t* memData = properties.data();
     size_t memSize = properties.size();
@@ -824,7 +818,7 @@ static bool FillLitePropertyItem(std::vector<uint8_t>& properties, size_t& offse
     }
     size_t typeSize = sizeof(type);
     bool res = memcpy_s(memData + offset, memSize - offset, &type, typeSize) == EOK &&
-        memcpy_s(memData + offset + typeSize, memSize - offset - typeSize, payloadData, payloadSize) == EOK;
+               memcpy_s(memData + offset + typeSize, memSize - offset - typeSize, payloadData, payloadSize) == EOK;
     if (res) {
         offset += (typeSize + payloadSize);
     }
@@ -862,15 +856,15 @@ std::shared_ptr<ImageItem> ExtEncoder::AssembleHdrBaseImageItem(sptr<SurfaceBuff
     if (!FillNclxColorProperty(item, offset, colorInfo)) {
         return nullptr;
     }
-    if (hasLight && (!FillLitePropertyItem(item->liteProperties, offset,
-        PropertyType::CONTENT_LIGHT_LEVEL, &colour, sizeof(ContentLightLevel)))) {
+    if (hasLight && (!FillLitePropertyItem(item->liteProperties, offset, PropertyType::CONTENT_LIGHT_LEVEL, &colour,
+                        sizeof(ContentLightLevel)))) {
         return nullptr;
     }
     return item;
 }
 
-std::shared_ptr<ImageItem> ExtEncoder::AssembleGainmapImageItem(sptr<SurfaceBuffer>& surfaceBuffer,
-    ColorManager::ColorSpaceName color, const PlEncodeOptions &opts)
+std::shared_ptr<ImageItem> ExtEncoder::AssembleGainmapImageItem(
+    sptr<SurfaceBuffer>& surfaceBuffer, ColorManager::ColorSpaceName color, const PlEncodeOptions& opts)
 {
     if (surfaceBuffer == nullptr) {
         IMAGE_LOGI("AssembleGainmapImageItem surfacebuffer is nullptr");
@@ -902,8 +896,7 @@ std::shared_ptr<ImageItem> ExtEncoder::AssembleGainmapImageItem(sptr<SurfaceBuff
 uint32_t ExtEncoder::EncodeDualVivid(ExtWStream& outputStream)
 {
     IMAGE_LOGD("ExtEncoder::EncodeDualVivid");
-    if (!pixelmap_->IsHdr() ||
-        pixelmap_->GetAllocatorType() != AllocatorType::DMA_ALLOC ||
+    if (!pixelmap_->IsHdr() || pixelmap_->GetAllocatorType() != AllocatorType::DMA_ALLOC ||
         (encodeFormat_ != SkEncodedImageFormat::kJPEG && encodeFormat_ != SkEncodedImageFormat::kHEIF)) {
         return ERR_IMAGE_INVALID_PARAMETER;
     }
@@ -916,7 +909,7 @@ uint32_t ExtEncoder::EncodeDualVivid(ExtWStream& outputStream)
         return IMAGE_RESULT_CREATE_SURFAC_FAILED;
     }
     HdrMetadata metadata;
-    sptr<SurfaceBuffer> hdrSurfaceBuffer(reinterpret_cast<SurfaceBuffer*> (pixelmap_->GetFd()));
+    sptr<SurfaceBuffer> hdrSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(pixelmap_->GetFd()));
     VpeUtils::SetSbMetadataType(hdrSurfaceBuffer, CM_IMAGE_HDR_VIVID_SINGLE);
     VpeSurfaceBuffers buffers = {
         .sdr = baseSptr,
@@ -985,22 +978,20 @@ uint32_t ExtEncoder::EncodeSdrImage(ExtWStream& outputStream)
     return error;
 }
 
-uint32_t ExtEncoder::EncodeHeifDualHdrImage(sptr<SurfaceBuffer>& sdr, sptr<SurfaceBuffer>& gainmap,
-    Media::HdrMetadata& metadata, bool sdrIsSRGB)
+uint32_t ExtEncoder::EncodeHeifDualHdrImage(
+    sptr<SurfaceBuffer>& sdr, sptr<SurfaceBuffer>& gainmap, Media::HdrMetadata& metadata, bool sdrIsSRGB)
 {
 #ifdef HEIF_HW_ENCODE_ENABLE
     std::vector<ImageItem> inputImgs;
     ColorSpaceManager colorspaceName =
         sdrIsSRGB ? ColorManager::ColorSpaceName::SRGB : ColorManager::ColorSpaceName::DISPLAY_P3;
-    std::shared_ptr<ImageItem> primaryItem =
-        AssembleHdrBaseImageItem(sdr, colorspaceName, metadata, opts_);
+    std::shared_ptr<ImageItem> primaryItem = AssembleHdrBaseImageItem(sdr, colorspaceName, metadata, opts_);
     if (primaryItem == nullptr) {
         IMAGE_LOGE("AssmbleHeifDualHdrImage, get primary image failed");
         return ERR_IMAGE_INVALID_PARAMETER;
     }
     inputImgs.push_back(*primaryItem);
-    std::shared_ptr<ImageItem> gainmapItem =
-        AssembleGainmapImageItem(gainmap, colorspaceName, opts_);
+    std::shared_ptr<ImageItem> gainmapItem = AssembleGainmapImageItem(gainmap, colorspaceName, opts_);
     if (gainmapItem == nullptr) {
         IMAGE_LOGE("AssembleDualHdrImage, get gainmap image item failed");
         return ERR_IMAGE_INVALID_PARAMETER;
@@ -1077,14 +1068,14 @@ static size_t GetBufferSize(size_t contentSize)
 }
 
 // format: enum + int buffersize + buffer
-static bool FillImagePropertyItem(const std::shared_ptr<AbsMemory> &mem, const size_t offset,
-    PropertyType type, const void* payloadData, size_t payloadSize)
+static bool FillImagePropertyItem(const std::shared_ptr<AbsMemory>& mem, const size_t offset, PropertyType type,
+    const void* payloadData, size_t payloadSize)
 {
     uint8_t* memData = reinterpret_cast<uint8_t*>(mem->data.data);
     size_t memSize = mem->data.size;
     IMAGE_LOGD("FileImagePropertyItem memSize is %{public}ld, payloadSize is %{public}ld", memSize, payloadSize);
-    IMAGE_LOGD("FileImagePropertyItem sizeof(type) is %{public}ld, sizeof(payloadSize) %{public}ld",
-        sizeof(type), sizeof(payloadSize));
+    IMAGE_LOGD("FileImagePropertyItem sizeof(type) is %{public}ld, sizeof(payloadSize) %{public}ld", sizeof(type),
+        sizeof(payloadSize));
     if (payloadSize > INT32_MAX) {
         IMAGE_LOGI("payloadSize is over INT32_MAX");
         return false;
@@ -1093,9 +1084,9 @@ static bool FillImagePropertyItem(const std::shared_ptr<AbsMemory> &mem, const s
     size_t typeSize = sizeof(type);
     size_t intSize = sizeof(int);
     bool res = (memcpy_s(memData + offset, memSize - offset, &type, typeSize) == EOK) &&
-        (memcpy_s(memData + offset + typeSize, memSize - offset - typeSize, &payloadIntSize, intSize) == EOK) &&
-        (memcpy_s(memData + offset + typeSize + intSize, memSize - offset - typeSize - intSize,
-        payloadData, payloadSize) == EOK);
+               (memcpy_s(memData + offset + typeSize, memSize - offset - typeSize, &payloadIntSize, intSize) == EOK) &&
+               (memcpy_s(memData + offset + typeSize + intSize, memSize - offset - typeSize - intSize, payloadData,
+                    payloadSize) == EOK);
     return res;
 }
 
@@ -1104,8 +1095,7 @@ std::shared_ptr<AbsMemory> ExtEncoder::AllocateNewSharedMem(size_t memorySize, s
     MemoryData memoryData;
     memoryData.size = memorySize;
     memoryData.tag = tag.empty() ? DEFAULT_ASHMEM_TAG.c_str() : tag.c_str();
-    std::unique_ptr<AbsMemory> memory =
-        MemoryManager::CreateMemory(AllocatorType::SHARE_MEM_ALLOC, memoryData);
+    std::unique_ptr<AbsMemory> memory = MemoryManager::CreateMemory(AllocatorType::SHARE_MEM_ALLOC, memoryData);
     std::shared_ptr<AbsMemory> res = std::move(memory);
     return res;
 }
@@ -1118,23 +1108,17 @@ bool ExtEncoder::GetStaticMetadata(HdrMetadata& metadata, MasteringDisplayColour
         IMAGE_LOGI("GetStaticMetadata failed");
         return false;
     }
-    if (memcpy_s(&staticMetadata, staticMetadataSize,
-        metadata.staticMetadata.data(), metadata.staticMetadata.size()) != EOK) {
+    if (memcpy_s(&staticMetadata, staticMetadataSize, metadata.staticMetadata.data(), metadata.staticMetadata.size()) !=
+        EOK) {
         IMAGE_LOGI("GetStaticMetadata failed, memcpy_s failed");
         return false;
     }
-    color.displayPrimariesRX =
-        (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryRed.x);
-    color.displayPrimariesRY =
-        (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryRed.y);
-    color.displayPrimariesGX =
-        (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryGreen.x);
-    color.displayPrimariesGY =
-        (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryGreen.y);
-    color.displayPrimariesBX =
-        (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryBlue.x);
-    color.displayPrimariesBY =
-        (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryBlue.y);
+    color.displayPrimariesRX = (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryRed.x);
+    color.displayPrimariesRY = (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryRed.y);
+    color.displayPrimariesGX = (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryGreen.x);
+    color.displayPrimariesGY = (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryGreen.y);
+    color.displayPrimariesBX = (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryBlue.x);
+    color.displayPrimariesBY = (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.displayPrimaryBlue.y);
     color.whitePointX = (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.whitePoint.x);
     color.whitePointY = (uint16_t)(STATIC_METADATA_COLOR_SCALE * staticMetadata.smpte2086.whitePoint.y);
     color.maxDisplayMasteringLuminance = (uint32_t)staticMetadata.smpte2086.maxLuminance;
@@ -1165,10 +1149,10 @@ bool ExtEncoder::GetToneMapChannel(ISOMetadata& metadata, ToneMapChannel& channe
     channel.alternateOffset.numerator = DEFAULT_DENOMINATOR * metadata.enhanceMappingAlternateOffset[index];
     channel.alternateOffset.denominator = DEFAULT_DENOMINATOR;
     IMAGE_LOGD("GetToneMapChannel [%{public}d],gainmapMin:%{public}f, gainmapMax:%{public}f,"
-        "gamma:%{public}f,baseOffset:%{public}f, alternateOffset:%{public}f", index,
-        metadata.enhanceClippedThreholdMinGainmap[index], metadata.enhanceClippedThreholdMaxGainmap[index],
-        metadata.enhanceMappingGamma[index],
-        metadata.enhanceMappingBaselineOffset[index], metadata.enhanceMappingAlternateOffset[index]);
+               "gamma:%{public}f,baseOffset:%{public}f, alternateOffset:%{public}f",
+        index, metadata.enhanceClippedThreholdMinGainmap[index], metadata.enhanceClippedThreholdMaxGainmap[index],
+        metadata.enhanceMappingGamma[index], metadata.enhanceMappingBaselineOffset[index],
+        metadata.enhanceMappingAlternateOffset[index]);
     return true;
 }
 
@@ -1195,16 +1179,16 @@ bool ExtEncoder::GetToneMapMetadata(HdrMetadata& metadata, ToneMapMetadata& tone
         GetToneMapChannel(isoMeta, toneMapMetadata.channels3, INDEX_TWO);
     }
     IMAGE_LOGD("GetToneMapMetadata useBaseColorSpace:%{public}d, gainmapChannelNum:%{public}d,"
-        "baseHeadroom:%{public}f,alternateHeadroom:%{public}f", isoMeta.useBaseColorFlag, isoMeta.gainmapChannelNum,
-        isoMeta.baseHeadroom, isoMeta.alternateHeadroom);
+               "baseHeadroom:%{public}f,alternateHeadroom:%{public}f",
+        isoMeta.useBaseColorFlag, isoMeta.gainmapChannelNum, isoMeta.baseHeadroom, isoMeta.alternateHeadroom);
     return true;
 }
 
 void ExtEncoder::GetColourInfo(ColorManager::ColorSpaceName color, ColourInfo& info)
 {
     uint8_t fullRangeFlag;
-    ColorUtils::ColorSpaceGetCicp(color, info.colourPrimaries, info.transferCharacteristics, info.matrixCoefficients,
-        fullRangeFlag);
+    ColorUtils::ColorSpaceGetCicp(
+        color, info.colourPrimaries, info.transferCharacteristics, info.matrixCoefficients, fullRangeFlag);
     // 1 : full range ; 0 : limit range.
     info.fullRangeFlag = (fullRangeFlag == 1);
 }
@@ -1216,8 +1200,7 @@ bool ExtEncoder::AssembleIT35SharedBuffer(HdrMetadata metadata, SharedBuffer& ou
         IMAGE_LOGE("get it35 info failed");
         return false;
     }
-    std::shared_ptr<AbsMemory> propertyAshmem =
-        AllocateNewSharedMem(GetBufferSize(it35Info.size()), IT35_ASHMEM_TAG);
+    std::shared_ptr<AbsMemory> propertyAshmem = AllocateNewSharedMem(GetBufferSize(it35Info.size()), IT35_ASHMEM_TAG);
     if (propertyAshmem == nullptr) {
         IMAGE_LOGE("AssembleIT35SharedBuffer it35 alloc failed");
         return false;
@@ -1227,7 +1210,7 @@ bool ExtEncoder::AssembleIT35SharedBuffer(HdrMetadata metadata, SharedBuffer& ou
         IMAGE_LOGE("AssembleIT35SharedBuffer fill failed");
         return false;
     }
-    outBuffer.fd = *static_cast<int *>(propertyAshmem->extend.data);
+    outBuffer.fd = *static_cast<int*>(propertyAshmem->extend.data);
     outBuffer.capacity = propertyAshmem->data.size;
     outBuffer.filledLen = propertyAshmem->data.size;
     return true;
@@ -1239,17 +1222,16 @@ bool ExtEncoder::AssembleICCImageProperty(sk_sp<SkData>& iccProfile, SharedBuffe
         IMAGE_LOGI("AssembleICCImageProperty iccprofile is nullptr");
         return false;
     }
-    std::shared_ptr<AbsMemory> propertyAshmem =
-        AllocateNewSharedMem(GetBufferSize(iccProfile->size()), ICC_ASHMEM_TAG);
+    std::shared_ptr<AbsMemory> propertyAshmem = AllocateNewSharedMem(GetBufferSize(iccProfile->size()), ICC_ASHMEM_TAG);
     if (propertyAshmem == nullptr) {
         IMAGE_LOGE("AssembleICCImageProperty alloc failed");
         return false;
     }
     tmpMemoryList_.push_back(propertyAshmem);
-    bool fillRes = FillImagePropertyItem(propertyAshmem, 0, PropertyType::ICC_PROFILE,
-        iccProfile->data(), iccProfile->size());
+    bool fillRes =
+        FillImagePropertyItem(propertyAshmem, 0, PropertyType::ICC_PROFILE, iccProfile->data(), iccProfile->size());
     if (fillRes) {
-        outBuffer.fd = *static_cast<int *>(propertyAshmem->extend.data);
+        outBuffer.fd = *static_cast<int*>(propertyAshmem->extend.data);
         outBuffer.capacity = propertyAshmem->data.size;
         outBuffer.filledLen = propertyAshmem->data.size;
     }
@@ -1259,13 +1241,11 @@ bool ExtEncoder::AssembleICCImageProperty(sk_sp<SkData>& iccProfile, SharedBuffe
 bool ExtEncoder::FillNclxColorProperty(std::shared_ptr<ImageItem>& item, size_t& offset, ColourInfo& colorInfo)
 {
     ColorType colorType = ColorType::NCLX;
-    if (!FillLitePropertyItem(item->liteProperties, offset,
-        PropertyType::COLOR_TYPE, &colorType, sizeof(ColorType))) {
+    if (!FillLitePropertyItem(item->liteProperties, offset, PropertyType::COLOR_TYPE, &colorType, sizeof(ColorType))) {
         IMAGE_LOGE("Fill colorType failed");
         return false;
     }
-    if (!FillLitePropertyItem(item->liteProperties, offset,
-        PropertyType::COLOR_INFO, &colorInfo, sizeof(ColourInfo))) {
+    if (!FillLitePropertyItem(item->liteProperties, offset, PropertyType::COLOR_INFO, &colorInfo, sizeof(ColourInfo))) {
         IMAGE_LOGI("Fill colorInfo failed");
         return false;
     }
@@ -1290,7 +1270,7 @@ bool ExtEncoder::AssembleOutputSharedBuffer(SharedBuffer& outBuffer, std::shared
     }
     outMem = mem;
     tmpMemoryList_.push_back(mem);
-    outBuffer.fd = *static_cast<int *>(mem->extend.data);
+    outBuffer.fd = *static_cast<int*>(mem->extend.data);
     outBuffer.capacity = outputCapacity;
     return true;
 }
@@ -1306,8 +1286,8 @@ void ExtEncoder::AssembleDualHdrRefItem(std::vector<ItemRef>& refs)
     refs.push_back(*item);
 }
 
-uint32_t ExtEncoder::DoHeifEncode(std::vector<ImageItem>& inputImgs, std::vector<MetaItem>& inputMetas,
-    std::vector<ItemRef>& refs)
+uint32_t ExtEncoder::DoHeifEncode(
+    std::vector<ImageItem>& inputImgs, std::vector<MetaItem>& inputMetas, std::vector<ItemRef>& refs)
 {
     SharedBuffer outputBuffer {};
     std::shared_ptr<AbsMemory> outputAshmem;
@@ -1328,7 +1308,7 @@ uint32_t ExtEncoder::DoHeifEncode(std::vector<ImageItem>& inputImgs, std::vector
         return ERR_IMAGE_ENCODE_FAILED;
     }
     IMAGE_LOGI("ExtEncoder::DoHeifEncode output type is %{public}d", output_->GetType());
-    bool writeRes = output_->Write(reinterpret_cast<uint8_t *>(outputAshmem->data.data), outSize);
+    bool writeRes = output_->Write(reinterpret_cast<uint8_t*>(outputAshmem->data.data), outSize);
     if (!writeRes) {
         IMAGE_LOGE("ExtEncoder::DoHeifEncode Write failed");
         return ERR_IMAGE_ENCODE_FAILED;
@@ -1336,8 +1316,8 @@ uint32_t ExtEncoder::DoHeifEncode(std::vector<ImageItem>& inputImgs, std::vector
     return SUCCESS;
 }
 
-std::shared_ptr<ImageItem> ExtEncoder::AssembleTmapImageItem(ColorManager::ColorSpaceName color,
-    HdrMetadata metadata, const PlEncodeOptions &opts)
+std::shared_ptr<ImageItem> ExtEncoder::AssembleTmapImageItem(
+    ColorManager::ColorSpaceName color, HdrMetadata metadata, const PlEncodeOptions& opts)
 {
     auto item = std::make_shared<ImageItem>();
     item->id = TMAP_IMAGE_ITEM_ID;
@@ -1368,13 +1348,13 @@ std::shared_ptr<ImageItem> ExtEncoder::AssembleTmapImageItem(ColorManager::Color
     if (!FillNclxColorProperty(item, offset, colorInfo)) {
         return nullptr;
     }
-    if (hasLight && (!FillLitePropertyItem(item->liteProperties, offset,
-        PropertyType::CONTENT_LIGHT_LEVEL, &colour, sizeof(ContentLightLevel)))) {
+    if (hasLight && (!FillLitePropertyItem(item->liteProperties, offset, PropertyType::CONTENT_LIGHT_LEVEL, &colour,
+                        sizeof(ContentLightLevel)))) {
         IMAGE_LOGE("AssembleTmapImageItem fill CONTENT_LIGHT_LEVEL failed");
         return nullptr;
     }
-    if (hasToneMap && (!FillLitePropertyItem(item->liteProperties, offset,
-        PropertyType::TONE_MAP_METADATA, &toneMap, sizeof(ToneMapMetadata)))) {
+    if (hasToneMap && (!FillLitePropertyItem(item->liteProperties, offset, PropertyType::TONE_MAP_METADATA, &toneMap,
+                          sizeof(ToneMapMetadata)))) {
         IMAGE_LOGE("AssembleTmapImageItem fill toneMap failed");
         return nullptr;
     }
@@ -1386,8 +1366,8 @@ std::shared_ptr<ImageItem> ExtEncoder::AssembleTmapImageItem(ColorManager::Color
 }
 
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-std::shared_ptr<ImageItem> ExtEncoder::AssemblePrimaryImageItem(sptr<SurfaceBuffer>& surfaceBuffer,
-    const PlEncodeOptions &opts)
+std::shared_ptr<ImageItem> ExtEncoder::AssemblePrimaryImageItem(
+    sptr<SurfaceBuffer>& surfaceBuffer, const PlEncodeOptions& opts)
 {
     if (pixelmap_ == nullptr || surfaceBuffer == nullptr) {
         IMAGE_LOGE("AssemblePrimaryImageItem surfaceBuffer is nullptr");
@@ -1411,8 +1391,7 @@ std::shared_ptr<ImageItem> ExtEncoder::AssemblePrimaryImageItem(sptr<SurfaceBuff
     item->liteProperties.resize(litePropertiesSize);
     size_t offset = 0;
     ColorType colorType = ColorType::RICC;
-    if (!FillLitePropertyItem(item->liteProperties, offset,
-        PropertyType::COLOR_TYPE, &colorType, sizeof(ColorType))) {
+    if (!FillLitePropertyItem(item->liteProperties, offset, PropertyType::COLOR_TYPE, &colorType, sizeof(ColorType))) {
         IMAGE_LOGE("AssemblePrimaryImageItem Fill color type failed");
         return nullptr;
     }
@@ -1466,9 +1445,9 @@ bool ExtEncoder::AssembleExifMetaItem(std::vector<MetaItem>& metaItems)
     uint8_t* memData = reinterpret_cast<uint8_t*>(propertyAshmem->data.data);
     size_t memSize = propertyAshmem->data.size;
     bool fillRes = (memcpy_s(memData, memSize, EXIF_PRE_TAG, EXIF_PRE_SIZE) == EOK) &&
-        (memcpy_s(memData + EXIF_PRE_SIZE, memSize - EXIF_PRE_SIZE, exifBlob, exifSize) == EOK);
+                   (memcpy_s(memData + EXIF_PRE_SIZE, memSize - EXIF_PRE_SIZE, exifBlob, exifSize) == EOK);
     if (fillRes) {
-        item->data.fd = *static_cast<int *>(propertyAshmem->extend.data);
+        item->data.fd = *static_cast<int*>(propertyAshmem->extend.data);
         item->data.capacity = propertyAshmem->data.size;
         item->data.filledLen = propertyAshmem->data.size;
         metaItems.push_back(*item);

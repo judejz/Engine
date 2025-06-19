@@ -31,8 +31,7 @@ namespace {
 constexpr float VIEW_PORT_MODIFICATION_VALUE = 1.0f;
 }
 SelectOverlayContentModifier::SelectOverlayContentModifier(const WeakPtr<Pattern>& pattern)
-    : inShowArea_(AceType::MakeRefPtr<PropertyBool>(false)),
-      handleReverse_(AceType::MakeRefPtr<PropertyBool>(false)),
+    : inShowArea_(AceType::MakeRefPtr<PropertyBool>(false)), handleReverse_(AceType::MakeRefPtr<PropertyBool>(false)),
       isSingleHandle_(AceType::MakeRefPtr<PropertyBool>(false)),
       firstHandleIsShow_(AceType::MakeRefPtr<PropertyBool>(false)),
       firstCircleIsShow_(AceType::MakeRefPtr<PropertyBool>(true)),
@@ -48,8 +47,7 @@ SelectOverlayContentModifier::SelectOverlayContentModifier(const WeakPtr<Pattern
       handleRadius_(AceType::MakeRefPtr<PropertyFloat>(0.0)),
       handleStrokeWidth_(AceType::MakeRefPtr<PropertyFloat>(0.0)),
       innerHandleRadius_(AceType::MakeRefPtr<PropertyFloat>(0.0)),
-      handleOpacity_(AceType::MakeRefPtr<AnimatablePropertyFloat>(0.0)),
-      pattern_(pattern)
+      handleOpacity_(AceType::MakeRefPtr<AnimatablePropertyFloat>(0.0)), pattern_(pattern)
 {
     AttachProperty(inShowArea_);
     AttachProperty(handleReverse_);
@@ -130,14 +128,12 @@ bool SelectOverlayContentModifier::PaintSingleHandleWithPoints(RSCanvas& canvas)
         startPoint.SetY(startPoint.GetY() + 1.0f);
         auto centerOffset = CalculateCenterPoint(
             firstHandlePaintInfo_.startPoint, firstHandlePaintInfo_.endPoint, GetDrawHandleRadius(), false);
-        HandleDrawInfo drawInfo = {
-            .startPoint = startPoint - centerOffset,
+        HandleDrawInfo drawInfo = { .startPoint = startPoint - centerOffset,
             .endPoint = firstHandlePaintInfo_.endPoint - centerOffset,
             .centerOffset = centerOffset,
             .handleWidth = firstHandlePaintInfo_.width,
             .isHandleLineShow = isHandleLineShow_->Get(),
-            .isCircleShow = firstCircleIsShow_->Get()
-        };
+            .isCircleShow = firstCircleIsShow_->Get() };
         PaintHandle(canvas, drawInfo);
     }
     if (secondHandleIsShow_->Get()) {
@@ -145,14 +141,12 @@ bool SelectOverlayContentModifier::PaintSingleHandleWithPoints(RSCanvas& canvas)
         startPoint.SetY(startPoint.GetY() + 1.0f);
         auto centerOffset = CalculateCenterPoint(
             secondHandlePaintInfo_.startPoint, secondHandlePaintInfo_.endPoint, GetDrawHandleRadius(), false);
-        HandleDrawInfo drawInfo = {
-            .startPoint = startPoint - centerOffset,
+        HandleDrawInfo drawInfo = { .startPoint = startPoint - centerOffset,
             .endPoint = secondHandlePaintInfo_.endPoint - centerOffset,
             .centerOffset = centerOffset,
             .handleWidth = secondHandlePaintInfo_.width,
             .isHandleLineShow = isHandleLineShow_->Get(),
-            .isCircleShow = secondCircleIsShow_->Get()
-        };
+            .isCircleShow = secondCircleIsShow_->Get() };
         PaintHandle(canvas, drawInfo);
     }
     return true;
@@ -189,13 +183,11 @@ bool SelectOverlayContentModifier::PaintDoubleHandleWithPoint(RSCanvas& canvas)
         auto offsetY = handleOnTop ? -1.0f : 1.0f;
         auto startPoint = firstHandlePaintInfo_.startPoint;
         startPoint.SetY(startPoint.GetY() + offsetY);
-        HandleDrawInfo drawInfo = {
-            .startPoint = startPoint - centerOffset,
+        HandleDrawInfo drawInfo = { .startPoint = startPoint - centerOffset,
             .endPoint = firstHandlePaintInfo_.endPoint - centerOffset,
             .centerOffset = centerOffset,
             .handleWidth = firstHandlePaintInfo_.width,
-            .isCircleShow = firstCircleIsShow_->Get()
-        };
+            .isCircleShow = firstCircleIsShow_->Get() };
         PaintHandle(canvas, drawInfo);
     }
     if (secondHandleIsShow_->Get()) {
@@ -205,13 +197,11 @@ bool SelectOverlayContentModifier::PaintDoubleHandleWithPoint(RSCanvas& canvas)
         auto offsetY = handleOnTop ? -1.0f : 1.0f;
         auto startPoint = secondHandlePaintInfo_.startPoint;
         startPoint.SetY(startPoint.GetY() + offsetY);
-        HandleDrawInfo drawInfo = {
-            .startPoint = startPoint - centerOffset,
+        HandleDrawInfo drawInfo = { .startPoint = startPoint - centerOffset,
             .endPoint = secondHandlePaintInfo_.endPoint - centerOffset,
             .centerOffset = centerOffset,
             .handleWidth = secondHandlePaintInfo_.width,
-            .isCircleShow = secondCircleIsShow_->Get()
-        };
+            .isCircleShow = secondCircleIsShow_->Get() };
         PaintHandle(canvas, drawInfo);
     }
     return true;

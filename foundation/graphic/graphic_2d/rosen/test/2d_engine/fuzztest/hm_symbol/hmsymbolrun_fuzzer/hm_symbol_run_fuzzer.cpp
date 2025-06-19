@@ -38,7 +38,7 @@ bool DrawSymbolFuzzTest(const uint8_t* data, size_t size)
 
     float offsetX = SPText::GetObject<float>();
     float offsety = SPText::GetObject<float>();
-    RSPoint paint = {offsetX, offsety};
+    RSPoint paint = { offsetX, offsety };
     RSEffectStrategy effectStrategy = SPText::GetObject<RSEffectStrategy>();
     HMSymbolTxt symbolText;
     symbolText.SetSymbolEffect(effectStrategy);

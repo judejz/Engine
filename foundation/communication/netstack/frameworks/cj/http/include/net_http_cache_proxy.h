@@ -28,11 +28,11 @@ class CacheProxy final {
 public:
     CacheProxy() = delete;
 
-    explicit CacheProxy(HttpRequest &requestOptions);
+    explicit CacheProxy(HttpRequest& requestOptions);
 
-    bool ReadResponseFromCache(RequestContext *context);
+    bool ReadResponseFromCache(RequestContext* context);
 
-    void WriteResponseToCache(const HttpResponse &response);
+    void WriteResponseToCache(const HttpResponse& response);
 
     static void RunCacheWithSize(size_t capacity);
 

@@ -32,9 +32,9 @@ class RecorderSetFileSplitDurationFuzzer : public TestRecorder {
 public:
     RecorderSetFileSplitDurationFuzzer();
     ~RecorderSetFileSplitDurationFuzzer();
-    bool FuzzRecorderSetFileSplitDuration(uint8_t *data, size_t size);
+    bool FuzzRecorderSetFileSplitDuration(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestRecorderSetFileSplitDuration(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestRecorderSetFileSplitDuration(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

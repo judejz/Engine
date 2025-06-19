@@ -31,28 +31,27 @@ public:
     AVMetadataHelperServer();
     virtual ~AVMetadataHelperServer();
 
-    int32_t SetSource(const std::string &uri, int32_t usage) override;
+    int32_t SetSource(const std::string& uri, int32_t usage) override;
     int32_t SetSource(int32_t fd, int64_t offset, int64_t size, int32_t usage) override;
-    int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) override;
+    int32_t SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc) override;
     std::string ResolveMetadata(int32_t key) override;
     std::unordered_map<int32_t, std::string> ResolveMetadata() override;
     std::shared_ptr<Meta> GetAVMetadata() override;
     std::shared_ptr<AVSharedMemory> FetchArtPicture() override;
-    std::shared_ptr<AVSharedMemory> FetchFrameAtTime(int64_t timeUs,
-        int32_t option, const OutputConfiguration &param) override;
-    std::shared_ptr<AVBuffer> FetchFrameYuv(int64_t timeUs,
-        int32_t option, const OutputConfiguration &param) override;
+    std::shared_ptr<AVSharedMemory> FetchFrameAtTime(
+        int64_t timeUs, int32_t option, const OutputConfiguration& param) override;
+    std::shared_ptr<AVBuffer> FetchFrameYuv(int64_t timeUs, int32_t option, const OutputConfiguration& param) override;
     void Release() override;
-    int32_t SetHelperCallback(const std::shared_ptr<HelperCallback> &callback) override;
-    int32_t GetTimeByFrameIndex(uint32_t index, uint64_t &time) override;
-    int32_t GetFrameIndexByTime(uint64_t time, uint32_t &index) override;
+    int32_t SetHelperCallback(const std::shared_ptr<HelperCallback>& callback) override;
+    int32_t GetTimeByFrameIndex(uint32_t index, uint64_t& time) override;
+    int32_t GetFrameIndexByTime(uint64_t time, uint32_t& index) override;
 
 private:
-    const std::string &GetStatusDescription(int32_t status);
+    const std::string& GetStatusDescription(int32_t status);
     void ChangeState(const HelperStates state);
     void NotifyErrorCallback(int32_t code, const std::string msg);
     void NotifyInfoCallback(HelperOnInfoType type, int32_t extra);
-    int32_t InitEngine(const std::string &uri);
+    int32_t InitEngine(const std::string& uri);
 
     int32_t appUid_;
     std::shared_ptr<IAVMetadataHelperEngine> avMetadataHelperEngine_ = nullptr;

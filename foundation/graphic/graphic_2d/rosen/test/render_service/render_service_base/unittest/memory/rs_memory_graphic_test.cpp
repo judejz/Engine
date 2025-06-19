@@ -30,7 +30,6 @@ void RSMemoryGraphicTest::TearDownTestCase() {}
 void RSMemoryGraphicTest::SetUp() {}
 void RSMemoryGraphicTest::TearDown() {}
 
-
 /**
  * @tc.name: UnmarshallingTest
  * @tc.desc: test
@@ -44,7 +43,6 @@ HWTEST_F(RSMemoryGraphicTest, UnmarshallingTest, testing::ext::TestSize.Level1)
     auto mem = memoryGraphic.Unmarshalling(parcel);
     ASSERT_EQ(mem, nullptr);
 }
-
 
 /**
  * @tc.name: MarshallingTest

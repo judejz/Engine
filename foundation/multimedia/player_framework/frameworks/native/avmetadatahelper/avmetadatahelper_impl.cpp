@@ -38,35 +38,35 @@ constexpr int32_t SCENE_CODE_EFFECTIVE_DURATION_MS = 20000;
 static constexpr char PERFORMANCE_STATS[] = "PERFORMANCE";
 static std::atomic<uint32_t> concurrentWorkCount_ = 0;
 static constexpr uint8_t HIGH_CONCRENT_WORK_NUM = 4;
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
 using namespace OHOS::HDI::Display::Graphic::Common::V1_0;
 static constexpr uint8_t PIXEL_SIZE_HDR_YUV = 3;
 static std::map<Scene, long> SCENE_CODE_MAP = { { Scene::AV_META_SCENE_CLONE, 1 },
-                                                { Scene::AV_META_SCENE_BATCH_HANDLE, 2 } };
+    { Scene::AV_META_SCENE_BATCH_HANDLE, 2 } };
 static std::map<Scene, int64_t> SCENE_TIMESTAMP_MAP = { { Scene::AV_META_SCENE_CLONE, 0 },
-                                                        { Scene::AV_META_SCENE_BATCH_HANDLE, 0 } };
+    { Scene::AV_META_SCENE_BATCH_HANDLE, 0 } };
 
 struct PixelMapMemHolder {
     bool isShmem;
     std::shared_ptr<AVSharedMemory> shmem;
-    uint8_t *heap;
+    uint8_t* heap;
 };
 
 struct AVBufferHolder {
     std::shared_ptr<AVBuffer> buffer;
 };
 
-static void FreePixelMapData(void *addr, void *context, uint32_t size)
+static void FreePixelMapData(void* addr, void* context, uint32_t size)
 {
     (void)size;
 
     MEDIA_LOGD("free pixel map data");
 
     CHECK_AND_RETURN_LOG(context != nullptr, "context is nullptr");
-    PixelMapMemHolder *holder = reinterpret_cast<PixelMapMemHolder *>(context);
+    PixelMapMemHolder* holder = reinterpret_cast<PixelMapMemHolder*>(context);
     if (holder->isShmem) {
         if (holder->shmem == nullptr) {
             MEDIA_LOGE("shmem is nullptr");
@@ -77,38 +77,39 @@ static void FreePixelMapData(void *addr, void *context, uint32_t size)
         if (holder->heap == nullptr || holder->heap != addr) {
             MEDIA_LOGE("heap is invalid");
         } else {
-            delete [] holder->heap;
+            delete[] holder->heap;
             holder->heap = nullptr;
         }
     }
     delete holder;
 }
 
-static void FreeAvBufferData(void *addr, void *context, uint32_t size)
+static void FreeAvBufferData(void* addr, void* context, uint32_t size)
 {
     (void)addr;
     (void)size;
     CHECK_AND_RETURN_LOG(context != nullptr, "context is nullptr");
-    AVBufferHolder *holder = reinterpret_cast<AVBufferHolder *>(context);
+    AVBufferHolder* holder = reinterpret_cast<AVBufferHolder*>(context);
     delete holder;
 }
 
-static void FreeSurfaceBuffer(void *addr, void *context, uint32_t size)
+static void FreeSurfaceBuffer(void* addr, void* context, uint32_t size)
 {
     (void)addr;
     (void)size;
     CHECK_AND_RETURN_LOG(context != nullptr, "context is nullptr");
     void* nativeBuffer = context;
-    RefBase *ref = reinterpret_cast<RefBase *>(nativeBuffer);
+    RefBase* ref = reinterpret_cast<RefBase*>(nativeBuffer);
     ref->DecStrongRef(ref);
 }
 
-static PixelMapMemHolder *CreatePixelMapData(const std::shared_ptr<AVSharedMemory> &mem, const OutputFrame &frame)
+static PixelMapMemHolder* CreatePixelMapData(const std::shared_ptr<AVSharedMemory>& mem, const OutputFrame& frame)
 {
-    PixelMapMemHolder *holder = new (std::nothrow) PixelMapMemHolder;
+    PixelMapMemHolder* holder = new (std::nothrow) PixelMapMemHolder;
     CHECK_AND_RETURN_RET_LOG(holder != nullptr, nullptr, "alloc pixelmap mem holder failed");
 
-    ON_SCOPE_EXIT(0) {
+    ON_SCOPE_EXIT(0)
+    {
         delete holder;
     };
 
@@ -127,15 +128,16 @@ static PixelMapMemHolder *CreatePixelMapData(const std::shared_ptr<AVSharedMemor
     int64_t memSize = static_cast<int64_t>(minStride) * frame.height_;
     CHECK_AND_RETURN_RET_LOG(memSize <= maxAllowedSize, nullptr, "alloc heap size too large");
 
-    uint8_t *heap = new (std::nothrow) uint8_t[memSize];
+    uint8_t* heap = new (std::nothrow) uint8_t[memSize];
     CHECK_AND_RETURN_RET_LOG(heap != nullptr, nullptr, "alloc heap failed");
 
-    ON_SCOPE_EXIT(1) {
-        delete [] heap;
+    ON_SCOPE_EXIT(1)
+    {
+        delete[] heap;
     };
 
-    uint8_t *currDstPos = heap;
-    uint8_t *currSrcPos = frame.GetFlattenedData();
+    uint8_t* currDstPos = heap;
+    uint8_t* currSrcPos = frame.GetFlattenedData();
     for (int32_t row = 0; row < frame.height_; ++row) {
         errno_t rc = memcpy_s(currDstPos, static_cast<size_t>(memSize), currSrcPos, static_cast<size_t>(minStride));
         CHECK_AND_RETURN_RET_LOG(rc == EOK, nullptr, "memcpy_s failed");
@@ -153,25 +155,25 @@ static PixelMapMemHolder *CreatePixelMapData(const std::shared_ptr<AVSharedMemor
     return holder;
 }
 
-static AVBufferHolder *CreateAVBufferHolder(const std::shared_ptr<AVBuffer> &avBuffer)
+static AVBufferHolder* CreateAVBufferHolder(const std::shared_ptr<AVBuffer>& avBuffer)
 {
     CHECK_AND_RETURN_RET(avBuffer != nullptr && avBuffer->memory_ != nullptr, nullptr);
-    AVBufferHolder *holder = new (std::nothrow) AVBufferHolder;
+    AVBufferHolder* holder = new (std::nothrow) AVBufferHolder;
     CHECK_AND_RETURN_RET_LOG(holder != nullptr, nullptr, "alloc avBuffer holder failed");
     holder->buffer = avBuffer;
     return holder;
 }
 
-static std::shared_ptr<PixelMap> CreatePixelMap(const std::shared_ptr<AVSharedMemory> &mem, PixelFormat color,
-    int32_t &rotation)
+static std::shared_ptr<PixelMap> CreatePixelMap(
+    const std::shared_ptr<AVSharedMemory>& mem, PixelFormat color, int32_t& rotation)
 {
     CHECK_AND_RETURN_RET_LOG(mem != nullptr, nullptr, "Fetch frame failed");
     CHECK_AND_RETURN_RET_LOG(mem->GetBase() != nullptr, nullptr, "Addr is nullptr");
     CHECK_AND_RETURN_RET_LOG(mem->GetSize() > 0, nullptr, "size is incorrect");
-    CHECK_AND_RETURN_RET_LOG(static_cast<uint32_t>(mem->GetSize()) >= sizeof(OutputFrame),
-                             nullptr, "size is incorrect");
+    CHECK_AND_RETURN_RET_LOG(
+        static_cast<uint32_t>(mem->GetSize()) >= sizeof(OutputFrame), nullptr, "size is incorrect");
 
-    OutputFrame *frame = reinterpret_cast<OutputFrame *>(mem->GetBase());
+    OutputFrame* frame = reinterpret_cast<OutputFrame*>(mem->GetBase());
     MEDIA_LOGD("width: %{public}d, stride : %{public}d, height: %{public}d, size: %{public}d, format: %{public}d",
         frame->width_, frame->stride_, frame->height_, frame->size_, color);
 
@@ -186,7 +188,7 @@ static std::shared_ptr<PixelMap> CreatePixelMap(const std::shared_ptr<AVSharedMe
     CHECK_AND_RETURN_RET_LOG(pixelMap != nullptr, nullptr, "pixelMap create failed");
     CHECK_AND_RETURN_RET_LOG(pixelMap->GetByteCount() <= frame->size_, nullptr, "Size inconsistent !");
 
-    PixelMapMemHolder *holder = CreatePixelMapData(mem, *frame);
+    PixelMapMemHolder* holder = CreatePixelMapData(mem, *frame);
     CHECK_AND_RETURN_RET_LOG(holder != nullptr, nullptr, "create pixel map data failed");
 
     pixelMap->SetPixelsAddr(holder->heap, holder, static_cast<uint32_t>(pixelMap->GetByteCount()),
@@ -194,8 +196,8 @@ static std::shared_ptr<PixelMap> CreatePixelMap(const std::shared_ptr<AVSharedMe
     return pixelMap;
 }
 
-std::shared_ptr<PixelMap> AVMetadataHelperImpl::CreatePixelMapYuv(const std::shared_ptr<AVBuffer> &frameBuffer,
-                                                                  PixelMapInfo &pixelMapInfo)
+std::shared_ptr<PixelMap> AVMetadataHelperImpl::CreatePixelMapYuv(
+    const std::shared_ptr<AVBuffer>& frameBuffer, PixelMapInfo& pixelMapInfo)
 {
     bool isValid = frameBuffer != nullptr && frameBuffer->meta_ != nullptr && frameBuffer->memory_ != nullptr;
     CHECK_AND_RETURN_RET_LOG(isValid, nullptr, "invalid frame buffer");
@@ -219,17 +221,17 @@ std::shared_ptr<PixelMap> AVMetadataHelperImpl::CreatePixelMapYuv(const std::sha
         sptr<SurfaceBuffer> mySurfaceBuffer = CopySurfaceBuffer(surfaceBuffer);
         CHECK_AND_RETURN_RET_LOG(mySurfaceBuffer != nullptr, nullptr, "Create SurfaceBuffer failed");
         InitializationOptions options = { .size = { .width = mySurfaceBuffer->GetWidth(),
-                                                    .height = mySurfaceBuffer->GetHeight() },
-                                          .srcPixelFormat = PixelFormat::YCBCR_P010,
-                                          .pixelFormat = PixelFormat::YCBCR_P010 };
+                                              .height = mySurfaceBuffer->GetHeight() },
+            .srcPixelFormat = PixelFormat::YCBCR_P010,
+            .pixelFormat = PixelFormat::YCBCR_P010 };
         int32_t colorLength = mySurfaceBuffer->GetWidth() * mySurfaceBuffer->GetHeight() * PIXEL_SIZE_HDR_YUV;
-        auto pixelMap = PixelMap::Create(reinterpret_cast<const uint32_t *>(mySurfaceBuffer->GetVirAddr()),
+        auto pixelMap = PixelMap::Create(reinterpret_cast<const uint32_t*>(mySurfaceBuffer->GetVirAddr()),
             static_cast<uint32_t>(colorLength), options);
         pixelMap->InnerSetColorSpace(OHOS::ColorManager::ColorSpace(ColorManager::ColorSpaceName::BT2020_HLG));
         pixelMap->SetPixelsAddr(mySurfaceBuffer->GetVirAddr(), mySurfaceBuffer.GetRefPtr(), mySurfaceBuffer->GetSize(),
-                                AllocatorType::DMA_ALLOC, FreeSurfaceBuffer);
+            AllocatorType::DMA_ALLOC, FreeSurfaceBuffer);
         void* nativeBuffer = mySurfaceBuffer.GetRefPtr();
-        RefBase *ref = reinterpret_cast<RefBase *>(nativeBuffer);
+        RefBase* ref = reinterpret_cast<RefBase*>(nativeBuffer);
         ref->IncStrongRef(ref);
         return pixelMap;
     }
@@ -237,24 +239,24 @@ std::shared_ptr<PixelMap> AVMetadataHelperImpl::CreatePixelMapYuv(const std::sha
     InitializationOptions options = { .size = { .width = width, .height = height }, .pixelFormat = PixelFormat::NV12 };
     auto pixelMap = PixelMap::Create(options);
     CHECK_AND_RETURN_RET_LOG(pixelMap != nullptr, nullptr, "Create pixelMap failed");
-    AVBufferHolder *holder = CreateAVBufferHolder(frameBuffer);
+    AVBufferHolder* holder = CreateAVBufferHolder(frameBuffer);
     CHECK_AND_RETURN_RET_LOG(holder != nullptr, nullptr, "Create buffer holder failed");
-    uint8_t *pixelAddr = frameBuffer->memory_->GetAddr();
+    uint8_t* pixelAddr = frameBuffer->memory_->GetAddr();
     pixelMap->SetPixelsAddr(pixelAddr, holder, pixelMap->GetByteCount(), AllocatorType::CUSTOM_ALLOC, FreeAvBufferData);
     const InitializationOptions opts = { .size = { .width = pixelMap->GetWidth(), .height = pixelMap->GetHeight() },
-                                         .srcPixelFormat = PixelFormat::NV12,
-                                         .pixelFormat = pixelMapInfo.pixelFormat };
-    return PixelMap::Create(reinterpret_cast<const uint32_t *>(pixelMap->GetPixels()), pixelMap->GetByteCount(), opts);
+        .srcPixelFormat = PixelFormat::NV12,
+        .pixelFormat = pixelMapInfo.pixelFormat };
+    return PixelMap::Create(reinterpret_cast<const uint32_t*>(pixelMap->GetPixels()), pixelMap->GetByteCount(), opts);
 }
 
-sptr<SurfaceBuffer> AVMetadataHelperImpl::CopySurfaceBuffer(sptr<SurfaceBuffer> &srcSurfaceBuffer)
+sptr<SurfaceBuffer> AVMetadataHelperImpl::CopySurfaceBuffer(sptr<SurfaceBuffer>& srcSurfaceBuffer)
 {
     sptr<SurfaceBuffer> dstSurfaceBuffer = SurfaceBuffer::Create();
     BufferRequestConfig requestConfig = {
         .width = srcSurfaceBuffer->GetWidth(),
         .height = srcSurfaceBuffer->GetHeight(),
         .strideAlignment = 0x2,
-        .format = srcSurfaceBuffer->GetFormat(),  // always yuv
+        .format = srcSurfaceBuffer->GetFormat(), // always yuv
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_MEM_MMZ_CACHE,
         .timeout = 0,
     };
@@ -268,7 +270,7 @@ sptr<SurfaceBuffer> AVMetadataHelperImpl::CopySurfaceBuffer(sptr<SurfaceBuffer> 
     return dstSurfaceBuffer;
 }
 
-void AVMetadataHelperImpl::CopySurfaceBufferInfo(sptr<SurfaceBuffer> &source, sptr<SurfaceBuffer> &dst)
+void AVMetadataHelperImpl::CopySurfaceBufferInfo(sptr<SurfaceBuffer>& source, sptr<SurfaceBuffer>& dst)
 {
     if (source == nullptr || dst == nullptr) {
         MEDIA_LOGI("CopySurfaceBufferInfo failed, source or dst is nullptr");
@@ -293,29 +295,29 @@ void AVMetadataHelperImpl::CopySurfaceBufferInfo(sptr<SurfaceBuffer> &source, sp
     }
 }
 
-bool AVMetadataHelperImpl::GetSbStaticMetadata(sptr<SurfaceBuffer> &buffer, std::vector<uint8_t> &staticMetadata)
+bool AVMetadataHelperImpl::GetSbStaticMetadata(sptr<SurfaceBuffer>& buffer, std::vector<uint8_t>& staticMetadata)
 {
     return buffer->GetMetadata(ATTRKEY_HDR_STATIC_METADATA, staticMetadata) == GSERROR_OK;
 }
 
-bool AVMetadataHelperImpl::GetSbDynamicMetadata(sptr<SurfaceBuffer> &buffer, std::vector<uint8_t> &dynamicMetadata)
+bool AVMetadataHelperImpl::GetSbDynamicMetadata(sptr<SurfaceBuffer>& buffer, std::vector<uint8_t>& dynamicMetadata)
 {
     return buffer->GetMetadata(ATTRKEY_HDR_DYNAMIC_METADATA, dynamicMetadata) == GSERROR_OK;
 }
 
-bool AVMetadataHelperImpl::SetSbStaticMetadata(sptr<SurfaceBuffer> &buffer, const std::vector<uint8_t> &staticMetadata)
+bool AVMetadataHelperImpl::SetSbStaticMetadata(sptr<SurfaceBuffer>& buffer, const std::vector<uint8_t>& staticMetadata)
 {
     return buffer->SetMetadata(ATTRKEY_HDR_STATIC_METADATA, staticMetadata) == GSERROR_OK;
 }
 
-bool AVMetadataHelperImpl::SetSbDynamicMetadata(sptr<SurfaceBuffer> &buffer,
-                                                const std::vector<uint8_t> &dynamicMetadata)
+bool AVMetadataHelperImpl::SetSbDynamicMetadata(
+    sptr<SurfaceBuffer>& buffer, const std::vector<uint8_t>& dynamicMetadata)
 {
     return buffer->SetMetadata(ATTRKEY_HDR_DYNAMIC_METADATA, dynamicMetadata) == GSERROR_OK;
 }
 
-int32_t AVMetadataHelperImpl::CopySurfaceBufferPixels(sptr<SurfaceBuffer> &srcSurfaceBuffer,
-                                                      sptr<SurfaceBuffer> &dstSurfaceBuffer)
+int32_t AVMetadataHelperImpl::CopySurfaceBufferPixels(
+    sptr<SurfaceBuffer>& srcSurfaceBuffer, sptr<SurfaceBuffer>& dstSurfaceBuffer)
 {
     auto res = memcpy_s(dstSurfaceBuffer->GetVirAddr(), dstSurfaceBuffer->GetSize(), srcSurfaceBuffer->GetVirAddr(),
         srcSurfaceBuffer->GetSize());
@@ -336,8 +338,8 @@ std::shared_ptr<AVMetadataHelper> AVMetadataHelperFactory::CreateAVMetadataHelpe
 int32_t AVMetadataHelperImpl::Init()
 {
     avMetadataHelperService_ = MediaServiceFactory::GetInstance().CreateAVMetadataHelperService();
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, MSERR_NO_MEMORY,
-        "failed to create avmetadatahelper service");
+    CHECK_AND_RETURN_RET_LOG(
+        avMetadataHelperService_ != nullptr, MSERR_NO_MEMORY, "failed to create avmetadatahelper service");
     return MSERR_OK;
 }
 
@@ -355,11 +357,11 @@ AVMetadataHelperImpl::~AVMetadataHelperImpl()
     MEDIA_LOGD("AVMetadataHelperImpl:0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int32_t AVMetadataHelperImpl::SetHelperCallback(const std::shared_ptr<HelperCallback> &callback)
+int32_t AVMetadataHelperImpl::SetHelperCallback(const std::shared_ptr<HelperCallback>& callback)
 {
     MEDIA_LOGD("AVMetadataHelperImpl:0x%{public}06" PRIXPTR " SetHelperCallback in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, MSERR_SERVICE_DIED,
-        "metadata helper service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        avMetadataHelperService_ != nullptr, MSERR_SERVICE_DIED, "metadata helper service does not exist..");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, MSERR_INVALID_VAL, "callback is nullptr");
     return avMetadataHelperService_->SetHelperCallback(callback);
 }
@@ -387,18 +389,18 @@ void AVMetadataHelperImpl::ReportSceneCode(Scene scene)
     }
     SCENE_TIMESTAMP_MAP[scene] = now.count();
     MEDIA_LOGI("Report scene code %{public}ld", sceneCode);
-    int32_t ret = HiSysEventWrite(
-        PERFORMANCE_STATS, "CPU_SCENE_ENTRY", OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "PACKAGE_NAME",
-        "media_service", "SCENE_ID", std::to_string(sceneCode).c_str(), "HAPPEN_TIME", now.count());
+    int32_t ret =
+        HiSysEventWrite(PERFORMANCE_STATS, "CPU_SCENE_ENTRY", OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR,
+            "PACKAGE_NAME", "media_service", "SCENE_ID", std::to_string(sceneCode).c_str(), "HAPPEN_TIME", now.count());
     if (ret != MSERR_OK) {
         MEDIA_LOGW("report error");
     }
 }
 
-int32_t AVMetadataHelperImpl::SetSource(const std::string &uri, int32_t usage)
+int32_t AVMetadataHelperImpl::SetSource(const std::string& uri, int32_t usage)
 {
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, MSERR_NO_MEMORY,
-        "avmetadatahelper service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        avMetadataHelperService_ != nullptr, MSERR_NO_MEMORY, "avmetadatahelper service does not exist..");
     CHECK_AND_RETURN_RET_LOG(!uri.empty(), MSERR_INVALID_VAL, "uri is empty.");
 
     concurrentWorkCount_++;
@@ -410,10 +412,9 @@ int32_t AVMetadataHelperImpl::SetSource(const std::string &uri, int32_t usage)
 
 int32_t AVMetadataHelperImpl::SetSource(int32_t fd, int64_t offset, int64_t size, int32_t usage)
 {
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, MSERR_NO_MEMORY,
-        "avmetadatahelper service does not exist..");
-    MEDIA_LOGI("Set file source fd: %{public}d, offset: %{public}" PRIu64 ", size: %{public}" PRIu64,
-        fd, offset, size);
+    CHECK_AND_RETURN_RET_LOG(
+        avMetadataHelperService_ != nullptr, MSERR_NO_MEMORY, "avmetadatahelper service does not exist..");
+    MEDIA_LOGI("Set file source fd: %{public}d, offset: %{public}" PRIu64 ", size: %{public}" PRIu64, fd, offset, size);
 
     concurrentWorkCount_++;
     ReportSceneCode(AV_META_SCENE_BATCH_HANDLE);
@@ -422,7 +423,7 @@ int32_t AVMetadataHelperImpl::SetSource(int32_t fd, int64_t offset, int64_t size
     return res;
 }
 
-int32_t AVMetadataHelperImpl::SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc)
+int32_t AVMetadataHelperImpl::SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc)
 {
     MEDIA_LOGD("AVMetadataHelperImpl:0x%{public}06" PRIXPTR " SetSource in(dataSrc)", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(dataSrc != nullptr, MSERR_INVALID_VAL, "failed to create data source");
@@ -436,41 +437,36 @@ int32_t AVMetadataHelperImpl::SetSource(const std::shared_ptr<IMediaDataSource> 
 
 std::string AVMetadataHelperImpl::ResolveMetadata(int32_t key)
 {
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, "",
-        "avmetadatahelper service does not exist.");
+    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, "", "avmetadatahelper service does not exist.");
 
     return avMetadataHelperService_->ResolveMetadata(key);
 }
 
 std::unordered_map<int32_t, std::string> AVMetadataHelperImpl::ResolveMetadata()
 {
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, {},
-        "avmetadatahelper service does not exist.");
+    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, {}, "avmetadatahelper service does not exist.");
 
     return avMetadataHelperService_->ResolveMetadata();
 }
 
 std::shared_ptr<Meta> AVMetadataHelperImpl::GetAVMetadata()
 {
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, nullptr,
-        "avmetadatahelper service does not exist.");
+    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, nullptr, "avmetadatahelper service does not exist.");
 
     return avMetadataHelperService_->GetAVMetadata();
 }
 
 std::shared_ptr<AVSharedMemory> AVMetadataHelperImpl::FetchArtPicture()
 {
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, nullptr,
-        "avmetadatahelper service does not exist.");
+    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, nullptr, "avmetadatahelper service does not exist.");
 
     return avMetadataHelperService_->FetchArtPicture();
 }
 
 std::shared_ptr<PixelMap> AVMetadataHelperImpl::FetchFrameAtTime(
-    int64_t timeUs, int32_t option, const PixelMapParams &param)
+    int64_t timeUs, int32_t option, const PixelMapParams& param)
 {
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, nullptr,
-        "avmetadatahelper service does not exist.");
+    CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, nullptr, "avmetadatahelper service does not exist.");
 
     concurrentWorkCount_++;
     ReportSceneCode(AV_META_SCENE_BATCH_HANDLE);
@@ -486,11 +482,11 @@ std::shared_ptr<PixelMap> AVMetadataHelperImpl::FetchFrameAtTime(
     concurrentWorkCount_--;
 
     CHECK_AND_RETURN_RET_LOG(pixelMap != nullptr, nullptr, "pixelMap does not exist.");
- 
+
     const InitializationOptions opts = { .size = { .width = pixelMap->GetWidth(), .height = pixelMap->GetHeight() },
-                                         .srcPixelFormat = PixelFormat::NV12 };
+        .srcPixelFormat = PixelFormat::NV12 };
     pixelMap =
-        PixelMap::Create(reinterpret_cast<const uint32_t *>(pixelMap->GetPixels()), pixelMap->GetByteCount(), opts);
+        PixelMap::Create(reinterpret_cast<const uint32_t*>(pixelMap->GetPixels()), pixelMap->GetByteCount(), opts);
     if (pixelMap == nullptr) {
         return nullptr;
     }
@@ -508,17 +504,16 @@ std::shared_ptr<PixelMap> AVMetadataHelperImpl::FetchFrameAtTime(
     return pixelMap;
 }
 
-
-std::shared_ptr<PixelMap> AVMetadataHelperImpl::FetchFrameYuv(int64_t timeUs, int32_t option,
-                                                              const PixelMapParams &param)
+std::shared_ptr<PixelMap> AVMetadataHelperImpl::FetchFrameYuv(
+    int64_t timeUs, int32_t option, const PixelMapParams& param)
 {
     CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, nullptr, "avmetadatahelper service does not exist.");
 
     concurrentWorkCount_++;
     ReportSceneCode(AV_META_SCENE_BATCH_HANDLE);
-    OutputConfiguration config = { .dstWidth = param.dstWidth,
-                                   .dstHeight = param.dstHeight,
-                                   .colorFormat = param.colorFormat };
+    OutputConfiguration config = {
+        .dstWidth = param.dstWidth, .dstHeight = param.dstHeight, .colorFormat = param.colorFormat
+    };
     auto frameBuffer = avMetadataHelperService_->FetchFrameYuv(timeUs, option, config);
     CHECK_AND_RETURN_RET(frameBuffer != nullptr, nullptr);
     concurrentWorkCount_--;
@@ -530,12 +525,12 @@ std::shared_ptr<PixelMap> AVMetadataHelperImpl::FetchFrameYuv(int64_t timeUs, in
     int32_t srcWidth = pixelMap->GetWidth();
     int32_t srcHeight = pixelMap->GetHeight();
     YUVDataInfo yuvDataInfo = { .yWidth = srcWidth,
-                                .yHeight = srcHeight,
-                                .uvWidth = srcWidth / 2,
-                                .uvHeight = srcHeight / 2,
-                                .yStride = srcWidth,
-                                .uvStride = srcWidth,
-                                .uvOffset = srcWidth * srcHeight };
+        .yHeight = srcHeight,
+        .uvWidth = srcWidth / 2,
+        .uvHeight = srcHeight / 2,
+        .yStride = srcWidth,
+        .uvStride = srcWidth,
+        .uvOffset = srcWidth * srcHeight };
     pixelMap->SetImageYUVInfo(yuvDataInfo);
     bool needScale = (param.dstWidth > 0 && param.dstHeight > 0) &&
                      (param.dstWidth <= srcWidth && param.dstHeight <= srcHeight) &&
@@ -555,13 +550,13 @@ std::shared_ptr<PixelMap> AVMetadataHelperImpl::FetchFrameYuv(int64_t timeUs, in
     return pixelMap;
 }
 
-int32_t AVMetadataHelperImpl::GetTimeByFrameIndex(uint32_t index, uint64_t &time)
+int32_t AVMetadataHelperImpl::GetTimeByFrameIndex(uint32_t index, uint64_t& time)
 {
     CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, 0, "avmetadatahelper service does not exist.");
     return avMetadataHelperService_->GetTimeByFrameIndex(index, time);
 }
 
-int32_t AVMetadataHelperImpl::GetFrameIndexByTime(uint64_t time, uint32_t &index)
+int32_t AVMetadataHelperImpl::GetFrameIndexByTime(uint64_t time, uint32_t& index)
 {
     CHECK_AND_RETURN_RET_LOG(avMetadataHelperService_ != nullptr, 0, "avmetadatahelper service does not exist.");
     return avMetadataHelperService_->GetFrameIndexByTime(time, index);

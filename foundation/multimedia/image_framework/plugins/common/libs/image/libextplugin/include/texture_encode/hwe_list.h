@@ -19,22 +19,22 @@
 namespace OHOS {
 namespace ImagePlugin {
 // generic node function pointer type for queue
-typedef int32_t *(*HWE_GenericFunc)(int32_t *funcArg);
+typedef int32_t* (*HWE_GenericFunc)(int32_t* funcArg);
 
 // generic node struct type
 typedef struct HWE_NodeType {
-    void *element;             // next data pointer
-    struct HWE_NodeType *next; // next node pointer
+    void* element;             // next data pointer
+    struct HWE_NodeType* next; // next node pointer
 } HWE_Node;
 
 // job node struct type
 typedef struct HWE_JobNodeType {
     HWE_GenericFunc func;         // job node function
-    int32_t *funcArg;             // the argument of job node function
-    struct HWE_JobNodeType *next; // next job node pointer
+    int32_t* funcArg;             // the argument of job node function
+    struct HWE_JobNodeType* next; // next job node pointer
 } HWE_JobNode;
 
-void HWE_Free(HWE_JobNode *node)
+void HWE_Free(HWE_JobNode* node)
 {
     if (node != nullptr) {
         free(node);

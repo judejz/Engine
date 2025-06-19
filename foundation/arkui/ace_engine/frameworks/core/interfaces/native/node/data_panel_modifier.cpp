@@ -28,7 +28,7 @@ constexpr double DEFAULT_RADIUS = 20.0;
 constexpr double DEFAULT_OFFSET_X = 5.0;
 constexpr double DEFAULT_OFFSET_Y = 5.0;
 const std::string DEFAULT_TRACK_BACKGROUND = "#08182431";
-}
+} // namespace
 void SetCloseEffect(ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -190,22 +190,20 @@ void ResetTrackShadow(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIDataPanelModifier* GetDataPanelModifier()
 {
-    static const ArkUIDataPanelModifier modifier = { SetCloseEffect, ResetCloseEffect,
-        SetDataPanelTrackBackgroundColor, ResetDataPanelTrackBackgroundColor, SetDataPanelStrokeWidth,
-        ResetDataPanelStrokeWidth, SetValueColors, ResetValueColors, SetTrackShadow, SetNullTrackShadow,
-        ResetTrackShadow };
+    static const ArkUIDataPanelModifier modifier = { SetCloseEffect, ResetCloseEffect, SetDataPanelTrackBackgroundColor,
+        ResetDataPanelTrackBackgroundColor, SetDataPanelStrokeWidth, ResetDataPanelStrokeWidth, SetValueColors,
+        ResetValueColors, SetTrackShadow, SetNullTrackShadow, ResetTrackShadow };
 
     return &modifier;
 }
 
 const CJUIDataPanelModifier* GetCJUIDataPanelModifier()
 {
-    static const CJUIDataPanelModifier modifier = { SetCloseEffect, ResetCloseEffect,
-        SetDataPanelTrackBackgroundColor, ResetDataPanelTrackBackgroundColor, SetDataPanelStrokeWidth,
-        ResetDataPanelStrokeWidth, SetValueColors, ResetValueColors, SetTrackShadow, SetNullTrackShadow,
-        ResetTrackShadow };
+    static const CJUIDataPanelModifier modifier = { SetCloseEffect, ResetCloseEffect, SetDataPanelTrackBackgroundColor,
+        ResetDataPanelTrackBackgroundColor, SetDataPanelStrokeWidth, ResetDataPanelStrokeWidth, SetValueColors,
+        ResetValueColors, SetTrackShadow, SetNullTrackShadow, ResetTrackShadow };
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

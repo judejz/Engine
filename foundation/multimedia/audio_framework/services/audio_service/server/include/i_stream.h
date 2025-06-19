@@ -68,9 +68,9 @@ public:
     virtual int32_t Drain() = 0;
     virtual int32_t Stop() = 0;
     virtual int32_t Release() = 0;
-    virtual void RegisterStatusCallback(const std::weak_ptr<IStatusCallback> &callback) = 0;
+    virtual void RegisterStatusCallback(const std::weak_ptr<IStatusCallback>& callback) = 0;
     virtual BufferDesc DequeueBuffer(size_t length) = 0;
-    virtual int32_t EnqueueBuffer(const BufferDesc &bufferDesc) = 0;
+    virtual int32_t EnqueueBuffer(const BufferDesc& bufferDesc) = 0;
 };
 } // namespace AudioStandard
 } // namespace OHOS

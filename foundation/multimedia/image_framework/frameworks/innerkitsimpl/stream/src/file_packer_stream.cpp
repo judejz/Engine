@@ -30,7 +30,7 @@
 namespace OHOS {
 namespace Media {
 
-FilePackerStream::FilePackerStream(const std::string &filePath)
+FilePackerStream::FilePackerStream(const std::string& filePath)
 {
     int lastSlash = static_cast<int>(filePath.rfind("/"));
     std::string dirPath;
@@ -83,7 +83,7 @@ FilePackerStream::~FilePackerStream()
     }
 }
 
-bool FilePackerStream::Write(const uint8_t *buffer, uint32_t size)
+bool FilePackerStream::Write(const uint8_t* buffer, uint32_t size)
 {
     if ((buffer == nullptr) || (size == 0)) {
         IMAGE_LOGE("input parameter invalid.");

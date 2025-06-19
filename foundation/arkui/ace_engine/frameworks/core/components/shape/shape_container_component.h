@@ -24,9 +24,10 @@ namespace OHOS::Ace {
 class ShapeViewBox final {
 public:
     ShapeViewBox() = default;
-    ShapeViewBox(const AnimatableDimension& x, const AnimatableDimension& y,
-                 const AnimatableDimension& width, const AnimatableDimension& height)
-        : x_(x), y_(y), width_(width), height_(height) {}
+    ShapeViewBox(const AnimatableDimension& x, const AnimatableDimension& y, const AnimatableDimension& width,
+        const AnimatableDimension& height)
+        : x_(x), y_(y), width_(width), height_(height)
+    {}
     ~ShapeViewBox() = default;
 
     void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
@@ -101,6 +102,7 @@ public:
     {
         return width_.Value() > 0.0 && height_.Value() > 0.0;
     }
+
 private:
     AnimatableDimension x_ = AnimatableDimension(-1.0);
     AnimatableDimension y_ = AnimatableDimension(-1.0);

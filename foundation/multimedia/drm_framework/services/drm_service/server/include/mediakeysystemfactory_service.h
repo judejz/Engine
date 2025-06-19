@@ -40,9 +40,9 @@ namespace DrmStandard {
 using namespace OHOS::HDI::Drm::V1_0;
 using namespace OHOS::HDI;
 class MediaKeySystemFactoryService : public SystemAbility,
-    public MediaKeySystemFactoryServiceStub,
-    public DrmHostManager::StatusCallback,
-    public IMediaKeySystemServiceOperatorsCallback {
+                                     public MediaKeySystemFactoryServiceStub,
+                                     public DrmHostManager::StatusCallback,
+                                     public IMediaKeySystemServiceOperatorsCallback {
     DECLARE_SYSTEM_ABILITY(MediaKeySystemFactoryService);
 
 public:
@@ -53,28 +53,28 @@ public:
     void OnStart() override;
     void OnStop() override;
     int32_t Dump(int32_t fd, const std::vector<std::u16string>& args) override;
-    int32_t IsMediaKeySystemSupported(std::string &name, bool *isSurpported) override;
-    int32_t IsMediaKeySystemSupported(std::string &name, std::string &mimeType, bool *isSurpported) override;
-    int32_t IsMediaKeySystemSupported(std::string &name, std::string &mimeType, int32_t securityLevel,
-        bool *isSurpported) override;
-    int32_t CreateMediaKeySystem(std::string &name, sptr<IMediaKeySystemService> &mediaKeySystemProxy) override;
+    int32_t IsMediaKeySystemSupported(std::string& name, bool* isSurpported) override;
+    int32_t IsMediaKeySystemSupported(std::string& name, std::string& mimeType, bool* isSurpported) override;
+    int32_t IsMediaKeySystemSupported(
+        std::string& name, std::string& mimeType, int32_t securityLevel, bool* isSurpported) override;
+    int32_t CreateMediaKeySystem(std::string& name, sptr<IMediaKeySystemService>& mediaKeySystemProxy) override;
     int32_t CloseMediaKeySystemService(sptr<MediaKeySystemService> mediaKeySystemService) override;
     void DistroyForClientDied(pid_t pid) override;
-    int32_t GetMediaKeySystems(std::map<std::string, std::string> &mediaKeySystemNames) override;
-    int32_t GetMediaKeySystemUuid(std::string &name, std::string &uuid) override;
-    void OnDrmPluginDied(std::string &name) override;
+    int32_t GetMediaKeySystems(std::map<std::string, std::string>& mediaKeySystemNames) override;
+    int32_t GetMediaKeySystemUuid(std::string& name, std::string& uuid) override;
+    void OnDrmPluginDied(std::string& name) override;
 
 private:
-    void OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId) override;
-    void InitStatisticsInfo(const sptr<IMediaKeySystem> &hdiMediaKeySystem,
-        std::string pluginName, StatisticsInfo &statisticsInfo);
-    int32_t WriteDumpInfo(int32_t fd, std::string &dumpString);
+    void OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
+    void InitStatisticsInfo(
+        const sptr<IMediaKeySystem>& hdiMediaKeySystem, std::string pluginName, StatisticsInfo& statisticsInfo);
+    int32_t WriteDumpInfo(int32_t fd, std::string& dumpString);
     std::recursive_mutex mutex_;
     sptr<DrmHostManager> drmHostManager_;
     std::map<int32_t, std::set<sptr<MediaKeySystemService>>> mediaKeySystemForPid_;
     std::map<std::string, int32_t> currentMediaKeySystemNum_;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // OHOS_DRM_MEDIA_KEY_SYSTEM_FACTORY_SERVICE_H

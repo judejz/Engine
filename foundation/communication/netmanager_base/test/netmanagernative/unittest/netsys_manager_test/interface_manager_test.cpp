@@ -80,11 +80,11 @@ HWTEST_F(InterfaceManagerTest, SetMtuTest003, TestSize.Level1)
         return;
     }
 
-    char *mtuValue = nullptr;
+    char* mtuValue = nullptr;
     auto ret = InterfaceManager::SetMtu(interfaceName.data(), mtuValue);
     EXPECT_EQ(ret, -1);
 
-    const char *cmtu = "";
+    const char* cmtu = "";
     ret = InterfaceManager::SetMtu(interfaceName.data(), cmtu);
     EXPECT_EQ(ret, -1);
 

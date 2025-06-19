@@ -30,18 +30,18 @@ constexpr int32_t TIMEOUT = 0;
 
 struct SurfaceControl {
     sptr<Surface> surface = nullptr;
-    BufferRequestConfig requestConfig = {.width = 0,
-                                         .height = 0,
-                                         .strideAlignment = SURFACE_STRIDE_ALIGN,
-                                         .format = 0,
-                                         .usage = USAGE,
-                                         .timeout = TIMEOUT};
+    BufferRequestConfig requestConfig = { .width = 0,
+        .height = 0,
+        .strideAlignment = SURFACE_STRIDE_ALIGN,
+        .format = 0,
+        .usage = USAGE,
+        .timeout = TIMEOUT };
     ScalingMode scalingMode = ScalingMode::SCALING_MODE_SCALE_TO_WINDOW;
 };
 
 class FSurfaceMemory {
 public:
-    FSurfaceMemory(SurfaceControl *sInfo) : sInfo_(sInfo)
+    FSurfaceMemory(SurfaceControl* sInfo) : sInfo_(sInfo)
     {
         AllocSurfaceBuffer();
     }
@@ -53,7 +53,7 @@ public:
     sptr<SyncFence> GetFence();
     void UpdateSurfaceBufferScaleMode();
     void SetNeedRender(bool needRender);
-    uint8_t *GetBase() const;
+    uint8_t* GetBase() const;
     int32_t GetSize() const;
 
 private:
@@ -61,7 +61,7 @@ private:
     sptr<SyncFence> fence_ = nullptr;
     int32_t stride_ = 0;
     bool needRender_ = false;
-    SurfaceControl *sInfo_ = nullptr;
+    SurfaceControl* sInfo_ = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

@@ -30,15 +30,15 @@ public:
     virtual void OnEndOfStream() = 0;
     virtual void OnError(int32_t errorCode) = 0;
     virtual void OnFirstFrameWriting(uint64_t latency) = 0;
-    virtual void OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) = 0;
+    virtual void OnInterrupt(const AudioStandard::InterruptEvent& interruptEvent) = 0;
 };
 
 class AudioHapticSound {
 public:
     virtual ~AudioHapticSound() = default;
 
-    static std::shared_ptr<AudioHapticSound> CreateAudioHapticSound(const AudioLatencyMode &latencyMode,
-        const std::string &audioUri, const bool &muteAudio, const AudioStandard::StreamUsage &streamUsage);
+    static std::shared_ptr<AudioHapticSound> CreateAudioHapticSound(const AudioLatencyMode& latencyMode,
+        const std::string& audioUri, const bool& muteAudio, const AudioStandard::StreamUsage& streamUsage);
 
     virtual int32_t PrepareSound() = 0;
     virtual int32_t StartSound() = 0;
@@ -47,11 +47,11 @@ public:
     virtual int32_t SetVolume(float volume) = 0;
     virtual int32_t SetLoop(bool loop) = 0;
     virtual int32_t GetAudioCurrentTime() = 0;
-    virtual int32_t SetAudioHapticSoundCallback(const std::shared_ptr<AudioHapticSoundCallback> &callback) = 0;
+    virtual int32_t SetAudioHapticSoundCallback(const std::shared_ptr<AudioHapticSoundCallback>& callback) = 0;
 
 private:
     static std::mutex createAudioHapticSoundMutex_;
 };
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // AUDIO_HAPTIC_SOUND_H

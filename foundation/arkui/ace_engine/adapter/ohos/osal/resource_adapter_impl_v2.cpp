@@ -95,7 +95,7 @@ RefPtr<ResourceAdapter> ResourceAdapter::CreateNewResourceAdapter(
     CHECK_NULL_RETURN(container, nullptr);
     auto aceContainer = AceType::DynamicCast<Platform::AceContainer>(container);
     CHECK_NULL_RETURN(aceContainer, nullptr);
-    
+
     RefPtr<ResourceAdapter> newResourceAdapter = nullptr;
     auto context = aceContainer->GetAbilityContextByModule(bundleName, moduleName);
     if (context) {
@@ -758,8 +758,8 @@ uint32_t ResourceAdapterImplV2::GetSymbolByName(const char* resName) const
     CHECK_NULL_RETURN(manager, -1);
     auto state = manager->GetSymbolByName(actualResName.c_str(), result);
     if (state != Global::Resource::SUCCESS) {
-        TAG_LOGW(AceLogTag::ACE_RESOURCE, "Get symbol by name error, name=%{public}s, errorCode=%{public}d",
-            resName, state);
+        TAG_LOGW(
+            AceLogTag::ACE_RESOURCE, "Get symbol by name error, name=%{public}s, errorCode=%{public}d", resName, state);
     }
     return result;
 }

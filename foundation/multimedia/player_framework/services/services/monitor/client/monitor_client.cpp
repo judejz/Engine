@@ -78,7 +78,7 @@ bool MonitorClient::IsVaildProxy()
     return true;
 }
 
-int32_t MonitorClient::StartClick(MonitorClientObject *obj)
+int32_t MonitorClient::StartClick(MonitorClientObject* obj)
 {
     MEDIA_LOGI("0x%{public}06" PRIXPTR " StartClick", FAKE_POINTER(obj));
     {
@@ -103,12 +103,12 @@ int32_t MonitorClient::StartClick(MonitorClientObject *obj)
 
     // Start Thread
     CHECK_AND_RETURN_RET(!clientDestroy_, MSERR_OK);
-    clickThread_ = std::make_unique<std::thread>([this] () -> void { this->ClickThreadCtrl(); });
+    clickThread_ = std::make_unique<std::thread>([this]() -> void { this->ClickThreadCtrl(); });
 
     return MSERR_OK;
 }
 
-int32_t MonitorClient::StopClick(MonitorClientObject *obj)
+int32_t MonitorClient::StopClick(MonitorClientObject* obj)
 {
     MEDIA_LOGI("0x%{public}06" PRIXPTR " StopClick", FAKE_POINTER(obj));
     std::lock_guard<std::mutex> lock(mutex_);
@@ -142,9 +142,8 @@ void MonitorClient::ClickThread()
     while (true) {
         {
             std::unique_lock<std::mutex> lock(mutex_);
-            clickCond_.wait_for(lock, std::chrono::seconds(TIME_INTERVAL), [this] {
-                return objSet_.empty() || !isVaildProxy_ || clientDestroy_;
-            });
+            clickCond_.wait_for(lock, std::chrono::seconds(TIME_INTERVAL),
+                [this] { return objSet_.empty() || !isVaildProxy_ || clientDestroy_; });
 
             CHECK_AND_RETURN_LOG(!clientDestroy_, "clientDestroy, Normal exit");
 
@@ -175,8 +174,7 @@ void MonitorClient::ClickThreadCtrl()
         std::unique_lock<std::mutex> lock(mutex_);
         if (objSet_.empty() || clientDestroy_) {
             threadRunning_ = false;
-            MEDIA_LOGI("objSetsize %{public}zu, clientDestroy %{public}d.",
-                objSet_.size(), clientDestroy_.load());
+            MEDIA_LOGI("objSetsize %{public}zu, clientDestroy %{public}d.", objSet_.size(), clientDestroy_.load());
             return;
         }
     }

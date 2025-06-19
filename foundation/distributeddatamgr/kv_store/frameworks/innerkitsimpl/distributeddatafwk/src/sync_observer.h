@@ -24,7 +24,7 @@
 namespace OHOS::DistributedKv {
 class SyncObserver : public KvStoreSyncCallback {
 public:
-    explicit SyncObserver(const std::vector<std::shared_ptr<KvStoreSyncCallback>> &callbacks);
+    explicit SyncObserver(const std::vector<std::shared_ptr<KvStoreSyncCallback>>& callbacks);
 
     SyncObserver();
 
@@ -34,7 +34,7 @@ public:
 
     bool Clean();
 
-    void SyncCompleted(const std::map<std::string, DistributedKv::Status> &results) override;
+    void SyncCompleted(const std::map<std::string, DistributedKv::Status>& results) override;
 
 private:
     std::recursive_mutex mutex_;

@@ -66,7 +66,7 @@ private:
     std::unique_ptr<AudioCapturer> audioCapturer_ = nullptr;
     std::condition_variable enableReadCv_;
     bool enableRead_ = false;
-    FILE *pfd_ = nullptr;
+    FILE* pfd_ = nullptr;
     CapturerMode capturerMode_ = READ_AFTER_CALLBACK;
 };
 
@@ -77,8 +77,10 @@ void PaCapturerTest::OnReadData(size_t length)
     BufferDesc bufferDesc = { nullptr, 0, 0 };
     audioCapturer_->GetBufferDesc(bufferDesc);
 
-    ret = fwrite(reinterpret_cast<void *>(bufferDesc.buffer), 1, bufferDesc.bufLength, pfd_);
-    if (ret != 0) { AUDIO_ERR_LOG(" something wrong when writing pcm! "); }
+    ret = fwrite(reinterpret_cast<void*>(bufferDesc.buffer), 1, bufferDesc.bufLength, pfd_);
+    if (ret != 0) {
+        AUDIO_ERR_LOG(" something wrong when writing pcm! ");
+    }
 
     audioCapturer_->Enqueue(bufferDesc);
 }
@@ -185,7 +187,9 @@ int32_t PaCapturerTest::ReleaseRecorder()
     }
     audioCapturer_ = nullptr;
     ret = fclose(pfd_);
-    if (ret != 0) { AUDIO_ERR_LOG(" something wrong when fclose! "); }
+    if (ret != 0) {
+        AUDIO_ERR_LOG(" something wrong when fclose! ");
+    }
     pfd_ = nullptr;
     return 0;
 }
@@ -198,12 +202,16 @@ int32_t GetUserInput()
     cout << ">> >> >>";
 
     ret = scanf_s("%d", &res);
-    if (ret != 0) { AUDIO_ERR_LOG(" something wrong when scanf_s! "); }
+    if (ret != 0) {
+        AUDIO_ERR_LOG(" something wrong when scanf_s! ");
+    }
     while (res < 0 && count-- > 0) {
         cout << "invalid input, not a number! Please retry with a number." << endl;
         cout << ">> >> >>";
         ret = scanf_s("%d", &res);
-        if (ret != 0) { AUDIO_ERR_LOG(" something wrong when scanf_s! "); }
+        if (ret != 0) {
+            AUDIO_ERR_LOG(" something wrong when scanf_s! ");
+        }
     }
 
     return res;
@@ -363,8 +371,8 @@ void Loop(std::shared_ptr<PaCapturerTest> capturerTest)
         }
     }
 }
-}
-}
+} // namespace AudioStandard
+} // namespace OHOS
 
 using namespace OHOS::AudioStandard;
 using namespace std;

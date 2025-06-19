@@ -18,33 +18,26 @@
 #include "sqlite_single_ver_storage_executor_sql.h"
 
 namespace {
-    using namespace DistributedDB;
+using namespace DistributedDB;
 
-    bool CheckRdOptionMode(const KvStoreNbDelegate::Option &option)
-    {
-        return (option.mode != 0 && option.mode != 1) || option.syncDualTupleMode;
-    }
-
-    bool CheckOption(const KvStoreNbDelegate::Option &option)
-    {
-        if (option.storageEngineType == GAUSSDB_RD &&
-            (CheckRdOptionMode(option) ||
-            option.isMemoryDb ||
-            option.isEncryptedDb ||
-            option.cipher != CipherType::DEFAULT ||
-            option.passwd != CipherPassword() ||
-            !option.schema.empty() ||
-            option.conflictType != 0 ||
-            option.notifier != nullptr ||
-            option.conflictResolvePolicy != LAST_WIN ||
-            option.isNeedCompressOnSync ||
-            option.compressionRate != 100 ||    // Valid in [1, 100].
-            option.localOnly)) {
-            return false;
-        }
-        return true;
-    }
+bool CheckRdOptionMode(const KvStoreNbDelegate::Option& option)
+{
+    return (option.mode != 0 && option.mode != 1) || option.syncDualTupleMode;
 }
+
+bool CheckOption(const KvStoreNbDelegate::Option& option)
+{
+    if (option.storageEngineType == GAUSSDB_RD &&
+        (CheckRdOptionMode(option) || option.isMemoryDb || option.isEncryptedDb ||
+            option.cipher != CipherType::DEFAULT || option.passwd != CipherPassword() || !option.schema.empty() ||
+            option.conflictType != 0 || option.notifier != nullptr || option.conflictResolvePolicy != LAST_WIN ||
+            option.isNeedCompressOnSync || option.compressionRate != 100 || // Valid in [1, 100].
+            option.localOnly)) {
+        return false;
+    }
+    return true;
+}
+} // namespace
 
 namespace DistributedDB {
 
@@ -59,34 +52,23 @@ struct GrdErrnoPair {
 };
 
 const GrdErrnoPair GRD_ERRNO_MAP[] = {
-    { GRD_OK, E_OK },
-    { GRD_NOT_SUPPORT, -E_NOT_SUPPORT },
-    { GRD_OVER_LIMIT, -E_MAX_LIMITS },
-    { GRD_INVALID_ARGS, -E_INVALID_ARGS },
-    { GRD_FAILED_FILE_OPERATION, -E_SYSTEM_API_FAIL },
-    { GRD_INVALID_FILE_FORMAT, -E_INVALID_PASSWD_OR_CORRUPTED_DB },
-    { GRD_INSUFFICIENT_SPACE, -E_INTERNAL_ERROR },
-    { GRD_INNER_ERR, -E_INTERNAL_ERROR },
-    { GRD_RESOURCE_BUSY, -E_BUSY },
-    { GRD_NO_DATA, -E_NOT_FOUND },
-    { GRD_FAILED_MEMORY_ALLOCATE, -E_OUT_OF_MEMORY },
-    { GRD_FAILED_MEMORY_RELEASE, -E_OUT_OF_MEMORY },
-    { GRD_DATA_CONFLICT, -E_INVALID_DATA },
-    { GRD_NOT_AVAILABLE, -E_NOT_FOUND },
-    { GRD_INVALID_FORMAT, -E_INVALID_FORMAT },
-    { GRD_TIME_OUT, -E_TIMEOUT },
-    { GRD_DB_INSTANCE_ABNORMAL, -E_INTERNAL_ERROR },
-    { GRD_DISK_SPACE_FULL, -E_INTERNAL_ERROR },
-    { GRD_CRC_CHECK_DISABLED, -E_INVALID_ARGS },
-    { GRD_PERMISSION_DENIED, -E_DENIED_SQL },
-    { GRD_REBUILD_DATABASE, -E_REBUILD_DATABASE}, // rebuild database means ok
+    { GRD_OK, E_OK }, { GRD_NOT_SUPPORT, -E_NOT_SUPPORT }, { GRD_OVER_LIMIT, -E_MAX_LIMITS },
+    { GRD_INVALID_ARGS, -E_INVALID_ARGS }, { GRD_FAILED_FILE_OPERATION, -E_SYSTEM_API_FAIL },
+    { GRD_INVALID_FILE_FORMAT, -E_INVALID_PASSWD_OR_CORRUPTED_DB }, { GRD_INSUFFICIENT_SPACE, -E_INTERNAL_ERROR },
+    { GRD_INNER_ERR, -E_INTERNAL_ERROR }, { GRD_RESOURCE_BUSY, -E_BUSY }, { GRD_NO_DATA, -E_NOT_FOUND },
+    { GRD_FAILED_MEMORY_ALLOCATE, -E_OUT_OF_MEMORY }, { GRD_FAILED_MEMORY_RELEASE, -E_OUT_OF_MEMORY },
+    { GRD_DATA_CONFLICT, -E_INVALID_DATA }, { GRD_NOT_AVAILABLE, -E_NOT_FOUND },
+    { GRD_INVALID_FORMAT, -E_INVALID_FORMAT }, { GRD_TIME_OUT, -E_TIMEOUT },
+    { GRD_DB_INSTANCE_ABNORMAL, -E_INTERNAL_ERROR }, { GRD_DISK_SPACE_FULL, -E_INTERNAL_ERROR },
+    { GRD_CRC_CHECK_DISABLED, -E_INVALID_ARGS }, { GRD_PERMISSION_DENIED, -E_DENIED_SQL },
+    { GRD_REBUILD_DATABASE, -E_REBUILD_DATABASE }, // rebuild database means ok
 };
 int TransferGrdErrno(int err)
 {
     if (err > 0) {
         return err;
     }
-    for (const auto &item : GRD_ERRNO_MAP) {
+    for (const auto& item : GRD_ERRNO_MAP) {
         if (item.grdCode == err) {
             return item.kvDbCode;
         }
@@ -94,12 +76,12 @@ int TransferGrdErrno(int err)
     return -E_INTERNAL_ERROR;
 }
 
-std::vector<uint8_t> KvItemToBlob(GRD_KVItemT &item)
+std::vector<uint8_t> KvItemToBlob(GRD_KVItemT& item)
 {
-    return std::vector<uint8_t>((uint8_t *)item.data, (uint8_t *)item.data + item.dataLen);
+    return std::vector<uint8_t>((uint8_t*)item.data, (uint8_t*)item.data + item.dataLen);
 }
 
-int GetCollNameFromType(SingleVerDataType type, std::string &collName)
+int GetCollNameFromType(SingleVerDataType type, std::string& collName)
 {
     switch (type) {
         case SingleVerDataType::SYNC_TYPE:
@@ -112,14 +94,14 @@ int GetCollNameFromType(SingleVerDataType type, std::string &collName)
     return E_OK;
 }
 
-int RdKVPut(GRD_DB *db, const char *collectionName, const Key &key, const Value &value)
+int RdKVPut(GRD_DB* db, const char* collectionName, const Key& key, const Value& value)
 {
     if (db == nullptr) {
         LOGE("[rdUtils][RdKvPut] invalid db");
         return -E_INVALID_DB;
     }
-    GRD_KVItemT innerKey{(void *)&key[0], (uint32_t)key.size()};
-    GRD_KVItemT innerVal{(void *)&value[0], (uint32_t)value.size()};
+    GRD_KVItemT innerKey { (void*)&key[0], (uint32_t)key.size() };
+    GRD_KVItemT innerVal { (void*)&value[0], (uint32_t)value.size() };
     int ret = TransferGrdErrno(GRD_KVPut(db, collectionName, &innerKey, &innerVal));
     if (ret != E_OK) {
         LOGE("[rdUtils][RdKvPut] ERROR:%d", ret);
@@ -127,13 +109,13 @@ int RdKVPut(GRD_DB *db, const char *collectionName, const Key &key, const Value 
     return ret;
 }
 
-int RdKVGet(GRD_DB *db, const char *collectionName, const Key &key, Value &value)
+int RdKVGet(GRD_DB* db, const char* collectionName, const Key& key, Value& value)
 {
     if (db == nullptr) {
         LOGE("[rdUtils][RdKvGet] invalid db");
         return -E_INVALID_DB;
     }
-    GRD_KVItemT innerKey{(void *)&key[0], (uint32_t)key.size()};
+    GRD_KVItemT innerKey { (void*)&key[0], (uint32_t)key.size() };
     GRD_KVItemT innerVal = { 0 };
     int ret = TransferGrdErrno(GRD_KVGet(db, collectionName, &innerKey, &innerVal));
     if (ret != E_OK) {
@@ -145,13 +127,13 @@ int RdKVGet(GRD_DB *db, const char *collectionName, const Key &key, Value &value
     return E_OK;
 }
 
-int RdKVDel(GRD_DB *db, const char *collectionName, const Key &key)
+int RdKVDel(GRD_DB* db, const char* collectionName, const Key& key)
 {
     if (db == nullptr) {
         LOGE("[rdUtils][RdKvDel] invalid db");
         return -E_INVALID_DB;
     }
-    GRD_KVItemT innerKey{(void *)&key[0], (uint32_t)key.size()};
+    GRD_KVItemT innerKey { (void*)&key[0], (uint32_t)key.size() };
     int ret = TransferGrdErrno(GRD_KVDel(db, collectionName, &innerKey));
     if (ret < 0) {
         LOGE("[rdUtils][RdKvDel] failed:%d", ret);
@@ -159,8 +141,7 @@ int RdKVDel(GRD_DB *db, const char *collectionName, const Key &key)
     return ret;
 }
 
-int RdKVScan(GRD_DB *db, const char *collectionName, const Key &key, GRD_KvScanModeE mode,
-    GRD_ResultSet **resultSet)
+int RdKVScan(GRD_DB* db, const char* collectionName, const Key& key, GRD_KvScanModeE mode, GRD_ResultSet** resultSet)
 {
     if (db == nullptr) {
         LOGE("[rdUtils][RdKVScan] invalid db");
@@ -169,24 +150,24 @@ int RdKVScan(GRD_DB *db, const char *collectionName, const Key &key, GRD_KvScanM
     if (key.empty()) {
         return TransferGrdErrno(GRD_KVScan(db, collectionName, NULL, mode, resultSet));
     }
-    GRD_KVItemT innerKey{(void *)&key[0], (uint32_t)key.size()};
+    GRD_KVItemT innerKey { (void*)&key[0], (uint32_t)key.size() };
     return TransferGrdErrno(GRD_KVScan(db, collectionName, &innerKey, mode, resultSet));
 }
 
-int RdKVRangeScan(GRD_DB *db, const char *collectionName, const Key &beginKey, const Key &endKey,
-    GRD_ResultSet **resultSet)
+int RdKVRangeScan(
+    GRD_DB* db, const char* collectionName, const Key& beginKey, const Key& endKey, GRD_ResultSet** resultSet)
 {
     if (db == nullptr) {
         LOGE("[rdUtils][RdKVScan] invalid db");
         return -E_INVALID_DB;
     }
-    GRD_KVItemT beginInnerKey{(void *)&beginKey[0], (uint32_t)beginKey.size()};
-    GRD_KVItemT endInnerKey{(void *)&endKey[0], (uint32_t)endKey.size()};
-    GRD_FilterOption filterOpt{KV_SCAN_RANGE, beginInnerKey, endInnerKey};
+    GRD_KVItemT beginInnerKey { (void*)&beginKey[0], (uint32_t)beginKey.size() };
+    GRD_KVItemT endInnerKey { (void*)&endKey[0], (uint32_t)endKey.size() };
+    GRD_FilterOption filterOpt { KV_SCAN_RANGE, beginInnerKey, endInnerKey };
     return TransferGrdErrno(GRD_KVFilter(db, collectionName, &filterOpt, resultSet));
 }
 
-int RdKvFetch(GRD_ResultSet *resultSet, Key &key, Value &value)
+int RdKvFetch(GRD_ResultSet* resultSet, Key& key, Value& value)
 {
     uint32_t keyLen;
     uint32_t valueLen;
@@ -200,34 +181,34 @@ int RdKvFetch(GRD_ResultSet *resultSet, Key &key, Value &value)
     return TransferGrdErrno(GRD_GetItem(resultSet, key.data(), value.data()));
 }
 
-int RdDBClose(GRD_DB *db, uint32_t flags)
+int RdDBClose(GRD_DB* db, uint32_t flags)
 {
     return TransferGrdErrno(GRD_DBClose(db, flags));
 }
 
-int RdFreeResultSet(GRD_ResultSet *resultSet)
+int RdFreeResultSet(GRD_ResultSet* resultSet)
 {
     return TransferGrdErrno(GRD_FreeResultSet(resultSet));
 }
 
-int RdKVBatchPrepare(uint16_t itemNum, GRD_KVBatchT **batch)
+int RdKVBatchPrepare(uint16_t itemNum, GRD_KVBatchT** batch)
 {
     return TransferGrdErrno(GRD_KVBatchPrepare(itemNum, batch));
 }
 
-int RdKVBatchPushback(GRD_KVBatchT *batch, const Key &key, const Value &value)
+int RdKVBatchPushback(GRD_KVBatchT* batch, const Key& key, const Value& value)
 {
-    GRD_KVItemT innerKey{(void *)&key[0], (uint32_t)key.size()};
-    GRD_KVItemT innerVal{(void *)&value[0], (uint32_t)value.size()};
-    int ret = TransferGrdErrno(
-        GRD_KVBatchPushback(innerKey.data, innerKey.dataLen, innerVal.data, innerVal.dataLen, batch));
+    GRD_KVItemT innerKey { (void*)&key[0], (uint32_t)key.size() };
+    GRD_KVItemT innerVal { (void*)&value[0], (uint32_t)value.size() };
+    int ret =
+        TransferGrdErrno(GRD_KVBatchPushback(innerKey.data, innerKey.dataLen, innerVal.data, innerVal.dataLen, batch));
     if (ret != E_OK) {
         LOGE("[rdUtils][BatchSaveEntries] Can not push back entries to KVBatch structure");
     }
     return ret;
 }
 
-int RdKVBatchPut(GRD_DB *db, const char *kvTableName, GRD_KVBatchT *batch)
+int RdKVBatchPut(GRD_DB* db, const char* kvTableName, GRD_KVBatchT* batch)
 {
     if (db == nullptr) {
         LOGE("[rdUtils][RdKVBatchPut] invalid db");
@@ -236,7 +217,7 @@ int RdKVBatchPut(GRD_DB *db, const char *kvTableName, GRD_KVBatchT *batch)
     return TransferGrdErrno(GRD_KVBatchPut(db, kvTableName, batch));
 }
 
-int RdFlush(GRD_DB *db, uint32_t flags)
+int RdFlush(GRD_DB* db, uint32_t flags)
 {
     if (db == nullptr) {
         LOGE("[rdUtils][ForceCheckPoint] invalid db");
@@ -246,7 +227,7 @@ int RdFlush(GRD_DB *db, uint32_t flags)
     return TransferGrdErrno(GRD_Flush(db, flags));
 }
 
-int RdKVBatchDel(GRD_DB *db, const char *kvTableName, GRD_KVBatchT *batch)
+int RdKVBatchDel(GRD_DB* db, const char* kvTableName, GRD_KVBatchT* batch)
 {
     if (db == nullptr) {
         LOGE("[rdUtils][RdKVBatchDel] invalid db");
@@ -255,17 +236,17 @@ int RdKVBatchDel(GRD_DB *db, const char *kvTableName, GRD_KVBatchT *batch)
     return TransferGrdErrno(GRD_KVBatchDel(db, kvTableName, batch));
 }
 
-int RdKVBatchDestroy(GRD_KVBatchT *batch)
+int RdKVBatchDestroy(GRD_KVBatchT* batch)
 {
     return TransferGrdErrno(GRD_KVBatchDestroy(batch));
 }
 
-int RdDbOpen(const char *dbPath, const char *configStr, uint32_t flags, GRD_DB *&db)
+int RdDbOpen(const char* dbPath, const char* configStr, uint32_t flags, GRD_DB*& db)
 {
     return TransferGrdErrno(GRD_DBOpen(dbPath, configStr, flags, &db));
 }
 
-int RdIndexPreload(GRD_DB *&db, const char *collectionName)
+int RdIndexPreload(GRD_DB*& db, const char* collectionName)
 {
     if (db == nullptr) {
         LOGE("[rdUtils][RdIndexPreload] db is null");
@@ -274,8 +255,8 @@ int RdIndexPreload(GRD_DB *&db, const char *collectionName)
     return TransferGrdErrno(GRD_IndexPreload(db, collectionName));
 }
 
-bool CheckRdOption(const KvStoreNbDelegate::Option &option,
-    const std::function<void(DBStatus, KvStoreNbDelegate *)> &callback)
+bool CheckRdOption(
+    const KvStoreNbDelegate::Option& option, const std::function<void(DBStatus, KvStoreNbDelegate*)>& callback)
 {
     if (option.storageEngineType != GAUSSDB_RD && option.storageEngineType != SQLITE) {
         callback(INVALID_ARGS, nullptr);

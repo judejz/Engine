@@ -21,16 +21,15 @@
 #include "plugin/codec_plugin.h"
 #include "plugin/plugin_definition.h"
 
-
 namespace {
 using namespace OHOS::Media;
 using namespace OHOS::Media::Plugins;
 using namespace G711mu;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioG711MuDecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioG711MuDecoderPlugin" };
 constexpr int SUPPORT_CHANNELS = 1;
 constexpr int SUPPORT_SAMPLE_RATE = 8000;
-constexpr int INPUT_BUFFER_SIZE_DEFAULT = 4096; // 20ms:160
+constexpr int INPUT_BUFFER_SIZE_DEFAULT = 4096;  // 20ms:160
 constexpr int OUTPUT_BUFFER_SIZE_DEFAULT = 8192; // 20ms:320
 constexpr int AUDIO_G711MU_SIGN_BIT = 0x80;
 constexpr int AVCODEC_G711MU_QUANT_MASK = 0xf;
@@ -38,13 +37,12 @@ constexpr int AVCODEC_G711MU_SHIFT = 4;
 constexpr int AVCODEC_G711MU_SEG_MASK = 0x70;
 constexpr int G711MU_LINEAR_BIAS = 0x84;
 
-
 Status RegisterAudioDecoderPlugins(const std::shared_ptr<Register>& reg)
 {
     CodecPluginDef definition;
     definition.name = std::string(OHOS::MediaAVCodec::AVCodecCodecName::AUDIO_DECODER_G711MU_NAME);
     definition.pluginType = PluginType::AUDIO_DECODER;
-    definition.rank = 100;  // 100
+    definition.rank = 100; // 100
     definition.SetCreator([](const std::string& name) -> std::shared_ptr<CodecPlugin> {
         return std::make_shared<AudioG711muDecoderPlugin>(name);
     });
@@ -65,27 +63,20 @@ Status RegisterAudioDecoderPlugins(const std::shared_ptr<Register>& reg)
 
 void UnRegisterAudioDecoderPlugin() {}
 
-PLUGIN_DEFINITION(G711muAudioDecoder, LicenseType::APACHE_V2, RegisterAudioDecoderPlugins,
-    UnRegisterAudioDecoderPlugin);
-}  // namespace
+PLUGIN_DEFINITION(
+    G711muAudioDecoder, LicenseType::APACHE_V2, RegisterAudioDecoderPlugins, UnRegisterAudioDecoderPlugin);
+} // namespace
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace G711mu {
 AudioG711muDecoderPlugin::AudioG711muDecoderPlugin(const std::string& name)
-    : CodecPlugin(std::move(name)),
-      channels_(SUPPORT_CHANNELS),
-      sampleRate_(SUPPORT_SAMPLE_RATE),
-      pts_(0),
-      maxInputSize_(INPUT_BUFFER_SIZE_DEFAULT),
-      maxOutputSize_(OUTPUT_BUFFER_SIZE_DEFAULT)
-{
-}
+    : CodecPlugin(std::move(name)), channels_(SUPPORT_CHANNELS), sampleRate_(SUPPORT_SAMPLE_RATE), pts_(0),
+      maxInputSize_(INPUT_BUFFER_SIZE_DEFAULT), maxOutputSize_(OUTPUT_BUFFER_SIZE_DEFAULT)
+{}
 
-AudioG711muDecoderPlugin::~AudioG711muDecoderPlugin()
-{
-}
+AudioG711muDecoderPlugin::~AudioG711muDecoderPlugin() {}
 
 bool AudioG711muDecoderPlugin::CheckFormat()
 {
@@ -122,7 +113,7 @@ int16_t AudioG711muDecoderPlugin::G711MuLawDecode(uint8_t muLawValue)
     uint16_t tmp;
     muLawValue = ~muLawValue;
 
-    tmp = ((muLawValue & AVCODEC_G711MU_QUANT_MASK) << 3) + G711MU_LINEAR_BIAS;  // left shift 3 bits
+    tmp = ((muLawValue & AVCODEC_G711MU_QUANT_MASK) << 3) + G711MU_LINEAR_BIAS; // left shift 3 bits
     tmp <<= (static_cast<unsigned>(muLawValue) & AVCODEC_G711MU_SEG_MASK) >> AVCODEC_G711MU_SHIFT;
 
     return ((muLawValue & AUDIO_G711MU_SIGN_BIT) ? (G711MU_LINEAR_BIAS - tmp) : (tmp - G711MU_LINEAR_BIAS));
@@ -143,9 +134,9 @@ Status AudioG711muDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer
     {
         std::lock_guard<std::mutex> lock(avMutex_);
         int32_t decodeNum = memory->GetSize() / sizeof(uint8_t);
-        uint8_t *muValueToDecode = reinterpret_cast<uint8_t *>(memory->GetAddr());
+        uint8_t* muValueToDecode = reinterpret_cast<uint8_t*>(memory->GetAddr());
         decodeResult_.clear();
-        for (int32_t i = 0; i < decodeNum ; ++i) {
+        for (int32_t i = 0; i < decodeNum; ++i) {
             decodeResult_.push_back(G711MuLawDecode(muValueToDecode[i]));
         }
         pts_ = inputBuffer->pts_;
@@ -165,7 +156,7 @@ Status AudioG711muDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer>& ou
         auto memory = outputBuffer->memory_;
         auto outSize = sizeof(int16_t) * decodeResult_.size();
 
-        memory->Write(reinterpret_cast<const uint8_t *>(decodeResult_.data()), outSize, 0);
+        memory->Write(reinterpret_cast<const uint8_t*>(decodeResult_.data()), outSize, 0);
         memory->SetSize(outSize);
         outputBuffer->pts_ = pts_;
         dataCallback_->OnOutputBufferDone(outputBuffer);
@@ -192,7 +183,7 @@ Status AudioG711muDecoderPlugin::Flush()
     return Status::OK;
 }
 
-Status AudioG711muDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &parameter)
+Status AudioG711muDecoderPlugin::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     std::lock_guard<std::mutex> lock(avMutex_);
     Status ret = Status::OK;
@@ -224,7 +215,7 @@ Status AudioG711muDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &param
     return ret;
 }
 
-Status AudioG711muDecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
+Status AudioG711muDecoderPlugin::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     std::lock_guard<std::mutex> lock(avMutex_);
     if (maxInputSize_ <= 0 || maxInputSize_ > INPUT_BUFFER_SIZE_DEFAULT) {
@@ -259,7 +250,7 @@ Status AudioG711muDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AV
     return Status::OK;
 }
 
-}  // namespace G711mu
-}  // namespace Plugins
-}  // namespace Media
-}  // namespace OHOS
+} // namespace G711mu
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

@@ -374,4 +374,4 @@ HWTEST_F(RSAnimationFractionTest, GetRepeatCallbackEnableTest001, TestSize.Level
     bool res = rsAnimationFraction.GetRepeatCallbackEnable();
     EXPECT_EQ(res, false);
 }
-}
+} // namespace OHOS::Rosen

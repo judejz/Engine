@@ -48,18 +48,17 @@ struct MuxerPlugin : public PluginBase {
 /// Muxer plugin version
 #define MUXER_API_VERSION MAKE_VERSION(MUXER_API_VERSION_MAJOR, MUXER_API_VERSION_MINOR)
 
-
 struct MuxerPluginDef : public PluginDefBase {
-    CapabilitySet inCaps;                ///< Plug-in input capability, For details, @see Capability.
-    CapabilitySet outCaps;                    ///< Plug-in output capability, For details, @see Capability.
-    PluginCreatorFunc<MuxerPlugin> creator {nullptr}; ///< Muxer plugin create function.
+    CapabilitySet inCaps;                               ///< Plug-in input capability, For details, @see Capability.
+    CapabilitySet outCaps;                              ///< Plug-in output capability, For details, @see Capability.
+    PluginCreatorFunc<MuxerPlugin> creator { nullptr }; ///< Muxer plugin create function.
     MuxerPluginDef()
     {
         apiVersion = MUXER_API_VERSION; ///< Muxer plugin version.
         pluginType = PluginType::MUXER; ///< Plugin type, MUST be MUXER.
     }
 };
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PLUGIN_INTF_MUXER_PLUGIN_H

@@ -30,20 +30,17 @@ namespace AstcEncBasedCl {
 
 #define CL_ASTC_SHARE_LIB_API
 
-enum CL_ASTC_STATUS {
-    CL_ASTC_ENC_SUCCESS = 0,
-    CL_ASTC_ENC_FAILED
-};
+enum CL_ASTC_STATUS { CL_ASTC_ENC_SUCCESS = 0, CL_ASTC_ENC_FAILED };
 
 struct ClAstcImageOption {
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
     int32_t stride = 0;
     int32_t width = 0;
     int32_t height = 0;
 };
 
 struct ClAstcObjEnc {
-    uint32_t *blockErrs_ = nullptr;
+    uint32_t* blockErrs_ = nullptr;
     size_t astcSize = 0;
     cl_mem inputImage = nullptr;
     cl_mem astcResult = nullptr;
@@ -58,16 +55,16 @@ struct ClAstcHandle {
     ClAstcObjEnc encObj;
 };
 
-CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClCreate(ClAstcHandle **handle, const std::string &clBinPath);
+CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClCreate(ClAstcHandle** handle, const std::string& clBinPath);
 
-CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClFillImage(ClAstcImageOption *imageIn, uint8_t *data,
-    int32_t stride, int32_t width, int32_t height);
+CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClFillImage(
+    ClAstcImageOption* imageIn, uint8_t* data, int32_t stride, int32_t width, int32_t height);
 
-CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClEncImage(ClAstcHandle *handle, const ClAstcImageOption *imageIn,
-    uint8_t *buffer);
+CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClEncImage(
+    ClAstcHandle* handle, const ClAstcImageOption* imageIn, uint8_t* buffer);
 
-CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClClose(ClAstcHandle *handle);
-}
-}
-}
+CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClClose(ClAstcHandle* handle);
+} // namespace AstcEncBasedCl
+} // namespace ImagePlugin
+} // namespace OHOS
 #endif

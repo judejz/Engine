@@ -29,6 +29,7 @@ public:
     {
         return blenderType_;
     }
+
 protected:
     BlenderType blenderType_;
 };

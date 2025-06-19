@@ -40,25 +40,25 @@ int64_t GetSystemTimeUs()
     return nanoTime / NANOS_IN_MICRO;
 }
 
-void VdecFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+void VdecFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     cout << "Format Changed" << endl;
 }
 
-void VdecInputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+void VdecInputDataReady(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
-    HDRCodecNdkSample *sample = static_cast<HDRCodecNdkSample *>(userData);
-    VSignal *signal = sample->decSignal;
+    HDRCodecNdkSample* sample = static_cast<HDRCodecNdkSample*>(userData);
+    VSignal* signal = sample->decSignal;
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inIdxQueue_.push(index);
     signal->inBufferQueue_.push(data);
     signal->inCond_.notify_all();
 }
 
-void VdecOutputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr,
-                         void *userData)
+void VdecOutputDataReady(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
-    HDRCodecNdkSample *sample = static_cast<HDRCodecNdkSample *>(userData);
+    HDRCodecNdkSample* sample = static_cast<HDRCodecNdkSample*>(userData);
     OH_VideoDecoder_RenderOutputData(codec, index);
     if (attr->flags & AVCODEC_BUFFER_FLAGS_EOS) {
         OH_VideoEncoder_NotifyEndOfStream(sample->venc_);
@@ -67,26 +67,26 @@ void VdecOutputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, O
     }
 }
 
-void VdecError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+void VdecError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
-    HDRCodecNdkSample *sample = static_cast<HDRCodecNdkSample *>(userData);
+    HDRCodecNdkSample* sample = static_cast<HDRCodecNdkSample*>(userData);
     sample->errorCount++;
     cout << "Error errorCode=" << errorCode << endl;
 }
 
-static void VencError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void VencError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
-    HDRCodecNdkSample *sample = static_cast<HDRCodecNdkSample *>(userData);
+    HDRCodecNdkSample* sample = static_cast<HDRCodecNdkSample*>(userData);
     sample->errorCount++;
     cout << "Error errorCode=" << errorCode << endl;
 }
 
-static void VencFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void VencFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     cout << "Format Changed" << endl;
 }
 
-static void VencInputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+static void VencInputDataReady(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
     (void)codec;
     (void)index;
@@ -94,10 +94,10 @@ static void VencInputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *d
     (void)userData;
 }
 
-static void VencOutputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr,
-                                void *userData)
+static void VencOutputDataReady(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
-    HDRCodecNdkSample *sample = static_cast<HDRCodecNdkSample*>(userData);
+    HDRCodecNdkSample* sample = static_cast<HDRCodecNdkSample*>(userData);
     OH_VideoEncoder_FreeOutputData(codec, index);
     if (attr->flags & AVCODEC_BUFFER_FLAGS_EOS) {
         g_isRunning.store(false);
@@ -107,19 +107,19 @@ static void VencOutputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *
     }
 }
 
-static void clearIntqueue(std::queue<uint32_t> &q)
+static void clearIntqueue(std::queue<uint32_t>& q)
 {
     std::queue<uint32_t> empty;
     swap(empty, q);
 }
 
-static int32_t SendData(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data)
+static int32_t SendData(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data)
 {
     uint32_t bufferSize = 0;
     int32_t result = 0;
     OH_AVCodecBufferAttr attr;
     static bool isFirstFrame = true;
-    (void)inFile_->read(reinterpret_cast<char *>(&bufferSize), sizeof(uint32_t));
+    (void)inFile_->read(reinterpret_cast<char*>(&bufferSize), sizeof(uint32_t));
     if (inFile_->eof()) {
         attr.flags = AVCODEC_BUFFER_FLAGS_EOS;
         attr.offset = 0;
@@ -133,17 +133,17 @@ static int32_t SendData(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data)
         attr.flags = AVCODEC_BUFFER_FLAGS_NONE;
     }
     int32_t size = OH_AVMemory_GetSize(data);
-    uint8_t *avBuffer = OH_AVMemory_GetAddr(data);
+    uint8_t* avBuffer = OH_AVMemory_GetAddr(data);
     if (avBuffer == nullptr) {
         return 0;
     }
-    uint8_t *fileBuffer = new uint8_t[bufferSize];
+    uint8_t* fileBuffer = new uint8_t[bufferSize];
     if (fileBuffer == nullptr) {
         cout << "Fatal: no memory" << endl;
         delete[] fileBuffer;
         return 0;
     }
-    (void)inFile_->read(reinterpret_cast<char *>(fileBuffer), bufferSize);
+    (void)inFile_->read(reinterpret_cast<char*>(fileBuffer), bufferSize);
     if (memcpy_s(avBuffer, size, fileBuffer, bufferSize) != EOK) {
         delete[] fileBuffer;
         cout << "Fatal: memcpy fail" << endl;
@@ -160,7 +160,7 @@ static int32_t SendData(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data)
     return 0;
 }
 
-static int32_t RepeatCallStartFlush(HDRCodecNdkSample *sample)
+static int32_t RepeatCallStartFlush(HDRCodecNdkSample* sample)
 {
     int32_t ret = 0;
     sample->REPEAT_START_FLUSH_BEFORE_EOS--;
@@ -184,7 +184,7 @@ static int32_t RepeatCallStartFlush(HDRCodecNdkSample *sample)
     return 0;
 }
 
-static int32_t RepeatCallStartStop(HDRCodecNdkSample *sample)
+static int32_t RepeatCallStartStop(HDRCodecNdkSample* sample)
 {
     int32_t ret = 0;
     sample->REPEAT_START_STOP_BEFORE_EOS--;
@@ -208,7 +208,7 @@ static int32_t RepeatCallStartStop(HDRCodecNdkSample *sample)
     return 0;
 }
 
-static int32_t RepeatCallStartFlushStop(HDRCodecNdkSample *sample)
+static int32_t RepeatCallStartFlushStop(HDRCodecNdkSample* sample)
 {
     int32_t ret = 0;
     sample->REPEAT_START_FLUSH_STOP_BEFORE_EOS--;
@@ -239,11 +239,9 @@ static int32_t RepeatCallStartFlushStop(HDRCodecNdkSample *sample)
     }
     return 0;
 }
-}
+} // namespace
 
-HDRCodecNdkSample::~HDRCodecNdkSample()
-{
-}
+HDRCodecNdkSample::~HDRCodecNdkSample() {}
 
 int32_t HDRCodecNdkSample::CreateCodec()
 {
@@ -267,7 +265,7 @@ void HDRCodecNdkSample::FlushBuffer()
 {
     unique_lock<mutex> decInLock(decSignal->inMutex_);
     clearIntqueue(decSignal->inIdxQueue_);
-    std::queue<OH_AVMemory *>empty;
+    std::queue<OH_AVMemory*> empty;
     swap(empty, decSignal->inBufferQueue_);
     decSignal->inCond_.notify_all();
     decInLock.unlock();
@@ -325,7 +323,7 @@ void HDRCodecNdkSample::InputFunc()
 
 int32_t HDRCodecNdkSample::Configure()
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (format == nullptr) {
         cout << "Fatal: Failed to create format" << endl;
         return AV_ERR_UNKNOWN;
@@ -378,9 +376,9 @@ int32_t HDRCodecNdkSample::ReConfigure()
         return ret;
     }
     FlushBuffer();
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (format == nullptr) {
-        cout<< "Fatal: Failed to create format" << endl;
+        cout << "Fatal: Failed to create format" << endl;
         return AV_ERR_UNKNOWN;
     }
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH);
@@ -468,9 +466,7 @@ void HDRCodecNdkSample::WaitForEos()
 {
     std::mutex mtx;
     unique_lock<mutex> lock(mtx);
-    g_cv.wait(lock, []() {
-        return !(g_isRunning.load());
-    });
+    g_cv.wait(lock, []() { return !(g_isRunning.load()); });
     inputLoop_->join();
     OH_VideoDecoder_Stop(vdec_);
     OH_VideoEncoder_Stop(venc_);

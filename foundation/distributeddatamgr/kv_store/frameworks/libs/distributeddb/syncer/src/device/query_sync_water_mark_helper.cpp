@@ -25,15 +25,13 @@
 
 namespace DistributedDB {
 namespace {
-    const uint32_t MAX_STORE_ITEMS = 100000;
-    // WaterMark Version
-    constexpr uint32_t QUERY_WATERMARK_VERSION_CURRENT = SOFTWARE_VERSION_RELEASE_6_0;
-    constexpr uint32_t DELETE_WATERMARK_VERSION_CURRENT = SOFTWARE_VERSION_RELEASE_3_0;
-}
+const uint32_t MAX_STORE_ITEMS = 100000;
+// WaterMark Version
+constexpr uint32_t QUERY_WATERMARK_VERSION_CURRENT = SOFTWARE_VERSION_RELEASE_6_0;
+constexpr uint32_t DELETE_WATERMARK_VERSION_CURRENT = SOFTWARE_VERSION_RELEASE_3_0;
+} // namespace
 
-QuerySyncWaterMarkHelper::QuerySyncWaterMarkHelper()
-    : storage_(nullptr)
-{}
+QuerySyncWaterMarkHelper::QuerySyncWaterMarkHelper() : storage_(nullptr) {}
 
 QuerySyncWaterMarkHelper::~QuerySyncWaterMarkHelper()
 {
@@ -43,7 +41,7 @@ QuerySyncWaterMarkHelper::~QuerySyncWaterMarkHelper()
     deviceIdToHashDeleteSyncIdMap_.clear();
 }
 
-int QuerySyncWaterMarkHelper::GetMetadataFromDb(const std::vector<uint8_t> &key, std::vector<uint8_t> &outValue)
+int QuerySyncWaterMarkHelper::GetMetadataFromDb(const std::vector<uint8_t>& key, std::vector<uint8_t>& outValue)
 {
     if (storage_ == nullptr) {
         return -E_INVALID_DB;
@@ -51,7 +49,7 @@ int QuerySyncWaterMarkHelper::GetMetadataFromDb(const std::vector<uint8_t> &key,
     return storage_->GetMetaData(key, outValue);
 }
 
-int QuerySyncWaterMarkHelper::SetMetadataToDb(const std::vector<uint8_t> &key, const std::vector<uint8_t> &inValue)
+int QuerySyncWaterMarkHelper::SetMetadataToDb(const std::vector<uint8_t>& key, const std::vector<uint8_t>& inValue)
 {
     if (storage_ == nullptr) {
         return -E_INVALID_DB;
@@ -59,7 +57,7 @@ int QuerySyncWaterMarkHelper::SetMetadataToDb(const std::vector<uint8_t> &key, c
     return storage_->PutMetaData(key, inValue, false);
 }
 
-int QuerySyncWaterMarkHelper::DeleteMetaDataFromDB(const std::vector<Key> &keys) const
+int QuerySyncWaterMarkHelper::DeleteMetaDataFromDB(const std::vector<Key>& keys) const
 {
     if (storage_ == nullptr) {
         return -E_INVALID_DB;
@@ -67,13 +65,13 @@ int QuerySyncWaterMarkHelper::DeleteMetaDataFromDB(const std::vector<Key> &keys)
     return storage_->DeleteMetaData(keys);
 }
 
-int QuerySyncWaterMarkHelper::Initialize(ISyncInterface *storage)
+int QuerySyncWaterMarkHelper::Initialize(ISyncInterface* storage)
 {
     storage_ = storage;
     return E_OK;
 }
 
-int QuerySyncWaterMarkHelper::LoadDeleteSyncDataToCache(const Key &deleteWaterMarkKey)
+int QuerySyncWaterMarkHelper::LoadDeleteSyncDataToCache(const Key& deleteWaterMarkKey)
 {
     std::vector<uint8_t> value;
     int errCode = GetMetadataFromDb(deleteWaterMarkKey, value);
@@ -91,8 +89,7 @@ int QuerySyncWaterMarkHelper::LoadDeleteSyncDataToCache(const Key &deleteWaterMa
     return errCode;
 }
 
-int QuerySyncWaterMarkHelper::GetQueryWaterMarkInCacheAndDb(const std::string &cacheKey,
-    QueryWaterMark &queryWaterMark)
+int QuerySyncWaterMarkHelper::GetQueryWaterMarkInCacheAndDb(const std::string& cacheKey, QueryWaterMark& queryWaterMark)
 {
     // first get from cache_
     int errCode = querySyncCache_.Get(cacheKey, queryWaterMark);
@@ -118,24 +115,24 @@ int QuerySyncWaterMarkHelper::GetQueryWaterMarkInCacheAndDb(const std::string &c
     return errCode;
 }
 
-int QuerySyncWaterMarkHelper::GetQueryWaterMark(const std::string &queryIdentify, const std::string &deviceId,
-    QueryWaterMark &queryWaterMark)
+int QuerySyncWaterMarkHelper::GetQueryWaterMark(
+    const std::string& queryIdentify, const std::string& deviceId, QueryWaterMark& queryWaterMark)
 {
     std::string cacheKey = GetHashQuerySyncDeviceId(deviceId, queryIdentify);
     std::lock_guard<std::mutex> autoLock(queryWaterMarkLock_);
     return GetQueryWaterMarkInCacheAndDb(cacheKey, queryWaterMark);
 }
 
-int QuerySyncWaterMarkHelper::SetRecvQueryWaterMark(const std::string &queryIdentify,
-    const std::string &deviceId, const WaterMark &waterMark)
+int QuerySyncWaterMarkHelper::SetRecvQueryWaterMark(
+    const std::string& queryIdentify, const std::string& deviceId, const WaterMark& waterMark)
 {
     std::string cacheKey = GetHashQuerySyncDeviceId(deviceId, queryIdentify);
     std::lock_guard<std::mutex> autoLock(queryWaterMarkLock_);
     return SetRecvQueryWaterMarkWithoutLock(cacheKey, waterMark);
 }
 
-int QuerySyncWaterMarkHelper::SetLastQueryTime(const std::string &queryIdentify,
-    const std::string &deviceId, const Timestamp &timestamp)
+int QuerySyncWaterMarkHelper::SetLastQueryTime(
+    const std::string& queryIdentify, const std::string& deviceId, const Timestamp& timestamp)
 {
     std::string cacheKey = GetHashQuerySyncDeviceId(deviceId, queryIdentify);
     std::lock_guard<std::mutex> autoLock(queryWaterMarkLock_);
@@ -148,8 +145,7 @@ int QuerySyncWaterMarkHelper::SetLastQueryTime(const std::string &queryIdentify,
     return UpdateCacheAndSave(cacheKey, queryWaterMark);
 }
 
-int QuerySyncWaterMarkHelper::SetRecvQueryWaterMarkWithoutLock(const std::string &cacheKey,
-    const WaterMark &waterMark)
+int QuerySyncWaterMarkHelper::SetRecvQueryWaterMarkWithoutLock(const std::string& cacheKey, const WaterMark& waterMark)
 {
     QueryWaterMark queryWaterMark;
     int errCode = GetQueryWaterMarkInCacheAndDb(cacheKey, queryWaterMark);
@@ -160,8 +156,8 @@ int QuerySyncWaterMarkHelper::SetRecvQueryWaterMarkWithoutLock(const std::string
     return UpdateCacheAndSave(cacheKey, queryWaterMark);
 }
 
-int QuerySyncWaterMarkHelper::SetSendQueryWaterMark(const std::string &queryIdentify,
-    const std::string &deviceId, const WaterMark &waterMark)
+int QuerySyncWaterMarkHelper::SetSendQueryWaterMark(
+    const std::string& queryIdentify, const std::string& deviceId, const WaterMark& waterMark)
 {
     std::string cacheKey = GetHashQuerySyncDeviceId(deviceId, queryIdentify);
     QueryWaterMark queryWaterMark;
@@ -174,8 +170,7 @@ int QuerySyncWaterMarkHelper::SetSendQueryWaterMark(const std::string &queryIden
     return UpdateCacheAndSave(cacheKey, queryWaterMark);
 }
 
-int QuerySyncWaterMarkHelper::UpdateCacheAndSave(const std::string &cacheKey,
-    QueryWaterMark &queryWaterMark)
+int QuerySyncWaterMarkHelper::UpdateCacheAndSave(const std::string& cacheKey, QueryWaterMark& queryWaterMark)
 {
     // update lastUsedTime
     int errCode = OS::GetCurrentSysTimeInMicrosecond(queryWaterMark.lastUsedTime);
@@ -191,7 +186,7 @@ int QuerySyncWaterMarkHelper::UpdateCacheAndSave(const std::string &cacheKey,
     return errCode;
 }
 
-int QuerySyncWaterMarkHelper::PutQueryWaterMarkToDB(const DeviceID &dbKeyString, QueryWaterMark &queryWaterMark)
+int QuerySyncWaterMarkHelper::PutQueryWaterMarkToDB(const DeviceID& dbKeyString, QueryWaterMark& queryWaterMark)
 {
     int errCode = OS::GetCurrentSysTimeInMicrosecond(queryWaterMark.lastUsedTime);
     if (errCode != E_OK) {
@@ -201,7 +196,7 @@ int QuerySyncWaterMarkHelper::PutQueryWaterMarkToDB(const DeviceID &dbKeyString,
     return SaveQueryWaterMarkToDB(dbKeyString, queryWaterMark);
 }
 
-int QuerySyncWaterMarkHelper::SaveQueryWaterMarkToDB(const DeviceID &dbKeyString, const QueryWaterMark &queryWaterMark)
+int QuerySyncWaterMarkHelper::SaveQueryWaterMarkToDB(const DeviceID& dbKeyString, const QueryWaterMark& queryWaterMark)
 {
     // serialize value
     Value dbValue;
@@ -220,7 +215,7 @@ int QuerySyncWaterMarkHelper::SaveQueryWaterMarkToDB(const DeviceID &dbKeyString
     return errCode;
 }
 
-int QuerySyncWaterMarkHelper::GetQueryWaterMarkFromDB(const DeviceID &dbKeyString, QueryWaterMark &queryWaterMark)
+int QuerySyncWaterMarkHelper::GetQueryWaterMarkFromDB(const DeviceID& dbKeyString, QueryWaterMark& queryWaterMark)
 {
     // serialize key
     Key dbKey;
@@ -234,7 +229,7 @@ int QuerySyncWaterMarkHelper::GetQueryWaterMarkFromDB(const DeviceID &dbKeyStrin
     return DeSerializeQueryWaterMark(dbValue, queryWaterMark);
 }
 
-int QuerySyncWaterMarkHelper::SerializeQueryWaterMark(const QueryWaterMark &queryWaterMark, Value &outValue)
+int QuerySyncWaterMarkHelper::SerializeQueryWaterMark(const QueryWaterMark& queryWaterMark, Value& outValue)
 {
     uint64_t length = CalculateQueryWaterMarkSize(queryWaterMark);
     outValue.resize(length);
@@ -253,9 +248,9 @@ int QuerySyncWaterMarkHelper::SerializeQueryWaterMark(const QueryWaterMark &quer
     return E_OK;
 }
 
-int QuerySyncWaterMarkHelper::DeSerializeQueryWaterMark(const Value &dbQueryWaterMark, QueryWaterMark &queryWaterMark)
+int QuerySyncWaterMarkHelper::DeSerializeQueryWaterMark(const Value& dbQueryWaterMark, QueryWaterMark& queryWaterMark)
 {
-    Parcel parcel(const_cast<uint8_t *>(dbQueryWaterMark.data()), dbQueryWaterMark.size());
+    Parcel parcel(const_cast<uint8_t*>(dbQueryWaterMark.data()), dbQueryWaterMark.size());
     parcel.ReadUInt32(queryWaterMark.version);
     parcel.EightByteAlign();
     parcel.ReadUInt64(queryWaterMark.sendWaterMark);
@@ -272,7 +267,7 @@ int QuerySyncWaterMarkHelper::DeSerializeQueryWaterMark(const Value &dbQueryWate
     return E_OK;
 }
 
-uint64_t QuerySyncWaterMarkHelper::CalculateQueryWaterMarkSize(const QueryWaterMark &queryWaterMark)
+uint64_t QuerySyncWaterMarkHelper::CalculateQueryWaterMarkSize(const QueryWaterMark& queryWaterMark)
 {
     uint64_t length = Parcel::GetUInt32Len(); // version
     length = Parcel::GetEightByteAlign(length);
@@ -284,7 +279,7 @@ uint64_t QuerySyncWaterMarkHelper::CalculateQueryWaterMarkSize(const QueryWaterM
     return length;
 }
 
-DeviceID QuerySyncWaterMarkHelper::GetHashQuerySyncDeviceId(const DeviceID &deviceId, const DeviceID &queryId)
+DeviceID QuerySyncWaterMarkHelper::GetHashQuerySyncDeviceId(const DeviceID& deviceId, const DeviceID& queryId)
 {
     std::lock_guard<std::mutex> autoLock(queryWaterMarkLock_);
     DeviceID hashQuerySyncId;
@@ -298,7 +293,7 @@ DeviceID QuerySyncWaterMarkHelper::GetHashQuerySyncDeviceId(const DeviceID &devi
     return hashQuerySyncId;
 }
 
-int QuerySyncWaterMarkHelper::GetDeleteSyncWaterMark(const std::string &deviceId, DeleteWaterMark &deleteWaterMark)
+int QuerySyncWaterMarkHelper::GetDeleteSyncWaterMark(const std::string& deviceId, DeleteWaterMark& deleteWaterMark)
 {
     std::string hashId = GetHashDeleteSyncDeviceId(deviceId);
     // lock prevent different thread visit deleteSyncCache_
@@ -306,7 +301,7 @@ int QuerySyncWaterMarkHelper::GetDeleteSyncWaterMark(const std::string &deviceId
     return GetDeleteWaterMarkFromCache(hashId, deleteWaterMark);
 }
 
-int QuerySyncWaterMarkHelper::SetSendDeleteSyncWaterMark(const DeviceID &deviceId, const WaterMark &waterMark)
+int QuerySyncWaterMarkHelper::SetSendDeleteSyncWaterMark(const DeviceID& deviceId, const WaterMark& waterMark)
 {
     std::string hashId = GetHashDeleteSyncDeviceId(deviceId);
     DeleteWaterMark deleteWaterMark;
@@ -320,8 +315,8 @@ int QuerySyncWaterMarkHelper::SetSendDeleteSyncWaterMark(const DeviceID &deviceI
     return UpdateDeleteSyncCacheAndSave(hashId, deleteWaterMark);
 }
 
-int QuerySyncWaterMarkHelper::SetRecvDeleteSyncWaterMark(const DeviceID &deviceId, const WaterMark &waterMark,
-    bool isNeedHash)
+int QuerySyncWaterMarkHelper::SetRecvDeleteSyncWaterMark(
+    const DeviceID& deviceId, const WaterMark& waterMark, bool isNeedHash)
 {
     std::string hashId = GetHashDeleteSyncDeviceId(deviceId, isNeedHash);
     DeleteWaterMark deleteWaterMark;
@@ -335,8 +330,8 @@ int QuerySyncWaterMarkHelper::SetRecvDeleteSyncWaterMark(const DeviceID &deviceI
     return UpdateDeleteSyncCacheAndSave(hashId, deleteWaterMark);
 }
 
-int QuerySyncWaterMarkHelper::UpdateDeleteSyncCacheAndSave(const std::string &dbKey,
-    const DeleteWaterMark &deleteWaterMark)
+int QuerySyncWaterMarkHelper::UpdateDeleteSyncCacheAndSave(
+    const std::string& dbKey, const DeleteWaterMark& deleteWaterMark)
 {
     // save db first
     int errCode = SaveDeleteWaterMarkToDB(dbKey, deleteWaterMark);
@@ -348,8 +343,8 @@ int QuerySyncWaterMarkHelper::UpdateDeleteSyncCacheAndSave(const std::string &db
     return errCode;
 }
 
-int QuerySyncWaterMarkHelper::GetDeleteWaterMarkFromCache(const DeviceID &hashDeviceId,
-    DeleteWaterMark &deleteWaterMark)
+int QuerySyncWaterMarkHelper::GetDeleteWaterMarkFromCache(
+    const DeviceID& hashDeviceId, DeleteWaterMark& deleteWaterMark)
 {
     // if not found
     if (deleteSyncCache_.find(hashDeviceId) == deleteSyncCache_.end()) {
@@ -371,8 +366,7 @@ int QuerySyncWaterMarkHelper::GetDeleteWaterMarkFromCache(const DeviceID &hashDe
     return E_OK;
 }
 
-int QuerySyncWaterMarkHelper::GetDeleteWaterMarkFromDB(const DeviceID &hashDeviceId,
-    DeleteWaterMark &deleteWaterMark)
+int QuerySyncWaterMarkHelper::GetDeleteWaterMarkFromDB(const DeviceID& hashDeviceId, DeleteWaterMark& deleteWaterMark)
 {
     Key dbKey;
     DBCommon::StringToVector(hashDeviceId, dbKey);
@@ -386,8 +380,8 @@ int QuerySyncWaterMarkHelper::GetDeleteWaterMarkFromDB(const DeviceID &hashDevic
     return DeSerializeDeleteWaterMark(dbValue, deleteWaterMark);
 }
 
-int QuerySyncWaterMarkHelper::SaveDeleteWaterMarkToDB(const DeviceID &hashDeviceId,
-    const DeleteWaterMark &deleteWaterMark)
+int QuerySyncWaterMarkHelper::SaveDeleteWaterMarkToDB(
+    const DeviceID& hashDeviceId, const DeleteWaterMark& deleteWaterMark)
 {
     // serialize value
     Value dbValue;
@@ -405,13 +399,13 @@ int QuerySyncWaterMarkHelper::SaveDeleteWaterMarkToDB(const DeviceID &hashDevice
     return errCode;
 }
 
-DeviceID QuerySyncWaterMarkHelper::GetHashDeleteSyncDeviceId(const DeviceID &deviceId, bool isNeedHash)
+DeviceID QuerySyncWaterMarkHelper::GetHashDeleteSyncDeviceId(const DeviceID& deviceId, bool isNeedHash)
 {
     DeviceID hashDeleteSyncId;
     std::lock_guard<std::mutex> autoLock(deleteSyncLock_);
     if (deviceIdToHashDeleteSyncIdMap_.count(deviceId) == 0) {
-        hashDeleteSyncId = DBConstant::DELETE_SYNC_PREFIX_KEY +
-            (isNeedHash ? DBCommon::TransferHashString(deviceId) : deviceId);
+        hashDeleteSyncId =
+            DBConstant::DELETE_SYNC_PREFIX_KEY + (isNeedHash ? DBCommon::TransferHashString(deviceId) : deviceId);
         deviceIdToHashDeleteSyncIdMap_.insert(std::pair<DeviceID, DeviceID>(deviceId, hashDeleteSyncId));
     } else {
         hashDeleteSyncId = deviceIdToHashDeleteSyncIdMap_[deviceId];
@@ -419,8 +413,8 @@ DeviceID QuerySyncWaterMarkHelper::GetHashDeleteSyncDeviceId(const DeviceID &dev
     return hashDeleteSyncId;
 }
 
-int QuerySyncWaterMarkHelper::SerializeDeleteWaterMark(const DeleteWaterMark &deleteWaterMark,
-    std::vector<uint8_t> &outValue)
+int QuerySyncWaterMarkHelper::SerializeDeleteWaterMark(
+    const DeleteWaterMark& deleteWaterMark, std::vector<uint8_t>& outValue)
 {
     uint64_t length = CalculateDeleteWaterMarkSize();
     outValue.resize(length);
@@ -436,10 +430,10 @@ int QuerySyncWaterMarkHelper::SerializeDeleteWaterMark(const DeleteWaterMark &de
     return E_OK;
 }
 
-int QuerySyncWaterMarkHelper::DeSerializeDeleteWaterMark(const std::vector<uint8_t> &inValue,
-    DeleteWaterMark &deleteWaterMark)
+int QuerySyncWaterMarkHelper::DeSerializeDeleteWaterMark(
+    const std::vector<uint8_t>& inValue, DeleteWaterMark& deleteWaterMark)
 {
-    Parcel parcel(const_cast<uint8_t *>(inValue.data()), inValue.size());
+    Parcel parcel(const_cast<uint8_t*>(inValue.data()), inValue.size());
     parcel.ReadUInt32(deleteWaterMark.version);
     parcel.EightByteAlign();
     parcel.ReadUInt64(deleteWaterMark.sendWaterMark);
@@ -470,7 +464,7 @@ std::string QuerySyncWaterMarkHelper::GetDeleteSyncPrefixKey()
     return DBConstant::DELETE_SYNC_PREFIX_KEY;
 }
 
-int QuerySyncWaterMarkHelper::RemoveLeastUsedQuerySyncItems(const std::vector<Key> &querySyncIds)
+int QuerySyncWaterMarkHelper::RemoveLeastUsedQuerySyncItems(const std::vector<Key>& querySyncIds)
 {
     if (querySyncIds.size() < MAX_STORE_ITEMS) {
         return E_OK;
@@ -478,7 +472,7 @@ int QuerySyncWaterMarkHelper::RemoveLeastUsedQuerySyncItems(const std::vector<Ke
     std::vector<std::pair<std::string, Timestamp>> allItems;
     std::map<std::string, std::vector<uint8_t>> idMap;
     std::vector<std::vector<uint8_t>> waitToRemove;
-    for (const auto &id : querySyncIds) {
+    for (const auto& id : querySyncIds) {
         Value value;
         int errCode = GetMetadataFromDb(id, value);
         if (errCode != E_OK) {
@@ -492,7 +486,7 @@ int QuerySyncWaterMarkHelper::RemoveLeastUsedQuerySyncItems(const std::vector<Ke
             waitToRemove.push_back(id);
             continue; // may be this failure cause by wrong data
         }
-        idMap.insert({queryKey, id});
+        idMap.insert({ queryKey, id });
         allItems.emplace_back(queryKey, queryWaterMark.lastUsedTime);
     }
     // we only remove broken data below
@@ -506,7 +500,7 @@ int QuerySyncWaterMarkHelper::RemoveLeastUsedQuerySyncItems(const std::vector<Ke
     uint32_t removeCount = allItems.size() - MAX_STORE_ITEMS - waitToRemove.size();
     // quick select the k_th least used
     std::nth_element(allItems.begin(), allItems.begin() + removeCount, allItems.end(),
-        [](const std::pair<std::string, Timestamp> &w1, const std::pair<std::string, Timestamp> &w2) {
+        [](const std::pair<std::string, Timestamp>& w1, const std::pair<std::string, Timestamp>& w2) {
             return w1.second < w2.second;
         });
     for (uint32_t i = 0; i < removeCount; ++i) {
@@ -516,13 +510,13 @@ int QuerySyncWaterMarkHelper::RemoveLeastUsedQuerySyncItems(const std::vector<Ke
     return DeleteMetaDataFromDB(waitToRemove);
 }
 
-int QuerySyncWaterMarkHelper::ResetRecvQueryWaterMark(const DeviceID &deviceId, const std::string &tableName,
-    bool isNeedHash)
+int QuerySyncWaterMarkHelper::ResetRecvQueryWaterMark(
+    const DeviceID& deviceId, const std::string& tableName, bool isNeedHash)
 {
     // lock prevent other thread modify queryWaterMark at this moment
     std::lock_guard<std::mutex> autoLock(queryWaterMarkLock_);
-    std::string prefixKeyStr = DBConstant::QUERY_SYNC_PREFIX_KEY +
-        (isNeedHash ? DBCommon::TransferHashString(deviceId) : deviceId);
+    std::string prefixKeyStr =
+        DBConstant::QUERY_SYNC_PREFIX_KEY + (isNeedHash ? DBCommon::TransferHashString(deviceId) : deviceId);
     if (!tableName.empty()) {
         std::string hashTableName = DBCommon::TransferHashString(tableName);
         std::string hexTableName = DBCommon::TransferStringToHex(hashTableName);
@@ -541,4 +535,4 @@ int QuerySyncWaterMarkHelper::ResetRecvQueryWaterMark(const DeviceID &deviceId, 
     querySyncCache_.RemoveWithPrefixKey(prefixKeyStr);
     return E_OK;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB

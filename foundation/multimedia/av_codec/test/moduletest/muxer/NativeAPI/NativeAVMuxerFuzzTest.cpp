@@ -24,30 +24,29 @@ using namespace testing::ext;
 using namespace OHOS;
 using namespace OHOS::MediaAVCodec;
 
-
 namespace {
-    class NativeAVMuxerFuzzTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class NativeAVMuxerFuzzTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void NativeAVMuxerFuzzTest::SetUpTestCase() {}
-    void NativeAVMuxerFuzzTest::TearDownTestCase() {}
-    void NativeAVMuxerFuzzTest::SetUp() {}
-    void NativeAVMuxerFuzzTest::TearDown() {}
+void NativeAVMuxerFuzzTest::SetUpTestCase() {}
+void NativeAVMuxerFuzzTest::TearDownTestCase() {}
+void NativeAVMuxerFuzzTest::SetUp() {}
+void NativeAVMuxerFuzzTest::TearDown() {}
 
-    constexpr int FUZZ_TEST_NUM = 1000000;
-    constexpr int AUDIO_PTS_ADD = 21;
+constexpr int FUZZ_TEST_NUM = 1000000;
+constexpr int AUDIO_PTS_ADD = 21;
 
-    int32_t getIntRand()
-    {
-        int32_t data = -10000 + rand() % 20001;
-        return data;
-    }
+int32_t getIntRand()
+{
+    int32_t data = -10000 + rand() % 20001;
+    return data;
 }
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_001
@@ -76,7 +75,6 @@ HWTEST_F(NativeAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_001, TestSize.Le
 
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_002
@@ -108,7 +106,6 @@ HWTEST_F(NativeAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_002, TestSize.Le
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_003
  * @tc.name      : OH_AVMuxer_AddTrack
@@ -125,7 +122,7 @@ HWTEST_F(NativeAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_003, TestSize.Le
     OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
-    string mimeType[] = {"audio/mp4a-latm", "audio/mpeg", "video/avc", "video/mp4v-es"};
+    string mimeType[] = { "audio/mp4a-latm", "audio/mpeg", "video/avc", "video/mp4v-es" };
     OH_AVFormat* trackFormat = OH_AVFormat_Create();
     int32_t trackId;
     OH_AVErrCode ret;
@@ -156,7 +153,6 @@ HWTEST_F(NativeAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_003, TestSize.Le
     muxerDemo->NativeDestroy(handle);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_004
@@ -221,7 +217,6 @@ HWTEST_F(NativeAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_004, TestSize.Le
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_005
  * @tc.name      : WriteSampleBuffer
@@ -240,9 +235,8 @@ HWTEST_F(NativeAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_005, TestSize.Le
     string test_value = "";
 
     OH_AVFormat* trackFormat = OH_AVFormat_Create();
-    string mimeType[] = {
-        "audio/mp4a-latm", "audio/mpeg", "video/avc", "video/mp4v-es","image/jpeg", "image/png", "image/bmp"
-    };
+    string mimeType[] = { "audio/mp4a-latm", "audio/mpeg", "video/avc", "video/mp4v-es", "image/jpeg", "image/png",
+        "image/bmp" };
 
     int32_t trackId;
     OH_AVErrCode ret;

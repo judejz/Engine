@@ -11,7 +11,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
-*/
+ */
 
 #include <gtest/gtest.h>
 #include <sys/stat.h>
@@ -47,7 +47,7 @@ public:
     void InsertJobDates();
     void InsertEmpDates();
     void InsertSalarygradeDates();
-    int ResultSize(std::shared_ptr<ResultSet> &resultSet);
+    int ResultSize(std::shared_ptr<ResultSet>& resultSet);
 
     static const std::string DATABASE_NAME;
 
@@ -73,16 +73,16 @@ const std::string CREATE_TABLE_SALARYGRADE_SQL =
 
 class PredicateJoinBTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
 };
 
-int PredicateJoinBTestOpenCallback::OnCreate(RdbStore &store)
+int PredicateJoinBTestOpenCallback::OnCreate(RdbStore& store)
 {
     return E_OK;
 }
 
-int PredicateJoinBTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int PredicateJoinBTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -92,9 +92,7 @@ void RdbStorePredicateJoinBTest::SetUpTestCase(void)
     RdbHelper::DeleteRdbStore(RdbStorePredicateJoinBTest::DATABASE_NAME);
 }
 
-void RdbStorePredicateJoinBTest::TearDownTestCase(void)
-{
-}
+void RdbStorePredicateJoinBTest::TearDownTestCase(void) {}
 
 void RdbStorePredicateJoinBTest::SetUp(void)
 {
@@ -233,7 +231,7 @@ void RdbStorePredicateJoinBTest::InsertSalarygradeDates()
     store_->Insert(id, "salarygrade", values);
 }
 
-int RdbStorePredicateJoinBTest::ResultSize(std::shared_ptr<ResultSet> &resultSet)
+int RdbStorePredicateJoinBTest::ResultSize(std::shared_ptr<ResultSet>& resultSet)
 {
     if (resultSet->GoToFirstRow() != E_OK) {
         return 0;

@@ -38,7 +38,7 @@ using namespace OHOS::ImageSourceUtil;
 
 namespace OHOS {
 namespace Multimedia {
-static constexpr uint32_t DEFAULT_DELAY_UTIME = 10000;  // 10 ms.
+static constexpr uint32_t DEFAULT_DELAY_UTIME = 10000; // 10 ms.
 static const std::string IMAGE_INPUT_WEBP_PATH = "/data/local/tmp/image/test_large.webp";
 static const std::string IMAGE_INPUT_HW_JPEG_PATH = "/data/local/tmp/image/test_hw.jpg";
 static const std::string IMAGE_OUTPUT_JPEG_FILE_PATH = "/data/test/test_webp_file.jpg";
@@ -187,7 +187,7 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode005, TestSize.Level3)
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
     ASSERT_EQ(ret, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     ret = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
@@ -272,7 +272,7 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode007, TestSize.Level3)
     size_t bufferSize = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
     ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     fileRet = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
@@ -374,7 +374,7 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode009, TestSize.Level3)
     size_t bufferSize = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
     ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     fileRet = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
@@ -444,7 +444,7 @@ HWTEST_F(ImageSourceWebpTest, WebpImageDecode010, TestSize.Level3)
     size_t bufferSize = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_WEBP_PATH, bufferSize);
     ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     fileRet = ReadFileToBuffer(IMAGE_INPUT_WEBP_PATH, buffer, bufferSize);
     ASSERT_EQ(fileRet, true);

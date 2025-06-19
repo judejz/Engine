@@ -32,13 +32,13 @@ NetSupplierCallbackStub::NetSupplierCallbackStub()
 
 NetSupplierCallbackStub::~NetSupplierCallbackStub() {}
 
-void NetSupplierCallbackStub::RegisterSupplierCallbackImpl(const sptr<NetSupplierCallbackBase> &callback)
+void NetSupplierCallbackStub::RegisterSupplierCallbackImpl(const sptr<NetSupplierCallbackBase>& callback)
 {
     callback_ = callback;
 }
 
-int32_t NetSupplierCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                                 MessageOption &option)
+int32_t NetSupplierCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETMGR_LOG_D("Net supplier callback stub call start, code:[%{public}d]", code);
     std::u16string myDescripter = NetSupplierCallbackStub::GetDescriptor();
@@ -60,7 +60,7 @@ int32_t NetSupplierCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &d
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetSupplierCallbackStub::OnRequestNetwork(MessageParcel &data, MessageParcel &reply)
+int32_t NetSupplierCallbackStub::OnRequestNetwork(MessageParcel& data, MessageParcel& reply)
 {
     std::string ident;
     std::set<NetCap> netCaps;
@@ -107,7 +107,7 @@ int32_t NetSupplierCallbackStub::OnRequestNetwork(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetSupplierCallbackStub::OnReleaseNetwork(MessageParcel &data, MessageParcel &reply)
+int32_t NetSupplierCallbackStub::OnReleaseNetwork(MessageParcel& data, MessageParcel& reply)
 {
     std::string ident;
     std::set<NetCap> netCaps;
@@ -130,8 +130,8 @@ int32_t NetSupplierCallbackStub::OnReleaseNetwork(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetSupplierCallbackStub::RequestNetwork(const std::string &ident, const std::set<NetCap> &netCaps,
-    const NetRequest &netrequest)
+int32_t NetSupplierCallbackStub::RequestNetwork(
+    const std::string& ident, const std::set<NetCap>& netCaps, const NetRequest& netrequest)
 {
     if (callback_ != nullptr) {
         auto startTime = std::chrono::steady_clock::now();
@@ -143,7 +143,7 @@ int32_t NetSupplierCallbackStub::RequestNetwork(const std::string &ident, const 
     return 0;
 }
 
-int32_t NetSupplierCallbackStub::ReleaseNetwork(const std::string &ident, const std::set<NetCap> &netCaps)
+int32_t NetSupplierCallbackStub::ReleaseNetwork(const std::string& ident, const std::set<NetCap>& netCaps)
 {
     if (callback_ != nullptr) {
         auto startTime = std::chrono::steady_clock::now();

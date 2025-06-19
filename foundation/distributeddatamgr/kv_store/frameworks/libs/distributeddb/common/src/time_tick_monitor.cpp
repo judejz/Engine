@@ -20,15 +20,9 @@
 
 namespace DistributedDB {
 TimeTickMonitor::TimeTickMonitor()
-    : timeChangedNotifier_(nullptr),
-      runtimeCxt_(nullptr),
-      monitorTimerId_(0),
-      monitorCallback_(0),
-      lastMonotonicTime_(0),
-      lastSystemTime_(0),
-      isStarted_(false)
-{
-}
+    : timeChangedNotifier_(nullptr), runtimeCxt_(nullptr), monitorTimerId_(0), monitorCallback_(0),
+      lastMonotonicTime_(0), lastSystemTime_(0), isStarted_(false)
+{}
 
 TimeTickMonitor::~TimeTickMonitor()
 {
@@ -67,7 +61,7 @@ void TimeTickMonitor::StopTimeTickMonitor()
         return;
     }
 
-    NotificationChain *notifier;
+    NotificationChain* notifier;
     {
         std::lock_guard<std::mutex> autoLock(timeTickMonitorLock_);
         notifier = timeChangedNotifier_;
@@ -81,8 +75,8 @@ void TimeTickMonitor::StopTimeTickMonitor()
     isStarted_ = false;
 }
 
-NotificationChain::Listener *TimeTickMonitor::RegisterTimeChangedLister(const TimeChangedAction &action,
-    const TimeFinalizeAction &finalize, int &errCode)
+NotificationChain::Listener* TimeTickMonitor::RegisterTimeChangedLister(
+    const TimeChangedAction& action, const TimeFinalizeAction& finalize, int& errCode)
 {
     if (timeChangedNotifier_ == nullptr) {
         errCode = -E_NOT_INIT;
@@ -134,7 +128,7 @@ int TimeTickMonitor::TimeTick(TimerId timerId)
         LOGI("Local system time may be changed! changedOffset %ld", changedOffset);
         RuntimeContext::GetInstance()->RecordAllTimeChange();
         RuntimeContext::GetInstance()->ClearAllDeviceTimeInfo();
-        NotificationChain *notifier = nullptr;
+        NotificationChain* notifier = nullptr;
         {
             std::lock_guard<std::mutex> autoLock(timeTickMonitorLock_);
             notifier = timeChangedNotifier_;
@@ -185,7 +179,7 @@ void TimeTickMonitor::NotifyTimeChange(TimeOffset offset) const
         LOGD("NotifyTimeChange fail, timeChangedNotifier_ is null.");
         return;
     }
-    timeChangedNotifier_->NotifyEvent(TIME_CHANGE_EVENT, static_cast<void *>(&offset));
+    timeChangedNotifier_->NotifyEvent(TIME_CHANGE_EVENT, static_cast<void*>(&offset));
 }
 
 bool TimeTickMonitor::EmptyListener() const

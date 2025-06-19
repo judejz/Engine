@@ -27,16 +27,17 @@ bool AccessibilitySessionAdapterForm::IgnoreHostNode() const
     return true;
 }
 
-void AccessibilitySessionAdapterForm::TransferHoverEvent(const PointF &point, SourceType source,
-    AccessibilityHoverEventType eventType, TimeStamp time)
+void AccessibilitySessionAdapterForm::TransferHoverEvent(
+    const PointF& point, SourceType source, AccessibilityHoverEventType eventType, TimeStamp time)
 {
     auto formManagerDelegate = formManagerDelegate_.Upgrade();
     CHECK_NULL_VOID(formManagerDelegate);
     int64_t timeMs = std::chrono::time_point_cast<std::chrono::milliseconds>(time).time_since_epoch().count();
-    TAG_LOGI(AceLogTag::ACE_ACCESSIBILITY, "TransferHoverEvent point:%{public}s, sourceType:%{public}d, "
-                                           "eventType:%{public}d, timeMs:%{public}" PRId64,
+    TAG_LOGI(AceLogTag::ACE_ACCESSIBILITY,
+        "TransferHoverEvent point:%{public}s, sourceType:%{public}d, "
+        "eventType:%{public}d, timeMs:%{public}" PRId64,
         point.ToString().c_str(), source, eventType, timeMs);
-    formManagerDelegate->OnAccessibilityTransferHoverEvent(point.GetX(), point.GetY(),
-        static_cast<int32_t>(source), static_cast<int32_t>(eventType), timeMs);
+    formManagerDelegate->OnAccessibilityTransferHoverEvent(
+        point.GetX(), point.GetY(), static_cast<int32_t>(source), static_cast<int32_t>(eventType), timeMs);
 }
 } // namespace OHOS::Ace::NG

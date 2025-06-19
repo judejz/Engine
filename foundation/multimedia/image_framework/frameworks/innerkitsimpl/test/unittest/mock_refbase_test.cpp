@@ -25,7 +25,7 @@ public:
     MockRefbaseTest() {}
     ~MockRefbaseTest() {}
 };
-RefCounter *refs_ = nullptr;
+RefCounter* refs_ = nullptr;
 /**
  * @tc.name: GetRefPtr001
  * @tc.desc: test GetRefPtr
@@ -34,8 +34,8 @@ RefCounter *refs_ = nullptr;
 HWTEST_F(MockRefbaseTest, GetRefPtr001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockRefbaseTest: GetRefPtr001 start";
-    RefCounter *base = nullptr;
-    void *cookie = nullptr;
+    RefCounter* base = nullptr;
+    void* cookie = nullptr;
     WeakRefCounter ref(base, cookie);
     cookie = ref.GetRefPtr();
     ASSERT_EQ(cookie, nullptr);
@@ -50,9 +50,9 @@ HWTEST_F(MockRefbaseTest, GetRefPtr001, TestSize.Level3)
 HWTEST_F(MockRefbaseTest, DecWeakRefCount001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockRefbaseTest: DecWeakRefCount001 start";
-    const void *objectId = nullptr;
-    RefCounter *base = nullptr;
-    void *cookie = nullptr;
+    const void* objectId = nullptr;
+    RefCounter* base = nullptr;
+    void* cookie = nullptr;
     WeakRefCounter ref(base, cookie);
     int curCount = ref.DecWeakRefCount(objectId);
     ASSERT_EQ(curCount, 0);
@@ -250,7 +250,7 @@ HWTEST_F(MockRefbaseTest, IsLifeTimeExtended001, TestSize.Level3)
 HWTEST_F(MockRefbaseTest, AttemptIncStrongRef002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockRefbaseTest: AttemptIncStrongRef002 start";
-    const void *objectId;
+    const void* objectId;
     int outCount = 0;
     RefCounter refs;
     bool attempis = refs.AttemptIncStrongRef(objectId, outCount);
@@ -280,7 +280,7 @@ HWTEST_F(MockRefbaseTest, ExtendObjectLifetime002, TestSize.Level3)
 HWTEST_F(MockRefbaseTest, IncStrongRef001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockRefbaseTest: IncStrongRef001 start";
-    const void *objectId;
+    const void* objectId;
     RefBase refb;
     refb.IncStrongRef(objectId);
     ASSERT_EQ(&refb, nullptr);
@@ -295,7 +295,7 @@ HWTEST_F(MockRefbaseTest, IncStrongRef001, TestSize.Level3)
 HWTEST_F(MockRefbaseTest, DecStrongRef001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockRefbaseTest: DecStrongRef001 start";
-    const void *objectId;
+    const void* objectId;
     RefBase refb;
     refb.DecStrongRef(objectId);
     ASSERT_EQ(&refb, nullptr);
@@ -338,9 +338,9 @@ HWTEST_F(MockRefbaseTest, GetSptrRefCount002, TestSize.Level3)
 HWTEST_F(MockRefbaseTest, CreateWeakRef001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockRefbaseTest: CreateWeakRef001 start";
-    void *cookie = nullptr;
+    void* cookie = nullptr;
     RefBase refb;
-    WeakRefCounter *createwk = refb.CreateWeakRef(cookie);
+    WeakRefCounter* createwk = refb.CreateWeakRef(cookie);
     ASSERT_NE(createwk, nullptr);
     GTEST_LOG_(INFO) << "MockRefbaseTest: CreateWeakRef001 end";
 }
@@ -353,9 +353,9 @@ HWTEST_F(MockRefbaseTest, CreateWeakRef001, TestSize.Level3)
 HWTEST_F(MockRefbaseTest, CreateWeakRef002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockRefbaseTest: CreateWeakRef002 start";
-    void *cookie = nullptr;
+    void* cookie = nullptr;
     RefBase refb;
-    WeakRefCounter *createwk = refb.CreateWeakRef(cookie);
+    WeakRefCounter* createwk = refb.CreateWeakRef(cookie);
     ASSERT_NE(createwk, nullptr);
     GTEST_LOG_(INFO) << "MockRefbaseTest: CreateWeakRef002 end";
 }
@@ -368,7 +368,7 @@ HWTEST_F(MockRefbaseTest, CreateWeakRef002, TestSize.Level3)
 HWTEST_F(MockRefbaseTest, IncWeakRef001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockRefbaseTest: IncWeakRef001 start";
-    const void *objectId;
+    const void* objectId;
     RefBase refb;
     refb.IncWeakRef(objectId);
     ASSERT_EQ(&refb, nullptr);
@@ -383,7 +383,7 @@ HWTEST_F(MockRefbaseTest, IncWeakRef001, TestSize.Level3)
 HWTEST_F(MockRefbaseTest, DecWeakRef001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockRefbaseTest: DecWeakRef001 start";
-    const void *objectId;
+    const void* objectId;
     RefBase refb;
     refb.DecWeakRef(objectId);
     ASSERT_EQ(&refb, nullptr);
@@ -426,7 +426,7 @@ HWTEST_F(MockRefbaseTest, GetWptrRefCount002, TestSize.Level3)
 HWTEST_F(MockRefbaseTest, AttemptAcquire001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockRefbaseTest: AttemptAcquire001 start";
-    const void *objectId;
+    const void* objectId;
     RefBase refb;
     bool attemp = refb.AttemptAcquire(objectId);
     ASSERT_EQ(attemp, true);
@@ -441,7 +441,7 @@ HWTEST_F(MockRefbaseTest, AttemptAcquire001, TestSize.Level3)
 HWTEST_F(MockRefbaseTest, AttemptIncStrongRef003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockRefbaseTest: AttemptIncStrongRef003 start";
-    const void *objectId;
+    const void* objectId;
     RefBase refb;
     bool attemp = refb.AttemptIncStrongRef(objectId);
     ASSERT_EQ(attemp, true);

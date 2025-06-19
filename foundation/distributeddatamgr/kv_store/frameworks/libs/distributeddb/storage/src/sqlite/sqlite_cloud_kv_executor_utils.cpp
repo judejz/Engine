@@ -24,8 +24,8 @@
 #include "time_helper.h"
 
 namespace DistributedDB {
-int SqliteCloudKvExecutorUtils::GetCloudData(const CloudSyncConfig &config, const DBParam &param,
-    const CloudUploadRecorder &recorder, SQLiteSingleVerContinueToken &token, CloudSyncData &data)
+int SqliteCloudKvExecutorUtils::GetCloudData(const CloudSyncConfig& config, const DBParam& param,
+    const CloudUploadRecorder& recorder, SQLiteSingleVerContinueToken& token, CloudSyncData& data)
 {
     auto [db, isMemory] = param;
     bool stepNext = false;
@@ -35,7 +35,7 @@ int SqliteCloudKvExecutorUtils::GetCloudData(const CloudSyncConfig &config, cons
         return errCode;
     }
     UploadDetail detail;
-    auto &[stepNum, totalSize] = detail;
+    auto& [stepNum, totalSize] = detail;
     do {
         if (stepNext) {
             errCode = SQLiteUtils::StepNext(stmt, isMemory);
@@ -49,7 +49,7 @@ int SqliteCloudKvExecutorUtils::GetCloudData(const CloudSyncConfig &config, cons
         stepNum++;
     } while (errCode == E_OK);
     LOGI("[SqliteCloudKvExecutorUtils] Get cloud sync data, insData:%u, upData:%u, delLog:%u errCode:%d total:%" PRIu32,
-         data.insData.record.size(), data.updData.record.size(), data.delData.extend.size(), errCode, totalSize);
+        data.insData.record.size(), data.updData.record.size(), data.delData.extend.size(), errCode, totalSize);
     if (errCode != -E_UNFINISHED) {
         token.ReleaseCloudQueryStmt();
     } else if (isMemory && UpdateBeginTimeForMemoryDB(token, data)) {
@@ -58,7 +58,7 @@ int SqliteCloudKvExecutorUtils::GetCloudData(const CloudSyncConfig &config, cons
     return errCode;
 }
 
-Timestamp SqliteCloudKvExecutorUtils::GetMaxTimeStamp(std::vector<VBucket> &dataExtend)
+Timestamp SqliteCloudKvExecutorUtils::GetMaxTimeStamp(std::vector<VBucket>& dataExtend)
 {
     Timestamp maxTimeStamp = 0;
     VBucket lastRecord = dataExtend.back();
@@ -69,7 +69,7 @@ Timestamp SqliteCloudKvExecutorUtils::GetMaxTimeStamp(std::vector<VBucket> &data
     return maxTimeStamp;
 }
 
-bool SqliteCloudKvExecutorUtils::UpdateBeginTimeForMemoryDB(SQLiteSingleVerContinueToken &token, CloudSyncData &data)
+bool SqliteCloudKvExecutorUtils::UpdateBeginTimeForMemoryDB(SQLiteSingleVerContinueToken& token, CloudSyncData& data)
 {
     Timestamp maxTimeStamp = 0;
     switch (data.mode) {
@@ -94,10 +94,10 @@ bool SqliteCloudKvExecutorUtils::UpdateBeginTimeForMemoryDB(SQLiteSingleVerConti
     return false;
 }
 
-int SqliteCloudKvExecutorUtils::GetCloudDataForSync(const CloudSyncConfig &config, const CloudUploadRecorder &recorder,
-    sqlite3_stmt *statement, CloudSyncData &cloudDataResult, UploadDetail &detail)
+int SqliteCloudKvExecutorUtils::GetCloudDataForSync(const CloudSyncConfig& config, const CloudUploadRecorder& recorder,
+    sqlite3_stmt* statement, CloudSyncData& cloudDataResult, UploadDetail& detail)
 {
-    auto &[stepNum, totalSize] = detail;
+    auto& [stepNum, totalSize] = detail;
     VBucket log;
     VBucket extraLog;
     uint32_t preSize = totalSize;
@@ -134,8 +134,7 @@ int SqliteCloudKvExecutorUtils::GetCloudDataForSync(const CloudSyncConfig &confi
     return errCode;
 }
 
-void SqliteCloudKvExecutorUtils::GetCloudLog(sqlite3_stmt *stmt, VBucket &logInfo,
-    uint32_t &totalSize)
+void SqliteCloudKvExecutorUtils::GetCloudLog(sqlite3_stmt* stmt, VBucket& logInfo, uint32_t& totalSize)
 {
     int64_t modifyTime = static_cast<int64_t>(sqlite3_column_int64(stmt, CLOUD_QUERY_MODIFY_TIME_INDEX));
     uint64_t curTime = 0;
@@ -147,12 +146,12 @@ void SqliteCloudKvExecutorUtils::GetCloudLog(sqlite3_stmt *stmt, VBucket &logInf
         LOGW("[SqliteCloudKvExecutorUtils] get raw sys time failed.");
     }
     logInfo.insert_or_assign(CloudDbConstant::MODIFY_FIELD, modifyTime);
-    logInfo.insert_or_assign(CloudDbConstant::CREATE_FIELD,
-        static_cast<int64_t>(sqlite3_column_int64(stmt, CLOUD_QUERY_CREATE_TIME_INDEX)));
+    logInfo.insert_or_assign(
+        CloudDbConstant::CREATE_FIELD, static_cast<int64_t>(sqlite3_column_int64(stmt, CLOUD_QUERY_CREATE_TIME_INDEX)));
     totalSize += sizeof(int64_t) + sizeof(int64_t);
     if (sqlite3_column_text(stmt, CLOUD_QUERY_CLOUD_GID_INDEX) != nullptr) {
-        std::string cloudGid = reinterpret_cast<const std::string::value_type *>(
-            sqlite3_column_text(stmt, CLOUD_QUERY_CLOUD_GID_INDEX));
+        std::string cloudGid =
+            reinterpret_cast<const std::string::value_type*>(sqlite3_column_text(stmt, CLOUD_QUERY_CLOUD_GID_INDEX));
         if (!cloudGid.empty()) {
             logInfo.insert_or_assign(CloudDbConstant::GID_FIELD, cloudGid);
             totalSize += cloudGid.size();
@@ -164,22 +163,22 @@ void SqliteCloudKvExecutorUtils::GetCloudLog(sqlite3_stmt *stmt, VBucket &logInf
     totalSize += version.size();
 }
 
-void SqliteCloudKvExecutorUtils::GetCloudExtraLog(sqlite3_stmt *stmt, VBucket &flags)
+void SqliteCloudKvExecutorUtils::GetCloudExtraLog(sqlite3_stmt* stmt, VBucket& flags)
 {
-    flags.insert_or_assign(CloudDbConstant::ROWID,
-        static_cast<int64_t>(sqlite3_column_int64(stmt, CLOUD_QUERY_ROW_ID_INDEX)));
-    flags.insert_or_assign(CloudDbConstant::TIMESTAMP,
-        static_cast<int64_t>(sqlite3_column_int64(stmt, CLOUD_QUERY_MODIFY_TIME_INDEX)));
-    flags.insert_or_assign(CloudDbConstant::FLAG,
-        static_cast<int64_t>(sqlite3_column_int64(stmt, CLOUD_QUERY_FLAG_INDEX)));
+    flags.insert_or_assign(
+        CloudDbConstant::ROWID, static_cast<int64_t>(sqlite3_column_int64(stmt, CLOUD_QUERY_ROW_ID_INDEX)));
+    flags.insert_or_assign(
+        CloudDbConstant::TIMESTAMP, static_cast<int64_t>(sqlite3_column_int64(stmt, CLOUD_QUERY_MODIFY_TIME_INDEX)));
+    flags.insert_or_assign(
+        CloudDbConstant::FLAG, static_cast<int64_t>(sqlite3_column_int64(stmt, CLOUD_QUERY_FLAG_INDEX)));
     Bytes hashKey;
     (void)SQLiteUtils::GetColumnBlobValue(stmt, CLOUD_QUERY_HASH_KEY_INDEX, hashKey);
     flags.insert_or_assign(CloudDbConstant::HASH_KEY, hashKey);
-    flags.insert_or_assign(CloudDbConstant::CLOUD_FLAG,
-        static_cast<int64_t>(sqlite3_column_int64(stmt, CLOUD_QUERY_CLOUD_FLAG_INDEX)));
+    flags.insert_or_assign(
+        CloudDbConstant::CLOUD_FLAG, static_cast<int64_t>(sqlite3_column_int64(stmt, CLOUD_QUERY_CLOUD_FLAG_INDEX)));
 }
 
-int SqliteCloudKvExecutorUtils::GetCloudKvData(sqlite3_stmt *stmt, VBucket &data, uint32_t &totalSize)
+int SqliteCloudKvExecutorUtils::GetCloudKvData(sqlite3_stmt* stmt, VBucket& data, uint32_t& totalSize)
 {
     int errCode = GetCloudKvBlobData(CloudDbConstant::CLOUD_KV_FIELD_KEY, CLOUD_QUERY_KEY_INDEX, stmt, data, totalSize);
     if (errCode != E_OK) {
@@ -193,8 +192,8 @@ int SqliteCloudKvExecutorUtils::GetCloudKvData(sqlite3_stmt *stmt, VBucket &data
     if (errCode != E_OK) {
         return errCode;
     }
-    errCode = GetCloudKvBlobData(CloudDbConstant::CLOUD_KV_FIELD_ORI_DEVICE, CLOUD_QUERY_ORI_DEV_INDEX, stmt, data,
-        totalSize);
+    errCode = GetCloudKvBlobData(
+        CloudDbConstant::CLOUD_KV_FIELD_ORI_DEVICE, CLOUD_QUERY_ORI_DEV_INDEX, stmt, data, totalSize);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -204,8 +203,8 @@ int SqliteCloudKvExecutorUtils::GetCloudKvData(sqlite3_stmt *stmt, VBucket &data
     return E_OK;
 }
 
-int SqliteCloudKvExecutorUtils::GetCloudKvBlobData(const std::string &keyStr, int index, sqlite3_stmt *stmt,
-    VBucket &data, uint32_t &totalSize)
+int SqliteCloudKvExecutorUtils::GetCloudKvBlobData(
+    const std::string& keyStr, int index, sqlite3_stmt* stmt, VBucket& data, uint32_t& totalSize)
 {
     std::vector<uint8_t> blob;
     int errCode = SQLiteUtils::GetColumnBlobValue(stmt, index, blob);
@@ -214,8 +213,7 @@ int SqliteCloudKvExecutorUtils::GetCloudKvBlobData(const std::string &keyStr, in
         return errCode;
     }
     std::string tmp = std::string(blob.begin(), blob.end());
-    if ((keyStr == CloudDbConstant::CLOUD_KV_FIELD_DEVICE ||
-        keyStr == CloudDbConstant::CLOUD_KV_FIELD_ORI_DEVICE)) {
+    if ((keyStr == CloudDbConstant::CLOUD_KV_FIELD_DEVICE || keyStr == CloudDbConstant::CLOUD_KV_FIELD_ORI_DEVICE)) {
         if (tmp.empty()) {
             (void)RuntimeContext::GetInstance()->GetLocalIdentity(tmp);
             tmp = DBCommon::TransferHashString(tmp);
@@ -227,17 +225,17 @@ int SqliteCloudKvExecutorUtils::GetCloudKvBlobData(const std::string &keyStr, in
     return E_OK;
 }
 
-int SqliteCloudKvExecutorUtils::CheckIgnoreData(const CloudSyncConfig &config, VBucket &data, VBucket &flags)
+int SqliteCloudKvExecutorUtils::CheckIgnoreData(const CloudSyncConfig& config, VBucket& data, VBucket& flags)
 {
     auto iter = data.find(CloudDbConstant::CLOUD_KV_FIELD_VALUE);
     if (iter == data.end()) {
         return E_OK;
     }
-    auto &valueStr = std::get<std::string>(iter->second);
+    auto& valueStr = std::get<std::string>(iter->second);
     if (valueStr.size() <= static_cast<size_t>(config.maxUploadSize)) {
         return E_OK;
     }
-    Bytes *hashKey = std::get_if<Bytes>(&flags[CloudDbConstant::HASH_KEY]);
+    Bytes* hashKey = std::get_if<Bytes>(&flags[CloudDbConstant::HASH_KEY]);
     if (hashKey != nullptr) {
         LOGW("[SqliteCloudKvExecutorUtils] Ignore value size %zu hash is %.3s", valueStr.size(),
             std::string(hashKey->begin(), hashKey->end()).c_str());
@@ -245,11 +243,11 @@ int SqliteCloudKvExecutorUtils::CheckIgnoreData(const CloudSyncConfig &config, V
     return -E_IGNORE_DATA;
 }
 
-std::pair<int, DataInfoWithLog> SqliteCloudKvExecutorUtils::GetLogInfo(sqlite3 *db, bool isMemory,
-    const VBucket &cloudData)
+std::pair<int, DataInfoWithLog> SqliteCloudKvExecutorUtils::GetLogInfo(
+    sqlite3* db, bool isMemory, const VBucket& cloudData)
 {
     std::pair<int, DataInfoWithLog> res;
-    int &errCode = res.first;
+    int& errCode = res.first;
     std::string keyStr;
     errCode = CloudStorageUtils::GetValueFromVBucket(CloudDbConstant::CLOUD_KV_FIELD_KEY, cloudData, keyStr);
     if (errCode == -E_NOT_FOUND) {
@@ -261,7 +259,7 @@ std::pair<int, DataInfoWithLog> SqliteCloudKvExecutorUtils::GetLogInfo(sqlite3 *
     }
     Bytes key;
     DBCommon::StringToVector(keyStr, key);
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     std::tie(errCode, stmt) = GetLogInfoStmt(db, cloudData, !key.empty());
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvExecutorUtils] Get stmt failed %d", errCode);
@@ -276,11 +274,11 @@ std::pair<int, DataInfoWithLog> SqliteCloudKvExecutorUtils::GetLogInfo(sqlite3 *
     return GetLogInfoInner(stmt, isMemory, gid, key);
 }
 
-std::pair<int, sqlite3_stmt*> SqliteCloudKvExecutorUtils::GetLogInfoStmt(sqlite3 *db, const VBucket &cloudData,
-    bool existKey)
+std::pair<int, sqlite3_stmt*> SqliteCloudKvExecutorUtils::GetLogInfoStmt(
+    sqlite3* db, const VBucket& cloudData, bool existKey)
 {
     std::pair<int, sqlite3_stmt*> res;
-    auto &[errCode, stmt] = res;
+    auto& [errCode, stmt] = res;
     std::string sql = QUERY_CLOUD_SYNC_DATA_LOG;
     sql += " WHERE cloud_gid = ?";
     if (existKey) {
@@ -292,11 +290,11 @@ std::pair<int, sqlite3_stmt*> SqliteCloudKvExecutorUtils::GetLogInfoStmt(sqlite3
     return res;
 }
 
-std::pair<int, DataInfoWithLog> SqliteCloudKvExecutorUtils::GetLogInfoInner(sqlite3_stmt *stmt, bool isMemory,
-    const std::string &gid, const Bytes &key)
+std::pair<int, DataInfoWithLog> SqliteCloudKvExecutorUtils::GetLogInfoInner(
+    sqlite3_stmt* stmt, bool isMemory, const std::string& gid, const Bytes& key)
 {
     ResFinalizer finalizer([stmt]() {
-        sqlite3_stmt *statement = stmt;
+        sqlite3_stmt* statement = stmt;
         int ret = E_OK;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
@@ -304,7 +302,7 @@ std::pair<int, DataInfoWithLog> SqliteCloudKvExecutorUtils::GetLogInfoInner(sqli
         }
     });
     std::pair<int, DataInfoWithLog> res;
-    auto &[errCode, logInfo] = res;
+    auto& [errCode, logInfo] = res;
     int index = 1;
     errCode = SQLiteUtils::BindTextToStatement(stmt, index++, gid);
     if (errCode != E_OK) {
@@ -332,7 +330,7 @@ std::pair<int, DataInfoWithLog> SqliteCloudKvExecutorUtils::GetLogInfoInner(sqli
     return res;
 }
 
-DataInfoWithLog SqliteCloudKvExecutorUtils::FillLogInfoWithStmt(sqlite3_stmt *stmt)
+DataInfoWithLog SqliteCloudKvExecutorUtils::FillLogInfoWithStmt(sqlite3_stmt* stmt)
 {
     DataInfoWithLog dataInfoWithLog;
     int index = 0;
@@ -359,7 +357,7 @@ DataInfoWithLog SqliteCloudKvExecutorUtils::FillLogInfoWithStmt(sqlite3_stmt *st
     return dataInfoWithLog;
 }
 
-int SqliteCloudKvExecutorUtils::PutCloudData(sqlite3 *db, bool isMemory, DownloadData &downloadData)
+int SqliteCloudKvExecutorUtils::PutCloudData(sqlite3* db, bool isMemory, DownloadData& downloadData)
 {
     if (downloadData.data.size() != downloadData.opType.size()) {
         LOGE("[SqliteCloudKvExecutorUtils] data size %zu != flag size %zu.", downloadData.data.size(),
@@ -369,8 +367,8 @@ int SqliteCloudKvExecutorUtils::PutCloudData(sqlite3 *db, bool isMemory, Downloa
     std::map<int, int> statisticMap = {};
     int errCode = ExecutePutCloudData(db, isMemory, downloadData, statisticMap);
     LOGI("[SqliteCloudKvExecutorUtils] save cloud data: %d, insert cnt = %d, update cnt = %d, delete cnt = %d,"
-        " only update gid cnt = %d, set LCC flag zero cnt = %d, set LCC flag one cnt = %d,"
-        " update timestamp cnt = %d, clear gid count = %d, not handle cnt = %d",
+         " only update gid cnt = %d, set LCC flag zero cnt = %d, set LCC flag one cnt = %d,"
+         " update timestamp cnt = %d, clear gid count = %d, not handle cnt = %d",
         errCode, statisticMap[static_cast<int>(OpType::INSERT)], statisticMap[static_cast<int>(OpType::UPDATE)],
         statisticMap[static_cast<int>(OpType::DELETE)], statisticMap[static_cast<int>(OpType::ONLY_UPDATE_GID)],
         statisticMap[static_cast<int>(OpType::SET_CLOUD_FORCE_PUSH_FLAG_ZERO)],
@@ -380,8 +378,8 @@ int SqliteCloudKvExecutorUtils::PutCloudData(sqlite3 *db, bool isMemory, Downloa
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::ExecutePutCloudData(sqlite3 *db, bool isMemory,
-    DownloadData &downloadData, std::map<int, int> &statisticMap)
+int SqliteCloudKvExecutorUtils::ExecutePutCloudData(
+    sqlite3* db, bool isMemory, DownloadData& downloadData, std::map<int, int>& statisticMap)
 {
     int index = 0;
     int errCode = E_OK;
@@ -400,9 +398,9 @@ int SqliteCloudKvExecutorUtils::ExecutePutCloudData(sqlite3 *db, bool isMemory,
                     break;
                 }
                 [[fallthrough]];
-            case OpType::ONLY_UPDATE_GID:                // fallthrough
-            case OpType::NOT_HANDLE:                     // fallthrough
-            case OpType::CLEAR_GID:                      // fallthrough
+            case OpType::ONLY_UPDATE_GID: // fallthrough
+            case OpType::NOT_HANDLE:      // fallthrough
+            case OpType::CLEAR_GID:       // fallthrough
                 errCode = OnlyUpdateLogTable(db, isMemory, index, op, downloadData);
                 break;
             default:
@@ -419,16 +417,16 @@ int SqliteCloudKvExecutorUtils::ExecutePutCloudData(sqlite3 *db, bool isMemory,
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::OperateCloudData(sqlite3 *db, bool isMemory, int index, OpType opType,
-    DownloadData &downloadData)
+int SqliteCloudKvExecutorUtils::OperateCloudData(
+    sqlite3* db, bool isMemory, int index, OpType opType, DownloadData& downloadData)
 {
-    sqlite3_stmt *logStmt = nullptr;
+    sqlite3_stmt* logStmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, GetOperateLogSql(opType), logStmt);
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvExecutorUtils] Get insert log statement failed %d", errCode);
         return errCode;
     }
-    sqlite3_stmt *dataStmt = nullptr;
+    sqlite3_stmt* dataStmt = nullptr;
     errCode = SQLiteUtils::GetStatement(db, GetOperateDataSql(opType), dataStmt);
     if (errCode != E_OK) {
         int ret = E_OK;
@@ -437,7 +435,7 @@ int SqliteCloudKvExecutorUtils::OperateCloudData(sqlite3 *db, bool isMemory, int
         return errCode;
     }
     ResFinalizer finalizerData([logStmt, dataStmt, opType]() {
-        sqlite3_stmt *statement = logStmt;
+        sqlite3_stmt* statement = logStmt;
         int ret = E_OK;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
@@ -509,8 +507,8 @@ OpType SqliteCloudKvExecutorUtils::TransToOpType(const CloudWaterType type)
     }
 }
 
-int SqliteCloudKvExecutorUtils::BindOnlyUpdateLogStmt(sqlite3_stmt *logStmt, const std::string &user,
-    const DataItem &dataItem)
+int SqliteCloudKvExecutorUtils::BindOnlyUpdateLogStmt(
+    sqlite3_stmt* logStmt, const std::string& user, const DataItem& dataItem)
 {
     int index = 0;
     int errCode = SQLiteUtils::BindTextToStatement(logStmt, ++index, user);
@@ -545,8 +543,8 @@ int SqliteCloudKvExecutorUtils::BindOnlyUpdateLogStmt(sqlite3_stmt *logStmt, con
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::BindStmt(sqlite3_stmt *logStmt, sqlite3_stmt *dataStmt, int index, OpType opType,
-    DownloadData &downloadData)
+int SqliteCloudKvExecutorUtils::BindStmt(
+    sqlite3_stmt* logStmt, sqlite3_stmt* dataStmt, int index, OpType opType, DownloadData& downloadData)
 {
     auto [errCode, dataItem] = GetDataItem(index, downloadData);
     if (errCode != E_OK) {
@@ -567,8 +565,8 @@ int SqliteCloudKvExecutorUtils::BindStmt(sqlite3_stmt *logStmt, sqlite3_stmt *da
     }
 }
 
-int SqliteCloudKvExecutorUtils::BindInsertStmt(sqlite3_stmt *logStmt, sqlite3_stmt *dataStmt,
-    const std::string &user, const DataItem &dataItem)
+int SqliteCloudKvExecutorUtils::BindInsertStmt(
+    sqlite3_stmt* logStmt, sqlite3_stmt* dataStmt, const std::string& user, const DataItem& dataItem)
 {
     int errCode = BindInsertLogStmt(logStmt, user, dataItem); // insert or replace LOG table for insert DATA table.
     if (errCode != E_OK) {
@@ -577,8 +575,8 @@ int SqliteCloudKvExecutorUtils::BindInsertStmt(sqlite3_stmt *logStmt, sqlite3_st
     return BindDataStmt(dataStmt, dataItem, true);
 }
 
-int SqliteCloudKvExecutorUtils::BindInsertLogStmt(sqlite3_stmt *logStmt, const std::string &user,
-    const DataItem &dataItem)
+int SqliteCloudKvExecutorUtils::BindInsertLogStmt(
+    sqlite3_stmt* logStmt, const std::string& user, const DataItem& dataItem)
 {
     int errCode = SQLiteUtils::BindTextToStatement(logStmt, BIND_INSERT_USER_INDEX, user);
     if (errCode != E_OK) {
@@ -607,8 +605,8 @@ int SqliteCloudKvExecutorUtils::BindInsertLogStmt(sqlite3_stmt *logStmt, const s
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::BindUpdateStmt(sqlite3_stmt *logStmt, sqlite3_stmt *dataStmt, const std::string &user,
-    const DataItem &dataItem)
+int SqliteCloudKvExecutorUtils::BindUpdateStmt(
+    sqlite3_stmt* logStmt, sqlite3_stmt* dataStmt, const std::string& user, const DataItem& dataItem)
 {
     int errCode = BindInsertLogStmt(logStmt, user, dataItem); // insert or replace LOG table for update DATA table.
     if (errCode != E_OK) {
@@ -621,8 +619,8 @@ int SqliteCloudKvExecutorUtils::BindUpdateStmt(sqlite3_stmt *logStmt, sqlite3_st
     return E_OK;
 }
 
-int SqliteCloudKvExecutorUtils::BindUpdateLogStmt(sqlite3_stmt *logStmt, const std::string &user,
-    const DataItem &dataItem)
+int SqliteCloudKvExecutorUtils::BindUpdateLogStmt(
+    sqlite3_stmt* logStmt, const std::string& user, const DataItem& dataItem)
 {
     int index = 1;
     int errCode = SQLiteUtils::BindTextToStatement(logStmt, index++, dataItem.gid);
@@ -652,8 +650,8 @@ int SqliteCloudKvExecutorUtils::BindUpdateLogStmt(sqlite3_stmt *logStmt, const s
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::BindDeleteStmt(sqlite3_stmt *logStmt, sqlite3_stmt *dataStmt, const std::string &user,
-    DataItem &dataItem)
+int SqliteCloudKvExecutorUtils::BindDeleteStmt(
+    sqlite3_stmt* logStmt, sqlite3_stmt* dataStmt, const std::string& user, DataItem& dataItem)
 {
     dataItem.key = {};
     dataItem.value = {};
@@ -669,7 +667,7 @@ int SqliteCloudKvExecutorUtils::BindDeleteStmt(sqlite3_stmt *logStmt, sqlite3_st
     return E_OK;
 }
 
-int SqliteCloudKvExecutorUtils::BindDataStmt(sqlite3_stmt *dataStmt, const DataItem &dataItem, bool isInsert)
+int SqliteCloudKvExecutorUtils::BindDataStmt(sqlite3_stmt* dataStmt, const DataItem& dataItem, bool isInsert)
 {
     int index = 1;
     int errCode = BindSyncDataStmt(dataStmt, dataItem, isInsert, index);
@@ -689,8 +687,8 @@ int SqliteCloudKvExecutorUtils::BindDataStmt(sqlite3_stmt *dataStmt, const DataI
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::BindSyncDataStmt(sqlite3_stmt *dataStmt, const DataItem &dataItem, bool isInsert,
-    int &index)
+int SqliteCloudKvExecutorUtils::BindSyncDataStmt(
+    sqlite3_stmt* dataStmt, const DataItem& dataItem, bool isInsert, int& index)
 {
     int errCode = SQLiteUtils::BindBlobToStatement(dataStmt, index++, dataItem.key);
     if (errCode != E_OK) {
@@ -739,7 +737,7 @@ int SqliteCloudKvExecutorUtils::BindSyncDataStmt(sqlite3_stmt *dataStmt, const D
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::BindCloudDataStmt(sqlite3_stmt *dataStmt, const DataItem &dataItem, int &index)
+int SqliteCloudKvExecutorUtils::BindCloudDataStmt(sqlite3_stmt* dataStmt, const DataItem& dataItem, int& index)
 {
     int errCode = SQLiteUtils::BindInt64ToStatement(dataStmt, index++, dataItem.modifyTime);
     if (errCode != E_OK) {
@@ -753,7 +751,7 @@ int SqliteCloudKvExecutorUtils::BindCloudDataStmt(sqlite3_stmt *dataStmt, const 
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::StepStmt(sqlite3_stmt *logStmt, sqlite3_stmt *dataStmt, bool isMemory)
+int SqliteCloudKvExecutorUtils::StepStmt(sqlite3_stmt* logStmt, sqlite3_stmt* dataStmt, bool isMemory)
 {
     int errCode = SQLiteUtils::StepNext(logStmt, isMemory);
     if (errCode != -E_FINISHED) {
@@ -768,8 +766,8 @@ int SqliteCloudKvExecutorUtils::StepStmt(sqlite3_stmt *logStmt, sqlite3_stmt *da
     return E_OK;
 }
 
-int SqliteCloudKvExecutorUtils::FillCloudLog(const FillGidParam &param, OpType opType, const CloudSyncData &data,
-    const std::string &user, CloudUploadRecorder &recorder)
+int SqliteCloudKvExecutorUtils::FillCloudLog(const FillGidParam& param, OpType opType, const CloudSyncData& data,
+    const std::string& user, CloudUploadRecorder& recorder)
 {
     if (param.first == nullptr) {
         LOGE("[SqliteCloudKvExecutorUtils] Fill log got nullptr db");
@@ -793,20 +791,20 @@ int SqliteCloudKvExecutorUtils::FillCloudLog(const FillGidParam &param, OpType o
     }
 }
 
-int SqliteCloudKvExecutorUtils::OnlyUpdateLogTable(sqlite3 *db, bool isMemory, int index, OpType op,
-    DownloadData &downloadData)
+int SqliteCloudKvExecutorUtils::OnlyUpdateLogTable(
+    sqlite3* db, bool isMemory, int index, OpType op, DownloadData& downloadData)
 {
     if (downloadData.existDataHashKey[index].empty()) {
         return E_OK;
     }
-    sqlite3_stmt *logStmt = nullptr;
+    sqlite3_stmt* logStmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, GetOperateLogSql(op), logStmt);
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvExecutorUtils] Get update sync data stmt failed %d", errCode);
         return errCode;
     }
     ResFinalizer finalizerData([logStmt]() {
-        sqlite3_stmt *statement = logStmt;
+        sqlite3_stmt* statement = logStmt;
         int ret = E_OK;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
@@ -838,14 +836,14 @@ int SqliteCloudKvExecutorUtils::OnlyUpdateLogTable(sqlite3 *db, bool isMemory, i
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::FillCloudGid(const FillGidParam &param, const CloudSyncBatch &data,
-    const std::string &user, const CloudWaterType &type, CloudUploadRecorder &recorder)
+int SqliteCloudKvExecutorUtils::FillCloudGid(const FillGidParam& param, const CloudSyncBatch& data,
+    const std::string& user, const CloudWaterType& type, CloudUploadRecorder& recorder)
 {
     auto [db, ignoreEmptyGid] = param;
-    sqlite3_stmt *logStmt = nullptr;
+    sqlite3_stmt* logStmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, GetOperateLogSql(TransToOpType(type)), logStmt);
     ResFinalizer finalizerData([logStmt]() {
-        sqlite3_stmt *statement = logStmt;
+        sqlite3_stmt* statement = logStmt;
         int ret = E_OK;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
@@ -889,22 +887,22 @@ int SqliteCloudKvExecutorUtils::FillCloudGid(const FillGidParam &param, const Cl
     return E_OK;
 }
 
-int SqliteCloudKvExecutorUtils::OnlyUpdateSyncData(sqlite3 *db, bool isMemory, int index, OpType opType,
-    DownloadData &downloadData)
+int SqliteCloudKvExecutorUtils::OnlyUpdateSyncData(
+    sqlite3* db, bool isMemory, int index, OpType opType, DownloadData& downloadData)
 {
     if (opType != OpType::SET_CLOUD_FORCE_PUSH_FLAG_ZERO && opType != OpType::SET_CLOUD_FORCE_PUSH_FLAG_ONE &&
         opType != OpType::UPDATE_TIMESTAMP) {
         LOGW("[SqliteCloudKvExecutorUtils] Ignore unknown opType %d", static_cast<int>(opType));
         return E_OK;
     }
-    sqlite3_stmt *dataStmt = nullptr;
+    sqlite3_stmt* dataStmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, GetOperateDataSql(opType), dataStmt);
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvExecutorUtils] Get update sync data stmt failed %d", errCode);
         return errCode;
     }
     ResFinalizer finalizerData([dataStmt]() {
-        sqlite3_stmt *statement = dataStmt;
+        sqlite3_stmt* statement = dataStmt;
         int ret = E_OK;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
@@ -923,8 +921,8 @@ int SqliteCloudKvExecutorUtils::OnlyUpdateSyncData(sqlite3 *db, bool isMemory, i
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::BindUpdateSyncDataStmt(sqlite3_stmt *dataStmt, int index, OpType opType,
-    DownloadData &downloadData)
+int SqliteCloudKvExecutorUtils::BindUpdateSyncDataStmt(
+    sqlite3_stmt* dataStmt, int index, OpType opType, DownloadData& downloadData)
 {
     switch (opType) {
         case OpType::SET_CLOUD_FORCE_PUSH_FLAG_ZERO:
@@ -937,10 +935,10 @@ int SqliteCloudKvExecutorUtils::BindUpdateSyncDataStmt(sqlite3_stmt *dataStmt, i
     }
 }
 
-int SqliteCloudKvExecutorUtils::BindUpdateTimestampStmt(sqlite3_stmt *dataStmt, int index, DownloadData &downloadData)
+int SqliteCloudKvExecutorUtils::BindUpdateTimestampStmt(sqlite3_stmt* dataStmt, int index, DownloadData& downloadData)
 {
     auto res = CloudStorageUtils::GetDataItemFromCloudData(downloadData.data[index]);
-    auto &[errCode, dataItem] = res;
+    auto& [errCode, dataItem] = res;
     if (errCode != E_OK) {
         return errCode;
     }
@@ -962,10 +960,10 @@ int SqliteCloudKvExecutorUtils::BindUpdateTimestampStmt(sqlite3_stmt *dataStmt, 
     return E_OK;
 }
 
-std::pair<int, DataItem> SqliteCloudKvExecutorUtils::GetDataItem(int index, DownloadData &downloadData)
+std::pair<int, DataItem> SqliteCloudKvExecutorUtils::GetDataItem(int index, DownloadData& downloadData)
 {
     auto res = CloudStorageUtils::GetDataItemFromCloudData(downloadData.data[index]);
-    auto &[errCode, dataItem] = res;
+    auto& [errCode, dataItem] = res;
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvExecutorUtils] Get data item failed %d", errCode);
         return res;
@@ -992,19 +990,19 @@ std::pair<int, DataItem> SqliteCloudKvExecutorUtils::GetDataItem(int index, Down
     return res;
 }
 
-std::pair<int, int64_t> SqliteCloudKvExecutorUtils::CountCloudDataInner(sqlite3 *db, bool isMemory,
-    const Timestamp &timestamp, const std::string &user, std::string &sql)
+std::pair<int, int64_t> SqliteCloudKvExecutorUtils::CountCloudDataInner(
+    sqlite3* db, bool isMemory, const Timestamp& timestamp, const std::string& user, std::string& sql)
 {
     std::pair<int, int64_t> res;
-    auto &[errCode, count] = res;
-    sqlite3_stmt *stmt = nullptr;
+    auto& [errCode, count] = res;
+    sqlite3_stmt* stmt = nullptr;
     errCode = SQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvExecutorUtils] Count data stmt failed %d", errCode);
         return res;
     }
     ResFinalizer finalizer([stmt]() {
-        sqlite3_stmt *statement = stmt;
+        sqlite3_stmt* statement = stmt;
         int ret = E_OK;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
@@ -1031,19 +1029,19 @@ std::pair<int, int64_t> SqliteCloudKvExecutorUtils::CountCloudDataInner(sqlite3 
     return res;
 }
 
-std::pair<int, int64_t> SqliteCloudKvExecutorUtils::CountCloudData(sqlite3 *db, bool isMemory,
-    const Timestamp &timestamp, const std::string &user, bool forcePush)
+std::pair<int, int64_t> SqliteCloudKvExecutorUtils::CountCloudData(
+    sqlite3* db, bool isMemory, const Timestamp& timestamp, const std::string& user, bool forcePush)
 {
     std::string sql = SqliteQueryHelper::GetKvCloudQuerySql(true, forcePush);
     return CountCloudDataInner(db, isMemory, timestamp, user, sql);
 }
 
-std::pair<int, int64_t> SqliteCloudKvExecutorUtils::CountAllCloudData(const DBParam &param,
-    const std::vector<Timestamp> &timestampVec, const std::string &user, bool forcePush,
-    QuerySyncObject &querySyncObject)
+std::pair<int, int64_t> SqliteCloudKvExecutorUtils::CountAllCloudData(const DBParam& param,
+    const std::vector<Timestamp>& timestampVec, const std::string& user, bool forcePush,
+    QuerySyncObject& querySyncObject)
 {
     std::pair<int, int64_t> res = { E_OK, 0 };
-    auto &[errCode, count] = res;
+    auto& [errCode, count] = res;
     if (timestampVec.size() != 3) { // 3 is the number of three mode.
         errCode = -E_INVALID_ARGS;
         return res;
@@ -1054,7 +1052,7 @@ std::pair<int, int64_t> SqliteCloudKvExecutorUtils::CountAllCloudData(const DBPa
         return res;
     }
     for (size_t i = 0; i < typeVec.size(); i++) {
-        sqlite3_stmt *stmt = nullptr;
+        sqlite3_stmt* stmt = nullptr;
         errCode = helper.GetCountKvCloudDataStatement(param.first, forcePush, typeVec[i], stmt);
         if (errCode != E_OK) {
             return res;
@@ -1069,7 +1067,7 @@ std::pair<int, int64_t> SqliteCloudKvExecutorUtils::CountAllCloudData(const DBPa
     return res;
 }
 
-int SqliteCloudKvExecutorUtils::FillCloudVersionRecord(sqlite3 *db, OpType opType, const CloudSyncData &data)
+int SqliteCloudKvExecutorUtils::FillCloudVersionRecord(sqlite3* db, OpType opType, const CloudSyncData& data)
 {
     if (opType != OpType::INSERT && opType != OpType::UPDATE) {
         return E_OK;
@@ -1082,8 +1080,8 @@ int SqliteCloudKvExecutorUtils::FillCloudVersionRecord(sqlite3 *db, OpType opTyp
     }
     syncBatch.record[0].insert(syncBatch.extend[0].begin(), syncBatch.extend[0].end());
     auto res = CloudStorageUtils::GetSystemRecordFromCloudData(syncBatch.record[0]); // only record first one
-    auto &[errCode, dataItem] = res;
-    sqlite3_stmt *dataStmt = nullptr;
+    auto& [errCode, dataItem] = res;
+    sqlite3_stmt* dataStmt = nullptr;
     errCode = SQLiteUtils::GetStatement(db, GetOperateDataSql(opType), dataStmt);
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvExecutorUtils] Get insert version record statement failed %d", errCode);
@@ -1091,7 +1089,7 @@ int SqliteCloudKvExecutorUtils::FillCloudVersionRecord(sqlite3 *db, OpType opTyp
     }
     ResFinalizer finalizerData([dataStmt]() {
         int ret = E_OK;
-        sqlite3_stmt *statement = dataStmt;
+        sqlite3_stmt* statement = dataStmt;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
             LOGW("[SqliteCloudKvExecutorUtils] Reset version record stmt failed %d", ret);
@@ -1109,8 +1107,8 @@ int SqliteCloudKvExecutorUtils::FillCloudVersionRecord(sqlite3 *db, OpType opTyp
     return E_OK;
 }
 
-std::pair<int, CloudSyncData> SqliteCloudKvExecutorUtils::GetLocalCloudVersion(sqlite3 *db, bool isMemory,
-    const std::string &user)
+std::pair<int, CloudSyncData> SqliteCloudKvExecutorUtils::GetLocalCloudVersion(
+    sqlite3* db, bool isMemory, const std::string& user)
 {
     auto res = GetLocalCloudVersionInner(db, isMemory, user);
     if (res.first != E_OK) {
@@ -1119,20 +1117,20 @@ std::pair<int, CloudSyncData> SqliteCloudKvExecutorUtils::GetLocalCloudVersion(s
     return res;
 }
 
-std::pair<int, CloudSyncData> SqliteCloudKvExecutorUtils::GetLocalCloudVersionInner(sqlite3 *db, bool isMemory,
-    const std::string &user)
+std::pair<int, CloudSyncData> SqliteCloudKvExecutorUtils::GetLocalCloudVersionInner(
+    sqlite3* db, bool isMemory, const std::string& user)
 {
     std::pair<int, CloudSyncData> res;
-    auto &[errCode, syncData] = res;
+    auto& [errCode, syncData] = res;
     auto sql = SqliteQueryHelper::GetKvCloudRecordSql();
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     errCode = SQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         return res;
     }
     ResFinalizer finalizerData([stmt]() {
         int ret = E_OK;
-        sqlite3_stmt *statement = stmt;
+        sqlite3_stmt* statement = stmt;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
             LOGW("[SqliteCloudKvExecutorUtils] Reset local version record stmt failed %d", ret);
@@ -1161,7 +1159,7 @@ std::pair<int, CloudSyncData> SqliteCloudKvExecutorUtils::GetLocalCloudVersionIn
     return res;
 }
 
-int SqliteCloudKvExecutorUtils::GetCloudVersionRecord(bool isMemory, sqlite3_stmt *stmt, CloudSyncData &syncData)
+int SqliteCloudKvExecutorUtils::GetCloudVersionRecord(bool isMemory, sqlite3_stmt* stmt, CloudSyncData& syncData)
 {
     int errCode = SQLiteUtils::StepNext(stmt, isMemory);
     if (errCode == -E_FINISHED) {
@@ -1180,8 +1178,8 @@ int SqliteCloudKvExecutorUtils::GetCloudVersionRecord(bool isMemory, sqlite3_stm
     return errCode;
 }
 
-void SqliteCloudKvExecutorUtils::InitDefaultCloudVersionRecord(const std::string &key, const std::string &dev,
-    CloudSyncData &syncData)
+void SqliteCloudKvExecutorUtils::InitDefaultCloudVersionRecord(
+    const std::string& key, const std::string& dev, CloudSyncData& syncData)
 {
     LOGI("[SqliteCloudKvExecutorUtils] Not found local version record");
     VBucket defaultRecord;
@@ -1199,8 +1197,8 @@ void SqliteCloudKvExecutorUtils::InitDefaultCloudVersionRecord(const std::string
     syncData.insData.hashKey.push_back(bytesHashKey);
 }
 
-int SqliteCloudKvExecutorUtils::BindVersionStmt(const std::string &device, const std::string &user,
-    sqlite3_stmt *dataStmt)
+int SqliteCloudKvExecutorUtils::BindVersionStmt(
+    const std::string& device, const std::string& user, sqlite3_stmt* dataStmt)
 {
     std::string hashDevice;
     (void)RuntimeContext::GetInstance()->GetLocalIdentity(hashDevice);
@@ -1218,10 +1216,10 @@ int SqliteCloudKvExecutorUtils::BindVersionStmt(const std::string &device, const
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::GetCloudVersionFromCloud(sqlite3 *db, bool isMemory, const std::string &user,
-    const std::string &device, std::vector<VBucket> &dataVector)
+int SqliteCloudKvExecutorUtils::GetCloudVersionFromCloud(
+    sqlite3* db, bool isMemory, const std::string& user, const std::string& device, std::vector<VBucket>& dataVector)
 {
-    sqlite3_stmt *dataStmt = nullptr;
+    sqlite3_stmt* dataStmt = nullptr;
     bool isDeviceEmpty = device.empty();
     std::string sql = SqliteQueryHelper::GetCloudVersionRecordSql(isDeviceEmpty);
     int errCode = SQLiteUtils::GetStatement(db, sql, dataStmt);
@@ -1231,7 +1229,7 @@ int SqliteCloudKvExecutorUtils::GetCloudVersionFromCloud(sqlite3 *db, bool isMem
     }
     ResFinalizer finalizerData([dataStmt]() {
         int ret = E_OK;
-        sqlite3_stmt *statement = dataStmt;
+        sqlite3_stmt* statement = dataStmt;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
             LOGW("[SqliteCloudKvExecutorUtils] Reset cloud version record stmt failed %d", ret);
@@ -1260,7 +1258,7 @@ int SqliteCloudKvExecutorUtils::GetCloudVersionFromCloud(sqlite3 *db, bool isMem
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::GetCloudVersionRecordData(sqlite3_stmt *stmt, VBucket &data, uint32_t &totalSize)
+int SqliteCloudKvExecutorUtils::GetCloudVersionRecordData(sqlite3_stmt* stmt, VBucket& data, uint32_t& totalSize)
 {
     int errCode = GetCloudKvBlobData(CloudDbConstant::CLOUD_KV_FIELD_KEY, CLOUD_QUERY_KEY_INDEX, stmt, data, totalSize);
     if (errCode != E_OK) {
@@ -1273,9 +1271,9 @@ int SqliteCloudKvExecutorUtils::GetCloudVersionRecordData(sqlite3_stmt *stmt, VB
     return GetCloudKvBlobData(CloudDbConstant::CLOUD_KV_FIELD_DEVICE, CLOUD_QUERY_DEV_INDEX, stmt, data, totalSize);
 }
 
-int SqliteCloudKvExecutorUtils::GetWaitCompensatedSyncDataPk(sqlite3 *db, bool isMemory, std::vector<VBucket> &data)
+int SqliteCloudKvExecutorUtils::GetWaitCompensatedSyncDataPk(sqlite3* db, bool isMemory, std::vector<VBucket>& data)
 {
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, SELECT_COMPENSATE_SYNC_KEY_SQL, stmt);
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvExecutorUtils] Get compensate key stmt failed %d", errCode);
@@ -1283,7 +1281,7 @@ int SqliteCloudKvExecutorUtils::GetWaitCompensatedSyncDataPk(sqlite3 *db, bool i
     }
     ResFinalizer finalizerData([stmt]() {
         int ret = E_OK;
-        sqlite3_stmt *statement = stmt;
+        sqlite3_stmt* statement = stmt;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
             LOGW("[SqliteCloudKvExecutorUtils] Reset compensate key stmt failed %d", ret);
@@ -1309,8 +1307,8 @@ int SqliteCloudKvExecutorUtils::GetWaitCompensatedSyncDataPk(sqlite3 *db, bool i
     return errCode;
 }
 
-int SqliteCloudKvExecutorUtils::QueryCloudGid(sqlite3 *db, bool isMemory, const std::string &user,
-    QuerySyncObject &querySyncObject, std::vector<std::string> &cloudGid)
+int SqliteCloudKvExecutorUtils::QueryCloudGid(sqlite3* db, bool isMemory, const std::string& user,
+    QuerySyncObject& querySyncObject, std::vector<std::string>& cloudGid)
 {
     int errCode = E_OK;
     QuerySyncObject query = querySyncObject;
@@ -1318,7 +1316,7 @@ int SqliteCloudKvExecutorUtils::QueryCloudGid(sqlite3 *db, bool isMemory, const 
     if (errCode != E_OK) {
         return errCode;
     }
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     errCode = helper.GetAndBindGidKvCloudQueryStatement(user, db, stmt);
     if (errCode != E_OK) {
         return errCode;
@@ -1341,8 +1339,8 @@ int SqliteCloudKvExecutorUtils::QueryCloudGid(sqlite3 *db, bool isMemory, const 
     return errCode == E_OK ? ret : errCode;
 }
 
-int SqliteCloudKvExecutorUtils::BindFillGidLogStmt(sqlite3_stmt *logStmt, const std::string &user,
-    const DataItem &dataItem, const VBucket &uploadExtend, const CloudWaterType &type)
+int SqliteCloudKvExecutorUtils::BindFillGidLogStmt(sqlite3_stmt* logStmt, const std::string& user,
+    const DataItem& dataItem, const VBucket& uploadExtend, const CloudWaterType& type)
 {
     DataItem wItem = dataItem;
     if (DBCommon::IsNeedCompensatedForUpload(uploadExtend, type)) {
@@ -1367,8 +1365,8 @@ int SqliteCloudKvExecutorUtils::BindFillGidLogStmt(sqlite3_stmt *logStmt, const 
     return errCode;
 }
 
-void SqliteCloudKvExecutorUtils::MarkUploadSuccess(const FillGidParam &param, const CloudSyncBatch &data,
-    const std::string &user, size_t dataIndex)
+void SqliteCloudKvExecutorUtils::MarkUploadSuccess(
+    const FillGidParam& param, const CloudSyncBatch& data, const std::string& user, size_t dataIndex)
 {
     if (data.extend.size() <= dataIndex || data.hashKey.size() <= dataIndex || data.timestamp.size() <= dataIndex) {
         LOGW("[SqliteCloudKvExecutorUtils] invalid index %zu when mark upload success", dataIndex);
@@ -1384,13 +1382,13 @@ void SqliteCloudKvExecutorUtils::MarkUploadSuccess(const FillGidParam &param, co
     MarkUploadSuccessInner(param, data, user, dataIndex);
 }
 
-bool SqliteCloudKvExecutorUtils::CheckDataChanged(const FillGidParam &param,
-    const CloudSyncBatch &data, size_t dataIndex)
+bool SqliteCloudKvExecutorUtils::CheckDataChanged(
+    const FillGidParam& param, const CloudSyncBatch& data, size_t dataIndex)
 {
-    sqlite3_stmt *checkStmt = nullptr;
+    sqlite3_stmt* checkStmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(param.first, CHECK_DATA_CHANGED, checkStmt);
     ResFinalizer finalizerData([checkStmt]() {
-        sqlite3_stmt *statement = checkStmt;
+        sqlite3_stmt* statement = checkStmt;
         int ret = E_OK;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
@@ -1416,13 +1414,13 @@ bool SqliteCloudKvExecutorUtils::CheckDataChanged(const FillGidParam &param,
     return sqlite3_column_int64(checkStmt, 0) == 0; // get index start at 0, get 0 is data changed
 }
 
-void SqliteCloudKvExecutorUtils::MarkUploadSuccessInner(const FillGidParam &param,
-    const CloudSyncBatch &data, const std::string &user, size_t dataIndex)
+void SqliteCloudKvExecutorUtils::MarkUploadSuccessInner(
+    const FillGidParam& param, const CloudSyncBatch& data, const std::string& user, size_t dataIndex)
 {
-    sqlite3_stmt *logStmt = nullptr;
+    sqlite3_stmt* logStmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(param.first, MARK_UPLOAD_SUCCESS, logStmt);
     ResFinalizer finalizerData([logStmt]() {
-        sqlite3_stmt *statement = logStmt;
+        sqlite3_stmt* statement = logStmt;
         int ret = E_OK;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
@@ -1446,4 +1444,4 @@ void SqliteCloudKvExecutorUtils::MarkUploadSuccessInner(const FillGidParam &para
         return;
     }
 }
-}
+} // namespace DistributedDB

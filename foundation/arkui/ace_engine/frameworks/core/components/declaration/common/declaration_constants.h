@@ -75,7 +75,7 @@ namespace OHOS::Ace {
 //     static const std::vector<StyleTag> DEFAULT_STYLES;
 //     static const std::vector<EventTag> DEFAULT_EVENTS;
 //     static const std::vector<MethodTag> DEFAULT_METHODS;
-// 
+//
 //     // default value of common attribute
 //     static const std::shared_ptr<CommonAttribute> DEFAULT_COMMON_ATTR;
 //     static const std::shared_ptr<CommonDisabledAttribute> DEFAULT_DISABLED_ATTR;
@@ -85,7 +85,7 @@ namespace OHOS::Ace {
 //     static const std::shared_ptr<CommonClickEffectAttribute> DEFAULT_CLICK_EFFECT_ATTR;
 //     static const std::shared_ptr<CommonRenderAttribute> DEFAULT_RENDER_ATTR;
 //     static const std::shared_ptr<CommonMultimodalAttribute> DEFAULT_MULTI_MODAL_ATTR;
-// 
+//
 //     // default value of common style
 //     static const std::shared_ptr<CommonStyle> DEFAULT_COMMON_STYLE;
 //     static const std::shared_ptr<CommonSizeStyle> DEFAULT_SIZE_STYLE;
@@ -108,7 +108,7 @@ namespace OHOS::Ace {
 //     static const std::shared_ptr<CommonClipPathStyle> DEFAULT_CLIP_PATH_STYLE;
 //     static const std::shared_ptr<CommonMaskStyle> DEFAULT_MASK_STYLE;
 //     static const std::shared_ptr<CommonImageStyle> DEFAULT_IMAGE_STYLE;
-// 
+//
 //     // default value of common event
 //     static const std::shared_ptr<CommonRawEvent> DEFAULT_RAW_EVENT;
 //     static const std::shared_ptr<CommonGestureEvent> DEFAULT_GESTURE_EVENT;
@@ -118,73 +118,73 @@ namespace OHOS::Ace {
 //     static const std::shared_ptr<CommonSwipeEvent> DEFAULT_SWIPE_EVENT;
 //     static const std::shared_ptr<CommonAttachEvent> DEFAULT_ATTACH_EVENT;
 //     static const std::shared_ptr<CommonCrownEvent> DEFAULT_CROWN_EVENT;
-// 
+//
 //     // default value of common event
 //     static const std::shared_ptr<CommonMethod> DEFAULT_METHOD;
-// 
+//
 //     // default value of badge
 //     static const std::shared_ptr<BadgeAttribute> DEFAULT_BADGE_ATTR;
 //     static const std::shared_ptr<BadgeStyle> DEFAULT_BADGE_STYLE;
 //     static const std::shared_ptr<BadgeEvent> DEFAULT_BADGE_EVENT;
-// 
+//
 //     // default value of button
 //     static const std::shared_ptr<ButtonAttribute> DEFAULT_BUTTON_ATTR;
 //     static const std::shared_ptr<ButtonStyle> DEFAULT_BUTTON_STYLE;
 //     static const std::shared_ptr<ButtonEvent> DEFAULT_BUTTON_EVENT;
 //     static const std::shared_ptr<ButtonMethod> DEFAULT_BUTTON_METHOD;
-// 
+//
 //     // default value of div
 //     static const std::shared_ptr<DivAttribute> DEFAULT_DIV_ATTR;
 //     static const std::shared_ptr<DivStyle> DEFAULT_DIV_STYLE;
-// 
+//
 //     // default value of input
 //     static const std::shared_ptr<InputAttribute> DEFAULT_INPUT_ATTR;
-// 
+//
 //     // default value of piece
 //     static const std::shared_ptr<PieceAttribute> DEFAULT_PIECE_ATTR;
 //     static const std::shared_ptr<PieceStyle> DEFAULT_PIECE_STYLE;
 //     static const std::shared_ptr<PieceEvent> DEFAULT_PIECE_EVENT;
-// 
+//
 //     // default value of qrcode
 //     static const std::shared_ptr<QrcodeAttribute> DEFAULT_QRCODE_ATTR;
 //     static const std::shared_ptr<QrcodeStyle> DEFAULT_QRCODE_STYLE;
-// 
+//
 //     // default value of search
 //     static const std::shared_ptr<SearchAttribute> DEFAULT_SEARCH_ATTR;
 //     static const std::shared_ptr<SearchStyle> DEFAULT_SEARCH_STYLE;
 //     static const std::shared_ptr<SearchEvent> DEFAULT_SEARCH_EVENT;
 //     static const std::shared_ptr<SearchMethod> DEFAULT_SEARCH_METHOD;
-// 
+//
 //     // default value of side bar
 //     static const std::shared_ptr<SideBarContainerAttribute> DEFAULT_SIDE_BAR_ATTR;
 //     static const std::shared_ptr<RegionEvent> DEFAULT_REGION_EVENT;
-// 
+//
 //     // default value of span
 //     static const std::shared_ptr<SpanAttribute> DEFAULT_SPAN_ATTR;
 //     static const std::shared_ptr<SpanStyle> DEFAULT_SPAN_STYLE;
-// 
+//
 //     // default value of swiper
 //     static const std::shared_ptr<SwiperAttribute> DEFAULT_SWIPER_ATTR;
 //     static const std::shared_ptr<SwiperStyle> DEFAULT_SWIPER_STYLE;
 //     static const std::shared_ptr<SwiperEvent> DEFAULT_SWIPER_EVENT;
 //     static const std::shared_ptr<SwiperMethod> DEFAULT_SWIPER_METHOD;
-// 
+//
 //     // default value of text
 //     static const std::shared_ptr<TextSpecializedAttribute> DEFAULT_TEXT_ATTR;
 //     static const std::shared_ptr<TextSpecializedStyle> DEFAULT_TEXT_STYLE;
-// 
+//
 //     // default value of textfield
 //     static const std::shared_ptr<TextFieldAttribute> DEFAULT_TEXTFIELD_ATTR;
 //     static const std::shared_ptr<TextFieldStyle> DEFAULT_TEXTFIELD_STYLE;
 //     static const std::shared_ptr<TextFieldEvent> DEFAULT_TEXTFIELD_EVENT;
 //     static const std::shared_ptr<TextFieldMethod> DEFAULT_TEXTFIELD_METHOD;
-// 
+//
 //     // default value of texttimer
 //     static const std::shared_ptr<TextTimerAttribute> DEFAULT_TEXTTIMER_ATTR;
 //     static const std::shared_ptr<TextTimerStyle> DEFAULT_TEXTTIMER_STYLE;
 //     static const std::shared_ptr<TextTimerEvent> DEFAULT_TEXTTIMER_EVENT;
 //     static const std::shared_ptr<TextTimerMethod> DEFAULT_TEXTTIMER_METHOD;
-// 
+//
 //     // default value of svg
 //     static const std::shared_ptr<SvgAnimateAttribute> DEFAULT_SVG_ANIMATE_ATTR;
 //     static const std::shared_ptr<SvgAttribute> DEFAULT_SVG_ATTR;
@@ -213,24 +213,24 @@ namespace OHOS::Ace {
 //     static const std::shared_ptr<SvgFeMergeAttribute> DEFAULT_SVG_FE_MERGE_ATTR;
 //     static const std::shared_ptr<SvgFeMergeNodeAttribute> DEFAULT_SVG_FE_MERGE_NODE_ATTR;
 //     static const std::shared_ptr<SvgFeBlendAttribute> DEFAULT_SVG_FE_BLEND_ATTR;
-// 
+//
 //     // default value of image_animator
 //     static const std::shared_ptr<ImageAnimatorAttribute> DEFAULT_IMAGE_ANIMATOR_ATTR;
-// 
+//
 //     // default value of web
 //     static const std::shared_ptr<WebAttribute> DEFAULT_WEB_ATTR;
 //     static const std::shared_ptr<WebEvent> DEFAULT_WEB_EVENT;
 //     static const std::shared_ptr<WebMethod> DEFAULT_WEB_METHOD;
-// 
+//
 //     // default value of richtext
 //     static const std::shared_ptr<RichTextAttribute> DEFAULT_RICH_TEXT_ATTR;
 //     static const std::shared_ptr<RichTextEvent> DEFAULT_RICH_TEXT_EVENT;
-// 
+//
 //     // default value of clock
 //     static const std::shared_ptr<ClockAttribute> DEFAULT_CLOCK_ATTR;
 //     static const std::shared_ptr<ClockStyle> DEFAULT_CLOCK_STYLE;
 //     static const std::shared_ptr<ClockEvent> DEFAULT_CLOCK_EVENT;
-// 
+//
 //     // default value of xcomponent
 //     static const std::shared_ptr<XComponentAttribute> DEFAULT_XCOMPONENT_ATTR;
 //     static const std::shared_ptr<XComponentEvent> DEFAULT_XCOMPONENT_EVENT;

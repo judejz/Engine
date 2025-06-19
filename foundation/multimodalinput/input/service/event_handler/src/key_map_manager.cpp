@@ -30,7 +30,7 @@ namespace MMI {
 KeyMapManager::KeyMapManager() {}
 KeyMapManager::~KeyMapManager() {}
 
-void KeyMapManager::GetConfigKeyValue(const std::string &fileName, int32_t deviceId)
+void KeyMapManager::GetConfigKeyValue(const std::string& fileName, int32_t deviceId)
 {
     CALL_DEBUG_ENTER;
     std::string filePath = GetProFilePath(fileName);
@@ -38,7 +38,7 @@ void KeyMapManager::GetConfigKeyValue(const std::string &fileName, int32_t devic
     MMI_HILOGD("Number of loaded config files:%{public}zu", configKeyValue_.size());
 }
 
-void KeyMapManager::ParseDeviceConfigFile(struct libinput_device *device)
+void KeyMapManager::ParseDeviceConfigFile(struct libinput_device* device)
 {
     CHKPV(device);
     std::string fileName = GetKeyEventFileName(device);
@@ -50,7 +50,7 @@ void KeyMapManager::ParseDeviceConfigFile(struct libinput_device *device)
     GetConfigKeyValue(fileName, deviceId);
 }
 
-void KeyMapManager::RemoveKeyValue(struct libinput_device *device)
+void KeyMapManager::RemoveKeyValue(struct libinput_device* device)
 {
     CHKPV(device);
     int32_t deviceId = InputDevMgr->FindInputDeviceId(device);
@@ -68,21 +68,21 @@ int32_t KeyMapManager::GetDefaultKeyId()
     return defaultKeyId_;
 }
 
-std::string KeyMapManager::GetProFilePath(const std::string &fileName) const
+std::string KeyMapManager::GetProFilePath(const std::string& fileName) const
 {
     return "/vendor/etc/keymap/" + fileName + ".pro";
 }
 
-std::string KeyMapManager::GetKeyEventFileName(struct libinput_device *device)
+std::string KeyMapManager::GetKeyEventFileName(struct libinput_device* device)
 {
     CHKPS(device);
     uint32_t vendor = libinput_device_get_id_vendor(device);
     uint32_t product = libinput_device_get_id_product(device);
     uint32_t version = libinput_device_get_id_version(device);
-    const char *name = libinput_device_get_name(device);
+    const char* name = libinput_device_get_name(device);
     CHKPS(name);
-    std::string fileName = std::to_string(vendor) + "_" + std::to_string(product) + "_" +
-        std::to_string(version) + "_" + name;
+    std::string fileName =
+        std::to_string(vendor) + "_" + std::to_string(product) + "_" + std::to_string(version) + "_" + name;
     RemoveSpace(fileName);
     return fileName;
 }
@@ -99,8 +99,7 @@ int32_t KeyMapManager::TransferDefaultKeyValue(int32_t inputKey)
     return TransferKeyValue(inputKey).sysKeyValue;
 }
 
-int32_t KeyMapManager::TransferDeviceKeyValue(struct libinput_device *device,
-    int32_t inputKey)
+int32_t KeyMapManager::TransferDeviceKeyValue(struct libinput_device* device, int32_t inputKey)
 {
     CALL_DEBUG_ENTER;
     if (device == nullptr) {
@@ -119,14 +118,14 @@ std::vector<int32_t> KeyMapManager::InputTransferKeyValue(int32_t deviceId, int3
 {
     std::vector<int32_t> sysKey;
     if (auto iter = configKeyValue_.find(deviceId); iter != configKeyValue_.end()) {
-        for (const auto &it : iter->second) {
+        for (const auto& it : iter->second) {
             if (it.second == keyCode) {
                 sysKey.push_back(it.first);
             }
         }
         return sysKey;
     } else if (auto itr = configKeyValue_.find(defaultKeyId_); itr != configKeyValue_.end()) {
-        for (const auto &it : itr->second) {
+        for (const auto& it : itr->second) {
             if (it.second == keyCode) {
                 sysKey.push_back(it.first);
             }

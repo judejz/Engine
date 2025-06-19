@@ -48,7 +48,7 @@ int32_t DemuxerInnerMock::UnselectTrackByID(uint32_t trackIndex)
 }
 
 int32_t DemuxerInnerMock::ReadSample(uint32_t trackIndex, std::shared_ptr<AVMemoryMock> sample,
-    AVCodecBufferInfo *bufferInfo, uint32_t &flag, bool checkBufferInfo)
+    AVCodecBufferInfo* bufferInfo, uint32_t& flag, bool checkBufferInfo)
 {
     if (bufferInfo == nullptr) {
         printf("AVCodecBufferInfo is nullptr");
@@ -60,8 +60,8 @@ int32_t DemuxerInnerMock::ReadSample(uint32_t trackIndex, std::shared_ptr<AVMemo
         printf("AVSharedMemory is nullptr");
         return AV_ERR_UNKNOWN;
     }
-    std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer(
-        sharedMem->GetBase(), sharedMem->GetSize(), sharedMem->GetSize());
+    std::shared_ptr<AVBuffer> buffer =
+        AVBuffer::CreateAVBuffer(sharedMem->GetBase(), sharedMem->GetSize(), sharedMem->GetSize());
     if (buffer == nullptr || buffer->memory_ == nullptr) {
         printf("AVBuffer is nullptr");
         return AV_ERR_UNKNOWN;
@@ -98,8 +98,8 @@ int32_t DemuxerInnerMock::SeekToTime(int64_t mSeconds, SeekMode mode)
     return AV_ERR_UNKNOWN;
 }
 
-int32_t DemuxerInnerMock::GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-    const uint64_t relativePresentationTimeUs, uint32_t &index)
+int32_t DemuxerInnerMock::GetIndexByRelativePresentationTimeUs(
+    const uint32_t trackIndex, const uint64_t relativePresentationTimeUs, uint32_t& index)
 {
     if (demuxer_ != nullptr) {
         return demuxer_->GetIndexByRelativePresentationTimeUs(trackIndex, relativePresentationTimeUs, index);
@@ -107,13 +107,13 @@ int32_t DemuxerInnerMock::GetIndexByRelativePresentationTimeUs(const uint32_t tr
     return AV_ERR_UNKNOWN;
 }
 
-int32_t DemuxerInnerMock::GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-    const uint32_t index, uint64_t &relativePresentationTimeUs)
+int32_t DemuxerInnerMock::GetRelativePresentationTimeUsByIndex(
+    const uint32_t trackIndex, const uint32_t index, uint64_t& relativePresentationTimeUs)
 {
     if (demuxer_ != nullptr) {
         return demuxer_->GetRelativePresentationTimeUsByIndex(trackIndex, index, relativePresentationTimeUs);
     }
     return AV_ERR_UNKNOWN;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

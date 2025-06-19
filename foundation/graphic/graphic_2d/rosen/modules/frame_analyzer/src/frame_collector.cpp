@@ -45,7 +45,7 @@ constexpr int32_t vsyncStart = static_cast<int32_t>(FrameEventType::WaitVsyncSta
 constexpr int32_t vsyncEnd = static_cast<int32_t>(FrameEventType::WaitVsyncEnd);
 } // namespace
 
-FrameCollector &FrameCollector::GetInstance()
+FrameCollector& FrameCollector::GetInstance()
 {
     static FrameCollector instance;
     return instance;
@@ -56,7 +56,7 @@ void FrameCollector::SetRepaintCallback(std::function<void()> repaint)
     repaint_ = repaint;
 }
 
-const FrameInfoQueue &FrameCollector::LockGetFrameQueue()
+const FrameInfoQueue& FrameCollector::LockGetFrameQueue()
 {
     frameQueueMutex_.lock();
     return frameQueue_;
@@ -77,17 +77,18 @@ void FrameCollector::SetEnabled(bool enable)
     enabled_ = enable;
 }
 
-void FrameCollector::MarkFrameEvent(const FrameEventType &type, int64_t timeNs)
+void FrameCollector::MarkFrameEvent(const FrameEventType& type, int64_t timeNs)
 {
-    const auto &index = static_cast<int32_t>(type);
+    const auto& index = static_cast<int32_t>(type);
     if (index >= static_cast<int32_t>(FrameEventType::Max)) {
         LOGW("FrameCollector::MarkFrameEvent index(%{public}d) not exists", static_cast<int32_t>(index));
         return;
     }
 
     if (timeNs == 0) {
-        timeNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
-            std::chrono::steady_clock::now().time_since_epoch()).count();
+        timeNs =
+            std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+                .count();
     }
 
     if (usingSaver_) {
@@ -186,9 +187,9 @@ FrameCollector::FrameCollector()
     WatchParameter(switchRenderingText, SwitchFunction, this);
 }
 
-void FrameCollector::SwitchFunction(const char *key, const char *value, void *context)
+void FrameCollector::SwitchFunction(const char* key, const char* value, void* context)
 {
-    auto &that = *reinterpret_cast<FrameCollector *>(context);
+    auto& that = *reinterpret_cast<FrameCollector*>(context);
     auto oldEnable = that.enabled_;
     std::string str = value;
     if (str == switchRenderingPaintText) {

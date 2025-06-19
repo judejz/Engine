@@ -85,4 +85,4 @@ const std::string DBConstant::REMOTE_DEVICE_SCHEMA_KEY_PREFIX = "remote_device_s
 const std::string DBConstant::DEVICEID_PREFIX_KEY = "deviceId";
 const std::string DBConstant::QUERY_SYNC_PREFIX_KEY = "querySync";
 const std::string DBConstant::DELETE_SYNC_PREFIX_KEY = "deleteSync";
-}
+} // namespace DistributedDB

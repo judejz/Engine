@@ -31,7 +31,7 @@ KvStoreObserverClient::~KvStoreObserverClient()
     ZLOGI("end");
 }
 
-void KvStoreObserverClient::OnChange(const ChangeNotification &changeNotification)
+void KvStoreObserverClient::OnChange(const ChangeNotification& changeNotification)
 {
     ZLOGI("start");
     if (kvStoreObserver_ != nullptr) {
@@ -40,7 +40,7 @@ void KvStoreObserverClient::OnChange(const ChangeNotification &changeNotificatio
     }
 }
 
-void KvStoreObserverClient::OnChange(const DataOrigin &origin, IKvStoreObserver::Keys &&keys)
+void KvStoreObserverClient::OnChange(const DataOrigin& origin, IKvStoreObserver::Keys&& keys)
 {
     ZLOGI("start");
     if (kvStoreObserver_ != nullptr) {

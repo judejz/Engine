@@ -76,27 +76,27 @@ const static uint32_t HEIF_HARDWARE_DISPLAY_MIN_DIM = 128;
 const static uint16_t BT2020_PRIMARIES = 9;
 
 struct PixelFormatConvertParam {
-    uint8_t *data;
+    uint8_t* data;
     uint32_t width;
     uint32_t height;
     uint32_t stride;
-    OH_NativeBuffer_Planes *planesInfo;
+    OH_NativeBuffer_Planes* planesInfo;
     AVPixelFormat format;
 };
 
-static bool FillFrameInfoForPixelConvert(AVFrame *frame, PixelFormatConvertParam &param)
+static bool FillFrameInfoForPixelConvert(AVFrame* frame, PixelFormatConvertParam& param)
 {
     if (param.format == AV_PIX_FMT_NV12 || param.format == AV_PIX_FMT_NV21 || param.format == AV_PIX_FMT_P010) {
         if (param.planesInfo == nullptr || param.planesInfo->planeCount < PLANE_COUNT_TWO) {
             IMAGE_LOGE("planesInfo is invalid for yuv buffer");
             return false;
         }
-        const OH_NativeBuffer_Plane &planeY = param.planesInfo->planes[0];
-        const OH_NativeBuffer_Plane &planeUV = param.planesInfo->planes[param.format == AV_PIX_FMT_NV21 ? 2 : 1];
+        const OH_NativeBuffer_Plane& planeY = param.planesInfo->planes[0];
+        const OH_NativeBuffer_Plane& planeUV = param.planesInfo->planes[param.format == AV_PIX_FMT_NV21 ? 2 : 1];
         IMAGE_LOGI("planeY offset: %{public}llu, columnStride: %{public}u, rowStride: %{public}u,"
                    " planeUV offset: %{public}llu, columnStride: %{public}u, rowStride: %{public}u",
-                   planeY.offset, planeY.columnStride, planeY.rowStride,
-                   planeUV.offset, planeUV.columnStride, planeUV.rowStride);
+            planeY.offset, planeY.columnStride, planeY.rowStride, planeUV.offset, planeUV.columnStride,
+            planeUV.rowStride);
         frame->data[0] = param.data + planeY.offset;
         frame->data[1] = param.data + planeUV.offset;
         frame->linesize[0] = static_cast<int>(planeY.columnStride);
@@ -109,23 +109,20 @@ static bool FillFrameInfoForPixelConvert(AVFrame *frame, PixelFormatConvertParam
     return true;
 }
 
-static bool ConvertPixelFormat(PixelFormatConvertParam &srcParam, PixelFormatConvertParam &dstParam)
+static bool ConvertPixelFormat(PixelFormatConvertParam& srcParam, PixelFormatConvertParam& dstParam)
 {
     ImageTrace trace("ConvertPixelFormat %d %d", srcParam.format, dstParam.format);
     IMAGE_LOGD("ConvertPixelFormat %{public}d %{public}d", srcParam.format, dstParam.format);
     bool res = false;
-    AVFrame *srcFrame = av_frame_alloc();
-    AVFrame *dstFrame = av_frame_alloc();
-    SwsContext *ctx = sws_getContext(static_cast<int>(srcParam.width), static_cast<int>(srcParam.height),
-                                     srcParam.format,
-                                     static_cast<int>(dstParam.width), static_cast<int>(dstParam.height),
-                                     dstParam.format,
-                                     SWS_BICUBIC, nullptr, nullptr, nullptr);
+    AVFrame* srcFrame = av_frame_alloc();
+    AVFrame* dstFrame = av_frame_alloc();
+    SwsContext* ctx = sws_getContext(static_cast<int>(srcParam.width), static_cast<int>(srcParam.height),
+        srcParam.format, static_cast<int>(dstParam.width), static_cast<int>(dstParam.height), dstParam.format,
+        SWS_BICUBIC, nullptr, nullptr, nullptr);
     if (srcFrame != nullptr && dstFrame != nullptr && ctx != nullptr) {
-        res = FillFrameInfoForPixelConvert(srcFrame, srcParam)
-                && FillFrameInfoForPixelConvert(dstFrame, dstParam)
-                && sws_scale(ctx, srcFrame->data, srcFrame->linesize, 0,
-                             static_cast<int>(srcParam.height), dstFrame->data, dstFrame->linesize);
+        res = FillFrameInfoForPixelConvert(srcFrame, srcParam) && FillFrameInfoForPixelConvert(dstFrame, dstParam) &&
+              sws_scale(ctx, srcFrame->data, srcFrame->linesize, 0, static_cast<int>(srcParam.height), dstFrame->data,
+                  dstFrame->linesize);
     }
 
     av_frame_free(&srcFrame);
@@ -219,9 +216,9 @@ static PixelFormat SkHeifColorFormat2PixelFormat(SkHeifColorFormat format)
 // LCOV_EXCL_STOP
 
 HeifDecoderImpl::HeifDecoderImpl()
-    : outPixelFormat_(PixelFormat::RGBA_8888),
-    dstMemory_(nullptr), dstRowStride_(0), dstHwBuffer_(nullptr),
-    gainmapDstMemory_(nullptr), gainmapDstRowStride_(0) {}
+    : outPixelFormat_(PixelFormat::RGBA_8888), dstMemory_(nullptr), dstRowStride_(0), dstHwBuffer_(nullptr),
+      gainmapDstMemory_(nullptr), gainmapDstRowStride_(0)
+{}
 
 HeifDecoderImpl::~HeifDecoderImpl()
 {
@@ -230,7 +227,7 @@ HeifDecoderImpl::~HeifDecoderImpl()
     }
 }
 
-bool HeifDecoderImpl::init(HeifStream *stream, HeifFrameInfo *frameInfo)
+bool HeifDecoderImpl::init(HeifStream* stream, HeifFrameInfo* frameInfo)
 {
     ImageTrace trace("HeifDecoderImpl::init");
     if (stream == nullptr) {
@@ -268,7 +265,7 @@ bool HeifDecoderImpl::init(HeifStream *stream, HeifFrameInfo *frameInfo)
     return Reinit(frameInfo);
 }
 
-bool HeifDecoderImpl::Reinit(HeifFrameInfo *frameInfo)
+bool HeifDecoderImpl::Reinit(HeifFrameInfo* frameInfo)
 {
     InitFrameInfo(&imageInfo_, primaryImage_);
     InitGridInfo(primaryImage_, gridInfo_);
@@ -282,7 +279,7 @@ bool HeifDecoderImpl::Reinit(HeifFrameInfo *frameInfo)
     return true;
 }
 
-void HeifDecoderImpl::InitFrameInfo(HeifFrameInfo *info, const std::shared_ptr<HeifImage> &image)
+void HeifDecoderImpl::InitFrameInfo(HeifFrameInfo* info, const std::shared_ptr<HeifImage>& image)
 {
     if (info == nullptr || image == nullptr) {
         IMAGE_LOGE("InitFrameInfo info or image is null");
@@ -294,7 +291,7 @@ void HeifDecoderImpl::InitFrameInfo(HeifFrameInfo *info, const std::shared_ptr<H
     info->mBytesPerPixel = static_cast<uint32_t>(ImageUtils::GetPixelBytes(outPixelFormat_));
     info->mDurationUs = 0;
     SetColorSpaceInfo(info, image);
-    if (info->mIccData.empty() && !info->hasNclxColor && (parser_->GetItemType(image->GetItemId())== "grid")) {
+    if (info->mIccData.empty() && !info->hasNclxColor && (parser_->GetItemType(image->GetItemId()) == "grid")) {
         std::vector<std::shared_ptr<HeifImage>> tileImages;
         parser_->GetTileImages(image->GetItemId(), tileImages);
         if (!tileImages.empty()) {
@@ -306,7 +303,7 @@ void HeifDecoderImpl::InitFrameInfo(HeifFrameInfo *info, const std::shared_ptr<H
 // LCOV_EXCL_START
 void HeifDecoderImpl::SetColorSpaceInfo(HeifFrameInfo* info, const std::shared_ptr<HeifImage>& image)
 {
-    auto &iccProfile = image->GetRawColorProfile();
+    auto& iccProfile = image->GetRawColorProfile();
     size_t iccSize = iccProfile != nullptr ? iccProfile->GetData().size() : 0;
     if (iccSize > 0) {
         auto iccProfileData = iccProfile->GetData().data();
@@ -327,7 +324,7 @@ void HeifDecoderImpl::SetColorSpaceInfo(HeifFrameInfo* info, const std::shared_p
 }
 // LCOV_EXCL_STOP
 
-void HeifDecoderImpl::InitGridInfo(const std::shared_ptr<HeifImage> &image, GridInfo &gridInfo)
+void HeifDecoderImpl::InitGridInfo(const std::shared_ptr<HeifImage>& image, GridInfo& gridInfo)
 {
     if (!image) {
         IMAGE_LOGE("InitGridInfo image is null");
@@ -339,7 +336,7 @@ void HeifDecoderImpl::InitGridInfo(const std::shared_ptr<HeifImage> &image, Grid
     GetRowColNum(gridInfo);
 }
 
-void HeifDecoderImpl::GetTileSize(const std::shared_ptr<HeifImage> &image, GridInfo &gridInfo)
+void HeifDecoderImpl::GetTileSize(const std::shared_ptr<HeifImage>& image, GridInfo& gridInfo)
 {
     if (!image) {
         IMAGE_LOGE("GetTileSize image is null");
@@ -374,7 +371,7 @@ void HeifDecoderImpl::GetTileSize(const std::shared_ptr<HeifImage> &image, GridI
     gridInfo.tileHeight = tileImages[0]->GetOriginalHeight();
 }
 
-void HeifDecoderImpl::GetRowColNum(GridInfo &gridInfo)
+void HeifDecoderImpl::GetRowColNum(GridInfo& gridInfo)
 {
     if (gridInfo.tileWidth != 0) {
         gridInfo.cols = static_cast<size_t>(ceil((double)gridInfo.displayWidth / (double)gridInfo.tileWidth));
@@ -384,13 +381,13 @@ void HeifDecoderImpl::GetRowColNum(GridInfo &gridInfo)
     }
 }
 
-GraphicPixelFormat HeifDecoderImpl::GetInPixelFormat(const std::shared_ptr<HeifImage> &image)
+GraphicPixelFormat HeifDecoderImpl::GetInPixelFormat(const std::shared_ptr<HeifImage>& image)
 {
-    return (image != nullptr && image->GetLumaBitNum() == LUMA_10_BIT) ?
-            GRAPHIC_PIXEL_FMT_YCBCR_P010 : GRAPHIC_PIXEL_FMT_YCBCR_420_SP;
+    return (image != nullptr && image->GetLumaBitNum() == LUMA_10_BIT) ? GRAPHIC_PIXEL_FMT_YCBCR_P010
+                                                                       : GRAPHIC_PIXEL_FMT_YCBCR_420_SP;
 }
 
-bool HeifDecoderImpl::getSequenceInfo(HeifFrameInfo *frameInfo, size_t *frameCount)
+bool HeifDecoderImpl::getSequenceInfo(HeifFrameInfo* frameInfo, size_t* frameCount)
 {
     // unimplemented
     return false;
@@ -403,28 +400,23 @@ bool HeifDecoderImpl::setOutputColor(SkHeifColorFormat heifColor)
     return outPixelFormat_ != PixelFormat::UNKNOWN;
 }
 
-static bool IsSupportHardwareDecode(const GridInfo &gridInfo)
+static bool IsSupportHardwareDecode(const GridInfo& gridInfo)
 {
     if (!ImageSystemProperties::GetHeifHardwareDecodeEnabled()) {
         return false;
     }
-    return gridInfo.tileWidth >= HEIF_HARDWARE_TILE_MIN_DIM &&
-           gridInfo.tileHeight >= HEIF_HARDWARE_TILE_MIN_DIM &&
-           gridInfo.tileWidth <= HEIF_HARDWARE_TILE_MAX_DIM &&
-           gridInfo.tileHeight <= HEIF_HARDWARE_TILE_MAX_DIM &&
+    return gridInfo.tileWidth >= HEIF_HARDWARE_TILE_MIN_DIM && gridInfo.tileHeight >= HEIF_HARDWARE_TILE_MIN_DIM &&
+           gridInfo.tileWidth <= HEIF_HARDWARE_TILE_MAX_DIM && gridInfo.tileHeight <= HEIF_HARDWARE_TILE_MAX_DIM &&
            gridInfo.displayWidth >= HEIF_HARDWARE_DISPLAY_MIN_DIM &&
            gridInfo.displayHeight >= HEIF_HARDWARE_DISPLAY_MIN_DIM;
 }
 
-bool HeifDecoderImpl::decode(HeifFrameInfo *frameInfo)
+bool HeifDecoderImpl::decode(HeifFrameInfo* frameInfo)
 {
     ImageTrace trace("HeifDecoderImpl::decode");
     if (!IsSupportHardwareDecode(gridInfo_)) {
-        HevcSoftDecodeParam param {
-            gridInfo_, outPixelFormat_,
-            dstMemory_, 0,
-            static_cast<uint32_t>(dstRowStride_), dstHwBuffer_
-        };
+        HevcSoftDecodeParam param { gridInfo_, outPixelFormat_, dstMemory_, 0, static_cast<uint32_t>(dstRowStride_),
+            dstHwBuffer_ };
         bool decodeRes = SwDecodeImage(primaryImage_, param, gridInfo_, true);
         if (!decodeRes) {
             return false;
@@ -438,8 +430,7 @@ bool HeifDecoderImpl::decode(HeifFrameInfo *frameInfo)
         return false;
     }
 
-    bool convertRes = IsDirectYUVDecode() ||
-            ConvertHwBufferPixelFormat(hwBuffer, gridInfo_, dstMemory_, dstRowStride_);
+    bool convertRes = IsDirectYUVDecode() || ConvertHwBufferPixelFormat(hwBuffer, gridInfo_, dstMemory_, dstRowStride_);
     if (!convertRes) {
         return false;
     }
@@ -457,27 +448,28 @@ bool HeifDecoderImpl::decodeGainmap()
     }
 
     bool convertRes = IsDirectYUVDecode() ||
-            ConvertHwBufferPixelFormat(hwBuffer, gainmapGridInfo_, gainmapDstMemory_, gainmapDstRowStride_);
+                      ConvertHwBufferPixelFormat(hwBuffer, gainmapGridInfo_, gainmapDstMemory_, gainmapDstRowStride_);
     if (!convertRes) {
         return false;
     }
     return true;
 }
 
-void HeifDecoderImpl::ReleaseHwDecoder(HeifHardwareDecoder *hwDecoder, bool isReuse)
+void HeifDecoderImpl::ReleaseHwDecoder(HeifHardwareDecoder* hwDecoder, bool isReuse)
 {
     if (isReuse || hwDecoder == nullptr) {
         return;
     }
-    ffrt::submit([hwDecoder] {
-        ImageTrace trace("delete hwDecoder");
-        delete hwDecoder;
-        }, {}, {});
+    ffrt::submit(
+        [hwDecoder] {
+            ImageTrace trace("delete hwDecoder");
+            delete hwDecoder;
+        },
+        {}, {});
 }
 
-bool HeifDecoderImpl::HwDecodeImage(HeifHardwareDecoder *hwDecoder,
-                                    std::shared_ptr<HeifImage> &image, GridInfo &gridInfo,
-                                    sptr<SurfaceBuffer> *outBuffer, bool isPrimary)
+bool HeifDecoderImpl::HwDecodeImage(HeifHardwareDecoder* hwDecoder, std::shared_ptr<HeifImage>& image,
+    GridInfo& gridInfo, sptr<SurfaceBuffer>* outBuffer, bool isPrimary)
 {
     if (outPixelFormat_ == PixelFormat::UNKNOWN) {
         IMAGE_LOGE("unknown pixel type: %{public}d", outPixelFormat_);
@@ -506,8 +498,9 @@ bool HeifDecoderImpl::HwDecodeImage(HeifHardwareDecoder *hwDecoder,
 
     GraphicPixelFormat inPixelFormat = GetInPixelFormat(image);
     sptr<SurfaceBuffer> hwBuffer =
-            isPrimary && IsDirectYUVDecode() ? sptr<SurfaceBuffer>(dstHwBuffer_) :
-            hwDecoder->AllocateOutputBuffer(gridInfo.displayWidth, gridInfo.displayHeight, inPixelFormat);
+        isPrimary && IsDirectYUVDecode()
+            ? sptr<SurfaceBuffer>(dstHwBuffer_)
+            : hwDecoder->AllocateOutputBuffer(gridInfo.displayWidth, gridInfo.displayHeight, inPixelFormat);
     if (hwBuffer == nullptr) {
         IMAGE_LOGE("decode AllocateOutputBuffer return null");
         ReleaseHwDecoder(hwDecoder, isReuseHwDecoder);
@@ -519,7 +512,8 @@ bool HeifDecoderImpl::HwDecodeImage(HeifHardwareDecoder *hwDecoder,
 
     bool res = false;
     IMAGE_LOGI("HeifDecoderImpl::DecodeImage width: %{public}d, height: %{public}d, imageType: %{public}s,"
-        "inPixelFormat: %{public}d", gridInfo.displayWidth, gridInfo.displayHeight, imageType.c_str(), inPixelFormat);
+               "inPixelFormat: %{public}d",
+        gridInfo.displayWidth, gridInfo.displayHeight, imageType.c_str(), inPixelFormat);
     if (imageType == "grid") {
         gridInfo.enableGrid = true;
         res = HwDecodeGrids(hwDecoder, image, gridInfo, hwBuffer);
@@ -534,8 +528,8 @@ bool HeifDecoderImpl::HwDecodeImage(HeifHardwareDecoder *hwDecoder,
     return res;
 }
 
-bool HeifDecoderImpl::HwDecodeGrids(HeifHardwareDecoder *hwDecoder, std::shared_ptr<HeifImage> &image,
-                                    GridInfo &gridInfo, sptr<SurfaceBuffer> &hwBuffer)
+bool HeifDecoderImpl::HwDecodeGrids(HeifHardwareDecoder* hwDecoder, std::shared_ptr<HeifImage>& image,
+    GridInfo& gridInfo, sptr<SurfaceBuffer>& hwBuffer)
 {
     if (hwDecoder == nullptr || image == nullptr) {
         IMAGE_LOGE("HeifDecoderImpl::DecodeGrids hwDecoder or image is nullptr");
@@ -551,7 +545,7 @@ bool HeifDecoderImpl::HwDecodeGrids(HeifHardwareDecoder *hwDecoder, std::shared_
     std::vector<std::vector<uint8_t>> inputs(numGrid + 1);
 
     for (size_t index = 0; index < numGrid; ++index) {
-        std::shared_ptr<HeifImage> &tileImage = tileImages[index];
+        std::shared_ptr<HeifImage>& tileImage = tileImages[index];
         if (index == 0) {
             // get hvcc header
             parser_->GetItemData(tileImage->GetItemId(), &inputs[index], heif_only_header);
@@ -566,18 +560,16 @@ bool HeifDecoderImpl::HwDecodeGrids(HeifHardwareDecoder *hwDecoder, std::shared_
         IMAGE_LOGE("heif hw decoder return error: %{public}d, width: %{public}d, height: %{public}d,"
                    " imageType: grid, inPixelFormat: %{public}d, colNum: %{public}d, rowNum: %{public}d,"
                    " tileWidth: %{public}d, tileHeight: %{public}d, hvccLen: %{public}zu",
-                   err, gridInfo.displayWidth, gridInfo.displayHeight,
-                   hwBuffer->GetFormat(), gridInfo.cols, gridInfo.rows,
-                   gridInfo.tileWidth, gridInfo.tileHeight, inputs[0].size());
+            err, gridInfo.displayWidth, gridInfo.displayHeight, hwBuffer->GetFormat(), gridInfo.cols, gridInfo.rows,
+            gridInfo.tileWidth, gridInfo.tileHeight, inputs[0].size());
         SetHardwareDecodeErrMsg(gridInfo.tileWidth, gridInfo.tileHeight);
         return false;
     }
     return true;
 }
 
-bool HeifDecoderImpl::HwDecodeIdenImage(HeifHardwareDecoder *hwDecoder,
-                                        std::shared_ptr<HeifImage> &image, GridInfo &gridInfo,
-                                        sptr<SurfaceBuffer> *outBuffer, bool isPrimary)
+bool HeifDecoderImpl::HwDecodeIdenImage(HeifHardwareDecoder* hwDecoder, std::shared_ptr<HeifImage>& image,
+    GridInfo& gridInfo, sptr<SurfaceBuffer>* outBuffer, bool isPrimary)
 {
     if (!image) {
         return false;
@@ -591,9 +583,8 @@ bool HeifDecoderImpl::HwDecodeIdenImage(HeifHardwareDecoder *hwDecoder,
     return HwDecodeImage(hwDecoder, idenImage, gridInfo, outBuffer, isPrimary);
 }
 
-bool HeifDecoderImpl::HwDecodeSingleImage(HeifHardwareDecoder *hwDecoder,
-                                          std::shared_ptr<HeifImage> &image,
-                                          GridInfo &gridInfo, sptr<SurfaceBuffer> &hwBuffer)
+bool HeifDecoderImpl::HwDecodeSingleImage(HeifHardwareDecoder* hwDecoder, std::shared_ptr<HeifImage>& image,
+    GridInfo& gridInfo, sptr<SurfaceBuffer>& hwBuffer)
 {
     if (hwDecoder == nullptr || image == nullptr) {
         IMAGE_LOGE("HeifDecoderImpl::DecodeSingleImage hwDecoder or image is nullptr");
@@ -612,17 +603,16 @@ bool HeifDecoderImpl::HwDecodeSingleImage(HeifHardwareDecoder *hwDecoder,
         IMAGE_LOGE("heif hw decoder return error: %{public}d, width: %{public}d, height: %{public}d,"
                    " imageType: hvc1, inPixelFormat: %{public}d, colNum: %{public}d, rowNum: %{public}d,"
                    " tileWidth: %{public}d, tileHeight: %{public}d, hvccLen: %{public}zu, dataLen: %{public}zu",
-                   err, gridInfo.displayWidth, gridInfo.displayHeight,
-                   hwBuffer->GetFormat(), gridInfo.cols, gridInfo.rows,
-                   gridInfo.tileWidth, gridInfo.tileHeight, inputs[0].size(), inputs[1].size());
+            err, gridInfo.displayWidth, gridInfo.displayHeight, hwBuffer->GetFormat(), gridInfo.cols, gridInfo.rows,
+            gridInfo.tileWidth, gridInfo.tileHeight, inputs[0].size(), inputs[1].size());
         SetHardwareDecodeErrMsg(gridInfo.tileWidth, gridInfo.tileHeight);
         return false;
     }
     return true;
 }
 
-bool HeifDecoderImpl::SwDecodeImage(std::shared_ptr<HeifImage> &image, HevcSoftDecodeParam &param,
-                                    GridInfo &gridInfo, bool isPrimary)
+bool HeifDecoderImpl::SwDecodeImage(
+    std::shared_ptr<HeifImage>& image, HevcSoftDecodeParam& param, GridInfo& gridInfo, bool isPrimary)
 {
     if (outPixelFormat_ == PixelFormat::UNKNOWN) {
         IMAGE_LOGE("unknown pixel type: %{public}d", outPixelFormat_);
@@ -651,8 +641,8 @@ bool HeifDecoderImpl::SwDecodeImage(std::shared_ptr<HeifImage> &image, HevcSoftD
     return res;
 }
 
-bool HeifDecoderImpl::SwDecodeGrids(ImageFwkExtManager &extManager,
-                                    std::shared_ptr<HeifImage> &image, HevcSoftDecodeParam &param)
+bool HeifDecoderImpl::SwDecodeGrids(
+    ImageFwkExtManager& extManager, std::shared_ptr<HeifImage>& image, HevcSoftDecodeParam& param)
 {
     if (extManager.hevcSoftwareDecodeFunc_ == nullptr && !extManager.LoadImageFwkExtNativeSo()) {
         return false;
@@ -670,9 +660,8 @@ bool HeifDecoderImpl::SwDecodeGrids(ImageFwkExtManager &extManager,
     std::vector<std::vector<uint8_t>> inputs(numGrid);
 
     for (size_t index = 0; index < numGrid; ++index) {
-        std::shared_ptr<HeifImage> &tileImage = tileImages[index];
-        parser_->GetItemData(tileImage->GetItemId(),
-                             &inputs[index], index == 0 ? heif_header_data : heif_no_header);
+        std::shared_ptr<HeifImage>& tileImage = tileImages[index];
+        parser_->GetItemData(tileImage->GetItemId(), &inputs[index], index == 0 ? heif_header_data : heif_no_header);
         ProcessChunkHead(inputs[index].data(), inputs[index].size());
     }
 
@@ -684,8 +673,8 @@ bool HeifDecoderImpl::SwDecodeGrids(ImageFwkExtManager &extManager,
     return true;
 }
 
-bool HeifDecoderImpl::SwDecodeIdenImage(std::shared_ptr<HeifImage> &image,
-                                        HevcSoftDecodeParam &param, GridInfo &gridInfo, bool isPrimary)
+bool HeifDecoderImpl::SwDecodeIdenImage(
+    std::shared_ptr<HeifImage>& image, HevcSoftDecodeParam& param, GridInfo& gridInfo, bool isPrimary)
 {
     if (!image) {
         return false;
@@ -699,8 +688,8 @@ bool HeifDecoderImpl::SwDecodeIdenImage(std::shared_ptr<HeifImage> &image,
     return SwDecodeImage(idenImage, param, gridInfo, isPrimary);
 }
 
-bool HeifDecoderImpl::SwDecodeSingleImage(ImageFwkExtManager &extManager,
-                                          std::shared_ptr<HeifImage> &image, HevcSoftDecodeParam &param)
+bool HeifDecoderImpl::SwDecodeSingleImage(
+    ImageFwkExtManager& extManager, std::shared_ptr<HeifImage>& image, HevcSoftDecodeParam& param)
 {
     if (extManager.hevcSoftwareDecodeFunc_ == nullptr && !extManager.LoadImageFwkExtNativeSo()) {
         return false;
@@ -720,12 +709,12 @@ bool HeifDecoderImpl::SwDecodeSingleImage(ImageFwkExtManager &extManager,
     return true;
 }
 
-static bool IsEmptyBuffer(uint8_t *buffer, uint32_t width, uint32_t height, uint32_t bpp, uint32_t rowStride)
+static bool IsEmptyBuffer(uint8_t* buffer, uint32_t width, uint32_t height, uint32_t bpp, uint32_t rowStride)
 {
     if (buffer == nullptr) {
         return true;
     }
-    uint8_t *bufferRowStart = buffer;
+    uint8_t* bufferRowStart = buffer;
     uint32_t rowBytes = width * bpp;
     for (uint32_t row = 0; row < height; ++row) {
         for (uint32_t col = 0; col < rowBytes; ++col) {
@@ -738,12 +727,12 @@ static bool IsEmptyBuffer(uint8_t *buffer, uint32_t width, uint32_t height, uint
     return true;
 }
 
-static bool FillAlphaChannel(std::shared_ptr<HeifImage> &masterImage, uint8_t *alphaMemory,
-                             size_t alphaStride, uint8_t *dstMemory, size_t dstRowStride)
+static bool FillAlphaChannel(std::shared_ptr<HeifImage>& masterImage, uint8_t* alphaMemory, size_t alphaStride,
+    uint8_t* dstMemory, size_t dstRowStride)
 {
     // merge alpha channel
-    uint8_t *alphaRowStart = alphaMemory;
-    uint8_t *dstRowStart = dstMemory;
+    uint8_t* alphaRowStart = alphaMemory;
+    uint8_t* dstRowStart = dstMemory;
     uint32_t width = masterImage->GetOriginalWidth();
     uint32_t height = masterImage->GetOriginalHeight();
     if (IsEmptyBuffer(reinterpret_cast<uint8_t*>(alphaMemory), width, height, 1, alphaStride)) {
@@ -751,7 +740,7 @@ static bool FillAlphaChannel(std::shared_ptr<HeifImage> &masterImage, uint8_t *a
     }
 
     for (uint32_t row = 0; row < height; ++row) {
-        uint8_t *dstPixel = dstRowStart;
+        uint8_t* dstPixel = dstRowStart;
         for (uint32_t col = 0; col < width; ++col) {
             uint32_t alphaVal = static_cast<uint32_t>(alphaRowStart[col]);
             dstPixel[PIXEL_OFFSET_0] = static_cast<uint8_t>(alphaVal * dstPixel[PIXEL_OFFSET_0] / MAX_ALPHA);
@@ -766,21 +755,21 @@ static bool FillAlphaChannel(std::shared_ptr<HeifImage> &masterImage, uint8_t *a
     return true;
 }
 
-static bool IsValidAlphaImage(std::shared_ptr<HeifImage> &masterImage, std::shared_ptr<HeifImage> &alphaImage,
-                              PixelFormat dstPixFmt, bool isHardware)
+static bool IsValidAlphaImage(std::shared_ptr<HeifImage>& masterImage, std::shared_ptr<HeifImage>& alphaImage,
+    PixelFormat dstPixFmt, bool isHardware)
 {
     return alphaImage != nullptr && alphaImage != masterImage &&
-        alphaImage->GetOriginalWidth() == masterImage->GetOriginalWidth() &&
-        alphaImage->GetOriginalHeight() == masterImage->GetOriginalHeight() &&
-        ((isHardware && alphaImage->GetDefaultPixelFormat() == HeifPixelFormat::YUV420) ||
-        (!isHardware && (alphaImage->GetDefaultPixelFormat() == HeifPixelFormat::YUV420 ||
-        alphaImage->GetDefaultPixelFormat() == HeifPixelFormat::MONOCHROME))) &&
-        alphaImage->GetLumaBitNum() == LUMA_8_BIT &&
-        (dstPixFmt == PixelFormat::RGBA_8888 || dstPixFmt == PixelFormat::BGRA_8888);
+           alphaImage->GetOriginalWidth() == masterImage->GetOriginalWidth() &&
+           alphaImage->GetOriginalHeight() == masterImage->GetOriginalHeight() &&
+           ((isHardware && alphaImage->GetDefaultPixelFormat() == HeifPixelFormat::YUV420) ||
+               (!isHardware && (alphaImage->GetDefaultPixelFormat() == HeifPixelFormat::YUV420 ||
+                                   alphaImage->GetDefaultPixelFormat() == HeifPixelFormat::MONOCHROME))) &&
+           alphaImage->GetLumaBitNum() == LUMA_8_BIT &&
+           (dstPixFmt == PixelFormat::RGBA_8888 || dstPixFmt == PixelFormat::BGRA_8888);
 }
 
-bool HeifDecoderImpl::HwApplyAlphaImage(std::shared_ptr<HeifImage> &masterImage,
-                                        uint8_t *dstMemory, size_t dstRowStride)
+bool HeifDecoderImpl::HwApplyAlphaImage(
+    std::shared_ptr<HeifImage>& masterImage, uint8_t* dstMemory, size_t dstRowStride)
 {
     // check alpha image is available
     if (masterImage == nullptr || IsDirectYUVDecode()) {
@@ -802,12 +791,12 @@ bool HeifDecoderImpl::HwApplyAlphaImage(std::shared_ptr<HeifImage> &masterImage,
     }
 
     // merge alpha channel
-    return FillAlphaChannel(masterImage, reinterpret_cast<uint8_t *>(hwBuffer->GetVirAddr()),
-                            hwBuffer->GetStride(), dstMemory, dstRowStride);
+    return FillAlphaChannel(masterImage, reinterpret_cast<uint8_t*>(hwBuffer->GetVirAddr()), hwBuffer->GetStride(),
+        dstMemory, dstRowStride);
 }
 
-bool HeifDecoderImpl::SwApplyAlphaImage(std::shared_ptr<HeifImage> &masterImage,
-                                        uint8_t *dstMemory, size_t dstRowStride)
+bool HeifDecoderImpl::SwApplyAlphaImage(
+    std::shared_ptr<HeifImage>& masterImage, uint8_t* dstMemory, size_t dstRowStride)
 {
     // check alpha image is available
     if (masterImage == nullptr || IsDirectYUVDecode()) {
@@ -824,9 +813,7 @@ bool HeifDecoderImpl::SwApplyAlphaImage(std::shared_ptr<HeifImage> &masterImage,
     uint32_t alphaMemorySize = alphaStride * alphaImage->GetOriginalHeight();
     PixelFormat alphaDstFmt = PixelFormat::ALPHA_8;
     std::unique_ptr<uint8_t[]> alphaMemory = std::make_unique<uint8_t[]>(alphaMemorySize);
-    HevcSoftDecodeParam param {
-        alphaGridInfo, alphaDstFmt, alphaMemory.get(), alphaMemorySize, alphaStride, nullptr
-    };
+    HevcSoftDecodeParam param { alphaGridInfo, alphaDstFmt, alphaMemory.get(), alphaMemorySize, alphaStride, nullptr };
     bool decodeRes = SwDecodeImage(alphaImage, param, alphaGridInfo, false);
     if (!decodeRes) {
         IMAGE_LOGE("sw decode alpha image failed");
@@ -838,50 +825,44 @@ bool HeifDecoderImpl::SwApplyAlphaImage(std::shared_ptr<HeifImage> &masterImage,
 }
 
 // LCOV_EXCL_START
-bool HeifDecoderImpl::ConvertHwBufferPixelFormat(sptr<SurfaceBuffer> &hwBuffer, GridInfo &gridInfo,
-                                                 uint8_t *dstMemory, size_t dstRowStride)
+bool HeifDecoderImpl::ConvertHwBufferPixelFormat(
+    sptr<SurfaceBuffer>& hwBuffer, GridInfo& gridInfo, uint8_t* dstMemory, size_t dstRowStride)
 {
-    OH_NativeBuffer_Planes *srcBufferPlanesInfo = nullptr;
-    hwBuffer->GetPlanesInfo((void **)&srcBufferPlanesInfo);
+    OH_NativeBuffer_Planes* srcBufferPlanesInfo = nullptr;
+    hwBuffer->GetPlanesInfo((void**)&srcBufferPlanesInfo);
     if (srcBufferPlanesInfo == nullptr) {
         IMAGE_LOGE("find to get src buffer planes info");
         return false;
     }
 
-    OH_NativeBuffer_Planes *dstBufferPlanesInfo = nullptr;
+    OH_NativeBuffer_Planes* dstBufferPlanesInfo = nullptr;
     if (dstHwBuffer_ != nullptr && dstHwBuffer_->GetFormat() != GRAPHIC_PIXEL_FMT_RGBA_1010102) {
-        dstHwBuffer_->GetPlanesInfo((void **)&dstBufferPlanesInfo);
+        dstHwBuffer_->GetPlanesInfo((void**)&dstBufferPlanesInfo);
         if (dstBufferPlanesInfo == nullptr) {
             IMAGE_LOGE("fail to get dst buffer planes info");
             return false;
         }
     }
 
-    PixelFormatConvertParam srcParam = {static_cast<uint8_t *>(hwBuffer->GetVirAddr()),
-                                        gridInfo.displayWidth, gridInfo.displayHeight,
-                                        static_cast<uint32_t>(hwBuffer->GetStride()),
-                                        srcBufferPlanesInfo,
-                                        GraphicPixFmt2AvPixFmtForYuv(
-                                            static_cast<GraphicPixelFormat>(hwBuffer->GetFormat()))};
-    PixelFormatConvertParam dstParam = {dstMemory, gridInfo.displayWidth, gridInfo.displayHeight,
-                                        static_cast<uint32_t>(dstRowStride),
-                                        dstBufferPlanesInfo,
-                                        PixFmt2AvPixFmtForOutput(outPixelFormat_)};
+    PixelFormatConvertParam srcParam = { static_cast<uint8_t*>(hwBuffer->GetVirAddr()), gridInfo.displayWidth,
+        gridInfo.displayHeight, static_cast<uint32_t>(hwBuffer->GetStride()), srcBufferPlanesInfo,
+        GraphicPixFmt2AvPixFmtForYuv(static_cast<GraphicPixelFormat>(hwBuffer->GetFormat())) };
+    PixelFormatConvertParam dstParam = { dstMemory, gridInfo.displayWidth, gridInfo.displayHeight,
+        static_cast<uint32_t>(dstRowStride), dstBufferPlanesInfo, PixFmt2AvPixFmtForOutput(outPixelFormat_) };
     return ConvertPixelFormat(srcParam, dstParam);
 }
 // LCOV_EXCL_STOP
 
-bool HeifDecoderImpl::ProcessChunkHead(uint8_t *data, size_t len)
+bool HeifDecoderImpl::ProcessChunkHead(uint8_t* data, size_t len)
 {
     if (len < CHUNK_HEAD_SIZE) {
         return false;
     }
     size_t index = 0;
     while (index < len - CHUNK_HEAD_SIZE) {
-        size_t chunkLen = (data[index] << CHUNK_HEAD_SHIFT_24)
-                | (data[index + CHUNK_HEAD_OFFSET_1] << CHUNK_HEAD_SHIFT_16)
-                | (data[index + CHUNK_HEAD_OFFSET_2] << CHUNK_HEAD_SHIFT_8)
-                | (data[index + CHUNK_HEAD_OFFSET_3]);
+        size_t chunkLen =
+            (data[index] << CHUNK_HEAD_SHIFT_24) | (data[index + CHUNK_HEAD_OFFSET_1] << CHUNK_HEAD_SHIFT_16) |
+            (data[index + CHUNK_HEAD_OFFSET_2] << CHUNK_HEAD_SHIFT_8) | (data[index + CHUNK_HEAD_OFFSET_3]);
         data[index] = 0;
         data[index + CHUNK_HEAD_OFFSET_1] = 0;
         data[index + CHUNK_HEAD_OFFSET_2] = 0;
@@ -902,14 +883,14 @@ bool HeifDecoderImpl::IsDirectYUVDecode()
     return outPixelFormat_ == Media::PixelFormat::NV21 || outPixelFormat_ == Media::PixelFormat::NV12;
 }
 
-bool HeifDecoderImpl::decodeSequence(int frameIndex, HeifFrameInfo *frameInfo)
+bool HeifDecoderImpl::decodeSequence(int frameIndex, HeifFrameInfo* frameInfo)
 {
     // unimplemented
     return false;
 }
 
 // LCOV_EXCL_START
-void HeifDecoderImpl::setDstBuffer(uint8_t *dstBuffer, size_t rowStride, void *context)
+void HeifDecoderImpl::setDstBuffer(uint8_t* dstBuffer, size_t rowStride, void* context)
 {
     if (dstMemory_ == nullptr) {
         dstMemory_ = dstBuffer;
@@ -927,7 +908,7 @@ void HeifDecoderImpl::setGainmapDstBuffer(uint8_t* dstBuffer, size_t rowStride)
     }
 }
 
-bool HeifDecoderImpl::getScanline(uint8_t *dst)
+bool HeifDecoderImpl::getScanline(uint8_t* dst)
 {
     // no need to implement
     return true;
@@ -939,7 +920,7 @@ size_t HeifDecoderImpl::skipScanlines(int count)
     return true;
 }
 
-bool HeifDecoderImpl::getImageInfo(HeifFrameInfo *frameInfo)
+bool HeifDecoderImpl::getImageInfo(HeifFrameInfo* frameInfo)
 {
     if (frameInfo != nullptr) {
         *frameInfo = imageInfo_;
@@ -976,8 +957,8 @@ HeifImageHdrType HeifDecoderImpl::getHdrType()
     return HeifImageHdrType::UNKNOWN;
 }
 
-void HeifDecoderImpl::getVividMetadata(std::vector<uint8_t>& uwaInfo, std::vector<uint8_t>& displayInfo,
-    std::vector<uint8_t>& lightInfo)
+void HeifDecoderImpl::getVividMetadata(
+    std::vector<uint8_t>& uwaInfo, std::vector<uint8_t>& displayInfo, std::vector<uint8_t>& lightInfo)
 {
     uwaInfo = primaryImage_->GetUWAInfo();
     displayInfo = primaryImage_->GetDisplayInfo();

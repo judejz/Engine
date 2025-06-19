@@ -45,7 +45,7 @@ uint32_t GifFormatAgent::GetHeaderSize()
     return GIF_STAMP_LEN;
 }
 
-bool GifFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
+bool GifFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
 {
     if (headerData == nullptr) {
         IMAGE_LOGE("check format failed: header data is null.");

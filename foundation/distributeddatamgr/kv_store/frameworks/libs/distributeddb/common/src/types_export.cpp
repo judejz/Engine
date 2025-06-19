@@ -20,15 +20,14 @@
 namespace DistributedDB {
 const size_t CipherPassword::MAX_PASSWORD_SIZE;
 
-CipherPassword::CipherPassword()
-{}
+CipherPassword::CipherPassword() {}
 
 CipherPassword::~CipherPassword()
 {
     (void)Clear();
 }
 
-bool CipherPassword::operator==(const CipherPassword &input) const
+bool CipherPassword::operator==(const CipherPassword& input) const
 {
     if (size_ != input.GetSize()) {
         return false;
@@ -36,7 +35,7 @@ bool CipherPassword::operator==(const CipherPassword &input) const
     return memcmp(data_, input.GetData(), size_) == 0;
 }
 
-bool CipherPassword::operator!=(const CipherPassword &input) const
+bool CipherPassword::operator!=(const CipherPassword& input) const
 {
     return !(*this == input);
 }
@@ -51,7 +50,7 @@ const uint8_t* CipherPassword::GetData() const
     return data_;
 }
 
-int CipherPassword::SetValue(const uint8_t *inputData, size_t inputSize)
+int CipherPassword::SetValue(const uint8_t* inputData, size_t inputSize)
 {
     if (inputSize > MAX_PASSWORD_SIZE) {
         return ErrorCode::OVERSIZE;

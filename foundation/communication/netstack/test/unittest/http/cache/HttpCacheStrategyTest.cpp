@@ -46,7 +46,7 @@ HWTEST_F(HttpCacheStrategyTest, cacheRequestNoCache, testing::ext::TestSize.Leve
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["expires"] = "Sat, 04 Jun 2022 09:56:21 GMT";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -65,7 +65,7 @@ HWTEST_F(HttpCacheStrategyTest, computeFreshnessLifetimeLastModifiedBranch, test
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["Cache-Control"] = "public";
     responseHeader["last-modified"] = "Thu, 10 Feb 2022 10:55:14 GMT";
     responseHeader["date"] = "Fri, 20 May 2022 09:37:29 GMT";
@@ -86,7 +86,7 @@ HWTEST_F(HttpCacheStrategyTest, cacheResponseNoCache, testing::ext::TestSize.Lev
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["Cache-Control"] = "no-cache";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -105,7 +105,7 @@ HWTEST_F(HttpCacheStrategyTest, cacheRequestOnlyIfCached, testing::ext::TestSize
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["Cache-Control"] = "max-age=70";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -124,7 +124,7 @@ HWTEST_F(HttpCacheStrategyTest, isCacheable, testing::ext::TestSize.Level1)
     HttpResponse response;
     response.SetResponseCode(303);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["Cache-Control"] = "max-age=70";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -143,7 +143,7 @@ HWTEST_F(HttpCacheStrategyTest, isCacheable_OK, testing::ext::TestSize.Level1)
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["Cache-Control"] = "max-age=70";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -162,7 +162,7 @@ HWTEST_F(HttpCacheStrategyTest, requestIfModifiedSinceStr, testing::ext::TestSiz
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["Cache-Control"] = "max-age=70";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -182,7 +182,7 @@ HWTEST_F(HttpCacheStrategyTest, requestgetIfNoneMatch, testing::ext::TestSize.Le
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["Cache-Control"] = "max-age=70";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -202,7 +202,7 @@ HWTEST_F(HttpCacheStrategyTest, requestgetIfNoneMatchAndIfModifiedSinceStr, test
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["Cache-Control"] = "max-age=70";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -221,7 +221,7 @@ HWTEST_F(HttpCacheStrategyTest, strategyMaxAgeBranch, testing::ext::TestSize.Lev
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:30 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["Cache-Control"] = "max-age=70";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -239,7 +239,7 @@ HWTEST_F(HttpCacheStrategyTest, CompareNumber_1, testing::ext::TestSize.Level1)
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["age"] = "33781";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -257,7 +257,7 @@ HWTEST_F(HttpCacheStrategyTest, CompareNumber_1_2, testing::ext::TestSize.Level1
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["age"] = "33781";
     responseHeader["etag"] = "6f6741d197947f9f10943d36c4d8210e";
 
@@ -277,7 +277,7 @@ HWTEST_F(HttpCacheStrategyTest, CompareNumber_2, testing::ext::TestSize.Level1)
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["age"] = "10";
     responseHeader["cache-control"] = "private";
     responseHeader["expires"] = "Mon, 16 May 2022 10:31:58 GMT";
@@ -298,7 +298,7 @@ HWTEST_F(HttpCacheStrategyTest, CompareNumber_3, testing::ext::TestSize.Level1)
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Mon, 16 May 2022 09:33:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["age"] = "0";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -317,7 +317,7 @@ HWTEST_F(HttpCacheStrategyTest, CompareNumber_4, testing::ext::TestSize.Level1)
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Mon, 16 May 2022 09:33:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["age"] = "33781";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -336,7 +336,7 @@ HWTEST_F(HttpCacheStrategyTest, CompareNumber_5, testing::ext::TestSize.Level1)
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Thu, 19 May 2022 08:21:59 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["expires"] = "Thu, 19 May 2022 08:22:26 GMT";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -355,7 +355,7 @@ HWTEST_F(HttpCacheStrategyTest, CompareNumber_6, testing::ext::TestSize.Level1)
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Thu, 20 May 2022 09:36:30 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["expires"] = "Sat, 04 Jun 2022 09:56:21 GMT";
     responseHeader["date"] = "Fri, 20 May 2022 09:37:29 GMT";
 
@@ -375,7 +375,7 @@ HWTEST_F(HttpCacheStrategyTest, CompareNumber_7, testing::ext::TestSize.Level1)
     HttpResponse response;
     response.SetResponseCode(200);
     response.SetResponseTime("Thu, 20 May 2022 09:36:30 GMT");
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["expires"] = "Sat, 04 Jun 2022 09:56:21 GMT";
     responseHeader["last-modified"] = "Thu, 10 Feb 2022 10:55:14 GMT";
     responseHeader["date"] = "Fri, 20 May 2022 09:37:29 GMT";
@@ -397,7 +397,7 @@ HWTEST_F(HttpCacheStrategyTest, CompareNumber_8, testing::ext::TestSize.Level1)
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["expires"] = "Sat, 04 Jun 2022 09:56:21 GMT";
     responseHeader["last-modified"] = "Thu, 10 Feb 2022 10:55:14 GMT";
     responseHeader["etag"] = "6f6741d197947f9f10943d36c4d8210e";
@@ -420,7 +420,7 @@ HWTEST_F(HttpCacheStrategyTest, CompareNumber_9, testing::ext::TestSize.Level1)
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["age"] = "60";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -440,7 +440,7 @@ HWTEST_F(HttpCacheStrategyTest, computeFreshnessLifetimeLastModifiedNoDateBranch
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["cache-control"] = "public";
     responseHeader["last-modified"] = "Thu, 10 Feb 2022 10:55:14 GMT";
 
@@ -461,7 +461,7 @@ HWTEST_F(HttpCacheStrategyTest, cache110WarningBranch, testing::ext::TestSize.Le
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["cache-control"] = "max-age=60, max-stale=500000000";
     responseHeader["last-modified"] = "Thu, 10 Feb 2022 10:55:14 GMT";
     responseHeader["date"] = "Fri, 20 May 2022 09:50:29 GMT";
@@ -483,7 +483,7 @@ CacheStatus switchTest(ResponseCode code)
     response.SetResponseCode(static_cast<uint32_t>(code));
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["cache-control"] = "max-age=60, max-stale=500000000";
     responseHeader["last-modified"] = "Thu, 10 Feb 2022 10:55:14 GMT";
     responseHeader["date"] = "Fri, 20 May 2022 09:50:29 GMT";
@@ -496,17 +496,15 @@ CacheStatus switchTest(ResponseCode code)
 HWTEST_F(HttpCacheStrategyTest, cacheSwitchBranch, testing::ext::TestSize.Level1)
 {
     CacheStatus result;
-    std::vector<ResponseCode> respCode = {ResponseCode::OK,           ResponseCode::NOT_AUTHORITATIVE,
-                                          ResponseCode::NO_CONTENT,   ResponseCode::MULT_CHOICE,
-                                          ResponseCode::MOVED_PERM,   ResponseCode::NOT_FOUND,
-                                          ResponseCode::BAD_METHOD,   ResponseCode::GONE,
-                                          ResponseCode::REQ_TOO_LONG, ResponseCode::NOT_IMPLEMENTED};
+    std::vector<ResponseCode> respCode = { ResponseCode::OK, ResponseCode::NOT_AUTHORITATIVE, ResponseCode::NO_CONTENT,
+        ResponseCode::MULT_CHOICE, ResponseCode::MOVED_PERM, ResponseCode::NOT_FOUND, ResponseCode::BAD_METHOD,
+        ResponseCode::GONE, ResponseCode::REQ_TOO_LONG, ResponseCode::NOT_IMPLEMENTED };
 
-    for (const auto &iterRespCode : respCode) {
+    for (const auto& iterRespCode : respCode) {
         NETSTACK_LOGI("respCode:%d", iterRespCode);
     }
 
-    for (const auto &iterRespCode : respCode) {
+    for (const auto& iterRespCode : respCode) {
         result = switchTest(iterRespCode);
         EXPECT_EQ(result, STALE);
     }
@@ -522,7 +520,7 @@ HWTEST_F(HttpCacheStrategyTest, cache113WarningBranch, testing::ext::TestSize.Le
     response.SetResponseCode(200);
     response.SetResponseTime("Fri,  20 May 2022 09:36:59 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["cache-control"] = "max-stale=5000000000000000";
     responseHeader["last-modified"] = "Sat, 04 Jun 2022 09:56:21 GMT";
     responseHeader["date"] = "Mon, 20 Jun 2022 09:56:21 GMT";
@@ -544,7 +542,7 @@ HWTEST_F(HttpCacheStrategyTest, reqHeaderEtagBranch, testing::ext::TestSize.Leve
     response.SetResponseCode(200);
     response.SetResponseTime("Thu,  19 May 2022 08:21:59 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["expires"] = "Thu, 19 May 2022 08:22:26 GMT";
     responseHeader["etag"] = "6f6741d197947f9f10943d36c4d8210e";
 
@@ -565,7 +563,7 @@ HWTEST_F(HttpCacheStrategyTest, reqHeaderLastModifiedBranch, testing::ext::TestS
     response.SetResponseCode(200);
     response.SetResponseTime("Thu,  19 May 2022 08:21:59 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["expires"] = "Thu, 19 May 2022 08:22:26 GMT";
     responseHeader["last-modified"] = "Sat, 04 Jun 2022 09:56:21 GMT";
 
@@ -586,7 +584,7 @@ HWTEST_F(HttpCacheStrategyTest, reqHeaderDateBranch, testing::ext::TestSize.Leve
     response.SetResponseCode(200);
     response.SetResponseTime("Thu,  19 May 2022 08:21:59 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["expires"] = "Thu, 19 May 2022 08:22:26 GMT";
     responseHeader["date"] = "Sat, 04 Jun 2022 09:56:21 GMT";
 
@@ -654,7 +652,7 @@ HWTEST_F(HttpCacheStrategyTest, isCacheableMovedTempIfCondition, testing::ext::T
     response.SetResponseCode(static_cast<uint32_t>(ResponseCode::MOVED_TEMP));
     response.SetResponseTime("Fri, 20 May 2022 09:36:30 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["cache-control"] = "private";
     responseHeader["last-modified"] = "Thu, 10 Feb 2022 10:55:14 GMT";
 
@@ -675,7 +673,7 @@ HWTEST_F(HttpCacheStrategyTest, computeFreshnessLifetimeDelta, testing::ext::Tes
     response.SetResponseCode(200);
     response.SetResponseTime("Fri, 20 May 2022 09:36:30 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["last-modified"] = "Mon, 18 Jul 2022 10:55:14 GMT";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -695,7 +693,7 @@ HWTEST_F(HttpCacheStrategyTest, isCacheUsefulMaxStaleMillis, testing::ext::TestS
     response.SetResponseCode(200);
     response.SetResponseTime("Fri, 20 May 2022 09:36:30 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["last-modified"] = "Thu, 10 Feb 2022 10:55:14 GMT";
 
     HttpCacheStrategy cacheStrategy(requestOptions);
@@ -715,7 +713,7 @@ HWTEST_F(HttpCacheStrategyTest, isCacheableMovedTempIfCondition2, testing::ext::
     response.SetResponseCode(200);
     response.SetResponseTime("Fri, 20 May 2022 09:36:30 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["cache-control"] = "private";
     responseHeader["last-modified"] = "Thu, 10 Feb 2022 10:55:14 GMT";
 
@@ -736,7 +734,7 @@ HWTEST_F(HttpCacheStrategyTest, isCacheableMovedTempIfCondition3, testing::ext::
     response.SetResponseCode(200);
     response.SetResponseTime("Fri, 20 May 2022 09:36:30 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["cache-control"] = "private, no-store";
     responseHeader["last-modified"] = "Thu, 10 Feb 2022 10:55:14 GMT";
 
@@ -757,7 +755,7 @@ HWTEST_F(HttpCacheStrategyTest, isCacheableMovedTempIfCondition4, testing::ext::
     response.SetResponseCode(200);
     response.SetResponseTime("Fri, 20 May 2022 09:36:30 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["cache-control"] = "private, must-revalidate";
     responseHeader["last-modified"] = "Thu, 10 Feb 2022 10:55:14 GMT";
 
@@ -778,7 +776,7 @@ HWTEST_F(HttpCacheStrategyTest, CompareNumber_6_2, testing::ext::TestSize.Level1
     response.SetResponseCode(200);
     response.SetResponseTime("Fri, 20 May 2022 09:36:30 GMT");
 
-    auto &responseHeader = const_cast<std::map<std::string, std::string> &>(response.GetHeader());
+    auto& responseHeader = const_cast<std::map<std::string, std::string>&>(response.GetHeader());
     responseHeader["cache-control"] = "no-cache";
     responseHeader["expires"] = "Sat, 04 Jun 2022 09:56:21 GMT";
     responseHeader["date"] = "Fri, 20 May 2022 09:37:29 GMT";

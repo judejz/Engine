@@ -114,8 +114,8 @@ void AceServiceAbility::OnStart(const OHOS::AAFwk::Want& want, sptr<AAFwk::Sessi
     options.hapPath = moduleInfo->hapPath;
     options.workerPath = workerPath;
 
-    Platform::PaContainer::CreateContainer(abilityId_, this, options,
-        std::make_unique<ServicePlatformEventCallback>([this]() { TerminateAbility(); }));
+    Platform::PaContainer::CreateContainer(
+        abilityId_, this, options, std::make_unique<ServicePlatformEventCallback>([this]() { TerminateAbility(); }));
     Platform::PaContainer::AddAssetPath(abilityId_, packagePathStr, moduleInfo->hapPath, assetBasePathStr);
 
     // run service
@@ -148,7 +148,7 @@ void AceServiceAbility::OnDisconnect(const Want& want)
     Platform::PaContainer::OnDisConnect(abilityId_, want);
 }
 
-void AceServiceAbility::OnCommand(const AAFwk::Want &want, bool restart, int startId)
+void AceServiceAbility::OnCommand(const AAFwk::Want& want, bool restart, int startId)
 {
     LOGI("AceServiceAbility OnCommand start");
     Ability::OnCommand(want, restart, startId);

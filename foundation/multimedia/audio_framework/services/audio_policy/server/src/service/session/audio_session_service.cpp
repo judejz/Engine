@@ -23,33 +23,29 @@
 namespace OHOS {
 namespace AudioStandard {
 static const std::unordered_map<AudioStreamType, AudioSessionType> SESSION_TYPE_MAP = {
-    {STREAM_ALARM, AudioSessionType::SONIFICATION},
-    {STREAM_RING, AudioSessionType::SONIFICATION},
-    {STREAM_MUSIC, AudioSessionType::MEDIA},
-    {STREAM_MOVIE, AudioSessionType::MEDIA},
-    {STREAM_GAME, AudioSessionType::MEDIA},
-    {STREAM_SPEECH, AudioSessionType::MEDIA},
-    {STREAM_NAVIGATION, AudioSessionType::MEDIA},
-    {STREAM_VOICE_MESSAGE, AudioSessionType::MEDIA},
-    {STREAM_VOICE_CALL, AudioSessionType::CALL},
-    {STREAM_VOICE_CALL_ASSISTANT, AudioSessionType::CALL},
-    {STREAM_VOICE_COMMUNICATION, AudioSessionType::VOIP},
-    {STREAM_SYSTEM, AudioSessionType::SYSTEM},
-    {STREAM_SYSTEM_ENFORCED, AudioSessionType::SYSTEM},
-    {STREAM_ACCESSIBILITY, AudioSessionType::SYSTEM},
-    {STREAM_ULTRASONIC, AudioSessionType::SYSTEM},
-    {STREAM_NOTIFICATION, AudioSessionType::NOTIFICATION},
-    {STREAM_DTMF, AudioSessionType::DTMF},
-    {STREAM_VOICE_ASSISTANT, AudioSessionType::VOICE_ASSISTANT},
+    { STREAM_ALARM, AudioSessionType::SONIFICATION },
+    { STREAM_RING, AudioSessionType::SONIFICATION },
+    { STREAM_MUSIC, AudioSessionType::MEDIA },
+    { STREAM_MOVIE, AudioSessionType::MEDIA },
+    { STREAM_GAME, AudioSessionType::MEDIA },
+    { STREAM_SPEECH, AudioSessionType::MEDIA },
+    { STREAM_NAVIGATION, AudioSessionType::MEDIA },
+    { STREAM_VOICE_MESSAGE, AudioSessionType::MEDIA },
+    { STREAM_VOICE_CALL, AudioSessionType::CALL },
+    { STREAM_VOICE_CALL_ASSISTANT, AudioSessionType::CALL },
+    { STREAM_VOICE_COMMUNICATION, AudioSessionType::VOIP },
+    { STREAM_SYSTEM, AudioSessionType::SYSTEM },
+    { STREAM_SYSTEM_ENFORCED, AudioSessionType::SYSTEM },
+    { STREAM_ACCESSIBILITY, AudioSessionType::SYSTEM },
+    { STREAM_ULTRASONIC, AudioSessionType::SYSTEM },
+    { STREAM_NOTIFICATION, AudioSessionType::NOTIFICATION },
+    { STREAM_DTMF, AudioSessionType::DTMF },
+    { STREAM_VOICE_ASSISTANT, AudioSessionType::VOICE_ASSISTANT },
 };
 
-AudioSessionService::AudioSessionService()
-{
-}
+AudioSessionService::AudioSessionService() {}
 
-AudioSessionService::~AudioSessionService()
-{
-}
+AudioSessionService::~AudioSessionService() {}
 
 void AudioSessionService::Init()
 {
@@ -59,8 +55,8 @@ void AudioSessionService::Init()
     sessionTimer_->SetAudioSessionTimerCallback(shared_from_this());
 }
 
-bool AudioSessionService::IsSameTypeForAudioSession(const AudioStreamType incomingType,
-    const AudioStreamType existedType)
+bool AudioSessionService::IsSameTypeForAudioSession(
+    const AudioStreamType incomingType, const AudioStreamType existedType)
 {
     if (SESSION_TYPE_MAP.count(incomingType) == 0 || SESSION_TYPE_MAP.count(existedType) == 0) {
         AUDIO_WARNING_LOG("The stream type (new:%{public}d or old:%{public}d) is invalid!", incomingType, existedType);
@@ -69,10 +65,10 @@ bool AudioSessionService::IsSameTypeForAudioSession(const AudioStreamType incomi
     return SESSION_TYPE_MAP.at(incomingType) == SESSION_TYPE_MAP.at(existedType);
 }
 
-int32_t AudioSessionService::ActivateAudioSession(const int32_t callerPid, const AudioSessionStrategy &strategy)
+int32_t AudioSessionService::ActivateAudioSession(const int32_t callerPid, const AudioSessionStrategy& strategy)
 {
-    AUDIO_INFO_LOG("ActivateAudioSession: callerPid %{public}d, concurrencyMode %{public}d",
-        callerPid, static_cast<int32_t>(strategy.concurrencyMode));
+    AUDIO_INFO_LOG("ActivateAudioSession: callerPid %{public}d, concurrencyMode %{public}d", callerPid,
+        static_cast<int32_t>(strategy.concurrencyMode));
     std::lock_guard<std::mutex> lock(sessionServiceMutex_);
     if (sessionMap_.count(callerPid) != 0 && sessionMap_[callerPid] != nullptr) {
         // The audio session of the callerPid is already created. The strategy will be updated.
@@ -126,8 +122,7 @@ bool AudioSessionService::IsAudioSessionActivated(const int32_t callerPid)
     return true;
 }
 
-int32_t AudioSessionService::SetSessionTimeOutCallback(
-    const std::shared_ptr<SessionTimeOutCallback> &timeOutCallback)
+int32_t AudioSessionService::SetSessionTimeOutCallback(const std::shared_ptr<SessionTimeOutCallback>& timeOutCallback)
 {
     AUDIO_INFO_LOG("SetSessionTimeOutCallback is nullptr!");
     std::lock_guard<std::mutex> lock(sessionServiceMutex_);

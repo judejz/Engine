@@ -40,17 +40,13 @@ int SaveSyncDataStmt::ResetStatements(bool isNeedFinalize)
     return errCode;
 }
 
-RelationalSyncDataInserter::RelationalSyncDataInserter()
-{
-}
+RelationalSyncDataInserter::RelationalSyncDataInserter() {}
 
-RelationalSyncDataInserter::~RelationalSyncDataInserter()
-{
-}
+RelationalSyncDataInserter::~RelationalSyncDataInserter() {}
 
-RelationalSyncDataInserter RelationalSyncDataInserter::CreateInserter(const std::string &deviceName,
-    const QueryObject &query, const RelationalSchemaObject &localSchema, const std::vector<FieldInfo> &remoteFields,
-    const StoreInfo &info)
+RelationalSyncDataInserter RelationalSyncDataInserter::CreateInserter(const std::string& deviceName,
+    const QueryObject& query, const RelationalSchemaObject& localSchema, const std::vector<FieldInfo>& remoteFields,
+    const StoreInfo& info)
 {
     RelationalSyncDataInserter inserter;
     inserter.SetHashDevId(DBCommon::TransferStringToHex(DBCommon::TransferHashString(deviceName)));
@@ -67,7 +63,7 @@ RelationalSyncDataInserter RelationalSyncDataInserter::CreateInserter(const std:
     return inserter;
 }
 
-void RelationalSyncDataInserter::SetHashDevId(const std::string &hashDevId)
+void RelationalSyncDataInserter::SetHashDevId(const std::string& hashDevId)
 {
     hashDevId_ = hashDevId;
 }
@@ -87,7 +83,7 @@ void RelationalSyncDataInserter::SetLocalTable(TableInfo localTable)
     localTable_ = std::move(localTable);
 }
 
-const TableInfo &RelationalSyncDataInserter::GetLocalTable() const
+const TableInfo& RelationalSyncDataInserter::GetLocalTable() const
 {
     return localTable_;
 }
@@ -107,16 +103,16 @@ void RelationalSyncDataInserter::SetTableMode(DistributedTableMode mode)
     mode_ = mode;
 }
 
-int RelationalSyncDataInserter::GetInsertStatement(sqlite3 *db, sqlite3_stmt *&stmt)
+int RelationalSyncDataInserter::GetInsertStatement(sqlite3* db, sqlite3_stmt*& stmt)
 {
     if (stmt != nullptr) {
         return -E_INVALID_ARGS;
     }
 
-    const auto &localTableFields = localTable_.GetFields();
+    const auto& localTableFields = localTable_.GetFields();
     std::string colName;
     std::string dataFormat;
-    for (const auto &it : remoteFields_) {
+    for (const auto& it : remoteFields_) {
         if (localTableFields.find(it.GetFieldName()) == localTableFields.end()) {
             continue; // skip fields which is orphaned in remote
         }
@@ -126,8 +122,8 @@ int RelationalSyncDataInserter::GetInsertStatement(sqlite3 *db, sqlite3_stmt *&s
     colName.pop_back();
     dataFormat.pop_back();
 
-    const std::string sql = "INSERT OR REPLACE INTO '" + insertTableName_ + "'" +
-        " (" + colName + ") VALUES (" + dataFormat + ");";
+    const std::string sql =
+        "INSERT OR REPLACE INTO '" + insertTableName_ + "'" + " (" + colName + ") VALUES (" + dataFormat + ");";
     int errCode = SQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         LOGE("Get saving data statement fail! errCode:%d", errCode);
@@ -135,7 +131,7 @@ int RelationalSyncDataInserter::GetInsertStatement(sqlite3 *db, sqlite3_stmt *&s
     return errCode;
 }
 
-int RelationalSyncDataInserter::BindInsertStatement(sqlite3_stmt *stmt, const DataItem &dataItem)
+int RelationalSyncDataInserter::BindInsertStatement(sqlite3_stmt* stmt, const DataItem& dataItem)
 {
     if (stmt == nullptr) {
         return -E_INVALID_ARGS;
@@ -151,8 +147,8 @@ int RelationalSyncDataInserter::BindInsertStatement(sqlite3_stmt *stmt, const Da
 
     size_t dataIdx = 0;
     int bindIdx = 1;
-    const auto &localTableFields = localTable_.GetFields();
-    for (const auto &it : remoteFields_) {
+    const auto& localTableFields = localTable_.GetFields();
+    for (const auto& it : remoteFields_) {
         if (localTableFields.find(it.GetFieldName()) == localTableFields.end()) {
             LOGD("field %s not found in local schema.", it.GetFieldName().c_str());
             dataIdx++;
@@ -173,7 +169,7 @@ int RelationalSyncDataInserter::BindInsertStatement(sqlite3_stmt *stmt, const Da
     return E_OK;
 }
 
-int RelationalSyncDataInserter::GetDeleteLogStmt(sqlite3 *db, sqlite3_stmt *&stmt)
+int RelationalSyncDataInserter::GetDeleteLogStmt(sqlite3* db, sqlite3_stmt*& stmt)
 {
     std::string sql = "DELETE FROM " + DBConstant::RELATIONAL_PREFIX + localTable_.GetTableName() + "_log ";
     if (mode_ == DistributedTableMode::COLLABORATION) {
@@ -189,10 +185,11 @@ int RelationalSyncDataInserter::GetDeleteLogStmt(sqlite3 *db, sqlite3_stmt *&stm
     return errCode;
 }
 
-int RelationalSyncDataInserter::GetDeleteSyncDataStmt(sqlite3 *db, sqlite3_stmt *&stmt)
+int RelationalSyncDataInserter::GetDeleteSyncDataStmt(sqlite3* db, sqlite3_stmt*& stmt)
 {
     std::string sql = "DELETE FROM '" + insertTableName_ + "' WHERE " + std::string(DBConstant::SQLITE_INNER_ROWID) +
-        " IN (SELECT data_key FROM " + DBConstant::RELATIONAL_PREFIX + localTable_.GetTableName() + "_log ";
+                      " IN (SELECT data_key FROM " + DBConstant::RELATIONAL_PREFIX + localTable_.GetTableName() +
+                      "_log ";
     if (mode_ == DistributedTableMode::COLLABORATION) {
         sql += "WHERE hash_key=?);";
     } else {
@@ -205,13 +202,12 @@ int RelationalSyncDataInserter::GetDeleteSyncDataStmt(sqlite3 *db, sqlite3_stmt 
     return errCode;
 }
 
-int RelationalSyncDataInserter::GetSaveLogStatement(sqlite3 *db, sqlite3_stmt *&logStmt, sqlite3_stmt *&queryStmt)
+int RelationalSyncDataInserter::GetSaveLogStatement(sqlite3* db, sqlite3_stmt*& logStmt, sqlite3_stmt*& queryStmt)
 {
     const std::string tableName = DBConstant::RELATIONAL_PREFIX + query_.GetTableName() + "_log";
     std::string dataFormat = "?, '" + hashDevId_ + "', ?, ?, ?, ?, ?";
     std::string columnList = "data_key, device, ori_device, timestamp, wtimestamp, flag, hash_key";
-    std::string sql = "INSERT OR REPLACE INTO " + tableName +
-        " (" + columnList + ") VALUES (" + dataFormat + ");";
+    std::string sql = "INSERT OR REPLACE INTO " + tableName + " (" + columnList + ") VALUES (" + dataFormat + ");";
     int errCode = SQLiteUtils::GetStatement(db, sql, logStmt);
     if (errCode != E_OK) {
         LOGE("[info statement] Get log statement fail! errCode:%d", errCode);
@@ -231,7 +227,7 @@ int RelationalSyncDataInserter::GetSaveLogStatement(sqlite3 *db, sqlite3_stmt *&
     return errCode;
 }
 
-int RelationalSyncDataInserter::PrepareStatement(sqlite3 *db, SaveSyncDataStmt &stmt)
+int RelationalSyncDataInserter::PrepareStatement(sqlite3* db, SaveSyncDataStmt& stmt)
 {
     int errCode = GetSaveLogStatement(db, stmt.saveLogStmt, stmt.queryStmt);
     if (errCode != E_OK) {
@@ -245,10 +241,10 @@ int RelationalSyncDataInserter::PrepareStatement(sqlite3 *db, SaveSyncDataStmt &
     return errCode;
 }
 
-int RelationalSyncDataInserter::Iterate(const std::function<int (DataItem &)> &saveSyncDataItem)
+int RelationalSyncDataInserter::Iterate(const std::function<int(DataItem&)>& saveSyncDataItem)
 {
     int errCode = E_OK;
-    for (auto &it : entries_) {
+    for (auto& it : entries_) {
         it.dev = hashDevId_;
         errCode = saveSyncDataItem(it);
         if (errCode != E_OK) {

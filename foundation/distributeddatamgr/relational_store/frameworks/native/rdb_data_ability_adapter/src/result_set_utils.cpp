@@ -16,16 +16,14 @@
 #include "result_set_utils.h"
 
 namespace OHOS::RdbDataAbilityAdapter {
-ResultSetUtils::ResultSetUtils(std::shared_ptr<DSResultSet> dbResultSet) : resultSet_(std::move(dbResultSet))
-{
-}
+ResultSetUtils::ResultSetUtils(std::shared_ptr<DSResultSet> dbResultSet) : resultSet_(std::move(dbResultSet)) {}
 
-int ResultSetUtils::GetColumnCount(int &count)
+int ResultSetUtils::GetColumnCount(int& count)
 {
     return resultSet_->GetColumnCount(count);
 }
 
-int ResultSetUtils::GetColumnType(int columnIndex, NativeRdb::ColumnType &columnType)
+int ResultSetUtils::GetColumnType(int columnIndex, NativeRdb::ColumnType& columnType)
 {
     DataShare::DataType dataType;
     auto ret = resultSet_->GetDataType(columnIndex, dataType);
@@ -33,12 +31,12 @@ int ResultSetUtils::GetColumnType(int columnIndex, NativeRdb::ColumnType &column
     return ret;
 }
 
-int ResultSetUtils::GetRowCount(int &count)
+int ResultSetUtils::GetRowCount(int& count)
 {
     return resultSet_->GetRowCount(count);
 }
 
-int ResultSetUtils::GetRowIndex(int &position) const
+int ResultSetUtils::GetRowIndex(int& position) const
 {
     return resultSet_->GetRowIndex(position);
 }
@@ -73,22 +71,22 @@ int ResultSetUtils::GoToPreviousRow()
     return resultSet_->GoToPreviousRow();
 }
 
-int ResultSetUtils::IsEnded(bool &result)
+int ResultSetUtils::IsEnded(bool& result)
 {
     return resultSet_->IsEnded(result);
 }
 
-int ResultSetUtils::IsStarted(bool &result) const
+int ResultSetUtils::IsStarted(bool& result) const
 {
     return resultSet_->IsStarted(result);
 }
 
-int ResultSetUtils::IsAtFirstRow(bool &result) const
+int ResultSetUtils::IsAtFirstRow(bool& result) const
 {
     return resultSet_->IsAtFirstRow(result);
 }
 
-int ResultSetUtils::IsAtLastRow(bool &result)
+int ResultSetUtils::IsAtLastRow(bool& result)
 {
     return resultSet_->IsAtLastRow(result);
 }
@@ -106,6 +104,6 @@ std::pair<int, std::vector<std::string>> ResultSetUtils::GetColumnNames()
 {
     std::vector<std::string> names;
     auto errCode = resultSet_->GetAllColumnNames(names);
-    return {errCode, std::move(names)};
+    return { errCode, std::move(names) };
 }
-}
+} // namespace OHOS::RdbDataAbilityAdapter

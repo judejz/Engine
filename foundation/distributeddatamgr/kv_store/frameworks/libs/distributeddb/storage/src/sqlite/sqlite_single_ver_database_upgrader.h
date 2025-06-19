@@ -23,34 +23,34 @@
 namespace DistributedDB {
 class SQLiteSingleVerDatabaseUpgrader : virtual public SingleVerDatabaseUpgrader {
 public:
-    explicit SQLiteSingleVerDatabaseUpgrader(sqlite3 *db, const SecurityOption &secopt, bool isMemDb);
+    explicit SQLiteSingleVerDatabaseUpgrader(sqlite3* db, const SecurityOption& secopt, bool isMemDb);
     ~SQLiteSingleVerDatabaseUpgrader() override;
     DISABLE_COPY_ASSIGN_MOVE(SQLiteSingleVerDatabaseUpgrader);
 
     // used for transferring db file to new dir while classifycation feature in SOFTWARE_VERSION_RELEASE_3_0
-    static int TransferDatabasePath(const std::string &parentDir, const OpenDbProperties &option);
+    static int TransferDatabasePath(const std::string& parentDir, const OpenDbProperties& option);
 
-    void SetMetaUpgrade(const SecurityOption &currentOpt, const SecurityOption &expectOpt, const std::string &subDir);
-    void SetSubdir(const std::string &subDir);
-    static int SetPathSecOptWithCheck(const std::string &path, const SecurityOption &secOption,
-        const std::string &dbStore, bool isWithChecked = false);
-    static int SetSecOption(const std::string &path, const SecurityOption &secOption, bool isWithChecked);
+    void SetMetaUpgrade(const SecurityOption& currentOpt, const SecurityOption& expectOpt, const std::string& subDir);
+    void SetSubdir(const std::string& subDir);
+    static int SetPathSecOptWithCheck(const std::string& path, const SecurityOption& secOption,
+        const std::string& dbStore, bool isWithChecked = false);
+    static int SetSecOption(const std::string& path, const SecurityOption& secOption, bool isWithChecked);
     bool IsValueNeedUpgrade() const override;
 
 protected:
     int BeginUpgrade() override;
     int EndUpgrade(bool isSuccess) override;
-    int GetDatabaseVersion(int &version) const override;
+    int GetDatabaseVersion(int& version) const override;
     int SetDatabaseVersion(int version) override;
     int UpgradeFromDatabaseVersion(int version) override;
-    void SetUpgradeSqls(int version, std::vector<std::string> &sqls, bool &isCreateUpgradeFile) const;
+    void SetUpgradeSqls(int version, std::vector<std::string>& sqls, bool& isCreateUpgradeFile) const;
     void InitTimeForUpgrade(int version);
     std::pair<int, TimeOffset> GetLocalTimeOffset();
     void UpgradeTime(TimeOffset offset);
-    static int MoveDatabaseToNewDir(const std::string &parentDir, const std::string &upgradeLockFile);
-    static int GetDbVersion(const std::string &dbPath, const OpenDbProperties &option, int &version);
+    static int MoveDatabaseToNewDir(const std::string& parentDir, const std::string& upgradeLockFile);
+    static int GetDbVersion(const std::string& dbPath, const OpenDbProperties& option, int& version);
 
-    sqlite3 *db_ = nullptr;
+    sqlite3* db_ = nullptr;
     SecurityOption secOpt_;
     bool isMemDB_;
     bool isMetaUpgrade_;

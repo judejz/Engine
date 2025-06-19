@@ -66,8 +66,8 @@ Image_ErrorCode OH_ImageNative_GetComponentTypes(OH_ImageNative* image, uint32_t
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageNative_GetByteBuffer(OH_ImageNative* image,
-                                             uint32_t componentType, OH_NativeBuffer** nativeBuffer)
+Image_ErrorCode OH_ImageNative_GetByteBuffer(
+    OH_ImageNative* image, uint32_t componentType, OH_NativeBuffer** nativeBuffer)
 {
     if (nullptr == image || nullptr == image->imgNative || nullptr == nativeBuffer) {
         IMAGE_LOGE("Invalid parameter: image=0x%{public}p, nativeBuffer=0x%{public}p", image, nativeBuffer);
@@ -138,7 +138,7 @@ Image_ErrorCode OH_ImageNative_GetPixelStride(OH_ImageNative* image, uint32_t co
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageNative_GetTimestamp(OH_ImageNative *image, int64_t *timestamp)
+Image_ErrorCode OH_ImageNative_GetTimestamp(OH_ImageNative* image, int64_t* timestamp)
 {
     if (nullptr == image || nullptr == image->imgNative || nullptr == timestamp) {
         IMAGE_LOGE("Invalid parameter: image=0x%{public}p, timestamp=0x%{public}p", image, timestamp);

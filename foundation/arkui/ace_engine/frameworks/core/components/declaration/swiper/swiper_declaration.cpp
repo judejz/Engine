@@ -59,10 +59,8 @@ bool SwiperDeclaration::SetSpecializedAttr(const std::pair<std::string, std::str
             [](const std::string& val, SwiperDeclaration& swiper) { swiper.SetAnimationOpacity(StringToBool(val)); } },
         { DOM_AUTOPLAY,
             [](const std::string& val, SwiperDeclaration& swiper) { swiper.SetAutoPlay(StringToBool(val)); } },
-        { DOM_CACHED_SIZE,
-            [](const std::string& val, SwiperDeclaration& swiper) {
-                swiper.SetCachedSize(StringUtils::StringToInt(val));
-            } },
+        { DOM_CACHED_SIZE, [](const std::string& val,
+                               SwiperDeclaration& swiper) { swiper.SetCachedSize(StringUtils::StringToInt(val)); } },
         { DOM_DIGITAL_INDICATOR,
             [](const std::string& val, SwiperDeclaration& swiper) { swiper.SetDigitalIndicator(StringToBool(val)); } },
         { DOM_DISPLAY_MODE,
@@ -90,15 +88,16 @@ bool SwiperDeclaration::SetSpecializedAttr(const std::pair<std::string, std::str
         { DOM_INTERVAL, [](const std::string& val,
                             SwiperDeclaration& swiper) { swiper.SetAutoPlayInterval(StringToDouble(val)); } },
         { DOM_LOOP, [](const std::string& val, SwiperDeclaration& swiper) { swiper.SetLoop(StringToBool(val)); } },
-        { DOM_SCROLL_EFFECT, [](const std::string& val, SwiperDeclaration& swiper) {
-            if (val == DOM_SCROLL_EFFECT_SPRING) {
-                swiper.SetEdgeEffect(EdgeEffect::SPRING);
-            } else if (val == DOM_SCROLL_EFFECT_FADE) {
-                swiper.SetEdgeEffect(EdgeEffect::FADE);
-            } else {
-                swiper.SetEdgeEffect(EdgeEffect::NONE);
-            }
-        } },
+        { DOM_SCROLL_EFFECT,
+            [](const std::string& val, SwiperDeclaration& swiper) {
+                if (val == DOM_SCROLL_EFFECT_SPRING) {
+                    swiper.SetEdgeEffect(EdgeEffect::SPRING);
+                } else if (val == DOM_SCROLL_EFFECT_FADE) {
+                    swiper.SetEdgeEffect(EdgeEffect::FADE);
+                } else {
+                    swiper.SetEdgeEffect(EdgeEffect::NONE);
+                }
+            } },
         { DOM_VERTICAL,
             [](const std::string& val, SwiperDeclaration& swiper) {
                 swiper.SetAxis(StringToBool(val) ? Axis::VERTICAL : Axis::HORIZONTAL);
@@ -123,9 +122,7 @@ bool SwiperDeclaration::SetSpecializedStyle(const std::pair<std::string, std::st
                 swiper.SetAnimationCurve(ConvertStrToAnimationCurve(val));
             } },
         { DOM_FADE_COLOR,
-            [](const std::string& val, SwiperDeclaration& swiper) {
-                swiper.SetFadeColor(swiper.ParseColor(val));
-            } },
+            [](const std::string& val, SwiperDeclaration& swiper) { swiper.SetFadeColor(swiper.ParseColor(val)); } },
         { DOM_INDICATOR_BOTTOM,
             [](const std::string& val, SwiperDeclaration& swiper) {
                 swiper.indicator_->SetBottom(swiper.ParseDimension(val));
@@ -158,10 +155,8 @@ bool SwiperDeclaration::SetSpecializedStyle(const std::pair<std::string, std::st
             [](const std::string& val, SwiperDeclaration& swiper) {
                 swiper.indicator_->SetTop(swiper.ParseDimension(val));
             } },
-        { DOM_NEXT_MARGIN,
-            [](const std::string& val, SwiperDeclaration& swiper) {
-                swiper.SetNextMargin(swiper.ParseDimension(val));
-            } },
+        { DOM_NEXT_MARGIN, [](const std::string& val,
+                               SwiperDeclaration& swiper) { swiper.SetNextMargin(swiper.ParseDimension(val)); } },
         { DOM_PREVIOUS_MARGIN,
             [](const std::string& val, SwiperDeclaration& swiper) {
                 swiper.SetPreviousMargin(swiper.ParseDimension(val));

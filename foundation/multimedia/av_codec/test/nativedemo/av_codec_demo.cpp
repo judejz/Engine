@@ -46,7 +46,7 @@ using namespace OHOS::MediaAVCodec;
 using namespace OHOS::MediaAVCodec::AudioDemo;
 using namespace OHOS::MediaAVCodec::AudioBufferDemo;
 using namespace OHOS::MediaAVCodec::AudioFlacDemo;
-using namespace OHOS::MediaAVCodec::AudioFlacEncDemo;  // AudioEncoderBufferDemo
+using namespace OHOS::MediaAVCodec::AudioFlacEncDemo; // AudioEncoderBufferDemo
 using namespace OHOS::MediaAVCodec::AudioOpusDemo;
 using namespace OHOS::MediaAVCodec::AudioG711muDemo;
 using namespace OHOS::MediaAVCodec::AudioAvbufferG711muDemo;
@@ -174,7 +174,8 @@ static int RunAudioAVBufferDecoderDrm()
 static int RunAudioEncoder()
 {
     cout << "Please select number for format (default AAC Encoder): " << endl;
-    cout << "0: AAC\n" << "1: FLAC" << endl;
+    cout << "0: AAC\n"
+         << "1: FLAC" << endl;
     cout << "2: OPUS" << endl;
     cout << "3: G711MU" << endl;
     cout << "4: AAC-API11" << endl;
@@ -383,7 +384,7 @@ static int RunE2EDemo()
         cout << "parameter invalid" << endl;
         return 0;
     }
-    const char *path = "/data/test/media/input.mp4";
+    const char* path = "/data/test/media/input.mp4";
     if (mode == "0") {
         auto e2eDemo = std::make_unique<AVCodecE2EDemo>(path);
         if (e2eDemo == nullptr) {

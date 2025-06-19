@@ -112,8 +112,8 @@ public:
         std::function<T()>&& getStageFunc = nullptr)
     {
         getFunc_ = std::move(getFunc);
-        setFunc_ =  std::move(setFunc);
-        getStageFunc_ =  std::move(getStageFunc);
+        setFunc_ = std::move(setFunc);
+        getStageFunc_ = std::move(getStageFunc);
     }
 
     T Get()
@@ -169,6 +169,7 @@ class AnimatableProperty : public NormalProperty<T> {
 public:
     explicit AnimatableProperty(const T& value) : NormalProperty<T>(value) {}
     ~AnimatableProperty() override = default;
+
 private:
     ACE_DISALLOW_COPY_AND_MOVE(AnimatableProperty);
 };
@@ -357,8 +358,7 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ContentModifier);
 };
 
-class ModifierImpl {
-};
+class ModifierImpl {};
 
 class NodeAnimatablePropertyBase : public AceType {
     DECLARE_ACE_TYPE(NodeAnimatablePropertyBase, AceType);
@@ -429,8 +429,8 @@ public:
         }
         return {};
     }
-    void AnimateWithVelocity(const AnimationOption& option, T value, T velocity,
-        const FinishCallback& finishCallback);
+    void AnimateWithVelocity(const AnimationOption& option, T value, T velocity, const FinishCallback& finishCallback);
+
 private:
     ACE_DISALLOW_COPY_AND_MOVE(NodeAnimatableProperty);
 };

@@ -20,11 +20,11 @@
 
 namespace OHOS {
 namespace DrmStandard {
-MediaKeySessionServiceCallbackProxy::MediaKeySessionServiceCallbackProxy(const sptr<IRemoteObject> &impl)
+MediaKeySessionServiceCallbackProxy::MediaKeySessionServiceCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IMediaKeySessionServiceCallback>(impl) {};
 
-int32_t MediaKeySessionServiceCallbackProxy::SendEvent(DrmEventType event, int32_t extra,
-    const std::vector<uint8_t> &data)
+int32_t MediaKeySessionServiceCallbackProxy::SendEvent(
+    DrmEventType event, int32_t extra, const std::vector<uint8_t>& data)
 {
     MessageParcel parcelData;
     MessageParcel reply;
@@ -103,5 +103,5 @@ int32_t MediaKeySessionServiceCallbackProxy::SendEventKeyChanged(
     }
     return ret;
 }
-} // DrmStandard
+} // namespace DrmStandard
 } // namespace OHOS

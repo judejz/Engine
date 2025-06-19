@@ -27,10 +27,10 @@ HWTEST(TestFFmpegVidEncConfig, test_video_encoder_parameter, TestSize.Level1)
 {
     std::map<Tag, ValueType> meta {};
     AVCodecContext avCodecContext {};
-    ValueType  value;
+    ValueType value;
     meta.insert(std::make_pair(Tag::SECTION_VIDEO_UNIVERSAL_START, value));
     avCodecContext.codec_type = AVMEDIA_TYPE_VIDEO;
-    Ffmpeg::ConfigVideoEncoder((AVCodecContext &) avCodecContext, meta);
+    Ffmpeg::ConfigVideoEncoder((AVCodecContext&)avCodecContext, meta);
     ValueType val = 3;
     auto status = Ffmpeg::GetVideoEncoderParameters(avCodecContext, Tag::SECTION_VIDEO_UNIVERSAL_START, val);
     EXPECT_EQ(Status::ERROR_INVALID_PARAMETER, status);

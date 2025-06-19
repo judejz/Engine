@@ -32,9 +32,10 @@ public:
     void SwapBuffers();
     void Destroy();
     void RenderFrame();
+
 private:
     CanvasContext* canvasContext_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

@@ -83,20 +83,20 @@ void ScrollFadeEffect::SetPaintDirection(Axis axis, float overScroll, bool isNot
         if (isVertical && overScroll < 0.0f) {
             if (fadePainter_->GetDirection() == OverScrollDirection::DOWN &&
                 GreatOrEqual(scaleFactor, SCALE_THRESHOLD) &&
-                             LessOrEqual(std::abs(overScroll), OVER_SCROLL_THRESHOLD)) {
+                LessOrEqual(std::abs(overScroll), OVER_SCROLL_THRESHOLD)) {
                 return;
             }
             fadePainter_->SetDirection(OverScrollDirection::UP);
         } else if (isVertical && overScroll > 0.0f) {
-            if (fadePainter_->GetDirection() == OverScrollDirection::UP &&
-                GreatOrEqual(scaleFactor, SCALE_THRESHOLD) && LessOrEqual(overScroll, OVER_SCROLL_THRESHOLD)) {
+            if (fadePainter_->GetDirection() == OverScrollDirection::UP && GreatOrEqual(scaleFactor, SCALE_THRESHOLD) &&
+                LessOrEqual(overScroll, OVER_SCROLL_THRESHOLD)) {
                 return;
             }
             fadePainter_->SetDirection(OverScrollDirection::DOWN);
         } else if (overScroll < 0.0f) {
             if (fadePainter_->GetDirection() == OverScrollDirection::RIGHT &&
                 GreatOrEqual(scaleFactor, SCALE_THRESHOLD) &&
-                             LessOrEqual(std::abs(overScroll), OVER_SCROLL_THRESHOLD)) {
+                LessOrEqual(std::abs(overScroll), OVER_SCROLL_THRESHOLD)) {
                 return;
             }
             fadePainter_->SetDirection(OverScrollDirection::LEFT);
@@ -128,8 +128,8 @@ void ScrollFadeEffect::Paint(RSCanvas& canvas, const SizeF& viewPort, const Offs
     }
 }
 
-void ScrollFadeEffect::HandleOverScroll(Axis axis, float overScroll, const SizeF& viewPort,
-    bool isScrollFromUpdate, bool isNotPositiveScrollableDistance)
+void ScrollFadeEffect::HandleOverScroll(
+    Axis axis, float overScroll, const SizeF& viewPort, bool isScrollFromUpdate, bool isNotPositiveScrollableDistance)
 {
     if (NearZero(overScroll)) {
         return;

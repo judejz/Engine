@@ -41,8 +41,9 @@ void TabsLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     CHECK_NULL_VOID(geometryNode);
     auto axis = layoutProperty->GetAxis().value_or(Axis::HORIZONTAL);
     auto constraint = layoutProperty->GetLayoutConstraint();
-    auto idealSize = CreateIdealSizeByPercentRef(constraint.value(), Axis::HORIZONTAL,
-        layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT)).ConvertToSizeT();
+    auto idealSize = CreateIdealSizeByPercentRef(
+        constraint.value(), Axis::HORIZONTAL, layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT))
+                         .ConvertToSizeT();
     if (GreaterOrEqualToInfinity(idealSize.Width()) || GreaterOrEqualToInfinity(idealSize.Height())) {
         geometryNode->SetFrameSize(SizeF());
         return;
@@ -175,13 +176,17 @@ std::vector<OffsetF> TabsLayoutAlgorithm::LayoutOffsetList(
             tabBarOffset = OffsetF(barPosX, padding.Offset().GetY());
             dividerOffset = OffsetF(dividerStartMargin + padding.Offset().GetX(),
                 tabBarFrameSize.MainSize(Axis::VERTICAL) + padding.Offset().GetY());
-            swiperOffset = barOverlap ? padding.Offset() : OffsetF(padding.Offset().GetX(),
-                tabBarFrameSize.MainSize(Axis::VERTICAL) + dividerStrokeWidth + padding.Offset().GetY());
+            swiperOffset = barOverlap
+                               ? padding.Offset()
+                               : OffsetF(padding.Offset().GetX(), tabBarFrameSize.MainSize(Axis::VERTICAL) +
+                                                                      dividerStrokeWidth + padding.Offset().GetY());
         } else {
-            tabBarOffset = OffsetF(barPosX, frameSize.MainSize(Axis::VERTICAL) -
-                tabBarFrameSize.MainSize(Axis::VERTICAL) - padding.bottom.value_or(0.0f));
-            dividerOffset = OffsetF(dividerStartMargin + padding.Offset().GetX(), frameSize.MainSize(Axis::VERTICAL) -
-                tabBarFrameSize.MainSize(Axis::VERTICAL) - padding.bottom.value_or(0.0f) - dividerStrokeWidth);
+            tabBarOffset =
+                OffsetF(barPosX, frameSize.MainSize(Axis::VERTICAL) - tabBarFrameSize.MainSize(Axis::VERTICAL) -
+                                     padding.bottom.value_or(0.0f));
+            dividerOffset = OffsetF(dividerStartMargin + padding.Offset().GetX(),
+                frameSize.MainSize(Axis::VERTICAL) - tabBarFrameSize.MainSize(Axis::VERTICAL) -
+                    padding.bottom.value_or(0.0f) - dividerStrokeWidth);
             swiperOffset = padding.Offset();
         }
     } else {
@@ -190,13 +195,18 @@ std::vector<OffsetF> TabsLayoutAlgorithm::LayoutOffsetList(
             tabBarOffset = OffsetF(padding.Offset().GetX(), barPosY);
             dividerOffset = OffsetF(tabBarFrameSize.MainSize(Axis::HORIZONTAL) + padding.Offset().GetX(),
                 dividerStartMargin + padding.Offset().GetY());
-            swiperOffset = barOverlap ? padding.Offset() : OffsetF(tabBarFrameSize.MainSize(Axis::HORIZONTAL) +
-                padding.Offset().GetX() + dividerStrokeWidth, padding.Offset().GetY());
+            swiperOffset =
+                barOverlap
+                    ? padding.Offset()
+                    : OffsetF(tabBarFrameSize.MainSize(Axis::HORIZONTAL) + padding.Offset().GetX() + dividerStrokeWidth,
+                          padding.Offset().GetY());
         } else {
             tabBarOffset = OffsetF(frameSize.MainSize(Axis::HORIZONTAL) - tabBarFrameSize.MainSize(Axis::HORIZONTAL) -
-                padding.right.value_or(0.0f), barPosY);
+                                       padding.right.value_or(0.0f),
+                barPosY);
             dividerOffset = OffsetF(frameSize.MainSize(Axis::HORIZONTAL) - tabBarFrameSize.MainSize(Axis::HORIZONTAL) -
-                padding.right.value_or(0.0f) - dividerStrokeWidth, dividerStartMargin + padding.Offset().GetY());
+                                        padding.right.value_or(0.0f) - dividerStrokeWidth,
+                dividerStartMargin + padding.Offset().GetY());
             swiperOffset = padding.Offset();
         }
     }
@@ -232,7 +242,7 @@ float TabsLayoutAlgorithm::MeasureDivider(const RefPtr<TabsLayoutProperty>& layo
     const RefPtr<LayoutWrapper>& dividerWrapper, const SizeF& idealSize)
 {
     auto constraint = layoutProperty->GetLayoutConstraint();
-    
+
     auto dividerIdealSize = CreateIdealSize(
         constraint.value(), Axis::HORIZONTAL, layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT), true);
     TabsItemDivider defaultDivider;
@@ -273,8 +283,7 @@ SizeF TabsLayoutAlgorithm::MeasureSwiper(const RefPtr<TabsLayoutProperty>& layou
     if (axis == Axis::HORIZONTAL) {
         if (!barOverlap) {
             if (!autoHeight) {
-                childLayoutConstraint.selfIdealSize.SetHeight(
-                    idealSize.Height() - tabBarSize.Height() - dividerWidth);
+                childLayoutConstraint.selfIdealSize.SetHeight(idealSize.Height() - tabBarSize.Height() - dividerWidth);
             }
             childLayoutConstraint.selfIdealSize.SetWidth(idealSize.Width());
             parentIdealSize.SetHeight(idealSize.Height() - tabBarSize.Height() - dividerWidth);
@@ -288,8 +297,7 @@ SizeF TabsLayoutAlgorithm::MeasureSwiper(const RefPtr<TabsLayoutProperty>& layou
     } else if (axis == Axis::VERTICAL) {
         if (!barOverlap) {
             if (!autoWidth) {
-                childLayoutConstraint.selfIdealSize.SetWidth(
-                    idealSize.Width() - tabBarSize.Width() - dividerWidth);
+                childLayoutConstraint.selfIdealSize.SetWidth(idealSize.Width() - tabBarSize.Width() - dividerWidth);
             }
             childLayoutConstraint.selfIdealSize.SetHeight(idealSize.Height());
             parentIdealSize.SetWidth(idealSize.Width() - tabBarSize.Width() - dividerWidth);

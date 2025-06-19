@@ -181,8 +181,8 @@ public:
      * @param widthStyle  The style of the selections width.
      * @return            The vector of bounding boxes.
      */
-    virtual std::vector<TextRect> GetTextRectsByBoundary(Boundary boundary,
-        TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle) const = 0;
+    virtual std::vector<TextRect> GetTextRectsByBoundary(
+        Boundary boundary, TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle) const = 0;
 
     /*
      * @brief Return a vector of bounding boxes that bound all AnySpan in typography.
@@ -206,7 +206,7 @@ public:
     virtual Boundary GetWordBoundaryByIndex(size_t index) const = 0;
     virtual Boundary GetActualTextRange(int lineNumber, bool includeSpaces) const = 0;
     virtual void SetAnimation(
-        std::function<bool(const std::shared_ptr<TextEngine::SymbolAnimationConfig>&)>& animationFunc)= 0;
+        std::function<bool(const std::shared_ptr<TextEngine::SymbolAnimationConfig>&)>& animationFunc) = 0;
 
 private:
     friend void ReportMemoryUsage(const std::string& member, const Typography& that, const bool needThis);

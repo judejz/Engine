@@ -71,7 +71,7 @@ std::string HapAssetProvider::GetAssetPath(const std::string& assetName, bool is
         if (!hasFile) {
             continue;
         }
-        return isAddHapPath? (hapPath_ + "/" + basePath) : fileName;
+        return isAddHapPath ? (hapPath_ + "/" + basePath) : fileName;
     }
     return {};
 }

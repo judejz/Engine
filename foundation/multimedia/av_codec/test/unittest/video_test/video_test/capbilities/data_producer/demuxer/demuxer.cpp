@@ -21,22 +21,22 @@
 #include "av_codec_sample_error.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "Demuxer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "Demuxer" };
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
-int32_t Demuxer::Init(const std::shared_ptr<SampleInfo> &info)
+int32_t Demuxer::Init(const std::shared_ptr<SampleInfo>& info)
 {
-    CHECK_AND_RETURN_RET_LOG(file_ == nullptr && source_ == nullptr && demuxer_ == nullptr,
-        AVCODEC_SAMPLE_ERR_ERROR, "Demuxer has already initialized");
+    CHECK_AND_RETURN_RET_LOG(file_ == nullptr && source_ == nullptr && demuxer_ == nullptr, AVCODEC_SAMPLE_ERR_ERROR,
+        "Demuxer has already initialized");
     sampleInfo_ = info;
 
     file_ = std::shared_ptr<FILE>(fopen(sampleInfo_->inputFilePath.data(), "r"), fclose);
     CHECK_AND_RETURN_RET_LOG(file_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Open input file failed");
     int32_t fileFd = fileno(file_.get());
-    
+
     int64_t fileSize = GetFileSize(fileFd);
     source_ = std::shared_ptr<OH_AVSource>(OH_AVSource_CreateWithFD(fileFd, 0, fileSize), OH_AVSource_Destroy);
     CHECK_AND_RETURN_RET_LOG(source_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
@@ -52,16 +52,16 @@ int32_t Demuxer::Init(const std::shared_ptr<SampleInfo> &info)
     return AVCODEC_SAMPLE_ERR_OK;
 }
 
-int32_t Demuxer::FillBuffer(CodecBufferInfo &bufferInfo)
+int32_t Demuxer::FillBuffer(CodecBufferInfo& bufferInfo)
 {
     int32_t ret = 0;
-    if (static_cast<uint8_t>(sampleInfo_->codecRunMode) & 0b10) {  // ob10: AVBuffer mode mask
-        ret = OH_AVDemuxer_ReadSampleBuffer(demuxer_.get(), videoTrackId_,
-            reinterpret_cast<OH_AVBuffer *>(bufferInfo.buffer));
-        (void)OH_AVBuffer_GetBufferAttr(reinterpret_cast<OH_AVBuffer *>(bufferInfo.buffer), &bufferInfo.attr);
+    if (static_cast<uint8_t>(sampleInfo_->codecRunMode) & 0b10) { // ob10: AVBuffer mode mask
+        ret = OH_AVDemuxer_ReadSampleBuffer(
+            demuxer_.get(), videoTrackId_, reinterpret_cast<OH_AVBuffer*>(bufferInfo.buffer));
+        (void)OH_AVBuffer_GetBufferAttr(reinterpret_cast<OH_AVBuffer*>(bufferInfo.buffer), &bufferInfo.attr);
     } else {
-        ret = OH_AVDemuxer_ReadSample(demuxer_.get(), videoTrackId_,
-            reinterpret_cast<OH_AVMemory *>(bufferInfo.buffer), &bufferInfo.attr);
+        ret = OH_AVDemuxer_ReadSample(
+            demuxer_.get(), videoTrackId_, reinterpret_cast<OH_AVMemory*>(bufferInfo.buffer), &bufferInfo.attr);
     }
     CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR, "Read sample failed");
     return AVCODEC_SAMPLE_ERR_OK;
@@ -90,7 +90,7 @@ int32_t Demuxer::GetVideoTrackInfo(std::shared_ptr<OH_AVFormat> sourceFormat)
     OH_AVFormat_GetIntValue(sourceFormat.get(), OH_MD_KEY_TRACK_COUNT, &trackCount);
     for (int32_t index = 0; index < trackCount; index++) {
         int trackType = -1;
-        
+
         auto trackFormat =
             std::shared_ptr<OH_AVFormat>(OH_AVSource_GetTrackFormat(source_.get(), index), OH_AVFormat_Destroy);
         OH_AVFormat_GetIntValue(trackFormat.get(), OH_MD_KEY_TRACK_TYPE, &trackType);
@@ -102,8 +102,8 @@ int32_t Demuxer::GetVideoTrackInfo(std::shared_ptr<OH_AVFormat> sourceFormat)
             if (sampleInfo_->frameRate == SAMPLE_DEFAULT_FRAMERATE) {
                 OH_AVFormat_GetDoubleValue(trackFormat.get(), OH_MD_KEY_FRAME_RATE, &sampleInfo_->frameRate);
             }
-            char *codecMime;
-            OH_AVFormat_GetStringValue(trackFormat.get(), OH_MD_KEY_CODEC_MIME, const_cast<char const **>(&codecMime));
+            char* codecMime;
+            OH_AVFormat_GetStringValue(trackFormat.get(), OH_MD_KEY_CODEC_MIME, const_cast<char const**>(&codecMime));
             sampleInfo_->codecMime = codecMime;
             OH_AVFormat_GetIntValue(trackFormat.get(), OH_MD_KEY_PROFILE, &sampleInfo_->profile);
         }
@@ -118,6 +118,6 @@ bool Demuxer::IsEOS()
     CHECK_AND_RETURN_RET_LOG(file_ != nullptr, true, "File is not open");
     return feof(file_.get());
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

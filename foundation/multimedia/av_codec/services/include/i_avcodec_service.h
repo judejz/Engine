@@ -67,7 +67,7 @@ public:
      * @since 5.0
      * @version 5.0
      */
-    virtual int32_t CreateCodecService(std::shared_ptr<ICodecService> &codecClient) = 0;
+    virtual int32_t CreateCodecService(std::shared_ptr<ICodecService>& codecClient) = 0;
 
     /**
      * @brief Destroy a avcodec service.
@@ -93,7 +93,8 @@ public:
      * @since 4.0
      * @version 4.0
      */
-    static IAVCodecService &GetInstance();
+    static IAVCodecService& GetInstance();
+
 private:
     AVCodecServiceFactory() = delete;
     ~AVCodecServiceFactory() = delete;

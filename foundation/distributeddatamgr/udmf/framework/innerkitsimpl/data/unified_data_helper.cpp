@@ -28,25 +28,25 @@ constexpr mode_t MODE = 0700;
 static constexpr int64_t MAX_KV_RECORD_SIZE = 2 * 1024 * 1024;
 static constexpr int64_t MAX_KV_DATA_SIZE = 4 * 1024 * 1024;
 
-constexpr const char *TEMP_UNIFIED_DATA_ROOT_PATH = "data/storage/el2/base/temp/udata";
-constexpr const char *TEMP_UNIFIED_DATA_SUFFIX = ".ud";
-constexpr const char *TEMP_UNIFIED_DATA_FLAG = "temp_udmf_file_flag";
+constexpr const char* TEMP_UNIFIED_DATA_ROOT_PATH = "data/storage/el2/base/temp/udata";
+constexpr const char* TEMP_UNIFIED_DATA_SUFFIX = ".ud";
+constexpr const char* TEMP_UNIFIED_DATA_FLAG = "temp_udmf_file_flag";
 
 std::string UnifiedDataHelper::rootPath_ = "";
 
-void UnifiedDataHelper::SetRootPath(const std::string &rootPath)
+void UnifiedDataHelper::SetRootPath(const std::string& rootPath)
 {
     rootPath_ = rootPath;
 }
 
-bool UnifiedDataHelper::ExceedKVSizeLimit(UnifiedData &data)
+bool UnifiedDataHelper::ExceedKVSizeLimit(UnifiedData& data)
 {
     int64_t totalSize = data.GetSize();
     if (data.GetSize() > MAX_KV_DATA_SIZE) {
         LOG_DEBUG(UDMF_FRAMEWORK, "Exceeded KV data limit, totalSize:%{public}" PRId64 " !", totalSize);
         return true;
     }
-    for (const auto &record : data.GetRecords()) {
+    for (const auto& record : data.GetRecords()) {
         if (record->GetSize() > MAX_KV_RECORD_SIZE) {
             LOG_DEBUG(UDMF_FRAMEWORK, "Exceeded KV record limit, recordSize:%{public}" PRId64 "!", record->GetSize());
             return true;
@@ -55,7 +55,7 @@ bool UnifiedDataHelper::ExceedKVSizeLimit(UnifiedData &data)
     return false;
 }
 
-bool UnifiedDataHelper::IsTempUData(UnifiedData &data)
+bool UnifiedDataHelper::IsTempUData(UnifiedData& data)
 {
     auto records = data.GetRecords();
     if (records.size() != 1) {
@@ -95,9 +95,9 @@ void UnifiedDataHelper::CreateDirIfNotExist(const std::string& dirPath, const mo
     }
 }
 
-void UnifiedDataHelper::GetSummary(const UnifiedData &data, Summary &summary)
+void UnifiedDataHelper::GetSummary(const UnifiedData& data, Summary& summary)
 {
-    for (const auto &record : data.GetRecords()) {
+    for (const auto& record : data.GetRecords()) {
         int64_t recordSize = record->GetSize();
         auto udType = UtdUtils::GetUtdIdFromUtdEnum(record->GetType());
         auto it = summary.summary.find(udType);
@@ -110,13 +110,14 @@ void UnifiedDataHelper::GetSummary(const UnifiedData &data, Summary &summary)
     }
 }
 
-bool UnifiedDataHelper::Pack(UnifiedData &data)
+bool UnifiedDataHelper::Pack(UnifiedData& data)
 {
     Summary summary;
     GetSummary(data, summary);
 
-    int64_t now = std::chrono::duration_cast<std::chrono::milliseconds>
-                    (std::chrono::system_clock::now().time_since_epoch()).count();
+    int64_t now =
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     CreateDirIfNotExist(GetRootPath(), MODE);
     std::string filePath = GetRootPath() + std::to_string(now) + TEMP_UNIFIED_DATA_SUFFIX;
     if (!SaveUDataToFile(filePath, data)) {
@@ -127,7 +128,7 @@ bool UnifiedDataHelper::Pack(UnifiedData &data)
     auto fileRecord = std::make_shared<File>(uri);
     UDDetails details;
     details.insert(std::make_pair(TEMP_UNIFIED_DATA_FLAG, true));
-    for (auto &item : summary.summary) {
+    for (auto& item : summary.summary) {
         details.insert(std::make_pair(item.first, item.second));
     }
     fileRecord->SetDetails(details);
@@ -137,7 +138,7 @@ bool UnifiedDataHelper::Pack(UnifiedData &data)
     return true;
 }
 
-bool UnifiedDataHelper::Unpack(UnifiedData &data)
+bool UnifiedDataHelper::Unpack(UnifiedData& data)
 {
     auto records = data.GetRecords();
     if (records.size() != 1) {
@@ -158,12 +159,12 @@ bool UnifiedDataHelper::Unpack(UnifiedData &data)
     return true;
 }
 
-bool UnifiedDataHelper::SaveUDataToFile(const std::string &dataFile, UnifiedData &data)
+bool UnifiedDataHelper::SaveUDataToFile(const std::string& dataFile, UnifiedData& data)
 {
     std::vector<uint8_t> dataBytes;
     auto recordTlv = TLVObject(dataBytes);
 
-    std::FILE *file = fopen(dataFile.c_str(), "w+");
+    std::FILE* file = fopen(dataFile.c_str(), "w+");
     if (file == nullptr) {
         LOG_ERROR(UDMF_FRAMEWORK, "failed to open file");
         return false;
@@ -179,18 +180,16 @@ bool UnifiedDataHelper::SaveUDataToFile(const std::string &dataFile, UnifiedData
     return true;
 }
 
-bool UnifiedDataHelper::LoadUDataFromFile(const std::string &dataFile, UnifiedData &data)
+bool UnifiedDataHelper::LoadUDataFromFile(const std::string& dataFile, UnifiedData& data)
 {
     std::vector<uint8_t> dataBytes;
     auto recordTlv = TLVObject(dataBytes);
     AppFileService::ModuleFileUri::FileUri fileUri(dataFile);
     std::string path = fileUri.GetRealPath();
-    std::FILE *file = fopen(path.c_str(), "r");
+    std::FILE* file = fopen(path.c_str(), "r");
     if (file == nullptr) {
         LOG_ERROR(UDMF_FRAMEWORK, "failed to open file, error:%{public}s, srcdir:%{public}s, relPath:%{public}s",
-                  std::strerror(errno),
-                  dataFile.c_str(),
-                  path.c_str());
+            std::strerror(errno), dataFile.c_str(), path.c_str());
         return false;
     }
     recordTlv.SetFile(file);

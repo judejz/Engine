@@ -36,13 +36,12 @@ using namespace NetManagerStandard;
 using namespace NetsysNative;
 constexpr int32_t TEST_SOCKET = 112;
 constexpr int32_t TEST_FORMAT = NetlinkDefine::NETLINK_FORMAT_BINARY_UNICAST;
-constexpr const char *WIFI_AP_DEFAULT_IFACE_NAME = "wlan0";
+constexpr const char* WIFI_AP_DEFAULT_IFACE_NAME = "wlan0";
 mutex EXTERN_MUTEX;
 
 class NotifyCallbackImp : public NotifyCallbackStub {
 public:
-    int32_t OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName,
-                                      int flags, int scope) override
+    int32_t OnInterfaceAddressUpdated(const std::string& addr, const std::string& ifName, int flags, int scope) override
     {
         if (ifName == WIFI_AP_DEFAULT_IFACE_NAME) {
             flags_ = flags;
@@ -50,8 +49,7 @@ public:
         return NETMANAGER_EXT_SUCCESS;
     }
 
-    int32_t OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName,
-                                      int flags, int scope) override
+    int32_t OnInterfaceAddressRemoved(const std::string& addr, const std::string& ifName, int flags, int scope) override
     {
         if (ifName == WIFI_AP_DEFAULT_IFACE_NAME) {
             flags_ = flags;
@@ -59,13 +57,13 @@ public:
         return NETMANAGER_EXT_SUCCESS;
     }
 
-    int32_t OnInterfaceAdded(const std::string &ifName) override
+    int32_t OnInterfaceAdded(const std::string& ifName) override
     {
         ifnameContainer_.emplace_back(ifName);
         return NETMANAGER_EXT_SUCCESS;
     }
 
-    int32_t OnInterfaceRemoved(const std::string &ifName) override
+    int32_t OnInterfaceRemoved(const std::string& ifName) override
     {
         auto itfind = std::find(ifnameContainer_.begin(), ifnameContainer_.end(), ifName);
         if (itfind != ifnameContainer_.end()) {
@@ -75,7 +73,7 @@ public:
         return NETMANAGER_EXT_SUCCESS;
     }
 
-    int32_t OnInterfaceChanged(const std::string &ifName, bool up) override
+    int32_t OnInterfaceChanged(const std::string& ifName, bool up) override
     {
         if (ifName == WIFI_AP_DEFAULT_IFACE_NAME) {
             isWifiInterfaceChanged_ = up;
@@ -83,7 +81,7 @@ public:
         return NETMANAGER_EXT_SUCCESS;
     }
 
-    int32_t OnInterfaceLinkStateChanged(const std::string &ifName, bool up) override
+    int32_t OnInterfaceLinkStateChanged(const std::string& ifName, bool up) override
     {
         if (ifName == WIFI_AP_DEFAULT_IFACE_NAME) {
             isWifiLinkStateUp_ = up;
@@ -91,8 +89,8 @@ public:
         return NETMANAGER_EXT_SUCCESS;
     }
 
-    int32_t OnRouteChanged(bool updated, const std::string &route, const std::string &gateway,
-                           const std::string &ifName) override
+    int32_t OnRouteChanged(
+        bool updated, const std::string& route, const std::string& gateway, const std::string& ifName) override
     {
         if (ifName == WIFI_AP_DEFAULT_IFACE_NAME) {
             isRouteUpdated_ = updated;
@@ -100,12 +98,12 @@ public:
         return NETMANAGER_EXT_SUCCESS;
     }
 
-    int32_t OnDhcpSuccess(sptr<DhcpResultParcel> &dhcpResult) override
+    int32_t OnDhcpSuccess(sptr<DhcpResultParcel>& dhcpResult) override
     {
         return NETMANAGER_EXT_SUCCESS;
     }
 
-    int32_t OnBandwidthReachedLimit(const std::string &limitName, const std::string &iface) override
+    int32_t OnBandwidthReachedLimit(const std::string& limitName, const std::string& iface) override
     {
         if (iface == WIFI_AP_DEFAULT_IFACE_NAME) {
             alertName_ = limitName;
@@ -114,7 +112,7 @@ public:
     }
 
     vector<std::string> ifnameContainer_;
-    std::string  alertName_;
+    std::string alertName_;
     int flags_ = 0;
     bool isWifiInterfaceChanged_ = false;
     bool isWifiLinkStateUp_ = false;
@@ -144,16 +142,16 @@ void WrapperDistributorTest::TearDown() {}
 HWTEST_F(WrapperDistributorTest, SocketErrorTest001, TestSize.Level1)
 {
     int32_t testSocket = -1;
-    std::unique_ptr<WrapperDistributor> receiver = std::make_unique<WrapperDistributor>(testSocket, TEST_FORMAT,
-                                                                                        EXTERN_MUTEX);
+    std::unique_ptr<WrapperDistributor> receiver =
+        std::make_unique<WrapperDistributor>(testSocket, TEST_FORMAT, EXTERN_MUTEX);
     ASSERT_NE(receiver, nullptr);
 }
 
 HWTEST_F(WrapperDistributorTest, FormatErrorTest001, TestSize.Level1)
 {
     int32_t testFormat = 6;
-    std::unique_ptr<WrapperDistributor> distributor = std::make_unique<WrapperDistributor>(TEST_SOCKET, testFormat,
-                                                                                           EXTERN_MUTEX);
+    std::unique_ptr<WrapperDistributor> distributor =
+        std::make_unique<WrapperDistributor>(TEST_SOCKET, testFormat, EXTERN_MUTEX);
     ASSERT_NE(distributor, nullptr);
 }
 
@@ -177,7 +175,7 @@ HWTEST_F(WrapperDistributorTest, RegisterNetlinkCallbacksTest001, TestSize.Level
 
 HWTEST_F(WrapperDistributorTest, RegisterNetlinkCallbacksTest002, TestSize.Level1)
 {
-    std::shared_ptr<NetsysEventMessage> message =  nullptr;
+    std::shared_ptr<NetsysEventMessage> message = nullptr;
     instance_->HandleDecodeSuccess(message);
 
     auto callbacks_ = std::make_shared<std::vector<sptr<NetsysNative::INotifyCallback>>>();

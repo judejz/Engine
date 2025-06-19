@@ -40,8 +40,7 @@ public:
             CHECK_NULL_RETURN(host, nullptr);
             auto paintProperty = GetPaintProperty<LoadingProgressPaintProperty>();
             CHECK_NULL_RETURN(paintProperty, nullptr);
-            auto loadingOwner =
-                paintProperty->GetLoadingProgressOwner().value_or(LoadingProgressOwner::SELF);
+            auto loadingOwner = paintProperty->GetLoadingProgressOwner().value_or(LoadingProgressOwner::SELF);
             loadingProgressModifier_ = AceType::MakeRefPtr<LoadingProgressModifier>(loadingOwner);
             loadingProgressModifier_->SetUseContentModifier(UseContentModifier());
         }

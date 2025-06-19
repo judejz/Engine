@@ -44,8 +44,7 @@ namespace Rosen {
 class RSSurfaceRenderNode;
 class RSB_EXPORT RSDisplayRenderNode : public RSRenderNode {
 public:
-    struct ScreenRenderParams
-    {
+    struct ScreenRenderParams {
         ScreenInfo screenInfo;
         std::map<ScreenId, bool> displayHasSecSurface;
         std::map<ScreenId, bool> displayHasSkipSurface;
@@ -67,9 +66,8 @@ public:
     static inline constexpr RSRenderNodeType Type = RSRenderNodeType::DISPLAY_NODE;
 
     ~RSDisplayRenderNode() override;
-    void SetIsOnTheTree(bool flag, NodeId instanceRootNodeId = INVALID_NODEID,
-        NodeId firstLevelNodeId = INVALID_NODEID, NodeId cacheNodeId = INVALID_NODEID,
-        NodeId uifirstRootNodeId = INVALID_NODEID) override;
+    void SetIsOnTheTree(bool flag, NodeId instanceRootNodeId = INVALID_NODEID, NodeId firstLevelNodeId = INVALID_NODEID,
+        NodeId cacheNodeId = INVALID_NODEID, NodeId uifirstRootNodeId = INVALID_NODEID) override;
 
     void SetScreenId(uint64_t screenId)
     {
@@ -133,8 +131,7 @@ public:
         return screenRotation_;
     }
 
-    void CollectSurface(
-        const std::shared_ptr<RSBaseRenderNode>& node, std::vector<RSBaseRenderNode::SharedPtr>& vec,
+    void CollectSurface(const std::shared_ptr<RSBaseRenderNode>& node, std::vector<RSBaseRenderNode::SharedPtr>& vec,
         bool isUniRender, bool onlyFirstLevel) override;
     void QuickPrepare(const std::shared_ptr<RSNodeVisitor>& visitor) override;
     void Prepare(const std::shared_ptr<RSNodeVisitor>& visitor) override;
@@ -269,44 +266,57 @@ public:
     void UpdateScreenRenderParams(ScreenRenderParams& screenRenderParams);
     void UpdateOffscreenRenderParams(bool needOffscreen);
     void RecordMainAndLeashSurfaces(RSBaseRenderNode::SharedPtr surface);
-    std::vector<RSBaseRenderNode::SharedPtr>& GetAllMainAndLeashSurfaces() { return curMainAndLeashSurfaceNodes_;}
+    std::vector<RSBaseRenderNode::SharedPtr>& GetAllMainAndLeashSurfaces()
+    {
+        return curMainAndLeashSurfaceNodes_;
+    }
 
     void UpdateRotation();
     bool IsRotationChanged() const;
-    bool IsLastRotationChanged() const {
+    bool IsLastRotationChanged() const
+    {
         return lastRotationChanged;
     }
-    bool GetPreRotationStatus() const {
+    bool GetPreRotationStatus() const
+    {
         return preRotationStatus_;
     }
-    bool GetCurRotationStatus() const {
+    bool GetCurRotationStatus() const
+    {
         return curRotationStatus_;
     }
-    bool IsFirstTimeToProcessor() const {
+    bool IsFirstTimeToProcessor() const
+    {
         return isFirstTimeToProcessor_;
     }
 
-    void SetOriginScreenRotation(const ScreenRotation& rotate) {
+    void SetOriginScreenRotation(const ScreenRotation& rotate)
+    {
         originScreenRotation_ = rotate;
         isFirstTimeToProcessor_ = false;
     }
-    ScreenRotation GetOriginScreenRotation() const {
+    ScreenRotation GetOriginScreenRotation() const
+    {
         return originScreenRotation_;
     }
 
-    void SetInitMatrix(const Drawing::Matrix& matrix) {
+    void SetInitMatrix(const Drawing::Matrix& matrix)
+    {
         initMatrix_ = matrix;
         isFirstTimeToProcessor_ = false;
     }
 
-    const Drawing::Matrix& GetInitMatrix() const {
+    const Drawing::Matrix& GetInitMatrix() const
+    {
         return initMatrix_;
     }
 
-    std::shared_ptr<Drawing::Image> GetOffScreenCacheImgForCapture() {
+    std::shared_ptr<Drawing::Image> GetOffScreenCacheImgForCapture()
+    {
         return offScreenCacheImgForCapture_;
     }
-    void SetOffScreenCacheImgForCapture(std::shared_ptr<Drawing::Image> offScreenCacheImgForCapture) {
+    void SetOffScreenCacheImgForCapture(std::shared_ptr<Drawing::Image> offScreenCacheImgForCapture)
+    {
         offScreenCacheImgForCapture_ = offScreenCacheImgForCapture;
     }
 
@@ -387,11 +397,13 @@ public:
         return surfaceCountForMultiLayersPerf_;
     }
 
-    const std::vector<NodeId>& GetLastSurfaceIds() const {
+    const std::vector<NodeId>& GetLastSurfaceIds() const
+    {
         return lastSurfaceIds_;
     }
 
-    void SetLastSurfaceIds(std::vector<NodeId> lastSurfaceIds) {
+    void SetLastSurfaceIds(std::vector<NodeId> lastSurfaceIds)
+    {
         lastSurfaceIds_ = std::move(lastSurfaceIds);
     }
 
@@ -419,6 +431,7 @@ public:
 
 protected:
     void OnSync() override;
+
 private:
     explicit RSDisplayRenderNode(
         NodeId id, const RSDisplayNodeConfig& config, const std::weak_ptr<RSContext>& context = {});
@@ -471,7 +484,7 @@ private:
 
     std::map<NodeId, std::shared_ptr<RSSurfaceRenderNode>> dirtySurfaceNodeMap_;
 
-	// support multiscreen
+    // support multiscreen
     std::map<NodeId, RectI> surfaceSrcRects_;
     std::map<NodeId, RectI> surfaceDstRects_;
     std::map<NodeId, Drawing::Matrix> surfaceTotalMatrix_;

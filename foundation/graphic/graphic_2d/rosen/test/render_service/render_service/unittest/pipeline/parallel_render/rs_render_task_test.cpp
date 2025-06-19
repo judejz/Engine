@@ -48,7 +48,7 @@ void RSRenderTaskTest::SetUp()
     surfaceNodeConfig.id = 1;
     rsSurfRenderNode_ = std::make_shared<RSSurfaceRenderNode>(surfaceNodeConfig, rsContext->weak_from_this());
     ASSERT_NE(rsSurfRenderNode_, nullptr);
-    
+
     RSDisplayNodeConfig displayNodeConfig;
     rsDisplayRenderNode_ = std::make_shared<RSDisplayRenderNode>(0, displayNodeConfig, rsContext->weak_from_this());
     ASSERT_NE(rsDisplayRenderNode_, nullptr);

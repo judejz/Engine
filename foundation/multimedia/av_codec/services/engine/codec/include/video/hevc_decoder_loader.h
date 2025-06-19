@@ -22,14 +22,14 @@ namespace OHOS {
 namespace MediaAVCodec {
 class HevcDecoderLoader : public VideoCodecLoader {
 public:
-    static std::shared_ptr<CodecBase> CreateByName(const std::string &name);
-    static int32_t GetCapabilityList(std::vector<CapabilityData> &caps);
+    static std::shared_ptr<CodecBase> CreateByName(const std::string& name);
+    static int32_t GetCapabilityList(std::vector<CapabilityData>& caps);
 
 private:
     HevcDecoderLoader();
     ~HevcDecoderLoader() = default;
     void CloseLibrary();
-    static HevcDecoderLoader &GetInstance();
+    static HevcDecoderLoader& GetInstance();
 
     std::mutex mutex_;
     int32_t hevcDecoderCount_ = 0;

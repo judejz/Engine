@@ -30,9 +30,9 @@ namespace AudioStandard {
 
 class AudioConverterParser {
 public:
-    static AudioConverterParser &GetInstance();
-    AudioConverterParser(const AudioConverterParser &) = delete;
-    AudioConverterParser &operator=(const AudioConverterParser &) = delete;
+    static AudioConverterParser& GetInstance();
+    AudioConverterParser(const AudioConverterParser&) = delete;
+    AudioConverterParser& operator=(const AudioConverterParser&) = delete;
     ConverterConfig LoadConfig();
 
 private:

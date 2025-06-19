@@ -22,22 +22,22 @@
 
 #include "securec.h"
 
-Logger *Logger::logHandler = nullptr;
+Logger* Logger::logHandler = nullptr;
 const std::string Logger::PRIVATE_TAG = "{private}";
 const std::string Logger::PUBLIC_TAG = "{public}";
 
-void Logger::Print(Level level,  const char *func, int line, const std::string &tag, const std::string &msg)
+void Logger::Print(Level level, const char* func, int line, const std::string& tag, const std::string& msg)
 {
     printf("%d %s:%d [%s]:%s \n", level, func, line, tag.c_str(), msg.c_str());
 }
 
-Logger *Logger::GetInstance()
+Logger* Logger::GetInstance()
 {
     static Logger logger;
     return &logger;
 }
 
-void Logger::RegisterLogger(Logger *logger)
+void Logger::RegisterLogger(Logger* logger)
 {
     static std::mutex logHandlerLock;
     if (logger == nullptr) {
@@ -51,7 +51,7 @@ void Logger::RegisterLogger(Logger *logger)
     }
 }
 
-void Logger::Log(Level level, const std::string &tag, const char *func, int line, const char *format, ...)
+void Logger::Log(Level level, const std::string& tag, const char* func, int line, const char* format, ...)
 {
     if (format == nullptr) {
         return;
@@ -81,7 +81,7 @@ void Logger::Log(Level level, const std::string &tag, const char *func, int line
     }
 }
 
-void Logger::PreparePrivateLog(const char *format, std::string &outStrFormat)
+void Logger::PreparePrivateLog(const char* format, std::string& outStrFormat)
 {
     outStrFormat = format;
     std::string::size_type pos;

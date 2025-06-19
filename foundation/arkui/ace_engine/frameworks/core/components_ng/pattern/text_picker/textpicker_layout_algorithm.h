@@ -78,8 +78,8 @@ private:
     const Dimension AdjustFontSizeScale(const Dimension& fontSizeValue, double fontScale);
     bool NeedAdaptForAging();
     float ReCalcItemHeightScale(const Dimension& userSetHeight, bool isDividerSpacing = true);
-    void InitGradient(const float& gradientPercent, const RefPtr<FrameNode> stackNode,
-        const RefPtr<FrameNode> columnNode);
+    void InitGradient(
+        const float& gradientPercent, const RefPtr<FrameNode> stackNode, const RefPtr<FrameNode> columnNode);
 
     ACE_DISALLOW_COPY_AND_MOVE(TextPickerLayoutAlgorithm);
 };

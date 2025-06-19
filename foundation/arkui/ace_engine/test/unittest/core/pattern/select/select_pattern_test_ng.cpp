@@ -570,7 +570,6 @@ HWTEST_F(SelectPatternTestNg, OnModifyDone013, TestSize.Level1)
     EXPECT_NE(val, true);
 }
 
-
 /**
  * @tc.name: SetItemSelected001
  * @tc.desc: Test SelectPattern SetItemSelected
@@ -1678,7 +1677,7 @@ HWTEST_F(SelectPatternTestNg, SetControlSize001, TestSize.Level1)
     /**
      * @tc.steps: step1. Get frameNode and pattern.
      */
-    auto *selectFrameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto* selectFrameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(selectFrameNode, nullptr);
     auto selectPattern = selectFrameNode->GetPattern<SelectPattern>();
     ASSERT_NE(selectPattern, nullptr);

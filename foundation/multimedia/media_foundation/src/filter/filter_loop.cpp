@@ -110,7 +110,7 @@ void FilterLoop::SendAsyncMsg(int32_t what, int arg, int64_t delayUs, bool isDat
             MEDIA_LOG_W("DUPLICATIVE dataQueue_ TIMESTAMP!!!");
             msgProcessTime++;
         }
-        dataQueue_[msgProcessTime] = MsgInfo {what, arg, false};
+        dataQueue_[msgProcessTime] = MsgInfo { what, arg, false };
         MEDIA_LOG_D("Handle data what %{public}d at Time %{public}" PRId64, what, msgProcessTime);
     } else {
         if (commandQueue_.find(msgProcessTime) != commandQueue_.end()) {
@@ -123,7 +123,7 @@ void FilterLoop::SendAsyncMsg(int32_t what, int arg, int64_t delayUs, bool isDat
                 msg->second.flushed = true;
             }
         }
-        commandQueue_[msgProcessTime] = MsgInfo {what, arg, false};
+        commandQueue_[msgProcessTime] = MsgInfo { what, arg, false };
         MEDIA_LOG_D("Handle command what %{public}d at Time %{public}" PRId64, what, msgProcessTime);
     }
     threadCond_.notify_all();
@@ -142,8 +142,8 @@ void FilterLoop::MainLoop()
                 return threadNeedStop_ || !commandQueue_.empty() || (!dataQueue_.empty() && dataQueueRunning_);
             });
             if (threadNeedStop_) {
-                MEDIA_LOG_I("stopped, remain %{public}zu command %{public}zu data unprocessed",
-                    commandQueue_.size(), dataQueue_.size());
+                MEDIA_LOG_I("stopped, remain %{public}zu command %{public}zu data unprocessed", commandQueue_.size(),
+                    dataQueue_.size());
                 break;
             }
             TimeUs nowUs = GetNowUs();
@@ -161,8 +161,8 @@ void FilterLoop::MainLoop()
                 TimeUs dataTime = dataQueue_.begin()->first;
                 MsgInfo dataInfo = dataQueue_.begin()->second;
                 // pause and stop command should be handle top priority
-                if (commandTime <= nowUs && (commandInfo.what == FilterPlaybackCommand::PAUSE
-                    || commandInfo.what == FilterPlaybackCommand::RELEASE)) {
+                if (commandTime <= nowUs && (commandInfo.what == FilterPlaybackCommand::PAUSE ||
+                                                commandInfo.what == FilterPlaybackCommand::RELEASE)) {
                     processUs = commandTime;
                     processCommand = true;
                 } else if (commandTime < dataTime) {
@@ -199,7 +199,7 @@ void FilterLoop::MainLoop()
     MEDIA_LOG_I("MainLoop exit");
 }
 
-void FilterLoop::HandleMessage(const MsgInfo &info)
+void FilterLoop::HandleMessage(const MsgInfo& info)
 {
     switch (info.what) {
         case Pipeline::FilterPlaybackCommand::INIT: {
@@ -249,7 +249,7 @@ void FilterLoop::HandleMessage(const MsgInfo &info)
             }
             break;
         }
-        case Pipeline::FilterPlaybackCommand::STOP:{
+        case Pipeline::FilterPlaybackCommand::STOP: {
             if (filter_->DoStop() == Status::OK) {
                 filter_->ChangeState(FilterState::STOPPED);
             } else {

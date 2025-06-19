@@ -31,7 +31,7 @@ namespace Pipeline {
 namespace {
 #define MEDIA_TUPLE_START_INDEX 1
 #define MEDIA_TUPLE_END_INDEX 2
-}
+} // namespace
 
 MediaSyncManager::~MediaSyncManager()
 {
@@ -88,12 +88,9 @@ float MediaSyncManager::GetPlaybackRate()
 void MediaSyncManager::SetMediaTimeStartEnd(int32_t trackId, int32_t index, int64_t val)
 {
     auto target = std::find_if(trackMediaTimeRange_.begin(), trackMediaTimeRange_.end(),
-                               [&trackId] (const std::tuple<int32_t, int64_t, int64_t>& item) -> bool {
-        return std::get<0>(item) == trackId;
-    });
+        [&trackId](const std::tuple<int32_t, int64_t, int64_t>& item) -> bool { return std::get<0>(item) == trackId; });
     if (target == trackMediaTimeRange_.end()) {
-        trackMediaTimeRange_.emplace_back(
-            std::tuple<int32_t, int64_t, int64_t>(trackId, HST_TIME_NONE, HST_TIME_NONE));
+        trackMediaTimeRange_.emplace_back(std::tuple<int32_t, int64_t, int64_t>(trackId, HST_TIME_NONE, HST_TIME_NONE));
         if (index == MEDIA_TUPLE_START_INDEX) {
             std::get<MEDIA_TUPLE_START_INDEX>(*trackMediaTimeRange_.rbegin()) = val;
         } else if (index == MEDIA_TUPLE_END_INDEX) {
@@ -143,7 +140,7 @@ void MediaSyncManager::SetAllSyncShouldWaitNoLock()
         {
             OSAL::ScopedLock lock1(syncersMutex_);
             if (syncers_.size() > 1) {
-                for (const auto &supplier: syncers_) {
+                for (const auto& supplier : syncers_) {
                     supplier->WaitAllPrerolled(true);
                 }
             }
@@ -186,14 +183,14 @@ ErrorCode MediaSyncManager::Pause()
     }
     pausedClockTime_ = GetSystemClock();
     if (currentAnchorMediaTime_ != HST_TIME_NONE && currentAnchorClockTime_ != HST_TIME_NONE) {
-        pausedMediaTime_ = SimpleGetMediaTime(currentAnchorClockTime_, pausedClockTime_, currentAnchorMediaTime_,
-                                              playRate_);
+        pausedMediaTime_ =
+            SimpleGetMediaTime(currentAnchorClockTime_, pausedClockTime_, currentAnchorMediaTime_, playRate_);
     } else {
         pausedMediaTime_ = HST_TIME_NONE;
     }
     pausedMediaTime_ = ClipMediaTime(pausedMediaTime_);
-    MEDIA_LOG_I("pause with clockTime " PUBLIC_LOG_D64 ", mediaTime " PUBLIC_LOG_D64, pausedClockTime_,
-                pausedMediaTime_);
+    MEDIA_LOG_I(
+        "pause with clockTime " PUBLIC_LOG_D64 ", mediaTime " PUBLIC_LOG_D64, pausedClockTime_, pausedMediaTime_);
     clockState_ = State::PAUSED;
     return ErrorCode::SUCCESS;
 }
@@ -211,8 +208,8 @@ ErrorCode MediaSyncManager::Seek(int64_t mediaTime)
     isSeeking_ = true;
     seekingMediaTime_ = mediaTime;
     alreadySetSyncersShouldWait_ = false; // set already as false
-    SetAllSyncShouldWaitNoLock(); // all suppliers should sync preroll again after seek
-    ResetTimeAnchorNoLock(); // reset the time anchor
+    SetAllSyncShouldWaitNoLock();         // all suppliers should sync preroll again after seek
+    ResetTimeAnchorNoLock();              // reset the time anchor
     return ErrorCode::SUCCESS;
 }
 
@@ -286,8 +283,9 @@ bool MediaSyncManager::UpdateTimeAnchor(int64_t clockTime, int64_t mediaTime, IM
     if (IsSupplierValid(supplier) && supplier->GetPriority() >= currentSyncerPriority_) {
         currentSyncerPriority_ = supplier->GetPriority();
         SimpleUpdateTimeAnchor(clockTime, mediaTime);
-        MEDIA_LOG_DD("update time anchor to priority " PUBLIC_LOG_D32 ", mediaTime " PUBLIC_LOG_D64 ", clockTime "
-        PUBLIC_LOG_D64, currentSyncerPriority_, currentAnchorMediaTime_, currentAnchorClockTime_);
+        MEDIA_LOG_DD("update time anchor to priority " PUBLIC_LOG_D32 ", mediaTime " PUBLIC_LOG_D64
+                     ", clockTime " PUBLIC_LOG_D64,
+            currentSyncerPriority_, currentAnchorMediaTime_, currentAnchorClockTime_);
     }
     if (isSeeking_ && Plugin::HstTime2Ms(abs(mediaTime - seekingMediaTime_)) <= 50) { // 50 ms
         MEDIA_LOG_I("leaving seeking_");
@@ -298,8 +296,8 @@ bool MediaSyncManager::UpdateTimeAnchor(int64_t clockTime, int64_t mediaTime, IM
     }
     return render;
 }
-int64_t MediaSyncManager::SimpleGetMediaTime(int64_t anchorClockTime, int64_t nowClockTime, int64_t anchorMediaTime,
-                                             float playRate)
+int64_t MediaSyncManager::SimpleGetMediaTime(
+    int64_t anchorClockTime, int64_t nowClockTime, int64_t anchorMediaTime, float playRate)
 {
     if (std::fabs(playRate - 0) < 1e-9) { // 0 threshold
         return HST_TIME_NONE;
@@ -336,8 +334,8 @@ int64_t MediaSyncManager::GetClockTimeNow()
     }
     return GetSystemClock();
 }
-int64_t MediaSyncManager::SimpleGetClockTime(int64_t anchorClockTime, int64_t nowMediaTime, int64_t anchorMediaTime,
-                                             float playRate)
+int64_t MediaSyncManager::SimpleGetClockTime(
+    int64_t anchorClockTime, int64_t nowMediaTime, int64_t anchorMediaTime, float playRate)
 {
     if (std::fabs(playRate - 0) < 1e-9) { // 0 threshold
         return HST_TIME_NONE;
@@ -351,12 +349,12 @@ int64_t MediaSyncManager::GetClockTime(int64_t mediaTime)
 {
     OSAL::ScopedLock lock(clockMutex_);
     if (minRangeStartOfMediaTime_ != HST_TIME_NONE && mediaTime < minRangeStartOfMediaTime_) {
-        MEDIA_LOG_W("media time " PUBLIC_LOG_D64 " less than min media time " PUBLIC_LOG_D64,
-                    mediaTime, minRangeStartOfMediaTime_);
+        MEDIA_LOG_W("media time " PUBLIC_LOG_D64 " less than min media time " PUBLIC_LOG_D64, mediaTime,
+            minRangeStartOfMediaTime_);
     }
     if (maxRangeEndOfMediaTime_ != HST_TIME_NONE && mediaTime > maxRangeEndOfMediaTime_) {
-        MEDIA_LOG_W("media time " PUBLIC_LOG_D64 " exceed max media time " PUBLIC_LOG_D64,
-                    mediaTime, maxRangeEndOfMediaTime_);
+        MEDIA_LOG_W(
+            "media time " PUBLIC_LOG_D64 " exceed max media time " PUBLIC_LOG_D64, mediaTime, maxRangeEndOfMediaTime_);
     }
     return SimpleGetClockTime(currentAnchorClockTime_, mediaTime, currentAnchorMediaTime_, playRate_);
 }

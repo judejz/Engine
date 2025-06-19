@@ -34,7 +34,7 @@ namespace OHOS {
 namespace Media {
 class InputBufferAvailableListener : public IConsumerListener {
 public:
-    explicit InputBufferAvailableListener(MediaCodec *mediaCodec)
+    explicit InputBufferAvailableListener(MediaCodec* mediaCodec)
     {
         mediaCodec_ = mediaCodec;
     }
@@ -45,24 +45,15 @@ public:
     }
 
 private:
-    MediaCodec *mediaCodec_;
+    MediaCodec* mediaCodec_;
 };
 
 MediaCodec::MediaCodec()
-    : codecPlugin_(nullptr),
-      inputBufferQueue_(nullptr),
-      inputBufferQueueProducer_(nullptr),
-      inputBufferQueueConsumer_(nullptr),
-      outputBufferQueueProducer_(nullptr),
-      codecCallback_(nullptr),
-      mediaCodecCallback_(nullptr),
-      isEncoder_(false),
-      isSurfaceMode_(false),
-      isBufferMode_(false),
-      outputBufferCapacity_(0),
-      state_(CodecState::UNINITIALIZED)
-{
-}
+    : codecPlugin_(nullptr), inputBufferQueue_(nullptr), inputBufferQueueProducer_(nullptr),
+      inputBufferQueueConsumer_(nullptr), outputBufferQueueProducer_(nullptr), codecCallback_(nullptr),
+      mediaCodecCallback_(nullptr), isEncoder_(false), isSurfaceMode_(false), isBufferMode_(false),
+      outputBufferCapacity_(0), state_(CodecState::UNINITIALIZED)
+{}
 
 MediaCodec::~MediaCodec()
 {
@@ -76,7 +67,7 @@ MediaCodec::~MediaCodec()
     outputBufferCapacity_ = 0;
 }
 
-int32_t MediaCodec::Init(const std::string &mime, bool isEncoder)
+int32_t MediaCodec::Init(const std::string& mime, bool isEncoder)
 {
     AutoLock lock(stateMutex_);
     MediaAVCodec::AVCodecTrace trace("MediaCodec::Init");
@@ -106,7 +97,7 @@ int32_t MediaCodec::Init(const std::string &mime, bool isEncoder)
     return (int32_t)Status::OK;
 }
 
-int32_t MediaCodec::Init(const std::string &name)
+int32_t MediaCodec::Init(const std::string& name)
 {
     AutoLock lock(stateMutex_);
     MEDIA_LOG_I("Init enter, name: " PUBLIC_LOG_S, name.c_str());
@@ -126,7 +117,7 @@ int32_t MediaCodec::Init(const std::string &name)
     return (int32_t)Status::OK;
 }
 
-std::shared_ptr<Plugins::CodecPlugin> MediaCodec::CreatePlugin(const std::string &mime, Plugins::PluginType pluginType)
+std::shared_ptr<Plugins::CodecPlugin> MediaCodec::CreatePlugin(const std::string& mime, Plugins::PluginType pluginType)
 {
     auto plugin = Plugins::PluginManagerV2::Instance().CreatePluginByMime(pluginType, mime);
     if (plugin == nullptr) {
@@ -135,7 +126,7 @@ std::shared_ptr<Plugins::CodecPlugin> MediaCodec::CreatePlugin(const std::string
     return std::reinterpret_pointer_cast<Plugins::CodecPlugin>(plugin);
 }
 
-int32_t MediaCodec::Configure(const std::shared_ptr<Meta> &meta)
+int32_t MediaCodec::Configure(const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("MediaCodec::configure in");
     AutoLock lock(stateMutex_);
@@ -149,37 +140,37 @@ int32_t MediaCodec::Configure(const std::shared_ptr<Meta> &meta)
     return (int32_t)Status::OK;
 }
 
-int32_t MediaCodec::SetOutputBufferQueue(const sptr<AVBufferQueueProducer> &bufferQueueProducer)
+int32_t MediaCodec::SetOutputBufferQueue(const sptr<AVBufferQueueProducer>& bufferQueueProducer)
 {
     AutoLock lock(stateMutex_);
     MediaAVCodec::AVCodecTrace trace("MediaCodec::SetOutputBufferQueue");
-    FALSE_RETURN_V(state_ == CodecState::INITIALIZED || state_ == CodecState::CONFIGURED,
-                   (int32_t)Status::ERROR_INVALID_STATE);
+    FALSE_RETURN_V(
+        state_ == CodecState::INITIALIZED || state_ == CodecState::CONFIGURED, (int32_t)Status::ERROR_INVALID_STATE);
     outputBufferQueueProducer_ = bufferQueueProducer;
     isBufferMode_ = true;
     return (int32_t)Status::OK;
 }
 
-int32_t MediaCodec::SetCodecCallback(const std::shared_ptr<CodecCallback> &codecCallback)
+int32_t MediaCodec::SetCodecCallback(const std::shared_ptr<CodecCallback>& codecCallback)
 {
     AutoLock lock(stateMutex_);
-    FALSE_RETURN_V(state_ == CodecState::INITIALIZED || state_ == CodecState::CONFIGURED,
-                   (int32_t)Status::ERROR_INVALID_STATE);
-    FALSE_RETURN_V_MSG_E(codecCallback != nullptr, (int32_t)Status::ERROR_INVALID_PARAMETER,
-                         "codecCallback is nullptr");
+    FALSE_RETURN_V(
+        state_ == CodecState::INITIALIZED || state_ == CodecState::CONFIGURED, (int32_t)Status::ERROR_INVALID_STATE);
+    FALSE_RETURN_V_MSG_E(
+        codecCallback != nullptr, (int32_t)Status::ERROR_INVALID_PARAMETER, "codecCallback is nullptr");
     codecCallback_ = codecCallback;
     auto ret = codecPlugin_->SetDataCallback(this);
     FALSE_RETURN_V(ret == Status::OK, (int32_t)ret);
     return (int32_t)Status::OK;
 }
 
-int32_t MediaCodec::SetCodecCallback(const std::shared_ptr<AudioBaseCodecCallback> &codecCallback)
+int32_t MediaCodec::SetCodecCallback(const std::shared_ptr<AudioBaseCodecCallback>& codecCallback)
 {
     AutoLock lock(stateMutex_);
-    FALSE_RETURN_V(state_ == CodecState::INITIALIZED || state_ == CodecState::CONFIGURED,
-                   (int32_t)Status::ERROR_INVALID_STATE);
-    FALSE_RETURN_V_MSG_E(codecCallback != nullptr, (int32_t)Status::ERROR_INVALID_PARAMETER,
-                         "codecCallback is nullptr");
+    FALSE_RETURN_V(
+        state_ == CodecState::INITIALIZED || state_ == CodecState::CONFIGURED, (int32_t)Status::ERROR_INVALID_STATE);
+    FALSE_RETURN_V_MSG_E(
+        codecCallback != nullptr, (int32_t)Status::ERROR_INVALID_PARAMETER, "codecCallback is nullptr");
     mediaCodecCallback_ = codecCallback;
     return (int32_t)Status::OK;
 }
@@ -187,8 +178,8 @@ int32_t MediaCodec::SetCodecCallback(const std::shared_ptr<AudioBaseCodecCallbac
 int32_t MediaCodec::SetOutputSurface(sptr<Surface> surface)
 {
     AutoLock lock(stateMutex_);
-    FALSE_RETURN_V(state_ == CodecState::INITIALIZED || state_ == CodecState::CONFIGURED,
-                   (int32_t)Status::ERROR_INVALID_STATE);
+    FALSE_RETURN_V(
+        state_ == CodecState::INITIALIZED || state_ == CodecState::CONFIGURED, (int32_t)Status::ERROR_INVALID_STATE);
     isSurfaceMode_ = true;
     return (int32_t)Status::OK;
 }
@@ -198,11 +189,10 @@ int32_t MediaCodec::Prepare()
     MEDIA_LOG_I("Prepare enter");
     AutoLock lock(stateMutex_);
     MediaAVCodec::AVCodecTrace trace("MediaCodec::Prepare");
-    FALSE_RETURN_V_MSG_W(state_ != CodecState::FLUSHED, (int32_t)Status::ERROR_AGAIN,
-        "state is flushed, no need prepare");
+    FALSE_RETURN_V_MSG_W(
+        state_ != CodecState::FLUSHED, (int32_t)Status::ERROR_AGAIN, "state is flushed, no need prepare");
     FALSE_RETURN_V(state_ != CodecState::PREPARED, (int32_t)Status::OK);
-    FALSE_RETURN_V(state_ == CodecState::CONFIGURED,
-        (int32_t)Status::ERROR_INVALID_STATE);
+    FALSE_RETURN_V(state_ == CodecState::CONFIGURED, (int32_t)Status::ERROR_INVALID_STATE);
     if (isBufferMode_ && isSurfaceMode_) {
         MEDIA_LOG_E("state error");
         return (int32_t)Status::ERROR_UNKNOWN;
@@ -251,8 +241,8 @@ int32_t MediaCodec::Start()
     MEDIA_LOG_I("Start enter");
     MediaAVCodec::AVCodecTrace trace("MediaCodec::Start");
     FALSE_RETURN_V(state_ != CodecState::RUNNING, (int32_t)Status::OK);
-    FALSE_RETURN_V(state_ == CodecState::PREPARED || state_ == CodecState::FLUSHED,
-                   (int32_t)Status::ERROR_INVALID_STATE);
+    FALSE_RETURN_V(
+        state_ == CodecState::PREPARED || state_ == CodecState::FLUSHED, (int32_t)Status::ERROR_INVALID_STATE);
     state_ = CodecState::STARTING;
     auto ret = codecPlugin_->Start();
     FALSE_RETURN_V_MSG_E(ret == Status::OK, (int32_t)ret, "plugin start failed");
@@ -270,8 +260,9 @@ int32_t MediaCodec::Stop()
         MEDIA_LOG_D("Stop, state_=%{public}s", StateToString(state_).data());
         return (int32_t)Status::OK;
     }
-    FALSE_RETURN_V(state_ == CodecState::RUNNING || state_ == CodecState::END_OF_STREAM ||
-                   state_ == CodecState::FLUSHED, (int32_t)Status::ERROR_INVALID_STATE);
+    FALSE_RETURN_V(
+        state_ == CodecState::RUNNING || state_ == CodecState::END_OF_STREAM || state_ == CodecState::FLUSHED,
+        (int32_t)Status::ERROR_INVALID_STATE);
     state_ = CodecState::STOPPING;
     auto ret = codecPlugin_->Stop();
     MEDIA_LOG_I("codec Stop, state from %{public}s to Stop", StateToString(state_).data());
@@ -358,12 +349,13 @@ int32_t MediaCodec::NotifyEos()
     return (int32_t)Status::OK;
 }
 
-int32_t MediaCodec::SetParameter(const std::shared_ptr<Meta> &parameter)
+int32_t MediaCodec::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     AutoLock lock(stateMutex_);
     FALSE_RETURN_V(parameter != nullptr, (int32_t)Status::ERROR_INVALID_PARAMETER);
-    FALSE_RETURN_V(state_ != CodecState::UNINITIALIZED && state_ != CodecState::INITIALIZED &&
-                   state_ != CodecState::PREPARED, (int32_t)Status::ERROR_INVALID_STATE);
+    FALSE_RETURN_V(
+        state_ != CodecState::UNINITIALIZED && state_ != CodecState::INITIALIZED && state_ != CodecState::PREPARED,
+        (int32_t)Status::ERROR_INVALID_STATE);
     auto ret = codecPlugin_->SetParameter(parameter);
     FALSE_RETURN_V_MSG_E(ret == Status::OK, (int32_t)ret, "plugin set parameter failed");
     return (int32_t)ret;
@@ -379,11 +371,11 @@ void MediaCodec::SetDumpInfo(bool isDump, uint64_t instanceId)
     isDump_ = isDump;
 }
 
-int32_t MediaCodec::GetOutputFormat(std::shared_ptr<Meta> &parameter)
+int32_t MediaCodec::GetOutputFormat(std::shared_ptr<Meta>& parameter)
 {
     AutoLock lock(stateMutex_);
     FALSE_RETURN_V_MSG_E(state_ != CodecState::UNINITIALIZED, (int32_t)Status::ERROR_INVALID_STATE,
-                         "status incorrect,get output format failed.");
+        "status incorrect,get output format failed.");
     FALSE_RETURN_V(codecPlugin_ != nullptr, (int32_t)Status::ERROR_INVALID_STATE);
     FALSE_RETURN_V(parameter != nullptr, (int32_t)Status::ERROR_INVALID_PARAMETER);
     auto ret = codecPlugin_->GetParameter(parameter);
@@ -404,18 +396,15 @@ Status MediaCodec::AttachBufffer()
     if (inputBufferQueue_ == nullptr) {
         inputBufferQueue_ = AVBufferQueue::Create(inputBufferNum, memoryType, INPUT_BUFFER_QUEUE_NAME);
     }
-    FALSE_RETURN_V_MSG_E(inputBufferQueue_ != nullptr, Status::ERROR_UNKNOWN,
-                         "inputBufferQueue_ is nullptr");
+    FALSE_RETURN_V_MSG_E(inputBufferQueue_ != nullptr, Status::ERROR_UNKNOWN, "inputBufferQueue_ is nullptr");
     inputBufferQueueProducer_ = inputBufferQueue_->GetProducer();
     std::shared_ptr<Meta> inputBufferConfig = std::make_shared<Meta>();
     FALSE_RETURN_V_MSG_E(codecPlugin_ != nullptr, Status::ERROR_UNKNOWN, "codecPlugin_ is nullptr");
     auto ret = codecPlugin_->GetParameter(inputBufferConfig);
     FALSE_RETURN_V_MSG_E(ret == Status::OK, ret, "attachBufffer failed, plugin get param error");
     int32_t capacity = 0;
-    FALSE_RETURN_V_MSG_E(inputBufferConfig != nullptr, Status::ERROR_UNKNOWN,
-                         "inputBufferConfig is nullptr");
-    FALSE_RETURN_V(inputBufferConfig->Get<Tag::AUDIO_MAX_INPUT_SIZE>(capacity),
-                   Status::ERROR_INVALID_PARAMETER);
+    FALSE_RETURN_V_MSG_E(inputBufferConfig != nullptr, Status::ERROR_UNKNOWN, "inputBufferConfig is nullptr");
+    FALSE_RETURN_V(inputBufferConfig->Get<Tag::AUDIO_MAX_INPUT_SIZE>(capacity), Status::ERROR_INVALID_PARAMETER);
     for (int i = 0; i < inputBufferNum; i++) {
         std::shared_ptr<AVAllocator> avAllocator;
 #ifndef MEDIA_OHOS
@@ -426,44 +415,38 @@ Status MediaCodec::AttachBufffer()
         avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
 #endif
         std::shared_ptr<AVBuffer> inputBuffer = AVBuffer::CreateAVBuffer(avAllocator, capacity);
-        FALSE_RETURN_V_MSG_E(inputBuffer != nullptr, Status::ERROR_UNKNOWN,
-                             "inputBuffer is nullptr");
-        FALSE_RETURN_V_MSG_E(inputBufferQueueProducer_ != nullptr, Status::ERROR_UNKNOWN,
-                             "inputBufferQueueProducer_ is nullptr");
+        FALSE_RETURN_V_MSG_E(inputBuffer != nullptr, Status::ERROR_UNKNOWN, "inputBuffer is nullptr");
+        FALSE_RETURN_V_MSG_E(
+            inputBufferQueueProducer_ != nullptr, Status::ERROR_UNKNOWN, "inputBufferQueueProducer_ is nullptr");
         inputBufferQueueProducer_->AttachBuffer(inputBuffer, false);
-        MEDIA_LOG_I("Attach intput buffer. index: %{public}d, bufferId: %{public}" PRIu64,
-            i, inputBuffer->GetUniqueId());
+        MEDIA_LOG_I(
+            "Attach intput buffer. index: %{public}d, bufferId: %{public}" PRIu64, i, inputBuffer->GetUniqueId());
         inputBufferVector_.push_back(inputBuffer);
     }
     return Status::OK;
 }
 
-Status MediaCodec::AttachDrmBufffer(std::shared_ptr<AVBuffer> &drmInbuf, std::shared_ptr<AVBuffer> &drmOutbuf,
-    uint32_t size)
+Status MediaCodec::AttachDrmBufffer(
+    std::shared_ptr<AVBuffer>& drmInbuf, std::shared_ptr<AVBuffer>& drmOutbuf, uint32_t size)
 {
     MEDIA_LOG_D("AttachDrmBufffer");
     std::shared_ptr<AVAllocator> avAllocator;
     avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
-    FALSE_RETURN_V_MSG_E(avAllocator != nullptr, Status::ERROR_UNKNOWN,
-        "avAllocator is nullptr");
+    FALSE_RETURN_V_MSG_E(avAllocator != nullptr, Status::ERROR_UNKNOWN, "avAllocator is nullptr");
 
     drmInbuf = AVBuffer::CreateAVBuffer(avAllocator, size);
-    FALSE_RETURN_V_MSG_E(drmInbuf != nullptr, Status::ERROR_UNKNOWN,
-        "drmInbuf is nullptr");
-    FALSE_RETURN_V_MSG_E(drmInbuf->memory_ != nullptr, Status::ERROR_UNKNOWN,
-        "drmInbuf->memory_ is nullptr");
+    FALSE_RETURN_V_MSG_E(drmInbuf != nullptr, Status::ERROR_UNKNOWN, "drmInbuf is nullptr");
+    FALSE_RETURN_V_MSG_E(drmInbuf->memory_ != nullptr, Status::ERROR_UNKNOWN, "drmInbuf->memory_ is nullptr");
     drmInbuf->memory_->SetSize(size);
 
     drmOutbuf = AVBuffer::CreateAVBuffer(avAllocator, size);
-    FALSE_RETURN_V_MSG_E(drmOutbuf != nullptr, Status::ERROR_UNKNOWN,
-        "drmOutbuf is nullptr");
-    FALSE_RETURN_V_MSG_E(drmOutbuf->memory_ != nullptr, Status::ERROR_UNKNOWN,
-        "drmOutbuf->memory_ is nullptr");
+    FALSE_RETURN_V_MSG_E(drmOutbuf != nullptr, Status::ERROR_UNKNOWN, "drmOutbuf is nullptr");
+    FALSE_RETURN_V_MSG_E(drmOutbuf->memory_ != nullptr, Status::ERROR_UNKNOWN, "drmOutbuf->memory_ is nullptr");
     drmOutbuf->memory_->SetSize(size);
     return Status::OK;
 }
 
-Status MediaCodec::DrmAudioCencDecrypt(std::shared_ptr<AVBuffer> &filledInputBuffer)
+Status MediaCodec::DrmAudioCencDecrypt(std::shared_ptr<AVBuffer>& filledInputBuffer)
 {
     MEDIA_LOG_D("DrmAudioCencDecrypt enter");
     Status ret = Status::OK;
@@ -480,8 +463,7 @@ Status MediaCodec::DrmAudioCencDecrypt(std::shared_ptr<AVBuffer> &filledInputBuf
     FALSE_RETURN_V_MSG_E(ret == Status::OK, Status::ERROR_UNKNOWN, "AttachDrmBufffer failed");
 
     // 2. copy data to drm input buffer
-    int32_t drmRes = memcpy_s(drmInBuf->memory_->GetAddr(), bufSize,
-        filledInputBuffer->memory_->GetAddr(), bufSize);
+    int32_t drmRes = memcpy_s(drmInBuf->memory_->GetAddr(), bufSize, filledInputBuffer->memory_->GetAddr(), bufSize);
     FALSE_RETURN_V_MSG_E(drmRes == 0, Status::ERROR_UNKNOWN, "memcpy_s drmInBuf failed");
     if (filledInputBuffer->meta_ != nullptr) {
         *(drmInBuf->meta_) = *(filledInputBuffer->meta_);
@@ -491,8 +473,7 @@ Status MediaCodec::DrmAudioCencDecrypt(std::shared_ptr<AVBuffer> &filledInputBuf
     FALSE_RETURN_V_MSG_E(drmRes == 0, Status::ERROR_DRM_DECRYPT_FAILED, "DrmAudioCencDecrypt return error");
 
     // 5. copy decrypted data from drm output buffer back
-    drmRes = memcpy_s(filledInputBuffer->memory_->GetAddr(), bufSize,
-        drmOutBuf->memory_->GetAddr(), bufSize);
+    drmRes = memcpy_s(filledInputBuffer->memory_->GetAddr(), bufSize, drmOutBuf->memory_->GetAddr(), bufSize);
     FALSE_RETURN_V_MSG_E(drmRes == 0, Status::ERROR_UNKNOWN, "memcpy_s drmOutBuf failed");
     return Status::OK;
 }
@@ -501,8 +482,8 @@ void MediaCodec::HandleAudioCencDecryptError()
 {
     MEDIA_LOG_E("MediaCodec DrmAudioCencDecrypt failed.");
     if (mediaCodecCallback_ != nullptr) {
-        mediaCodecCallback_->OnError(CodecErrorType::CODEC_DRM_DECRYTION_FAILED,
-            static_cast<int32_t>(Status::ERROR_DRM_DECRYPT_FAILED));
+        mediaCodecCallback_->OnError(
+            CodecErrorType::CODEC_DRM_DECRYTION_FAILED, static_cast<int32_t>(Status::ERROR_DRM_DECRYPT_FAILED));
     }
 }
 
@@ -525,8 +506,8 @@ int32_t MediaCodec::PrepareInputBufferQueue()
             inputBufferQueue_ =
                 AVBufferQueue::Create(inputBuffers.size(), MemoryType::HARDWARE_MEMORY, INPUT_BUFFER_QUEUE_NAME);
         }
-        FALSE_RETURN_V_MSG_E(inputBufferQueue_ != nullptr, (int32_t)Status::ERROR_UNKNOWN,
-                             "inputBufferQueue_ is nullptr");
+        FALSE_RETURN_V_MSG_E(
+            inputBufferQueue_ != nullptr, (int32_t)Status::ERROR_UNKNOWN, "inputBufferQueue_ is nullptr");
         inputBufferQueueProducer_ = inputBufferQueue_->GetProducer();
         for (uint32_t i = 0; i < inputBuffers.size(); i++) {
             inputBufferQueueProducer_->AttachBuffer(inputBuffers[i], false);
@@ -536,8 +517,8 @@ int32_t MediaCodec::PrepareInputBufferQueue()
     FALSE_RETURN_V_MSG_E(inputBufferQueue_ != nullptr, (int32_t)Status::ERROR_UNKNOWN, "inputBufferQueue_ is nullptr");
     inputBufferQueueConsumer_ = inputBufferQueue_->GetConsumer();
     sptr<IConsumerListener> listener = new InputBufferAvailableListener(this);
-    FALSE_RETURN_V_MSG_E(inputBufferQueueConsumer_ != nullptr, (int32_t)Status::ERROR_UNKNOWN,
-                         "inputBufferQueueConsumer_ is nullptr");
+    FALSE_RETURN_V_MSG_E(
+        inputBufferQueueConsumer_ != nullptr, (int32_t)Status::ERROR_UNKNOWN, "inputBufferQueueConsumer_ is nullptr");
     inputBufferQueueConsumer_->SetBufferAvailableListener(listener);
     return (int32_t)ret;
 }
@@ -551,24 +532,24 @@ int32_t MediaCodec::PrepareOutputBufferQueue()
     auto ret = codecPlugin_->GetOutputBuffers(outputBuffers);
     FALSE_RETURN_V_MSG_E(ret == Status::OK, (int32_t)ret, "GetOutputBuffers failed");
     FALSE_RETURN_V_MSG_E(outputBufferQueueProducer_ != nullptr, (int32_t)Status::ERROR_INVALID_STATE,
-                         "outputBufferQueueProducer_ is nullptr");
+        "outputBufferQueueProducer_ is nullptr");
     if (outputBuffers.empty()) {
         int outputBufferNum = 30;
         std::shared_ptr<Meta> outputBufferConfig = std::make_shared<Meta>();
         ret = codecPlugin_->GetParameter(outputBufferConfig);
         FALSE_RETURN_V_MSG_E(ret == Status::OK, (int32_t)ret, "GetParameter failed");
-        FALSE_RETURN_V_MSG_E(outputBufferConfig != nullptr, (int32_t)Status::ERROR_INVALID_STATE,
-                             "outputBufferConfig is nullptr");
+        FALSE_RETURN_V_MSG_E(
+            outputBufferConfig != nullptr, (int32_t)Status::ERROR_INVALID_STATE, "outputBufferConfig is nullptr");
         FALSE_RETURN_V(outputBufferConfig->Get<Tag::AUDIO_MAX_OUTPUT_SIZE>(outputBufferCapacity_),
-                       (int32_t)Status::ERROR_INVALID_PARAMETER);
+            (int32_t)Status::ERROR_INVALID_PARAMETER);
         for (int i = 0; i < outputBufferNum; i++) {
             auto avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
             std::shared_ptr<AVBuffer> outputBuffer = AVBuffer::CreateAVBuffer(avAllocator, outputBufferCapacity_);
-            FALSE_RETURN_V_MSG_E(outputBuffer != nullptr, (int32_t)Status::ERROR_INVALID_STATE,
-                                 "outputBuffer is nullptr");
+            FALSE_RETURN_V_MSG_E(
+                outputBuffer != nullptr, (int32_t)Status::ERROR_INVALID_STATE, "outputBuffer is nullptr");
             if (outputBufferQueueProducer_->AttachBuffer(outputBuffer, false) == Status::OK) {
                 MEDIA_LOG_D("Attach output buffer. index: %{public}d, bufferId: %{public}" PRIu64, i,
-                            outputBuffer->GetUniqueId());
+                    outputBuffer->GetUniqueId());
                 outputBufferVector_.push_back(outputBuffer);
             }
         }
@@ -576,7 +557,7 @@ int32_t MediaCodec::PrepareOutputBufferQueue()
         for (uint32_t i = 0; i < outputBuffers.size(); i++) {
             if (outputBufferQueueProducer_->AttachBuffer(outputBuffers[i], false) == Status::OK) {
                 MEDIA_LOG_D("Attach output buffer. index: %{public}d, bufferId: %{public}" PRIu64, i,
-                            outputBuffers[i]->GetUniqueId());
+                    outputBuffers[i]->GetUniqueId());
                 outputBufferVector_.push_back(outputBuffers[i]);
             }
         }
@@ -636,8 +617,8 @@ void MediaCodec::ProcessInputBuffer()
 }
 
 #ifdef SUPPORT_DRM
-int32_t MediaCodec::SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-    const bool svpFlag)
+int32_t MediaCodec::SetAudioDecryptionConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
     MEDIA_LOG_I("MediaCodec::SetAudioDecryptionConfig");
     if (drmDecryptor_ == nullptr) {
@@ -648,8 +629,8 @@ int32_t MediaCodec::SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySe
     return (int32_t)Status::OK;
 }
 #else
-int32_t MediaCodec::SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-    const bool svpFlag)
+int32_t MediaCodec::SetAudioDecryptionConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
     MEDIA_LOG_I("MediaCodec::SetAudioDecryptionConfig, Not support");
     (void)keySession;
@@ -658,7 +639,7 @@ int32_t MediaCodec::SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySe
 }
 #endif
 
-Status MediaCodec::ChangePlugin(const std::string &mime, bool isEncoder, const std::shared_ptr<Meta> &meta)
+Status MediaCodec::ChangePlugin(const std::string& mime, bool isEncoder, const std::shared_ptr<Meta>& meta)
 {
     Status ret = Status::OK;
     Plugins::PluginType type;
@@ -724,16 +705,16 @@ Status MediaCodec::HandleOutputBuffer(uint32_t eosStatus)
     return ret;
 }
 
-void MediaCodec::OnInputBufferDone(const std::shared_ptr<AVBuffer> &inputBuffer)
+void MediaCodec::OnInputBufferDone(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     MediaAVCodec::AVCodecTrace trace("MediaCodec::OnInputBufferDone");
     Status ret = inputBufferQueueConsumer_->ReleaseBuffer(inputBuffer);
-    MEDIA_LOG_D("0x%{public}06" PRIXPTR " OnInputBufferDone, buffer->pts" PUBLIC_LOG_D64,
-        FAKE_POINTER(this), inputBuffer->pts_);
+    MEDIA_LOG_D("0x%{public}06" PRIXPTR " OnInputBufferDone, buffer->pts" PUBLIC_LOG_D64, FAKE_POINTER(this),
+        inputBuffer->pts_);
     FALSE_RETURN_MSG(ret == Status::OK, "OnInputBufferDone fail");
 }
 
-void MediaCodec::OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer)
+void MediaCodec::OnOutputBufferDone(const std::shared_ptr<AVBuffer>& outputBuffer)
 {
     MediaAVCodec::AVCodecTrace trace("MediaCodec::OnOutputBufferDone");
     if (isDump_) {
@@ -743,8 +724,8 @@ void MediaCodec::OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffe
     if (mediaCodecCallback_) {
         mediaCodecCallback_->OnOutputBufferDone(outputBuffer);
     }
-    MEDIA_LOG_D("0x%{public}06" PRIXPTR " OnOutputBufferDone, buffer->pts" PUBLIC_LOG_D64,
-        FAKE_POINTER(this), outputBuffer->pts_);
+    MEDIA_LOG_D("0x%{public}06" PRIXPTR " OnOutputBufferDone, buffer->pts" PUBLIC_LOG_D64, FAKE_POINTER(this),
+        outputBuffer->pts_);
     FALSE_RETURN_MSG(ret == Status::OK, "OnOutputBufferDone fail");
 }
 
@@ -752,14 +733,14 @@ void MediaCodec::ClearBufferQueue()
 {
     MEDIA_LOG_I("ClearBufferQueue called.");
     if (inputBufferQueueProducer_ != nullptr) {
-        for (auto &buffer : inputBufferVector_) {
+        for (auto& buffer : inputBufferVector_) {
             inputBufferQueueProducer_->DetachBuffer(buffer);
         }
         inputBufferVector_.clear();
         inputBufferQueueProducer_->SetQueueSize(0);
     }
     if (outputBufferQueueProducer_ != nullptr) {
-        for (auto &buffer : outputBufferVector_) {
+        for (auto& buffer : outputBufferVector_) {
             outputBufferQueueProducer_->DetachBuffer(buffer);
         }
         outputBufferVector_.clear();
@@ -791,16 +772,16 @@ void MediaCodec::OnEvent(const std::shared_ptr<Plugins::PluginEvent> event) {}
 std::string MediaCodec::StateToString(CodecState state)
 {
     std::map<CodecState, std::string> stateStrMap = {
-        {CodecState::UNINITIALIZED, " UNINITIALIZED"},
-        {CodecState::INITIALIZED, " INITIALIZED"},
-        {CodecState::FLUSHED, " FLUSHED"},
-        {CodecState::RUNNING, " RUNNING"},
-        {CodecState::INITIALIZING, " INITIALIZING"},
-        {CodecState::STARTING, " STARTING"},
-        {CodecState::STOPPING, " STOPPING"},
-        {CodecState::FLUSHING, " FLUSHING"},
-        {CodecState::RESUMING, " RESUMING"},
-        {CodecState::RELEASING, " RELEASING"},
+        { CodecState::UNINITIALIZED, " UNINITIALIZED" },
+        { CodecState::INITIALIZED, " INITIALIZED" },
+        { CodecState::FLUSHED, " FLUSHED" },
+        { CodecState::RUNNING, " RUNNING" },
+        { CodecState::INITIALIZING, " INITIALIZING" },
+        { CodecState::STARTING, " STARTING" },
+        { CodecState::STOPPING, " STOPPING" },
+        { CodecState::FLUSHING, " FLUSHING" },
+        { CodecState::RESUMING, " RESUMING" },
+        { CodecState::RELEASING, " RELEASING" },
     };
     return stateStrMap[state];
 }

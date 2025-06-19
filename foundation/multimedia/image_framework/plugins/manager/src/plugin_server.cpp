@@ -39,14 +39,14 @@ using std::map;
 using std::string;
 using std::vector;
 
-uint32_t PluginServer::Register(vector<string> &&pluginPaths)
+uint32_t PluginServer::Register(vector<string>&& pluginPaths)
 {
     if (pluginPaths.empty()) {
         return pluginFw_.Register(pluginPaths);
     }
     vector<string> canonicalPaths;
     vector<string> gstCanonicalPaths;
-    for (string &path : pluginPaths) {
+    for (string& path : pluginPaths) {
         if (platformAdp_.CheckAndNormalizePath(path) != SUCCESS) {
             IMAGE_LOGE("failed to check and normalize path: %{public}s.", path.c_str());
             continue;
@@ -100,14 +100,15 @@ uint32_t PluginServer::Register(vector<string> &&pluginPaths)
 PluginServer::PluginServer()
     : platformAdp_(DelayedRefSingleton<PlatformAdp>::GetInstance()),
       pluginFw_(DelayedRefSingleton<PluginFw>::GetInstance()),
-      gstPluginFw_(DelayedRefSingleton<GstPluginFw>::GetInstance()) {}
+      gstPluginFw_(DelayedRefSingleton<GstPluginFw>::GetInstance())
+{}
 
 PluginServer::~PluginServer() {}
 
-PluginClassBase *PluginServer::CreateObject(uint16_t interfaceID, const string &className, uint32_t &errorCode)
+PluginClassBase* PluginServer::CreateObject(uint16_t interfaceID, const string& className, uint32_t& errorCode)
 {
     IMAGE_LOGD("create object iid: %{public}u, className: %{public}s.", interfaceID, className.c_str());
-    PluginClassBase *obj = nullptr;
+    PluginClassBase* obj = nullptr;
     // if it is a pipeline service, use the gstreamer framework first.
     if (GetInterfaceIDType(interfaceID) == IID_TYPE_PIPELINE) {
         IMAGE_LOGD("it is a pipeline interface type.");
@@ -121,12 +122,11 @@ PluginClassBase *PluginServer::CreateObject(uint16_t interfaceID, const string &
     return obj;
 }
 
-PluginClassBase *PluginServer::CreateObject(uint16_t interfaceID, uint16_t serviceType,
-                                            const map<string, AttrData> &capabilities,
-                                            const PriorityScheme &priorityScheme, uint32_t &errorCode)
+PluginClassBase* PluginServer::CreateObject(uint16_t interfaceID, uint16_t serviceType,
+    const map<string, AttrData>& capabilities, const PriorityScheme& priorityScheme, uint32_t& errorCode)
 {
     IMAGE_LOGD("create object iid: %{public}hu, service Type: %{public}u.", interfaceID, serviceType);
-    PluginClassBase *obj = nullptr;
+    PluginClassBase* obj = nullptr;
     // if it is a pipeline service, use the gstreamer framework first.
     if (GetInterfaceIDType(interfaceID) == IID_TYPE_PIPELINE) {
         IMAGE_LOGD("it is a pipeline interface type.");
@@ -141,8 +141,7 @@ PluginClassBase *PluginServer::CreateObject(uint16_t interfaceID, uint16_t servi
 }
 
 uint32_t PluginServer::PluginServerGetClassInfo(uint16_t interfaceID, uint16_t serviceType,
-                                                const map<std::string, AttrData> &capabilities,
-                                                vector<ClassInfo> &classesInfo)
+    const map<std::string, AttrData>& capabilities, vector<ClassInfo>& classesInfo)
 {
     if (!classesInfo.empty()) {
         classesInfo.clear();
@@ -159,15 +158,15 @@ uint32_t PluginServer::PluginServerGetClassInfo(uint16_t interfaceID, uint16_t s
 
     // if both gstreamer and self-developing plugin can not get class information, then considered fail.
     if ((resultGst != SUCCESS) && (resultFw != SUCCESS)) {
-        IMAGE_LOGE("failed to get class by serviceType, resultGst: %{public}u, resultFw: %{public}u.",
-            resultGst, resultFw);
+        IMAGE_LOGE(
+            "failed to get class by serviceType, resultGst: %{public}u, resultFw: %{public}u.", resultGst, resultFw);
         return resultFw;
     }
 
     return SUCCESS;
 }
 
-PluginFWType PluginServer::AnalyzeFWType(const string &canonicalPath)
+PluginFWType PluginServer::AnalyzeFWType(const string& canonicalPath)
 {
     // for the current rule, contains the word "/gstreamer" is considered to be the gstreamer plugin directory.
     if (canonicalPath.find(platformAdp_.DIR_SEPARATOR + "gstreamer") != string::npos) {

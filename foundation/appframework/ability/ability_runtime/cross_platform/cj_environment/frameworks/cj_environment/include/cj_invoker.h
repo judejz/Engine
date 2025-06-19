@@ -23,8 +23,8 @@
 #include <csignal>
 
 namespace OHOS {
-using PostTaskType = bool(*)(void*);
-using HasHigherPriorityType = bool(*)();
+using PostTaskType = bool (*)(void*);
+using HasHigherPriorityType = bool (*)();
 
 struct CJUncaughtExceptionInfo;
 
@@ -37,6 +37,6 @@ struct CJRuntimeAPI {
     void (*RegisterEventHandlerCallbacks)(PostTaskType, HasHigherPriorityType);
     void (*RegisterCJUncaughtExceptionHandler)(const CJUncaughtExceptionInfo& handle);
 };
-}
+} // namespace OHOS
 
-#endif //OHOS_ABILITY_RUNTIME_CJ_INVOKER_H
+#endif // OHOS_ABILITY_RUNTIME_CJ_INVOKER_H

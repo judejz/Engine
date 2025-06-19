@@ -21,14 +21,12 @@
 
 namespace OHOS {
 namespace DistributedKv {
-DistributedKvDataManager::DistributedKvDataManager()
-{}
+DistributedKvDataManager::DistributedKvDataManager() {}
 
-DistributedKvDataManager::~DistributedKvDataManager()
-{}
+DistributedKvDataManager::~DistributedKvDataManager() {}
 
-Status DistributedKvDataManager::GetSingleKvStore(const Options &options, const AppId &appId, const StoreId &storeId,
-                                                  std::shared_ptr<SingleKvStore> &singleKvStore)
+Status DistributedKvDataManager::GetSingleKvStore(
+    const Options& options, const AppId& appId, const StoreId& storeId, std::shared_ptr<SingleKvStore>& singleKvStore)
 {
     singleKvStore = nullptr;
 
@@ -41,7 +39,7 @@ Status DistributedKvDataManager::GetSingleKvStore(const Options &options, const 
     return SUCCESS;
 }
 
-Status DistributedKvDataManager::GetAllKvStoreId(const AppId &appId, std::vector<StoreId> &storeIds)
+Status DistributedKvDataManager::GetAllKvStoreId(const AppId& appId, std::vector<StoreId>& storeIds)
 {
     auto status = StoreManager::GetInstance().GetStoreIds(appId, storeIds);
     if (status == Status::SUCCESS) {
@@ -50,7 +48,7 @@ Status DistributedKvDataManager::GetAllKvStoreId(const AppId &appId, std::vector
     return SUCCESS;
 }
 
-Status DistributedKvDataManager::CloseKvStore(const AppId &appId, const StoreId &storeId)
+Status DistributedKvDataManager::CloseKvStore(const AppId& appId, const StoreId& storeId)
 {
     auto status = StoreManager::GetInstance().CloseKVStore(appId, storeId);
     if (status == SUCCESS) {
@@ -60,7 +58,7 @@ Status DistributedKvDataManager::CloseKvStore(const AppId &appId, const StoreId 
     return SUCCESS;
 }
 
-Status DistributedKvDataManager::CloseKvStore(const AppId &appId, std::shared_ptr<SingleKvStore> &kvStorePtr)
+Status DistributedKvDataManager::CloseKvStore(const AppId& appId, std::shared_ptr<SingleKvStore>& kvStorePtr)
 {
     if (kvStorePtr == nullptr) {
         ZLOGE("kvStorePtr is nullptr.");
@@ -77,14 +75,14 @@ Status DistributedKvDataManager::CloseKvStore(const AppId &appId, std::shared_pt
     return SUCCESS;
 }
 
-Status DistributedKvDataManager::CloseAllKvStore(const AppId &appId)
+Status DistributedKvDataManager::CloseAllKvStore(const AppId& appId)
 {
     auto status = StoreManager::GetInstance().CloseAllKVStore(appId);
 
     return status;
 }
 
-Status DistributedKvDataManager::DeleteKvStore(const AppId &appId, const StoreId &storeId, const std::string &path)
+Status DistributedKvDataManager::DeleteKvStore(const AppId& appId, const StoreId& storeId, const std::string& path)
 {
     if (!path.empty()) {
         return StoreManager::GetInstance().Delete(appId, storeId, path);
@@ -93,7 +91,7 @@ Status DistributedKvDataManager::DeleteKvStore(const AppId &appId, const StoreId
     return SUCCESS;
 }
 
-Status DistributedKvDataManager::DeleteAllKvStore(const AppId &appId, const std::string &path)
+Status DistributedKvDataManager::DeleteAllKvStore(const AppId& appId, const std::string& path)
 {
     if (!path.empty()) {
         std::vector<StoreId> storeIds;
@@ -101,7 +99,7 @@ Status DistributedKvDataManager::DeleteAllKvStore(const AppId &appId, const std:
         if (status != SUCCESS) {
             return status;
         }
-        for (auto &storeId : storeIds) {
+        for (auto& storeId : storeIds) {
             status = StoreManager::GetInstance().Delete(appId, storeId, path);
             if (status != SUCCESS) {
                 return status;
@@ -133,14 +131,14 @@ void DistributedKvDataManager::UnRegisterKvStoreServiceDeathRecipient(
     }
 }
 
-Status DistributedKvDataManager::GetLocalDevice(DeviceInfo &localDevice)
+Status DistributedKvDataManager::GetLocalDevice(DeviceInfo& localDevice)
 {
     return SUCCESS;
 }
 
-Status DistributedKvDataManager::GetDeviceList(std::vector<DeviceInfo> &deviceInfoList, DeviceFilterStrategy strategy)
+Status DistributedKvDataManager::GetDeviceList(std::vector<DeviceInfo>& deviceInfoList, DeviceFilterStrategy strategy)
 {
     return SUCCESS;
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS

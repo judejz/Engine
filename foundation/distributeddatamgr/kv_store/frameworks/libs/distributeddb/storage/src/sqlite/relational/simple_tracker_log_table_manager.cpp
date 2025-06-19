@@ -18,16 +18,16 @@
 
 namespace DistributedDB {
 
-std::string SimpleTrackerLogTableManager::CalcPrimaryKeyHash(const std::string &references, const TableInfo &table,
-    const std::string &identity)
+std::string SimpleTrackerLogTableManager::CalcPrimaryKeyHash(
+    const std::string& references, const TableInfo& table, const std::string& identity)
 {
     (void)identity;
     std::string sql;
     if (table.GetPrimaryKey().size() == 1) {
-        sql = "calc_hash(" + references + "'" + table.GetPrimaryKey().at(0)  + "', 0)";
-    }  else {
+        sql = "calc_hash(" + references + "'" + table.GetPrimaryKey().at(0) + "', 0)";
+    } else {
         sql = "calc_hash(";
-        for (const auto &it : table.GetPrimaryKey()) {
+        for (const auto& it : table.GetPrimaryKey()) {
             sql += "calc_hash(" + references + "'" + it.second + "', 0)||";
         }
         sql.pop_back();
@@ -37,25 +37,24 @@ std::string SimpleTrackerLogTableManager::CalcPrimaryKeyHash(const std::string &
     return sql;
 }
 
-void SimpleTrackerLogTableManager::GetIndexSql(const TableInfo &table, std::vector<std::string> &schema)
+void SimpleTrackerLogTableManager::GetIndexSql(const TableInfo& table, std::vector<std::string>& schema)
 {
     const std::string tableName = GetLogTableName(table);
 
-    std::string indexCursor = "CREATE INDEX IF NOT EXISTS " + tableName +
-        "_cursor_index ON " + tableName + "(cursor);";
-    std::string indexDataKey = "CREATE INDEX IF NOT EXISTS " + tableName +
-        "_data_key_index ON " + tableName + "(data_key);";
+    std::string indexCursor = "CREATE INDEX IF NOT EXISTS " + tableName + "_cursor_index ON " + tableName + "(cursor);";
+    std::string indexDataKey =
+        "CREATE INDEX IF NOT EXISTS " + tableName + "_data_key_index ON " + tableName + "(data_key);";
     schema.emplace_back(indexCursor);
     schema.emplace_back(indexDataKey);
 }
 
-std::string SimpleTrackerLogTableManager::GetPrimaryKeySql(const TableInfo &table)
+std::string SimpleTrackerLogTableManager::GetPrimaryKeySql(const TableInfo& table)
 {
     return "PRIMARY KEY(hash_key)";
 }
 
 // The parameter "identity" is a hash string that identifies a device. The same for the next two functions.
-std::string SimpleTrackerLogTableManager::GetInsertTrigger(const TableInfo &table, const std::string &identity)
+std::string SimpleTrackerLogTableManager::GetInsertTrigger(const TableInfo& table, const std::string& identity)
 {
     if (table.GetTrackerTable().GetTrackerColNames().empty()) {
         return "";
@@ -83,7 +82,7 @@ std::string SimpleTrackerLogTableManager::GetInsertTrigger(const TableInfo &tabl
     return insertTrigger;
 }
 
-std::string SimpleTrackerLogTableManager::GetUpdateTrigger(const TableInfo &table, const std::string &identity)
+std::string SimpleTrackerLogTableManager::GetUpdateTrigger(const TableInfo& table, const std::string& identity)
 {
     if (table.GetTrackerTable().GetTrackerColNames().empty()) {
         return "";
@@ -112,7 +111,7 @@ std::string SimpleTrackerLogTableManager::GetUpdateTrigger(const TableInfo &tabl
     return updateTrigger;
 }
 
-std::string SimpleTrackerLogTableManager::GetDeleteTrigger(const TableInfo &table, const std::string &identity)
+std::string SimpleTrackerLogTableManager::GetDeleteTrigger(const TableInfo& table, const std::string& identity)
 {
     if (table.GetTrackerTable().GetTrackerColNames().empty()) {
         return "";
@@ -138,7 +137,7 @@ std::string SimpleTrackerLogTableManager::GetDeleteTrigger(const TableInfo &tabl
     return deleteTrigger;
 }
 
-std::vector<std::string> SimpleTrackerLogTableManager::GetDropTriggers(const TableInfo &table)
+std::vector<std::string> SimpleTrackerLogTableManager::GetDropTriggers(const TableInfo& table)
 {
     std::vector<std::string> dropTriggers;
     std::string tableName = table.GetTableName();
@@ -154,4 +153,4 @@ std::vector<std::string> SimpleTrackerLogTableManager::GetDropTriggers(const Tab
     }
     return dropTriggers;
 }
-}
+} // namespace DistributedDB

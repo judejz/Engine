@@ -31,7 +31,7 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-const uint8_t *g_baseFuzzData = nullptr;
+const uint8_t* g_baseFuzzData = nullptr;
 static constexpr uint32_t CONVERT_NUMBER_TO_BOOL = 2;
 size_t g_baseFuzzSize = 0;
 size_t g_baseFuzzPos;
@@ -39,9 +39,10 @@ constexpr size_t STR_LEN = 10;
 constexpr size_t VECTOR_MAX_SIZE = 15;
 } // namespace
 
-template <class T> T NetSysGetData()
+template<class T>
+T NetSysGetData()
 {
-    T object{};
+    T object {};
     size_t netSysSize = sizeof(object);
     if (g_baseFuzzData == nullptr || netSysSize > g_baseFuzzSize - g_baseFuzzPos) {
         return object;
@@ -77,7 +78,7 @@ __attribute__((no_sanitize("cfi"))) void Init()
     }
 }
 
-__attribute__((no_sanitize("cfi"))) int32_t OnRemoteRequest(uint32_t code, MessageParcel &data)
+__attribute__((no_sanitize("cfi"))) int32_t OnRemoteRequest(uint32_t code, MessageParcel& data)
 {
     if (!g_isInited) {
         Init();
@@ -91,7 +92,7 @@ __attribute__((no_sanitize("cfi"))) int32_t OnRemoteRequest(uint32_t code, Messa
     return ret;
 }
 
-bool WriteInterfaceToken(MessageParcel &data)
+bool WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(NetsysNative::NetsysNativeServiceStub::GetDescriptor())) {
         return false;
@@ -99,7 +100,7 @@ bool WriteInterfaceToken(MessageParcel &data)
     return true;
 }
 
-bool WriteInterfaceTokenCallback(MessageParcel &data)
+bool WriteInterfaceTokenCallback(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(NetsysNative::NotifyCallbackStub::GetDescriptor())) {
         return false;
@@ -116,7 +117,7 @@ public:
 class NetDnsResultCallbackFuzzTest : public NetsysNative::NetDnsResultCallbackStub {
 public:
     NetDnsResultCallbackFuzzTest() = default;
-    ~NetDnsResultCallbackFuzzTest() override{};
+    ~NetDnsResultCallbackFuzzTest() override {};
 
     int32_t OnDnsResultReport(uint32_t size, const std::list<NetsysNative::NetDnsResultReport>) override
     {
@@ -127,9 +128,9 @@ public:
 class TestNetDnsHealthCallbackFuzzTest : public NetsysNative::NetDnsHealthCallbackStub {
 public:
     TestNetDnsHealthCallbackFuzzTest() = default;
-    ~TestNetDnsHealthCallbackFuzzTest() override{};
+    ~TestNetDnsHealthCallbackFuzzTest() override {};
 
-    int32_t OnDnsHealthReport(const NetsysNative::NetDnsHealthReport &dnsHealthReport) override
+    int32_t OnDnsHealthReport(const NetsysNative::NetDnsHealthReport& dnsHealthReport) override
     {
         return 0;
     }
@@ -137,7 +138,7 @@ public:
 
 static NetsysNative::NetsysNativeService g_netSysNativeClient;
 
-bool IsDataAndSizeValid(const uint8_t *data, size_t size, MessageParcel &dataParcel)
+bool IsDataAndSizeValid(const uint8_t* data, size_t size, MessageParcel& dataParcel)
 {
     if ((data == nullptr) || (size == 0)) {
         return false;
@@ -152,7 +153,7 @@ bool IsDataAndSizeValid(const uint8_t *data, size_t size, MessageParcel &dataPar
     return true;
 }
 
-__attribute__((no_sanitize("cfi"))) void NetworkCreatePhysicalFuzzTest(const uint8_t *data, size_t size)
+__attribute__((no_sanitize("cfi"))) void NetworkCreatePhysicalFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -164,11 +165,11 @@ __attribute__((no_sanitize("cfi"))) void NetworkCreatePhysicalFuzzTest(const uin
 
     dataParcel.WriteInt32(netId);
     dataParcel.WriteInt32(permission);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_CREATE_PHYSICAL),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_CREATE_PHYSICAL), dataParcel);
 }
 
-void NetworkDestroyFuzzTest(const uint8_t *data, size_t size)
+void NetworkDestroyFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -180,7 +181,7 @@ void NetworkDestroyFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_DESTROY), dataParcel);
 }
 
-void NetworkAddInterfaceFuzzTest(const uint8_t *data, size_t size)
+void NetworkAddInterfaceFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -195,7 +196,7 @@ void NetworkAddInterfaceFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_ADD_INTERFACE), dataParcel);
 }
 
-void NetworkRemoveInterfaceFuzzTest(const uint8_t *data, size_t size)
+void NetworkRemoveInterfaceFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -207,11 +208,11 @@ void NetworkRemoveInterfaceFuzzTest(const uint8_t *data, size_t size)
 
     dataParcel.WriteInt32(netId);
     dataParcel.WriteString(iface);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_REMOVE_INTERFACE),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_REMOVE_INTERFACE), dataParcel);
 }
 
-void NetworkAddRouteFuzzTest(const uint8_t *data, size_t size)
+void NetworkAddRouteFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -230,7 +231,7 @@ void NetworkAddRouteFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_ADD_ROUTE), dataParcel);
 }
 
-void NetworkRemoveRouteFuzzTest(const uint8_t *data, size_t size)
+void NetworkRemoveRouteFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -249,7 +250,7 @@ void NetworkRemoveRouteFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_REMOVE_ROUTE), dataParcel);
 }
 
-void GetInterfaceConfigFuzzTest(const uint8_t *data, size_t size)
+void GetInterfaceConfigFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -263,7 +264,7 @@ void GetInterfaceConfigFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_INTERFACE_GET_CONFIG), dataParcel);
 }
 
-void GetInterfaceMtuFuzzTest(const uint8_t *data, size_t size)
+void GetInterfaceMtuFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -276,7 +277,7 @@ void GetInterfaceMtuFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_INTERFACE_GET_MTU), dataParcel);
 }
 
-void SetInterfaceMtuFuzzTest(const uint8_t *data, size_t size)
+void SetInterfaceMtuFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -291,7 +292,7 @@ void SetInterfaceMtuFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_INTERFACE_SET_MTU), dataParcel);
 }
 
-void AddInterfaceAddressFuzzTest(const uint8_t *data, size_t size)
+void AddInterfaceAddressFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -308,7 +309,7 @@ void AddInterfaceAddressFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_INTERFACE_ADD_ADDRESS), dataParcel);
 }
 
-int32_t OnRemoteRequestCallBack(uint32_t code, MessageParcel &data)
+int32_t OnRemoteRequestCallBack(uint32_t code, MessageParcel& data)
 {
     MessageParcel reply;
     MessageOption option;
@@ -317,7 +318,7 @@ int32_t OnRemoteRequestCallBack(uint32_t code, MessageParcel &data)
     return ret;
 }
 
-void OnInterfaceAddressUpdatedFuzzTest(const uint8_t *data, size_t size)
+void OnInterfaceAddressUpdatedFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -333,11 +334,11 @@ void OnInterfaceAddressUpdatedFuzzTest(const uint8_t *data, size_t size)
     dataParcel.WriteString(ifName);
     dataParcel.WriteInt32(flags);
     dataParcel.WriteInt32(scope);
-    OnRemoteRequestCallBack(static_cast<uint32_t>(NetsysNative::NotifyInterfaceCode::ON_INTERFACE_ADDRESS_UPDATED),
-                            dataParcel);
+    OnRemoteRequestCallBack(
+        static_cast<uint32_t>(NetsysNative::NotifyInterfaceCode::ON_INTERFACE_ADDRESS_UPDATED), dataParcel);
 }
 
-void RegisterNotifyCallbackFuzzTest(const uint8_t *data, size_t size)
+void RegisterNotifyCallbackFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -346,11 +347,11 @@ void RegisterNotifyCallbackFuzzTest(const uint8_t *data, size_t size)
 
     sptr<NetsysNative::NotifyCallbackStub> notifyCb = new (std::nothrow) NetsysNative::NotifyCallbackTest();
     notifyCb->Marshalling(dataParcel);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_REGISTER_NOTIFY_CALLBACK),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_REGISTER_NOTIFY_CALLBACK), dataParcel);
 }
 
-void UnRegisterNotifyCallbackFuzzTest(const uint8_t *data, size_t size)
+void UnRegisterNotifyCallbackFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -360,11 +361,11 @@ void UnRegisterNotifyCallbackFuzzTest(const uint8_t *data, size_t size)
     sptr<NetsysNative::NotifyCallbackStub> notifyCb = new (std::nothrow) NetsysNative::NotifyCallbackTest();
 
     notifyCb->Marshalling(dataParcel);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_UNREGISTER_NOTIFY_CALLBACK),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_UNREGISTER_NOTIFY_CALLBACK), dataParcel);
 }
 
-void InterfaceSetIffUpFuzzTest(const uint8_t *data, size_t size)
+void InterfaceSetIffUpFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -381,7 +382,7 @@ void InterfaceSetIffUpFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_INTERFACE_SET_IFF_UP), dataParcel);
 }
 
-void GetAddrInfoFuzzTest(const uint8_t *data, size_t size)
+void GetAddrInfoFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -410,7 +411,7 @@ void GetAddrInfoFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_ADDR_INFO), dataParcel);
 }
 
-void NetworkAddRouteParcelFuzzTest(const uint8_t *data, size_t size)
+void NetworkAddRouteParcelFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -428,11 +429,11 @@ void NetworkAddRouteParcelFuzzTest(const uint8_t *data, size_t size)
     dataParcel.WriteString(routInfo.destination);
     dataParcel.WriteString(routInfo.ifName);
     dataParcel.WriteString(routInfo.nextHop);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_ADD_ROUTE_PARCEL),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_ADD_ROUTE_PARCEL), dataParcel);
 }
 
-void NetworkRemoveRouteParcelFuzzTest(const uint8_t *data, size_t size)
+void NetworkRemoveRouteParcelFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -449,11 +450,11 @@ void NetworkRemoveRouteParcelFuzzTest(const uint8_t *data, size_t size)
     dataParcel.WriteString(routInfo.destination);
     dataParcel.WriteString(routInfo.ifName);
     dataParcel.WriteString(routInfo.nextHop);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_REMOVE_ROUTE_PARCEL),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_REMOVE_ROUTE_PARCEL), dataParcel);
 }
 
-void NetworkSetDefaultFuzzTest(const uint8_t *data, size_t size)
+void NetworkSetDefaultFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -466,7 +467,7 @@ void NetworkSetDefaultFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_SET_DEFAULT), dataParcel);
 }
 
-void NetworkGetDefaultFuzzTest(const uint8_t *data, size_t size)
+void NetworkGetDefaultFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -474,7 +475,7 @@ void NetworkGetDefaultFuzzTest(const uint8_t *data, size_t size)
     }
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_GET_DEFAULT), dataParcel);
 }
-void SetDefaultNetWorkFuzzTest(const uint8_t *data, size_t size)
+void SetDefaultNetWorkFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -487,7 +488,7 @@ void SetDefaultNetWorkFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_SET_DEFAULT), dataParcel);
 }
 
-void IpfwdAddInterfaceForwardFuzzTest(const uint8_t *data, size_t size)
+void IpfwdAddInterfaceForwardFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -499,11 +500,11 @@ void IpfwdAddInterfaceForwardFuzzTest(const uint8_t *data, size_t size)
 
     dataParcel.WriteString(fromIface);
     dataParcel.WriteString(toIface);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_IPFWD_ADD_INTERFACE_FORWARD),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_IPFWD_ADD_INTERFACE_FORWARD), dataParcel);
 }
 
-void IpfwdRemoveInterfaceForwardFuzzTest(const uint8_t *data, size_t size)
+void IpfwdRemoveInterfaceForwardFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -515,11 +516,11 @@ void IpfwdRemoveInterfaceForwardFuzzTest(const uint8_t *data, size_t size)
 
     dataParcel.WriteString(fromIface);
     dataParcel.WriteString(toIface);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_IPFWD_REMOVE_INTERFACE_FORWARD),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_IPFWD_REMOVE_INTERFACE_FORWARD), dataParcel);
 }
 
-void InterfaceSetIpAddressFuzzTest(const uint8_t *data, size_t size)
+void InterfaceSetIpAddressFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -531,11 +532,11 @@ void InterfaceSetIpAddressFuzzTest(const uint8_t *data, size_t size)
 
     dataParcel.WriteString(ifaceName);
     dataParcel.WriteString(ipAddress);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_INTERFACE_SET_IP_ADDRESS),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_INTERFACE_SET_IP_ADDRESS), dataParcel);
 }
 
-void FirewallSetUidsAllowedListChainFuzzTest(const uint8_t *data, size_t size)
+void FirewallSetUidsAllowedListChainFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -555,7 +556,7 @@ void FirewallSetUidsAllowedListChainFuzzTest(const uint8_t *data, size_t size)
         dataParcel);
 }
 
-void FirewallSetUidsDeniedListChainFuzzTest(const uint8_t *data, size_t size)
+void FirewallSetUidsDeniedListChainFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -571,10 +572,10 @@ void FirewallSetUidsDeniedListChainFuzzTest(const uint8_t *data, size_t size)
         dataParcel.WriteUint32(NetSysGetData<uint32_t>());
     }
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_FIREWALL_SET_UID_DENIED_LIST_CHAIN),
-                    dataParcel);
+        dataParcel);
 }
 
-void FirewallSetUidRuleFuzzTest(const uint8_t *data, size_t size)
+void FirewallSetUidRuleFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -595,7 +596,7 @@ void FirewallSetUidRuleFuzzTest(const uint8_t *data, size_t size)
 
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_FIREWALL_SET_UID_RULE), dataParcel);
 }
-void SetInterfaceConfigFuzzTest(const uint8_t *data, size_t size)
+void SetInterfaceConfigFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -621,7 +622,7 @@ void SetInterfaceConfigFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_INTERFACE_SET_CONFIG), dataParcel);
 }
 
-void NetworkClearDefaultFuzzTest(const uint8_t *data, size_t size)
+void NetworkClearDefaultFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -630,7 +631,7 @@ void NetworkClearDefaultFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_CLEAR_DEFAULT), dataParcel);
 }
 
-void GetProcSysNetFuzzTest(const uint8_t *data, size_t size)
+void GetProcSysNetFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -649,7 +650,7 @@ void GetProcSysNetFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_PROC_SYS_NET), dataParcel);
 }
 
-void SetProcSysNetFuzzTest(const uint8_t *data, size_t size)
+void SetProcSysNetFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -670,7 +671,7 @@ void SetProcSysNetFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_SET_PROC_SYS_NET), dataParcel);
 }
 
-void SetInternetPermissionFuzzTest(const uint8_t *data, size_t size)
+void SetInternetPermissionFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -682,11 +683,11 @@ void SetInternetPermissionFuzzTest(const uint8_t *data, size_t size)
 
     dataParcel.WriteUint32(uid);
     dataParcel.WriteInt8(allow);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_SET_INTERNET_PERMISSION),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_SET_INTERNET_PERMISSION), dataParcel);
 }
 
-void GetFwmarkForNetworkFuzzTest(const uint8_t *data, size_t size)
+void GetFwmarkForNetworkFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -701,11 +702,11 @@ void GetFwmarkForNetworkFuzzTest(const uint8_t *data, size_t size)
     dataParcel.WriteInt32(netId);
     dataParcel.WriteInt32(markParcl.mark);
     dataParcel.WriteInt32(markParcl.mask);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_FWMARK_FOR_NETWORK),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_FWMARK_FOR_NETWORK), dataParcel);
 }
 
-void IpEnableForwardingFuzzTest(const uint8_t *data, size_t size)
+void IpEnableForwardingFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -718,7 +719,7 @@ void IpEnableForwardingFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_IPENABLE_FORWARDING), dataParcel);
 }
 
-void IpDisableForwardingFuzzTest(const uint8_t *data, size_t size)
+void IpDisableForwardingFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -731,7 +732,7 @@ void IpDisableForwardingFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_IPDISABLE_FORWARDING), dataParcel);
 }
 
-void EnableNatFuzzTest(const uint8_t *data, size_t size)
+void EnableNatFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -746,7 +747,7 @@ void EnableNatFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_ENABLE_NAT), dataParcel);
 }
 
-void DisableNatFuzzTest(const uint8_t *data, size_t size)
+void DisableNatFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -761,7 +762,7 @@ void DisableNatFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_DISABLE_NAT), dataParcel);
 }
 
-void BandwidthEnableDataSaverFuzzTest(const uint8_t *data, size_t size)
+void BandwidthEnableDataSaverFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -771,11 +772,11 @@ void BandwidthEnableDataSaverFuzzTest(const uint8_t *data, size_t size)
     bool enable = NetSysGetData<uint32_t>() % CONVERT_NUMBER_TO_BOOL == 0;
 
     dataParcel.WriteBool(enable);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_ENABLE_DATA_SAVER),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_ENABLE_DATA_SAVER), dataParcel);
 }
 
-void BandwidthSetIfaceQuotaFuzzTest(const uint8_t *data, size_t size)
+void BandwidthSetIfaceQuotaFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -787,11 +788,11 @@ void BandwidthSetIfaceQuotaFuzzTest(const uint8_t *data, size_t size)
 
     dataParcel.WriteString(ifName);
     dataParcel.WriteInt64(bytes);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_SET_IFACE_QUOTA),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_SET_IFACE_QUOTA), dataParcel);
 }
 
-void BandwidthRemoveIfaceQuotaFuzzTest(const uint8_t *data, size_t size)
+void BandwidthRemoveIfaceQuotaFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -801,11 +802,11 @@ void BandwidthRemoveIfaceQuotaFuzzTest(const uint8_t *data, size_t size)
     std::string ifName = NetSysGetString(STR_LEN);
 
     dataParcel.WriteString(ifName);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_REMOVE_IFACE_QUOTA),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_REMOVE_IFACE_QUOTA), dataParcel);
 }
 
-void BandwidthAddDeniedListFuzzTest(const uint8_t *data, size_t size)
+void BandwidthAddDeniedListFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -815,11 +816,11 @@ void BandwidthAddDeniedListFuzzTest(const uint8_t *data, size_t size)
     uint32_t uid = NetSysGetData<uint32_t>();
 
     dataParcel.WriteInt32(uid);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_ADD_DENIED_LIST),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_ADD_DENIED_LIST), dataParcel);
 }
 
-void BandwidthRemoveDeniedListFuzzTest(const uint8_t *data, size_t size)
+void BandwidthRemoveDeniedListFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -829,11 +830,11 @@ void BandwidthRemoveDeniedListFuzzTest(const uint8_t *data, size_t size)
     uint32_t uid = NetSysGetData<uint32_t>();
 
     dataParcel.WriteInt32(uid);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_REMOVE_DENIED_LIST),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_REMOVE_DENIED_LIST), dataParcel);
 }
 
-void BandwidthAddAllowedListFuzzTest(const uint8_t *data, size_t size)
+void BandwidthAddAllowedListFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -843,11 +844,11 @@ void BandwidthAddAllowedListFuzzTest(const uint8_t *data, size_t size)
     uint32_t uid = NetSysGetData<uint32_t>();
 
     dataParcel.WriteInt32(uid);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_ADD_ALLOWED_LIST),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_ADD_ALLOWED_LIST), dataParcel);
 }
 
-void BandwidthRemoveAllowedListFuzzTest(const uint8_t *data, size_t size)
+void BandwidthRemoveAllowedListFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -857,11 +858,11 @@ void BandwidthRemoveAllowedListFuzzTest(const uint8_t *data, size_t size)
     uint32_t uid = NetSysGetData<uint32_t>();
 
     dataParcel.WriteInt32(uid);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_REMOVE_ALLOWED_LIST),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_BANDWIDTH_REMOVE_ALLOWED_LIST), dataParcel);
 }
 
-void FirewallEnableChainFuzzTest(const uint8_t *data, size_t size)
+void FirewallEnableChainFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -876,7 +877,7 @@ void FirewallEnableChainFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_FIREWALL_ENABLE_CHAIN), dataParcel);
 }
 
-void GetNetworkSharingTrafficFuzzTest(const uint8_t *data, size_t size)
+void GetNetworkSharingTrafficFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -888,11 +889,11 @@ void GetNetworkSharingTrafficFuzzTest(const uint8_t *data, size_t size)
 
     dataParcel.WriteString(downIface);
     dataParcel.WriteString(upIface);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_SHARING_NETWORK_TRAFFIC),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_SHARING_NETWORK_TRAFFIC), dataParcel);
 }
 
-void DelInterfaceAddressFuzzTest(const uint8_t *data, size_t size)
+void DelInterfaceAddressFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -909,7 +910,7 @@ void DelInterfaceAddressFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_INTERFACE_DEL_ADDRESS), dataParcel);
 }
 
-void SetResolverConfigFuzzTest(const uint8_t *data, size_t size)
+void SetResolverConfigFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -938,7 +939,7 @@ void SetResolverConfigFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_SET_RESOLVER_CONFIG), dataParcel);
 }
 
-void GetResolverConfigFuzzTest(const uint8_t *data, size_t size)
+void GetResolverConfigFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -951,7 +952,7 @@ void GetResolverConfigFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_RESOLVER_CONFIG), dataParcel);
 }
 
-void CreateNetworkCacheFuzzTest(const uint8_t *data, size_t size)
+void CreateNetworkCacheFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -964,7 +965,7 @@ void CreateNetworkCacheFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_CREATE_NETWORK_CACHE), dataParcel);
 }
 
-void DestroyNetworkCacheFuzzTest(const uint8_t *data, size_t size)
+void DestroyNetworkCacheFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -977,7 +978,7 @@ void DestroyNetworkCacheFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_DESTROY_NETWORK_CACHE), dataParcel);
 }
 
-void InterfaceGetListFuzzTest(const uint8_t *data, size_t size)
+void InterfaceGetListFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -986,7 +987,7 @@ void InterfaceGetListFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_INTERFACE_GET_LIST), dataParcel);
 }
 
-void ShareDnsSetFuzzTest(const uint8_t *data, size_t size)
+void ShareDnsSetFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -997,17 +998,17 @@ void ShareDnsSetFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_TETHER_DNS_SET), dataParcel);
 }
 
-void StartDnsProxyListenFuzzTest(const uint8_t *data, size_t size)
+void StartDnsProxyListenFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
         return;
     }
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_START_DNS_PROXY_LISTEN),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_START_DNS_PROXY_LISTEN), dataParcel);
 }
 
-void StopDnsProxyListenFuzzTest(const uint8_t *data, size_t size)
+void StopDnsProxyListenFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1016,7 +1017,7 @@ void StopDnsProxyListenFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_STOP_DNS_PROXY_LISTEN), dataParcel);
 }
 
-void StartDhcpClientFuzzTest(const uint8_t *data, size_t size)
+void StartDhcpClientFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1029,7 +1030,7 @@ void StartDhcpClientFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_START_DHCP_CLIENT), dataParcel);
 }
 
-void StopDhcpClientFuzzTest(const uint8_t *data, size_t size)
+void StopDhcpClientFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1043,7 +1044,7 @@ void StopDhcpClientFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_STOP_DHCP_CLIENT), dataParcel);
 }
 
-void StartDhcpServiceFuzzTest(const uint8_t *data, size_t size)
+void StartDhcpServiceFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1056,7 +1057,7 @@ void StartDhcpServiceFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_START_DHCP_SERVICE), dataParcel);
 }
 
-void StopDhcpServiceFuzzTest(const uint8_t *data, size_t size)
+void StopDhcpServiceFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1067,7 +1068,7 @@ void StopDhcpServiceFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_STOP_DHCP_SERVICE), dataParcel);
 }
 
-void GetTotalStatsFuzzTest(const uint8_t *data, size_t size)
+void GetTotalStatsFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1079,7 +1080,7 @@ void GetTotalStatsFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_TOTAL_STATS), dataParcel);
 }
 
-void GetUidStatsFuzzTest(const uint8_t *data, size_t size)
+void GetUidStatsFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1093,7 +1094,7 @@ void GetUidStatsFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_UID_STATS), dataParcel);
 }
 
-void GetIfaceStatsFuzzTest(const uint8_t *data, size_t size)
+void GetIfaceStatsFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1107,7 +1108,7 @@ void GetIfaceStatsFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_IFACE_STATS), dataParcel);
 }
 
-void GetAllStatsInfoFuzzTest(const uint8_t *data, size_t size)
+void GetAllStatsInfoFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1117,7 +1118,7 @@ void GetAllStatsInfoFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_ALL_STATS_INFO), dataParcel);
 }
 
-void SetIptablesCommandForResFuzzTest(const uint8_t *data, size_t size)
+void SetIptablesCommandForResFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1127,11 +1128,11 @@ void SetIptablesCommandForResFuzzTest(const uint8_t *data, size_t size)
         return;
     }
 
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_SET_IPTABLES_CMD_FOR_RES),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_SET_IPTABLES_CMD_FOR_RES), dataParcel);
 }
 
-void NetworkCreateVirtualFuzzTest(const uint8_t *data, size_t size)
+void NetworkCreateVirtualFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1144,11 +1145,11 @@ void NetworkCreateVirtualFuzzTest(const uint8_t *data, size_t size)
     dataParcel.WriteInt32(netId);
     dataParcel.WriteBool(hasDns);
 
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_CREATE_VIRTUAL),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_CREATE_VIRTUAL), dataParcel);
 }
 
-void NetworkAddUidsFuzzTest(const uint8_t *data, size_t size)
+void NetworkAddUidsFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1172,7 +1173,7 @@ void NetworkAddUidsFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_ADD_UIDS), dataParcel);
 }
 
-void NetworkDelUidsFuzzTest(const uint8_t *data, size_t size)
+void NetworkDelUidsFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1196,7 +1197,7 @@ void NetworkDelUidsFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NETWORK_DEL_UIDS), dataParcel);
 }
 
-void GetCookieStatsFuzzTest(const uint8_t *data, size_t size)
+void GetCookieStatsFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1210,7 +1211,7 @@ void GetCookieStatsFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_COOKIE_STATS), dataParcel);
 }
 
-void CmdCreateNetworkCacheFuzzTest(const uint8_t *data, size_t size)
+void CmdCreateNetworkCacheFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1222,7 +1223,7 @@ void CmdCreateNetworkCacheFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_CREATE_NETWORK_CACHE), dataParcel);
 }
 
-void CmdGetTotalStatsFuzzTest(const uint8_t *data, size_t size)
+void CmdGetTotalStatsFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1233,7 +1234,7 @@ void CmdGetTotalStatsFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_TOTAL_STATS), dataParcel);
 }
 
-void CmdSetTcpBufferSizesFuzzTest(const uint8_t *data, size_t size)
+void CmdSetTcpBufferSizesFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1244,7 +1245,7 @@ void CmdSetTcpBufferSizesFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_SET_TCP_BUFFER_SIZES), dataParcel);
 }
 
-void CmdGetAllStatsInfoFuzzTest(const uint8_t *data, size_t size)
+void CmdGetAllStatsInfoFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1253,7 +1254,7 @@ void CmdGetAllStatsInfoFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_ALL_STATS_INFO), dataParcel);
 }
 
-void CmdSetIptablesCommandForResFuzzTest(const uint8_t *data, size_t size)
+void CmdSetIptablesCommandForResFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1261,11 +1262,11 @@ void CmdSetIptablesCommandForResFuzzTest(const uint8_t *data, size_t size)
     }
     std::string cmd = NetSysGetString(STR_LEN);
     dataParcel.WriteString(cmd);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_SET_IPTABLES_CMD_FOR_RES),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_SET_IPTABLES_CMD_FOR_RES), dataParcel);
 }
 
-void CmdAddStaticArpFuzzTest(const uint8_t *data, size_t size)
+void CmdAddStaticArpFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1280,7 +1281,7 @@ void CmdAddStaticArpFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_ADD_STATIC_ARP), dataParcel);
 }
 
-void CmdDelStaticArpFuzzTest(const uint8_t *data, size_t size)
+void CmdDelStaticArpFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1295,7 +1296,7 @@ void CmdDelStaticArpFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_DEL_STATIC_ARP), dataParcel);
 }
 
-void CmdRegisterDnsResultListenerFuzzTest(const uint8_t *data, size_t size)
+void CmdRegisterDnsResultListenerFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1307,11 +1308,11 @@ void CmdRegisterDnsResultListenerFuzzTest(const uint8_t *data, size_t size)
     }
     uint32_t timeStep = NetSysGetData<uint32_t>();
     dataParcel.WriteUint32(timeStep);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_REGISTER_DNS_RESULT_LISTENER),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_REGISTER_DNS_RESULT_LISTENER), dataParcel);
 }
 
-void CmdUnregisterDnsResultListenerFuzzTest(const uint8_t *data, size_t size)
+void CmdUnregisterDnsResultListenerFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1321,11 +1322,11 @@ void CmdUnregisterDnsResultListenerFuzzTest(const uint8_t *data, size_t size)
     if (!dataParcel.WriteRemoteObject(callback->AsObject().GetRefPtr())) {
         return;
     }
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_UNREGISTER_DNS_RESULT_LISTENER),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_UNREGISTER_DNS_RESULT_LISTENER), dataParcel);
 }
 
-void CmdRegisterDnsHealthListenerFuzzTest(const uint8_t *data, size_t size)
+void CmdRegisterDnsHealthListenerFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1335,11 +1336,11 @@ void CmdRegisterDnsHealthListenerFuzzTest(const uint8_t *data, size_t size)
     if (!dataParcel.WriteRemoteObject(callback->AsObject().GetRefPtr())) {
         return;
     }
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_REGISTER_DNS_HEALTH_LISTENER),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_REGISTER_DNS_HEALTH_LISTENER), dataParcel);
 }
 
-void CmdUnregisterDnsHealthListenerFuzzTest(const uint8_t *data, size_t size)
+void CmdUnregisterDnsHealthListenerFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1349,21 +1350,21 @@ void CmdUnregisterDnsHealthListenerFuzzTest(const uint8_t *data, size_t size)
     if (!dataParcel.WriteRemoteObject(callback->AsObject().GetRefPtr())) {
         return;
     }
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_UNREGISTER_DNS_HEALTH_LISTENER),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_UNREGISTER_DNS_HEALTH_LISTENER), dataParcel);
 }
 
-void CmdGetNetworkSharingTypeFuzzTest(const uint8_t *data, size_t size)
+void CmdGetNetworkSharingTypeFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
         return;
     }
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_NETWORK_SHARING_TYPE),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_GET_NETWORK_SHARING_TYPE), dataParcel);
 }
 
-void CmdUpdateNetworkSharingTypeFuzzTest(const uint8_t *data, size_t size)
+void CmdUpdateNetworkSharingTypeFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1373,11 +1374,11 @@ void CmdUpdateNetworkSharingTypeFuzzTest(const uint8_t *data, size_t size)
     bool isOpen = NetSysGetData<bool>();
     dataParcel.WriteUint32(type);
     dataParcel.WriteBool(isOpen);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_UPDATE_NETWORK_SHARING_TYPE),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_UPDATE_NETWORK_SHARING_TYPE), dataParcel);
 }
 
-void CmdSetNetworkAccessPolicyFuzzTest(const uint8_t *data, size_t size)
+void CmdSetNetworkAccessPolicyFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1395,11 +1396,11 @@ void CmdSetNetworkAccessPolicyFuzzTest(const uint8_t *data, size_t size)
     dataParcel.WriteUint8(netAccessPolicy.cellularAllow);
     dataParcel.WriteBool(reconfirmFlag);
     dataParcel.WriteBool(isBroker);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_SET_NETWORK_ACCESS_POLICY),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_SET_NETWORK_ACCESS_POLICY), dataParcel);
 }
 
-void CmdDeleteNetworkAccessPolicyFuzzTest(const uint8_t *data, size_t size)
+void CmdDeleteNetworkAccessPolicyFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1408,11 +1409,11 @@ void CmdDeleteNetworkAccessPolicyFuzzTest(const uint8_t *data, size_t size)
 
     uint32_t uid = NetSysGetData<uint32_t>();
     dataParcel.WriteUint32(uid);
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_DEL_NETWORK_ACCESS_POLICY),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_DEL_NETWORK_ACCESS_POLICY), dataParcel);
 }
 
-void CmdNotifyNetBearerTypeChangeFuzzTest(const uint8_t *data, size_t size)
+void CmdNotifyNetBearerTypeChangeFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     if (!IsDataAndSizeValid(data, size, dataParcel)) {
@@ -1432,11 +1433,11 @@ void CmdNotifyNetBearerTypeChangeFuzzTest(const uint8_t *data, size_t size)
         dataParcel.WriteUint32(iter);
     }
 
-    OnRemoteRequest(static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NOTIFY_NETWORK_BEARER_TYPE_CHANGE),
-                    dataParcel);
+    OnRemoteRequest(
+        static_cast<uint32_t>(NetsysNative::NetsysInterfaceCode::NETSYS_NOTIFY_NETWORK_BEARER_TYPE_CHANGE), dataParcel);
 }
 
-void LLVMFuzzerTestOneInputNew(const uint8_t *data, size_t size)
+void LLVMFuzzerTestOneInputNew(const uint8_t* data, size_t size)
 {
     OHOS::NetManagerStandard::RegisterNotifyCallbackFuzzTest(data, size);
     OHOS::NetManagerStandard::UnRegisterNotifyCallbackFuzzTest(data, size);
@@ -1486,7 +1487,7 @@ void LLVMFuzzerTestOneInputNew(const uint8_t *data, size_t size)
     OHOS::NetManagerStandard::CmdUpdateNetworkSharingTypeFuzzTest(data, size);
 }
 
-void LLVMFuzzerTestOneInputOthers(const uint8_t *data, size_t size)
+void LLVMFuzzerTestOneInputOthers(const uint8_t* data, size_t size)
 {
     OHOS::NetManagerStandard::CmdSetNetworkAccessPolicyFuzzTest(data, size);
     OHOS::NetManagerStandard::CmdDeleteNetworkAccessPolicyFuzzTest(data, size);
@@ -1497,7 +1498,7 @@ void LLVMFuzzerTestOneInputOthers(const uint8_t *data, size_t size)
 
 /* Fuzzer entry point1 */
 
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetManagerStandard::NetworkCreatePhysicalFuzzTest(data, size);

@@ -43,21 +43,21 @@ namespace OS {
  */
 #if defined OS_TYPE_WINDOWS
 namespace {
-    const int ACCESS_MODE_EXISTENCE = 0;
+const int ACCESS_MODE_EXISTENCE = 0;
 }
 
 struct FileHandle {
     int handle = -1;
 };
 
-bool CheckPathExistence(const std::string &filePath)
+bool CheckPathExistence(const std::string& filePath)
 {
     int ret = _access(filePath.c_str(), ACCESS_MODE_EXISTENCE);
     LOGI("CheckPathExistence %s error:%d", filePath.c_str(), ret);
     return (ret == 0);
 }
 
-int RenameFilePath(const std::string &oldFilePath, const std::string &newFilePath)
+int RenameFilePath(const std::string& oldFilePath, const std::string& newFilePath)
 {
     int errCode = rename(oldFilePath.c_str(), newFilePath.c_str());
     if (errCode < 0) {
@@ -68,7 +68,7 @@ int RenameFilePath(const std::string &oldFilePath, const std::string &newFilePat
     return E_OK;
 }
 
-int RemoveFile(const std::string &filePath)
+int RemoveFile(const std::string& filePath)
 {
 #ifdef DB_DEBUG_ENV
     LOGD("---> remove db filePath: %s", filePath.c_str());
@@ -82,7 +82,7 @@ int RemoveFile(const std::string &filePath)
     return E_OK;
 }
 
-int CalFileSize(const std::string &fileUrl, uint64_t &size)
+int CalFileSize(const std::string& fileUrl, uint64_t& size)
 {
     struct _stat64 fileStat;
     if (fileUrl.empty() || _stat64(fileUrl.c_str(), &fileStat) < 0 || fileStat.st_size < 0) {
@@ -95,7 +95,7 @@ int CalFileSize(const std::string &fileUrl, uint64_t &size)
     return E_OK;
 }
 
-void SplitFilePath(const std::string &filePath, std::string &fileDir, std::string &fileName)
+void SplitFilePath(const std::string& filePath, std::string& fileDir, std::string& fileName)
 {
     if (filePath.empty()) {
         return;
@@ -113,20 +113,21 @@ void SplitFilePath(const std::string &filePath, std::string &fileDir, std::strin
     return;
 }
 
-int MakeDBDirectory(const std::string &directory)
+int MakeDBDirectory(const std::string& directory)
 {
     int errCode = mkdir(directory.c_str());
     if (errCode < 0) {
         // 3 means one-third
-        std::string str = directory.length() == 0 ? "empty directory path" :
-            directory.substr(0, directory.length() / 3) + "*****" + directory.substr((2 * directory.length()) / 3);
+        std::string str = directory.length() == 0 ? "empty directory path"
+                                                  : directory.substr(0, directory.length() / 3) + "*****" +
+                                                        directory.substr((2 * directory.length()) / 3);
         LOGE("[MakeDir] Make directory fail:%d, directory path: %s", errno, str.c_str());
         return -E_SYSTEM_API_FAIL;
     }
     return E_OK;
 }
 
-int RemoveDBDirectory(const std::string &directory)
+int RemoveDBDirectory(const std::string& directory)
 {
 #ifdef DB_DEBUG_ENV
     LOGD("---> remove db directory: %s", directory.c_str());
@@ -136,7 +137,7 @@ int RemoveDBDirectory(const std::string &directory)
     return ret;
 }
 
-int CreateFileByFileName(const std::string &fileName)
+int CreateFileByFileName(const std::string& fileName)
 {
     int fp = _open(fileName.c_str(), (O_WRONLY | O_CREAT), _S_IREAD | _S_IWRITE);
     if (fp < 0) {
@@ -147,7 +148,7 @@ int CreateFileByFileName(const std::string &fileName)
     return E_OK;
 }
 
-int GetRealPath(const std::string &inOriPath, std::string &outRealPath)
+int GetRealPath(const std::string& inOriPath, std::string& outRealPath)
 {
     const unsigned int MAX_PATH_LENGTH = PATH_MAX;
     if (inOriPath.length() > MAX_PATH_LENGTH || MAX_PATH_LENGTH > 0x10000) { // max limit is 64K(0x10000).
@@ -155,44 +156,45 @@ int GetRealPath(const std::string &inOriPath, std::string &outRealPath)
         return -E_INVALID_ARGS;
     }
 
-    char *realPath = new (std::nothrow) char[MAX_PATH_LENGTH + 1];
+    char* realPath = new (std::nothrow) char[MAX_PATH_LENGTH + 1];
     if (realPath == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
     if (memset_s(realPath, MAX_PATH_LENGTH + 1, 0, MAX_PATH_LENGTH + 1) != EOK) {
-        delete [] realPath;
+        delete[] realPath;
         return -E_SECUREC_ERROR;
     }
 
     if (_fullpath(realPath, inOriPath.c_str(), MAX_PATH_LENGTH) == nullptr) {
         LOGE("[OS] Realpath error:%d.", errno);
-        delete [] realPath;
+        delete[] realPath;
         return -E_SYSTEM_API_FAIL;
     }
     outRealPath = std::string(realPath);
-    delete [] realPath;
+    delete[] realPath;
     return E_OK;
 }
 #ifndef DB_DEBUG_ENV
 namespace {
-    const uint64_t MULTIPLES_BETWEEN_MICROSECONDS_AND_NANOSECONDS = 1000;
-    const uint64_t MULTIPLES_BETWEEN_MICROSECONDS_AND_100_NANOSECONDS = 10;
-    const uint64_t MICROSECONDS_OFFSET = 11644473600000000;  // microseconds from January 1, 1601 to January 1, 1970
-    const uint64_t UINT32_BIT_LENGTH = 32;
-}
+const uint64_t MULTIPLES_BETWEEN_MICROSECONDS_AND_NANOSECONDS = 1000;
+const uint64_t MULTIPLES_BETWEEN_MICROSECONDS_AND_100_NANOSECONDS = 10;
+const uint64_t MICROSECONDS_OFFSET = 11644473600000000; // microseconds from January 1, 1601 to January 1, 1970
+const uint64_t UINT32_BIT_LENGTH = 32;
+} // namespace
 
-int GetCurrentSysTimeInMicrosecond(uint64_t &outTime)
+int GetCurrentSysTimeInMicrosecond(uint64_t& outTime)
 {
     FILETIME rawTime;
     GetSystemTimeAsFileTime(&rawTime);
     outTime = ((static_cast<uint64_t>(rawTime.dwHighDateTime) << UINT32_BIT_LENGTH) +
-        (static_cast<uint64_t>(rawTime.dwLowDateTime))) / MULTIPLES_BETWEEN_MICROSECONDS_AND_100_NANOSECONDS -
-        MICROSECONDS_OFFSET;
+                  (static_cast<uint64_t>(rawTime.dwLowDateTime))) /
+                  MULTIPLES_BETWEEN_MICROSECONDS_AND_100_NANOSECONDS -
+              MICROSECONDS_OFFSET;
     return E_OK;
 }
-#endif  // DB_DEBUG_ENV
+#endif // DB_DEBUG_ENV
 
-int GetMonotonicRelativeTimeInMicrosecond(uint64_t &outTime)
+int GetMonotonicRelativeTimeInMicrosecond(uint64_t& outTime)
 {
     LARGE_INTEGER frequency;
     LARGE_INTEGER rawTime;
@@ -212,11 +214,11 @@ int GetMonotonicRelativeTimeInMicrosecond(uint64_t &outTime)
     }
 
     outTime = (static_cast<uint64_t>(rawTime.QuadPart) * MULTIPLES_BETWEEN_MICROSECONDS_AND_NANOSECONDS) /
-        static_cast<uint64_t>(frequency.QuadPart);
+              static_cast<uint64_t>(frequency.QuadPart);
     return E_OK;
 }
 
-static void InitFileType(const _finddata_t &file, FileAttr& fileAttr)
+static void InitFileType(const _finddata_t& file, FileAttr& fileAttr)
 {
     switch (file.attrib) {
         case _A_NORMAL:
@@ -232,8 +234,8 @@ static void InitFileType(const _finddata_t &file, FileAttr& fileAttr)
     }
 }
 
-static int GetFilePathAttr(const std::string &topPath, const std::string &relativePath,
-    std::list<FileAttr> &files, bool isNeedAllPath)
+static int GetFilePathAttr(
+    const std::string& topPath, const std::string& relativePath, std::list<FileAttr>& files, bool isNeedAllPath)
 {
     _finddata_t file;
     std::string findPath = std::string(topPath) + "\\*.*";
@@ -251,8 +253,7 @@ static int GetFilePathAttr(const std::string &topPath, const std::string &relati
     do {
         InitFileType(file, fileAttr);
 
-        if (strlen(file.name) == 0 || strcmp(file.name, ".") == 0 ||
-            strcmp(file.name, "..") == 0) {
+        if (strlen(file.name) == 0 || strcmp(file.name, ".") == 0 || strcmp(file.name, "..") == 0) {
             continue;
         }
 
@@ -269,8 +270,8 @@ static int GetFilePathAttr(const std::string &topPath, const std::string &relati
         }
         fileAttr.fileLen = static_cast<uint64_t>(fileStat.st_size);
         files.push_back(fileAttr);
-        LOGE("find fileAbsName file %s %s %d relativePath %s", topPath.c_str(), file.name,
-             file.attrib, relativePath.c_str());
+        LOGE("find fileAbsName file %s %s %d relativePath %s", topPath.c_str(), file.name, file.attrib,
+            relativePath.c_str());
         if (fileAttr.fileType == PATH) {
             errCode = GetFilePathAttr(fileAbsName, relativePath + file.name + "/", files, isNeedAllPath);
             if (errCode != E_OK) {
@@ -286,12 +287,12 @@ static int GetFilePathAttr(const std::string &topPath, const std::string &relati
     return errCode;
 }
 
-int GetFileAttrFromPath(const std::string &filePath, std::list<FileAttr> &files, bool isNeedAllPath)
+int GetFileAttrFromPath(const std::string& filePath, std::list<FileAttr>& files, bool isNeedAllPath)
 {
     return GetFilePathAttr(filePath, std::string(), files, isNeedAllPath);
 }
 
-int GetFilePermissions(const std::string &fileName, uint32_t &permissions)
+int GetFilePermissions(const std::string& fileName, uint32_t& permissions)
 {
     struct _stat64 fileStat;
     int errCode = _stat64(fileName.c_str(), &fileStat);
@@ -304,7 +305,7 @@ int GetFilePermissions(const std::string &fileName, uint32_t &permissions)
     return E_OK;
 }
 
-int SetFilePermissions(const std::string &fileName, uint32_t permissions)
+int SetFilePermissions(const std::string& fileName, uint32_t permissions)
 {
     if (permissions > (S_IRWXU | S_IRWXG | S_IRWXO)) {
         return -E_INVALID_ARGS;
@@ -317,9 +318,9 @@ int SetFilePermissions(const std::string &fileName, uint32_t permissions)
     return E_OK;
 }
 
-int OpenFile(const std::string &fileName, FileHandle *&fileHandle)
+int OpenFile(const std::string& fileName, FileHandle*& fileHandle)
 {
-    fileHandle = new (std::nothrow)FileHandle;
+    fileHandle = new (std::nothrow) FileHandle;
     if (fileHandle == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
@@ -333,7 +334,7 @@ int OpenFile(const std::string &fileName, FileHandle *&fileHandle)
     return E_OK;
 }
 
-int CloseFile(FileHandle *fileHandle)
+int CloseFile(FileHandle* fileHandle)
 {
     if (fileHandle == nullptr || fileHandle->handle == -1) {
         LOGI("[CloseFile] file handle is invalid!");
@@ -348,7 +349,7 @@ int CloseFile(FileHandle *fileHandle)
     return E_OK;
 }
 
-int FileLock(const FileHandle *fileHandle, bool isBlock)
+int FileLock(const FileHandle* fileHandle, bool isBlock)
 {
     if (fileHandle == nullptr) {
         return -E_INVALID_ARGS;
@@ -361,26 +362,26 @@ int FileLock(const FileHandle *fileHandle, bool isBlock)
     return E_OK;
 }
 
-int FileUnlock(FileHandle *fileHandle)
+int FileUnlock(FileHandle* fileHandle)
 {
     return E_OK;
 }
 #else
 namespace {
-    const int ACCESS_MODE_EXISTENCE = 0;
-    const uint64_t MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS = 1000000;
-}
+const int ACCESS_MODE_EXISTENCE = 0;
+const uint64_t MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS = 1000000;
+} // namespace
 
 struct FileHandle {
     int handle = -1;
 };
 
-bool CheckPathExistence(const std::string &filePath)
+bool CheckPathExistence(const std::string& filePath)
 {
     return (access(filePath.c_str(), ACCESS_MODE_EXISTENCE) == 0);
 }
 
-int RenameFilePath(const std::string &oldFilePath, const std::string &newFilePath)
+int RenameFilePath(const std::string& oldFilePath, const std::string& newFilePath)
 {
     int errCode = rename(oldFilePath.c_str(), newFilePath.c_str());
     if (errCode < 0) {
@@ -391,7 +392,7 @@ int RenameFilePath(const std::string &oldFilePath, const std::string &newFilePat
     return E_OK;
 }
 
-int RemoveFile(const std::string &filePath)
+int RemoveFile(const std::string& filePath)
 {
     int errCode = remove(filePath.c_str());
     if (errCode < 0) {
@@ -402,7 +403,7 @@ int RemoveFile(const std::string &filePath)
     return E_OK;
 }
 
-int CalFileSize(const std::string &fileUrl, uint64_t &size)
+int CalFileSize(const std::string& fileUrl, uint64_t& size)
 {
     struct stat fileStat;
     if (fileUrl.empty() || stat(fileUrl.c_str(), &fileStat) < 0 || fileStat.st_size < 0) {
@@ -415,7 +416,7 @@ int CalFileSize(const std::string &fileUrl, uint64_t &size)
     return E_OK;
 }
 
-void SplitFilePath(const std::string &filePath, std::string &fileDir, std::string &fileName)
+void SplitFilePath(const std::string& filePath, std::string& fileDir, std::string& fileName)
 {
     if (filePath.empty()) {
         return;
@@ -433,25 +434,26 @@ void SplitFilePath(const std::string &filePath, std::string &fileDir, std::strin
     return;
 }
 
-int MakeDBDirectory(const std::string &directory)
+int MakeDBDirectory(const std::string& directory)
 {
     int errCode = mkdir(directory.c_str(), (S_IRWXU | S_IRWXG)); // The permission is 770 for linux based os
     if (errCode < 0) {
         // 3 means one-third
-        std::string str = directory.length() == 0 ? "empty directory path" :
-            directory.substr(0, directory.length() / 3) + "*****" + directory.substr((2 * directory.length()) / 3);
+        std::string str = directory.length() == 0 ? "empty directory path"
+                                                  : directory.substr(0, directory.length() / 3) + "*****" +
+                                                        directory.substr((2 * directory.length()) / 3);
         LOGE("[MakeDir] Make directory fail:%d, directory path: %s", errno, str.c_str());
         return -E_SYSTEM_API_FAIL;
     }
     return E_OK;
 }
 
-int RemoveDBDirectory(const std::string &directory)
+int RemoveDBDirectory(const std::string& directory)
 {
     return remove(directory.c_str());
 }
 
-int CreateFileByFileName(const std::string &fileName)
+int CreateFileByFileName(const std::string& fileName)
 {
     int fp = open(fileName.c_str(), (O_WRONLY | O_CREAT), (S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP));
     if (fp < 0) {
@@ -462,7 +464,7 @@ int CreateFileByFileName(const std::string &fileName)
     return E_OK;
 }
 
-int GetRealPath(const std::string &inOriPath, std::string &outRealPath)
+int GetRealPath(const std::string& inOriPath, std::string& outRealPath)
 {
     const unsigned int MAX_PATH_LENGTH = PATH_MAX;
     if (inOriPath.length() > MAX_PATH_LENGTH || MAX_PATH_LENGTH > 0x10000) { // max limit is 64K(0x10000).
@@ -470,27 +472,27 @@ int GetRealPath(const std::string &inOriPath, std::string &outRealPath)
         return -E_INVALID_ARGS;
     }
 
-    char *realPath = new (std::nothrow) char[MAX_PATH_LENGTH + 1];
+    char* realPath = new (std::nothrow) char[MAX_PATH_LENGTH + 1];
     if (realPath == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
     if (memset_s(realPath, MAX_PATH_LENGTH + 1, 0, MAX_PATH_LENGTH + 1) != EOK) {
-        delete []realPath;
+        delete[] realPath;
         return -E_SECUREC_ERROR;
     }
 
     if (realpath(inOriPath.c_str(), realPath) == nullptr) {
         LOGE("[OS] Realpath error:%d.", errno);
-        delete []realPath;
+        delete[] realPath;
         return -E_SYSTEM_API_FAIL;
     }
     outRealPath = std::string(realPath);
-    delete []realPath;
+    delete[] realPath;
     return E_OK;
 }
 
 #ifndef DB_DEBUG_ENV
-int GetCurrentSysTimeInMicrosecond(uint64_t &outTime)
+int GetCurrentSysTimeInMicrosecond(uint64_t& outTime)
 {
     struct timeval rawTime;
     int errCode = gettimeofday(&rawTime, nullptr);
@@ -505,10 +507,10 @@ int GetCurrentSysTimeInMicrosecond(uint64_t &outTime)
 #endif // DB_DEBUG_ENV
 
 namespace {
-    const uint64_t MULTIPLES_BETWEEN_MICROSECONDS_AND_NANOSECONDS = 1000;
+const uint64_t MULTIPLES_BETWEEN_MICROSECONDS_AND_NANOSECONDS = 1000;
 }
 
-int GetMonotonicRelativeTimeInMicrosecond(uint64_t &outTime)
+int GetMonotonicRelativeTimeInMicrosecond(uint64_t& outTime)
 {
     struct timespec rawTime;
     clockid_t clockId = CLOCK_REALTIME;
@@ -528,10 +530,10 @@ int GetMonotonicRelativeTimeInMicrosecond(uint64_t &outTime)
     return E_OK;
 }
 
-static int GetFilePathAttr(const std::string &topPath, const std::string &relativePath,
-                           std::list<FileAttr> &files, bool isNeedAllPath)
+static int GetFilePathAttr(
+    const std::string& topPath, const std::string& relativePath, std::list<FileAttr>& files, bool isNeedAllPath)
 {
-    DIR *dir = opendir(topPath.c_str());
+    DIR* dir = opendir(topPath.c_str());
     if (dir == nullptr) {
         LOGE("Open dir error:%d.", errno);
         return -E_INVALID_PATH;
@@ -540,7 +542,7 @@ static int GetFilePathAttr(const std::string &topPath, const std::string &relati
     std::string fileAbsName;
     int errCode = E_OK;
     FileAttr file;
-    for (struct dirent *fileDirInfo = readdir(dir); fileDirInfo != nullptr; fileDirInfo = readdir(dir)) {
+    for (struct dirent* fileDirInfo = readdir(dir); fileDirInfo != nullptr; fileDirInfo = readdir(dir)) {
         switch (fileDirInfo->d_type) {
             case DT_REG:
                 file.fileType = FILE;
@@ -580,12 +582,12 @@ static int GetFilePathAttr(const std::string &topPath, const std::string &relati
     return errCode;
 }
 
-int GetFileAttrFromPath(const std::string &filePath, std::list<FileAttr> &files, bool isNeedAllPath)
+int GetFileAttrFromPath(const std::string& filePath, std::list<FileAttr>& files, bool isNeedAllPath)
 {
     return GetFilePathAttr(filePath, std::string(), files, isNeedAllPath);
 }
 
-int GetFilePermissions(const std::string &fileName, uint32_t &permissions)
+int GetFilePermissions(const std::string& fileName, uint32_t& permissions)
 {
     struct stat fileStat;
     int errCode = stat(fileName.c_str(), &fileStat);
@@ -598,7 +600,7 @@ int GetFilePermissions(const std::string &fileName, uint32_t &permissions)
     return E_OK;
 }
 
-int SetFilePermissions(const std::string &fileName, uint32_t permissions)
+int SetFilePermissions(const std::string& fileName, uint32_t permissions)
 {
     if (permissions > (S_IRWXU | S_IRWXG | S_IRWXO)) {
         return -E_INVALID_ARGS;
@@ -611,9 +613,9 @@ int SetFilePermissions(const std::string &fileName, uint32_t permissions)
     return E_OK;
 }
 
-int OpenFile(const std::string &fileName, FileHandle *&fileHandle)
+int OpenFile(const std::string& fileName, FileHandle*& fileHandle)
 {
-    fileHandle = new (std::nothrow)FileHandle;
+    fileHandle = new (std::nothrow) FileHandle;
     if (fileHandle == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
@@ -627,7 +629,7 @@ int OpenFile(const std::string &fileName, FileHandle *&fileHandle)
     return E_OK;
 }
 
-int CloseFile(FileHandle *fileHandle)
+int CloseFile(FileHandle* fileHandle)
 {
     if (fileHandle == nullptr || fileHandle->handle == -1) {
         LOGI("[CloseFile] file handle is invalid!");
@@ -641,7 +643,7 @@ int CloseFile(FileHandle *fileHandle)
     return E_OK;
 }
 
-int FileLock(const FileHandle *fileHandle, bool isBlock)
+int FileLock(const FileHandle* fileHandle, bool isBlock)
 {
     if (fileHandle == nullptr) {
         return -E_INVALID_ARGS;
@@ -666,7 +668,7 @@ int FileLock(const FileHandle *fileHandle, bool isBlock)
     return E_OK;
 }
 
-int FileUnlock(FileHandle *fileHandle)
+int FileUnlock(FileHandle* fileHandle)
 {
     if (fileHandle == nullptr || fileHandle->handle == -1) {
         LOGI("[FileUnlock] file handle is invalid!");

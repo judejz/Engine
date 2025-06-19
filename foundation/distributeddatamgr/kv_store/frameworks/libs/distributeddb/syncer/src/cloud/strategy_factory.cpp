@@ -19,8 +19,8 @@
 #include "strategy_factory.h"
 
 namespace DistributedDB {
-std::shared_ptr<CloudSyncStrategy> StrategyFactory::BuildSyncStrategy(SyncMode mode,
-    SingleVerConflictResolvePolicy policy)
+std::shared_ptr<CloudSyncStrategy> StrategyFactory::BuildSyncStrategy(
+    SyncMode mode, SingleVerConflictResolvePolicy policy)
 {
     std::shared_ptr<CloudSyncStrategy> strategy;
     switch (mode) {
@@ -40,4 +40,4 @@ std::shared_ptr<CloudSyncStrategy> StrategyFactory::BuildSyncStrategy(SyncMode m
     strategy->SetConflictResolvePolicy(policy);
     return strategy;
 }
-}
+} // namespace DistributedDB

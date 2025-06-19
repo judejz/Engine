@@ -38,7 +38,7 @@ public:
     inline static constexpr TaskId INVALID_TASK_ID = static_cast<uint64_t>(0l);
     inline static constexpr Duration INVALID_INTERVAL = std::chrono::milliseconds(0);
     inline static constexpr uint64_t UNLIMITED_TIMES = std::numeric_limits<uint64_t>::max();
-    TaskScheduler(size_t capacity, const std::string &name)
+    TaskScheduler(size_t capacity, const std::string& name)
     {
         capacity_ = capacity;
         isRunning_ = true;
@@ -50,7 +50,7 @@ public:
             Loop();
         });
     }
-    TaskScheduler(const std::string &name) : TaskScheduler(std::numeric_limits<size_t>::max(), name) {}
+    TaskScheduler(const std::string& name) : TaskScheduler(std::numeric_limits<size_t>::max(), name) {}
     TaskScheduler(size_t capacity = std::numeric_limits<size_t>::max()) : TaskScheduler(capacity, "") {}
     ~TaskScheduler()
     {
@@ -60,7 +60,7 @@ public:
         thread_->join();
     }
     // execute task at specific time
-    TaskId At(const Time &begin, Task task, Duration interval = INVALID_INTERVAL, uint64_t times = UNLIMITED_TIMES)
+    TaskId At(const Time& begin, Task task, Duration interval = INVALID_INTERVAL, uint64_t times = UNLIMITED_TIMES)
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
         if (tasks_.size() >= capacity_) {
@@ -71,14 +71,14 @@ public:
         innerTask.taskId = GenTaskId();
         innerTask.interval = interval;
         innerTask.exec = std::move(task);
-        auto it = tasks_.insert({ begin, innerTask});
+        auto it = tasks_.insert({ begin, innerTask });
         if (it == tasks_.begin()) {
             condition_.notify_one();
         }
         indexes_[innerTask.taskId] = it;
         return innerTask.taskId;
     }
-    TaskId Reset(TaskId taskId, const Duration &interval)
+    TaskId Reset(TaskId taskId, const Duration& interval)
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
         if (running_.taskId == taskId && running_.interval != INVALID_INTERVAL) {
@@ -89,7 +89,7 @@ public:
         if (index == indexes_.end()) {
             return INVALID_TASK_ID;
         }
-        auto &innerTask = index->second->second;
+        auto& innerTask = index->second->second;
         if (innerTask.interval != INVALID_INTERVAL) {
             innerTask.interval = interval;
         }
@@ -116,9 +116,7 @@ public:
     void Remove(TaskId taskId, bool wait = false)
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
-        cond_.wait(lock, [this, taskId, wait]() {
-            return (!wait || running_.taskId != taskId);
-        });
+        cond_.wait(lock, [this, taskId, wait]() { return (!wait || running_.taskId != taskId); });
         auto index = indexes_.find(taskId);
         if (index == indexes_.end()) {
             return;
@@ -141,6 +139,7 @@ public:
     {
         return At(std::chrono::steady_clock::now(), std::move(task));
     }
+
 private:
     struct InnerTask {
         TaskId taskId = INVALID_TASK_ID;
@@ -154,9 +153,7 @@ private:
             std::function<void()> exec;
             {
                 std::unique_lock<decltype(mutex_)> lock(mutex_);
-                condition_.wait(lock, [this] {
-                    return !tasks_.empty();
-                });
+                condition_.wait(lock, [this] { return !tasks_.empty(); });
                 if (tasks_.begin()->first > std::chrono::steady_clock::now()) {
                     auto time = tasks_.begin()->first;
                     condition_.wait_until(lock, time);

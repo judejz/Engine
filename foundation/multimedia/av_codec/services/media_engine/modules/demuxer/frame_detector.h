@@ -21,10 +21,7 @@
 
 namespace OHOS {
 namespace Media {
-enum class CodeType {
-    H264,
-    H265
-};
+enum class CodeType { H264, H265 };
 
 class FrameDetector {
 public:
@@ -46,9 +43,12 @@ private:
     virtual bool IsPPS(uint8_t nalType) = 0;
     virtual bool IsVCL(uint8_t nalType) = 0;
     virtual bool IsIDR(uint8_t nalType) = 0;
-    virtual bool IsPrefixSEI(uint8_t nalType) { return false; }
+    virtual bool IsPrefixSEI(uint8_t nalType)
+    {
+        return false;
+    }
 
-    static constexpr uint8_t START_CODE[] = {0, 0, 1};
+    static constexpr uint8_t START_CODE[] = { 0, 0, 1 };
     static constexpr size_t START_CODE_LEN = sizeof(START_CODE);
 };
 

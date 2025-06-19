@@ -33,7 +33,7 @@ public:
 
     void OnChange() override {}
 
-    void OnChangePreferences(const std::string &key) override
+    void OnChangePreferences(const std::string& key) override
     {
         std::shared_ptr<PreferencesObserver> sharedPreferencesObserver = preferencesObserver_.lock();
         if (sharedPreferencesObserver != nullptr) {

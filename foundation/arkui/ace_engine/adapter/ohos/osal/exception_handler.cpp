@@ -41,13 +41,10 @@ static void KillApplicationByUid()
     }
 }
 
-void ExceptionHandler::HandleJsException(
-    const std::string& exceptionMsg, const JsErrorObject& errorInfo)
+void ExceptionHandler::HandleJsException(const std::string& exceptionMsg, const JsErrorObject& errorInfo)
 {
     AppExecFwk::ErrorObject errorObject = {
-        .name = errorInfo.name,
-        .message = errorInfo.message,
-        .stack = errorInfo.stack
+        .name = errorInfo.name, .message = errorInfo.message, .stack = errorInfo.stack
     };
     auto hasErrorObserver = AppExecFwk::ApplicationDataManager::GetInstance().NotifyUnhandledException(exceptionMsg);
     auto isNotifySuccess = AppExecFwk::ApplicationDataManager::GetInstance().NotifyExceptionObject(errorObject);

@@ -27,18 +27,17 @@ namespace OHOS {
 namespace MediaAVCodec {
 int AVMuxerDemo::DoWriteSample(uint32_t trackIndex, std::shared_ptr<AVBuffer> sample)
 {
-    if (avmuxer_ != nullptr &&
-        avmuxer_->WriteSample(trackIndex, sample) == AVCS_ERR_OK) {
+    if (avmuxer_ != nullptr && avmuxer_->WriteSample(trackIndex, sample) == AVCS_ERR_OK) {
         return 0;
     }
     return -1;
 }
 
-int AVMuxerDemo::DoAddTrack(int32_t &trackIndex, std::shared_ptr<Meta> trackDesc)
+int AVMuxerDemo::DoAddTrack(int32_t& trackIndex, std::shared_ptr<Meta> trackDesc)
 {
     int ret;
     if ((ret = avmuxer_->AddTrack(trackIndex, trackDesc)) != AVCS_ERR_OK) {
-        std::cout<<"AVMuxerDemo::DoAddTrack failed! ret:"<<ret<<std::endl;
+        std::cout << "AVMuxerDemo::DoAddTrack failed! ret:" << ret << std::endl;
         return -1;
     }
     return 0;
@@ -46,11 +45,11 @@ int AVMuxerDemo::DoAddTrack(int32_t &trackIndex, std::shared_ptr<Meta> trackDesc
 
 sptr<AVBufferQueueProducer> AVMuxerDemo::DoGetInputBufferQueue(uint32_t trackIndex)
 {
-    std::cout<<"AVMuxerDemo::DoGetInputBufferQueue "<<trackIndex<<std::endl;
+    std::cout << "AVMuxerDemo::DoGetInputBufferQueue " << trackIndex << std::endl;
     return avmuxer_->GetInputBufferQueue(trackIndex);
 }
 
-void AVMuxerDemo::DoRunMuxer(const std::string &runMode)
+void AVMuxerDemo::DoRunMuxer(const std::string& runMode)
 {
     std::string outFileName = GetOutputFileName("inner_mux_" + runMode);
     outFd_ = open(outFileName.c_str(), O_CREAT | O_RDWR | O_TRUNC, S_IRUSR | S_IWUSR);
@@ -58,7 +57,7 @@ void AVMuxerDemo::DoRunMuxer(const std::string &runMode)
         std::cout << "Open file failed! filePath is: " << outFileName << std::endl;
         return;
     }
-    std::cout<<"==== open success! =====\noutputFileName: "<<outFileName<<"\n============"<<std::endl;
+    std::cout << "==== open success! =====\noutputFileName: " << outFileName << "\n============" << std::endl;
     long long testTimeStart = GetTimestamp();
     avmuxer_ = AVMuxerFactory::CreateAVMuxer(outFd_, outputFormat_);
     if (avmuxer_ == nullptr) {
@@ -82,7 +81,7 @@ void AVMuxerDemo::DoRunMuxer(const std::string &runMode)
 
     WriteCoverSample();
 
-    std::cout<<"AVMuxerDemo::DoRunMuxer runMode is : "<<runMode<<std::endl;
+    std::cout << "AVMuxerDemo::DoRunMuxer runMode is : " << runMode << std::endl;
     if (runMode.compare(RUN_NORMAL) == 0) {
         WriteTrackSample();
     } else if (runMode.compare(RUN_MUL_THREAD) == 0) {
@@ -129,8 +128,8 @@ void AVMuxerDemo::SetParameter()
     param->Set<Tag::MEDIA_ALBUM_ARTIST>("ohos muxer");
     param->Set<Tag::MEDIA_COPYRIGHT>("ohos muxer");
     if (avmuxer_->SetParameter(param) != AVCS_ERR_OK) {
-        std::cout<<"set parameter failed!"<<std::endl;
+        std::cout << "set parameter failed!" << std::endl;
     }
 }
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

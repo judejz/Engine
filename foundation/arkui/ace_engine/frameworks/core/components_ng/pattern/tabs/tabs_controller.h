@@ -101,5 +101,5 @@ private:
     SetTabBarOpacityFunc setTabBarOpacityImpl_;
 };
 
-} // namespace OHOS::ACE
+} // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TABS_CONTROLLER_H

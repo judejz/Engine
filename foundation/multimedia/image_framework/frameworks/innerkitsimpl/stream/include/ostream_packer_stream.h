@@ -24,16 +24,16 @@ namespace OHOS {
 namespace Media {
 class OstreamPackerStream : public PackerStream {
 public:
-    explicit OstreamPackerStream(std::ostream &outputStream);
+    explicit OstreamPackerStream(std::ostream& outputStream);
     ~OstreamPackerStream() = default;
-    bool Write(const uint8_t *buffer, uint32_t size) override;
+    bool Write(const uint8_t* buffer, uint32_t size) override;
     void Flush() override;
     int64_t BytesWritten() override;
     ImagePlugin::OutputStreamType GetType() override;
 
 private:
     DISALLOW_COPY(OstreamPackerStream);
-    std::ostream *outputStream_ = nullptr;
+    std::ostream* outputStream_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

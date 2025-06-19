@@ -21,38 +21,37 @@
 namespace OHOS::CloudData {
 using namespace OHOS::Rdb;
 
-#define IPC_SEND(code, reply, ...)                                          \
-({                                                                          \
-    int32_t __status = SUCCESS;                                             \
-    do {                                                                    \
-        MessageParcel request;                                              \
-        if (!request.WriteInterfaceToken(GetDescriptor())) {                \
-            __status = IPC_PARCEL_ERROR;                                    \
-            break;                                                          \
-        }                                                                   \
-        if (!ITypesUtil::Marshal(request, ##__VA_ARGS__)) {                 \
-            __status = IPC_PARCEL_ERROR;                                    \
-            break;                                                          \
-        }                                                                   \
-        MessageOption option;                                               \
-        auto result = remote_->SendRequest((code), request, reply, option); \
-        if (result != 0) {                                                  \
-            __status = IPC_ERROR;                                           \
-            break;                                                          \
-        }                                                                   \
-                                                                            \
-        ITypesUtil::Unmarshal(reply, __status);                             \
-    } while (0);                                                            \
-    __status;                                                               \
-})
+#define IPC_SEND(code, reply, ...)                                              \
+    ({                                                                          \
+        int32_t __status = SUCCESS;                                             \
+        do {                                                                    \
+            MessageParcel request;                                              \
+            if (!request.WriteInterfaceToken(GetDescriptor())) {                \
+                __status = IPC_PARCEL_ERROR;                                    \
+                break;                                                          \
+            }                                                                   \
+            if (!ITypesUtil::Marshal(request, ##__VA_ARGS__)) {                 \
+                __status = IPC_PARCEL_ERROR;                                    \
+                break;                                                          \
+            }                                                                   \
+            MessageOption option;                                               \
+            auto result = remote_->SendRequest((code), request, reply, option); \
+            if (result != 0) {                                                  \
+                __status = IPC_ERROR;                                           \
+                break;                                                          \
+            }                                                                   \
+                                                                                \
+            ITypesUtil::Unmarshal(reply, __status);                             \
+        } while (0);                                                            \
+        __status;                                                               \
+    })
 
-CloudServiceProxy::CloudServiceProxy(const sptr<IRemoteObject> &object)
-    : IRemoteProxy<ICloudService>(object)
+CloudServiceProxy::CloudServiceProxy(const sptr<IRemoteObject>& object) : IRemoteProxy<ICloudService>(object)
 {
     remote_ = Remote();
 }
 
-int32_t CloudServiceProxy::EnableCloud(const std::string &id, const std::map<std::string, int32_t> &switches)
+int32_t CloudServiceProxy::EnableCloud(const std::string& id, const std::map<std::string, int32_t>& switches)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_ENABLE_CLOUD, reply, id, switches);
@@ -62,7 +61,7 @@ int32_t CloudServiceProxy::EnableCloud(const std::string &id, const std::map<std
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::DisableCloud(const std::string &id)
+int32_t CloudServiceProxy::DisableCloud(const std::string& id)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_DISABLE_CLOUD, reply, id);
@@ -72,18 +71,18 @@ int32_t CloudServiceProxy::DisableCloud(const std::string &id)
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::ChangeAppSwitch(const std::string &id, const std::string &bundleName, int32_t appSwitch)
+int32_t CloudServiceProxy::ChangeAppSwitch(const std::string& id, const std::string& bundleName, int32_t appSwitch)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_CHANGE_APP_SWITCH, reply, id, bundleName, appSwitch);
     if (status != SUCCESS) {
-        LOG_ERROR("status:0x%{public}x id:%{public}.6s bundleName:%{public}s switch:%{public}d",
-            status, id.c_str(), bundleName.c_str(), appSwitch);
+        LOG_ERROR("status:0x%{public}x id:%{public}.6s bundleName:%{public}s switch:%{public}d", status, id.c_str(),
+            bundleName.c_str(), appSwitch);
     }
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::Clean(const std::string &id, const std::map<std::string, int32_t> &actions)
+int32_t CloudServiceProxy::Clean(const std::string& id, const std::map<std::string, int32_t>& actions)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_CLEAN, reply, id, actions);
@@ -93,7 +92,7 @@ int32_t CloudServiceProxy::Clean(const std::string &id, const std::map<std::stri
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::NotifyDataChange(const std::string &id, const std::string &bundleName)
+int32_t CloudServiceProxy::NotifyDataChange(const std::string& id, const std::string& bundleName)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_NOTIFY_DATA_CHANGE, reply, id, bundleName);
@@ -103,7 +102,7 @@ int32_t CloudServiceProxy::NotifyDataChange(const std::string &id, const std::st
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::SetGlobalCloudStrategy(Strategy strategy, const std::vector<CommonType::Value> &values)
+int32_t CloudServiceProxy::SetGlobalCloudStrategy(Strategy strategy, const std::vector<CommonType::Value>& values)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_SET_GLOBAL_CLOUD_STRATEGY, reply, strategy, values);
@@ -115,8 +114,8 @@ int32_t CloudServiceProxy::SetGlobalCloudStrategy(Strategy strategy, const std::
 }
 
 std::pair<int32_t, std::vector<NativeRdb::ValuesBucket>> CloudServiceProxy::AllocResourceAndShare(
-    const std::string &storeId, const DistributedRdb::PredicatesMemo &predicates,
-    const std::vector<std::string> &columns, const std::vector<Participant> &participants)
+    const std::string& storeId, const DistributedRdb::PredicatesMemo& predicates,
+    const std::vector<std::string>& columns, const std::vector<Participant>& participants)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_ALLOC_RESOURCE_AND_SHARE, reply, storeId, predicates, columns, participants);
@@ -128,7 +127,7 @@ std::pair<int32_t, std::vector<NativeRdb::ValuesBucket>> CloudServiceProxy::Allo
     return { static_cast<Status>(status), valueBuckets };
 }
 
-int32_t CloudServiceProxy::NotifyDataChange(const std::string &eventId, const std::string &extraData, int32_t userId)
+int32_t CloudServiceProxy::NotifyDataChange(const std::string& eventId, const std::string& extraData, int32_t userId)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_NOTIFY_DATA_CHANGE_EXT, reply, eventId, extraData, userId);
@@ -139,47 +138,45 @@ int32_t CloudServiceProxy::NotifyDataChange(const std::string &eventId, const st
     return static_cast<Status>(status);
 }
 
-std::pair<int32_t, std::map<std::string, StatisticInfos>> CloudServiceProxy::QueryStatistics(const std::string &id,
-    const std::string &bundleName, const std::string &storeId)
+std::pair<int32_t, std::map<std::string, StatisticInfos>> CloudServiceProxy::QueryStatistics(
+    const std::string& id, const std::string& bundleName, const std::string& storeId)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_QUERY_STATISTICS, reply, id, bundleName, storeId);
     if (status != SUCCESS) {
-        LOG_ERROR("status:0x%{public}x bundleName:%{public}.6s storeId:%{public}.6s", status, id.c_str(),
-            storeId.c_str());
+        LOG_ERROR(
+            "status:0x%{public}x bundleName:%{public}.6s storeId:%{public}.6s", status, id.c_str(), storeId.c_str());
     }
     std::map<std::string, StatisticInfos> infos;
     ITypesUtil::Unmarshal(reply, infos);
     return { status, infos };
 }
 
-int32_t CloudServiceProxy::Share(
-    const std::string &sharingRes, const Participants &participants, Results &results)
+int32_t CloudServiceProxy::Share(const std::string& sharingRes, const Participants& participants, Results& results)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_SHARE, reply, sharingRes, participants);
     if (status != SUCCESS) {
-        LOG_ERROR("status:0x%{public}x sharingRes:%{public}.6s participants:%{public}zu",
-            status, sharingRes.c_str(), participants.size());
+        LOG_ERROR("status:0x%{public}x sharingRes:%{public}.6s participants:%{public}zu", status, sharingRes.c_str(),
+            participants.size());
     }
     ITypesUtil::Unmarshal(reply, results);
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::Unshare(
-    const std::string &sharingRes, const Participants &participants, Results &results)
+int32_t CloudServiceProxy::Unshare(const std::string& sharingRes, const Participants& participants, Results& results)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_UNSHARE, reply, sharingRes, participants);
     if (status != SUCCESS) {
-        LOG_ERROR("status:0x%{public}x sharingRes:%{public}.6s participants:%{public}zu",
-            status, sharingRes.c_str(), participants.size());
+        LOG_ERROR("status:0x%{public}x sharingRes:%{public}.6s participants:%{public}zu", status, sharingRes.c_str(),
+            participants.size());
     }
     ITypesUtil::Unmarshal(reply, results);
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::Exit(const std::string &sharingRes, std::pair<int32_t, std::string> &result)
+int32_t CloudServiceProxy::Exit(const std::string& sharingRes, std::pair<int32_t, std::string>& result)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_EXIT, reply, sharingRes);
@@ -191,19 +188,19 @@ int32_t CloudServiceProxy::Exit(const std::string &sharingRes, std::pair<int32_t
 }
 
 int32_t CloudServiceProxy::ChangePrivilege(
-    const std::string &sharingRes, const Participants &participants, Results &results)
+    const std::string& sharingRes, const Participants& participants, Results& results)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_CHANGE_PRIVILEGE, reply, sharingRes, participants);
     if (status != SUCCESS) {
-        LOG_ERROR("status:0x%{public}x sharingRes:%{public}.6s participants:%{public}zu",
-            status, sharingRes.c_str(), participants.size());
+        LOG_ERROR("status:0x%{public}x sharingRes:%{public}.6s participants:%{public}zu", status, sharingRes.c_str(),
+            participants.size());
     }
     ITypesUtil::Unmarshal(reply, results);
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::Query(const std::string &sharingRes, QueryResults &results)
+int32_t CloudServiceProxy::Query(const std::string& sharingRes, QueryResults& results)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_QUERY, reply, sharingRes);
@@ -214,8 +211,7 @@ int32_t CloudServiceProxy::Query(const std::string &sharingRes, QueryResults &re
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::QueryByInvitation(
-    const std::string &invitation, QueryResults &results)
+int32_t CloudServiceProxy::QueryByInvitation(const std::string& invitation, QueryResults& results)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_QUERY_BY_INVITATION, reply, invitation);
@@ -226,8 +222,8 @@ int32_t CloudServiceProxy::QueryByInvitation(
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::ConfirmInvitation(const std::string &invitation,
-    int32_t confirmation, std::tuple<int32_t, std::string, std::string> &result)
+int32_t CloudServiceProxy::ConfirmInvitation(
+    const std::string& invitation, int32_t confirmation, std::tuple<int32_t, std::string, std::string>& result)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_CONFIRM_INVITATION, reply, invitation, confirmation);
@@ -238,8 +234,8 @@ int32_t CloudServiceProxy::ConfirmInvitation(const std::string &invitation,
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::ChangeConfirmation(const std::string &sharingRes,
-    int32_t confirmation, std::pair<int32_t, std::string> &result)
+int32_t CloudServiceProxy::ChangeConfirmation(
+    const std::string& sharingRes, int32_t confirmation, std::pair<int32_t, std::string>& result)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_CHANGE_CONFIRMATION, reply, sharingRes, confirmation);
@@ -250,7 +246,7 @@ int32_t CloudServiceProxy::ChangeConfirmation(const std::string &sharingRes,
     return static_cast<Status>(status);
 }
 
-int32_t CloudServiceProxy::SetCloudStrategy(Strategy strategy, const std::vector<CommonType::Value> &values)
+int32_t CloudServiceProxy::SetCloudStrategy(Strategy strategy, const std::vector<CommonType::Value>& values)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_SET_CLOUD_STRATEGY, reply, strategy, values);
@@ -262,7 +258,7 @@ int32_t CloudServiceProxy::SetCloudStrategy(Strategy strategy, const std::vector
 }
 
 std::pair<int32_t, QueryLastResults> CloudServiceProxy::QueryLastSyncInfo(
-    const std::string &id, const std::string &bundleName, const std::string &storeId)
+    const std::string& id, const std::string& bundleName, const std::string& storeId)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(TRANS_QUERY_LAST_SYNC_INFO, reply, id, bundleName, storeId);

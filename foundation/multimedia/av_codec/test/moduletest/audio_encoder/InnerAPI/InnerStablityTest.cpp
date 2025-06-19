@@ -34,23 +34,23 @@ using namespace OHOS;
 using namespace OHOS::MediaAVCodec;
 
 namespace {
-    class InnerStablityTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class InnerStablityTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void InnerStablityTest::SetUpTestCase() {}
-    void InnerStablityTest::TearDownTestCase() {}
-    void InnerStablityTest::SetUp() {}
-    void InnerStablityTest::TearDown() {}
-    constexpr int RUN_TIMES = 100000;
-    constexpr int RUN_TIME = 12 * 3600;
-    string inputFilePath = "/data/audioIn.mp3";
-    string outputFilePath = "/data/audioOut.pcm";
-}
+void InnerStablityTest::SetUpTestCase() {}
+void InnerStablityTest::TearDownTestCase() {}
+void InnerStablityTest::SetUp() {}
+void InnerStablityTest::TearDown() {}
+constexpr int RUN_TIMES = 100000;
+constexpr int RUN_TIME = 12 * 3600;
+string inputFilePath = "/data/audioIn.mp3";
+string outputFilePath = "/data/audioOut.pcm";
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_001
@@ -64,8 +64,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_001, TestSize
     ASSERT_NE(nullptr, encoderDemo);
     string mimeType[] = { "audio/mp4a-latm", "audio/flac" };
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         int typeIndex = rand() % 4;
         encoderDemo->InnerCreateByMime(mimeType[typeIndex].c_str());
         cout << "run time is: " << i << endl;
@@ -85,8 +84,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_002, TestSize
     srand(time(nullptr) * 10);
     AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     ASSERT_NE(nullptr, encoderDemo);
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         encoderDemo->InnerCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
         cout << "run time is: " << i << endl;
         encoderDemo->InnerDestroy();
@@ -115,8 +113,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_003, TestSize
 
     encoderDemo->InnerConfigure(format);
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         int32_t ret = encoderDemo->InnerPrepare();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
@@ -125,7 +122,6 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_003, TestSize
 
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_004
@@ -153,8 +149,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_004, TestSize
     encoderDemo->InnerConfigure(format);
     encoderDemo->InnerPrepare();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = encoderDemo->InnerStart();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
@@ -191,8 +186,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_005, TestSize
     encoderDemo->InnerPrepare();
     encoderDemo->InnerStart();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = encoderDemo->InnerStop();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
@@ -201,7 +195,6 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_005, TestSize
 
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_006
@@ -231,8 +224,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_006, TestSize
     encoderDemo->InnerStart();
     encoderDemo->InnerStop();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = encoderDemo->InnerDestroy();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
@@ -267,8 +259,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_007, TestSize
     encoderDemo->InnerPrepare();
     encoderDemo->InnerStart();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = encoderDemo->InnerReset();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
@@ -303,8 +294,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_008, TestSize
     encoderDemo->InnerPrepare();
     encoderDemo->InnerStart();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = encoderDemo->InnerFlush();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
@@ -339,8 +329,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_009, TestSize
     encoderDemo->InnerPrepare();
     encoderDemo->InnerStart();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = encoderDemo->InnerRelease();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
@@ -360,8 +349,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_010, TestSize
     ASSERT_NE(startTime, -1);
     time_t curTime = startTime;
 
-    while (difftime(curTime, startTime) < RUN_TIME)
-    {
+    while (difftime(curTime, startTime) < RUN_TIME) {
         cout << "run time: " << difftime(curTime, startTime) << " seconds" << endl;
         inputFilePath = "f32le_44100_1_dayuhaitang.pcm";
         outputFilePath = "FUNCTION_010_stability.aac";
@@ -394,8 +382,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_ENCODER_STABILITY_011, TestSize
     ASSERT_NE(startTime, -1);
     time_t curTime = startTime;
 
-    while (difftime(curTime, startTime) < RUN_TIME)
-    {
+    while (difftime(curTime, startTime) < RUN_TIME) {
         cout << "run time: " << difftime(curTime, startTime) << " seconds" << endl;
         inputFilePath = "s16_44100_2_dayuhaitang.pcm";
         outputFilePath = "FUNCTION_011_stability.flac";

@@ -26,10 +26,7 @@
 
 namespace OHOS {
 namespace MMI {
-enum RES_STATUS : uint8_t {
-    REG_STATUS_NOT_SYNC = 0,
-    REG_STATUS_SYNCED = 1
-};
+enum RES_STATUS : uint8_t { REG_STATUS_NOT_SYNC = 0, REG_STATUS_SYNCED = 1 };
 
 class MultimodalEventHandler final {
     DECLARE_SINGLETON(MultimodalEventHandler);

@@ -21,6 +21,6 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIColumnSplitModifier* GetColumnSplitModifier();
 const CJUIColumnSplitModifier* GetCJUIColumnSplitModifier();
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_COLUMN_SPLIT_MODIFIER_H

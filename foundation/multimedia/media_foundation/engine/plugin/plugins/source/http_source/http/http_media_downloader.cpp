@@ -23,15 +23,15 @@ namespace HttpPlugin {
 namespace {
 #ifdef OHOS_LITE
 constexpr int RING_BUFFER_SIZE = 5 * 48 * 1024;
-constexpr int WATER_LINE = RING_BUFFER_SIZE / 30; //30  WATER_LINE:8192
+constexpr int WATER_LINE = RING_BUFFER_SIZE / 30; // 30  WATER_LINE:8192
 #else
 constexpr int RING_BUFFER_SIZE = 5 * 1024 * 1024;
 constexpr int WATER_LINE = 8192; //  WATER_LINE:8192
 #endif
-}
+} // namespace
 
-HttpMediaDownloader::HttpMediaDownloader() noexcept : buffer_(std::make_shared<RingBuffer>(RING_BUFFER_SIZE)),
-                                                      downloader_(std::make_shared<Downloader>("http"))
+HttpMediaDownloader::HttpMediaDownloader() noexcept
+    : buffer_(std::make_shared<RingBuffer>(RING_BUFFER_SIZE)), downloader_(std::make_shared<Downloader>("http"))
 {
     buffer_->Init();
 }
@@ -45,11 +45,11 @@ HttpMediaDownloader::~HttpMediaDownloader()
 bool HttpMediaDownloader::Open(const std::string& url)
 {
     MEDIA_LOG_I("Open download " PUBLIC_LOG_S, url.c_str());
-    auto saveData =  [this] (uint8_t*&& data, uint32_t&& len) {
+    auto saveData = [this](uint8_t*&& data, uint32_t&& len) {
         return SaveData(std::forward<decltype(data)>(data), std::forward<decltype(len)>(len));
     };
     FALSE_RETURN_V(statusCallback_ != nullptr, false);
-    auto realStatusCallback = [this] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+    auto realStatusCallback = [this](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
                                   std::shared_ptr<DownloadRequest>& request) {
         statusCallback_(status, downloader_, std::forward<decltype(request)>(request));
     };
@@ -82,8 +82,8 @@ void HttpMediaDownloader::Resume()
     cvReadWrite_.NotifyOne();
 }
 
-bool HttpMediaDownloader::Read(unsigned char* buff, unsigned int wantReadLength,
-                               unsigned int& realReadLength, bool& isEos)
+bool HttpMediaDownloader::Read(
+    unsigned char* buff, unsigned int wantReadLength, unsigned int& realReadLength, bool& isEos)
 {
     FALSE_RETURN_V(buffer_ != nullptr, false);
     isEos = false;
@@ -91,8 +91,8 @@ bool HttpMediaDownloader::Read(unsigned char* buff, unsigned int wantReadLength,
         isEos = downloadRequest_->IsEos();
         bool isClosed = downloadRequest_->IsClosed();
         if (isEos || isClosed) {
-            MEDIA_LOG_D("HttpMediaDownloader read return, isEos: " PUBLIC_LOG_D32 ", isClosed: "
-                PUBLIC_LOG_D32, isEos, isClosed);
+            MEDIA_LOG_D("HttpMediaDownloader read return, isEos: " PUBLIC_LOG_D32 ", isClosed: " PUBLIC_LOG_D32, isEos,
+                isClosed);
             realReadLength = 0;
             return false;
         }
@@ -107,8 +107,8 @@ bool HttpMediaDownloader::Read(unsigned char* buff, unsigned int wantReadLength,
         });
     }
     realReadLength = buffer_->ReadBuffer(buff, wantReadLength, 2); // wait 2 times
-    MEDIA_LOG_D("Read: wantReadLength " PUBLIC_LOG_D32 ", realReadLength " PUBLIC_LOG_D32 ", isEos "
-                PUBLIC_LOG_D32, wantReadLength, realReadLength, isEos);
+    MEDIA_LOG_D("Read: wantReadLength " PUBLIC_LOG_D32 ", realReadLength " PUBLIC_LOG_D32 ", isEos " PUBLIC_LOG_D32,
+        wantReadLength, realReadLength, isEos);
     return true;
 }
 
@@ -167,24 +167,24 @@ bool HttpMediaDownloader::SaveData(uint8_t* data, uint32_t len)
     cvReadWrite_.NotifyOne();
     size_t bufferSize = buffer_->GetSize();
     double ratio = (static_cast<double>(bufferSize)) / RING_BUFFER_SIZE;
-    if ((bufferSize >= WATER_LINE ||
-        bufferSize >= downloadRequest_->GetFileContentLength() / 2) && !aboveWaterline_) { // 2
+    if ((bufferSize >= WATER_LINE || bufferSize >= downloadRequest_->GetFileContentLength() / 2) &&
+        !aboveWaterline_) { // 2
         aboveWaterline_ = true;
         MEDIA_LOG_I("Send http aboveWaterline event, ringbuffer ratio " PUBLIC_LOG_F, ratio);
         if (callback_ != nullptr) {
-            callback_->OnEvent({PluginEventType::ABOVE_LOW_WATERLINE, {ratio}, "http"});
+            callback_->OnEvent({ PluginEventType::ABOVE_LOW_WATERLINE, { ratio }, "http" });
         }
         startedPlayStatus_ = true;
     } else if (bufferSize < WATER_LINE && aboveWaterline_) {
         aboveWaterline_ = false;
         MEDIA_LOG_I("Send http belowWaterline event, ringbuffer ratio " PUBLIC_LOG_F, ratio);
         if (callback_ != nullptr) {
-            callback_->OnEvent({PluginEventType::BELOW_LOW_WATERLINE, {ratio}, "http"});
+            callback_->OnEvent({ PluginEventType::BELOW_LOW_WATERLINE, { ratio }, "http" });
         }
     }
     return true;
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

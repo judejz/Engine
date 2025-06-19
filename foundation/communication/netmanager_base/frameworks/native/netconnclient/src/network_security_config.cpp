@@ -60,7 +60,7 @@ const std::string LIB_LOAD_PATH = "/system/lib64/platformsdk/libnet_bundle_utils
 const std::string LIB_LOAD_PATH = "/system/lib/platformsdk/libnet_bundle_utils.z.so";
 #endif
 
-using GetNetBundleClass = INetBundle *(*)();
+using GetNetBundleClass = INetBundle* (*)();
 
 NetworkSecurityConfig::NetworkSecurityConfig()
 {
@@ -73,13 +73,13 @@ NetworkSecurityConfig::NetworkSecurityConfig()
 
 NetworkSecurityConfig::~NetworkSecurityConfig() {}
 
-NetworkSecurityConfig &NetworkSecurityConfig::GetInstance()
+NetworkSecurityConfig& NetworkSecurityConfig::GetInstance()
 {
     static NetworkSecurityConfig gInstance;
     return gInstance;
 }
 
-bool NetworkSecurityConfig::IsCACertFileName(const char *fileName)
+bool NetworkSecurityConfig::IsCACertFileName(const char* fileName)
 {
     std::string str;
     auto ext = strrchr(fileName, '.');
@@ -87,22 +87,22 @@ bool NetworkSecurityConfig::IsCACertFileName(const char *fileName)
         str = ext + 1;
     }
 
-    for (auto &c : str) {
+    for (auto& c : str) {
         c = tolower(c);
     }
 
     return (str == "pem" || str == "crt");
 }
 
-void NetworkSecurityConfig::GetCAFilesFromPath(const std::string caPath, std::vector<std::string> &caFiles)
+void NetworkSecurityConfig::GetCAFilesFromPath(const std::string caPath, std::vector<std::string>& caFiles)
 {
-    DIR *dir = opendir(caPath.c_str());
+    DIR* dir = opendir(caPath.c_str());
     if (dir == nullptr) {
         NETMGR_LOG_E("open CA path[%{public}s] fail. [%{public}d]", caPath.c_str(), errno);
         return;
     }
 
-    struct dirent *entry = readdir(dir);
+    struct dirent* entry = readdir(dir);
     while (entry != nullptr) {
         if (IsCACertFileName(entry->d_name)) {
             if (caPath.back() != OS_PATH_SEPARATOR) {
@@ -118,11 +118,11 @@ void NetworkSecurityConfig::GetCAFilesFromPath(const std::string caPath, std::ve
     closedir(dir);
 }
 
-void NetworkSecurityConfig::AddSurfixToCACertFileName(const std::string &caPath, std::set<std::string> &allFileNames,
-                                                      std::string &caFile)
+void NetworkSecurityConfig::AddSurfixToCACertFileName(
+    const std::string& caPath, std::set<std::string>& allFileNames, std::string& caFile)
 {
     uint32_t count = 0;
-    for (auto &fileName : allFileNames) {
+    for (auto& fileName : allFileNames) {
         if (fileName.find(caFile) != std::string::npos) {
             count++;
         }
@@ -132,7 +132,7 @@ void NetworkSecurityConfig::AddSurfixToCACertFileName(const std::string &caPath,
     allFileNames.insert(caFile);
 }
 
-X509 *NetworkSecurityConfig::ReadCertFile(const std::string &fileName)
+X509* NetworkSecurityConfig::ReadCertFile(const std::string& fileName)
 {
     std::ifstream certFile(fileName.c_str());
     if (!certFile.is_open()) {
@@ -143,14 +143,14 @@ X509 *NetworkSecurityConfig::ReadCertFile(const std::string &fileName)
     std::stringstream certStream;
     certStream << certFile.rdbuf();
 
-    const std::string &certData = certStream.str();
-    BIO *bio = BIO_new_mem_buf(certData.c_str(), -1);
+    const std::string& certData = certStream.str();
+    BIO* bio = BIO_new_mem_buf(certData.c_str(), -1);
     if (bio == nullptr) {
         NETMGR_LOG_E("Fail to call BIO_new_mem_buf");
         return nullptr;
     }
 
-    X509 *x509 = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr);
+    X509* x509 = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr);
     if (x509 == nullptr) {
         NETMGR_LOG_E("Fail to call PEM_read_bio_X509.");
     }
@@ -159,11 +159,11 @@ X509 *NetworkSecurityConfig::ReadCertFile(const std::string &fileName)
     return x509;
 }
 
-std::string NetworkSecurityConfig::GetRehashedCADirName(const std::string &caPath)
+std::string NetworkSecurityConfig::GetRehashedCADirName(const std::string& caPath)
 {
     unsigned char hashedHex[EVP_MAX_MD_SIZE];
-    auto ret = EVP_Digest(reinterpret_cast<const unsigned char *>(caPath.c_str()), caPath.size(), hashedHex, nullptr,
-                          EVP_sha256(), nullptr);
+    auto ret = EVP_Digest(reinterpret_cast<const unsigned char*>(caPath.c_str()), caPath.size(), hashedHex, nullptr,
+        EVP_sha256(), nullptr);
     if (ret != 1) {
         return "";
     }
@@ -171,7 +171,7 @@ std::string NetworkSecurityConfig::GetRehashedCADirName(const std::string &caPat
     /* Encode the hashed string by base16 */
     constexpr unsigned int HASHED_DIR_NAME_LEN = 32;
     constexpr unsigned int BASE16_ELE_SIZE = 2;
-    char hashedStr[HASHED_DIR_NAME_LEN + 1] = {0};
+    char hashedStr[HASHED_DIR_NAME_LEN + 1] = { 0 };
     for (unsigned int i = 0; i < HASHED_DIR_NAME_LEN / BASE16_ELE_SIZE; i++) {
         if (sprintf_s(&hashedStr[BASE16_ELE_SIZE * i], sizeof(hashedStr) - BASE16_ELE_SIZE * i, "%02x", hashedHex[i]) <
             0) {
@@ -182,7 +182,7 @@ std::string NetworkSecurityConfig::GetRehashedCADirName(const std::string &caPat
     return hashedStr;
 }
 
-std::string NetworkSecurityConfig::BuildRehasedCAPath(const std::string &caPath)
+std::string NetworkSecurityConfig::BuildRehasedCAPath(const std::string& caPath)
 {
     if (access(REHASHD_CA_CERTS_DIR.c_str(), F_OK) == -1) {
         if (mkdir(REHASHD_CA_CERTS_DIR.c_str(), S_IRWXU | S_IRWXG) == -1) {
@@ -209,7 +209,7 @@ std::string NetworkSecurityConfig::BuildRehasedCAPath(const std::string &caPath)
     return rehashedCertpath;
 }
 
-std::string NetworkSecurityConfig::GetRehasedCAPath(const std::string &caPath)
+std::string NetworkSecurityConfig::GetRehasedCAPath(const std::string& caPath)
 {
     if (access(REHASHD_CA_CERTS_DIR.c_str(), F_OK) == -1) {
         return "";
@@ -228,7 +228,7 @@ std::string NetworkSecurityConfig::GetRehasedCAPath(const std::string &caPath)
     return rehashedCertpath;
 }
 
-std::string NetworkSecurityConfig::ReHashCAPathForX509(const std::string &caPath)
+std::string NetworkSecurityConfig::ReHashCAPathForX509(const std::string& caPath)
 {
     std::set<std::string> allFiles;
     std::vector<std::string> caFiles;
@@ -244,14 +244,14 @@ std::string NetworkSecurityConfig::ReHashCAPathForX509(const std::string &caPath
         return rehashedCertpath;
     }
 
-    for (auto &caFile : caFiles) {
+    for (auto& caFile : caFiles) {
         auto x509 = ReadCertFile(caFile);
         if (x509 == nullptr) {
             continue;
         }
 
         constexpr int X509_HASH_LEN = 16;
-        char buf[X509_HASH_LEN] = {0};
+        char buf[X509_HASH_LEN] = { 0 };
         if (sprintf_s(buf, sizeof(buf), "%08lx", X509_subject_name_hash(x509)) < 0) {
             return "";
         }
@@ -282,11 +282,11 @@ std::string NetworkSecurityConfig::ReHashCAPathForX509(const std::string &caPath
 
 int32_t NetworkSecurityConfig::CreateRehashedCertFiles()
 {
-    for (auto &cert : baseConfig_.trustAnchors_.certs_) {
+    for (auto& cert : baseConfig_.trustAnchors_.certs_) {
         ReHashCAPathForX509(cert);
     }
-    for (auto &domainConfig : domainConfigs_) {
-        for (auto &cert : domainConfig.trustAnchors_.certs_) {
+    for (auto& domainConfig : domainConfigs_) {
+        for (auto& cert : domainConfig.trustAnchors_.certs_) {
             ReHashCAPathForX509(cert);
         }
     }
@@ -294,7 +294,7 @@ int32_t NetworkSecurityConfig::CreateRehashedCertFiles()
     return NETMANAGER_SUCCESS;
 }
 
-bool NetworkSecurityConfig::ValidateDate(const std::string &dateStr)
+bool NetworkSecurityConfig::ValidateDate(const std::string& dateStr)
 {
     if (dateStr.empty()) {
         return true;
@@ -341,7 +341,7 @@ int32_t NetworkSecurityConfig::GetConfig()
 
 __attribute__((no_sanitize("cfi"))) std::string NetworkSecurityConfig::GetJsonProfile()
 {
-    void *handler = dlopen(LIB_LOAD_PATH.c_str(), RTLD_LAZY | RTLD_NODELETE);
+    void* handler = dlopen(LIB_LOAD_PATH.c_str(), RTLD_LAZY | RTLD_NODELETE);
     if (handler == nullptr) {
         NETMGR_LOG_E("load failed, failed reason : %{public}s", dlerror());
         return "";
@@ -370,7 +370,7 @@ __attribute__((no_sanitize("cfi"))) std::string NetworkSecurityConfig::GetJsonPr
     return jsonProfile;
 }
 
-__attribute__((no_sanitize("cfi"))) int32_t NetworkSecurityConfig::GetJsonFromBundle(std::string &jsonProfile)
+__attribute__((no_sanitize("cfi"))) int32_t NetworkSecurityConfig::GetJsonFromBundle(std::string& jsonProfile)
 {
     static std::string json = GetJsonProfile();
     if (json.empty()) {
@@ -380,7 +380,7 @@ __attribute__((no_sanitize("cfi"))) int32_t NetworkSecurityConfig::GetJsonFromBu
     return NETMANAGER_SUCCESS;
 }
 
-void NetworkSecurityConfig::ParseJsonTrustAnchors(const cJSON* const root, TrustAnchors &trustAnchors)
+void NetworkSecurityConfig::ParseJsonTrustAnchors(const cJSON* const root, TrustAnchors& trustAnchors)
 {
     if (!cJSON_IsArray(root)) {
         return;
@@ -388,8 +388,8 @@ void NetworkSecurityConfig::ParseJsonTrustAnchors(const cJSON* const root, Trust
 
     uint32_t size = cJSON_GetArraySize(root);
     for (uint32_t i = 0; i < size; i++) {
-        cJSON *trustAnchorsItem = cJSON_GetArrayItem(root, i);
-        cJSON *certificates = cJSON_GetObjectItem(trustAnchorsItem, TAG_CERTIFICATES.c_str());
+        cJSON* trustAnchorsItem = cJSON_GetArrayItem(root, i);
+        cJSON* certificates = cJSON_GetObjectItem(trustAnchorsItem, TAG_CERTIFICATES.c_str());
         std::string cert_path = cJSON_GetStringValue(certificates);
         trustAnchors.certs_.push_back(cert_path);
     }
@@ -397,7 +397,7 @@ void NetworkSecurityConfig::ParseJsonTrustAnchors(const cJSON* const root, Trust
     return;
 }
 
-void NetworkSecurityConfig::ParseJsonDomains(const cJSON* const root, std::vector<Domain> &domains)
+void NetworkSecurityConfig::ParseJsonDomains(const cJSON* const root, std::vector<Domain>& domains)
 {
     if (!cJSON_IsArray(root)) {
         return;
@@ -406,14 +406,14 @@ void NetworkSecurityConfig::ParseJsonDomains(const cJSON* const root, std::vecto
     uint32_t size = cJSON_GetArraySize(root);
     for (uint32_t i = 0; i < size; i++) {
         Domain domain;
-        cJSON *domainItem = cJSON_GetArrayItem(root, i);
-        cJSON *name = cJSON_GetObjectItem(domainItem, TAG_NAME.c_str());
+        cJSON* domainItem = cJSON_GetArrayItem(root, i);
+        cJSON* name = cJSON_GetObjectItem(domainItem, TAG_NAME.c_str());
         if (name == nullptr || !cJSON_IsString(name)) {
             continue;
         }
         domain.domainName_ = cJSON_GetStringValue(name);
         NETMGR_LOG_D("domainName_: %{public}s", domain.domainName_.c_str());
-        cJSON *subDomains = cJSON_GetObjectItem(domainItem, TAG_INCLUDE_SUBDOMAINS.c_str());
+        cJSON* subDomains = cJSON_GetObjectItem(domainItem, TAG_INCLUDE_SUBDOMAINS.c_str());
         if (subDomains != nullptr && cJSON_IsBool(subDomains)) {
             domain.includeSubDomains_ = cJSON_IsTrue(subDomains);
             NETMGR_LOG_D("includeSubDomains_: %{public}d", domain.includeSubDomains_);
@@ -427,31 +427,31 @@ void NetworkSecurityConfig::ParseJsonDomains(const cJSON* const root, std::vecto
     return;
 }
 
-void NetworkSecurityConfig::ParseJsonPinSet(const cJSON* const root, PinSet &pinSet)
+void NetworkSecurityConfig::ParseJsonPinSet(const cJSON* const root, PinSet& pinSet)
 {
     if (root == nullptr) {
         return;
     }
-    cJSON *expiration = cJSON_GetObjectItem(root, TAG_EXPIRATION.c_str());
+    cJSON* expiration = cJSON_GetObjectItem(root, TAG_EXPIRATION.c_str());
     if (expiration != nullptr && cJSON_IsString(expiration)) {
         pinSet.expiration_ = cJSON_GetStringValue(expiration);
         NETMGR_LOG_D("expiration: %{public}s", pinSet.expiration_.c_str());
     }
-    cJSON *pins = cJSON_GetObjectItem(root, TAG_PIN.c_str());
+    cJSON* pins = cJSON_GetObjectItem(root, TAG_PIN.c_str());
     if (pins == nullptr || !cJSON_IsArray(pins)) {
         return;
     }
     uint32_t size = cJSON_GetArraySize(pins);
     for (uint32_t i = 0; i < size; i++) {
         Pin pin;
-        cJSON *pinsItem = cJSON_GetArrayItem(pins, i);
-        cJSON *digestAlgorithm = cJSON_GetObjectItem(pinsItem, TAG_DIGEST_ALGORITHM.c_str());
+        cJSON* pinsItem = cJSON_GetArrayItem(pins, i);
+        cJSON* digestAlgorithm = cJSON_GetObjectItem(pinsItem, TAG_DIGEST_ALGORITHM.c_str());
         if (digestAlgorithm == nullptr || !cJSON_IsString(digestAlgorithm)) {
             continue;
         }
         pin.digestAlgorithm_ = cJSON_GetStringValue(digestAlgorithm);
         NETMGR_LOG_D("digestAlgorithm: %{public}s", pin.digestAlgorithm_.c_str());
-        cJSON *digest = cJSON_GetObjectItem(pinsItem, TAG_DIGEST.c_str());
+        cJSON* digest = cJSON_GetObjectItem(pinsItem, TAG_DIGEST.c_str());
         if (digest == nullptr || !cJSON_IsString(digest)) {
             continue;
         }
@@ -465,13 +465,13 @@ void NetworkSecurityConfig::ParseJsonPinSet(const cJSON* const root, PinSet &pin
     }
 }
 
-void NetworkSecurityConfig::ParseJsonBaseConfig(const cJSON* const root, BaseConfig &baseConfig)
+void NetworkSecurityConfig::ParseJsonBaseConfig(const cJSON* const root, BaseConfig& baseConfig)
 {
     if (root == nullptr) {
         return;
     }
 
-    cJSON *trustAnchors = cJSON_GetObjectItem(root, TAG_TRUST_ANCHORS.c_str());
+    cJSON* trustAnchors = cJSON_GetObjectItem(root, TAG_TRUST_ANCHORS.c_str());
     if (trustAnchors == nullptr) {
         return;
     }
@@ -479,7 +479,7 @@ void NetworkSecurityConfig::ParseJsonBaseConfig(const cJSON* const root, BaseCon
     ParseJsonTrustAnchors(trustAnchors, baseConfig.trustAnchors_);
 }
 
-void NetworkSecurityConfig::ParseJsonDomainConfigs(const cJSON* const root, std::vector<DomainConfig> &domainConfigs)
+void NetworkSecurityConfig::ParseJsonDomainConfigs(const cJSON* const root, std::vector<DomainConfig>& domainConfigs)
 {
     if (!cJSON_IsArray(root)) {
         return;
@@ -487,13 +487,13 @@ void NetworkSecurityConfig::ParseJsonDomainConfigs(const cJSON* const root, std:
     uint32_t size = cJSON_GetArraySize(root);
     NETMGR_LOG_D("size: %{public}u", size);
     for (uint32_t i = 0; i < size; i++) {
-        cJSON *domainConfigItem = cJSON_GetArrayItem(root, i);
+        cJSON* domainConfigItem = cJSON_GetArrayItem(root, i);
         DomainConfig domainConfig;
-        cJSON *domains = cJSON_GetObjectItem(domainConfigItem, TAG_DOMAINS.c_str());
+        cJSON* domains = cJSON_GetObjectItem(domainConfigItem, TAG_DOMAINS.c_str());
         ParseJsonDomains(domains, domainConfig.domains_);
-        cJSON *trustAnchors = cJSON_GetObjectItem(domainConfigItem, TAG_TRUST_ANCHORS.c_str());
+        cJSON* trustAnchors = cJSON_GetObjectItem(domainConfigItem, TAG_TRUST_ANCHORS.c_str());
         ParseJsonTrustAnchors(trustAnchors, domainConfig.trustAnchors_);
-        cJSON *pinSet = cJSON_GetObjectItem(domainConfigItem, TAG_PIN_SET.c_str());
+        cJSON* pinSet = cJSON_GetObjectItem(domainConfigItem, TAG_PIN_SET.c_str());
         ParseJsonPinSet(pinSet, domainConfig.pinSet_);
 
         domainConfigs.push_back(domainConfig);
@@ -502,26 +502,26 @@ void NetworkSecurityConfig::ParseJsonDomainConfigs(const cJSON* const root, std:
     return;
 }
 
-int32_t NetworkSecurityConfig::ParseJsonConfig(const std::string &content)
+int32_t NetworkSecurityConfig::ParseJsonConfig(const std::string& content)
 {
     if (content.empty()) {
         return NETMANAGER_SUCCESS;
     }
 
-    cJSON *root = cJSON_Parse(content.c_str());
+    cJSON* root = cJSON_Parse(content.c_str());
     if (root == nullptr) {
         NETMGR_LOG_E("Failed to parse network json profile.");
         return NETMANAGER_ERR_INTERNAL;
     }
 
-    cJSON *networkSecurityConfig = cJSON_GetObjectItem(root, TAG_NETWORK_SECURITY_CONFIG.c_str());
+    cJSON* networkSecurityConfig = cJSON_GetObjectItem(root, TAG_NETWORK_SECURITY_CONFIG.c_str());
     if (networkSecurityConfig == nullptr) {
         NETMGR_LOG_E("networkSecurityConfig is null");
         cJSON_Delete(root);
         return NETMANAGER_SUCCESS;
     }
-    cJSON *baseConfig = cJSON_GetObjectItem(networkSecurityConfig, TAG_BASE_CONFIG.c_str());
-    cJSON *domainConfig = cJSON_GetObjectItem(networkSecurityConfig, TAG_DOMAIN_CONFIG.c_str());
+    cJSON* baseConfig = cJSON_GetObjectItem(networkSecurityConfig, TAG_BASE_CONFIG.c_str());
+    cJSON* domainConfig = cJSON_GetObjectItem(networkSecurityConfig, TAG_DOMAIN_CONFIG.c_str());
 
     ParseJsonBaseConfig(baseConfig, baseConfig_);
     ParseJsonDomainConfigs(domainConfig, domainConfigs_);
@@ -530,15 +530,15 @@ int32_t NetworkSecurityConfig::ParseJsonConfig(const std::string &content)
     return NETMANAGER_SUCCESS;
 }
 
-bool NetworkSecurityConfig::IsPinOpenMode(const std::string &hostname)
+bool NetworkSecurityConfig::IsPinOpenMode(const std::string& hostname)
 {
     if (hostname.empty()) {
         return false;
     }
 
-    PinSet *pPinSet = nullptr;
-    for (auto &domainConfig : domainConfigs_) {
-        for (const auto &domain : domainConfig.domains_) {
+    PinSet* pPinSet = nullptr;
+    for (auto& domainConfig : domainConfigs_) {
+        for (const auto& domain : domainConfig.domains_) {
             if (hostname == domain.domainName_) {
                 pPinSet = &domainConfig.pinSet_;
                 break;
@@ -558,16 +558,16 @@ bool NetworkSecurityConfig::IsPinOpenMode(const std::string &hostname)
     return pPinSet->isOpenMode;
 }
 
-int32_t NetworkSecurityConfig::GetPinSetForHostName(const std::string &hostname, std::string &pins)
+int32_t NetworkSecurityConfig::GetPinSetForHostName(const std::string& hostname, std::string& pins)
 {
     if (hostname.empty()) {
         NETMGR_LOG_E("Failed to get pinset, hostname is empty.");
         return NETMANAGER_SUCCESS;
     }
 
-    PinSet *pPinSet = nullptr;
-    for (auto &domainConfig : domainConfigs_) {
-        for (const auto &domain : domainConfig.domains_) {
+    PinSet* pPinSet = nullptr;
+    for (auto& domainConfig : domainConfigs_) {
+        for (const auto& domain : domainConfig.domains_) {
             if (hostname == domain.domainName_) {
                 pPinSet = &domainConfig.pinSet_;
                 break;
@@ -592,7 +592,7 @@ int32_t NetworkSecurityConfig::GetPinSetForHostName(const std::string &hostname,
     }
 
     std::stringstream ss;
-    for (const auto &pin : pPinSet->pins_) {
+    for (const auto& pin : pPinSet->pins_) {
         NETMGR_LOG_D("Got pinnned pubkey %{public}s", pin.digest_.c_str());
         ss << pin.digestAlgorithm_ << "//" << pin.digest_ << ";";
     }
@@ -605,16 +605,16 @@ int32_t NetworkSecurityConfig::GetPinSetForHostName(const std::string &hostname,
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetworkSecurityConfig::GetTrustAnchorsForHostName(const std::string &hostname, std::vector<std::string> &certs)
+int32_t NetworkSecurityConfig::GetTrustAnchorsForHostName(const std::string& hostname, std::vector<std::string>& certs)
 {
     if (hostname.empty()) {
         NETMGR_LOG_E("Failed to get trust anchors, hostname is empty.");
         return NETMANAGER_SUCCESS;
     }
 
-    TrustAnchors *pTrustAnchors = nullptr;
-    for (auto &domainConfig: domainConfigs_) {
-        for (const auto &domain: domainConfig.domains_) {
+    TrustAnchors* pTrustAnchors = nullptr;
+    for (auto& domainConfig : domainConfigs_) {
+        for (const auto& domain : domainConfig.domains_) {
             if (hostname == domain.domainName_) {
                 pTrustAnchors = &domainConfig.trustAnchors_;
                 break;
@@ -632,7 +632,7 @@ int32_t NetworkSecurityConfig::GetTrustAnchorsForHostName(const std::string &hos
         pTrustAnchors = &baseConfig_.trustAnchors_;
     }
 
-    for (auto &certPath : pTrustAnchors->certs_) {
+    for (auto& certPath : pTrustAnchors->certs_) {
         auto rehashedCertpath = GetRehasedCAPath(certPath);
         if (!rehashedCertpath.empty()) {
             certs.push_back(rehashedCertpath);
@@ -649,24 +649,24 @@ int32_t NetworkSecurityConfig::GetTrustAnchorsForHostName(const std::string &hos
 void NetworkSecurityConfig::DumpConfigs()
 {
     NETMGR_LOG_I("DumpConfigs:baseConfig_.trustAnchors_.certs");
-    for (auto &cert : baseConfig_.trustAnchors_.certs_) {
+    for (auto& cert : baseConfig_.trustAnchors_.certs_) {
         NETMGR_LOG_I("[%{public}s]", cert.c_str());
     }
 
     NETMGR_LOG_I("DumpConfigs:domainConfigs_");
-    for (auto &domainConfig : domainConfigs_) {
+    for (auto& domainConfig : domainConfigs_) {
         NETMGR_LOG_I("=======================");
-        for (auto &domain : domainConfig.domains_) {
+        for (auto& domain : domainConfig.domains_) {
             NETMGR_LOG_I("domainConfigs_.domains_[%{public}s][%{public}s]", domain.domainName_.c_str(),
-                         domain.includeSubDomains_ ? "include_subDomain" : "not_include_subDomain");
+                domain.includeSubDomains_ ? "include_subDomain" : "not_include_subDomain");
         }
-        NETMGR_LOG_I("domainConfigs_.domains_.pinSet_.expiration_[%{public}s]",
-                     domainConfig.pinSet_.expiration_.c_str());
-        for (auto &pin : domainConfig.pinSet_.pins_) {
+        NETMGR_LOG_I(
+            "domainConfigs_.domains_.pinSet_.expiration_[%{public}s]", domainConfig.pinSet_.expiration_.c_str());
+        for (auto& pin : domainConfig.pinSet_.pins_) {
             NETMGR_LOG_I("domainConfigs_.domains_.pinSet_.pins[%{public}s][%{public}s]", pin.digestAlgorithm_.c_str(),
-                         pin.digest_.c_str());
+                pin.digest_.c_str());
         }
-        for (auto &cert : domainConfig.trustAnchors_.certs_) {
+        for (auto& cert : domainConfig.trustAnchors_.certs_) {
             NETMGR_LOG_I("domainConfigs_.domains_.trustAnchors_.certs_[%{public}s]", cert.c_str());
         }
     }

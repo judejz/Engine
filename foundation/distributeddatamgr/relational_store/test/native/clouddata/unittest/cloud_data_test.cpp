@@ -26,120 +26,84 @@ using namespace testing::ext;
 using namespace OHOS::Security::AccessToken;
 using namespace OHOS::Rdb;
 uint64_t g_selfTokenID = 0;
-static constexpr const char *TEST_BUNDLE_NAME = "bundleName";
-static constexpr const char *TEST_ACCOUNT_ID = "testId";
-static constexpr const char *TEST_STORE_ID = "storeId";
-void AllocSystemHapToken(const HapPolicyParams &policy)
+static constexpr const char* TEST_BUNDLE_NAME = "bundleName";
+static constexpr const char* TEST_ACCOUNT_ID = "testId";
+static constexpr const char* TEST_STORE_ID = "storeId";
+void AllocSystemHapToken(const HapPolicyParams& policy)
 {
-    HapInfoParams info = {
-        .userID = 100,
+    HapInfoParams info = { .userID = 100,
         .bundleName = "ohos.clouddatatest.demo",
         .instIndex = 0,
         .appIDDesc = "ohos.clouddatatest.demo",
-        .isSystemApp = true
-    };
+        .isSystemApp = true };
     auto token = AccessTokenKit::AllocHapToken(info, policy);
     SetSelfTokenID(token.tokenIDEx);
 }
 
-void AllocNormalHapToken(const HapPolicyParams &policy)
+void AllocNormalHapToken(const HapPolicyParams& policy)
 {
-    HapInfoParams info = {
-        .userID = 100,
+    HapInfoParams info = { .userID = 100,
         .bundleName = "ohos.clouddatatest.demo",
         .instIndex = 0,
         .appIDDesc = "ohos.clouddatatest.demo",
-        .isSystemApp = false
-    };
+        .isSystemApp = false };
     auto token = AccessTokenKit::AllocHapToken(info, policy);
     SetSelfTokenID(token.tokenIDEx);
 }
 
-HapPolicyParams g_normalPolicy = {
-    .apl = APL_NORMAL,
+HapPolicyParams g_normalPolicy = { .apl = APL_NORMAL,
     .domain = "test.domain",
-    .permList = {
-        {
-            .permissionName = "ohos.permission.CLOUDDATA_CONFIG",
-            .bundleName = "ohos.clouddatatest.demo",
-            .grantMode = 1,
-            .availableLevel = APL_NORMAL,
-            .label = "label",
-            .labelId = 1,
-            .description = "ohos.clouddatatest.demo",
-            .descriptionId = 1
-        }
-    },
-    .permStateList = {
-        {
-            .permissionName = "ohos.permission.CLOUDDATA_CONFIG",
-            .isGeneral = true,
-            .resDeviceID = { "local" },
-            .grantStatus = { PermissionState::PERMISSION_GRANTED },
-            .grantFlags = { 1 }
-        }
-    }
-};
+    .permList = { { .permissionName = "ohos.permission.CLOUDDATA_CONFIG",
+        .bundleName = "ohos.clouddatatest.demo",
+        .grantMode = 1,
+        .availableLevel = APL_NORMAL,
+        .label = "label",
+        .labelId = 1,
+        .description = "ohos.clouddatatest.demo",
+        .descriptionId = 1 } },
+    .permStateList = { { .permissionName = "ohos.permission.CLOUDDATA_CONFIG",
+        .isGeneral = true,
+        .resDeviceID = { "local" },
+        .grantStatus = { PermissionState::PERMISSION_GRANTED },
+        .grantFlags = { 1 } } } };
 
-HapPolicyParams g_systemPolicy = {
-    .apl = APL_SYSTEM_BASIC,
+HapPolicyParams g_systemPolicy = { .apl = APL_SYSTEM_BASIC,
     .domain = "test.domain",
-    .permList = {
-        {
-            .permissionName = "ohos.permission.CLOUDDATA_CONFIG",
-            .bundleName = "ohos.clouddatatest.demo",
-            .grantMode = 1,
-            .availableLevel = APL_SYSTEM_BASIC,
-            .label = "label",
-            .labelId = 1,
-            .description = "ohos.clouddatatest.demo",
-            .descriptionId = 1
-        }
-    },
-    .permStateList = {
-        {
-            .permissionName = "ohos.permission.CLOUDDATA_CONFIG",
-            .isGeneral = true,
-            .resDeviceID = { "local" },
-            .grantStatus = { PermissionState::PERMISSION_GRANTED },
-            .grantFlags = { 1 }
-        }
-    }
-};
+    .permList = { { .permissionName = "ohos.permission.CLOUDDATA_CONFIG",
+        .bundleName = "ohos.clouddatatest.demo",
+        .grantMode = 1,
+        .availableLevel = APL_SYSTEM_BASIC,
+        .label = "label",
+        .labelId = 1,
+        .description = "ohos.clouddatatest.demo",
+        .descriptionId = 1 } },
+    .permStateList = { { .permissionName = "ohos.permission.CLOUDDATA_CONFIG",
+        .isGeneral = true,
+        .resDeviceID = { "local" },
+        .grantStatus = { PermissionState::PERMISSION_GRANTED },
+        .grantFlags = { 1 } } } };
 
-HapPolicyParams g_notPermissonPolicy = {
-    .apl = APL_SYSTEM_BASIC,
+HapPolicyParams g_notPermissonPolicy = { .apl = APL_SYSTEM_BASIC,
     .domain = "test.domain",
-    .permList = {
-        {
-            .permissionName = "ohos.permission.TEST",
-            .bundleName = "ohos.clouddatatest.demo",
-            .grantMode = 1,
-            .availableLevel = APL_SYSTEM_BASIC,
-            .label = "label",
-            .labelId = 1,
-            .description = "ohos.clouddatatest.demo",
-            .descriptionId = 1
-        }
-    },
-    .permStateList = {
-        {
-            .permissionName = "ohos.permission.TEST",
-            .isGeneral = true,
-            .resDeviceID = { "local" },
-            .grantStatus = { PermissionState::PERMISSION_GRANTED },
-            .grantFlags = { 1 }
-        }
-    }
-};
+    .permList = { { .permissionName = "ohos.permission.TEST",
+        .bundleName = "ohos.clouddatatest.demo",
+        .grantMode = 1,
+        .availableLevel = APL_SYSTEM_BASIC,
+        .label = "label",
+        .labelId = 1,
+        .description = "ohos.clouddatatest.demo",
+        .descriptionId = 1 } },
+    .permStateList = { { .permissionName = "ohos.permission.TEST",
+        .isGeneral = true,
+        .resDeviceID = { "local" },
+        .grantStatus = { PermissionState::PERMISSION_GRANTED },
+        .grantFlags = { 1 } } } };
 
 class CloudDataTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
     static void TearDownTestCase(void);
-    void SetUp()
-    {
-    }
+    void SetUp() {}
     void TearDown()
     {
         SetSelfTokenID(g_selfTokenID);

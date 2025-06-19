@@ -83,14 +83,12 @@ Matrix4 Matrix4::CreateSkew(double x, double y)
 
 Matrix4 Matrix4::CreateFactorSkew(double x, double y)
 {
-    return Matrix4(1.0f, x, 0.0f, 0.0f, y, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+    return Matrix4(1.0f, x, 0.0f, 0.0f, y, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 }
 
 Matrix4 Matrix4::CreateFactorPerspective(double x, double y)
 {
-    return Matrix4(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        1.0f, 0.0f, x, y, 0.0f, 1.0f);
+    return Matrix4(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, x, y, 0.0f, 1.0f);
 }
 
 Matrix4 Matrix4::CreatePerspective(double distance)
@@ -129,9 +127,8 @@ Matrix4 Matrix4::QuaternionToMatrix(double x, double y, double z, double w)
 
     // Quaternion to matrix operation wiki:reference/apis-arkui/js-apis-matrix4.md.
     return Matrix4(1.0 - 2.0 * (y * y + z * z), 2.0 * (x * y - w * z), 2.0 * (x * z + w * y), 0.0,
-        2.0 * (x * y + w * z), 1.0 - 2.0 * (x * x + z * z), 2.0 * (y * z - w * x), 0.0,
-        2.0 * (x * z - w * y), 2.0 * (y * z + w * x), 1.0 - 2.0 * (x * x + y * y), 0.0,
-        0.0, 0.0, 0.0, 1.0);
+        2.0 * (x * y + w * z), 1.0 - 2.0 * (x * x + z * z), 2.0 * (y * z - w * x), 0.0, 2.0 * (x * z - w * y),
+        2.0 * (y * z + w * x), 1.0 - 2.0 * (x * x + y * y), 0.0, 0.0, 0.0, 0.0, 1.0);
 }
 
 Matrix4::Matrix4()
@@ -209,10 +206,9 @@ int32_t Matrix4::Count() const
 
 Matrix4 Matrix4::CreateInvert(const Matrix4& matrix)
 {
-    return Matrix4(
-        matrix(1, 1) * matrix(2, 2) * matrix(3, 3) - matrix(1, 1) * matrix(2, 3) * matrix(3, 2) -
-            matrix(2, 1) * matrix(1, 2) * matrix(3, 3) + matrix(2, 1) * matrix(1, 3) * matrix(3, 2) +
-            matrix(3, 1) * matrix(1, 2) * matrix(2, 3) - matrix(3, 1) * matrix(1, 3) * matrix(2, 2),
+    return Matrix4(matrix(1, 1) * matrix(2, 2) * matrix(3, 3) - matrix(1, 1) * matrix(2, 3) * matrix(3, 2) -
+                       matrix(2, 1) * matrix(1, 2) * matrix(3, 3) + matrix(2, 1) * matrix(1, 3) * matrix(3, 2) +
+                       matrix(3, 1) * matrix(1, 2) * matrix(2, 3) - matrix(3, 1) * matrix(1, 3) * matrix(2, 2),
         -matrix(1, 0) * matrix(2, 2) * matrix(3, 3) + matrix(1, 0) * matrix(2, 3) * matrix(3, 2) +
             matrix(2, 0) * matrix(1, 2) * matrix(3, 3) - matrix(2, 0) * matrix(1, 3) * matrix(3, 2) -
             matrix(3, 0) * matrix(1, 2) * matrix(2, 3) + matrix(3, 0) * matrix(1, 3) * matrix(2, 2),
@@ -278,9 +274,8 @@ Matrix4 Matrix4::operator*(double num)
 
 Matrix4 Matrix4::operator*(const Matrix4& matrix)
 {
-    return Matrix4(
-        matrix4x4_[0][0] * matrix(0, 0) + matrix4x4_[1][0] * matrix(0, 1) + matrix4x4_[2][0] * matrix(0, 2) +
-            matrix4x4_[3][0] * matrix(0, 3),
+    return Matrix4(matrix4x4_[0][0] * matrix(0, 0) + matrix4x4_[1][0] * matrix(0, 1) + matrix4x4_[2][0] * matrix(0, 2) +
+                       matrix4x4_[3][0] * matrix(0, 3),
         matrix4x4_[0][0] * matrix(1, 0) + matrix4x4_[1][0] * matrix(1, 1) + matrix4x4_[2][0] * matrix(1, 2) +
             matrix4x4_[3][0] * matrix(1, 3),
         matrix4x4_[0][0] * matrix(2, 0) + matrix4x4_[1][0] * matrix(2, 1) + matrix4x4_[2][0] * matrix(2, 2) +

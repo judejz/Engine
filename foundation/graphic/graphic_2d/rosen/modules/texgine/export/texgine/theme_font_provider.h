@@ -31,7 +31,7 @@ public:
      */
     static std::shared_ptr<ThemeFontProvider> GetInstance() noexcept(true);
 
-    int LoadFont(const std::string& familyName, const void *data, size_t datalen) noexcept(true);
+    int LoadFont(const std::string& familyName, const void* data, size_t datalen) noexcept(true);
 
     std::shared_ptr<VariantFontStyleSet> MatchFamily(const std::string& familyName) noexcept(true) override;
 

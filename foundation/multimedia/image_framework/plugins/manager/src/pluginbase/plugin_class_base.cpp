@@ -41,7 +41,7 @@ PluginClassBase::~PluginClassBase()
 }
 
 // ------------------------------- private method -------------------------------
-uint32_t PluginClassBase::SetImplClassKey(AbsImplClassKey &key)
+uint32_t PluginClassBase::SetImplClassKey(AbsImplClassKey& key)
 {
     implClassKey_ = &key;
     return MAGIC_CODE;

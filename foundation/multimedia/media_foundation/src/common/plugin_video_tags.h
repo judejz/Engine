@@ -60,13 +60,13 @@ enum struct VideoPixelFormat : uint32_t {
  */
 enum struct VideoH264Profile : uint32_t {
     UNKNOWN,
-    BASELINE,  ///< Baseline profile
-    MAIN,      ///< Main profile
-    EXTENDED,  ///< Extended profile
-    HIGH,      ///< High profile
-    HIGH10,    ///< High 10 profile
-    HIGH422,   ///< High 4:2:2 profile
-    HIGH444,   ///< High 4:4:4 profile
+    BASELINE, ///< Baseline profile
+    MAIN,     ///< Main profile
+    EXTENDED, ///< Extended profile
+    HIGH,     ///< High profile
+    HIGH10,   ///< High 10 profile
+    HIGH422,  ///< High 4:2:2 profile
+    HIGH444,  ///< High 4:4:4 profile
 };
 
 /**
@@ -77,8 +77,8 @@ enum struct VideoH264Profile : uint32_t {
  */
 enum struct VideoBitStreamFormat : uint32_t {
     UNKNOWN,
-    AVC1,  // H264 bit stream format
-    HEVC,  // H265 bit stream format
+    AVC1,   // H264 bit stream format
+    HEVC,   // H265 bit stream format
     ANNEXB, // H264, H265 bit stream format
 };
 } // namespace Plugins

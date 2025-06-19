@@ -122,7 +122,7 @@ void GetEndP2P4(const Dimension& radius)
     auto w1 = BUBBLE_ARROW_WIDTH.ConvertToPx() - radius.ConvertToPx();
     CHECK_EQUAL_VOID(w1, 0);
     auto theta = std::atan(h1 / w1);
-    auto side = w1 /std::cos(theta);
+    auto side = w1 / std::cos(theta);
     auto alpha = std::asin(radius.ConvertToPx() / side);
     auto beta = theta + alpha;
     DEFAULT_P4_END_Y = Dimension(h1);
@@ -137,7 +137,7 @@ void GetP2(const Dimension& radius)
     auto w1 = BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
     CHECK_EQUAL_VOID(w1, 0);
     auto theta = std::atan(h1 / w1);
-    auto side = w1 /std::cos(theta);
+    auto side = w1 / std::cos(theta);
     auto alpha = std::asin(radius.ConvertToPx() / side);
     auto side1 = radius.ConvertToPx() / std::tan(alpha);
     auto beta = alpha + theta;
@@ -482,19 +482,19 @@ void BubbleLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     UpdateClipOffset(frameNode);
 }
 
-void BubbleLayoutAlgorithm::SetHotAreas(bool showInSubWindow, bool isBlock,
-    RefPtr<FrameNode> frameNode, int32_t containerId)
+void BubbleLayoutAlgorithm::SetHotAreas(
+    bool showInSubWindow, bool isBlock, RefPtr<FrameNode> frameNode, int32_t containerId)
 {
     if (showInSubWindow) {
         std::vector<Rect> rects;
         if (!isBlock) {
-            auto rect = Rect(childOffsetForPaint_.GetX(), childOffsetForPaint_.GetY(),
-                childSize_.Width(), childSize_.Height());
+            auto rect =
+                Rect(childOffsetForPaint_.GetX(), childOffsetForPaint_.GetY(), childSize_.Width(), childSize_.Height());
             rects.emplace_back(rect);
         } else {
             auto parentWindowRect = SubwindowManager::GetInstance()->GetParentWindowRect();
-            auto rect = Rect(childOffsetForPaint_.GetX(), childOffsetForPaint_.GetY(),
-                childSize_.Width(), childSize_.Height());
+            auto rect =
+                Rect(childOffsetForPaint_.GetX(), childOffsetForPaint_.GetY(), childSize_.Width(), childSize_.Height());
             rects.emplace_back(parentWindowRect);
             rects.emplace_back(rect);
         }
@@ -1561,8 +1561,7 @@ void BubbleLayoutAlgorithm::GetArrowBuildPlacement(Placement& arrowBuildplacemen
         case Placement::BOTTOM:
         case Placement::BOTTOM_LEFT:
         case Placement::BOTTOM_RIGHT: // TOP
-            maxOffset = childOffset_.GetX() + childSize_.Width() - radius -
-                        BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
+            maxOffset = childOffset_.GetX() + childSize_.Width() - radius - BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
             if ((!bCaretMode_) && (arrowOffset_.Unit() != DimensionUnit::PERCENT)) {
                 if ((arrowPosition_.GetX() + arrowOffset_.ConvertToPx()) > maxOffset) {
                     arrowBuildplacement = Placement::TOP_RIGHT;
@@ -1580,8 +1579,7 @@ void BubbleLayoutAlgorithm::GetArrowBuildPlacement(Placement& arrowBuildplacemen
         case Placement::LEFT:
         case Placement::LEFT_TOP:
         case Placement::LEFT_BOTTOM: // Right
-            maxOffset = childOffset_.GetY() + childSize_.Height() - radius -
-                        BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
+            maxOffset = childOffset_.GetY() + childSize_.Height() - radius - BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
             if ((!bCaretMode_) && (arrowOffset_.Unit() != DimensionUnit::PERCENT)) {
                 if ((arrowPosition_.GetY() + arrowOffset_.ConvertToPx()) > maxOffset) {
                     arrowBuildplacement = Placement::RIGHT_BOTTOM;
@@ -1599,8 +1597,7 @@ void BubbleLayoutAlgorithm::GetArrowBuildPlacement(Placement& arrowBuildplacemen
         case Placement::TOP:
         case Placement::TOP_LEFT:
         case Placement::TOP_RIGHT: // Bottom
-            maxOffset = childOffset_.GetX() + childSize_.Width() - radius -
-                        BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
+            maxOffset = childOffset_.GetX() + childSize_.Width() - radius - BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
             if ((!bCaretMode_) && (arrowOffset_.Unit() != DimensionUnit::PERCENT)) {
                 if ((arrowPosition_.GetX() + arrowOffset_.ConvertToPx()) > maxOffset) {
                     arrowBuildplacement = Placement::BOTTOM_RIGHT; // replace
@@ -1618,8 +1615,7 @@ void BubbleLayoutAlgorithm::GetArrowBuildPlacement(Placement& arrowBuildplacemen
         case Placement::RIGHT:
         case Placement::RIGHT_TOP:
         case Placement::RIGHT_BOTTOM: // Left
-            maxOffset = childOffset_.GetY() + childSize_.Height() - radius -
-                        BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
+            maxOffset = childOffset_.GetY() + childSize_.Height() - radius - BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
             if ((!bCaretMode_) && (arrowOffset_.Unit() != DimensionUnit::PERCENT)) {
                 if ((arrowPosition_.GetY() + arrowOffset_.ConvertToPx()) > maxOffset) {
                     arrowBuildplacement = Placement::LEFT_BOTTOM;
@@ -1651,10 +1647,8 @@ std::string BubbleLayoutAlgorithm::BuildTopLinePath(float arrowOffset, float rad
 {
     std::string path;
     float childOffsetY = childOffset_.GetY();
-    auto leftOffset =
-        childOffset_.GetX() + radius + BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
-    auto rightOffset = childOffset_.GetX() + childSize_.Width() - radius -
-                       BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
+    auto leftOffset = childOffset_.GetX() + radius + BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
+    auto rightOffset = childOffset_.GetX() + childSize_.Width() - radius - BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
     auto arrowTopOffset = std::clamp(
         arrowPosition_.GetX() + arrowOffset, static_cast<float>(leftOffset), static_cast<float>(rightOffset));
     switch (arrowPlacement_) {
@@ -1677,16 +1671,16 @@ std::string BubbleLayoutAlgorithm::BuildTopLinePath(float arrowOffset, float rad
                     arrowTopOffset + ARROW_VERTICAL_P4_OFFSET_X.ConvertToPx(),
                     childOffsetY - ARROW_VERTICAL_P4_OFFSET_Y.ConvertToPx());                            // P4
                 path += LineTo(arrowTopOffset + ARROW_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffsetY); // P5
-                SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ZERO,
-                    arrowTopOffset - ARROW_VERTICAL_P1_OFFSET_X.ConvertToPx(), childOffsetY);
+                SetArrowOffsetsFromClip(
+                    ARROW_OFFSETS_INDEX_ZERO, arrowTopOffset - ARROW_VERTICAL_P1_OFFSET_X.ConvertToPx(), childOffsetY);
                 SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE,
                     arrowTopOffset - ARROW_VERTICAL_P2_OFFSET_X.ConvertToPx(),
                     childOffsetY - ARROW_VERTICAL_P2_OFFSET_Y.ConvertToPx());
                 SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO,
                     arrowTopOffset + ARROW_VERTICAL_P4_OFFSET_X.ConvertToPx(),
                     childOffsetY - ARROW_VERTICAL_P4_OFFSET_Y.ConvertToPx());
-                SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE,
-                    arrowTopOffset + ARROW_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffsetY);
+                SetArrowOffsetsFromClip(
+                    ARROW_OFFSETS_INDEX_THREE, arrowTopOffset + ARROW_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffsetY);
             }
             break;
         default:
@@ -1711,8 +1705,9 @@ std::string BubbleLayoutAlgorithm::BuildRightLinePath(float arrowOffset, float r
         case Placement::LEFT_TOP:
         case Placement::LEFT_BOTTOM:
             if (arrowBuildplacement == Placement::RIGHT_BOTTOM) {
-                path += ReplaceArrowRightBottom(arrowPosition_.GetY() + childSize_.Height()
-                    - BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF, childOffset_.GetX() + childSize_.Width());
+                path += ReplaceArrowRightBottom(
+                    arrowPosition_.GetY() + childSize_.Height() - BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF,
+                    childOffset_.GetX() + childSize_.Width());
             }
             if (arrowBuildplacement == Placement::RIGHT_TOP) {
                 path += ReplaceArrowRightTop(arrowPosition_.GetY() + BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF,
@@ -1762,8 +1757,9 @@ std::string BubbleLayoutAlgorithm::BuildBottomLinePath(float arrowOffset, float 
         case Placement::TOP_LEFT:
         case Placement::TOP_RIGHT:
             if (arrowBuildplacement == Placement::BOTTOM_RIGHT) {
-                path += ReplaceArrowBottomRight(arrowPosition_.GetX() + childSize_.Width()
-                    - BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF, childOffsetY + childSize_.Height());
+                path += ReplaceArrowBottomRight(
+                    arrowPosition_.GetX() + childSize_.Width() - BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF,
+                    childOffsetY + childSize_.Height());
             }
             if (arrowBuildplacement == Placement::BOTTOM_LEFT) {
                 path += ReplaceArrowBottomLeft(arrowPosition_.GetX() + BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF,
@@ -1787,8 +1783,8 @@ std::string BubbleLayoutAlgorithm::BuildBottomLinePath(float arrowOffset, float 
                 SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO,
                     arrowBottomOffset - ARROW_VERTICAL_P4_OFFSET_X.ConvertToPx(),
                     childOffsetY + childSize_.Height() + ARROW_VERTICAL_P4_OFFSET_Y.ConvertToPx());
-                SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE, arrowBottomOffset
-                    - ARROW_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffsetY + childSize_.Height());
+                SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE,
+                    arrowBottomOffset - ARROW_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffsetY + childSize_.Height());
             }
             break;
         default:
@@ -1804,10 +1800,8 @@ std::string BubbleLayoutAlgorithm::BuildLeftLinePath(float arrowOffset, float ra
 {
     std::string path;
     float childOffsetY = childOffset_.GetY();
-    auto topOffset =
-        childOffset_.GetY() + radius + BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
-    auto bottomOffset = childOffset_.GetY() + childSize_.Height() - radius -
-                        BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
+    auto topOffset = childOffset_.GetY() + radius + BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
+    auto bottomOffset = childOffset_.GetY() + childSize_.Height() - radius - BUBBLE_ARROW_WIDTH.ConvertToPx() / HALF;
     auto arrowLeftOffset = std::clamp(
         arrowPosition_.GetY() + arrowOffset, static_cast<float>(topOffset), static_cast<float>(bottomOffset));
     switch (arrowPlacement_) {
@@ -1831,16 +1825,16 @@ std::string BubbleLayoutAlgorithm::BuildLeftLinePath(float arrowOffset, float ra
                     childOffset_.GetX() - ARROW_HORIZON_P4_OFFSET_X.ConvertToPx(),
                     arrowLeftOffset - ARROW_HORIZON_P4_OFFSET_Y.ConvertToPx());                                 // P4
                 path += LineTo(childOffset_.GetX(), arrowLeftOffset - ARROW_HORIZON_P5_OFFSET_Y.ConvertToPx()); // P5
-                SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ZERO,
-                    childOffset_.GetX(), arrowLeftOffset + ARROW_HORIZON_P1_OFFSET_Y.ConvertToPx());
+                SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ZERO, childOffset_.GetX(),
+                    arrowLeftOffset + ARROW_HORIZON_P1_OFFSET_Y.ConvertToPx());
                 SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE,
                     childOffset_.GetX() - ARROW_HORIZON_P2_OFFSET_X.ConvertToPx(),
                     arrowLeftOffset + ARROW_HORIZON_P2_OFFSET_Y.ConvertToPx());
                 SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO,
                     childOffset_.GetX() - ARROW_HORIZON_P4_OFFSET_X.ConvertToPx(),
                     arrowLeftOffset - ARROW_HORIZON_P4_OFFSET_Y.ConvertToPx());
-                SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE,
-                    childOffset_.GetX(), arrowLeftOffset - ARROW_HORIZON_P5_OFFSET_Y.ConvertToPx());
+                SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE, childOffset_.GetX(),
+                    arrowLeftOffset - ARROW_HORIZON_P5_OFFSET_Y.ConvertToPx());
             }
             break;
         default:
@@ -1862,16 +1856,16 @@ std::string BubbleLayoutAlgorithm::ReplaceArrowTopLeft(const float arrowOffset, 
         arrowOffset - ARROW_REPLACE_START_VERTICAL_P4_OFFSET_X.ConvertToPx(),
         childOffset - ARROW_REPLACE_START_VERTICAL_P4_OFFSET_Y.ConvertToPx());                         // P4
     path += LineTo(arrowOffset + ARROW_REPLACE_START_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset); // P5
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ZERO,
-        arrowOffset - ARROW_REPLACE_START_VERTICAL_P1_OFFSET_X.ConvertToPx(), childOffset);
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_ZERO, arrowOffset - ARROW_REPLACE_START_VERTICAL_P1_OFFSET_X.ConvertToPx(), childOffset);
     SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE,
         arrowOffset - ARROW_REPLACE_START_VERTICAL_P2_OFFSET_X.ConvertToPx(),
         childOffset - ARROW_REPLACE_START_VERTICAL_P2_OFFSET_Y.ConvertToPx());
     SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO,
         arrowOffset - ARROW_REPLACE_START_VERTICAL_P4_OFFSET_X.ConvertToPx(),
         childOffset - ARROW_REPLACE_START_VERTICAL_P4_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE,
-        arrowOffset + ARROW_REPLACE_START_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset);
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_THREE, arrowOffset + ARROW_REPLACE_START_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset);
     return path;
 }
 
@@ -1886,16 +1880,14 @@ std::string BubbleLayoutAlgorithm::ReplaceArrowTopRight(const float arrowOffset,
         arrowOffset + ARROW_REPLACE_END_VERTICAL_P4_OFFSET_X.ConvertToPx(),
         childOffset - ARROW_REPLACE_END_VERTICAL_P4_OFFSET_Y.ConvertToPx());                         // P4
     path += LineTo(arrowOffset + ARROW_REPLACE_END_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset); // P5
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ZERO,
-        arrowOffset - ARROW_REPLACE_END_VERTICAL_P1_OFFSET_X.ConvertToPx(), childOffset);
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE,
-        arrowOffset + ARROW_REPLACE_END_VERTICAL_P2_OFFSET_X.ConvertToPx(),
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_ZERO, arrowOffset - ARROW_REPLACE_END_VERTICAL_P1_OFFSET_X.ConvertToPx(), childOffset);
+    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE, arrowOffset + ARROW_REPLACE_END_VERTICAL_P2_OFFSET_X.ConvertToPx(),
         childOffset - ARROW_REPLACE_END_VERTICAL_P2_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO,
-        arrowOffset + ARROW_REPLACE_END_VERTICAL_P4_OFFSET_X.ConvertToPx(),
+    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO, arrowOffset + ARROW_REPLACE_END_VERTICAL_P4_OFFSET_X.ConvertToPx(),
         childOffset - ARROW_REPLACE_END_VERTICAL_P4_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE,
-        arrowOffset + ARROW_REPLACE_END_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset);
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_THREE, arrowOffset + ARROW_REPLACE_END_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset);
     return path;
 }
 
@@ -1909,16 +1901,16 @@ std::string BubbleLayoutAlgorithm::ReplaceArrowRightTop(const float arrowOffset,
         childOffset + ARROW_REPLACE_START_HORIZON_P4_OFFSET_X.ConvertToPx(),
         arrowOffset - ARROW_REPLACE_START_HORIZON_P4_OFFSET_Y.ConvertToPx());                         // P4
     path += LineTo(childOffset, arrowOffset + ARROW_REPLACE_START_HORIZON_P5_OFFSET_Y.ConvertToPx()); // P5
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ZERO, childOffset,
-        arrowOffset - ARROW_REPLACE_START_HORIZON_P1_OFFSET_Y.ConvertToPx());
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_ZERO, childOffset, arrowOffset - ARROW_REPLACE_START_HORIZON_P1_OFFSET_Y.ConvertToPx());
     SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE,
         childOffset + ARROW_REPLACE_START_HORIZON_P2_OFFSET_X.ConvertToPx(),
         arrowOffset - ARROW_REPLACE_START_HORIZON_P2_OFFSET_Y.ConvertToPx());
     SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO,
         childOffset + ARROW_REPLACE_START_HORIZON_P4_OFFSET_X.ConvertToPx(),
         arrowOffset - ARROW_REPLACE_START_HORIZON_P4_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE,
-        childOffset, arrowOffset + ARROW_REPLACE_START_HORIZON_P5_OFFSET_Y.ConvertToPx());
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_THREE, childOffset, arrowOffset + ARROW_REPLACE_START_HORIZON_P5_OFFSET_Y.ConvertToPx());
     return path;
 }
 
@@ -1932,16 +1924,14 @@ std::string BubbleLayoutAlgorithm::ReplaceArrowRightBottom(const float arrowOffs
         childOffset + ARROW_REPLACE_END_HORIZON_P4_OFFSET_X.ConvertToPx(),
         arrowOffset + ARROW_REPLACE_END_HORIZON_P4_OFFSET_Y.ConvertToPx());                         // P4
     path += LineTo(childOffset, arrowOffset + ARROW_REPLACE_END_HORIZON_P5_OFFSET_Y.ConvertToPx()); // P5
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ZERO, childOffset,
-        arrowOffset - ARROW_REPLACE_END_HORIZON_P1_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE,
-        childOffset + ARROW_REPLACE_END_HORIZON_P2_OFFSET_X.ConvertToPx(),
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_ZERO, childOffset, arrowOffset - ARROW_REPLACE_END_HORIZON_P1_OFFSET_Y.ConvertToPx());
+    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE, childOffset + ARROW_REPLACE_END_HORIZON_P2_OFFSET_X.ConvertToPx(),
         arrowOffset + ARROW_REPLACE_END_HORIZON_P2_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO,
-        childOffset + ARROW_REPLACE_END_HORIZON_P4_OFFSET_X.ConvertToPx(),
+    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO, childOffset + ARROW_REPLACE_END_HORIZON_P4_OFFSET_X.ConvertToPx(),
         arrowOffset + ARROW_REPLACE_END_HORIZON_P4_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE,
-        childOffset, arrowOffset + ARROW_REPLACE_END_HORIZON_P5_OFFSET_Y.ConvertToPx());
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_THREE, childOffset, arrowOffset + ARROW_REPLACE_END_HORIZON_P5_OFFSET_Y.ConvertToPx());
     return path;
 }
 
@@ -1955,16 +1945,16 @@ std::string BubbleLayoutAlgorithm::ReplaceArrowBottomLeft(const float arrowOffse
         arrowOffset - ARROW_REPLACE_START_VERTICAL_P2_OFFSET_X.ConvertToPx(),
         childOffset + ARROW_REPLACE_START_VERTICAL_P2_OFFSET_Y.ConvertToPx());                         // P4
     path += LineTo(arrowOffset - ARROW_REPLACE_START_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset); // P5
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ZERO,
-        arrowOffset + ARROW_REPLACE_START_VERTICAL_P1_OFFSET_X.ConvertToPx(), childOffset);
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_ZERO, arrowOffset + ARROW_REPLACE_START_VERTICAL_P1_OFFSET_X.ConvertToPx(), childOffset);
     SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE,
         arrowOffset - ARROW_REPLACE_START_VERTICAL_P4_OFFSET_X.ConvertToPx(),
         childOffset + ARROW_REPLACE_START_VERTICAL_P4_OFFSET_Y.ConvertToPx());
     SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO,
         arrowOffset - ARROW_REPLACE_START_VERTICAL_P2_OFFSET_X.ConvertToPx(),
         childOffset + ARROW_REPLACE_START_VERTICAL_P2_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE,
-        arrowOffset - ARROW_REPLACE_START_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset);
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_THREE, arrowOffset - ARROW_REPLACE_START_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset);
     return path;
 }
 
@@ -1978,16 +1968,14 @@ std::string BubbleLayoutAlgorithm::ReplaceArrowBottomRight(const float arrowOffs
         arrowOffset + ARROW_REPLACE_END_VERTICAL_P2_OFFSET_X.ConvertToPx(),
         childOffset + ARROW_REPLACE_END_VERTICAL_P2_OFFSET_Y.ConvertToPx());                         // P4
     path += LineTo(arrowOffset - ARROW_REPLACE_END_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset); // P5
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ZERO,
-        arrowOffset + ARROW_REPLACE_END_VERTICAL_P1_OFFSET_X.ConvertToPx(), childOffset);
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE,
-        arrowOffset + ARROW_REPLACE_END_VERTICAL_P4_OFFSET_X.ConvertToPx(),
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_ZERO, arrowOffset + ARROW_REPLACE_END_VERTICAL_P1_OFFSET_X.ConvertToPx(), childOffset);
+    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE, arrowOffset + ARROW_REPLACE_END_VERTICAL_P4_OFFSET_X.ConvertToPx(),
         childOffset + ARROW_REPLACE_END_VERTICAL_P4_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO,
-        arrowOffset + ARROW_REPLACE_END_VERTICAL_P2_OFFSET_X.ConvertToPx(),
+    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO, arrowOffset + ARROW_REPLACE_END_VERTICAL_P2_OFFSET_X.ConvertToPx(),
         childOffset + ARROW_REPLACE_END_VERTICAL_P2_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE,
-        arrowOffset - ARROW_REPLACE_END_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset);
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_THREE, arrowOffset - ARROW_REPLACE_END_VERTICAL_P5_OFFSET_X.ConvertToPx(), childOffset);
     return path;
 }
 
@@ -2001,16 +1989,16 @@ std::string BubbleLayoutAlgorithm::ReplaceArrowLeftTop(const float arrowOffset, 
         childOffset - ARROW_REPLACE_START_HORIZON_P2_OFFSET_X.ConvertToPx(),
         arrowOffset - ARROW_REPLACE_START_HORIZON_P2_OFFSET_Y.ConvertToPx());                         // P4
     path += LineTo(childOffset, arrowOffset - ARROW_REPLACE_START_HORIZON_P5_OFFSET_Y.ConvertToPx()); // P5
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ZERO,
-        childOffset, arrowOffset + ARROW_REPLACE_START_HORIZON_P1_OFFSET_Y.ConvertToPx());
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_ZERO, childOffset, arrowOffset + ARROW_REPLACE_START_HORIZON_P1_OFFSET_Y.ConvertToPx());
     SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE,
         childOffset - ARROW_REPLACE_START_HORIZON_P4_OFFSET_X.ConvertToPx(),
         arrowOffset - ARROW_REPLACE_START_HORIZON_P4_OFFSET_Y.ConvertToPx());
     SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO,
         childOffset - ARROW_REPLACE_START_HORIZON_P2_OFFSET_X.ConvertToPx(),
         arrowOffset - ARROW_REPLACE_START_HORIZON_P2_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE,
-        childOffset, arrowOffset - ARROW_REPLACE_START_HORIZON_P5_OFFSET_Y.ConvertToPx());
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_THREE, childOffset, arrowOffset - ARROW_REPLACE_START_HORIZON_P5_OFFSET_Y.ConvertToPx());
     return path;
 }
 
@@ -2024,16 +2012,14 @@ std::string BubbleLayoutAlgorithm::ReplaceArrowLeftBottom(const float arrowOffse
         childOffset - ARROW_REPLACE_END_HORIZON_P2_OFFSET_X.ConvertToPx(),
         arrowOffset + ARROW_REPLACE_END_HORIZON_P2_OFFSET_Y.ConvertToPx());                         // P4
     path += LineTo(childOffset, arrowOffset - ARROW_REPLACE_END_HORIZON_P5_OFFSET_Y.ConvertToPx()); // P5
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ZERO,
-        childOffset, arrowOffset + ARROW_REPLACE_END_HORIZON_P1_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE,
-        childOffset - ARROW_REPLACE_END_HORIZON_P4_OFFSET_X.ConvertToPx(),
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_ZERO, childOffset, arrowOffset + ARROW_REPLACE_END_HORIZON_P1_OFFSET_Y.ConvertToPx());
+    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_ONE, childOffset - ARROW_REPLACE_END_HORIZON_P4_OFFSET_X.ConvertToPx(),
         arrowOffset + ARROW_REPLACE_END_HORIZON_P4_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO,
-        childOffset - ARROW_REPLACE_END_HORIZON_P2_OFFSET_X.ConvertToPx(),
+    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_TWO, childOffset - ARROW_REPLACE_END_HORIZON_P2_OFFSET_X.ConvertToPx(),
         arrowOffset + ARROW_REPLACE_END_HORIZON_P2_OFFSET_Y.ConvertToPx());
-    SetArrowOffsetsFromClip(ARROW_OFFSETS_INDEX_THREE,
-        childOffset, arrowOffset - ARROW_REPLACE_END_HORIZON_P5_OFFSET_Y.ConvertToPx());
+    SetArrowOffsetsFromClip(
+        ARROW_OFFSETS_INDEX_THREE, childOffset, arrowOffset - ARROW_REPLACE_END_HORIZON_P5_OFFSET_Y.ConvertToPx());
     return path;
 }
 
@@ -2171,8 +2157,9 @@ void BubbleLayoutAlgorithm::GetPositionWithPlacement(
             childPosition = OffsetF(targetOffset_.GetX() + (targetSize_.Width() - childSize.Width()) / 2.0,
                 targetOffset_.GetY() - childSize.Height() - targetSpace - arrowHeight_);
             arrowPosition = childPosition + OffsetF(std::max(padding_.Left().ConvertToPx(),
-            border_.TopLeftRadius().GetX().ConvertToPx()) +
-            BEZIER_WIDTH_HALF.ConvertToPx(), childSize.Height() + arrowHeight_);
+                                                        border_.TopLeftRadius().GetX().ConvertToPx()) +
+                                                        BEZIER_WIDTH_HALF.ConvertToPx(),
+                                                childSize.Height() + arrowHeight_);
             break;
         case Placement::TOP_LEFT:
             childPosition = OffsetF(targetOffset_.GetX() - marginRight,
@@ -2188,8 +2175,9 @@ void BubbleLayoutAlgorithm::GetPositionWithPlacement(
             childPosition = OffsetF(targetOffset_.GetX() + (targetSize_.Width() - childSize.Width()) / 2.0,
                 targetOffset_.GetY() + targetSize_.Height() + targetSpace + arrowHeight_);
             arrowPosition = childPosition + OffsetF(std::max(padding_.Left().ConvertToPx(),
-            border_.BottomLeftRadius().GetX().ConvertToPx()) +
-            BEZIER_WIDTH_HALF.ConvertToPx(), -arrowHeight_);
+                                                        border_.BottomLeftRadius().GetX().ConvertToPx()) +
+                                                        BEZIER_WIDTH_HALF.ConvertToPx(),
+                                                -arrowHeight_);
             break;
         case Placement::BOTTOM_LEFT:
             childPosition = OffsetF(targetOffset_.GetX() - marginRight,

@@ -40,7 +40,7 @@ FwmarkClient::~FwmarkClient() {}
 
 int32_t FwmarkClient::BindSocket(int32_t fd, uint32_t netId)
 {
-    FwmarkCommand command = {FwmarkCommand::SELECT_NETWORK, netId};
+    FwmarkCommand command = { FwmarkCommand::SELECT_NETWORK, netId };
     return Send(&command, fd);
 }
 
@@ -49,17 +49,17 @@ int32_t FwmarkClient::ProtectFromVpn(int32_t socketFd)
     if (socketFd < 0) {
         return HandleError(-1, ERROR_CODE_SOCKETFD_INVALID, socketFd);
     }
-    FwmarkCommand command = {FwmarkCommand::PROTECT_FROM_VPN, 0};
+    FwmarkCommand command = { FwmarkCommand::PROTECT_FROM_VPN, 0 };
     return Send(&command, socketFd);
 }
 
-int32_t FwmarkClient::Send(FwmarkCommand *data, int32_t fd)
+int32_t FwmarkClient::Send(FwmarkCommand* data, int32_t fd)
 {
     auto socketFd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
     if (socketFd == -1) {
         return HandleError(-1, ERROR_CODE_SOCKETFD_INVALID, socketFd);
     }
-    if (connect(socketFd, reinterpret_cast<const sockaddr *>(&FWMARK_SERVER_PATH), sizeof(FWMARK_SERVER_PATH)) == -1) {
+    if (connect(socketFd, reinterpret_cast<const sockaddr*>(&FWMARK_SERVER_PATH), sizeof(FWMARK_SERVER_PATH)) == -1) {
         return HandleError(-1, ERROR_CODE_CONNECT_FAILED, socketFd);
     }
 
@@ -78,7 +78,7 @@ int32_t FwmarkClient::Send(FwmarkCommand *data, int32_t fd)
     (void)memset_s(cmsgu.cmsg, sizeof(cmsgu.cmsg), 0, sizeof(cmsgu.cmsg));
     message.msg_control = cmsgu.cmsg;
     message.msg_controllen = sizeof(cmsgu.cmsg);
-    cmsghdr *const cmsgh = CMSG_FIRSTHDR(&message);
+    cmsghdr* const cmsgh = CMSG_FIRSTHDR(&message);
     cmsgh->cmsg_len = CMSG_LEN(sizeof(fd));
     cmsgh->cmsg_level = SOL_SOCKET;
     cmsgh->cmsg_type = SCM_RIGHTS;

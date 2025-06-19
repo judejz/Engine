@@ -48,7 +48,7 @@ public:
      * @param file Pointer to a FILE object that specifies an output stream.
      * @return The total number of elements successfully written.
      */
-    virtual ssize_t FWrite(const void *src, size_t size, ssize_t nmemb, FILE *file);
+    virtual ssize_t FWrite(const void* src, size_t size, ssize_t nmemb, FILE* file);
 
     /* *
      * @brief Simulates the fread function.
@@ -58,7 +58,7 @@ public:
      * @param file Pointer to a FILE object that specifies an input stream.
      * @return The total number of elements successfully read.
      */
-    virtual ssize_t FRead(void *destv, size_t size, ssize_t nmemb, FILE *file);
+    virtual ssize_t FRead(void* destv, size_t size, ssize_t nmemb, FILE* file);
 };
 
 /**
@@ -79,7 +79,7 @@ public:
      * @brief Constructs a new FileMetadataStream object from a file path.
      * @param filePath The file path.
      */
-    FileMetadataStream(const std::string &filePath);
+    FileMetadataStream(const std::string& filePath);
 
     /* *
      * @brief Destructs the FileMetadataStream object.
@@ -96,7 +96,7 @@ public:
      * @return The number of bytes written. Returns -1 if an error occurred
      * during writing.
      */
-    virtual ssize_t Write(byte *data, ssize_t size) override;
+    virtual ssize_t Write(byte* data, ssize_t size) override;
 
     /* *
      * @brief Reads data from the FileMetadataStream.
@@ -105,7 +105,7 @@ public:
      * @return The number of bytes read. Returns -1 if a read error occurred
      * or the pointer was not initialized.
      */
-    virtual ssize_t Read(byte *buf, ssize_t size) override;
+    virtual ssize_t Read(byte* buf, ssize_t size) override;
 
     /* *
      * @brief Reads a byte from the FileMetadataStream.
@@ -167,7 +167,7 @@ public:
      * @return A pointer to the memory map if it is created successfully,
      * nullptr otherwise.
      */
-    virtual byte *GetAddr(bool isWriteable = false) override;
+    virtual byte* GetAddr(bool isWriteable = false) override;
 
     /* *
      * @brief Should call Open first. Transfers the content of the source
@@ -178,7 +178,7 @@ public:
      * to a multiple of 4K.
      * @param src The source MetadataStream.
      */
-    bool CopyFrom(MetadataStream &src) override;
+    bool CopyFrom(MetadataStream& src) override;
 
     /* *
      * @brief Gets the size of the FileMetadataStream.
@@ -206,21 +206,21 @@ private:
      * @param filePath The file path.
      * @param fileWrapper The file wrapper.
      */
-    FileMetadataStream(const std::string &filePath, std::unique_ptr<FileWrapper> fileWrapper);
+    FileMetadataStream(const std::string& filePath, std::unique_ptr<FileWrapper> fileWrapper);
 
     /* *
      * @brief Opens the FileMetadataStream from a file descriptor.
      * @param modeStr The mode string.
      * @return true if it opens successfully, false otherwise.
      */
-    bool OpenFromFD(const char *modeStr);
+    bool OpenFromFD(const char* modeStr);
 
     /* *
      * @brief Opens the FileMetadataStream from a file path.
      * @param modeStr The mode string.
      * @return true if it opens successfully, false otherwise.
      */
-    bool OpenFromPath(const char *modeStr);
+    bool OpenFromPath(const char* modeStr);
 
     /* *
      * @brief Copies data from the source MetadataStream to the current file.
@@ -234,14 +234,14 @@ private:
      * it returns false.
      * @return true if the data is copied successfully, false otherwise.
      */
-    bool CopyDataFromSource(MetadataStream &src, ssize_t &totalBytesWritten);
+    bool CopyDataFromSource(MetadataStream& src, ssize_t& totalBytesWritten);
 
     /* *
      * @brief Handles the error when writing data to the current file fails.
      * @param src The source MetadataStream.
      * @param src_cur The current position of the source MetadataStream.
      */
-    void HandleWriteError(MetadataStream &src, ssize_t src_cur);
+    void HandleWriteError(MetadataStream& src, ssize_t src_cur);
 
     /* *
      * @brief Truncates the current file to the specified size.
@@ -250,21 +250,21 @@ private:
      * @param src_cur The current position of the source MetadataStream.
      * @return true if the file is truncated successfully, false otherwise.
      */
-    bool TruncateFile(size_t totalBytesWritten, MetadataStream &src, ssize_t src_cur);
-    bool ReadFromSourceAndWriteToFile(MetadataStream &src, byte *tempBuffer, ssize_t buffer_size,
-        ssize_t &totalBytesWritten);
+    bool TruncateFile(size_t totalBytesWritten, MetadataStream& src, ssize_t src_cur);
+    bool ReadFromSourceAndWriteToFile(
+        MetadataStream& src, byte* tempBuffer, ssize_t buffer_size, ssize_t& totalBytesWritten);
 
     /* *
      * @brief Initializes the FileMetadataStream with a file path and a file descriptor.
      * @param filePath The path of the file to be opened. Default is an empty string.
      * @param fileDescriptor The file descriptor of the file to be opened. Default is -1.
      */
-    void Initialize(const std::string &filePath = "", int fileDescriptor = -1);
+    void Initialize(const std::string& filePath = "", int fileDescriptor = -1);
 
-    FILE *fp_;                                 // File descriptor
+    FILE* fp_;                                 // File descriptor
     int dupFD_;                                // Duplicated file descriptor
     std::string filePath_;                     // File path
-    void *mappedMemory_;                       // Address of memory mapping
+    void* mappedMemory_;                       // Address of memory mapping
     std::unique_ptr<FileWrapper> fileWrapper_; // File wrapper class, used for testing
 
     enum {

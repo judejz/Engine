@@ -37,16 +37,16 @@ public:
     void TearDown();
 };
 
-MockICloudSyncStorageInterface *g_iCloud = nullptr;
+MockICloudSyncStorageInterface* g_iCloud = nullptr;
 std::shared_ptr<TestStorageProxy> g_storageProxy = nullptr;
-MockICloudDB *g_idb = nullptr;
-TestCloudSyncer *g_cloudSyncer = nullptr;
+MockICloudDB* g_idb = nullptr;
+TestCloudSyncer* g_cloudSyncer = nullptr;
 
 void DistributedDBCloudSyncerDownloadTest::SetUpTestCase(void)
 {
     g_iCloud = new MockICloudSyncStorageInterface();
     g_storageProxy = std::make_shared<TestStorageProxy>(g_iCloud);
-    g_cloudSyncer = new(std::nothrow) TestCloudSyncer(g_storageProxy);
+    g_cloudSyncer = new (std::nothrow) TestCloudSyncer(g_storageProxy);
     ASSERT_NE(g_cloudSyncer, nullptr);
     g_idb = new MockICloudDB();
     g_cloudSyncer->SetMockICloudDB(g_idb);
@@ -67,9 +67,7 @@ void DistributedDBCloudSyncerDownloadTest::SetUp(void)
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBCloudSyncerDownloadTest::TearDown(void)
-{
-}
+void DistributedDBCloudSyncerDownloadTest::TearDown(void) {}
 
 std::vector<VBucket> GetRetCloudData(uint64_t cnt)
 {
@@ -102,13 +100,9 @@ struct InvalidCloudDataOpt {
     bool invalidCursor = true;
 };
 
-void GenerateTableSchema(TableSchema &tableSchema)
+void GenerateTableSchema(TableSchema& tableSchema)
 {
-    tableSchema = {
-        "TestTable1",
-        "",
-        {{"name", TYPE_INDEX<std::string>, true}}
-    };
+    tableSchema = { "TestTable1", "", { { "name", TYPE_INDEX<std::string>, true } } };
 }
 
 std::vector<VBucket> GetInvalidTypeCloudData(uint64_t cnt, InvalidCloudDataOpt fieldOpt)
@@ -134,7 +128,7 @@ std::vector<VBucket> GetInvalidTypeCloudData(uint64_t cnt, InvalidCloudDataOpt f
             data.insert_or_assign(CloudDbConstant::MODIFY_FIELD, std::to_string(i));
         }
         if (fieldOpt.invalidDeleteField) {
-            data.insert_or_assign(CloudDbConstant::DELETE_FIELD, (int64_t)false);
+            data.insert_or_assign(CloudDbConstant::DELETE_FIELD, (int64_t) false);
         }
         if (fieldOpt.invalidCursor) {
             data.insert_or_assign(CloudDbConstant::CURSOR_FIELD, (int64_t)i);
@@ -195,26 +189,26 @@ DataInfoWithLog GetLogInfo(uint64_t timestamp, bool isDeleted)
 static void Expect2GetInfoByPrimaryKeyOrGidCall()
 {
     EXPECT_CALL(*g_iCloud, GetInfoByPrimaryKeyOrGid(_, _, _, _))
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(0, false); // Gen data with timestamp 0
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(1, false); // Gen data with timestamp 1
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(2, false); // Gen data with timestamp 2
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(3, false); // Gen data with timestamp 3
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(4, false); // Gen data with timestamp 4
             return E_OK;
-    });
+        });
 }
 
 /**
@@ -234,10 +228,9 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockTest001, TestSize.Lev
     EXPECT_CALL(*g_iCloud, PutMetaData(_, _)).WillRepeatedly(Return(E_OK));
     EXPECT_CALL(*g_iCloud, GetCloudTableSchema(_, _)).WillRepeatedly(Return(E_OK));
     EXPECT_CALL(*g_iCloud, TriggerObserverAction(_, _, _)).WillRepeatedly(Return());
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillRepeatedly([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            data = GetRetCloudData(5); // Gen 5 data
-            return QUERY_END;
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillRepeatedly([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        data = GetRetCloudData(5); // Gen 5 data
+        return QUERY_END;
     });
     EXPECT_CALL(*g_iCloud, ChkSchema(_)).WillRepeatedly(Return(E_OK));
 
@@ -287,10 +280,9 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockTest002, TestSize.Lev
     EXPECT_CALL(*g_iCloud, PutMetaData(_, _)).WillRepeatedly(Return(E_OK));
     EXPECT_CALL(*g_iCloud, GetCloudTableSchema(_, _)).WillRepeatedly(Return(E_OK));
     EXPECT_CALL(*g_iCloud, TriggerObserverAction(_, _, _)).WillRepeatedly(Return());
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillRepeatedly([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            data = GetRetCloudData(5); // Gen 5 data
-            return QUERY_END;
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillRepeatedly([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        data = GetRetCloudData(5); // Gen 5 data
+        return QUERY_END;
     });
     EXPECT_CALL(*g_iCloud, ChkSchema(_)).WillRepeatedly(Return(E_OK));
 
@@ -338,10 +330,10 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockQueryTest002, TestSiz
     //  1. Query data success for the first time, but will not reach end
     //  2. While quring second time, no more data comes back and return QUERY END
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            data = GetRetCloudData(5); // Gen 5 data
-            return QUERY_END;});
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        data = GetRetCloudData(5); // Gen 5 data
+        return QUERY_END;
+    });
     EXPECT_CALL(*g_iCloud, ChkSchema(_)).WillRepeatedly(Return(E_OK));
     Expect2GetInfoByPrimaryKeyOrGidCall();
     int errCode = g_cloudSyncer->CallDoDownload(taskId);
@@ -370,38 +362,34 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockQueryTest003, TestSiz
     EXPECT_CALL(*g_iCloud, GetCloudTableSchema(_, _)).WillRepeatedly(Return(E_OK));
 
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            InvalidCloudDataOpt opt;
-            opt.invalidCursor = false;
-            data = GetInvalidTypeCloudData(g_invalidOptCount, opt);
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        InvalidCloudDataOpt opt;
+        opt.invalidCursor = false;
+        data = GetInvalidTypeCloudData(g_invalidOptCount, opt);
+        return QUERY_END;
+    });
     int errCode = g_cloudSyncer->CallDoDownload(taskId);
     EXPECT_EQ(errCode, -E_CLOUD_ERROR);
 
     taskId = 2u;
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            InvalidCloudDataOpt opt;
-            opt.invalidCursor = false;
-            data = GetInvalidTypeCloudData(g_invalidOptCount, opt);
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        InvalidCloudDataOpt opt;
+        opt.invalidCursor = false;
+        data = GetInvalidTypeCloudData(g_invalidOptCount, opt);
+        return QUERY_END;
+    });
     errCode = g_cloudSyncer->CallDoDownload(taskId);
     EXPECT_EQ(errCode, -E_CLOUD_ERROR);
 
-
     taskId = 3u;
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            InvalidCloudDataOpt opt;
-            opt.invalidDeleteField = false;
-            data = GetInvalidTypeCloudData(g_invalidOptCount, opt);
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        InvalidCloudDataOpt opt;
+        opt.invalidDeleteField = false;
+        data = GetInvalidTypeCloudData(g_invalidOptCount, opt);
+        return QUERY_END;
+    });
     errCode = g_cloudSyncer->CallDoDownload(taskId);
     EXPECT_EQ(errCode, -E_CLOUD_ERROR);
 }
@@ -427,25 +415,23 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockQueryTest00302, TestS
     EXPECT_CALL(*g_iCloud, TriggerObserverAction(_, _, _)).WillRepeatedly(Return());
     EXPECT_CALL(*g_iCloud, GetCloudTableSchema(_, _)).WillRepeatedly(Return(E_OK));
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            InvalidCloudDataOpt opt;
-            opt.invalidGID = false;
-            data = GetInvalidTypeCloudData(g_invalidOptCount, opt);
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        InvalidCloudDataOpt opt;
+        opt.invalidGID = false;
+        data = GetInvalidTypeCloudData(g_invalidOptCount, opt);
+        return QUERY_END;
+    });
     int errCode = g_cloudSyncer->CallDoDownload(taskId);
     EXPECT_EQ(errCode, -E_CLOUD_ERROR);
 
     taskId = 5u;
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            InvalidCloudDataOpt opt;
-            opt.invalidModifyField = false;
-            data = GetInvalidTypeCloudData(g_invalidOptCount, opt);
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        InvalidCloudDataOpt opt;
+        opt.invalidModifyField = false;
+        data = GetInvalidTypeCloudData(g_invalidOptCount, opt);
+        return QUERY_END;
+    });
     errCode = g_cloudSyncer->CallDoDownload(taskId);
     EXPECT_EQ(errCode, -E_CLOUD_ERROR);
 }
@@ -472,25 +458,23 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockQueryTest004, TestSiz
     EXPECT_CALL(*g_iCloud, GetCloudTableSchema(_, _)).WillRepeatedly(Return(E_OK));
 
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            InvalidCloudDataOpt opt;
-            opt.invalidCreateField = false;
-            data = GetInvalidFieldCloudData(g_invalidOptCount, opt);
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        InvalidCloudDataOpt opt;
+        opt.invalidCreateField = false;
+        data = GetInvalidFieldCloudData(g_invalidOptCount, opt);
+        return QUERY_END;
+    });
     int errCode = g_cloudSyncer->CallDoDownload(taskId);
     EXPECT_EQ(errCode, -E_CLOUD_ERROR);
 
     taskId = 2u;
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            InvalidCloudDataOpt opt;
-            opt.invalidCursor = false;
-            data = GetInvalidFieldCloudData(g_invalidOptCount, opt);
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        InvalidCloudDataOpt opt;
+        opt.invalidCursor = false;
+        data = GetInvalidFieldCloudData(g_invalidOptCount, opt);
+        return QUERY_END;
+    });
     errCode = g_cloudSyncer->CallDoDownload(taskId);
     EXPECT_EQ(errCode, -E_CLOUD_ERROR);
 }
@@ -516,37 +500,34 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockQueryTest00402, TestS
     EXPECT_CALL(*g_iCloud, TriggerObserverAction(_, _, _)).WillRepeatedly(Return());
     EXPECT_CALL(*g_iCloud, GetCloudTableSchema(_, _)).WillRepeatedly(Return(E_OK));
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            InvalidCloudDataOpt opt;
-            opt.invalidDeleteField = false;
-            data = GetInvalidFieldCloudData(g_invalidOptCount, opt);
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        InvalidCloudDataOpt opt;
+        opt.invalidDeleteField = false;
+        data = GetInvalidFieldCloudData(g_invalidOptCount, opt);
+        return QUERY_END;
+    });
     int errCode = g_cloudSyncer->CallDoDownload(taskId);
     EXPECT_EQ(errCode, -E_CLOUD_ERROR);
 
     taskId = 4u;
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            InvalidCloudDataOpt opt;
-            opt.invalidGID = false;
-            data = GetInvalidFieldCloudData(g_invalidOptCount, opt);
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        InvalidCloudDataOpt opt;
+        opt.invalidGID = false;
+        data = GetInvalidFieldCloudData(g_invalidOptCount, opt);
+        return QUERY_END;
+    });
     errCode = g_cloudSyncer->CallDoDownload(taskId);
     EXPECT_EQ(errCode, -E_CLOUD_ERROR);
 
     taskId = 5u;
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            InvalidCloudDataOpt opt;
-            opt.invalidModifyField = false;
-            data = GetInvalidFieldCloudData(g_invalidOptCount, opt);
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        InvalidCloudDataOpt opt;
+        opt.invalidModifyField = false;
+        data = GetInvalidFieldCloudData(g_invalidOptCount, opt);
+        return QUERY_END;
+    });
     errCode = g_cloudSyncer->CallDoDownload(taskId);
     EXPECT_EQ(errCode, -E_CLOUD_ERROR);
 }
@@ -573,11 +554,10 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockQueryTest005, TestSiz
     EXPECT_CALL(*g_iCloud, GetCloudTableSchema(_, _)).WillRepeatedly(Return(E_OK));
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
 
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillRepeatedly([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            data = GetRetCloudData(0); // Gen 0 data
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillRepeatedly([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        data = GetRetCloudData(0); // Gen 0 data
+        return QUERY_END;
+    });
     int errCode = g_cloudSyncer->CallDoDownload(taskId);
     EXPECT_EQ(errCode, E_OK);
 }
@@ -602,36 +582,34 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockTest006, TestSize.Lev
     EXPECT_CALL(*g_iCloud, GetMetaData(_, _)).WillRepeatedly(Return(E_OK));
     EXPECT_CALL(*g_iCloud, ChkSchema(_)).WillRepeatedly(Return(E_OK));
     EXPECT_CALL(*g_iCloud, TriggerObserverAction(_, _, _)).WillRepeatedly(Return());
-    EXPECT_CALL(*g_iCloud, GetCloudTableSchema(_, _))
-        .WillRepeatedly([](const TableName &, TableSchema &tableSchema) {
-            GenerateTableSchema(tableSchema);
-            return E_OK;
-        });
+    EXPECT_CALL(*g_iCloud, GetCloudTableSchema(_, _)).WillRepeatedly([](const TableName&, TableSchema& tableSchema) {
+        GenerateTableSchema(tableSchema);
+        return E_OK;
+    });
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
 
-    EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
-            data = GetRetCloudData(5); // Gen 5 data
-            return QUERY_END;
-        });
+    EXPECT_CALL(*g_idb, Query(_, _, _)).WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
+        data = GetRetCloudData(5); // Gen 5 data
+        return QUERY_END;
+    });
     EXPECT_CALL(*g_iCloud, GetInfoByPrimaryKeyOrGid(_, _, _, _))
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(0, false); // Gen log info with timestamp 0
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(1, false); // Gen log info with timestamp 1
             return -E_NOT_FOUND;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(2, false); // Gen log info with timestamp 2
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(3, false); // Gen log info with timestamp 3
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(4, false); // Gen log info with timestamp 4
             return E_OK;
         });
@@ -642,15 +620,15 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockTest006, TestSize.Lev
 static void ExpectQueryCall()
 {
     EXPECT_CALL(*g_idb, Query(_, _, _))
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
+        .WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
             data = GetRetCloudData(3); // Gen 3 data
             return OK;
         })
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
+        .WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
             data = GetRetCloudData(3); // Gen 3 data
             return OK;
         })
-        .WillOnce([](const std::string &, VBucket &, std::vector<VBucket> &data) {
+        .WillOnce([](const std::string&, VBucket&, std::vector<VBucket>& data) {
             data = GetRetCloudData(4); // Gen 4 data
             return QUERY_END;
         });
@@ -659,43 +637,43 @@ static void ExpectQueryCall()
 static void ExpectGetInfoByPrimaryKeyOrGidCall()
 {
     EXPECT_CALL(*g_iCloud, GetInfoByPrimaryKeyOrGid(_, _, _, _))
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(0, false); // Gen log info with timestamp 0
             return -E_NOT_FOUND;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(1, false); // Gen log info with timestamp 1
             return -E_NOT_FOUND;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(2, false); // Gen log info with timestamp 2
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(3, false); // Gen log info with timestamp 3
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(4, false); // Gen log info with timestamp 4
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(5, false); // Gen log info with timestamp 5
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(6, false); // Gen log info with timestamp 6
             return -E_NOT_FOUND;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(7, false); // Gen log info with timestamp 7
             return -E_NOT_FOUND;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(8, false); // Gen log info with timestamp 8
             return E_OK;
         })
-        .WillOnce([](const std::string &, const VBucket &, DataInfoWithLog &info, VBucket &) {
+        .WillOnce([](const std::string&, const VBucket&, DataInfoWithLog& info, VBucket&) {
             info = GetLogInfo(9, false); // Gen log info with timestamp 9
             return E_OK;
         });
@@ -712,11 +690,11 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockTest007, TestSize.Lev
 {
     TaskId taskId = 1u;
     EXPECT_CALL(*g_iCloud, StartTransaction(_)).WillRepeatedly(Return(E_OK));
-    EXPECT_CALL(*g_iCloud, GetUploadCount(_, _, _, _, _)).WillRepeatedly([](const QuerySyncObject &,
-        const Timestamp &, bool, bool, int64_t &count) {
-        count = 1;
-        return E_OK;
-    });
+    EXPECT_CALL(*g_iCloud, GetUploadCount(_, _, _, _, _))
+        .WillRepeatedly([](const QuerySyncObject&, const Timestamp&, bool, bool, int64_t& count) {
+            count = 1;
+            return E_OK;
+        });
     EXPECT_CALL(*g_iCloud, Commit()).WillRepeatedly(Return(E_OK));
     EXPECT_CALL(*g_iCloud, Rollback()).WillRepeatedly(Return(E_OK));
     EXPECT_CALL(*g_iCloud, PutCloudSyncData(_, _)).WillRepeatedly(Return(E_OK));
@@ -724,22 +702,21 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockTest007, TestSize.Lev
     EXPECT_CALL(*g_iCloud, GetMetaData(_, _)).WillRepeatedly(Return(E_OK));
     EXPECT_CALL(*g_iCloud, ChkSchema(_)).WillRepeatedly(Return(E_OK));
     EXPECT_CALL(*g_iCloud, TriggerObserverAction(_, _, _)).WillRepeatedly(Return());
-    EXPECT_CALL(*g_iCloud, GetCloudTableSchema(_, _))
-        .WillRepeatedly([](const TableName &, TableSchema &tableSchema) {
-            GenerateTableSchema(tableSchema);
-            return E_OK;
-        });
+    EXPECT_CALL(*g_iCloud, GetCloudTableSchema(_, _)).WillRepeatedly([](const TableName&, TableSchema& tableSchema) {
+        GenerateTableSchema(tableSchema);
+        return E_OK;
+    });
     g_cloudSyncer->InitCloudSyncer(taskId, SYNC_MODE_CLOUD_MERGE);
     ExpectQueryCall();
     ExpectGetInfoByPrimaryKeyOrGidCall();
-    EXPECT_CALL(*g_idb, GetEmptyCursor(_)).WillRepeatedly([](const std::string &) {
+    EXPECT_CALL(*g_idb, GetEmptyCursor(_)).WillRepeatedly([](const std::string&) {
         return std::pair<DBStatus, std::string>(OK, std::string("test"));
     });
     int errCode = g_cloudSyncer->CallDoDownloadInNeed(true, true);
     EXPECT_EQ(errCode, E_OK);
     auto downloadStatus = g_cloudSyncer->GetDownloadFinishedStatus();
-    for (const auto &item : downloadStatus) {
-        for (const auto &[table, finish] : item.second) {
+    for (const auto& item : downloadStatus) {
+        for (const auto& [table, finish] : item.second) {
             LOGI("check table %s", table.c_str());
             EXPECT_TRUE(finish);
         }
@@ -771,4 +748,4 @@ HWTEST_F(DistributedDBCloudSyncerDownloadTest, DownloadMockTest008, TestSize.Lev
     g_cloudSyncer->SetTaskResume(taskId, false);
     g_cloudSyncer->ClearResumeTaskInfo(taskId);
 }
-}
+} // namespace

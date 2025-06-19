@@ -37,71 +37,73 @@
 #endif
 
 #define LOG_FMT "[%{public}s][%{public}s %{public}d] "
-#define LOGE(x, ...) \
-    HILOG_ERROR(LOG_CORE, LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define LOGW(x, ...) \
-    HILOG_WARN(LOG_CORE, LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define LOGI(x, ...) \
-    HILOG_INFO(LOG_CORE, LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define LOGD(x, ...) \
-    HILOG_DEBUG(LOG_CORE, LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define LOGE(x, ...) HILOG_ERROR(LOG_CORE, LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define LOGW(x, ...) HILOG_WARN(LOG_CORE, LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define LOGI(x, ...) HILOG_INFO(LOG_CORE, LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define LOGD(x, ...) HILOG_DEBUG(LOG_CORE, LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
 
 // for ImageCodecBuffer
 #define HLOG_FMT "%{public}s[%{public}s][%{public}s %{public}d] "
-#define HLOGE(x, ...) HILOG_ERROR(LOG_CORE, HLOG_FMT x, compUniqueStr_.c_str(), \
-    currState_->GetName().c_str(), __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define HLOGW(x, ...) HILOG_WARN(LOG_CORE, HLOG_FMT x, compUniqueStr_.c_str(), \
-    currState_->GetName().c_str(), __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define HLOGI(x, ...) HILOG_INFO(LOG_CORE, HLOG_FMT x, compUniqueStr_.c_str(), \
-    currState_->GetName().c_str(), __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define HLOGD(x, ...) \
-    do {    \
-        if (debugMode_) {   \
-            HILOG_DEBUG(LOG_CORE, HLOG_FMT x, compUniqueStr_.c_str(), \
-            currState_->GetName().c_str(), __FUNCTION__, __LINE__, ##__VA_ARGS__); \
-        }   \
+#define HLOGE(x, ...)                                                                                                \
+    HILOG_ERROR(LOG_CORE, HLOG_FMT x, compUniqueStr_.c_str(), currState_->GetName().c_str(), __FUNCTION__, __LINE__, \
+        ##__VA_ARGS__)
+#define HLOGW(x, ...)                                                                                               \
+    HILOG_WARN(LOG_CORE, HLOG_FMT x, compUniqueStr_.c_str(), currState_->GetName().c_str(), __FUNCTION__, __LINE__, \
+        ##__VA_ARGS__)
+#define HLOGI(x, ...)                                                                                               \
+    HILOG_INFO(LOG_CORE, HLOG_FMT x, compUniqueStr_.c_str(), currState_->GetName().c_str(), __FUNCTION__, __LINE__, \
+        ##__VA_ARGS__)
+#define HLOGD(x, ...)                                                                                              \
+    do {                                                                                                           \
+        if (debugMode_) {                                                                                          \
+            HILOG_DEBUG(LOG_CORE, HLOG_FMT x, compUniqueStr_.c_str(), currState_->GetName().c_str(), __FUNCTION__, \
+                __LINE__, ##__VA_ARGS__);                                                                          \
+        }                                                                                                          \
     } while (0)
 
 // for ImageCodecBuffer inner state
-#define SLOGE(x, ...) HILOG_ERROR(LOG_CORE, HLOG_FMT x, \
-    codec_->compUniqueStr_.c_str(), stateName_.c_str(), __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define SLOGW(x, ...) HILOG_WARN(LOG_CORE, HLOG_FMT x, \
-    codec_->compUniqueStr_.c_str(), stateName_.c_str(), __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define SLOGI(x, ...) HILOG_INFO(LOG_CORE, HLOG_FMT x, \
-    codec_->compUniqueStr_.c_str(), stateName_.c_str(), __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define SLOGD(x, ...) \
-    do {    \
-        if (codec_->debugMode_) {   \
-            HILOG_DEBUG(LOG_CORE, HLOG_FMT x, \
-            codec_->compUniqueStr_.c_str(), stateName_.c_str(), __FUNCTION__, __LINE__, ##__VA_ARGS__); \
-        }   \
+#define SLOGE(x, ...)                                                                                             \
+    HILOG_ERROR(LOG_CORE, HLOG_FMT x, codec_->compUniqueStr_.c_str(), stateName_.c_str(), __FUNCTION__, __LINE__, \
+        ##__VA_ARGS__)
+#define SLOGW(x, ...)                                                                                            \
+    HILOG_WARN(LOG_CORE, HLOG_FMT x, codec_->compUniqueStr_.c_str(), stateName_.c_str(), __FUNCTION__, __LINE__, \
+        ##__VA_ARGS__)
+#define SLOGI(x, ...)                                                                                            \
+    HILOG_INFO(LOG_CORE, HLOG_FMT x, codec_->compUniqueStr_.c_str(), stateName_.c_str(), __FUNCTION__, __LINE__, \
+        ##__VA_ARGS__)
+#define SLOGD(x, ...)                                                                                           \
+    do {                                                                                                        \
+        if (codec_->debugMode_) {                                                                               \
+            HILOG_DEBUG(LOG_CORE, HLOG_FMT x, codec_->compUniqueStr_.c_str(), stateName_.c_str(), __FUNCTION__, \
+                __LINE__, ##__VA_ARGS__);                                                                       \
+        }                                                                                                       \
     } while (0)
 
-#define IF_TRUE_RETURN_VAL(cond, val)  \
-    do {                               \
-        if (cond) {                    \
-            return val;                \
-        }                              \
+#define IF_TRUE_RETURN_VAL(cond, val) \
+    do {                              \
+        if (cond) {                   \
+            return val;               \
+        }                             \
     } while (0)
 #define IF_TRUE_RETURN_VAL_WITH_MSG(cond, val, msg, ...) \
-    do {                                        \
-        if (cond) {                             \
-            LOGE(msg, ##__VA_ARGS__);           \
-            return val;                         \
-        }                                       \
+    do {                                                 \
+        if (cond) {                                      \
+            LOGE(msg, ##__VA_ARGS__);                    \
+            return val;                                  \
+        }                                                \
     } while (0)
-#define IF_TRUE_RETURN_VOID(cond)  \
-    do {                                \
-        if (cond) {                     \
-            return;                     \
-        }                               \
+#define IF_TRUE_RETURN_VOID(cond) \
+    do {                          \
+        if (cond) {               \
+            return;               \
+        }                         \
     } while (0)
-#define IF_TRUE_RETURN_VOID_WITH_MSG(cond, msg, ...)     \
-    do {                                        \
-        if (cond) {                             \
-            LOGE(msg, ##__VA_ARGS__);           \
-            return;                             \
-        }                                       \
+#define IF_TRUE_RETURN_VOID_WITH_MSG(cond, msg, ...) \
+    do {                                             \
+        if (cond) {                                  \
+            LOGE(msg, ##__VA_ARGS__);                \
+            return;                                  \
+        }                                            \
     } while (0)
 
 #ifdef BUILD_ENG_VERSION
@@ -127,9 +129,10 @@ public:
 #endif
         static constexpr float MILLISEC_TO_MICROSEC = 1000.0f;
         int64_t timeSpanInUs = GetCurrentTimeInUs() - startTimeInUs_;
-        LOGD("%{public}s cost: %{public}.2f ms",
-             desc_.c_str(), static_cast<float>(timeSpanInUs / MILLISEC_TO_MICROSEC));
+        LOGD(
+            "%{public}s cost: %{public}.2f ms", desc_.c_str(), static_cast<float>(timeSpanInUs / MILLISEC_TO_MICROSEC));
     }
+
 private:
     int64_t GetCurrentTimeInUs()
     {

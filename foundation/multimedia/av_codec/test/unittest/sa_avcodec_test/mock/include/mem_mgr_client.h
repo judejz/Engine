@@ -51,8 +51,8 @@ public:
 
 class MemMgrClient : public IRemoteStub<IStandardMemMgrClient>, public NoCopyable {
 public:
-    static MemMgrClient &GetInstance();
-    static void RegisterMock(std::shared_ptr<MemMgrClientMock> &mock);
+    static MemMgrClient& GetInstance();
+    static void RegisterMock(std::shared_ptr<MemMgrClientMock>& mock);
     MemMgrClient();
     ~MemMgrClient();
     int32_t NotifyProcessStatus(pid_t pid, int32_t status, int32_t start, int32_t saId) override;

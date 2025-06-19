@@ -318,7 +318,7 @@ HWTEST_F(OutputUnittest, GetPixelMap002, TestSize.Level1)
     opts.size.height = 512;
     opts.editable = true;
     auto pixelMap = Media::PixelMap::Create(opts);
-    auto shpPixelMap =  std::shared_ptr<Media::PixelMap>(pixelMap.release());
+    auto shpPixelMap = std::shared_ptr<Media::PixelMap>(pixelMap.release());
     std::weak_ptr<void> vPixelMap = shpPixelMap;
     input->SetValue("src", vPixelMap.lock(), 1);
     auto output = std::make_shared<Output>();
@@ -385,7 +385,7 @@ HWTEST_F(OutputUnittest, GetColorBuffer002, TestSize.Level1)
     opts.size.height = 512;
     opts.editable = true;
     auto pixelMap = Media::PixelMap::Create(opts);
-    auto shpPixelMap =  std::shared_ptr<Media::PixelMap>(pixelMap.release());
+    auto shpPixelMap = std::shared_ptr<Media::PixelMap>(pixelMap.release());
     std::weak_ptr<void> vPixelMap = shpPixelMap;
     input->SetValue("src", vPixelMap.lock(), 1);
     auto output = std::make_shared<Output>();

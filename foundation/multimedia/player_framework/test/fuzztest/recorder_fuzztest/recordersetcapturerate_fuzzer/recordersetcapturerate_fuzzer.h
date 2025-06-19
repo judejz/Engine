@@ -32,9 +32,9 @@ class RecorderSetCaptureRateFuzzer : public TestRecorder {
 public:
     RecorderSetCaptureRateFuzzer();
     ~RecorderSetCaptureRateFuzzer();
-    bool FuzzRecorderSetCaptureRate(uint8_t *data, size_t size);
+    bool FuzzRecorderSetCaptureRate(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestRecorderSetCaptureRate(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestRecorderSetCaptureRate(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

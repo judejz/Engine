@@ -103,7 +103,7 @@ public:
         needFocusBorder_ = needFocusBorder;
         MarkNeedRender();
     }
-    
+
     virtual void SetColor(const Color& color, bool isBackground) // add for animation
     {
         // create decoration automatically while user had not defined

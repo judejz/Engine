@@ -34,14 +34,11 @@ struct CaptureParam {
     float scaleY_ = 0.0f;
     bool isFirstNode_ = false;
     CaptureParam() {}
-    CaptureParam(bool isSnapshot, bool isSingleSurface, bool isMirror,
-        float scaleX, float scaleY, bool isFirstNode = false)
-        : isSnapshot_(isSnapshot),
-        isSingleSurface_(isSingleSurface),
-        isMirror_(isMirror),
-        scaleX_(scaleX),
-        scaleY_(scaleY),
-        isFirstNode_(isFirstNode) {}
+    CaptureParam(
+        bool isSnapshot, bool isSingleSurface, bool isMirror, float scaleX, float scaleY, bool isFirstNode = false)
+        : isSnapshot_(isSnapshot), isSingleSurface_(isSingleSurface), isMirror_(isMirror), scaleX_(scaleX),
+          scaleY_(scaleY), isFirstNode_(isFirstNode)
+    {}
 };
 class RSB_EXPORT RSRenderThreadParams {
 public:
@@ -123,7 +120,6 @@ public:
         return hardwareEnabledTypeDrawables_;
     }
 
-
     void SetPendingScreenRefreshRate(uint32_t rate)
     {
         pendingScreenRefreshRate_ = rate;
@@ -190,7 +186,7 @@ public:
     {
         return isCurtainScreenOn_;
     }
-    
+
     void SetForceCommitLayer(bool forceCommit)
     {
         isForceCommitLayer_ = forceCommit;
@@ -388,11 +384,11 @@ public:
 
 private:
     mutable std::mutex mutex_;
-    bool startVisit_ = false;     // To be deleted after captureWindow being deleted
-    bool hasCaptureImg_ = false;  // To be deleted after captureWindow being deleted
+    bool startVisit_ = false;    // To be deleted after captureWindow being deleted
+    bool hasCaptureImg_ = false; // To be deleted after captureWindow being deleted
     std::unordered_set<NodeId> blackList_ = {};
     std::unordered_set<NodeId> whiteList_ = {};
-    NodeId rootIdOfCaptureWindow_ = INVALID_NODEID;  // To be deleted after captureWindow being deleted
+    NodeId rootIdOfCaptureWindow_ = INVALID_NODEID; // To be deleted after captureWindow being deleted
     // Used by hardware thred
     uint64_t timestamp_ = 0;
     uint32_t pendingScreenRefreshRate_ = 0;

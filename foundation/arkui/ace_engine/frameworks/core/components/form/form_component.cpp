@@ -21,7 +21,6 @@
 
 namespace OHOS::Ace {
 
-
 RefPtr<Element> FormComponent::CreateElement()
 {
     return AceType::MakeRefPtr<FormElement>();

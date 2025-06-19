@@ -40,9 +40,10 @@ public:
  * @tc.desc: Register
  * @tc.type: FUNC
  */
-HWTEST_F(GstPluginFwTest, GstPluginFwTest001, TestSize.Level3) {
+HWTEST_F(GstPluginFwTest, GstPluginFwTest001, TestSize.Level3)
+{
     GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest001 start";
-    GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
+    GstPluginFw& gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
     const vector<string> canonicalPaths;
     uint32_t ret = gstPluginFw_.Register(canonicalPaths);
     ASSERT_EQ(ret, SUCCESS);
@@ -54,14 +55,15 @@ HWTEST_F(GstPluginFwTest, GstPluginFwTest001, TestSize.Level3) {
  * @tc.desc: CreateObject
  * @tc.type: FUNC
  */
-HWTEST_F(GstPluginFwTest, GstPluginFwTest002, TestSize.Level3) {
+HWTEST_F(GstPluginFwTest, GstPluginFwTest002, TestSize.Level3)
+{
     GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest002 start";
-    GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
+    GstPluginFw& gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
     vector<string> canonicalPaths;
     const string implClassName = "";
     uint16_t id = 0;
     uint32_t errorCode;
-    PluginClassBase *obj = gstPluginFw_.CreateObject(id, implClassName, errorCode);
+    PluginClassBase* obj = gstPluginFw_.CreateObject(id, implClassName, errorCode);
     EXPECT_EQ(errorCode, ERR_MATCHING_PLUGIN);
     ASSERT_EQ(obj, nullptr);
     GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest002 end";
@@ -72,15 +74,16 @@ HWTEST_F(GstPluginFwTest, GstPluginFwTest002, TestSize.Level3) {
  * @tc.desc: CreateObject
  * @tc.type: FUNC
  */
-HWTEST_F(GstPluginFwTest, GstPluginFwTest003, TestSize.Level3) {
+HWTEST_F(GstPluginFwTest, GstPluginFwTest003, TestSize.Level3)
+{
     GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest003 start";
-    GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
+    GstPluginFw& gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
     uint16_t id = 0;
     uint16_t serviceType = 0;
     const map<string, AttrData> capabilities;
     PriorityScheme priorityScheme;
     uint32_t errorCode;
-    PluginClassBase *obj = gstPluginFw_.CreateObject(id, serviceType, capabilities, priorityScheme, errorCode);
+    PluginClassBase* obj = gstPluginFw_.CreateObject(id, serviceType, capabilities, priorityScheme, errorCode);
     EXPECT_EQ(errorCode, ERR_MATCHING_PLUGIN);
     ASSERT_EQ(obj, nullptr);
     GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest003 end";
@@ -91,9 +94,10 @@ HWTEST_F(GstPluginFwTest, GstPluginFwTest003, TestSize.Level3) {
  * @tc.desc: CreateObject
  * @tc.type: FUNC
  */
-HWTEST_F(GstPluginFwTest, GstPluginFwTest004, TestSize.Level3) {
+HWTEST_F(GstPluginFwTest, GstPluginFwTest004, TestSize.Level3)
+{
     GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest004 start";
-    GstPluginFw &gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
+    GstPluginFw& gstPluginFw_ = DelayedRefSingleton<GstPluginFw>::GetInstance();
     uint16_t id = 0;
     uint16_t serviceType = 0;
     const map<string, AttrData> capabilities;
@@ -102,5 +106,5 @@ HWTEST_F(GstPluginFwTest, GstPluginFwTest004, TestSize.Level3) {
     ASSERT_EQ(resultGst, ERR_MATCHING_PLUGIN);
     GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest004 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

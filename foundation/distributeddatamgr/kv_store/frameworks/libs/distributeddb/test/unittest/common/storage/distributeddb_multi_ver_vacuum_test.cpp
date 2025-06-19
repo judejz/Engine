@@ -27,37 +27,39 @@ using namespace testing::ext;
 using namespace DistributedDB;
 
 namespace {
-    using Predication = std::function<bool(void)>;
-    // repeatInterval in millisecond
-    bool RepeatCheckAsyncResult(const Predication &inPred, uint8_t repeatLimit, uint32_t repeatInterval)
-    {
-        uint8_t limit = repeatLimit;
-        while (limit != 0) {
-            if (inPred()) {
-                return true;
-            }
-            if (--limit == 0) {
-                break;
-            }
-            std::this_thread::sleep_for(std::chrono::milliseconds(repeatInterval));
+using Predication = std::function<bool(void)>;
+// repeatInterval in millisecond
+bool RepeatCheckAsyncResult(const Predication& inPred, uint8_t repeatLimit, uint32_t repeatInterval)
+{
+    uint8_t limit = repeatLimit;
+    while (limit != 0) {
+        if (inPred()) {
+            return true;
         }
-        return false;
+        if (--limit == 0) {
+            break;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(repeatInterval));
     }
+    return false;
+}
 
-    const string DB_IDENTITY_A = "DATABASE_A";
-    const string DB_IDENTITY_B = "DATABASE_B";
-    const string DB_IDENTITY_C = "DATABASE_C";
+const string DB_IDENTITY_A = "DATABASE_A";
+const string DB_IDENTITY_B = "DATABASE_B";
+const string DB_IDENTITY_C = "DATABASE_C";
 
-    bool CheckVacuumTaskStatus(const MultiVerVacuum &inVacuum, const string &inDbIdentifier,
-        VacuumTaskStatus expectStatus, uint8_t repeatLimit = 5, uint32_t repeatInterval = 100) // 5 times, 100 ms
-    {
-        return RepeatCheckAsyncResult([&inVacuum, &inDbIdentifier, expectStatus]()->bool {
+bool CheckVacuumTaskStatus(const MultiVerVacuum& inVacuum, const string& inDbIdentifier, VacuumTaskStatus expectStatus,
+    uint8_t repeatLimit = 5, uint32_t repeatInterval = 100) // 5 times, 100 ms
+{
+    return RepeatCheckAsyncResult(
+        [&inVacuum, &inDbIdentifier, expectStatus]() -> bool {
             VacuumTaskStatus outStatus = VacuumTaskStatus::RUN_WAIT;
             int errCode = inVacuum.QueryStatus(inDbIdentifier, outStatus);
             return errCode == E_OK && outStatus == expectStatus;
-        }, repeatLimit, repeatInterval);
-    }
+        },
+        repeatLimit, repeatInterval);
 }
+} // namespace
 
 class DistributedDBMultiVerVacuumTest : public testing::Test {
 public:
@@ -72,18 +74,14 @@ void DistributedDBMultiVerVacuumTest::SetUpTestCase(void)
     MultiVerVacuum::Enable(true); // Make sure functionality is enabled.
 }
 
-void DistributedDBMultiVerVacuumTest::TearDownTestCase(void)
-{
-}
+void DistributedDBMultiVerVacuumTest::TearDownTestCase(void) {}
 
 void DistributedDBMultiVerVacuumTest::SetUp()
 {
     DistributedDBUnitTest::DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBMultiVerVacuumTest::TearDown()
-{
-}
+void DistributedDBMultiVerVacuumTest::TearDown() {}
 
 /**
  * @tc.name: SingleTaskNormalStatusSwitch001
@@ -96,7 +94,8 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskNormalStatusSwitch001, TestS
 {
     // Preset
     MultiVerVacuum vacuum;
-    MultiVerVacuumExecutorStub databaseA(DbScale {1, 1, 2, 2}, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
+    MultiVerVacuumExecutorStub databaseA(
+        DbScale { 1, 1, 2, 2 }, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
 
     /**
      * @tc.steps: step1. launch dbTaskA for databaseA
@@ -163,7 +162,8 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskNormalStatusSwitch002, TestS
 {
     // Preset
     MultiVerVacuum vacuum;
-    MultiVerVacuumExecutorStub databaseB(DbScale {1, 1, 2, 2}, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
+    MultiVerVacuumExecutorStub databaseB(
+        DbScale { 1, 1, 2, 2 }, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
 
     /**
      * @tc.steps: step1. launch dbTaskB for databaseB, then wait for some time
@@ -189,7 +189,7 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskNormalStatusSwitch002, TestS
      */
     errCode = vacuum.Continue(DB_IDENTITY_B, false);
     EXPECT_EQ(errCode, E_OK);
-    std::this_thread::sleep_for(std::chrono::milliseconds(100)); // 100 ms
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));                                // 100 ms
     bool stepThree = CheckVacuumTaskStatus(vacuum, DB_IDENTITY_B, VacuumTaskStatus::FINISH, 1); // only 1 time
     EXPECT_EQ(stepThree, true);
 
@@ -230,7 +230,8 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskNormalStatusSwitch003, TestS
 {
     // Preset
     MultiVerVacuum vacuum;
-    MultiVerVacuumExecutorStub databaseC(DbScale {1, 1, 2, 2}, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
+    MultiVerVacuumExecutorStub databaseC(
+        DbScale { 1, 1, 2, 2 }, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
 
     /**
      * @tc.steps: step1. launch dbTaskC for databaseC, then wait for some time
@@ -296,7 +297,8 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskNormalStatusSwitch004, TestS
 {
     // Preset
     MultiVerVacuum vacuum;
-    MultiVerVacuumExecutorStub databaseA(DbScale {1, 1, 2, 2}, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
+    MultiVerVacuumExecutorStub databaseA(
+        DbScale { 1, 1, 2, 2 }, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
 
     /**
      * @tc.steps: step1. launch dbTaskA for databaseA, then wait for some time
@@ -322,7 +324,7 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskNormalStatusSwitch004, TestS
      */
     errCode = vacuum.AutoRelaunchOnce(DB_IDENTITY_A);
     EXPECT_EQ(errCode, E_OK);
-    std::this_thread::sleep_for(std::chrono::milliseconds(100)); // 100 ms
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));                                // 100 ms
     bool stepThree = CheckVacuumTaskStatus(vacuum, DB_IDENTITY_A, VacuumTaskStatus::FINISH, 1); // only 1 time
     EXPECT_EQ(stepThree, true);
 
@@ -354,7 +356,8 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskAbnormalStatusSwitch001, Tes
 {
     // Preset
     MultiVerVacuum vacuum;
-    MultiVerVacuumExecutorStub databaseB(DbScale {1, 1, 2, 2}, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
+    MultiVerVacuumExecutorStub databaseB(
+        DbScale { 1, 1, 2, 2 }, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
 
     /**
      * @tc.steps: step1. launch dbTaskB for databaseB
@@ -419,68 +422,72 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskAbnormalStatusSwitch001, Tes
 }
 
 namespace {
-    bool ConcurrentPauseThenCheckResult(MultiVerVacuum &vacuum, const std::string &dbIdentifier)
-    {
-        int retForThreadA = E_OK;
-        int retForThreadB = E_OK;
-        int isQuitThreadA = false;
-        int isQuitThreadB = false;
-        std::thread threadA([&vacuum, &dbIdentifier, &retForThreadA, &isQuitThreadA]() {
-            LOGI("[ConcurrentPauseThenCheckResult] ThreadA Enter Do Pause.");
-            retForThreadA = vacuum.Pause(dbIdentifier);
-            isQuitThreadA = true;
-            LOGI("[ConcurrentPauseThenCheckResult] ThreadA Exit Do Pause.");
-        });
-        std::thread threadB([&vacuum, &dbIdentifier, &retForThreadB, &isQuitThreadB]() {
-            LOGI("[ConcurrentPauseThenCheckResult] ThreadB Enter Do Pause.");
-            retForThreadB = vacuum.Pause(dbIdentifier);
-            isQuitThreadB = true;
-            LOGI("[ConcurrentPauseThenCheckResult] ThreadB Exit Do Pause.");
-        });
-        threadA.detach();
-        threadB.detach();
-        bool result = RepeatCheckAsyncResult([&retForThreadA, &isQuitThreadA, &retForThreadB, &isQuitThreadB]()->bool {
+bool ConcurrentPauseThenCheckResult(MultiVerVacuum& vacuum, const std::string& dbIdentifier)
+{
+    int retForThreadA = E_OK;
+    int retForThreadB = E_OK;
+    int isQuitThreadA = false;
+    int isQuitThreadB = false;
+    std::thread threadA([&vacuum, &dbIdentifier, &retForThreadA, &isQuitThreadA]() {
+        LOGI("[ConcurrentPauseThenCheckResult] ThreadA Enter Do Pause.");
+        retForThreadA = vacuum.Pause(dbIdentifier);
+        isQuitThreadA = true;
+        LOGI("[ConcurrentPauseThenCheckResult] ThreadA Exit Do Pause.");
+    });
+    std::thread threadB([&vacuum, &dbIdentifier, &retForThreadB, &isQuitThreadB]() {
+        LOGI("[ConcurrentPauseThenCheckResult] ThreadB Enter Do Pause.");
+        retForThreadB = vacuum.Pause(dbIdentifier);
+        isQuitThreadB = true;
+        LOGI("[ConcurrentPauseThenCheckResult] ThreadB Exit Do Pause.");
+    });
+    threadA.detach();
+    threadB.detach();
+    bool result = RepeatCheckAsyncResult(
+        [&retForThreadA, &isQuitThreadA, &retForThreadB, &isQuitThreadB]() -> bool {
             LOGI("[ConcurrentPauseThenCheckResult] Check.");
             return retForThreadA == E_OK && retForThreadB == E_OK && isQuitThreadA == true && isQuitThreadB == true;
-        }, 6, 500); // 6 time, 500 ms
-        if (!result) {
-            LOGE("[ConcurrentPauseThenCheckResult] RepeatCheckAsyncResult Fail.");
-            return false;
-        }
-        return CheckVacuumTaskStatus(vacuum, dbIdentifier, VacuumTaskStatus::PAUSE_DONE, 1); // only 1 time
+        },
+        6, 500); // 6 time, 500 ms
+    if (!result) {
+        LOGE("[ConcurrentPauseThenCheckResult] RepeatCheckAsyncResult Fail.");
+        return false;
     }
+    return CheckVacuumTaskStatus(vacuum, dbIdentifier, VacuumTaskStatus::PAUSE_DONE, 1); // only 1 time
+}
 
-    bool ConcurrentPauseAndAbortThenCheckResult(MultiVerVacuum &vacuum, const std::string &dbIdentifier)
-    {
-        int retForThreadA = E_OK;
-        int retForThreadB = E_OK;
-        int isQuitThreadA = false;
-        int isQuitThreadB = false;
-        std::thread threadA([&vacuum, &dbIdentifier, &retForThreadA, &isQuitThreadA]() {
-            LOGI("[ConcurrentPauseAndAbortThenCheckResult] ThreadA Enter Do Pause.");
-            retForThreadA = vacuum.Pause(dbIdentifier);
-            isQuitThreadA = true;
-            LOGI("[ConcurrentPauseAndAbortThenCheckResult] ThreadA Exit Do Pause.");
-        });
-        std::thread threadB([&vacuum, &dbIdentifier, &retForThreadB, &isQuitThreadB]() {
-            LOGI("[ConcurrentPauseAndAbortThenCheckResult] ThreadB Enter Do Abort.");
-            retForThreadB = vacuum.Abort(dbIdentifier);
-            isQuitThreadB = true;
-            LOGI("[ConcurrentPauseAndAbortThenCheckResult] ThreadB Exit Do Abort.");
-        });
-        threadA.detach();
-        threadB.detach();
-        bool result = RepeatCheckAsyncResult([&retForThreadA, &isQuitThreadA, &retForThreadB, &isQuitThreadB]()->bool {
+bool ConcurrentPauseAndAbortThenCheckResult(MultiVerVacuum& vacuum, const std::string& dbIdentifier)
+{
+    int retForThreadA = E_OK;
+    int retForThreadB = E_OK;
+    int isQuitThreadA = false;
+    int isQuitThreadB = false;
+    std::thread threadA([&vacuum, &dbIdentifier, &retForThreadA, &isQuitThreadA]() {
+        LOGI("[ConcurrentPauseAndAbortThenCheckResult] ThreadA Enter Do Pause.");
+        retForThreadA = vacuum.Pause(dbIdentifier);
+        isQuitThreadA = true;
+        LOGI("[ConcurrentPauseAndAbortThenCheckResult] ThreadA Exit Do Pause.");
+    });
+    std::thread threadB([&vacuum, &dbIdentifier, &retForThreadB, &isQuitThreadB]() {
+        LOGI("[ConcurrentPauseAndAbortThenCheckResult] ThreadB Enter Do Abort.");
+        retForThreadB = vacuum.Abort(dbIdentifier);
+        isQuitThreadB = true;
+        LOGI("[ConcurrentPauseAndAbortThenCheckResult] ThreadB Exit Do Abort.");
+    });
+    threadA.detach();
+    threadB.detach();
+    bool result = RepeatCheckAsyncResult(
+        [&retForThreadA, &isQuitThreadA, &retForThreadB, &isQuitThreadB]() -> bool {
             LOGI("[ConcurrentPauseAndAbortThenCheckResult] Check."); // Pause May Fail if Abort First
             return retForThreadB == E_OK && isQuitThreadA == true && isQuitThreadB == true;
-        }, 6, 500); // 6 time, 500 ms
-        if (!result) {
-            LOGE("[ConcurrentPauseAndAbortThenCheckResult] RepeatCheckAsyncResult Fail.");
-            return false;
-        }
-        return CheckVacuumTaskStatus(vacuum, dbIdentifier, VacuumTaskStatus::ABORT_DONE, 1); // only 1 time
+        },
+        6, 500); // 6 time, 500 ms
+    if (!result) {
+        LOGE("[ConcurrentPauseAndAbortThenCheckResult] RepeatCheckAsyncResult Fail.");
+        return false;
     }
+    return CheckVacuumTaskStatus(vacuum, dbIdentifier, VacuumTaskStatus::ABORT_DONE, 1); // only 1 time
 }
+} // namespace
 
 /**
  * @tc.name: SingleTaskConcurrentStatusSwitch001
@@ -493,7 +500,7 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskConcurrentStatusSwitch001, T
 {
     // Preset
     MultiVerVacuum vacuum;
-    MultiVerVacuumExecutorStub databaseC(DbScale {1, 1, 1, 1}, 1000); // 1 For Scale, 1000 For TimeCost, 11s in Total
+    MultiVerVacuumExecutorStub databaseC(DbScale { 1, 1, 1, 1 }, 1000); // 1 For Scale, 1000 For TimeCost, 11s in Total
 
     /**
      * @tc.steps: step1. launch dbTaskC for databaseC, databaseC is timecost
@@ -517,7 +524,7 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskConcurrentStatusSwitch001, T
      */
     errCode = vacuum.Continue(DB_IDENTITY_C, false);
     EXPECT_EQ(errCode, E_OK);
-    std::this_thread::sleep_for(std::chrono::milliseconds(100)); // 100 ms
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));                                    // 100 ms
     bool stepThree = CheckVacuumTaskStatus(vacuum, DB_IDENTITY_C, VacuumTaskStatus::PAUSE_DONE, 1); // only 1 time
     EXPECT_EQ(stepThree, true);
 
@@ -549,7 +556,8 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskWriteHandleOccupy001, TestSi
 {
     // Preset
     MultiVerVacuum vacuum;
-    MultiVerVacuumExecutorStub databaseA(DbScale {1, 1, 2, 2}, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
+    MultiVerVacuumExecutorStub databaseA(
+        DbScale { 1, 1, 2, 2 }, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
 
     /**
      * @tc.steps: step1. launch dbTaskA for databaseA
@@ -559,9 +567,8 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskWriteHandleOccupy001, TestSi
     EXPECT_EQ(errCode, E_OK);
     bool stepOne = CheckVacuumTaskStatus(vacuum, DB_IDENTITY_A, VacuumTaskStatus::RUN_NING);
     EXPECT_EQ(stepOne, true);
-    stepOne = RepeatCheckAsyncResult([&databaseA]()->bool {
-        return databaseA.IsTransactionOccupied() == true;
-    }, 5, 100); // 5 times, 100 ms
+    stepOne = RepeatCheckAsyncResult(
+        [&databaseA]() -> bool { return databaseA.IsTransactionOccupied() == true; }, 5, 100); // 5 times, 100 ms
     EXPECT_EQ(stepOne, true);
 
     /**
@@ -582,9 +589,8 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, SingleTaskWriteHandleOccupy001, TestSi
     EXPECT_EQ(errCode, E_OK);
     bool stepThree = CheckVacuumTaskStatus(vacuum, DB_IDENTITY_A, VacuumTaskStatus::RUN_NING);
     EXPECT_EQ(stepThree, true);
-    stepThree = RepeatCheckAsyncResult([&databaseA]()->bool {
-        return databaseA.IsTransactionOccupied() == true;
-    }, 5, 100); // 5 times, 100 ms
+    stepThree = RepeatCheckAsyncResult(
+        [&databaseA]() -> bool { return databaseA.IsTransactionOccupied() == true; }, 5, 100); // 5 times, 100 ms
     EXPECT_EQ(stepThree, true);
 
     /**
@@ -609,8 +615,10 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, MultipleTaskNormalStatusSwitch001, Tes
 {
     // Preset
     MultiVerVacuum vacuum;
-    MultiVerVacuumExecutorStub databaseA(DbScale {1, 1, 2, 2}, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
-    MultiVerVacuumExecutorStub databaseB(DbScale {1, 1, 2, 2}, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
+    MultiVerVacuumExecutorStub databaseA(
+        DbScale { 1, 1, 2, 2 }, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
+    MultiVerVacuumExecutorStub databaseB(
+        DbScale { 1, 1, 2, 2 }, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
 
     /**
      * @tc.steps: step1. launch dbTaskA for databaseA and dbTaskB for databaseB
@@ -680,9 +688,11 @@ HWTEST_F(DistributedDBMultiVerVacuumTest, MultipleTaskNormalStatusSwitch002, Tes
 {
     // Preset
     MultiVerVacuum vacuum;
-    MultiVerVacuumExecutorStub databaseA(DbScale {1, 1, 1, 1}, 30); // 1 For Scale, 30 For TimeCost, 330ms in Total
-    MultiVerVacuumExecutorStub databaseB(DbScale {1, 1, 2, 2}, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
-    MultiVerVacuumExecutorStub databaseC(DbScale {1, 1, 2, 2}, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
+    MultiVerVacuumExecutorStub databaseA(DbScale { 1, 1, 1, 1 }, 30); // 1 For Scale, 30 For TimeCost, 330ms in Total
+    MultiVerVacuumExecutorStub databaseB(
+        DbScale { 1, 1, 2, 2 }, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
+    MultiVerVacuumExecutorStub databaseC(
+        DbScale { 1, 1, 2, 2 }, 100); // 1, 2 For Scale, 100 For TimeCost, 1.7s in Total
 
     /**
      * @tc.steps: step1. launch dbTaskA,B,C for databaseA,B,C and wait dbTaskA,B FINISH

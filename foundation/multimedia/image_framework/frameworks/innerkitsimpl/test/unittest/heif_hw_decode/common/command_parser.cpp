@@ -20,18 +20,13 @@
 namespace OHOS::ImagePlugin {
 using namespace std;
 
-enum ShortOption {
-    OPT_UNKONWN = 0,
-    OPT_HELP,
-    OPT_INPUT = 'i',
-    OPT_PIXEL_FORMAT
-};
+enum ShortOption { OPT_UNKONWN = 0, OPT_HELP, OPT_INPUT = 'i', OPT_PIXEL_FORMAT };
 
 static struct option g_longOptions[] = {
-    {"help",            no_argument,        nullptr, static_cast<int>(ShortOption::OPT_HELP)},
-    {"in",              required_argument,  nullptr, static_cast<int>(ShortOption::OPT_INPUT)},
-    {"pixelFormat",     required_argument,  nullptr, static_cast<int>(ShortOption::OPT_PIXEL_FORMAT)},
-    {nullptr,           no_argument,        nullptr, static_cast<int>(ShortOption::OPT_UNKONWN)},
+    { "help", no_argument, nullptr, static_cast<int>(ShortOption::OPT_HELP) },
+    { "in", required_argument, nullptr, static_cast<int>(ShortOption::OPT_INPUT) },
+    { "pixelFormat", required_argument, nullptr, static_cast<int>(ShortOption::OPT_PIXEL_FORMAT) },
+    { nullptr, no_argument, nullptr, static_cast<int>(ShortOption::OPT_UNKONWN) },
 };
 
 void ShowUsage()
@@ -43,7 +38,7 @@ void ShowUsage()
     std::cout << " --pixelFormat        " << pixFmtHelpInfo << std::endl;
 }
 
-CommandOpt Parse(int argc, char *argv[])
+CommandOpt Parse(int argc, char* argv[])
 {
     CommandOpt opt;
     int c;
@@ -90,4 +85,4 @@ void CommandOpt::Print() const
     std::cout << "=================================================================" << endl;
 }
 
-} // OHOS::ImagePlugin
+} // namespace OHOS::ImagePlugin

@@ -25,7 +25,7 @@ namespace {
 constexpr float HDR_DEFAULT_TMO_NIT = 1000.0f;
 constexpr int32_t DEFAULT_LEVEL = 255;
 constexpr std::string_view EXT_LIB_PATH = "system/lib64/libluminance_ext.z.so";
-}
+} // namespace
 
 namespace OHOS {
 namespace Rosen {
@@ -69,7 +69,7 @@ bool RSLuminanceControl::LoadLibrary()
     if (UNLIKELY(extLibHandle_ != nullptr)) {
         return false;
     }
-    bool loadResult{true};
+    bool loadResult { true };
     extLibHandle_ = dlopen(EXT_LIB_PATH.data(), RTLD_NOW);
     if (extLibHandle_ == nullptr) {
         RS_LOGI("LumCtr dlopen error:%{public}s", dlerror());

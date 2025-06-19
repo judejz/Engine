@@ -29,8 +29,7 @@ class RunMetrics {
 public:
     explicit RunMetrics(const TextStyle* style) : textStyle(style) {}
 
-    RunMetrics(const TextStyle* style, const Drawing::FontMetrics& metrics)
-        : textStyle(style), fontMetrics(metrics) {}
+    RunMetrics(const TextStyle* style, const Drawing::FontMetrics& metrics) : textStyle(style), fontMetrics(metrics) {}
 
     const TextStyle* textStyle;
     Drawing::FontMetrics fontMetrics;
@@ -54,7 +53,7 @@ public:
     double baseline = 0.0;
 
     size_t lineNumber = 0;
-   // Width include spaces
+    // Width include spaces
     double widthWithSpaces = 0.0;
     // Height from the top
     double topHeight = 0.0;

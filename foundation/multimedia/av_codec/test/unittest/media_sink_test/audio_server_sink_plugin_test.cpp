@@ -32,7 +32,7 @@ public:
         std::cout << "event receiver constructor" << std::endl;
     }
 
-    void OnEvent(const Event &event)
+    void OnEvent(const Event& event)
     {
         std::cout << event.srcFilter << std::endl;
     }
@@ -40,7 +40,7 @@ public:
 private:
 };
 
-std::shared_ptr<AudioServerSinkPlugin> CreateAudioServerSinkPlugin(const std::string &name)
+std::shared_ptr<AudioServerSinkPlugin> CreateAudioServerSinkPlugin(const std::string& name)
 {
     return std::make_shared<AudioServerSinkPlugin>(name);
 }
@@ -303,8 +303,7 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_AssignSampleFmtIfSupported, 
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_SetInterruptMode, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("SetInterruptMode");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("SetInterruptMode");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
     ASSERT_TRUE(audioServerSinkPlugin->audioRenderer_ == nullptr);
     audioServerSinkPlugin->SetInterruptMode(AudioStandard::InterruptMode::SHARE_MODE);
@@ -314,10 +313,9 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_SetInterruptMode, TestSize.L
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_SetParameter, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("SetParameter");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("SetParameter");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
-        // set event receiver
+    // set event receiver
     std::shared_ptr<Pipeline::EventReceiver> testEventReceiver = std::make_shared<TestEventReceiver>();
     audioServerSinkPlugin->SetEventReceiver(testEventReceiver);
     ASSERT_EQ(Status::OK, audioServerSinkPlugin->Init());
@@ -337,8 +335,7 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_SetParameter, TestSize.Level
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_DrainCacheData, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("DrainCacheData");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("DrainCacheData");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
     ASSERT_TRUE(audioServerSinkPlugin->audioRenderer_ == nullptr);
 
@@ -370,8 +367,7 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_DrainCacheData, TestSize.Lev
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_Write, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("Write");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("Write");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
     ASSERT_TRUE(audioServerSinkPlugin->audioRenderer_ == nullptr);
 
@@ -392,8 +388,7 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_Write, TestSize.Level1)
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_SetAudioDumpBySysParam, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("Write");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("Write");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
     ASSERT_TRUE(audioServerSinkPlugin->audioRenderer_ == nullptr);
     system("param set sys.media.sink.entiredump.enable true");
@@ -408,7 +403,6 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_SetAudioDumpBySysParam, Test
     ASSERT_EQ(Status::OK, audioServerSinkPlugin->Start());
     ASSERT_EQ(Status::OK, audioServerSinkPlugin->Write(buffer));
 
-
     audioServerSinkPlugin->DumpEntireAudioBuffer(buffer->memory_->GetAddr(), size);
     audioServerSinkPlugin->DumpSliceAudioBuffer(buffer->memory_->GetAddr(), size);
     system("param set sys.media.sink.entiredump.enable false");
@@ -420,8 +414,7 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_SetAudioDumpBySysParam, Test
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_callback, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("Write");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("Write");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
     ASSERT_TRUE(audioServerSinkPlugin->audioRenderer_ == nullptr);
     std::shared_ptr<Pipeline::EventReceiver> receiver = std::make_shared<TestEventReceiver>();
@@ -429,16 +422,16 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_callback, TestSize.Level1)
     bool isPaused = false;
     std::shared_ptr<AudioServerSinkPlugin::AudioRendererCallbackImpl> callback =
         std::make_shared<AudioServerSinkPlugin::AudioRendererCallbackImpl>(receiver, isPaused);
-    OHOS::AudioStandard::InterruptEvent event1{InterruptType::INTERRUPT_TYPE_BEGIN,
-        InterruptForceType::INTERRUPT_FORCE, InterruptHint::INTERRUPT_HINT_PAUSE};
+    OHOS::AudioStandard::InterruptEvent event1 { InterruptType::INTERRUPT_TYPE_BEGIN,
+        InterruptForceType::INTERRUPT_FORCE, InterruptHint::INTERRUPT_HINT_PAUSE };
     callback->OnInterrupt(event1);
     EXPECT_EQ(true, callback->isPaused_);
-    OHOS::AudioStandard::InterruptEvent event2{InterruptType::INTERRUPT_TYPE_BEGIN,
-        InterruptForceType::INTERRUPT_FORCE, InterruptHint::INTERRUPT_HINT_STOP};
+    OHOS::AudioStandard::InterruptEvent event2 { InterruptType::INTERRUPT_TYPE_BEGIN,
+        InterruptForceType::INTERRUPT_FORCE, InterruptHint::INTERRUPT_HINT_STOP };
     callback->OnInterrupt(event2);
     EXPECT_EQ(false, callback->isPaused_);
-    OHOS::AudioStandard::InterruptEvent event3{InterruptType::INTERRUPT_TYPE_BEGIN,
-        InterruptForceType::INTERRUPT_SHARE, InterruptHint::INTERRUPT_HINT_STOP};
+    OHOS::AudioStandard::InterruptEvent event3 { InterruptType::INTERRUPT_TYPE_BEGIN,
+        InterruptForceType::INTERRUPT_SHARE, InterruptHint::INTERRUPT_HINT_STOP };
     callback->OnInterrupt(event3);
     EXPECT_EQ(false, callback->isPaused_);
     callback->OnStateChange(RendererState::RENDERER_INVALID, StateChangeCmdType::CMD_FROM_CLIENT);
@@ -446,8 +439,7 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_callback, TestSize.Level1)
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_init, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("Write");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("Write");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
     audioServerSinkPlugin->audioRenderSetFlag_ = true;
     audioServerSinkPlugin->rendererOptions_.rendererInfo.streamUsage = STREAM_USAGE_AUDIOBOOK;
@@ -461,8 +453,7 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_init, TestSize.Level1)
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_release_file, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("Write");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("Write");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
     std::string path = "data/media/audio-sink-entire.pcm";
     audioServerSinkPlugin->entireDumpFile_ = fopen(path.c_str(), "wb+");
@@ -475,8 +466,7 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_release_file, TestSize.Level
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_reset, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("Write");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("Write");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
     audioServerSinkPlugin->resample_ = std::make_shared<Ffmpeg::Resample>();
     float volume = 0;
@@ -487,8 +477,7 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_reset, TestSize.Level1)
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_get_parameter_001, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("Write");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("Write");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
     audioServerSinkPlugin->audioRenderSetFlag_ = true;
     audioServerSinkPlugin->audioRenderInfo_.streamUsage = STREAM_USAGE_AUDIOBOOK;
@@ -501,14 +490,13 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_get_parameter_001, TestSize.
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_get_parameter_002, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("Write");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("Write");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
     audioServerSinkPlugin->audioRenderSetFlag_ = true;
     audioServerSinkPlugin->audioRenderInfo_.streamUsage = STREAM_USAGE_AUDIOBOOK;
     audioServerSinkPlugin->Init();
     ASSERT_TRUE(audioServerSinkPlugin->AssignSampleRateIfSupported(AudioSamplingRate::SAMPLE_RATE_11025));
-    
+
     uint32_t sampleRate = 16000;
     ASSERT_TRUE(audioServerSinkPlugin->AssignSampleRateIfSupported(sampleRate));
     std::shared_ptr<Meta> meta = std::make_shared<Meta>();
@@ -519,8 +507,7 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_get_parameter_002, TestSize.
 
 HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_cache_data, TestSize.Level1)
 {
-    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin =
-        CreateAudioServerSinkPlugin("Write");
+    std::shared_ptr<AudioServerSinkPlugin> audioServerSinkPlugin = CreateAudioServerSinkPlugin("Write");
     ASSERT_TRUE(audioServerSinkPlugin != nullptr);
     audioServerSinkPlugin->CacheData(nullptr, 0);
     audioServerSinkPlugin->CacheData(nullptr, 0);
@@ -535,6 +522,6 @@ HWTEST(TestAudioServerSinkPlugin, audio_sink_plugin_cache_data, TestSize.Level1)
     ASSERT_EQ(DEFAULT_BUFFER_NUM, audioServerSinkPlugin->cachedBuffers_.size());
 }
 
-}  // namespace Test
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Test
+} // namespace Media
+} // namespace OHOS

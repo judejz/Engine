@@ -29,35 +29,23 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureCaptureModeFuzzer::ScreenCaptureCaptureModeFuzzer()
-{
-}
+ScreenCaptureCaptureModeFuzzer::ScreenCaptureCaptureModeFuzzer() {}
 
-ScreenCaptureCaptureModeFuzzer::~ScreenCaptureCaptureModeFuzzer()
-{
-}
+ScreenCaptureCaptureModeFuzzer::~ScreenCaptureCaptureModeFuzzer() {}
 
-void SetConfig(AVScreenCaptureConfig &config)
+void SetConfig(AVScreenCaptureConfig& config)
 {
-    AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = SOURCE_DEFAULT
-    };
+    AudioCaptureInfo miccapinfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = SOURCE_DEFAULT };
 
     VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1280, .videoSource = VIDEO_SOURCE_SURFACE_RGBA
     };
 
     AudioInfo audioinfo = {
         .micCapInfo = miccapinfo,
     };
 
-    VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
+    VideoInfo videoinfo = { .videoCapInfo = videocapinfo };
 
     config = {
         .captureMode = CAPTURE_HOME_SCREEN,
@@ -67,7 +55,7 @@ void SetConfig(AVScreenCaptureConfig &config)
     };
 }
 
-bool ScreenCaptureCaptureModeFuzzer::FuzzScreenCaptureCaptureMode(uint8_t *data, size_t size)
+bool ScreenCaptureCaptureModeFuzzer::FuzzScreenCaptureCaptureMode(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(CaptureMode)) {
         return false;
@@ -79,17 +67,12 @@ bool ScreenCaptureCaptureModeFuzzer::FuzzScreenCaptureCaptureMode(uint8_t *data,
     SetConfig(config);
     constexpr int32_t captureModeList = 4;
     constexpr uint32_t recorderTime = 3;
-    const CaptureMode captureMode_[captureModeList] {
-        CAPTURE_HOME_SCREEN,
-        CAPTURE_SPECIFIED_SCREEN,
-        CAPTURE_SPECIFIED_WINDOW,
-        CAPTURE_INVAILD
-    };
-    int32_t capturemodesubscript = abs(*reinterpret_cast<int32_t *>(data) % (captureModeList));
+    const CaptureMode captureMode_[captureModeList] { CAPTURE_HOME_SCREEN, CAPTURE_SPECIFIED_SCREEN,
+        CAPTURE_SPECIFIED_WINDOW, CAPTURE_INVAILD };
+    int32_t capturemodesubscript = abs(*reinterpret_cast<int32_t*>(data) % (captureModeList));
     config.captureMode = captureMode_[capturemodesubscript];
 
-    std::shared_ptr<TestScreenCaptureCallbackTest> callbackobj
-        = std::make_shared<TestScreenCaptureCallbackTest>();
+    std::shared_ptr<TestScreenCaptureCallbackTest> callbackobj = std::make_shared<TestScreenCaptureCallbackTest>();
     TestScreenCapture::SetMicrophoneEnabled(true);
     TestScreenCapture::SetCanvasRotation(true);
     TestScreenCapture::SetScreenCaptureCallback(callbackobj);
@@ -102,7 +85,7 @@ bool ScreenCaptureCaptureModeFuzzer::FuzzScreenCaptureCaptureMode(uint8_t *data,
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureCaptureMode(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureCaptureMode(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -117,7 +100,7 @@ bool FuzzTestScreenCaptureCaptureMode(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestScreenCaptureCaptureMode(data, size);

@@ -61,11 +61,12 @@ public:
     {
         drawingContext_ = drawingContext;
     }
+
 protected:
     std::shared_ptr<RSRenderSurfaceFrame> frame_;
     std::shared_ptr<RenderContextBase> renderContext_;
     std::shared_ptr<DrawingContext> drawingContext_;
 };
-}
 } // namespace Rosen
+} // namespace OHOS
 #endif

@@ -31,15 +31,15 @@ using namespace DistributedDB;
 using namespace std;
 
 namespace {
-    const std::string DEVICE_B = "deviceB";
-    const std::string DEVICE_C = "deviceC";
-    VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-    VirtualCommunicator* g_virtualCommunicator = nullptr;
-    KvVirtualDevice *g_deviceB = nullptr;
-    KvVirtualDevice *g_deviceC = nullptr;
-    DeviceManager *g_deviceManager = nullptr;
+const std::string DEVICE_B = "deviceB";
+const std::string DEVICE_C = "deviceC";
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
+VirtualCommunicator* g_virtualCommunicator = nullptr;
+KvVirtualDevice* g_deviceB = nullptr;
+KvVirtualDevice* g_deviceC = nullptr;
+DeviceManager* g_deviceManager = nullptr;
 #ifndef OMIT_MULTI_VER
-    const int WAIT_TIME = 1000;
+const int WAIT_TIME = 1000;
 #endif
 
 class DistributedDBSyncerDeviceManagerTest : public testing::Test {
@@ -59,7 +59,7 @@ void DistributedDBSyncerDeviceManagerTest::SetUpTestCase(void)
     ASSERT_TRUE(g_communicatorAggregator != nullptr);
     RuntimeContext::GetInstance()->SetCommunicatorAggregator(g_communicatorAggregator);
     int errCode;
-    g_virtualCommunicator = static_cast<VirtualCommunicator *>(g_communicatorAggregator->AllocCommunicator(0, errCode));
+    g_virtualCommunicator = static_cast<VirtualCommunicator*>(g_communicatorAggregator->AllocCommunicator(0, errCode));
     ASSERT_TRUE(g_virtualCommunicator != nullptr);
 }
 
@@ -81,19 +81,19 @@ void DistributedDBSyncerDeviceManagerTest::SetUp(void)
     g_deviceManager = new (std::nothrow) DeviceManager;
     ASSERT_TRUE(g_deviceManager != nullptr);
     g_deviceManager->Initialize(g_virtualCommunicator, nullptr, nullptr);
-    g_virtualCommunicator->RegOnConnectCallback(
-        std::bind(&DeviceManager::OnDeviceConnectCallback, g_deviceManager,
-            std::placeholders::_1, std::placeholders::_2), nullptr);
+    g_virtualCommunicator->RegOnConnectCallback(std::bind(&DeviceManager::OnDeviceConnectCallback, g_deviceManager,
+                                                    std::placeholders::_1, std::placeholders::_2),
+        nullptr);
 
     g_deviceB = new (std::nothrow) KvVirtualDevice(DEVICE_B);
     ASSERT_TRUE(g_deviceB != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceB != nullptr);
     ASSERT_EQ(g_deviceB->Initialize(g_communicatorAggregator, syncInterfaceB), E_OK);
 
     g_deviceC = new (std::nothrow) KvVirtualDevice(DEVICE_C);
     ASSERT_TRUE(g_deviceC != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceC = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceC = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceC != nullptr);
     ASSERT_EQ(g_deviceC->Initialize(g_communicatorAggregator, syncInterfaceC), E_OK);
 }
@@ -132,7 +132,7 @@ HWTEST_F(DistributedDBSyncerDeviceManagerTest, OnlineCallback001, TestSize.Level
     /**
      * @tc.steps: step1. set device online callback
      */
-    g_deviceManager->RegDeviceOnLineCallBack([&onlineCalled](const std::string &targetDev) {
+    g_deviceManager->RegDeviceOnLineCallBack([&onlineCalled](const std::string& targetDev) {
         LOGD("DeviceManageTest online called, dev %s", targetDev.c_str());
         if (targetDev == g_deviceB->GetDeviceId()) {
             LOGD("DEVICE TEST CALL ONLINE CALLBACK");
@@ -163,7 +163,7 @@ HWTEST_F(DistributedDBSyncerDeviceManagerTest, OfflineCallback001, TestSize.Leve
     /**
      * @tc.steps: step1. set device offline callback
      */
-    g_deviceManager->RegDeviceOffLineCallBack([&offlineCalled](const std::string &targetDev) {
+    g_deviceManager->RegDeviceOffLineCallBack([&offlineCalled](const std::string& targetDev) {
         LOGD("DeviceManageTest offline called, dev %s", targetDev.c_str());
         if (targetDev == g_deviceB->GetDeviceId()) {
             offlineCalled = true;
@@ -224,12 +224,8 @@ HWTEST_F(DistributedDBSyncerDeviceManagerTest, SendBroadCast001, TestSize.Level1
     /**
      * @tc.steps: step1. deviceB, C set OnRemoteDataChanged callback
      */
-    g_deviceB->OnRemoteDataChanged([&deviceBReviced](const std::string &deviceId){
-        deviceBReviced = true;
-    });
-    g_deviceC->OnRemoteDataChanged([&deviceCReviced](const std::string &deviceId){
-        deviceCReviced = true;
-    });
+    g_deviceB->OnRemoteDataChanged([&deviceBReviced](const std::string& deviceId) { deviceBReviced = true; });
+    g_deviceC->OnRemoteDataChanged([&deviceCReviced](const std::string& deviceId) { deviceCReviced = true; });
 
     /**
      * @tc.steps: step2. call SendBroadCast.
@@ -242,4 +238,4 @@ HWTEST_F(DistributedDBSyncerDeviceManagerTest, SendBroadCast001, TestSize.Level1
     EXPECT_TRUE(deviceCReviced);
 }
 #endif // OMIT_MULTI_VER
-}
+} // namespace

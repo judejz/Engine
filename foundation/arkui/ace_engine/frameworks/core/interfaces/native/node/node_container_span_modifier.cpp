@@ -70,16 +70,14 @@ void ResetContainerSpanTextBackgroundStyle(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIContainerSpanModifier* GetContainerSpanModifier()
 {
-    static const ArkUIContainerSpanModifier modifier = {
-        SetContainerSpanTextBackgroundStyle,
+    static const ArkUIContainerSpanModifier modifier = { SetContainerSpanTextBackgroundStyle,
         ResetContainerSpanTextBackgroundStyle };
     return &modifier;
 }
 
 const CJUIContainerSpanModifier* GetCJUIContainerSpanModifier()
 {
-    static const CJUIContainerSpanModifier modifier = {
-        SetContainerSpanTextBackgroundStyle,
+    static const CJUIContainerSpanModifier modifier = { SetContainerSpanTextBackgroundStyle,
         ResetContainerSpanTextBackgroundStyle };
     return &modifier;
 }

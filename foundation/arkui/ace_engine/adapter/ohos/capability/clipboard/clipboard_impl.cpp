@@ -147,9 +147,7 @@ void ClipboardImpl::GetData(const std::function<void(const std::string&)>& callb
     }
     CHECK_NULL_VOID(taskExecutor_);
     taskExecutor_->PostTask(
-        [callback, taskExecutor = WeakClaim(RawPtr(taskExecutor_)), textData = g_clipboard]() {
-            callback(textData);
-        },
+        [callback, taskExecutor = WeakClaim(RawPtr(taskExecutor_)), textData = g_clipboard]() { callback(textData); },
         TaskExecutor::TaskType::UI, "ArkUIClipboardTextDataCallback");
 #endif
 }
@@ -354,15 +352,14 @@ void ClipboardImpl::GetDataAsync(const std::function<void(const std::string&)>& 
                 return;
             }
             auto result = resText;
-            taskExecutor->PostTask(
-                [callback, result]() { callback(result); },
-                TaskExecutor::TaskType::UI, "ArkUIClipboardGetTextDataCallback");
+            taskExecutor->PostTask([callback, result]() { callback(result); }, TaskExecutor::TaskType::UI,
+                "ArkUIClipboardGetTextDataCallback");
         },
         TaskExecutor::TaskType::BACKGROUND, "ArkUIClipboardGetTextDataAsync");
 }
 
-bool ClipboardImpl::ProcessPasteDataRecord(const std::shared_ptr<MiscServices::PasteDataRecord>& pasteDataRecord,
-    std::string& resText)
+bool ClipboardImpl::ProcessPasteDataRecord(
+    const std::shared_ptr<MiscServices::PasteDataRecord>& pasteDataRecord, std::string& resText)
 {
     if (pasteDataRecord == nullptr) {
         return false;
@@ -509,9 +506,8 @@ void ClipboardImpl::GetSpanStringDataHelper(
             text.append(*textData);
         }
         auto result = text;
-        taskExecutor->PostTask(
-            [callback, arr, result]() mutable { callback(arr, result); },
-            TaskExecutor::TaskType::UI, "ArkUIClipboardGetSpanStringDataCallback");
+        taskExecutor->PostTask([callback, arr, result]() mutable { callback(arr, result); }, TaskExecutor::TaskType::UI,
+            "ArkUIClipboardGetSpanStringDataCallback");
     };
     if (syncMode) {
         taskExecutor_->PostSyncTask(task, TaskExecutor::TaskType::BACKGROUND, "ArkUIClipboardGetSpanStringDataSync");
@@ -592,15 +588,13 @@ void ClipboardImpl::GetPixelMapDataAsync(const std::function<void(const RefPtr<P
             auto imageData = pasteData.GetPrimaryPixelMap();
             if (!imageData) {
                 LOGW("Get SystemKeyboardImageData fail from MiscServices");
-                taskExecutor->PostTask(
-                    [callback]() { callback(nullptr); },
-                    TaskExecutor::TaskType::UI, "ArkUIClipboardGetImageDataFailed");
+                taskExecutor->PostTask([callback]() { callback(nullptr); }, TaskExecutor::TaskType::UI,
+                    "ArkUIClipboardGetImageDataFailed");
                 return;
             }
             auto result = AceType::MakeRefPtr<PixelMapOhos>(imageData);
-            taskExecutor->PostTask(
-                [callback, result]() { callback(result); },
-                TaskExecutor::TaskType::UI, "ArkUIClipboardGetImageDataCallback");
+            taskExecutor->PostTask([callback, result]() { callback(result); }, TaskExecutor::TaskType::UI,
+                "ArkUIClipboardGetImageDataCallback");
         },
         TaskExecutor::TaskType::PLATFORM, "ArkUIClipboardGetImageDataAsync");
 }

@@ -25,7 +25,7 @@
 #include "securec.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegAacEncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegAacEncoderPlugin" };
 constexpr std::string_view AUDIO_CODEC_NAME = "aac";
 constexpr int32_t INPUT_BUFFER_SIZE_DEFAULT = 4 * 1024 * 8;
 constexpr int32_t OUTPUT_BUFFER_SIZE_DEFAULT = 8192;
@@ -34,22 +34,17 @@ constexpr uint8_t SAMPLE_FREQUENCY_INDEX_DEFAULT = 4;
 constexpr int32_t MIN_CHANNELS = 1;
 constexpr int32_t MAX_CHANNELS = 8;
 constexpr int32_t INVALID_CHANNELS = 7;
-static std::map<int32_t, uint8_t> sampleFreqMap = {{96000, 0},  {88200, 1}, {64000, 2}, {48000, 3}, {44100, 4},
-                                                   {32000, 5},  {24000, 6}, {22050, 7}, {16000, 8}, {12000, 9},
-                                                   {11025, 10}, {8000, 11}, {7350, 12}};
+static std::map<int32_t, uint8_t> sampleFreqMap = { { 96000, 0 }, { 88200, 1 }, { 64000, 2 }, { 48000, 3 },
+    { 44100, 4 }, { 32000, 5 }, { 24000, 6 }, { 22050, 7 }, { 16000, 8 }, { 12000, 9 }, { 11025, 10 }, { 8000, 11 },
+    { 7350, 12 } };
 static std::set<OHOS::MediaAVCodec::AudioSampleFormat> supportedSampleFormats = {
     OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE,
     OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_F32LE,
 };
-static std::map<int32_t, int64_t> channelLayoutMap = {{1, AV_CH_LAYOUT_MONO},
-                                                      {2, AV_CH_LAYOUT_STEREO},
-                                                      {3, AV_CH_LAYOUT_SURROUND},
-                                                      {4, AV_CH_LAYOUT_4POINT0},
-                                                      {5, AV_CH_LAYOUT_5POINT0_BACK},
-                                                      {6, AV_CH_LAYOUT_5POINT1_BACK},
-                                                      {7, AV_CH_LAYOUT_7POINT0},
-                                                      {8, AV_CH_LAYOUT_7POINT1}};
-}
+static std::map<int32_t, int64_t> channelLayoutMap = { { 1, AV_CH_LAYOUT_MONO }, { 2, AV_CH_LAYOUT_STEREO },
+    { 3, AV_CH_LAYOUT_SURROUND }, { 4, AV_CH_LAYOUT_4POINT0 }, { 5, AV_CH_LAYOUT_5POINT0_BACK },
+    { 6, AV_CH_LAYOUT_5POINT1_BACK }, { 7, AV_CH_LAYOUT_7POINT0 }, { 8, AV_CH_LAYOUT_7POINT1 } };
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
@@ -64,8 +59,8 @@ AudioFFMpegAacEncoderPlugin::~AudioFFMpegAacEncoderPlugin()
     Release();
 }
 
-int32_t AudioFFMpegAacEncoderPlugin::GetAdtsHeader(std::string &adtsHeader, int32_t &headerSize,
-                                                   std::shared_ptr<AVCodecContext> ctx, int aacLength)
+int32_t AudioFFMpegAacEncoderPlugin::GetAdtsHeader(
+    std::string& adtsHeader, int32_t& headerSize, std::shared_ptr<AVCodecContext> ctx, int aacLength)
 {
     uint8_t freqIdx = SAMPLE_FREQUENCY_INDEX_DEFAULT; // 0: 96000 Hz  3: 48000 Hz 4: 44100 Hz
     auto iter = sampleFreqMap.find(ctx->sample_rate);
@@ -92,7 +87,7 @@ bool AudioFFMpegAacEncoderPlugin::CheckSampleRate(const int sampleRate)
     return sampleFreqMap.find(sampleRate) != sampleFreqMap.end() ? true : false;
 }
 
-bool AudioFFMpegAacEncoderPlugin::CheckSampleFormat(const Format &format)
+bool AudioFFMpegAacEncoderPlugin::CheckSampleFormat(const Format& format)
 {
     int32_t sampleFormat;
     format.GetIntValue(MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT, sampleFormat);
@@ -109,7 +104,7 @@ bool AudioFFMpegAacEncoderPlugin::CheckSampleFormat(const Format &format)
     return true;
 }
 
-bool AudioFFMpegAacEncoderPlugin::CheckChannelLayout(const Format &format, int channels)
+bool AudioFFMpegAacEncoderPlugin::CheckChannelLayout(const Format& format, int channels)
 {
     int64_t channelLayout;
     if (format.GetLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, channelLayout)) {
@@ -132,7 +127,7 @@ bool AudioFFMpegAacEncoderPlugin::CheckChannelLayout(const Format &format, int c
     return true;
 }
 
-bool AudioFFMpegAacEncoderPlugin::CheckBitRate(const Format &format) const
+bool AudioFFMpegAacEncoderPlugin::CheckBitRate(const Format& format) const
 {
     if (!format.ContainKey(MediaDescriptionKey::MD_KEY_BITRATE)) {
         AVCODEC_LOGW("parameter bit_rate not available");
@@ -150,7 +145,7 @@ bool AudioFFMpegAacEncoderPlugin::CheckBitRate(const Format &format) const
     return true;
 }
 
-bool AudioFFMpegAacEncoderPlugin::CheckFormat(const Format &format)
+bool AudioFFMpegAacEncoderPlugin::CheckFormat(const Format& format)
 {
     if (!format.ContainKey(MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT) ||
         !format.ContainKey(MediaDescriptionKey::MD_KEY_SAMPLE_RATE) ||
@@ -187,14 +182,14 @@ bool AudioFFMpegAacEncoderPlugin::CheckFormat(const Format &format)
     return true;
 }
 
-void AudioFFMpegAacEncoderPlugin::SetFormat(const Format &format) noexcept
+void AudioFFMpegAacEncoderPlugin::SetFormat(const Format& format) noexcept
 {
     format_ = format;
     format_.PutIntValue(MediaDescriptionKey::MD_KEY_AUDIO_SAMPLES_PER_FRAME, avCodecContext_->frame_size);
     format_.PutStringValue(MediaDescriptionKey::MD_KEY_CODEC_MIME, AVCodecMimeType::MEDIA_MIMETYPE_AUDIO_AAC);
 }
 
-int32_t AudioFFMpegAacEncoderPlugin::Init(const Format &format)
+int32_t AudioFFMpegAacEncoderPlugin::Init(const Format& format)
 {
     int32_t ret = AllocateContext("aac");
     if (ret != AVCodecServiceErrCode::AVCS_ERR_OK) {
@@ -227,7 +222,7 @@ int32_t AudioFFMpegAacEncoderPlugin::Init(const Format &format)
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioFFMpegAacEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioFFMpegAacEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     std::unique_lock lock(avMutext_);
     if (avCodecContext_ == nullptr) {
@@ -237,7 +232,7 @@ int32_t AudioFFMpegAacEncoderPlugin::ProcessSendData(const std::shared_ptr<Audio
     return SendBuffer(inputBuffer);
 }
 
-int32_t AudioFFMpegAacEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioFFMpegAacEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     if (!outBuffer) {
         AVCODEC_LOGE("outBuffer is nullptr");
@@ -303,24 +298,24 @@ std::string_view AudioFFMpegAacEncoderPlugin::GetCodecType() const noexcept
     return AUDIO_CODEC_NAME;
 }
 
-int32_t AudioFFMpegAacEncoderPlugin::AllocateContext(const std::string &name)
+int32_t AudioFFMpegAacEncoderPlugin::AllocateContext(const std::string& name)
 {
     {
         std::unique_lock lock(avMutext_);
-        avCodec_ = std::shared_ptr<AVCodec>(const_cast<AVCodec *>(avcodec_find_encoder_by_name(name.c_str())),
-                                            [](AVCodec *ptr) {});
-        cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame *fp) { av_frame_free(&fp); });
-        avPacket_ = std::shared_ptr<AVPacket>(av_packet_alloc(), [](AVPacket *ptr) { av_packet_free(&ptr); });
+        avCodec_ = std::shared_ptr<AVCodec>(
+            const_cast<AVCodec*>(avcodec_find_encoder_by_name(name.c_str())), [](AVCodec* ptr) {});
+        cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame* fp) { av_frame_free(&fp); });
+        avPacket_ = std::shared_ptr<AVPacket>(av_packet_alloc(), [](AVPacket* ptr) { av_packet_free(&ptr); });
     }
     if (avCodec_ == nullptr) {
         return AVCodecServiceErrCode::AVCS_ERR_UNSUPPORT_PROTOCOL_TYPE;
     }
 
-    AVCodecContext *context = nullptr;
+    AVCodecContext* context = nullptr;
     {
         std::unique_lock lock(avMutext_);
         context = avcodec_alloc_context3(avCodec_.get());
-        avCodecContext_ = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext *ptr) {
+        avCodecContext_ = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext* ptr) {
             if (ptr) {
                 avcodec_free_context(&ptr);
                 ptr = nullptr;
@@ -331,7 +326,7 @@ int32_t AudioFFMpegAacEncoderPlugin::AllocateContext(const std::string &name)
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioFFMpegAacEncoderPlugin::InitContext(const Format &format)
+int32_t AudioFFMpegAacEncoderPlugin::InitContext(const Format& format)
 {
     format.GetIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, avCodecContext_->channels);
     format.GetIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, avCodecContext_->sample_rate);
@@ -408,7 +403,7 @@ int32_t AudioFFMpegAacEncoderPlugin::InitFrame()
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioFFMpegAacEncoderPlugin::SendBuffer(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioFFMpegAacEncoderPlugin::SendBuffer(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     if (!inputBuffer) {
         AVCODEC_LOGE("inputBuffer is nullptr");
@@ -449,8 +444,8 @@ int32_t AudioFFMpegAacEncoderPlugin::SendBuffer(const std::shared_ptr<AudioBuffe
     if (ret == 0) {
         return AVCodecServiceErrCode::AVCS_ERR_OK;
     } else if (ret == AVERROR(EAGAIN)) {
-        AVCODEC_LOGW("skip this frame because data not enough, msg:%{public}s",
-                     FFMpegConverter::AVStrError(ret).data());
+        AVCODEC_LOGW(
+            "skip this frame because data not enough, msg:%{public}s", FFMpegConverter::AVStrError(ret).data());
         return AVCodecServiceErrCode::AVCS_ERR_NOT_ENOUGH_DATA;
     } else if (ret == AVERROR_EOF) {
         AVCODEC_LOGW("eos send frame, msg:%{public}s", FFMpegConverter::AVStrError(ret).data());
@@ -461,12 +456,12 @@ int32_t AudioFFMpegAacEncoderPlugin::SendBuffer(const std::shared_ptr<AudioBuffe
     }
 }
 
-int32_t AudioFFMpegAacEncoderPlugin::PcmFillFrame(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioFFMpegAacEncoderPlugin::PcmFillFrame(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     auto memory = inputBuffer->GetBuffer();
     auto bytesPerSample = av_get_bytes_per_sample(avCodecContext_->sample_fmt);
-    const uint8_t *srcBuffer = memory->GetBase();
-    uint8_t *destBuffer = const_cast<uint8_t*>(srcBuffer);
+    const uint8_t* srcBuffer = memory->GetBase();
+    uint8_t* destBuffer = const_cast<uint8_t*>(srcBuffer);
     size_t srcBufferSize = static_cast<size_t>(inputBuffer->GetBufferAttr().size);
     size_t destBufferSize = srcBufferSize;
     if (needResample_ && resample_ != nullptr) {
@@ -479,24 +474,24 @@ int32_t AudioFFMpegAacEncoderPlugin::PcmFillFrame(const std::shared_ptr<AudioBuf
     cachedFrame_->nb_samples = static_cast<int>(destBufferSize) / (bytesPerSample * avCodecContext_->channels);
     if (cachedFrame_->nb_samples > avCodecContext_->frame_size) {
         AVCODEC_LOGE("Input frame size out of range, input smaples: %{public}d, frame_size: %{public}d",
-                     cachedFrame_->nb_samples, avCodecContext_->frame_size);
+            cachedFrame_->nb_samples, avCodecContext_->frame_size);
         return AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL;
     }
     if (!inputBuffer->CheckIsEos() && cachedFrame_->nb_samples != avCodecContext_->frame_size) {
         AVCODEC_LOGW("Input frame size not enough, input smaples: %{public}d, frame_size: %{public}d",
-                     cachedFrame_->nb_samples, avCodecContext_->frame_size);
+            cachedFrame_->nb_samples, avCodecContext_->frame_size);
     }
 
     cachedFrame_->extended_data = cachedFrame_->data;
     cachedFrame_->extended_data[0] = destBuffer;
     cachedFrame_->linesize[0] = cachedFrame_->nb_samples * bytesPerSample;
     for (int i = 1; i < avCodecContext_->channels; i++) {
-        cachedFrame_->extended_data[i] = cachedFrame_->extended_data[i-1] + cachedFrame_->linesize[0];
+        cachedFrame_->extended_data[i] = cachedFrame_->extended_data[i - 1] + cachedFrame_->linesize[0];
     }
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioFFMpegAacEncoderPlugin::ReceiveBuffer(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioFFMpegAacEncoderPlugin::ReceiveBuffer(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     (void)memset_s(avPacket_.get(), sizeof(AVPacket), 0, sizeof(AVPacket));
     auto ret = avcodec_receive_packet(avCodecContext_.get(), avPacket_.get());
@@ -518,7 +513,7 @@ int32_t AudioFFMpegAacEncoderPlugin::ReceiveBuffer(std::shared_ptr<AudioBufferIn
     return status;
 }
 
-int32_t AudioFFMpegAacEncoderPlugin::ReceivePacketSucc(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioFFMpegAacEncoderPlugin::ReceivePacketSucc(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     int32_t headerSize = 0;
     auto memory = outBuffer->GetBuffer();
@@ -528,7 +523,7 @@ int32_t AudioFFMpegAacEncoderPlugin::ReceivePacketSucc(std::shared_ptr<AudioBuff
         AVCODEC_LOGE("Get header failed.");
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
     }
-    int32_t writeBytes = memory->Write(reinterpret_cast<uint8_t *>(const_cast<char *>(header.c_str())), headerSize);
+    int32_t writeBytes = memory->Write(reinterpret_cast<uint8_t*>(const_cast<char*>(header.c_str())), headerSize);
     if (writeBytes < headerSize) {
         AVCODEC_LOGE("Write header failed");
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
@@ -570,8 +565,8 @@ int32_t AudioFFMpegAacEncoderPlugin::ReAllocateContext()
         return AVCodecServiceErrCode::AVCS_ERR_OK;
     }
 
-    AVCodecContext *context = avcodec_alloc_context3(avCodec_.get());
-    auto tmpContext = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext *ptr) {
+    AVCodecContext* context = avcodec_alloc_context3(avCodec_.get());
+    auto tmpContext = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext* ptr) {
         if (ptr) {
             avcodec_free_context(&ptr);
             ptr = nullptr;

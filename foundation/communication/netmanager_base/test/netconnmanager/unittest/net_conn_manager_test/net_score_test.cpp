@@ -44,7 +44,7 @@ void NetScoreTest::TearDown() {}
 
 HWTEST_F(NetScoreTest, NetSupplierBranchTest, TestSize.Level1)
 {
-    std::set<NetCap> netCaps{NET_CAPABILITY_MMS, NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps { NET_CAPABILITY_MMS, NET_CAPABILITY_INTERNET };
     std::string ident = "ident";
     NetBearType bearerType = BEARER_CELLULAR;
     sptr<NetSupplier> supplier = (std::make_unique<NetSupplier>(bearerType, ident, netCaps)).release();

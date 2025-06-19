@@ -38,7 +38,7 @@ public:
 
 #ifdef USE_GRAPHIC_TEXT_GINE
     static std::unique_ptr<TestingTypographyCreate> Create(
-        const TestingTypographyStyle &style, std::shared_ptr<TestingFontCollection> collection)
+        const TestingTypographyStyle& style, std::shared_ptr<TestingFontCollection> collection)
     {
         return std::make_unique<TestingTypographyCreate>();
     }

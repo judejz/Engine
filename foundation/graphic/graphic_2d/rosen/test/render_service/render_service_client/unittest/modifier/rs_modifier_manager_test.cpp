@@ -84,7 +84,7 @@ HWTEST_F(RSModifierManagerTest, RemoveAnimationTest, TestSize.Level1)
 
     RSModifierManager rsModifierManager;
     rsModifierManager.SetFrameRateGetFunc(
-        [PREFERRED](const RSPropertyUnit unit, float velocity) -> int32_t {return PREFERRED;});
+        [PREFERRED](const RSPropertyUnit unit, float velocity) -> int32_t { return PREFERRED; });
     rsModifierManager.AddAnimation(renderCurveAnimation);
     renderCurveAnimation->Start();
     ASSERT_EQ(rsModifierManager.HasUIRunningAnimation(), true);

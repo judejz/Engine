@@ -340,8 +340,8 @@ float ReadDragStartDampingRatio()
 
 float ReadDragStartPanDistanceThreshold()
 {
-    return system::GetIntParameter("debug.ace.drag.pan.threshold",
-        DEFAULT_DRAG_START_PAN_DISTANCE_THRESHOLD_IN_VP) * 1.0f;
+    return system::GetIntParameter("debug.ace.drag.pan.threshold", DEFAULT_DRAG_START_PAN_DISTANCE_THRESHOLD_IN_VP) *
+           1.0f;
 }
 
 uint32_t ReadCanvasDebugMode()
@@ -424,7 +424,7 @@ bool SystemProperties::sideBarContainerBlurEnable_ = IsSideBarContainerBlurEnabl
 bool SystemProperties::gridCacheEnabled_ = IsGridCacheEnabled();
 bool SystemProperties::acePerformanceMonitorEnable_ = IsAcePerformanceMonitorEnabled();
 bool SystemProperties::aceCommercialLogEnable_ = IsAceCommercialLogEnable();
-bool SystemProperties::faultInjectEnabled_  = IsFaultInjectEnabled();
+bool SystemProperties::faultInjectEnabled_ = IsFaultInjectEnabled();
 bool SystemProperties::opincEnabled_ = IsOpIncEnabled();
 float SystemProperties::dragStartDampingRatio_ = ReadDragStartDampingRatio();
 float SystemProperties::dragStartPanDisThreshold_ = ReadDragStartPanDistanceThreshold();
@@ -576,7 +576,7 @@ void SystemProperties::InitDeviceInfo(
     sideBarContainerBlurEnable_ = IsSideBarContainerBlurEnable();
     gridCacheEnabled_ = IsGridCacheEnabled();
     acePerformanceMonitorEnable_ = IsAcePerformanceMonitorEnabled();
-    faultInjectEnabled_  = IsFaultInjectEnabled();
+    faultInjectEnabled_ = IsFaultInjectEnabled();
     if (isRound_) {
         screenShape_ = ScreenShape::ROUND;
     } else {

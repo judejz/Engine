@@ -39,11 +39,11 @@ public:
     static Status statusGetKvStore;
 };
 
-static constexpr const char *VALID_SCHEMA_STRICT_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
+static constexpr const char* VALID_SCHEMA_STRICT_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
                                                           "\"SCHEMA_MODE\":\"STRICT\","
                                                           "\"SCHEMA_SKIPSIZE\":0,"
                                                           "\"SCHEMA_DEFINE\":{"
-                                                              "\"name\":\"INTEGER, NOT NULL\""
+                                                          "\"name\":\"INTEGER, NOT NULL\""
                                                           "},"
                                                           "\"SCHEMA_INDEXES\":[\"$.name\"]}";
 std::shared_ptr<SingleKvStore> SingleKvStoreClientQueryTest::singleKvStore = nullptr;
@@ -64,19 +64,17 @@ void SingleKvStoreClientQueryTest::TearDownTestCase(void)
     (void)remove("/data/service/el1/public/database/SingleKvStoreClientQueryTest");
 }
 
-void SingleKvStoreClientQueryTest::SetUp(void)
-{}
+void SingleKvStoreClientQueryTest::SetUp(void) {}
 
-void SingleKvStoreClientQueryTest::TearDown(void)
-{}
+void SingleKvStoreClientQueryTest::TearDown(void) {}
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is reset
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is reset
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, TestQueryReset, TestSize.Level1)
 {
     DataQuery query;
@@ -89,12 +87,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, TestQueryReset, TestSize.Level1)
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is equalTo, the field is invalid
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is equalTo, the field is invalid
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryEqualToInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -121,19 +119,19 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryEqualToInvalidField, TestSize.Le
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is equalTo, the field is valid
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is equalTo, the field is valid
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryEqualToValidField, TestSize.Level1)
 {
     DataQuery query;
     query.EqualTo("$.test_field_name", 100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    query.EqualTo("$.test_field_name", (int64_t) 100);
+    query.EqualTo("$.test_field_name", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
     query.EqualTo("$.test_field_name", 1.23);
@@ -148,12 +146,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryEqualToValidField, TestSize.Leve
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is notEqualTo, the field is invalid
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is notEqualTo, the field is invalid
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryNotEqualToValidField, TestSize.Level1)
 {
     DataQuery query;
@@ -180,19 +178,19 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryNotEqualToValidField, TestSize.L
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is notEqualTo, the field is valid
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is notEqualTo, the field is valid
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryNotEqualToInvalidField, TestSize.Level1)
 {
     DataQuery query;
     query.NotEqualTo("$.test_field_name", 100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    query.NotEqualTo("$.test_field_name", (int64_t) 100);
+    query.NotEqualTo("$.test_field_name", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
     query.NotEqualTo("$.test_field_name", 1.23);
@@ -207,12 +205,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryNotEqualToInvalidField, TestSize
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is greaterThan, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is greaterThan, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGreaterThanInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -220,9 +218,9 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGreaterThanInvalidField, TestSiz
     EXPECT_TRUE(query.ToString().length() == 0);
     query.GreaterThan("$.^^", 100);
     EXPECT_TRUE(query.ToString().length() == 0);
-    query.GreaterThan("", (int64_t) 100);
+    query.GreaterThan("", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() == 0);
-    query.GreaterThan("^$.test_field_name", (int64_t) 100);
+    query.GreaterThan("^$.test_field_name", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.GreaterThan("", 1.23);
     EXPECT_TRUE(query.ToString().length() == 0);
@@ -235,19 +233,19 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGreaterThanInvalidField, TestSiz
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is greaterThan, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is greaterThan, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGreaterThanValidField, TestSize.Level1)
 {
     DataQuery query;
     query.GreaterThan("$.test_field_name", 100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    query.GreaterThan("$.test_field_name", (int64_t) 100);
+    query.GreaterThan("$.test_field_name", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
     query.GreaterThan("$.test_field_name", 1.23);
@@ -258,12 +256,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGreaterThanValidField, TestSize.
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is lessThan, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is lessThan, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLessThanInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -271,9 +269,9 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLessThanInvalidField, TestSize.L
     EXPECT_TRUE(query.ToString().length() == 0);
     query.LessThan("$.^", 100);
     EXPECT_TRUE(query.ToString().length() == 0);
-    query.LessThan("", (int64_t) 100);
+    query.LessThan("", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() == 0);
-    query.LessThan("^$.test_field_name", (int64_t) 100);
+    query.LessThan("^$.test_field_name", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.LessThan("", 1.23);
     EXPECT_TRUE(query.ToString().length() == 0);
@@ -286,19 +284,19 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLessThanInvalidField, TestSize.L
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is lessThan, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is lessThan, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLessThanValidField, TestSize.Level1)
 {
     DataQuery query;
     query.LessThan("$.test_field_name", 100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    query.LessThan("$.test_field_name", (int64_t) 100);
+    query.LessThan("$.test_field_name", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
     query.LessThan("$.test_field_name", 1.23);
@@ -309,12 +307,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLessThanValidField, TestSize.Lev
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is greaterThanOrEqualTo, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is greaterThanOrEqualTo, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGreaterThanOrEqualToInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -322,9 +320,9 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGreaterThanOrEqualToInvalidField
     EXPECT_TRUE(query.ToString().length() == 0);
     query.GreaterThanOrEqualTo("^$.test_field_name", 100);
     EXPECT_TRUE(query.ToString().length() == 0);
-    query.GreaterThanOrEqualTo("", (int64_t) 100);
+    query.GreaterThanOrEqualTo("", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() == 0);
-    query.GreaterThanOrEqualTo("$.test_field_name^", (int64_t) 100);
+    query.GreaterThanOrEqualTo("$.test_field_name^", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.GreaterThanOrEqualTo("", 1.23);
     EXPECT_TRUE(query.ToString().length() == 0);
@@ -337,19 +335,19 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGreaterThanOrEqualToInvalidField
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is greaterThanOrEqualTo, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is greaterThanOrEqualTo, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGreaterThanOrEqualToValidField, TestSize.Level1)
 {
     DataQuery query;
     query.GreaterThanOrEqualTo("$.test_field_name", 100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    query.GreaterThanOrEqualTo("$.test_field_name", (int64_t) 100);
+    query.GreaterThanOrEqualTo("$.test_field_name", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
     query.GreaterThanOrEqualTo("$.test_field_name", 1.23);
@@ -360,12 +358,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGreaterThanOrEqualToValidField, 
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is lessThanOrEqualTo, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is lessThanOrEqualTo, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLessThanOrEqualToInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -373,9 +371,9 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLessThanOrEqualToInvalidField, T
     EXPECT_TRUE(query.ToString().length() == 0);
     query.LessThanOrEqualTo("^$.test_field_name", 100);
     EXPECT_TRUE(query.ToString().length() == 0);
-    query.LessThanOrEqualTo("", (int64_t) 100);
+    query.LessThanOrEqualTo("", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() == 0);
-    query.LessThanOrEqualTo("$.test_field_name^", (int64_t) 100);
+    query.LessThanOrEqualTo("$.test_field_name^", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.LessThanOrEqualTo("", 1.23);
     EXPECT_TRUE(query.ToString().length() == 0);
@@ -388,19 +386,19 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLessThanOrEqualToInvalidField, T
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is lessThanOrEqualTo, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is lessThanOrEqualTo, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLessThanOrEqualToValidField, TestSize.Level1)
 {
     DataQuery query;
     query.LessThanOrEqualTo("$.test_field_name", 100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    query.LessThanOrEqualTo("$.test_field_name", (int64_t) 100);
+    query.LessThanOrEqualTo("$.test_field_name", (int64_t)100);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
     query.LessThanOrEqualTo("$.test_field_name", 1.23);
@@ -411,12 +409,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLessThanOrEqualToValidField, Tes
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is isNull, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is isNull, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryIsNullInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -427,12 +425,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryIsNullInvalidField, TestSize.Lev
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is isNull, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is isNull, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryIsNullValidField, TestSize.Level1)
 {
     DataQuery query;
@@ -441,31 +439,31 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryIsNullValidField, TestSize.Level
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is in, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is in, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryInInvalidField, TestSize.Level1)
 {
     DataQuery query;
-    std::vector<int> vectInt{ 10, 20, 30 };
+    std::vector<int> vectInt { 10, 20, 30 };
     query.In("", vectInt);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.In("^", vectInt);
     EXPECT_TRUE(query.ToString().length() == 0);
-    std::vector<int64_t> vectLong{ (int64_t) 100, (int64_t) 200, (int64_t) 300 };
+    std::vector<int64_t> vectLong { (int64_t)100, (int64_t)200, (int64_t)300 };
     query.In("", vectLong);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.In("$.test_field_name^", vectLong);
     EXPECT_TRUE(query.ToString().length() == 0);
-    std::vector<double> vectDouble{1.23, 2.23, 3.23};
+    std::vector<double> vectDouble { 1.23, 2.23, 3.23 };
     query.In("", vectDouble);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.In("$.^test_field_name", vectDouble);
     EXPECT_TRUE(query.ToString().length() == 0);
-    std::vector<std::string> vectString{ "value 1", "value 2", "value 3" };
+    std::vector<std::string> vectString { "value 1", "value 2", "value 3" };
     query.In("", vectString);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.In("$.test_field_^name^", vectString);
@@ -473,58 +471,58 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryInInvalidField, TestSize.Level1)
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is in, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is in, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryInValidField, TestSize.Level1)
 {
     DataQuery query;
-    std::vector<int> vectInt{ 10, 20, 30 };
+    std::vector<int> vectInt { 10, 20, 30 };
     query.In("$.test_field_name", vectInt);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    std::vector<int64_t> vectLong{ (int64_t) 100, (int64_t) 200, (int64_t) 300 };
+    std::vector<int64_t> vectLong { (int64_t)100, (int64_t)200, (int64_t)300 };
     query.In("$.test_field_name", vectLong);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    std::vector<double> vectDouble{1.23, 2.23, 3.23};
+    std::vector<double> vectDouble { 1.23, 2.23, 3.23 };
     query.In("$.test_field_name", vectDouble);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    std::vector<std::string> vectString{ "value 1", "value 2", "value 3" };
+    std::vector<std::string> vectString { "value 1", "value 2", "value 3" };
     query.In("$.test_field_name", vectString);
     EXPECT_TRUE(query.ToString().length() > 0);
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is notIn, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is notIn, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryNotInInvalidField, TestSize.Level1)
 {
     DataQuery query;
-    std::vector<int> vectInt{ 10, 20, 30 };
+    std::vector<int> vectInt { 10, 20, 30 };
     query.NotIn("", vectInt);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.NotIn("$.^", vectInt);
     EXPECT_TRUE(query.ToString().length() == 0);
-    std::vector<int64_t> vectLong{ (int64_t) 100, (int64_t) 200, (int64_t) 300 };
+    std::vector<int64_t> vectLong { (int64_t)100, (int64_t)200, (int64_t)300 };
     query.NotIn("", vectLong);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.NotIn("^^", vectLong);
     EXPECT_TRUE(query.ToString().length() == 0);
-    std::vector<double> vectDouble{ 1.23, 2.23, 3.23 };
+    std::vector<double> vectDouble { 1.23, 2.23, 3.23 };
     query.NotIn("", vectDouble);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.NotIn("^$.test_field_name", vectDouble);
     EXPECT_TRUE(query.ToString().length() == 0);
-    std::vector<std::string> vectString{ "value 1", "value 2", "value 3" };
+    std::vector<std::string> vectString { "value 1", "value 2", "value 3" };
     query.NotIn("", vectString);
     EXPECT_TRUE(query.ToString().length() == 0);
     query.NotIn("$.^", vectString);
@@ -532,39 +530,39 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryNotInInvalidField, TestSize.Leve
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is notIn, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is notIn, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryNotInValidField, TestSize.Level1)
 {
     DataQuery query;
-    std::vector<int> vectInt{ 10, 20, 30 };
+    std::vector<int> vectInt { 10, 20, 30 };
     query.NotIn("$.test_field_name", vectInt);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    std::vector<int64_t> vectLong{ (int64_t) 100, (int64_t) 200, (int64_t) 300 };
+    std::vector<int64_t> vectLong { (int64_t)100, (int64_t)200, (int64_t)300 };
     query.NotIn("$.test_field_name", vectLong);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    std::vector<double> vectDouble{ 1.23, 2.23, 3.23 };
+    std::vector<double> vectDouble { 1.23, 2.23, 3.23 };
     query.NotIn("$.test_field_name", vectDouble);
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
-    std::vector<std::string> vectString{ "value 1", "value 2", "value 3" };
+    std::vector<std::string> vectString { "value 1", "value 2", "value 3" };
     query.NotIn("$.test_field_name", vectString);
     EXPECT_TRUE(query.ToString().length() > 0);
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is like, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is like, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLikeInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -575,12 +573,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLikeInvalidField, TestSize.Level
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is like, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is like, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLikeValidField, TestSize.Level1)
 {
     DataQuery query;
@@ -589,12 +587,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLikeValidField, TestSize.Level1)
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is unlike, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is unlike, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryUnlikeInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -605,12 +603,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryUnlikeInvalidField, TestSize.Lev
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is unlike, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is unlike, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryUnlikeValidField, TestSize.Level1)
 {
     DataQuery query;
@@ -619,12 +617,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryUnlikeValidField, TestSize.Level
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is and
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is and
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryAnd, TestSize.Level1)
 {
     DataQuery query;
@@ -635,12 +633,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryAnd, TestSize.Level1)
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is or
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is or
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryOr, TestSize.Level1)
 {
     DataQuery query;
@@ -651,12 +649,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryOr, TestSize.Level1)
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is orderByAsc, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is orderByAsc, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryOrderByAscInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -667,12 +665,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryOrderByAscInvalidField, TestSize
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is orderByAsc, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is orderByAsc, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryOrderByAscValidField, TestSize.Level1)
 {
     DataQuery query;
@@ -681,12 +679,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryOrderByAscValidField, TestSize.L
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is orderByDesc, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is orderByDesc, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryOrderByDescInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -697,12 +695,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryOrderByDescInvalidField, TestSiz
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is orderByDesc, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is orderByDesc, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryOrderByDescValidField, TestSize.Level1)
 {
     DataQuery query;
@@ -711,12 +709,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryOrderByDescValidField, TestSize.
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is limit, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is limit, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLimitInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -727,12 +725,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLimitInvalidField, TestSize.Leve
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is limit, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is limit, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLimitValidField, TestSize.Level1)
 {
     DataQuery query;
@@ -741,17 +739,20 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryLimitValidField, TestSize.Level1
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: query single kvStore by dataQuery, the predicate is notEqualTo
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: query single kvStore by dataQuery, the predicate is notEqualTo
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, SingleKvStoreQueryNotEqualTo, TestSize.Level1)
 {
     DistributedKvDataManager manager;
-    Options options = { .createIfMissing = true, .encrypt = true, .autoSync = true,
-                        .kvStoreType = KvStoreType::SINGLE_VERSION, .schema =  VALID_SCHEMA_STRICT_DEFINE };
+    Options options = { .createIfMissing = true,
+        .encrypt = true,
+        .autoSync = true,
+        .kvStoreType = KvStoreType::SINGLE_VERSION,
+        .schema = VALID_SCHEMA_STRICT_DEFINE };
     options.area = EL1;
     options.securityLevel = S1;
     options.baseDir = "/data/service/el1/public/database/SingleKvStoreClientQueryTest";
@@ -806,17 +807,20 @@ HWTEST_F(SingleKvStoreClientQueryTest, SingleKvStoreQueryNotEqualTo, TestSize.Le
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: query single kvStore by dataQuery, the predicate is notEqualTo and equalTo
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: query single kvStore by dataQuery, the predicate is notEqualTo and equalTo
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, SingleKvStoreQueryNotEqualToAndEqualTo, TestSize.Level1)
 {
     DistributedKvDataManager manager;
-    Options options = { .createIfMissing = true, .encrypt = true, .autoSync = true,
-                        .kvStoreType = KvStoreType::SINGLE_VERSION, .schema = VALID_SCHEMA_STRICT_DEFINE };
+    Options options = { .createIfMissing = true,
+        .encrypt = true,
+        .autoSync = true,
+        .kvStoreType = KvStoreType::SINGLE_VERSION,
+        .schema = VALID_SCHEMA_STRICT_DEFINE };
     options.area = EL1;
     options.securityLevel = S1;
     options.baseDir = "/data/service/el1/public/database/SingleKvStoreClientQueryTest";
@@ -873,12 +877,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, SingleKvStoreQueryNotEqualToAndEqualTo, T
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: query group, the predicate is prefix, isNotNull, but field is invalid
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: query group, the predicate is prefix, isNotNull, but field is invalid
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGroupAbnormal, TestSize.Level1)
 {
     DataQuery query;
@@ -897,12 +901,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryGroupAbnormal, TestSize.Level1)
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: query group, the predicate is prefix, isNotNull.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: query group, the predicate is prefix, isNotNull.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryByGroupNormal, TestSize.Level1)
 {
     DataQuery query;
@@ -916,12 +920,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryByGroupNormal, TestSize.Level1)
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is setSuggestIndex, the field is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: liuwenhui
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is setSuggestIndex, the field is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: liuwenhui
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQuerySetSuggestIndexInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -932,12 +936,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQuerySetSuggestIndexInvalidField, Tes
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is setSuggestIndex, the field is valid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: liuwenhui
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is setSuggestIndex, the field is valid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: liuwenhui
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQuerySetSuggestIndexValidField, TestSize.Level1)
 {
     DataQuery query;
@@ -946,20 +950,20 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQuerySetSuggestIndexValidField, TestS
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is inKeys
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: taoyuxin
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is inKeys
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: taoyuxin
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQuerySetInKeys, TestSize.Level1)
 {
     DataQuery query;
     query.InKeys({});
     EXPECT_TRUE(query.ToString().length() == 0);
-    query.InKeys({"test_field_name"});
+    query.InKeys({ "test_field_name" });
     EXPECT_TRUE(query.ToString().length() > 0);
-    query.InKeys({"test_field_name_hasKey"});
+    query.InKeys({ "test_field_name_hasKey" });
     EXPECT_TRUE(query.ToString().length() > 0);
     query.Reset();
     std::vector<std::string> keys { "test_field", "", "^test_field", "^", "test_field_name" };
@@ -968,12 +972,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQuerySetInKeys, TestSize.Level1)
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc:the predicate is deviceId, the field is invalid
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc:the predicate is deviceId, the field is invalid
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryDeviceIdInvalidField, TestSize.Level1)
 {
     DataQuery query;
@@ -986,12 +990,12 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryDeviceIdInvalidField, TestSize.L
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is valid deviceId, the field is valid
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is valid deviceId, the field is valid
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryDeviceIdValidField, TestSize.Level1)
 {
     DataQuery query;
@@ -1009,17 +1013,20 @@ HWTEST_F(SingleKvStoreClientQueryTest, DataQueryDeviceIdValidField, TestSize.Lev
 }
 
 /**
-* @tc.name: DataQuery
-* @tc.desc: the predicate is between, the value is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: SQL
-*/
+ * @tc.name: DataQuery
+ * @tc.desc: the predicate is between, the value is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: SQL
+ */
 HWTEST_F(SingleKvStoreClientQueryTest, DataQueryBetweenInvalid, TestSize.Level1)
 {
     DistributedKvDataManager manager;
-    Options options = { .createIfMissing = true, .encrypt = true, .autoSync = true,
-                        .kvStoreType = KvStoreType::SINGLE_VERSION, .schema =  VALID_SCHEMA_STRICT_DEFINE };
+    Options options = { .createIfMissing = true,
+        .encrypt = true,
+        .autoSync = true,
+        .kvStoreType = KvStoreType::SINGLE_VERSION,
+        .schema = VALID_SCHEMA_STRICT_DEFINE };
     options.area = EL1;
     options.securityLevel = S1;
     options.baseDir = "/data/service/el1/public/database/SingleKvStoreClientQueryTest";

@@ -18,13 +18,12 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaListenerProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaListenerProxy" };
 }
 
 namespace OHOS {
 namespace Media {
-MediaListenerProxy::MediaListenerProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IStandardMediaListener>(impl)
+MediaListenerProxy::MediaListenerProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IStandardMediaListener>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }

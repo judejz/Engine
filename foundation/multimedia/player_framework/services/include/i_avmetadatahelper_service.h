@@ -25,28 +25,24 @@ namespace Media {
 struct OutputFrame {
 public:
     OutputFrame(int32_t width, int32_t height, int32_t stride, int32_t bytesPerPixel)
-        : width_(width),
-          height_(height),
-          stride_(stride),
-          bytesPerPixel_(bytesPerPixel),
-          size_(stride_ * height),  // interleaved layout
+        : width_(width), height_(height), stride_(stride), bytesPerPixel_(bytesPerPixel),
+          size_(stride_ * height), // interleaved layout
           rotation_(0)
-    {
-    }
+    {}
 
     int32_t GetFlattenedSize() const
     {
         return sizeof(OutputFrame) + size_;
     }
 
-    uint8_t *GetFlattenedData() const
+    uint8_t* GetFlattenedData() const
     {
-        return const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(this)) + sizeof(OutputFrame);
+        return const_cast<uint8_t*>(reinterpret_cast<const uint8_t*>(this)) + sizeof(OutputFrame);
     }
 
     int32_t width_;
     int32_t height_;
-    int32_t stride_;  // interleaved layout
+    int32_t stride_; // interleaved layout
     int32_t bytesPerPixel_;
     int32_t size_;
     int32_t rotation_;
@@ -57,7 +53,7 @@ struct OutputConfiguration {
     int32_t dstHeight = -1;
     PixelFormat colorFormat = PixelFormat::RGB_565;
 
-    bool operator==(const OutputConfiguration &other) const
+    bool operator==(const OutputConfiguration& other) const
     {
         return dstWidth == other.dstWidth && dstHeight == other.dstHeight && colorFormat == other.colorFormat;
     }
@@ -74,7 +70,7 @@ public:
      * @return Returns {@link MSERR_OK} if the helpercallback is set; returns an error code defined
      * in {@link media_errors.h} otherwise.
      */
-    virtual int32_t SetHelperCallback(const std::shared_ptr<HelperCallback> &callback) = 0;
+    virtual int32_t SetHelperCallback(const std::shared_ptr<HelperCallback>& callback) = 0;
 
     /**
      * Set the media source uri to use. Calling this method before the reset
@@ -86,7 +82,7 @@ public:
      * @return Returns {@link MSERR_OK} if the setting is successful; returns
      * an error code otherwise.
      */
-    virtual int32_t SetSource(const std::string &uri, int32_t usage) = 0;
+    virtual int32_t SetSource(const std::string& uri, int32_t usage) = 0;
 
     /**
      * @brief Sets the media file descriptor source to resolve. Calling this method
@@ -107,7 +103,7 @@ public:
      * @param dataSrc A data source instance with the fileSize and a callback {@link IMediaDataSource}.
      * @return Returns the status code.
      */
-    virtual int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) = 0;
+    virtual int32_t SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc) = 0;
 
     /**
      * Retrieve the meta data associated with the specified key. This method can be
@@ -155,7 +151,7 @@ public:
      * can be null, if such a frame cannot be fetched.
      */
     virtual std::shared_ptr<AVSharedMemory> FetchFrameAtTime(
-        int64_t timeUs, int32_t option, const OutputConfiguration &param) = 0;
+        int64_t timeUs, int32_t option, const OutputConfiguration& param) = 0;
 
     /**
      * Fetch a representative video frame near a given timestamp by considering the given
@@ -172,7 +168,7 @@ public:
      * can be null, if such a frame cannot be fetched.
      */
     virtual std::shared_ptr<AVBuffer> FetchFrameYuv(
-        int64_t timeUs, int32_t option, const OutputConfiguration &param) = 0;
+        int64_t timeUs, int32_t option, const OutputConfiguration& param) = 0;
 
     /**
      * Release the internel resource. After this method called, the service instance
@@ -185,16 +181,16 @@ public:
      * @param timeUs : Index of the frame.
      * @returns returns time
      */
-    virtual int32_t GetTimeByFrameIndex(uint32_t index, uint64_t &time) = 0;
+    virtual int32_t GetTimeByFrameIndex(uint32_t index, uint64_t& time) = 0;
 
     /**
      * Get frame index according to the given timestamp.
      * @param timeUs : Timestamp of the frame, in microseconds.
      * @returns Returns frame
      */
-    virtual int32_t GetFrameIndexByTime(uint64_t time, uint32_t &index) = 0;
+    virtual int32_t GetFrameIndexByTime(uint64_t time, uint32_t& index) = 0;
 };
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS
 
 #endif

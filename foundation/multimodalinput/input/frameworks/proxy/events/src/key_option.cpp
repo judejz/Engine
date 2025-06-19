@@ -30,7 +30,7 @@ std::set<int32_t> KeyOption::GetPreKeys() const
     return preKeys_;
 }
 
-void KeyOption::SetPreKeys(const std::set<int32_t> &preKeys)
+void KeyOption::SetPreKeys(const std::set<int32_t>& preKeys)
 {
     preKeys_ = preKeys;
 }
@@ -74,7 +74,7 @@ void KeyOption::SetFinalKeyUpDelay(int32_t delay)
     finalKeyUpDelay_ = delay;
 }
 
-bool KeyOption::ReadFromParcel(Parcel &in)
+bool KeyOption::ReadFromParcel(Parcel& in)
 {
     int32_t preKeysSize;
     READINT32(in, preKeysSize);
@@ -82,8 +82,8 @@ bool KeyOption::ReadFromParcel(Parcel &in)
         return false;
     }
     if (preKeysSize > PRE_KEYS_MAX_SIZE) {
-        MMI_HILOGE("The preKeys size(%{public}d) exceeds maximum allowed size(%{public}d)", preKeysSize,
-            PRE_KEYS_MAX_SIZE);
+        MMI_HILOGE(
+            "The preKeys size(%{public}d) exceeds maximum allowed size(%{public}d)", preKeysSize, PRE_KEYS_MAX_SIZE);
         return false;
     }
     for (auto i = 0; i < preKeysSize; ++i) {
@@ -91,15 +91,11 @@ bool KeyOption::ReadFromParcel(Parcel &in)
         READINT32(in, keyValue);
         preKeys_.insert(keyValue);
     }
-    return (
-        in.ReadInt32(finalKey_) &&
-        in.ReadBool(isFinalKeyDown_) &&
-        in.ReadInt32(finalKeyDownDuration_) &&
-        in.ReadInt32(finalKeyUpDelay_)
-    );
+    return (in.ReadInt32(finalKey_) && in.ReadBool(isFinalKeyDown_) && in.ReadInt32(finalKeyDownDuration_) &&
+            in.ReadInt32(finalKeyUpDelay_));
 }
 
-bool KeyOption::WriteToParcel(Parcel &out) const
+bool KeyOption::WriteToParcel(Parcel& out) const
 {
     if (preKeys_.size() > PRE_KEYS_MAX_SIZE) {
         MMI_HILOGE("The preKeys size(%{public}zu) exceeds maximum allowed size(%{public}d)", preKeys_.size(),
@@ -108,15 +104,11 @@ bool KeyOption::WriteToParcel(Parcel &out) const
     }
     int32_t preKeysSize = static_cast<int32_t>(preKeys_.size());
     WRITEINT32(out, preKeysSize);
-    for (const auto &i : preKeys_) {
+    for (const auto& i : preKeys_) {
         WRITEINT32(out, i);
     }
-    return (
-        out.WriteInt32(finalKey_) &&
-        out.WriteBool(isFinalKeyDown_) &&
-        out.WriteInt32(finalKeyDownDuration_) &&
-        out.WriteInt32(finalKeyUpDelay_)
-    );
+    return (out.WriteInt32(finalKey_) && out.WriteBool(isFinalKeyDown_) && out.WriteInt32(finalKeyDownDuration_) &&
+            out.WriteInt32(finalKeyUpDelay_));
 }
 } // namespace MMI
 } // namespace OHOS

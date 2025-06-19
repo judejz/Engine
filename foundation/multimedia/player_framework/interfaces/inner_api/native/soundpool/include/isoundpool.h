@@ -153,8 +153,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetSoundPoolCallback
-        (const std::shared_ptr<ISoundPoolCallback> &soundPoolCallback) = 0;
+    virtual int32_t SetSoundPoolCallback(const std::shared_ptr<ISoundPoolCallback>& soundPoolCallback) = 0;
 
     /**
      * @brief Register frame write listens for soundpool
@@ -164,8 +163,8 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetSoundPoolFrameWriteCallback
-        (const std::shared_ptr<ISoundPoolFrameWriteCallback> &frameWriteCallback) = 0;
+    virtual int32_t SetSoundPoolFrameWriteCallback(
+        const std::shared_ptr<ISoundPoolFrameWriteCallback>& frameWriteCallback) = 0;
 };
 
 class ISoundPoolCallback {
@@ -203,20 +202,19 @@ class ISoundPoolFrameWriteCallback {
 public:
     virtual ~ISoundPoolFrameWriteCallback() = default;
 
-    virtual void OnFirstAudioFrameWritingCallback(uint64_t &latency) = 0;
+    virtual void OnFirstAudioFrameWritingCallback(uint64_t& latency) = 0;
 };
 
 class __attribute__((visibility("default"))) SoundPoolFactory {
 public:
 #ifdef UNSUPPORT_SOUND_POOL
-    static std::shared_ptr<ISoundPool> CreateSoundPool(int maxStreams,
-        AudioStandard::AudioRendererInfo audioRenderInfo)
+    static std::shared_ptr<ISoundPool> CreateSoundPool(int maxStreams, AudioStandard::AudioRendererInfo audioRenderInfo)
     {
         return nullptr;
     }
 #else
-    static std::shared_ptr<ISoundPool> CreateSoundPool(int maxStreams,
-        AudioStandard::AudioRendererInfo audioRenderInfo);
+    static std::shared_ptr<ISoundPool> CreateSoundPool(
+        int maxStreams, AudioStandard::AudioRendererInfo audioRenderInfo);
 #endif
 private:
     SoundPoolFactory() = default;

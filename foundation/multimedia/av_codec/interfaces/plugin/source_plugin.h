@@ -31,18 +31,9 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 
-enum StreamType {
-    MIXED = 0,
-    VIDEO,
-    AUDIO,
-    SUBTITLE
-};
+enum StreamType { MIXED = 0, VIDEO, AUDIO, SUBTITLE };
 
-enum VideoType {
-    VIDEO_TYPE_SDR = 0,
-    VIDEO_TYPE_HDR_VIVID = 1,
-    VIDEO_TYPE_HDR_10
-};
+enum VideoType { VIDEO_TYPE_SDR = 0, VIDEO_TYPE_HDR_VIVID = 1, VIDEO_TYPE_HDR_10 };
 
 class StreamInfo {
 public:
@@ -68,7 +59,7 @@ public:
 class SourcePlugin : public PluginBase {
     /// constructor
 public:
-    explicit SourcePlugin(std::string name): PluginBase(std::move(name)) {}
+    explicit SourcePlugin(std::string name) : PluginBase(std::move(name)) {}
     /**
      * @brief Set the data source to source plugin.
      *
@@ -249,8 +240,7 @@ public:
  * @version 1.0
  */
 struct SourcePluginDef : public PluginDefBase {
-    SourcePluginDef()
-        : PluginDefBase()
+    SourcePluginDef() : PluginDefBase()
     {
         apiVersion = SOURCE_API_VERSION; ///< Source plugin version.
         pluginType = PluginType::SOURCE; ///< Plugin type, MUST be SOURCE.

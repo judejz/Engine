@@ -37,13 +37,13 @@ std::vector<Entry> CreateEntries(const uint8_t* data, size_t size, std::vector<K
 }
 
 KvStoreDelegateManager g_kvManger = KvStoreDelegateManager("APP_ID", "USER_ID");
-KvStoreDelegate *PrepareKvStore(KvStoreConfig &config, KvStoreDelegate::Option &option)
+KvStoreDelegate* PrepareKvStore(KvStoreConfig& config, KvStoreDelegate::Option& option)
 {
     DistributedDBToolsTest::TestDirInit(config.dataDir);
     g_kvManger.SetKvStoreConfig(config);
-    KvStoreDelegate *kvDelegatePtr = nullptr;
-    g_kvManger.GetKvStore("distributed_delegate_test", option,
-        [&kvDelegatePtr](DBStatus status, KvStoreDelegate* kvDelegate) {
+    KvStoreDelegate* kvDelegatePtr = nullptr;
+    g_kvManger.GetKvStore(
+        "distributed_delegate_test", option, [&kvDelegatePtr](DBStatus status, KvStoreDelegate* kvDelegate) {
             if (status == DBStatus::OK) {
                 kvDelegatePtr = kvDelegate;
             }
@@ -51,11 +51,11 @@ KvStoreDelegate *PrepareKvStore(KvStoreConfig &config, KvStoreDelegate::Option &
     return kvDelegatePtr;
 }
 
-void MultiCombineFuzzer(const uint8_t* data, size_t size, KvStoreDelegate::Option &option)
+void MultiCombineFuzzer(const uint8_t* data, size_t size, KvStoreDelegate::Option& option)
 {
     KvStoreConfig config;
-    KvStoreDelegate *kvDelegatePtr = PrepareKvStore(config, option);
-    KvStoreObserverTest *observer = new (std::nothrow) KvStoreObserverTest;
+    KvStoreDelegate* kvDelegatePtr = PrepareKvStore(config, option);
+    KvStoreObserverTest* observer = new (std::nothrow) KvStoreObserverTest;
     if ((kvDelegatePtr == nullptr) || (observer == nullptr)) {
         delete observer;
         observer = nullptr;
@@ -67,8 +67,8 @@ void MultiCombineFuzzer(const uint8_t* data, size_t size, KvStoreDelegate::Optio
     Value value = std::vector<uint8_t>(data, data + size);
     kvDelegatePtr->Put(key, value);
     KvStoreSnapshotDelegate* kvStoreSnapshotPtr = nullptr;
-    kvDelegatePtr->GetKvStoreSnapshot(nullptr,
-        [&kvStoreSnapshotPtr](DBStatus status, KvStoreSnapshotDelegate* kvStoreSnapshot) {
+    kvDelegatePtr->GetKvStoreSnapshot(
+        nullptr, [&kvStoreSnapshotPtr](DBStatus status, KvStoreSnapshotDelegate* kvStoreSnapshot) {
             kvStoreSnapshotPtr = std::move(kvStoreSnapshot);
         });
     if (kvStoreSnapshotPtr == nullptr) {
@@ -76,9 +76,7 @@ void MultiCombineFuzzer(const uint8_t* data, size_t size, KvStoreDelegate::Optio
         delete observer;
         return;
     }
-    auto valueCallback = [&value] (DBStatus status, const Value &getValue) {
-        value = getValue;
-    };
+    auto valueCallback = [&value](DBStatus status, const Value& getValue) { value = getValue; };
 
     kvStoreSnapshotPtr->Get(key, valueCallback);
     kvDelegatePtr->Delete(key);
@@ -86,9 +84,8 @@ void MultiCombineFuzzer(const uint8_t* data, size_t size, KvStoreDelegate::Optio
     std::vector<Key> keys;
     kvDelegatePtr->PutBatch(CreateEntries(data, size, keys));
     Key keyPrefix = std::vector<uint8_t>(data, data + 1);
-    kvStoreSnapshotPtr->GetEntries(keyPrefix, [](DBStatus status, const std::vector<Entry> &entries) {
-        (void) entries.size();
-    });
+    kvStoreSnapshotPtr->GetEntries(
+        keyPrefix, [](DBStatus status, const std::vector<Entry>& entries) { (void)entries.size(); });
     kvDelegatePtr->DeleteBatch(keys);
     kvDelegatePtr->Clear();
     kvDelegatePtr->UnRegisterObserver(observer);
@@ -98,16 +95,15 @@ void MultiCombineFuzzer(const uint8_t* data, size_t size, KvStoreDelegate::Optio
     g_kvManger.DeleteKvStore("distributed_delegate_test");
     DistributedDBToolsTest::RemoveTestDbFiles(config.dataDir);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     CipherPassword passwd;
-    KvStoreDelegate::Option option = {true, true, false, CipherType::DEFAULT, passwd};
+    KvStoreDelegate::Option option = { true, true, false, CipherType::DEFAULT, passwd };
     OHOS::MultiCombineFuzzer(data, size, option);
-    option = {true, false, false, CipherType::DEFAULT, passwd};
+    option = { true, false, false, CipherType::DEFAULT, passwd };
     OHOS::MultiCombineFuzzer(data, size, option);
     return 0;
 }
-

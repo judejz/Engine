@@ -22,37 +22,37 @@
 namespace DistributedDB {
 class MockSingleVerDataSync : public SingleVerDataSync {
 public:
-    int CallRequestStart(SingleVerSyncTaskContext *context, int mode)
+    int CallRequestStart(SingleVerSyncTaskContext* context, int mode)
     {
         return SingleVerDataSync::RequestStart(context, mode);
     }
 
-    int CallPullRequestStart(SingleVerSyncTaskContext *context)
+    int CallPullRequestStart(SingleVerSyncTaskContext* context)
     {
         return SingleVerDataSync::PullRequestStart(context);
     }
 
-    void CallUpdateSendInfo(SyncTimeRange dataTimeRange, SingleVerSyncTaskContext *context)
+    void CallUpdateSendInfo(SyncTimeRange dataTimeRange, SingleVerSyncTaskContext* context)
     {
         SingleVerDataSync::UpdateSendInfo(dataTimeRange, context);
     }
 
-    int CallRemoveDeviceDataIfNeed(SingleVerSyncTaskContext *context)
+    int CallRemoveDeviceDataIfNeed(SingleVerSyncTaskContext* context)
     {
         return SingleVerDataSync::RemoveDeviceDataIfNeed(context);
     }
 
-    int CallDoAbilitySyncIfNeed(SingleVerSyncTaskContext *context, const Message *message, bool isControlMsg)
+    int CallDoAbilitySyncIfNeed(SingleVerSyncTaskContext* context, const Message* message, bool isControlMsg)
     {
         return SingleVerDataSync::DoAbilitySyncIfNeed(context, message, isControlMsg);
     }
 
-    void SetCommunicatorHandle(ICommunicator *communicator)
+    void SetCommunicatorHandle(ICommunicator* communicator)
     {
         communicateHandle_ = communicator;
     }
 
-    MOCK_METHOD1(RemoveDeviceDataIfNeed, int(SingleVerSyncTaskContext *));
+    MOCK_METHOD1(RemoveDeviceDataIfNeed, int(SingleVerSyncTaskContext*));
 };
 } // namespace DistributedDB
-#endif  // #define MOCK_SINGLE_VER_DATA_SYNC_H
+#endif // #define MOCK_SINGLE_VER_DATA_SYNC_H

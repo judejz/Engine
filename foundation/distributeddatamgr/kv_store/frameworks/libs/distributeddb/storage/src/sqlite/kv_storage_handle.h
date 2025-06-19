@@ -25,15 +25,15 @@ public:
 
     virtual std::pair<int, SQLiteSingleVerStorageExecutor*> GetStorageExecutor(bool isWrite) = 0;
 
-    virtual void RecycleStorageExecutor(SQLiteSingleVerStorageExecutor *executor) = 0;
+    virtual void RecycleStorageExecutor(SQLiteSingleVerStorageExecutor* executor) = 0;
 
-    virtual int GetMetaData(const Key &key, Value &value) const = 0;
+    virtual int GetMetaData(const Key& key, Value& value) const = 0;
 
-    virtual int PutMetaData(const Key &key, const Value &value, bool isInTransaction) = 0;
+    virtual int PutMetaData(const Key& key, const Value& value, bool isInTransaction) = 0;
 
     virtual TimeOffset GetLocalTimeOffsetForCloud() = 0;
 
     virtual Timestamp GetCurrentTimestamp() = 0;
 };
-}
+} // namespace DistributedDB
 #endif // I_STORAGE_HANDLE_H

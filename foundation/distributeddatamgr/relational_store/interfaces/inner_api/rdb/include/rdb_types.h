@@ -31,10 +31,7 @@ enum RdbStatus {
     RDB_NO_META,
 };
 
-enum RdbDistributedType {
-    RDB_DEVICE_COLLABORATION = 10,
-    RDB_DISTRIBUTED_TYPE_MAX
-};
+enum RdbDistributedType { RDB_DEVICE_COLLABORATION = 10, RDB_DISTRIBUTED_TYPE_MAX };
 
 struct RdbSyncerParam {
     std::string bundleName_;
@@ -75,10 +72,7 @@ struct SyncOption {
     bool isBlock;
 };
 
-enum DistributedTableType {
-    DISTRIBUTED_DEVICE = 0,
-    DISTRIBUTED_CLOUD
-};
+enum DistributedTableType { DISTRIBUTED_DEVICE = 0, DISTRIBUTED_CLOUD };
 
 struct Reference {
     std::string sourceTable;
@@ -131,7 +125,7 @@ struct ProgressDetail {
 using Briefs = std::map<std::string, int>;
 using Details = std::map<std::string, ProgressDetail>;
 using AsyncBrief = std::function<void(const Briefs&)>;
-using AsyncDetail = std::function<void(Details &&)>;
+using AsyncDetail = std::function<void(Details&&)>;
 
 using SyncResult = Briefs;
 using SyncCallback = AsyncBrief;
@@ -174,13 +168,12 @@ struct RdbPredicateOperation {
 };
 
 struct PredicatesMemo {
-    inline void AddOperation(const RdbPredicateOperator op, const std::string& field,
-                             const std::string& value)
+    inline void AddOperation(const RdbPredicateOperator op, const std::string& field, const std::string& value)
     {
         operations_.push_back({ op, field, { value } });
     }
-    inline void AddOperation(const RdbPredicateOperator op, const std::string& field,
-                             const std::vector<std::string>& values)
+    inline void AddOperation(
+        const RdbPredicateOperator op, const std::string& field, const std::vector<std::string>& values)
     {
         operations_.push_back({ op, field, values });
     }
@@ -207,15 +200,7 @@ public:
     virtual void ProgressNotification(const Details& details) = 0;
 };
 
-enum SubscribeMode {
-    REMOTE,
-    CLOUD,
-    CLOUD_DETAIL,
-    LOCAL,
-    LOCAL_SHARED,
-    LOCAL_DETAIL,
-    SUBSCRIBE_MODE_MAX
-};
+enum SubscribeMode { REMOTE, CLOUD, CLOUD_DETAIL, LOCAL, LOCAL_SHARED, LOCAL_DETAIL, SUBSCRIBE_MODE_MAX };
 
 struct SubscribeOption {
     SubscribeMode mode;
@@ -246,35 +231,29 @@ struct Origin {
 
 class RdbStoreObserver {
 public:
-    enum ChangeType : int32_t {
-        CHG_TYPE_INSERT = 0,
-        CHG_TYPE_UPDATE,
-        CHG_TYPE_DELETE,
-        CHG_TYPE_BUTT
-    };
+    enum ChangeType : int32_t { CHG_TYPE_INSERT = 0, CHG_TYPE_UPDATE, CHG_TYPE_DELETE, CHG_TYPE_BUTT };
     virtual ~RdbStoreObserver() {};
     using PrimaryKey = std::variant<std::monostate, std::string, int64_t, double>;
     using ChangeInfo = std::map<std::string, std::vector<PrimaryKey>[CHG_TYPE_BUTT]>;
     using PrimaryFields = std::map<std::string, std::string>;
-    virtual void OnChange(const std::vector<std::string> &devices) = 0; // networkid
-    virtual void OnChange(const Origin &origin, const PrimaryFields &fields, ChangeInfo &&changeInfo)
+    virtual void OnChange(const std::vector<std::string>& devices) = 0; // networkid
+    virtual void OnChange(const Origin& origin, const PrimaryFields& fields, ChangeInfo&& changeInfo)
     {
         OnChange(origin.id);
     };
     virtual void OnChange() {};
 };
 
-struct DropOption {
-};
+struct DropOption {};
 
 struct Field {
-    static constexpr const char *CURSOR_FIELD = "#_cursor";
-    static constexpr const char *ORIGIN_FIELD = "#_origin";
-    static constexpr const char *DELETED_FLAG_FIELD = "#_deleted_flag";
-    static constexpr const char *DATA_STATUS_FIELD = "#_data_status";
-    static constexpr const char *OWNER_FIELD = "#_cloud_owner";
-    static constexpr const char *PRIVILEGE_FIELD = "#_cloud_privilege";
-    static constexpr const char *SHARING_RESOURCE_FIELD = "#_sharing_resource_field";
+    static constexpr const char* CURSOR_FIELD = "#_cursor";
+    static constexpr const char* ORIGIN_FIELD = "#_origin";
+    static constexpr const char* DELETED_FLAG_FIELD = "#_deleted_flag";
+    static constexpr const char* DATA_STATUS_FIELD = "#_data_status";
+    static constexpr const char* OWNER_FIELD = "#_cloud_owner";
+    static constexpr const char* PRIVILEGE_FIELD = "#_cloud_privilege";
+    static constexpr const char* SHARING_RESOURCE_FIELD = "#_sharing_resource_field";
 };
 
 struct RdbChangeProperties {
@@ -295,7 +274,7 @@ public:
         int64_t executeTime_;
     };
     virtual ~SqlObserver() = default;
-    virtual void OnStatistic(const SqlExecutionInfo &info) = 0;
+    virtual void OnStatistic(const SqlExecutionInfo& info) = 0;
 };
 } // namespace OHOS::DistributedRdb
 #endif

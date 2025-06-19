@@ -43,9 +43,8 @@ public:
     explicit DecoderSurfaceFilter(const std::string& name, FilterType type);
     ~DecoderSurfaceFilter() override;
 
-    void Init(const std::shared_ptr<EventReceiver> &receiver,
-        const std::shared_ptr<FilterCallback> &callback) override;
-    Status Configure(const std::shared_ptr<Meta> &parameter);
+    void Init(const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback) override;
+    Status Configure(const std::shared_ptr<Meta>& parameter);
     Status DoInitAfterLink() override;
     Status DoPrepare() override;
     Status DoPrepareFrame(bool renderFirstFrame) override;
@@ -64,19 +63,18 @@ public:
     void SetParameter(const std::shared_ptr<Meta>& parameter) override;
     void GetParameter(std::shared_ptr<Meta>& parameter) override;
 
-    Status LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue, std::shared_ptr<Meta> &meta);
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta);
+    Status LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta);
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta);
 
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta);
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta);
     FilterType GetFilterType();
-    void DrainOutputBuffer(uint32_t index, std::shared_ptr<AVBuffer> &outputBuffer);
+    void DrainOutputBuffer(uint32_t index, std::shared_ptr<AVBuffer>& outputBuffer);
     Status SetVideoSurface(sptr<Surface> videoSurface);
 
-    Status SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy,
-        bool svp);
+    Status SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp);
 
     void OnError(MediaAVCodec::AVCodecErrorType errorType, int32_t errorCode);
 
@@ -91,29 +89,29 @@ public:
 
     Status GetLagInfo(int32_t& lagTimes, int32_t& maxLagDuration, int32_t& avgLagDuration);
     void SetBitrateStart();
-    void OnOutputFormatChanged(const MediaAVCodec::Format &format);
+    void OnOutputFormatChanged(const MediaAVCodec::Format& format);
     Status StartSeekContinous();
     Status StopSeekContinous();
-    void RegisterVideoFrameReadyCallback(std::shared_ptr<VideoFrameReadyCallback> &callback);
+    void RegisterVideoFrameReadyCallback(std::shared_ptr<VideoFrameReadyCallback>& callback);
     void DeregisterVideoFrameReadyCallback();
     int32_t GetDecRateUpperLimit();
     void ConsumeVideoFrame(uint32_t index, bool isRender, int64_t renderTimeNs = 0L);
 
 protected:
-    Status OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
-    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
+    Status OnLinked(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
+    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
     Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback) override;
 
 private:
     void RenderLoop();
     std::string GetCodecName(std::string mimeType);
-    int64_t CalculateNextRender(uint32_t index, std::shared_ptr<AVBuffer> &outputBuffer);
+    int64_t CalculateNextRender(uint32_t index, std::shared_ptr<AVBuffer>& outputBuffer);
     void ParseDecodeRateLimit();
-    void RenderNextOutput(uint32_t index, std::shared_ptr<AVBuffer> &outputBuffer);
-    Status ReleaseOutputBuffer(int index, bool render, const std::shared_ptr<AVBuffer> &outBuffer, int64_t renderTime);
-    bool AcquireNextRenderBuffer(bool byIdx, uint32_t &index, std::shared_ptr<AVBuffer> &outBuffer);
+    void RenderNextOutput(uint32_t index, std::shared_ptr<AVBuffer>& outputBuffer);
+    Status ReleaseOutputBuffer(int index, bool render, const std::shared_ptr<AVBuffer>& outBuffer, int64_t renderTime);
+    bool AcquireNextRenderBuffer(bool byIdx, uint32_t& index, std::shared_ptr<AVBuffer>& outBuffer);
 
     std::string name_;
     FilterType filterType_;
@@ -129,34 +127,34 @@ private:
     std::shared_ptr<Filter> nextFilter_;
     Format configFormat_;
 
-    std::atomic<uint64_t> renderFrameCnt_{0};
-    std::atomic<uint64_t> discardFrameCnt_{0};
-    std::atomic<bool> isSeek_{false};
-    int64_t seekTimeUs_{0};
+    std::atomic<uint64_t> renderFrameCnt_ { 0 };
+    std::atomic<uint64_t> discardFrameCnt_ { 0 };
+    std::atomic<bool> isSeek_ { false };
+    int64_t seekTimeUs_ { 0 };
 
-    bool refreshTotalPauseTime_{false};
-    int64_t latestBufferTime_{HST_TIME_NONE};
-    int64_t latestPausedTime_{HST_TIME_NONE};
-    int64_t totalPausedTime_{0};
-    int64_t stopTime_{0};
+    bool refreshTotalPauseTime_ { false };
+    int64_t latestBufferTime_ { HST_TIME_NONE };
+    int64_t latestPausedTime_ { HST_TIME_NONE };
+    int64_t totalPausedTime_ { 0 };
+    int64_t stopTime_ { 0 };
     sptr<Surface> videoSurface_;
     bool isDrmProtected_ = false;
     sptr<DrmStandard::IMediaKeySessionService> keySessionServiceProxy_;
     bool svpFlag_ = false;
-    std::atomic<bool> isPaused_{false};
+    std::atomic<bool> isPaused_ { false };
     std::list<std::pair<int, std::shared_ptr<AVBuffer>>> outputBuffers_;
     std::mutex mutex_;
     std::unique_ptr<std::thread> readThread_ = nullptr;
     std::atomic<bool> isThreadExit_ = true;
     std::condition_variable condBufferAvailable_;
 
-    Mutex firstFrameMutex_{};
+    Mutex firstFrameMutex_ {};
     ConditionVariable firstFrameCond_;
-    std::atomic<bool> doPrepareFrame_{false};
-    bool renderFirstFrame_{false};
-    std::atomic<bool> isRenderStarted_{false};
-    Mutex formatChangeMutex_{};
-    int32_t rateUpperLimit_{0};
+    std::atomic<bool> doPrepareFrame_ { false };
+    bool renderFirstFrame_ { false };
+    std::atomic<bool> isRenderStarted_ { false };
+    Mutex formatChangeMutex_ {};
+    int32_t rateUpperLimit_ { 0 };
 
     int32_t appUid_ = -1;
     int32_t appPid_ = -1;
@@ -165,12 +163,12 @@ private:
     int64_t playRangeStartTime_ = -1;
     int64_t playRangeEndTime_ = -1;
 
-    std::atomic<int32_t> bitrateChange_{0};
-    int32_t surfaceWidth_{0};
-    int32_t surfaceHeight_{0};
+    std::atomic<int32_t> bitrateChange_ { 0 };
+    int32_t surfaceWidth_ { 0 };
+    int32_t surfaceHeight_ { 0 };
 
     std::shared_ptr<VideoFrameReadyCallback> videoFrameReadyCallback_;
-    bool isInSeekContinous_{false};
+    bool isInSeekContinous_ { false };
     std::unordered_map<uint32_t, std::shared_ptr<AVBuffer>> outputBufferMap_;
 };
 } // namespace Pipeline

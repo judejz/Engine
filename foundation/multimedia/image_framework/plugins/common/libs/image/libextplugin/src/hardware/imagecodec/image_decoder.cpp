@@ -16,18 +16,16 @@
 #include "hardware/imagecodec/image_decoder.h"
 #include "hardware/imagecodec/image_codec_log.h"
 #include <cassert>
-#include "codec_omx_ext.h" // drivers/peripheral/codec/interfaces/include/codec_omx_ext.h
-#include "OMX_VideoExt.h" // third_party/openmax/api/1.1.2/OMX_VideoExt.h
+#include "codec_omx_ext.h"  // drivers/peripheral/codec/interfaces/include/codec_omx_ext.h
+#include "OMX_VideoExt.h"   // third_party/openmax/api/1.1.2/OMX_VideoExt.h
 #include "surface_buffer.h" // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_buffer.h
 
 namespace OHOS::ImagePlugin {
 using namespace std;
 
-ImageDecoder::ImageDecoder()
-    : ImageCodec(static_cast<OMX_VIDEO_CODINGTYPE>(CODEC_OMX_VIDEO_CodingHEVC), false)
-{}
+ImageDecoder::ImageDecoder() : ImageCodec(static_cast<OMX_VIDEO_CODINGTYPE>(CODEC_OMX_VIDEO_CodingHEVC), false) {}
 
-int32_t ImageDecoder::OnConfigure(const Format &format)
+int32_t ImageDecoder::OnConfigure(const Format& format)
 {
     configFormat_ = make_shared<Format>(format);
 
@@ -47,7 +45,7 @@ int32_t ImageDecoder::OnConfigure(const Format &format)
     return SetupPort(format);
 }
 
-int32_t ImageDecoder::SetupPort(const Format &format)
+int32_t ImageDecoder::SetupPort(const Format& format)
 {
     uint32_t width;
     if (!format.GetValue(ImageCodecDescriptionKey::WIDTH, width) || width <= 0) {
@@ -71,10 +69,10 @@ int32_t ImageDecoder::SetupPort(const Format &format)
     optional<double> frameRate = GetFrameRateFromUser(format);
     if (!frameRate.has_value()) {
         HLOGI("user don't set valid frame rate, use default 30.0");
-        frameRate = 30.0;  // default frame rate 30.0
+        frameRate = 30.0; // default frame rate 30.0
     }
 
-    PortInfo inputPortInfo {width, height, codingType_, std::nullopt, frameRate.value()};
+    PortInfo inputPortInfo { width, height, codingType_, std::nullopt, frameRate.value() };
     int32_t maxInputSize = 0;
     (void)format.GetValue(ImageCodecDescriptionKey::MAX_INPUT_SIZE, maxInputSize);
     if (maxInputSize > 0) {
@@ -88,7 +86,7 @@ int32_t ImageDecoder::SetupPort(const Format &format)
         return ret;
     }
 
-    PortInfo outputPortInfo = {width, height, OMX_VIDEO_CodingUnused, configuredFmt_, frameRate.value()};
+    PortInfo outputPortInfo = { width, height, OMX_VIDEO_CodingUnused, configuredFmt_, frameRate.value() };
     if (outputBufferCnt > 0) {
         outputPortInfo.bufferCnt = outputBufferCnt;
     }
@@ -173,8 +171,7 @@ int32_t ImageDecoder::UpdateOutPortFormat()
     }
     outputFormat_->SetValue(ImageCodecDescriptionKey::VIDEO_DISPLAY_WIDTH, requestCfg_.width);
     outputFormat_->SetValue(ImageCodecDescriptionKey::VIDEO_DISPLAY_HEIGHT, requestCfg_.height);
-    outputFormat_->SetValue(ImageCodecDescriptionKey::PIXEL_FORMAT,
-        static_cast<int32_t>(configuredFmt_.graphicFmt));
+    outputFormat_->SetValue(ImageCodecDescriptionKey::PIXEL_FORMAT, static_cast<int32_t>(configuredFmt_.graphicFmt));
     return IC_ERR_OK;
 }
 
@@ -186,8 +183,8 @@ void ImageDecoder::UpdateColorAspects()
     if (!GetParameter(OMX_IndexColorAspects, param, true)) {
         return;
     }
-    HLOGI("range:%{public}d, primary:%{public}d, transfer:%{public}d, matrix:%{public}d)",
-        param.aspects.range, param.aspects.primaries, param.aspects.transfer, param.aspects.matrixCoeffs);
+    HLOGI("range:%{public}d, primary:%{public}d, transfer:%{public}d, matrix:%{public}d)", param.aspects.range,
+        param.aspects.primaries, param.aspects.transfer, param.aspects.matrixCoeffs);
     if (outputFormat_) {
         outputFormat_->SetValue(ImageCodecDescriptionKey::RANGE_FLAG, param.aspects.range);
         outputFormat_->SetValue(ImageCodecDescriptionKey::COLOR_PRIMARIES, param.aspects.primaries);
@@ -209,12 +206,12 @@ void ImageDecoder::UpdateDisplaySizeByCrop()
     if (rect.nLeft < 0 || rect.nTop < 0 || rect.nWidth == 0 || rect.nHeight == 0 ||
         static_cast<int32_t>(rect.nLeft) + static_cast<int32_t>(rect.nWidth) > requestCfg_.width ||
         static_cast<int32_t>(rect.nTop) + static_cast<int32_t>(rect.nHeight) > requestCfg_.height) {
-        HLOGW("wrong crop rect (%{public}d, %{public}d, %{public}u, %{public}u), use default",
-              rect.nLeft, rect.nTop, rect.nWidth, rect.nHeight);
+        HLOGW("wrong crop rect (%{public}d, %{public}d, %{public}u, %{public}u), use default", rect.nLeft, rect.nTop,
+            rect.nWidth, rect.nHeight);
         return;
     }
-    HLOGI("crop rect (%{public}d, %{public}d, %{public}u, %{public}u)",
-          rect.nLeft, rect.nTop, rect.nWidth, rect.nHeight);
+    HLOGI(
+        "crop rect (%{public}d, %{public}d, %{public}u, %{public}u)", rect.nLeft, rect.nTop, rect.nWidth, rect.nHeight);
     requestCfg_.width = static_cast<int32_t>(rect.nWidth);
     requestCfg_.height = static_cast<int32_t>(rect.nHeight);
 }
@@ -225,14 +222,14 @@ int32_t ImageDecoder::ReConfigureOutputBufferCnt()
     OMX_PARAM_PORTDEFINITIONTYPE def;
     InitOMXParam(def);
     def.nPortIndex = OMX_DirOutput;
-    IF_TRUE_RETURN_VAL_WITH_MSG(!GetParameter(OMX_IndexParamPortDefinition, def), IC_ERR_UNKNOWN,
-                                "failed to get output port def");
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        !GetParameter(OMX_IndexParamPortDefinition, def), IC_ERR_UNKNOWN, "failed to get output port def");
     uint32_t outputBufferCnt = 0;
     (void)configFormat_->GetValue(ImageCodecDescriptionKey::OUTPUT_BUFFER_COUNT, outputBufferCnt);
     IF_TRUE_RETURN_VAL_WITH_MSG(outputBufferCnt == 0, IC_ERR_UNKNOWN, "failed to get output buffer cnt");
     def.nBufferCountActual = outputBufferCnt;
-    IF_TRUE_RETURN_VAL_WITH_MSG(!SetParameter(OMX_IndexParamPortDefinition, def), IC_ERR_UNKNOWN,
-                                "failed to set output port def");
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        !SetParameter(OMX_IndexParamPortDefinition, def), IC_ERR_UNKNOWN, "failed to set output port def");
     return IC_ERR_OK;
 }
 
@@ -363,7 +360,7 @@ int32_t ImageDecoder::SubmitOutputBuffersToOmxNode()
 
 void ImageDecoder::OnOMXEmptyBufferDone(uint32_t bufferId, BufferOperationMode mode)
 {
-    BufferInfo *info = FindBufferInfoByID(OMX_DirInput, bufferId);
+    BufferInfo* info = FindBufferInfoByID(OMX_DirInput, bufferId);
     if (info == nullptr) {
         HLOGE("unknown buffer id %{public}u", bufferId);
         return;
@@ -401,6 +398,5 @@ void ImageDecoder::EraseBufferFromPool(OMX_DIRTYPE portIndex, size_t i)
     FreeOmxBuffer(portIndex, info);
     pool.erase(pool.begin() + i);
 }
-
 
 } // namespace OHOS::ImagePlugin

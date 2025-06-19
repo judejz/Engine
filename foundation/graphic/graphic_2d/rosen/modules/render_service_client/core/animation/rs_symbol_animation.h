@@ -81,8 +81,7 @@ private:
         const std::shared_ptr<RSNode>& rsNode, std::vector<Drawing::DrawingPiecewiseParameter>& parameters);
 
     // add scaleModifier to rsNode
-    bool AddScaleBaseModifier(const std::shared_ptr<RSNode>& rsNode,
-        Drawing::DrawingPiecewiseParameter& scaleParameter,
+    bool AddScaleBaseModifier(const std::shared_ptr<RSNode>& rsNode, Drawing::DrawingPiecewiseParameter& scaleParameter,
         std::shared_ptr<RSAnimatableProperty<Vector2f>>& scaleProperty);
 
     // atomizated animation construct
@@ -106,8 +105,8 @@ private:
         const std::vector<Drawing::DrawingPiecewiseParameter>& oneGroupParas);
 
     std::shared_ptr<RSAnimation> KeyframeAlphaSymbolAnimation(const std::shared_ptr<RSNode>& rsNode,
-        const Drawing::DrawingPiecewiseParameter& oneStageParas,
-        const uint32_t duration, const std::vector<float>& timePercents);
+        const Drawing::DrawingPiecewiseParameter& oneStageParas, const uint32_t duration,
+        const std::vector<float>& timePercents);
     bool GetKeyframeAlphaAnimationParas(std::vector<Drawing::DrawingPiecewiseParameter>& oneGroupParas,
         uint32_t& totalDuration, std::vector<float>& timePercents);
 
@@ -116,15 +115,14 @@ private:
     // Set Disappear stage of replace animation
     bool SetReplaceDisappear(const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig);
     // Set appear stage of replace animation
-    bool SetReplaceAppear(const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig,
-        bool isStartAnimation=true);
+    bool SetReplaceAppear(
+        const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig, bool isStartAnimation = true);
     // Set Disappear config of replace animation
     bool SetDisappearConfig(const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig,
         std::shared_ptr<TextEngine::SymbolAnimationConfig>& disappearConfig);
 
     // process node before animation include clean invalid node and config info
-    void NodeProcessBeforeAnimation(
-        const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig);
+    void NodeProcessBeforeAnimation(const std::shared_ptr<TextEngine::SymbolAnimationConfig>& symbolAnimationConfig);
     // pop invalid node before replace animation, replace animation have special rsnode lifecycle.
     void PopNodeFromReplaceList(uint64_t symbolSpanId);
     std::shared_ptr<RSNode> rsNode_ = nullptr;

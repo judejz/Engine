@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023-2024 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023-2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "audio_sink.h"
 #include "syspara/parameters.h"
@@ -20,9 +20,9 @@
 
 namespace {
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SYSTEM_PLAYER, "AudioSink" };
-constexpr int64_t MAX_BUFFER_DURATION_US = 200000; // Max buffer duration is 200 ms
+constexpr int64_t MAX_BUFFER_DURATION_US = 200000;  // Max buffer duration is 200 ms
 constexpr int64_t ANCHOR_UPDATE_PERIOD_US = 200000; // Update time anchor every 200 ms
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -202,9 +202,7 @@ Status AudioSink::Resume()
     if (eosInterruptType_ == EosInterruptState::PAUSE) {
         eosInterruptType_ = EosInterruptState::RESUME;
         if (!eosDraining_ && eosTask_ != nullptr) {
-            eosTask_->SubmitJobOnce([this] {
-                HandleEosInner(false);
-            });
+            eosTask_->SubmitJobOnce([this] { HandleEosInner(false); });
         }
     }
     return ret;
@@ -263,7 +261,7 @@ Status AudioSink::SetIsTransitent(bool isTransitent)
 
 Status AudioSink::PrepareInputBufferQueue()
 {
-    if (inputBufferQueue_ != nullptr && inputBufferQueue_-> GetQueueSize() > 0) {
+    if (inputBufferQueue_ != nullptr && inputBufferQueue_->GetQueueSize() > 0) {
         MEDIA_LOG_I("InputBufferQueue already create");
         return Status::ERROR_INVALID_OPERATION;
     }
@@ -349,11 +347,9 @@ void AudioSink::HandleEosInner(bool drain)
         return;
     }
     MEDIA_LOG_I("Drain audiosink wait latency = " PUBLIC_LOG_U64, latency);
-    eosTask_->SubmitJobOnce([this] {
-            HandleEosInner(true);
-        }, latency, false);
+    eosTask_->SubmitJobOnce([this] { HandleEosInner(true); }, latency, false);
 }
- 
+
 void AudioSink::DrainAndReportEosEvent()
 {
     plugin_->Drain();
@@ -391,7 +387,7 @@ void AudioSink::DrainOutputBuffer()
     }
     if ((filledOutputBuffer->flag_ & BUFFER_FLAG_EOS) ||
         ((playRangeEndTime_ != DEFAULT_PLAY_RANGE_VALUE) &&
-        (filledOutputBuffer->pts_ > playRangeEndTime_ * MICROSECONDS_CONVERT_UNITS))) {
+            (filledOutputBuffer->pts_ > playRangeEndTime_ * MICROSECONDS_CONVERT_UNITS))) {
         inputBufferQueueConsumer_->ReleaseBuffer(filledOutputBuffer);
         AutoLock eosLock(eosMutex_);
         if (eosDraining_) {
@@ -403,9 +399,7 @@ void AudioSink::DrainOutputBuffer()
             DrainAndReportEosEvent();
             return;
         }
-        eosTask_->SubmitJobOnce([this] {
-            HandleEosInner(false);
-        });
+        eosTask_->SubmitJobOnce([this] { HandleEosInner(false); });
         return;
     }
     UpdateAudioWriteTimeMayWait();
@@ -432,22 +426,18 @@ bool AudioSink::UpdateTimeAnchorIfNeeded(const std::shared_ptr<OHOS::Media::AVBu
     auto syncCenter = syncCenter_.lock();
     FALSE_RETURN_V(syncCenter != nullptr, false);
     int64_t nowCt = syncCenter->GetClockTimeNow();
-    bool needUpdate = forceUpdateTimeAnchorNextTime_ ||
-        (lastAnchorClockTime_ == HST_TIME_NONE) ||
-        (nowCt - lastAnchorClockTime_ >= ANCHOR_UPDATE_PERIOD_US);
+    bool needUpdate = forceUpdateTimeAnchorNextTime_ || (lastAnchorClockTime_ == HST_TIME_NONE) ||
+                      (nowCt - lastAnchorClockTime_ >= ANCHOR_UPDATE_PERIOD_US);
     if (!needUpdate) {
         MEDIA_LOG_D("No need to update time anchor this time.");
         return false;
     }
     uint64_t latency = 0;
     FALSE_LOG_MSG(plugin_->GetLatency(latency) == Status::OK, "failed to get latency");
-    syncCenter->UpdateTimeAnchor(nowCt, latency + fixDelay_,
-        buffer->pts_ - firstPts_, buffer->pts_, buffer->duration_, this);
-    MEDIA_LOG_D("AudioSink fixDelay_: " PUBLIC_LOG_D64
-        " us, latency: " PUBLIC_LOG_D64
-        " us, pts-f: " PUBLIC_LOG_D64
-        " us, pts: " PUBLIC_LOG_D64
-        " us, nowCt: " PUBLIC_LOG_D64 " us",
+    syncCenter->UpdateTimeAnchor(
+        nowCt, latency + fixDelay_, buffer->pts_ - firstPts_, buffer->pts_, buffer->duration_, this);
+    MEDIA_LOG_D("AudioSink fixDelay_: " PUBLIC_LOG_D64 " us, latency: " PUBLIC_LOG_D64 " us, pts-f: " PUBLIC_LOG_D64
+                " us, pts: " PUBLIC_LOG_D64 " us, nowCt: " PUBLIC_LOG_D64 " us",
         fixDelay_, latency, buffer->pts_ - firstPts_, buffer->pts_, nowCt);
     forceUpdateTimeAnchorNextTime_ = false;
     lastAnchorClockTime_ = nowCt;
@@ -498,7 +488,7 @@ Status AudioSink::SetAudioEffectMode(int32_t effectMode)
     return plugin_->SetAudioEffectMode(effectMode);
 }
 
-Status AudioSink::GetAudioEffectMode(int32_t &effectMode)
+Status AudioSink::GetAudioEffectMode(int32_t& effectMode)
 {
     MEDIA_LOG_I("GetAudioEffectMode");
     if (plugin_ == nullptr) {
@@ -610,5 +600,5 @@ Status AudioSink::SetMuted(bool isMuted)
     FALSE_RETURN_V(plugin_ != nullptr, Status::ERROR_NULL_POINTER);
     return plugin_->SetMuted(isMuted);
 }
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

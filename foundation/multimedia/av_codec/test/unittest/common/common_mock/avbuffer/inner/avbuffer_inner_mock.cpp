@@ -21,11 +21,10 @@
 #include "securec.h"
 #include "unittest_log.h"
 
-
 namespace OHOS {
 namespace MediaAVCodec {
 using namespace Media;
-uint8_t *AVBufferInnerMock::GetAddr()
+uint8_t* AVBufferInnerMock::GetAddr()
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, nullptr, "buffer_ is nullptr!");
     UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_->memory_ != nullptr, nullptr, "buffer_->memory_ is nullptr!");
@@ -39,10 +38,10 @@ int32_t AVBufferInnerMock::GetCapacity()
     return buffer_->memory_->GetCapacity();
 }
 
-int32_t AVBufferInnerMock::GetBufferAttr(OH_AVCodecBufferAttr &attr)
+int32_t AVBufferInnerMock::GetBufferAttr(OH_AVCodecBufferAttr& attr)
 {
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, static_cast<int32_t>(Status::ERROR_UNKNOWN),
-                                      "buffer_ is nullptr!");
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(
+        buffer_ != nullptr, static_cast<int32_t>(Status::ERROR_UNKNOWN), "buffer_ is nullptr!");
     attr.pts = buffer_->pts_;
     attr.flags = static_cast<uint32_t>(buffer_->flag_);
     if (buffer_->memory_ != nullptr) {
@@ -55,10 +54,10 @@ int32_t AVBufferInnerMock::GetBufferAttr(OH_AVCodecBufferAttr &attr)
     return static_cast<int32_t>(Status::OK);
 }
 
-int32_t AVBufferInnerMock::SetBufferAttr(const OH_AVCodecBufferAttr &attr)
+int32_t AVBufferInnerMock::SetBufferAttr(const OH_AVCodecBufferAttr& attr)
 {
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, static_cast<int32_t>(Status::ERROR_UNKNOWN),
-                                      "buffer_ is nullptr!");
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(
+        buffer_ != nullptr, static_cast<int32_t>(Status::ERROR_UNKNOWN), "buffer_ is nullptr!");
     buffer_->pts_ = attr.pts;
     buffer_->flag_ = attr.flags;
     if (buffer_->memory_ != nullptr) {
@@ -77,10 +76,10 @@ std::shared_ptr<FormatMock> AVBufferInnerMock::GetParameter()
     return formatMock;
 }
 
-int32_t AVBufferInnerMock::SetParameter(const std::shared_ptr<FormatMock> &format)
+int32_t AVBufferInnerMock::SetParameter(const std::shared_ptr<FormatMock>& format)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer_ != nullptr, AV_ERR_UNKNOWN, "buffer_ is nullptr!");
-    auto &formatAVCodec = std::static_pointer_cast<AVFormatInnerMock>(format)->GetFormat();
+    auto& formatAVCodec = std::static_pointer_cast<AVFormatInnerMock>(format)->GetFormat();
     *(buffer_->meta_) = *(formatAVCodec.GetMeta());
     return static_cast<int32_t>(Status::OK);
 }
@@ -98,7 +97,7 @@ sptr<SurfaceBuffer> AVBufferInnerMock::GetNativeBuffer()
     return buffer_->memory_->GetSurfaceBuffer();
 }
 
-std::shared_ptr<AVBuffer> &AVBufferInnerMock::GetAVBuffer()
+std::shared_ptr<AVBuffer>& AVBufferInnerMock::GetAVBuffer()
 {
     return buffer_;
 }

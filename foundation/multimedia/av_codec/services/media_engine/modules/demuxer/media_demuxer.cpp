@@ -54,10 +54,10 @@ constexpr uint32_t REQUEST_BUFFER_TIMEOUT = 0; // Requesting buffer overtimes 0m
 constexpr int32_t START = 1;
 constexpr int32_t PAUSE = 2;
 constexpr uint32_t RETRY_DELAY_TIME_US = 100000; // 100ms, Delay time for RETRY if no buffer in avbufferqueue producer.
-constexpr uint32_t LOCK_WAIT_TIME = 3000; // Lock wait for 3000ms. if network wait long time.
+constexpr uint32_t LOCK_WAIT_TIME = 3000;        // Lock wait for 3000ms. if network wait long time.
 constexpr double DECODE_RATE_THRESHOLD = 0.05;   // allow actual rate exceeding 5%
 constexpr uint32_t REQUEST_FAILED_RETRY_TIMES = 12000; // Max times for RETRY if no buffer in avbufferqueue producer.
-constexpr uint32_t DEFAULT_PREPARE_FRAME_COUNT = 1; // Default prepare frame count 1.
+constexpr uint32_t DEFAULT_PREPARE_FRAME_COUNT = 1;    // Default prepare frame count 1.
 
 enum SceneCode : int32_t {
     /**
@@ -68,8 +68,10 @@ enum SceneCode : int32_t {
 
 class MediaDemuxer::AVBufferQueueProducerListener : public IRemoteStub<IProducerListener> {
 public:
-    explicit AVBufferQueueProducerListener(uint32_t trackId, std::shared_ptr<MediaDemuxer> demuxer,
-        std::unique_ptr<Task>& notifyTask) : trackId_(trackId), demuxer_(demuxer), notifyTask_(std::move(notifyTask)) {}
+    explicit AVBufferQueueProducerListener(
+        uint32_t trackId, std::shared_ptr<MediaDemuxer> demuxer, std::unique_ptr<Task>& notifyTask)
+        : trackId_(trackId), demuxer_(demuxer), notifyTask_(std::move(notifyTask))
+    {}
 
     virtual ~AVBufferQueueProducerListener() = default;
     int OnRemoteRequest(uint32_t code, MessageParcel& arguments, MessageParcel& reply, MessageOption& option) override
@@ -89,8 +91,9 @@ public:
             }
         });
     }
+
 private:
-    uint32_t trackId_{0};
+    uint32_t trackId_ { 0 };
     std::weak_ptr<MediaDemuxer> demuxer_;
     std::unique_ptr<Task> notifyTask_;
 };
@@ -98,7 +101,8 @@ private:
 class MediaDemuxer::TrackWrapper {
 public:
     explicit TrackWrapper(uint32_t trackId, sptr<IProducerListener> listener, std::shared_ptr<MediaDemuxer> demuxer)
-        : trackId_(trackId), listener_(listener), demuxer_(demuxer) {}
+        : trackId_(trackId), listener_(listener), demuxer_(demuxer)
+    {}
     sptr<IProducerListener> GetProducerListener()
     {
         return listener_;
@@ -106,33 +110,25 @@ public:
     void SetNotifyFlag(bool isNotifyNeeded)
     {
         isNotifyNeeded_ = isNotifyNeeded;
-        MEDIA_LOG_D("SetNotifyFlag trackId:" PUBLIC_LOG_U32 ", isNotifyNeeded:" PUBLIC_LOG_D32,
-            trackId_, isNotifyNeeded);
+        MEDIA_LOG_D(
+            "SetNotifyFlag trackId:" PUBLIC_LOG_U32 ", isNotifyNeeded:" PUBLIC_LOG_D32, trackId_, isNotifyNeeded);
     }
     bool GetNotifyFlag()
     {
         return isNotifyNeeded_.load();
     }
+
 private:
-    std::atomic<bool> isNotifyNeeded_{false};
-    uint32_t trackId_{0};
+    std::atomic<bool> isNotifyNeeded_ { false };
+    uint32_t trackId_ { 0 };
     sptr<IProducerListener> listener_ = nullptr;
     std::weak_ptr<MediaDemuxer> demuxer_;
 };
 
 MediaDemuxer::MediaDemuxer()
-    : seekable_(Plugins::Seekable::INVALID),
-      subSeekable_(Plugins::Seekable::INVALID),
-      uri_(),
-      mediaDataSize_(0),
-      subMediaDataSize_(0),
-      source_(std::make_shared<Source>()),
-      subtitleSource_(std::make_shared<Source>()),
-      mediaMetaData_(),
-      bufferQueueMap_(),
-      bufferMap_(),
-      eventReceiver_(),
-      streamDemuxer_(),
+    : seekable_(Plugins::Seekable::INVALID), subSeekable_(Plugins::Seekable::INVALID), uri_(), mediaDataSize_(0),
+      subMediaDataSize_(0), source_(std::make_shared<Source>()), subtitleSource_(std::make_shared<Source>()),
+      mediaMetaData_(), bufferQueueMap_(), bufferMap_(), eventReceiver_(), streamDemuxer_(),
       demuxerPluginManager_(std::make_shared<DemuxerPluginManager>())
 {
     MEDIA_LOG_I("MediaDemuxer called");
@@ -173,9 +169,9 @@ static void ReportSceneCodeForDemuxer(SceneCode scene)
     MEDIA_LOG_I("Report scene code %{public}d", scene);
     auto now =
         std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch());
-    int32_t ret = HiSysEventWrite(
-        PERFORMANCE_STATS, "CPU_SCENE_ENTRY", OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "PACKAGE_NAME",
-        "media_service", "SCENE_ID", std::to_string(scene).c_str(), "HAPPEN_TIME", now.count());
+    int32_t ret =
+        HiSysEventWrite(PERFORMANCE_STATS, "CPU_SCENE_ENTRY", OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR,
+            "PACKAGE_NAME", "media_service", "SCENE_ID", std::to_string(scene).c_str(), "HAPPEN_TIME", now.count());
     if (ret != MSERR_OK) {
         MEDIA_LOG_W("report error");
     }
@@ -184,22 +180,22 @@ static void ReportSceneCodeForDemuxer(SceneCode scene)
 Status MediaDemuxer::StartReferenceParser(int64_t startTimeMs, bool isForward)
 {
     FALSE_RETURN_V_MSG_E(startTimeMs >= 0, Status::ERROR_UNKNOWN,
-                         "StartReferenceParser failed, startTimeMs: " PUBLIC_LOG_D64, startTimeMs);
-    FALSE_RETURN_V_MSG_E(source_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "StartReferenceParser failed due to source is nullptr");
+        "StartReferenceParser failed, startTimeMs: " PUBLIC_LOG_D64, startTimeMs);
+    FALSE_RETURN_V_MSG_E(
+        source_ != nullptr, Status::ERROR_NULL_POINTER, "StartReferenceParser failed due to source is nullptr");
     FALSE_RETURN_V_MSG_E(videoTrackId_ != TRACK_ID_DUMMY, Status::ERROR_UNKNOWN,
-                         "StartReferenceParser failed due to video track is null");
+        "StartReferenceParser failed due to video track is null");
     FALSE_RETURN_V_MSG_E(demuxerPluginManager_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "StartReferenceParser failed due to demuxerPluginManager is nullptr");
+        "StartReferenceParser failed due to demuxerPluginManager is nullptr");
     std::shared_ptr<Plugins::DemuxerPlugin> plugin = GetCurFFmpegPlugin();
-    FALSE_RETURN_V_MSG_E(plugin != nullptr, Status::ERROR_NULL_POINTER,
-                         "StartReferenceParser failed due to plugin is nullptr");
+    FALSE_RETURN_V_MSG_E(
+        plugin != nullptr, Status::ERROR_NULL_POINTER, "StartReferenceParser failed due to plugin is nullptr");
     Status ret = plugin->ParserRefUpdatePos(startTimeMs, isForward);
     FALSE_RETURN_V_MSG_E(ret == Status::OK, ret, "ParserRefUpdatePos fail.");
     if (isFirstParser_) {
         isFirstParser_ = false;
-        FALSE_RETURN_V_MSG(source_->GetSeekable() == Plugins::Seekable::SEEKABLE,
-            Status::ERROR_INVALID_OPERATION, "Do not support online video");
+        FALSE_RETURN_V_MSG(source_->GetSeekable() == Plugins::Seekable::SEEKABLE, Status::ERROR_INVALID_OPERATION,
+            "Do not support online video");
         parserRefInfoTask_ = std::make_unique<Task>("ParserRefInfo", playerId_);
         parserRefInfoTask_->RegisterJob([this] { return ParserRefInfo(); });
         ReportSceneCodeForDemuxer(SceneCode::AV_META_SCENE_PARSE_REF_FOR_DRAGGING_PLAY);
@@ -220,8 +216,8 @@ void MediaDemuxer::TryRecvParserTask()
 
 int64_t MediaDemuxer::ParserRefInfo()
 {
-    FALSE_RETURN_V_MSG_D(demuxerPluginManager_ != nullptr, 0,
-        "ParserRefInfo failed due to demuxerPluginManager is nullptr");
+    FALSE_RETURN_V_MSG_D(
+        demuxerPluginManager_ != nullptr, 0, "ParserRefInfo failed due to demuxerPluginManager is nullptr");
     std::shared_ptr<Plugins::DemuxerPlugin> plugin = GetCurFFmpegPlugin();
     FALSE_RETURN_V_MSG_D(plugin != nullptr, 0, "ParserRefInfo failed due to plugin is nullptr");
     Status ret = plugin->ParserRefInfo();
@@ -233,16 +229,16 @@ int64_t MediaDemuxer::ParserRefInfo()
     return 0;
 }
 
-Status MediaDemuxer::GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo &frameLayerInfo)
+Status MediaDemuxer::GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo& frameLayerInfo)
 {
     FALSE_RETURN_V_MSG_E(videoSample != nullptr, Status::ERROR_NULL_POINTER, "videoSample is nullptr");
-    FALSE_RETURN_V_MSG_E(source_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetFrameLayerInfo failed due to source is nullptr");
+    FALSE_RETURN_V_MSG_E(
+        source_ != nullptr, Status::ERROR_NULL_POINTER, "GetFrameLayerInfo failed due to source is nullptr");
     FALSE_RETURN_V_MSG_E(demuxerPluginManager_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetFrameLayerInfo failed due to demuxerPluginManager is nullptr");
+        "GetFrameLayerInfo failed due to demuxerPluginManager is nullptr");
     std::shared_ptr<Plugins::DemuxerPlugin> plugin = GetCurFFmpegPlugin();
-    FALSE_RETURN_V_MSG_E(plugin != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetFrameLayerInfo failed due to plugin is nullptr");
+    FALSE_RETURN_V_MSG_E(
+        plugin != nullptr, Status::ERROR_NULL_POINTER, "GetFrameLayerInfo failed due to plugin is nullptr");
     TryRecvParserTask();
     Status ret = plugin->GetFrameLayerInfo(videoSample, frameLayerInfo);
     if (ret == Status::ERROR_NULL_POINTER && parserRefInfoTask_ != nullptr) {
@@ -251,15 +247,15 @@ Status MediaDemuxer::GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, Fr
     return ret;
 }
 
-Status MediaDemuxer::GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo &frameLayerInfo)
+Status MediaDemuxer::GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo& frameLayerInfo)
 {
-    FALSE_RETURN_V_MSG_E(source_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetFrameLayerInfo failed due to source is nullptr");
+    FALSE_RETURN_V_MSG_E(
+        source_ != nullptr, Status::ERROR_NULL_POINTER, "GetFrameLayerInfo failed due to source is nullptr");
     FALSE_RETURN_V_MSG_E(demuxerPluginManager_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetFrameLayerInfo failed due to demuxerPluginManager is nullptr");
+        "GetFrameLayerInfo failed due to demuxerPluginManager is nullptr");
     std::shared_ptr<Plugins::DemuxerPlugin> plugin = GetCurFFmpegPlugin();
-    FALSE_RETURN_V_MSG_E(plugin != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetFrameLayerInfo failed due to plugin is nullptr");
+    FALSE_RETURN_V_MSG_E(
+        plugin != nullptr, Status::ERROR_NULL_POINTER, "GetFrameLayerInfo failed due to plugin is nullptr");
     TryRecvParserTask();
     Status ret = plugin->GetFrameLayerInfo(frameId, frameLayerInfo);
     if (ret == Status::ERROR_NULL_POINTER && parserRefInfoTask_ != nullptr) {
@@ -268,15 +264,15 @@ Status MediaDemuxer::GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo &frameLa
     return ret;
 }
 
-Status MediaDemuxer::GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo)
+Status MediaDemuxer::GetGopLayerInfo(uint32_t gopId, GopLayerInfo& gopLayerInfo)
 {
-    FALSE_RETURN_V_MSG_E(source_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetGopLayerInfo failed due to source is nullptr");
+    FALSE_RETURN_V_MSG_E(
+        source_ != nullptr, Status::ERROR_NULL_POINTER, "GetGopLayerInfo failed due to source is nullptr");
     FALSE_RETURN_V_MSG_E(demuxerPluginManager_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetGopLayerInfo failed due to demuxerPluginManager is nullptr");
+        "GetGopLayerInfo failed due to demuxerPluginManager is nullptr");
     std::shared_ptr<Plugins::DemuxerPlugin> plugin = GetCurFFmpegPlugin();
-    FALSE_RETURN_V_MSG_E(plugin != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetGopLayerInfo failed due to plugin is nullptr");
+    FALSE_RETURN_V_MSG_E(
+        plugin != nullptr, Status::ERROR_NULL_POINTER, "GetGopLayerInfo failed due to plugin is nullptr");
     TryRecvParserTask();
     Status ret = plugin->GetGopLayerInfo(gopId, gopLayerInfo);
     if (ret == Status::ERROR_NULL_POINTER && parserRefInfoTask_ != nullptr) {
@@ -285,7 +281,7 @@ Status MediaDemuxer::GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo)
     return ret;
 }
 
-void MediaDemuxer::RegisterVideoStreamReadyCallback(const std::shared_ptr<VideoStreamReadyCallback> &callback)
+void MediaDemuxer::RegisterVideoStreamReadyCallback(const std::shared_ptr<VideoStreamReadyCallback>& callback)
 {
     MEDIA_LOG_I("RegisterVideoStreamReadyCallback step into");
     VideoStreamReadyCallback_ = callback;
@@ -297,27 +293,25 @@ void MediaDemuxer::DeregisterVideoStreamReadyCallback()
     VideoStreamReadyCallback_ = nullptr;
 }
 
-Status MediaDemuxer::GetIFramePos(std::vector<uint32_t> &IFramePos)
+Status MediaDemuxer::GetIFramePos(std::vector<uint32_t>& IFramePos)
 {
-    FALSE_RETURN_V_MSG_E(source_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetIFramePos failed due to source is nullptr");
+    FALSE_RETURN_V_MSG_E(
+        source_ != nullptr, Status::ERROR_NULL_POINTER, "GetIFramePos failed due to source is nullptr");
     FALSE_RETURN_V_MSG_E(demuxerPluginManager_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetIFramePos failed due to demuxerPluginManager is nullptr");
+        "GetIFramePos failed due to demuxerPluginManager is nullptr");
     std::shared_ptr<Plugins::DemuxerPlugin> plugin = GetCurFFmpegPlugin();
-    FALSE_RETURN_V_MSG_E(plugin != nullptr, Status::ERROR_NULL_POINTER,
-                         "GetIFramePos failed due to plugin is nullptr");
+    FALSE_RETURN_V_MSG_E(plugin != nullptr, Status::ERROR_NULL_POINTER, "GetIFramePos failed due to plugin is nullptr");
     TryRecvParserTask();
     return plugin->GetIFramePos(IFramePos);
 }
 
-Status MediaDemuxer::Dts2FrameId(int64_t dts, uint32_t &frameId, bool offset)
+Status MediaDemuxer::Dts2FrameId(int64_t dts, uint32_t& frameId, bool offset)
 {
     FALSE_RETURN_V_MSG_E(source_ != nullptr, Status::ERROR_NULL_POINTER, "Dts2FrameId failed due to source is nullptr");
     FALSE_RETURN_V_MSG_E(demuxerPluginManager_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "Dts2FrameId failed due to demuxerPluginManager is nullptr");
+        "Dts2FrameId failed due to demuxerPluginManager is nullptr");
     std::shared_ptr<Plugins::DemuxerPlugin> plugin = GetCurFFmpegPlugin();
-    FALSE_RETURN_V_MSG_E(plugin != nullptr, Status::ERROR_NULL_POINTER,
-                         "Dts2FrameId failed due to plugin is nullptr");
+    FALSE_RETURN_V_MSG_E(plugin != nullptr, Status::ERROR_NULL_POINTER, "Dts2FrameId failed due to plugin is nullptr");
     TryRecvParserTask();
     return plugin->Dts2FrameId(dts, frameId, offset);
 }
@@ -357,14 +351,13 @@ void MediaDemuxer::SetTrackNotifyFlag(uint32_t trackId, bool isNotifyNeeded)
     }
 }
 
-Status MediaDemuxer::GetBitRates(std::vector<uint32_t> &bitRates)
+Status MediaDemuxer::GetBitRates(std::vector<uint32_t>& bitRates)
 {
-    FALSE_RETURN_V_MSG(source_ != nullptr, Status::ERROR_INVALID_OPERATION,
-        "GetBitRates failed, source_ is nullptr");
+    FALSE_RETURN_V_MSG(source_ != nullptr, Status::ERROR_INVALID_OPERATION, "GetBitRates failed, source_ is nullptr");
     return source_->GetBitRates(bitRates);
 }
 
-Status MediaDemuxer::GetMediaKeySystemInfo(std::multimap<std::string, std::vector<uint8_t>> &infos)
+Status MediaDemuxer::GetMediaKeySystemInfo(std::multimap<std::string, std::vector<uint8_t>>& infos)
 {
     MEDIA_LOG_I("GetMediaKeySystemInfo called");
     std::shared_lock<std::shared_mutex> lock(drmMutex);
@@ -374,8 +367,7 @@ Status MediaDemuxer::GetMediaKeySystemInfo(std::multimap<std::string, std::vecto
 
 Status MediaDemuxer::GetDownloadInfo(DownloadInfo& downloadInfo)
 {
-    FALSE_RETURN_V_MSG(source_ != nullptr, Status::ERROR_INVALID_OPERATION,
-        "GetDownloadInfo failed, source_ is null");
+    FALSE_RETURN_V_MSG(source_ != nullptr, Status::ERROR_INVALID_OPERATION, "GetDownloadInfo failed, source_ is null");
     return source_->GetDownloadInfo(downloadInfo);
 }
 
@@ -388,7 +380,7 @@ Status MediaDemuxer::GetPlaybackInfo(PlaybackInfo& playbackInfo)
     return source_->GetPlaybackInfo(playbackInfo);
 }
 
-void MediaDemuxer::SetDrmCallback(const std::shared_ptr<OHOS::MediaAVCodec::AVDemuxerCallback> &callback)
+void MediaDemuxer::SetDrmCallback(const std::shared_ptr<OHOS::MediaAVCodec::AVDemuxerCallback>& callback)
 {
     MEDIA_LOG_I("SetDrmCallback called");
     drmCallback_ = callback;
@@ -399,7 +391,7 @@ void MediaDemuxer::SetDrmCallback(const std::shared_ptr<OHOS::MediaAVCodec::AVDe
     }
 }
 
-void MediaDemuxer::SetEventReceiver(const std::shared_ptr<Pipeline::EventReceiver> &receiver)
+void MediaDemuxer::SetEventReceiver(const std::shared_ptr<Pipeline::EventReceiver>& receiver)
 {
     eventReceiver_ = receiver;
 }
@@ -436,7 +428,7 @@ bool MediaDemuxer::GetDuration(int64_t& durationMs)
         MEDIA_LOG_I("GetDuration for seek to time");
         return mediaMetaData_.globalMeta->Get<Tag::MEDIA_DURATION>(durationMs);
     }
-    
+
     // not hls and seekable
     if (seekable_ == Plugins::Seekable::SEEKABLE) {
         duration_ = source_->GetDuration();
@@ -451,12 +443,12 @@ bool MediaDemuxer::GetDuration(int64_t& durationMs)
     return mediaMetaData_.globalMeta->Get<Tag::MEDIA_DURATION>(durationMs);
 }
 
-bool MediaDemuxer::GetDrmInfosUpdated(const std::multimap<std::string, std::vector<uint8_t>> &newInfos,
-    std::multimap<std::string, std::vector<uint8_t>> &result)
+bool MediaDemuxer::GetDrmInfosUpdated(const std::multimap<std::string, std::vector<uint8_t>>& newInfos,
+    std::multimap<std::string, std::vector<uint8_t>>& result)
 {
     MEDIA_LOG_D("GetDrmInfosUpdated");
     std::unique_lock<std::shared_mutex> lock(drmMutex);
-    for (auto &newItem : newInfos) {
+    for (auto& newItem : newInfos) {
         if (localDrmInfos_.find(newItem.first) == localDrmInfos_.end()) {
             MEDIA_LOG_D("this uuid doesn't exist, update.");
             result.insert(newItem);
@@ -487,11 +479,11 @@ bool MediaDemuxer::IsLocalDrmInfosExisted()
     return !localDrmInfos_.empty();
 }
 
-Status MediaDemuxer::ReportDrmInfos(const std::multimap<std::string, std::vector<uint8_t>> &info)
+Status MediaDemuxer::ReportDrmInfos(const std::multimap<std::string, std::vector<uint8_t>>& info)
 {
     MEDIA_LOG_I("ReportDrmInfos");
-    FALSE_RETURN_V_MSG_E(drmCallback_ != nullptr, Status::ERROR_INVALID_PARAMETER,
-        "ReportDrmInfos failed due to drmcallback nullptr.");
+    FALSE_RETURN_V_MSG_E(
+        drmCallback_ != nullptr, Status::ERROR_INVALID_PARAMETER, "ReportDrmInfos failed due to drmcallback nullptr.");
     MEDIA_LOG_I("demuxer filter will update drminfo OnDrmInfoChanged");
     drmCallback_->OnDrmInfoChanged(info);
     return Status::OK;
@@ -499,13 +491,11 @@ Status MediaDemuxer::ReportDrmInfos(const std::multimap<std::string, std::vector
 
 Status MediaDemuxer::ProcessDrmInfos()
 {
-    FALSE_RETURN_V_MSG_E(source_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "source is nullptr");
-    FALSE_RETURN_V_MSG_E(demuxerPluginManager_ != nullptr, Status::ERROR_NULL_POINTER,
-                         "demuxerPluginManager is nullptr");
+    FALSE_RETURN_V_MSG_E(source_ != nullptr, Status::ERROR_NULL_POINTER, "source is nullptr");
+    FALSE_RETURN_V_MSG_E(
+        demuxerPluginManager_ != nullptr, Status::ERROR_NULL_POINTER, "demuxerPluginManager is nullptr");
     std::shared_ptr<Plugins::DemuxerPlugin> pluginTemp = GetCurFFmpegPlugin();
-    FALSE_RETURN_V_MSG_E(pluginTemp != nullptr, Status::ERROR_INVALID_PARAMETER,
-        "get demuxer plugin failed.");
+    FALSE_RETURN_V_MSG_E(pluginTemp != nullptr, Status::ERROR_INVALID_PARAMETER, "get demuxer plugin failed.");
     std::multimap<std::string, std::vector<uint8_t>> drmInfo;
     Status ret = pluginTemp->GetDrmInfo(drmInfo);
     if (ret == Status::OK && !drmInfo.empty()) {
@@ -549,8 +539,7 @@ Status MediaDemuxer::AddDemuxerCopyTask(uint32_t trackId, TaskType type)
 
     std::unique_ptr<Task> task = std::make_unique<Task>(taskName, playerId_, type);
     FALSE_RETURN_V_MSG_W(task != nullptr, Status::OK,
-        "AddDemuxerCopyTask create task failed, trackId:" PUBLIC_LOG_U32 ", type:" PUBLIC_LOG_D32,
-        trackId, type);
+        "AddDemuxerCopyTask create task failed, trackId:" PUBLIC_LOG_U32 ", type:" PUBLIC_LOG_D32, trackId, type);
     taskMap_[trackId] = std::move(task);
     taskMap_[trackId]->RegisterJob([this, trackId] { return ReadLoop(trackId); });
 
@@ -558,14 +547,14 @@ Status MediaDemuxer::AddDemuxerCopyTask(uint32_t trackId, TaskType type)
     std::unique_ptr<Task> notifyTask =
         std::make_unique<Task>(taskName + "N", playerId_, type, TaskPriority::NORMAL, false);
     FALSE_RETURN_V_MSG_W(notifyTask != nullptr, Status::OK,
-        "Add track notify task, make task failed, trackId:" PUBLIC_LOG_U32 ", type:" PUBLIC_LOG_D32,
-        trackId, static_cast<uint32_t>(type));
+        "Add track notify task, make task failed, trackId:" PUBLIC_LOG_U32 ", type:" PUBLIC_LOG_D32, trackId,
+        static_cast<uint32_t>(type));
 
     sptr<IProducerListener> listener =
         OHOS::sptr<AVBufferQueueProducerListener>::MakeSptr(trackId, shared_from_this(), notifyTask);
     FALSE_RETURN_V_MSG_W(listener != nullptr, Status::OK,
-        "Add track notify task, make listener failed, trackId:" PUBLIC_LOG_U32 ", type:" PUBLIC_LOG_D32,
-        trackId, static_cast<uint32_t>(type));
+        "Add track notify task, make listener failed, trackId:" PUBLIC_LOG_U32 ", type:" PUBLIC_LOG_D32, trackId,
+        static_cast<uint32_t>(type));
 
     trackMap_.emplace(trackId, std::make_shared<TrackWrapper>(trackId, listener, shared_from_this()));
     return Status::OK;
@@ -614,7 +603,7 @@ Status MediaDemuxer::InnerPrepare()
     return ret;
 }
 
-Status MediaDemuxer::SetDataSource(const std::shared_ptr<MediaSource> &source)
+Status MediaDemuxer::SetDataSource(const std::shared_ptr<MediaSource>& source)
 {
     MediaAVCodec::AVCODEC_SYNC_TRACE;
     MEDIA_LOG_I("SetDataSource enter");
@@ -648,7 +637,7 @@ bool MediaDemuxer::IsSubtitleMime(const std::string& mime)
     return false;
 }
 
-Status MediaDemuxer::SetSubtitleSource(const std::shared_ptr<MediaSource> &subSource)
+Status MediaDemuxer::SetSubtitleSource(const std::shared_ptr<MediaSource>& subSource)
 {
     MEDIA_LOG_I("SetSubtitleSource begin");
     if (subtitleTrackId_ != TRACK_ID_DUMMY) {
@@ -668,9 +657,9 @@ Status MediaDemuxer::SetSubtitleSource(const std::shared_ptr<MediaSource> &subSo
 
     MediaInfo mediaInfo;
     ret = demuxerPluginManager_->LoadCurrentSubtitlePlugin(subStreamDemuxer_, mediaInfo);
-    FALSE_RETURN_V_MSG_E(ret == Status::OK, ret, "demuxer filter parse meta failed, ret: "
-        PUBLIC_LOG_D32, (int32_t)(ret));
-    InitMediaMetaData(mediaInfo);  // update mediaMetaData_
+    FALSE_RETURN_V_MSG_E(
+        ret == Status::OK, ret, "demuxer filter parse meta failed, ret: " PUBLIC_LOG_D32, (int32_t)(ret));
+    InitMediaMetaData(mediaInfo); // update mediaMetaData_
     for (uint32_t index = 0; index < mediaInfo.tracks.size(); index++) {
         auto trackMeta = mediaInfo.tracks[index];
         std::string mimeType;
@@ -678,9 +667,9 @@ Status MediaDemuxer::SetSubtitleSource(const std::shared_ptr<MediaSource> &subSo
         trackMeta.Get<Tag::MIME_TYPE>(mimeType);
         int32_t curStreamID = demuxerPluginManager_->GetStreamIDByTrackID(index);
         if (trackMeta.Get<Tag::MIME_TYPE>(mimeType) && IsSubtitleMime(mimeType) && curStreamID == subtitleStreamID) {
-            MEDIA_LOG_I("Found subtitle track, id: " PUBLIC_LOG_U32 ", mimeType: " PUBLIC_LOG_S,
-                index, mimeType.c_str());
-            subtitleTrackId_ = index;   // dash inner subtitle can be replace by out subtitle
+            MEDIA_LOG_I(
+                "Found subtitle track, id: " PUBLIC_LOG_U32 ", mimeType: " PUBLIC_LOG_S, index, mimeType.c_str());
+            subtitleTrackId_ = index; // dash inner subtitle can be replace by out subtitle
             break;
         }
     }
@@ -836,7 +825,7 @@ Status MediaDemuxer::HandleDashSelectTrack(int32_t trackId)
         curTrackId = static_cast<int32_t>(videoTrackId_);
     } else if (trackType == TrackType::TRACK_SUBTITLE) {
         curTrackId = static_cast<int32_t>(subtitleTrackId_);
-    } else {   // invalid
+    } else { // invalid
         MEDIA_LOG_E("HandleDashSelectTrack trackType invalid");
         return Status::ERROR_UNKNOWN;
     }
@@ -858,15 +847,16 @@ Status MediaDemuxer::HandleDashSelectTrack(int32_t trackId)
     FALSE_RETURN_V_MSG_E(ret == Status::OK, ret, "DoSelectTrack track error.");
     if (eventReceiver_ != nullptr) {
         if (trackType == TrackType::TRACK_AUDIO) {
-            eventReceiver_->OnEvent({"media_demuxer", EventType::EVENT_AUDIO_TRACK_CHANGE, trackId});
+            eventReceiver_->OnEvent({ "media_demuxer", EventType::EVENT_AUDIO_TRACK_CHANGE, trackId });
             audioTrackId_ = static_cast<uint32_t>(trackId);
         } else if (trackType == TrackType::TRACK_VIDEO) {
-            eventReceiver_->OnEvent({"media_demuxer", EventType::EVENT_VIDEO_TRACK_CHANGE, trackId});
+            eventReceiver_->OnEvent({ "media_demuxer", EventType::EVENT_VIDEO_TRACK_CHANGE, trackId });
             videoTrackId_ = static_cast<uint32_t>(trackId);
         } else if (trackType == TrackType::TRACK_SUBTITLE) {
-            eventReceiver_->OnEvent({"media_demuxer", EventType::EVENT_SUBTITLE_TRACK_CHANGE, trackId});
+            eventReceiver_->OnEvent({ "media_demuxer", EventType::EVENT_SUBTITLE_TRACK_CHANGE, trackId });
             subtitleTrackId_ = static_cast<uint32_t>(trackId);
-        } else {}
+        } else {
+        }
     }
     return Status::OK;
 }
@@ -877,8 +867,7 @@ Status MediaDemuxer::DoSelectTrack(int32_t trackId, int32_t curTrackId)
         taskMap_[curTrackId]->Stop();
         Status ret = UnselectTrack(curTrackId);
         FALSE_RETURN_V_MSG_E(ret == Status::OK, ret, "DoSelectTrack track error.");
-        bufferQueueMap_.insert(
-            std::pair<uint32_t, sptr<AVBufferQueueProducer>>(trackId, bufferQueueMap_[curTrackId]));
+        bufferQueueMap_.insert(std::pair<uint32_t, sptr<AVBufferQueueProducer>>(trackId, bufferQueueMap_[curTrackId]));
         bufferMap_.insert(std::pair<uint32_t, std::shared_ptr<AVBuffer>>(trackId, bufferMap_[curTrackId]));
         bufferQueueMap_.erase(curTrackId);
         bufferMap_.erase(curTrackId);
@@ -895,7 +884,7 @@ Status MediaDemuxer::HandleSelectTrack(int32_t trackId)
     if (trackType == TrackType::TRACK_AUDIO) {
         MEDIA_LOG_I("SelectTrack audio now: " PUBLIC_LOG_D32 ", to: " PUBLIC_LOG_D32, audioTrackId_, trackId);
         curTrackId = static_cast<int32_t>(audioTrackId_);
-    } else {    // inner subtitle and video not support
+    } else { // inner subtitle and video not support
         MEDIA_LOG_W("SelectTrack : " PUBLIC_LOG_D32 " failed, not support", trackId);
         return Status::ERROR_INVALID_PARAMETER;
     }
@@ -908,14 +897,15 @@ Status MediaDemuxer::HandleSelectTrack(int32_t trackId)
     FALSE_RETURN_V_MSG_E(ret == Status::OK, ret, "DoSelectTrack track error.");
     if (eventReceiver_ != nullptr) {
         if (trackType == TrackType::TRACK_AUDIO) {
-            eventReceiver_->OnEvent({"media_demuxer", EventType::EVENT_AUDIO_TRACK_CHANGE, trackId});
-            audioTrackId_ =  static_cast<uint32_t>(trackId);
+            eventReceiver_->OnEvent({ "media_demuxer", EventType::EVENT_AUDIO_TRACK_CHANGE, trackId });
+            audioTrackId_ = static_cast<uint32_t>(trackId);
         } else if (trackType == TrackType::TRACK_VIDEO) {
-            eventReceiver_->OnEvent({"media_demuxer", EventType::EVENT_VIDEO_TRACK_CHANGE, trackId});
-            videoTrackId_ =  static_cast<uint32_t>(trackId);
-        } else {}
+            eventReceiver_->OnEvent({ "media_demuxer", EventType::EVENT_VIDEO_TRACK_CHANGE, trackId });
+            videoTrackId_ = static_cast<uint32_t>(trackId);
+        } else {
+        }
     }
-    
+
     return ret;
 }
 
@@ -1096,8 +1086,8 @@ Status MediaDemuxer::SeekTo(int64_t seekTime, Plugins::SeekMode mode, int64_t& r
 
 Status MediaDemuxer::SelectBitRate(uint32_t bitRate)
 {
-    FALSE_RETURN_V_MSG_E(source_ != nullptr, Status::ERROR_INVALID_PARAMETER,
-        "SelectBitRate failed, source_ is nullptr.");
+    FALSE_RETURN_V_MSG_E(
+        source_ != nullptr, Status::ERROR_INVALID_PARAMETER, "SelectBitRate failed, source_ is nullptr.");
     MEDIA_LOG_I("SelectBitRate begin");
     if (demuxerPluginManager_->IsDash()) {
         if (streamDemuxer_->CanDoChangeStream() == false) {
@@ -1147,7 +1137,7 @@ Status MediaDemuxer::Flush()
     if (streamDemuxer_) {
         streamDemuxer_->Flush();
     }
-    
+
     {
         AutoLock lock(mapMutex_);
         auto it = bufferQueueMap_.begin();
@@ -1199,13 +1189,13 @@ Status MediaDemuxer::PauseAllTask()
     MEDIA_LOG_I("PauseAllTask enter.");
     isDemuxerLoopExecuting_ = false;
     // To accelerate DemuxerLoop thread to run into PAUSED state
-    for (auto &iter : taskMap_) {
+    for (auto& iter : taskMap_) {
         if (iter.second != nullptr) {
             iter.second->PauseAsync();
         }
     }
 
-    for (auto &iter : taskMap_) {
+    for (auto& iter : taskMap_) {
         if (iter.second != nullptr) {
             iter.second->Pause();
         }
@@ -1281,13 +1271,13 @@ Status MediaDemuxer::PauseTaskByTrackId(int32_t trackId)
     FALSE_RETURN_V_MSG_E(trackId >= 0, Status::ERROR_INVALID_PARAMETER, "Track id is invalid.");
 
     // To accelerate DemuxerLoop thread to run into PAUSED state
-    for (auto &iter : taskMap_) {
+    for (auto& iter : taskMap_) {
         if (iter.first == static_cast<uint32_t>(trackId) && iter.second != nullptr) {
             iter.second->PauseAsync();
         }
     }
 
-    for (auto &iter : taskMap_) {
+    for (auto& iter : taskMap_) {
         if (iter.first == static_cast<uint32_t>(trackId) && iter.second != nullptr) {
             iter.second->Pause();
         }
@@ -1377,10 +1367,8 @@ Status MediaDemuxer::Start()
 {
     MediaAVCodec::AVCodecTrace trace("MediaDemuxer::Start");
     FALSE_RETURN_V_MSG_E(useBufferQueue_, Status::ERROR_WRONG_STATE, "Cannot reset track when not use buffer queue.");
-    FALSE_RETURN_V_MSG_E(isThreadExit_, Status::OK,
-        "Process has been started already, neet to stop it first.");
-    FALSE_RETURN_V_MSG_E(bufferQueueMap_.size() != 0, Status::OK,
-        "Read task is running already.");
+    FALSE_RETURN_V_MSG_E(isThreadExit_, Status::OK, "Process has been started already, neet to stop it first.");
+    FALSE_RETURN_V_MSG_E(bufferQueueMap_.size() != 0, Status::OK, "Read task is running already.");
     for (auto it = eosMap_.begin(); it != eosMap_.end(); it++) {
         it->second = false;
     }
@@ -1454,9 +1442,8 @@ Status MediaDemuxer::PrepareFrame(bool renderFirstFrame)
         return ret;
     }
     AutoLock lock(firstFrameMutex_);
-    bool res = firstFrameCond_.WaitFor(lock, LOCK_WAIT_TIME, [this] {
-         return firstFrameCount_ >= DEFAULT_PREPARE_FRAME_COUNT;
-    });
+    bool res = firstFrameCond_.WaitFor(
+        lock, LOCK_WAIT_TIME, [this] { return firstFrameCount_ >= DEFAULT_PREPARE_FRAME_COUNT; });
     MEDIA_LOG_I("PrepareFrame res= %{public}d", res);
     doPrepareFrame_ = false;
     if (!res) {
@@ -1478,8 +1465,8 @@ void MediaDemuxer::InitMediaMetaData(const Plugins::MediaInfo& mediaInfo)
     }
 }
 
-void MediaDemuxer::InitDefaultTrack(const Plugins::MediaInfo& mediaInfo, uint32_t& videoTrackId,
-    uint32_t& audioTrackId, uint32_t& subtitleTrackId, std::string& videoMime)
+void MediaDemuxer::InitDefaultTrack(const Plugins::MediaInfo& mediaInfo, uint32_t& videoTrackId, uint32_t& audioTrackId,
+    uint32_t& subtitleTrackId, std::string& videoMime)
 {
     AutoLock lock(mapMutex_);
     for (uint32_t index = 0; index < mediaInfo.tracks.size(); index++) {
@@ -1489,8 +1476,7 @@ void MediaDemuxer::InitDefaultTrack(const Plugins::MediaInfo& mediaInfo, uint32_
         auto trackMeta = mediaInfo.tracks[index];
         std::string mimeType;
         bool ret = trackMeta.Get<Tag::MIME_TYPE>(mimeType);
-        if (ret && mimeType.find("video") == 0 &&
-            !IsTrackDisabled(Plugins::MediaType::VIDEO)) {
+        if (ret && mimeType.find("video") == 0 && !IsTrackDisabled(Plugins::MediaType::VIDEO)) {
             MEDIA_LOG_I("Found video track, id: " PUBLIC_LOG_U32 ", mimeType: " PUBLIC_LOG_S, index, mimeType.c_str());
             videoMime = mimeType;
             if (videoTrackId == TRACK_ID_DUMMY) {
@@ -1499,20 +1485,19 @@ void MediaDemuxer::InitDefaultTrack(const Plugins::MediaInfo& mediaInfo, uint32_
             if (!trackMeta.GetData(Tag::MEDIA_START_TIME, videoStartTime_)) {
                 MEDIA_LOG_W("Get media start time failed");
             }
-        } else if (ret && mimeType.find("audio") == 0 &&
-            !IsTrackDisabled(Plugins::MediaType::AUDIO)) {
+        } else if (ret && mimeType.find("audio") == 0 && !IsTrackDisabled(Plugins::MediaType::AUDIO)) {
             MEDIA_LOG_I("Found audio track, id: " PUBLIC_LOG_U32 ", mimeType: " PUBLIC_LOG_S, index, mimeType.c_str());
             if (audioTrackId == TRACK_ID_DUMMY) {
                 audioTrackId = index;
             }
-        } else if (ret && IsSubtitleMime(mimeType) &&
-            !IsTrackDisabled(Plugins::MediaType::SUBTITLE)) {
-            MEDIA_LOG_I("Found subtitle track, id: " PUBLIC_LOG_U32 ", mimeType: " PUBLIC_LOG_S, index,
-                mimeType.c_str());
+        } else if (ret && IsSubtitleMime(mimeType) && !IsTrackDisabled(Plugins::MediaType::SUBTITLE)) {
+            MEDIA_LOG_I(
+                "Found subtitle track, id: " PUBLIC_LOG_U32 ", mimeType: " PUBLIC_LOG_S, index, mimeType.c_str());
             if (subtitleTrackId == TRACK_ID_DUMMY) {
                 subtitleTrackId = index;
             }
-        } else {}
+        } else {
+        }
     }
 }
 
@@ -1532,13 +1517,14 @@ bool MediaDemuxer::GetBufferFromUserQueue(uint32_t queueIndex, uint32_t size)
 
     AVBufferConfig avBufferConfig;
     avBufferConfig.capacity = static_cast<int32_t>(size);
-    Status ret = bufferQueueMap_[queueIndex]->RequestBuffer(bufferMap_[queueIndex], avBufferConfig,
-        REQUEST_BUFFER_TIMEOUT);
+    Status ret =
+        bufferQueueMap_[queueIndex]->RequestBuffer(bufferMap_[queueIndex], avBufferConfig, REQUEST_BUFFER_TIMEOUT);
     if (ret != Status::OK) {
         requestBufferErrorCountMap_[queueIndex]++;
         if (requestBufferErrorCountMap_[queueIndex] % 5 == 0) { // log per 5 times fail
             MEDIA_LOG_W("Request buffer failed, try again later, user queue: " PUBLIC_LOG_U32 ", ret: " PUBLIC_LOG_D32
-                ", errorCnt:" PUBLIC_LOG_D32, queueIndex, (int32_t)(ret), requestBufferErrorCountMap_[queueIndex]);
+                        ", errorCnt:" PUBLIC_LOG_D32,
+                queueIndex, (int32_t)(ret), requestBufferErrorCountMap_[queueIndex]);
         }
         if (requestBufferErrorCountMap_[queueIndex] >= REQUEST_FAILED_RETRY_TIMES) {
             MEDIA_LOG_E("Request buffer failed from buffer queue too many times in one minute.");
@@ -1579,10 +1565,9 @@ bool MediaDemuxer::HandleSelectTrackChangeStream(int32_t trackId, int32_t newStr
     InnerSelectTrack(selectTrackTrackID_);
 
     // update buffer queue
-    bufferQueueMap_.insert(std::pair<uint32_t, sptr<AVBufferQueueProducer>>(selectTrackTrackID_,
-        bufferQueueMap_[currentTrackId]));
-    bufferMap_.insert(std::pair<uint32_t, std::shared_ptr<AVBuffer>>(selectTrackTrackID_,
-        bufferMap_[currentTrackId]));
+    bufferQueueMap_.insert(
+        std::pair<uint32_t, sptr<AVBufferQueueProducer>>(selectTrackTrackID_, bufferQueueMap_[currentTrackId]));
+    bufferMap_.insert(std::pair<uint32_t, std::shared_ptr<AVBuffer>>(selectTrackTrackID_, bufferMap_[currentTrackId]));
     bufferQueueMap_.erase(currentTrackId);
     bufferMap_.erase(currentTrackId);
 
@@ -1616,17 +1601,17 @@ bool MediaDemuxer::SelectTrackChangeStream(uint32_t trackId)
     if (ret) {
         if (type == TrackType::TRACK_AUDIO) {
             audioTrackId_ = selectTrackTrackID_;
-            eventReceiver_->OnEvent({"media_demuxer", EventType::EVENT_AUDIO_TRACK_CHANGE, selectTrackTrackID_});
+            eventReceiver_->OnEvent({ "media_demuxer", EventType::EVENT_AUDIO_TRACK_CHANGE, selectTrackTrackID_ });
             shouldCheckAudioFramePts_ = true;
         } else if (type == TrackType::TRACK_VIDEO) {
             videoTrackId_ = selectTrackTrackID_;
-            eventReceiver_->OnEvent({"media_demuxer", EventType::EVENT_VIDEO_TRACK_CHANGE, selectTrackTrackID_});
+            eventReceiver_->OnEvent({ "media_demuxer", EventType::EVENT_VIDEO_TRACK_CHANGE, selectTrackTrackID_ });
         } else if (type == TrackType::TRACK_SUBTITLE) {
             subtitleTrackId_ = selectTrackTrackID_;
-            eventReceiver_->OnEvent({"media_demuxer", EventType::EVENT_SUBTITLE_TRACK_CHANGE, selectTrackTrackID_});
+            eventReceiver_->OnEvent({ "media_demuxer", EventType::EVENT_SUBTITLE_TRACK_CHANGE, selectTrackTrackID_ });
             shouldCheckSubtitleFramePts_ = true;
         }
-        taskMap_[trackId]->StopAsync();   // stop self
+        taskMap_[trackId]->StopAsync(); // stop self
     }
     return ret;
 }
@@ -1645,7 +1630,7 @@ bool MediaDemuxer::SelectBitRateChangeStream(uint32_t trackId)
         Plugins::MediaInfo mediaInfo;
         demuxerPluginManager_->UpdateDefaultStreamID(mediaInfo, VIDEO, newStreamID);
         InitMediaMetaData(mediaInfo); // update mediaMetaData_
-        
+
         int32_t newInnerTrackId = -1;
         int32_t newTrackId = -1;
         demuxerPluginManager_->GetTrackInfoByStreamID(newStreamID, newTrackId, newInnerTrackId);
@@ -1664,10 +1649,10 @@ void MediaDemuxer::DumpBufferToFile(uint32_t trackId, std::shared_ptr<AVBuffer> 
     std::string mimeType;
     if (isDump_) {
         if (mediaMetaData_.trackMetas[trackId]->Get<Tag::MIME_TYPE>(mimeType) && mimeType.find("audio") == 0) {
-                DumpAVBufferToFile(DUMP_PARAM, dumpPrefix_ + DUMP_DEMUXER_AUDIO_FILE_NAME, buffer);
+            DumpAVBufferToFile(DUMP_PARAM, dumpPrefix_ + DUMP_DEMUXER_AUDIO_FILE_NAME, buffer);
         }
         if (mediaMetaData_.trackMetas[trackId]->Get<Tag::MIME_TYPE>(mimeType) && mimeType.find("video") == 0) {
-                DumpAVBufferToFile(DUMP_PARAM, dumpPrefix_ + DUMP_DEMUXER_VIDEO_FILE_NAME, buffer);
+            DumpAVBufferToFile(DUMP_PARAM, dumpPrefix_ + DUMP_DEMUXER_VIDEO_FILE_NAME, buffer);
         }
     }
 }
@@ -1675,7 +1660,7 @@ void MediaDemuxer::DumpBufferToFile(uint32_t trackId, std::shared_ptr<AVBuffer> 
 Status MediaDemuxer::HandleRead(uint32_t trackId)
 {
     Status ret = InnerReadSample(trackId, bufferMap_[trackId]);
-if (trackId == videoTrackId_ && VideoStreamReadyCallback_ != nullptr) {
+    if (trackId == videoTrackId_ && VideoStreamReadyCallback_ != nullptr) {
         MEDIA_LOG_D("step into HandleRead");
         bool isDiscardable = VideoStreamReadyCallback_->IsVideoStreamDiscardable(bufferMap_[trackId]);
         bufferQueueMap_[trackId]->PushBuffer(bufferMap_[trackId], !isDiscardable);
@@ -1698,8 +1683,8 @@ if (trackId == videoTrackId_ && VideoStreamReadyCallback_ != nullptr) {
             eosMap_[trackId] = true;
             taskMap_[trackId]->StopAsync();
             MEDIA_LOG_I("CopyFrameToUserQueue track eos, trackId: " PUBLIC_LOG_U32 ", bufferId: " PUBLIC_LOG_U64
-                ", pts: " PUBLIC_LOG_U64 ", flag: " PUBLIC_LOG_U32, trackId, bufferMap_[trackId]->GetUniqueId(),
-                bufferMap_[trackId]->pts_, bufferMap_[trackId]->flag_);
+                        ", pts: " PUBLIC_LOG_U64 ", flag: " PUBLIC_LOG_U32,
+                trackId, bufferMap_[trackId]->GetUniqueId(), bufferMap_[trackId]->pts_, bufferMap_[trackId]->flag_);
             ret = bufferQueueMap_[trackId]->PushBuffer(bufferMap_[trackId], true);
             return Status::OK;
         }
@@ -1720,7 +1705,7 @@ Status MediaDemuxer::CopyFrameToUserQueue(uint32_t trackId)
     std::shared_ptr<Plugins::DemuxerPlugin> pluginTemp = nullptr;
     int32_t innerTrackID = static_cast<int32_t>(trackId);
     int32_t id = demuxerPluginManager_->GetTmpStreamIDByTrackID(trackId);
-        if (demuxerPluginManager_->IsDash() || demuxerPluginManager_->GetTmpStreamIDByTrackID(subtitleTrackId_) != -1) {
+    if (demuxerPluginManager_->IsDash() || demuxerPluginManager_->GetTmpStreamIDByTrackID(subtitleTrackId_) != -1) {
         pluginTemp = demuxerPluginManager_->GetPluginByStreamID(id);
         FALSE_RETURN_V_MSG_E(pluginTemp != nullptr, Status::ERROR_INVALID_PARAMETER,
             "CopyFrameToUserQueue failed due to get demuxer plugin failed.");
@@ -1730,7 +1715,7 @@ Status MediaDemuxer::CopyFrameToUserQueue(uint32_t trackId)
         FALSE_RETURN_V_MSG_E(pluginTemp != nullptr, Status::ERROR_INVALID_PARAMETER,
             "CopyFrameToUserQueue failed due to get demuxer plugin failed.");
     }
-    
+
     int32_t size = 0;
     Status ret = pluginTemp->GetNextSampleSize(innerTrackID, size);
     FALSE_RETURN_V_MSG_E(ret != Status::ERROR_UNKNOWN, Status::ERROR_UNKNOWN,
@@ -1790,10 +1775,10 @@ Status MediaDemuxer::InnerReadSample(uint32_t trackId, std::shared_ptr<AVBuffer>
     if (ret == Status::END_OF_STREAM) {
         MEDIA_LOG_I("Read buffer eos for track " PUBLIC_LOG_U32, trackId);
     } else if (ret == Status::ERROR_NO_MEMORY) {
-        MEDIA_LOG_I("Read buffer error for track " PUBLIC_LOG_U32 ", ret: " PUBLIC_LOG_D32,
-            trackId, static_cast<int32_t>(ret));
+        MEDIA_LOG_I(
+            "Read buffer error for track " PUBLIC_LOG_U32 ", ret: " PUBLIC_LOG_D32, trackId, static_cast<int32_t>(ret));
         if (eventReceiver_ != nullptr) {
-            eventReceiver_->OnEvent({"demuxer_filter", EventType::EVENT_ERROR, MSERR_NO_MEMORY});
+            eventReceiver_->OnEvent({ "demuxer_filter", EventType::EVENT_ERROR, MSERR_NO_MEMORY });
         }
     } else if (ret != Status::OK) {
         MEDIA_LOG_I("Read buffer error for track " PUBLIC_LOG_U32 ", ret: " PUBLIC_LOG_D32, trackId, (int32_t)(ret));
@@ -1814,10 +1799,10 @@ int64_t MediaDemuxer::ReadLoop(uint32_t trackId)
         Status ret = CopyFrameToUserQueue(trackId);
         // when read failed, or request always failed in 1min, send error event
         if ((ret == Status::ERROR_UNKNOWN && !isStopped_ && !isPaused_) ||
-             requestBufferErrorCountMap_[trackId] >= REQUEST_FAILED_RETRY_TIMES) {
+            requestBufferErrorCountMap_[trackId] >= REQUEST_FAILED_RETRY_TIMES) {
             MEDIA_LOG_E("Data source is invalid, can not get frame");
             if (eventReceiver_ != nullptr) {
-                eventReceiver_->OnEvent({"demuxer_filter", EventType::EVENT_ERROR, MSERR_DATA_SOURCE_ERROR_UNKNOWN});
+                eventReceiver_->OnEvent({ "demuxer_filter", EventType::EVENT_ERROR, MSERR_DATA_SOURCE_ERROR_UNKNOWN });
             } else {
                 MEDIA_LOG_D("OnEvent eventReceiver_ null.");
             }
@@ -1834,12 +1819,12 @@ int64_t MediaDemuxer::ReadLoop(uint32_t trackId)
             MEDIA_LOG_E("cache data size is greater than cache limit size");
             taskMap_[trackId]->Pause();
             if (eventReceiver_ != nullptr) {
-                eventReceiver_->OnEvent({"demuxer_filter", EventType::EVENT_ERROR, MSERR_NO_MEMORY});
+                eventReceiver_->OnEvent({ "demuxer_filter", EventType::EVENT_ERROR, MSERR_NO_MEMORY });
             }
             return 0;
         } else {
-            MEDIA_LOG_D("ReadLoop wait, track:" PUBLIC_LOG_U32 ", ret:" PUBLIC_LOG_D32,
-                trackId, static_cast<int32_t>(ret));
+            MEDIA_LOG_D(
+                "ReadLoop wait, track:" PUBLIC_LOG_U32 ", ret:" PUBLIC_LOG_D32, trackId, static_cast<int32_t>(ret));
             return RETRY_DELAY_TIME_US; // delay to retry if no frame
         }
     }
@@ -1848,12 +1833,11 @@ int64_t MediaDemuxer::ReadLoop(uint32_t trackId)
 Status MediaDemuxer::ReadSample(uint32_t trackId, std::shared_ptr<AVBuffer> sample)
 {
     MediaAVCodec::AVCODEC_SYNC_TRACE;
-    FALSE_RETURN_V_MSG_E(!useBufferQueue_, Status::ERROR_WRONG_STATE,
-        "Cannot call read frame when use buffer queue.");
+    FALSE_RETURN_V_MSG_E(!useBufferQueue_, Status::ERROR_WRONG_STATE, "Cannot call read frame when use buffer queue.");
     MEDIA_LOG_D("Read next sample");
     FALSE_RETURN_V_MSG_E(eosMap_.count(trackId) > 0, Status::ERROR_INVALID_OPERATION,
         "Read sample failed due to track has not been selected");
-    FALSE_RETURN_V_MSG_E(sample != nullptr && sample->memory_!=nullptr, Status::ERROR_INVALID_PARAMETER,
+    FALSE_RETURN_V_MSG_E(sample != nullptr && sample->memory_ != nullptr, Status::ERROR_INVALID_PARAMETER,
         "Read Sample failed due to input sample is nullptr");
     if (eosMap_[trackId]) {
         MEDIA_LOG_W("Track " PUBLIC_LOG_U32 " has reached eos", trackId);
@@ -1874,7 +1858,7 @@ Status MediaDemuxer::ReadSample(uint32_t trackId, std::shared_ptr<AVBuffer> samp
     return ret;
 }
 
-void MediaDemuxer::HandleSourceDrmInfoEvent(const std::multimap<std::string, std::vector<uint8_t>> &info)
+void MediaDemuxer::HandleSourceDrmInfoEvent(const std::multimap<std::string, std::vector<uint8_t>>& info)
 {
     MEDIA_LOG_I("HandleSourceDrmInfoEvent");
     std::multimap<std::string, std::vector<uint8_t>> infoUpdated;
@@ -1885,7 +1869,7 @@ void MediaDemuxer::HandleSourceDrmInfoEvent(const std::multimap<std::string, std
     MEDIA_LOG_D("demuxer filter received source drminfos but not update");
 }
 
-void MediaDemuxer::OnEvent(const Plugins::PluginEvent &event)
+void MediaDemuxer::OnEvent(const Plugins::PluginEvent& event)
 {
     MEDIA_LOG_D("OnEvent");
     if (eventReceiver_ == nullptr && event.type != PluginEventType::SOURCE_DRM_INFO_UPDATE) {
@@ -1901,32 +1885,32 @@ void MediaDemuxer::OnEvent(const Plugins::PluginEvent &event)
         case PluginEventType::CLIENT_ERROR:
         case PluginEventType::SERVER_ERROR: {
             MEDIA_LOG_E("error code " PUBLIC_LOG_D32, MSERR_EXT_IO);
-            eventReceiver_->OnEvent({"demuxer_filter", EventType::EVENT_ERROR, MSERR_DATA_SOURCE_IO_ERROR});
+            eventReceiver_->OnEvent({ "demuxer_filter", EventType::EVENT_ERROR, MSERR_DATA_SOURCE_IO_ERROR });
             break;
         }
         case PluginEventType::BUFFERING_END: {
             MEDIA_LOG_D("OnEvent pause");
-            eventReceiver_->OnEvent({"demuxer_filter", EventType::BUFFERING_END, PAUSE});
+            eventReceiver_->OnEvent({ "demuxer_filter", EventType::BUFFERING_END, PAUSE });
             break;
         }
         case PluginEventType::BUFFERING_START: {
             MEDIA_LOG_D("OnEvent start");
-            eventReceiver_->OnEvent({"demuxer_filter", EventType::BUFFERING_START, START});
+            eventReceiver_->OnEvent({ "demuxer_filter", EventType::BUFFERING_START, START });
             break;
         }
         case PluginEventType::CACHED_DURATION: {
             MEDIA_LOG_D("OnEvent cached duration.");
-            eventReceiver_->OnEvent({"demuxer_filter", EventType::EVENT_CACHED_DURATION, event.param});
+            eventReceiver_->OnEvent({ "demuxer_filter", EventType::EVENT_CACHED_DURATION, event.param });
             break;
         }
         case PluginEventType::SOURCE_BITRATE_START: {
             MEDIA_LOG_D("OnEvent source bitrate start");
-            eventReceiver_->OnEvent({"demuxer_filter", EventType::EVENT_SOURCE_BITRATE_START, event.param});
+            eventReceiver_->OnEvent({ "demuxer_filter", EventType::EVENT_SOURCE_BITRATE_START, event.param });
             break;
         }
         case PluginEventType::EVENT_BUFFER_PROGRESS: {
             MEDIA_LOG_D("OnEvent percent update");
-            eventReceiver_->OnEvent({"demuxer_filter", EventType::EVENT_BUFFER_PROGRESS, event.param});
+            eventReceiver_->OnEvent({ "demuxer_filter", EventType::EVENT_BUFFER_PROGRESS, event.param });
             break;
         }
         default:
@@ -1941,11 +1925,10 @@ Status MediaDemuxer::OptimizeDecodeSlow(bool isDecodeOptimizationEnabled)
     return Status::OK;
 }
 
-Status MediaDemuxer::SetDecoderFramerateUpperLimit(int32_t decoderFramerateUpperLimit,
-    uint32_t trackId)
+Status MediaDemuxer::SetDecoderFramerateUpperLimit(int32_t decoderFramerateUpperLimit, uint32_t trackId)
 {
-    MEDIA_LOG_I("decoderFramerateUpperLimit = " PUBLIC_LOG_D32 " trackId = " PUBLIC_LOG_D32,
-        decoderFramerateUpperLimit, trackId);
+    MEDIA_LOG_I("decoderFramerateUpperLimit = " PUBLIC_LOG_D32 " trackId = " PUBLIC_LOG_D32, decoderFramerateUpperLimit,
+        trackId);
     FALSE_RETURN_V(trackId == videoTrackId_, Status::OK);
     FALSE_RETURN_V_MSG_E(decoderFramerateUpperLimit > 0, Status::ERROR_INVALID_PARAMETER,
         "SetDecoderFramerateUpperLimit failed, decoderFramerateUpperLimit <= 0");
@@ -1956,19 +1939,16 @@ Status MediaDemuxer::SetDecoderFramerateUpperLimit(int32_t decoderFramerateUpper
 Status MediaDemuxer::SetSpeed(float speed)
 {
     MEDIA_LOG_I("speed = " PUBLIC_LOG_F, speed);
-    FALSE_RETURN_V_MSG_E(speed > 0, Status::ERROR_INVALID_PARAMETER,
-        "SetSpeed failed, speed <= 0");
+    FALSE_RETURN_V_MSG_E(speed > 0, Status::ERROR_INVALID_PARAMETER, "SetSpeed failed, speed <= 0");
     speed_.store(speed);
     return Status::OK;
 }
 
 Status MediaDemuxer::SetFrameRate(double framerate, uint32_t trackId)
 {
-    MEDIA_LOG_I("framerate = " PUBLIC_LOG_F " trackId = " PUBLIC_LOG_D32,
-        framerate, trackId);
+    MEDIA_LOG_I("framerate = " PUBLIC_LOG_F " trackId = " PUBLIC_LOG_D32, framerate, trackId);
     FALSE_RETURN_V(trackId == videoTrackId_, Status::OK);
-    FALSE_RETURN_V_MSG_E(framerate > 0, Status::ERROR_INVALID_PARAMETER,
-        "SetFrameRate failed, framerate <= 0");
+    FALSE_RETURN_V_MSG_E(framerate > 0, Status::ERROR_INVALID_PARAMETER, "SetFrameRate failed, framerate <= 0");
     framerate_.store(framerate);
     return Status::OK;
 }
@@ -2033,9 +2013,9 @@ bool MediaDemuxer::IsBufferDroppable(std::shared_ptr<AVBuffer> sample, uint32_t 
         return false;
     }
 
-    MEDIA_LOG_D("drop buffer, framerate = " PUBLIC_LOG_F " speed = " PUBLIC_LOG_F " decodeUpLimit = "
-        PUBLIC_LOG_D32 " pts = " PUBLIC_LOG_U64, framerate_.load(), speed_.load(),
-        decoderFramerateUpperLimit_.load(), sample->pts_);
+    MEDIA_LOG_D("drop buffer, framerate = " PUBLIC_LOG_F " speed = " PUBLIC_LOG_F " decodeUpLimit = " PUBLIC_LOG_D32
+                " pts = " PUBLIC_LOG_U64,
+        framerate_.load(), speed_.load(), decoderFramerateUpperLimit_.load(), sample->pts_);
     return true;
 }
 
@@ -2044,7 +2024,7 @@ Status MediaDemuxer::DisableMediaTrack(Plugins::MediaType mediaType)
     disabledMediaTracks_.emplace(mediaType);
     return Status::OK;
 }
- 
+
 bool MediaDemuxer::IsTrackDisabled(Plugins::MediaType mediaType)
 {
     return !disabledMediaTracks_.empty() && disabledMediaTracks_.find(mediaType) != disabledMediaTracks_.end();
@@ -2064,14 +2044,13 @@ bool MediaDemuxer::CanAutoSelectBitRate()
 
 bool MediaDemuxer::IsRenderNextVideoFrameSupported()
 {
-    bool isDataSrcLiveStream = source_ != nullptr && source_->IsNeedPreDownload() &&
-        source_->GetSeekable() == Plugins::Seekable::UNSEEKABLE;
-    return videoTrackId_ != TRACK_ID_DUMMY && !IsTrackDisabled(Plugins::MediaType::VIDEO) &&
-        !isDataSrcLiveStream;
+    bool isDataSrcLiveStream =
+        source_ != nullptr && source_->IsNeedPreDownload() && source_->GetSeekable() == Plugins::Seekable::UNSEEKABLE;
+    return videoTrackId_ != TRACK_ID_DUMMY && !IsTrackDisabled(Plugins::MediaType::VIDEO) && !isDataSrcLiveStream;
 }
 
-Status MediaDemuxer::GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-    const uint64_t relativePresentationTimeUs, uint32_t &index)
+Status MediaDemuxer::GetIndexByRelativePresentationTimeUs(
+    const uint32_t trackIndex, const uint64_t relativePresentationTimeUs, uint32_t& index)
 {
     MEDIA_LOG_D("GetIndexByRelativePresentationTimeUs");
     FALSE_RETURN_V_MSG_E(demuxerPluginManager_ != nullptr, Status::ERROR_NULL_POINTER,
@@ -2087,8 +2066,8 @@ Status MediaDemuxer::GetIndexByRelativePresentationTimeUs(const uint32_t trackIn
     return ret;
 }
 
-Status MediaDemuxer::GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-    const uint32_t index, uint64_t &relativePresentationTimeUs)
+Status MediaDemuxer::GetRelativePresentationTimeUsByIndex(
+    const uint32_t trackIndex, const uint32_t index, uint64_t& relativePresentationTimeUs)
 {
     MEDIA_LOG_D("GetRelativePresentationTimeUsByIndex");
     FALSE_RETURN_V_MSG_E(demuxerPluginManager_ != nullptr, Status::ERROR_NULL_POINTER,

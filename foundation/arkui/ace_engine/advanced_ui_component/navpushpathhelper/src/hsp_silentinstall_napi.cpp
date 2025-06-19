@@ -77,22 +77,24 @@ napi_value HspSilentInstallNapi::SilentInstall(napi_env env, napi_callback_info 
     callbackData->env = env;
 
     auto successCallback = [callbackData]() {
-        uv_loop_s *loop = nullptr;
+        uv_loop_s* loop = nullptr;
         napi_get_uv_event_loop(callbackData->env, &loop);
-        uv_work_t *work = new (std::nothrow) uv_work_t;
-        work->data = reinterpret_cast<void *>(callbackData);
-        uv_queue_work(loop, work, [](uv_work_t *work) { (void)work; }, SendSuccessBackWork);
+        uv_work_t* work = new (std::nothrow) uv_work_t;
+        work->data = reinterpret_cast<void*>(callbackData);
+        uv_queue_work(
+            loop, work, [](uv_work_t* work) { (void)work; }, SendSuccessBackWork);
     };
 
     auto failCallback = [callbackData](int32_t errorCode, const std::string& errorMessage) {
         callbackData->errCode = errorCode;
         callbackData->errorMessage = errorMessage;
 
-        uv_loop_s *loop = nullptr;
+        uv_loop_s* loop = nullptr;
         napi_get_uv_event_loop(callbackData->env, &loop);
-        uv_work_t *work = new (std::nothrow) uv_work_t;
-        work->data = reinterpret_cast<void *>(callbackData);
-        uv_queue_work(loop, work, [](uv_work_t *work) { (void)work; }, SendFailBackWork);
+        uv_work_t* work = new (std::nothrow) uv_work_t;
+        work->data = reinterpret_cast<void*>(callbackData);
+        uv_queue_work(
+            loop, work, [](uv_work_t* work) { (void)work; }, SendFailBackWork);
     };
 
     HspSilentInstall::SilentInstall(moduleName, successCallback, failCallback);
@@ -115,12 +117,12 @@ napi_value HspSilentInstallNapi::getModuleName(napi_env env, napi_value args, st
     return nullptr;
 }
 
-void HspSilentInstallNapi::SendSuccessBackWork(uv_work_t *work, int statusIn)
+void HspSilentInstallNapi::SendSuccessBackWork(uv_work_t* work, int statusIn)
 {
     (void)statusIn;
     napi_status status;
     napi_handle_scope scope = nullptr;
-    CallbackData *callbackData = reinterpret_cast<CallbackData *>(work->data);
+    CallbackData* callbackData = reinterpret_cast<CallbackData*>(work->data);
     if (callbackData == nullptr) {
         TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendSuccessBackWork -> callbackData is null");
         return;
@@ -161,12 +163,12 @@ void HspSilentInstallNapi::SendSuccessBackWork(uv_work_t *work, int statusIn)
     }
 }
 
-void HspSilentInstallNapi::SendFailBackWork(uv_work_t *work, int statusIn)
+void HspSilentInstallNapi::SendFailBackWork(uv_work_t* work, int statusIn)
 {
     (void)statusIn;
     napi_status status;
     napi_handle_scope scope = nullptr;
-    CallbackData *callbackData = reinterpret_cast<CallbackData *>(work->data);
+    CallbackData* callbackData = reinterpret_cast<CallbackData*>(work->data);
     if (callbackData == nullptr) {
         TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "SendFailBackWork -> callbackData is null");
         return;
@@ -209,7 +211,7 @@ void HspSilentInstallNapi::SendFailBackWork(uv_work_t *work, int statusIn)
     }
 }
 
-napi_value HspSilentInstallNapi::CreateResultMessage(CallbackData *callbackData)
+napi_value HspSilentInstallNapi::CreateResultMessage(CallbackData* callbackData)
 {
     napi_status status;
     napi_value result = nullptr;
@@ -222,8 +224,7 @@ napi_value HspSilentInstallNapi::CreateResultMessage(CallbackData *callbackData)
     }
 
     napi_value message = nullptr;
-    status = napi_create_string_utf8(callbackData->env, callbackData->errorMessage.c_str(),
-        NAPI_AUTO_LENGTH, &message);
+    status = napi_create_string_utf8(callbackData->env, callbackData->errorMessage.c_str(), NAPI_AUTO_LENGTH, &message);
     if (status != napi_ok) {
         TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "CreateResultMessage -> napi_create_string_utf8 error");
         return result;
@@ -249,4 +250,4 @@ napi_value HspSilentInstallNapi::CreateResultMessage(CallbackData *callbackData)
     }
     return businessError;
 }
-}
+} // namespace OHOS::NavPushPathHelper

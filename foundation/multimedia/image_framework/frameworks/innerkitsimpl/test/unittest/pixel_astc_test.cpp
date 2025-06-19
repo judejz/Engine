@@ -23,7 +23,6 @@
 #include "pixel_astc.h"
 #include "pixel_convert_adapter.h"
 
-
 using namespace testing::ext;
 using namespace OHOS::Media;
 namespace OHOS {
@@ -38,9 +37,8 @@ constexpr uint8_t ASTC_2TH_BYTES = 16;
 constexpr uint8_t MASKBITS_FOR_8BIT = 255;
 constexpr uint8_t ASTC_PER_BLOCK_BYTES = 16;
 
-constexpr uint8_t ASTC_BLOCK4X4_FIT_SUT_ASTC_EXAMPLE0[ASTC_PER_BLOCK_BYTES] = {
-    0x43, 0x80, 0xE9, 0xE8, 0xFA, 0xFC, 0x14, 0x17, 0xFF, 0xFF, 0x81, 0x42, 0x12, 0x5A, 0xD4, 0xE9
-};
+constexpr uint8_t ASTC_BLOCK4X4_FIT_SUT_ASTC_EXAMPLE0[ASTC_PER_BLOCK_BYTES] = { 0x43, 0x80, 0xE9, 0xE8, 0xFA, 0xFC,
+    0x14, 0x17, 0xFF, 0xFF, 0x81, 0x42, 0x12, 0x5A, 0xD4, 0xE9 };
 
 class PixelAstcTest : public testing::Test {
 public:
@@ -95,7 +93,7 @@ static void ConstructPixelAstc(std::unique_ptr<PixelMap>& pixelMap, uint8_t** da
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
-    size_t width = 256; // ASTC width
+    size_t width = 256;  // ASTC width
     size_t height = 256; // ASTC height
     // 4 means ASTC compression format is 4x4
     size_t blockNum = ((width + 4 - 1) / 4) * ((height + 4 - 1) / 4);
@@ -341,7 +339,6 @@ HWTEST_F(PixelAstcTest, PixelAstcTest009, TestSize.Level3)
     GTEST_LOG_(INFO) << "PixelAstcTest: PixelAstcTest009 end";
 }
 
-
 /**
  * @tc.name: PixelAstcTest010
  * @tc.desc: PixelAstc GetARGB32ColorG
@@ -563,7 +560,7 @@ HWTEST_F(PixelAstcTest, PixelAstcTest020, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelAstc = std::unique_ptr<PixelMap>();
     uint8_t* data = nullptr;
     ConstructPixelAstc(pixelAstc, &data);
-    uint8_t *source = nullptr;
+    uint8_t* source = nullptr;
     const uint64_t bufferSize = 0;
     const uint32_t offset = 0;
     const uint32_t stride = 0;
@@ -607,7 +604,7 @@ HWTEST_F(PixelAstcTest, PixelAstcTest022, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelAstc = std::unique_ptr<PixelMap>();
     uint8_t* data = nullptr;
     ConstructPixelAstc(pixelAstc, &data);
-    uint8_t *source = nullptr;
+    uint8_t* source = nullptr;
     const uint64_t bufferSize = 0;
     uint32_t ret = pixelAstc->WritePixels(source, bufferSize);
     EXPECT_EQ(ERR_IMAGE_INVALID_PARAMETER, ret);
@@ -693,5 +690,5 @@ HWTEST_F(PixelAstcTest, PixelAstcTest026, TestSize.Level3)
     }
     GTEST_LOG_(INFO) << "PixelAstcTest: PixelAstcTest026 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

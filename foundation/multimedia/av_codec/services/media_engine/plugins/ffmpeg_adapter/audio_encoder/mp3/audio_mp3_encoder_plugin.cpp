@@ -28,7 +28,7 @@ using namespace OHOS::Media::Plugins;
 using namespace Mp3;
 using namespace std;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioMp3EncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioMp3EncoderPlugin" };
 constexpr int32_t ONE_CHANNEL = 1;
 constexpr int32_t TWO_CHANNELS = 2;
 constexpr int32_t SUPPORT_SAMPLE_RATE = 9;
@@ -41,18 +41,17 @@ constexpr int32_t BIT_RATE_64000 = 64000;
 constexpr int32_t BIT_RATE_160000 = 160000;
 
 constexpr int32_t OUTPUT_BUFFER_SIZE_DEFAULT = 4096;
-constexpr int32_t LAME_BUFFER_SIZE_DEFAULT = 8640;         // 1152*1.25+7200=8640
-constexpr int32_t LAME_INPUT_BUFFER_SIZE_ONE_CHAN = 2304;  // 1152*2=2304
-constexpr int32_t LAME_INPUT_BUFFER_SIZE_TWO_CHAN = 4608;  // 1152*2*2=4608
-constexpr int32_t INPUT_BUFFER_SIZE_DEFAULT = 5120;        // 1152*2*2=4608
+constexpr int32_t LAME_BUFFER_SIZE_DEFAULT = 8640;        // 1152*1.25+7200=8640
+constexpr int32_t LAME_INPUT_BUFFER_SIZE_ONE_CHAN = 2304; // 1152*2=2304
+constexpr int32_t LAME_INPUT_BUFFER_SIZE_TWO_CHAN = 4608; // 1152*2*2=4608
+constexpr int32_t INPUT_BUFFER_SIZE_DEFAULT = 5120;       // 1152*2*2=4608
 
 constexpr int32_t BUFFER_FLAG_EOS = 0x00000001;
 
-constexpr int32_t BIT_RATE_PICK[SUPPORT_BIT_RATE] = {8000, 16000, 32000, 40000, 48000, 56000,
-                                                     64000, 80000, 96000, 112000, 128000, 160000,
-                                                     192000, 224000, 256000, 320000};
-constexpr int32_t SAMPLE_RATE_PICK[SUPPORT_SAMPLE_RATE] = {8000, 11025, 12000, 16000, 22050,
-                                                           24000, 32000, 44100, 48000};
+constexpr int32_t BIT_RATE_PICK[SUPPORT_BIT_RATE] = { 8000, 16000, 32000, 40000, 48000, 56000, 64000, 80000, 96000,
+    112000, 128000, 160000, 192000, 224000, 256000, 320000 };
+constexpr int32_t SAMPLE_RATE_PICK[SUPPORT_SAMPLE_RATE] = { 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100,
+    48000 };
 constexpr int32_t DEFAULT_COMPRESSION_LEVEL = 5;
 
 Status RegisterAudioEncoderPlugins(const std::shared_ptr<Register>& reg)
@@ -60,7 +59,7 @@ Status RegisterAudioEncoderPlugins(const std::shared_ptr<Register>& reg)
     CodecPluginDef definition;
     definition.name = std::string(OHOS::MediaAVCodec::AVCodecCodecName::AUDIO_ENCODER_MP3_NAME);
     definition.pluginType = PluginType::AUDIO_ENCODER;
-    definition.rank = 100;  // 100
+    definition.rank = 100; // 100
     definition.SetCreator([](const std::string& name) -> std::shared_ptr<CodecPlugin> {
         return std::make_shared<AudioMp3EncoderPlugin>(name);
     });
@@ -83,7 +82,7 @@ Status RegisterAudioEncoderPlugins(const std::shared_ptr<Register>& reg)
 void UnRegisterAudioEncoderPlugin() {}
 
 PLUGIN_DEFINITION(Mp3AudioEncoder, LicenseType::APACHE_V2, RegisterAudioEncoderPlugins, UnRegisterAudioEncoderPlugin);
-}  // namespace
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -95,20 +94,13 @@ struct AudioMp3EncoderPlugin::LameInfo {
 };
 
 AudioMp3EncoderPlugin::AudioMp3EncoderPlugin(const std::string& name)
-    : CodecPlugin(std::move(name)),
-      audioSampleFormat_(AudioSampleFormat::SAMPLE_S16LE),
-      lameInitFlag(0),
-      channels_(ONE_CHANNEL),
-      bitrate_(0),
-      pts_(0),
-      sampleRate_(SUPPORT_SAMPLE_RATE),
-      maxInputSize_(INPUT_BUFFER_SIZE_DEFAULT),
-      maxOutputSize_(OUTPUT_BUFFER_SIZE_DEFAULT),
-      outputSize_(0)
+    : CodecPlugin(std::move(name)), audioSampleFormat_(AudioSampleFormat::SAMPLE_S16LE), lameInitFlag(0),
+      channels_(ONE_CHANNEL), bitrate_(0), pts_(0), sampleRate_(SUPPORT_SAMPLE_RATE),
+      maxInputSize_(INPUT_BUFFER_SIZE_DEFAULT), maxOutputSize_(OUTPUT_BUFFER_SIZE_DEFAULT), outputSize_(0)
 {
     std::lock_guard<std::mutex> lock(avMutex_);
 
-    lameMp3Buffer = std::make_unique<unsigned char []>(LAME_BUFFER_SIZE_DEFAULT);
+    lameMp3Buffer = std::make_unique<unsigned char[]>(LAME_BUFFER_SIZE_DEFAULT);
     lameInfo = std::make_unique<LameInfo>();
 }
 
@@ -199,12 +191,13 @@ Status AudioMp3EncoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer>& 
     if ((channels_ == ONE_CHANNEL && inputSize > LAME_INPUT_BUFFER_SIZE_ONE_CHAN) ||
         (channels_ == TWO_CHANNELS && inputSize > LAME_INPUT_BUFFER_SIZE_TWO_CHAN)) {
         AVCODEC_LOGE("SendBuffer size > max InputBufferSize(1 channel: 2304bytes; 2 channels: 4608bytes)\
-            size: %{public}d", inputSize);
+            size: %{public}d",
+            inputSize);
         return Status::ERROR_UNKNOWN;
     }
     if (inputSize > memory->GetCapacity()) {
-        AVCODEC_LOGE("send input buffer is > allocate size. size : %{public}d, allocate size : %{public}d",
-                     inputSize, memory->GetCapacity());
+        AVCODEC_LOGE("send input buffer is > allocate size. size : %{public}d, allocate size : %{public}d", inputSize,
+            memory->GetCapacity());
         return Status::ERROR_UNKNOWN;
     }
     std::lock_guard<std::mutex> lock(avMutex_);
@@ -218,10 +211,10 @@ Status AudioMp3EncoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer>& 
     if (sampleNumTmp > 0) {
         if (channels_ == 1) { // 1:mono
             outputSize = lame_encode_buffer(lameInfo->gfp, inputPcmBuffer, inputPcmBuffer, sampleNum,
-                                            lameMp3Buffer.get(), LAME_BUFFER_SIZE_DEFAULT);
+                lameMp3Buffer.get(), LAME_BUFFER_SIZE_DEFAULT);
         } else {
             outputSize = lame_encode_buffer_interleaved(lameInfo->gfp, reinterpret_cast<short*>(lamePcmBuffer),
-                                                        sampleNumTmp, lameMp3Buffer.get(), LAME_BUFFER_SIZE_DEFAULT);
+                sampleNumTmp, lameMp3Buffer.get(), LAME_BUFFER_SIZE_DEFAULT);
         }
     } else if (sampleNumTmp == 0) {
         outputSize = lame_encode_flush(lameInfo->gfp, lameMp3Buffer.get(), LAME_BUFFER_SIZE_DEFAULT);
@@ -399,7 +392,7 @@ Status AudioMp3EncoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuf
     return Status::OK;
 }
 
-}  // namespace Mp3
-}  // namespace Plugins
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Mp3
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

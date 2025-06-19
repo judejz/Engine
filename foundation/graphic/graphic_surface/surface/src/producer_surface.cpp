@@ -53,8 +53,8 @@ ProducerSurface::ProducerSurface(sptr<IBufferProducer>& producer)
     windowConfig_.height = initInfo_.height;
     windowConfig_.usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_MEM_DMA;
     windowConfig_.format = GRAPHIC_PIXEL_FMT_RGBA_8888;
-    windowConfig_.strideAlignment = 8;     // default stride is 8
-    windowConfig_.timeout = 3000;          // default timeout is 3000 ms
+    windowConfig_.strideAlignment = 8; // default stride is 8
+    windowConfig_.timeout = 3000;      // default timeout is 3000 ms
     windowConfig_.colorGamut = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
     windowConfig_.transform = GraphicTransformType::GRAPHIC_ROTATE_NONE;
     BLOGND("ProducerSurface ctor");
@@ -98,8 +98,7 @@ sptr<IBufferProducer> ProducerSurface::GetProducer() const
     return producer_;
 }
 
-GSError ProducerSurface::RequestBuffer(sptr<SurfaceBuffer>& buffer,
-                                       sptr<SyncFence>& fence, BufferRequestConfig& config)
+GSError ProducerSurface::RequestBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, BufferRequestConfig& config)
 {
     if (producer_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -170,8 +169,8 @@ GSError ProducerSurface::SetMetadataValve(sptr<SurfaceBuffer>& buffer)
     return ret;
 }
 
-GSError ProducerSurface::AddCacheLocked(sptr<BufferExtraData>& bedataimpl,
-    IBufferProducer::RequestBufferReturnValue& retval, BufferRequestConfig& config)
+GSError ProducerSurface::AddCacheLocked(
+    sptr<BufferExtraData>& bedataimpl, IBufferProducer::RequestBufferReturnValue& retval, BufferRequestConfig& config)
 {
     if (isDisconnected_) {
         isDisconnected_ = false;
@@ -205,8 +204,8 @@ GSError ProducerSurface::AddCacheLocked(sptr<BufferExtraData>& bedataimpl,
     return SURFACE_ERROR_OK;
 }
 
-GSError ProducerSurface::RequestBuffers(std::vector<sptr<SurfaceBuffer>>& buffers,
-    std::vector<sptr<SyncFence>>& fences, BufferRequestConfig& config)
+GSError ProducerSurface::RequestBuffers(
+    std::vector<sptr<SurfaceBuffer>>& buffers, std::vector<sptr<SyncFence>>& fences, BufferRequestConfig& config)
 {
     if (producer_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -232,8 +231,8 @@ GSError ProducerSurface::RequestBuffers(std::vector<sptr<SurfaceBuffer>>& buffer
     return GSERROR_OK;
 }
 
-GSError ProducerSurface::FlushBuffer(sptr<SurfaceBuffer>& buffer,
-                                     const sptr<SyncFence>& fence, BufferFlushConfig& config)
+GSError ProducerSurface::FlushBuffer(
+    sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence, BufferFlushConfig& config)
 {
     BufferFlushConfigWithDamages configWithDamages;
     configWithDamages.damages.push_back(config.damage);
@@ -241,8 +240,8 @@ GSError ProducerSurface::FlushBuffer(sptr<SurfaceBuffer>& buffer,
     return FlushBuffer(buffer, fence, configWithDamages);
 }
 
-GSError ProducerSurface::FlushBuffer(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence,
-                                     BufferFlushConfigWithDamages& config)
+GSError ProducerSurface::FlushBuffer(
+    sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence, BufferFlushConfigWithDamages& config)
 {
     if (buffer == nullptr || fence == nullptr || producer_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -288,8 +287,8 @@ GSError ProducerSurface::FlushBuffers(const std::vector<sptr<SurfaceBuffer>>& bu
     return ret;
 }
 
-GSError ProducerSurface::GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer,
-    sptr<SyncFence>& fence, float matrix[16], bool isUseNewMatrix)
+GSError ProducerSurface::GetLastFlushedBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16], bool isUseNewMatrix)
 {
     if (producer_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -297,8 +296,8 @@ GSError ProducerSurface::GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer,
     return producer_->GetLastFlushedBuffer(buffer, fence, matrix, isUseNewMatrix);
 }
 
-GSError ProducerSurface::AcquireBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence,
-                                       int64_t &timestamp, Rect &damage)
+GSError ProducerSurface::AcquireBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, int64_t& timestamp, Rect& damage)
 {
     return GSERROR_NOT_SUPPORT;
 }
@@ -307,8 +306,7 @@ GSError ProducerSurface::ReleaseBuffer(sptr<SurfaceBuffer>& buffer, const sptr<S
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ProducerSurface::RequestBuffer(sptr<SurfaceBuffer>& buffer,
-    int32_t& fence, BufferRequestConfig& config)
+GSError ProducerSurface::RequestBuffer(sptr<SurfaceBuffer>& buffer, int32_t& fence, BufferRequestConfig& config)
 {
     sptr<SyncFence> syncFence = SyncFence::INVALID_FENCE;
     auto ret = RequestBuffer(buffer, syncFence, config);
@@ -333,16 +331,14 @@ GSError ProducerSurface::CancelBuffer(sptr<SurfaceBuffer>& buffer)
     return producer_->CancelBuffer(buffer->GetSeqNum(), bedata);
 }
 
-GSError ProducerSurface::FlushBuffer(sptr<SurfaceBuffer>& buffer,
-    int32_t fence, BufferFlushConfig& config)
+GSError ProducerSurface::FlushBuffer(sptr<SurfaceBuffer>& buffer, int32_t fence, BufferFlushConfig& config)
 {
     // fence need close?
     sptr<SyncFence> syncFence = new SyncFence(fence);
     return FlushBuffer(buffer, syncFence, config);
 }
 
-GSError ProducerSurface::AcquireBuffer(sptr<SurfaceBuffer>& buffer, int32_t &fence,
-    int64_t &timestamp, Rect &damage)
+GSError ProducerSurface::AcquireBuffer(sptr<SurfaceBuffer>& buffer, int32_t& fence, int64_t& timestamp, Rect& damage)
 {
     return GSERROR_NOT_SUPPORT;
 }
@@ -430,8 +426,8 @@ GSError ProducerSurface::RegisterSurfaceDelegator(sptr<IRemoteObject> client)
     surfaceDelegator->SetSurface(this);
     wpPSurfaceDelegator_ = surfaceDelegator;
 
-    auto releaseBufferCallBack = [weakThis = wptr(this)] (const sptr<SurfaceBuffer>& buffer,
-        const sptr<SyncFence>& fence) -> GSError {
+    auto releaseBufferCallBack = [weakThis = wptr(this)](
+                                     const sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence) -> GSError {
         auto pSurface = weakThis.promote();
         if (pSurface == nullptr) {
             BLOGE("releaseBuffer failed, pSurface already destory");
@@ -616,7 +612,7 @@ GSError ProducerSurface::RegisterConsumerListener(sptr<IBufferConsumerListener>&
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ProducerSurface::RegisterConsumerListener(IBufferConsumerListenerClazz *listener)
+GSError ProducerSurface::RegisterConsumerListener(IBufferConsumerListenerClazz* listener)
 {
     return GSERROR_NOT_SUPPORT;
 }
@@ -774,8 +770,8 @@ GraphicTransformType ProducerSurface::GetTransform() const
     return transform;
 }
 
-GSError ProducerSurface::IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo>& infos,
-                                          std::vector<bool>& supporteds)
+GSError ProducerSurface::IsSupportedAlloc(
+    const std::vector<BufferVerifyAllocInfo>& infos, std::vector<bool>& supporteds)
 {
     if (producer_ == nullptr || infos.size() == 0 || infos.size() != supporteds.size()) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -860,8 +856,8 @@ GSError ProducerSurface::SetMetaData(uint32_t sequence, const std::vector<Graphi
     return producer_->SetMetaData(sequence, metaData);
 }
 
-GSError ProducerSurface::SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key,
-                                        const std::vector<uint8_t>& metaData)
+GSError ProducerSurface::SetMetaDataSet(
+    uint32_t sequence, GraphicHDRMetadataKey key, const std::vector<uint8_t>& metaData)
 {
     if (producer_ == nullptr || key < GraphicHDRMetadataKey::GRAPHIC_MATAKEY_RED_PRIMARY_X ||
         key > GraphicHDRMetadataKey::GRAPHIC_MATAKEY_HDR_VIVID || metaData.size() == 0) {
@@ -870,23 +866,23 @@ GSError ProducerSurface::SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey
     return producer_->SetMetaDataSet(sequence, key, metaData);
 }
 
-GSError ProducerSurface::QueryMetaDataType(uint32_t sequence, HDRMetaDataType &type) const
+GSError ProducerSurface::QueryMetaDataType(uint32_t sequence, HDRMetaDataType& type) const
 {
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ProducerSurface::GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData> &metaData) const
+GSError ProducerSurface::GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData>& metaData) const
 {
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ProducerSurface::GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey &key,
-                                        std::vector<uint8_t> &metaData) const
+GSError ProducerSurface::GetMetaDataSet(
+    uint32_t sequence, GraphicHDRMetadataKey& key, std::vector<uint8_t>& metaData) const
 {
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ProducerSurface::SetTunnelHandle(const GraphicExtDataHandle *handle)
+GSError ProducerSurface::SetTunnelHandle(const GraphicExtDataHandle* handle)
 {
     if (producer_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -900,13 +896,12 @@ sptr<SurfaceTunnelHandle> ProducerSurface::GetTunnelHandle() const
     return nullptr;
 }
 
-GSError ProducerSurface::SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp &timestamp)
+GSError ProducerSurface::SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp& timestamp)
 {
     return GSERROR_NOT_SUPPORT;
 }
 
-GSError ProducerSurface::GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type,
-                                             int64_t& time) const
+GSError ProducerSurface::GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t& time) const
 {
     if (producer_ == nullptr || type <= GraphicPresentTimestampType::GRAPHIC_DISPLAY_PTS_UNSUPPORTED ||
         type > GraphicPresentTimestampType::GRAPHIC_DISPLAY_PTS_TIMESTAMP) {
@@ -942,7 +937,7 @@ sptr<NativeSurface> ProducerSurface::GetNativeSurface()
 
 GSError ProducerSurface::SetWptrNativeWindowToPSurface(void* nativeWindow)
 {
-    NativeWindow *nw = reinterpret_cast<NativeWindow *>(nativeWindow);
+    NativeWindow* nw = reinterpret_cast<NativeWindow*>(nativeWindow);
     std::lock_guard<std::mutex> lockGuard(mutex_);
     wpNativeWindow_ = nw;
     return GSERROR_OK;
@@ -996,8 +991,8 @@ GSError ProducerSurface::SetSdrWhitePointBrightness(float brightness)
     return producer_->SetSdrWhitePointBrightness(brightness);
 }
 
-GSError ProducerSurface::AcquireLastFlushedBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence,
-    float matrix[16], uint32_t matrixSize, bool isUseNewMatrix)
+GSError ProducerSurface::AcquireLastFlushedBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16], uint32_t matrixSize, bool isUseNewMatrix)
 {
     if (producer_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;

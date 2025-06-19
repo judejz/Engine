@@ -31,26 +31,20 @@ const std::string MEDIA_ROOT = "file:///data/test/media/";
 const std::string VIDEO_FILE1 = MEDIA_ROOT + "camera_info_parser.mp4";
 const std::string BUNDLE_NAME_FIRST = "com";
 const std::string BUNDLE_NAME_SECOND = "wei.hmos.photos";
-void SourceUnitTest::SetUpTestCase(void)
-{
-}
+void SourceUnitTest::SetUpTestCase(void) {}
 
-void SourceUnitTest::TearDownTestCase(void)
-{
-}
+void SourceUnitTest::TearDownTestCase(void) {}
 
 void SourceUnitTest::SetUp(void)
 {
     source_ = std::make_shared<Source>();
 }
 
-void SourceUnitTest::TearDown(void)
-{
-}
+void SourceUnitTest::TearDown(void) {}
 
 class SourceCallback : public Plugins::Callback {
 public:
-    void OnEvent(const Plugins::PluginEvent &event) override
+    void OnEvent(const Plugins::PluginEvent& event) override
     {
         (void)event;
     }
@@ -95,7 +89,7 @@ HWTEST_F(SourceUnitTest, Source_SetBundleName_0200, TestSize.Level1)
 {
     std::shared_ptr<MediaSource> mediaSource = std::make_shared<MediaSource>(VIDEO_FILE1);
     EXPECT_EQ(Status::OK, source_->SetSource(mediaSource));
-    source_->SetBundleName(BUNDLE_NAME_FIRST+BUNDLE_NAME_SECOND);
+    source_->SetBundleName(BUNDLE_NAME_FIRST + BUNDLE_NAME_SECOND);
     EXPECT_EQ(Status::OK, source_->Prepare());
     EXPECT_EQ(Status::OK, source_->Start());
     uint32_t time = 1; // 1 sleep

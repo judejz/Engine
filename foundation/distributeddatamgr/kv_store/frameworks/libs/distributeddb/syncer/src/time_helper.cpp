@@ -47,7 +47,7 @@ Timestamp TimeHelper::GetSysCurrentTime()
     return (curTime * TO_100_NS) + currentIncCount_; // Currently Timestamp is uint64_t
 }
 
-int TimeHelper::GetSysCurrentRawTime(uint64_t &curTime)
+int TimeHelper::GetSysCurrentRawTime(uint64_t& curTime)
 {
     int errCode = OS::GetCurrentSysTimeInMicrosecond(curTime);
     if (errCode != 0) {
@@ -61,11 +61,7 @@ int TimeHelper::GetSysCurrentRawTime(uint64_t &curTime)
     return E_OK;
 }
 
-TimeHelper::TimeHelper()
-    : storage_(nullptr),
-      metadata_(nullptr)
-{
-}
+TimeHelper::TimeHelper() : storage_(nullptr), metadata_(nullptr) {}
 
 TimeHelper::~TimeHelper()
 {
@@ -73,7 +69,7 @@ TimeHelper::~TimeHelper()
     storage_ = nullptr;
 }
 
-int TimeHelper::Initialize(const ISyncInterface *inStorage, const std::shared_ptr<Metadata> &inMetadata)
+int TimeHelper::Initialize(const ISyncInterface* inStorage, const std::shared_ptr<Metadata>& inMetadata)
 {
     if ((inStorage == nullptr) || (inMetadata == nullptr)) {
         return -E_INVALID_ARGS;
@@ -139,7 +135,7 @@ int TimeHelper::SaveLocalTimeOffset(TimeOffset offset)
     return metadata_->SaveLocalTimeOffset(offset);
 }
 
-void TimeHelper::SetSendConfig(const std::string &dstTarget, bool nonBlock, uint32_t timeout, SendConfig &sendConf)
+void TimeHelper::SetSendConfig(const std::string& dstTarget, bool nonBlock, uint32_t timeout, SendConfig& sendConf)
 {
     SetSendConfigParam(storage_->GetDbProperties(), dstTarget, false, SEND_TIME_OUT, sendConf);
 }

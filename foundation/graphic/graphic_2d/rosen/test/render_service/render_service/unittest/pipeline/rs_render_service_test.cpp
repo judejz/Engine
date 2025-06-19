@@ -20,7 +20,6 @@
 using namespace testing;
 using namespace testing::ext;
 
-
 namespace OHOS::Rosen {
 class RSRenderServiceUnitTest : public testing::Test {
 public:

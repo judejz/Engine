@@ -250,9 +250,7 @@ void WrapLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     contentList_.clear();
 }
 
-void WrapLayoutAlgorithm::HandleDialogStretch()
-{
-}
+void WrapLayoutAlgorithm::HandleDialogStretch() {}
 
 void WrapLayoutAlgorithm::PerformLayoutInitialize(const RefPtr<LayoutProperty>& layoutProp)
 {

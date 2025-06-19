@@ -22,14 +22,14 @@ namespace OHOS::Ace::NG {
 constexpr bool DEFAULT_ROW_SPLIT_RESIZABLE = false;
 void SetRowSplitResizable(ArkUINodeHandle node, ArkUI_Bool resizable)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LinearSplitModelNG::SetResizable(frameNode, NG::SplitType::ROW_SPLIT, resizable);
 }
 
 void ResetRowSplitResizable(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LinearSplitModelNG::SetResizable(frameNode, NG::SplitType::ROW_SPLIT, DEFAULT_ROW_SPLIT_RESIZABLE);
 }
@@ -46,5 +46,5 @@ const CJUIRowSplitModifier* GetCJUIRowSplitModifier()
     static const CJUIRowSplitModifier modifier = { SetRowSplitResizable, ResetRowSplitResizable };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

@@ -78,27 +78,28 @@ public:
         }
         json->PutExtAttr("selectedBackgroundColor",
             propSelectedBackgroundColor_.value_or(Color::WHITE).ColorToString().c_str(), filter);
-        json->PutExtAttr("popupBackground",
-            propPopupBackground_.value_or(Color::WHITE).ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "popupBackground", propPopupBackground_.value_or(Color::WHITE).ColorToString().c_str(), filter);
         auto pipeline = PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(pipeline);
         auto indexerTheme = pipeline->GetTheme<IndexerTheme>();
         CHECK_NULL_VOID(indexerTheme);
-        json->PutExtAttr("popupSelectedColor", propPopupSelectedColor_.
-            value_or(indexerTheme->GetPopupSelectedTextColor()).ColorToString().c_str(), filter);
-        json->PutExtAttr("popupUnselectedColor", propPopupUnselectedColor_.
-            value_or(indexerTheme->GetPopupUnselectedTextColor()).ColorToString().c_str(), filter);
-        json->PutExtAttr("popupItemBackground", propPopupItemBackground_.
-            value_or(indexerTheme->GetPopupBackgroundColor()).ColorToString().c_str(), filter);
+        json->PutExtAttr("popupSelectedColor",
+            propPopupSelectedColor_.value_or(indexerTheme->GetPopupSelectedTextColor()).ColorToString().c_str(),
+            filter);
+        json->PutExtAttr("popupUnselectedColor",
+            propPopupUnselectedColor_.value_or(indexerTheme->GetPopupUnselectedTextColor()).ColorToString().c_str(),
+            filter);
+        json->PutExtAttr("popupItemBackground",
+            propPopupItemBackground_.value_or(indexerTheme->GetPopupBackgroundColor()).ColorToString().c_str(), filter);
         if (propPopupBorderRadius_.has_value()) {
             json->PutExtAttr("popupBorderRadius", propPopupBorderRadius_.value().ToString().c_str(), filter);
         } else {
-            json->PutExtAttr("popupBorderRadius",
-                Dimension(NG::BUBBLE_RADIUS, DimensionUnit::VP).ToString().c_str(), filter);
+            json->PutExtAttr(
+                "popupBorderRadius", Dimension(NG::BUBBLE_RADIUS, DimensionUnit::VP).ToString().c_str(), filter);
         }
         if (propPopupItemBorderRadius_.has_value()) {
-            json->PutExtAttr("popupItemBorderRadius",
-                propPopupItemBorderRadius_.value().ToString().c_str(), filter);
+            json->PutExtAttr("popupItemBorderRadius", propPopupItemBorderRadius_.value().ToString().c_str(), filter);
         } else {
             json->PutExtAttr("popupItemBorderRadius",
                 Dimension(NG::BUBBLE_ITEM_RADIUS, DimensionUnit::VP).ToString().c_str(), filter);
@@ -123,10 +124,11 @@ public:
         }
         auto jsonValue = JsonUtil::Create(true);
         blurStyleOption.ToJsonValue(jsonValue, filter);
-        json->PutExtAttr("popupBackgroundBlurStyle",
-            jsonValue->GetValue("backgroundBlurStyle")->GetValue("value"), filter);
-        json->PutExtAttr("popupTitleBackground", propPopupTitleBackground_.
-            value_or(indexerTheme->GetPopupTitleBackground()).ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "popupBackgroundBlurStyle", jsonValue->GetValue("backgroundBlurStyle")->GetValue("value"), filter);
+        json->PutExtAttr("popupTitleBackground",
+            propPopupTitleBackground_.value_or(indexerTheme->GetPopupTitleBackground()).ColorToString().c_str(),
+            filter);
     }
 
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PopupSelectedColor, Color, PROPERTY_UPDATE_RENDER);

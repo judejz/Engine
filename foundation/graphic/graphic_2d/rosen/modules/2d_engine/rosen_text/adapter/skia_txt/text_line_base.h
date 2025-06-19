@@ -32,7 +32,7 @@ public:
     size_t GetGlyphCount() const override;
     std::vector<std::unique_ptr<Run>> GetGlyphRuns() const override;
     Boundary GetTextRange() const override;
-    void Paint(Drawing::Canvas *canvas, double x, double y) override;
+    void Paint(Drawing::Canvas* canvas, double x, double y) override;
 
 private:
     std::unique_ptr<SPText::TextLineBase> textlinebase_ = nullptr;

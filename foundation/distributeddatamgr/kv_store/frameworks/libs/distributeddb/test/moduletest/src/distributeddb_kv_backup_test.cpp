@@ -46,18 +46,19 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
-KvStoreDelegate *g_kvBackupDelegate = nullptr; // the delegate used in this suit.
-KvStoreDelegateManager *g_manager = nullptr;
+KvStoreDelegate* g_kvBackupDelegate = nullptr; // the delegate used in this suit.
+KvStoreDelegateManager* g_manager = nullptr;
 DistributedDB::CipherPassword g_passwd1;
 DistributedDB::CipherPassword g_passwd2;
 DistributedDB::CipherPassword g_filePasswd1;
 DistributedDB::CipherPassword g_filePasswd2;
 void DistributeddbKvBackupTest::SetUpTestCase(void)
 {
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     manager->SetProcessLabel("MST", "GetDevicesID");
     manager->SetProcessCommunicator(std::make_shared<ProcessCommunicatorTestStub>());
@@ -69,18 +70,16 @@ void DistributeddbKvBackupTest::SetUpTestCase(void)
     (void)g_filePasswd2.SetValue(FILE_PASSWD_VECTOR_2.data(), FILE_PASSWD_VECTOR_2.size());
 }
 
-void DistributeddbKvBackupTest::TearDownTestCase(void)
-{
-}
+void DistributeddbKvBackupTest::TearDownTestCase(void) {}
 
 void DistributeddbKvBackupTest::SetUp(void)
 {
     const std::string exportPath = DIRECTOR + "export";
     RemoveDatabaseDirectory(exportPath);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -222,7 +221,7 @@ HWTEST_F(DistributeddbKvBackupTest, ExportTest003, TestSize.Level3)
     std::mutex count;
     {
         std::unique_lock<std::mutex> lck(count);
-        g_kvBackupVar.wait(lck, [&]{return exportFlag;});
+        g_kvBackupVar.wait(lck, [&] { return exportFlag; });
     }
     CheckFileNumber(exportPath, fileCount);
     EXPECT_EQ(fileCount, 1); // the number of files is 1.
@@ -249,7 +248,7 @@ HWTEST_F(DistributeddbKvBackupTest, ExportTest003, TestSize.Level3)
     EXPECT_EQ(g_kvBackupDelegate->Rollback(), OK);
     {
         std::unique_lock<std::mutex> lck(count);
-        g_kvBackupVar.wait(lck, [&]{return exportFlag;});
+        g_kvBackupVar.wait(lck, [&] { return exportFlag; });
     }
     CheckFileNumber(exportPath, fileCount);
     EXPECT_EQ(fileCount, 2); // the number of files is 2.
@@ -307,7 +306,7 @@ HWTEST_F(DistributeddbKvBackupTest, ExportTest004, TestSize.Level2)
 
     std::mutex count;
     std::unique_lock<std::mutex> lck(count);
-    g_kvBackupVar.wait(lck, [&]{return importFlag;});
+    g_kvBackupVar.wait(lck, [&] { return importFlag; });
     RemoveDir(exportPath);
 }
 
@@ -358,7 +357,7 @@ HWTEST_F(DistributeddbKvBackupTest, ExportTest005, TestSize.Level2)
 
     std::mutex count;
     std::unique_lock<std::mutex> lck(count);
-    g_kvBackupVar.wait(lck, [&]{return rekeyFlag;});
+    g_kvBackupVar.wait(lck, [&] { return rekeyFlag; });
     RemoveDir(exportPath);
 }
 
@@ -403,7 +402,7 @@ HWTEST_F(DistributeddbKvBackupTest, ExportTest006, TestSize.Level2)
 
     std::mutex count;
     std::unique_lock<std::mutex> lck(count);
-    g_kvBackupVar.wait(lck, [&]{return exportFlag;});
+    g_kvBackupVar.wait(lck, [&] { return exportFlag; });
     CheckFileNumber(exportPath, fileCount);
     EXPECT_EQ(fileCount, 2); // the file number is 2.
     RemoveDir(exportPath);
@@ -465,7 +464,7 @@ HWTEST_F(DistributeddbKvBackupTest, ExportTest007, TestSize.Level2)
 
     std::mutex count;
     std::unique_lock<std::mutex> lck(count);
-    g_kvBackupVar.wait(lck, [&]{return exportFlag;});
+    g_kvBackupVar.wait(lck, [&] { return exportFlag; });
     CheckFileNumber(exportPath, fileCount);
     EXPECT_EQ(fileCount, 1);
     RemoveDir(exportPath);
@@ -587,8 +586,8 @@ HWTEST_F(DistributeddbKvBackupTest, ImportTest001, TestSize.Level2)
      */
     vector<uint8_t> passwordVector(PASSWD_BYTE, 'a');
     CipherPassword invalidPassword;
-    EXPECT_EQ(invalidPassword.SetValue(passwordVector.data(), passwordVector.size()),
-        CipherPassword::ErrorCode::OVERSIZE);
+    EXPECT_EQ(
+        invalidPassword.SetValue(passwordVector.data(), passwordVector.size()), CipherPassword::ErrorCode::OVERSIZE);
 
     /**
      * @tc.steps: step8. call import interface with password f1 and get the value of k1.
@@ -665,7 +664,7 @@ HWTEST_F(DistributeddbKvBackupTest, ImportTest003, TestSize.Level1)
     filePath = importPath + "/bkpDB.bin";
     ofstream damageFile(filePath, ios::out | ios::binary);
     ASSERT_TRUE(damageFile.is_open());
-    damageFile.write(reinterpret_cast<char *>(&filePath), filePath.size());
+    damageFile.write(reinterpret_cast<char*>(&filePath), filePath.size());
     damageFile.close();
 
     /**
@@ -694,8 +693,8 @@ HWTEST_F(DistributeddbKvBackupTest, ImportTest005, TestSize.Level1)
      * @tc.steps: step1. open the other delegate of the same kvstore.
      * @tc.expected: step1. open successfully.
      */
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
     KvOption option = g_kvOption;
     delegate2 = DistributedTestTools::GetDelegateSuccess(manager2, g_kvdbParameter1, option);
     ASSERT_TRUE(manager2 != nullptr && delegate2 != nullptr);
@@ -744,7 +743,7 @@ HWTEST_F(DistributeddbKvBackupTest, ImportTest006, TestSize.Level1)
      */
     status = DistributedTestTools::UnRegisterObserver(g_kvBackupDelegate, &observer);
     EXPECT_EQ(status, OK);
-    KvStoreSnapshotDelegate *snapShot = DistributedTestTools::RegisterSnapObserver(g_kvBackupDelegate, &observer);
+    KvStoreSnapshotDelegate* snapShot = DistributedTestTools::RegisterSnapObserver(g_kvBackupDelegate, &observer);
     EXPECT_NE(snapShot, nullptr);
     /**
      * @tc.steps: step4. import the backup file of the DB second time.
@@ -795,12 +794,12 @@ HWTEST_F(DistributeddbKvBackupTest, ImportTest007, TestSize.Level2)
      * @tc.expected: step2. get failed and return BUSY if step1 is running, else return OK.
      */
     std::this_thread::sleep_for(std::chrono::microseconds(WAIT_FOR_LONG_TIME));
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     EXPECT_EQ(manager->SetKvStoreConfig(KV_CONFIG), OK);
     DelegateKvMgrCallback getDelegateCallback;
-    function<void(DBStatus, KvStoreDelegate*)> function
-        = bind(&DelegateKvMgrCallback::Callback, &getDelegateCallback, std::placeholders::_1, std::placeholders::_2);
+    function<void(DBStatus, KvStoreDelegate*)> function =
+        bind(&DelegateKvMgrCallback::Callback, &getDelegateCallback, std::placeholders::_1, std::placeholders::_2);
     KvStoreDelegate::Option option = DistributedTestTools::TransferKvOptionType(g_kvOption);
     manager->GetKvStore(g_kvdbParameter1.storeId, option, function);
     DBStatus status = getDelegateCallback.GetStatus();
@@ -818,7 +817,7 @@ HWTEST_F(DistributeddbKvBackupTest, ImportTest007, TestSize.Level2)
 
     std::mutex reGetKvStoreMtx;
     std::unique_lock<std::mutex> lck(reGetKvStoreMtx);
-    g_kvBackupVar.wait(lck, [&]{return importFlag;});
+    g_kvBackupVar.wait(lck, [&] { return importFlag; });
     delete manager;
     manager = nullptr;
     RemoveDir(importPath);
@@ -866,7 +865,7 @@ HWTEST_F(DistributeddbKvBackupTest, ImportTest008, TestSize.Level2)
 
     std::mutex reGetKvStoreMtx;
     std::unique_lock<std::mutex> lck(reGetKvStoreMtx);
-    g_kvBackupVar.wait(lck, [&]{return importFlag;});
+    g_kvBackupVar.wait(lck, [&] { return importFlag; });
     RemoveDir(importPath);
 }
 
@@ -879,8 +878,8 @@ HWTEST_F(DistributeddbKvBackupTest, ImportTest008, TestSize.Level2)
  */
 HWTEST_F(DistributeddbKvBackupTest, ImportTest009, TestSize.Level2)
 {
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
     KvOption option = g_createKvDiskUnencrypted;
     delegate2 = DistributedTestTools::GetDelegateSuccess(manager2, g_kvdbParameter2, option);
     ASSERT_TRUE(manager2 != nullptr && delegate2 != nullptr);
@@ -918,7 +917,7 @@ HWTEST_F(DistributeddbKvBackupTest, ImportTest009, TestSize.Level2)
 
     std::mutex rekeyMtx;
     std::unique_lock<std::mutex> lck(rekeyMtx);
-    g_kvBackupVar.wait(lck, [&]{return rekeyFlag;});
+    g_kvBackupVar.wait(lck, [&] { return rekeyFlag; });
 
     EXPECT_EQ(manager2->CloseKvStore(delegate2), OK);
     delegate2 = nullptr;
@@ -969,7 +968,7 @@ HWTEST_F(DistributeddbKvBackupTest, ImportTest010, TestSize.Level2)
 
     std::mutex reImportMtx;
     std::unique_lock<std::mutex> lck(reImportMtx);
-    g_kvBackupVar.wait(lck, [&]{return importFlag;});
+    g_kvBackupVar.wait(lck, [&] { return importFlag; });
     RemoveDir(importPath);
 }
 
@@ -982,12 +981,12 @@ void KvSubImportThread(int index, std::string importPath)
      * @tc.steps: step1. every thread create one DB put 10 entries into the DB.
      * @tc.expected: step1. put successfully.
      */
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
-    KvOption option[] = {g_createKvDiskUnencrypted, g_createKvDiskUnencrypted, g_createKvDiskUnencrypted,
-        g_createKvDiskEncrypted, g_createKvDiskEncrypted};
-    KvDBParameters parameter[] = {g_kvdbParameter2, g_kvdbParameter3, g_kvdbParameter4,
-        g_kvdbParameter5, g_kvdbParameter6};
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
+    KvOption option[] = { g_createKvDiskUnencrypted, g_createKvDiskUnencrypted, g_createKvDiskUnencrypted,
+        g_createKvDiskEncrypted, g_createKvDiskEncrypted };
+    KvDBParameters parameter[] = { g_kvdbParameter2, g_kvdbParameter3, g_kvdbParameter4, g_kvdbParameter5,
+        g_kvdbParameter6 };
     delegate2 = DistributedTestTools::GetDelegateSuccess(manager2, parameter[index], option[index]);
     ASSERT_TRUE(manager2 != nullptr && delegate2 != nullptr);
     for (auto iter = tenEntries.begin(); iter != tenEntries.end(); iter++) {
@@ -998,11 +997,11 @@ void KvSubImportThread(int index, std::string importPath)
      * @tc.steps: step2. every thread export DB to backup file.
      * @tc.expected: step2. export successfully.
      */
-    DistributedDB::CipherPassword passwd[] = {NULL_PASSWD, NULL_PASSWD, NULL_PASSWD, g_filePasswd1, g_filePasswd2};
-    const std::string backupFile[] = {"/bkpDB1.bin", "/bkpDB2.bin", "/bkpDB3.bin", "/bkpDB4.bin", "/bkpDB5.bin"};
-    std::string filePath[] = {(importPath + backupFile[INDEX_ZEROTH]), (importPath + backupFile[INDEX_FIRST]),
+    DistributedDB::CipherPassword passwd[] = { NULL_PASSWD, NULL_PASSWD, NULL_PASSWD, g_filePasswd1, g_filePasswd2 };
+    const std::string backupFile[] = { "/bkpDB1.bin", "/bkpDB2.bin", "/bkpDB3.bin", "/bkpDB4.bin", "/bkpDB5.bin" };
+    std::string filePath[] = { (importPath + backupFile[INDEX_ZEROTH]), (importPath + backupFile[INDEX_FIRST]),
         (importPath + backupFile[INDEX_SECOND]), (importPath + backupFile[INDEX_THIRD]),
-        (importPath + backupFile[INDEX_FORTH])};
+        (importPath + backupFile[INDEX_FORTH]) };
     delegate2->Export(filePath[index], passwd[index]);
 
     /**
@@ -1012,7 +1011,7 @@ void KvSubImportThread(int index, std::string importPath)
     EXPECT_EQ(delegate2->Import(filePath[index], passwd[index]), OK);
     EXPECT_EQ(manager2->CloseKvStore(delegate2), OK);
     delegate2 = nullptr;
-    std::string storeId[] = {STORE_ID_2, STORE_ID_3, STORE_ID_4, STORE_ID_5, STORE_ID_6};
+    std::string storeId[] = { STORE_ID_2, STORE_ID_3, STORE_ID_4, STORE_ID_5, STORE_ID_6 };
     EXPECT_EQ(manager2->DeleteKvStore(storeId[index]), OK);
     delete manager2;
     manager2 = nullptr;
@@ -1187,8 +1186,8 @@ HWTEST_F(DistributeddbKvBackupTest, Exchange003, TestSize.Level2)
     g_kvBackupDelegate = nullptr;
     delete g_manager;
     g_manager = nullptr;
-    KvOption kvEncrypted(true, false, true, DistributedDB::CipherType::DEFAULT,
-        DistributedDBDataGenerator::PASSWD_VECTOR_2);
+    KvOption kvEncrypted(
+        true, false, true, DistributedDB::CipherType::DEFAULT, DistributedDBDataGenerator::PASSWD_VECTOR_2);
     g_kvBackupDelegate = DistributedTestTools::GetDelegateSuccess(g_manager, g_kvdbParameter1, kvEncrypted);
     ASSERT_TRUE(g_manager != nullptr && g_kvBackupDelegate != nullptr);
     EXPECT_EQ(g_kvBackupDelegate->Delete(KEY_1), OK);
@@ -1224,5 +1223,5 @@ HWTEST_F(DistributeddbKvBackupTest, Exchange003, TestSize.Level2)
     EXPECT_EQ(g_kvBackupDelegate->Delete(KEY_2), OK);
     RemoveDir(exportPath);
 }
-}
+} // namespace DistributeddbKvBackup
 #endif // OMIT_MULTI_VER

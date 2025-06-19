@@ -29,8 +29,8 @@ using OHOS::Ace::NG::PasteButtonModelNG;
 using OHOS::Ace::NG::SecurityComponentTheme;
 
 namespace OHOS::Ace::Framework {
-bool JSPasteButton::ParseComponentStyle(const JSCallbackInfo& info,
-    PasteButtonPasteDescription& text, PasteButtonIconStyle& icon, int32_t& bg)
+bool JSPasteButton::ParseComponentStyle(
+    const JSCallbackInfo& info, PasteButtonPasteDescription& text, PasteButtonIconStyle& icon, int32_t& bg)
 {
     if (!info[0]->IsObject()) {
         return false;
@@ -40,8 +40,7 @@ bool JSPasteButton::ParseComponentStyle(const JSCallbackInfo& info,
     auto value = paramObject->GetProperty("text");
     if (value->IsNumber()) {
         text = static_cast<PasteButtonPasteDescription>(value->ToNumber<int32_t>());
-        if ((text < PasteButtonPasteDescription::PASTE) ||
-            (text > PasteButtonPasteDescription::MAX_LABEL_TYPE)) {
+        if ((text < PasteButtonPasteDescription::PASTE) || (text > PasteButtonPasteDescription::MAX_LABEL_TYPE)) {
             return false;
         }
     } else {
@@ -58,16 +57,14 @@ bool JSPasteButton::ParseComponentStyle(const JSCallbackInfo& info,
         icon = PasteButtonIconStyle::ICON_NULL;
     }
 
-    if ((text == PasteButtonPasteDescription::TEXT_NULL) &&
-        (icon == PasteButtonIconStyle::ICON_NULL)) {
+    if ((text == PasteButtonPasteDescription::TEXT_NULL) && (icon == PasteButtonIconStyle::ICON_NULL)) {
         return false;
     }
 
     value = paramObject->GetProperty("buttonType");
     if (value->IsNumber()) {
         bg = value->ToNumber<int32_t>();
-        if ((bg < static_cast<int32_t>(ButtonType::NORMAL)) ||
-            (bg > static_cast<int32_t>(ButtonType::CIRCLE))) {
+        if ((bg < static_cast<int32_t>(ButtonType::NORMAL)) || (bg > static_cast<int32_t>(ButtonType::CIRCLE))) {
             return false;
         }
     } else {
@@ -82,13 +79,11 @@ void JSPasteButton::Create(const JSCallbackInfo& info)
     PasteButtonIconStyle iconType;
     int32_t backgroundType = 0;
     if (!ParseComponentStyle(info, textDesc, iconType, backgroundType)) {
-        PasteButtonModelNG::GetInstance()->Create(
-            static_cast<int32_t>(PasteButtonPasteDescription::PASTE),
-            static_cast<int32_t>(PasteButtonIconStyle::ICON_LINE),
-            static_cast<int32_t>(ButtonType::CAPSULE), false);
+        PasteButtonModelNG::GetInstance()->Create(static_cast<int32_t>(PasteButtonPasteDescription::PASTE),
+            static_cast<int32_t>(PasteButtonIconStyle::ICON_LINE), static_cast<int32_t>(ButtonType::CAPSULE), false);
     } else {
-        PasteButtonModelNG::GetInstance()->Create(static_cast<int32_t>(textDesc),
-            static_cast<int32_t>(iconType), backgroundType, false);
+        PasteButtonModelNG::GetInstance()->Create(
+            static_cast<int32_t>(textDesc), static_cast<int32_t>(iconType), backgroundType, false);
     }
 }
 
@@ -101,8 +96,8 @@ void JsPasteButtonClickFunction::Execute(GestureEvent& info)
     clickEventParam->SetProperty<double>("screenY", PipelineBase::Px2VpWithCurrentDensity(globalOffset.GetY()));
     clickEventParam->SetProperty<double>("x", PipelineBase::Px2VpWithCurrentDensity(localOffset.GetX()));
     clickEventParam->SetProperty<double>("y", PipelineBase::Px2VpWithCurrentDensity(localOffset.GetY()));
-    clickEventParam->SetProperty<double>("timestamp",
-        static_cast<double>(info.GetTimeStamp().time_since_epoch().count()));
+    clickEventParam->SetProperty<double>(
+        "timestamp", static_cast<double>(info.GetTimeStamp().time_since_epoch().count()));
     clickEventParam->SetProperty<double>("source", static_cast<int32_t>(info.GetSourceDevice()));
     clickEventParam->SetProperty<double>("pressure", info.GetForce());
     clickEventParam->SetProperty<double>("tiltX", info.GetTiltX().value_or(0.0f));

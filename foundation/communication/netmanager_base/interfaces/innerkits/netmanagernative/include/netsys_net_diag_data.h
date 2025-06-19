@@ -49,8 +49,8 @@ struct NetDiagPingOption final : public Parcelable {
     uint16_t duration_ = 0;                        // Optional(second),default and maximum duration is 30 seconds
     bool flood_ = false;                           // Optional
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, NetDiagPingOption &pingOption);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, NetDiagPingOption& pingOption);
 };
 
 struct PingIcmpResponseInfo final : public Parcelable {
@@ -60,8 +60,8 @@ struct PingIcmpResponseInfo final : public Parcelable {
     uint32_t costTime_ = 0;
     std::string from_;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, PingIcmpResponseInfo &icmpSeq);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, PingIcmpResponseInfo& icmpSeq);
 };
 
 struct NetDiagPingResult final : public Parcelable {
@@ -73,8 +73,8 @@ struct NetDiagPingResult final : public Parcelable {
     uint16_t recvCount_ = 0;
     std::list<PingIcmpResponseInfo> icmpRespList_;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, NetDiagPingResult &pingResult);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, NetDiagPingResult& pingResult);
 };
 
 struct NetDiagRouteTable final : public Parcelable {
@@ -87,8 +87,8 @@ struct NetDiagRouteTable final : public Parcelable {
     uint32_t ref_ = 0;
     uint32_t use_ = 0;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, NetDiagRouteTable &routeTable);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, NetDiagRouteTable& routeTable);
 };
 
 struct NetDiagUnixSocketInfo final : public Parcelable {
@@ -100,8 +100,8 @@ struct NetDiagUnixSocketInfo final : public Parcelable {
     std::string state_;
     std::string path_;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, NetDiagUnixSocketInfo &socketInfo);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, NetDiagUnixSocketInfo& socketInfo);
 };
 
 struct NeyDiagNetProtoSocketInfo final : public Parcelable {
@@ -115,16 +115,16 @@ struct NeyDiagNetProtoSocketInfo final : public Parcelable {
     uint16_t sendQueue_ = 0;
     uint32_t inode_;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, NeyDiagNetProtoSocketInfo &socketInfo);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, NeyDiagNetProtoSocketInfo& socketInfo);
 };
 
 struct NetDiagSocketsInfo final : public Parcelable {
     std::list<NetDiagUnixSocketInfo> unixSocketsInfo_;
     std::list<NeyDiagNetProtoSocketInfo> netProtoSocketsInfo_;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, NetDiagSocketsInfo &socketsInfo);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, NetDiagSocketsInfo& socketsInfo);
 };
 
 struct NetDiagIfaceConfig final : public Parcelable {
@@ -142,8 +142,8 @@ struct NetDiagIfaceConfig final : public Parcelable {
     bool isUp_ = false;
 
     void Initialize();
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, NetDiagIfaceConfig &ifaceConfig);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, NetDiagIfaceConfig& ifaceConfig);
 };
 } // namespace NetsysNative
 } // namespace OHOS

@@ -44,46 +44,37 @@ public:
     static constexpr int MAX_LOAD_EXTENSION_COUNT = 16;
     static constexpr const char* REP = "#_";
 
-    static int GetSqlStatementType(const std::string &sql);
+    static int GetSqlStatementType(const std::string& sql);
     static bool IsSupportSqlForExecute(int sqlType);
     static bool IsSqlReadOnly(int sqlType);
     static bool IsSpecial(int sqlType);
-    static const char *GetConflictClause(int conflictResolution);
+    static const char* GetConflictClause(int conflictResolution);
     static std::string StrToUpper(std::string s);
-    static void Replace(std::string &src, const std::string &rep, const std::string &dst);
-    static bool DeleteFile(const std::string &filePath);
-    static bool RenameFile(const std::string &srcFile, const std::string &destFile);
-    static bool CopyFile(const std::string &srcFile, const std::string &destFile);
-    static std::string Anonymous(const std::string &srcFile);
-    static int GetFileSize(const std::string &fileName);
-    static bool IsSlaveDbName(const std::string &fileName);
+    static void Replace(std::string& src, const std::string& rep, const std::string& dst);
+    static bool DeleteFile(const std::string& filePath);
+    static bool RenameFile(const std::string& srcFile, const std::string& destFile);
+    static bool CopyFile(const std::string& srcFile, const std::string& destFile);
+    static std::string Anonymous(const std::string& srcFile);
+    static int GetFileSize(const std::string& fileName);
+    static bool IsSlaveDbName(const std::string& fileName);
     static std::string GetSlavePath(const std::string& name);
-    static bool TryAccessSlaveLock(const std::string &dbPath, bool isDelete, bool needCreate,
-        bool isSlaveFailure = false);
+    static bool TryAccessSlaveLock(
+        const std::string& dbPath, bool isDelete, bool needCreate, bool isSlaveFailure = false);
 
 private:
     struct SqlType {
-        const char *sql;
+        const char* sql;
         int32_t type;
     };
-    static constexpr SqlType SQL_TYPE_MAP[] = {
-        { "ALT", SqliteUtils::STATEMENT_DDL },
-        { "ATT", SqliteUtils::STATEMENT_ATTACH },
-        { "BEG", SqliteUtils::STATEMENT_BEGIN },
-        { "COM", SqliteUtils::STATEMENT_COMMIT },
-        { "CRE", SqliteUtils::STATEMENT_DDL },
-        { "DEL", SqliteUtils::STATEMENT_UPDATE },
-        { "DET", SqliteUtils::STATEMENT_DETACH },
-        { "DRO", SqliteUtils::STATEMENT_DDL },
-        { "END", SqliteUtils::STATEMENT_COMMIT },
-        { "INS", SqliteUtils::STATEMENT_INSERT },
-        { "PRA", SqliteUtils::STATEMENT_PRAGMA },
-        { "REP", SqliteUtils::STATEMENT_UPDATE },
-        { "ROL", SqliteUtils::STATEMENT_ROLLBACK },
-        { "SAV", SqliteUtils::STATEMENT_BEGIN },
-        { "SEL", SqliteUtils::STATEMENT_SELECT },
-        { "UPD", SqliteUtils::STATEMENT_UPDATE }
-    };
+    static constexpr SqlType SQL_TYPE_MAP[] = { { "ALT", SqliteUtils::STATEMENT_DDL },
+        { "ATT", SqliteUtils::STATEMENT_ATTACH }, { "BEG", SqliteUtils::STATEMENT_BEGIN },
+        { "COM", SqliteUtils::STATEMENT_COMMIT }, { "CRE", SqliteUtils::STATEMENT_DDL },
+        { "DEL", SqliteUtils::STATEMENT_UPDATE }, { "DET", SqliteUtils::STATEMENT_DETACH },
+        { "DRO", SqliteUtils::STATEMENT_DDL }, { "END", SqliteUtils::STATEMENT_COMMIT },
+        { "INS", SqliteUtils::STATEMENT_INSERT }, { "PRA", SqliteUtils::STATEMENT_PRAGMA },
+        { "REP", SqliteUtils::STATEMENT_UPDATE }, { "ROL", SqliteUtils::STATEMENT_ROLLBACK },
+        { "SAV", SqliteUtils::STATEMENT_BEGIN }, { "SEL", SqliteUtils::STATEMENT_SELECT },
+        { "UPD", SqliteUtils::STATEMENT_UPDATE } };
     static constexpr size_t TYPE_SIZE = sizeof(SQL_TYPE_MAP) / sizeof(SqlType);
     static constexpr const char* ON_CONFLICT_CLAUSE[CONFLICT_CLAUSE_COUNT] = { "", " OR ROLLBACK", " OR ABORT",
         " OR FAIL", " OR IGNORE", " OR REPLACE" };

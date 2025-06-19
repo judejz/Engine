@@ -24,7 +24,7 @@ NetlinkMsg::NetlinkMsg(uint16_t flags, size_t maxBufLen, int32_t pid)
 {
     maxBufLen_ = maxBufLen;
     msghdrBuf_ = std::make_unique<char[]>(NLMSG_SPACE(maxBufLen));
-    netlinkMessage_ = reinterpret_cast<struct nlmsghdr *>(msghdrBuf_.get());
+    netlinkMessage_ = reinterpret_cast<struct nlmsghdr*>(msghdrBuf_.get());
     errno_t result = memset_s(netlinkMessage_, NLMSG_SPACE(maxBufLen), 0, NLMSG_SPACE(maxBufLen));
     if (result != 0) {
         NETNATIVE_LOGE("[NetlinkMessage]: memset result %{public}d", result);
@@ -69,7 +69,7 @@ void NetlinkMsg::AddAddress(uint16_t action, struct ifaddrmsg msg)
     netlinkMessage_->nlmsg_len = static_cast<uint32_t>(NLMSG_LENGTH(sizeof(struct ifaddrmsg)));
 }
 
-int32_t NetlinkMsg::AddAttr(uint16_t type, void *data, size_t alen)
+int32_t NetlinkMsg::AddAttr(uint16_t type, void* data, size_t alen)
 {
     if (alen == 0 || data == nullptr) {
         NETNATIVE_LOGE("[NetlinkMessage]: length data can not be 0 or attr data can not be null");
@@ -82,7 +82,7 @@ int32_t NetlinkMsg::AddAttr(uint16_t type, void *data, size_t alen)
         return -1;
     }
 
-    struct rtattr *rta = (struct rtattr *)(((char *)netlinkMessage_) + NLMSG_ALIGN(netlinkMessage_->nlmsg_len));
+    struct rtattr* rta = (struct rtattr*)(((char*)netlinkMessage_) + NLMSG_ALIGN(netlinkMessage_->nlmsg_len));
     if (rta == nullptr) {
         NETNATIVE_LOGE("Pointer rta is nullptr");
         return -1;
@@ -112,7 +112,7 @@ int32_t NetlinkMsg::AddAttr32(uint16_t type, uint32_t data)
     return AddAttr(type, &data, sizeof(uint32_t));
 }
 
-nlmsghdr *NetlinkMsg::GetNetLinkMessage()
+nlmsghdr* NetlinkMsg::GetNetLinkMessage()
 {
     return netlinkMessage_;
 }

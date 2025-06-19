@@ -33,11 +33,11 @@ class SoundPoolSetPriorityFuzzer : public TestSoundPool {
 public:
     SoundPoolSetPriorityFuzzer();
     ~SoundPoolSetPriorityFuzzer();
-    bool FuzzSoundPoolSetPriority(uint8_t *data, size_t size);
+    bool FuzzSoundPoolSetPriority(uint8_t* data, size_t size);
     static const int32_t waitTime1 = 1;
     static const int32_t waitTime3 = 3;
 };
 } // namespace Media
-bool FuzzTestSoundPoolSetPriority(uint8_t *data, size_t size);
+bool FuzzTestSoundPoolSetPriority(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

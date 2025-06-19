@@ -26,11 +26,11 @@
 
 namespace OHOS {
 namespace AudioStandard {
-class AudioRendererFileSink  : public IAudioRendererSink {
+class AudioRendererFileSink : public IAudioRendererSink {
 public:
-    static AudioRendererFileSink *GetInstance(void);
+    static AudioRendererFileSink* GetInstance(void);
 
-    int32_t Init(const IAudioSinkAttr &attr) override;
+    int32_t Init(const IAudioSinkAttr& attr) override;
     bool IsInited(void) override;
     void DeInit(void) override;
 
@@ -42,19 +42,19 @@ public:
     int32_t Resume(void) override;
     int32_t SuspendRenderSink(void) override;
     int32_t RestoreRenderSink(void) override;
-    int32_t RenderFrame(char &data, uint64_t len, uint64_t &writeLen) override;
+    int32_t RenderFrame(char& data, uint64_t len, uint64_t& writeLen) override;
     int32_t SetVolume(float left, float right) override;
-    int32_t GetLatency(uint32_t *latency) override;
-    int32_t GetTransactionId(uint64_t *transactionId) override;
+    int32_t GetLatency(uint32_t* latency) override;
+    int32_t GetTransactionId(uint64_t* transactionId) override;
 
-    int32_t GetVolume(float &left, float &right) override;
+    int32_t GetVolume(float& left, float& right) override;
     int32_t SetVoiceVolume(float volume) override;
 
-    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeDevices) override;
-    int32_t SetOutputRoutes(std::vector<DeviceType> &outputDevices) override;
+    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeDevices) override;
+    int32_t SetOutputRoutes(std::vector<DeviceType>& outputDevices) override;
 
-    void SetAudioParameter(const AudioParamKey key, const std::string &condition, const std::string &value) override;
-    std::string GetAudioParameter(const AudioParamKey key, const std::string &condition) override;
+    void SetAudioParameter(const AudioParamKey key, const std::string& condition, const std::string& value) override;
+    std::string GetAudioParameter(const AudioParamKey key, const std::string& condition) override;
     void RegisterParameterCallback(IAudioSinkCallback* callback) override;
 
     void SetAudioMonoState(bool audioMono) override;
@@ -68,13 +68,14 @@ public:
     int32_t SetPriPaPower() override;
 
     int32_t UpdateAppsUid(const int32_t appsUid[MAX_MIX_CHANNELS], const size_t size) final;
-    int32_t UpdateAppsUid(const std::vector<int32_t> &appsUid) final;
+    int32_t UpdateAppsUid(const std::vector<int32_t>& appsUid) final;
+
 private:
     AudioRendererFileSink();
     ~AudioRendererFileSink();
-    FILE *filePtr_ = nullptr;
+    FILE* filePtr_ = nullptr;
     std::string filePath_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_RENDERER_FILE_SINK_H

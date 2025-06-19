@@ -388,8 +388,8 @@ void UpdateToolbarItemNodeWithConfiguration(
         barItemNode->SetTextNode(textNode);
         barItemNode->AddChild(textNode);
     }
-    if ((barItem.icon.has_value() && !barItem.icon.value().empty())
-        || (barItem.iconSymbol.has_value() && barItem.iconSymbol.value() != nullptr)) {
+    if ((barItem.icon.has_value() && !barItem.icon.value().empty()) ||
+        (barItem.iconSymbol.has_value() && barItem.iconSymbol.value() != nullptr)) {
         auto iconNode = CreateToolbarItemIconNode(barItem);
         barItemNode->SetIconNode(iconNode);
         barItemNode->AddChild(iconNode);
@@ -1060,7 +1060,7 @@ void NavigationModelNG::SetTitleMode(NG::NavigationTitleMode mode)
     auto clickCallback = [weakContext = WeakPtr<PipelineContext>(context)](GestureEvent& /* info */) {
         auto context = weakContext.Upgrade();
         CHECK_NULL_VOID(context);
-        (void) context->OnBackPressed();
+        (void)context->OnBackPressed();
     };
     gestureEventHub->AddClickEvent(AceType::MakeRefPtr<ClickEvent>(clickCallback));
     auto buttonPattern = backButtonNode->GetPattern<ButtonPattern>();
@@ -1109,7 +1109,7 @@ void NavigationModelNG::SetTitleMode(NG::NavigationTitleMode mode)
         CreateImageBackIcon(backButtonNode, navigationGroupNode);
     }
 
-    //read navigation back button
+    // read navigation back button
     std::string message = Localization::GetInstance()->GetEntryLetters("navigation.back");
     NavigationTitleUtil::SetAccessibility(backButtonNode, message);
 
@@ -1323,8 +1323,8 @@ void NavigationModelNG::SetToolbarConfiguration(std::vector<NG::BarItem>&& toolB
 
             // set navigation toolBar menuItem InspectorId
             std::string toolBarItemId = toolBarItemNode->GetTag() + std::to_string(count);
-            NavigationTitleUtil::SetInnerChildId(toolBarItemNode, NG::NAV_FIELD,
-                containerNode->GetTag(), toolBarItemId, navigationId);
+            NavigationTitleUtil::SetInnerChildId(
+                toolBarItemNode, NG::NAV_FIELD, containerNode->GetTag(), toolBarItemId, navigationId);
 
             containerNode->AddChild(toolBarItemNode);
         }
@@ -1351,8 +1351,8 @@ void NavigationModelNG::SetToolbarConfiguration(std::vector<NG::BarItem>&& toolB
         BuildToolbarMoreMenuNodeAction(barItemNode, barMenuNode, toolBarItemNode);
 
         // set navigation toolBar "more" button InspectorId
-        NavigationTitleUtil::SetInnerChildId(toolBarItemNode, NG::NAV_FIELD,
-            containerNode->GetTag(), "More", navigationId);
+        NavigationTitleUtil::SetInnerChildId(
+            toolBarItemNode, NG::NAV_FIELD, containerNode->GetTag(), "More", navigationId);
 
         containerNode->AddChild(toolBarItemNode);
         navBarNode->SetToolbarMenuNode(barMenuNode);
@@ -1696,8 +1696,7 @@ void NavigationModelNG::SetBackButtonIcon(FrameNode* frameNode,
     titleBarNode->MarkModifyDone();
 }
 
-void NavigationModelNG::SetHideNavBarInner(
-    const RefPtr<NavigationGroupNode>& navigationGroupNode, bool hideNavBar)
+void NavigationModelNG::SetHideNavBarInner(const RefPtr<NavigationGroupNode>& navigationGroupNode, bool hideNavBar)
 {
     auto pattern = navigationGroupNode->GetPattern<NavigationPattern>();
     CHECK_NULL_VOID(pattern);
@@ -1835,7 +1834,7 @@ void NavigationModelNG::SetTitleMode(FrameNode* frameNode, NG::NavigationTitleMo
     auto clickCallback = [weakContext = WeakPtr<PipelineContext>(context)](GestureEvent& /* info */) {
         auto context = weakContext.Upgrade();
         CHECK_NULL_VOID(context);
-        (void) context->OnBackPressed();
+        (void)context->OnBackPressed();
     };
     gestureEventHub->AddClickEvent(AceType::MakeRefPtr<ClickEvent>(clickCallback));
     auto buttonPattern = backButtonNode->GetPattern<ButtonPattern>();
@@ -1885,7 +1884,7 @@ void NavigationModelNG::SetTitleMode(FrameNode* frameNode, NG::NavigationTitleMo
     CHECK_NULL_VOID(imageRenderProperty);
     imageRenderProperty->UpdateMatchTextDirection(true);
 
-    //read navigation back button
+    // read navigation back button
     std::string message = Localization::GetInstance()->GetEntryLetters("navigation.back");
     NavigationTitleUtil::SetAccessibility(backButtonNode, message);
 

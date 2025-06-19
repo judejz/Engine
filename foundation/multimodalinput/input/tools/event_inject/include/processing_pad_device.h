@@ -27,15 +27,16 @@ class ProcessingPadDevice : public DeviceBase {
         int32_t keyValue { 0 };
         std::vector<int32_t> ringEvents;
     };
+
 public:
     ProcessingPadDevice() = default;
     ~ProcessingPadDevice() = default;
     DISALLOW_COPY_AND_MOVE(ProcessingPadDevice);
     int32_t TransformJsonDataToInputData(const DeviceItem& inputEventArrays, InputEventArray& inputEventArray);
+
 private:
     int32_t AnalysisPadEvent(const std::vector<DeviceEvent>& inputData, std::vector<PadEvent>& padEventArray);
-    void TransformPadEventToInputEvent(const std::vector<PadEvent>& padEventArray,
-                                       InputEventArray& inputEventArray);
+    void TransformPadEventToInputEvent(const std::vector<PadEvent>& padEventArray, InputEventArray& inputEventArray);
     void TransformKeyPressEvent(const PadEvent& padEvent, InputEventArray& inputEventArray);
     void TransformKeyReleaseEvent(const PadEvent& padEvent, InputEventArray& inputEventArray);
     void TransformKeyClickEvent(const PadEvent& padEvent, InputEventArray& inputEventArray);

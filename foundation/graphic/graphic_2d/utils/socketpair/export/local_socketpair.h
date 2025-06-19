@@ -25,8 +25,8 @@ class LocalSocketPair : public RefBase {
 public:
     LocalSocketPair();
     virtual ~LocalSocketPair();
-    LocalSocketPair(const LocalSocketPair &) = delete;
-    LocalSocketPair &operator=(const LocalSocketPair &) = delete;
+    LocalSocketPair(const LocalSocketPair&) = delete;
+    LocalSocketPair& operator=(const LocalSocketPair&) = delete;
     int32_t CreateChannel(size_t sendSize, size_t receiveSize);
     int32_t GetSendDataFd() const
     {
@@ -38,22 +38,23 @@ public:
     };
 
     // send sendfd to binder
-    int32_t SendToBinder(MessageParcel &data);
+    int32_t SendToBinder(MessageParcel& data);
 
     // send receivefd to binder
-    int32_t ReceiveToBinder(MessageParcel &data);
+    int32_t ReceiveToBinder(MessageParcel& data);
 
-    int32_t SendData(const void *vaddr, size_t size);
-    int32_t ReceiveData(void *vaddr, size_t size);
+    int32_t SendData(const void* vaddr, size_t size);
+    int32_t ReceiveData(void* vaddr, size_t size);
+
 private:
-    int32_t SendFdToBinder(MessageParcel &data, int32_t &fd);
-    void CloseFd(int32_t &fd);
+    int32_t SendFdToBinder(MessageParcel& data, int32_t& fd);
+    void CloseFd(int32_t& fd);
     int32_t SetSockopt(size_t sendSize, size_t receiveSize, int32_t* socketPair, int32_t socketPairSize);
 
 private:
     int32_t sendFd_;
     int32_t receiveFd_;
 };
-}
+} // namespace OHOS
 
 #endif // BS_LOCAL_SOCAKTPAIR_H

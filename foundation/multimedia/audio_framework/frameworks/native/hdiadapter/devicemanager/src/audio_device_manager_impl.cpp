@@ -26,7 +26,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-AudioDeviceManagerFactory &AudioDeviceManagerFactory::GetInstance()
+AudioDeviceManagerFactory& AudioDeviceManagerFactory::GetInstance()
 {
     static AudioDeviceManagerFactory devMgr;
     return devMgr;
@@ -70,8 +70,8 @@ std::shared_ptr<IAudioDeviceManager> AudioDeviceManagerFactory::CreatDeviceManag
             return nullptr;
     }
 
-    CHECK_AND_RETURN_RET_LOG(audioDevMgr != nullptr, nullptr,
-        "Get audio manager of audioMgrType %{public}d fail.", audioMgrType);
+    CHECK_AND_RETURN_RET_LOG(
+        audioDevMgr != nullptr, nullptr, "Get audio manager of audioMgrType %{public}d fail.", audioMgrType);
     allHdiDevMgr_[audioMgrType] = audioDevMgr;
     return allHdiDevMgr_[audioMgrType];
 }
@@ -104,22 +104,21 @@ std::shared_ptr<IAudioDeviceManager> AudioDeviceManagerFactory::InitBluetoothAud
 
 int32_t AudioDeviceManagerImpl::GetAllAdapters()
 {
-    CHECK_AND_RETURN_RET_LOG((audioMgr_ != nullptr), ERR_INVALID_HANDLE,
-        "Audio manager is null, audioMgrType %{public}d.", audioMgrType_);
+    CHECK_AND_RETURN_RET_LOG(
+        (audioMgr_ != nullptr), ERR_INVALID_HANDLE, "Audio manager is null, audioMgrType %{public}d.", audioMgrType_);
     int32_t ret = audioMgr_->GetAllAdapters(descriptors_);
     CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_NOT_STARTED, "Get adapters failed");
-    CHECK_AND_RETURN_RET_LOG(descriptors_.data() != nullptr, ERR_OPERATION_FAILED,
-        "Get target adapters descriptor fail.");
+    CHECK_AND_RETURN_RET_LOG(
+        descriptors_.data() != nullptr, ERR_OPERATION_FAILED, "Get target adapters descriptor fail.");
     return SUCCESS;
 }
 
-struct AudioAdapterDescriptor *AudioDeviceManagerImpl::GetTargetAdapterDesc(const std::string &adapterName,
-    bool isMmap)
+struct AudioAdapterDescriptor* AudioDeviceManagerImpl::GetTargetAdapterDesc(const std::string& adapterName, bool isMmap)
 {
-    (void) isMmap;
+    (void)isMmap;
     int32_t ret = GetAllAdapters();
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, nullptr,
-        "Get all adapters fail, audioMgrType %{public}d, ret %{public}d.", audioMgrType_, ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret == SUCCESS, nullptr, "Get all adapters fail, audioMgrType %{public}d, ret %{public}d.", audioMgrType_, ret);
 
     int32_t targetIdx = INVALID_INDEX;
     for (uint32_t index = 0; index < descriptors_.size(); index++) {
@@ -137,9 +136,9 @@ struct AudioAdapterDescriptor *AudioDeviceManagerImpl::GetTargetAdapterDesc(cons
     return &descriptors_[targetIdx];
 }
 
-std::shared_ptr<IAudioDeviceAdapter> AudioDeviceManagerImpl::LoadAdapters(const std::string &adapterName, bool isMmap)
+std::shared_ptr<IAudioDeviceAdapter> AudioDeviceManagerImpl::LoadAdapters(const std::string& adapterName, bool isMmap)
 {
-    struct AudioAdapterDescriptor *desc = GetTargetAdapterDesc(adapterName, isMmap);
+    struct AudioAdapterDescriptor* desc = GetTargetAdapterDesc(adapterName, isMmap);
     CHECK_AND_RETURN_RET_LOG(desc != nullptr, nullptr, "can not find target adapter.");
 
     std::lock_guard<std::mutex> lock(mtx_);
@@ -155,20 +154,20 @@ std::shared_ptr<IAudioDeviceAdapter> AudioDeviceManagerImpl::LoadAdapters(const 
         .adapterName = desc->adapterName,
     };
     int32_t ret = audioMgr_->LoadAdapter(descriptor, audioAdapter);
-    CHECK_AND_RETURN_RET_LOG(ret == 0 && audioAdapter != nullptr,
-        nullptr, "Load audio adapter fail, audioMgrType %{public}d, ret %{public}d.", audioMgrType_, ret);
+    CHECK_AND_RETURN_RET_LOG(ret == 0 && audioAdapter != nullptr, nullptr,
+        "Load audio adapter fail, audioMgrType %{public}d, ret %{public}d.", audioMgrType_, ret);
     auto audioDevAdp = std::make_shared<AudioDeviceAdapterImpl>(std::string(desc->adapterName), audioAdapter);
     audioDevAdp->SetParamCallback(audioDevAdp);
     ret = audioDevAdp->Init();
     CHECK_AND_RETURN_RET_LOG((ret == SUCCESS), nullptr, "LoadAdapters: Init all ports fail, ret %{public}d.", ret);
 
-    DeviceAdapterInfo adpInfo = {audioDevAdp, audioAdapter};
+    DeviceAdapterInfo adpInfo = { audioDevAdp, audioAdapter };
     enableAdapters_[std::string(desc->adapterName)] = adpInfo;
     AUDIO_DEBUG_LOG("Load adapter end.");
     return audioDevAdp;
 }
 
-int32_t AudioDeviceManagerImpl::UnloadAdapter(const std::string &adapterName)
+int32_t AudioDeviceManagerImpl::UnloadAdapter(const std::string& adapterName)
 {
     AUDIO_INFO_LOG("Unload adapter, audioMgrType %{public}d.", audioMgrType_);
     std::lock_guard<std::mutex> lock(mtx_);
@@ -201,5 +200,5 @@ int32_t AudioDeviceManagerImpl::Release()
     audioMgr_ = nullptr;
     return SUCCESS;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

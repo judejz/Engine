@@ -31,18 +31,18 @@
 namespace OHOS {
 namespace nmd {
 namespace {
-constexpr const char *INTERFACE_LIST_DIR = "/sys/class/net/";
-constexpr const char *STATISTICS = "statistics";
-constexpr const char *RX_BYTES = "rx_bytes";
-constexpr const char *TX_BYTES = "tx_bytes";
-constexpr const char *RX_PACKETS = "rx_packets";
-constexpr const char *TX_PACKETS = "tx_packets";
+constexpr const char* INTERFACE_LIST_DIR = "/sys/class/net/";
+constexpr const char* STATISTICS = "statistics";
+constexpr const char* RX_BYTES = "rx_bytes";
+constexpr const char* TX_BYTES = "tx_bytes";
+constexpr const char* RX_PACKETS = "rx_packets";
+constexpr const char* TX_PACKETS = "tx_packets";
 } // namespace
 
 std::vector<std::string> GetInterfaceList()
 {
-    DIR *dir(nullptr);
-    struct dirent *ptr(nullptr);
+    DIR* dir(nullptr);
+    struct dirent* ptr(nullptr);
     std::vector<std::string> ifList;
 
     dir = opendir(INTERFACE_LIST_DIR);
@@ -63,7 +63,7 @@ std::vector<std::string> GetInterfaceList()
     return ifList;
 }
 
-long GetInterfaceTrafficByType(const std::string &path, const std::string &type)
+long GetInterfaceTrafficByType(const std::string& path, const std::string& type)
 {
     if (path.empty()) {
         return -1;
@@ -71,7 +71,7 @@ long GetInterfaceTrafficByType(const std::string &path, const std::string &type)
 
     std::string trafficPath = path + type;
 
-    char tmpPath[PATH_MAX] = {0};
+    char tmpPath[PATH_MAX] = { 0 };
     if (!realpath(trafficPath.c_str(), tmpPath)) {
         NETNATIVE_LOGE("file name is illegal");
         return -1;
@@ -83,7 +83,7 @@ long GetInterfaceTrafficByType(const std::string &path, const std::string &type)
         return -1;
     }
 
-    char buf[100] = {0};
+    char buf[100] = { 0 };
     int nread = read(fd, buf, sizeof(long));
     if (nread == -1) {
         NETNATIVE_LOGE("GetInterfaceTrafficByType read %{private}s failed", INTERFACE_LIST_DIR);
@@ -131,9 +131,9 @@ long TrafficManager::GetAllTxTraffic()
     return allTxBytes;
 }
 
-TrafficStatsParcel TrafficManager::GetInterfaceTraffic(const std::string &ifName)
+TrafficStatsParcel TrafficManager::GetInterfaceTraffic(const std::string& ifName)
 {
-    nmd::TrafficStatsParcel interfaceTrafficBytes = {"", 0, 0, 0, 0, 0};
+    nmd::TrafficStatsParcel interfaceTrafficBytes = { "", 0, 0, 0, 0, 0 };
     std::vector<std::string> ifNameList = GetInterfaceList();
     if (ifNameList.empty()) {
         return interfaceTrafficBytes;

@@ -105,7 +105,7 @@ private:
     std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUIDirector_;
     std::shared_ptr<Rosen::RSSurfaceNode> rsSurfaceNode_;
     std::shared_ptr<Rosen::RSFrameRateLinker> frameRateLinker_ = nullptr;
-    std::tuple<int32_t, int32_t, int32_t> frameRateData_{0, 0, 0};
+    std::tuple<int32_t, int32_t, int32_t> frameRateData_ { 0, 0, 0 };
 #endif
     ACE_DISALLOW_COPY_AND_MOVE(FormRenderWindow);
 };

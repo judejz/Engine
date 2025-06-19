@@ -51,7 +51,7 @@ public:
         if (target == nullptr) {
             return false;
         }
-        
+
         if (strcmp(this->GetTypeName(), target->GetTypeName())) {
             return true;
         }

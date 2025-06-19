@@ -36,10 +36,10 @@ public:
      * A parameterized constructor used to create a ValuesBucket instance.
      */
     ValuesBucket(std::map<std::string, ValueObject> values);
-    ValuesBucket(const ValuesBucket &values);
-    ValuesBucket &operator =(const ValuesBucket &values);
-    ValuesBucket(ValuesBucket &&values) noexcept;
-    ValuesBucket &operator =(ValuesBucket &&values) noexcept;
+    ValuesBucket(const ValuesBucket& values);
+    ValuesBucket& operator=(const ValuesBucket& values);
+    ValuesBucket(ValuesBucket&& values) noexcept;
+    ValuesBucket& operator=(ValuesBucket&& values) noexcept;
 
     /**
      * @brief Destructor.
@@ -52,7 +52,7 @@ public:
      * @param columnName Indicates the name of the column.
      * @param value Indicates the string value.
      */
-    void PutString(const std::string &columnName, const std::string &value);
+    void PutString(const std::string& columnName, const std::string& value);
 
     /**
      * @brief Put the int value to this {@code ValuesBucket} object for the given column name.
@@ -60,7 +60,7 @@ public:
      * @param columnName Indicates the name of the column.
      * @param value Indicates the int value.
      */
-    void PutInt(const std::string &columnName, int value);
+    void PutInt(const std::string& columnName, int value);
 
     /**
      * @brief Put the long value to this {@code ValuesBucket} object for the given column name.
@@ -68,7 +68,7 @@ public:
      * @param columnName Indicates the name of the column.
      * @param value Indicates the long value.
      */
-    void PutLong(const std::string &columnName, int64_t value);
+    void PutLong(const std::string& columnName, int64_t value);
 
     /**
      * @brief Put the double value to this {@code ValuesBucket} object for the given column name.
@@ -76,7 +76,7 @@ public:
      * @param columnName Indicates the name of the column.
      * @param value Indicates the double value.
      */
-    void PutDouble(const std::string &columnName, double value);
+    void PutDouble(const std::string& columnName, double value);
 
     /**
      * @brief Put the bool value to this {@code ValuesBucket} object for the given column name.
@@ -84,7 +84,7 @@ public:
      * @param columnName Indicates the name of the column.
      * @param value Indicates the bool value.
      */
-    void PutBool(const std::string &columnName, bool value);
+    void PutBool(const std::string& columnName, bool value);
 
     /**
      * @brief Put the vector<uint8_t> value to this {@code ValuesBucket} object for the given column name.
@@ -92,14 +92,14 @@ public:
      * @param columnName Indicates the name of the column.
      * @param value Indicates the vector<uint8_t> value.
      */
-    void PutBlob(const std::string &columnName, const std::vector<uint8_t> &value);
+    void PutBlob(const std::string& columnName, const std::vector<uint8_t>& value);
 
     /**
      * @brief Put NULL to this {@code ValuesBucket} object for the given column name.
      *
      * @param columnName Indicates the name of the column.
      */
-    void PutNull(const std::string &columnName);
+    void PutNull(const std::string& columnName);
 
     /**
      * @brief Put the integer double bool string bytes asset asset and so on
@@ -107,14 +107,14 @@ public:
      *
      * @param columnName Indicates the name of the column.
      */
-    void Put(const std::string &columnName, const ValueObject &value);
+    void Put(const std::string& columnName, const ValueObject& value);
 
     /**
      * @brief Delete the ValueObject object for the given column name.
      *
      * @param columnName Indicates the name of the column.
      */
-    void Delete(const std::string &columnName);
+    void Delete(const std::string& columnName);
 
     /**
      * @brief Clear the ValuesBucket object's valuesmap.
@@ -136,14 +136,14 @@ public:
      *
      * @param columnName Indicates the name of the column.
      */
-    bool HasColumn(const std::string &columnName) const;
+    bool HasColumn(const std::string& columnName) const;
 
     /**
      * @brief Obtains the specified value for the given column name.
      *
      * @param columnName Indicates the name of the column.
      */
-    bool GetObject(const std::string &columnName, ValueObject &value) const;
+    bool GetObject(const std::string& columnName, ValueObject& value) const;
 
     /**
      * @brief Obtains the ValuesBucket object's values.
@@ -153,7 +153,7 @@ public:
     /**
      * @brief Obtains the ValuesBucket object's values.
      */
-    void GetAll(std::map<std::string, ValueObject> &output) const;
+    void GetAll(std::map<std::string, ValueObject>& output) const;
 
     std::map<std::string, ValueObject> values_;
 };

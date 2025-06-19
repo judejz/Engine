@@ -23,44 +23,40 @@ const int ONE_HUNDERED = 100;
 const char DEFAULT_CHAR = 'D';
 const std::string DEFAULT_TEXT = "This is a text";
 const std::vector<uint8_t> DEFAULT_BLOB(ONE_HUNDERED, DEFAULT_CHAR);
-void SetNull(DataValue &dataValue)
+void SetNull(DataValue& dataValue)
 {
     dataValue.ResetValue();
 }
 
-void SetInt64(DataValue &dataValue)
+void SetInt64(DataValue& dataValue)
 {
     dataValue = INT64_MAX;
 }
 
-void SetDouble(DataValue &dataValue)
+void SetDouble(DataValue& dataValue)
 {
     dataValue = 1.0;
 }
 
-void SetText(DataValue &dataValue)
+void SetText(DataValue& dataValue)
 {
     dataValue.SetText(DEFAULT_TEXT);
 }
 
-void SetBlob(DataValue &dataValue)
+void SetBlob(DataValue& dataValue)
 {
     Blob blob;
     blob.WriteBlob(DEFAULT_BLOB.data(), DEFAULT_BLOB.size());
     dataValue.SetBlob(blob);
 }
 
-std::map<StorageType, void(*)(DataValue&)> g_typeMapFunction = {
-    {StorageType::STORAGE_TYPE_NULL,    &SetNull},
-    {StorageType::STORAGE_TYPE_INTEGER, &SetInt64},
-    {StorageType::STORAGE_TYPE_REAL,    &SetDouble},
-    {StorageType::STORAGE_TYPE_TEXT,    &SetText},
-    {StorageType::STORAGE_TYPE_BLOB,    &SetBlob}
-};
+std::map<StorageType, void (*)(DataValue&)> g_typeMapFunction = { { StorageType::STORAGE_TYPE_NULL, &SetNull },
+    { StorageType::STORAGE_TYPE_INTEGER, &SetInt64 }, { StorageType::STORAGE_TYPE_REAL, &SetDouble },
+    { StorageType::STORAGE_TYPE_TEXT, &SetText }, { StorageType::STORAGE_TYPE_BLOB, &SetBlob } };
 
-void GenerateRowData(const std::vector<FieldInfo> &fieldInfoList, RowData &rowData)
+void GenerateRowData(const std::vector<FieldInfo>& fieldInfoList, RowData& rowData)
 {
-    for (auto &item: fieldInfoList) {
+    for (auto& item : fieldInfoList) {
         DataValue dataValue;
         StorageType type = StorageType::STORAGE_TYPE_NULL;
         if (g_typeMapFunction.find(item.GetStorageType()) != g_typeMapFunction.end()) {
@@ -71,7 +67,7 @@ void GenerateRowData(const std::vector<FieldInfo> &fieldInfoList, RowData &rowDa
     }
 }
 
-void GenerateTableDataWithLog(const std::vector<FieldInfo> &fieldInfoList, TableDataWithLog &tableDataWithLog)
+void GenerateTableDataWithLog(const std::vector<FieldInfo>& fieldInfoList, TableDataWithLog& tableDataWithLog)
 {
     tableDataWithLog.tableName = DEFAULT_TEXT;
     for (int i = 0; i < ONE_HUNDERED; i++) {
@@ -84,7 +80,7 @@ void GenerateTableDataWithLog(const std::vector<FieldInfo> &fieldInfoList, Table
     }
 }
 
-bool Equal(const LogInfo &origin, const LogInfo &target)
+bool Equal(const LogInfo& origin, const LogInfo& target)
 {
     if (origin.dataKey != target.dataKey) {
         return false;
@@ -110,7 +106,7 @@ bool Equal(const LogInfo &origin, const LogInfo &target)
     return true;
 }
 
-bool Equal(const RowDataWithLog &origin, const OptRowDataWithLog &target)
+bool Equal(const RowDataWithLog& origin, const OptRowDataWithLog& target)
 {
     if (!Equal(origin.logInfo, target.logInfo)) {
         return false;
@@ -119,8 +115,8 @@ bool Equal(const RowDataWithLog &origin, const OptRowDataWithLog &target)
         return false;
     }
     for (uint32_t i = 0; i < origin.rowData.size(); i++) {
-        const auto &originData = origin.rowData[i];
-        const auto &targetData = target.optionalData[i];
+        const auto& originData = origin.rowData[i];
+        const auto& targetData = target.optionalData[i];
         if (originData != targetData) {
             LOGD("VALUE NOT EQUAL!");
             return false;
@@ -143,7 +139,7 @@ bool Equal(TableDataWithLog origin, OptTableDataWithLog target)
     }
     return true;
 }
-}
+} // namespace
 
 class DistributedDBDataTransformerTest : public testing::Test {
 public:
@@ -153,21 +149,13 @@ public:
     void TearDown();
 };
 
-void DistributedDBDataTransformerTest::SetUpTestCase(void)
-{
-}
+void DistributedDBDataTransformerTest::SetUpTestCase(void) {}
 
-void DistributedDBDataTransformerTest::TearDownTestCase(void)
-{
-}
+void DistributedDBDataTransformerTest::TearDownTestCase(void) {}
 
-void DistributedDBDataTransformerTest::SetUp(void)
-{
-}
+void DistributedDBDataTransformerTest::SetUp(void) {}
 
-void DistributedDBDataTransformerTest::TearDown(void)
-{
-}
+void DistributedDBDataTransformerTest::TearDown(void) {}
 
 /**
  * @tc.name: DataTransformerCheck001
@@ -183,7 +171,7 @@ HWTEST_F(DistributedDBDataTransformerTest, DataTransformerCheck001, TestSize.Lev
      */
     std::vector<FieldInfo> fieldInfoList;
     int count = 0;
-    for (const auto &item : g_typeMapFunction) {
+    for (const auto& item : g_typeMapFunction) {
         FieldInfo fieldInfo;
         fieldInfo.SetStorageType(item.first);
         fieldInfo.SetFieldName(std::to_string(count++));

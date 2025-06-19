@@ -52,8 +52,8 @@ GaugeModel* GaugeModel::GetInstance()
 
 } // namespace OHOS::Ace
 namespace OHOS::Ace::Framework {
-    constexpr Color ERROR_COLOR = Color(0xFFE84026);
-    constexpr float FIX_ANGLE = 720.0f;
+constexpr Color ERROR_COLOR = Color(0xFFE84026);
+constexpr float FIX_ANGLE = 720.0f;
 
 void JSGauge::JSBind(BindingTarget globalObj)
 {

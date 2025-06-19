@@ -51,8 +51,8 @@ public:
     std::condition_variable startCond_;
     std::queue<uint32_t> inQueue_;
     std::queue<uint32_t> outQueue_;
-    std::queue<OH_AVBuffer *> inBufferQueue_;
-    std::queue<OH_AVBuffer *> outBufferQueue_;
+    std::queue<OH_AVBuffer*> inBufferQueue_;
+    std::queue<OH_AVBuffer*> outBufferQueue_;
 };
 
 class ADecBufferDemo : public NoCopyable {
@@ -64,7 +64,7 @@ public:
 
 private:
     int32_t CreateDec();
-    int32_t Configure(OH_AVFormat *format);
+    int32_t Configure(OH_AVFormat* format);
     int32_t Start();
     int32_t Stop();
     int32_t Flush();
@@ -79,8 +79,8 @@ private:
     std::unique_ptr<std::ifstream> testFile_;
     std::unique_ptr<std::thread> inputLoop_;
     std::unique_ptr<std::thread> outputLoop_;
-    OH_AVCodec *audioDec_;
-    ADecBufferSignal *signal_;
+    OH_AVCodec* audioDec_;
+    ADecBufferSignal* signal_;
     struct OH_AVCodecCallback cb_;
     bool isFirstFrame_ = true;
     uint32_t frameCount_ = 0;

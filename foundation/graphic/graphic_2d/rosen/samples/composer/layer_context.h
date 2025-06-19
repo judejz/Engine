@@ -22,12 +22,7 @@
 
 namespace OHOS {
 namespace Rosen {
-enum LayerType : uint32_t {
-    LAYER_STATUS,
-    LAYER_LAUNCHER,
-    LAYER_NAVIGATION,
-    LAYER_EXTRA
-};
+enum LayerType : uint32_t { LAYER_STATUS, LAYER_LAUNCHER, LAYER_NAVIGATION, LAYER_EXTRA };
 
 using YUVPixel = struct {
     uint8_t y;
@@ -66,7 +61,7 @@ public:
     }
 
 private:
-    const std::vector<uint32_t> colors_ = {0xff0000ff, 0xffff00ff, 0xaa00ff00, 0xff00ffaa, 0xff0f0f00};
+    const std::vector<uint32_t> colors_ = { 0xff0000ff, 0xffff00ff, 0xaa00ff00, 0xff00ffaa, 0xff0f0f00 };
     GraphicIRect dst_;
     GraphicIRect src_;
     uint32_t colorIndex_ = 0;
@@ -84,11 +79,11 @@ private:
     bool testYUV_ = false;
     bool testLayerColor_ = false;
 
-    void DrawColor(void *image, int width, int height);
-    void DrawExtraColor(void *image, uint32_t width, uint32_t height);
-    void DrawBaseColor(void *image, uint32_t width, uint32_t height);
-    void DrawYUVColor(void *image, uint32_t width, uint32_t height, YUVPixel pixelValueYUV);
-    void ConvertRBGA2YUV(uint32_t pixelValueRBGA, YUVPixel *pixelValueYUV);
+    void DrawColor(void* image, int width, int height);
+    void DrawExtraColor(void* image, uint32_t width, uint32_t height);
+    void DrawBaseColor(void* image, uint32_t width, uint32_t height);
+    void DrawYUVColor(void* image, uint32_t width, uint32_t height, YUVPixel pixelValueYUV);
+    void ConvertRBGA2YUV(uint32_t pixelValueRBGA, YUVPixel* pixelValueYUV);
     void SetLayerTransformType();
     void SetLayerCompositionType();
 };

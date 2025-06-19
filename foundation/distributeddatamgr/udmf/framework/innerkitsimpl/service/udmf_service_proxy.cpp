@@ -46,11 +46,9 @@ namespace UDMF {
         ipcStatus;                                                                           \
     })
 
-UdmfServiceProxy::UdmfServiceProxy(const sptr<IRemoteObject> &object) : IRemoteProxy<IUdmfService>(object)
-{
-}
+UdmfServiceProxy::UdmfServiceProxy(const sptr<IRemoteObject>& object) : IRemoteProxy<IUdmfService>(object) {}
 
-int32_t UdmfServiceProxy::SetData(CustomOption &option, UnifiedData &unifiedData, std::string &key)
+int32_t UdmfServiceProxy::SetData(CustomOption& option, UnifiedData& unifiedData, std::string& key)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::SET_DATA, reply, option, unifiedData);
@@ -65,7 +63,7 @@ int32_t UdmfServiceProxy::SetData(CustomOption &option, UnifiedData &unifiedData
     return status;
 }
 
-int32_t UdmfServiceProxy::GetData(const QueryOption &query, UnifiedData &unifiedData)
+int32_t UdmfServiceProxy::GetData(const QueryOption& query, UnifiedData& unifiedData)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::GET_DATA, reply, query);
@@ -80,13 +78,13 @@ int32_t UdmfServiceProxy::GetData(const QueryOption &query, UnifiedData &unified
     return status;
 }
 
-int32_t UdmfServiceProxy::GetBatchData(const QueryOption &query, std::vector<UnifiedData> &unifiedDataSet)
+int32_t UdmfServiceProxy::GetBatchData(const QueryOption& query, std::vector<UnifiedData>& unifiedDataSet)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::GET_BATCH_DATA, reply, query);
     if (status != E_OK) {
-        LOG_ERROR(UDMF_SERVICE, "status:0x%{public}x, key:%{public}s, intention:%{public}d!", status,
-                  query.key.c_str(), query.intention);
+        LOG_ERROR(UDMF_SERVICE, "status:0x%{public}x, key:%{public}s, intention:%{public}d!", status, query.key.c_str(),
+            query.intention);
         return status;
     }
     if (!ITypesUtil::Unmarshal(reply, unifiedDataSet)) {
@@ -96,7 +94,7 @@ int32_t UdmfServiceProxy::GetBatchData(const QueryOption &query, std::vector<Uni
     return status;
 }
 
-int32_t UdmfServiceProxy::UpdateData(const QueryOption &query, UnifiedData &unifiedData)
+int32_t UdmfServiceProxy::UpdateData(const QueryOption& query, UnifiedData& unifiedData)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::UPDATE_DATA, reply, query, unifiedData);
@@ -107,13 +105,13 @@ int32_t UdmfServiceProxy::UpdateData(const QueryOption &query, UnifiedData &unif
     return status;
 }
 
-int32_t UdmfServiceProxy::DeleteData(const QueryOption &query, std::vector<UnifiedData> &unifiedDataSet)
+int32_t UdmfServiceProxy::DeleteData(const QueryOption& query, std::vector<UnifiedData>& unifiedDataSet)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::DELETE_DATA, reply, query);
     if (status != E_OK) {
         LOG_ERROR(UDMF_SERVICE, "status:0x%{public}x,key: %{public}s, intention:%{public}s", status, query.key.c_str(),
-                  UD_INTENTION_MAP.at(query.intention).c_str());
+            UD_INTENTION_MAP.at(query.intention).c_str());
         return status;
     }
     if (!ITypesUtil::Unmarshal(reply, unifiedDataSet)) {
@@ -124,7 +122,7 @@ int32_t UdmfServiceProxy::DeleteData(const QueryOption &query, std::vector<Unifi
     return status;
 }
 
-int32_t UdmfServiceProxy::GetSummary(const QueryOption &query, Summary &summary)
+int32_t UdmfServiceProxy::GetSummary(const QueryOption& query, Summary& summary)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::GET_SUMMARY, reply, query);
@@ -140,7 +138,7 @@ int32_t UdmfServiceProxy::GetSummary(const QueryOption &query, Summary &summary)
     return status;
 }
 
-int32_t UdmfServiceProxy::AddPrivilege(const QueryOption &query, Privilege &privilege)
+int32_t UdmfServiceProxy::AddPrivilege(const QueryOption& query, Privilege& privilege)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::ADD_PRIVILEGE, reply, query, privilege);
@@ -151,7 +149,7 @@ int32_t UdmfServiceProxy::AddPrivilege(const QueryOption &query, Privilege &priv
     return status;
 }
 
-int32_t UdmfServiceProxy::Sync(const QueryOption &query, const std::vector<std::string> &devices)
+int32_t UdmfServiceProxy::Sync(const QueryOption& query, const std::vector<std::string>& devices)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::SYNC, reply, query, devices);
@@ -162,7 +160,7 @@ int32_t UdmfServiceProxy::Sync(const QueryOption &query, const std::vector<std::
     return status;
 }
 
-int32_t UdmfServiceProxy::IsRemoteData(const QueryOption &query, bool &result)
+int32_t UdmfServiceProxy::IsRemoteData(const QueryOption& query, bool& result)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::IS_REMOTE_DATA, reply, query);
@@ -177,7 +175,7 @@ int32_t UdmfServiceProxy::IsRemoteData(const QueryOption &query, bool &result)
     return status;
 }
 
-int32_t UdmfServiceProxy::SetAppShareOption(const std::string &intention, int32_t shareOption)
+int32_t UdmfServiceProxy::SetAppShareOption(const std::string& intention, int32_t shareOption)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::SET_APP_SHARE_OPTION, reply, intention, shareOption);
@@ -189,7 +187,7 @@ int32_t UdmfServiceProxy::SetAppShareOption(const std::string &intention, int32_
     return status;
 }
 
-int32_t UdmfServiceProxy::GetAppShareOption(const std::string &intention, int32_t &shareOption)
+int32_t UdmfServiceProxy::GetAppShareOption(const std::string& intention, int32_t& shareOption)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::GET_APP_SHARE_OPTION, reply, intention);
@@ -206,7 +204,7 @@ int32_t UdmfServiceProxy::GetAppShareOption(const std::string &intention, int32_
     return status;
 }
 
-int32_t UdmfServiceProxy::RemoveAppShareOption(const std::string &intention)
+int32_t UdmfServiceProxy::RemoveAppShareOption(const std::string& intention)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(UdmfServiceInterfaceCode::REMOVE_APP_SHARE_OPTION, reply, intention);
@@ -218,8 +216,8 @@ int32_t UdmfServiceProxy::RemoveAppShareOption(const std::string &intention)
     return status;
 }
 
-int32_t UdmfServiceProxy::SendRequest(UdmfServiceInterfaceCode code, MessageParcel &data,
-                                      MessageParcel &reply, MessageOption &option)
+int32_t UdmfServiceProxy::SendRequest(
+    UdmfServiceInterfaceCode code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     sptr<IRemoteObject> remote = Remote();
     if (remote == nullptr) {

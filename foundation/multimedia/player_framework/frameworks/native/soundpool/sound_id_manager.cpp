@@ -20,10 +20,10 @@
 #include "sound_id_manager.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "SoundIDManager"};
-    static const std::string THREAD_POOL_NAME = "OS_SoundMgr";
-    static const int32_t MAX_THREADS_NUM = std::thread::hardware_concurrency() >= 4 ? 2 : 1;
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "SoundIDManager" };
+static const std::string THREAD_POOL_NAME = "OS_SoundMgr";
+static const int32_t MAX_THREADS_NUM = std::thread::hardware_concurrency() >= 4 ? 2 : 1;
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -135,10 +135,12 @@ int32_t SoundIDManager::DoLoad(int32_t soundID)
     {
         std::unique_lock lock(soundManagerLock_);
         while (soundIDs_.size() == MAX_SOUND_ID_QUEUE) {
-            if (quitQueue_) return MSERR_OK;
+            if (quitQueue_)
+                return MSERR_OK;
             queueSpaceValid_.wait(lock);
         }
-        if (quitQueue_) return MSERR_OK;
+        if (quitQueue_)
+            return MSERR_OK;
         soundIDs_.push_back(soundID);
         queueDataValid_.notify_one();
     }
@@ -154,8 +156,7 @@ int32_t SoundIDManager::DoParser()
     std::unique_lock lock(soundManagerLock_);
     while (!quitQueue_) {
         if (soundIDs_.empty()) {
-            queueDataValid_.wait_for(
-                lock, std::chrono::duration<int32_t, std::milli>(WAIT_TIME_BEFORE_CLOSE_MS));
+            queueDataValid_.wait_for(lock, std::chrono::duration<int32_t, std::milli>(WAIT_TIME_BEFORE_CLOSE_MS));
             if (soundIDs_.empty()) {
                 // no new sound, exit this thread.
                 break;
@@ -175,7 +176,6 @@ int32_t SoundIDManager::DoParser()
     }
     return MSERR_OK;
 }
-
 
 std::shared_ptr<SoundParser> SoundIDManager::FindSoundParser(int32_t soundID) const
 {
@@ -206,7 +206,7 @@ int32_t SoundIDManager::Unload(int32_t soundID)
     return MSERR_OK;
 }
 
-int32_t SoundIDManager::SetCallback(const std::shared_ptr<ISoundPoolCallback> &callback)
+int32_t SoundIDManager::SetCallback(const std::shared_ptr<ISoundPoolCallback>& callback)
 {
     callback_ = callback;
     return MSERR_OK;

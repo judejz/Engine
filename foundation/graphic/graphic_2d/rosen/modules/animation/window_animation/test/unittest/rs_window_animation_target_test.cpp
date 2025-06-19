@@ -123,7 +123,7 @@ HWTEST_F(RSWindowAnimationTargetTest, ReadFromParcel001, TestSize.Level1)
     windowAnimationTarget->Marshalling(parcel);
     res = windowAnimationTarget->ReadFromParcel(parcel);
     ASSERT_EQ(res, true);
-    
+
     Parcel parcelNull;
     windowAnimationTarget->surfaceNode_ = nullptr;
     windowAnimationTarget->Marshalling(parcelNull);

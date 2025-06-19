@@ -27,35 +27,21 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureAudioSampleRateNdkFuzzer::ScreenCaptureAudioSampleRateNdkFuzzer()
-{
-}
+ScreenCaptureAudioSampleRateNdkFuzzer::ScreenCaptureAudioSampleRateNdkFuzzer() {}
 
-ScreenCaptureAudioSampleRateNdkFuzzer::~ScreenCaptureAudioSampleRateNdkFuzzer()
-{
-}
+ScreenCaptureAudioSampleRateNdkFuzzer::~ScreenCaptureAudioSampleRateNdkFuzzer() {}
 
-void SetConfig(OH_AVScreenCaptureConfig &config)
+void SetConfig(OH_AVScreenCaptureConfig& config)
 {
-    OH_AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = OH_SOURCE_DEFAULT
-    };
+    OH_AudioCaptureInfo miccapinfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_SOURCE_DEFAULT };
 
     OH_VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1280, .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
     };
 
-    OH_AudioInfo audioinfo = {
-        .micCapInfo = miccapinfo
-    };
+    OH_AudioInfo audioinfo = { .micCapInfo = miccapinfo };
 
-    OH_VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
+    OH_VideoInfo videoinfo = { .videoCapInfo = videocapinfo };
 
     config = {
         .captureMode = OH_CAPTURE_HOME_SCREEN,
@@ -65,7 +51,7 @@ void SetConfig(OH_AVScreenCaptureConfig &config)
     };
 }
 
-bool ScreenCaptureAudioSampleRateNdkFuzzer::FuzzScreenCaptureAudioSampleRateNdk(uint8_t *data, size_t size)
+bool ScreenCaptureAudioSampleRateNdkFuzzer::FuzzScreenCaptureAudioSampleRateNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(int32_t)) {
         return false;
@@ -75,7 +61,7 @@ bool ScreenCaptureAudioSampleRateNdkFuzzer::FuzzScreenCaptureAudioSampleRateNdk(
     OH_AVScreenCaptureConfig config;
     SetConfig(config);
     constexpr uint32_t recorderTime = 3;
-    config.audioInfo.micCapInfo.audioSampleRate = *reinterpret_cast<int32_t *>(data);
+    config.audioInfo.micCapInfo.audioSampleRate = *reinterpret_cast<int32_t*>(data);
 
     OH_AVScreenCapture_SetMicrophoneEnabled(screenCapture, true);
     OH_AVScreenCaptureCallback callback;
@@ -92,7 +78,7 @@ bool ScreenCaptureAudioSampleRateNdkFuzzer::FuzzScreenCaptureAudioSampleRateNdk(
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureAudioSampleRateNdk(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureAudioSampleRateNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -107,7 +93,7 @@ bool FuzzTestScreenCaptureAudioSampleRateNdk(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestScreenCaptureAudioSampleRateNdk(data, size);

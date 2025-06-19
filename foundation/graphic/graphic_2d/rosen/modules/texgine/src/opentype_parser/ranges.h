@@ -36,7 +36,7 @@ public:
     /*
      * @brief Add a new range
      */
-    void AddRange(const struct Range &range);
+    void AddRange(const struct Range& range);
 
     /*
      * @brief Return the glyph id of the codepoint in ranges_
@@ -49,7 +49,7 @@ public:
     void Dump() const;
 
 private:
-    friend void ReportMemoryUsage(const std::string &member, const Ranges &that, bool needThis);
+    friend void ReportMemoryUsage(const std::string& member, const Ranges& that, bool needThis);
 
     std::vector<struct Range> ranges_;
     std::map<uint32_t, int32_t> singles_;

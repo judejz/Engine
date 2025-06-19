@@ -21,20 +21,20 @@ using namespace OHOS;
 using namespace OHOS::NativeRdb;
 namespace OHOS {
 
-uint32_t ConvertToUint32(const uint8_t *ptr, size_t size)
+uint32_t ConvertToUint32(const uint8_t* ptr, size_t size)
 {
     if (ptr == nullptr || (size < sizeof(uint32_t))) {
         return 0;
     }
-    return *(reinterpret_cast<const uint32_t *>(ptr));
+    return *(reinterpret_cast<const uint32_t*>(ptr));
 }
 
-void transferGrdTypeToColTypeFuzzer(const uint8_t *data, size_t size)
+void transferGrdTypeToColTypeFuzzer(const uint8_t* data, size_t size)
 {
     int err = ConvertToUint32(data, size);
     RdUtils::TransferGrdTypeToColType(err);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -43,4 +43,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::transferGrdTypeToColTypeFuzzer(data, size);
     return 0;
 }
-

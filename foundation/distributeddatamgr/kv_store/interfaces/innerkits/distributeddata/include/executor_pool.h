@@ -64,9 +64,7 @@ public:
         if (scheduler != nullptr) {
             scheduler->Stop(true);
         }
-        pool_.Clean([](std::shared_ptr<Executor> executor) {
-            executor->Stop(true);
-        });
+        pool_.Clean([](std::shared_ptr<Executor> executor) { executor->Stop(true); });
         delete execs_;
         poolStatus = Status::STOPPED;
     }
@@ -125,12 +123,12 @@ public:
 
     TaskId Reset(TaskId taskId, Duration interval)
     {
-        auto updated = delayTasks_.Update(taskId, [interval](InnerTask &task) -> std::pair<bool, Time> {
+        auto updated = delayTasks_.Update(taskId, [interval](InnerTask& task) -> std::pair<bool, Time> {
             if (task.interval != INVALID_INTERVAL) {
                 task.interval = interval;
             }
             auto time = std::chrono::steady_clock::now() + interval;
-            return std::pair{ task.interval != INVALID_INTERVAL, time };
+            return std::pair { task.interval != INVALID_INTERVAL, time };
         });
         return updated ? taskId : INVALID_TASK_ID;
     }
@@ -152,9 +150,7 @@ private:
                 pool_.Idle(exe);
                 return true;
             },
-            [this](std::shared_ptr<Executor> exe, bool force) -> bool {
-                return pool_.Release(exe, force);
-            });
+            [this](std::shared_ptr<Executor> exe, bool force) -> bool { return pool_.Release(exe, force); });
         return taskId;
     }
 
@@ -163,9 +159,7 @@ private:
         auto id = innerTask.taskId;
         if (execs_ != nullptr) {
             auto func = innerTask.exec;
-            auto run = [this, func, id]() {
-                Execute(func, id);
-            };
+            auto run = [this, func, id]() { Execute(func, id); };
             innerTask.exec = run;
         }
         delayTasks_.Push(std::move(innerTask), id, delay);
@@ -183,9 +177,7 @@ private:
                     pool_.Idle(exe);
                     return true;
                 },
-                [this](std::shared_ptr<Executor> exe, bool force) -> bool {
-                    return pool_.Release(exe, force);
-                });
+                [this](std::shared_ptr<Executor> exe, bool force) -> bool { return pool_.Release(exe, force); });
         }
         return innerTask.taskId;
     }
@@ -199,7 +191,7 @@ private:
         return taskId;
     }
 
-    static std::pair<bool, Time> NextTimer(InnerTask &task)
+    static std::pair<bool, Time> NextTimer(InnerTask& task)
     {
         if (task.interval != INVALID_INTERVAL && --task.times > 0) {
             auto time = std::chrono::steady_clock::now() + task.interval;
@@ -213,7 +205,7 @@ private:
     Pool<Executor> pool_;
     TaskQueue delayTasks_;
     std::shared_ptr<Executor> scheduler_ = nullptr;
-    TaskQueue *execs_ = nullptr;
+    TaskQueue* execs_ = nullptr;
     std::atomic<TaskId> taskId_;
 };
 } // namespace OHOS

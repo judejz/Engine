@@ -21,8 +21,8 @@
 
 namespace {
 constexpr auto ERROR_BUF_SIZE = 255;
-static char g_dlError[ERROR_BUF_SIZE] {0};
-}
+static char g_dlError[ERROR_BUF_SIZE] { 0 };
+} // namespace
 
 extern "C" {
 void* DynamicLoadLibrary(const char* dlPath, unsigned int mode)

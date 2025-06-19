@@ -23,7 +23,7 @@ namespace UDMF {
 class API_EXPORT Video : public File {
 public:
     Video();
-    explicit Video(const std::string &uri);
+    explicit Video(const std::string& uri);
     Video(UDType type, ValueType value);
 };
 } // namespace UDMF

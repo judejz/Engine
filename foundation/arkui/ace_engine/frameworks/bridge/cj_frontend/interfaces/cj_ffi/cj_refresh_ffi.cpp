@@ -65,8 +65,8 @@ void FfiOHOSAceFrameworkRefreshCreate(bool refreshing, double offsetValue, int32
     }
 }
 
-void FfiOHOSAceFrameworkRefreshCreateWithChangeEvent(bool refreshing, double offsetValue,
-    int32_t offsetUnit, int32_t friction, void (*callback)(bool isRefreshing))
+void FfiOHOSAceFrameworkRefreshCreateWithChangeEvent(
+    bool refreshing, double offsetValue, int32_t offsetUnit, int32_t friction, void (*callback)(bool isRefreshing))
 {
     RefPtr<RefreshTheme> theme = GetTheme<RefreshTheme>();
     if (!theme) {
@@ -88,8 +88,7 @@ void FfiOHOSAceFrameworkRefreshCreateWithChangeEvent(bool refreshing, double off
     RefreshModel::GetInstance()->SetProgressBackgroundColor(theme->GetBackgroundColor());
 
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto changeEvent = [lambda = CJLambda::Create(callback), node = targetNode](
-        const std::string& value) -> void {
+    auto changeEvent = [lambda = CJLambda::Create(callback), node = targetNode](const std::string& value) -> void {
         LOGI("FfiOHOSAceFrameworkRefreshCreateWithChangeEvent refreshing is %{public}s", value.c_str());
         PipelineContext::SetCallBackNode(node);
         bool newValue = value == "true";

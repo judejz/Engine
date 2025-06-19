@@ -29,95 +29,95 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testPath;
-    string g_sourcePath = "/source/";
-    string g_packageResultPath = "/package_result/";
-    string g_unpackResultPath = "/unpack_result/";
-    FileInfo g_fileInfo;
-    const string PACKAGE_RESULT_FILE_NAME = "package_result.dat";
-    const string NON_EXIST_PATH = "/nonexist/";
-    const string FILE_NAME_1 = "file1.txt";
-    const string FILE_NAME_2 = "file2.dat";
-    const string FILE_CONTENT_1 = "Hello world.";
-    const int FILE_CONTENT_2_LEN = 4;
-    const char FILE_CONTENT_2[FILE_CONTENT_2_LEN] = {0x5B, 0x3A, 0x29, 0x3E};
-    const int BUFFER_SIZE = 4096;
-    const int DEVICE_ID_LEN = 32;
-    const vector<uint8_t> DIVICE_ID = {'a', 'e', 'i', 'o', 'u'};
+string g_testPath;
+string g_sourcePath = "/source/";
+string g_packageResultPath = "/package_result/";
+string g_unpackResultPath = "/unpack_result/";
+FileInfo g_fileInfo;
+const string PACKAGE_RESULT_FILE_NAME = "package_result.dat";
+const string NON_EXIST_PATH = "/nonexist/";
+const string FILE_NAME_1 = "file1.txt";
+const string FILE_NAME_2 = "file2.dat";
+const string FILE_CONTENT_1 = "Hello world.";
+const int FILE_CONTENT_2_LEN = 4;
+const char FILE_CONTENT_2[FILE_CONTENT_2_LEN] = { 0x5B, 0x3A, 0x29, 0x3E };
+const int BUFFER_SIZE = 4096;
+const int DEVICE_ID_LEN = 32;
+const vector<uint8_t> DIVICE_ID = { 'a', 'e', 'i', 'o', 'u' };
 
-    void RemovePath(const string &path)
-    {
-        list<OS::FileAttr> files;
-        int errCode = OS::GetFileAttrFromPath(path, files);
-        ASSERT_EQ(errCode, E_OK);
-        for (auto file : files) {
-            string fileName = path + "/" + file.fileName;
-            switch (file.fileType) {
-                case OS::FILE:
-                    (void)remove(fileName.c_str());
-                    break;
-                case OS::PATH:
-                    if (file.fileName != "." && file.fileName != "..") {
-                        RemovePath(fileName);
-                    }
-                    break;
-                default:
-                    break;
-            }
+void RemovePath(const string& path)
+{
+    list<OS::FileAttr> files;
+    int errCode = OS::GetFileAttrFromPath(path, files);
+    ASSERT_EQ(errCode, E_OK);
+    for (auto file : files) {
+        string fileName = path + "/" + file.fileName;
+        switch (file.fileType) {
+            case OS::FILE:
+                (void)remove(fileName.c_str());
+                break;
+            case OS::PATH:
+                if (file.fileName != "." && file.fileName != "..") {
+                    RemovePath(fileName);
+                }
+                break;
+            default:
+                break;
         }
-        (void)OS::RemoveDBDirectory(path);
     }
+    (void)OS::RemoveDBDirectory(path);
+}
 
-    bool CompareFileName(const OS::FileAttr &file1, const OS::FileAttr &file2)
-    {
-        return file1.fileName <= file2.fileName;
-    }
+bool CompareFileName(const OS::FileAttr& file1, const OS::FileAttr& file2)
+{
+    return file1.fileName <= file2.fileName;
+}
 
-    void ComparePath(const string &path1, const string &path2)
-    {
-        list<OS::FileAttr> files1;
-        int errCode = OS::GetFileAttrFromPath(path1, files1);
-        ASSERT_EQ(errCode, E_OK);
-        files1.sort(CompareFileName);
-        list<OS::FileAttr> files2;
-        errCode = OS::GetFileAttrFromPath(path2, files2);
-        ASSERT_EQ(errCode, E_OK);
-        files2.sort(CompareFileName);
-        ASSERT_EQ(files1.size(), files2.size());
-        auto fileIter1 = files1.begin();
-        auto fileIter2 = files2.begin();
-        vector<char> buffer1(BUFFER_SIZE, 0);
-        vector<char> buffer2(BUFFER_SIZE, 0);
-        string bufferStr1;
-        string bufferStr2;
-        for (; fileIter1 != files1.end() && fileIter2 != files2.end(); fileIter1++, fileIter2++) {
-            ASSERT_STREQ(fileIter1->fileName.c_str(), fileIter2->fileName.c_str());
-            ASSERT_EQ(fileIter1->fileType, fileIter2->fileType);
-            ASSERT_EQ(fileIter1->fileLen, fileIter2->fileLen);
-            if (fileIter1->fileType != OS::FILE) {
-                continue;
-            }
-            ifstream file1(path1 + fileIter1->fileName, ios::out | ios::binary);
-            ASSERT_TRUE(file1.is_open());
-            ifstream file2(path2 + fileIter2->fileName, ios::out | ios::binary);
-            ASSERT_TRUE(file2.is_open());
-            buffer1.assign(BUFFER_SIZE, 0);
-            buffer2.assign(BUFFER_SIZE, 0);
-            for (file1.read(buffer1.data(), BUFFER_SIZE), file2.read(buffer2.data(), BUFFER_SIZE);
-                !(file1.eof() || file2.eof());
-                file1.read(buffer1.data(), BUFFER_SIZE), file2.read(buffer2.data(), BUFFER_SIZE)) {
-                bufferStr1.assign(buffer1.begin(), buffer1.end());
-                bufferStr2.assign(buffer2.begin(), buffer2.end());
-                ASSERT_STREQ(bufferStr1.c_str(), bufferStr2.c_str());
-            }
-            file1.close();
-            file2.close();
+void ComparePath(const string& path1, const string& path2)
+{
+    list<OS::FileAttr> files1;
+    int errCode = OS::GetFileAttrFromPath(path1, files1);
+    ASSERT_EQ(errCode, E_OK);
+    files1.sort(CompareFileName);
+    list<OS::FileAttr> files2;
+    errCode = OS::GetFileAttrFromPath(path2, files2);
+    ASSERT_EQ(errCode, E_OK);
+    files2.sort(CompareFileName);
+    ASSERT_EQ(files1.size(), files2.size());
+    auto fileIter1 = files1.begin();
+    auto fileIter2 = files2.begin();
+    vector<char> buffer1(BUFFER_SIZE, 0);
+    vector<char> buffer2(BUFFER_SIZE, 0);
+    string bufferStr1;
+    string bufferStr2;
+    for (; fileIter1 != files1.end() && fileIter2 != files2.end(); fileIter1++, fileIter2++) {
+        ASSERT_STREQ(fileIter1->fileName.c_str(), fileIter2->fileName.c_str());
+        ASSERT_EQ(fileIter1->fileType, fileIter2->fileType);
+        ASSERT_EQ(fileIter1->fileLen, fileIter2->fileLen);
+        if (fileIter1->fileType != OS::FILE) {
+            continue;
+        }
+        ifstream file1(path1 + fileIter1->fileName, ios::out | ios::binary);
+        ASSERT_TRUE(file1.is_open());
+        ifstream file2(path2 + fileIter2->fileName, ios::out | ios::binary);
+        ASSERT_TRUE(file2.is_open());
+        buffer1.assign(BUFFER_SIZE, 0);
+        buffer2.assign(BUFFER_SIZE, 0);
+        for (file1.read(buffer1.data(), BUFFER_SIZE), file2.read(buffer2.data(), BUFFER_SIZE);
+             !(file1.eof() || file2.eof());
+             file1.read(buffer1.data(), BUFFER_SIZE), file2.read(buffer2.data(), BUFFER_SIZE)) {
             bufferStr1.assign(buffer1.begin(), buffer1.end());
             bufferStr2.assign(buffer2.begin(), buffer2.end());
             ASSERT_STREQ(bufferStr1.c_str(), bufferStr2.c_str());
         }
+        file1.close();
+        file2.close();
+        bufferStr1.assign(buffer1.begin(), buffer1.end());
+        bufferStr2.assign(buffer2.begin(), buffer2.end());
+        ASSERT_STREQ(bufferStr1.c_str(), bufferStr2.c_str());
     }
 }
+} // namespace
 
 class DistributedDBFilePackageTest : public testing::Test {
 public:
@@ -174,12 +174,12 @@ void DistributedDBFilePackageTest::TearDown(void)
 }
 
 /**
-  * @tc.name: PackageFileTest001
-  * @tc.desc: Test file package and unpack functions.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: liujialei
-  */
+ * @tc.name: PackageFileTest001
+ * @tc.desc: Test file package and unpack functions.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBFilePackageTest, PackageFileTest001, TestSize.Level1)
 {
     int errCode = PackageFile::PackageFiles(g_sourcePath, g_packageResultPath + PACKAGE_RESULT_FILE_NAME, g_fileInfo);
@@ -193,42 +193,42 @@ HWTEST_F(DistributedDBFilePackageTest, PackageFileTest001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: PackageFileTest002
-  * @tc.desc: Test file package if source path is not exist.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: liujialei
-  */
+ * @tc.name: PackageFileTest002
+ * @tc.desc: Test file package if source path is not exist.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBFilePackageTest, PackageFileTest002, TestSize.Level1)
 {
-    int errCode = PackageFile::PackageFiles(g_sourcePath + NON_EXIST_PATH,
-        g_packageResultPath + PACKAGE_RESULT_FILE_NAME, g_fileInfo);
+    int errCode = PackageFile::PackageFiles(
+        g_sourcePath + NON_EXIST_PATH, g_packageResultPath + PACKAGE_RESULT_FILE_NAME, g_fileInfo);
     ASSERT_EQ(errCode, -E_INVALID_PATH);
     return;
 }
 
 /**
-  * @tc.name: PackageFileTest003
-  * @tc.desc: Test file package if result path is not exist.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: liujialei
-  */
+ * @tc.name: PackageFileTest003
+ * @tc.desc: Test file package if result path is not exist.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBFilePackageTest, PackageFileTest003, TestSize.Level1)
 {
-    int errCode = PackageFile::PackageFiles(g_sourcePath,
-        g_packageResultPath + NON_EXIST_PATH + PACKAGE_RESULT_FILE_NAME, g_fileInfo);
+    int errCode = PackageFile::PackageFiles(
+        g_sourcePath, g_packageResultPath + NON_EXIST_PATH + PACKAGE_RESULT_FILE_NAME, g_fileInfo);
     ASSERT_EQ(errCode, -E_INVALID_PATH);
     return;
 }
 
 /**
-  * @tc.name: PackageFileTest004
-  * @tc.desc: Test file package if source path is empty.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: liujialei
-  */
+ * @tc.name: PackageFileTest004
+ * @tc.desc: Test file package if source path is empty.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBFilePackageTest, PackageFileTest004, TestSize.Level1)
 {
     // Clear source files.
@@ -250,12 +250,12 @@ HWTEST_F(DistributedDBFilePackageTest, PackageFileTest004, TestSize.Level1)
 }
 
 /**
-  * @tc.name: PackageFileTest005
-  * @tc.desc: Test file unpack if source file is not exist.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: liujialei
-  */
+ * @tc.name: PackageFileTest005
+ * @tc.desc: Test file unpack if source file is not exist.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBFilePackageTest, PackageFileTest005, TestSize.Level1)
 {
     FileInfo fileInfo;
@@ -265,30 +265,30 @@ HWTEST_F(DistributedDBFilePackageTest, PackageFileTest005, TestSize.Level1)
 }
 
 /**
-  * @tc.name: PackageFileTest006
-  * @tc.desc: Test file unpack if result path is not exist.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: liujialei
-  */
+ * @tc.name: PackageFileTest006
+ * @tc.desc: Test file unpack if result path is not exist.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBFilePackageTest, PackageFileTest006, TestSize.Level1)
 {
     int errCode = PackageFile::PackageFiles(g_sourcePath, g_packageResultPath + PACKAGE_RESULT_FILE_NAME, g_fileInfo);
     ASSERT_EQ(errCode, E_OK);
     FileInfo fileInfo;
-    errCode = PackageFile::UnpackFile(g_packageResultPath + PACKAGE_RESULT_FILE_NAME,
-        g_unpackResultPath + NON_EXIST_PATH, fileInfo);
+    errCode = PackageFile::UnpackFile(
+        g_packageResultPath + PACKAGE_RESULT_FILE_NAME, g_unpackResultPath + NON_EXIST_PATH, fileInfo);
     ASSERT_EQ(errCode, -E_INVALID_PATH);
     return;
 }
 
 /**
-  * @tc.name: PackageFileTest007
-  * @tc.desc: Test file unpack if magic check failed.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: liujialei
-  */
+ * @tc.name: PackageFileTest007
+ * @tc.desc: Test file unpack if magic check failed.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBFilePackageTest, PackageFileTest007, TestSize.Level1)
 {
     int errCode = PackageFile::PackageFiles(g_sourcePath, g_packageResultPath + PACKAGE_RESULT_FILE_NAME, g_fileInfo);
@@ -308,12 +308,12 @@ HWTEST_F(DistributedDBFilePackageTest, PackageFileTest007, TestSize.Level1)
 }
 
 /**
-  * @tc.name: PackageFileTest008
-  * @tc.desc: Test file unpack if checksum check failed.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: liujialei
-  */
+ * @tc.name: PackageFileTest008
+ * @tc.desc: Test file unpack if checksum check failed.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: liujialei
+ */
 HWTEST_F(DistributedDBFilePackageTest, PackageFileTest008, TestSize.Level1)
 {
     int errCode = PackageFile::PackageFiles(g_sourcePath, g_packageResultPath + PACKAGE_RESULT_FILE_NAME, g_fileInfo);
@@ -339,4 +339,3 @@ HWTEST_F(DistributedDBFilePackageTest, PackageFileTest008, TestSize.Level1)
     ASSERT_EQ(errCode, -E_INVALID_FILE);
     return;
 }
-

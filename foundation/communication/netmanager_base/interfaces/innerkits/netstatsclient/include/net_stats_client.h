@@ -43,7 +43,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t RegisterNetStatsCallback(const sptr<INetStatsCallback> &callback);
+    int32_t RegisterNetStatsCallback(const sptr<INetStatsCallback>& callback);
 
     /**
      * Unregister network card traffic monitoring
@@ -53,7 +53,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback);
+    int32_t UnregisterNetStatsCallback(const sptr<INetStatsCallback>& callback);
 
     /**
      * Get the received traffic of the network card
@@ -64,7 +64,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetIfaceRxBytes(uint64_t &stats, const std::string &interfaceName);
+    int32_t GetIfaceRxBytes(uint64_t& stats, const std::string& interfaceName);
 
     /**
      * Get the send traffic of the network card
@@ -75,7 +75,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetIfaceTxBytes(uint64_t &stats, const std::string &interfaceName);
+    int32_t GetIfaceTxBytes(uint64_t& stats, const std::string& interfaceName);
 
     /**
      * Get received traffic from the cell
@@ -85,7 +85,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetCellularRxBytes(uint64_t &stats);
+    int32_t GetCellularRxBytes(uint64_t& stats);
 
     /**
      * Get send traffic from the cell
@@ -95,7 +95,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetCellularTxBytes(uint64_t &stats);
+    int32_t GetCellularTxBytes(uint64_t& stats);
 
     /**
      * Get all received traffic
@@ -105,7 +105,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetAllRxBytes(uint64_t &stats);
+    int32_t GetAllRxBytes(uint64_t& stats);
 
     /**
      * Get all send traffic
@@ -115,7 +115,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetAllTxBytes(uint64_t &stats);
+    int32_t GetAllTxBytes(uint64_t& stats);
 
     /**
      * Get the received traffic for the specified UID of application
@@ -126,7 +126,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetUidRxBytes(uint64_t &stats, uint32_t uid);
+    int32_t GetUidRxBytes(uint64_t& stats, uint32_t uid);
 
     /**
      * Get the send traffic for the specified UID of application
@@ -137,7 +137,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetUidTxBytes(uint64_t &stats, uint32_t uid);
+    int32_t GetUidTxBytes(uint64_t& stats, uint32_t uid);
 
     /**
      * Get traffic details for all network cards
@@ -147,7 +147,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetAllStatsInfo(std::vector<NetStatsInfo> &infos);
+    int32_t GetAllStatsInfo(std::vector<NetStatsInfo>& infos);
 
     /**
      * Get traffic details for all network cards with container application
@@ -157,7 +157,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetAllContainerStatsInfo(std::vector<NetStatsInfo> &infos);
+    int32_t GetAllContainerStatsInfo(std::vector<NetStatsInfo>& infos);
 
     /**
      * Get traffic of all application with the specified network cards
@@ -168,8 +168,8 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetTrafficStatsByNetwork(std::unordered_map<uint32_t, NetStatsInfo> &infos,
-                                     const sptr<NetStatsNetwork> &network);
+    int32_t GetTrafficStatsByNetwork(
+        std::unordered_map<uint32_t, NetStatsInfo>& infos, const sptr<NetStatsNetwork>& network);
 
     /**
      * Get traffic of the specified application with the specified network cards
@@ -181,8 +181,8 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetTrafficStatsByUidNetwork(std::vector<NetStatsInfoSequence> &infos, uint32_t uid,
-                                        const sptr<NetStatsNetwork> &network);
+    int32_t GetTrafficStatsByUidNetwork(
+        std::vector<NetStatsInfoSequence>& infos, uint32_t uid, const sptr<NetStatsNetwork>& network);
 
     /**
      * Set traffic stats of the specified application
@@ -192,7 +192,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t SetAppStats(const PushStatsInfo &info);
+    int32_t SetAppStats(const PushStatsInfo& info);
 
     /**
      * Get the historical traffic details of the specified network card
@@ -205,7 +205,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetIfaceStatsDetail(const std::string &iface, uint64_t start, uint64_t end, NetStatsInfo &statsInfo);
+    int32_t GetIfaceStatsDetail(const std::string& iface, uint64_t start, uint64_t end, NetStatsInfo& statsInfo);
 
     /**
      * Get the historical traffic details from UID of application.
@@ -219,8 +219,8 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetUidStatsDetail(const std::string &iface, uint32_t uid, uint64_t start, uint64_t end,
-                              NetStatsInfo &statsInfo);
+    int32_t GetUidStatsDetail(
+        const std::string& iface, uint32_t uid, uint64_t start, uint64_t end, NetStatsInfo& statsInfo);
 
     /**
      * Update the traffic of the specified network card
@@ -233,7 +233,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t UpdateIfacesStats(const std::string &iface, uint64_t start, uint64_t end, const NetStatsInfo &stats);
+    int32_t UpdateIfacesStats(const std::string& iface, uint64_t start, uint64_t end, const NetStatsInfo& stats);
 
     /**
      * Update network card traffic data
@@ -262,7 +262,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetSockfdRxBytes(uint64_t &stats, int32_t sockfd);
+    int32_t GetSockfdRxBytes(uint64_t& stats, int32_t sockfd);
 
     /**
      * Get Sockfd TxBytes
@@ -273,26 +273,26 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetSockfdTxBytes(uint64_t &stats, int32_t sockfd);
+    int32_t GetSockfdTxBytes(uint64_t& stats, int32_t sockfd);
 
 private:
     class NetStatsDeathRecipient : public IRemoteObject::DeathRecipient {
     public:
-        explicit NetStatsDeathRecipient(NetStatsClient &client) : client_(client) {}
+        explicit NetStatsDeathRecipient(NetStatsClient& client) : client_(client) {}
         ~NetStatsDeathRecipient() override = default;
-        void OnRemoteDied(const wptr<IRemoteObject> &remote) override
+        void OnRemoteDied(const wptr<IRemoteObject>& remote) override
         {
             client_.OnRemoteDied(remote);
         }
 
     private:
-        NetStatsClient &client_;
+        NetStatsClient& client_;
     };
 
 private:
     sptr<INetStatsService> GetProxy();
     void RecoverCallback();
-    void OnRemoteDied(const wptr<IRemoteObject> &remote);
+    void OnRemoteDied(const wptr<IRemoteObject>& remote);
 
 private:
     std::mutex mutex_;

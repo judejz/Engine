@@ -85,22 +85,25 @@ const float SM_COLOR_SCALE = 0.00002f;
 const float SM_LUM_SCALE = 0.0001f;
 
 static constexpr uint8_t ITUT35_TAG[ITUT35_TAG_SIZE] = {
-    'I', 'T', 'U', 'T', '3', '5',
+    'I',
+    'T',
+    'U',
+    'T',
+    '3',
+    '5',
 };
 
 constexpr uint8_t ISO_GAINMAP_TAG_SIZE = 28;
-constexpr uint8_t ISO_GAINMAP_TAG[ISO_GAINMAP_TAG_SIZE] = {
-    'u', 'r', 'n', ':', 'i', 's', 'o', ':', 's', 't', 'd', ':', 'i', 's', 'o', ':', 't', 's', ':', '2', '1', '4', '9',
-    '6', ':', '-', '1', '\0'
-};
+constexpr uint8_t ISO_GAINMAP_TAG[ISO_GAINMAP_TAG_SIZE] = { 'u', 'r', 'n', ':', 'i', 's', 'o', ':', 's', 't', 'd', ':',
+    'i', 's', 'o', ':', 't', 's', ':', '2', '1', '4', '9', '6', ':', '-', '1', '\0' };
 
 #ifdef HEIF_HW_DECODE_ENABLE
 static const map<HeifImageHdrType, ImageHdrType> HEIF_HDR_TYPE_MAP = {
-    { HeifImageHdrType::UNKNOWN, ImageHdrType::UNKNOWN},
-    { HeifImageHdrType::VIVID_DUAL, ImageHdrType::HDR_VIVID_DUAL},
-    { HeifImageHdrType::ISO_DUAL, ImageHdrType::HDR_ISO_DUAL},
-    { HeifImageHdrType::VIVID_SINGLE, ImageHdrType::HDR_VIVID_SINGLE},
-    { HeifImageHdrType::ISO_SINGLE, ImageHdrType::HDR_ISO_SINGLE},
+    { HeifImageHdrType::UNKNOWN, ImageHdrType::UNKNOWN },
+    { HeifImageHdrType::VIVID_DUAL, ImageHdrType::HDR_VIVID_DUAL },
+    { HeifImageHdrType::ISO_DUAL, ImageHdrType::HDR_ISO_DUAL },
+    { HeifImageHdrType::VIVID_SINGLE, ImageHdrType::HDR_VIVID_SINGLE },
+    { HeifImageHdrType::ISO_SINGLE, ImageHdrType::HDR_ISO_SINGLE },
 };
 #endif
 
@@ -135,8 +138,8 @@ struct ExtendInfoExtention {
     TransformInfo combineMapping;
 };
 
-static bool GetVividJpegGainMapOffset(const vector<jpeg_marker_struct*>& markerList, vector<uint32_t> preOffsets,
-    uint32_t& offset)
+static bool GetVividJpegGainMapOffset(
+    const vector<jpeg_marker_struct*>& markerList, vector<uint32_t> preOffsets, uint32_t& offset)
 {
     if (markerList.size() == EMPTY_SIZE) {
         return false;
@@ -165,8 +168,8 @@ static bool GetVividJpegGainMapOffset(const vector<jpeg_marker_struct*>& markerL
         uint8_t metaType = data[dataOffset++];
         uint8_t enhanceType = data[dataOffset++];
         uint8_t hdrType = data[dataOffset++];
-        IMAGE_LOGD("vivid base info metaType=%{public}d, enhanceType=%{public}d, hdrType=%{public}d",
-            metaType, enhanceType, hdrType);
+        IMAGE_LOGD("vivid base info metaType=%{public}d, enhanceType=%{public}d, hdrType=%{public}d", metaType,
+            enhanceType, hdrType);
         if (fileType != VIVID_FILE_TYPE_BASE) {
             continue;
         }
@@ -180,8 +183,8 @@ static bool GetVividJpegGainMapOffset(const vector<jpeg_marker_struct*>& markerL
     return false;
 }
 
-static bool GetCuvaJpegGainMapOffset(vector<jpeg_marker_struct*>& markerList,
-    uint32_t appSize, uint32_t& offset) __attribute__((no_sanitize("cfi")))
+static bool GetCuvaJpegGainMapOffset(vector<jpeg_marker_struct*>& markerList, uint32_t appSize, uint32_t& offset)
+    __attribute__((no_sanitize("cfi")))
 {
     if (markerList.size() == EMPTY_SIZE) {
         return false;
@@ -246,8 +249,8 @@ static bool ParseBaseISOTag(jpeg_marker_struct* marker)
     return false;
 }
 
-static bool GetISOJpegGainMapOffset(vector<jpeg_marker_struct*>& markerList,
-    vector<uint32_t> preOffsets, uint32_t& offset)
+static bool GetISOJpegGainMapOffset(
+    vector<jpeg_marker_struct*>& markerList, vector<uint32_t> preOffsets, uint32_t& offset)
 {
     if (markerList.size() == EMPTY_SIZE) {
         return false;
@@ -274,9 +277,8 @@ static bool GetISOJpegGainMapOffset(vector<jpeg_marker_struct*>& markerList,
     return false;
 }
 
-
-static ImageHdrType CheckJpegGainMapHdrType(SkJpegCodec* jpegCodec,
-    uint32_t& offset) __attribute__((no_sanitize("cfi")))
+static ImageHdrType CheckJpegGainMapHdrType(SkJpegCodec* jpegCodec, uint32_t& offset)
+    __attribute__((no_sanitize("cfi")))
 {
     uint32_t allAppSize = JPEG_MARKER_TAG_SIZE;
     vector<jpeg_marker_struct*> vividMarkerList;
@@ -326,9 +328,8 @@ static ImageHdrType CheckHeifHdrType(HeifDecoder* decoder)
     }
     HeifImageHdrType heifHdrType = decoder->getHdrType();
     auto findItem = std::find_if(HEIF_HDR_TYPE_MAP.begin(), HEIF_HDR_TYPE_MAP.end(),
-        [heifHdrType](const map<HeifImageHdrType, ImageHdrType>::value_type item) {
-        return item.first == heifHdrType;
-    });
+        [heifHdrType](
+            const map<HeifImageHdrType, ImageHdrType>::value_type item) { return item.first == heifHdrType; });
     if (findItem == HEIF_HDR_TYPE_MAP.end()) {
         return ImageHdrType::UNKNOWN;
     }
@@ -383,7 +384,7 @@ static bool ParseVividJpegStaticMetadata(uint8_t* data, uint32_t& offset, uint32
         return false;
     }
 
-    HdrStaticMetadata staticMeta{};
+    HdrStaticMetadata staticMeta {};
     staticMeta.smpte2086.displayPrimaryRed.x = (float)ImageUtils::BytesToUint16(data, offset) * SM_COLOR_SCALE;
     staticMeta.smpte2086.displayPrimaryRed.y = (float)ImageUtils::BytesToUint16(data, offset) * SM_COLOR_SCALE;
     staticMeta.smpte2086.displayPrimaryGreen.x = (float)ImageUtils::BytesToUint16(data, offset) * SM_COLOR_SCALE;
@@ -410,7 +411,7 @@ static bool ParseVividJpegStaticMetadata(uint8_t* data, uint32_t& offset, uint32
 
 static ExtendInfoMain ParseExtendInfoMain(uint8_t* data, uint32_t& offset, bool isThreeCom)
 {
-    ExtendInfoMain infoMain{};
+    ExtendInfoMain infoMain {};
     infoMain.gainMapMin[INDEX_ZERO] = ImageUtils::BytesToFloat(data, offset);
     infoMain.gainMapMax[INDEX_ZERO] = ImageUtils::BytesToFloat(data, offset);
     infoMain.gamma[INDEX_ZERO] = ImageUtils::BytesToFloat(data, offset);
@@ -504,13 +505,13 @@ static void ConvertExtendInfoMain(ExtendInfoMain info, HDRVividExtendMetadata& m
     metadata.metaISO.enhanceMappingAlternateOffset[INDEX_TWO] = info.altHdrImageOffset[INDEX_TWO];
     const float eps = 1e-5;
     if ((fabs(metadata.metaISO.enhanceClippedThreholdMaxGainmap[INDEX_ZERO] -
-            metadata.metaISO.enhanceClippedThreholdMaxGainmap[INDEX_ONE]) < eps) &&
+              metadata.metaISO.enhanceClippedThreholdMaxGainmap[INDEX_ONE]) < eps) &&
         (fabs(metadata.metaISO.enhanceClippedThreholdMaxGainmap[INDEX_ZERO] -
-            metadata.metaISO.enhanceClippedThreholdMaxGainmap[INDEX_TWO]) < eps) &&
+              metadata.metaISO.enhanceClippedThreholdMaxGainmap[INDEX_TWO]) < eps) &&
         (fabs(metadata.metaISO.enhanceClippedThreholdMinGainmap[INDEX_ZERO] -
-            metadata.metaISO.enhanceClippedThreholdMinGainmap[INDEX_ONE]) < eps) &&
+              metadata.metaISO.enhanceClippedThreholdMinGainmap[INDEX_ONE]) < eps) &&
         (fabs(metadata.metaISO.enhanceClippedThreholdMinGainmap[INDEX_ZERO] -
-            metadata.metaISO.enhanceClippedThreholdMinGainmap[INDEX_TWO]) < eps)) {
+              metadata.metaISO.enhanceClippedThreholdMinGainmap[INDEX_TWO]) < eps)) {
         metadata.metaISO.gainmapChannelNum = INDEX_ONE;
     }
 }
@@ -627,8 +628,7 @@ static bool ParseVividMetadata(uint8_t* data, uint32_t length, HdrMetadata& meta
     }
     const uint8_t hasEnhanceInfo = 1;
     if (enhanceType == hasEnhanceInfo && length > dataOffset + UINT16_BYTE_COUNT) {
-        metadata.extendMetaFlag =
-            ParseVividJpegExtendInfo(data + dataOffset, length - dataOffset, metadata.extendMeta);
+        metadata.extendMetaFlag = ParseVividJpegExtendInfo(data + dataOffset, length - dataOffset, metadata.extendMeta);
         IMAGE_LOGD("vivid get extend info result = %{public}d", metadata.extendMetaFlag);
     } else {
         metadata.extendMetaFlag = false;
@@ -748,7 +748,7 @@ static bool ParseISOMetadata(uint8_t* data, uint32_t length, HdrMetadata& metada
     } else {
         metadata.extendMeta.metaISO.alternateHeadroom = (float)EMPTY_SIZE;
     }
-    ExtendInfoMain infoMain{};
+    ExtendInfoMain infoMain {};
     ParseISOExtendInfoThreeCom(data, dataOffset, metadata.extendMeta.metaISO.gainmapChannelNum, infoMain);
     ConvertExtendInfoMain(infoMain, metadata.extendMeta);
     metadata.extendMetaFlag = true;
@@ -805,17 +805,17 @@ static vector<uint8_t> ParseHeifStaticMetadata(const vector<uint8_t>& displayInf
 #if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
     return {};
 #else
-    HDI::Display::Graphic::Common::V1_0::HdrStaticMetadata staticMetadata{};
-    DisplayColourVolume displayColourVolume{};
-    ContentLightLevelInfo lightLevelInfo{};
+    HDI::Display::Graphic::Common::V1_0::HdrStaticMetadata staticMetadata {};
+    DisplayColourVolume displayColourVolume {};
+    ContentLightLevelInfo lightLevelInfo {};
     if (!lightInfo.empty()) {
         if (memcpy_s(&lightLevelInfo, sizeof(ContentLightLevelInfo), lightInfo.data(), lightInfo.size()) != EOK) {
             return {};
         }
     }
     if (!displayInfo.empty()) {
-        if (memcpy_s(&displayColourVolume, sizeof(DisplayColourVolume),
-            displayInfo.data(), displayInfo.size()) != EOK) {
+        if (memcpy_s(&displayColourVolume, sizeof(DisplayColourVolume), displayInfo.data(), displayInfo.size()) !=
+            EOK) {
             return {};
         }
     }
@@ -913,22 +913,20 @@ static void PackVividPreInfo(vector<uint8_t>& bytes, uint32_t& offset, bool base
     bytes[offset++] = 0x00;
     bytes[offset++] = 0x04; // terminalProvideCode
     bytes[offset++] = 0x00;
-    bytes[offset++] = 0x07; // terminalProvideOrientedCode
-    bytes[offset++] = 0x02; // extendFrameNumber
-    bytes[offset++] = base ? INDEX_ONE : INDEX_TWO; // fileType
-    bytes[offset++] = base ? INDEX_ZERO : INDEX_ONE; // metaType
+    bytes[offset++] = 0x07;                                              // terminalProvideOrientedCode
+    bytes[offset++] = 0x02;                                              // extendFrameNumber
+    bytes[offset++] = base ? INDEX_ONE : INDEX_TWO;                      // fileType
+    bytes[offset++] = base ? INDEX_ZERO : INDEX_ONE;                     // metaType
     bytes[offset++] = ((!base) && enhanceType) ? INDEX_ONE : INDEX_ZERO; // enhanceType
     bytes[offset++] = INDEX_ZERO;
 }
 // LCOV_EXCL_STOP
 
-
 uint32_t HdrJpegPackerHelper::GetBaseVividMarkerSize()
 {
-    const uint32_t baseInfoMarkerLength =
-        JPEG_MARKER_TAG_SIZE + JPEG_MARKER_LENGTH_SIZE + ITUT35_TAG_SIZE +
-        VIVID_PRE_INFO_SIZE + UINT32_BYTE_COUNT + // offset size
-        UINT32_BYTE_COUNT; // gainmap length size
+    const uint32_t baseInfoMarkerLength = JPEG_MARKER_TAG_SIZE + JPEG_MARKER_LENGTH_SIZE + ITUT35_TAG_SIZE +
+                                          VIVID_PRE_INFO_SIZE + UINT32_BYTE_COUNT + // offset size
+                                          UINT32_BYTE_COUNT;                        // gainmap length size
     return baseInfoMarkerLength;
 }
 
@@ -1043,8 +1041,8 @@ static void PackExtendInfoExtention(vector<uint8_t>& bytes, uint32_t& offset, co
     bytes[offset++] = metadata.gainmapColorMeta.combineTransFunction;
     bytes[offset++] = metadata.gainmapColorMeta.combineColorModel;
     PackTransformInfo(bytes, offset, metadata.baseColorMeta.baseMappingFlag, metadata.baseColorMeta.baseMapping);
-    PackTransformInfo(bytes, offset, metadata.gainmapColorMeta.combineMappingFlag,
-        metadata.gainmapColorMeta.combineMapping);
+    PackTransformInfo(
+        bytes, offset, metadata.gainmapColorMeta.combineMappingFlag, metadata.gainmapColorMeta.combineMapping);
 }
 // LCOV_EXCL_STOP
 
@@ -1054,8 +1052,9 @@ static uint16_t GetExtendMetadataSize(bool vividExtendFlag, const HDRVividExtend
         return EMPTY_SIZE;
     }
     const uint8_t colorInfoNum = 4;
-    uint16_t extendInfoExtentionSize = (COLOR_INFO_BYTES + UINT8_BYTE_COUNT) * colorInfoNum +
-        UINT16_BYTE_COUNT + UINT16_BYTE_COUNT; // "baseTransformInfoSize" count + "EnhanceTransformInfoSize" count
+    uint16_t extendInfoExtentionSize =
+        (COLOR_INFO_BYTES + UINT8_BYTE_COUNT) * colorInfoNum + UINT16_BYTE_COUNT +
+        UINT16_BYTE_COUNT; // "baseTransformInfoSize" count + "EnhanceTransformInfoSize" count
     if (metadata.baseColorMeta.baseMappingFlag > EMPTY_SIZE) {
         // "mapping" + "mapping" bytes
         extendInfoExtentionSize += metadata.baseColorMeta.baseMappingFlag + UINT8_BYTE_COUNT;
@@ -1118,8 +1117,8 @@ static bool PackVividMetadata(vector<uint8_t>& bytes, uint32_t& index, HdrMetada
         return false;
     }
     ImageUtils::Uint16ToBytes(dynamicMetadataSize, bytes, index);
-    if (memcpy_s(bytes.data() + index, bytes.size() - index,
-        metadata.dynamicMetadata.data(), metadata.dynamicMetadata.size()) != EOK) {
+    if (memcpy_s(bytes.data() + index, bytes.size() - index, metadata.dynamicMetadata.data(),
+            metadata.dynamicMetadata.size()) != EOK) {
         return false;
     }
     index += metadata.dynamicMetadata.size();
@@ -1132,10 +1131,9 @@ std::vector<uint8_t> HdrJpegPackerHelper::PackVividMetadataMarker(HdrMetadata& m
     uint32_t dynamicMetadataSize = metadata.dynamicMetadata.size();
     // metadataSize + staticMetadataSize + staticMetadata + dynamicMetadataSize + dynamicMetadata
     const uint32_t metadataSize = UINT16_BYTE_COUNT + UINT16_BYTE_COUNT + VIVID_STATIC_METADATA_SIZE_IN_IMAGE +
-        UINT16_BYTE_COUNT + dynamicMetadataSize;
+                                  UINT16_BYTE_COUNT + dynamicMetadataSize;
     uint32_t extendInfoSize = GetExtendMetadataSize(false, metadata.extendMeta);
-    uint32_t markerLength = UINT32_BYTE_COUNT + ITUT35_TAG_SIZE + VIVID_METADATA_PRE_INFO_SIZE +
-        metadataSize;
+    uint32_t markerLength = UINT32_BYTE_COUNT + ITUT35_TAG_SIZE + VIVID_METADATA_PRE_INFO_SIZE + metadataSize;
     if (extendInfoSize != EMPTY_SIZE) {
         markerLength += (UINT16_BYTE_COUNT + extendInfoSize);
     }
@@ -1163,8 +1161,7 @@ static void PackISOExtendInfo(vector<uint8_t>& bytes, uint32_t& offset, ISOMetad
     ImageUtils::Uint32ToBytes(DENOMINATOR, bytes, offset);
     ImageUtils::Uint32ToBytes((uint32_t)(DENOMINATOR * metadata.enhanceMappingGamma[INDEX_ZERO]), bytes, offset);
     ImageUtils::Uint32ToBytes(DENOMINATOR, bytes, offset);
-    ImageUtils::Int32ToBytes(
-        (int32_t)(metadata.enhanceMappingBaselineOffset[INDEX_ZERO] * DENOMINATOR), bytes, offset);
+    ImageUtils::Int32ToBytes((int32_t)(metadata.enhanceMappingBaselineOffset[INDEX_ZERO] * DENOMINATOR), bytes, offset);
     ImageUtils::Uint32ToBytes(DENOMINATOR, bytes, offset);
     ImageUtils::Int32ToBytes(
         (int32_t)(metadata.enhanceMappingAlternateOffset[INDEX_ZERO] * DENOMINATOR), bytes, offset);
@@ -1178,11 +1175,9 @@ static void PackISOExtendInfo(vector<uint8_t>& bytes, uint32_t& offset, ISOMetad
     ImageUtils::Uint32ToBytes(DENOMINATOR, bytes, offset);
     ImageUtils::Uint32ToBytes((uint32_t)(DENOMINATOR * metadata.enhanceMappingGamma[INDEX_ONE]), bytes, offset);
     ImageUtils::Uint32ToBytes(DENOMINATOR, bytes, offset);
-    ImageUtils::Int32ToBytes(
-        (int32_t)(metadata.enhanceMappingBaselineOffset[INDEX_ONE] * DENOMINATOR), bytes, offset);
+    ImageUtils::Int32ToBytes((int32_t)(metadata.enhanceMappingBaselineOffset[INDEX_ONE] * DENOMINATOR), bytes, offset);
     ImageUtils::Uint32ToBytes(DENOMINATOR, bytes, offset);
-    ImageUtils::Int32ToBytes(
-        (int32_t)(metadata.enhanceMappingAlternateOffset[INDEX_ONE] * DENOMINATOR), bytes, offset);
+    ImageUtils::Int32ToBytes((int32_t)(metadata.enhanceMappingAlternateOffset[INDEX_ONE] * DENOMINATOR), bytes, offset);
     ImageUtils::Uint32ToBytes(DENOMINATOR, bytes, offset);
 
     ImageUtils::Int32ToBytes(
@@ -1193,11 +1188,9 @@ static void PackISOExtendInfo(vector<uint8_t>& bytes, uint32_t& offset, ISOMetad
     ImageUtils::Uint32ToBytes(DENOMINATOR, bytes, offset);
     ImageUtils::Uint32ToBytes((uint32_t)(DENOMINATOR * metadata.enhanceMappingGamma[INDEX_TWO]), bytes, offset);
     ImageUtils::Uint32ToBytes(DENOMINATOR, bytes, offset);
-    ImageUtils::Int32ToBytes(
-        (int32_t)(metadata.enhanceMappingBaselineOffset[INDEX_TWO] * DENOMINATOR), bytes, offset);
+    ImageUtils::Int32ToBytes((int32_t)(metadata.enhanceMappingBaselineOffset[INDEX_TWO] * DENOMINATOR), bytes, offset);
     ImageUtils::Uint32ToBytes(DENOMINATOR, bytes, offset);
-    ImageUtils::Int32ToBytes(
-        (int32_t)(metadata.enhanceMappingAlternateOffset[INDEX_TWO] * DENOMINATOR), bytes, offset);
+    ImageUtils::Int32ToBytes((int32_t)(metadata.enhanceMappingAlternateOffset[INDEX_TWO] * DENOMINATOR), bytes, offset);
     ImageUtils::Uint32ToBytes(DENOMINATOR, bytes, offset);
 }
 
@@ -1210,8 +1203,8 @@ vector<uint8_t> HdrJpegPackerHelper::PackISOMetadataMarker(HdrMetadata& metadata
     const uint32_t extendInfoMainParaNum = 10;
     const uint32_t isoExtendInfoSize = UINT32_BYTE_COUNT * extendInfoMainParaNum * THREE_COMPONENTS;
     // marker + isoGainmapTag + version + isoinfo + extendInfoMain
-    uint32_t markerLength = UINT32_BYTE_COUNT + ISO_GAINMAP_TAG_SIZE + UINT32_BYTE_COUNT +
-        isoInfoSize + isoExtendInfoSize;
+    uint32_t markerLength =
+        UINT32_BYTE_COUNT + ISO_GAINMAP_TAG_SIZE + UINT32_BYTE_COUNT + isoInfoSize + isoExtendInfoSize;
     vector<uint8_t> bytes(markerLength);
     uint32_t index = 0;
     bytes[index++] = JPEG_MARKER_PREFIX;
@@ -1281,8 +1274,8 @@ static bool WriteJpegPreApp(sk_sp<SkData>& imageData, SkWStream& outputStream, u
     return false;
 }
 
-uint32_t HdrJpegPackerHelper::SpliceHdrStream(sk_sp<SkData>& baseImage, sk_sp<SkData>& gainmapImage,
-    SkWStream& output, HdrMetadata& metadata)
+uint32_t HdrJpegPackerHelper::SpliceHdrStream(
+    sk_sp<SkData>& baseImage, sk_sp<SkData>& gainmapImage, SkWStream& output, HdrMetadata& metadata)
 {
     if (baseImage == nullptr || gainmapImage == nullptr) {
         return ERR_IMAGE_ENCODE_FAILED;
@@ -1323,7 +1316,7 @@ bool HdrHeifPackerHelper::PackIT35Info(HdrMetadata& metadata, std::vector<uint8_
 
     // metadataSize + staticMetadataSize + staticMetadata + dynamicMetadataSize + dynamicMetadata
     const uint32_t metadataSize = UINT16_BYTE_COUNT + UINT16_BYTE_COUNT + VIVID_STATIC_METADATA_SIZE_IN_IMAGE +
-        UINT16_BYTE_COUNT + dynamicMetadataSize;
+                                  UINT16_BYTE_COUNT + dynamicMetadataSize;
     uint32_t extendInfoSize = GetExtendMetadataSize(false, metadata.extendMeta);
     uint32_t infoLength = VIVID_METADATA_PRE_INFO_SIZE + metadataSize;
     if (extendInfoSize != EMPTY_SIZE) {
@@ -1337,5 +1330,5 @@ bool HdrHeifPackerHelper::PackIT35Info(HdrMetadata& metadata, std::vector<uint8_
     }
     return true;
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

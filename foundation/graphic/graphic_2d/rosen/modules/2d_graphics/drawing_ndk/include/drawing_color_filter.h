@@ -65,8 +65,8 @@ OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateBlendMode(uint32_t color, OH
  * @since 11
  * @version 1.0
  */
-OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateCompose(OH_Drawing_ColorFilter* colorFilter1,
-    OH_Drawing_ColorFilter* colorFilter2);
+OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateCompose(
+    OH_Drawing_ColorFilter* colorFilter1, OH_Drawing_ColorFilter* colorFilter2);
 
 /**
  * @brief Creates an <b>OH_Drawing_ColorFilter</b> with a 5x4 color matrix.

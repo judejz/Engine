@@ -25,7 +25,7 @@ public:
     explicit AudioRendererStateCallbackFuzz() = default;
     virtual ~AudioRendererStateCallbackFuzz() = default;
     void OnRendererStateChange(
-        const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) override;
+        const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos) override;
 };
 
 class AudioCapturerStateCallbackFuzz : public AudioCapturerStateChangeCallback {
@@ -33,37 +33,37 @@ public:
     explicit AudioCapturerStateCallbackFuzz() = default;
     virtual ~AudioCapturerStateCallbackFuzz() = default;
     void OnCapturerStateChange(
-        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) override;
+        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos) override;
 };
 
 class AudioPreferredOutputDeviceChangeCallbackFuzz : public AudioPreferredOutputDeviceChangeCallback {
 public:
     explicit AudioPreferredOutputDeviceChangeCallbackFuzz() = default;
     virtual ~AudioPreferredOutputDeviceChangeCallbackFuzz() = default;
-    virtual void OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) {};
+    virtual void OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc) {};
 };
 
 class AudioPreferredInputDeviceChangeCallbackFuzz : public AudioPreferredInputDeviceChangeCallback {
 public:
     explicit AudioPreferredInputDeviceChangeCallbackFuzz() = default;
     virtual ~AudioPreferredInputDeviceChangeCallbackFuzz() = default;
-    virtual void OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) {};
+    virtual void OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc) {};
 };
 
 class AudioFocusInfoChangeCallbackFuzz : public AudioFocusInfoChangeCallback {
 public:
     explicit AudioFocusInfoChangeCallbackFuzz() = default;
     virtual ~AudioFocusInfoChangeCallbackFuzz() = default;
-    virtual void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList) {};
+    virtual void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList) {};
 };
 
 class AudioRingerModeCallbackFuzz : public AudioRingerModeCallback {
 public:
     explicit AudioRingerModeCallbackFuzz() = default;
     virtual ~AudioRingerModeCallbackFuzz() = default;
-    virtual void OnRingerModeUpdated(const AudioRingerMode &ringerMode) {};
+    virtual void OnRingerModeUpdated(const AudioRingerMode& ringerMode) {};
 };
 } // namespace AudioStandard
-} // namesapce OHOS
+} // namespace OHOS
 
 #endif // AUDIO_MANAGER_FUZZER_H

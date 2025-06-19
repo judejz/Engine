@@ -22,10 +22,10 @@
 namespace OHOS {
 namespace Media {
 class AudioHapticSoundNormalImpl : public AudioHapticSound,
-    public std::enable_shared_from_this<AudioHapticSoundNormalImpl> {
+                                   public std::enable_shared_from_this<AudioHapticSoundNormalImpl> {
 public:
-    AudioHapticSoundNormalImpl(const std::string &audioUri, const bool &muteAudio,
-        const AudioStandard::StreamUsage &streamUsage);
+    AudioHapticSoundNormalImpl(
+        const std::string& audioUri, const bool& muteAudio, const AudioStandard::StreamUsage& streamUsage);
     ~AudioHapticSoundNormalImpl();
 
     // AudioHapticSound override
@@ -36,13 +36,13 @@ public:
     int32_t SetVolume(float volume) override;
     int32_t SetLoop(bool loop) override;
     int32_t GetAudioCurrentTime() override;
-    int32_t SetAudioHapticSoundCallback(const std::shared_ptr<AudioHapticSoundCallback> &callback) override;
+    int32_t SetAudioHapticSoundCallback(const std::shared_ptr<AudioHapticSoundCallback>& callback) override;
 
     void SetAVPlayerState(AudioHapticPlayerState playerState);
     void NotifyPreparedEvent();
     void NotifyErrorEvent(int32_t errorCode);
     void NotifyFirstFrameEvent(uint64_t latency);
-    void NotifyInterruptEvent(AudioStandard::InterruptEvent &interruptEvent);
+    void NotifyInterruptEvent(AudioStandard::InterruptEvent& interruptEvent);
     void NotifyEndOfStreamEvent();
 
 private:
@@ -79,13 +79,13 @@ public:
     virtual ~AHSoundNormalCallback() = default;
 
     // PlayerCallback override
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(Media::PlayerOnInfoType type, int32_t extra, const Media::Format &infoBody) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
+    void OnInfo(Media::PlayerOnInfoType type, int32_t extra, const Media::Format& infoBody) override;
 
 private:
-    void HandleStateChangeEvent(int32_t extra, const Format &infoBody);
-    void HandleAudioInterruptEvent(int32_t extra, const Format &infoBody);
-    void HandleAudioFirstFrameEvent(int32_t extra, const Format &infoBody);
+    void HandleStateChangeEvent(int32_t extra, const Format& infoBody);
+    void HandleAudioInterruptEvent(int32_t extra, const Format& infoBody);
+    void HandleAudioFirstFrameEvent(int32_t extra, const Format& infoBody);
 
     std::weak_ptr<AudioHapticSoundNormalImpl> soundNormalImpl_;
     AudioHapticPlayerState playerState_ = AudioHapticPlayerState::STATE_NEW;

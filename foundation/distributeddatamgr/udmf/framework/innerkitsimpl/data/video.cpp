@@ -17,11 +17,9 @@
 
 namespace OHOS {
 namespace UDMF {
-Video::Video() : Video("")
-{
-}
+Video::Video() : Video("") {}
 
-Video::Video(const std::string &uri) : File(uri)
+Video::Video(const std::string& uri) : File(uri)
 {
     this->dataType_ = VIDEO;
 }

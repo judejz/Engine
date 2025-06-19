@@ -41,9 +41,15 @@ class EmptyAllocator : public DefaultAllocator {
 public:
     EmptyAllocator() = default;
     ~EmptyAllocator() = default;
-    void* Realloc(void *data, size_t newSize) override { return nullptr; }
-    void* Alloc(size_t size) override { return nullptr; }
-    void Dealloc(void *data) override { }
+    void* Realloc(void* data, size_t newSize) override
+    {
+        return nullptr;
+    }
+    void* Alloc(size_t size) override
+    {
+        return nullptr;
+    }
+    void Dealloc(void* data) override {}
 };
 
 class DrawingSampleReplayer {
@@ -54,10 +60,11 @@ public:
     bool PrepareNativeEGLSetup();
     bool RenderLoop();
     void SetCaptureMode(CaptureMode mode);
+
 private:
     bool ReadCmds(const std::string path);
     bool PrepareFrame(Drawing::Canvas* canvas);
-    
+
     bool InitCapturingSKP(Drawing::Canvas* canvas);
     void FinilizeCapturingSKP(Drawing::Canvas* canvas);
 

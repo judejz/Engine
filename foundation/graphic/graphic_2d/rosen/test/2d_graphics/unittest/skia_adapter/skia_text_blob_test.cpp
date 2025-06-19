@@ -118,7 +118,7 @@ HWTEST_F(SkiaTextBlobTest, GetDrawingPathforTextBlob001, TestSize.Level1)
     const char* str = "asdf";
     Font font;
     font.SetSize(100);
-    RSXform xform[] = {RSXform::Make(10, 10, 10, 10)};
+    RSXform xform[] = { RSXform::Make(10, 10, 10, 10) };
     auto blob = SkiaTextBlob::MakeFromRSXform(str, strlen(str), xform, font, TextEncoding::UTF8);
     ASSERT_TRUE(blob != nullptr);
     auto path = SkiaTextBlob::GetDrawingPathforTextBlob(glyphId, blob.get());

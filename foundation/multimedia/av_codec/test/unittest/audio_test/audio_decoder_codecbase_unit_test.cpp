@@ -64,14 +64,14 @@ public:
 
 class BufferCallback : public AVCodecCallback {
 public:
-    explicit BufferCallback(ADecSignal *userData) : userData_(userData) {}
+    explicit BufferCallback(ADecSignal* userData) : userData_(userData) {}
     virtual ~BufferCallback() = default;
-    ADecSignal *userData_;
+    ADecSignal* userData_;
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVSharedMemory> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                 std::shared_ptr<AVSharedMemory> buffer) override;
+        std::shared_ptr<AVSharedMemory> buffer) override;
 };
 
 void BufferCallback::OnError(AVCodecErrorType errorType, int32_t errorCode)
@@ -80,7 +80,7 @@ void BufferCallback::OnError(AVCodecErrorType errorType, int32_t errorCode)
     cout << "Error errorCode=" << errorCode << endl;
 }
 
-void BufferCallback::OnOutputFormatChanged(const Format &format)
+void BufferCallback::OnOutputFormatChanged(const Format& format)
 {
     (void)format;
     cout << "Format Changed" << endl;
@@ -94,8 +94,8 @@ void BufferCallback::OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVSh
     userData_->inCond_.notify_all();
 }
 
-void BufferCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                             std::shared_ptr<AVSharedMemory> buffer)
+void BufferCallback::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     unique_lock<mutex> lock(userData_->outMutex_);
     userData_->outIdxQueue_.push(index);
@@ -127,10 +127,10 @@ protected:
     int32_t index_;
     int64_t timeStamp_ { 0 };
 
-    ADecSignal *signal_;
+    ADecSignal* signal_;
 
-    FILE *inFile_ { nullptr };
-    FILE *dumpFd_ { nullptr };
+    FILE* inFile_ { nullptr };
+    FILE* dumpFd_ { nullptr };
 
     OHOS::MediaAVCodec::Format format_;
     std::shared_ptr<OHOS::MediaAVCodec::CodecBase> adec_ { nullptr };

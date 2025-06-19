@@ -36,41 +36,41 @@ enum class TransactState {
 
 class MultiVerNaturalStoreConnection : public SyncAbleKvDBConnection {
 public:
-    explicit MultiVerNaturalStoreConnection(MultiVerNaturalStore *kvDB);
+    explicit MultiVerNaturalStoreConnection(MultiVerNaturalStore* kvDB);
     ~MultiVerNaturalStoreConnection() override;
 
     // Delete the copy and assign constructors
     DISABLE_COPY_ASSIGN_MOVE(MultiVerNaturalStoreConnection);
 
     // Get the value from the database
-    int Get(const IOption &option, const Key &key, Value &value) const override;
+    int Get(const IOption& option, const Key& key, Value& value) const override;
 
     // Put the value to the database
-    int Put(const IOption &option, const Key &key, const Value &value) override;
+    int Put(const IOption& option, const Key& key, const Value& value) override;
 
     // Delete the value from the database
-    int Delete(const IOption &option, const Key &key) override;
+    int Delete(const IOption& option, const Key& key) override;
 
     // Clear all the data from the database
-    int Clear(const IOption &option) override;
+    int Clear(const IOption& option) override;
 
     // Get all the data from the database
-    int GetEntries(const IOption &option, const Key &keyPrefix, std::vector<Entry> &entries) const override;
+    int GetEntries(const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const override;
 
     // Put the batch values to the database.
-    int PutBatch(const IOption &option, const std::vector<Entry> &entries) override;
+    int PutBatch(const IOption& option, const std::vector<Entry>& entries) override;
 
     // Put the synced data by commit.
-    int PutCommitData(const MultiVerCommitNode &commit, const std::vector<MultiVerKvEntry *> &entries);
+    int PutCommitData(const MultiVerCommitNode& commit, const std::vector<MultiVerKvEntry*>& entries);
 
     // Delete the batch values from the database.
-    int DeleteBatch(const IOption &option, const std::vector<Key> &keys) override;
+    int DeleteBatch(const IOption& option, const std::vector<Key>& keys) override;
 
     // Get the snapshot
-    int GetSnapshot(IKvDBSnapshot *&snapshot) const override;
+    int GetSnapshot(IKvDBSnapshot*& snapshot) const override;
 
     // Release the created snapshot
-    void ReleaseSnapshot(IKvDBSnapshot *&snapshot) override;
+    void ReleaseSnapshot(IKvDBSnapshot*& snapshot) override;
 
     // Start the transaction
     int StartTransaction() override;
@@ -88,20 +88,20 @@ public:
     int PreClose() override;
 
     // Parse event types(from observer mode).
-    int TranslateObserverModeToEventTypes(unsigned mode, std::list<int> &eventTypes) const override;
+    int TranslateObserverModeToEventTypes(unsigned mode, std::list<int>& eventTypes) const override;
 
-    int Rekey(const CipherPassword &passwd) override;
+    int Rekey(const CipherPassword& passwd) override;
 
-    int Export(const std::string &filePath, const CipherPassword &passwd) override;
+    int Export(const std::string& filePath, const CipherPassword& passwd) override;
 
-    int Import(const std::string &filePath, const CipherPassword &passwd) override;
+    int Import(const std::string& filePath, const CipherPassword& passwd) override;
 
 private:
-    static bool CheckDeletedKeys(const std::vector<Key> &keys);
+    static bool CheckDeletedKeys(const std::vector<Key>& keys);
 
-    int CheckDataStatus(const Key &key, const Value &value, bool isDeleted) const;
+    int CheckDataStatus(const Key& key, const Value& value, bool isDeleted) const;
 
-    int StartTransactionInner(bool &isAuto);
+    int StartTransactionInner(bool& isAuto);
 
     int CommitTransactionInner();
 
@@ -109,12 +109,12 @@ private:
 
     int CheckTransactionState();
 
-    MultiVerStorageExecutor *GetHandle(bool isWrite, int &errCode) const;
+    MultiVerStorageExecutor* GetHandle(bool isWrite, int& errCode) const;
 
     DECLARE_OBJECT_TAG(MultiVerNaturalStoreConnection);
 
-    MultiVerStorageExecutor *writeHandle_;
-    mutable std::set<IKvDBSnapshot *> snapshots_;
+    MultiVerStorageExecutor* writeHandle_;
+    mutable std::set<IKvDBSnapshot*> snapshots_;
     mutable std::mutex snapshotMutex_;
     mutable std::mutex writeMutex_;
     std::mutex rekeyMutex_;
@@ -122,5 +122,5 @@ private:
 };
 } // namespace DistributedDB
 
-#endif  // MULTI_VER_NATURAL_STORE_CONNECTION_H
+#endif // MULTI_VER_NATURAL_STORE_CONNECTION_H
 #endif

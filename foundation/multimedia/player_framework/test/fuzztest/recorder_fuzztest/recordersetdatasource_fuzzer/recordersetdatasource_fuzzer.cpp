@@ -29,29 +29,22 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetDataSourceFuzzer::RecorderSetDataSourceFuzzer()
-{
-}
+RecorderSetDataSourceFuzzer::RecorderSetDataSourceFuzzer() {}
 
-RecorderSetDataSourceFuzzer::~RecorderSetDataSourceFuzzer()
-{
-}
+RecorderSetDataSourceFuzzer::~RecorderSetDataSourceFuzzer() {}
 
-bool RecorderSetDataSourceFuzzer::FuzzRecorderSetDataSource(uint8_t *data, size_t size)
+bool RecorderSetDataSourceFuzzer::FuzzRecorderSetDataSource(uint8_t* data, size_t size)
 {
     constexpr uint32_t recorderTime = 5;
     constexpr int32_t videoSourceTypeList = 3;
     RETURN_IF(TestRecorder::CreateRecorder(), false);
 
     static VideoRecorderConfig_ g_videoRecorderConfig;
-    const VideoSourceType VideoSourceTypes[videoSourceTypeList] {
-        VideoSourceType::VIDEO_SOURCE_SURFACE_YUV,
-        VideoSourceType::VIDEO_SOURCE_SURFACE_ES,
-        VideoSourceType::VIDEO_SOURCE_BUTT
-    };
+    const VideoSourceType VideoSourceTypes[videoSourceTypeList] { VideoSourceType::VIDEO_SOURCE_SURFACE_YUV,
+        VideoSourceType::VIDEO_SOURCE_SURFACE_ES, VideoSourceType::VIDEO_SOURCE_BUTT };
     int32_t sourcesubscript = abs(ProduceRandomNumberCrypt()) % (videoSourceTypeList);
     g_videoRecorderConfig.vSource = VideoSourceTypes[sourcesubscript];
-    g_videoRecorderConfig.videoSourceId = *reinterpret_cast<int32_t *>(data);
+    g_videoRecorderConfig.videoSourceId = *reinterpret_cast<int32_t*>(data);
     g_videoRecorderConfig.videoFormat = MPEG4;
     g_videoRecorderConfig.outputFd = open("/data/test/media/recorder_SetDataSource.mp4", O_RDWR);
 
@@ -61,7 +54,7 @@ bool RecorderSetDataSourceFuzzer::FuzzRecorderSetDataSource(uint8_t *data, size_
         TestRecorder::SetOutputFormat(g_videoRecorderConfig);
         TestRecorder::CameraServicesForVideo(g_videoRecorderConfig);
         TestRecorder::SetMaxDuration(g_videoRecorderConfig);
-        TestRecorder::SetOutputFile(g_videoRecorderConfig) ;
+        TestRecorder::SetOutputFile(g_videoRecorderConfig);
         TestRecorder::SetRecorderCallback(g_videoRecorderConfig);
         TestRecorder::Prepare(g_videoRecorderConfig);
         RETURN_IF(TestRecorder::RequesetBuffer(PURE_VIDEO, g_videoRecorderConfig), false);
@@ -79,9 +72,9 @@ bool RecorderSetDataSourceFuzzer::FuzzRecorderSetDataSource(uint8_t *data, size_
     close(g_videoRecorderConfig.outputFd);
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestRecorderSetSource(uint8_t *data, size_t size)
+bool FuzzTestRecorderSetSource(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -93,13 +86,12 @@ bool FuzzTestRecorderSetSource(uint8_t *data, size_t size)
     RecorderSetDataSourceFuzzer testrecorder;
     return testrecorder.FuzzRecorderSetDataSource(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestRecorderSetSource(data, size);
     return 0;
 }
-

@@ -31,19 +31,19 @@ namespace {
 constexpr uint32_t BUFFER_QUEUE_SIZE = 5;
 constexpr int LIMITTED_TIME = 100;
 const std::unordered_map<AlgoErrorCode, VideoProcessing_ErrorCode> ERROR_MAP = {
-    { ALGO_SUCCESS,                         VIDEO_PROCESSING_SUCCESS },
-    { ALGO_ERROR_INVALID_PARAMETER,         VIDEO_PROCESSING_ERROR_INVALID_PARAMETER },
-    { ALGO_ERROR_UNKNOWN,                   VIDEO_PROCESSING_ERROR_UNKNOWN },
-    { ALGO_ERROR_INITIALIZE_FAILED,         VIDEO_PROCESSING_ERROR_INITIALIZE_FAILED },
-    { ALGO_ERROR_CREATE_FAILED,             VIDEO_PROCESSING_ERROR_CREATE_FAILED },
-    { ALGO_ERROR_PROCESS_FAILED,            VIDEO_PROCESSING_ERROR_PROCESS_FAILED },
-    { ALGO_ERROR_UNSUPPORTED_PROCESSING,    VIDEO_PROCESSING_ERROR_UNSUPPORTED_PROCESSING },
-    { ALGO_ERROR_OPERATION_NOT_PERMITTED,   VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED },
-    { ALGO_ERROR_NO_MEMORY,                 VIDEO_PROCESSING_ERROR_NO_MEMORY },
-    { ALGO_ERROR_INVALID_INSTANCE,          VIDEO_PROCESSING_ERROR_INVALID_INSTANCE },
-    { ALGO_ERROR_INVALID_VALUE,             VIDEO_PROCESSING_ERROR_INVALID_VALUE },
+    { ALGO_SUCCESS, VIDEO_PROCESSING_SUCCESS },
+    { ALGO_ERROR_INVALID_PARAMETER, VIDEO_PROCESSING_ERROR_INVALID_PARAMETER },
+    { ALGO_ERROR_UNKNOWN, VIDEO_PROCESSING_ERROR_UNKNOWN },
+    { ALGO_ERROR_INITIALIZE_FAILED, VIDEO_PROCESSING_ERROR_INITIALIZE_FAILED },
+    { ALGO_ERROR_CREATE_FAILED, VIDEO_PROCESSING_ERROR_CREATE_FAILED },
+    { ALGO_ERROR_PROCESS_FAILED, VIDEO_PROCESSING_ERROR_PROCESS_FAILED },
+    { ALGO_ERROR_UNSUPPORTED_PROCESSING, VIDEO_PROCESSING_ERROR_UNSUPPORTED_PROCESSING },
+    { ALGO_ERROR_OPERATION_NOT_PERMITTED, VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED },
+    { ALGO_ERROR_NO_MEMORY, VIDEO_PROCESSING_ERROR_NO_MEMORY },
+    { ALGO_ERROR_INVALID_INSTANCE, VIDEO_PROCESSING_ERROR_INVALID_INSTANCE },
+    { ALGO_ERROR_INVALID_VALUE, VIDEO_PROCESSING_ERROR_INVALID_VALUE },
 };
-}
+} // namespace
 
 VideoProcessing_ErrorCode VideoProcessingNative::Initialize()
 {
@@ -56,9 +56,11 @@ VideoProcessing_ErrorCode VideoProcessingNative::Initialize()
         while (state_.load() != VPEState::IDLE) {
             {
                 std::unique_lock<std::mutex> lock(bufferLock_);
-                if (!WaitCV([this] {
-                    return isExit_.load() || (!producerBufferQueue_.empty() && !consumerBufferQueue_.empty());
-                    }, lock)) {
+                if (!WaitCV(
+                        [this] {
+                            return isExit_.load() || (!producerBufferQueue_.empty() && !consumerBufferQueue_.empty());
+                        },
+                        lock)) {
                     CheckStopping();
                     continue;
                 }
@@ -104,19 +106,21 @@ VideoProcessing_ErrorCode VideoProcessingNative::Deinitialize()
     return errorCode;
 }
 
-VideoProcessing_ErrorCode VideoProcessingNative::RegisterCallback(const VideoProcessing_Callback* callback,
-    void* userData)
+VideoProcessing_ErrorCode VideoProcessingNative::RegisterCallback(
+    const VideoProcessing_Callback* callback, void* userData)
 {
     if (callback == nullptr || callback->GetObj() == nullptr || !callback->GetObj()->IsValid()) {
         VPE_LOGE("callback is null or invalid!");
         return VIDEO_PROCESSING_ERROR_INVALID_PARAMETER;
     }
 
-    return ExecuteWhenIdle([this, callback, userData]() {
-        callback_ = callback->GetObj();
-        userData_ = userData;
-        return VIDEO_PROCESSING_SUCCESS;
-        }, "Registration of callbacks during running is not allowed!");
+    return ExecuteWhenIdle(
+        [this, callback, userData]() {
+            callback_ = callback->GetObj();
+            userData_ = userData;
+            return VIDEO_PROCESSING_SUCCESS;
+        },
+        "Registration of callbacks during running is not allowed!");
 }
 
 VideoProcessing_ErrorCode VideoProcessingNative::SetSurface(const OHNativeWindow* window)
@@ -129,9 +133,8 @@ VideoProcessing_ErrorCode VideoProcessingNative::SetSurface(const OHNativeWindow
 
     std::lock_guard<std::mutex> lock(lock_);
     auto surface = window->surface;
-    GSError errorCode = surface->RegisterReleaseListener([this]([[maybe_unused]] sptr<SurfaceBuffer> &buffer) {
-        return OnProducerBufferReleased();
-    });
+    GSError errorCode = surface->RegisterReleaseListener(
+        [this]([[maybe_unused]] sptr<SurfaceBuffer>& buffer) { return OnProducerBufferReleased(); });
     if (errorCode != GSERROR_OK) {
         VPE_LOGE("window is null or invalid!");
         return VIDEO_PROCESSING_ERROR_PROCESS_FAILED;
@@ -148,19 +151,21 @@ VideoProcessing_ErrorCode VideoProcessingNative::GetSurface(OHNativeWindow** win
         VPE_LOGE("window is null!");
         return VIDEO_PROCESSING_ERROR_INVALID_PARAMETER;
     }
-    return ExecuteWhenIdle([this, window]() {
-        if (consumer_ != nullptr) {
-            VPE_LOGE("consumer surface is already created!");
-            return VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED;
-        }
+    return ExecuteWhenIdle(
+        [this, window]() {
+            if (consumer_ != nullptr) {
+                VPE_LOGE("consumer surface is already created!");
+                return VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED;
+            }
 
-        consumer_ = CreateConsumerSurface(*window);
-        if (consumer_ == nullptr) {
-            VPE_LOGE("Failed to create consumer surface!");
-            return VIDEO_PROCESSING_ERROR_CREATE_FAILED;
-        }
-        return VIDEO_PROCESSING_SUCCESS;
-        }, "Getting a surface during running is not allowed!");
+            consumer_ = CreateConsumerSurface(*window);
+            if (consumer_ == nullptr) {
+                VPE_LOGE("Failed to create consumer surface!");
+                return VIDEO_PROCESSING_ERROR_CREATE_FAILED;
+            }
+            return VIDEO_PROCESSING_SUCCESS;
+        },
+        "Getting a surface during running is not allowed!");
 }
 
 VideoProcessing_ErrorCode VideoProcessingNative::SetParameter(const OH_AVFormat* parameter)
@@ -183,15 +188,17 @@ VideoProcessing_ErrorCode VideoProcessingNative::GetParameter(OH_AVFormat* param
 
 VideoProcessing_ErrorCode VideoProcessingNative::Start()
 {
-    auto errorCode = ExecuteWhenIdle([this]() {
-        if (consumer_ == nullptr || producer_ == nullptr) {
-            VPE_LOGE("The consumer and producer surfaces are not ready!");
-            return VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED;
-        }
-        callback_->LockModifiers();
-        state_ = VPEState::RUNNING;
-        return VIDEO_PROCESSING_SUCCESS;
-    }, "Already start!");
+    auto errorCode = ExecuteWhenIdle(
+        [this]() {
+            if (consumer_ == nullptr || producer_ == nullptr) {
+                VPE_LOGE("The consumer and producer surfaces are not ready!");
+                return VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED;
+            }
+            callback_->LockModifiers();
+            state_ = VPEState::RUNNING;
+            return VIDEO_PROCESSING_SUCCESS;
+        },
+        "Already start!");
     if (errorCode == VIDEO_PROCESSING_SUCCESS) {
         OnState(VIDEO_PROCESSING_STATE_RUNNING);
     }
@@ -200,17 +207,19 @@ VideoProcessing_ErrorCode VideoProcessingNative::Start()
 
 VideoProcessing_ErrorCode VideoProcessingNative::Stop()
 {
-    auto errorCode = ExecuteWhenRunning([this]() {
-        callback_->UnlockModifiers();
+    auto errorCode = ExecuteWhenRunning(
+        [this]() {
+            callback_->UnlockModifiers();
 
-        std::lock_guard<std::mutex> lock(bufferLock_);
-        if (consumerBufferQueue_.empty()) {
-            state_ = VPEState::IDLE;
-        } else {
-            state_ = VPEState::STOPPING;
-        }
-        return VIDEO_PROCESSING_SUCCESS;
-    }, "Already stop!");
+            std::lock_guard<std::mutex> lock(bufferLock_);
+            if (consumerBufferQueue_.empty()) {
+                state_ = VPEState::IDLE;
+            } else {
+                state_ = VPEState::STOPPING;
+            }
+            return VIDEO_PROCESSING_SUCCESS;
+        },
+        "Already stop!");
 
     if (state_.load() == VPEState::IDLE) {
         OnState(VIDEO_PROCESSING_STATE_STOPPED);
@@ -225,8 +234,7 @@ VideoProcessing_ErrorCode VideoProcessingNative::RenderOutputBuffer(uint32_t ind
     if (isOnNewOutputBuffer_.load()) {
         return RenderOutputBufferInner(index);
     }
-    return ExecuteWhenNotIdle(
-        [this, index]() { return RenderOutputBufferInner(index); },
+    return ExecuteWhenNotIdle([this, index]() { return RenderOutputBufferInner(index); },
         "RenderOutputBuffer must be called during running!");
 }
 
@@ -265,22 +273,21 @@ bool VideoProcessingNative::IsProducerSurfaceValid([[maybe_unused]] const OHNati
     return true;
 }
 
-VideoProcessing_ErrorCode VideoProcessingNative::SetProducerSurface([[maybe_unused]] const OHNativeWindow& window,
-    [[maybe_unused]] BufferRequestConfig& requestCfg)
+VideoProcessing_ErrorCode VideoProcessingNative::SetProducerSurface(
+    [[maybe_unused]] const OHNativeWindow& window, [[maybe_unused]] BufferRequestConfig& requestCfg)
 {
     return VIDEO_PROCESSING_SUCCESS;
 }
 
-VideoProcessing_ErrorCode VideoProcessingNative::Process([[maybe_unused]] const sptr<SurfaceBuffer>& sourceImage,
-    [[maybe_unused]] sptr<SurfaceBuffer>& destinationImage)
+VideoProcessing_ErrorCode VideoProcessingNative::Process(
+    [[maybe_unused]] const sptr<SurfaceBuffer>& sourceImage, [[maybe_unused]] sptr<SurfaceBuffer>& destinationImage)
 {
     return VIDEO_PROCESSING_SUCCESS;
 }
 
-void VideoProcessingNative::UpdateRequestCfg([[maybe_unused]] const sptr<SurfaceBuffer>& consumerBuffer,
-    [[maybe_unused]] BufferRequestConfig& requestCfg)
-{
-}
+void VideoProcessingNative::UpdateRequestCfg(
+    [[maybe_unused]] const sptr<SurfaceBuffer>& consumerBuffer, [[maybe_unused]] BufferRequestConfig& requestCfg)
+{}
 
 void VideoProcessingNative::OnError(VideoProcessing_ErrorCode errorCode)
 {
@@ -320,7 +327,7 @@ GSError VideoProcessingNative::OnConsumerBufferAvailable()
             return GSERROR_INVALID_OPERATING;
         }
 
-        SurfaceBufferInfo bufferInfo{};
+        SurfaceBufferInfo bufferInfo {};
         int releaseFence = -1;
         OHOS::Rect damage;
         GSError errorCode = consumer_->AcquireBuffer(bufferInfo.buffer, releaseFence, bufferInfo.timestamp, damage);
@@ -371,10 +378,8 @@ VideoProcessing_ErrorCode VideoProcessingNative::RenderOutputBufferInner(uint32_
         SurfaceBufferInfo bufferInfo = RenderBufferQueue_.front();
         RenderBufferQueue_.pop();
         if (bufferInfo.buffer->GetSeqNum() == index) {
-            BufferFlushConfig flushcfg {
-                { 0, 0, bufferInfo.buffer->GetWidth(), bufferInfo.buffer->GetHeight() },
-                bufferInfo.timestamp
-            };
+            BufferFlushConfig flushcfg { { 0, 0, bufferInfo.buffer->GetWidth(), bufferInfo.buffer->GetHeight() },
+                bufferInfo.timestamp };
             producer_->FlushBuffer(bufferInfo.buffer, -1, flushcfg);
             return VIDEO_PROCESSING_SUCCESS;
         }
@@ -390,7 +395,7 @@ sptr<Surface> VideoProcessingNative::CreateConsumerSurface(OHNativeWindow*& wind
         VPE_LOGE("Failed to create consumer surface!");
         return nullptr;
     }
-    sptr<IBufferConsumerListener> listener = new(std::nothrow) ConsumerListener(shared_from_this());
+    sptr<IBufferConsumerListener> listener = new (std::nothrow) ConsumerListener(shared_from_this());
     if (listener == nullptr) {
         VPE_LOGE("Failed to create consumer surface listener!");
         return nullptr;
@@ -418,7 +423,7 @@ sptr<Surface> VideoProcessingNative::CreateConsumerSurface(OHNativeWindow*& wind
 
 bool VideoProcessingNative::RequestBuffer(GSError& errorCode)
 {
-    SurfaceBufferInfo bufferInfo{};
+    SurfaceBufferInfo bufferInfo {};
     int releaseFence = -1;
     errorCode = producer_->RequestBuffer(bufferInfo.buffer, releaseFence, requestCfg_);
     if (errorCode != GSERROR_OK || bufferInfo.buffer == nullptr) {

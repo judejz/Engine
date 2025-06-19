@@ -35,7 +35,7 @@ namespace DistributedDB {
 enum class AutoLaunchItemState {
     UN_INITIAL = 0,
     IN_ENABLE,
-    IN_LIFE_CYCLE_CALL_BACK, // in LifeCycleCallback
+    IN_LIFE_CYCLE_CALL_BACK,   // in LifeCycleCallback
     IN_COMMUNICATOR_CALL_BACK, // in OnConnectCallback or CommunicatorLackCallback
     IDLE,
 };
@@ -49,24 +49,24 @@ enum class DBTypeInner {
 struct AutoLaunchItem {
     std::shared_ptr<DBProperties> propertiesPtr;
     AutoLaunchNotifier notifier;
-    KvStoreObserver *observer = nullptr;
+    KvStoreObserver* observer = nullptr;
     int conflictType = 0;
     KvStoreNbConflictNotifier conflictNotifier;
-    void *conn = nullptr;
-    KvDBObserverHandle *observerHandle = nullptr;
+    void* conn = nullptr;
+    KvDBObserverHandle* observerHandle = nullptr;
     bool isWriteOpenNotified = false;
     AutoLaunchItemState state = AutoLaunchItemState::UN_INITIAL;
     bool isDisable = false;
     bool inObserver = false;
     bool isAutoSync = true;
     DBTypeInner type = DBTypeInner::DB_INVALID;
-    StoreObserver *storeObserver = nullptr;
+    StoreObserver* storeObserver = nullptr;
 };
 
 class AutoLaunch {
 public:
-    static int GetAutoLaunchProperties(const AutoLaunchParam &param, const DBTypeInner &openType, bool checkDir,
-        std::shared_ptr<DBProperties> &propertiesPtr);
+    static int GetAutoLaunchProperties(const AutoLaunchParam& param, const DBTypeInner& openType, bool checkDir,
+        std::shared_ptr<DBProperties>& propertiesPtr);
 
     AutoLaunch() = default;
 
@@ -74,126 +74,124 @@ public:
 
     DISABLE_COPY_ASSIGN_MOVE(AutoLaunch);
 
-    void SetCommunicatorAggregator(ICommunicatorAggregator *aggregator);
+    void SetCommunicatorAggregator(ICommunicatorAggregator* aggregator);
 
-    int EnableKvStoreAutoLaunch(const KvDBProperties &properties, AutoLaunchNotifier notifier,
-        const AutoLaunchOption &option);
+    int EnableKvStoreAutoLaunch(
+        const KvDBProperties& properties, AutoLaunchNotifier notifier, const AutoLaunchOption& option);
 
-    int DisableKvStoreAutoLaunch(const std::string &normalIdentifier, const std::string &dualTupleIdentifier,
-        const std::string &userId);
+    int DisableKvStoreAutoLaunch(
+        const std::string& normalIdentifier, const std::string& dualTupleIdentifier, const std::string& userId);
 
-    void GetAutoLaunchSyncDevices(const std::string &identifier, std::vector<std::string> &devices) const;
+    void GetAutoLaunchSyncDevices(const std::string& identifier, std::vector<std::string>& devices) const;
 
-    void SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback &callback, DBTypeInner type);
+    void SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback& callback, DBTypeInner type);
 
     void Dump(int fd);
 
-    void CloseConnection(DBTypeInner type, const DBProperties &properties);
+    void CloseConnection(DBTypeInner type, const DBProperties& properties);
 
 protected:
-    static int OpenOneConnection(AutoLaunchItem &autoLaunchItem);
+    static int OpenOneConnection(AutoLaunchItem& autoLaunchItem);
 
     // we will return errCode, if errCode != E_OK
-    static int CloseConnectionStrict(AutoLaunchItem &autoLaunchItem);
+    static int CloseConnectionStrict(AutoLaunchItem& autoLaunchItem);
 
-    static void CloseNotifier(const AutoLaunchItem &autoLaunchItem);
+    static void CloseNotifier(const AutoLaunchItem& autoLaunchItem);
 
-    static int SetConflictNotifier(AutoLaunchItem &autoLaunchItem);
+    static int SetConflictNotifier(AutoLaunchItem& autoLaunchItem);
 
-    static int GetAutoLaunchKVProperties(const AutoLaunchParam &param,
-        const std::shared_ptr<KvDBProperties> &propertiesPtr, bool checkDir);
+    static int GetAutoLaunchKVProperties(
+        const AutoLaunchParam& param, const std::shared_ptr<KvDBProperties>& propertiesPtr, bool checkDir);
 
-    static int GetAutoLaunchRelationProperties(const AutoLaunchParam &param,
-        const std::shared_ptr<RelationalDBProperties> &propertiesPtr);
+    static int GetAutoLaunchRelationProperties(
+        const AutoLaunchParam& param, const std::shared_ptr<RelationalDBProperties>& propertiesPtr);
 
-    static int OpenKvConnection(AutoLaunchItem &autoLaunchItem);
+    static int OpenKvConnection(AutoLaunchItem& autoLaunchItem);
 
-    static int OpenRelationalConnection(AutoLaunchItem &autoLaunchItem);
+    static int OpenRelationalConnection(AutoLaunchItem& autoLaunchItem);
 
-    static int PragmaAutoSync(AutoLaunchItem &autoLaunchItem);
+    static int PragmaAutoSync(AutoLaunchItem& autoLaunchItem);
 
-    int EnableKvStoreAutoLaunchParmCheck(AutoLaunchItem &autoLaunchItem, const std::string &normalIdentifier,
-        const std::string &dualTupleIdentifier, bool isDualTupleMode);
+    int EnableKvStoreAutoLaunchParmCheck(AutoLaunchItem& autoLaunchItem, const std::string& normalIdentifier,
+        const std::string& dualTupleIdentifier, bool isDualTupleMode);
 
-    int GetKVConnectionInEnable(AutoLaunchItem &autoLaunchItem, const std::string &identifier);
+    int GetKVConnectionInEnable(AutoLaunchItem& autoLaunchItem, const std::string& identifier);
 
     // before ReleaseDatabaseConnection, if errCode != E_OK, we not return, we try close more
-    virtual void TryCloseConnection(AutoLaunchItem &autoLaunchItem);
+    virtual void TryCloseConnection(AutoLaunchItem& autoLaunchItem);
 
-    int RegisterObserverAndLifeCycleCallback(AutoLaunchItem &autoLaunchItem, const std::string &identifier,
-        bool isExt);
+    int RegisterObserverAndLifeCycleCallback(AutoLaunchItem& autoLaunchItem, const std::string& identifier, bool isExt);
 
-    int RegisterObserver(AutoLaunchItem &autoLaunchItem, const std::string &identifier, bool isExt);
+    int RegisterObserver(AutoLaunchItem& autoLaunchItem, const std::string& identifier, bool isExt);
 
-    void ObserverFunc(const KvDBCommitNotifyData &notifyData, const std::string &identifier,
-        const std::string &userId);
+    void ObserverFunc(const KvDBCommitNotifyData& notifyData, const std::string& identifier, const std::string& userId);
 
-    void ConnectionLifeCycleCallbackTask(const std::string &identifier, const std::string &userId);
+    void ConnectionLifeCycleCallbackTask(const std::string& identifier, const std::string& userId);
 
     void OnlineCallBackTask();
 
-    void GetDoOpenMap(std::map<std::string, std::map<std::string, AutoLaunchItem>> &doOpenMap);
+    void GetDoOpenMap(std::map<std::string, std::map<std::string, AutoLaunchItem>>& doOpenMap);
 
-    void GetConnInDoOpenMapInner(std::pair<const std::string, std::map<std::string, AutoLaunchItem>> &items,
-        SemaphoreUtils &sema);
+    void GetConnInDoOpenMapInner(
+        std::pair<const std::string, std::map<std::string, AutoLaunchItem>>& items, SemaphoreUtils& sema);
 
-    void GetConnInDoOpenMap(std::map<std::string, std::map<std::string, AutoLaunchItem>> &doOpenMap);
+    void GetConnInDoOpenMap(std::map<std::string, std::map<std::string, AutoLaunchItem>>& doOpenMap);
 
-    void UpdateGlobalMap(std::map<std::string, std::map<std::string, AutoLaunchItem>> &doOpenMap);
+    void UpdateGlobalMap(std::map<std::string, std::map<std::string, AutoLaunchItem>>& doOpenMap);
 
-    void ReceiveUnknownIdentifierCallBackTask(const std::string &identifier, const std::string &userId);
+    void ReceiveUnknownIdentifierCallBackTask(const std::string& identifier, const std::string& userId);
 
-    void ConnectionLifeCycleCallback(const std::string &identifier, const std::string &userId);
+    void ConnectionLifeCycleCallback(const std::string& identifier, const std::string& userId);
 
-    void OnlineCallBack(const std::string &device, bool isConnect);
+    void OnlineCallBack(const std::string& device, bool isConnect);
 
-    int ReceiveUnknownIdentifierCallBack(const LabelType &label, const std::string &originalUserId);
+    int ReceiveUnknownIdentifierCallBack(const LabelType& label, const std::string& originalUserId);
 
-    int AutoLaunchExt(const std::string &identifier, const std::string &userId);
+    int AutoLaunchExt(const std::string& identifier, const std::string& userId);
 
-    void AutoLaunchExtTask(const std::string &identifier, const std::string &userId, AutoLaunchItem &autoLaunchItem);
+    void AutoLaunchExtTask(const std::string& identifier, const std::string& userId, AutoLaunchItem& autoLaunchItem);
 
-    void ExtObserverFunc(const KvDBCommitNotifyData &notifyData, const std::string &identifier,
-        const std::string &userId);
+    void ExtObserverFunc(
+        const KvDBCommitNotifyData& notifyData, const std::string& identifier, const std::string& userId);
 
-    void ExtConnectionLifeCycleCallback(const std::string &identifier, const std::string &userId);
+    void ExtConnectionLifeCycleCallback(const std::string& identifier, const std::string& userId);
 
-    void ExtConnectionLifeCycleCallbackTask(const std::string &identifier, const std::string &userId);
+    void ExtConnectionLifeCycleCallbackTask(const std::string& identifier, const std::string& userId);
 
-    int ExtAutoLaunchRequestCallBack(const std::string &identifier, AutoLaunchParam &param, DBTypeInner &openType);
+    int ExtAutoLaunchRequestCallBack(const std::string& identifier, AutoLaunchParam& param, DBTypeInner& openType);
 
-    int RegisterLifeCycleCallback(AutoLaunchItem &autoLaunchItem, const std::string &identifier, bool isExt);
+    int RegisterLifeCycleCallback(AutoLaunchItem& autoLaunchItem, const std::string& identifier, bool isExt);
 
-    void TryCloseKvConnection(AutoLaunchItem &autoLaunchItem);
+    void TryCloseKvConnection(AutoLaunchItem& autoLaunchItem);
 
-    void TryCloseRelationConnection(AutoLaunchItem &autoLaunchItem);
+    void TryCloseRelationConnection(AutoLaunchItem& autoLaunchItem);
 
-    void EraseAutoLaunchItem(const std::string &identifier, const std::string &userId);
+    void EraseAutoLaunchItem(const std::string& identifier, const std::string& userId);
 
-    void NotifyInvalidParam(const AutoLaunchItem &autoLaunchItem);
+    void NotifyInvalidParam(const AutoLaunchItem& autoLaunchItem);
 
-    int CheckAutoLaunchRealPath(const AutoLaunchItem &autoLaunchItem);
+    int CheckAutoLaunchRealPath(const AutoLaunchItem& autoLaunchItem);
 
-    int RegisterKvObserver(AutoLaunchItem &autoLaunchItem, const std::string &identifier, bool isExt);
+    int RegisterKvObserver(AutoLaunchItem& autoLaunchItem, const std::string& identifier, bool isExt);
 
-    int RegisterRelationalObserver(AutoLaunchItem &autoLaunchItem, const std::string &identifier, bool isExt);
+    int RegisterRelationalObserver(AutoLaunchItem& autoLaunchItem, const std::string& identifier, bool isExt);
 
-    std::string GetAutoLaunchItemUid(const std::string &identifier, const std::string &originalUserId,
-        bool &handleByCallback);
+    std::string GetAutoLaunchItemUid(
+        const std::string& identifier, const std::string& originalUserId, bool& handleByCallback);
 
-    bool ChkAutoLaunchAbort(const std::string &identifier, AutoLaunchItem &autoLaunchItem);
+    bool ChkAutoLaunchAbort(const std::string& identifier, AutoLaunchItem& autoLaunchItem);
 
-    void NotifyAutoLaunch(const std::string &userId, AutoLaunchItem &autoLaunchItem, AutoLaunchNotifier &notifier);
+    void NotifyAutoLaunch(const std::string& userId, AutoLaunchItem& autoLaunchItem, AutoLaunchNotifier& notifier);
 
-    void AutoLaunchOnChange(const std::string &changedDevice, std::string &userId, std::string &appId,
-        std::string &storeId, AutoLaunchItem autoLaunchItem);
+    void AutoLaunchOnChange(const std::string& changedDevice, std::string& userId, std::string& appId,
+        std::string& storeId, AutoLaunchItem autoLaunchItem);
 
     mutable std::mutex dataLock_;
     mutable std::mutex communicatorLock_;
     std::set<std::string> onlineDevices_;
     // key: label, value: <userId, AutoLaunchItem>
     std::map<std::string, std::map<std::string, AutoLaunchItem>> autoLaunchItemMap_;
-    ICommunicatorAggregator *communicatorAggregator_ = nullptr;
+    ICommunicatorAggregator* communicatorAggregator_ = nullptr;
     std::condition_variable cv_;
 
     std::mutex extLock_;

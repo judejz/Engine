@@ -26,23 +26,23 @@ using namespace std;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    const EventType COMMIT_EVENT = 1;
-    const int INVALID_EVENT = 0;
-    NotificationChain *g_notificationChain = nullptr;
-    NotificationChain::Listener *g_listener = nullptr;
-    int g_onEventTestNum = 0;
-    bool g_onFinalizeCalled = false;
+const EventType COMMIT_EVENT = 1;
+const int INVALID_EVENT = 0;
+NotificationChain* g_notificationChain = nullptr;
+NotificationChain::Listener* g_listener = nullptr;
+int g_onEventTestNum = 0;
+bool g_onFinalizeCalled = false;
 
-    auto g_onEventFunction = [](void *arg) {
-        g_onEventTestNum = *(reinterpret_cast<int *>(arg));
-        LOGI("g_onEventFunction called.");
-    };
+auto g_onEventFunction = [](void* arg) {
+    g_onEventTestNum = *(reinterpret_cast<int*>(arg));
+    LOGI("g_onEventFunction called.");
+};
 
-    auto g_onFinalize = []() {
-        g_onFinalizeCalled = true;
-        LOGI("g_onFinalize called.");
-    };
-}
+auto g_onFinalize = []() {
+    g_onFinalizeCalled = true;
+    LOGI("g_onFinalize called.");
+};
+} // namespace
 
 class DistributedDBNotificationChainTest : public testing::Test {
 public:
@@ -127,7 +127,7 @@ HWTEST_F(DistributedDBNotificationChainTest, RegisterListener001, TestSize.Level
      * @tc.expected: step1. function return a not null listener
      */
     int errCode = E_OK;
-    NotificationChain::Listener *listener =
+    NotificationChain::Listener* listener =
         g_notificationChain->RegisterListener(COMMIT_EVENT, g_onEventFunction, g_onFinalize, errCode);
     EXPECT_TRUE(listener != nullptr);
 
@@ -154,7 +154,7 @@ HWTEST_F(DistributedDBNotificationChainTest, NotifyEvent001, TestSize.Level0)
      * @tc.steps: step1. call RegisterListener to register a listener
      * @tc.expected: step1. function return a not null listener
      */
-    NotificationChain::Listener *listener =
+    NotificationChain::Listener* listener =
         g_notificationChain->RegisterListener(COMMIT_EVENT, g_onEventFunction, g_onFinalize, errCode);
     EXPECT_TRUE(listener != nullptr);
 

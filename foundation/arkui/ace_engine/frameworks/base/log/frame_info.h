@@ -50,10 +50,10 @@ struct FrameInfo {
     {
         switch (type) {
             case TaskType::LAYOUT:
-                layoutInfos_.push_back({ tag, id, time});
+                layoutInfos_.push_back({ tag, id, time });
                 break;
             case TaskType::RENDER:
-                renderInfos_.push_back({ tag, id, time});
+                renderInfos_.push_back({ tag, id, time });
                 break;
         }
     }

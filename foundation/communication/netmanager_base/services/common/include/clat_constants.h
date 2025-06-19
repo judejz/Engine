@@ -61,7 +61,7 @@ static constexpr int CLAT_DATA_LINK_HDR_LEN = 22; // 14 bytes ethernet header + 
 static constexpr int CLAT_IPV6_MIN_MTU = 1280;
 static constexpr uint16_t TP_CSUM_UNNECESSARY = 1;
 
-static constexpr const char *CLAT_PREFIX = "tunv4-";
+static constexpr const char* CLAT_PREFIX = "tunv4-";
 static constexpr int CLAT_PREFIX_BYTE_LEN = 12;
 static constexpr int CLAT_SUFFIX_OFFSET_IN_32 = 3; // 96-bit prefix + 32-bit suffix, the suffix is the 4th 32-bit word
 
@@ -70,7 +70,7 @@ static constexpr int WORD_32BIT_IN_BYTE_UNIT = 4; // 4-bytes unit for tcphdr->do
 static constexpr uint8_t IPV6_VERSION_FLAG = 0x60;
 static constexpr int V4ADDR_BIT_LEN = 32;
 static constexpr int V6ADDR_BIT_LEN = 128;
-static constexpr const char *INIT_V4ADDR_STRING = "192.0.0.0"; // Reserved ip addr in RFC 5736
+static constexpr const char* INIT_V4ADDR_STRING = "192.0.0.0"; // Reserved ip addr in RFC 5736
 static constexpr int INIT_V4ADDR_PREFIX_BIT_LEN = 29;
 
 static constexpr size_t CLAT_V6ADDR_RANDOMIZE_OFFSET = 8;
@@ -78,21 +78,21 @@ static constexpr size_t CLAT_V6ADDR_RANDOMIZE_BIT_LENGTH = 8;
 static constexpr size_t CLAT_V6ADDR_NEUTRALIZE_OFFSET = 3;
 
 static constexpr uint16_t WKN_DNS_PORT = 53;
-static constexpr const char *DEFAULT_V4_ADDR = "0.0.0.0/0";
+static constexpr const char* DEFAULT_V4_ADDR = "0.0.0.0/0";
 
-static constexpr const char *SOLICITED_NODE_PREFIX = "ff02::1:ff00:0000"; // Solicited-Node Address in RFC 4291
+static constexpr const char* SOLICITED_NODE_PREFIX = "ff02::1:ff00:0000"; // Solicited-Node Address in RFC 4291
 static constexpr size_t SOLICITED_NODE_SUFFIX_OFFSET = 13;
 
 static constexpr uint16_t IPV6_FRAG_OFFSET_BIT_SUPPLEMENTARY = 3; // offset field in ipv6 fragment header is top 13 bit
 
 static constexpr int INVALID_IFINDEX = 0;
 
-static constexpr const char *IFACE_LINK_UP = "up";
+static constexpr const char* IFACE_LINK_UP = "up";
 
 static constexpr size_t IPV6_SRC_OFFSET = 8;
 static constexpr uint8_t NDP_NOUNCE_OPT = 14;
 
-static constexpr const char *IPV4_ONLY_HOST = "ipv4only.arpa.";
+static constexpr const char* IPV4_ONLY_HOST = "ipv4only.arpa.";
 
 static constexpr uint32_t INITIAL_DISCOVERY_CYCLE_MS = 100;
 

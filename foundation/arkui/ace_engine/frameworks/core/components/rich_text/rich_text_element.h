@@ -38,6 +38,7 @@ public:
     {
         return delegate_;
     }
+
 private:
     std::string richTextData_;
     RefPtr<RichTextDelegate> delegate_;

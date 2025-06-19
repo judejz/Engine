@@ -40,16 +40,15 @@ constexpr double FILL_OPACITY = 2.0;
 const Color STROKE_COLOR_RED = Color::RED;
 const Color FILL_COLOR_BLUE = Color::BLUE;
 
-const Dimension STROKE_WIDTH_5 {5.0, DimensionUnit::PX};
-const Dimension STROKE_WIDTH_0 {0.0, DimensionUnit::PX};
-const Dimension STROKE_DASH_0 {0.0, DimensionUnit::PX};
-const Dimension STROKE_DASH_1 {1.0, DimensionUnit::PX};
-const Dimension STROKE_DASH_2 {2.0, DimensionUnit::PX};
-const Dimension STROKE_DASH_OFFSET {1.0, DimensionUnit::PX};
-}
+const Dimension STROKE_WIDTH_5 { 5.0, DimensionUnit::PX };
+const Dimension STROKE_WIDTH_0 { 0.0, DimensionUnit::PX };
+const Dimension STROKE_DASH_0 { 0.0, DimensionUnit::PX };
+const Dimension STROKE_DASH_1 { 1.0, DimensionUnit::PX };
+const Dimension STROKE_DASH_2 { 2.0, DimensionUnit::PX };
+const Dimension STROKE_DASH_OFFSET { 1.0, DimensionUnit::PX };
+} // namespace
 
-class ShapePainterTestNg : public testing::Test {
-};
+class ShapePainterTestNg : public testing::Test {};
 
 /**
  * @tc.name: ShapePainterTestNg001
@@ -97,7 +96,7 @@ HWTEST_F(ShapePainterTestNg, ShapePainterTestNg002, TestSize.Level1)
 {
     /**
      * @tc.steps1: create testPen and shapePaintProperty.
-      */
+     */
     RSPen testPen;
     NG::ShapePaintProperty shapePaintProperty;
 
@@ -160,7 +159,7 @@ HWTEST_F(ShapePainterTestNg, ShapePainterTestNg003, TestSize.Level1)
             case RSPen::CapStyle::SQUARE_CAP:
             case RSPen::CapStyle::ROUND_CAP:
                 EXPECT_TRUE(retSetPen);
-            break;
+                break;
             default:
                 EXPECT_TRUE(retSetPen);
         }
@@ -193,7 +192,7 @@ HWTEST_F(ShapePainterTestNg, ShapePainterTestNg004, TestSize.Level1)
             case RSPen::JoinStyle::MITER_JOIN:
             case RSPen::JoinStyle::ROUND_JOIN:
                 EXPECT_TRUE(retSetPen);
-            break;
+                break;
             default:
                 EXPECT_TRUE(retSetPen);
         }

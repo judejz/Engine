@@ -28,8 +28,8 @@ struct SampleContext {
     SampleBufferQueue inputBufferQueue;
     SampleBufferQueue outputBufferQueue;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 
 #endif // AVCODEC_SAMPLE_SAMPLE_CONTEXT_H

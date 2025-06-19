@@ -18,8 +18,6 @@
 namespace OHOS::Ace::V2 {
 std::string IndexerEventInfo::ToJSONString() const
 {
-    return std::string("\"indexer\",{\"selectedIndex\":")
-                .append(std::to_string(selectedIndex_))
-                .append("},null");
+    return std::string("\"indexer\",{\"selectedIndex\":").append(std::to_string(selectedIndex_)).append("},null");
 }
 } // namespace OHOS::Ace::V2

@@ -40,14 +40,10 @@ public:
     void SetUp();
     void TearDown();
 };
-void UIServiceMgrProxyTest::SetUpTestCase(void)
-{}
-void UIServiceMgrProxyTest::TearDownTestCase(void)
-{}
-void UIServiceMgrProxyTest::SetUp()
-{}
-void UIServiceMgrProxyTest::TearDown()
-{}
+void UIServiceMgrProxyTest::SetUpTestCase(void) {}
+void UIServiceMgrProxyTest::TearDownTestCase(void) {}
+void UIServiceMgrProxyTest::SetUp() {}
+void UIServiceMgrProxyTest::TearDown() {}
 
 /*
  * Feature: UIServiceStub
@@ -174,5 +170,5 @@ HWTEST_F(UIServiceMgrProxyTest, UIServiceMgrProxyTest_ReturnRequest_0100, TestSi
 
     GTEST_LOG_(INFO) << "UIServiceMgrProxyTest_ReturnRequest_0100 end";
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

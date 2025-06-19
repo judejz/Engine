@@ -25,13 +25,13 @@ namespace OHOS {
 namespace Media {
 class RecorderListenerCallback : public RecorderCallback, public NoCopyable {
 public:
-    explicit RecorderListenerCallback(const sptr<IStandardRecorderListener> &listener);
+    explicit RecorderListenerCallback(const sptr<IStandardRecorderListener>& listener);
     virtual ~RecorderListenerCallback();
 
     void OnError(RecorderErrorType errorType, int32_t errorCode) override;
     void OnInfo(int32_t type, int32_t extra) override;
-    void OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo) override;
-    void OnPhotoAssertAvailable(const std::string &uri) override;
+    void OnAudioCaptureChange(const AudioRecorderChangeInfo& audioRecorderChangeInfo) override;
+    void OnPhotoAssertAvailable(const std::string& uri) override;
 
 private:
     sptr<IStandardRecorderListener> listener_ = nullptr;
@@ -39,17 +39,17 @@ private:
 
 class RecorderListenerProxy : public IRemoteProxy<IStandardRecorderListener>, public NoCopyable {
 public:
-    explicit RecorderListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit RecorderListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~RecorderListenerProxy();
 
     void OnError(int32_t errorType, int32_t errorCode) override;
     void OnInfo(int32_t type, int32_t extra) override;
-    void OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo) override;
-    void OnPhotoAssertAvailable(const std::string &uri) override;
+    void OnAudioCaptureChange(const AudioRecorderChangeInfo& audioRecorderChangeInfo) override;
+    void OnPhotoAssertAvailable(const std::string& uri) override;
 
 private:
     static inline BrokerDelegator<RecorderListenerProxy> delegator_;
 };
-}
+} // namespace Media
 } // namespace OHOS
 #endif // RECORDER_LISTENER_PROXY_H

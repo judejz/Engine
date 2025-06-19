@@ -24,7 +24,7 @@ namespace OHOS::NativeRdb {
 using namespace OHOS::Rdb;
 using Code = RemoteResultSet::Code;
 
-ResultSetProxy::ResultSetProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IResultSet>(impl)
+ResultSetProxy::ResultSetProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IResultSet>(impl)
 {
     LOG_INFO("Init result set proxy.");
     remote_ = Remote();
@@ -36,12 +36,12 @@ ResultSetProxy::~ResultSetProxy()
     Close();
 }
 
-int ResultSetProxy::GetColumnCount(int &count)
+int ResultSetProxy::GetColumnCount(int& count)
 {
     return Send(Code::CMD_GET_COLUMN_COUNT, count);
 }
 
-int ResultSetProxy::GetColumnType(int columnIndex, ColumnType &columnType)
+int ResultSetProxy::GetColumnType(int columnIndex, ColumnType& columnType)
 {
     MessageParcel reply;
     int status = SendRequest(Code::CMD_GET_COLUMN_TYPE, reply, columnIndex);
@@ -56,12 +56,12 @@ int ResultSetProxy::GetColumnType(int columnIndex, ColumnType &columnType)
     return E_OK;
 }
 
-int ResultSetProxy::GetRowCount(int &count)
+int ResultSetProxy::GetRowCount(int& count)
 {
     return Send(Code::CMD_GET_ROW_COUNT, count);
 }
 
-int ResultSetProxy::GetRowIndex(int &position) const
+int ResultSetProxy::GetRowIndex(int& position) const
 {
     return Send(Code::CMD_GET_ROW_INDEX, position);
 }
@@ -98,27 +98,27 @@ int ResultSetProxy::GoToPreviousRow()
     return Send(Code::CMD_GO_TO_PREV_ROW);
 }
 
-int ResultSetProxy::IsEnded(bool &result)
+int ResultSetProxy::IsEnded(bool& result)
 {
     return Send(Code::CMD_IS_ENDED_ROW, result);
 }
 
-int ResultSetProxy::IsStarted(bool &result) const
+int ResultSetProxy::IsStarted(bool& result) const
 {
     return Send(Code::CMD_IS_STARTED_ROW, result);
 }
 
-int ResultSetProxy::IsAtFirstRow(bool &result) const
+int ResultSetProxy::IsAtFirstRow(bool& result) const
 {
     return Send(Code::CMD_IS_AT_FIRST_ROW, result);
 }
 
-int ResultSetProxy::IsAtLastRow(bool &result)
+int ResultSetProxy::IsAtLastRow(bool& result)
 {
     return Send(Code::CMD_IS_AT_LAST_ROW, result);
 }
 
-int ResultSetProxy::Get(int32_t col, ValueObject &value)
+int ResultSetProxy::Get(int32_t col, ValueObject& value)
 {
     MessageParcel reply;
     int status = SendRequest(Code::CMD_GET, reply, col);
@@ -132,7 +132,7 @@ int ResultSetProxy::Get(int32_t col, ValueObject &value)
     return E_OK;
 }
 
-int ResultSetProxy::GetSize(int columnIndex, size_t &size)
+int ResultSetProxy::GetSize(int columnIndex, size_t& size)
 {
     MessageParcel reply;
     int status = SendRequest(Code::CMD_GET_SIZE, reply, columnIndex);
@@ -166,7 +166,7 @@ std::pair<int, std::vector<std::string>> ResultSetProxy::GetColumnNames()
 }
 
 template<typename... T>
-int ResultSetProxy::Send(uint32_t code, T &...output) const
+int ResultSetProxy::Send(uint32_t code, T&... output) const
 {
     MessageParcel reply;
     auto status = SendRequest(code, reply);
@@ -181,7 +181,7 @@ int ResultSetProxy::Send(uint32_t code, T &...output) const
 }
 
 template<typename... T>
-int ResultSetProxy::SendRequest(uint32_t code, MessageParcel &reply, const T &...input) const
+int ResultSetProxy::SendRequest(uint32_t code, MessageParcel& reply, const T&... input) const
 {
     if (remote_ == nullptr) {
         LOG_ERROR("remote_ is null, code:%{public}d, input:%{public}zu.", code, sizeof...(input));
@@ -204,7 +204,7 @@ int ResultSetProxy::SendRequest(uint32_t code, MessageParcel &reply, const T &..
         return E_ERROR;
     }
 
-    MessageOption mo{ MessageOption::TF_SYNC };
+    MessageOption mo { MessageOption::TF_SYNC };
     int32_t status = remote_->SendRequest(code, data, reply, mo);
     if (status != 0) {
         LOG_ERROR("Send failed, error:%{public}d, code:%{public}d.", status, code);

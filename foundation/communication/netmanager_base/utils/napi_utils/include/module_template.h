@@ -30,18 +30,17 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace ModuleTemplate {
-using Finalizer = void (*)(napi_env env, void *data, void *);
+using Finalizer = void (*)(napi_env env, void* data, void*);
 
-template <class Context>
-napi_value InterfaceWithoutManager(napi_env env, napi_callback_info info, const std::string &asyncWorkName,
-                                   bool (*Work)(napi_env, napi_value, Context *), AsyncWorkExecutor executor,
-                                   AsyncWorkCallback callback)
+template<class Context>
+napi_value InterfaceWithoutManager(napi_env env, napi_callback_info info, const std::string& asyncWorkName,
+    bool (*Work)(napi_env, napi_value, Context*), AsyncWorkExecutor executor, AsyncWorkCallback callback)
 {
     static_assert(std::is_base_of<BaseContext, Context>::value);
 
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     auto context = new Context(env, nullptr);
@@ -65,20 +64,19 @@ napi_value InterfaceWithoutManager(napi_env env, napi_callback_info info, const 
     return NapiUtils::GetUndefined(env);
 }
 
-template <class Context>
-napi_value Interface(napi_env env, napi_callback_info info, const std::string &asyncWorkName,
-                     bool (*Work)(napi_env, napi_value, Context *), AsyncWorkExecutor executor,
-                     AsyncWorkCallback callback)
+template<class Context>
+napi_value Interface(napi_env env, napi_callback_info info, const std::string& asyncWorkName,
+    bool (*Work)(napi_env, napi_value, Context*), AsyncWorkExecutor executor, AsyncWorkCallback callback)
 {
     static_assert(std::is_base_of<BaseContext, Context>::value);
 
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
 
     auto context = new Context(env, manager);
     context->ParseParams(params, paramsCount);
@@ -101,21 +99,20 @@ napi_value Interface(napi_env env, napi_callback_info info, const std::string &a
     return NapiUtils::GetUndefined(env);
 }
 
-template <class Context>
-napi_value InterfaceSync(napi_env env, napi_callback_info info, const std::string &asyncWorkName,
-                         bool (*Work)(napi_env, napi_value, Context *), bool (*executor)(Context *),
-                         napi_value (*callback)(Context *))
+template<class Context>
+napi_value InterfaceSync(napi_env env, napi_callback_info info, const std::string& asyncWorkName,
+    bool (*Work)(napi_env, napi_value, Context*), bool (*executor)(Context*), napi_value (*callback)(Context*))
 {
     static_assert(std::is_base_of<BaseContext, Context>::value);
 
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
 
-    auto deleter = [](Context *context) { delete context; };
+    auto deleter = [](Context* context) { delete context; };
     auto text = new Context(env, manager);
     std::unique_ptr<Context, decltype(deleter)> context(text, deleter);
     if (!context) {
@@ -146,19 +143,19 @@ napi_value InterfaceSync(napi_env env, napi_callback_info info, const std::strin
     return callback(context.get());
 }
 
-template <class Context>
-napi_value InterfaceWithOutAsyncWork(napi_env env, napi_callback_info info,
-                                     bool (*Work)(napi_env, napi_value, Context *))
+template<class Context>
+napi_value InterfaceWithOutAsyncWork(
+    napi_env env, napi_callback_info info, bool (*Work)(napi_env, napi_value, Context*))
 {
     static_assert(std::is_base_of<BaseContext, Context>::value);
 
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
 
     auto context = new Context(env, manager);
     context->ParseParams(params, paramsCount);
@@ -174,19 +171,19 @@ napi_value InterfaceWithOutAsyncWork(napi_env env, napi_callback_info info,
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value On(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-              bool asyncCallback);
+napi_value On(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback);
 
-napi_value Once(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                bool asyncCallback);
+napi_value Once(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback);
 
-napi_value Off(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events);
+napi_value Off(napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events);
 
-void DefineClass(napi_env env, napi_value exports, const std::initializer_list<napi_property_descriptor> &properties,
-                 const std::string &className);
+void DefineClass(napi_env env, napi_value exports, const std::initializer_list<napi_property_descriptor>& properties,
+    const std::string& className);
 
-napi_value NewInstance(napi_env env, napi_callback_info info, const std::string &className,
-                       void *(*MakeData)(napi_env, size_t, napi_value *, EventManager *), Finalizer finalizer);
+napi_value NewInstance(napi_env env, napi_callback_info info, const std::string& className,
+    void* (*MakeData)(napi_env, size_t, napi_value*, EventManager*), Finalizer finalizer);
 } // namespace ModuleTemplate
 } // namespace NetManagerStandard
 } // namespace OHOS

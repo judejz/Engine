@@ -47,11 +47,11 @@ extern "C" {
 
 bool MakeNonBlock(int sock);
 
-int64_t Poll(int sock, short event, int *retry);
+int64_t Poll(int sock, short event, int* retry);
 
-bool PollSendData(int sock, const char *data, size_t size);
+bool PollSendData(int sock, const char* data, size_t size);
 
-bool PollRecvData(int sock, char *data, size_t size);
+bool PollRecvData(int sock, char* data, size_t size);
 
 int NetSysIsIpv6Enable(uint16_t netId);
 #ifdef __cplusplus

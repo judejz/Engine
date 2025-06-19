@@ -38,8 +38,8 @@ public:
 
     virtual ~RSCanvasRenderNode();
 
-    void UpdateRecording(std::shared_ptr<Drawing::DrawCmdList> drawCmds,
-        RSModifierType type, bool isSingleFrameComposer = false);
+    void UpdateRecording(
+        std::shared_ptr<Drawing::DrawCmdList> drawCmds, RSModifierType type, bool isSingleFrameComposer = false);
     void ClearRecording();
 
     void ProcessRenderBeforeChildren(RSPaintFilterCanvas& canvas) override;
@@ -66,8 +66,8 @@ public:
     void OnTreeStateChanged() override;
 
 protected:
-    explicit RSCanvasRenderNode(NodeId id,
-        const std::weak_ptr<RSContext>& context = {}, bool isTextureExportNode = false);
+    explicit RSCanvasRenderNode(
+        NodeId id, const std::weak_ptr<RSContext>& context = {}, bool isTextureExportNode = false);
 
 private:
     void ApplyDrawCmdModifier(RSModifierContext& context, RSModifierType type);

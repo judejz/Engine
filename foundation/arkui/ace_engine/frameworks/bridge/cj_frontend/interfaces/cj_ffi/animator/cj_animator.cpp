@@ -115,12 +115,10 @@ void AnimatorResultImpl::ApplyOption()
 
 void AnimatorResultImpl::SetOnframe(int64_t funcId)
 {
-    auto func = reinterpret_cast<void(*)(double)>(funcId);
+    auto func = reinterpret_cast<void (*)(double)>(funcId);
     onframe_ = CJLambda::Create(func);
     animator_->ClearInterpolators();
-    auto onFrameCallback = [&callback = onframe_,
-                                weakOption = std::weak_ptr<AnimatorOption>(option_)]
-                            (double value) {
+    auto onFrameCallback = [&callback = onframe_, weakOption = std::weak_ptr<AnimatorOption>(option_)](double value) {
         auto option = weakOption.lock();
         ACE_SCOPED_TRACE("ohos.animator onframe. duration:%d, curve:%s", option->duration, option->easing.c_str());
         callback(value);
@@ -145,34 +143,28 @@ void AnimatorResultImpl::SetOnframe(int64_t funcId)
 
 void AnimatorResultImpl::SetOnfinish(int64_t funcId)
 {
-    auto func = reinterpret_cast<void(*)(void)>(funcId);
+    auto func = reinterpret_cast<void (*)(void)>(funcId);
     onfinish_ = CJLambda::Create(func);
     animator_->ClearStopListeners();
-    animator_->AddStopListener([&callback = onfinish_] {
-        callback();
-    });
+    animator_->AddStopListener([&callback = onfinish_] { callback(); });
     return;
 }
 
 void AnimatorResultImpl::SetOncancel(int64_t funcId)
 {
-    auto func = reinterpret_cast<void(*)(void)>(funcId);
+    auto func = reinterpret_cast<void (*)(void)>(funcId);
     oncancel_ = CJLambda::Create(func);
     animator_->ClearIdleListeners();
-    animator_->AddIdleListener([&callback = oncancel_] {
-        callback();
-    });
+    animator_->AddIdleListener([&callback = oncancel_] { callback(); });
     return;
 }
 
 void AnimatorResultImpl::SetOnrepeat(int64_t funcId)
 {
-    auto func = reinterpret_cast<void(*)(void)>(funcId);
+    auto func = reinterpret_cast<void (*)(void)>(funcId);
     onrepeat_ = CJLambda::Create(func);
     animator_->ClearRepeatListeners();
-    animator_->AddRepeatListener([&callback = onrepeat_] {
-        callback();
-    });
+    animator_->AddRepeatListener([&callback = onrepeat_] { callback(); });
     return;
 }
 
@@ -185,4 +177,4 @@ void AnimatorResultImpl::Destroy()
         }
     }
 }
-}
+} // namespace OHOS::Ace

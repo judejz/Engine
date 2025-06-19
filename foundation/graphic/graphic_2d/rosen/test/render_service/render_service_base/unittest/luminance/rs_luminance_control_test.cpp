@@ -42,9 +42,9 @@ void RSLuminanceControlTest::TearDown() {}
  */
 HWTEST_F(RSLuminanceControlTest, LuminanceControl001, TestSize.Level1)
 {
-    ScreenId screenId{};
-    int32_t mode{};
-    uint32_t level{};
+    ScreenId screenId {};
+    int32_t mode {};
+    uint32_t level {};
     auto& luminCtrl = RSLuminanceControl::Get();
     luminCtrl.Init();
     luminCtrl.DimmingIncrease(screenId);

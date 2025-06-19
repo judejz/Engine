@@ -29,8 +29,8 @@ public:
     ~MonitorClient();
 
     static std::shared_ptr<MonitorClient> GetInstance();
-    int32_t StartClick(MonitorClientObject *obj);
-    int32_t StopClick(MonitorClientObject *obj);
+    int32_t StartClick(MonitorClientObject* obj);
+    int32_t StopClick(MonitorClientObject* obj);
     void MediaServerDied();
 
 private:
@@ -45,7 +45,7 @@ private:
     std::condition_variable clickCond_;
     std::unique_ptr<std::thread> clickThread_ = nullptr;
     bool threadRunning_ = false;
-    std::set<MonitorClientObject *> objSet_;
+    std::set<MonitorClientObject*> objSet_;
     std::atomic<bool> clientDestroy_ = false;
 
     class Destroy {

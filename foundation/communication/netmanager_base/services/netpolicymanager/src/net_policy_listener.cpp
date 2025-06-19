@@ -24,18 +24,18 @@ namespace NetManagerStandard {
 namespace {
 using namespace OHOS::EventFwk;
 constexpr const char* UID = "uid";
-};
+}; // namespace
 
-NetPolicyListener::NetPolicyListener(const EventFwk::CommonEventSubscribeInfo &sp,
-                                     std::shared_ptr<NetPolicyService> NetPolicy)
+NetPolicyListener::NetPolicyListener(
+    const EventFwk::CommonEventSubscribeInfo& sp, std::shared_ptr<NetPolicyService> NetPolicy)
     : CommonEventSubscriber(sp)
 {
     netPolicyService_ = NetPolicy;
 }
 
-void NetPolicyListener::OnReceiveEvent(const CommonEventData &data)
+void NetPolicyListener::OnReceiveEvent(const CommonEventData& data)
 {
-    auto &want = data.GetWant();
+    auto& want = data.GetWant();
     std::string wantAction = want.GetAction();
     if (wantAction == EventFwk::CommonEventSupport::COMMON_EVENT_PACKAGE_REMOVED) {
         uint32_t uid = want.GetIntParam(UID, 0);

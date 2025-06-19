@@ -59,11 +59,11 @@ bool IsIpv4AddressFree(const in_addr_t v4Addr)
     sockaddr_in sin = {
         .sin_family = AF_INET,
         .sin_port = htons(WKN_DNS_PORT),
-        .sin_addr = {v4Addr},
+        .sin_addr = { v4Addr },
     };
     socklen_t len = sizeof(sin);
-    const bool inuse = !connect(s, reinterpret_cast<sockaddr *>(&sin), sizeof(sin)) &&
-                       !getsockname(s, reinterpret_cast<sockaddr *>(&sin), &len) &&
+    const bool inuse = !connect(s, reinterpret_cast<sockaddr*>(&sin), sizeof(sin)) &&
+                       !getsockname(s, reinterpret_cast<sockaddr*>(&sin), &len) &&
                        len == static_cast<socklen_t>(sizeof(sin)) && sin.sin_addr.s_addr == v4Addr;
 
     close(s);
@@ -71,7 +71,7 @@ bool IsIpv4AddressFree(const in_addr_t v4Addr)
     return !inuse;
 }
 
-void FreeTunV4Addr(const std::string &v4AddrStr)
+void FreeTunV4Addr(const std::string& v4AddrStr)
 {
     std::lock_guard<ffrt::mutex> lock(g_tunV4AddrMutex);
     in_addr v4Addr;
@@ -102,7 +102,7 @@ in_addr_t GetAvailableIpv4Address(const in_addr initV4Addr, const int16_t prefix
     return INADDR_NONE;
 }
 
-int32_t SelectIpv4Address(const std::string &initV4AddrStr, int prefixLen, std::string &v4AddrStr)
+int32_t SelectIpv4Address(const std::string& initV4AddrStr, int prefixLen, std::string& v4AddrStr)
 {
     in_addr initV4Addr;
     if (inet_pton(AF_INET, initV4AddrStr.c_str(), &initV4Addr) != 1) {
@@ -110,7 +110,7 @@ int32_t SelectIpv4Address(const std::string &initV4AddrStr, int prefixLen, std::
         return NETMANAGER_ERR_INVALID_PARAMETER;
     }
 
-    in_addr v4Addr = {GetAvailableIpv4Address(initV4Addr, prefixLen)};
+    in_addr v4Addr = { GetAvailableIpv4Address(initV4Addr, prefixLen) };
     if (v4Addr.s_addr == INADDR_NONE) {
         NETNATIVE_LOGW("No free IPv4 address in %{public}s/%{public}d",
             CommonUtils::ToAnonymousIp(initV4AddrStr).c_str(), prefixLen);
@@ -118,7 +118,7 @@ int32_t SelectIpv4Address(const std::string &initV4AddrStr, int prefixLen, std::
     }
 
     char addrstr[INET_ADDRSTRLEN];
-    inet_ntop(AF_INET, reinterpret_cast<void *>(&v4Addr), addrstr, sizeof(addrstr));
+    inet_ntop(AF_INET, reinterpret_cast<void*>(&v4Addr), addrstr, sizeof(addrstr));
     v4AddrStr = addrstr;
     return NETMANAGER_SUCCESS;
 }
@@ -143,9 +143,9 @@ uint16_t AdjustChecksum(uint16_t oldSum16, uint32_t oldSumHdr, uint32_t newSumHd
     return ~(sumFolded - oldFolded - 1);
 }
 
-uint32_t AddChecksum(uint32_t sum, const void *data, int len)
+uint32_t AddChecksum(uint32_t sum, const void* data, int len)
 {
-    const uint16_t *single16 = reinterpret_cast<const uint16_t *>(data);
+    const uint16_t* single16 = reinterpret_cast<const uint16_t*>(data);
     int multiplier = sizeof(uint32_t) / sizeof(uint16_t);
     while (len >= multiplier) {
         sum += *single16;
@@ -153,13 +153,13 @@ uint32_t AddChecksum(uint32_t sum, const void *data, int len)
         len -= multiplier;
     }
     if (len) {
-        sum += *reinterpret_cast<const uint8_t *>(single16);
+        sum += *reinterpret_cast<const uint8_t*>(single16);
     }
 
     return sum;
 }
 
-void MakeChecksumNeutral(in6_addr &v6Addr, const in_addr &v4Addr, const in6_addr &nat64Prefix)
+void MakeChecksumNeutral(in6_addr& v6Addr, const in_addr& v4Addr, const in6_addr& nat64Prefix)
 {
     arc4random_buf(&v6Addr.s6_addr[CLAT_V6ADDR_RANDOMIZE_OFFSET], CLAT_V6ADDR_RANDOMIZE_BIT_LENGTH);
 
@@ -174,8 +174,8 @@ void MakeChecksumNeutral(in6_addr &v6Addr, const in_addr &v4Addr, const in6_addr
     v6Addr.s6_addr[adjustOffset + 1] = delta & 0xff;
 }
 
-int32_t GetSuitableIpv6Address(const std::string &v6IfaceStr, const in_addr v4Addr, const in6_addr &nat64Prefix,
-                               in6_addr &v6Addr, const uint32_t mark)
+int32_t GetSuitableIpv6Address(const std::string& v6IfaceStr, const in_addr v4Addr, const in6_addr& nat64Prefix,
+    in6_addr& v6Addr, const uint32_t mark)
 {
     int s = socket(AF_INET6, SOCK_DGRAM | SOCK_CLOEXEC, 0);
     if (s == -1)
@@ -191,7 +191,7 @@ int32_t GetSuitableIpv6Address(const std::string &v6IfaceStr, const in_addr v4Ad
     if (setsockopt(s, SOL_SOCKET, SO_BINDTODEVICE, v6IfaceStr.c_str(), v6IfaceStr.length())) {
         auto err = errno;
         NETNATIVE_LOGW("setsockopt(SOL_SOCKET, SO_BINDTODEVICE, '%{public}s') failed: %{public}s", v6IfaceStr.c_str(),
-                       strerror(err));
+            strerror(err));
         close(s);
         return NETMANAGER_ERR_OPERATION_FAILED;
     }
@@ -199,13 +199,13 @@ int32_t GetSuitableIpv6Address(const std::string &v6IfaceStr, const in_addr v4Ad
     sockaddr_in6 sin6;
     sin6.sin6_family = AF_INET6;
     sin6.sin6_addr = nat64Prefix;
-    if (connect(s, reinterpret_cast<sockaddr *>(&sin6), sizeof(sin6))) {
+    if (connect(s, reinterpret_cast<sockaddr*>(&sin6), sizeof(sin6))) {
         close(s);
         return NETMANAGER_ERR_OPERATION_FAILED;
     }
 
     socklen_t len = sizeof(sin6);
-    if (getsockname(s, reinterpret_cast<sockaddr *>(&sin6), &len)) {
+    if (getsockname(s, reinterpret_cast<sockaddr*>(&sin6), &len)) {
         close(s);
         return NETMANAGER_ERR_OPERATION_FAILED;
     }
@@ -218,8 +218,8 @@ int32_t GetSuitableIpv6Address(const std::string &v6IfaceStr, const in_addr v4Ad
     return 0;
 }
 
-int32_t GenerateIpv6Address(const std::string &v6IfaceStr, const std::string &v4AddrStr, const std::string &prefix64Str,
-                            uint32_t mark, std::string &v6AddrStr)
+int32_t GenerateIpv6Address(const std::string& v6IfaceStr, const std::string& v4AddrStr, const std::string& prefix64Str,
+    uint32_t mark, std::string& v6AddrStr)
 {
     if (v6IfaceStr.empty()) {
         NETNATIVE_LOGW("fail to generate ipv6 address, ipv6 interface name null");
@@ -242,12 +242,12 @@ int32_t GenerateIpv6Address(const std::string &v6IfaceStr, const std::string &v4
     int32_t ret = GetSuitableIpv6Address(v6IfaceStr, v4Addr, prefix64, v6Addr, mark);
     if (ret != NETMANAGER_SUCCESS) {
         NETNATIVE_LOGW("Unable to find global source address on %{public}s for %{public}s", v6IfaceStr.c_str(),
-                       prefix64Str.c_str());
+            prefix64Str.c_str());
         return ret;
     }
 
     char addrstr[INET6_ADDRSTRLEN];
-    if (!inet_ntop(AF_INET6, reinterpret_cast<void *>(&v6Addr), addrstr, sizeof(addrstr))) {
+    if (!inet_ntop(AF_INET6, reinterpret_cast<void*>(&v6Addr), addrstr, sizeof(addrstr))) {
         NETNATIVE_LOGW("fail to generate ipv6 address, ipv6 address invalid");
         return NETMANAGER_ERR_OPERATION_FAILED;
     }
@@ -255,13 +255,13 @@ int32_t GenerateIpv6Address(const std::string &v6IfaceStr, const std::string &v4
     return NETMANAGER_SUCCESS;
 }
 
-uint16_t CalChecksum(const void *data, int len)
+uint16_t CalChecksum(const void* data, int len)
 {
     uint32_t tempSum = AddChecksum(0xffff, data, len);
     return ~Checksum32To16(tempSum);
 }
 
-int32_t CreateTunInterface(const std::string &tunIface, int &fd)
+int32_t CreateTunInterface(const std::string& tunIface, int& fd)
 {
     fd = open("/dev/tun", O_RDWR | O_NONBLOCK | O_CLOEXEC);
     if (fd == -1) {
@@ -285,7 +285,7 @@ int32_t CreateTunInterface(const std::string &tunIface, int &fd)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t OpenPacketSocket(int &readSock6)
+int32_t OpenPacketSocket(int& readSock6)
 {
     readSock6 = socket(AF_PACKET, SOCK_RAW | SOCK_CLOEXEC, 0);
     if (readSock6 < 0) {
@@ -308,7 +308,7 @@ int32_t OpenPacketSocket(int &readSock6)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t OpenRawSocket6(const uint32_t mark, int &writeSock6)
+int32_t OpenRawSocket6(const uint32_t mark, int& writeSock6)
 {
     writeSock6 = socket(AF_INET6, SOCK_RAW | SOCK_NONBLOCK | SOCK_CLOEXEC, IPPROTO_RAW);
     if (writeSock6 < 0) {
@@ -325,15 +325,15 @@ int32_t OpenRawSocket6(const uint32_t mark, int &writeSock6)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t ConfigureWriteSocket(int sockFd, const std::string &v6Iface)
+int32_t ConfigureWriteSocket(int sockFd, const std::string& v6Iface)
 {
     if (sockFd < 0) {
         NETNATIVE_LOGW("Invalid file descriptor");
         return NETMANAGER_ERR_INVALID_PARAMETER;
     }
 
-    int ret = setsockopt(sockFd, SOL_SOCKET, SO_BINDTODEVICE, v6Iface.c_str(),
-                         static_cast<socklen_t>(strlen(v6Iface.c_str())));
+    int ret = setsockopt(
+        sockFd, SOL_SOCKET, SO_BINDTODEVICE, v6Iface.c_str(), static_cast<socklen_t>(strlen(v6Iface.c_str())));
     if (ret) {
         NETNATIVE_LOGW("setsockopt SO_BINDTODEVICE failed: %{public}s", strerror(errno));
         return NETMANAGER_ERR_OPERATION_FAILED;
@@ -341,7 +341,7 @@ int32_t ConfigureWriteSocket(int sockFd, const std::string &v6Iface)
     return NETMANAGER_SUCCESS;
 }
 
-int AddFilterAndBindPacketSocket(const int sock, const in6_addr *const addr, const int ifIndex)
+int AddFilterAndBindPacketSocket(const int sock, const in6_addr* const addr, const int ifIndex)
 {
     sock_filter filter[] = {
         BPF_STMT(BPF_LD | BPF_W | BPF_ABS, static_cast<__u32>(SKF_NET_OFF) + offsetof(ipv6hdr, daddr.s6_addr32[0])),
@@ -358,7 +358,7 @@ int AddFilterAndBindPacketSocket(const int sock, const in6_addr *const addr, con
         BPF_STMT(BPF_RET | BPF_K, 0),
         BPF_STMT(BPF_RET | BPF_K, 0xFFFFFFFF),
     };
-    sock_fprog filterProg = {sizeof(filter) / sizeof(filter[0]), filter};
+    sock_fprog filterProg = { sizeof(filter) / sizeof(filter[0]), filter };
 
     if (setsockopt(sock, SOL_SOCKET, SO_ATTACH_FILTER, &filterProg, sizeof(filterProg))) {
         auto err = errno;
@@ -372,7 +372,7 @@ int AddFilterAndBindPacketSocket(const int sock, const in6_addr *const addr, con
         .sll_ifindex = ifIndex,
         .sll_pkttype = PACKET_OTHERHOST,
     };
-    if (bind(sock, reinterpret_cast<sockaddr *>(&sll), sizeof(sll))) {
+    if (bind(sock, reinterpret_cast<sockaddr*>(&sll), sizeof(sll))) {
         auto err = errno;
         NETNATIVE_LOGW("binding packet socket failed: %{public}s", strerror(err));
         return -err;
@@ -380,7 +380,7 @@ int AddFilterAndBindPacketSocket(const int sock, const in6_addr *const addr, con
     return 0;
 }
 
-int32_t ConfigureReadSocket(int sockFd, const std::string &addrStr, int ifIndex)
+int32_t ConfigureReadSocket(int sockFd, const std::string& addrStr, int ifIndex)
 {
     if (sockFd < 0) {
         NETNATIVE_LOGW("Invalid file descriptor");
@@ -401,7 +401,7 @@ int32_t ConfigureReadSocket(int sockFd, const std::string &addrStr, int ifIndex)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t SetTunInterfaceAddress(const std::string &ifName, const std::string &tunAddr, int32_t prefix)
+int32_t SetTunInterfaceAddress(const std::string& ifName, const std::string& tunAddr, int32_t prefix)
 {
     ifreq ifr = {};
     if (memset_s(&ifr, sizeof(ifr), 0, sizeof(ifr)) != EOK) {
@@ -420,7 +420,7 @@ int32_t SetTunInterfaceAddress(const std::string &ifName, const std::string &tun
     }
 
     int socketfd = socket(AF_INET, SOCK_DGRAM, 0);
-    auto sin = reinterpret_cast<sockaddr_in *>(&ifr.ifr_addr);
+    auto sin = reinterpret_cast<sockaddr_in*>(&ifr.ifr_addr);
     sin->sin_family = AF_INET;
     sin->sin_addr = ipv4Addr;
     if (ioctl(socketfd, SIOCSIFADDR, &ifr) < 0) {
@@ -435,7 +435,7 @@ int32_t SetTunInterfaceAddress(const std::string &ifName, const std::string &tun
         return NETMANAGER_ERROR;
     }
     in_addr_t mask = prefix ? (~0 << (V4ADDR_BIT_LEN - prefix)) : 0;
-    sin = reinterpret_cast<sockaddr_in *>(&ifr.ifr_netmask);
+    sin = reinterpret_cast<sockaddr_in*>(&ifr.ifr_netmask);
     sin->sin_family = AF_INET;
     sin->sin_addr.s_addr = htonl(mask);
     if (ioctl(socketfd, SIOCSIFNETMASK, &ifr) < 0) {

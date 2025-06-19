@@ -23,16 +23,16 @@ namespace OHOS {
 namespace MMI {
 class AppDebugListener : public AppExecFwk::AppDebugListenerStub {
 public:
-    static AppDebugListener *GetInstance();
+    static AppDebugListener* GetInstance();
     ~AppDebugListener() = default;
 
-    void OnAppDebugStarted(const std::vector<AppExecFwk::AppDebugInfo> &debugInfos) override;
-    void OnAppDebugStoped(const std::vector<AppExecFwk::AppDebugInfo> &debugInfos) override;
+    void OnAppDebugStarted(const std::vector<AppExecFwk::AppDebugInfo>& debugInfos) override;
+    void OnAppDebugStoped(const std::vector<AppExecFwk::AppDebugInfo>& debugInfos) override;
 
     int32_t GetAppDebugPid();
 
 private:
-    static AppDebugListener *instance_;
+    static AppDebugListener* instance_;
     int32_t appDebugPid_ { -1 };
 };
 } // namespace MMI

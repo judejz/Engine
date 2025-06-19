@@ -40,18 +40,18 @@ int HWE_GotoFailedIfNull(const void* pointer, const char* msg);
     return HWE_RET_OK;
 }
 
-int32_t *HWE_MemAlloc(HWE_HANDLE memoryHandle, size_t size);
+int32_t* HWE_MemAlloc(HWE_HANDLE memoryHandle, size_t size);
 
 int HWE_ReturnIfMallocZero(int ret, void* handle, void* pointer, size_t size, const char* name);
 
-typedef uint32_t (*HWE_FreeCallback)(const int32_t *outHandle, void *addr);
-typedef uint32_t *(*HWE_MallocCallback)(const int32_t *outHandle, size_t len);
+typedef uint32_t (*HWE_FreeCallback)(const int32_t* outHandle, void* addr);
+typedef uint32_t* (*HWE_MallocCallback)(const int32_t* outHandle, size_t len);
 
 typedef struct MemoryInfo {
     uint64_t idx;
     signed char isUsed;
     size_t memSize;
-    void *memAddr;
+    void* memAddr;
 } MemoryInfo;
 
 typedef struct MemoryManager {
@@ -60,14 +60,14 @@ typedef struct MemoryManager {
     uint64_t freeCount;
     HWE_PthreadMutex mutex;
     MemoryInfo memoryInfoArray[MAX_MEMORY_NUM];
-    const int32_t *outHandle;
+    const int32_t* outHandle;
     HWE_MallocCallback mallocCallback;
     HWE_FreeCallback freeCallback;
     size_t bytesMalloc;
 } MemoryManager;
 
-HWE_ReturnVal HWE_InitMemoryManager(HWE_HANDLE *memoryHandle, const int32_t *outHandle,
-    HWE_MallocCallback mallocFunc, HWE_FreeCallback freeFunc);
+HWE_ReturnVal HWE_InitMemoryManager(
+    HWE_HANDLE* memoryHandle, const int32_t* outHandle, HWE_MallocCallback mallocFunc, HWE_FreeCallback freeFunc);
 
 HWE_ReturnVal HWE_FreeMemory(HWE_HANDLE memoryHandle);
 } // namespace ImagePlugin

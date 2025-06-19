@@ -43,7 +43,7 @@ public:
      * @param eventId The event id
      * @param policyEvent The infomations passed from other core
      */
-    virtual void HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent> &policyEvent) = 0;
+    virtual void HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent>& policyEvent) = 0;
 
     /**
      * Send events to other policy cores.
@@ -60,13 +60,13 @@ public:
      * @param eventData The event data
      * @param delayTime The delay time, if need the message send delay
      */
-    void SendEvent(int32_t eventId, std::shared_ptr<PolicyEvent> &policyEvent, int64_t delayTime = 0);
+    void SendEvent(int32_t eventId, std::shared_ptr<PolicyEvent>& policyEvent, int64_t delayTime = 0);
 
 protected:
     std::shared_ptr<NetPolicyCallback> GetCbInst();
     std::shared_ptr<NetPolicyFile> GetFileInst();
     std::shared_ptr<NetsysPolicyWrapper> GetNetsysInst();
-    NetManagerCenter &GetNetCenterInst();
+    NetManagerCenter& GetNetCenterInst();
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

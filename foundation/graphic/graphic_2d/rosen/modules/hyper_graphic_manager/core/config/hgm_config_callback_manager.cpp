@@ -25,15 +25,11 @@ sptr<HgmConfigCallbackManager> HgmConfigCallbackManager::instance_ = nullptr;
 
 sptr<HgmConfigCallbackManager> HgmConfigCallbackManager::GetInstance() noexcept
 {
-    std::call_once(createFlag_, []() {
-        instance_ = new HgmConfigCallbackManager();
-    });
+    std::call_once(createFlag_, []() { instance_ = new HgmConfigCallbackManager(); });
     return instance_;
 }
 
-HgmConfigCallbackManager::HgmConfigCallbackManager()
-{
-}
+HgmConfigCallbackManager::HgmConfigCallbackManager() {}
 
 HgmConfigCallbackManager::~HgmConfigCallbackManager() noexcept
 {
@@ -63,8 +59,8 @@ void HgmConfigCallbackManager::RegisterHgmConfigChangeCallback(
         auto dynamicSettingMap = configData->GetAceSceneDynamicSettingMap(screenType, settingMode);
         for (auto& [animType, dynamicSetting] : dynamicSettingMap) {
             for (auto& [animName, dynamicConfig] : dynamicSetting) {
-                data->AddAnimDynamicItem({
-                    animType, animName, dynamicConfig.min, dynamicConfig.max, dynamicConfig.preferred_fps});
+                data->AddAnimDynamicItem(
+                    { animType, animName, dynamicConfig.min, dynamicConfig.max, dynamicConfig.preferred_fps });
             }
         }
     }
@@ -128,8 +124,8 @@ void HgmConfigCallbackManager::SyncHgmConfigChangeCallback()
         auto dynamicSettingMap = configData->GetAceSceneDynamicSettingMap(screenType, settingMode);
         for (auto& [animType, dynamicSetting] : dynamicSettingMap) {
             for (auto& [animName, dynamicConfig] : dynamicSetting) {
-                data->AddAnimDynamicItem({
-                    animType, animName, dynamicConfig.min, dynamicConfig.max, dynamicConfig.preferred_fps});
+                data->AddAnimDynamicItem(
+                    { animType, animName, dynamicConfig.min, dynamicConfig.max, dynamicConfig.preferred_fps });
             }
         }
     }

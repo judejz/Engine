@@ -28,10 +28,10 @@ constexpr int32_t WHAT_NONE = 0;
 constexpr int32_t WHAT_MEDIA_PROGRESS = 1;
 constexpr int32_t WHAT_INFO = 2;
 constexpr int32_t WHAT_ERROR = 3;
-}
+} // namespace
 HiPlayerCallbackLooper::HiPlayerCallbackLooper() : task_("callbackThread", OSAL::ThreadPriority::NORMAL)
 {
-    task_.RegisterHandler([this] {LoopOnce();});
+    task_.RegisterHandler([this] { LoopOnce(); });
 }
 
 HiPlayerCallbackLooper::~HiPlayerCallbackLooper()
@@ -101,32 +101,32 @@ void HiPlayerCallbackLooper::DoReportMediaProgress()
         }
     }
     if (reportMediaProgress_) {
-        eventQueue_.Enqueue(std::make_shared<Event>(WHAT_MEDIA_PROGRESS,
-            SteadyClock::GetCurrentTimeMs() + reportProgressIntervalMs_, Plugin::Any()));
+        eventQueue_.Enqueue(std::make_shared<Event>(
+            WHAT_MEDIA_PROGRESS, SteadyClock::GetCurrentTimeMs() + reportProgressIntervalMs_, Plugin::Any()));
     }
 }
 
 void HiPlayerCallbackLooper::OnError(PlayerErrorType errorType, int32_t errorCode)
 {
-    eventQueue_.Enqueue(std::make_shared<HiPlayerCallbackLooper::Event>(WHAT_ERROR, SteadyClock::GetCurrentTimeMs(),
-        std::make_pair(errorType, errorCode)));
+    eventQueue_.Enqueue(std::make_shared<HiPlayerCallbackLooper::Event>(
+        WHAT_ERROR, SteadyClock::GetCurrentTimeMs(), std::make_pair(errorType, errorCode)));
 }
 
-void HiPlayerCallbackLooper::DoReportError(const Plugin::Any &error)
+void HiPlayerCallbackLooper::DoReportError(const Plugin::Any& error)
 {
     auto obs = obs_.lock();
     if (obs != nullptr) {
         auto ptr = Plugin::AnyCast<std::pair<PlayerErrorType, int32_t>>(&error);
         MEDIA_LOG_E("Report error, error type: " PUBLIC_LOG_D32 " error value: " PUBLIC_LOG_D32,
-                    static_cast<int32_t>(ptr->first), static_cast<int32_t>(ptr->second));
+            static_cast<int32_t>(ptr->first), static_cast<int32_t>(ptr->second));
         obs->OnError(ptr->first, ptr->second);
     }
 }
 
-void HiPlayerCallbackLooper::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void HiPlayerCallbackLooper::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
-    eventQueue_.Enqueue(std::make_shared<HiPlayerCallbackLooper::Event>(WHAT_INFO, SteadyClock::GetCurrentTimeMs(),
-        std::make_tuple(type, extra, infoBody)));
+    eventQueue_.Enqueue(std::make_shared<HiPlayerCallbackLooper::Event>(
+        WHAT_INFO, SteadyClock::GetCurrentTimeMs(), std::make_tuple(type, extra, infoBody)));
 }
 
 void HiPlayerCallbackLooper::DoReportInfo(const Plugin::Any& info)
@@ -135,7 +135,7 @@ void HiPlayerCallbackLooper::DoReportInfo(const Plugin::Any& info)
     if (obs != nullptr) {
         auto ptr = Plugin::AnyCast<std::tuple<PlayerOnInfoType, int32_t, Format>>(&info);
         MEDIA_LOG_I("Report info, info type: " PUBLIC_LOG_D32 " info value: " PUBLIC_LOG_D32,
-                    static_cast<int32_t>(std::get<0>(*ptr)), static_cast<int32_t>(std::get<1>(*ptr)));
+            static_cast<int32_t>(std::get<0>(*ptr)), static_cast<int32_t>(std::get<1>(*ptr)));
         obs->OnInfo(std::get<0>(*ptr), std::get<1>(*ptr), std::get<2>(*ptr)); // indexes
     }
 }
@@ -209,5 +209,5 @@ void HiPlayerCallbackLooper::EventQueue::Quit()
     quit_ = true;
     queueHeadUpdatedCond_.NotifyOne();
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

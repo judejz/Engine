@@ -32,8 +32,8 @@
 #define POINTER_MASK 0x00FFFFFF
 #define FAKE_POINTER(addr) (POINTER_MASK & reinterpret_cast<uintptr_t>(addr))
 
-#define DECORATOR_HILOG(op, fmt, args...)                                                                            \
-    do {                                                                                                             \
+#define DECORATOR_HILOG(op, fmt, args...)                                                                        \
+    do {                                                                                                         \
         op(LOG_CORE, "{%{public}s()-%{public}s:%{public}d}" fmt, __FUNCTION__, DRM_FILE_NAME, __LINE__, ##args); \
     } while (0)
 
@@ -65,12 +65,13 @@
 
 #ifndef DRM_CHECK_AND_CONTINUE_LOG
 #define DRM_CHECK_AND_CONTINUE_LOG(cond, fmt, ...) \
-    do {                                         \
-        if (!(cond)) {                           \
-            ReleaseHandleAndKeySystemMap(handle); \
-            DRM_ERR_LOG(fmt, ##__VA_ARGS__);     \
-            continue;;                              \
-        }                                        \
+    do {                                           \
+        if (!(cond)) {                             \
+            ReleaseHandleAndKeySystemMap(handle);  \
+            DRM_ERR_LOG(fmt, ##__VA_ARGS__);       \
+            continue;                              \
+            ;                                      \
+        }                                          \
     } while (0)
 #endif
 

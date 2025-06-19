@@ -20,33 +20,30 @@
 #include "sync_fence.h"
 
 namespace OHOS {
-void TransactSurfaceDelegatorStub::SetSurface(sptr<Surface> surface)
-{
-}
+void TransactSurfaceDelegatorStub::SetSurface(sptr<Surface> surface) {}
 
 bool TransactSurfaceDelegatorStub::SetClient(sptr<IRemoteObject> surface)
 {
     return true;
 }
 
-
 int32_t TransactSurfaceDelegatorStub::SendSelfProxy()
 {
     return ERR_NONE;
 }
 
-int32_t TransactSurfaceDelegatorStub::SendMessage(int32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int32_t TransactSurfaceDelegatorStub::SendMessage(
+    int32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     return ERR_NONE;
 }
 
-NativeHandleT *TransactSurfaceDelegatorStub::ReadNativeHandle(MessageParcel &input)
+NativeHandleT* TransactSurfaceDelegatorStub::ReadNativeHandle(MessageParcel& input)
 {
     return nullptr;
 }
 
-NativeHandleT *TransactSurfaceDelegatorStub::ReadNativeHandleWithoutVersion(MessageParcel &input)
+NativeHandleT* TransactSurfaceDelegatorStub::ReadNativeHandleWithoutVersion(MessageParcel& input)
 {
     return nullptr;
 }

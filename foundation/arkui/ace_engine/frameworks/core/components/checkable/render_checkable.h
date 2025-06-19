@@ -83,7 +83,7 @@ public:
     bool IsTablet() const
     {
         return SystemProperties::GetDeviceType() == DeviceType::TABLET ||
-                SystemProperties::GetDeviceType() == DeviceType::TWO_IN_ONE;
+               SystemProperties::GetDeviceType() == DeviceType::TWO_IN_ONE;
     }
     bool IsOnHover() const
     {

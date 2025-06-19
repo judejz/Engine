@@ -45,10 +45,10 @@ bool HmSymbolFuzzTest(const uint8_t* data, size_t size)
     size_t v2 = GetObject<size_t>();
     size_t v3 = GetObject<size_t>();
     size_t v4 = GetObject<size_t>();
-    std::vector<std::vector<size_t>> multMap { {v1, v2}, {v3, v4} };
+    std::vector<std::vector<size_t>> multMap { { v1, v2 }, { v3, v4 } };
     Path path3;
     Path path4;
-    std::vector<Path> multPaths {path3, path4};
+    std::vector<Path> multPaths { path3, path4 };
     hmSymbol.MultilayerPath(multMap, paths, multPaths);
     return true;
 }

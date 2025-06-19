@@ -369,6 +369,7 @@ public:
     {
         displayType_ = displayType;
     }
+
 private:
     Alignment align_;
     LayoutParam constraints_ = LayoutParam(Size(), Size()); // no constraints when init

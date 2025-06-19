@@ -38,7 +38,6 @@
  * @since 12
  */
 
-
 #ifndef UDMF_ERR_CODE_H
 #define UDMF_ERR_CODE_H
 

@@ -98,31 +98,28 @@ void ScrollBarPattern::OnModifyDone()
         gestureHub->RemoveScrollableEvent(scrollableEvent_);
     }
     scrollableEvent_ = MakeRefPtr<ScrollableEvent>(axis);
-    scrollableEvent_->SetInBarRegionCallback([weak = AceType::WeakClaim(this)]
-        (const PointF& point, SourceType source) {
-            auto scrollBarPattern = weak.Upgrade();
-            CHECK_NULL_RETURN(scrollBarPattern, false);
-            if (!scrollBarPattern->HasChild()
-                && Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
-                auto scrollBar = scrollBarPattern->scrollBar_;
-                CHECK_NULL_RETURN(scrollBar, false);
-                if (source == SourceType::MOUSE) {
-                    return scrollBar->InBarHoverRegion(Point(point.GetX(), point.GetY()));
-                }
-                return scrollBar->InBarTouchRegion(Point(point.GetX(), point.GetY()));
-            } else {
-                return scrollBarPattern->childRect_.IsInRegion(point);
+    scrollableEvent_->SetInBarRegionCallback([weak = AceType::WeakClaim(this)](const PointF& point, SourceType source) {
+        auto scrollBarPattern = weak.Upgrade();
+        CHECK_NULL_RETURN(scrollBarPattern, false);
+        if (!scrollBarPattern->HasChild() && Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
+            auto scrollBar = scrollBarPattern->scrollBar_;
+            CHECK_NULL_RETURN(scrollBar, false);
+            if (source == SourceType::MOUSE) {
+                return scrollBar->InBarHoverRegion(Point(point.GetX(), point.GetY()));
             }
+            return scrollBar->InBarTouchRegion(Point(point.GetX(), point.GetY()));
+        } else {
+            return scrollBarPattern->childRect_.IsInRegion(point);
         }
-    );
+    });
     scrollableEvent_->SetBarCollectTouchTargetCallback(
         [weak = AceType::WeakClaim(this)](const OffsetF& coordinateOffset, const GetEventTargetImpl& getEventTargetImpl,
             TouchTestResult& result, const RefPtr<FrameNode>& frameNode, const RefPtr<TargetComponent>& targetComponent,
             ResponseLinkResult& responseLinkResult) {
             auto scrollBarPattern = weak.Upgrade();
             CHECK_NULL_VOID(scrollBarPattern);
-            if (!scrollBarPattern->HasChild()
-                && Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
+            if (!scrollBarPattern->HasChild() &&
+                Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
                 auto scrollBar = scrollBarPattern->scrollBar_;
                 CHECK_NULL_VOID(scrollBar);
                 scrollBar->OnCollectTouchTarget(
@@ -197,13 +194,13 @@ void ScrollBarPattern::UpdateScrollBarOffset()
     CHECK_NULL_VOID(host);
     auto geometryNode = host->GetGeometryNode();
     auto viewSize = geometryNode->GetFrameSize();
-    
+
     auto layoutProperty = host->GetLayoutProperty<ScrollBarLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
     auto estimatedHeight = GetControlDistance() + (GetAxis() == Axis::VERTICAL ? viewSize.Height() : viewSize.Width());
 
-    UpdateScrollBarRegion(scrollableNodeOffset_, estimatedHeight,
-        Size(viewSize.Width(), viewSize.Height()), Offset(0.0f, 0.0f));
+    UpdateScrollBarRegion(
+        scrollableNodeOffset_, estimatedHeight, Size(viewSize.Width(), viewSize.Height()), Offset(0.0f, 0.0f));
 }
 
 void ScrollBarPattern::UpdateScrollBarRegion(float offset, float estimatedHeight, Size viewPort, Offset viewOffset)
@@ -495,8 +492,7 @@ void ScrollBarPattern::StartDisappearAnimator()
         auto scrollBar = weak.Upgrade();
         CHECK_NULL_VOID(scrollBar);
         AnimationOption option;
-        if (!scrollBar->HasChild()
-            && Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
+        if (!scrollBar->HasChild() && Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
             option.SetCurve(Curves::SHARP);
         } else {
             option.SetCurve(Curves::FRICTION);
@@ -526,13 +522,12 @@ void ScrollBarPattern::StopDisappearAnimator()
     if (disappearAnimation_) {
         AnimationUtils::StopAnimation(disappearAnimation_);
     }
-    if (!HasChild()
-        && Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
+    if (!HasChild() && Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
         AnimationOption option;
         option.SetCurve(Curves::SHARP);
         option.SetDuration(BAR_APPEAR_DURATION);
         option.SetFrameRateRange(AceType::MakeRefPtr<FrameRateRange>(
-        BAR_DISAPPEAR_MIN_FRAME_RATE, BAR_DISAPPEAR_MAX_FRAME_RATE, BAR_DISAPPEAR_FRAME_RATE));
+            BAR_DISAPPEAR_MIN_FRAME_RATE, BAR_DISAPPEAR_MAX_FRAME_RATE, BAR_DISAPPEAR_FRAME_RATE));
         AnimationUtils::StartAnimation(option, [weak = WeakClaim(this)]() {
             auto scrollBar = weak.Upgrade();
             CHECK_NULL_VOID(scrollBar);
@@ -636,7 +631,7 @@ void ScrollBarPattern::HandleDragUpdate(const GestureEvent& info)
         }
         // The offset of the mouse wheel and gesture is opposite.
         if (info.GetInputEventType() == InputEventType::AXIS && !NearZero(controlDistance_)) {
-            offset = - offset * scrollableDistance_ / controlDistance_;
+            offset = -offset * scrollableDistance_ / controlDistance_;
         }
         ACE_SCOPED_TRACE("outer scrollBar HandleDragUpdate offset:%f", offset);
         scrollPositionCallback_(offset, SCROLL_FROM_BAR);
@@ -671,7 +666,7 @@ void ScrollBarPattern::HandleDragEnd(const GestureEvent& info)
         });
     }
     CHECK_NULL_VOID(!scrollBarProxy_ || !scrollBarProxy_->NotifySnapScroll(-(frictionMotion_->GetFinalPosition()),
-        velocity, GetScrollableDistance(), static_cast<float>(GetDragOffset())));
+                                            velocity, GetScrollableDistance(), static_cast<float>(GetDragOffset())));
     scrollBarProxy_->SetScrollSnapTrigger_(false);
     if (!frictionController_) {
         frictionController_ = CREATE_ANIMATOR(PipelineContext::GetCurrentContext());
@@ -724,7 +719,7 @@ bool ScrollBarPattern::IsReverse() const
 {
     return isReverse_;
 }
- 
+
 void ScrollBarPattern::SetReverse(bool reverse)
 {
     isReverse_ = reverse;

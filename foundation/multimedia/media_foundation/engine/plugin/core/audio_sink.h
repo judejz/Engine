@@ -31,8 +31,8 @@ struct AudioSinkPlugin;
 
 class AudioSink : public Base {
 public:
-    AudioSink(const AudioSink &) = delete;
-    AudioSink operator=(const AudioSink &) = delete;
+    AudioSink(const AudioSink&) = delete;
+    AudioSink operator=(const AudioSink&) = delete;
     ~AudioSink() override = default;
 
     Status Pause();
@@ -43,11 +43,12 @@ public:
 
     Status Drain();
 
-    Status Write(const std::shared_ptr<Buffer> &input);
+    Status Write(const std::shared_ptr<Buffer>& input);
 
     Status SetVolume(float volume);
 
     Status GetLatency(uint64_t& hstTime);
+
 private:
     friend class PluginManager;
 

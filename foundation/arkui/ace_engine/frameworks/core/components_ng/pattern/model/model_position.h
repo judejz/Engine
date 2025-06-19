@@ -34,9 +34,7 @@ public:
     }
 
     using RenderNodeAnimationCallback = std::function<void()>;
-    void SetContextAndCallbacks(
-        const WeakPtr<PipelineBase>& context,
-        RenderNodeAnimationCallback&& callback)
+    void SetContextAndCallbacks(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
     {
         pos_.SetContextAndCallbacks(context, std::forward<RenderNodeAnimationCallback>(callback));
         distance_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));

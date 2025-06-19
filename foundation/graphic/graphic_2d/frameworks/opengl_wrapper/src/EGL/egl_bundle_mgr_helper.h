@@ -49,10 +49,10 @@ public:
     void OnRemoteDied(const wptr<IRemoteObject>& object) override;
 
 private:
-    std::function<void (const wptr<IRemoteObject>& object)> deathCallback_;
+    std::function<void(const wptr<IRemoteObject>& object)> deathCallback_;
 };
 
-}
-}
+} // namespace AppExecFwk
+} // namespace OHOS
 
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_BUNDLE_MGR_HELPER_H

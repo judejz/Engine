@@ -53,6 +53,7 @@ public:
     void SetShowSelect(bool value);
 
     std::vector<RectF> GetSelectedRects() const;
+
 protected:
     std::optional<RectF> contentRect_;
     RefPtr<PropertyBool> showSelect_;
@@ -63,7 +64,8 @@ private:
     RefPtr<PropertyOffsetF> paintOffset_;
     RefPtr<PropertyInt> selectedColor_;
     RefPtr<PropertyBool> changeSelectedRects_;
-    RefPtr<PropertyBool> isClip_;;
+    RefPtr<PropertyBool> isClip_;
+    ;
     std::vector<RectF> selectedRects_;
 
     ACE_DISALLOW_COPY_AND_MOVE(TextOverlayModifier);

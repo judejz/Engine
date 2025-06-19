@@ -24,21 +24,21 @@
 #include "version.h"
 
 namespace DistributedDB {
-using SendDataItem = SingleVerKvEntry *;
+using SendDataItem = SingleVerKvEntry*;
 
 class DataRequestPacket {
 public:
     DataRequestPacket() {};
     virtual ~DataRequestPacket();
 
-    void SetData(std::vector<SendDataItem> &data);
+    void SetData(std::vector<SendDataItem>& data);
 
-    const std::vector<SendDataItem> &GetData() const;
-    const std::vector<uint8_t> &GetCompressedData() const;
+    const std::vector<SendDataItem>& GetData() const;
+    const std::vector<uint8_t>& GetCompressedData() const;
 
-    void SetCompressData(std::vector<uint8_t> &compressData);
+    void SetCompressData(std::vector<uint8_t>& compressData);
 
-    const std::vector<uint8_t> &GetCompressData() const;
+    const std::vector<uint8_t>& GetCompressData() const;
 
     void SetEndWaterMark(WaterMark waterMark);
 
@@ -70,8 +70,8 @@ public:
 
     uint32_t CalculateLen(uint32_t messageId) const;
 
-    void SetReserved(std::vector<uint64_t> &reserved);
-    void SetReserved(std::vector<uint64_t> &&reserved);
+    void SetReserved(std::vector<uint64_t>& reserved);
+    void SetReserved(std::vector<uint64_t>&& reserved);
 
     std::vector<uint64_t> GetReserved() const;
 
@@ -93,10 +93,10 @@ public:
 
     void SetWaterMark(WaterMark localMark, WaterMark peerMark, WaterMark deletedWatermark);
 
-    void SetQuery(const QuerySyncObject &query);
+    void SetQuery(const QuerySyncObject& query);
     QuerySyncObject GetQuery() const;
 
-    void SetQueryId(const std::string &queryId);
+    void SetQueryId(const std::string& queryId);
     std::string GetQueryId() const;
 
     void SetDeletedWaterMark(WaterMark watermark);
@@ -108,7 +108,7 @@ public:
     void SetCompressAlgo(CompressAlgorithm algo);
     CompressAlgorithm GetCompressAlgo() const;
 
-    void SetExtraConditions(const std::map<std::string, std::string> &extraConditions);
+    void SetExtraConditions(const std::map<std::string, std::string>& extraConditions);
     std::map<std::string, std::string> GetExtraConditions() const;
     bool IsExtraConditionData() const;
 
@@ -121,8 +121,9 @@ public:
     void SetSenderTimeOffset(int64_t senderTimeOffset);
     int64_t GetSenderTimeOffset() const;
 
-    void SetSecurityOption(const SecurityOption &option);
+    void SetSecurityOption(const SecurityOption& option);
     SecurityOption GetSecurityOption() const;
+
 protected:
     std::vector<SendDataItem> data_;
     WaterMark endWaterMark_ = 0;
@@ -139,15 +140,15 @@ protected:
     std::string queryId_;
     WaterMark deletedWatermark_ = 0;
     std::vector<uint8_t> compressData_; // if compressData size is above 0, means use compressData and ignore data_
-    CompressAlgorithm algo_ = CompressAlgorithm::NONE; // used for param while serialize compress data
+    CompressAlgorithm algo_ = CompressAlgorithm::NONE;   // used for param while serialize compress data
     std::map<std::string, std::string> extraConditions_; // use for checkpermission in annother device
-    uint64_t schemaVersion_ = 0; // sender schema version, add in 109
-    int64_t systemTimeOffset_ = 0; // sender device time offset with receiver, add in 109
-    int64_t senderTimeOffset_ = 0; // sender local time offset, add in 109
+    uint64_t schemaVersion_ = 0;                         // sender schema version, add in 109
+    int64_t systemTimeOffset_ = 0;                       // sender device time offset with receiver, add in 109
+    int64_t senderTimeOffset_ = 0;                       // sender local time offset, add in 109
     SecurityOption securityOption_;
-    static const uint32_t IS_LAST_SEQUENCE = 0x1; // bit 0 used for isLastSequence, 1: is last, 0: not last
-    static const uint32_t IS_UPDATE_WATER = 0x2; // bit 1 used for update watermark, 0: update, 1: not update
-    static const uint32_t IS_COMPRESS_DATA = 0x4; // bit 3 used for compress data, 0: raw data, 1: compress data
+    static const uint32_t IS_LAST_SEQUENCE = 0x1;  // bit 0 used for isLastSequence, 1: is last, 0: not last
+    static const uint32_t IS_UPDATE_WATER = 0x2;   // bit 1 used for update watermark, 0: update, 1: not update
+    static const uint32_t IS_COMPRESS_DATA = 0x4;  // bit 3 used for compress data, 0: raw data, 1: compress data
     static const uint32_t IS_CONDITION_DATA = 0x8; // bit 4 used for extra condition data, 0: raw data
 };
 
@@ -168,7 +169,7 @@ public:
 
     uint32_t GetVersion() const;
 
-    void SetReserved(std::vector<uint64_t> &reserved);
+    void SetReserved(std::vector<uint64_t>& reserved);
 
     std::vector<uint64_t> GetReserved() const;
 
@@ -199,8 +200,9 @@ public:
     uint32_t GetVersion() const;
     uint32_t GetcontrolCmdType() const;
     uint32_t GetFlag() const;
-    virtual void SetQuery(const QuerySyncObject &query);
+    virtual void SetQuery(const QuerySyncObject& query);
     virtual uint32_t CalculateLen() const;
+
 private:
     uint32_t version_ = SOFTWARE_VERSION_CURRENT;
     int32_t sendCode_ = 0;
@@ -214,9 +216,10 @@ public:
     ~SubscribeRequest() override {};
     QuerySyncObject GetQuery() const;
     bool IsAutoSubscribe() const;
-    void SetQuery(const QuerySyncObject &query) override;
+    void SetQuery(const QuerySyncObject& query) override;
     uint32_t CalculateLen() const override;
     static const uint32_t IS_AUTO_SUBSCRIBE = 0x1;
+
 private:
     QuerySyncObject query_;
 };
@@ -238,6 +241,6 @@ private:
     uint32_t controlCmdType_ = 0;
     uint32_t flag_ = 0;
 };
-}  // namespace DistributedDB
+} // namespace DistributedDB
 
 #endif // SINGLE_VER_DATA_SYNC_NEW_H

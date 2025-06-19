@@ -41,7 +41,7 @@ class IptablesWrapper : public std::enable_shared_from_this<IptablesWrapper> {
 public:
     IptablesWrapper();
     ~IptablesWrapper();
-    static std::shared_ptr<IptablesWrapper> &GetInstance()
+    static std::shared_ptr<IptablesWrapper>& GetInstance()
     {
         static std::shared_ptr<IptablesWrapper> instance = std::make_shared<IptablesWrapper>();
         return instance;
@@ -52,7 +52,7 @@ public:
      * @param command iptables command
      * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
      */
-    int32_t RunCommand(const IpType &ipType, const std::string &command);
+    int32_t RunCommand(const IpType& ipType, const std::string& command);
 
     /**
      * @brief run iptables exec for result.
@@ -61,7 +61,7 @@ public:
      * @param command iptables command.
      * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
      */
-    std::string RunCommandForRes(const IpType &ipType, const std::string &command);
+    std::string RunCommandForRes(const IpType& ipType, const std::string& command);
 
     /**
      * @brief run mutiple iptables commands.
@@ -70,11 +70,11 @@ public:
      * @param commands iptables commands.
      * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
      */
-    int32_t RunMutipleCommands(const IpType &ipType, const std::vector<std::string> &commands);
+    int32_t RunMutipleCommands(const IpType& ipType, const std::vector<std::string>& commands);
 
 private:
-    void ExecuteCommand(const std::string &command);
-    void ExecuteCommandForRes(const std::string &command);
+    void ExecuteCommand(const std::string& command);
+    void ExecuteCommandForRes(const std::string& command);
 
 private:
     std::mutex iptablesMutex_;

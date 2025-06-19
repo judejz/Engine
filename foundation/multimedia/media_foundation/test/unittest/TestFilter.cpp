@@ -25,13 +25,9 @@ class UtTestFilter : public ::testing::Test {
 public:
     std::shared_ptr<InPort> port1 = std::make_shared<InPort>(nullptr, "port1");
     std::shared_ptr<InPort> port2 = std::make_shared<InPort>(nullptr, "port2");
-    std::vector<PInPort> list {port1, port2};
-    virtual void SetUp() override
-    {
-    }
-    virtual void TearDown() override
-    {
-    }
+    std::vector<PInPort> list { port1, port2 };
+    virtual void SetUp() override {}
+    virtual void TearDown() override {}
 };
 
 HWTEST_F(UtTestFilter, Can_find_port_if_it_exists, TestSize.Level1)
@@ -43,4 +39,4 @@ HWTEST_F(UtTestFilter, Can_not_find_port_if_it_does_not_exists, TestSize.Level1)
 {
     ASSERT_TRUE(nullptr == FilterBase::FindPort(list, "port3"));
 }
-}
+} // namespace OHOS::Media::Test

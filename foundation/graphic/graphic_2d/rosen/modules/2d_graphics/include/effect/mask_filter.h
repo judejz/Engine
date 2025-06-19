@@ -67,6 +67,7 @@ public:
 
     std::shared_ptr<Data> Serialize() const;
     bool Deserialize(std::shared_ptr<Data> data);
+
 protected:
     MaskFilter() noexcept;
 

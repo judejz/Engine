@@ -54,12 +54,7 @@ public:
     std::string Dump() const;
 
 private:
-    enum class HgmTimerState {
-        STOP = 0,
-        RESET = 1,
-        WAITING = 2,
-        IDLE = 3
-    };
+    enum class HgmTimerState { STOP = 0, RESET = 1, WAITING = 2, IDLE = 3 };
 
     void Loop();
     HgmTimerState CheckForResetAndStop(HgmTimerState state);

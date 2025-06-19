@@ -69,8 +69,8 @@ public:
     void UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menuScale, bool isRedragStart) override;
     void UpdatePreviewPosition() override;
     bool GetMenuPreviewCenter(NG::OffsetF& offset) override;
-    void ContextMenuSwitchDragPreviewAnimationtNG(const RefPtr<NG::FrameNode>& dragPreviewNode,
-        const NG::OffsetF& offset) override;
+    void ContextMenuSwitchDragPreviewAnimationtNG(
+        const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset) override;
     void ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent = true) override;
     void ShowPopupNG(int32_t targetId, const NG::PopupInfo& popupInfo,
         const std::function<void(int32_t)>&& onWillDismiss = nullptr, bool interactiveDismiss = true) override;
@@ -82,8 +82,8 @@ public:
     void ClearMenuNG(int32_t targetId, bool inWindow, bool showAnimation = false) override;
     void ClearPopupNG() override;
     RefPtr<NG::FrameNode> ShowDialogNG(const DialogProperties& dialogProps, std::function<void()>&& buildFunc) override;
-    RefPtr<NG::FrameNode> ShowDialogNGWithNode(const DialogProperties& dialogProps,
-        const RefPtr<NG::UINode>& customNode) override;
+    RefPtr<NG::FrameNode> ShowDialogNGWithNode(
+        const DialogProperties& dialogProps, const RefPtr<NG::UINode>& customNode) override;
     void CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode) override;
     void OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback) override;
     void CloseCustomDialogNG(int32_t dialogId) override;

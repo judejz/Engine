@@ -71,29 +71,21 @@ const std::set<int32_t> RECORD_ALLOW_BACKGROUND_LIST = {
 #ifdef AUDIO_BUILD_VARIANT_ROOT
     0, // UID_ROOT
 #endif
-    UID_MSDP_SA,
-    UID_INTELLIGENT_VOICE_SA,
-    UID_CAAS_SA,
-    UID_DISTRIBUTED_AUDIO_SA,
-    UID_FOUNDATION_SA,
+    UID_MSDP_SA, UID_INTELLIGENT_VOICE_SA, UID_CAAS_SA, UID_DISTRIBUTED_AUDIO_SA, UID_FOUNDATION_SA,
     UID_DISTRIBUTED_CALL_SA,
     UID_TELEPHONY_SA // used in distributed communication call
 };
 
-const std::set<SourceType> NO_BACKGROUND_CHECK_SOURCE_TYPE = {
-    SOURCE_TYPE_PLAYBACK_CAPTURE,
-    SOURCE_TYPE_VOICE_CALL,
-    SOURCE_TYPE_REMOTE_CAST
-};
-}
+const std::set<SourceType> NO_BACKGROUND_CHECK_SOURCE_TYPE = { SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_VOICE_CALL,
+    SOURCE_TYPE_REMOTE_CAST };
+} // namespace
 int64_t ClockTime::GetCurNano()
 {
     int64_t result = -1; // -1 for bad result.
     struct timespec time;
     clockid_t clockId = CLOCK_MONOTONIC;
     int ret = clock_gettime(clockId, &time);
-    CHECK_AND_RETURN_RET_LOG(ret >= 0, result,
-        "GetCurNanoTime fail, result:%{public}d", ret);
+    CHECK_AND_RETURN_RET_LOG(ret >= 0, result, "GetCurNanoTime fail, result:%{public}d", ret);
     result = (time.tv_sec * AUDIO_NS_PER_SECOND) + time.tv_nsec;
     return result;
 }
@@ -101,8 +93,7 @@ int64_t ClockTime::GetCurNano()
 int32_t ClockTime::AbsoluteSleep(int64_t nanoTime)
 {
     int32_t ret = -1; // -1 for bad result.
-    CHECK_AND_RETURN_RET_LOG(nanoTime > 0, ret,
-        "AbsoluteSleep invalid sleep time :%{public}" PRId64 " ns", nanoTime);
+    CHECK_AND_RETURN_RET_LOG(nanoTime > 0, ret, "AbsoluteSleep invalid sleep time :%{public}" PRId64 " ns", nanoTime);
     struct timespec time;
     time.tv_sec = nanoTime / AUDIO_NS_PER_SECOND;
     time.tv_nsec = nanoTime - (time.tv_sec * AUDIO_NS_PER_SECOND); // Avoids % operation.
@@ -119,8 +110,7 @@ int32_t ClockTime::AbsoluteSleep(int64_t nanoTime)
 int32_t ClockTime::RelativeSleep(int64_t nanoTime)
 {
     int32_t ret = -1; // -1 for bad result.
-    CHECK_AND_RETURN_RET_LOG(nanoTime > 0, ret,
-        "AbsoluteSleep invalid sleep time :%{public}" PRId64 " ns", nanoTime);
+    CHECK_AND_RETURN_RET_LOG(nanoTime > 0, ret, "AbsoluteSleep invalid sleep time :%{public}" PRId64 " ns", nanoTime);
     struct timespec time;
     time.tv_sec = nanoTime / AUDIO_NS_PER_SECOND;
     time.tv_nsec = nanoTime - (time.tv_sec * AUDIO_NS_PER_SECOND); // Avoids % operation.
@@ -135,14 +125,14 @@ int32_t ClockTime::RelativeSleep(int64_t nanoTime)
     return ret;
 }
 
-void Trace::Count(const std::string &value, int64_t count)
+void Trace::Count(const std::string& value, int64_t count)
 {
 #ifdef FEATURE_HITRACE_METER
     CountTrace(HITRACE_TAG_ZAUDIO, value, count);
 #endif
 }
 
-void Trace::CountVolume(const std::string &value, uint8_t data)
+void Trace::CountVolume(const std::string& value, uint8_t data)
 {
 #ifdef FEATURE_HITRACE_METER
     if (data == 0) {
@@ -153,7 +143,7 @@ void Trace::CountVolume(const std::string &value, uint8_t data)
 #endif
 }
 
-Trace::Trace(const std::string &value)
+Trace::Trace(const std::string& value)
 {
     value_ = value;
     isFinished_ = false;
@@ -177,11 +167,11 @@ Trace::~Trace()
     End();
 }
 
-AudioXCollie::AudioXCollie(const std::string &tag, uint32_t timeoutSeconds,
-    std::function<void(void *)> func, void *arg, uint32_t flag)
+AudioXCollie::AudioXCollie(
+    const std::string& tag, uint32_t timeoutSeconds, std::function<void(void*)> func, void* arg, uint32_t flag)
 {
-    AUDIO_DEBUG_LOG("Start AudioXCollie, tag: %{public}s, timeoutSeconds: %{public}u, flag: %{public}u",
-        tag.c_str(), timeoutSeconds, flag);
+    AUDIO_DEBUG_LOG("Start AudioXCollie, tag: %{public}s, timeoutSeconds: %{public}u, flag: %{public}u", tag.c_str(),
+        timeoutSeconds, flag);
     id_ = HiviewDFX::XCollie::GetInstance().SetTimer(tag, timeoutSeconds, func, arg, flag);
     tag_ = tag;
     isCanceled_ = false;
@@ -254,11 +244,11 @@ bool PermissionUtil::VerifySystemPermission()
     return false;
 }
 
-bool PermissionUtil::VerifyPermission(const std::string &permissionName, uint32_t tokenId)
+bool PermissionUtil::VerifyPermission(const std::string& permissionName, uint32_t tokenId)
 {
     int res = Security::AccessToken::AccessTokenKit::VerifyAccessToken(tokenId, permissionName);
-    CHECK_AND_RETURN_RET_LOG(res == Security::AccessToken::PermissionState::PERMISSION_GRANTED,
-        false, "Permission denied [%{public}s]", permissionName.c_str());
+    CHECK_AND_RETURN_RET_LOG(res == Security::AccessToken::PermissionState::PERMISSION_GRANTED, false,
+        "Permission denied [%{public}s]", permissionName.c_str());
 
     return true;
 }
@@ -305,7 +295,8 @@ bool PermissionUtil::NotifyPrivacy(uint32_t targetTokenId, AudioPermissionState 
         res = Security::AccessToken::PrivacyKit::AddPermissionUsedRecord(targetTokenId, MICROPHONE_PERMISSION, 1, 0);
         if (res != 0 && res != Security::AccessToken::ERR_PERMISSION_ALREADY_START_USING) {
             AUDIO_ERR_LOG("AddPermissionUsedRecord for tokenId %{public}u! The PrivacyKit error code is "
-                "%{public}d", targetTokenId, res);
+                          "%{public}d",
+                targetTokenId, res);
             return false;
         }
     } else if (state == AUDIO_PERMISSION_STOP) {
@@ -320,7 +311,7 @@ bool PermissionUtil::NotifyPrivacy(uint32_t targetTokenId, AudioPermissionState 
     return true;
 }
 
-void AdjustStereoToMonoForPCM8Bit(int8_t *data, uint64_t len)
+void AdjustStereoToMonoForPCM8Bit(int8_t* data, uint64_t len)
 {
     // the number 2: stereo audio has 2 channels
     uint64_t count = len / 2;
@@ -334,7 +325,7 @@ void AdjustStereoToMonoForPCM8Bit(int8_t *data, uint64_t len)
     }
 }
 
-void AdjustStereoToMonoForPCM16Bit(int16_t *data, uint64_t len)
+void AdjustStereoToMonoForPCM16Bit(int16_t* data, uint64_t len)
 {
     uint64_t count = len / 2 / 2;
     // first number 2: stereo audio has 2 channels
@@ -349,20 +340,21 @@ void AdjustStereoToMonoForPCM16Bit(int16_t *data, uint64_t len)
     }
 }
 
-void AdjustStereoToMonoForPCM24Bit(uint8_t *data, uint64_t len)
+void AdjustStereoToMonoForPCM24Bit(uint8_t* data, uint64_t len)
 {
     uint64_t count = len / STEREO_CHANNEL_COUNT / 3; // 3: the bit depth of PCM24Bit is 24 bits (3 bytes)
 
     while (count > 0) {
         uint32_t leftData = (static_cast<uint32_t>(data[DATA_INDEX_2]) << BIT_16) |
-            (static_cast<uint32_t>(data[DATA_INDEX_1]) << BIT_8) |
-            (static_cast<uint32_t>(data[DATA_INDEX_0]));
+                            (static_cast<uint32_t>(data[DATA_INDEX_1]) << BIT_8) |
+                            (static_cast<uint32_t>(data[DATA_INDEX_0]));
         uint32_t rightData = (static_cast<uint32_t>(data[DATA_INDEX_5]) << BIT_16) |
-            (static_cast<uint32_t>(data[DATA_INDEX_4]) << BIT_8) |
-            (static_cast<uint32_t>(data[DATA_INDEX_3]));
+                             (static_cast<uint32_t>(data[DATA_INDEX_4]) << BIT_8) |
+                             (static_cast<uint32_t>(data[DATA_INDEX_3]));
 
         leftData = static_cast<uint32_t>(static_cast<int32_t>(leftData << BIT_8) / STEREO_CHANNEL_COUNT +
-            static_cast<int32_t>(rightData << BIT_8) / STEREO_CHANNEL_COUNT) >> BIT_8;
+                                         static_cast<int32_t>(rightData << BIT_8) / STEREO_CHANNEL_COUNT) >>
+                   BIT_8;
         rightData = leftData;
 
         data[DATA_INDEX_0] = static_cast<uint8_t>(leftData);
@@ -376,7 +368,7 @@ void AdjustStereoToMonoForPCM24Bit(uint8_t *data, uint64_t len)
     }
 }
 
-void AdjustStereoToMonoForPCM32Bit(int32_t *data, uint64_t len)
+void AdjustStereoToMonoForPCM32Bit(int32_t* data, uint64_t len)
 {
     uint64_t count = len / 2 / 4;
     // first number 2: stereo audio has 2 channels
@@ -391,7 +383,7 @@ void AdjustStereoToMonoForPCM32Bit(int32_t *data, uint64_t len)
     }
 }
 
-void AdjustAudioBalanceForPCM8Bit(int8_t *data, uint64_t len, float left, float right)
+void AdjustAudioBalanceForPCM8Bit(int8_t* data, uint64_t len, float left, float right)
 {
     uint64_t count = len / 2;
     // the number 2: stereo audio has 2 channels
@@ -405,7 +397,7 @@ void AdjustAudioBalanceForPCM8Bit(int8_t *data, uint64_t len, float left, float 
     }
 }
 
-void AdjustAudioBalanceForPCM16Bit(int16_t *data, uint64_t len, float left, float right)
+void AdjustAudioBalanceForPCM16Bit(int16_t* data, uint64_t len, float left, float right)
 {
     uint64_t count = len / 2 / 2;
     // first number 2: stereo audio has 2 channels
@@ -420,14 +412,14 @@ void AdjustAudioBalanceForPCM16Bit(int16_t *data, uint64_t len, float left, floa
     }
 }
 
-void AdjustAudioBalanceForPCM24Bit(uint8_t *data, uint64_t len, float left, float right)
+void AdjustAudioBalanceForPCM24Bit(uint8_t* data, uint64_t len, float left, float right)
 {
     uint64_t count = len / STEREO_CHANNEL_COUNT / 3; // 3: the bit depth of PCM24Bit is 24 bits (3 bytes)
 
     while (count > 0) {
         uint32_t leftData = (static_cast<uint32_t>(data[DATA_INDEX_2]) << BIT_16) |
-            (static_cast<uint32_t>(data[DATA_INDEX_1]) << BIT_8) |
-            (static_cast<uint32_t>(data[DATA_INDEX_0]));
+                            (static_cast<uint32_t>(data[DATA_INDEX_1]) << BIT_8) |
+                            (static_cast<uint32_t>(data[DATA_INDEX_0]));
         int32_t leftTemp = static_cast<int32_t>(leftData << BIT_8);
         leftTemp *= left;
         leftData = static_cast<uint32_t>(leftTemp) >> BIT_8;
@@ -436,8 +428,8 @@ void AdjustAudioBalanceForPCM24Bit(uint8_t *data, uint64_t len, float left, floa
         data[DATA_INDEX_2] = static_cast<uint8_t>(leftData >> BIT_16);
 
         uint32_t rightData = (static_cast<uint32_t>(data[DATA_INDEX_5]) << BIT_16) |
-            (static_cast<uint32_t>(data[DATA_INDEX_4]) << BIT_8) |
-            (static_cast<uint32_t>(data[DATA_INDEX_3]));
+                             (static_cast<uint32_t>(data[DATA_INDEX_4]) << BIT_8) |
+                             (static_cast<uint32_t>(data[DATA_INDEX_3]));
         int32_t rightTemp = static_cast<int32_t>(rightData << BIT_8);
         rightTemp *= right;
         rightData = static_cast<uint32_t>(rightTemp) >> BIT_8;
@@ -449,7 +441,7 @@ void AdjustAudioBalanceForPCM24Bit(uint8_t *data, uint64_t len, float left, floa
     }
 }
 
-void AdjustAudioBalanceForPCM32Bit(int32_t *data, uint64_t len, float left, float right)
+void AdjustAudioBalanceForPCM32Bit(int32_t* data, uint64_t len, float left, float right)
 {
     uint64_t count = len / 2 / 4;
     // first number 2: stereo audio has 2 channels
@@ -464,19 +456,19 @@ void AdjustAudioBalanceForPCM32Bit(int32_t *data, uint64_t len, float left, floa
     }
 }
 
-uint32_t Read24Bit(const uint8_t *p)
+uint32_t Read24Bit(const uint8_t* p)
 {
-    return ((uint32_t) p[BIT_DEPTH_TWO] << BIT_16) | ((uint32_t) p[1] << BIT_8) | ((uint32_t) p[0]);
+    return ((uint32_t)p[BIT_DEPTH_TWO] << BIT_16) | ((uint32_t)p[1] << BIT_8) | ((uint32_t)p[0]);
 }
 
-void Write24Bit(uint8_t *p, uint32_t u)
+void Write24Bit(uint8_t* p, uint32_t u)
 {
-    p[BIT_DEPTH_TWO] = (uint8_t) (u >> BIT_16);
+    p[BIT_DEPTH_TWO] = (uint8_t)(u >> BIT_16);
     p[1] = static_cast<uint8_t>(u >> BIT_8);
     p[0] = static_cast<uint8_t>(u);
 }
 
-void ConvertFrom24BitToFloat(unsigned n, const uint8_t *a, float *b)
+void ConvertFrom24BitToFloat(unsigned n, const uint8_t* a, float* b)
 {
     for (; n > 0; n--) {
         int32_t s = Read24Bit(a) << BIT_8;
@@ -486,7 +478,7 @@ void ConvertFrom24BitToFloat(unsigned n, const uint8_t *a, float *b)
     }
 }
 
-void ConvertFrom32BitToFloat(unsigned n, const int32_t *a, float *b)
+void ConvertFrom32BitToFloat(unsigned n, const int32_t* a, float* b)
 {
     for (; n > 0; n--) {
         *(b++) = *(a++) * (1.0f / (1U << (BIT_32 - 1)));
@@ -504,7 +496,7 @@ float CapMax(float v)
     return value;
 }
 
-void ConvertFromFloatTo24Bit(unsigned n, const float *a, uint8_t *b)
+void ConvertFromFloatTo24Bit(unsigned n, const float* a, uint8_t* b)
 {
     for (; n > 0; n--) {
         float tmp = *a++;
@@ -514,7 +506,7 @@ void ConvertFromFloatTo24Bit(unsigned n, const float *a, uint8_t *b)
     }
 }
 
-void ConvertFromFloatTo32Bit(unsigned n, const float *a, int32_t *b)
+void ConvertFromFloatTo32Bit(unsigned n, const float* a, int32_t* b)
 {
     for (; n > 0; n--) {
         float tmp = *a++;
@@ -523,22 +515,20 @@ void ConvertFromFloatTo32Bit(unsigned n, const float *a, int32_t *b)
     }
 }
 
-float UpdateMaxAmplitude(ConvertHdiFormat adapterFormat, char *frame, uint64_t replyBytes)
+float UpdateMaxAmplitude(ConvertHdiFormat adapterFormat, char* frame, uint64_t replyBytes)
 {
     switch (adapterFormat) {
         case SAMPLE_U8_C: {
-            return CalculateMaxAmplitudeForPCM8Bit(reinterpret_cast<int8_t *>(frame), replyBytes);
+            return CalculateMaxAmplitudeForPCM8Bit(reinterpret_cast<int8_t*>(frame), replyBytes);
         }
         case SAMPLE_S16_C: {
-            return CalculateMaxAmplitudeForPCM16Bit(reinterpret_cast<int16_t *>(frame),
-                (replyBytes / sizeof(int16_t)));
+            return CalculateMaxAmplitudeForPCM16Bit(reinterpret_cast<int16_t*>(frame), (replyBytes / sizeof(int16_t)));
         }
         case SAMPLE_S24_C: {
             return CalculateMaxAmplitudeForPCM24Bit(frame, (replyBytes / 3)); // 3 bytes
         }
         case SAMPLE_S32_C: {
-            return CalculateMaxAmplitudeForPCM32Bit(reinterpret_cast<int32_t *>(frame),
-                (replyBytes / sizeof(int32_t)));
+            return CalculateMaxAmplitudeForPCM32Bit(reinterpret_cast<int32_t*>(frame), (replyBytes / sizeof(int32_t)));
         }
         default: {
             AUDIO_INFO_LOG("getMaxAmplitude: Unsupported audio format: %{public}d", adapterFormat);
@@ -547,7 +537,7 @@ float UpdateMaxAmplitude(ConvertHdiFormat adapterFormat, char *frame, uint64_t r
     }
 }
 
-float CalculateMaxAmplitudeForPCM8Bit(int8_t *frame, uint64_t nSamples)
+float CalculateMaxAmplitudeForPCM8Bit(int8_t* frame, uint64_t nSamples)
 {
     int curMaxAmplitude = 0;
     for (uint32_t i = nSamples; i > 0; --i) {
@@ -562,7 +552,7 @@ float CalculateMaxAmplitudeForPCM8Bit(int8_t *frame, uint64_t nSamples)
     return float(curMaxAmplitude) / SCHAR_MAX;
 }
 
-float CalculateMaxAmplitudeForPCM16Bit(int16_t *frame, uint64_t nSamples)
+float CalculateMaxAmplitudeForPCM16Bit(int16_t* frame, uint64_t nSamples)
 {
     int curMaxAmplitude = 0;
     for (uint32_t i = nSamples; i > 0; --i) {
@@ -577,11 +567,11 @@ float CalculateMaxAmplitudeForPCM16Bit(int16_t *frame, uint64_t nSamples)
     return float(curMaxAmplitude) / SHRT_MAX;
 }
 
-float CalculateMaxAmplitudeForPCM24Bit(char *frame, uint64_t nSamples)
+float CalculateMaxAmplitudeForPCM24Bit(char* frame, uint64_t nSamples)
 {
     int curMaxAmplitude = 0;
     for (uint32_t i = 0; i < nSamples; ++i) {
-        char *curPos = frame + (i * 3); // 3 bytes
+        char* curPos = frame + (i * 3); // 3 bytes
         int curValue = 0;
         for (int j = 0; j < 3; ++j) { // 3 bytes
             curValue += (*(curPos + j) << (BIT_8 * j));
@@ -596,7 +586,7 @@ float CalculateMaxAmplitudeForPCM24Bit(char *frame, uint64_t nSamples)
     return float(curMaxAmplitude) / MAX_VALUE_OF_SIGNED_24_BIT;
 }
 
-float CalculateMaxAmplitudeForPCM32Bit(int32_t *frame, uint64_t nSamples)
+float CalculateMaxAmplitudeForPCM32Bit(int32_t* frame, uint64_t nSamples)
 {
     int curMaxAmplitude = 0;
     for (uint32_t i = nSamples; i > 0; --i) {
@@ -611,11 +601,11 @@ float CalculateMaxAmplitudeForPCM32Bit(int32_t *frame, uint64_t nSamples)
     return float(curMaxAmplitude) / LONG_MAX;
 }
 
-template <typename T>
-bool GetSysPara(const char *key, T &value)
+template<typename T>
+bool GetSysPara(const char* key, T& value)
 {
     CHECK_AND_RETURN_RET_LOG(key != nullptr, false, "key is nullptr");
-    char paraValue[30] = {0}; // 30 for system parameter
+    char paraValue[30] = { 0 }; // 30 for system parameter
     auto res = GetParameter(key, "-1", paraValue, sizeof(paraValue));
 
     CHECK_AND_RETURN_RET_LOG(res > 0, false, "GetSysPara fail, key:%{public}s res:%{public}d", key, res);
@@ -626,14 +616,14 @@ bool GetSysPara(const char *key, T &value)
     return true;
 }
 
-template bool GetSysPara(const char *key, int32_t &value);
-template bool GetSysPara(const char *key, uint32_t &value);
-template bool GetSysPara(const char *key, int64_t &value);
-template bool GetSysPara(const char *key, std::string &value);
+template bool GetSysPara(const char* key, int32_t& value);
+template bool GetSysPara(const char* key, uint32_t& value);
+template bool GetSysPara(const char* key, int64_t& value);
+template bool GetSysPara(const char* key, std::string& value);
 
 std::map<std::string, std::string> DumpFileUtil::g_lastPara = {};
 
-FILE *DumpFileUtil::OpenDumpFileInner(std::string para, std::string fileName, AudioDumpFileType fileType)
+FILE* DumpFileUtil::OpenDumpFileInner(std::string para, std::string fileName, AudioDumpFileType fileType)
 {
     std::string filePath;
     switch (fileType) {
@@ -651,7 +641,7 @@ FILE *DumpFileUtil::OpenDumpFileInner(std::string para, std::string fileName, Au
             break;
     }
     std::string dumpPara;
-    FILE *dumpFile = nullptr;
+    FILE* dumpFile = nullptr;
     bool res = GetSysPara(para.c_str(), dumpPara);
     if (!res || dumpPara.empty()) {
         AUDIO_INFO_LOG("%{public}s is not set, dump audio is not required", para.c_str());
@@ -661,12 +651,12 @@ FILE *DumpFileUtil::OpenDumpFileInner(std::string para, std::string fileName, Au
     AUDIO_DEBUG_LOG("%{public}s = %{public}s", para.c_str(), dumpPara.c_str());
     if (dumpPara == "w") {
         dumpFile = fopen(filePath.c_str(), "wb+");
-        CHECK_AND_RETURN_RET_LOG(dumpFile != nullptr, dumpFile,
-            "Error opening pcm dump file:%{public}s", filePath.c_str());
+        CHECK_AND_RETURN_RET_LOG(
+            dumpFile != nullptr, dumpFile, "Error opening pcm dump file:%{public}s", filePath.c_str());
     } else if (dumpPara == "a") {
         dumpFile = fopen(filePath.c_str(), "ab+");
-        CHECK_AND_RETURN_RET_LOG(dumpFile != nullptr, dumpFile,
-            "Error opening pcm dump file:%{public}s", filePath.c_str());
+        CHECK_AND_RETURN_RET_LOG(
+            dumpFile != nullptr, dumpFile, "Error opening pcm dump file:%{public}s", filePath.c_str());
     }
     if (dumpFile != nullptr) {
         AUDIO_INFO_LOG("Dump file path: %{public}s", filePath.c_str());
@@ -675,7 +665,7 @@ FILE *DumpFileUtil::OpenDumpFileInner(std::string para, std::string fileName, Au
     return dumpFile;
 }
 
-void DumpFileUtil::WriteDumpFile(FILE *dumpFile, void *buffer, size_t bufferSize)
+void DumpFileUtil::WriteDumpFile(FILE* dumpFile, void* buffer, size_t bufferSize)
 {
     if (dumpFile == nullptr) {
         return;
@@ -685,7 +675,7 @@ void DumpFileUtil::WriteDumpFile(FILE *dumpFile, void *buffer, size_t bufferSize
     CHECK_AND_RETURN_LOG(writeResult == bufferSize, "Failed to write the file.");
 }
 
-void DumpFileUtil::CloseDumpFile(FILE **dumpFile)
+void DumpFileUtil::CloseDumpFile(FILE** dumpFile)
 {
     if (*dumpFile) {
         fclose(*dumpFile);
@@ -693,7 +683,7 @@ void DumpFileUtil::CloseDumpFile(FILE **dumpFile)
     }
 }
 
-void DumpFileUtil::ChangeDumpFileState(std::string para, FILE **dumpFile, std::string filePath)
+void DumpFileUtil::ChangeDumpFileState(std::string para, FILE** dumpFile, std::string filePath)
 {
     CHECK_AND_RETURN_LOG(*dumpFile != nullptr, "Invalid file para");
     CHECK_AND_RETURN_LOG(g_lastPara[para] == "w" || g_lastPara[para] == "a", "Invalid input para");
@@ -709,7 +699,7 @@ void DumpFileUtil::ChangeDumpFileState(std::string para, FILE **dumpFile, std::s
     OpenDumpFile(para, filePath, dumpFile);
 }
 
-void DumpFileUtil::OpenDumpFile(std::string para, std::string fileName, FILE **file)
+void DumpFileUtil::OpenDumpFile(std::string para, std::string fileName, FILE** file)
 {
     if (*file != nullptr) {
         DumpFileUtil::ChangeDumpFileState(para, file, fileName);
@@ -726,19 +716,19 @@ void DumpFileUtil::OpenDumpFile(std::string para, std::string fileName, FILE **f
     }
 }
 
-static void MemcpyToI32FromI16(int16_t *src, int32_t *dst, size_t count)
+static void MemcpyToI32FromI16(int16_t* src, int32_t* dst, size_t count)
 {
     for (size_t i = 0; i < count; i++) {
         *(dst + i) = static_cast<int32_t>(*(src + i));
     }
 }
 
-static void MemcpyToI32FromI24(uint8_t *src, int32_t *dst, size_t count)
+static void MemcpyToI32FromI24(uint8_t* src, int32_t* dst, size_t count)
 {
     for (size_t i = 0; i < count; i++) {
-        uint8_t *tmp = src + 3 * i; // 3 is byte size of SAMPLE_S24LE;
+        uint8_t* tmp = src + 3 * i; // 3 is byte size of SAMPLE_S24LE;
         *(dst + i) = static_cast<int32_t>(tmp[2] << (2 * sizeof(uint8_t))) |
-            static_cast<int32_t>(tmp[1] << sizeof(uint8_t)) | static_cast<int32_t>(tmp[0]);
+                     static_cast<int32_t>(tmp[1] << sizeof(uint8_t)) | static_cast<int32_t>(tmp[0]);
     }
 }
 
@@ -752,23 +742,19 @@ std::string GetTime()
     std::string curTime;
     struct timeval tv;
     struct timezone tz;
-    struct tm *t;
+    struct tm* t;
     gettimeofday(&tv, &tz);
     t = localtime(&tv.tv_sec);
     curTime += std::to_string(YEAR_BASE + t->tm_year);
-    curTime += (1 + t->tm_mon < DECIMAL_EXPONENT ? "0" + std::to_string(1 + t->tm_mon) :
-        std::to_string(1 + t->tm_mon));
-    curTime += (t->tm_mday < DECIMAL_EXPONENT ? "0" + std::to_string(t->tm_mday) :
-        std::to_string(t->tm_mday));
-    curTime += (t->tm_hour < DECIMAL_EXPONENT ? "0" + std::to_string(t->tm_hour) :
-        std::to_string(t->tm_hour));
-    curTime += (t->tm_min < DECIMAL_EXPONENT ? "0" + std::to_string(t->tm_min) :
-        std::to_string(t->tm_min));
-    curTime += (t->tm_sec < DECIMAL_EXPONENT ? "0" + std::to_string(t->tm_sec) :
-        std::to_string(t->tm_sec));
+    curTime += (1 + t->tm_mon < DECIMAL_EXPONENT ? "0" + std::to_string(1 + t->tm_mon) : std::to_string(1 + t->tm_mon));
+    curTime += (t->tm_mday < DECIMAL_EXPONENT ? "0" + std::to_string(t->tm_mday) : std::to_string(t->tm_mday));
+    curTime += (t->tm_hour < DECIMAL_EXPONENT ? "0" + std::to_string(t->tm_hour) : std::to_string(t->tm_hour));
+    curTime += (t->tm_min < DECIMAL_EXPONENT ? "0" + std::to_string(t->tm_min) : std::to_string(t->tm_min));
+    curTime += (t->tm_sec < DECIMAL_EXPONENT ? "0" + std::to_string(t->tm_sec) : std::to_string(t->tm_sec));
     int64_t mSec = static_cast<int64_t>(tv.tv_usec / AUDIO_MS_PER_SECOND);
-    curTime += (mSec < (DECIMAL_EXPONENT * DECIMAL_EXPONENT) ? (mSec < DECIMAL_EXPONENT ? "00" : "0")
-        + std::to_string(mSec) : std::to_string(mSec));
+    curTime +=
+        (mSec < (DECIMAL_EXPONENT * DECIMAL_EXPONENT) ? (mSec < DECIMAL_EXPONENT ? "00" : "0") + std::to_string(mSec)
+                                                      : std::to_string(mSec));
     return curTime;
 }
 
@@ -792,24 +778,28 @@ int32_t GetFormatByteSize(int32_t format)
     return formatByteSize;
 }
 
-bool SignalDetectAgent::CheckAudioData(uint8_t *buffer, size_t bufferLen)
+bool SignalDetectAgent::CheckAudioData(uint8_t* buffer, size_t bufferLen)
 {
-    CHECK_AND_RETURN_RET_LOG(formatByteSize_ != 0, false, "LatencyMeas checkAudioData failed, "
-        "formatByteSize_ %{public}d", formatByteSize_);
+    CHECK_AND_RETURN_RET_LOG(formatByteSize_ != 0, false,
+        "LatencyMeas checkAudioData failed, "
+        "formatByteSize_ %{public}d",
+        formatByteSize_);
     frameCountIgnoreChannel_ = bufferLen / static_cast<uint32_t>(formatByteSize_);
     if (cacheAudioData_.capacity() < frameCountIgnoreChannel_) {
         cacheAudioData_.clear();
         cacheAudioData_.reserve(frameCountIgnoreChannel_);
     }
-    int32_t *cache = cacheAudioData_.data();
+    int32_t* cache = cacheAudioData_.data();
     if (sampleFormat_ == SAMPLE_S32LE) {
         int32_t ret = memcpy_s(cache, sizeof(int32_t) * cacheAudioData_.capacity(), buffer, bufferLen);
-        CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, false, "LatencyMeas checkAudioData failed, dstSize "
-            "%{public}zu, srcSize %{public}zu", sizeof(int32_t) * cacheAudioData_.capacity(), bufferLen);
+        CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, false,
+            "LatencyMeas checkAudioData failed, dstSize "
+            "%{public}zu, srcSize %{public}zu",
+            sizeof(int32_t) * cacheAudioData_.capacity(), bufferLen);
     } else if (sampleFormat_ == SAMPLE_S24LE) {
         MemcpyToI32FromI24(buffer, cache, frameCountIgnoreChannel_);
     } else {
-        int16_t *cp = reinterpret_cast<int16_t*>(buffer);
+        int16_t* cp = reinterpret_cast<int16_t*>(buffer);
         MemcpyToI32FromI16(cp, cache, frameCountIgnoreChannel_);
     }
     if (DetectSignalData(cache, frameCountIgnoreChannel_)) {
@@ -819,7 +809,7 @@ bool SignalDetectAgent::CheckAudioData(uint8_t *buffer, size_t bufferLen)
     return false;
 }
 
-bool SignalDetectAgent::DetectSignalData(int32_t *buffer, size_t bufferLen)
+bool SignalDetectAgent::DetectSignalData(int32_t* buffer, size_t bufferLen)
 {
     std::string curTime = GetTime();
     uint32_t rightZeroSignal = 0;
@@ -875,12 +865,12 @@ void SignalDetectAgent::ResetDetectResult()
     return;
 }
 
-bool AudioLatencyMeasurement::MockPcmData(uint8_t *buffer, size_t bufferLen)
+bool AudioLatencyMeasurement::MockPcmData(uint8_t* buffer, size_t bufferLen)
 {
     memset_s(buffer, bufferLen, 0, bufferLen);
-    int16_t *signal = signalData_.get();
-    size_t newlyMocked = bufferLen * MILLISECOND_PER_SECOND /
-        static_cast<size_t>(channelCount_ * sampleRate_ * formatByteSize_);
+    int16_t* signal = signalData_.get();
+    size_t newlyMocked =
+        bufferLen * MILLISECOND_PER_SECOND / static_cast<size_t>(channelCount_ * sampleRate_ * formatByteSize_);
     mockedTime_ += newlyMocked;
     if (mockedTime_ >= MOCK_INTERVAL) {
         mockedTime_ = 0;
@@ -888,27 +878,25 @@ bool AudioLatencyMeasurement::MockPcmData(uint8_t *buffer, size_t bufferLen)
             MemcpyToI32FromI16(signal, reinterpret_cast<int32_t*>(buffer), SIGNAL_DATA_SIZE);
         } else {
             int32_t ret = memcpy_s(buffer, bufferLen, signal, SIGNAL_DATA_SIZE * sizeof(uint8_t));
-            CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, false, "LatencyMeas mockPcmData failed, dstSize "
-                "%{public}zu, srcSize %{public}zu", bufferLen, SIGNAL_DATA_SIZE * sizeof(uint8_t));
+            CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, false,
+                "LatencyMeas mockPcmData failed, dstSize "
+                "%{public}zu, srcSize %{public}zu",
+                bufferLen, SIGNAL_DATA_SIZE * sizeof(uint8_t));
         }
         return true;
     }
     return false;
 }
 
-AudioLatencyMeasurement::AudioLatencyMeasurement(const int32_t &sampleRate,
-                                                 const int32_t &channelCount, const int32_t &sampleFormat,
-                                                 const std::string &appName, const uint32_t &sessionId)
-    :format_(sampleFormat),
-     sampleRate_(sampleRate),
-     channelCount_(channelCount),
-     sessionId_(sessionId),
-     appName_(appName)
+AudioLatencyMeasurement::AudioLatencyMeasurement(const int32_t& sampleRate, const int32_t& channelCount,
+    const int32_t& sampleFormat, const std::string& appName, const uint32_t& sessionId)
+    : format_(sampleFormat), sampleRate_(sampleRate), channelCount_(channelCount), sessionId_(sessionId),
+      appName_(appName)
 {
     std::string appToMock = "com.example.null";
     GetSysPara("persist.multimedia.apptomock", appToMock);
-    AUDIO_INFO_LOG("LatencyMeas appName:%{public}s, appToMock:%{public}s, g_sessionId:%{public}u",
-        appName.c_str(), appToMock.c_str(), g_sessionToMock);
+    AUDIO_INFO_LOG("LatencyMeas appName:%{public}s, appToMock:%{public}s, g_sessionId:%{public}u", appName.c_str(),
+        appToMock.c_str(), g_sessionToMock);
     if (appToMock == appName && g_sessionToMock == 0) {
         mockThisStream_ = true;
         g_sessionToMock = sessionId;
@@ -930,10 +918,11 @@ void AudioLatencyMeasurement::InitSignalData()
     memset_s(signalData_.get(), SIGNAL_DATA_SIZE, 0, SIGNAL_DATA_SIZE);
     const int16_t channels = 2; // 2 channels
     const int16_t samplePerChannel = SIGNAL_DATA_SIZE / channels;
-    int16_t *signalBuffer = signalData_.get();
+    int16_t* signalBuffer = signalData_.get();
     for (int16_t index = 0; index < samplePerChannel; index++) {
-        signalBuffer[index * channels] = SIGNAL_THRESHOLD + static_cast<int16_t>(sinf(2.0f *
-            static_cast<float>(M_PI) * index / samplePerChannel) * (SHRT_MAX - SIGNAL_THRESHOLD));
+        signalBuffer[index * channels] =
+            SIGNAL_THRESHOLD + static_cast<int16_t>(sinf(2.0f * static_cast<float>(M_PI) * index / samplePerChannel) *
+                                                    (SHRT_MAX - SIGNAL_THRESHOLD));
         for (int16_t k = 1; k < channels; k++) {
             signalBuffer[channels * index + k] = signalBuffer[channels * index];
         }
@@ -955,7 +944,7 @@ LatencyMonitor& LatencyMonitor::GetInstance()
     return latencyMonitor_;
 }
 
-void LatencyMonitor::UpdateClientTime(bool isRenderer, std::string &timestamp)
+void LatencyMonitor::UpdateClientTime(bool isRenderer, std::string& timestamp)
 {
     if (isRenderer) {
         rendererMockTime_ = timestamp;
@@ -964,7 +953,7 @@ void LatencyMonitor::UpdateClientTime(bool isRenderer, std::string &timestamp)
     }
 }
 
-void LatencyMonitor::UpdateSinkOrSourceTime(bool isRenderer, std::string &timestamp)
+void LatencyMonitor::UpdateSinkOrSourceTime(bool isRenderer, std::string& timestamp)
 {
     if (isRenderer) {
         sinkDetectedTime_ = timestamp;
@@ -991,11 +980,10 @@ void LatencyMonitor::ShowTimestamp(bool isRenderer)
             return;
         }
         dspBeforeSmartPa_ = dspDetectedTime_.substr(extraStrLen_, DATE_LENGTH);
-        dspAfterSmartPa_ = dspDetectedTime_.substr(extraStrLen_ + DATE_LENGTH + 1 +
-            extraStrLen_, DATE_LENGTH);
+        dspAfterSmartPa_ = dspDetectedTime_.substr(extraStrLen_ + DATE_LENGTH + 1 + extraStrLen_, DATE_LENGTH);
         AUDIO_INFO_LOG("LatencyMeas RendererMockTime:%{public}s, SinkDetectedTime:%{public}s, "
-                       "DspBeforeSmartPa:%{public}s, DspAfterSmartPa:%{public}s", rendererMockTime_.c_str(),
-                       sinkDetectedTime_.c_str(), dspBeforeSmartPa_.c_str(), dspAfterSmartPa_.c_str());
+                       "DspBeforeSmartPa:%{public}s, DspAfterSmartPa:%{public}s",
+            rendererMockTime_.c_str(), sinkDetectedTime_.c_str(), dspBeforeSmartPa_.c_str(), dspAfterSmartPa_.c_str());
     } else {
         if (dspDetectedTime_.length() == 0) {
             AUDIO_ERR_LOG("LatencyMeas GetExtraParam failed!");
@@ -1003,18 +991,18 @@ void LatencyMonitor::ShowTimestamp(bool isRenderer)
                 capturerDetectedTime_.c_str(), sourceDetectedTime_.c_str());
             return;
         }
-        dspMockTime_ = dspDetectedTime_.substr(extraStrLen_ + DATE_LENGTH + extraStrLen_ + 1 +
-            DATE_LENGTH + extraStrLen_ + 1, DATE_LENGTH);
+        dspMockTime_ = dspDetectedTime_.substr(
+            extraStrLen_ + DATE_LENGTH + extraStrLen_ + 1 + DATE_LENGTH + extraStrLen_ + 1, DATE_LENGTH);
         AUDIO_INFO_LOG("LatencyMeas CapturerDetectedTime:%{public}s, SourceDetectedTime:%{public}s, "
-                       "DspMockTime:%{public}s", capturerDetectedTime_.c_str(), sourceDetectedTime_.c_str(),
-                       dspMockTime_.c_str());
+                       "DspMockTime:%{public}s",
+            capturerDetectedTime_.c_str(), sourceDetectedTime_.c_str(), dspMockTime_.c_str());
     }
 }
 
 void LatencyMonitor::ShowBluetoothTimestamp()
 {
-    AUDIO_INFO_LOG("LatencyMeas RendererMockTime:%{public}s, BTSinkDetectedTime:%{public}s",
-        rendererMockTime_.c_str(), sinkDetectedTime_.c_str());
+    AUDIO_INFO_LOG("LatencyMeas RendererMockTime:%{public}s, BTSinkDetectedTime:%{public}s", rendererMockTime_.c_str(),
+        sinkDetectedTime_.c_str());
 }
 
 const std::string AudioInfoDumpUtils::GetStreamName(AudioStreamType streamType)
@@ -1087,7 +1075,7 @@ const std::string AudioInfoDumpUtils::GetDeviceTypeName(DeviceType deviceType)
             device = "WIRED_HEADPHONES";
             break;
         case DEVICE_TYPE_BLUETOOTH_SCO:
-             device = "BLUETOOTH_SCO";
+            device = "BLUETOOTH_SCO";
             break;
         case DEVICE_TYPE_BLUETOOTH_A2DP:
             device = "BLUETOOTH_A2DP";
@@ -1181,7 +1169,7 @@ const std::string AudioInfoDumpUtils::GetDeviceVolumeTypeName(DeviceVolumeType d
     return deviceTypeName;
 }
 
-std::string GetEncryptStr(const std::string &src)
+std::string GetEncryptStr(const std::string& src)
 {
     if (src.empty()) {
         return std::string("");
@@ -1229,30 +1217,30 @@ extern "C" {
 #endif
 
 struct CTrace {
-    explicit CTrace(const char *traceName) : trace(OHOS::AudioStandard::Trace(traceName)) {};
+    explicit CTrace(const char* traceName) : trace(OHOS::AudioStandard::Trace(traceName)) {};
     OHOS::AudioStandard::Trace trace;
 };
 
-CTrace *GetAndStart(const char *traceName)
+CTrace* GetAndStart(const char* traceName)
 {
     std::unique_ptr<CTrace> cTrace = std::make_unique<CTrace>(traceName);
 
     return cTrace.release();
 }
 
-void EndCTrace(CTrace *cTrace)
+void EndCTrace(CTrace* cTrace)
 {
     if (cTrace != nullptr) {
         cTrace->trace.End();
     }
 }
 
-void CTraceCount(const char *traceName, int64_t count)
+void CTraceCount(const char* traceName, int64_t count)
 {
     OHOS::AudioStandard::Trace::Count(traceName, count);
 }
 
-void CallEndAndClear(CTrace **cTrace)
+void CallEndAndClear(CTrace** cTrace)
 {
     if (cTrace != nullptr && *cTrace != nullptr) {
         EndCTrace(*cTrace);

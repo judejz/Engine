@@ -38,8 +38,8 @@ namespace NativeRdb {
 using namespace OHOS::Rdb;
 
 constexpr int64_t TIME_OUT = 1500;
-SqliteSharedResultSet::SqliteSharedResultSet(std::shared_ptr<ConnectionPool> pool, std::string path,
-    std::string sql, const std::vector<ValueObject>& bindArgs)
+SqliteSharedResultSet::SqliteSharedResultSet(
+    std::shared_ptr<ConnectionPool> pool, std::string path, std::string sql, const std::vector<ValueObject>& bindArgs)
     : AbsSharedResultSet(path), isOnlyFillBlock_(false), blockCapacity_(0), qrySql_(std::move(sql)),
       bindArgs_(std::move(bindArgs))
 {
@@ -67,8 +67,8 @@ SqliteSharedResultSet::SqliteSharedResultSet(std::shared_ptr<ConnectionPool> poo
         int64_t initCountCost =
             std::chrono::duration_cast<std::chrono::milliseconds>(queryEnd - initCountStart).count();
         LOG_WARN("query totalCostTime[%{public}" PRId64 "] acquirCost[%{public}" PRId64 "] preparCost[%{public}" PRId64
-            "] "
-            "initCountCost[%{public}" PRId64 "] rowCount[%{public}d] sql[%{public}s] path[%{public}s]",
+                 "] "
+                 "initCountCost[%{public}" PRId64 "] rowCount[%{public}d] sql[%{public}s] path[%{public}s]",
             totalCostTime, acquirCost, preparCost, initCountCost, rowCount_, qrySql_.c_str(), path.c_str());
     }
 }
@@ -145,8 +145,8 @@ SqliteSharedResultSet::~SqliteSharedResultSet() {}
 std::pair<int, std::vector<std::string>> SqliteSharedResultSet::GetColumnNames()
 {
     if (isClosed_) {
-        LOG_ERROR("fail, result set has been closed, ret %{public}d, sql %{public}s",
-            E_ALREADY_CLOSED, qrySql_.c_str());
+        LOG_ERROR(
+            "fail, result set has been closed, ret %{public}d, sql %{public}s", E_ALREADY_CLOSED, qrySql_.c_str());
         return { E_ALREADY_CLOSED, {} };
     }
 
@@ -183,15 +183,15 @@ int SqliteSharedResultSet::Close()
 int SqliteSharedResultSet::OnGo(int oldPosition, int newPosition)
 {
     if (isClosed_) {
-        LOG_ERROR("fail, result set has been closed, ret %{public}d, sql %{public}s",
-            E_ALREADY_CLOSED, qrySql_.c_str());
+        LOG_ERROR(
+            "fail, result set has been closed, ret %{public}d, sql %{public}s", E_ALREADY_CLOSED, qrySql_.c_str());
         return E_ALREADY_CLOSED;
     }
     if (GetBlock() == nullptr) {
         return E_ERROR;
     }
-    if ((uint32_t)newPosition < GetBlock()->GetStartPos() || (uint32_t)newPosition >= GetBlock()->GetLastPos()
-        || oldPosition == rowCount_) {
+    if ((uint32_t)newPosition < GetBlock()->GetStartPos() || (uint32_t)newPosition >= GetBlock()->GetLastPos() ||
+        oldPosition == rowCount_) {
         return FillBlock(newPosition);
     }
     return E_OK;
@@ -219,17 +219,17 @@ int SqliteSharedResultSet::FillBlock(int requiredPos)
         return errCode;
     }
     blockCapacity_ = block->GetRowNum();
-    if ((block->GetStartPos() == block->GetLastPos() && (uint32_t)rowCount_ != block->GetStartPos())
-        || ((uint32_t)requiredPos < block->GetStartPos() || block->GetLastPos() <= (uint32_t)requiredPos)
-        || block->GetStartPos() > 0) {
+    if ((block->GetStartPos() == block->GetLastPos() && (uint32_t)rowCount_ != block->GetStartPos()) ||
+        ((uint32_t)requiredPos < block->GetStartPos() || block->GetLastPos() <= (uint32_t)requiredPos) ||
+        block->GetStartPos() > 0) {
         LOG_WARN("blockRowNum=%{public}d, requiredPos= %{public}d, startPos_= %{public}" PRIu32
-             ", lastPos_= %{public}" PRIu32 ", blockPos_= %{public}" PRIu32 ".",
-        rowCount_, requiredPos, block->GetStartPos(), block->GetLastPos(), block->GetBlockPos());
+                 ", lastPos_= %{public}" PRIu32 ", blockPos_= %{public}" PRIu32 ".",
+            rowCount_, requiredPos, block->GetStartPos(), block->GetLastPos(), block->GetBlockPos());
     }
     return E_OK;
 }
 
-void SqliteSharedResultSet::SetBlock(AppDataFwk::SharedBlock *block)
+void SqliteSharedResultSet::SetBlock(AppDataFwk::SharedBlock* block)
 {
     AbsSharedResultSet::SetBlock(block);
     rowNum_ = NO_COUNT;
@@ -251,7 +251,7 @@ void SqliteSharedResultSet::Finalize()
 /**
  * Executes a statement and populates the specified with a range of results.
  */
-int32_t SqliteSharedResultSet::ExecuteForSharedBlock(AppDataFwk::SharedBlock *block, int start, int required)
+int32_t SqliteSharedResultSet::ExecuteForSharedBlock(AppDataFwk::SharedBlock* block, int start, int required)
 {
     auto [statement, errCode] = PrepareStep();
     if (errCode != E_OK) {

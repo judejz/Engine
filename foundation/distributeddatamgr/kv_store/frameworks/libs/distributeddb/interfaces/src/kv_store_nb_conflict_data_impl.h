@@ -28,15 +28,15 @@ public:
 
     KvStoreNbConflictType GetType() const override;
 
-    void GetKey(Key &key) const override;
+    void GetKey(Key& key) const override;
 
-    DBStatus GetValue(ValueType type, Value &value) const override;
+    DBStatus GetValue(ValueType type, Value& value) const override;
 
     bool IsDeleted(ValueType type) const override;
 
     bool IsNative(ValueType type) const override;
 
-    void SetConflictData(const KvDBConflictEntry &conflictData);
+    void SetConflictData(const KvDBConflictEntry& conflictData);
 
 private:
     KvDBConflictEntry data_;

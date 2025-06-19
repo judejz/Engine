@@ -47,13 +47,12 @@ InteractiveImplictAnimatorId RSInteractiveImplictAnimator::GenerateId()
 std::shared_ptr<RSInteractiveImplictAnimator> RSInteractiveImplictAnimator::Create(
     const RSAnimationTimingProtocol& timingProtocol, const RSAnimationTimingCurve& timingCurve)
 {
-    return std::shared_ptr<RSInteractiveImplictAnimator>(
-        new RSInteractiveImplictAnimator(timingProtocol, timingCurve));
+    return std::shared_ptr<RSInteractiveImplictAnimator>(new RSInteractiveImplictAnimator(timingProtocol, timingCurve));
 }
 
 RSInteractiveImplictAnimator::RSInteractiveImplictAnimator(
     const RSAnimationTimingProtocol& timingProtocol, const RSAnimationTimingCurve& timingCurve)
-    :id_(GenerateId()), timingProtocol_(timingProtocol), timingCurve_(timingCurve)
+    : id_(GenerateId()), timingProtocol_(timingProtocol), timingCurve_(timingCurve)
 {
     InitUniRenderEnabled();
 }
@@ -290,7 +289,7 @@ void RSInteractiveImplictAnimator::FinishOnCurrent()
         }
         propertiesMap.emplace(std::make_pair<NodeId, PropertyId>(node->GetId(), animation->GetPropertyId()),
             std::make_pair<std::shared_ptr<RSRenderPropertyBase>, std::vector<AnimationId>>(
-                nullptr, {animation->GetId()}));
+                nullptr, { animation->GetId() }));
     }
     if (propertiesMap.size() == 0) {
         return;

@@ -99,7 +99,7 @@ private:
     void OnRebuildFrame() override;
     bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
     void OnWindowHide() override;
-    
+
     void RegisterVisibleAreaChange();
 
     void InitEvent();

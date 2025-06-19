@@ -31,15 +31,16 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-const uint8_t *g_baseFuzzData = nullptr;
+const uint8_t* g_baseFuzzData = nullptr;
 size_t g_baseFuzzSize = 0;
 size_t g_baseFuzzPos;
 constexpr size_t STR_LEN = 10;
 } // namespace
 
-template <class T> T NetStatsGetData()
+template<class T>
+T NetStatsGetData()
 {
-    T object{};
+    T object {};
     size_t netStatsSize = sizeof(object);
     if (g_baseFuzzData == nullptr || netStatsSize > g_baseFuzzSize - g_baseFuzzPos) {
         return object;
@@ -65,12 +66,12 @@ std::string NetStatsGetString(int strlen)
 
 class INetStatsCallbackTest : public IRemoteStub<INetStatsCallback> {
 public:
-    int32_t NetIfaceStatsChanged(const std::string &iface)
+    int32_t NetIfaceStatsChanged(const std::string& iface)
     {
         return 0;
     }
 
-    int32_t NetUidStatsChanged(const std::string &iface, uint32_t uid)
+    int32_t NetUidStatsChanged(const std::string& iface, uint32_t uid)
     {
         return 0;
     }
@@ -88,7 +89,7 @@ void Init()
     }
 }
 
-__attribute__((no_sanitize("cfi"))) int32_t OnRemoteRequest(uint32_t code, MessageParcel &data)
+__attribute__((no_sanitize("cfi"))) int32_t OnRemoteRequest(uint32_t code, MessageParcel& data)
 {
     if (!g_isInited) {
         Init();
@@ -101,7 +102,7 @@ __attribute__((no_sanitize("cfi"))) int32_t OnRemoteRequest(uint32_t code, Messa
     return ret;
 }
 
-bool WriteInterfaceToken(MessageParcel &data)
+bool WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(NetStatsServiceStub::GetDescriptor())) {
         return false;
@@ -109,7 +110,7 @@ bool WriteInterfaceToken(MessageParcel &data)
     return true;
 }
 
-void CheckParamVaild(MessageParcel &dataParcel, const uint8_t *data, size_t size)
+void CheckParamVaild(MessageParcel& dataParcel, const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -125,7 +126,7 @@ void CheckParamVaild(MessageParcel &dataParcel, const uint8_t *data, size_t size
     return;
 }
 
-void RegisterNetStatsCallbackFuzzTest(const uint8_t *data, size_t size)
+void RegisterNetStatsCallbackFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -145,7 +146,7 @@ void RegisterNetStatsCallbackFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_REGISTER_NET_STATS_CALLBACK), dataParcel);
 }
 
-void UnregisterNetStatsCallbackFuzzTest(const uint8_t *data, size_t size)
+void UnregisterNetStatsCallbackFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -165,7 +166,7 @@ void UnregisterNetStatsCallbackFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_UNREGISTER_NET_STATS_CALLBACK), dataParcel);
 }
 
-__attribute__((no_sanitize("cfi"))) void GetIfaceRxBytesFuzzTest(const uint8_t *data, size_t size)
+__attribute__((no_sanitize("cfi"))) void GetIfaceRxBytesFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
@@ -175,7 +176,7 @@ __attribute__((no_sanitize("cfi"))) void GetIfaceRxBytesFuzzTest(const uint8_t *
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_RXBYTES), dataParcel);
 }
 
-void GetIfaceTxBytesFuzzTest(const uint8_t *data, size_t size)
+void GetIfaceTxBytesFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
@@ -185,7 +186,7 @@ void GetIfaceTxBytesFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_TXBYTES), dataParcel);
 }
 
-void GetUidRxBytesFuzzTest(const uint8_t *data, size_t size)
+void GetUidRxBytesFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
@@ -195,7 +196,7 @@ void GetUidRxBytesFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_UID_RXBYTES), dataParcel);
 }
 
-void GetUidTxBytesFuzzTest(const uint8_t *data, size_t size)
+void GetUidTxBytesFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
@@ -205,35 +206,35 @@ void GetUidTxBytesFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_UID_TXBYTES), dataParcel);
 }
 
-void GetCellularRxBytesFuzzTest(const uint8_t *data, size_t size)
+void GetCellularRxBytesFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_CELLULAR_RXBYTES), dataParcel);
 }
 
-void GetCellularTxBytesFuzzTest(const uint8_t *data, size_t size)
+void GetCellularTxBytesFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_CELLULAR_TXBYTES), dataParcel);
 }
 
-void GetAllRxBytesFuzzTest(const uint8_t *data, size_t size)
+void GetAllRxBytesFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_RXBYTES), dataParcel);
 }
 
-void GetAllTxBytesFuzzTest(const uint8_t *data, size_t size)
+void GetAllTxBytesFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_ALL_TXBYTES), dataParcel);
 }
 
-void GetIfaceStatsDetailFuzzTest(const uint8_t *data, size_t size)
+void GetIfaceStatsDetailFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
@@ -244,7 +245,7 @@ void GetIfaceStatsDetailFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_IFACE_STATS_DETAIL), dataParcel);
 }
 
-void GetUidStatsDetailFuzzTest(const uint8_t *data, size_t size)
+void GetUidStatsDetailFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
@@ -256,7 +257,7 @@ void GetUidStatsDetailFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_UID_STATS_DETAIL), dataParcel);
 }
 
-void UpdateIfacesStatsFuzzTest(const uint8_t *data, size_t size)
+void UpdateIfacesStatsFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
@@ -276,21 +277,21 @@ void UpdateIfacesStatsFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_UPDATE_IFACES_STATS), dataParcel);
 }
 
-void UpdateStatsDataFuzzTest(const uint8_t *data, size_t size)
+void UpdateStatsDataFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_UPDATE_STATS_DATA), dataParcel);
 }
 
-void ResetFactoryFuzzTest(const uint8_t *data, size_t size)
+void ResetFactoryFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_NSM_RESET_FACTORY), dataParcel);
 }
 
-void GetCookieRxBytesFuzzTest(const uint8_t *data, size_t size)
+void GetCookieRxBytesFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
@@ -300,7 +301,7 @@ void GetCookieRxBytesFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_RXBYTES), dataParcel);
 }
 
-void GetCookieTxBytesFuzzTest(const uint8_t *data, size_t size)
+void GetCookieTxBytesFuzzTest(const uint8_t* data, size_t size)
 {
     MessageParcel dataParcel;
     CheckParamVaild(dataParcel, data, size);
@@ -312,7 +313,7 @@ void GetCookieTxBytesFuzzTest(const uint8_t *data, size_t size)
 } // namespace NetManagerStandard
 } // namespace OHOS
 
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetManagerStandard::RegisterNetStatsCallbackFuzzTest(data, size);

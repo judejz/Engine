@@ -28,8 +28,8 @@ public:
     virtual uint32_t GetQueueSize() = 0;
     virtual Status SetQueueSize(uint32_t size) = 0;
 
-    virtual Status RequestBuffer(std::shared_ptr<AVBuffer>& outBuffer,
-                                 const AVBufferConfig& config, int32_t timeoutMs) = 0;
+    virtual Status RequestBuffer(
+        std::shared_ptr<AVBuffer>& outBuffer, const AVBufferConfig& config, int32_t timeoutMs) = 0;
     virtual Status PushBuffer(const std::shared_ptr<AVBuffer>& inBuffer, bool available) = 0;
     virtual Status ReturnBuffer(const std::shared_ptr<AVBuffer>& inBuffer, bool available) = 0;
 
@@ -43,7 +43,7 @@ public:
     DECLARE_INTERFACE_DESCRIPTOR(u"Media.AVBufferQueueProducer");
 
 protected:
-    enum: uint32_t {
+    enum : uint32_t {
         PRODUCER_GET_QUEUE_SIZE = 0,
         PRODUCER_SET_QUEUE_SIZE = 1,
         PRODUCER_REQUEST_BUFFER = 2,

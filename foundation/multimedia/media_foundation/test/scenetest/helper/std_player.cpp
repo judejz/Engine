@@ -57,8 +57,9 @@ public:
             g_seekFinished = true;
         }
     }
+
 private:
-    IPlayerEngine* player_ {nullptr};
+    IPlayerEngine* player_ { nullptr };
 };
 std::shared_ptr<IPlayerEngineObs> gCallback = std::make_shared<PlayerCallbackImpl>();
 
@@ -78,13 +79,14 @@ public:
     int32_t GetCurrentTime(int64_t& currentMs) override;
     int32_t GetDuration(int64_t& durationMs) override;
     int32_t SetVolume(float leftVolume, float rightVolume) override;
-    int32_t GetAudioTrackInfo(std::vector<Format> &audioTrack) override;
-    int32_t GetVideoTrackInfo(std::vector<Format> &videoTrack) override;
+    int32_t GetAudioTrackInfo(std::vector<Format>& audioTrack) override;
+    int32_t GetVideoTrackInfo(std::vector<Format>& videoTrack) override;
     int32_t SetPlaybackSpeed(PlaybackRateMode mode) override;
-    int32_t GetPlaybackSpeed(PlaybackRateMode &mode) override;
+    int32_t GetPlaybackSpeed(PlaybackRateMode& mode) override;
+
 private:
     std::unique_ptr<IPlayerEngine> player_;
-    std::atomic<PlayerStates> pipelineStates_ {PlayerStates::PLAYER_IDLE};
+    std::atomic<PlayerStates> pipelineStates_ { PlayerStates::PLAYER_IDLE };
 };
 
 TestSource TestSource::CreateTestSource(const std::string& url, TestSourceType type, Plugin::Seekable seekable)
@@ -101,7 +103,7 @@ TestSource TestSource::CreateTestSource(const std::string& url, TestSourceType t
 std::unique_ptr<TestPlayer> TestPlayer::Create()
 {
     auto player = std::make_unique<HiPlayerImpl>(0, 0);
-    player -> Init();
+    player->Init();
     std::static_pointer_cast<PlayerCallbackImpl>(gCallback)->SetPlayer(player.get());
     player->SetObs(gCallback);
     g_playFinished = false;
@@ -147,9 +149,9 @@ int32_t TestPlayerImpl::Prepare()
 
 int32_t TestPlayerImpl::Play()
 {
-    if (pipelineStates_.load()  == PlayerStates::PLAYER_PREPARED ||
-        pipelineStates_.load()  == PlayerStates::PLAYER_PLAYBACK_COMPLETE ||
-        pipelineStates_.load()  == PlayerStates::PLAYER_PAUSED) {
+    if (pipelineStates_.load() == PlayerStates::PLAYER_PREPARED ||
+        pipelineStates_.load() == PlayerStates::PLAYER_PLAYBACK_COMPLETE ||
+        pipelineStates_.load() == PlayerStates::PLAYER_PAUSED) {
         g_playFinished = false;
         int32_t ret = player_->Play();
         if (ret == 0) {
@@ -162,7 +164,7 @@ int32_t TestPlayerImpl::Play()
 
 int32_t TestPlayerImpl::Pause()
 {
-    if (pipelineStates_.load()  != PlayerStates::PLAYER_STARTED) {
+    if (pipelineStates_.load() != PlayerStates::PLAYER_STARTED) {
         return MSERR_INVALID_OPERATION;
     }
 
@@ -178,7 +180,7 @@ int32_t TestPlayerImpl::Stop()
     if (pipelineStates_.load() == PlayerStates::PLAYER_PREPARED ||
         pipelineStates_.load() == PlayerStates::PLAYER_STARTED ||
         pipelineStates_.load() == PlayerStates::PLAYER_PLAYBACK_COMPLETE ||
-        pipelineStates_.load()== PlayerStates::PLAYER_PAUSED) {
+        pipelineStates_.load() == PlayerStates::PLAYER_PAUSED) {
         g_playFinished = true;
         int32_t ret = player_->Stop();
         if (ret == 0) {
@@ -191,7 +193,7 @@ int32_t TestPlayerImpl::Stop()
 
 int32_t TestPlayerImpl::Reset()
 {
-    if (pipelineStates_.load()  == PlayerStates::PLAYER_IDLE) {
+    if (pipelineStates_.load() == PlayerStates::PLAYER_IDLE) {
         return MSERR_INVALID_OPERATION;
     }
     int32_t ret = player_->Reset();
@@ -250,16 +252,16 @@ int32_t TestPlayerImpl::SetVolume(float leftVolume, float rightVolume)
     return ret;
 }
 
-int32_t TestPlayerImpl::GetAudioTrackInfo(std::vector<Format> &audioTrack)
+int32_t TestPlayerImpl::GetAudioTrackInfo(std::vector<Format>& audioTrack)
 {
     int32_t ret = player_->GetAudioTrackInfo(audioTrack);
     return ret;
 }
 
-int32_t TestPlayerImpl::GetVideoTrackInfo(std::vector<Format> &videoTrack)
+int32_t TestPlayerImpl::GetVideoTrackInfo(std::vector<Format>& videoTrack)
 {
     int32_t ret = player_->GetVideoTrackInfo(videoTrack);
     return ret;
 }
-}
+} // namespace OHOS::Media::Test
 #endif

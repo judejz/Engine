@@ -54,9 +54,10 @@ protected:
         explicit CallBack(TesterCodecBase* tester) : tester_(tester) {}
         ~CallBack() override = default;
         void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-        void OnOutputFormatChanged(const Format &format) override;
+        void OnOutputFormatChanged(const Format& format) override;
         void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
         void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
+
     private:
         TesterCodecBase* tester_;
     };
@@ -67,5 +68,5 @@ protected:
 
     Format inputFmt_;
 };
-}
+} // namespace OHOS::MediaAVCodec
 #endif

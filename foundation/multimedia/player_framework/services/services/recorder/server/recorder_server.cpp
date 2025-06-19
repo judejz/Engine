@@ -35,28 +35,28 @@
 #endif
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderServer"};
-    const std::map<OHOS::Media::RecorderServer::RecStatus, std::string> RECORDER_STATE_MAP = {
-        {OHOS::Media::RecorderServer::REC_INITIALIZED, "initialized"},
-        {OHOS::Media::RecorderServer::REC_CONFIGURED, "configured"},
-        {OHOS::Media::RecorderServer::REC_PREPARED, "prepared"},
-        {OHOS::Media::RecorderServer::REC_RECORDING, "recording"},
-        {OHOS::Media::RecorderServer::REC_PAUSED, "paused"},
-        {OHOS::Media::RecorderServer::REC_ERROR, "error"},
-    };
-    const std::string VID_DEBUG_INFO_KEY = "com.openharmony.timed_metadata.vid_maker_info";
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderServer" };
+const std::map<OHOS::Media::RecorderServer::RecStatus, std::string> RECORDER_STATE_MAP = {
+    { OHOS::Media::RecorderServer::REC_INITIALIZED, "initialized" },
+    { OHOS::Media::RecorderServer::REC_CONFIGURED, "configured" },
+    { OHOS::Media::RecorderServer::REC_PREPARED, "prepared" },
+    { OHOS::Media::RecorderServer::REC_RECORDING, "recording" },
+    { OHOS::Media::RecorderServer::REC_PAUSED, "paused" },
+    { OHOS::Media::RecorderServer::REC_ERROR, "error" },
+};
+const std::string VID_DEBUG_INFO_KEY = "com.openharmony.timed_metadata.vid_maker_info";
+} // namespace
 
 namespace OHOS {
 namespace Media {
 const std::string START_TAG = "RecorderCreate->Start";
 const std::string STOP_TAG = "RecorderStop->Destroy";
-#define CHECK_STATUS_FAILED_AND_LOGE_RET(statusFailed, ret) \
-    do { \
-        if (statusFailed) { \
+#define CHECK_STATUS_FAILED_AND_LOGE_RET(statusFailed, ret)                                                    \
+    do {                                                                                                       \
+        if (statusFailed) {                                                                                    \
             MEDIA_LOGE("invalid status, current status is %{public}s", GetStatusDescription(status_).c_str()); \
-            return ret; \
-        }; \
+            return ret;                                                                                        \
+        };                                                                                                     \
     } while (false)
 
 std::shared_ptr<IRecorderService> RecorderServer::Create()
@@ -67,8 +67,7 @@ std::shared_ptr<IRecorderService> RecorderServer::Create()
     return server;
 }
 
-RecorderServer::RecorderServer()
-    : taskQue_("RecorderServer")
+RecorderServer::RecorderServer() : taskQue_("RecorderServer")
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
     taskQue_.Start();
@@ -103,13 +102,12 @@ int32_t RecorderServer::Init()
     bundleName_ = GetClientBundleName(appUid);
 
     auto task = std::make_shared<TaskHandler<MediaServiceErrCode>>([&, this] {
-        auto engineFactory = EngineFactoryRepo::Instance().GetEngineFactory(
-            IEngineFactory::Scene::SCENE_RECORDER, appUid);
-        CHECK_AND_RETURN_RET_LOG(engineFactory != nullptr, MSERR_CREATE_REC_ENGINE_FAILED,
-            "failed to get factory");
+        auto engineFactory =
+            EngineFactoryRepo::Instance().GetEngineFactory(IEngineFactory::Scene::SCENE_RECORDER, appUid);
+        CHECK_AND_RETURN_RET_LOG(engineFactory != nullptr, MSERR_CREATE_REC_ENGINE_FAILED, "failed to get factory");
         recorderEngine_ = engineFactory->CreateRecorderEngine(appUid, appPid, tokenId, fullTokenId);
-        CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_CREATE_REC_ENGINE_FAILED,
-            "failed to create recorder engine");
+        CHECK_AND_RETURN_RET_LOG(
+            recorderEngine_ != nullptr, MSERR_CREATE_REC_ENGINE_FAILED, "failed to create recorder engine");
         recorderEngine_->SetCallingInfo(bundleName_, instanceId_);
         return MSERR_OK;
     });
@@ -130,8 +128,9 @@ int32_t RecorderServer::Init()
 const std::string& RecorderServer::GetStatusDescription(OHOS::Media::RecorderServer::RecStatus status)
 {
     static const std::string ILLEGAL_STATE = "PLAYER_STATUS_ILLEGAL";
-    CHECK_AND_RETURN_RET(status >= OHOS::Media::RecorderServer::REC_INITIALIZED &&
-        status <= OHOS::Media::RecorderServer::REC_ERROR, ILLEGAL_STATE);
+    CHECK_AND_RETURN_RET(
+        status >= OHOS::Media::RecorderServer::REC_INITIALIZED && status <= OHOS::Media::RecorderServer::REC_ERROR,
+        ILLEGAL_STATE);
 
     return RECORDER_STATE_MAP.find(status)->second;
 }
@@ -154,7 +153,7 @@ void RecorderServer::OnInfo(InfoType type, int32_t extra)
     }
 }
 
-void RecorderServer::OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo)
+void RecorderServer::OnAudioCaptureChange(const AudioRecorderChangeInfo& audioRecorderChangeInfo)
 {
     std::lock_guard<std::mutex> lock(cbMutex_);
     if (recorderCb_ != nullptr) {
@@ -162,7 +161,7 @@ void RecorderServer::OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRe
     }
 }
 
-int32_t RecorderServer::SetVideoSource(VideoSourceType source, int32_t &sourceId)
+int32_t RecorderServer::SetVideoSource(VideoSourceType source, int32_t& sourceId)
 {
     MediaTrace trace("RecorderServer::SetVideoSource");
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetVideoSource in, source(%{public}d), sourceId(%{public}d)",
@@ -172,9 +171,8 @@ int32_t RecorderServer::SetVideoSource(VideoSourceType source, int32_t &sourceId
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.videoSource = source;
     config_.withVideo = true;
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->SetVideoSource(source, sourceId);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->SetVideoSource(source, sourceId); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -191,9 +189,8 @@ int32_t RecorderServer::SetVideoEncoder(int32_t sourceId, VideoCodecFormat encod
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.videoCodec = encoder;
     VidEnc vidEnc(encoder);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, vidEnc);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Configure(sourceId, vidEnc); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -204,16 +201,16 @@ int32_t RecorderServer::SetVideoEncoder(int32_t sourceId, VideoCodecFormat encod
 int32_t RecorderServer::SetVideoSize(int32_t sourceId, int32_t width, int32_t height)
 {
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetVideoSize in, sourceId(%{public}d), width(%{public}d), "
-        "height(%{public}d)", FAKE_POINTER(this), sourceId, width, height);
+               "height(%{public}d)",
+        FAKE_POINTER(this), sourceId, width, height);
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.width = width;
     config_.height = height;
     VidRectangle vidSize(width, height);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, vidSize);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Configure(sourceId, vidSize); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -224,15 +221,15 @@ int32_t RecorderServer::SetVideoSize(int32_t sourceId, int32_t width, int32_t he
 int32_t RecorderServer::SetVideoFrameRate(int32_t sourceId, int32_t frameRate)
 {
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetVideoFrameRate in, sourceId(%{public}d), "
-        "frameRate(%{public}d)", FAKE_POINTER(this), sourceId, frameRate);
+               "frameRate(%{public}d)",
+        FAKE_POINTER(this), sourceId, frameRate);
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.frameRate = frameRate;
     VidFrameRate vidFrameRate(frameRate);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, vidFrameRate);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(sourceId, vidFrameRate); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -243,15 +240,15 @@ int32_t RecorderServer::SetVideoFrameRate(int32_t sourceId, int32_t frameRate)
 int32_t RecorderServer::SetVideoEncodingBitRate(int32_t sourceId, int32_t rate)
 {
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetVideoEncodingBitRate in, sourceId(%{public}d), "
-        "rate(%{public}d)", FAKE_POINTER(this), sourceId, rate);
+               "rate(%{public}d)",
+        FAKE_POINTER(this), sourceId, rate);
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.bitRate = rate;
     VidBitRate vidBitRate(rate);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, vidBitRate);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Configure(sourceId, vidBitRate); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -268,9 +265,8 @@ int32_t RecorderServer::SetVideoIsHdr(int32_t sourceId, bool isHdr)
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.isHdr = isHdr;
     VidIsHdr vidIsHdr(isHdr);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, vidIsHdr);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Configure(sourceId, vidIsHdr); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -281,15 +277,15 @@ int32_t RecorderServer::SetVideoIsHdr(int32_t sourceId, bool isHdr)
 int32_t RecorderServer::SetVideoEnableTemporalScale(int32_t sourceId, bool enableTemporalScale)
 {
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetVideoEnableTemporalScale in, sourceId(%{public}d), "
-        "enableTemporalScale(%{public}d)", FAKE_POINTER(this), sourceId, enableTemporalScale);
+               "enableTemporalScale(%{public}d)",
+        FAKE_POINTER(this), sourceId, enableTemporalScale);
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.enableTemporalScale = enableTemporalScale;
     VidEnableTemporalScale vidEnableTemporalScale(enableTemporalScale);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, vidEnableTemporalScale);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(sourceId, vidEnableTemporalScale); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -297,19 +293,19 @@ int32_t RecorderServer::SetVideoEnableTemporalScale(int32_t sourceId, bool enabl
     return result.Value();
 }
 
-int32_t RecorderServer::SetMetaSource(MetaSourceType source, int32_t &sourceId)
+int32_t RecorderServer::SetMetaSource(MetaSourceType source, int32_t& sourceId)
 {
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetMetaSource in, source(%{public}d), "
-        "sourceId(%{public}d)", FAKE_POINTER(this), source, sourceId);
+               "sourceId(%{public}d)",
+        FAKE_POINTER(this), source, sourceId);
 
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_INITIALIZED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
 
     config_.metaSource = source;
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->SetMetaSource(source, sourceId);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->SetMetaSource(source, sourceId); });
 
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
@@ -318,10 +314,11 @@ int32_t RecorderServer::SetMetaSource(MetaSourceType source, int32_t &sourceId)
     return result.Value();
 }
 
-int32_t RecorderServer::SetMetaMimeType(int32_t sourceId, const std::string_view &type)
+int32_t RecorderServer::SetMetaMimeType(int32_t sourceId, const std::string_view& type)
 {
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetMetaMimeType in, sourceId(%{public}d), "
-        "MimeType(%{public}s)", FAKE_POINTER(this), sourceId, type.data());
+               "MimeType(%{public}s)",
+        FAKE_POINTER(this), sourceId, type.data());
 
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
@@ -329,9 +326,8 @@ int32_t RecorderServer::SetMetaMimeType(int32_t sourceId, const std::string_view
 
     config_.metaMimeType = type;
     MetaMimeType metaMimeType(type);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, metaMimeType);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(sourceId, metaMimeType); });
 
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
@@ -340,10 +336,11 @@ int32_t RecorderServer::SetMetaMimeType(int32_t sourceId, const std::string_view
     return result.Value();
 }
 
-int32_t RecorderServer::SetMetaTimedKey(int32_t sourceId, const std::string_view &timedKey)
+int32_t RecorderServer::SetMetaTimedKey(int32_t sourceId, const std::string_view& timedKey)
 {
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetMetaTimedKey in, sourceId(%{public}d), "
-        "MetaTimedKey(%{public}s)", FAKE_POINTER(this), sourceId, timedKey.data());
+               "MetaTimedKey(%{public}s)",
+        FAKE_POINTER(this), sourceId, timedKey.data());
 
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
@@ -351,9 +348,8 @@ int32_t RecorderServer::SetMetaTimedKey(int32_t sourceId, const std::string_view
 
     config_.metaTimedKey = timedKey;
     MetaTimedKey metaTimedKey(timedKey);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, metaTimedKey);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(sourceId, metaTimedKey); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -361,19 +357,19 @@ int32_t RecorderServer::SetMetaTimedKey(int32_t sourceId, const std::string_view
     return result.Value();
 }
 
-int32_t RecorderServer::SetMetaSourceTrackMime(int32_t sourceId, const std::string_view &srcTrackMime)
+int32_t RecorderServer::SetMetaSourceTrackMime(int32_t sourceId, const std::string_view& srcTrackMime)
 {
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetMetaSourceTrackMime in, sourceId(%{public}d), "
-        "sourceTrackMime(%{public}s)", FAKE_POINTER(this), sourceId, srcTrackMime.data());
+               "sourceTrackMime(%{public}s)",
+        FAKE_POINTER(this), sourceId, srcTrackMime.data());
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
 
     config_.metaSrcTrackMime = srcTrackMime;
     MetaSourceTrackMime metaSrcTrackMime(srcTrackMime);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, metaSrcTrackMime);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(sourceId, metaSrcTrackMime); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -389,9 +385,8 @@ int32_t RecorderServer::SetCaptureRate(int32_t sourceId, double fps)
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.captureRate = fps;
     CaptureRate captureRate(fps);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, captureRate);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Configure(sourceId, captureRate); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -401,15 +396,14 @@ int32_t RecorderServer::SetCaptureRate(int32_t sourceId, double fps)
 
 sptr<OHOS::Surface> RecorderServer::GetSurface(int32_t sourceId)
 {
-    MEDIA_LOGI("ecorderServer:0x%{public}06" PRIXPTR " GetSurface in, sourceId(%{public}d)",
-        FAKE_POINTER(this), sourceId);
+    MEDIA_LOGI(
+        "ecorderServer:0x%{public}06" PRIXPTR " GetSurface in, sourceId(%{public}d)", FAKE_POINTER(this), sourceId);
     std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_PREPARED && status_ != REC_RECORDING && status_ != REC_PAUSED,
-        nullptr);
+    CHECK_STATUS_FAILED_AND_LOGE_RET(
+        status_ != REC_PREPARED && status_ != REC_RECORDING && status_ != REC_PAUSED, nullptr);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, nullptr, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<sptr<OHOS::Surface>>>([&, this] {
-        return recorderEngine_->GetSurface(sourceId);
-    });
+    auto task =
+        std::make_shared<TaskHandler<sptr<OHOS::Surface>>>([&, this] { return recorderEngine_->GetSurface(sourceId); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, nullptr, "EnqueueTask failed");
 
@@ -419,15 +413,14 @@ sptr<OHOS::Surface> RecorderServer::GetSurface(int32_t sourceId)
 
 sptr<OHOS::Surface> RecorderServer::GetMetaSurface(int32_t sourceId)
 {
-    MEDIA_LOGI("ecorderServer:0x%{public}06" PRIXPTR " GetMetaSurface in, sourceId(%{public}d)",
-        FAKE_POINTER(this), sourceId);
+    MEDIA_LOGI(
+        "ecorderServer:0x%{public}06" PRIXPTR " GetMetaSurface in, sourceId(%{public}d)", FAKE_POINTER(this), sourceId);
     std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_PREPARED && status_ != REC_RECORDING && status_ != REC_PAUSED,
-        nullptr);
+    CHECK_STATUS_FAILED_AND_LOGE_RET(
+        status_ != REC_PREPARED && status_ != REC_RECORDING && status_ != REC_PAUSED, nullptr);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, nullptr, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<sptr<OHOS::Surface>>>([&, this] {
-        return recorderEngine_->GetMetaSurface(sourceId);
-    });
+    auto task = std::make_shared<TaskHandler<sptr<OHOS::Surface>>>(
+        [&, this] { return recorderEngine_->GetMetaSurface(sourceId); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, nullptr, "EnqueueTask failed");
 
@@ -435,7 +428,7 @@ sptr<OHOS::Surface> RecorderServer::GetMetaSurface(int32_t sourceId)
     return result.Value();
 }
 
-int32_t RecorderServer::SetAudioSource(AudioSourceType source, int32_t &sourceId)
+int32_t RecorderServer::SetAudioSource(AudioSourceType source, int32_t& sourceId)
 {
     MediaTrace trace("RecorderServer::SetAudioSource");
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetAudioSource in, source(%{public}d), sourceId(%{public}d)",
@@ -446,9 +439,8 @@ int32_t RecorderServer::SetAudioSource(AudioSourceType source, int32_t &sourceId
 
     config_.audioSource = source;
     config_.withAudio = true;
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->SetAudioSource(source, sourceId);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->SetAudioSource(source, sourceId); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -461,13 +453,12 @@ int32_t RecorderServer::SetAudioDataSource(const std::shared_ptr<IAudioDataSourc
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_INITIALIZED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
- 
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->SetAudioDataSource(audioSource, sourceId);
-    });
+
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->SetAudioDataSource(audioSource, sourceId); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
- 
+
     auto result = task->GetResult();
     return result.Value();
 }
@@ -484,9 +475,8 @@ int32_t RecorderServer::SetAudioEncoder(int32_t sourceId, AudioCodecFormat encod
     MEDIA_LOGD("set audio encoder sourceId:%{public}d, encoder:%{public}d", sourceId, encoder);
     CHECK_AND_RETURN_RET_LOG(!(encoder == AUDIO_MPEG && config_.format == FORMAT_MPEG_4), MSERR_INVALID_VAL,
         "mp3 is not supported for mp4 recording");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, audEnc);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Configure(sourceId, audEnc); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -504,9 +494,8 @@ int32_t RecorderServer::SetAudioSampleRate(int32_t sourceId, int32_t rate)
     config_.audioSampleRate = rate;
     AudSampleRate audSampleRate(rate);
     MEDIA_LOGD("set audio sampleRate sourceId:%{public}d, rate:%{public}d", sourceId, rate);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, audSampleRate);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(sourceId, audSampleRate); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -523,9 +512,8 @@ int32_t RecorderServer::SetAudioChannels(int32_t sourceId, int32_t num)
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.audioChannel = num;
     AudChannel audChannel(num);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, audChannel);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Configure(sourceId, audChannel); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -536,18 +524,18 @@ int32_t RecorderServer::SetAudioChannels(int32_t sourceId, int32_t num)
 int32_t RecorderServer::SetAudioEncodingBitRate(int32_t sourceId, int32_t bitRate)
 {
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetAudioEncodingBitRate in, sourceId(%{public}d), "
-        "bitRate(%{public}d)", FAKE_POINTER(this), sourceId, bitRate);
+               "bitRate(%{public}d)",
+        FAKE_POINTER(this), sourceId, bitRate);
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.audioBitRate = bitRate;
     AudBitRate audBitRate(bitRate);
     // 64000 audiobitrate from audioencorder
-    CHECK_AND_RETURN_RET_LOG(!(config_.audioCodec == AUDIO_G711MU && config_.audioBitRate != 64000),
-        MSERR_INVALID_VAL, "G711-mulaw only support samplerate 8000 and audiobitrate 64000");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(sourceId, audBitRate);
-    });
+    CHECK_AND_RETURN_RET_LOG(!(config_.audioCodec == AUDIO_G711MU && config_.audioBitRate != 64000), MSERR_INVALID_VAL,
+        "G711-mulaw only support samplerate 8000 and audiobitrate 64000");
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Configure(sourceId, audBitRate); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -557,23 +545,21 @@ int32_t RecorderServer::SetAudioEncodingBitRate(int32_t sourceId, int32_t bitRat
 
 int32_t RecorderServer::SetMetaConfigs(int32_t sourceId)
 {
-    MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetMetaConfigs in, sourceId(%{public}d)",
-        FAKE_POINTER(this), sourceId);
+    MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetMetaConfigs in, sourceId(%{public}d)", FAKE_POINTER(this),
+        sourceId);
     CHECK_AND_RETURN_RET_LOG(SetMetaMimeType(sourceId, Plugins::MimeType::TIMED_METADATA) == MSERR_OK,
         MSERR_EXT_OPERATE_NOT_PERMIT, "set meta mime type failed");
     if (config_.metaSource == MetaSourceType::VIDEO_META_MAKER_INFO) {
-        CHECK_AND_RETURN_RET_LOG(
-            SetMetaTimedKey(sourceId, VID_DEBUG_INFO_KEY) == MSERR_OK, MSERR_EXT_OPERATE_NOT_PERMIT,
-            "set meta key failed");
+        CHECK_AND_RETURN_RET_LOG(SetMetaTimedKey(sourceId, VID_DEBUG_INFO_KEY) == MSERR_OK,
+            MSERR_EXT_OPERATE_NOT_PERMIT, "set meta key failed");
         auto sourceTrackMime = GetVideoMime(config_.videoCodec);
-        CHECK_AND_RETURN_RET_LOG(
-            SetMetaSourceTrackMime(sourceId, sourceTrackMime) == MSERR_OK,
+        CHECK_AND_RETURN_RET_LOG(SetMetaSourceTrackMime(sourceId, sourceTrackMime) == MSERR_OK,
             MSERR_EXT_OPERATE_NOT_PERMIT, "set meta source track mime failed");
     }
     return MSERR_OK;
 }
 
-int32_t RecorderServer::SetDataSource(DataSourceType dataType, int32_t &sourceId)
+int32_t RecorderServer::SetDataSource(DataSourceType dataType, int32_t& sourceId)
 {
     (void)dataType;
     (void)sourceId;
@@ -582,7 +568,7 @@ int32_t RecorderServer::SetDataSource(DataSourceType dataType, int32_t &sourceId
     return MSERR_INVALID_OPERATION;
 }
 
-int32_t RecorderServer::SetUserCustomInfo(Meta &userCustomInfo)
+int32_t RecorderServer::SetUserCustomInfo(Meta& userCustomInfo)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
@@ -590,9 +576,8 @@ int32_t RecorderServer::SetUserCustomInfo(Meta &userCustomInfo)
 
     config_.customInfo = userCustomInfo;
     CustomInfo userCustom(userCustomInfo);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(DUMMY_SOURCE_ID, userCustom);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(DUMMY_SOURCE_ID, userCustom); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -600,7 +585,7 @@ int32_t RecorderServer::SetUserCustomInfo(Meta &userCustomInfo)
     return result.Value();
 }
 
-int32_t RecorderServer::SetGenre(std::string &genre)
+int32_t RecorderServer::SetGenre(std::string& genre)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
@@ -608,9 +593,8 @@ int32_t RecorderServer::SetGenre(std::string &genre)
 
     config_.genre = genre;
     GenreInfo genreInfo(genre);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(DUMMY_SOURCE_ID, genreInfo);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(DUMMY_SOURCE_ID, genreInfo); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -620,16 +604,15 @@ int32_t RecorderServer::SetGenre(std::string &genre)
 
 int32_t RecorderServer::SetMaxDuration(int32_t duration)
 {
-    MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetMaxDuration in, duration(%{public}d)",
-        FAKE_POINTER(this), duration);
+    MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetMaxDuration in, duration(%{public}d)", FAKE_POINTER(this),
+        duration);
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.maxDuration = duration;
     MaxDuration maxDuration(duration);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(DUMMY_SOURCE_ID, maxDuration);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(DUMMY_SOURCE_ID, maxDuration); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -639,15 +622,13 @@ int32_t RecorderServer::SetMaxDuration(int32_t duration)
 
 int32_t RecorderServer::SetOutputFormat(OutputFormatType format)
 {
-    MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetOutputFormat in, format(%{public}d)",
-        FAKE_POINTER(this), format);
+    MEDIA_LOGI(
+        "RecorderServer:0x%{public}06" PRIXPTR " SetOutputFormat in, format(%{public}d)", FAKE_POINTER(this), format);
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_INITIALIZED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.format = format;
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->SetOutputFormat(format);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->SetOutputFormat(format); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -666,9 +647,8 @@ int32_t RecorderServer::SetOutputFile(int32_t fd)
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.url = fd;
     OutFd outFileFd(fd);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(DUMMY_SOURCE_ID, outFileFd);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(DUMMY_SOURCE_ID, outFileFd); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -684,17 +664,16 @@ int32_t RecorderServer::SetFileGenerationMode(FileGenerationMode mode)
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     CHECK_AND_RETURN_RET_LOG(config_.withVideo, MSERR_INVALID_OPERATION, "Audio-only scenarios are not supported");
-    CHECK_AND_RETURN_RET_LOG(MeidaLibraryAdapter::CreateMediaLibrary(config_.url, config_.uri),
-        MSERR_UNKNOWN, "get fd failed");
+    CHECK_AND_RETURN_RET_LOG(
+        MeidaLibraryAdapter::CreateMediaLibrary(config_.url, config_.uri), MSERR_UNKNOWN, "get fd failed");
     MEDIA_LOGD("video Fd:%{public}d", config_.url);
     config_.fileGenerationMode = mode;
     OutFd outFileFd(config_.url);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(DUMMY_SOURCE_ID, outFileFd);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(DUMMY_SOURCE_ID, outFileFd); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
- 
+
     auto result = task->GetResult();
     return result.Value();
 #endif
@@ -708,9 +687,8 @@ int32_t RecorderServer::SetNextOutputFile(int32_t fd)
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     NextOutFd nextFileFd(fd);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(DUMMY_SOURCE_ID, nextFileFd);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(DUMMY_SOURCE_ID, nextFileFd); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -727,9 +705,8 @@ int32_t RecorderServer::SetMaxFileSize(int64_t size)
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.maxFileSize = size;
     MaxFileSize maxFileSize(size);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(DUMMY_SOURCE_ID, maxFileSize);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(DUMMY_SOURCE_ID, maxFileSize); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -749,9 +726,8 @@ void RecorderServer::SetLocation(float latitude, float longitude)
     config_.longitude = longitude;
     config_.withLocation = true;
     GeoLocation geoLocation(latitude, longitude);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(DUMMY_SOURCE_ID, geoLocation);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(DUMMY_SOURCE_ID, geoLocation); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_LOG(ret == MSERR_OK, "EnqueueTask failed");
 
@@ -767,9 +743,8 @@ void RecorderServer::SetOrientationHint(int32_t rotation)
     CHECK_AND_RETURN_LOG(recorderEngine_ != nullptr, "engine is nullptr");
     config_.rotation = rotation;
     RotationAngle rotationAngle(rotation);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Configure(DUMMY_SOURCE_ID, rotationAngle);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->Configure(DUMMY_SOURCE_ID, rotationAngle); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_LOG(ret == MSERR_OK, "EnqueueTask failed");
 
@@ -777,7 +752,7 @@ void RecorderServer::SetOrientationHint(int32_t rotation)
     return;
 }
 
-int32_t RecorderServer::SetRecorderCallback(const std::shared_ptr<RecorderCallback> &callback)
+int32_t RecorderServer::SetRecorderCallback(const std::shared_ptr<RecorderCallback>& callback)
 {
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " SetRecorderCallback in", FAKE_POINTER(this));
     std::lock_guard<std::mutex> lock(mutex_);
@@ -790,9 +765,7 @@ int32_t RecorderServer::SetRecorderCallback(const std::shared_ptr<RecorderCallba
 
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     std::shared_ptr<IRecorderEngineObs> obs = shared_from_this();
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->SetObs(obs);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->SetObs(obs); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -811,9 +784,7 @@ int32_t RecorderServer::Prepare()
     }
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_CONFIGURED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Prepare();
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Prepare(); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -836,17 +807,15 @@ int32_t RecorderServer::Start()
     }
 #ifdef SUPPORT_POWER_MANAGER
     if (syncCallback_) {
-        shutdownClient_.RegisterShutdownCallback(static_cast<sptr<PowerMgr::ISyncShutdownCallback>>(syncCallback_),
-            PowerMgr::ShutdownPriority::HIGH);
+        shutdownClient_.RegisterShutdownCallback(
+            static_cast<sptr<PowerMgr::ISyncShutdownCallback>>(syncCallback_), PowerMgr::ShutdownPriority::HIGH);
     }
 #endif
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_PREPARED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     CHECK_AND_RETURN_RET_LOG(config_.fileGenerationMode == APP_CREATE || CheckCameraOutputState(),
         MSERR_INVALID_OPERATION, "CheckCameraOutputState failed");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Start();
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Start(); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -872,9 +841,7 @@ int32_t RecorderServer::Pause()
     }
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_RECORDING, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Pause();
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Pause(); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -896,9 +863,7 @@ int32_t RecorderServer::Resume()
     }
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_RECORDING && status_ != REC_PAUSED, MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Resume();
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Resume(); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -917,9 +882,7 @@ int32_t RecorderServer::Stop(bool block)
     CHECK_STATUS_FAILED_AND_LOGE_RET(status_ != REC_RECORDING && status_ != REC_PAUSED, MSERR_INVALID_OPERATION);
 
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Stop(block);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Stop(block); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -928,8 +891,8 @@ int32_t RecorderServer::Stop(bool block)
     status_ = (ret == MSERR_OK ? REC_INITIALIZED : REC_ERROR);
     if (status_ == REC_INITIALIZED) {
         int64_t endTime = GetCurrentMillisecond();
-        statisticalEventInfo_.recordDuration = static_cast<int32_t>(endTime - startTime_ -
-            statisticalEventInfo_.startLatency);
+        statisticalEventInfo_.recordDuration =
+            static_cast<int32_t>(endTime - startTime_ - statisticalEventInfo_.startLatency);
 #ifdef SUPPORT_RECORDER_CREATE_FILE
         if (config_.fileGenerationMode == FileGenerationMode::AUTO_CREATE_CAMERA_SCENE && config_.uri != "") {
             recorderCb_->OnPhotoAssertAvailable(config_.uri);
@@ -946,9 +909,7 @@ int32_t RecorderServer::Reset()
     MediaTrace trace("RecorderServer::Reset");
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " Reset in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->Reset();
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->Reset(); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -965,16 +926,14 @@ int32_t RecorderServer::Release()
     MEDIA_LOGI("RecorderServer:0x%{public}06" PRIXPTR " Release in", FAKE_POINTER(this));
     {
         std::lock_guard<std::mutex> lock(mutex_);
-        auto task = std::make_shared<TaskHandler<void>>([&, this] {
-            recorderEngine_ = nullptr;
-        });
+        auto task = std::make_shared<TaskHandler<void>>([&, this] { recorderEngine_ = nullptr; });
         (void)taskQue_.EnqueueTask(task);
         (void)task->GetResult();
 #ifdef SUPPORT_POWER_MANAGER
         if (syncCallback_) {
             if (!syncCallback_->isShutdown) {
-                shutdownClient_.UnRegisterShutdownCallback(static_cast<sptr<PowerMgr::ISyncShutdownCallback>>
-                    (syncCallback_));
+                shutdownClient_.UnRegisterShutdownCallback(
+                    static_cast<sptr<PowerMgr::ISyncShutdownCallback>>(syncCallback_));
             }
         }
 #endif
@@ -994,7 +953,7 @@ int32_t RecorderServer::SetFileSplitDuration(FileSplitType type, int64_t timesta
     return MSERR_OK;
 }
 
-int32_t RecorderServer::SetParameter(int32_t sourceId, const Format &format)
+int32_t RecorderServer::SetParameter(int32_t sourceId, const Format& format)
 {
     (void)sourceId;
     (void)format;
@@ -1031,7 +990,7 @@ int32_t RecorderServer::DumpInfo(int32_t fd)
     return MSERR_OK;
 }
 
-int32_t RecorderServer::GetAVRecorderConfig(ConfigMap &configMap)
+int32_t RecorderServer::GetAVRecorderConfig(ConfigMap& configMap)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     configMap["audioBitrate"] = config_.audioBitRate;
@@ -1054,7 +1013,7 @@ int32_t RecorderServer::GetAVRecorderConfig(ConfigMap &configMap)
     return MSERR_OK;
 }
 
-int32_t RecorderServer::GetLocation(Location &location)
+int32_t RecorderServer::GetLocation(Location& location)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     location.latitude = config_.latitude;
@@ -1062,13 +1021,12 @@ int32_t RecorderServer::GetLocation(Location &location)
     return MSERR_OK;
 }
 
-int32_t RecorderServer::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo)
+int32_t RecorderServer::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->GetCurrentCapturerChangeInfo(changeInfo);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return recorderEngine_->GetCurrentCapturerChangeInfo(changeInfo); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -1076,13 +1034,12 @@ int32_t RecorderServer::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &ch
     return result.Value();
 }
 
-int32_t RecorderServer::GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo)
+int32_t RecorderServer::GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->GetAvailableEncoder(encoderInfo);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->GetAvailableEncoder(encoderInfo); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -1094,9 +1051,7 @@ int32_t RecorderServer::GetMaxAmplitude()
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return recorderEngine_->GetMaxAmplitude();
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return recorderEngine_->GetMaxAmplitude(); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -1136,7 +1091,7 @@ int64_t RecorderServer::GetCurrentMillisecond()
     return time;
 }
 
-void RecorderServer::SetErrorInfo(int32_t errCode, std::string &errMsg)
+void RecorderServer::SetErrorInfo(int32_t errCode, std::string& errMsg)
 {
     statisticalEventInfo_.errCode = errCode;
     statisticalEventInfo_.errMsg = errMsg;

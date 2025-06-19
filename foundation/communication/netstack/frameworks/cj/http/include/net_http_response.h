@@ -21,49 +21,49 @@
 #include <vector>
 
 namespace OHOS::NetStack::Http {
-constexpr const char *WARNING = "Warning";
+constexpr const char* WARNING = "Warning";
 
 class HttpResponse final {
 public:
     HttpResponse();
 
-    void AppendResult(const void *data, size_t length);
+    void AppendResult(const void* data, size_t length);
 
-    void AppendRawHeader(const void *data, size_t length);
+    void AppendRawHeader(const void* data, size_t length);
 
-    void SetRawHeader(const std::string &header);
+    void SetRawHeader(const std::string& header);
 
     void SetResponseCode(uint32_t responseCode);
 
     void ParseHeaders();
 
-    void SetResult(const std::string &res);
+    void SetResult(const std::string& res);
 
-    void SetCookies(const std::string &cookies);
+    void SetCookies(const std::string& cookies);
 
-    void AppendCookies(const void *data, size_t length);
+    void AppendCookies(const void* data, size_t length);
 
-    [[nodiscard]] const std::string &GetResult() const;
+    [[nodiscard]] const std::string& GetResult() const;
 
-    [[nodiscard]] const std::vector<std::string> &GetsetCookie() const;
+    [[nodiscard]] const std::vector<std::string>& GetsetCookie() const;
 
     [[nodiscard]] uint32_t GetResponseCode() const;
 
-    [[nodiscard]] const std::map<std::string, std::string> &GetHeader() const;
+    [[nodiscard]] const std::map<std::string, std::string>& GetHeader() const;
 
-    [[nodiscard]] const std::string &GetCookies() const;
+    [[nodiscard]] const std::string& GetCookies() const;
 
-    [[nodiscard]] const std::string &GetRawHeader() const;
+    [[nodiscard]] const std::string& GetRawHeader() const;
 
-    void SetResponseTime(const std::string &time);
+    void SetResponseTime(const std::string& time);
 
-    [[nodiscard]] const std::string &GetResponseTime() const;
+    [[nodiscard]] const std::string& GetResponseTime() const;
 
-    void SetRequestTime(const std::string &time);
+    void SetRequestTime(const std::string& time);
 
-    [[nodiscard]] const std::string &GetRequestTime() const;
+    [[nodiscard]] const std::string& GetRequestTime() const;
 
-    void SetWarning(const std::string &val);
+    void SetWarning(const std::string& val);
 
 private:
     std::string result_;

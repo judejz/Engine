@@ -29,22 +29,22 @@ struct CpudrawRect {
 
 class Cpudraw {
 public:
-    Cpudraw(uint32_t *vaddr, int32_t width, int32_t height);
+    Cpudraw(uint32_t* vaddr, int32_t width, int32_t height);
 
-    void SetColor(const uint32_t &color);
-    void SetBorder(const int32_t &border);
+    void SetColor(const uint32_t& color);
+    void SetBorder(const int32_t& border);
 
-    void DrawBorder(const int32_t &x, const int32_t &y, const int32_t &w, const int32_t &h);
-    void DrawBorder(const struct CpudrawRect &rect);
+    void DrawBorder(const int32_t& x, const int32_t& y, const int32_t& w, const int32_t& h);
+    void DrawBorder(const struct CpudrawRect& rect);
 
-    void DrawRect(const int32_t &x, const int32_t &y, const int32_t &w, const int32_t &h);
-    void DrawRect(const struct CpudrawRect &rect);
+    void DrawRect(const int32_t& x, const int32_t& y, const int32_t& w, const int32_t& h);
+    void DrawRect(const struct CpudrawRect& rect);
 
 private:
-    int32_t Min(const int32_t &a, const int32_t &b);
-    int32_t Max(const int32_t &a, const int32_t &b);
+    int32_t Min(const int32_t& a, const int32_t& b);
+    int32_t Max(const int32_t& a, const int32_t& b);
 
-    uint32_t *addr = nullptr;
+    uint32_t* addr = nullptr;
     int32_t width = 0;
     int32_t height = 0;
     uint32_t color = 0xffffffff;

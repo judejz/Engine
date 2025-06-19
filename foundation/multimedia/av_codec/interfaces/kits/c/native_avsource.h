@@ -39,8 +39,8 @@ typedef struct OH_AVSource OH_AVSource;
  *  4. out of memory.
  *  5. demuxer engine is nullptr.
  * @since 12
-*/
-OH_AVSource *OH_AVSource_CreateWithDataSource(OH_AVDataSource *dataSource);
+ */
+OH_AVSource* OH_AVSource_CreateWithDataSource(OH_AVDataSource* dataSource);
 
 /**
  * @brief Creates an OH_AVSource instance that models the media at the URI.
@@ -52,8 +52,8 @@ OH_AVSource *OH_AVSource_CreateWithDataSource(OH_AVDataSource *dataSource);
  *  2. resource is invalid.
  *  3. file format is not supported.
  * @since 10
-*/
-OH_AVSource *OH_AVSource_CreateWithURI(char *uri);
+ */
+OH_AVSource* OH_AVSource_CreateWithURI(char* uri);
 
 /**
  * @brief Creates an OH_AVSource instance that models the media at the FileDescriptor.
@@ -69,8 +69,8 @@ OH_AVSource *OH_AVSource_CreateWithURI(char *uri);
  *  4. resource is invalid.
  *  5. file format is not supported.
  * @since 10
-*/
-OH_AVSource *OH_AVSource_CreateWithFD(int32_t fd, int64_t offset, int64_t size);
+ */
+OH_AVSource* OH_AVSource_CreateWithFD(int32_t fd, int64_t offset, int64_t size);
 
 /**
  * @brief Destroy the OH_AVSource instance and free the internal resources.
@@ -80,8 +80,8 @@ OH_AVSource *OH_AVSource_CreateWithFD(int32_t fd, int64_t offset, int64_t size);
  * otherwise returns a specific error code, refer to {@link OH_AVErrCode}
  *          {@link AV_ERR_INVALID_VAL} source is invalid.
  * @since 10
-*/
-OH_AVErrCode OH_AVSource_Destroy(OH_AVSource *source);
+ */
+OH_AVErrCode OH_AVSource_Destroy(OH_AVSource* source);
 
 /**
  * @brief Get the format info of source.
@@ -91,8 +91,8 @@ OH_AVErrCode OH_AVSource_Destroy(OH_AVSource *source);
  * Possible failure causes:
  *  1. source is invalid.
  * @since 10
-*/
-OH_AVFormat *OH_AVSource_GetSourceFormat(OH_AVSource *source);
+ */
+OH_AVFormat* OH_AVSource_GetSourceFormat(OH_AVSource* source);
 
 /**
  * @brief Get the format info of track.
@@ -104,8 +104,8 @@ OH_AVFormat *OH_AVSource_GetSourceFormat(OH_AVSource *source);
  *  1. source is invalid.
  *  2. trackIndex is out of range.
  * @since 10
-*/
-OH_AVFormat *OH_AVSource_GetTrackFormat(OH_AVSource *source, uint32_t trackIndex);
+ */
+OH_AVFormat* OH_AVSource_GetTrackFormat(OH_AVSource* source, uint32_t trackIndex);
 
 #ifdef __cplusplus
 }

@@ -26,17 +26,17 @@
 namespace OHOS {
 
 #undef LOG_DOMAIN_PLAYER
-#define LOG_DOMAIN_PLAYER        0xD002B2B
+#define LOG_DOMAIN_PLAYER 0xD002B2B
 #undef LOG_DOMAIN_RECORDER
-#define LOG_DOMAIN_RECORDER      0xD002B2C
+#define LOG_DOMAIN_RECORDER 0xD002B2C
 #undef LOG_DOMAIN_METADATA
-#define LOG_DOMAIN_METADATA      0xD002B2D
+#define LOG_DOMAIN_METADATA 0xD002B2D
 #undef LOG_DOMAIN_SCREENCAPTURE
 #define LOG_DOMAIN_SCREENCAPTURE 0xD002B2E
 #undef LOG_DOMAIN_SOUNDPOOL
-#define LOG_DOMAIN_SOUNDPOOL     0xD002B3B
+#define LOG_DOMAIN_SOUNDPOOL 0xD002B3B
 #undef LOG_DOMAIN_AUDIO_NAPI
-#define LOG_DOMAIN_AUDIO_NAPI    0xD002B20
+#define LOG_DOMAIN_AUDIO_NAPI 0xD002B20
 
 #undef LOG_TAG
 #define LOG_TAG LABEL.tag
@@ -55,10 +55,10 @@ namespace OHOS {
     } while (0)
 
 #ifdef OHOS_MEDIA_LOG_DFX
-#define DUMP_LOG(level, fmt, args...)                                                                                \
-    do {                                                                                                             \
-        (void)OHOS::Media::DfxLogDump::GetInstance().SaveLog(level, LABEL, "{%s():%d} " fmt, __FUNCTION__, __LINE__, \
-                                                             ##args);                                                \
+#define DUMP_LOG(level, fmt, args...)                                        \
+    do {                                                                     \
+        (void)OHOS::Media::DfxLogDump::GetInstance().SaveLog(                \
+            level, LABEL, "{%s():%d} " fmt, __FUNCTION__, __LINE__, ##args); \
     } while (0);
 #define MEDIA_LOGD(fmt, ...)             \
     DUMP_LOG("LOGD", fmt, ##__VA_ARGS__) \
@@ -161,15 +161,15 @@ namespace OHOS {
     } else                                     \
         void(0)
 
-#define TRUE_LOG(cond, func, fmt, ...)         \
-    if (1) {                                   \
-        if ((cond)) {                          \
-            func(fmt, ##__VA_ARGS__);          \
-        }                                      \
-    } else                                     \
+#define TRUE_LOG(cond, func, fmt, ...) \
+    if (1) {                           \
+        if ((cond)) {                  \
+            func(fmt, ##__VA_ARGS__);  \
+        }                              \
+    } else                             \
         void(0)
 
 #define POINTER_MASK 0x00FFFFFF
 #define FAKE_POINTER(addr) (POINTER_MASK & reinterpret_cast<uintptr_t>(addr))
-}  // namespace OHOS
-#endif  // OHOS_MEDIA_LOG_H
+} // namespace OHOS
+#endif // OHOS_MEDIA_LOG_H

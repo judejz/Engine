@@ -85,7 +85,7 @@ ErrorCode AsyncMode::Configure()
 {
     stopped_ = false;
     FALSE_LOG_MSG_W(QueueAllBufferInPoolToPluginLocked() == ErrorCode::SUCCESS,
-                    "Can not configure all output buffers to plugin before start.");
+        "Can not configure all output buffers to plugin before start.");
     FAIL_RETURN(CodecMode::Configure());
     if (!isNeedQueueInputBuffer_) {
         OSAL::ScopedLock lock(mutex_);
@@ -104,11 +104,11 @@ ErrorCode AsyncMode::Configure()
     return ErrorCode::SUCCESS;
 }
 
-ErrorCode AsyncMode::PushData(const std::string &inPort, const AVBufferPtr& buffer, int64_t offset)
+ErrorCode AsyncMode::PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset)
 {
     DUMP_BUFFER2LOG("AsyncMode in", buffer, offset);
-    MEDIA_LOG_DD("PushData called, inBufQue_->Size(): " PUBLIC_LOG_ZU ", capacity: " PUBLIC_LOG_ZU,
-                 inBufQue_->Size(), inBufQue_->Capacity());
+    MEDIA_LOG_DD("PushData called, inBufQue_->Size(): " PUBLIC_LOG_ZU ", capacity: " PUBLIC_LOG_ZU, inBufQue_->Size(),
+        inBufQue_->Capacity());
     if (buffer != nullptr && !stopped_) {
         inBufQue_->Push(buffer);
     } else {
@@ -220,8 +220,8 @@ ErrorCode AsyncMode::HandleFrame()
     do {
         DUMP_BUFFER2LOG("AsyncMode QueueInput to Plugin", oneBuffer, -1);
         status = plugin_->QueueInputBuffer(oneBuffer, 0);
-        if (status == Plugin::Status::OK || status == Plugin::Status::END_OF_STREAM
-            || status != Plugin::Status::ERROR_AGAIN || stopped_) {
+        if (status == Plugin::Status::OK || status == Plugin::Status::END_OF_STREAM ||
+            status != Plugin::Status::ERROR_AGAIN || stopped_) {
             if (oneBuffer->flag & BUFFER_FLAG_EOS) {
                 MEDIA_LOG_D("Handle frame receive EOS, pause async.");
                 handleFrameTask_->PauseAsync();
@@ -229,7 +229,8 @@ ErrorCode AsyncMode::HandleFrame()
             break;
         }
         MEDIA_LOG_DD("Send data to plugin error: " PUBLIC_LOG_D32 ", currently, input buffer cannot be inputted, "
-            "send data can only continue after reading the output from ffmpeg.", static_cast<int32_t>(status));
+                     "send data can only continue after reading the output from ffmpeg.",
+            static_cast<int32_t>(status));
         OSAL::ScopedLock lock(mutex_);
         isNeedQueueInputBuffer_ = false;
         cv_.Wait(lock);

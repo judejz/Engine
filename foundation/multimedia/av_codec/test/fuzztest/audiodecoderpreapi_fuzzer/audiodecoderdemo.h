@@ -32,8 +32,8 @@ namespace AudioDemoAuto {
 extern void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData);
 extern void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData);
 extern void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData);
-extern void OnOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data,
-    OH_AVCodecBufferAttr* attr, void* userData);
+extern void OnOutputBufferAvailable(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData);
 
 enum AudioFormatType : int32_t {
     TYPE_AAC = 0,
@@ -67,7 +67,7 @@ public:
     ADecDemoAuto();
     virtual ~ADecDemoAuto();
     bool InitFile(std::string inputFile);
-    bool RunCase(const uint8_t *data, size_t size);
+    bool RunCase(const uint8_t* data, size_t size);
 
     OH_AVCodec* CreateByMime(const char* mime);
 
@@ -102,6 +102,7 @@ public:
     uint32_t GetInputIndex();
 
     uint32_t GetOutputIndex();
+
 private:
     void ClearQueue();
     int32_t CreateDec();
@@ -114,7 +115,7 @@ private:
     void InputFunc();
     void OutputFunc();
     void HandleInputEOS(const uint32_t index);
-    bool InitFormat(OH_AVFormat *format);
+    bool InitFormat(OH_AVFormat* format);
     int32_t HandleNormalInput(const uint32_t& index, const int64_t pts, const size_t size);
 
     std::atomic<bool> isRunning_ = false;

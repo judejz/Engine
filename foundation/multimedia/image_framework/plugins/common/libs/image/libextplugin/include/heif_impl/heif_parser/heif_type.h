@@ -72,12 +72,7 @@ enum HeifBoxVersion {
     HEIF_BOX_VERSION_THREE = 3,
 };
 
-enum class HeifColorFormat {
-    UNDEDEFINED = 255,
-    YCBCR = 0,
-    RGB = 1,
-    MONOCHROME = 2
-};
+enum class HeifColorFormat { UNDEDEFINED = 255, YCBCR = 0, RGB = 1, MONOCHROME = 2 };
 
 enum class HeifPixelFormat {
     UNDEFINED = 255,

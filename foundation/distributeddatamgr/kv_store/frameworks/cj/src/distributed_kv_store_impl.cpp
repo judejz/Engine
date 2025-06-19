@@ -64,7 +64,7 @@ static CArrByte VectorToByteArray(std::vector<uint8_t> bytes)
 {
     uint8_t* head = static_cast<uint8_t*>(malloc(bytes.size() * sizeof(uint8_t)));
     if (head == nullptr) {
-        return CArrByte{};
+        return CArrByte {};
     }
     for (unsigned long i = 0; i < bytes.size(); i++) {
         head[i] = bytes[i];
@@ -80,7 +80,7 @@ static ValueType KVValueToValueType(const DistributedKv::Blob& blob)
     // number 2 means: valid Blob must have more than 2 bytes.
     if (data.size() < 1) {
         LOGI("Blob have no data!");
-        return {0};
+        return { 0 };
     }
     // number 1 means: skip the first byte, byte[0] is real data type.
     std::vector<uint8_t> real(data.begin() + 1, data.end());
@@ -113,13 +113,13 @@ static ValueType KVValueToValueType(const DistributedKv::Blob& blob)
     return v;
 }
 
-static void PushData(const ValueType &value, std::vector<uint8_t> &data, uint8_t tag)
+static void PushData(const ValueType& value, std::vector<uint8_t>& data, uint8_t tag)
 {
     switch (tag) {
         case INTEGER: {
             int32_t tmp = value.integer; // copy value, and make it available in stack space.
             uint32_t tmp32 = htobe32(*reinterpret_cast<uint32_t*>(&tmp));
-            uint8_t *res = reinterpret_cast<uint8_t*>(&tmp32);
+            uint8_t* res = reinterpret_cast<uint8_t*>(&tmp32);
             data.push_back(INTEGER);
             data.insert(data.end(), res, res + sizeof(int32_t) / sizeof(uint8_t));
             break;
@@ -127,7 +127,7 @@ static void PushData(const ValueType &value, std::vector<uint8_t> &data, uint8_t
         case FLOAT: {
             float tmp = value.flo; // copy value, and make it available in stack space.
             uint32_t tmp32 = htobe32(*reinterpret_cast<uint32_t*>(&tmp));
-            uint8_t *res = reinterpret_cast<uint8_t*>(&tmp32);
+            uint8_t* res = reinterpret_cast<uint8_t*>(&tmp32);
             data.push_back(FLOAT);
             data.insert(data.end(), res, res + sizeof(float) / sizeof(uint8_t));
             break;
@@ -135,7 +135,7 @@ static void PushData(const ValueType &value, std::vector<uint8_t> &data, uint8_t
         case DOUBLE: {
             double tmp = value.dou; // copy value, and make it available in stack space.
             uint64_t tmp64 = htobe64(*reinterpret_cast<uint64_t*>(&tmp));
-            uint8_t *res = reinterpret_cast<uint8_t*>(&tmp64);
+            uint8_t* res = reinterpret_cast<uint8_t*>(&tmp64);
             data.push_back(DOUBLE);
             data.insert(data.end(), res, res + sizeof(double) / sizeof(uint8_t));
             break;
@@ -145,7 +145,7 @@ static void PushData(const ValueType &value, std::vector<uint8_t> &data, uint8_t
     }
 }
 
-static DistributedKv::Value ValueTypeToKVValue(const ValueType &value)
+static DistributedKv::Value ValueTypeToKVValue(const ValueType& value)
 {
     std::vector<uint8_t> data;
     switch (value.tag) {
@@ -277,7 +277,7 @@ static CArrStr VectorAppIdToCArr(const std::vector<StoreId>& storeIdList)
     strArray.size = static_cast<int64_t>(storeIdList.size());
     strArray.head = static_cast<char**>(malloc(strArray.size * sizeof(char*)));
     if (strArray.head == nullptr) {
-        return CArrStr{0};
+        return CArrStr { 0 };
     }
     for (int64_t i = 0; i < strArray.size; i++) {
         strArray.head[i] = MallocCString(storeIdList[i].storeId);
@@ -293,7 +293,7 @@ CArrStr CJKVManager::GetAllKVStoreId(const char* appId, int32_t& errCode)
     Status status = kvDataManager_.GetAllKvStoreId(appIdBox, storeIdList);
     errCode = ConvertCJErrCode(status);
     if (errCode != 0) {
-        return CArrStr{0};
+        return CArrStr { 0 };
     }
     return VectorAppIdToCArr(storeIdList);
 }
@@ -318,21 +318,21 @@ void CJSingleKVStore::SetContextParam(std::shared_ptr<ContextParam> param)
     param_ = param;
 }
 
-int32_t CJSingleKVStore::Put(const std::string &key, const ValueType &value)
+int32_t CJSingleKVStore::Put(const std::string& key, const ValueType& value)
 {
     auto tempKey = DistributedKv::Key(key);
     Status status = kvStore_->Put(tempKey, ValueTypeToKVValue(value));
     return ConvertCJErrCode(status);
 }
 
-static Entry CEntryToEntry(const CEntry &cEntry)
+static Entry CEntryToEntry(const CEntry& cEntry)
 {
     std::string key = cEntry.key;
-    Entry entry = {DistributedKv::Key(key), ValueTypeToKVValue(cEntry.value)};
+    Entry entry = { DistributedKv::Key(key), ValueTypeToKVValue(cEntry.value) };
     return entry;
 }
 
-static std::vector<Entry> CArrayEntryToEntries(const CArrEntry &cArrEntry)
+static std::vector<Entry> CArrayEntryToEntries(const CArrEntry& cArrEntry)
 {
     std::vector<Entry> entrys;
     int64_t arrSize = cArrEntry.size;
@@ -344,20 +344,20 @@ static std::vector<Entry> CArrayEntryToEntries(const CArrEntry &cArrEntry)
     return entrys;
 }
 
-int32_t CJSingleKVStore::PutBatch(const CArrEntry &cArrEntry)
+int32_t CJSingleKVStore::PutBatch(const CArrEntry& cArrEntry)
 {
     Status status = kvStore_->PutBatch(CArrayEntryToEntries(cArrEntry));
     return ConvertCJErrCode(status);
 }
 
-int32_t CJSingleKVStore::Delete(const std::string &key)
+int32_t CJSingleKVStore::Delete(const std::string& key)
 {
     auto tempKey = DistributedKv::Key(key);
     Status status = kvStore_->Delete(tempKey);
     return ConvertCJErrCode(status);
 }
 
-static std::vector<Key> CArrStrToVectorKey(const CArrStr &cArrStr)
+static std::vector<Key> CArrStrToVectorKey(const CArrStr& cArrStr)
 {
     std::vector<Key> keys;
     int64_t size = cArrStr.size;
@@ -368,31 +368,31 @@ static std::vector<Key> CArrStrToVectorKey(const CArrStr &cArrStr)
     return keys;
 }
 
-int32_t CJSingleKVStore::DeleteBatch(const CArrStr &cArrStr)
+int32_t CJSingleKVStore::DeleteBatch(const CArrStr& cArrStr)
 {
     Status status = kvStore_->DeleteBatch(CArrStrToVectorKey(cArrStr));
     return ConvertCJErrCode(status);
 }
 
-ValueType CJSingleKVStore::Get(const std::string &key, int32_t& errCode)
+ValueType CJSingleKVStore::Get(const std::string& key, int32_t& errCode)
 {
     auto s_key = DistributedKv::Key(key);
     OHOS::DistributedKv::Value value;
     Status status = kvStore_->Get(key, value);
     errCode = ConvertCJErrCode(status);
     if (errCode != 0) {
-        return ValueType{0};
+        return ValueType { 0 };
     }
     return KVValueToValueType(value);
 }
 
-int32_t CJSingleKVStore::Backup(const std::string &file)
+int32_t CJSingleKVStore::Backup(const std::string& file)
 {
     Status status = kvStore_->Backup(file, param_->baseDir);
     return ConvertCJErrCode(status);
 }
 
-int32_t CJSingleKVStore::Restore(const std::string &file)
+int32_t CJSingleKVStore::Restore(const std::string& file)
 {
     Status status = kvStore_->Restore(file, param_->baseDir);
     return ConvertCJErrCode(status);
@@ -441,12 +441,9 @@ static std::string GetDeviceKey(const std::string& deviceId, const std::string& 
     return oss.str();
 }
 
-CJDeviceKVStore::CJDeviceKVStore(const std::string& storeId)
-    : CJSingleKVStore(storeId)
-{
-}
+CJDeviceKVStore::CJDeviceKVStore(const std::string& storeId) : CJSingleKVStore(storeId) {}
 
-ValueType CJDeviceKVStore::Get(const std::string &deviceId, const std::string &key, int32_t& errCode)
+ValueType CJDeviceKVStore::Get(const std::string& deviceId, const std::string& key, int32_t& errCode)
 {
     std::string deviceKey = GetDeviceKey(deviceId, key);
     auto s_key = DistributedKv::Key(deviceKey);
@@ -454,7 +451,7 @@ ValueType CJDeviceKVStore::Get(const std::string &deviceId, const std::string &k
     Status status = GetKvStorePtr()->Get(key, value);
     errCode = ConvertCJErrCode(status);
     if (errCode != 0) {
-        return ValueType{0};
+        return ValueType { 0 };
     }
     return KVValueToValueType(value);
 }
@@ -465,21 +462,21 @@ CArrEntry CJDeviceKVStore::GetEntriesByDataQuery(DistributedKVStore::DataQuery d
     Status status = GetKvStorePtr()->GetEntries(dataQuery, entries);
     errCode = ConvertCJErrCode(status);
     if (errCode != 0) {
-        return CArrEntry{};
+        return CArrEntry {};
     }
-    CEntry *cEntries = static_cast<CEntry*>(malloc(entries.size() * sizeof(CEntry)));
+    CEntry* cEntries = static_cast<CEntry*>(malloc(entries.size() * sizeof(CEntry)));
     if (cEntries == nullptr) {
         errCode = -1;
-        return CArrEntry{};
+        return CArrEntry {};
     }
     for (size_t i = 0; i < entries.size(); i++) {
         cEntries[i].key = MallocCString(entries[i].key.ToString());
         cEntries[i].value = KVValueToValueType(entries[i].value);
     }
-    return CArrEntry{.head = cEntries, .size = int64_t(entries.size())};
+    return CArrEntry { .head = cEntries, .size = int64_t(entries.size()) };
 }
 
-CArrEntry CJDeviceKVStore::GetEntries(const std::string &deviceId, const std::string &keyPrefix, int32_t& errCode)
+CArrEntry CJDeviceKVStore::GetEntries(const std::string& deviceId, const std::string& keyPrefix, int32_t& errCode)
 {
     DistributedKVStore::DataQuery dataQuery;
     dataQuery.KeyPrefix(keyPrefix);
@@ -488,7 +485,7 @@ CArrEntry CJDeviceKVStore::GetEntries(const std::string &deviceId, const std::st
     return GetEntriesByDataQuery(dataQuery, errCode);
 }
 
-CArrEntry CJDeviceKVStore::GetEntries(const std::string &deviceId, OHOS::sptr<CQuery> query, int32_t& errCode)
+CArrEntry CJDeviceKVStore::GetEntries(const std::string& deviceId, OHOS::sptr<CQuery> query, int32_t& errCode)
 {
     DistributedKVStore::DataQuery dataQuery = query->GetDataQuery();
     dataQuery.DeviceId(deviceId);
@@ -496,7 +493,7 @@ CArrEntry CJDeviceKVStore::GetEntries(const std::string &deviceId, OHOS::sptr<CQ
     return GetEntriesByDataQuery(dataQuery, errCode);
 }
 
-int64_t CJDeviceKVStore::GetResultSet(const std::string &deviceId, const std::string &keyPrefix, int32_t& errCode)
+int64_t CJDeviceKVStore::GetResultSet(const std::string& deviceId, const std::string& keyPrefix, int32_t& errCode)
 {
     DistributedKVStore::DataQuery dataQuery;
     dataQuery.KeyPrefix(keyPrefix);
@@ -516,7 +513,7 @@ int64_t CJDeviceKVStore::GetResultSet(const std::string &deviceId, const std::st
     return nativeCKvStoreResultSet->GetID();
 }
 
-int64_t CJDeviceKVStore::GetResultSetQuery(const std::string &deviceId, OHOS::sptr<CQuery> query, int32_t& errCode)
+int64_t CJDeviceKVStore::GetResultSetQuery(const std::string& deviceId, OHOS::sptr<CQuery> query, int32_t& errCode)
 {
     DistributedKVStore::DataQuery dataQuery = query->GetDataQuery();
     dataQuery.DeviceId(deviceId);
@@ -535,7 +532,7 @@ int64_t CJDeviceKVStore::GetResultSetQuery(const std::string &deviceId, OHOS::sp
     return nativeCKvStoreResultSet->GetID();
 }
 
-int32_t CJDeviceKVStore::GetResultSize(const std::string &deviceId, OHOS::sptr<CQuery> query, int32_t& errCode)
+int32_t CJDeviceKVStore::GetResultSize(const std::string& deviceId, OHOS::sptr<CQuery> query, int32_t& errCode)
 {
     DistributedKVStore::DataQuery dataQuery = query->GetDataQuery();
     dataQuery.DeviceId(deviceId);
@@ -571,7 +568,7 @@ void CQuery::Reset()
     query_.Reset();
 }
 
-void CQuery::EqualTo(const std::string &field, ValueType &value)
+void CQuery::EqualTo(const std::string& field, ValueType& value)
 {
     switch (value.tag) {
         case STRING: {
@@ -599,4 +596,4 @@ void CQuery::EqualTo(const std::string &field, ValueType &value)
         }
     }
 }
-}
+} // namespace OHOS::DistributedKVStore

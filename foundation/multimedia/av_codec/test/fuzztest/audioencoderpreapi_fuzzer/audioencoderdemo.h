@@ -32,8 +32,8 @@ namespace AudioEncDemoAuto {
 extern void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData);
 extern void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData);
 extern void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData);
-extern void OnOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data,
-    OH_AVCodecBufferAttr* attr, void* userData);
+extern void OnOutputBufferAvailable(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData);
 
 enum AudioFormatType : int32_t {
     TYPE_OPUS = 0,
@@ -63,7 +63,7 @@ public:
     AEncDemoAuto();
     virtual ~AEncDemoAuto();
 
-    bool RunCase(const uint8_t *data, size_t size);
+    bool RunCase(const uint8_t* data, size_t size);
 
     OH_AVCodec* CreateByMime(const char* mime);
 
@@ -97,6 +97,7 @@ public:
 
     void HandleEOS(const uint32_t& index);
     bool InitFile(std::string inputFile);
+
 private:
     void ClearQueue();
     int32_t CreateEnd();
@@ -109,7 +110,7 @@ private:
     void InputFunc();
     void OutputFunc();
     void HandleInputEOS(const uint32_t index);
-    void Setformat(OH_AVFormat *format);
+    void Setformat(OH_AVFormat* format);
     int32_t HandleNormalInput(const uint32_t& index, const int64_t pts, const size_t size);
 
     std::atomic<bool> isRunning_ = false;

@@ -33,8 +33,8 @@ class KeyEventInputSubscribeManager final {
 public:
     class SubscribeKeyEventInfo {
     public:
-        SubscribeKeyEventInfo(std::shared_ptr<KeyOption> keyOption,
-            std::function<void(std::shared_ptr<KeyEvent>)> callback);
+        SubscribeKeyEventInfo(
+            std::shared_ptr<KeyOption> keyOption, std::function<void(std::shared_ptr<KeyEvent>)> callback);
         ~SubscribeKeyEventInfo() = default;
 
         int32_t GetSubscribeId() const
@@ -52,7 +52,7 @@ public:
             return callback_;
         }
 
-        bool operator<(const SubscribeKeyEventInfo &other) const;
+        bool operator<(const SubscribeKeyEventInfo& other) const;
 
     private:
         std::shared_ptr<KeyOption> keyOption_ { nullptr };
@@ -63,8 +63,8 @@ public:
 public:
     DISALLOW_MOVE(KeyEventInputSubscribeManager);
 
-    int32_t SubscribeKeyEvent(std::shared_ptr<KeyOption> keyOption,
-        std::function<void(std::shared_ptr<KeyEvent>)> callback);
+    int32_t SubscribeKeyEvent(
+        std::shared_ptr<KeyOption> keyOption, std::function<void(std::shared_ptr<KeyEvent>)> callback);
     int32_t UnsubscribeKeyEvent(int32_t subscribeId);
 
     int32_t OnSubscribeKeyEventCallback(std::shared_ptr<KeyEvent> event, int32_t subscribeId);

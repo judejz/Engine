@@ -44,15 +44,16 @@ public:
     EGLBoolean IsEGLContextInCurrentThread(EGLDisplay display, EGLContext context);
 
 private:
-    EglManager() : EGLDisplay_(EGL_NO_DISPLAY), EGLConfig_(nullptr), EGLContext_(EGL_NO_CONTEXT),
-        currentSurface_(nullptr) {}
+    EglManager()
+        : EGLDisplay_(EGL_NO_DISPLAY), EGLConfig_(nullptr), EGLContext_(EGL_NO_CONTEXT), currentSurface_(nullptr)
+    {}
     EglManager(const EglManager&) = delete;
     EglManager& operator=(const EglManager&) = delete;
     EGLDisplay EGLDisplay_;
     EGLConfig EGLConfig_;
     EGLContext EGLContext_;
     EGLSurface currentSurface_;
-    NativeWindow *EGLWindow_ = nullptr;
+    NativeWindow* EGLWindow_ = nullptr;
     bool initialized_ = false;
     int EGLWidth_ = 0;
     int EGLHeight_ = 0;

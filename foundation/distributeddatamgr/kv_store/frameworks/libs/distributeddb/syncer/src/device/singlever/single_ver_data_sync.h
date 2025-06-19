@@ -29,7 +29,7 @@
 #include "version.h"
 
 namespace DistributedDB {
-using SendDataItem = SingleVerKvEntry *;
+using SendDataItem = SingleVerKvEntry*;
 struct ReSendInfo {
     Timestamp start = 0;
     Timestamp end = 0;
@@ -62,58 +62,58 @@ public:
 
     DISABLE_COPY_ASSIGN_MOVE(SingleVerDataSync);
 
-    int Initialize(ISyncInterface *inStorage, ICommunicator *inCommunicateHandle,
-        const std::shared_ptr<Metadata> &inMetadata, const std::string &deviceId);
+    int Initialize(ISyncInterface* inStorage, ICommunicator* inCommunicateHandle,
+        const std::shared_ptr<Metadata>& inMetadata, const std::string& deviceId);
 
-    int SyncStart(int mode, SingleVerSyncTaskContext *context);
+    int SyncStart(int mode, SingleVerSyncTaskContext* context);
 
-    int TryContinueSync(SingleVerSyncTaskContext *context, const Message *message);
+    int TryContinueSync(SingleVerSyncTaskContext* context, const Message* message);
 
     void ClearSyncStatus();
 
-    int PushStart(SingleVerSyncTaskContext *context);
+    int PushStart(SingleVerSyncTaskContext* context);
 
-    int PushPullStart(SingleVerSyncTaskContext *context);
+    int PushPullStart(SingleVerSyncTaskContext* context);
 
-    int PullRequestStart(SingleVerSyncTaskContext *context);
+    int PullRequestStart(SingleVerSyncTaskContext* context);
 
-    int PullResponseStart(SingleVerSyncTaskContext *context);
+    int PullResponseStart(SingleVerSyncTaskContext* context);
 
-    int DataRequestRecv(SingleVerSyncTaskContext *context, const Message *message, WaterMark &pullEndWatermark);
+    int DataRequestRecv(SingleVerSyncTaskContext* context, const Message* message, WaterMark& pullEndWatermark);
 
-    bool AckPacketIdCheck(const Message *message);
+    bool AckPacketIdCheck(const Message* message);
 
-    int AckRecv(SingleVerSyncTaskContext *context, const Message *message);
+    int AckRecv(SingleVerSyncTaskContext* context, const Message* message);
 
-    void SendSaveDataNotifyPacket(SingleVerSyncTaskContext *context, uint32_t pktVersion, uint32_t sessionId,
+    void SendSaveDataNotifyPacket(SingleVerSyncTaskContext* context, uint32_t pktVersion, uint32_t sessionId,
         uint32_t sequenceId, uint32_t inMsgId);
 
-    virtual int SendDataAck(SingleVerSyncTaskContext *context, const Message *message, int32_t recvCode,
-        WaterMark maxSendDataTime);
+    virtual int SendDataAck(
+        SingleVerSyncTaskContext* context, const Message* message, int32_t recvCode, WaterMark maxSendDataTime);
 
-    int CheckPermitSendData(int inMode, SingleVerSyncTaskContext *context);
+    int CheckPermitSendData(int inMode, SingleVerSyncTaskContext* context);
 
     std::string GetLabel() const;
 
     std::string GetDeviceId() const;
 
-    bool WaterMarkErrHandle(SyncType syncType, SingleVerSyncTaskContext *context, const Message *message);
+    bool WaterMarkErrHandle(SyncType syncType, SingleVerSyncTaskContext* context, const Message* message);
 
-    int ControlCmdStart(SingleVerSyncTaskContext *context);
+    int ControlCmdStart(SingleVerSyncTaskContext* context);
 
-    int ControlCmdRequestRecv(SingleVerSyncTaskContext *context, const Message *message);
+    int ControlCmdRequestRecv(SingleVerSyncTaskContext* context, const Message* message);
 
-    int ControlCmdAckRecv(SingleVerSyncTaskContext *context, const Message *message);
+    int ControlCmdAckRecv(SingleVerSyncTaskContext* context, const Message* message);
 
-    void PutDataMsg(Message *message);
+    void PutDataMsg(Message* message);
 
-    Message *MoveNextDataMsg(SingleVerSyncTaskContext *context, bool &isNeedHandle, bool &isNeedContinue);
+    Message* MoveNextDataMsg(SingleVerSyncTaskContext* context, bool& isNeedHandle, bool& isNeedContinue);
 
     bool IsNeedReloadQueue();
 
-    void SendFinishedDataAck(SingleVerSyncTaskContext *context, const Message *message);
+    void SendFinishedDataAck(SingleVerSyncTaskContext* context, const Message* message);
 
-    void ScheduleInfoHandle(bool isNeedHandleStatus, bool isNeedClearMap, const Message *message);
+    void ScheduleInfoHandle(bool isNeedHandleStatus, bool isNeedClearMap, const Message* message);
 
     void ClearDataMsg();
 
@@ -124,132 +124,130 @@ protected:
     static const int WATER_MARK_INVALID = 0xbb;
     static const int MTU_SIZE = 28311552; // 27MB
 
-    void ResetSyncStatus(int inMode, SingleVerSyncTaskContext *context);
+    void ResetSyncStatus(int inMode, SingleVerSyncTaskContext* context);
 
-    int InnerSyncStart(SingleVerSyncTaskContext *context);
+    int InnerSyncStart(SingleVerSyncTaskContext* context);
 
     void InnerClearSyncStatus();
 
-    int ReSendData(SingleVerSyncTaskContext *context);
+    int ReSendData(SingleVerSyncTaskContext* context);
 
-    int32_t ReSend(SingleVerSyncTaskContext *context, DataSyncReSendInfo reSendInfo);
+    int32_t ReSend(SingleVerSyncTaskContext* context, DataSyncReSendInfo reSendInfo);
 
     void SetSessionEndTimestamp(Timestamp end);
 
     Timestamp GetSessionEndTimestamp() const;
 
-    void FillDataRequestPacket(DataRequestPacket *packet, SingleVerSyncTaskContext *context,
-        SyncEntry &syncData, int sendCode, int mode);
+    void FillDataRequestPacket(
+        DataRequestPacket* packet, SingleVerSyncTaskContext* context, SyncEntry& syncData, int sendCode, int mode);
 
-    int RequestStart(SingleVerSyncTaskContext *context, int mode);
+    int RequestStart(SingleVerSyncTaskContext* context, int mode);
 
-    SyncTimeRange GetSyncDataTimeRange(SyncType syncType, SingleVerSyncTaskContext *context,
-        const std::vector<SendDataItem> &inData, UpdateWaterMark &isUpdate);
+    SyncTimeRange GetSyncDataTimeRange(SyncType syncType, SingleVerSyncTaskContext* context,
+        const std::vector<SendDataItem>& inData, UpdateWaterMark& isUpdate);
 
-    int GetDataWithPerformanceRecord(SingleVerSyncTaskContext *context, std::vector<SendDataItem> &outData,
-        size_t packetSize);
+    int GetDataWithPerformanceRecord(
+        SingleVerSyncTaskContext* context, std::vector<SendDataItem>& outData, size_t packetSize);
 
-    int GetData(SingleVerSyncTaskContext *context, size_t packetSize, std::vector<SendDataItem> &outData);
+    int GetData(SingleVerSyncTaskContext* context, size_t packetSize, std::vector<SendDataItem>& outData);
 
-    int GetMatchData(SingleVerSyncTaskContext *context, SyncEntry &syncOutData);
+    int GetMatchData(SingleVerSyncTaskContext* context, SyncEntry& syncOutData);
 
-    int Send(SingleVerSyncTaskContext *context, const Message *message, const CommErrHandler &handler,
-        uint32_t packetLen);
+    int Send(
+        SingleVerSyncTaskContext* context, const Message* message, const CommErrHandler& handler, uint32_t packetLen);
 
-    int GetUnsyncData(SingleVerSyncTaskContext *context, std::vector<SendDataItem> &outData, size_t packetSize);
-    int GetUnsyncData(SingleVerSyncTaskContext *context, std::vector<SendDataItem> &outData,
-        DataSizeSpecInfo syncDataSizeInfo, SyncTimeRange &waterMarkInfo);
+    int GetUnsyncData(SingleVerSyncTaskContext* context, std::vector<SendDataItem>& outData, size_t packetSize);
+    int GetUnsyncData(SingleVerSyncTaskContext* context, std::vector<SendDataItem>& outData,
+        DataSizeSpecInfo syncDataSizeInfo, SyncTimeRange& waterMarkInfo);
 
-    int GetNextUnsyncData(SingleVerSyncTaskContext *context, std::vector<SendDataItem> &outData, size_t packetSize);
+    int GetNextUnsyncData(SingleVerSyncTaskContext* context, std::vector<SendDataItem>& outData, size_t packetSize);
 
-    int SaveData(const SingleVerSyncTaskContext *context, const std::vector<SendDataItem> &inData, SyncType curType,
-        const QuerySyncObject &query);
+    int SaveData(const SingleVerSyncTaskContext* context, const std::vector<SendDataItem>& inData, SyncType curType,
+        const QuerySyncObject& query);
 
-    int SaveLocalWaterMark(SyncType syncType, const SingleVerSyncTaskContext *context,
-        SyncTimeRange dataTimeRange, bool isCheckBeforUpdate = false) const;
+    int SaveLocalWaterMark(SyncType syncType, const SingleVerSyncTaskContext* context, SyncTimeRange dataTimeRange,
+        bool isCheckBeforUpdate = false) const;
 
-    void GetLocalWaterMark(SyncType syncType, const std::string &queryIdentify, const SingleVerSyncTaskContext *context,
-        WaterMark &waterMark) const;
+    void GetLocalWaterMark(SyncType syncType, const std::string& queryIdentify, const SingleVerSyncTaskContext* context,
+        WaterMark& waterMark) const;
 
-    void GetPeerWaterMark(SyncType syncType, const std::string &queryIdentify, const DeviceID &deviceId,
-        WaterMark &waterMark) const;
+    void GetPeerWaterMark(
+        SyncType syncType, const std::string& queryIdentify, const DeviceID& deviceId, WaterMark& waterMark) const;
 
-    void GetPeerDeleteSyncWaterMark(const DeviceID &deviceId, WaterMark &waterMark);
+    void GetPeerDeleteSyncWaterMark(const DeviceID& deviceId, WaterMark& waterMark);
 
-    void GetLocalDeleteSyncWaterMark(const SingleVerSyncTaskContext *context, WaterMark &waterMark) const;
+    void GetLocalDeleteSyncWaterMark(const SingleVerSyncTaskContext* context, WaterMark& waterMark) const;
 
-    int RemoveDeviceDataHandle(SingleVerSyncTaskContext *context, const Message *message, WaterMark maxSendDataTime);
+    int RemoveDeviceDataHandle(SingleVerSyncTaskContext* context, const Message* message, WaterMark maxSendDataTime);
 
-    int DealRemoveDeviceDataByAck(SingleVerSyncTaskContext *context, WaterMark ackWaterMark,
-        const std::vector<uint64_t> &reserved);
+    int DealRemoveDeviceDataByAck(
+        SingleVerSyncTaskContext* context, WaterMark ackWaterMark, const std::vector<uint64_t>& reserved);
 
-    int SendDataPacket(SyncType syncType, DataRequestPacket *packet, SingleVerSyncTaskContext *context);
+    int SendDataPacket(SyncType syncType, DataRequestPacket* packet, SingleVerSyncTaskContext* context);
 
-    void UpdateQueryPeerWaterMark(SyncType syncType, const std::string &queryId, const SyncTimeRange &dataTime,
-        const SingleVerSyncTaskContext *context, UpdateWaterMark isUpdateWaterMark);
+    void UpdateQueryPeerWaterMark(SyncType syncType, const std::string& queryId, const SyncTimeRange& dataTime,
+        const SingleVerSyncTaskContext* context, UpdateWaterMark isUpdateWaterMark);
 
-    void UpdatePeerWaterMark(SyncType syncType, const std::string &queryId, const SingleVerSyncTaskContext *context,
+    void UpdatePeerWaterMark(SyncType syncType, const std::string& queryId, const SingleVerSyncTaskContext* context,
         WaterMark peerWatermark, WaterMark peerDeletedWatermark);
 
     std::string GetLocalDeviceName();
 
-    int DoAbilitySyncIfNeed(SingleVerSyncTaskContext *context, const Message *message, bool isControlMsg = false);
+    int DoAbilitySyncIfNeed(SingleVerSyncTaskContext* context, const Message* message, bool isControlMsg = false);
 
-    int DataRequestRecvPre(SingleVerSyncTaskContext *context, const Message *message);
+    int DataRequestRecvPre(SingleVerSyncTaskContext* context, const Message* message);
 
-    void GetPullEndWatermark(const SingleVerSyncTaskContext *context, const DataRequestPacket *packet,
-        WaterMark &pullEndWatermark) const;
+    void GetPullEndWatermark(
+        const SingleVerSyncTaskContext* context, const DataRequestPacket* packet, WaterMark& pullEndWatermark) const;
 
-    int DealWaterMarkException(SingleVerSyncTaskContext *context, WaterMark ackWaterMark,
-        const std::vector<uint64_t> &reserved);
+    int DealWaterMarkException(
+        SingleVerSyncTaskContext* context, WaterMark ackWaterMark, const std::vector<uint64_t>& reserved);
 
-    int RunPermissionCheck(SingleVerSyncTaskContext *context, const Message *message,
-        const DataRequestPacket *packet);
+    int RunPermissionCheck(SingleVerSyncTaskContext* context, const Message* message, const DataRequestPacket* packet);
 
-    void SendResetWatchDogPacket(SingleVerSyncTaskContext *context, uint32_t packetLen);
+    void SendResetWatchDogPacket(SingleVerSyncTaskContext* context, uint32_t packetLen);
 
-    int SendReSendPacket(DataRequestPacket *packet, SingleVerSyncTaskContext *context,
-        uint32_t sessionId, uint32_t sequenceId);
+    int SendReSendPacket(
+        DataRequestPacket* packet, SingleVerSyncTaskContext* context, uint32_t sessionId, uint32_t sequenceId);
 
-    int SendPullResponseDataPkt(int ackCode, SyncEntry &syncOutData, SingleVerSyncTaskContext *context);
+    int SendPullResponseDataPkt(int ackCode, SyncEntry& syncOutData, SingleVerSyncTaskContext* context);
 
-    int CheckSchemaStrategy(SingleVerSyncTaskContext *context, const Message *message);
+    int CheckSchemaStrategy(SingleVerSyncTaskContext* context, const Message* message);
 
     void RemotePushFinished(int sendCode, int inMode, uint32_t msgSessionId, uint32_t contextSessionId);
 
-    void SetAckPacket(DataAckPacket &ackPacket, SingleVerSyncTaskContext *context, const DataRequestPacket *packet,
+    void SetAckPacket(DataAckPacket& ackPacket, SingleVerSyncTaskContext* context, const DataRequestPacket* packet,
         int32_t recvCode, WaterMark maxSendDataTime);
 
-    int GetReSendData(SyncEntry &syncData, SingleVerSyncTaskContext *context,
-        DataSyncReSendInfo reSendInfo);
+    int GetReSendData(SyncEntry& syncData, SingleVerSyncTaskContext* context, DataSyncReSendInfo reSendInfo);
 
-    virtual int RemoveDeviceDataIfNeed(SingleVerSyncTaskContext *context);
+    virtual int RemoveDeviceDataIfNeed(SingleVerSyncTaskContext* context);
 
-    virtual void UpdateSendInfo(SyncTimeRange dataTimeRange, SingleVerSyncTaskContext *context);
+    virtual void UpdateSendInfo(SyncTimeRange dataTimeRange, SingleVerSyncTaskContext* context);
 
-    void FillRequestReSendPacket(const SingleVerSyncTaskContext *context, DataRequestPacket *packet,
-        DataSyncReSendInfo reSendInfo, SyncEntry &syncData, int sendCode);
+    void FillRequestReSendPacket(const SingleVerSyncTaskContext* context, DataRequestPacket* packet,
+        DataSyncReSendInfo reSendInfo, SyncEntry& syncData, int sendCode);
 
     void UpdateMtuSize();
 
     DataSizeSpecInfo GetDataSizeSpecInfo(size_t packetSize);
 
-    int InterceptData(SyncEntry &syncEntry);
+    int InterceptData(SyncEntry& syncEntry);
 
-    int ControlCmdStartCheck(SingleVerSyncTaskContext *context);
+    int ControlCmdStartCheck(SingleVerSyncTaskContext* context);
 
-    int SendControlPacket(ControlRequestPacket *packet, SingleVerSyncTaskContext *context);
+    int SendControlPacket(ControlRequestPacket* packet, SingleVerSyncTaskContext* context);
 
-    int ControlCmdRequestRecvPre(SingleVerSyncTaskContext *context, const Message *message);
-    int SubscribeRequestRecvPre(SingleVerSyncTaskContext *context, const SubscribeRequest *packet,
-        const Message *message);
-    int SubscribeRequestRecv(SingleVerSyncTaskContext *context, const Message *message);
-    int UnsubscribeRequestRecv(SingleVerSyncTaskContext *context, const Message *message);
-    int SendControlAck(SingleVerSyncTaskContext *context, const Message *message, int32_t recvCode,
-        uint32_t controlCmdType, const CommErrHandler &handler = nullptr);
-    int QuerySyncCheck(SingleVerSyncTaskContext *context);
+    int ControlCmdRequestRecvPre(SingleVerSyncTaskContext* context, const Message* message);
+    int SubscribeRequestRecvPre(
+        SingleVerSyncTaskContext* context, const SubscribeRequest* packet, const Message* message);
+    int SubscribeRequestRecv(SingleVerSyncTaskContext* context, const Message* message);
+    int UnsubscribeRequestRecv(SingleVerSyncTaskContext* context, const Message* message);
+    int SendControlAck(SingleVerSyncTaskContext* context, const Message* message, int32_t recvCode,
+        uint32_t controlCmdType, const CommErrHandler& handler = nullptr);
+    int QuerySyncCheck(SingleVerSyncTaskContext* context);
 
-    void RemoveSubscribeIfNeed(const std::string &queryId, const std::shared_ptr<SubscribeManager> &subscribeManager);
+    void RemoveSubscribeIfNeed(const std::string& queryId, const std::shared_ptr<SubscribeManager>& subscribeManager);
 
     uint32_t mtuSize_;
     SyncGenericInterface* storage_;
@@ -279,6 +277,6 @@ protected:
     std::mutex removeDeviceDataLock_;
     std::mutex unsubscribeLock_;
 };
-}  // namespace DistributedDB
+} // namespace DistributedDB
 
 #endif // SINGLE_VER_DATA_SYNC_NEW_H

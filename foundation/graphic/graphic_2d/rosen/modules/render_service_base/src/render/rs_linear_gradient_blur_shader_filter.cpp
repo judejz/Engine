@@ -16,7 +16,6 @@
 
 #include "src/core/SkOpts.h"
 
-
 namespace OHOS {
 namespace Rosen {
 RSLinearGradientBlurShaderFilter::RSLinearGradientBlurShaderFilter(
@@ -36,8 +35,8 @@ RSLinearGradientBlurShaderFilter::~RSLinearGradientBlurShaderFilter() = default;
 void RSLinearGradientBlurShaderFilter::GenerateGEVisualEffect(
     std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer)
 {
-    auto gelinearGradientBlurFilter = std::make_shared<Drawing::GEVisualEffect>(
-        "LINEAR_GRADIENT_BLUR", Drawing::DrawingPaintType::BRUSH);
+    auto gelinearGradientBlurFilter =
+        std::make_shared<Drawing::GEVisualEffect>("LINEAR_GRADIENT_BLUR", Drawing::DrawingPaintType::BRUSH);
     gelinearGradientBlurFilter->SetParam("BLURRADIUS", linearGradientBlurPara_->blurRadius_);
     gelinearGradientBlurFilter->SetParam("GEOWIDTH", geoWidth_);
     gelinearGradientBlurFilter->SetParam("GEOHEIGHT", geoHeight_);

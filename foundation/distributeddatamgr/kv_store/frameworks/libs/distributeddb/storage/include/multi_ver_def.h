@@ -34,8 +34,8 @@ struct MultiVerCommitNode {
     std::vector<uint8_t> leftParent;
     std::vector<uint8_t> rightParent;
     uint64_t timestamp = 0;
-    uint64_t version = 0; // version for storage
-    uint64_t isLocal = 0; // merge node or native node
+    uint64_t version = 0;   // version for storage
+    uint64_t isLocal = 0;   // merge node or native node
     std::string deviceInfo; // device name
 };
 
@@ -75,6 +75,6 @@ enum class MultiVerDataType {
     NATIVE_TYPE,
     ALL_TYPE,
 };
-}
+} // namespace DistributedDB
 
 #endif // MULTI_VER_DEF_H

@@ -24,15 +24,15 @@
 
 namespace DistributedDB {
 namespace {
-    const char *g_deleteField = CloudDbConstant::DELETE_FIELD;
-    const char *g_gidField = CloudDbConstant::GID_FIELD;
-    const char *g_cursorField = CloudDbConstant::CURSOR_FIELD;
-    const char *g_modifiedField = CloudDbConstant::MODIFY_FIELD;
-    const char *g_queryField = CloudDbConstant::QUERY_FIELD;
-}
+const char* g_deleteField = CloudDbConstant::DELETE_FIELD;
+const char* g_gidField = CloudDbConstant::GID_FIELD;
+const char* g_cursorField = CloudDbConstant::CURSOR_FIELD;
+const char* g_modifiedField = CloudDbConstant::MODIFY_FIELD;
+const char* g_queryField = CloudDbConstant::QUERY_FIELD;
+} // namespace
 
-DBStatus VirtualCloudDb::BatchInsert(const std::string &tableName, std::vector<VBucket> &&record,
-    std::vector<VBucket> &extend)
+DBStatus VirtualCloudDb::BatchInsert(
+    const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend)
 {
     if (cloudError_) {
         return DB_ERROR;
@@ -68,8 +68,8 @@ DBStatus VirtualCloudDb::BatchInsert(const std::string &tableName, std::vector<V
     return OK;
 }
 
-DBStatus VirtualCloudDb::InnerBatchInsert(const std::string &tableName, std::vector<VBucket> &&record,
-    std::vector<VBucket> &extend)
+DBStatus VirtualCloudDb::InnerBatchInsert(
+    const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend)
 {
     DBStatus res = OK;
     for (size_t i = 0; i < record.size(); ++i) {
@@ -98,18 +98,15 @@ DBStatus VirtualCloudDb::InnerBatchInsert(const std::string &tableName, std::vec
         if (forkUploadFunc_) {
             forkUploadFunc_(tableName, extend[i]);
         }
-        CloudData cloudData = {
-            .record = std::move(record[i]),
-            .extend = extend[i]
-        };
+        CloudData cloudData = { .record = std::move(record[i]), .extend = extend[i] };
         cloudData_[tableName].push_back(cloudData);
         auto gid = std::get<std::string>(extend[i][g_gidField]);
     }
     return res;
 }
 
-DBStatus VirtualCloudDb::BatchInsertWithGid(const std::string &tableName, std::vector<VBucket> &&record,
-    std::vector<VBucket> &extend)
+DBStatus VirtualCloudDb::BatchInsertWithGid(
+    const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend)
 {
     if (cloudError_) {
         return DB_ERROR;
@@ -135,10 +132,7 @@ DBStatus VirtualCloudDb::BatchInsertWithGid(const std::string &tableName, std::v
         if (forkUploadFunc_) {
             forkUploadFunc_(tableName, extend[i]);
         }
-        CloudData cloudData = {
-            .record = std::move(record[i]),
-            .extend = extend[i]
-        };
+        CloudData cloudData = { .record = std::move(record[i]), .extend = extend[i] };
         cloudData_[tableName].push_back(cloudData);
     }
     if (missingExtendCount_ > 0) {
@@ -156,8 +150,8 @@ DBStatus VirtualCloudDb::BatchInsertWithGid(const std::string &tableName, std::v
     return OK;
 }
 
-DBStatus VirtualCloudDb::BatchUpdate(const std::string &tableName, std::vector<VBucket> &&record,
-    std::vector<VBucket> &extend)
+DBStatus VirtualCloudDb::BatchUpdate(
+    const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend)
 {
     if (cloudError_) {
         return DB_ERROR;
@@ -168,7 +162,7 @@ DBStatus VirtualCloudDb::BatchUpdate(const std::string &tableName, std::vector<V
     return InnerUpdate(tableName, std::move(record), extend, false);
 }
 
-DBStatus VirtualCloudDb::BatchDelete(const std::string &tableName, std::vector<VBucket> &extend)
+DBStatus VirtualCloudDb::BatchDelete(const std::string& tableName, std::vector<VBucket>& extend)
 {
     if (cloudError_) {
         return DB_ERROR;
@@ -241,17 +235,17 @@ DBStatus VirtualCloudDb::Close()
     return OK;
 }
 
-std::pair<DBStatus, std::string> VirtualCloudDb::GetEmptyCursor(const std::string &tableName)
+std::pair<DBStatus, std::string> VirtualCloudDb::GetEmptyCursor(const std::string& tableName)
 {
     return { OK, "0" };
 }
 
-DBStatus VirtualCloudDb::DeleteByGid(const std::string &tableName, VBucket &extend)
+DBStatus VirtualCloudDb::DeleteByGid(const std::string& tableName, VBucket& extend)
 {
-    for (auto &tableData : cloudData_[tableName]) {
+    for (auto& tableData : cloudData_[tableName]) {
         if (std::get<std::string>(tableData.extend[g_gidField]) == std::get<std::string>(extend[g_gidField])) {
-            tableData.extend[g_modifiedField] = (int64_t)TimeHelper::GetSysCurrentTime() /
-                CloudDbConstant::TEN_THOUSAND;
+            tableData.extend[g_modifiedField] =
+                (int64_t)TimeHelper::GetSysCurrentTime() / CloudDbConstant::TEN_THOUSAND;
             tableData.extend[g_deleteField] = true;
             tableData.extend[g_cursorField] = std::to_string(currentCursor_++);
             LOGD("[VirtualCloudDb] DeleteByGid, gid %s", std::get<std::string>(extend[g_gidField]).c_str());
@@ -262,7 +256,7 @@ DBStatus VirtualCloudDb::DeleteByGid(const std::string &tableName, VBucket &exte
     return OK;
 }
 
-DBStatus VirtualCloudDb::Query(const std::string &tableName, VBucket &extend, std::vector<VBucket> &data)
+DBStatus VirtualCloudDb::Query(const std::string& tableName, VBucket& extend, std::vector<VBucket>& data)
 {
     LOGW("begin query %s", tableName.c_str());
     if (actionStatus_ != OK) {
@@ -305,8 +299,8 @@ DBStatus VirtualCloudDb::Query(const std::string &tableName, VBucket &extend, st
     return (data.empty() || data.size() < static_cast<size_t>(queryLimit_)) ? QUERY_END : OK;
 }
 
-void VirtualCloudDb::GetCloudData(const std::string &cursor, bool isIncreCursor, std::vector<CloudData> allData,
-    std::vector<VBucket> &data, VBucket &extend)
+void VirtualCloudDb::GetCloudData(const std::string& cursor, bool isIncreCursor, std::vector<CloudData> allData,
+    std::vector<VBucket>& data, VBucket& extend)
 {
     std::vector<QueryNode> queryNodes;
     auto it = extend.find(g_queryField);
@@ -315,7 +309,7 @@ void VirtualCloudDb::GetCloudData(const std::string &cursor, bool isIncreCursor,
         DBStatus status = OK;
         queryNodes = RelationalStoreManager::ParserQueryNodes(bytes, status);
     }
-    for (auto &tableData : allData) {
+    for (auto& tableData : allData) {
         std::string srcCursor = std::get<std::string>(tableData.extend[g_cursorField]);
         if ((!isIncreCursor && std::stol(srcCursor) > std::stol(cursor)) || isIncreCursor) {
             if ((!queryNodes.empty()) && (!IsCloudGidMatching(queryNodes, tableData.extend)) &&
@@ -323,7 +317,7 @@ void VirtualCloudDb::GetCloudData(const std::string &cursor, bool isIncreCursor,
                 continue;
             }
             VBucket bucket = tableData.record;
-            for (const auto &ex: tableData.extend) {
+            for (const auto& ex : tableData.extend) {
                 bucket.insert(ex);
             }
             data.push_back(std::move(bucket));
@@ -337,12 +331,12 @@ void VirtualCloudDb::GetCloudData(const std::string &cursor, bool isIncreCursor,
     }
 }
 
-bool VirtualCloudDb::IsPrimaryKeyMatching(const std::vector<QueryNode> &queryNodes, VBucket &record)
+bool VirtualCloudDb::IsPrimaryKeyMatching(const std::vector<QueryNode>& queryNodes, VBucket& record)
 {
     if (record.empty()) {
         return false;
     }
-    for (const auto &queryNode : queryNodes) {
+    for (const auto& queryNode : queryNodes) {
         if ((queryNode.type == QueryNodeType::IN) && (queryNode.fieldName != g_gidField)) {
             if (IsPrimaryKeyMatchingInner(queryNode, record)) {
                 return true;
@@ -352,9 +346,9 @@ bool VirtualCloudDb::IsPrimaryKeyMatching(const std::vector<QueryNode> &queryNod
     return false;
 }
 
-bool VirtualCloudDb::IsPrimaryKeyMatchingInner(const QueryNode &queryNode, VBucket &record)
+bool VirtualCloudDb::IsPrimaryKeyMatchingInner(const QueryNode& queryNode, VBucket& record)
 {
-    for (const auto &value : queryNode.fieldValue) {
+    for (const auto& value : queryNode.fieldValue) {
         size_t type = record[queryNode.fieldName].index();
         switch (type) {
             case TYPE_INDEX<std::string>: {
@@ -382,9 +376,9 @@ bool VirtualCloudDb::IsPrimaryKeyMatchingInner(const QueryNode &queryNode, VBuck
     return false;
 }
 
-bool VirtualCloudDb::IsCloudGidMatching(const std::vector<QueryNode> &queryNodes, VBucket &extend)
+bool VirtualCloudDb::IsCloudGidMatching(const std::vector<QueryNode>& queryNodes, VBucket& extend)
 {
-    for (const auto &queryNode : queryNodes) {
+    for (const auto& queryNode : queryNodes) {
         if ((queryNode.type == QueryNodeType::IN) && (queryNode.fieldName == g_gidField)) {
             if (IsCloudGidMatchingInner(queryNode, extend)) {
                 return true;
@@ -394,9 +388,9 @@ bool VirtualCloudDb::IsCloudGidMatching(const std::vector<QueryNode> &queryNodes
     return false;
 }
 
-bool VirtualCloudDb::IsCloudGidMatchingInner(const QueryNode &queryNode, VBucket &extend)
+bool VirtualCloudDb::IsCloudGidMatchingInner(const QueryNode& queryNode, VBucket& extend)
 {
-    for (const auto &value : queryNode.fieldValue) {
+    for (const auto& value : queryNode.fieldValue) {
         if (std::get<std::string>(extend[g_gidField]) == std::get<std::string>(value)) {
             return true;
         }
@@ -404,8 +398,8 @@ bool VirtualCloudDb::IsCloudGidMatchingInner(const QueryNode &queryNode, VBucket
     return false;
 }
 
-DBStatus VirtualCloudDb::InnerUpdate(const std::string &tableName, std::vector<VBucket> &&record,
-    std::vector<VBucket> &extend, bool isDelete)
+DBStatus VirtualCloudDb::InnerUpdate(
+    const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend, bool isDelete)
 {
     if (record.size() != extend.size()) {
         return DB_ERROR;
@@ -424,8 +418,8 @@ DBStatus VirtualCloudDb::InnerUpdate(const std::string &tableName, std::vector<V
         extend.push_back(vBucket);
     }
     if (isDelete) {
-        for (auto &vb: extend) {
-            for (auto &[key, value]: vb) {
+        for (auto& vb : extend) {
+            for (auto& [key, value] : vb) {
                 std::ignore = std::move(value);
                 vb.insert_or_assign(key, value);
             }
@@ -437,8 +431,8 @@ DBStatus VirtualCloudDb::InnerUpdate(const std::string &tableName, std::vector<V
     return OK;
 }
 
-DBStatus VirtualCloudDb::InnerUpdateWithoutLock(const std::string &tableName, std::vector<VBucket> &&record,
-    std::vector<VBucket> &extend, bool isDelete)
+DBStatus VirtualCloudDb::InnerUpdateWithoutLock(
+    const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend, bool isDelete)
 {
     DBStatus res = OK;
     for (size_t i = 0; i < record.size(); ++i) {
@@ -466,10 +460,7 @@ DBStatus VirtualCloudDb::InnerUpdateWithoutLock(const std::string &tableName, st
         } else {
             extend[i][g_deleteField] = false;
         }
-        CloudData cloudData = {
-            .record = std::move(record[i]),
-            .extend = extend[i]
-        };
+        CloudData cloudData = { .record = std::move(record[i]), .extend = extend[i] };
         extend[i][CloudDbConstant::VERSION_FIELD] = std::to_string(currentVersion_++);
         DBStatus ret = UpdateCloudData(tableName, std::move(cloudData));
         if (ret == CLOUD_VERSION_CONFLICT) {
@@ -482,7 +473,7 @@ DBStatus VirtualCloudDb::InnerUpdateWithoutLock(const std::string &tableName, st
     return res;
 }
 
-DBStatus VirtualCloudDb::UpdateCloudData(const std::string &tableName, VirtualCloudDb::CloudData &&cloudData)
+DBStatus VirtualCloudDb::UpdateCloudData(const std::string& tableName, VirtualCloudDb::CloudData&& cloudData)
 {
     if (cloudData_.find(tableName) == cloudData_.end()) {
         LOGE("[VirtualCloudDb] update cloud data failed, not found tableName %s", tableName.c_str());
@@ -490,14 +481,13 @@ DBStatus VirtualCloudDb::UpdateCloudData(const std::string &tableName, VirtualCl
     }
     std::string paramGid = std::get<std::string>(cloudData.extend[g_gidField]);
     bool paramDelete = std::get<bool>(cloudData.extend[g_deleteField]);
-    for (auto &data: cloudData_[tableName]) {
+    for (auto& data : cloudData_[tableName]) {
         std::string srcGid = std::get<std::string>(data.extend[g_gidField]);
         if (srcGid != paramGid) {
             continue;
         }
         if (paramDelete) {
-            if (data.extend.find(g_deleteField) != data.extend.end() &&
-                std::get<bool>(data.extend[g_deleteField])) {
+            if (data.extend.find(g_deleteField) != data.extend.end() && std::get<bool>(data.extend[g_deleteField])) {
                 LOGE("[VirtualCloudDb] current data has been delete gid %s", paramGid.c_str());
                 return DB_ERROR;
             }
@@ -547,12 +537,12 @@ void VirtualCloudDb::SetHeartbeatError(bool heartbeatError)
     heartbeatError_ = heartbeatError;
 }
 
-void VirtualCloudDb::SetInsertHook(const std::function<void(VBucket &)> &insertCheckFunc)
+void VirtualCloudDb::SetInsertHook(const std::function<void(VBucket&)>& insertCheckFunc)
 {
     insertCheckFunc_ = insertCheckFunc;
 }
 
-void VirtualCloudDb::SetIncrementData(const std::string &tableName, const VBucket &record, const VBucket &extend)
+void VirtualCloudDb::SetIncrementData(const std::string& tableName, const VBucket& record, const VBucket& extend)
 {
     std::lock_guard<std::mutex> autoLock(cloudDataMutex_);
     isSetCrementCloudData_ = true;
@@ -560,11 +550,11 @@ void VirtualCloudDb::SetIncrementData(const std::string &tableName, const VBucke
     if (iter == incrementCloudData_.end()) {
         return;
     }
-    CloudData data = {record, extend};
+    CloudData data = { record, extend };
     iter->second.push_back(data);
 }
 
-uint32_t VirtualCloudDb::GetQueryTimes(const std::string &tableName)
+uint32_t VirtualCloudDb::GetQueryTimes(const std::string& tableName)
 {
     if (queryTimes_.find(tableName) == queryTimes_.end()) {
         return 0;
@@ -577,10 +567,10 @@ void VirtualCloudDb::SetActionStatus(DBStatus status)
     actionStatus_ = status;
 }
 
-DBStatus VirtualCloudDb::GetDataStatus(const std::string &gid, bool &deleteStatus)
+DBStatus VirtualCloudDb::GetDataStatus(const std::string& gid, bool& deleteStatus)
 {
-    for (const auto &[tableName, tableDataList]: cloudData_) {
-        for (auto &tableData : tableDataList) {
+    for (const auto& [tableName, tableDataList] : cloudData_) {
+        for (auto& tableData : tableDataList) {
             if (std::get<std::string>(tableData.extend.at(g_gidField)) == gid) {
                 deleteStatus = std::get<bool>(tableData.extend.at(g_deleteField));
                 LOGI("tableName %s gid %s deleteStatus is %d", tableName.c_str(), gid.c_str(), deleteStatus);
@@ -600,12 +590,12 @@ void VirtualCloudDb::ClearAllData()
     queryTimes_.clear();
 }
 
-void VirtualCloudDb::ForkQuery(const std::function<void(const std::string &, VBucket &)> &forkFunc)
+void VirtualCloudDb::ForkQuery(const std::function<void(const std::string&, VBucket&)>& forkFunc)
 {
     forkFunc_ = forkFunc;
 }
 
-void VirtualCloudDb::ForkUpload(const std::function<void(const std::string &, VBucket &)> &forkUploadFunc)
+void VirtualCloudDb::ForkUpload(const std::function<void(const std::string&, VBucket&)>& forkUploadFunc)
 {
     forkUploadFunc_ = forkUploadFunc;
 }
@@ -640,27 +630,27 @@ void VirtualCloudDb::SetConflictInUpload(bool conflict)
     conflictInUpload_ = conflict;
 }
 
-void VirtualCloudDb::AddAssetIdForExtend(VBucket &record, VBucket &extend)
+void VirtualCloudDb::AddAssetIdForExtend(VBucket& record, VBucket& extend)
 {
-    for (auto &recordData : record) {
+    for (auto& recordData : record) {
         if (recordData.second.index() == TYPE_INDEX<Asset>) {
-            auto &asset = std::get<Asset>(recordData.second);
+            auto& asset = std::get<Asset>(recordData.second);
             if (asset.flag == static_cast<uint32_t>(DistributedDB::AssetOpType::INSERT)) {
                 asset.assetId = "10";
             }
             extend[recordData.first] = asset;
         }
         if (recordData.second.index() == TYPE_INDEX<Assets>) {
-            auto &assets = std::get<Assets>(recordData.second);
+            auto& assets = std::get<Assets>(recordData.second);
             AddAssetsIdInner(assets);
             extend[recordData.first] = assets;
         }
     }
 }
 
-void VirtualCloudDb::AddAssetsIdInner(Assets &assets)
+void VirtualCloudDb::AddAssetsIdInner(Assets& assets)
 {
-    for (auto &asset : assets) {
+    for (auto& asset : assets) {
         if (asset.flag == static_cast<uint32_t>(DistributedDB::AssetOpType::INSERT)) {
             asset.assetId = "10";
         }
@@ -672,9 +662,9 @@ void VirtualCloudDb::SetHeartbeatBlockTime(int32_t blockTime)
     heartbeatBlockTimeMs_ = blockTime;
 }
 
-void VirtualCloudDb::ForkInsertConflict(const std::function<DBStatus(const std::string &, VBucket &, VBucket &,
-    std::vector<CloudData> &)> &forkUploadFunc)
+void VirtualCloudDb::ForkInsertConflict(
+    const std::function<DBStatus(const std::string&, VBucket&, VBucket&, std::vector<CloudData>&)>& forkUploadFunc)
 {
     forkUploadConflictFunc_ = forkUploadFunc;
 }
-}
+} // namespace DistributedDB

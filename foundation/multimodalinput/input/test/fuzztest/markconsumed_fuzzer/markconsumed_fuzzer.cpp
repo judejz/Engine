@@ -28,15 +28,16 @@ namespace OHOS {
 namespace MMI {
 class InputEventConsumerTest : public IInputEventConsumer {
 public:
-    void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override{};
+    void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override {};
     void OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const override
     {
         MMI_HILOGD("Report pointer event success");
     };
-    void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const override{};
+    void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const override {};
 };
 
-template <class T> size_t GetObject(const uint8_t *data, size_t size, T &object)
+template<class T>
+size_t GetObject(const uint8_t* data, size_t size, T& object)
 {
     size_t objectSize = sizeof(object);
     if (objectSize > size) {
@@ -49,7 +50,7 @@ template <class T> size_t GetObject(const uint8_t *data, size_t size, T &object)
     return objectSize;
 }
 
-void MarkConsumedFuzzTest(const uint8_t *data, size_t size)
+void MarkConsumedFuzzTest(const uint8_t* data, size_t size)
 {
     CALL_DEBUG_ENTER;
     int32_t eventId;
@@ -63,7 +64,7 @@ void MarkConsumedFuzzTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::MMI::MarkConsumedFuzzTest(data, size);

@@ -1074,7 +1074,7 @@ public:
          * @return Returns <b>true</b> if the data is successfully written; returns <b>false</b> otherwise.
          * @since 9
          */
-        bool WriteToParcel(Parcel &out) const;
+        bool WriteToParcel(Parcel& out) const;
 
         /**
          * @brief Reads data from a <b>Parcel</b> object.
@@ -1082,7 +1082,7 @@ public:
          * @return Returns <b>true</b> if the data is successfully read; returns <b>false</b> otherwise.
          * @since 9
          */
-        bool ReadFromParcel(Parcel &in);
+        bool ReadFromParcel(Parcel& in);
 
         /**
          * @brief Obtains the raw X coordinate.
@@ -1113,6 +1113,7 @@ public:
          * @since 9
          */
         void SetRawDy(int32_t rawDy);
+
     private:
         int32_t pointerId_ { -1 };
         bool pressed_ { false };
@@ -1126,15 +1127,15 @@ public:
         double windowYPos_ {};
         int32_t width_ {};
         int32_t height_ {};
-        double  tiltX_ {};
-        double  tiltY_ {};
+        double tiltX_ {};
+        double tiltY_ {};
         int32_t toolDisplayX_ {};
         int32_t toolDisplayY_ {};
         int32_t toolWindowX_ {};
         int32_t toolWindowY_ {};
         int32_t toolWidth_ {};
         int32_t toolHeight_ {};
-        double  pressure_ {};
+        double pressure_ {};
         int32_t longAxis_ {};
         int32_t shortAxis_ {};
         int32_t deviceId_ {};
@@ -1216,7 +1217,7 @@ public:
      * returns <b>false</b> otherwise.
      * @since 9
      */
-    bool GetPointerItem(int32_t pointerId, PointerItem &pointerItem);
+    bool GetPointerItem(int32_t pointerId, PointerItem& pointerItem);
 
     /**
      * @brief Adds a pointer item.
@@ -1224,7 +1225,7 @@ public:
      * @return void
      * @since 9
      */
-    void AddPointerItem(PointerItem &pointerItem);
+    void AddPointerItem(PointerItem& pointerItem);
 
     /**
      * @brief Removes a pointer item based on the pointer ID.
@@ -1255,7 +1256,7 @@ public:
      * @return void
      * @since 9
      */
-    void UpdatePointerItem(int32_t pointerId, PointerItem &pointerItem);
+    void UpdatePointerItem(int32_t pointerId, PointerItem& pointerItem);
 
     /**
      * @brief Obtains the set of pressed buttons.
@@ -1486,7 +1487,7 @@ public:
      * @return Returns <b>true</b> if the data is successfully written; returns <b>false</b> otherwise.
      * @since 9
      */
-    bool WriteToParcel(Parcel &out) const;
+    bool WriteToParcel(Parcel& out) const;
 
     /**
      * @brief Reads data from a <b>Parcel</b> object.
@@ -1494,7 +1495,7 @@ public:
      * @return Returns <b>true</b> if the data is successfully read; returns <b>false</b> otherwise.
      * @since 9
      */
-    bool ReadFromParcel(Parcel &in);
+    bool ReadFromParcel(Parcel& in);
 
     /**
      * @brief The number of times the input event is dispatched.
@@ -1557,9 +1558,9 @@ private:
     bool IsValidCheckTouch() const;
 
 private:
-    bool ReadEnhanceDataFromParcel(Parcel &in);
-    bool ReadBufferFromParcel(Parcel &in);
-    bool ReadAxisFromParcel(Parcel &in);
+    bool ReadEnhanceDataFromParcel(Parcel& in);
+    bool ReadBufferFromParcel(Parcel& in);
+    bool ReadAxisFromParcel(Parcel& in);
 
 private:
     int32_t pointerId_ { -1 };

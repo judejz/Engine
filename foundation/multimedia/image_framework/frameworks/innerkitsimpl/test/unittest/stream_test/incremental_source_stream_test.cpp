@@ -137,7 +137,6 @@ HWTEST_F(IncrementalSourceStreamTest, IncrementalSourceStreamTest006, TestSize.L
     IncrementalMode mode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<IncrementalSourceStream> ins = IncrementalSourceStream::CreateSourceStream(mode);
     ASSERT_NE(ins, nullptr);
-    
 
     uint8_t data = 'a';
     uint32_t size = 10;
@@ -159,7 +158,6 @@ HWTEST_F(IncrementalSourceStreamTest, IncrementalSourceStreamTest007, TestSize.L
     IncrementalMode mode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<IncrementalSourceStream> ins = IncrementalSourceStream::CreateSourceStream(mode);
     ASSERT_NE(ins, nullptr);
-    
 
     uint8_t data = 'a';
     uint32_t size = 10;
@@ -181,7 +179,6 @@ HWTEST_F(IncrementalSourceStreamTest, IncrementalSourceStreamTest008, TestSize.L
     IncrementalMode mode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<IncrementalSourceStream> ins = IncrementalSourceStream::CreateSourceStream(mode);
     ASSERT_NE(ins, nullptr);
-    
 
     uint8_t data = 'a';
     uint32_t size = 10;
@@ -203,7 +200,6 @@ HWTEST_F(IncrementalSourceStreamTest, IncrementalSourceStreamTest009, TestSize.L
     IncrementalMode mode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<IncrementalSourceStream> ins = IncrementalSourceStream::CreateSourceStream(mode);
     ASSERT_NE(ins, nullptr);
-    
 
     uint8_t data = 'a';
     uint32_t size = 10;
@@ -241,7 +237,6 @@ HWTEST_F(IncrementalSourceStreamTest, IncrementalSourceStreamTest0011, TestSize.
     IncrementalMode mode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<IncrementalSourceStream> ins = IncrementalSourceStream::CreateSourceStream(mode);
     ASSERT_NE(ins, nullptr);
-    
 
     uint32_t position = 5;
     bool ret = ins->Seek(position);
@@ -278,7 +273,6 @@ HWTEST_F(IncrementalSourceStreamTest, IncrementalSourceStreamTest0013, TestSize.
     IncrementalMode mode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<IncrementalSourceStream> ins = IncrementalSourceStream::CreateSourceStream(mode);
     ASSERT_NE(ins, nullptr);
-    
 
     const uint8_t data = 'a';
     uint32_t size = 10;
@@ -299,7 +293,6 @@ HWTEST_F(IncrementalSourceStreamTest, IncrementalSourceStreamTest0014, TestSize.
     IncrementalMode mode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<IncrementalSourceStream> ins = IncrementalSourceStream::CreateSourceStream(mode);
     ASSERT_NE(ins, nullptr);
-    
 
     const uint8_t data = 'a';
     uint32_t size = 5;
@@ -320,9 +313,8 @@ HWTEST_F(IncrementalSourceStreamTest, IncrementalSourceStreamTest0015, TestSize.
     IncrementalMode mode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<IncrementalSourceStream> ins = IncrementalSourceStream::CreateSourceStream(mode);
     ASSERT_NE(ins, nullptr);
-    
 
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
     uint32_t size = 0;
     bool isCompleted = true;
     uint32_t ret = ins->UpdateData(data, size, isCompleted);
@@ -373,7 +365,7 @@ HWTEST_F(IncrementalSourceStreamTest, UpdateDataTest001, TestSize.Level3)
     IncrementalMode mode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<IncrementalSourceStream> ins = IncrementalSourceStream::CreateSourceStream(mode);
     ASSERT_NE(ins, nullptr);
-    const uint8_t data[64] = {0};
+    const uint8_t data[64] = { 0 };
     uint32_t size = 64;
     bool isCompleted = true;
     uint32_t ret = ins->UpdateData(data, size, isCompleted);
@@ -396,7 +388,7 @@ HWTEST_F(IncrementalSourceStreamTest, IncrementalSourceStreamTest0018, TestSize.
     uint32_t desiredSize = 3;
     uint8_t set = 1;
     ins->sourceData_.push_back(set);
-    ins->dataOffset_  = 1;
+    ins->dataOffset_ = 1;
     ins->dataSize_ = 2;
     bool ret = ins->Peek(desiredSize, outData);
     ASSERT_EQ(ret, true);
@@ -415,12 +407,12 @@ HWTEST_F(IncrementalSourceStreamTest, IncrementalSourceStreamTest0019, TestSize.
     std::unique_ptr<IncrementalSourceStream> ins = IncrementalSourceStream::CreateSourceStream(mode);
     ASSERT_NE(ins, nullptr);
     uint32_t desiredSize = 3;
-    uint8_t *outBuffer = new uint8_t;
+    uint8_t* outBuffer = new uint8_t;
     uint32_t bufferSize = 3;
     uint32_t readSize = 0;
     uint8_t set = 1;
     ins->sourceData_.push_back(set);
-    ins->dataOffset_  = 1;
+    ins->dataOffset_ = 1;
     ins->dataSize_ = 2;
     bool ret = ins->Peek(desiredSize, outBuffer, bufferSize, readSize);
     ASSERT_EQ(ret, true);
@@ -457,16 +449,16 @@ HWTEST_F(IncrementalSourceStreamTest, IncrementalSourceStreamTest0021, TestSize.
     IncrementalMode mode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<IncrementalSourceStream> ins = IncrementalSourceStream::CreateSourceStream(mode);
     ASSERT_NE(ins, nullptr);
-    const uint8_t data[64] = {0};
+    const uint8_t data[64] = { 0 };
     uint32_t size = 0;
     bool isCompleted = true;
     uint32_t ret = ins->UpdateData(data, size, isCompleted);
     ASSERT_EQ(ret, SUCCESS);
     size = 1;
-    ins->incrementalMode_ =  IncrementalMode::FULL_DATA;
+    ins->incrementalMode_ = IncrementalMode::FULL_DATA;
     ret = ins->UpdateData(data, size, isCompleted);
     ASSERT_EQ(ret, SUCCESS);
     GTEST_LOG_(INFO) << "IncrementalSourceStreamTest: IncrementalSourceStreamTest0021 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

@@ -103,8 +103,8 @@ void CalendarModelImpl::SetDirection(const int32_t dir)
     }
 }
 
-void CalendarModelImpl::SetCurrentDayStyle(const CurrentDayStyleData& currentDayStyleData,
-    const CurrentDayStyleData& CurrentDayStyleDataImpl)
+void CalendarModelImpl::SetCurrentDayStyle(
+    const CurrentDayStyleData& currentDayStyleData, const CurrentDayStyleData& CurrentDayStyleDataImpl)
 {
     auto component = GetComponent();
     CHECK_NULL_VOID(component);

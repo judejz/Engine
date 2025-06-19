@@ -84,4 +84,4 @@ HWTEST_F(RSKeyframeAnimationTest, StartUIAnimationTest, Level1)
     rsKeyframeAnimation.StartUIAnimation(animation);
     ASSERT_NE(value, nullptr);
 }
-}
+} // namespace OHOS::Rosen

@@ -58,7 +58,7 @@ struct BlurOption {
         return std::equal(grayscale.begin(), grayscale.end(), other.grayscale.begin());
     }
 
-    bool operator!= (const BlurOption& other) const
+    bool operator!=(const BlurOption& other) const
     {
         return !(*this == other);
     }
@@ -70,15 +70,9 @@ enum class BlurStyleActivePolicy {
     ALWAYS_INACTIVE = 2,
 };
 
-enum class BlurType {
-    WITHIN_WINDOW = 0,
-    BEHIND_WINDOW = 1
-};
+enum class BlurType { WITHIN_WINDOW = 0, BEHIND_WINDOW = 1 };
 
-enum class EffectType {
-    DEFAULT = 0,
-    WINDOW_EFFECT = 1
-};
+enum class EffectType { DEFAULT = 0, WINDOW_EFFECT = 1 };
 
 struct EffectOption {
     Dimension radius;
@@ -92,16 +86,16 @@ struct EffectOption {
     Color inactiveColor { Color::TRANSPARENT };
     bool isValidColor = false;
     bool isWindowFocused = true;
-    bool operator == (const EffectOption &other) const
+    bool operator==(const EffectOption& other) const
     {
         return radius == other.radius && NearEqual(saturation, other.saturation) &&
-            NearEqual(brightness, other.brightness) && color == other.color && adaptiveColor == other.adaptiveColor &&
-            policy == other.policy && blurType == other.blurType &&
-            inactiveColor == other.inactiveColor && isValidColor == other.isValidColor &&
-            isWindowFocused == other.isWindowFocused;
+               NearEqual(brightness, other.brightness) && color == other.color &&
+               adaptiveColor == other.adaptiveColor && policy == other.policy && blurType == other.blurType &&
+               inactiveColor == other.inactiveColor && isValidColor == other.isValidColor &&
+               isWindowFocused == other.isWindowFocused;
     }
-    
-    void ToJsonValue(std::unique_ptr<JsonValue> &json, const NG::InspectorFilter &filter) const
+
+    void ToJsonValue(std::unique_ptr<JsonValue>& json, const NG::InspectorFilter& filter) const
     {
         json->PutExtAttr("backgroundEffect", ToJsonValue(), filter);
     }

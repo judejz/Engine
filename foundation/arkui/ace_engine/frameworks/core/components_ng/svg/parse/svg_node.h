@@ -169,6 +169,7 @@ public:
     {
         isRootNode_ = isRoot;
     }
+
 protected:
     // override as need by derived class
     // called by function AppendChild
@@ -234,9 +235,9 @@ protected:
     float useOffsetX_ = 0.0f;
     float useOffsetY_ = 0.0f;
 
-    bool hrefFill_ = true;   // get fill attributes from reference
-    bool hrefRender_ = true; // get render attr (mask, filter, transform, opacity, clip path) from reference
-    bool passStyle_ = true; // pass style attributes to child node, TAGS circle/path/line/... = false
+    bool hrefFill_ = true;      // get fill attributes from reference
+    bool hrefRender_ = true;    // get render attr (mask, filter, transform, opacity, clip path) from reference
+    bool passStyle_ = true;     // pass style attributes to child node, TAGS circle/path/line/... = false
     bool inheritStyle_ = true;  // inherit style attributes from parent node, TAGS mask/defs/pattern/filter = false
     bool drawTraversed_ = true; // enable OnDraw, TAGS mask/defs/pattern/filter = false
     bool isRootNode_ = false;

@@ -36,10 +36,9 @@ SecurityManager::SecurityManager()
     vecAad_ = std::vector<uint8_t>(HKS_BLOB_TYPE_AAD, HKS_BLOB_TYPE_AAD + strlen(HKS_BLOB_TYPE_AAD));
 }
 
-SecurityManager::~SecurityManager()
-{}
+SecurityManager::~SecurityManager() {}
 
-SecurityManager &SecurityManager::GetInstance()
+SecurityManager& SecurityManager::GetInstance()
 {
     static SecurityManager instance;
     return instance;
@@ -61,18 +60,16 @@ bool SecurityManager::Retry()
     }
 
     constexpr int32_t interval = 100;
-    TaskExecutor::GetInstance().Schedule(std::chrono::milliseconds(interval), [this] {
-        Retry();
-    });
+    TaskExecutor::GetInstance().Schedule(std::chrono::milliseconds(interval), [this] { Retry(); });
     return false;
 }
 
-SecurityManager::DBPassword SecurityManager::GetDBPassword(const std::string &name,
-    const std::string &path, bool needCreate)
+SecurityManager::DBPassword SecurityManager::GetDBPassword(
+    const std::string& name, const std::string& path, bool needCreate)
 {
     DBPassword dbPassword;
     auto secKey = LoadKeyFromFile(name, path, dbPassword.isKeyOutdated);
-    std::vector<uint8_t> key{};
+    std::vector<uint8_t> key {};
 
     if (secKey.empty() && needCreate) {
         key = Random(KEY_SIZE);
@@ -92,8 +89,8 @@ SecurityManager::DBPassword SecurityManager::GetDBPassword(const std::string &na
     return dbPassword;
 }
 
-bool SecurityManager::SaveDBPassword(const std::string &name, const std::string &path,
-    const DistributedDB::CipherPassword &key)
+bool SecurityManager::SaveDBPassword(
+    const std::string& name, const std::string& path, const DistributedDB::CipherPassword& key)
 {
     std::vector<uint8_t> pwd(key.GetData(), key.GetData() + key.GetSize());
     auto result = SaveKeyToFile(name, path, pwd);
@@ -101,7 +98,7 @@ bool SecurityManager::SaveDBPassword(const std::string &name, const std::string 
     return result;
 }
 
-void SecurityManager::DelDBPassword(const std::string &name, const std::string &path)
+void SecurityManager::DelDBPassword(const std::string& name, const std::string& path)
 {
     auto keyPath = path + "/key/" + name + ".key";
     StoreUtil::Remove(keyPath);
@@ -118,8 +115,8 @@ std::vector<uint8_t> SecurityManager::Random(int32_t len)
     return key;
 }
 
-std::vector<uint8_t> SecurityManager::LoadKeyFromFile(const std::string &name, const std::string &path,
-    bool &isOutdated)
+std::vector<uint8_t> SecurityManager::LoadKeyFromFile(
+    const std::string& name, const std::string& path, bool& isOutdated)
 {
     auto keyPath = path + "/key/" + name + ".key";
     if (!FileExists(keyPath)) {
@@ -147,12 +144,12 @@ std::vector<uint8_t> SecurityManager::LoadKeyFromFile(const std::string &name, c
     date.assign(content.begin() + offset, content.begin() + (sizeof(time_t) / sizeof(uint8_t)) + offset);
     isOutdated = IsKeyOutdated(date);
     offset += (sizeof(time_t) / sizeof(uint8_t));
-    std::vector<uint8_t> key{ content.begin() + offset, content.end() };
+    std::vector<uint8_t> key { content.begin() + offset, content.end() };
     content.assign(content.size(), 0);
     return key;
 }
 
-bool SecurityManager::SaveKeyToFile(const std::string &name, const std::string &path, std::vector<uint8_t> &key)
+bool SecurityManager::SaveKeyToFile(const std::string& name, const std::string& path, std::vector<uint8_t>& key)
 {
     if (!hasRootKey_ && !Retry()) {
         ZLOGE("failed! no root key and generation failed");
@@ -163,7 +160,7 @@ bool SecurityManager::SaveKeyToFile(const std::string &name, const std::string &
     StoreUtil::InitPath(keyPath);
     std::vector<char> content;
     auto time = std::chrono::system_clock::to_time_t(std::chrono::system_clock::system_clock::now());
-    std::vector<uint8_t> date(reinterpret_cast<uint8_t *>(&time), reinterpret_cast<uint8_t *>(&time) + sizeof(time));
+    std::vector<uint8_t> date(reinterpret_cast<uint8_t*>(&time), reinterpret_cast<uint8_t*>(&time) + sizeof(time));
     content.push_back(char((sizeof(time_t) / sizeof(uint8_t)) + KEY_SIZE));
     content.insert(content.end(), date.begin(), date.end());
     content.insert(content.end(), secretKey.begin(), secretKey.end());
@@ -180,13 +177,13 @@ bool SecurityManager::SaveKeyToFile(const std::string &name, const std::string &
     return ret;
 }
 
-std::vector<uint8_t> SecurityManager::Encrypt(const std::vector<uint8_t> &key)
+std::vector<uint8_t> SecurityManager::Encrypt(const std::vector<uint8_t>& key)
 {
     struct HksBlob blobAad = { uint32_t(vecAad_.size()), vecAad_.data() };
     struct HksBlob blobNonce = { uint32_t(vecNonce_.size()), vecNonce_.data() };
     struct HksBlob rootKeyName = { uint32_t(vecRootKeyAlias_.size()), vecRootKeyAlias_.data() };
-    struct HksBlob plainKey = { uint32_t(key.size()), const_cast<uint8_t *>(key.data()) };
-    struct HksParamSet *params = nullptr;
+    struct HksBlob plainKey = { uint32_t(key.size()), const_cast<uint8_t*>(key.data()) };
+    struct HksParamSet* params = nullptr;
     int32_t ret = HksInitParamSet(&params);
     if (ret != HKS_SUCCESS) {
         ZLOGE("HksInitParamSet failed, status: %{public}d", ret);
@@ -229,14 +226,14 @@ std::vector<uint8_t> SecurityManager::Encrypt(const std::vector<uint8_t> &key)
     return encryptedKey;
 }
 
-bool SecurityManager::Decrypt(std::vector<uint8_t> &source, std::vector<uint8_t> &key)
+bool SecurityManager::Decrypt(std::vector<uint8_t>& source, std::vector<uint8_t>& key)
 {
     struct HksBlob blobAad = { uint32_t(vecAad_.size()), &(vecAad_[0]) };
     struct HksBlob blobNonce = { uint32_t(vecNonce_.size()), &(vecNonce_[0]) };
     struct HksBlob rootKeyName = { uint32_t(vecRootKeyAlias_.size()), &(vecRootKeyAlias_[0]) };
     struct HksBlob encryptedKeyBlob = { uint32_t(source.size()), source.data() };
 
-    struct HksParamSet *params = nullptr;
+    struct HksParamSet* params = nullptr;
     int32_t ret = HksInitParamSet(&params);
     if (ret != HKS_SUCCESS) {
         ZLOGE("HksInitParamSet failed, status: %{public}d", ret);
@@ -283,7 +280,7 @@ bool SecurityManager::Decrypt(std::vector<uint8_t> &source, std::vector<uint8_t>
 int32_t SecurityManager::GenerateRootKey()
 {
     struct HksBlob rootKeyName = { uint32_t(vecRootKeyAlias_.size()), vecRootKeyAlias_.data() };
-    struct HksParamSet *params = nullptr;
+    struct HksParamSet* params = nullptr;
     int32_t ret = HksInitParamSet(&params);
     if (ret != HKS_SUCCESS) {
         ZLOGE("HksInitParamSet failed, status: %{public}d", ret);
@@ -323,7 +320,7 @@ int32_t SecurityManager::GenerateRootKey()
 int32_t SecurityManager::CheckRootKey()
 {
     struct HksBlob rootKeyName = { uint32_t(vecRootKeyAlias_.size()), vecRootKeyAlias_.data() };
-    struct HksParamSet *params = nullptr;
+    struct HksParamSet* params = nullptr;
     int32_t ret = HksInitParamSet(&params);
     if (ret != HKS_SUCCESS) {
         ZLOGE("HksInitParamSet failed, status: %{public}d", ret);
@@ -360,9 +357,9 @@ int32_t SecurityManager::CheckRootKey()
     return ret;
 }
 
-bool SecurityManager::IsKeyOutdated(const std::vector<uint8_t> &date)
+bool SecurityManager::IsKeyOutdated(const std::vector<uint8_t>& date)
 {
-    time_t time = *reinterpret_cast<time_t *>(const_cast<uint8_t *>(&date[0]));
+    time_t time = *reinterpret_cast<time_t*>(const_cast<uint8_t*>(&date[0]));
     auto createTime = std::chrono::system_clock::from_time_t(time);
     return ((createTime + std::chrono::hours(HOURS_PER_YEAR)) < std::chrono::system_clock::now());
 }

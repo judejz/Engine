@@ -21,19 +21,17 @@
 
 namespace OHOS {
 namespace DrmStandard {
-MediaKeySystemImpl::MediaKeySystemImpl(sptr<IMediaKeySystemService> &mediaKeysystem) : serviceProxy_(mediaKeysystem)
+MediaKeySystemImpl::MediaKeySystemImpl(sptr<IMediaKeySystemService>& mediaKeysystem) : serviceProxy_(mediaKeysystem)
 {
-    DRM_DEBUG_LOG("MediaKeySystemImpl:0x %{public}06" PRIXPTR "MediaKeySystemImpl Instances create",
-        FAKE_POINTER(this));
+    DRM_DEBUG_LOG(
+        "MediaKeySystemImpl:0x %{public}06" PRIXPTR "MediaKeySystemImpl Instances create", FAKE_POINTER(this));
 
     sptr<IRemoteObject> object = serviceProxy_->AsObject();
     pid_t pid = 0;
-    deathRecipient_ = new(std::nothrow) DrmDeathRecipient(pid);
+    deathRecipient_ = new (std::nothrow) DrmDeathRecipient(pid);
     DRM_CHECK_AND_RETURN_LOG(deathRecipient_ != nullptr, "failed to new DrmDeathRecipient.");
 
-    deathRecipient_->SetNotifyCb([this] (pid_t pid) {
-        this->MediaKeySystemServerDied(pid);
-    });
+    deathRecipient_->SetNotifyCb([this](pid_t pid) { this->MediaKeySystemServerDied(pid); });
     bool result = object->AddDeathRecipient(deathRecipient_);
     if (!result) {
         DRM_ERR_LOG("failed to add deathRecipient");
@@ -65,11 +63,9 @@ int32_t MediaKeySystemImpl::CreateListenerObject()
 {
     DRM_INFO_LOG("CreateListenerObject");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
-    listenerStub_ = new(std::nothrow) DrmListenerStub();
-    DRM_CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, DRM_MEMORY_ERROR,
-        "failed to new DrmListenerStub object");
-    DRM_CHECK_AND_RETURN_RET_LOG(serviceProxy_ != nullptr, DRM_MEMORY_ERROR,
-        "Drm service does not exist.");
+    listenerStub_ = new (std::nothrow) DrmListenerStub();
+    DRM_CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, DRM_MEMORY_ERROR, "failed to new DrmListenerStub object");
+    DRM_CHECK_AND_RETURN_RET_LOG(serviceProxy_ != nullptr, DRM_MEMORY_ERROR, "Drm service does not exist.");
 
     sptr<IRemoteObject> object = listenerStub_->AsObject();
     DRM_CHECK_AND_RETURN_RET_LOG(object != nullptr, DRM_MEMORY_ERROR, "listener object is nullptr.");
@@ -101,7 +97,7 @@ int32_t MediaKeySystemImpl::Release()
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::GenerateKeySystemRequest(std::vector<uint8_t> &request, std::string &defaultUrl)
+int32_t MediaKeySystemImpl::GenerateKeySystemRequest(std::vector<uint8_t>& request, std::string& defaultUrl)
 {
     DrmTrace trace("MediaKeySystemImpl::GenerateKeySystemRequest");
     DRM_INFO_LOG("GenerateKeySystemRequest enter.");
@@ -120,7 +116,7 @@ int32_t MediaKeySystemImpl::GenerateKeySystemRequest(std::vector<uint8_t> &reque
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::ProcessKeySystemResponse(const std::vector<uint8_t> &response)
+int32_t MediaKeySystemImpl::ProcessKeySystemResponse(const std::vector<uint8_t>& response)
 {
     DrmTrace trace("MediaKeySystemImpl::ProcessKeySystemResponse");
     DRM_INFO_LOG("ProcessKeySystemResponse enter.");
@@ -139,10 +135,9 @@ int32_t MediaKeySystemImpl::ProcessKeySystemResponse(const std::vector<uint8_t> 
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::SetConfigurationString(std::string &configName, std::string &value)
+int32_t MediaKeySystemImpl::SetConfigurationString(std::string& configName, std::string& value)
 {
-    DRM_INFO_LOG("SetConfiguration enter, configName:%{public}s, value:%{public}s.",
-        configName.c_str(), value.c_str());
+    DRM_INFO_LOG("SetConfiguration enter, configName:%{public}s, value:%{public}s.", configName.c_str(), value.c_str());
     std::lock_guard<std::recursive_mutex> lock(mutex_);
     int32_t ret = DRM_OK;
 
@@ -158,7 +153,7 @@ int32_t MediaKeySystemImpl::SetConfigurationString(std::string &configName, std:
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::GetConfigurationString(std::string &configName, std::string &value)
+int32_t MediaKeySystemImpl::GetConfigurationString(std::string& configName, std::string& value)
 {
     DRM_INFO_LOG("GetConfiguration enter, configName:%{public}s.", configName.c_str());
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -176,7 +171,7 @@ int32_t MediaKeySystemImpl::GetConfigurationString(std::string &configName, std:
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::SetConfigurationByteArray(std::string &configName, std::vector<uint8_t> &value)
+int32_t MediaKeySystemImpl::SetConfigurationByteArray(std::string& configName, std::vector<uint8_t>& value)
 {
     DRM_INFO_LOG("SetConfiguration enter, configName:%{public}s.", configName.c_str());
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -194,7 +189,7 @@ int32_t MediaKeySystemImpl::SetConfigurationByteArray(std::string &configName, s
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::GetConfigurationByteArray(std::string &configName, std::vector<uint8_t> &value)
+int32_t MediaKeySystemImpl::GetConfigurationByteArray(std::string& configName, std::vector<uint8_t>& value)
 {
     DRM_INFO_LOG("GetConfiguration enter, configName:%{public}s.", configName.c_str());
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -213,8 +208,8 @@ int32_t MediaKeySystemImpl::GetConfigurationByteArray(std::string &configName, s
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::CreateMediaKeySession(IMediaKeySessionService::ContentProtectionLevel securityLevel,
-    sptr<MediaKeySessionImpl> *keySessionImpl)
+int32_t MediaKeySystemImpl::CreateMediaKeySession(
+    IMediaKeySessionService::ContentProtectionLevel securityLevel, sptr<MediaKeySessionImpl>* keySessionImpl)
 {
     DrmTrace trace("MediaKeySystemImpl::CreateMediaKeySession");
     DRM_INFO_LOG("CreateMediaKeySession enter.");
@@ -250,7 +245,7 @@ int32_t MediaKeySystemImpl::CreateMediaKeySession(IMediaKeySessionService::Conte
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::GetStatistics(std::vector<IMediaKeySystemService::MetircKeyValue> &metrics)
+int32_t MediaKeySystemImpl::GetStatistics(std::vector<IMediaKeySystemService::MetircKeyValue>& metrics)
 {
     DRM_INFO_LOG("GetStatistics enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -268,7 +263,7 @@ int32_t MediaKeySystemImpl::GetStatistics(std::vector<IMediaKeySystemService::Me
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::GetMaxContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel *securityLevel)
+int32_t MediaKeySystemImpl::GetMaxContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel* securityLevel)
 {
     DRM_INFO_LOG("GetMaxContentProtectionLevel enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -278,8 +273,7 @@ int32_t MediaKeySystemImpl::GetMaxContentProtectionLevel(IMediaKeySessionService
         DRM_ERR_LOG("GetMaxContentProtectionLevel serviceProxy_ is null");
         return DRM_SERVICE_ERROR;
     }
-    ret =
-        serviceProxy_->GetMaxContentProtectionLevel((IMediaKeySessionService::ContentProtectionLevel *)securityLevel);
+    ret = serviceProxy_->GetMaxContentProtectionLevel((IMediaKeySessionService::ContentProtectionLevel*)securityLevel);
     if (ret != DRM_OK) {
         DRM_ERR_LOG("GetMaxContentProtectionLevel failed, ret: %{public}d", ret);
         return DRM_SERVICE_ERROR;
@@ -287,7 +281,7 @@ int32_t MediaKeySystemImpl::GetMaxContentProtectionLevel(IMediaKeySessionService
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::GetOfflineMediaKeyIds(std::vector<std::vector<uint8_t>> &licenseIds)
+int32_t MediaKeySystemImpl::GetOfflineMediaKeyIds(std::vector<std::vector<uint8_t>>& licenseIds)
 {
     DRM_INFO_LOG("GetOfflineMediaKeyIds enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -305,8 +299,8 @@ int32_t MediaKeySystemImpl::GetOfflineMediaKeyIds(std::vector<std::vector<uint8_
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::GetOfflineMediaKeyStatus(std::vector<uint8_t> &licenseId,
-    IMediaKeySessionService::OfflineMediaKeyStatus &status)
+int32_t MediaKeySystemImpl::GetOfflineMediaKeyStatus(
+    std::vector<uint8_t>& licenseId, IMediaKeySessionService::OfflineMediaKeyStatus& status)
 {
     DRM_INFO_LOG("GetOfflineMediaKeyStatus enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -324,7 +318,7 @@ int32_t MediaKeySystemImpl::GetOfflineMediaKeyStatus(std::vector<uint8_t> &licen
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::ClearOfflineMediaKeys(std::vector<uint8_t> &licenseId)
+int32_t MediaKeySystemImpl::ClearOfflineMediaKeys(std::vector<uint8_t>& licenseId)
 {
     DRM_INFO_LOG("ClearOfflineMediaKeys enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -341,7 +335,7 @@ int32_t MediaKeySystemImpl::ClearOfflineMediaKeys(std::vector<uint8_t> &licenseI
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::GetCertificateStatus(IMediaKeySystemService::CertificateStatus *certStatus)
+int32_t MediaKeySystemImpl::GetCertificateStatus(IMediaKeySystemService::CertificateStatus* certStatus)
 {
     DRM_INFO_LOG("GetCertificateStatus enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -351,7 +345,7 @@ int32_t MediaKeySystemImpl::GetCertificateStatus(IMediaKeySystemService::Certifi
         DRM_ERR_LOG("GetCertificateStatus serviceProxy_ is null");
         return DRM_SERVICE_ERROR;
     }
-    ret = serviceProxy_->GetCertificateStatus((IMediaKeySystemService::CertificateStatus *)certStatus);
+    ret = serviceProxy_->GetCertificateStatus((IMediaKeySystemService::CertificateStatus*)certStatus);
     if (ret != DRM_OK) {
         DRM_ERR_LOG("GetCertificateStatus failed, ret: %{public}d", ret);
         return DRM_SERVICE_ERROR;
@@ -359,7 +353,7 @@ int32_t MediaKeySystemImpl::GetCertificateStatus(IMediaKeySystemService::Certifi
     return DRM_OK;
 }
 
-int32_t MediaKeySystemImpl::SetCallback(const sptr<MediaKeySystemImplCallback> &callback)
+int32_t MediaKeySystemImpl::SetCallback(const sptr<MediaKeySystemImplCallback>& callback)
 {
     DRM_DEBUG_LOG("0x%{public}06" PRIXPTR " SetCallback in", FAKE_POINTER(this));
     DRM_CHECK_AND_RETURN_RET_LOG(callback != nullptr, DRM_INVALID_ARG, "callback is nullptr");
@@ -418,7 +412,7 @@ std::string MediaKeySystemCallback::GetEventName(DrmEventType event)
     return eventMap_[eventType];
 }
 
-int32_t MediaKeySystemCallback::SendEvent(DrmEventType event, int32_t extra, const std::vector<uint8_t> &data)
+int32_t MediaKeySystemCallback::SendEvent(DrmEventType event, int32_t extra, const std::vector<uint8_t>& data)
 {
     DRM_INFO_LOG("SendEvent enter");
     std::string eventName = GetEventName(event);

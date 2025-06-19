@@ -55,7 +55,7 @@ HWTEST_F(ImagePackerMdkTest, OH_ImagePacker_InitNative, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImagePackerMdkTest: OH_ImagePacker_InitNative start";
     napi_env env = nullptr;
     napi_value packer = nullptr;
-    ImagePacker_Native*  ret = OH_ImagePacker_InitNative(env, packer);
+    ImagePacker_Native* ret = OH_ImagePacker_InitNative(env, packer);
     ASSERT_EQ(ret, nullptr);
     GTEST_LOG_(INFO) << "ImagePackerMdkTest: OH_ImagePacker_InitNative end";
 }
@@ -108,5 +108,5 @@ HWTEST_F(ImagePackerMdkTest, OH_ImagePacker_Release, TestSize.Level3)
     ASSERT_EQ(ret, IMAGE_RESULT_SUCCESS);
     GTEST_LOG_(INFO) << "ImagePackerMdkTest: OH_ImagePacker_Release end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

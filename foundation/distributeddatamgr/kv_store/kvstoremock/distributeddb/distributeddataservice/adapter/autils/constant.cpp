@@ -84,15 +84,15 @@ const std::string Constant::KEY_SEPARATOR = "###";
 
 const std::string Constant::ROOT_KEY_GENERATED = "RootKeyGenerated";
 
-std::vector<uint8_t> KvStoreMetaRow::GetKeyFor(const std::string &key)
+std::vector<uint8_t> KvStoreMetaRow::GetKeyFor(const std::string& key)
 {
     std::string str = Constant::Concatenate({ KvStoreMetaRow::KEY_PREFIX, Constant::KEY_SEPARATOR, key });
     return std::vector<uint8_t>(str.begin(), str.end());
 }
 
-std::vector<uint8_t> SecretMetaRow::GetKeyFor(const std::string &key)
+std::vector<uint8_t> SecretMetaRow::GetKeyFor(const std::string& key)
 {
-    std::string str = Constant::Concatenate({ SecretMetaRow::KEY_PREFIX, Constant::KEY_SEPARATOR, key});
+    std::string str = Constant::Concatenate({ SecretMetaRow::KEY_PREFIX, Constant::KEY_SEPARATOR, key });
     return std::vector<uint8_t>(str.begin(), str.end());
 }
 
@@ -100,11 +100,11 @@ std::string Constant::Concatenate(std::initializer_list<std::string> stringList)
 {
     std::string result;
     size_t result_size = 0;
-    for (const std::string &str : stringList) {
+    for (const std::string& str : stringList) {
         result_size += str.size();
     }
     result.reserve(result_size);
-    for (const std::string &str : stringList) {
+    for (const std::string& str : stringList) {
         result.append(str.data(), str.size());
     }
     return result;
@@ -119,5 +119,5 @@ std::string Constant::GetDefaultHarmonyAccountName()
 {
     return "default";
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS

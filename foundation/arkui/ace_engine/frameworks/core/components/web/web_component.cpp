@@ -43,8 +43,7 @@ WebComponent::WebComponent(const std::string& type) : type_(type)
 RefPtr<RenderNode> WebComponent::CreateRenderNode()
 {
     RefPtr<RenderNode> renderNode = RenderWeb::Create();
-    delegate_ = AceType::MakeRefPtr<WebDelegate>(renderNode->GetContext(),
-                                                 std::move(errorCallback_), type_);
+    delegate_ = AceType::MakeRefPtr<WebDelegate>(renderNode->GetContext(), std::move(errorCallback_), type_);
     delegate_->SetComponent(AceType::Claim(this));
     delegate_->SetPopup(isPopup_);
     delegate_->SetParentNWebId(parentNWebId_);
@@ -53,7 +52,7 @@ RefPtr<RenderNode> WebComponent::CreateRenderNode()
     }
     auto renderWeb = AceType::DynamicCast<RenderWeb>(renderNode);
     delegate_->AddCreatedCallback([weakRenderWeb = AceType::WeakClaim(AceType::RawPtr(renderWeb)),
-        weakCom = AceType::WeakClaim(this)]() {
+                                      weakCom = AceType::WeakClaim(this)]() {
         auto renderWeb = weakRenderWeb.Upgrade();
         if (!renderWeb) {
             return;
@@ -62,14 +61,15 @@ RefPtr<RenderNode> WebComponent::CreateRenderNode()
         if (!pipelineContext) {
             return;
         }
-        auto uiTaskExecutor = SingleTaskExecutor::Make(pipelineContext->GetTaskExecutor(),
-                                                       TaskExecutor::TaskType::UI);
-        uiTaskExecutor.PostTask([weakRender = weakRenderWeb, weakWeb = weakCom] {
-            auto renderWeb = weakRender.Upgrade();
-            if (renderWeb) {
-                renderWeb->Update(weakWeb.Upgrade());
-            }
-        }, "ArkUIWebUpdateRenderNode");
+        auto uiTaskExecutor = SingleTaskExecutor::Make(pipelineContext->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+        uiTaskExecutor.PostTask(
+            [weakRender = weakRenderWeb, weakWeb = weakCom] {
+                auto renderWeb = weakRender.Upgrade();
+                if (renderWeb) {
+                    renderWeb->Update(weakWeb.Upgrade());
+                }
+            },
+            "ArkUIWebUpdateRenderNode");
     });
     renderWeb->SetDelegate(delegate_);
     return renderNode;

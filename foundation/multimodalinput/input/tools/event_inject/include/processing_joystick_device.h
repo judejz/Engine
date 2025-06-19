@@ -27,9 +27,9 @@ public:
     DISALLOW_COPY_AND_MOVE(ProcessingJoystickDevice);
     ~ProcessingJoystickDevice() = default;
     int32_t TransformJsonDataToInputData(const DeviceItem& originalEvent, InputEventArray& inputEventArray);
+
 private:
-    void TransformPadEventToInputEvent(const std::vector<DeviceEvent>& inputData,
-                                       InputEventArray& inputEventArray);
+    void TransformPadEventToInputEvent(const std::vector<DeviceEvent>& inputData, InputEventArray& inputEventArray);
     void TransformKeyPressEvent(const DeviceEvent& joystickEvent, InputEventArray& inputEventArray);
     void TransformKeyReleaseEvent(const DeviceEvent& joystickEvent, InputEventArray& inputEventArray);
     void TransformKeyClickEvent(const DeviceEvent& joystickEvent, InputEventArray& inputEventArray);

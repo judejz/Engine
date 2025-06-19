@@ -18,13 +18,12 @@
 #include "render/rs_gradient_blur_para.h"
 #include "render/rs_shader_filter.h"
 
-
 namespace OHOS {
 namespace Rosen {
 class RSLinearGradientBlurShaderFilter : public RSShaderFilter {
 public:
-    RSLinearGradientBlurShaderFilter(const std::shared_ptr<RSLinearGradientBlurPara>& para,
-        const float geoWidth, const float geoHeight);
+    RSLinearGradientBlurShaderFilter(
+        const std::shared_ptr<RSLinearGradientBlurPara>& para, const float geoWidth, const float geoHeight);
     RSLinearGradientBlurShaderFilter(const RSLinearGradientBlurShaderFilter&) = delete;
     RSLinearGradientBlurShaderFilter operator=(const RSLinearGradientBlurShaderFilter&) = delete;
     ~RSLinearGradientBlurShaderFilter() override;
@@ -39,12 +38,13 @@ public:
         geoWidth_ = std::ceil(geoWidth);
         geoHeight_ = std::ceil(geoHeight);
     }
-    
+
     void IsOffscreenCanvas(bool isOffscreenCanvas)
     {
         isOffscreenCanvas_ = isOffscreenCanvas;
     }
     float GetLinearGradientBlurRadius() const;
+
 private:
     friend class RSMarshallingHelper;
     std::shared_ptr<RSLinearGradientBlurPara> linearGradientBlurPara_ = nullptr;

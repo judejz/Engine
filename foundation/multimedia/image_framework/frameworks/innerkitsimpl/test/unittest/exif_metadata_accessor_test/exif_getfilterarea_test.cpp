@@ -40,17 +40,24 @@ static const std::string IMAGE_NO_GPS_PNG_PATH = "/data/local/tmp/image/test_exi
 static const std::string IMAGE_NO_GPS_WEBP_PATH = "/data/local/tmp/image/test_webp_readmetadata008.webp";
 static const std::string IMAGE_INPUT_ITXT_WITHCOMPRESS_PNG_PATH =
     "/data/local/tmp/image/test_chunk_itxt_withcompress.png";
-static const uint8_t GPSAltitude[] = {0x40, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00};
-static const uint8_t GPSSatellites[] = {0x35, 0x20, 0x38, 0x20, 0x32, 0x30};
-static const uint8_t GPSStatus[] = {0x56};
-static const uint8_t GPSMeasureMode[] = {0x32};
-static const uint8_t GPSDOP[] = {0x44, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00};
-static const uint8_t GPSSpeed[] = {0x46, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00};
-static const uint8_t GPSTrackRef[] = {0x54};
-static const uint8_t GPSTrack[] = {0x48, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00};
-static const uint8_t GPSImgDirection[] = {0x4a, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00};
+static const uint8_t GPSAltitude[] = { 0x40, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00 };
+static const uint8_t GPSSatellites[] = { 0x35, 0x20, 0x38, 0x20, 0x32, 0x30 };
+static const uint8_t GPSStatus[] = { 0x56 };
+static const uint8_t GPSMeasureMode[] = { 0x32 };
+static const uint8_t GPSDOP[] = { 0x44, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00 };
+static const uint8_t GPSSpeed[] = { 0x46, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00 };
+static const uint8_t GPSTrackRef[] = { 0x54 };
+static const uint8_t GPSTrack[] = { 0x48, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00 };
+static const uint8_t GPSImgDirection[] = { 0x4a, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00 };
 static const int MAX_FILE_SIZE = 1000 * 1000 * 100;
-static const std::vector<std::string> gpsExifKeys{
+static const std::vector<std::string> gpsExifKeys { "GPSAltitude", "GPSSatellites", "GPSStatus", "GPSMeasureMode",
+    "GPSDOP", "GPSSpeed", "GPSTrackRef", "GPSTrack", "GPSImgDirection" };
+static const std::vector<std::string> dngExifKeys {
+    "GPSVersionID",
+    "GPSLatitudeRef",
+    "GPSLatitude",
+    "GPSLongitudeRef",
+    "GPSLongitude",
     "GPSAltitude",
     "GPSSatellites",
     "GPSStatus",
@@ -59,41 +66,25 @@ static const std::vector<std::string> gpsExifKeys{
     "GPSSpeed",
     "GPSTrackRef",
     "GPSTrack",
-    "GPSImgDirection"
+    "GPSImgDirection",
+    "GPSDateStamp",
+    "GPSHPositioningError",
+    "Make",
+    "Model",
+    "DateTimeOriginal",
+    "LensMake",
 };
-static const std::vector<std::string> dngExifKeys{
-        "GPSVersionID",
-        "GPSLatitudeRef",
-        "GPSLatitude",
-        "GPSLongitudeRef",
-        "GPSLongitude",
-        "GPSAltitude",
-        "GPSSatellites",
-        "GPSStatus",
-        "GPSMeasureMode",
-        "GPSDOP",
-        "GPSSpeed",
-        "GPSTrackRef",
-        "GPSTrack",
-        "GPSImgDirection",
-        "GPSDateStamp",
-        "GPSHPositioningError",
-        "Make",
-        "Model",
-        "DateTimeOriginal",
-        "LensMake",
-};
-}
+} // namespace
 
 class ExifGetFilterAreaTest : public testing::Test {
 public:
     ExifGetFilterAreaTest() {}
     ~ExifGetFilterAreaTest() {}
 
-    void CopyFileStream(std::fstream &src, std::fstream &dst);
+    void CopyFileStream(std::fstream& src, std::fstream& dst);
 };
 
-void ExifGetFilterAreaTest::CopyFileStream(std::fstream &src, std::fstream &dst)
+void ExifGetFilterAreaTest::CopyFileStream(std::fstream& src, std::fstream& dst)
 {
     src.seekg(0, src.end);
     long size = src.tellg();
@@ -131,7 +122,7 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea001, TestSize.Level3)
     for (const auto& range : ranges) {
         fileStream.seekg(range.first, std::ios::beg);
         std::vector<char> content(range.second);
-        fileStream.read(reinterpret_cast<char *>(content.data()), range.second);
+        fileStream.read(reinterpret_cast<char*>(content.data()), range.second);
         contents.push_back(content);
     }
     int i = 0;
@@ -177,7 +168,7 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea002, TestSize.Level3)
     for (const auto& range : ranges) {
         fileStream.seekg(range.first, std::ios::beg);
         std::vector<char> content(range.second);
-        fileStream.read(reinterpret_cast<char *>(content.data()), range.second);
+        fileStream.read(reinterpret_cast<char*>(content.data()), range.second);
         contents.push_back(content);
     }
     int i = 0;
@@ -223,7 +214,7 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea003, TestSize.Level3)
     for (const auto& range : ranges) {
         fileStream.seekg(range.first, std::ios::beg);
         std::vector<char> content(range.second);
-        fileStream.read(reinterpret_cast<char *>(content.data()), range.second);
+        fileStream.read(reinterpret_cast<char*>(content.data()), range.second);
         contents.push_back(content);
     }
     int i = 0;
@@ -269,7 +260,7 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea004, TestSize.Level3)
     for (const auto& range : ranges) {
         fileStream.seekg(range.first, std::ios::beg);
         std::vector<char> content(range.second);
-        fileStream.read(reinterpret_cast<char *>(content.data()), range.second);
+        fileStream.read(reinterpret_cast<char*>(content.data()), range.second);
         contents.push_back(content);
     }
     int i = 0;
@@ -336,8 +327,7 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea007, TestSize.Level3)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource =
-        ImageSource::CreateImageSource(IMAGE_NO_GPS_HEIF_PATH, opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_NO_GPS_HEIF_PATH, opts, errorCode);
     ASSERT_NE(imageSource, nullptr);
     std::vector<std::pair<uint32_t, uint32_t>> ranges;
     uint32_t ret = imageSource->GetFilterArea(gpsExifKeys, ranges);
@@ -353,8 +343,7 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea008, TestSize.Level3)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource =
-        ImageSource::CreateImageSource(IMAGE_NO_GPS_JPEG_PATH, opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_NO_GPS_JPEG_PATH, opts, errorCode);
     ASSERT_NE(imageSource, nullptr);
     std::vector<std::pair<uint32_t, uint32_t>> ranges;
     uint32_t ret = imageSource->GetFilterArea(gpsExifKeys, ranges);
@@ -370,8 +359,7 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea009, TestSize.Level3)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource =
-        ImageSource::CreateImageSource(IMAGE_NO_GPS_PNG_PATH, opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_NO_GPS_PNG_PATH, opts, errorCode);
     ASSERT_NE(imageSource, nullptr);
     std::vector<std::pair<uint32_t, uint32_t>> ranges;
     uint32_t ret = imageSource->GetFilterArea(gpsExifKeys, ranges);
@@ -387,8 +375,7 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea010, TestSize.Level3)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource =
-        ImageSource::CreateImageSource(IMAGE_NO_GPS_WEBP_PATH, opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_NO_GPS_WEBP_PATH, opts, errorCode);
     ASSERT_NE(imageSource, nullptr);
     std::vector<std::pair<uint32_t, uint32_t>> ranges;
     uint32_t ret = imageSource->GetFilterArea(gpsExifKeys, ranges);
@@ -405,8 +392,7 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea011, TestSize.Level3)
     std::unique_ptr<std::fstream> fs = std::make_unique<std::fstream>();
     std::unique_ptr<std::fstream> fsOut = std::make_unique<std::fstream>();
     fs->open(IMAGE_GET_FILTER_AREA_DNG_PATH, std::fstream::binary | std::fstream::in);
-    fsOut->open(IMAGE_GET_FILTER_AREA_DNG_FILTERED_PATH,
-                std::fstream::binary | std::fstream::out);
+    fsOut->open(IMAGE_GET_FILTER_AREA_DNG_FILTERED_PATH, std::fstream::binary | std::fstream::out);
     bool isOpen = fs->is_open();
     bool isOutOpen = fsOut->is_open();
     ASSERT_EQ(isOpen && isOutOpen, true);
@@ -415,8 +401,8 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea011, TestSize.Level3)
     std::fstream& fileStream = *fs;
     std::fstream& fileOutStream = *fsOut;
     CopyFileStream(fileStream, fileOutStream);
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(
-            IMAGE_GET_FILTER_AREA_DNG_PATH, opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource =
+        ImageSource::CreateImageSource(IMAGE_GET_FILTER_AREA_DNG_PATH, opts, errorCode);
     ASSERT_NE(imageSource, nullptr);
     std::vector<std::string> values;
     for (int i = 0; i < dngExifKeys.size(); ++i) {
@@ -431,13 +417,13 @@ HWTEST_F(ExifGetFilterAreaTest, GetFilterArea011, TestSize.Level3)
     for (const auto& range : ranges) {
         fileOutStream.seekg(range.first, std::ios::beg);
         std::vector<char> buf(range.second, 0);
-        fileOutStream.write(reinterpret_cast<char *>(buf.data()), range.second);
+        fileOutStream.write(reinterpret_cast<char*>(buf.data()), range.second);
     }
     fileOutStream.seekg(0);
     fileOutStream.close();
     fileStream.close();
-    std::unique_ptr<ImageSource> imageSource2 = ImageSource::CreateImageSource(
-            IMAGE_GET_FILTER_AREA_DNG_FILTERED_PATH, opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource2 =
+        ImageSource::CreateImageSource(IMAGE_GET_FILTER_AREA_DNG_FILTERED_PATH, opts, errorCode);
     ASSERT_NE(imageSource2, nullptr);
     std::vector<std::string> filteredValues;
     for (int i = 0; i < dngExifKeys.size(); ++i) {

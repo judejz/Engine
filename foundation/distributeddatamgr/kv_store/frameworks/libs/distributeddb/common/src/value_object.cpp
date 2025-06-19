@@ -18,14 +18,14 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-ValueObject::ValueObject(const ValueObject &other)
+ValueObject::ValueObject(const ValueObject& other)
 {
     isValid_ = other.isValid_;
     value_ = other.value_;
     dataBeforeOffset_ = other.dataBeforeOffset_;
 }
 
-ValueObject& ValueObject::operator=(const ValueObject &other)
+ValueObject& ValueObject::operator=(const ValueObject& other)
 {
     if (&other != this) {
         isValid_ = other.isValid_;
@@ -35,7 +35,7 @@ ValueObject& ValueObject::operator=(const ValueObject &other)
     return *this;
 }
 
-int ValueObject::Parse(const std::string &inString)
+int ValueObject::Parse(const std::string& inString)
 {
     if (isValid_) {
         return -E_NOT_PERMIT;
@@ -45,7 +45,7 @@ int ValueObject::Parse(const std::string &inString)
     return errCode;
 }
 
-int ValueObject::Parse(const std::vector<uint8_t> &inData)
+int ValueObject::Parse(const std::vector<uint8_t>& inData)
 {
     if (isValid_) {
         return -E_NOT_PERMIT;
@@ -55,7 +55,7 @@ int ValueObject::Parse(const std::vector<uint8_t> &inData)
     return errCode;
 }
 
-int ValueObject::Parse(const uint8_t *dataBegin, const uint8_t *dataEnd, uint32_t offset)
+int ValueObject::Parse(const uint8_t* dataBegin, const uint8_t* dataEnd, uint32_t offset)
 {
     if (isValid_) {
         return -E_NOT_PERMIT;
@@ -90,7 +90,7 @@ std::string ValueObject::ToString() const
     return outString;
 }
 
-void ValueObject::WriteIntoVector(std::vector<uint8_t> &outData) const
+void ValueObject::WriteIntoVector(std::vector<uint8_t>& outData) const
 {
     // If not valid, valueStr and dataBeforeOffset_ will be empty
     std::string valueStr = value_.ToString();
@@ -99,12 +99,12 @@ void ValueObject::WriteIntoVector(std::vector<uint8_t> &outData) const
     outData.insert(outData.end(), valueStr.begin(), valueStr.end());
 }
 
-bool ValueObject::IsFieldPathExist(const FieldPath &inPath) const
+bool ValueObject::IsFieldPathExist(const FieldPath& inPath) const
 {
     return value_.IsFieldPathExist(inPath);
 }
 
-int ValueObject::GetFieldTypeByFieldPath(const FieldPath &inPath, FieldType &outType) const
+int ValueObject::GetFieldTypeByFieldPath(const FieldPath& inPath, FieldType& outType) const
 {
     if (!isValid_) {
         return -E_NOT_PERMIT;
@@ -112,7 +112,7 @@ int ValueObject::GetFieldTypeByFieldPath(const FieldPath &inPath, FieldType &out
     return value_.GetFieldTypeByFieldPath(inPath, outType);
 }
 
-int ValueObject::GetFieldValueByFieldPath(const FieldPath &inPath, FieldValue &outValue) const
+int ValueObject::GetFieldValueByFieldPath(const FieldPath& inPath, FieldValue& outValue) const
 {
     if (!isValid_) {
         return -E_NOT_PERMIT;
@@ -120,7 +120,7 @@ int ValueObject::GetFieldValueByFieldPath(const FieldPath &inPath, FieldValue &o
     return value_.GetFieldValueByFieldPath(inPath, outValue);
 }
 
-int ValueObject::GetSubFieldPath(const FieldPath &inPath, std::set<FieldPath> &outSubPath) const
+int ValueObject::GetSubFieldPath(const FieldPath& inPath, std::set<FieldPath>& outSubPath) const
 {
     if (!isValid_) {
         return -E_NOT_PERMIT;
@@ -128,7 +128,7 @@ int ValueObject::GetSubFieldPath(const FieldPath &inPath, std::set<FieldPath> &o
     return value_.GetSubFieldPath(inPath, outSubPath);
 }
 
-int ValueObject::GetSubFieldPath(const std::set<FieldPath> &inPath, std::set<FieldPath> &outSubPath) const
+int ValueObject::GetSubFieldPath(const std::set<FieldPath>& inPath, std::set<FieldPath>& outSubPath) const
 {
     if (!isValid_) {
         return -E_NOT_PERMIT;
@@ -136,7 +136,7 @@ int ValueObject::GetSubFieldPath(const std::set<FieldPath> &inPath, std::set<Fie
     return value_.GetSubFieldPath(inPath, outSubPath);
 }
 
-int ValueObject::GetSubFieldPathAndType(const FieldPath &inPath, std::map<FieldPath, FieldType> &outSubPathType) const
+int ValueObject::GetSubFieldPathAndType(const FieldPath& inPath, std::map<FieldPath, FieldType>& outSubPathType) const
 {
     if (!isValid_) {
         return -E_NOT_PERMIT;
@@ -144,8 +144,8 @@ int ValueObject::GetSubFieldPathAndType(const FieldPath &inPath, std::map<FieldP
     return value_.GetSubFieldPathAndType(inPath, outSubPathType);
 }
 
-int ValueObject::GetSubFieldPathAndType(const std::set<FieldPath> &inPath,
-    std::map<FieldPath, FieldType> &outSubPathType) const
+int ValueObject::GetSubFieldPathAndType(
+    const std::set<FieldPath>& inPath, std::map<FieldPath, FieldType>& outSubPathType) const
 {
     if (!isValid_) {
         return -E_NOT_PERMIT;
@@ -153,7 +153,7 @@ int ValueObject::GetSubFieldPathAndType(const std::set<FieldPath> &inPath,
     return value_.GetSubFieldPathAndType(inPath, outSubPathType);
 }
 
-int ValueObject::InsertField(const FieldPath &inPath, FieldType inType, const FieldValue &inValue)
+int ValueObject::InsertField(const FieldPath& inPath, FieldType inType, const FieldValue& inValue)
 {
     int errCode = value_.InsertField(inPath, inType, inValue);
     if (errCode == E_OK) {
@@ -162,7 +162,7 @@ int ValueObject::InsertField(const FieldPath &inPath, FieldType inType, const Fi
     return errCode;
 }
 
-int ValueObject::DeleteField(const FieldPath &inPath)
+int ValueObject::DeleteField(const FieldPath& inPath)
 {
     if (!isValid_) {
         return -E_NOT_PERMIT;

@@ -187,8 +187,8 @@ RefPtr<PixelMap> PixelMap::GetFromDrawable(void* ptr)
     return nullptr;
 }
 
-bool PixelMap::GetPxielMapListFromAnimatedDrawable(void* ptr, std::vector<RefPtr<PixelMap>>& pixelMaps,
-    int32_t& duration, int32_t& iterations)
+bool PixelMap::GetPxielMapListFromAnimatedDrawable(
+    void* ptr, std::vector<RefPtr<PixelMap>>& pixelMaps, int32_t& duration, int32_t& iterations)
 {
     return false;
 }
@@ -220,7 +220,7 @@ void PixelMapAndroid::Scale(float xAxis, float yAxis)
     pixmap_->scale(xAxis, yAxis);
 }
 
-void PixelMapAndroid::Scale(float xAxis, float yAxis, const AceAntiAliasingOption &option)
+void PixelMapAndroid::Scale(float xAxis, float yAxis, const AceAntiAliasingOption& option)
 {
     CHECK_NULL_VOID(pixmap_);
     switch (option) {
@@ -242,7 +242,5 @@ void PixelMapAndroid::Scale(float xAxis, float yAxis, const AceAntiAliasingOptio
     }
 }
 
-void PixelMapAndroid::SavePixelMapToFile(const std::string& dst) const
-{
-}
+void PixelMapAndroid::SavePixelMapToFile(const std::string& dst) const {}
 } // namespace OHOS::Ace

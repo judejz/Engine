@@ -100,7 +100,7 @@ void AtomicServicePattern::UpdateOverlayLayout()
         return;
     }
     for (int index = FIRST_OVERLAY_INDEX;
-        index <= static_cast<int32_t>(atom->GetChildren().size()) - ATOMIC_SERVICE_MIN_SIZE; index++) {
+         index <= static_cast<int32_t>(atom->GetChildren().size()) - ATOMIC_SERVICE_MIN_SIZE; index++) {
         auto overlay = AceType::DynamicCast<FrameNode>(atom->GetChildAtIndex(index));
         CHECK_NULL_VOID(overlay);
         auto overlayRender = overlay->GetRenderContext();

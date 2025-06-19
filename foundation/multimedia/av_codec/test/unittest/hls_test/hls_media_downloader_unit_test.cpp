@@ -21,10 +21,9 @@ namespace OHOS::Media::Plugins::HttpPlugin {
 using namespace std;
 using namespace testing::ext;
 
-
 const std::map<std::string, std::string> httpHeader = {
-    {"User-Agent", "ABC"},
-    {"Referer", "DEF"},
+    { "User-Agent", "ABC" },
+    { "Referer", "DEF" },
 };
 static const std::string TEST_URI_PATH = "http://127.0.0.1:46666/";
 static const std::string M3U8_PATH_1 = "test_hls/testHLSEncode.m3u8";
@@ -318,7 +317,7 @@ HWTEST_F(HlsMediaDownloaderUnitTest, SAVE_HEADER_001, TestSize.Level1)
 
 HWTEST_F(HlsMediaDownloaderUnitTest, TEST_OPEN_001, TestSize.Level1)
 {
-    HlsMediaDownloader *downloader = new HlsMediaDownloader(1000);
+    HlsMediaDownloader* downloader = new HlsMediaDownloader(1000);
     EXPECT_EQ(downloader->expectDuration_, static_cast<uint64_t>(1000));
     delete downloader;
     downloader = nullptr;
@@ -326,7 +325,7 @@ HWTEST_F(HlsMediaDownloaderUnitTest, TEST_OPEN_001, TestSize.Level1)
 
 HWTEST_F(HlsMediaDownloaderUnitTest, TEST_OPEN_002, TestSize.Level1)
 {
-    HlsMediaDownloader *downloader = new HlsMediaDownloader(10);
+    HlsMediaDownloader* downloader = new HlsMediaDownloader(10);
     EXPECT_EQ(downloader->expectDuration_, static_cast<uint64_t>(10));
     delete downloader;
     downloader = nullptr;
@@ -334,7 +333,7 @@ HWTEST_F(HlsMediaDownloaderUnitTest, TEST_OPEN_002, TestSize.Level1)
 
 HWTEST_F(HlsMediaDownloaderUnitTest, TEST_PAUSE, TestSize.Level1)
 {
-    HlsMediaDownloader *downloader = new HlsMediaDownloader(10);
+    HlsMediaDownloader* downloader = new HlsMediaDownloader(10);
     std::string testUrl = TEST_URI_PATH + "test_hls/testHLSEncode.m3u8";
     downloader->Open(testUrl, httpHeader);
     downloader->Pause();
@@ -346,9 +345,8 @@ HWTEST_F(HlsMediaDownloaderUnitTest, TEST_SEEK_TO_TIME, TestSize.Level1)
 {
     std::shared_ptr<HlsMediaDownloader> downloader = std::make_shared<HlsMediaDownloader>();
     std::string testUrl = TEST_URI_PATH + "test_cbr/720_1M/video_720.m3u8";
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     downloader->SetStatusCallback(statusCallback);
     downloader->Open(testUrl, httpHeader);
     downloader->GetSeekable();
@@ -362,9 +360,8 @@ HWTEST_F(HlsMediaDownloaderUnitTest, TEST_READ_001, TestSize.Level1)
 {
     std::shared_ptr<HlsMediaDownloader> downloader = std::make_shared<HlsMediaDownloader>(10);
     std::string testUrl = TEST_URI_PATH + "test_cbr/720_1M/video_720.m3u8";
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     downloader->SetStatusCallback(statusCallback);
     downloader->Open(testUrl, httpHeader);
     downloader->GetSeekable();
@@ -385,9 +382,8 @@ HWTEST_F(HlsMediaDownloaderUnitTest, TEST_READ_Encrypted, TestSize.Level1)
 {
     std::shared_ptr<HlsMediaDownloader> downloader = std::make_shared<HlsMediaDownloader>(10);
     std::string testUrl = TEST_URI_PATH + "test_hls/testHLSEncode.m3u8";
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     downloader->SetStatusCallback(statusCallback);
     downloader->Open(testUrl, httpHeader);
     downloader->GetSeekable();
@@ -409,9 +405,8 @@ HWTEST_F(HlsMediaDownloaderUnitTest, TEST_READ_null, TestSize.Level1)
 {
     std::shared_ptr<HlsMediaDownloader> downloader = std::make_shared<HlsMediaDownloader>("application/m3u8");
     std::string testUrl = TEST_URI_PATH + "test_cbr/720_1M/video_720.m3u8";
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     downloader->SetStatusCallback(statusCallback);
     downloader->Open(testUrl, httpHeader);
     downloader->GetSeekable();
@@ -433,9 +428,8 @@ HWTEST_F(HlsMediaDownloaderUnitTest, TEST_READ_MAX_M3U8, TestSize.Level1)
 {
     std::shared_ptr<HlsMediaDownloader> downloader = std::make_shared<HlsMediaDownloader>(10);
     std::string testUrl = TEST_URI_PATH + "test_cbr/720_1M/video_720_5K.m3u8";
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     downloader->SetStatusCallback(statusCallback);
     downloader->Open(testUrl, httpHeader);
     downloader->GetSeekable();
@@ -457,9 +451,8 @@ HWTEST_F(HlsMediaDownloaderUnitTest, TEST_READ_SelectBR, TestSize.Level1)
 {
     std::shared_ptr<HlsMediaDownloader> downloader = std::make_shared<HlsMediaDownloader>("test");
     std::string testUrl = TEST_URI_PATH + "test_cbr/test_cbr.m3u8";
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-        std::shared_ptr<DownloadRequest>& request) {
-    };
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     downloader->SetStatusCallback(statusCallback);
     downloader->Open(testUrl, httpHeader);
     downloader->GetSeekable();
@@ -479,7 +472,7 @@ HWTEST_F(HlsMediaDownloaderUnitTest, TEST_READ_SelectBR, TestSize.Level1)
 
 HWTEST_F(HlsMediaDownloaderUnitTest, TEST_WRITE_RINGBUFFER_001, TestSize.Level1)
 {
-    HlsMediaDownloader *downloader = new HlsMediaDownloader();
+    HlsMediaDownloader* downloader = new HlsMediaDownloader();
     downloader->OnWriteRingBuffer(0);
     downloader->OnWriteRingBuffer(0);
     EXPECT_EQ(downloader->bufferedDuration_, 0);
@@ -503,7 +496,7 @@ HWTEST_F(HlsMediaDownloaderUnitTest, TEST_WRITE_RINGBUFFER_001, TestSize.Level1)
 
 HWTEST_F(HlsMediaDownloaderUnitTest, RISE_BUFFER_001, TestSize.Level1)
 {
-    HlsMediaDownloader *downloader = new HlsMediaDownloader();
+    HlsMediaDownloader* downloader = new HlsMediaDownloader();
     downloader->totalRingBufferSize_ = MAX_BUFFER_SIZE;
     downloader->RiseBufferSize();
     EXPECT_EQ(downloader->totalRingBufferSize_, MAX_BUFFER_SIZE);
@@ -513,7 +506,7 @@ HWTEST_F(HlsMediaDownloaderUnitTest, RISE_BUFFER_001, TestSize.Level1)
 
 HWTEST_F(HlsMediaDownloaderUnitTest, RISE_BUFFER_002, TestSize.Level1)
 {
-    HlsMediaDownloader *downloader = new HlsMediaDownloader();
+    HlsMediaDownloader* downloader = new HlsMediaDownloader();
     downloader->totalRingBufferSize_ = RING_BUFFER_SIZE;
     downloader->RiseBufferSize();
     EXPECT_EQ(downloader->totalRingBufferSize_, 6 * 1024 * 1024);
@@ -523,7 +516,7 @@ HWTEST_F(HlsMediaDownloaderUnitTest, RISE_BUFFER_002, TestSize.Level1)
 
 HWTEST_F(HlsMediaDownloaderUnitTest, DOWN_BUFFER_001, TestSize.Level1)
 {
-    HlsMediaDownloader *downloader = new HlsMediaDownloader();
+    HlsMediaDownloader* downloader = new HlsMediaDownloader();
     downloader->totalRingBufferSize_ = 10 * 1024 * 1024;
     downloader->DownBufferSize();
     EXPECT_EQ(downloader->totalRingBufferSize_, 9 * 1024 * 1024);
@@ -533,7 +526,7 @@ HWTEST_F(HlsMediaDownloaderUnitTest, DOWN_BUFFER_001, TestSize.Level1)
 
 HWTEST_F(HlsMediaDownloaderUnitTest, DOWN_BUFFER_002, TestSize.Level1)
 {
-    HlsMediaDownloader *downloader = new HlsMediaDownloader();
+    HlsMediaDownloader* downloader = new HlsMediaDownloader();
     downloader->totalRingBufferSize_ = RING_BUFFER_SIZE;
     downloader->DownBufferSize();
     EXPECT_EQ(downloader->totalRingBufferSize_, RING_BUFFER_SIZE);
@@ -543,7 +536,7 @@ HWTEST_F(HlsMediaDownloaderUnitTest, DOWN_BUFFER_002, TestSize.Level1)
 
 HWTEST_F(HlsMediaDownloaderUnitTest, GET_PLAYBACK_INFO_001, TestSize.Level1)
 {
-    HlsMediaDownloader *downloader = new HlsMediaDownloader(10);
+    HlsMediaDownloader* downloader = new HlsMediaDownloader(10);
     std::string testUrl = TEST_URI_PATH + "test_hls/testHLSEncode.m3u8";
     downloader->Open(testUrl, httpHeader);
     PlaybackInfo playbackInfo;
@@ -559,7 +552,7 @@ HWTEST_F(HlsMediaDownloaderUnitTest, GET_PLAYBACK_INFO_001, TestSize.Level1)
 
 HWTEST_F(HlsMediaDownloaderUnitTest, GET_PLAYBACK_INFO_002, TestSize.Level1)
 {
-    HlsMediaDownloader *downloader = new HlsMediaDownloader(10);
+    HlsMediaDownloader* downloader = new HlsMediaDownloader(10);
     std::string testUrl = TEST_URI_PATH + "test_hls/testHLSEncode.m3u8";
     downloader->Open(testUrl, httpHeader);
     downloader->totalDownloadDuringTime_ = 1000;
@@ -582,4 +575,4 @@ HWTEST_F(HlsMediaDownloaderUnitTest, GET_PLAYBACK_INFO_002, TestSize.Level1)
     downloader = nullptr;
 }
 
-}
+} // namespace OHOS::Media::Plugins::HttpPlugin

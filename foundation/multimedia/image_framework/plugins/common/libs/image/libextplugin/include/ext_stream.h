@@ -27,18 +27,19 @@ namespace ImagePlugin {
 class ExtStream : public SkStream, NoCopyable {
 public:
     ExtStream() = default;
-    explicit ExtStream(InputDataStream *stream);
+    explicit ExtStream(InputDataStream* stream);
     virtual ~ExtStream() override
     {
         stream_ = nullptr;
     }
 
-    size_t read(void *buffer, size_t size) override;
-    size_t peek(void *buffer, size_t size) const override;
+    size_t read(void* buffer, size_t size) override;
+    size_t peek(void* buffer, size_t size) const override;
     size_t getLength() const override;
     bool isAtEnd() const override;
+
 private:
-    ImagePlugin::InputDataStream *stream_;
+    ImagePlugin::InputDataStream* stream_;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

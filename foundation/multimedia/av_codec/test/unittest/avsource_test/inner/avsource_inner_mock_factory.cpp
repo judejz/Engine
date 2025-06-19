@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-std::shared_ptr<AVSourceMock> AVSourceMockFactory::CreateSourceWithURI(char *uri)
+std::shared_ptr<AVSourceMock> AVSourceMockFactory::CreateSourceWithURI(char* uri)
 {
     std::shared_ptr<AVSource> source = AVSourceFactory::CreateWithURI(uri);
     if (source != nullptr) {
@@ -36,7 +36,7 @@ std::shared_ptr<AVSourceMock> AVSourceMockFactory::CreateSourceWithFD(int32_t fd
 }
 
 std::shared_ptr<AVSourceMock> AVSourceMockFactory::CreateWithDataSource(
-    const std::shared_ptr<Media::IMediaDataSource> &dataSource)
+    const std::shared_ptr<Media::IMediaDataSource>& dataSource)
 {
     std::shared_ptr<AVSource> source = AVSourceFactory::CreateWithDataSource(dataSource);
     if (source != nullptr) {
@@ -45,9 +45,9 @@ std::shared_ptr<AVSourceMock> AVSourceMockFactory::CreateWithDataSource(
     return nullptr;
 }
 
-std::shared_ptr<AVSourceMock> AVSourceMockFactory::CreateWithDataSource(OH_AVDataSource *dataSource)
+std::shared_ptr<AVSourceMock> AVSourceMockFactory::CreateWithDataSource(OH_AVDataSource* dataSource)
 {
     return nullptr;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

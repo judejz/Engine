@@ -29,7 +29,7 @@ public:
      * @param deactiveEvent the audio session deactive event info.
      * @since 12
      */
-    virtual void OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent) = 0;
+    virtual void OnAudioSessionDeactive(const AudioSessionDeactiveEvent& deactiveEvent) = 0;
 };
 
 class AudioSessionManager {
@@ -37,7 +37,7 @@ public:
     AudioSessionManager() = default;
     virtual ~AudioSessionManager() = default;
 
-    static AudioSessionManager *GetInstance();
+    static AudioSessionManager* GetInstance();
 
     /**
      * @brief Activate audio session.
@@ -47,7 +47,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 12
      */
-    int32_t ActivateAudioSession(const AudioSessionStrategy &strategy);
+    int32_t ActivateAudioSession(const AudioSessionStrategy& strategy);
 
     /**
      * @brief Deactivate audio session.
@@ -74,7 +74,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 12
      */
-    int32_t SetAudioSessionCallback(const std::shared_ptr<AudioSessionCallback> &audioSessionCallback);
+    int32_t SetAudioSessionCallback(const std::shared_ptr<AudioSessionCallback>& audioSessionCallback);
 
     /**
      * @brief Unset all audio session callbacks.
@@ -93,7 +93,7 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 12
      */
-    int32_t UnsetAudioSessionCallback(const std::shared_ptr<AudioSessionCallback> &audioSessionCallback);
+    int32_t UnsetAudioSessionCallback(const std::shared_ptr<AudioSessionCallback>& audioSessionCallback);
 };
 } // namespace AudioStandard
 } // namespace OHOS

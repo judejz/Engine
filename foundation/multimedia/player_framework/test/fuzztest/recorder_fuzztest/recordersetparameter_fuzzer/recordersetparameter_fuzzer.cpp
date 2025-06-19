@@ -31,15 +31,11 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetParameterFuzzer::RecorderSetParameterFuzzer()
-{
-}
+RecorderSetParameterFuzzer::RecorderSetParameterFuzzer() {}
 
-RecorderSetParameterFuzzer::~RecorderSetParameterFuzzer()
-{
-}
+RecorderSetParameterFuzzer::~RecorderSetParameterFuzzer() {}
 
-bool RecorderSetParameterFuzzer::FuzzRecorderSetParameter(uint8_t *data, size_t size)
+bool RecorderSetParameterFuzzer::FuzzRecorderSetParameter(uint8_t* data, size_t size)
 {
     RETURN_IF(TestRecorder::CreateRecorder(), false);
 
@@ -47,7 +43,7 @@ bool RecorderSetParameterFuzzer::FuzzRecorderSetParameter(uint8_t *data, size_t 
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = MPEG4;
     g_videoRecorderConfig.outputFd = open("/data/test/media/recorder_SetParameter.mp4", O_RDWR);
-    
+
     if (g_videoRecorderConfig.outputFd >= 0) {
         TestRecorder::SetVideoSource(g_videoRecorderConfig);
         TestRecorder::SetOutputFormat(g_videoRecorderConfig);
@@ -57,7 +53,7 @@ bool RecorderSetParameterFuzzer::FuzzRecorderSetParameter(uint8_t *data, size_t 
         TestRecorder::SetRecorderCallback(g_videoRecorderConfig);
 
         Format format;
-        int32_t intValue = *reinterpret_cast<int32_t *>(data);
+        int32_t intValue = *reinterpret_cast<int32_t*>(data);
         format.PutIntValue("video_scale_type", intValue);
 
         TestRecorder::SetParameter(g_videoRecorderConfig.dataSourceId, format, g_videoRecorderConfig);
@@ -65,9 +61,9 @@ bool RecorderSetParameterFuzzer::FuzzRecorderSetParameter(uint8_t *data, size_t 
     close(g_videoRecorderConfig.outputFd);
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestRecorderSetParameter(uint8_t *data, size_t size)
+bool FuzzTestRecorderSetParameter(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -79,10 +75,10 @@ bool FuzzTestRecorderSetParameter(uint8_t *data, size_t size)
     RecorderSetParameterFuzzer testRecorder;
     return testRecorder.FuzzRecorderSetParameter(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestRecorderSetParameter(data, size);

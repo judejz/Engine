@@ -71,6 +71,7 @@ public:
     void RegisterGenericPlugin(const GenericPluginDef& pluginDef);
 
     void RegisterGenericPlugins(const std::vector<GenericPluginDef>& vecPluginDef);
+
 private:
     PluginManager();
 
@@ -87,8 +88,7 @@ private:
         if (!plugin) {
             return {};
         }
-        return std::shared_ptr<T>(
-                new T(regInfo->packageDef->pkgVersion, regInfo->info->apiVersion, plugin));
+        return std::shared_ptr<T>(new T(regInfo->packageDef->pkgVersion, regInfo->info->apiVersion, plugin));
     }
 
 private:

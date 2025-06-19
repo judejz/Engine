@@ -26,13 +26,13 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(KvDBUtils);
     ~KvDBUtils() {}
 
-    static void GetStoreDirectory(std::string &directory, const std::string &identifierName);
+    static void GetStoreDirectory(std::string& directory, const std::string& identifierName);
 
-    static int GetKvDbSize(const std::string &dirAll, const std::string &dirStoreOnly,
-        const std::string &dbName, uint64_t &size);
+    static int GetKvDbSize(
+        const std::string& dirAll, const std::string& dirStoreOnly, const std::string& dbName, uint64_t& size);
 
-    static int RemoveKvDB(const std::string &dir, const std::string &dbName);
-    static int RemoveKvDB(const std::string &dirAll, const std::string &dirStoreOnly, const std::string &dbName);
+    static int RemoveKvDB(const std::string& dir, const std::string& dbName);
+    static int RemoveKvDB(const std::string& dirAll, const std::string& dirStoreOnly, const std::string& dbName);
 };
 } // namespace DistributedDB
 #endif // KVDB_UTILLS_H

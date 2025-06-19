@@ -23,16 +23,16 @@ uint64_t RSEventTimer::GetSysTimeMs()
     return std::chrono::duration_cast<std::chrono::milliseconds>(now).count();
 }
 
-std::shared_ptr<RSBaseEventDetector> RSBaseEventDetector::CreateRSTimeOutDetector(int timeOutThresholdMs,
-    std::string detectorStringId)
+std::shared_ptr<RSBaseEventDetector> RSBaseEventDetector::CreateRSTimeOutDetector(
+    int timeOutThresholdMs, std::string detectorStringId)
 {
-    std::shared_ptr<RSTimeOutDetector> eventPtr = std::make_shared<RSTimeOutDetector>(timeOutThresholdMs,
-    detectorStringId);
-    return  eventPtr;
+    std::shared_ptr<RSTimeOutDetector> eventPtr =
+        std::make_shared<RSTimeOutDetector>(timeOutThresholdMs, detectorStringId);
+    return eventPtr;
 }
 
-RSTimeOutDetector::RSTimeOutDetector(int timeOutThresholdMs,
-    std::string detectorStringId) :RSBaseEventDetector(detectorStringId)
+RSTimeOutDetector::RSTimeOutDetector(int timeOutThresholdMs, std::string detectorStringId)
+    : RSBaseEventDetector(detectorStringId)
 {
     RS_LOGD("RSTimeOutDetector ::RSTimeOutDetector timeOutThresholdMs is %{public}d ", timeOutThresholdMs);
     timeOutThresholdMs_ = timeOutThresholdMs;
@@ -78,18 +78,11 @@ void RSTimeOutDetector::SetLoopFinishTag(
 void RSTimeOutDetector::EventReport(uint64_t costTimeMs)
 {
     std::string msg = "RS TimeOut: one loop cost " + std::to_string(costTimeMs) + "ms";
-    RSSysEventMsg eventMsg = {
-        stringId_,
-        msg,
-        OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC,
-        focusAppPid_,
-        focusAppUid_,
-        focusAppBundleName_,
-        focusAppAbilityName_
-    };
+    RSSysEventMsg eventMsg = { stringId_, msg, OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, focusAppPid_,
+        focusAppUid_, focusAppBundleName_, focusAppAbilityName_ };
     if (eventCallback_ != nullptr) {
         eventCallback_(eventMsg);
     }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

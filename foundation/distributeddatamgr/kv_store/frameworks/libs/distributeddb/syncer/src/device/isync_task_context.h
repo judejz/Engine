@@ -35,14 +35,14 @@ public:
     enum TASK_EXEC_STATUS { INIT, RUNNING, FAILED, FINISHED };
 
     // Initialize the context
-    virtual int Initialize(const std::string &deviceId, ISyncInterface *syncInterface,
-        const std::shared_ptr<Metadata> &metadata, ICommunicator *communicator) = 0;
+    virtual int Initialize(const std::string& deviceId, ISyncInterface* syncInterface,
+        const std::shared_ptr<Metadata>& metadata, ICommunicator* communicator) = 0;
 
     // Add a sync task target with the operation to the queue
-    virtual int AddSyncOperation(SyncOperation *operation) = 0;
+    virtual int AddSyncOperation(SyncOperation* operation) = 0;
 
     // Add a sync task target to the queue
-    virtual int AddSyncTarget(ISyncTarget *target) = 0;
+    virtual int AddSyncTarget(ISyncTarget* target) = 0;
 
     // Set the status of this task cotext
     virtual void SetOperationStatus(int status) = 0;
@@ -127,13 +127,13 @@ public:
 
     virtual TimeOffset GetTimeOffset() const = 0;
 
-    virtual void SetTimeoutCallback(const TimerAction &timeOutCallback) = 0;
+    virtual void SetTimeoutCallback(const TimerAction& timeOutCallback) = 0;
 
     virtual int StartStateMachine() = 0;
 
-    virtual int ReceiveMessageCallback(Message *inMsg) = 0;
+    virtual int ReceiveMessageCallback(Message* inMsg) = 0;
 
-    virtual void RegOnSyncTask(const std::function<int(void)> &callback) = 0;
+    virtual void RegOnSyncTask(const std::function<int(void)>& callback) = 0;
 
     virtual int IncUsedCount() = 0;
 
@@ -160,7 +160,7 @@ public:
     // Judge if the sec option check is err
     virtual int GetTaskErrCode() const = 0;
 
-    virtual void SetTaskErrCode(int errCode)  = 0;
+    virtual void SetTaskErrCode(int errCode) = 0;
 
     virtual void ClearAllSyncTask() = 0;
 
@@ -168,7 +168,7 @@ public:
 
     virtual void IncNegotiationCount() = 0;
 
-    virtual bool IsNeedTriggerQueryAutoSync(Message *inMsg, QuerySyncObject &query) = 0;
+    virtual bool IsNeedTriggerQueryAutoSync(Message* inMsg, QuerySyncObject& query) = 0;
 
     virtual bool IsAutoSubscribe() const = 0;
 
@@ -183,11 +183,12 @@ public:
 
     virtual bool IsSchemaCompatible() const = 0;
 
-    virtual void SetDbAbility(DbAbility &remoteDbAbility) = 0;
+    virtual void SetDbAbility(DbAbility& remoteDbAbility) = 0;
 
     virtual void TimeChange() = 0;
 
     virtual int32_t GetResponseTaskCount() = 0;
+
 protected:
     virtual ~ISyncTaskContext() {};
 };

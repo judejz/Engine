@@ -41,8 +41,8 @@ using namespace DistributedDB;
 using namespace DistributedDBDataGenerator;
 
 namespace DistributeddbNbBackup {
-KvStoreNbDelegate *g_nbBackupDelegate = nullptr;
-KvStoreDelegateManager *g_manager = nullptr;
+KvStoreNbDelegate* g_nbBackupDelegate = nullptr;
+KvStoreDelegateManager* g_manager = nullptr;
 static std::condition_variable g_backupVar;
 std::atomic<bool> g_readyFlag(false);
 
@@ -57,12 +57,13 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
 void DistributeddbNbBackupTest::SetUpTestCase(void)
 {
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     manager->SetProcessLabel("MST", "GetDevicesID");
     manager->SetProcessCommunicator(std::make_shared<ProcessCommunicatorTestStub>());
@@ -74,9 +75,7 @@ void DistributeddbNbBackupTest::SetUpTestCase(void)
     (void)g_filePasswd2.SetValue(FILE_PASSWD_VECTOR_2.data(), FILE_PASSWD_VECTOR_2.size());
 }
 
-void DistributeddbNbBackupTest::TearDownTestCase(void)
-{
-}
+void DistributeddbNbBackupTest::TearDownTestCase(void) {}
 
 void DistributeddbNbBackupTest::SetUp(void)
 {
@@ -84,9 +83,9 @@ void DistributeddbNbBackupTest::SetUp(void)
     RemoveDir(exportPath);
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -190,8 +189,8 @@ HWTEST_F(DistributeddbNbBackupTest, ExportTest002, TestSize.Level1)
      * @tc.steps: step3. create memory db and call export interface.
      * @tc.expected: step3. call failed and return NOT_SUPPORT.
      */
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option;
     option.isMemoryDb = true;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
@@ -204,7 +203,7 @@ HWTEST_F(DistributeddbNbBackupTest, ExportTest002, TestSize.Level1)
      * @tc.steps: step4. call export interface when there is unclosed resultset and check the number of files.
      * @tc.expected: step4. call successfully and the number of files is 2.
      */
-    KvStoreResultSet *resultSet;
+    KvStoreResultSet* resultSet;
     EXPECT_EQ(g_nbBackupDelegate->GetEntries(KEY_EMPTY, resultSet), OK);
     filePath = exportPath + "/bkpDB2.bin";
     EXPECT_TRUE(g_nbBackupDelegate->Export(filePath, NULL_PASSWD) == OK);
@@ -268,7 +267,7 @@ HWTEST_F(DistributeddbNbBackupTest, ExportTest003, TestSize.Level2)
 
     std::mutex count;
     std::unique_lock<std::mutex> lck(count);
-    g_backupVar.wait(lck, [&]{ return g_readyFlag.load(); });
+    g_backupVar.wait(lck, [&] { return g_readyFlag.load(); });
     RemoveDir(exportPath);
 }
 
@@ -322,7 +321,7 @@ HWTEST_F(DistributeddbNbBackupTest, ExportTest004, TestSize.Level3)
 
     std::mutex count;
     std::unique_lock<std::mutex> lck(count);
-    g_backupVar.wait(lck, [&]{ return g_readyFlag.load(); });
+    g_backupVar.wait(lck, [&] { return g_readyFlag.load(); });
     RemoveDir(exportPath);
 }
 #endif
@@ -369,7 +368,7 @@ HWTEST_F(DistributeddbNbBackupTest, ExportTest005, TestSize.Level2)
 
     std::mutex count;
     std::unique_lock<std::mutex> lck(count);
-    g_backupVar.wait(lck, [&]{ return g_readyFlag.load(); });
+    g_backupVar.wait(lck, [&] { return g_readyFlag.load(); });
     CheckFileNumber(exportPath, fileCount);
     EXPECT_EQ(fileCount, 2); // the export file number is 2.
     RemoveDir(exportPath);
@@ -433,7 +432,7 @@ HWTEST_F(DistributeddbNbBackupTest, ExportTest006, TestSize.Level3)
 
     std::mutex count;
     std::unique_lock<std::mutex> lck(count);
-    g_backupVar.wait(lck, [&]{ return g_readyFlag.load(); });
+    g_backupVar.wait(lck, [&] { return g_readyFlag.load(); });
     CheckFileNumber(exportPath, fileCount);
     EXPECT_EQ(fileCount, 1);
     RemoveDir(exportPath);
@@ -583,8 +582,8 @@ HWTEST_F(DistributeddbNbBackupTest, ImportTest002, TestSize.Level1)
      * @tc.steps: step1. create memory DB and import the backup file.
      * @tc.expected: step1. create success but import failed and return NOT_SUPPORT.
      */
-    KvStoreNbDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreNbDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
     Option option;
     option.isMemoryDb = true;
     delegate2 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager2, g_dbParameter2, option);
@@ -644,7 +643,7 @@ HWTEST_F(DistributeddbNbBackupTest, ImportTest003, TestSize.Level1)
      */
     ofstream damageFile(filePath, ios::out | ios::binary);
     ASSERT_TRUE(damageFile.is_open());
-    damageFile.write(reinterpret_cast<char *>(&filePath), filePath.size());
+    damageFile.write(reinterpret_cast<char*>(&filePath), filePath.size());
     damageFile.close();
 
     /**
@@ -665,8 +664,8 @@ HWTEST_F(DistributeddbNbBackupTest, ImportTest003, TestSize.Level1)
 #ifndef OMIT_MULTI_VER
 HWTEST_F(DistributeddbNbBackupTest, ImportTest004, TestSize.Level1)
 {
-    KvStoreDelegate *multiEncryptDelegate = nullptr;
-    KvStoreDelegateManager *multiEncryptManager = nullptr;
+    KvStoreDelegate* multiEncryptDelegate = nullptr;
+    KvStoreDelegateManager* multiEncryptManager = nullptr;
 
     KvOption option = g_kvOption;
     multiEncryptDelegate = DistributedTestTools::GetDelegateSuccess(multiEncryptManager, g_kvdbParameter2, option);
@@ -676,8 +675,8 @@ HWTEST_F(DistributeddbNbBackupTest, ImportTest004, TestSize.Level1)
     std::string multiFilePath1 = multiImportPath + "/bkpDB1.bin";
     multiEncryptDelegate->Export(multiFilePath1, g_filePasswd1);
 
-    KvStoreDelegate *localDelegate = nullptr;
-    KvStoreDelegateManager *localManager = nullptr;
+    KvStoreDelegate* localDelegate = nullptr;
+    KvStoreDelegateManager* localManager = nullptr;
     option.localOnly = true;
     localDelegate = DistributedTestTools::GetDelegateSuccess(localManager, g_kvdbParameter3, option);
     ASSERT_TRUE(localManager != nullptr && localDelegate != nullptr);
@@ -752,8 +751,8 @@ HWTEST_F(DistributeddbNbBackupTest, ImportTest006, TestSize.Level1)
      * @tc.steps: step1. create another delegate of the same storeId.
      * @tc.expected: step1. create success.
      */
-    KvStoreNbDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreNbDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
     delegate2 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager2, g_dbParameter1, g_option);
     ASSERT_TRUE(manager2 != nullptr && delegate2 != nullptr);
 
@@ -814,7 +813,7 @@ HWTEST_F(DistributeddbNbBackupTest, ImportTest007, TestSize.Level1)
      * @tc.steps: step3. call GetEntries to get resultSet.
      * @tc.expected: step3. get successfully.
      */
-    KvStoreResultSet *resultSet;
+    KvStoreResultSet* resultSet;
     EXPECT_EQ(g_nbBackupDelegate->GetEntries(KEY_K, resultSet), OK);
     /**
      * @tc.steps: step4. import the backup file with the password f1.
@@ -866,7 +865,7 @@ HWTEST_F(DistributeddbNbBackupTest, ImportTest008, TestSize.Level3)
      * @tc.expected: step2. GetKvStore failed and returned BUSY if step1 is running, else return OK.
      */
     std::this_thread::sleep_for(std::chrono::microseconds(WAIT_FOR_LONG_TIME));
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     DBStatus statusReturn;
     DistributedDBNbTestTools::GetNbDelegateStatus(manager, statusReturn, g_dbParameter1, g_option);
     EXPECT_TRUE(statusReturn == BUSY || statusReturn == OK);
@@ -878,7 +877,7 @@ HWTEST_F(DistributeddbNbBackupTest, ImportTest008, TestSize.Level3)
     EXPECT_TRUE(statusReturn == BUSY || statusReturn == OK);
     std::mutex rekeyMtx;
     std::unique_lock<std::mutex> lck(rekeyMtx);
-    g_backupVar.wait(lck, [&]{ return g_readyFlag.load(); });
+    g_backupVar.wait(lck, [&] { return g_readyFlag.load(); });
     RemoveDir(importPath);
 }
 
@@ -926,7 +925,7 @@ HWTEST_F(DistributeddbNbBackupTest, ImportTest009, TestSize.Level3)
 
     std::mutex rekeyMtx;
     std::unique_lock<std::mutex> lck(rekeyMtx);
-    g_backupVar.wait(lck, [&]{ return g_readyFlag.load(); });
+    g_backupVar.wait(lck, [&] { return g_readyFlag.load(); });
     RemoveDir(importPath);
 }
 #endif
@@ -972,7 +971,7 @@ HWTEST_F(DistributeddbNbBackupTest, ImportTest010, TestSize.Level3)
 
     std::mutex rekeyMtx;
     std::unique_lock<std::mutex> lck(rekeyMtx);
-    g_backupVar.wait(lck, [&]{ return g_readyFlag.load(); });
+    g_backupVar.wait(lck, [&] { return g_readyFlag.load(); });
     RemoveDir(importPath);
 }
 #endif
@@ -1017,7 +1016,7 @@ HWTEST_F(DistributeddbNbBackupTest, ImportTest011, TestSize.Level3)
 
     std::mutex rekeyMtx;
     std::unique_lock<std::mutex> lck(rekeyMtx);
-    g_backupVar.wait(lck, [&]{ return g_readyFlag.load(); });
+    g_backupVar.wait(lck, [&] { return g_readyFlag.load(); });
 
     RemoveDir(importPath);
 }
@@ -1031,11 +1030,11 @@ void NbSubImportThread(int index, std::string importPath)
      * @tc.steps: step1. every thread create one DB put 10 entries into the DB.
      * @tc.expected: step1. put successfully.
      */
-    KvStoreNbDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
-    DBParameters parameter[] = {g_dbParameter2, g_dbParameter3, g_dbParameter4, g_dbParameter5, g_dbParameter6};
-    Option option[] = {g_createDiskUnencrypted, g_createDiskUnencrypted, g_createDiskUnencrypted,
-        g_createDiskEncrypted, g_createDiskEncrypted};
+    KvStoreNbDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
+    DBParameters parameter[] = { g_dbParameter2, g_dbParameter3, g_dbParameter4, g_dbParameter5, g_dbParameter6 };
+    Option option[] = { g_createDiskUnencrypted, g_createDiskUnencrypted, g_createDiskUnencrypted,
+        g_createDiskEncrypted, g_createDiskEncrypted };
     delegate2 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager2, parameter[index], option[index]);
     ASSERT_TRUE(manager2 != nullptr && delegate2 != nullptr);
 
@@ -1047,12 +1046,12 @@ void NbSubImportThread(int index, std::string importPath)
      * @tc.steps: step2. every thread export DB to backup file.
      * @tc.expected: step2. export successfully.
      */
-    DistributedDB::CipherPassword passwd[] = {NULL_PASSWD, NULL_PASSWD, NULL_PASSWD, g_filePasswd1, g_filePasswd2};
+    DistributedDB::CipherPassword passwd[] = { NULL_PASSWD, NULL_PASSWD, NULL_PASSWD, g_filePasswd1, g_filePasswd2 };
 
-    const std::string backupFile[] = {"/bkpDB1.bin", "/bkpDB2.bin", "/bkpDB3.bin", "/bkpDB4.bin", "/bkpDB5.bin"};
-    std::string nbFilePath[] = {(importPath + backupFile[INDEX_ZEROTH]), (importPath + backupFile[INDEX_FIRST]),
+    const std::string backupFile[] = { "/bkpDB1.bin", "/bkpDB2.bin", "/bkpDB3.bin", "/bkpDB4.bin", "/bkpDB5.bin" };
+    std::string nbFilePath[] = { (importPath + backupFile[INDEX_ZEROTH]), (importPath + backupFile[INDEX_FIRST]),
         (importPath + backupFile[INDEX_SECOND]), (importPath + backupFile[INDEX_THIRD]),
-        (importPath + backupFile[INDEX_FORTH])};
+        (importPath + backupFile[INDEX_FORTH]) };
     delegate2->Export(nbFilePath[index], passwd[index]);
 
     /**
@@ -1062,7 +1061,7 @@ void NbSubImportThread(int index, std::string importPath)
     EXPECT_EQ(delegate2->Import(nbFilePath[index], passwd[index]), OK);
     EXPECT_EQ(manager2->CloseKvStore(delegate2), OK);
     delegate2 = nullptr;
-    std::string storeId[] = {STORE_ID_2, STORE_ID_3, STORE_ID_4, STORE_ID_5, STORE_ID_6};
+    std::string storeId[] = { STORE_ID_2, STORE_ID_3, STORE_ID_4, STORE_ID_5, STORE_ID_6 };
     EXPECT_TRUE(manager2->DeleteKvStore(storeId[index]) == OK);
     delete manager2;
     manager2 = nullptr;
@@ -1297,16 +1296,16 @@ HWTEST_F(DistributeddbNbBackupTest, CorruptionHandler001, TestSize.Level1)
     KvStoreNbCorruptInfo corruptInfo;
     KvStoreNbCorruptInfo corruptInfoNew;
     bool isCalled = false;
-    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBack, &corruptInfo,
-        placeholders::_1, placeholders::_2, placeholders::_3, std::ref(isCalled));
+    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBack, &corruptInfo, placeholders::_1, placeholders::_2,
+        placeholders::_3, std::ref(isCalled));
     g_manager->SetKvStoreCorruptionHandler(notifier);
     /**
      * @tc.steps: step2. device A call SetKvStoreCorruptionHandler the second time.
      * @tc.expected: step2. call successfully.
      */
-    CallBackParam pathResult = {filePath, true};
-    auto notifierNew = bind(&KvStoreNbCorruptInfo::CorruptNewCallBack, &corruptInfoNew,
-        placeholders::_1, placeholders::_2, placeholders::_3, std::ref(g_manager), pathResult);
+    CallBackParam pathResult = { filePath, true };
+    auto notifierNew = bind(&KvStoreNbCorruptInfo::CorruptNewCallBack, &corruptInfoNew, placeholders::_1,
+        placeholders::_2, placeholders::_3, std::ref(g_manager), pathResult);
     g_manager->SetKvStoreCorruptionHandler(notifierNew);
     EXPECT_TRUE(pathResult.result);
     /**
@@ -1318,7 +1317,7 @@ HWTEST_F(DistributeddbNbBackupTest, CorruptionHandler001, TestSize.Level1)
     std::string dbFliePath = DistributedDBNbTestTools::GetKvNbStoreDirectory(g_dbParameter1);
     EXPECT_TRUE(DistributedDBNbTestTools::ModifyDatabaseFile(dbFliePath));
     DBStatus status;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     EXPECT_EQ(DistributedDBNbTestTools::GetNbDelegateStatus(manager, status, g_dbParameter1, g_option), nullptr);
     EXPECT_EQ(status, INVALID_PASSWD_OR_CORRUPTED_DB);
     /**
@@ -1355,9 +1354,9 @@ HWTEST_F(DistributeddbNbBackupTest, CorruptionHandler002, TestSize.Level2)
      * @tc.expected: step1. call successfully.
      */
     KvStoreNbCorruptInfo corruptInfo;
-    CallBackParam pathResult = {filePath, true};
-    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBackOfImport, &corruptInfo,
-        placeholders::_1, placeholders::_2, placeholders::_3, g_nbBackupDelegate, pathResult);
+    CallBackParam pathResult = { filePath, true };
+    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBackOfImport, &corruptInfo, placeholders::_1,
+        placeholders::_2, placeholders::_3, g_nbBackupDelegate, pathResult);
     g_manager->SetKvStoreCorruptionHandler(notifier);
     EXPECT_TRUE(pathResult.result);
     /**
@@ -1379,8 +1378,8 @@ HWTEST_F(DistributeddbNbBackupTest, CorruptionHandler002, TestSize.Level2)
      * @tc.expected: step3. call successfully.
      */
     filePath = exportPath + "/bkpDB1.bin";
-    auto notifierNew = bind(&KvStoreNbCorruptInfo::CorruptCallBackOfExport, &corruptInfo,
-        placeholders::_1, placeholders::_2, placeholders::_3, g_nbBackupDelegate, pathResult);
+    auto notifierNew = bind(&KvStoreNbCorruptInfo::CorruptCallBackOfExport, &corruptInfo, placeholders::_1,
+        placeholders::_2, placeholders::_3, g_nbBackupDelegate, pathResult);
     g_manager->SetKvStoreCorruptionHandler(notifierNew);
     EXPECT_TRUE(pathResult.result);
 
@@ -1415,22 +1414,22 @@ HWTEST_F(DistributeddbNbBackupTest, CorruptionHandler003, TestSize.Level2)
      */
     KvStoreNbCorruptInfo corruptInfo;
     bool isCalled = false;
-    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBack, &corruptInfo,
-        placeholders::_1, placeholders::_2, placeholders::_3, std::ref(isCalled));
+    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBack, &corruptInfo, placeholders::_1, placeholders::_2,
+        placeholders::_3, std::ref(isCalled));
     g_manager->SetKvStoreCorruptionHandler(notifier);
 
     /**
      * @tc.steps: step2. device A's db2 call SetKvStoreCorruptionHandler to register CorruptCallBackOfImport.
      * @tc.expected: step2. call successfully.
      */
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, g_option);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
     KvStoreNbCorruptInfo corruptInfoNew;
-    CallBackParam pathResult = {filePath, true};
-    auto notifierNew = bind(&KvStoreNbCorruptInfo::CorruptCallBackOfImport, &corruptInfoNew,
-        placeholders::_1, placeholders::_2, placeholders::_3, g_nbBackupDelegate, pathResult);
+    CallBackParam pathResult = { filePath, true };
+    auto notifierNew = bind(&KvStoreNbCorruptInfo::CorruptCallBackOfImport, &corruptInfoNew, placeholders::_1,
+        placeholders::_2, placeholders::_3, g_nbBackupDelegate, pathResult);
     manager->SetKvStoreCorruptionHandler(notifierNew);
     EXPECT_TRUE(pathResult.result);
 
@@ -1515,4 +1514,4 @@ HWTEST_F(DistributeddbNbBackupTest, CompatibilityTest001, TestSize.Level3)
 }
 #endif
 #endif
-}
+} // namespace DistributeddbNbBackup

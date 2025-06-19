@@ -78,11 +78,10 @@ void DrawGauge(RenderContext& context, const RenderRingInfo& trackInfo)
     pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
 
     canvas->AttachPen(pen);
-    canvas->DrawArc(
-        RSRect(trackInfo.center.GetX() + (thickness / 2) - trackInfo.radius,
-            trackInfo.center.GetY() + (thickness / 2) - trackInfo.radius,
-            trackInfo.center.GetX() + trackInfo.radius - (thickness / 2),
-            trackInfo.center.GetY() + trackInfo.radius - (thickness / 2)),
+    canvas->DrawArc(RSRect(trackInfo.center.GetX() + (thickness / 2) - trackInfo.radius,
+                        trackInfo.center.GetY() + (thickness / 2) - trackInfo.radius,
+                        trackInfo.center.GetX() + trackInfo.radius - (thickness / 2),
+                        trackInfo.center.GetY() + trackInfo.radius - (thickness / 2)),
         trackInfo.startDegree - 90, trackInfo.sweepDegree);
     canvas->DetachPen();
 #endif

@@ -35,11 +35,11 @@
 namespace OHOS {
 namespace MMI {
 #define UNUSED(x) \
-    do { \
+    do {          \
         (void)(x) \
     } while (0)
 
-#define UNLIKELY(x)    __builtin_expect(!!(x), 0)
+#define UNLIKELY(x) __builtin_expect(!!(x), 0)
 
 static int g_fd = -1;
 
@@ -58,8 +58,7 @@ void KLogOpenLogDevice(void)
     return;
 }
 
-void kMsgLog(const char* fileName, int line, const char* kLevel,
-    const char* fmt, ...)
+void kMsgLog(const char* fileName, int line, const char* kLevel, const char* fmt, ...)
 {
     if (UNLIKELY(g_fd < 0)) {
         KLogOpenLogDevice();
@@ -78,9 +77,8 @@ void kMsgLog(const char* fileName, int line, const char* kLevel,
     }
 
     char logInfo[MAX_LOG_SIZE];
-    if (snprintf_s(logInfo, MAX_LOG_SIZE, MAX_LOG_SIZE - 1,
-        "%s[dm=%08X][pid=%d][%s:%d][%s][%s] %s",
-        kLevel, 0x0D002800, getpid(), fileName, line, "klog", "info", tmpFmt) == -1) {
+    if (snprintf_s(logInfo, MAX_LOG_SIZE, MAX_LOG_SIZE - 1, "%s[dm=%08X][pid=%d][%s:%d][%s][%s] %s", kLevel, 0x0D002800,
+            getpid(), fileName, line, "klog", "info", tmpFmt) == -1) {
         va_end(vargs);
         close(g_fd);
         g_fd = -1;

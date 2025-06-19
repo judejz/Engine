@@ -97,8 +97,8 @@ bool LogBacktrace(size_t maxFrameNums)
     static std::mutex mtx;
     std::lock_guard lock(mtx);
     size_t skipFrameNum = 2;
-    LOGI("Backtrace: skipFrameNum=%{public}zu maxFrameNums=%{public}zu\n%{public}s",
-        skipFrameNum, maxFrameNums, pfnGetTrace(skipFrameNum, maxFrameNums));
+    LOGI("Backtrace: skipFrameNum=%{public}zu maxFrameNums=%{public}zu\n%{public}s", skipFrameNum, maxFrameNums,
+        pfnGetTrace(skipFrameNum, maxFrameNums));
     return true;
 }
 

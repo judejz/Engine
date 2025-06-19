@@ -20,24 +20,20 @@
 #include "single_ver_natural_store.h"
 
 namespace DistributedDB {
-SingleVerNaturalStoreConnection::SingleVerNaturalStoreConnection(SyncAbleKvDB *kvDB) : SyncAbleKvDBConnection(kvDB)
-{
-}
+SingleVerNaturalStoreConnection::SingleVerNaturalStoreConnection(SyncAbleKvDB* kvDB) : SyncAbleKvDBConnection(kvDB) {}
 
-SingleVerNaturalStoreConnection::~SingleVerNaturalStoreConnection()
-{
-}
+SingleVerNaturalStoreConnection::~SingleVerNaturalStoreConnection() {}
 
-int SingleVerNaturalStoreConnection::Put(const IOption &option, const Key &key, const Value &value)
+int SingleVerNaturalStoreConnection::Put(const IOption& option, const Key& key, const Value& value)
 {
     std::vector<Entry> entries;
-    Entry entry{key, value};
+    Entry entry { key, value };
     entries.emplace_back(std::move(entry));
 
     return PutBatch(option, entries);
 }
 
-int SingleVerNaturalStoreConnection::PutBatch(const IOption &option, const std::vector<Entry> &entries)
+int SingleVerNaturalStoreConnection::PutBatch(const IOption& option, const std::vector<Entry>& entries)
 {
     LOGD("[PutBatch] entries size is : %zu, dataType : %d", entries.size(), option.dataType);
     if (option.dataType != IOption::SYNC_DATA) {
@@ -55,11 +51,11 @@ bool SingleVerNaturalStoreConnection::IsExtendedCacheDBMode() const
     return false;
 }
 
-bool SingleVerNaturalStoreConnection::CheckAndGetEntryLen(const std::vector<Entry> &entries, uint32_t limit,
-    uint32_t &entryLen) const
+bool SingleVerNaturalStoreConnection::CheckAndGetEntryLen(
+    const std::vector<Entry>& entries, uint32_t limit, uint32_t& entryLen) const
 {
     uint32_t len = 0;
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         len += (entry.key.size() + entry.value.size());
         if (len > limit) {
             return false; // stop calculate key len when it excced limit.
@@ -69,11 +65,11 @@ bool SingleVerNaturalStoreConnection::CheckAndGetEntryLen(const std::vector<Entr
     return true;
 }
 
-bool SingleVerNaturalStoreConnection::CheckAndGetKeyLen(const std::vector<Key> &keys, const uint32_t limit,
-    uint32_t &keyLen) const
+bool SingleVerNaturalStoreConnection::CheckAndGetKeyLen(
+    const std::vector<Key>& keys, const uint32_t limit, uint32_t& keyLen) const
 {
     uint32_t len = 0;
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         len += key.size();
         if (len > limit) {
             return false; // stop calculate key len when it excced limit.
@@ -83,7 +79,7 @@ bool SingleVerNaturalStoreConnection::CheckAndGetKeyLen(const std::vector<Key> &
     return true;
 }
 
-int SingleVerNaturalStoreConnection::CheckSyncEntriesValid(const std::vector<Entry> &entries) const
+int SingleVerNaturalStoreConnection::CheckSyncEntriesValid(const std::vector<Entry>& entries) const
 {
     return E_OK;
 }
@@ -93,12 +89,12 @@ int SingleVerNaturalStoreConnection::CheckWritePermission() const
     return E_OK;
 }
 
-int SingleVerNaturalStoreConnection::Get(const IOption &option, const Key &key, Value &value) const
+int SingleVerNaturalStoreConnection::Get(const IOption& option, const Key& key, Value& value) const
 {
     return E_OK;
 }
 
-int SingleVerNaturalStoreConnection::Delete(const IOption &option, const Key &key)
+int SingleVerNaturalStoreConnection::Delete(const IOption& option, const Key& key)
 {
     std::vector<Key> keys;
     keys.push_back(key);
@@ -106,7 +102,7 @@ int SingleVerNaturalStoreConnection::Delete(const IOption &option, const Key &ke
     return DeleteBatch(option, keys);
 }
 
-int SingleVerNaturalStoreConnection::DeleteBatch(const IOption &option, const std::vector<Key> &keys)
+int SingleVerNaturalStoreConnection::DeleteBatch(const IOption& option, const std::vector<Key>& keys)
 {
     LOGD("[DeleteBatch] keys size is : %zu, dataType : %d", keys.size(), option.dataType);
     if (option.dataType != IOption::SYNC_DATA) {

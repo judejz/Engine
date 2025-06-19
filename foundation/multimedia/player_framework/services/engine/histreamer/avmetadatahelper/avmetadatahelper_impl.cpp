@@ -48,7 +48,7 @@ AVMetadataHelperImpl::~AVMetadataHelperImpl()
     Destroy();
 }
 
-int32_t AVMetadataHelperImpl::SetSource(const std::string &uri, int32_t /* usage */)
+int32_t AVMetadataHelperImpl::SetSource(const std::string& uri, int32_t /* usage */)
 {
     UriHelper uriHelper(uri);
     if (uriHelper.UriType() != UriHelper::URI_TYPE_FILE && uriHelper.UriType() != UriHelper::URI_TYPE_FD) {
@@ -62,24 +62,24 @@ int32_t AVMetadataHelperImpl::SetSource(const std::string &uri, int32_t /* usage
     auto ret = SetSourceInternel(uri);
     CHECK_AND_RETURN_RET_LOG(ret == Status::OK, MSERR_INVALID_VAL,
         "0x%{public}06" PRIXPTR " Failed to call SetSourceInternel", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(MetaUtils::CheckFileType(mediaDemuxer_->GetGlobalMetaInfo()),
-        MSERR_UNSUPPORT, "0x%{public}06" PRIXPTR "SetSource unsupport", FAKE_POINTER(this));
+    CHECK_AND_RETURN_RET_LOG(MetaUtils::CheckFileType(mediaDemuxer_->GetGlobalMetaInfo()), MSERR_UNSUPPORT,
+        "0x%{public}06" PRIXPTR "SetSource unsupport", FAKE_POINTER(this));
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperImpl::SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc)
+int32_t AVMetadataHelperImpl::SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc)
 {
     MEDIA_LOGI("0x%{public}06" PRIXPTR "SetSource dataSrc", FAKE_POINTER(this));
     Status ret = SetSourceInternel(dataSrc);
     CHECK_AND_RETURN_RET_LOG(ret == Status::OK, MSERR_INVALID_VAL, "Failed to call SetSourceInternel");
 
-    CHECK_AND_RETURN_RET_LOG(MetaUtils::CheckFileType(mediaDemuxer_->GetGlobalMetaInfo()),
-        MSERR_UNSUPPORT, "0x%{public}06" PRIXPTR "SetSource unsupport", FAKE_POINTER(this));
+    CHECK_AND_RETURN_RET_LOG(MetaUtils::CheckFileType(mediaDemuxer_->GetGlobalMetaInfo()), MSERR_UNSUPPORT,
+        "0x%{public}06" PRIXPTR "SetSource unsupport", FAKE_POINTER(this));
     MEDIA_LOGI("0x%{public}06" PRIXPTR "set source success", FAKE_POINTER(this));
     return MSERR_OK;
 }
 
-Status AVMetadataHelperImpl::SetSourceInternel(const std::string &uri)
+Status AVMetadataHelperImpl::SetSourceInternel(const std::string& uri)
 {
     Reset();
     mediaDemuxer_ = std::make_shared<MediaDemuxer>();
@@ -92,7 +92,7 @@ Status AVMetadataHelperImpl::SetSourceInternel(const std::string &uri)
     return Status::OK;
 }
 
-Status AVMetadataHelperImpl::SetSourceInternel(const std::shared_ptr<IMediaDataSource> &dataSrc)
+Status AVMetadataHelperImpl::SetSourceInternel(const std::shared_ptr<IMediaDataSource>& dataSrc)
 {
     Reset();
     mediaDemuxer_ = std::make_shared<MediaDemuxer>();
@@ -137,7 +137,7 @@ std::shared_ptr<Meta> AVMetadataHelperImpl::GetAVMetadata()
 }
 
 std::shared_ptr<AVSharedMemory> AVMetadataHelperImpl::FetchFrameAtTime(
-    int64_t timeUs, int32_t option, const OutputConfiguration &param)
+    int64_t timeUs, int32_t option, const OutputConfiguration& param)
 {
     MEDIA_LOGD("enter FetchFrameAtTime");
     auto res = InitThumbnailGenerator();
@@ -146,7 +146,7 @@ std::shared_ptr<AVSharedMemory> AVMetadataHelperImpl::FetchFrameAtTime(
 }
 
 std::shared_ptr<AVBuffer> AVMetadataHelperImpl::FetchFrameYuv(
-    int64_t timeUs, int32_t option, const OutputConfiguration &param)
+    int64_t timeUs, int32_t option, const OutputConfiguration& param)
 {
     MEDIA_LOGD("enter FetchFrameAtTime");
     auto res = InitThumbnailGenerator();
@@ -154,14 +154,14 @@ std::shared_ptr<AVBuffer> AVMetadataHelperImpl::FetchFrameYuv(
     return thumbnailGenerator_->FetchFrameYuv(timeUs, option, param);
 }
 
-int32_t AVMetadataHelperImpl::GetTimeByFrameIndex(uint32_t index, uint64_t &time)
+int32_t AVMetadataHelperImpl::GetTimeByFrameIndex(uint32_t index, uint64_t& time)
 {
     auto res = InitMetadataCollector();
     CHECK_AND_RETURN_RET_LOG(res == Status::OK, MSERR_INVALID_STATE, "Create collector failed");
     return metadataCollector_->GetTimeByFrameIndex(index, time);
 }
 
-int32_t AVMetadataHelperImpl::GetFrameIndexByTime(uint64_t time, uint32_t &index)
+int32_t AVMetadataHelperImpl::GetFrameIndexByTime(uint64_t time, uint32_t& index)
 {
     auto res = InitMetadataCollector();
     CHECK_AND_RETURN_RET_LOG(res == Status::OK, MSERR_INVALID_STATE, "Create collector failed");
@@ -218,5 +218,5 @@ Status AVMetadataHelperImpl::InitThumbnailGenerator()
         thumbnailGenerator_ != nullptr, Status::ERROR_INVALID_STATE, "Init thumbnail generator failed.");
     return Status::OK;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

@@ -27,7 +27,8 @@ class BilateralSpringNode : public SimpleSpringNode {
 
 public:
     BilateralSpringNode(const WeakPtr<PipelineBase>& context, int32_t index, double value)
-        : SimpleSpringNode(context, index, value) {}
+        : SimpleSpringNode(context, index, value)
+    {}
     ~BilateralSpringNode() override = default;
 
     void NotifyNext(double endValue, double initVelocity) override;

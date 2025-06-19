@@ -54,5 +54,5 @@ private:
 #endif
     std::map<NodeId, std::function<void()>> taskMap_;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RS_OFFSCREEN_RENDER_THREAD_H

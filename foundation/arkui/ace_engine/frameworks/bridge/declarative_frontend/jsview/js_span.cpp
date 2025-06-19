@@ -164,8 +164,7 @@ void JSSpan::SetBaselineOffset(const JSCallbackInfo& info)
         return;
     }
     NG::CalcLength value;
-    if (ConvertFromJSValueNG(info[0], value) &&
-        value.GetDimensionContainsNegative().Unit() != DimensionUnit::PERCENT) {
+    if (ConvertFromJSValueNG(info[0], value) && value.GetDimensionContainsNegative().Unit() != DimensionUnit::PERCENT) {
         SpanModel::GetInstance()->SetBaselineOffset(value.GetDimensionContainsNegative());
         return;
     }

@@ -25,8 +25,8 @@ class AutoSyncTimer {
 public:
     static constexpr uint32_t FORCE_SYNC_INTERVAL = 200;
     static constexpr uint32_t AUTO_SYNC_INTERVAL = 50;
-    static AutoSyncTimer &GetInstance();
-    void DoAutoSync(const std::string &appId, std::set<StoreId> storeIds);
+    static AutoSyncTimer& GetInstance();
+    void DoAutoSync(const std::string& appId, std::set<StoreId> storeIds);
 
 private:
     static constexpr size_t TIME_TASK_NUM = 5;
@@ -37,9 +37,9 @@ private:
     std::function<void()> ProcessTask() __attribute__((no_sanitize("cfi")));
     void StartTimer();
     void StopTimer();
-    void AddSyncStores(const std::string &appId, std::set<StoreId> storeIds);
+    void AddSyncStores(const std::string& appId, std::set<StoreId> storeIds);
     bool HasSyncStores();
-    std::pair<bool, std::string> HasCollaboration(const std::string &appId);
+    std::pair<bool, std::string> HasCollaboration(const std::string& appId);
     ConcurrentMap<std::string, std::vector<StoreId>> stores_;
     TaskExecutor::TaskId delaySyncTaskId_;
     TaskExecutor::TaskId forceSyncTaskId_;

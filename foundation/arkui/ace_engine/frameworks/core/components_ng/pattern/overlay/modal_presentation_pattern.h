@@ -80,7 +80,7 @@ public:
         return hasTransitionEffect_;
     }
 
-    void UpdateOnWillDismiss(const std::function<void(int32_t)>&& onWillDismiss) //todo
+    void UpdateOnWillDismiss(const std::function<void(int32_t)>&& onWillDismiss) // todo
     {
         onWillDismiss_ = std::move(onWillDismiss);
     }
@@ -102,12 +102,14 @@ public:
 
     void ModalInteractiveDismiss();
 
-    void UpdateOnDisappear(std::function<void()>&& onDisappear) {
+    void UpdateOnDisappear(std::function<void()>&& onDisappear)
+    {
         onDisappear_ = std::move(onDisappear);
         isExecuteOnDisappear_ = false;
     }
 
-    void OnDisappear() {
+    void OnDisappear()
+    {
         if (onDisappear_) {
             isExecuteOnDisappear_ = true;
             onDisappear_();

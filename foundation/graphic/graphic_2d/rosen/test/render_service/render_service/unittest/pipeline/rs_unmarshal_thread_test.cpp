@@ -60,7 +60,7 @@ HWTEST_F(RSUnmarshalThreadTest, RecvParcel001, TestSize.Level1)
     RSUnmarshalThread::Instance().Start();
     ASSERT_NE(RSUnmarshalThread::Instance().runner_, nullptr);
     ASSERT_NE(RSUnmarshalThread::Instance().handler_, nullptr);
-    
+
     std::shared_ptr<RSTransactionData> transactionData = std::make_shared<RSTransactionData>();
     std::shared_ptr<MessageParcel> data = std::make_shared<MessageParcel>();
 
@@ -94,4 +94,4 @@ HWTEST_F(RSUnmarshalThreadTest, RecvParcel002, TestSize.Level1)
     pid_t callingPid = 1111;
     RSUnmarshalThread::Instance().RecvParcel(data, isNonSystemAppCalling, callingPid);
 }
-}
+} // namespace OHOS::Rosen

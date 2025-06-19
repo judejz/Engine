@@ -39,16 +39,16 @@ public:
 private:
     void BitmapMesh(RenderContext& context, const Offset& offset);
 #ifndef USE_ROSEN_DRAWING
-    void DrawBitmapMesh(SkBitmap& bitmap, int column, int row,
-        const float* vertices, const int* colors, const SkPaint* paint);
+    void DrawBitmapMesh(
+        SkBitmap& bitmap, int column, int row, const float* vertices, const int* colors, const SkPaint* paint);
 
     SkPath path_;
     SkBitmap skOffBitmap_;
     std::unique_ptr<SkCanvas> skOffCanvas_;
     SkCanvas* skCanvas_ = nullptr;
 #else
-    void DrawBitmapMesh(RSBitmap& bitmap, int column, int row,
-        const float* vertices, const int* colors, const RSBrush* brush);
+    void DrawBitmapMesh(
+        RSBitmap& bitmap, int column, int row, const float* vertices, const int* colors, const RSBrush* brush);
 
     RSRecordingPath path_;
     RSBitmap offBitmap_;

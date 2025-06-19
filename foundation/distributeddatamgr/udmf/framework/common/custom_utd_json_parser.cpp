@@ -27,16 +27,12 @@ constexpr const char* ICON_FILE = "iconFile";
 constexpr const char* OWNER = "ownerBundle";
 constexpr const char* INSTALLERS = "installerBundles";
 
-CustomUtdJsonParser::CustomUtdJsonParser()
-{
-}
+CustomUtdJsonParser::CustomUtdJsonParser() {}
 
-CustomUtdJsonParser::~CustomUtdJsonParser()
-{
-}
+CustomUtdJsonParser::~CustomUtdJsonParser() {}
 
-bool CustomUtdJsonParser::ParseStoredCustomUtdJson(const std::string &jsonData,
-                                                   std::vector<TypeDescriptorCfg> &typesCfg)
+bool CustomUtdJsonParser::ParseStoredCustomUtdJson(
+    const std::string& jsonData, std::vector<TypeDescriptorCfg>& typesCfg)
 {
     if (jsonData.empty()) {
         return false;
@@ -50,9 +46,8 @@ bool CustomUtdJsonParser::ParseStoredCustomUtdJson(const std::string &jsonData,
     return true;
 }
 
-bool CustomUtdJsonParser::ParseUserCustomUtdJson(const std::string &jsonData,
-                                                 std::vector<TypeDescriptorCfg> &typesDeclarations,
-                                                 std::vector<TypeDescriptorCfg> &typesReference)
+bool CustomUtdJsonParser::ParseUserCustomUtdJson(const std::string& jsonData,
+    std::vector<TypeDescriptorCfg>& typesDeclarations, std::vector<TypeDescriptorCfg>& typesReference)
 {
     if (jsonData.empty()) {
         return false;
@@ -67,15 +62,15 @@ bool CustomUtdJsonParser::ParseUserCustomUtdJson(const std::string &jsonData,
     return true;
 }
 
-bool CustomUtdJsonParser::ConvertUtdCfgsToJson(const std::vector<TypeDescriptorCfg> &typesCfg, std::string &jsonData)
+bool CustomUtdJsonParser::ConvertUtdCfgsToJson(const std::vector<TypeDescriptorCfg>& typesCfg, std::string& jsonData)
 {
     json* root = cJSON_CreateObject();
     json* CustomUTDs = cJSON_CreateArray();
     for (auto utdTypeCfg : typesCfg) {
         json* jsonItem = cJSON_CreateObject();
         cJSON_AddStringToObject(jsonItem, TYPEID, utdTypeCfg.typeId.c_str());
-        std::vector<std::string> belongingToTypes(utdTypeCfg.belongingToTypes.begin(),
-                                                  utdTypeCfg.belongingToTypes.end());
+        std::vector<std::string> belongingToTypes(
+            utdTypeCfg.belongingToTypes.begin(), utdTypeCfg.belongingToTypes.end());
         AddJsonStringArray(belongingToTypes, BELONGINGTOTYPES, *jsonItem);
         AddJsonStringArray(utdTypeCfg.filenameExtensions, FILE_NAME_EXTENSTENSIONS, *jsonItem);
         AddJsonStringArray(utdTypeCfg.mimeTypes, MIME_TYPES, *jsonItem);
@@ -83,8 +78,8 @@ bool CustomUtdJsonParser::ConvertUtdCfgsToJson(const std::vector<TypeDescriptorC
         cJSON_AddStringToObject(jsonItem, REFERENCE_URL, utdTypeCfg.referenceURL.c_str());
         cJSON_AddStringToObject(jsonItem, ICON_FILE, utdTypeCfg.iconFile.c_str());
         cJSON_AddStringToObject(jsonItem, OWNER, utdTypeCfg.ownerBundle.c_str());
-        std::vector<std::string> installerBundles(utdTypeCfg.installerBundles.begin(),
-                                                  utdTypeCfg.installerBundles.end());
+        std::vector<std::string> installerBundles(
+            utdTypeCfg.installerBundles.begin(), utdTypeCfg.installerBundles.end());
         AddJsonStringArray(installerBundles, INSTALLERS, *jsonItem);
 
         cJSON_AddItemToArray(CustomUTDs, jsonItem);
@@ -97,25 +92,25 @@ bool CustomUtdJsonParser::ConvertUtdCfgsToJson(const std::vector<TypeDescriptorC
     return true;
 }
 
-bool CustomUtdJsonParser::AddJsonStringArray(const std::vector<std::string> &datas, const std::string &nodeName,
-                                             json &node)
+bool CustomUtdJsonParser::AddJsonStringArray(
+    const std::vector<std::string>& datas, const std::string& nodeName, json& node)
 {
-    json *arrayNode = cJSON_AddArrayToObject(&node, nodeName.c_str());
-    for (const auto &data : datas) {
+    json* arrayNode = cJSON_AddArrayToObject(&node, nodeName.c_str());
+    for (const auto& data : datas) {
         json* item = cJSON_CreateString(data.c_str());
         cJSON_AddItemToArray(arrayNode, item);
     }
     return true;
 }
 
-bool CustomUtdJsonParser::GetTypeDescriptors(const json &jsonRoot, const std::string &nodeName,
-                                             std::vector<TypeDescriptorCfg> &typesCfg)
+bool CustomUtdJsonParser::GetTypeDescriptors(
+    const json& jsonRoot, const std::string& nodeName, std::vector<TypeDescriptorCfg>& typesCfg)
 {
     if (cJSON_HasObjectItem(&jsonRoot, nodeName.c_str())) {
-        cJSON *subNode = cJSON_GetObjectItem(&jsonRoot, nodeName.c_str());
+        cJSON* subNode = cJSON_GetObjectItem(&jsonRoot, nodeName.c_str());
         int itemNum = cJSON_GetArraySize(subNode);
         for (int i = 0; i < itemNum; i++) {
-            cJSON *node = cJSON_GetArrayItem(subNode, i);
+            cJSON* node = cJSON_GetArrayItem(subNode, i);
             TypeDescriptorCfg typeCfg;
             typeCfg.typeId = GetStringValue(*node, TYPEID);
             typeCfg.belongingToTypes = GetStringArrayValue(*node, BELONGINGTOTYPES);
@@ -133,11 +128,11 @@ bool CustomUtdJsonParser::GetTypeDescriptors(const json &jsonRoot, const std::st
     return true;
 }
 
-std::string CustomUtdJsonParser::GetStringValue(const json &node, const std::string &nodeName)
+std::string CustomUtdJsonParser::GetStringValue(const json& node, const std::string& nodeName)
 {
     std::string value;
     if (!cJSON_IsNull(&node) && cJSON_IsObject(&node) && cJSON_HasObjectItem(&node, nodeName.c_str())) {
-        cJSON *subNode = cJSON_GetObjectItem(&node, nodeName.c_str());
+        cJSON* subNode = cJSON_GetObjectItem(&node, nodeName.c_str());
         if (cJSON_IsString(subNode)) {
             value = cJSON_GetStringValue(subNode);
         }
@@ -145,16 +140,16 @@ std::string CustomUtdJsonParser::GetStringValue(const json &node, const std::str
     return value;
 }
 
-std::vector<std::string> CustomUtdJsonParser::GetStringArrayValue(const json &node, const std::string &nodeName)
+std::vector<std::string> CustomUtdJsonParser::GetStringArrayValue(const json& node, const std::string& nodeName)
 {
     std::vector<std::string> values;
     if (!cJSON_IsNull(&node) && cJSON_IsObject(&node) && cJSON_HasObjectItem(&node, nodeName.c_str())) {
-        cJSON *subNode = cJSON_GetObjectItem(&node, nodeName.c_str());
+        cJSON* subNode = cJSON_GetObjectItem(&node, nodeName.c_str());
         if (cJSON_IsNull(subNode) || !cJSON_IsArray(subNode)) {
             return values;
         }
         for (int i = 0; i < cJSON_GetArraySize(subNode); i++) {
-            json *item = cJSON_GetArrayItem(subNode, i);
+            json* item = cJSON_GetArrayItem(subNode, i);
             if (cJSON_IsString(item)) {
                 values.emplace_back(cJSON_GetStringValue(item));
             }

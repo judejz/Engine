@@ -28,36 +28,36 @@
 namespace OHOS {
 namespace Bluetooth {
 
-int32_t RegisterDeviceObserver(AudioStandard::IDeviceStatusObserver &observer);
+int32_t RegisterDeviceObserver(AudioStandard::IDeviceStatusObserver& observer);
 void UnregisterDeviceObserver();
-void SendUserSelectionEvent(AudioStandard::DeviceType devType, const std::string &macAddress, int32_t eventType);
-bool IsBTWearDetectionEnable(const BluetoothRemoteDevice &device);
-std::string GetEncryptAddr(const std::string &addr);
+void SendUserSelectionEvent(AudioStandard::DeviceType devType, const std::string& macAddress, int32_t eventType);
+bool IsBTWearDetectionEnable(const BluetoothRemoteDevice& device);
+std::string GetEncryptAddr(const std::string& addr);
 
 class MediaBluetoothDeviceManager {
 public:
     MediaBluetoothDeviceManager() = default;
     virtual ~MediaBluetoothDeviceManager() = default;
-    static void SetMediaStack(const BluetoothRemoteDevice &device, int action);
-    static void HandleConnectDevice(const BluetoothRemoteDevice &device);
-    static void HandleDisconnectDevice(const BluetoothRemoteDevice &device);
-    static void HandleWearDevice(const BluetoothRemoteDevice &device);
-    static void HandleUnwearDevice(const BluetoothRemoteDevice &device);
-    static void HandleEnableDevice(const BluetoothRemoteDevice &device);
-    static void HandleDisableDevice(const BluetoothRemoteDevice &device);
-    static void HandleWearEnable(const BluetoothRemoteDevice &device);
-    static void HandleWearDisable(const BluetoothRemoteDevice &device);
-    static void HandleUserSelection(const BluetoothRemoteDevice &device);
-    static void AddDeviceInConfigVector(const BluetoothRemoteDevice &device,
-        std::vector<BluetoothRemoteDevice> &deviceVector);
-    static void RemoveDeviceInConfigVector(const BluetoothRemoteDevice &device,
-        std::vector<BluetoothRemoteDevice> &deviceVector);
-    static void NotifyToUpdateAudioDevice(const BluetoothRemoteDevice &device,
-        AudioStandard::AudioDeviceDescriptor &desc, DeviceStatus deviceStatus);
+    static void SetMediaStack(const BluetoothRemoteDevice& device, int action);
+    static void HandleConnectDevice(const BluetoothRemoteDevice& device);
+    static void HandleDisconnectDevice(const BluetoothRemoteDevice& device);
+    static void HandleWearDevice(const BluetoothRemoteDevice& device);
+    static void HandleUnwearDevice(const BluetoothRemoteDevice& device);
+    static void HandleEnableDevice(const BluetoothRemoteDevice& device);
+    static void HandleDisableDevice(const BluetoothRemoteDevice& device);
+    static void HandleWearEnable(const BluetoothRemoteDevice& device);
+    static void HandleWearDisable(const BluetoothRemoteDevice& device);
+    static void HandleUserSelection(const BluetoothRemoteDevice& device);
+    static void AddDeviceInConfigVector(
+        const BluetoothRemoteDevice& device, std::vector<BluetoothRemoteDevice>& deviceVector);
+    static void RemoveDeviceInConfigVector(
+        const BluetoothRemoteDevice& device, std::vector<BluetoothRemoteDevice>& deviceVector);
+    static void NotifyToUpdateAudioDevice(
+        const BluetoothRemoteDevice& device, AudioStandard::AudioDeviceDescriptor& desc, DeviceStatus deviceStatus);
     static bool IsA2dpBluetoothDeviceExist(const std::string& macAddress);
-    static int32_t GetConnectedA2dpBluetoothDevice(const std::string& macAddress, BluetoothRemoteDevice &device);
-    static void UpdateA2dpDeviceConfiguration(const BluetoothRemoteDevice &device,
-        const AudioStandard::AudioStreamInfo &streamInfo);
+    static int32_t GetConnectedA2dpBluetoothDevice(const std::string& macAddress, BluetoothRemoteDevice& device);
+    static void UpdateA2dpDeviceConfiguration(
+        const BluetoothRemoteDevice& device, const AudioStandard::AudioStreamInfo& streamInfo);
     static std::vector<BluetoothRemoteDevice> GetAllA2dpBluetoothDevice();
     static void ClearAllA2dpBluetoothDevice();
 
@@ -78,28 +78,28 @@ class HfpBluetoothDeviceManager {
 public:
     HfpBluetoothDeviceManager() = default;
     virtual ~HfpBluetoothDeviceManager() = default;
-    static void SetHfpStack(const BluetoothRemoteDevice &device, int action);
-    static void HandleConnectDevice(const BluetoothRemoteDevice &device);
-    static void HandleDisconnectDevice(const BluetoothRemoteDevice &device);
-    static void HandleWearDevice(const BluetoothRemoteDevice &device);
-    static void HandleUnwearDevice(const BluetoothRemoteDevice &device);
-    static void HandleEnableDevice(const BluetoothRemoteDevice &device);
-    static void HandleDisableDevice(const BluetoothRemoteDevice &device);
-    static void HandleWearEnable(const BluetoothRemoteDevice &device);
-    static void HandleWearDisable(const BluetoothRemoteDevice &device);
-    static void HandleUserSelection(const BluetoothRemoteDevice &device);
-    static void HandleStopVirtualCall(const BluetoothRemoteDevice &device);
-    static void AddDeviceInConfigVector(const BluetoothRemoteDevice &device,
-        std::vector<BluetoothRemoteDevice> &deviceVector);
-    static void RemoveDeviceInConfigVector(const BluetoothRemoteDevice &device,
-        std::vector<BluetoothRemoteDevice> &deviceVector);
-    static void NotifyToUpdateAudioDevice(const BluetoothRemoteDevice &device,
-        AudioStandard::AudioDeviceDescriptor &desc, DeviceStatus deviceStatus);
+    static void SetHfpStack(const BluetoothRemoteDevice& device, int action);
+    static void HandleConnectDevice(const BluetoothRemoteDevice& device);
+    static void HandleDisconnectDevice(const BluetoothRemoteDevice& device);
+    static void HandleWearDevice(const BluetoothRemoteDevice& device);
+    static void HandleUnwearDevice(const BluetoothRemoteDevice& device);
+    static void HandleEnableDevice(const BluetoothRemoteDevice& device);
+    static void HandleDisableDevice(const BluetoothRemoteDevice& device);
+    static void HandleWearEnable(const BluetoothRemoteDevice& device);
+    static void HandleWearDisable(const BluetoothRemoteDevice& device);
+    static void HandleUserSelection(const BluetoothRemoteDevice& device);
+    static void HandleStopVirtualCall(const BluetoothRemoteDevice& device);
+    static void AddDeviceInConfigVector(
+        const BluetoothRemoteDevice& device, std::vector<BluetoothRemoteDevice>& deviceVector);
+    static void RemoveDeviceInConfigVector(
+        const BluetoothRemoteDevice& device, std::vector<BluetoothRemoteDevice>& deviceVector);
+    static void NotifyToUpdateAudioDevice(
+        const BluetoothRemoteDevice& device, AudioStandard::AudioDeviceDescriptor& desc, DeviceStatus deviceStatus);
     static bool IsHfpBluetoothDeviceExist(const std::string& macAddress);
-    static void UpdateHfpDeviceConfiguration(const BluetoothRemoteDevice &device,
-        const AudioStandard::AudioStreamInfo &streamInfo);
-    static void OnScoStateChanged(const BluetoothRemoteDevice &device, bool isConnected, int reason);
-    static int32_t GetConnectedHfpBluetoothDevice(const std::string& macAddress, BluetoothRemoteDevice &device);
+    static void UpdateHfpDeviceConfiguration(
+        const BluetoothRemoteDevice& device, const AudioStandard::AudioStreamInfo& streamInfo);
+    static void OnScoStateChanged(const BluetoothRemoteDevice& device, bool isConnected, int reason);
+    static int32_t GetConnectedHfpBluetoothDevice(const std::string& macAddress, BluetoothRemoteDevice& device);
     static std::vector<BluetoothRemoteDevice> GetAllHfpBluetoothDevice();
     static void ClearAllHfpBluetoothDevice();
 

@@ -45,7 +45,7 @@ CheckBoxModel* CheckBoxModel::GetInstance()
     return instance_.get();
 }
 } // namespace OHOS::Ace
-    
+
 namespace OHOS::Ace::NG {
 constexpr float CHECK_BOX_MARK_SIZE_INVALID_VALUE = -1.0f;
 
@@ -110,7 +110,6 @@ void CheckBoxModelNG::SetCheckboxStyle(CheckBoxStyle checkboxStyle)
 {
     ACE_UPDATE_PAINT_PROPERTY(CheckBoxPaintProperty, CheckBoxSelectedStyle, checkboxStyle);
 }
-
 
 void CheckBoxModelNG::SetCheckMarkColor(const Color& color)
 {

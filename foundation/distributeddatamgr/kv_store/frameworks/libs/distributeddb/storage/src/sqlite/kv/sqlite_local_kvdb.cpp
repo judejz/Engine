@@ -30,13 +30,10 @@
 
 namespace DistributedDB {
 namespace {
-    const std::string CREATE_SQL =
-        "CREATE TABLE IF NOT EXISTS data(key BLOB PRIMARY key, value BLOB);";
+const std::string CREATE_SQL = "CREATE TABLE IF NOT EXISTS data(key BLOB PRIMARY key, value BLOB);";
 }
 
-SQLiteLocalKvDB::SQLiteLocalKvDB()
-    : storageEngine_(nullptr)
-{}
+SQLiteLocalKvDB::SQLiteLocalKvDB() : storageEngine_(nullptr) {}
 
 SQLiteLocalKvDB::~SQLiteLocalKvDB()
 {
@@ -46,7 +43,7 @@ SQLiteLocalKvDB::~SQLiteLocalKvDB()
     }
 }
 
-int SQLiteLocalKvDB::Open(const KvDBProperties &kvDBProp)
+int SQLiteLocalKvDB::Open(const KvDBProperties& kvDBProp)
 {
     int databaseType = kvDBProp.GetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::LOCAL_TYPE_SQLITE);
     if (databaseType == KvDBProperties::LOCAL_TYPE_SQLITE) {
@@ -83,7 +80,7 @@ int SQLiteLocalKvDB::Open(const KvDBProperties &kvDBProp)
     return E_OK;
 }
 
-GenericKvDBConnection *SQLiteLocalKvDB::NewConnection(int &errCode)
+GenericKvDBConnection* SQLiteLocalKvDB::NewConnection(int& errCode)
 {
     auto connection = new (std::nothrow) SQLiteLocalKvDBConnection(this);
     if (connection == nullptr) {
@@ -97,7 +94,7 @@ GenericKvDBConnection *SQLiteLocalKvDB::NewConnection(int &errCode)
 
 void SQLiteLocalKvDB::Close() {}
 
-int SQLiteLocalKvDB::Rekey(const CipherPassword &passwd)
+int SQLiteLocalKvDB::Rekey(const CipherPassword& passwd)
 {
     if (storageEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -107,11 +104,11 @@ int SQLiteLocalKvDB::Rekey(const CipherPassword &passwd)
     return operation->Rekey(passwd);
 }
 
-int SQLiteLocalKvDB::Export(const std::string &filePath, const CipherPassword &passwd)
+int SQLiteLocalKvDB::Export(const std::string& filePath, const CipherPassword& passwd)
 {
     int errCode = E_OK;
     // Exclusively write resources
-    SQLiteLocalStorageExecutor *handle = GetHandle(true, errCode);
+    SQLiteLocalStorageExecutor* handle = GetHandle(true, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -125,7 +122,7 @@ int SQLiteLocalKvDB::Export(const std::string &filePath, const CipherPassword &p
     return errCode;
 }
 
-int SQLiteLocalKvDB::Import(const std::string &filePath, const CipherPassword &passwd)
+int SQLiteLocalKvDB::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     if (storageEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -145,7 +142,7 @@ int SQLiteLocalKvDB::Import(const std::string &filePath, const CipherPassword &p
     return errCode;
 }
 
-int SQLiteLocalKvDB::InitDatabaseContext(const KvDBProperties &kvDBProp)
+int SQLiteLocalKvDB::InitDatabaseContext(const KvDBProperties& kvDBProp)
 {
     return InitStorageEngine(kvDBProp);
 }
@@ -155,12 +152,12 @@ void SQLiteLocalKvDB::EnableAutonomicUpgrade()
     isAutonomicUpgradeEnable_ = true;
 }
 
-int SQLiteLocalKvDB::RunExportLogic(CipherType type, const CipherPassword &passwd, const std::string &newDbName)
+int SQLiteLocalKvDB::RunExportLogic(CipherType type, const CipherPassword& passwd, const std::string& newDbName)
 {
     OpenDbProperties option;
     InitDataBaseOption(MyProp(), option);
     option.createIfNecessary = true;
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     int errCode = SQLiteUtils::OpenDatabase(option, db);
     if (errCode != E_OK) {
         LOGE("Open db for export error:%d", errCode);
@@ -173,12 +170,12 @@ int SQLiteLocalKvDB::RunExportLogic(CipherType type, const CipherPassword &passw
     return errCode;
 }
 
-int SQLiteLocalKvDB::RunRekeyLogic(CipherType type, const CipherPassword &passwd)
+int SQLiteLocalKvDB::RunRekeyLogic(CipherType type, const CipherPassword& passwd)
 {
     OpenDbProperties option;
     InitDataBaseOption(MyProp(), option);
     option.createIfNecessary = true;
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     int errCode = SQLiteUtils::OpenDatabase(option, db);
     if (errCode != E_OK) {
         LOGE("Open db for rekey error:%d", errCode);
@@ -201,17 +198,17 @@ int SQLiteLocalKvDB::RunRekeyLogic(CipherType type, const CipherPassword &passwd
     return InitStorageEngine(MyProp());
 }
 
-SQLiteLocalStorageExecutor *SQLiteLocalKvDB::GetHandle(bool isWrite, int &errCode, OperatePerm perm) const
+SQLiteLocalStorageExecutor* SQLiteLocalKvDB::GetHandle(bool isWrite, int& errCode, OperatePerm perm) const
 {
     if (storageEngine_ == nullptr) {
         errCode = -E_INVALID_DB;
         return nullptr;
     }
 
-    return static_cast<SQLiteLocalStorageExecutor *>(storageEngine_->FindExecutor(isWrite, perm, errCode));
+    return static_cast<SQLiteLocalStorageExecutor*>(storageEngine_->FindExecutor(isWrite, perm, errCode));
 }
 
-int SQLiteLocalKvDB::GetVersion(const KvDBProperties &kvDBProp, int &version, bool &isDbExisted) const
+int SQLiteLocalKvDB::GetVersion(const KvDBProperties& kvDBProp, int& version, bool& isDbExisted) const
 {
     OpenDbProperties option;
     InitDataBaseOption(kvDBProp, option);
@@ -224,7 +221,7 @@ int SQLiteLocalKvDB::GetVersion(const KvDBProperties &kvDBProp, int &version, bo
     return errCode;
 }
 
-int SQLiteLocalKvDB::SetVersion(const KvDBProperties &kvDBProp, int version)
+int SQLiteLocalKvDB::SetVersion(const KvDBProperties& kvDBProp, int version)
 {
     OpenDbProperties option;
     InitDataBaseOption(kvDBProp, option);
@@ -235,21 +232,21 @@ int SQLiteLocalKvDB::SetVersion(const KvDBProperties &kvDBProp, int version)
     return SQLiteUtils::SetUserVer(option, version);
 }
 
-const KvDBProperties &SQLiteLocalKvDB::GetDbProperties() const
+const KvDBProperties& SQLiteLocalKvDB::GetDbProperties() const
 {
     return GetMyProperties();
 }
 
-KvDBProperties &SQLiteLocalKvDB::GetDbPropertyForUpdate()
+KvDBProperties& SQLiteLocalKvDB::GetDbPropertyForUpdate()
 {
     return MyProp();
 }
 
-void SQLiteLocalKvDB::ReleaseHandle(SQLiteLocalStorageExecutor *&handle) const
+void SQLiteLocalKvDB::ReleaseHandle(SQLiteLocalStorageExecutor*& handle) const
 {
     if (storageEngine_ != nullptr) {
         bool isCorrupted = handle->GetCorruptedStatus();
-        StorageExecutor *databaseHandle = handle;
+        StorageExecutor* databaseHandle = handle;
         storageEngine_->Recycle(databaseHandle);
         handle = nullptr;
         if (isCorrupted) {
@@ -258,7 +255,7 @@ void SQLiteLocalKvDB::ReleaseHandle(SQLiteLocalStorageExecutor *&handle) const
     }
 }
 
-int SQLiteLocalKvDB::InitStorageEngine(const KvDBProperties &kvDBProp)
+int SQLiteLocalKvDB::InitStorageEngine(const KvDBProperties& kvDBProp)
 {
     if (storageEngine_ == nullptr) {
         // Create HandlePool
@@ -271,7 +268,7 @@ int SQLiteLocalKvDB::InitStorageEngine(const KvDBProperties &kvDBProp)
 
     OpenDbProperties option;
     InitDataBaseOption(kvDBProp, option);
-    StorageEngineAttr poolSize = {0, 1, 0, 4}; // 1 write 4 read at most.
+    StorageEngineAttr poolSize = { 0, 1, 0, 4 }; // 1 write 4 read at most.
     int errCode = storageEngine_->InitSQLiteStorageEngine(poolSize, option);
     if (errCode != E_OK) {
         goto END;
@@ -291,7 +288,7 @@ END:
     return errCode;
 }
 
-void SQLiteLocalKvDB::InitDataBaseOption(const KvDBProperties &kvDBProp, OpenDbProperties &option) const
+void SQLiteLocalKvDB::InitDataBaseOption(const KvDBProperties& kvDBProp, OpenDbProperties& option) const
 {
     std::string dataDir = kvDBProp.GetStringProp(KvDBProperties::DATA_DIR, "");
     std::string identifierDir = kvDBProp.GetStringProp(KvDBProperties::IDENTIFIER_DIR, "");
@@ -301,15 +298,15 @@ void SQLiteLocalKvDB::InitDataBaseOption(const KvDBProperties &kvDBProp, OpenDbP
     std::string subDir = KvDBProperties::GetStoreSubDirectory(databaseType);
     // Table name "data" should not be changed in the future, otherwise when an older software open a newer database
     // with table of other name, we will create an second table as result which is not expected.
-    std::vector<std::string> createTableSqls = {CREATE_SQL};
+    std::vector<std::string> createTableSqls = { CREATE_SQL };
     CipherType cipherType;
     CipherPassword passwd;
     kvDBProp.GetPassword(cipherType, passwd);
     std::string uri = dataDir + "/" + identifierDir + "/" + subDir + "/" + dbName + DBConstant::DB_EXTENSION;
-    option = {uri, createIfNecessary, false, createTableSqls, cipherType, passwd};
+    option = { uri, createIfNecessary, false, createTableSqls, cipherType, passwd };
 }
 
-int SQLiteLocalKvDB::BackupCurrentDatabase(const KvDBProperties &properties, const std::string &dir)
+int SQLiteLocalKvDB::BackupCurrentDatabase(const KvDBProperties& properties, const std::string& dir)
 {
     std::string baseDir;
     int errCode = GetWorkDir(properties, baseDir);
@@ -329,8 +326,8 @@ int SQLiteLocalKvDB::BackupCurrentDatabase(const KvDBProperties &properties, con
     return errCode;
 }
 
-int SQLiteLocalKvDB::ImportDatabase(const KvDBProperties &properties, const std::string &dir,
-    const CipherPassword &passwd)
+int SQLiteLocalKvDB::ImportDatabase(
+    const KvDBProperties& properties, const std::string& dir, const CipherPassword& passwd)
 {
     std::string baseDir;
     int errCode = GetWorkDir(properties, baseDir);
@@ -348,7 +345,7 @@ int SQLiteLocalKvDB::ImportDatabase(const KvDBProperties &properties, const std:
     return SQLiteUtils::ExportDatabase(currentDb, cipherType, passwd, dstDb, dstPasswd);
 }
 
-int SQLiteLocalKvDB::RemoveKvDB(const KvDBProperties &properties)
+int SQLiteLocalKvDB::RemoveKvDB(const KvDBProperties& properties)
 {
     // Only care the data directory and the db name.
     std::string storeOnlyDir;
@@ -358,7 +355,7 @@ int SQLiteLocalKvDB::RemoveKvDB(const KvDBProperties &properties)
     return KvDBUtils::RemoveKvDB(storeDir, storeOnlyDir, KvDBProperties::GetStoreSubDirectory(dbType));
 }
 
-int SQLiteLocalKvDB::GetKvDBSize(const KvDBProperties &properties, uint64_t &size) const
+int SQLiteLocalKvDB::GetKvDBSize(const KvDBProperties& properties, uint64_t& size) const
 {
     std::string storeOnlyDir;
     std::string storeDir;
@@ -367,7 +364,7 @@ int SQLiteLocalKvDB::GetKvDBSize(const KvDBProperties &properties, uint64_t &siz
     return KvDBUtils::GetKvDbSize(storeDir, storeOnlyDir, KvDBProperties::GetStoreSubDirectory(dbType), size);
 }
 
-int SQLiteLocalKvDB::CheckVersionAndUpgradeIfNeed(const OpenDbProperties &openProp)
+int SQLiteLocalKvDB::CheckVersionAndUpgradeIfNeed(const OpenDbProperties& openProp)
 {
     if (!isAutonomicUpgradeEnable_) {
         return E_OK;

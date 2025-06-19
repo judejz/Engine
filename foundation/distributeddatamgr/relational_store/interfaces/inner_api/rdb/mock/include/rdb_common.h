@@ -46,7 +46,7 @@ enum ExchangeStrategy : uint32_t {
     BACKUP,
     RESTORE,
 };
-}
-}
+} // namespace NativeRdb
+} // namespace OHOS
 
 #endif // NATIVE_RDB_RDB_COMMON_H

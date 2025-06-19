@@ -166,7 +166,6 @@ HWTEST_F(RSDisplayRenderParamsTest, HasProtectedLayer001, TestSize.Level1)
     EXPECT_FALSE(params.HasProtectedLayer());
 }
 
-
 /**
  * @tc.name: HasCaptureWindow001
  * @tc.desc:

@@ -24,7 +24,7 @@ constexpr int64_t TEST_RXBYTES = 15453;
 constexpr int64_t TEST_TXBYTES = 45115;
 constexpr int64_t TEST_RXPACKETS = 5646894;
 constexpr int64_t TEST_TXPACKETS = 7894;
-constexpr const char *TEST_IDENT = "2";
+constexpr const char* TEST_IDENT = "2";
 NetStatsInfo GetNetStatsInfoData()
 {
     NetStatsInfo info;

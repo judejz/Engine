@@ -43,12 +43,12 @@ public:
 protected:
     class Callback : public RdbOpenCallback {
     public:
-        int OnCreate(RdbStore &rdbStore) override;
-        int OnUpgrade(RdbStore &rdbStore, int oldVersion, int newVersion) override;
+        int OnCreate(RdbStore& rdbStore) override;
+        int OnUpgrade(RdbStore& rdbStore, int oldVersion, int newVersion) override;
     };
 
-    static constexpr const char *DATABASE_NAME = "connection_test.db";
-    static constexpr const char *CREATE_TABLE_SQL = "CREATE TABLE test (id INTEGER PRIMARY KEY AUTOINCREMENT, name "
+    static constexpr const char* DATABASE_NAME = "connection_test.db";
+    static constexpr const char* CREATE_TABLE_SQL = "CREATE TABLE test (id INTEGER PRIMARY KEY AUTOINCREMENT, name "
                                                     "TEXT NOT NULL, age INTEGER, salary REAL, blobType BLOB)";
     static constexpr int32_t MAX_THREAD = 5;
     static constexpr int32_t MIN_THREAD = 0;
@@ -57,23 +57,19 @@ protected:
     std::shared_ptr<ExecutorPool> executors_;
 };
 
-int RdbMultiThreadConnectionTest::Callback::OnCreate(RdbStore &rdbStore)
+int RdbMultiThreadConnectionTest::Callback::OnCreate(RdbStore& rdbStore)
 {
     return E_OK;
 }
 
-int RdbMultiThreadConnectionTest::Callback::OnUpgrade(RdbStore &rdbStore, int oldVersion, int newVersion)
+int RdbMultiThreadConnectionTest::Callback::OnUpgrade(RdbStore& rdbStore, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
-void RdbMultiThreadConnectionTest::SetUpTestCase(void)
-{
-}
+void RdbMultiThreadConnectionTest::SetUpTestCase(void) {}
 
-void RdbMultiThreadConnectionTest::TearDownTestCase(void)
-{
-}
+void RdbMultiThreadConnectionTest::TearDownTestCase(void) {}
 
 void RdbMultiThreadConnectionTest::SetUp()
 {
@@ -132,8 +128,8 @@ HWTEST_F(RdbMultiThreadConnectionTest, MultiThread_Connection_0001, TestSize.Lev
 {
     std::shared_ptr<BlockData<int32_t>> block1 = std::make_shared<BlockData<int32_t>>(3, false);
     auto taskId1 = executors_->Execute([store = store_, block1]() {
-        constexpr const char *createTable = "CREATE TABLE test";
-        constexpr const char *createTableColumn = " (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+        constexpr const char* createTable = "CREATE TABLE test";
+        constexpr const char* createTableColumn = " (id INTEGER PRIMARY KEY AUTOINCREMENT, "
                                                   "name TEXT NOT NULL, age INTEGER, salary REAL, "
                                                   "blobType BLOB)";
         int32_t errCode = E_ERROR;
@@ -179,8 +175,8 @@ HWTEST_F(RdbMultiThreadConnectionTest, MultiThread_Connection_0002, TestSize.Lev
 {
     std::shared_ptr<BlockData<int32_t>> block1 = std::make_shared<BlockData<int32_t>>(3, false);
     auto taskId1 = executors_->Execute([store = store_, block1]() {
-        constexpr const char *createTable = "CREATE TABLE test";
-        constexpr const char *createTableColumn = " (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+        constexpr const char* createTable = "CREATE TABLE test";
+        constexpr const char* createTableColumn = " (id INTEGER PRIMARY KEY AUTOINCREMENT, "
                                                   "name TEXT NOT NULL, age INTEGER, salary REAL, "
                                                   "blobType BLOB)";
         int32_t errCode = E_ERROR;

@@ -35,7 +35,7 @@ class FfrtTimer {
 public:
     FfrtTimer() : stopStatus_(true), tryStopFlag_(false) {}
 
-    FfrtTimer(const FfrtTimer &timer)
+    FfrtTimer(const FfrtTimer& timer)
     {
         stopStatus_ = timer.stopStatus_.load();
         tryStopFlag_ = timer.tryStopFlag_.load();

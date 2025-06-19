@@ -104,8 +104,7 @@ bool FrameDetectorH265::IsVCL(uint8_t nalType)
 
 bool FrameDetectorH265::IsIDR(uint8_t nalType)
 {
-    return nalType == H265NalType::HEVC_IDR_W_RADL ||
-           nalType == H265NalType::HEVC_IDR_N_LP ||
+    return nalType == H265NalType::HEVC_IDR_W_RADL || nalType == H265NalType::HEVC_IDR_N_LP ||
            nalType == H265NalType::HEVC_CRA_NUT;
 }
 

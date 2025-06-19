@@ -22,7 +22,7 @@ namespace {
 constexpr int32_t BUFFER_EXTRA_DATA_MAGIC = 0x4567;
 } // namespace
 
-GSError BufferExtraDataImpl::ReadFromParcel(MessageParcel &parcel)
+GSError BufferExtraDataImpl::ReadFromParcel(MessageParcel& parcel)
 {
     int32_t magic;
     if (parcel.ReadInt32(magic) == false || magic != BUFFER_EXTRA_DATA_MAGIC) {
@@ -57,7 +57,8 @@ GSError BufferExtraDataImpl::ReadFromParcel(MessageParcel &parcel)
                 ret = ExtraSet(key, type, parcel.ReadString());
                 break;
             }
-            default: break;
+            default:
+                break;
         }
 
         if (ret != GSERROR_OK) {
@@ -68,12 +69,12 @@ GSError BufferExtraDataImpl::ReadFromParcel(MessageParcel &parcel)
     return ret;
 }
 
-GSError BufferExtraDataImpl::WriteToParcel(MessageParcel &parcel)
+GSError BufferExtraDataImpl::WriteToParcel(MessageParcel& parcel)
 {
     std::lock_guard<std::mutex> lockGuard(mtx_);
     parcel.WriteInt32(BUFFER_EXTRA_DATA_MAGIC);
     parcel.WriteInt32(datas_.size());
-    for (const auto &[key, data] : datas_) {
+    for (const auto& [key, data] : datas_) {
         parcel.WriteString(key);
         parcel.WriteInt32(static_cast<int32_t>(data.type));
         switch (data.type) {
@@ -120,48 +121,48 @@ GSError BufferExtraDataImpl::WriteToParcel(MessageParcel &parcel)
     return GSERROR_OK;
 }
 
-GSError BufferExtraDataImpl::ExtraGet(const std::string &key, int32_t &value) const
+GSError BufferExtraDataImpl::ExtraGet(const std::string& key, int32_t& value) const
 {
     return ExtraGet<int32_t>(key, ExtraDataType::i32, value);
 }
 
-GSError BufferExtraDataImpl::ExtraGet(const std::string &key, int64_t &value) const
+GSError BufferExtraDataImpl::ExtraGet(const std::string& key, int64_t& value) const
 {
     return ExtraGet<int64_t>(key, ExtraDataType::i64, value);
 }
 
-GSError BufferExtraDataImpl::ExtraGet(const std::string &key, double &value) const
+GSError BufferExtraDataImpl::ExtraGet(const std::string& key, double& value) const
 {
     return ExtraGet<double>(key, ExtraDataType::f64, value);
 }
 
-GSError BufferExtraDataImpl::ExtraGet(const std::string &key, std::string &value) const
+GSError BufferExtraDataImpl::ExtraGet(const std::string& key, std::string& value) const
 {
     return ExtraGet<std::string>(key, ExtraDataType::string, value);
 }
 
-GSError BufferExtraDataImpl::ExtraSet(const std::string &key, int32_t value)
+GSError BufferExtraDataImpl::ExtraSet(const std::string& key, int32_t value)
 {
     return ExtraSet(key, ExtraDataType::i32, value);
 }
 
-GSError BufferExtraDataImpl::ExtraSet(const std::string &key, int64_t value)
+GSError BufferExtraDataImpl::ExtraSet(const std::string& key, int64_t value)
 {
     return ExtraSet(key, ExtraDataType::i64, value);
 }
 
-GSError BufferExtraDataImpl::ExtraSet(const std::string &key, double value)
+GSError BufferExtraDataImpl::ExtraSet(const std::string& key, double value)
 {
     return ExtraSet(key, ExtraDataType::f64, value);
 }
 
-GSError BufferExtraDataImpl::ExtraSet(const std::string &key, const std::string& value)
+GSError BufferExtraDataImpl::ExtraSet(const std::string& key, const std::string& value)
 {
     return ExtraSet(key, ExtraDataType::string, value);
 }
 
 template<class T>
-GSError BufferExtraDataImpl::ExtraGet(const std::string &key, ExtraDataType type, T &value) const
+GSError BufferExtraDataImpl::ExtraGet(const std::string& key, ExtraDataType type, T& value) const
 {
     std::lock_guard<std::mutex> lockGuard(mtx_);
     auto it = datas_.find(key);
@@ -179,7 +180,7 @@ GSError BufferExtraDataImpl::ExtraGet(const std::string &key, ExtraDataType type
     return GSERROR_OK;
 }
 
-GSError BufferExtraDataImpl::ExtraSet(const std::string &key, ExtraDataType type, const std::any& val)
+GSError BufferExtraDataImpl::ExtraSet(const std::string& key, ExtraDataType type, const std::any& val)
 {
     std::lock_guard<std::mutex> lockGuard(mtx_);
     auto it = datas_.find(key);

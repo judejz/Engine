@@ -43,7 +43,7 @@ void RSSurfaceCaptureTaskParallelTest::TearDown() {}
  * @tc.desc: function test
  * @tc.type: FUNC
  * @tc.require: issueI9PKY5
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskParallelTest, CalPixelMapRotation, TestSize.Level2)
 {
     RSSurfaceCaptureConfig captureConfig;
@@ -52,5 +52,5 @@ HWTEST_F(RSSurfaceCaptureTaskParallelTest, CalPixelMapRotation, TestSize.Level2)
     task.screenRotation_ = ScreenRotation::ROTATION_270;
     ASSERT_EQ(task.CalPixelMapRotation(), RS_ROTATION_180);
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

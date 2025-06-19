@@ -18,7 +18,7 @@
 namespace OHOS {
 namespace NetManagerStandard {
 static constexpr uint32_t MAX_ADDR_SIZE = 16;
-bool NetAdjInfo::Marshalling(Parcel &parcel) const
+bool NetAdjInfo::Marshalling(Parcel& parcel) const
 {
     // Write type_
     if (!parcel.WriteUint32(type_)) {
@@ -44,7 +44,7 @@ bool NetAdjInfo::Marshalling(Parcel &parcel) const
     if (!parcel.WriteUint32(netAddrList_.size())) {
         return false;
     }
-    for (const auto &addr : netAddrList_) {
+    for (const auto& addr : netAddrList_) {
         if (!addr.Marshalling(parcel)) {
             return false;
         }
@@ -53,7 +53,7 @@ bool NetAdjInfo::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<NetAdjInfo> NetAdjInfo::Unmarshalling(Parcel &parcel)
+sptr<NetAdjInfo> NetAdjInfo::Unmarshalling(Parcel& parcel)
 {
     sptr<NetAdjInfo> info = new (std::nothrow) NetAdjInfo();
     if (info != nullptr) {
@@ -79,7 +79,7 @@ sptr<NetAdjInfo> NetAdjInfo::Unmarshalling(Parcel &parcel)
     return info;
 }
 
-bool NetAdjInfo::operator==(const NetAdjInfo &rhs) const
+bool NetAdjInfo::operator==(const NetAdjInfo& rhs) const
 {
     if (this == &rhs) {
         return true;
@@ -88,7 +88,7 @@ bool NetAdjInfo::operator==(const NetAdjInfo &rhs) const
            adjQoeLevel_ == rhs.adjQoeLevel_ && netAddrList_ == rhs.netAddrList_;
 }
 
-bool NetAdjInfo::operator!=(const NetAdjInfo &rhs) const
+bool NetAdjInfo::operator!=(const NetAdjInfo& rhs) const
 {
     return !(rhs == *this);
 }

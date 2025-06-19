@@ -23,7 +23,8 @@
 #include <vector>
 
 namespace OHOS::NetStack {
-template <typename Task, const size_t DEFAULT_THREAD_NUM, const size_t MAX_THREAD_NUM> class ThreadPool {
+template<typename Task, const size_t DEFAULT_THREAD_NUM, const size_t MAX_THREAD_NUM>
+class ThreadPool {
 public:
     /**
      * disallow default constructor
@@ -33,22 +34,22 @@ public:
     /**
      * disallow copy and move
      */
-    ThreadPool(const ThreadPool &) = delete;
+    ThreadPool(const ThreadPool&) = delete;
 
     /**
      * disallow copy and move
      */
-    ThreadPool &operator=(const ThreadPool &) = delete;
+    ThreadPool& operator=(const ThreadPool&) = delete;
 
     /**
      * disallow copy and move
      */
-    ThreadPool(ThreadPool &&) = delete;
+    ThreadPool(ThreadPool&&) = delete;
 
     /**
      * disallow copy and move
      */
-    ThreadPool &operator=(ThreadPool &&) = delete;
+    ThreadPool& operator=(ThreadPool&&) = delete;
 
     /**
      * make DEFAULT_THREAD_NUM threads
@@ -77,7 +78,7 @@ public:
      * push it to taskQueue_ and notify a thread to run it
      * @param task new task to Execute
      */
-    void Push(const Task &task)
+    void Push(const Task& task)
     {
         PushTask(task);
 
@@ -95,7 +96,7 @@ private:
         return taskQueue_.empty();
     }
 
-    bool GetTask(Task &task)
+    bool GetTask(Task& task)
     {
         std::lock_guard<std::mutex> guard(mutex_);
 
@@ -110,7 +111,7 @@ private:
         return true;
     }
 
-    void PushTask(const Task &task)
+    void PushTask(const Task& task)
     {
         std::lock_guard<std::mutex> guard(mutex_);
         taskQueue_.push(task);
@@ -120,7 +121,7 @@ private:
     public:
         NumWrapper() = delete;
 
-        explicit NumWrapper(std::atomic<uint32_t> &num) : num_(num)
+        explicit NumWrapper(std::atomic<uint32_t>& num) : num_(num)
         {
             ++num_;
         }
@@ -131,7 +132,7 @@ private:
         }
 
     private:
-        std::atomic<uint32_t> &num_;
+        std::atomic<uint32_t>& num_;
     };
 
     void Sleep()
@@ -149,8 +150,8 @@ private:
         NumWrapper idleWrapper(idleThreadNum_);
         (void)idleWrapper;
 
-        needRunCondition_.wait_for(lock, std::chrono::seconds(timeout_),
-                                   [this] { return !needRun_ || !IsQueueEmpty(); });
+        needRunCondition_.wait_for(
+            lock, std::chrono::seconds(timeout_), [this] { return !needRun_ || !IsQueueEmpty(); });
     }
 
     void RunTask()

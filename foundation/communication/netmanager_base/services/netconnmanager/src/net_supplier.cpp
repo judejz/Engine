@@ -25,14 +25,12 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 constexpr int32_t REG_OK = 0;
-constexpr const char *SIMID_IDENT_PREFIX = "simId";
-}
+constexpr const char* SIMID_IDENT_PREFIX = "simId";
+} // namespace
 static std::atomic<uint32_t> g_nextNetSupplierId = 0x03EB;
 
-NetSupplier::NetSupplier(NetBearType bearerType, const std::string &netSupplierIdent, const std::set<NetCap> &netCaps)
-    : netSupplierType_(bearerType),
-      netSupplierIdent_(netSupplierIdent),
-      netCaps_(netCaps),
+NetSupplier::NetSupplier(NetBearType bearerType, const std::string& netSupplierIdent, const std::set<NetCap>& netCaps)
+    : netSupplierType_(bearerType), netSupplierIdent_(netSupplierIdent), netCaps_(netCaps),
       supplierId_(g_nextNetSupplierId++)
 {
     netAllCapabilities_.netCaps_ = netCaps;
@@ -46,7 +44,7 @@ sptr<INetSupplierCallback> NetSupplier::GetSupplierCallback()
     return netController_;
 }
 
-void NetSupplier::RegisterSupplierCallback(const sptr<INetSupplierCallback> &callback)
+void NetSupplier::RegisterSupplierCallback(const sptr<INetSupplierCallback>& callback)
 {
     netController_ = callback;
 }
@@ -59,8 +57,8 @@ void NetSupplier::InitNetScore()
         NETMGR_LOG_E("Can not find net bearer type[%{public}d] for this net service", netSupplierType_);
         return;
     }
-    NETMGR_LOG_D("Net type[%{public}d],default score[%{public}d]",
-                 static_cast<int32_t>(iter->first), static_cast<int32_t>(iter->second));
+    NETMGR_LOG_D("Net type[%{public}d],default score[%{public}d]", static_cast<int32_t>(iter->first),
+        static_cast<int32_t>(iter->second));
     netScore = static_cast<int32_t>(iter->second);
     netScore_ = netScore;
     NETMGR_LOG_D("netScore_ = %{public}d", netScore_);
@@ -81,16 +79,16 @@ void NetSupplier::ResetNetSupplier()
     NETMGR_LOG_I("Reset net supplier %{public}u", supplierId_);
 }
 
-bool NetSupplier::operator==(const NetSupplier &netSupplier) const
+bool NetSupplier::operator==(const NetSupplier& netSupplier) const
 {
     return supplierId_ == netSupplier.supplierId_ && netSupplierType_ == netSupplier.netSupplierType_ &&
            netSupplierIdent_ == netSupplier.netSupplierIdent_ && netCaps_ == netSupplier.netCaps_;
 }
 
-void NetSupplier::UpdateNetSupplierInfo(const NetSupplierInfo &netSupplierInfo)
+void NetSupplier::UpdateNetSupplierInfo(const NetSupplierInfo& netSupplierInfo)
 {
     NETMGR_LOG_D("Update net supplier[%{public}d, %{public}s], netSupplierInfo[%{public}s]", supplierId_,
-                 netSupplierIdent_.c_str(), netSupplierInfo_.ToString("").c_str());
+        netSupplierIdent_.c_str(), netSupplierInfo_.ToString("").c_str());
     bool oldAvailable = netSupplierInfo_.isAvailable_;
     netSupplierInfo_ = netSupplierInfo;
     netAllCapabilities_.linkUpBandwidthKbps_ = netSupplierInfo_.linkUpBandwidthKbps_;
@@ -112,7 +110,7 @@ void NetSupplier::UpdateNetSupplierInfo(const NetSupplierInfo &netSupplierInfo)
     }
 }
 
-int32_t NetSupplier::UpdateNetLinkInfo(NetLinkInfo &netLinkInfo)
+int32_t NetSupplier::UpdateNetLinkInfo(NetLinkInfo& netLinkInfo)
 {
     if (network_ == nullptr) {
         NETMGR_LOG_E("network_ is nullptr!");
@@ -153,12 +151,12 @@ bool NetSupplier::HasNetCap(NetCap cap) const
     return netCaps_.HasNetCap(cap);
 }
 
-bool NetSupplier::HasNetCaps(const std::set<NetCap> &caps) const
+bool NetSupplier::HasNetCaps(const std::set<NetCap>& caps) const
 {
     return netCaps_.HasNetCaps(caps);
 }
 
-const NetCaps &NetSupplier::GetNetCaps() const
+const NetCaps& NetSupplier::GetNetCaps() const
 {
     return netCaps_;
 }
@@ -168,7 +166,7 @@ NetAllCapabilities NetSupplier::GetNetCapabilities() const
     return netAllCapabilities_;
 }
 
-void NetSupplier::SetNetwork(const std::shared_ptr<Network> &network)
+void NetSupplier::SetNetwork(const std::shared_ptr<Network>& network)
 {
     network_ = network;
     if (network_ != nullptr) {
@@ -194,7 +192,7 @@ sptr<NetHandle> NetSupplier::GetNetHandle() const
     return netHandle_;
 }
 
-void NetSupplier::GetHttpProxy(HttpProxy &httpProxy)
+void NetSupplier::GetHttpProxy(HttpProxy& httpProxy)
 {
     if (network_ == nullptr) {
         NETMGR_LOG_E("network_ is nullptr.");
@@ -233,10 +231,10 @@ bool NetSupplier::IsAvailable() const
     return netSupplierInfo_.isAvailable_;
 }
 
-bool NetSupplier::SupplierConnection(const std::set<NetCap> &netCaps, const NetRequest &netRequest)
+bool NetSupplier::SupplierConnection(const std::set<NetCap>& netCaps, const NetRequest& netRequest)
 {
     NETMGR_LOG_D("Supplier[%{public}d, %{public}s] request connect, available=%{public}d", supplierId_,
-                 netSupplierIdent_.c_str(), netSupplierInfo_.isAvailable_);
+        netSupplierIdent_.c_str(), netSupplierInfo_.isAvailable_);
     if (netSupplierInfo_.isAvailable_ && (netRequest.ident.empty())) {
         NETMGR_LOG_D("The supplier is currently available, there is no need to repeat the request for connection.");
         return true;
@@ -266,10 +264,10 @@ bool NetSupplier::GetRestrictBackground() const
     return restrictBackground_;
 }
 
-bool NetSupplier::SupplierDisconnection(const std::set<NetCap> &netCaps)
+bool NetSupplier::SupplierDisconnection(const std::set<NetCap>& netCaps)
 {
     NETMGR_LOG_D("Supplier[%{public}d, %{public}s] request disconnect, available=%{public}d", supplierId_,
-                 netSupplierIdent_.c_str(), netSupplierInfo_.isAvailable_);
+        netSupplierIdent_.c_str(), netSupplierInfo_.isAvailable_);
     if (!netSupplierInfo_.isAvailable_) {
         NETMGR_LOG_D("The supplier is currently unavailable, there is no need to repeat the request to disconnect.");
         return true;
@@ -311,7 +309,7 @@ bool NetSupplier::IsConnected() const
     return false;
 }
 
-bool NetSupplier::RequestToConnect(uint32_t reqId, const NetRequest &netrequest)
+bool NetSupplier::RequestToConnect(uint32_t reqId, const NetRequest& netrequest)
 {
     if (requestList_.find(reqId) == requestList_.end()) {
         requestList_.insert(reqId);
@@ -322,7 +320,7 @@ bool NetSupplier::RequestToConnect(uint32_t reqId, const NetRequest &netrequest)
 int32_t NetSupplier::SelectAsBestNetwork(uint32_t reqId)
 {
     NETMGR_LOG_I("Request[%{public}d] select [%{public}d, %{public}s] as best network", reqId, supplierId_,
-                 netSupplierIdent_.c_str());
+        netSupplierIdent_.c_str());
     if (requestList_.find(reqId) == requestList_.end()) {
         requestList_.insert(reqId);
     }
@@ -335,7 +333,7 @@ int32_t NetSupplier::SelectAsBestNetwork(uint32_t reqId)
 void NetSupplier::ReceiveBestScore(uint32_t reqId, int32_t bestScore, uint32_t supplierId)
 {
     NETMGR_LOG_D("Supplier[%{public}d, %{public}s] receive best score, bestSupplierId[%{public}d]", supplierId_,
-                 netSupplierIdent_.c_str(), supplierId);
+        netSupplierIdent_.c_str(), supplierId);
     if (supplierId == supplierId_) {
         NETMGR_LOG_D("Same net supplier, no need to disconnect.");
         return;
@@ -354,7 +352,7 @@ void NetSupplier::ReceiveBestScore(uint32_t reqId, int32_t bestScore, uint32_t s
     }
     requestList_.erase(reqId);
     NETMGR_LOG_D("Supplier[%{public}d, %{public}s] remaining request list size[%{public}zd]", supplierId_,
-                 netSupplierIdent_.c_str(), requestList_.size());
+        netSupplierIdent_.c_str(), requestList_.size());
     if (requestList_.empty()) {
         SupplierDisconnection(netCaps_.ToSet());
     }
@@ -386,7 +384,7 @@ void NetSupplier::RemoveBestRequest(uint32_t reqId)
     NETMGR_LOG_I("RemoveBestRequest supplierId=[%{public}d], reqId=[%{public}u]", supplierId_, reqId);
 }
 
-std::set<uint32_t> &NetSupplier::GetBestRequestList()
+std::set<uint32_t>& NetSupplier::GetBestRequestList()
 {
     return bestReqList_;
 }
@@ -394,7 +392,7 @@ std::set<uint32_t> &NetSupplier::GetBestRequestList()
 void NetSupplier::SetNetValid(NetDetectionStatus netState)
 {
     NETMGR_LOG_I("Enter SetNetValid. supplier[%{public}d, %{public}s], ifValid[%{public}d]", supplierId_,
-                 netSupplierIdent_.c_str(), netState);
+        netSupplierIdent_.c_str(), netState);
     if (netState == VERIFICATION_STATE) {
         if (!HasNetCap(NET_CAPABILITY_VALIDATED)) {
             netCaps_.InsertNetCap(NET_CAPABILITY_VALIDATED);
@@ -498,7 +496,7 @@ void NetSupplier::ClearDefault()
     }
 }
 
-void NetSupplier::UpdateGlobalHttpProxy(const HttpProxy &httpProxy)
+void NetSupplier::UpdateGlobalHttpProxy(const HttpProxy& httpProxy)
 {
     NETMGR_LOG_I("supplierId[%{public}d] update global httpProxy.", supplierId_);
     if (network_) {

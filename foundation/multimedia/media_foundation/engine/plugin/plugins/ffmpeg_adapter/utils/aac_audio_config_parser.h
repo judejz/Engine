@@ -39,11 +39,11 @@ public:
 
 private:
     struct AudioSpecificConfig {
-        uint8_t audioObjectType {0xFF};
-        uint8_t channelConfig {0xFF};
-        uint32_t sampleRate {0};
-        uint32_t level {0};
-        AudioAacProfile profile {AudioAacProfile::NONE};
+        uint8_t audioObjectType { 0xFF };
+        uint8_t channelConfig { 0xFF };
+        uint32_t sampleRate { 0 };
+        uint32_t level { 0 };
+        AudioAacProfile profile { AudioAacProfile::NONE };
     };
 
     void Reset();

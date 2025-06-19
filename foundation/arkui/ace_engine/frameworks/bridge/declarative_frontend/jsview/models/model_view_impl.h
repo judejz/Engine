@@ -27,8 +27,8 @@ public:
     void SetBackground(const std::string& src) override;
     void SetHandleCameraMove(const bool value) override;
     void SetTransparent(const bool value) override;
-    void SetCameraPosition(AnimatableFloat x, AnimatableFloat y, AnimatableFloat z,
-        AnimatableFloat distance, bool isAngular) override;
+    void SetCameraPosition(
+        AnimatableFloat x, AnimatableFloat y, AnimatableFloat z, AnimatableFloat distance, bool isAngular) override;
     void SetCameraRotation(Quaternion quat) override;
     void SetCameraFrustum(float zNear, float zFar, float fovDegrees) override;
     void SetCameraLookAt(Vec3 lookAtVec) override;

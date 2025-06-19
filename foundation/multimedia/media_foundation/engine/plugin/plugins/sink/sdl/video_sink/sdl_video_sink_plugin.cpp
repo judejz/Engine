@@ -42,9 +42,8 @@ const Status SdlVideoRegister(const std::shared_ptr<Register>& reg)
     definition.name = "sdl_video_sink";
     definition.rank = 100; // 100
     Capability cap(OHOS::Media::MEDIA_MIME_VIDEO_RAW);
-    cap.AppendDiscreteKeys<VideoPixelFormat>(
-        Capability::Key::VIDEO_PIXEL_FORMAT,
-        {VideoPixelFormat::YUV420P, VideoPixelFormat::NV12, VideoPixelFormat::NV21, VideoPixelFormat::RGBA});
+    cap.AppendDiscreteKeys<VideoPixelFormat>(Capability::Key::VIDEO_PIXEL_FORMAT,
+        { VideoPixelFormat::YUV420P, VideoPixelFormat::NV12, VideoPixelFormat::NV21, VideoPixelFormat::RGBA });
     definition.inCaps.emplace_back(cap);
     definition.creator = VideoSinkPluginCreator;
     return reg->AddPlugin(definition);
@@ -112,15 +111,9 @@ static uint32_t TranslatePixelFormat(const VideoPixelFormat pixelFormat)
 }
 
 SdlVideoSinkPlugin::SdlVideoSinkPlugin(std::string name)
-    : VideoSinkPlugin(std::move(name)),
-      windowWidth_(DEFAULT_WINDOW_WIDTH),
-      windowHeight_(DEFAULT_WINDOW_HEIGHT),
-      pixelWidth_(0),
-      pixelHeight_(0),
-      pixelFormat_(0),
-      curPts_(0)
-{
-}
+    : VideoSinkPlugin(std::move(name)), windowWidth_(DEFAULT_WINDOW_WIDTH), windowHeight_(DEFAULT_WINDOW_HEIGHT),
+      pixelWidth_(0), pixelHeight_(0), pixelFormat_(0), curPts_(0)
+{}
 
 Status SdlVideoSinkPlugin::Init()
 {
@@ -180,9 +173,10 @@ void SdlVideoSinkPlugin::UpdateTextureRect()
     textureRect_.x = (static_cast<int32_t>(windowWidth_) - textureRect_.w) / 2;  // 2
     textureRect_.y = (static_cast<int32_t>(windowHeight_) - textureRect_.h) / 2; // 2
     MEDIA_LOG_D("pixelWH[" PUBLIC_LOG_U32 ", " PUBLIC_LOG_U32 "], windowWH[" PUBLIC_LOG_U32 ", " PUBLIC_LOG_U32
-        "], textureWH[" PUBLIC_LOG_U32 ", " PUBLIC_LOG_U32 "], textureXY[" PUBLIC_LOG_U32 ", "
-        PUBLIC_LOG_U32 "]", pixelWidth_, pixelHeight_,
-        windowWidth_, windowHeight_, textureRect_.w, textureRect_.h, textureRect_.x, textureRect_.y);
+                "], textureWH[" PUBLIC_LOG_U32 ", " PUBLIC_LOG_U32 "], textureXY[" PUBLIC_LOG_U32 ", " PUBLIC_LOG_U32
+                "]",
+        pixelWidth_, pixelHeight_, windowWidth_, windowHeight_, textureRect_.w, textureRect_.h, textureRect_.x,
+        textureRect_.y);
 }
 
 Status SdlVideoSinkPlugin::CreateSdlDispContext()
@@ -191,9 +185,8 @@ Status SdlVideoSinkPlugin::CreateSdlDispContext()
     uint32_t sdlFlags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE;
     // also can call SDL_CreateWindowAndRenderer() to combine SDL_CreateWindow() and SDL_CreateRenderer()
     // can use width_ and height_ to set screen_x and screen_y
-    SDL_Window* screen =
-        SDL_CreateWindow("SDL2 Video Sink", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-                         static_cast<int32_t>(windowWidth_), static_cast<int32_t>(windowHeight_), sdlFlags);
+    SDL_Window* screen = SDL_CreateWindow("SDL2 Video Sink", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
+        static_cast<int32_t>(windowWidth_), static_cast<int32_t>(windowHeight_), sdlFlags);
     if (screen == nullptr) {
         MEDIA_LOG_E("Create window fail: " PUBLIC_LOG_S, SDL_GetError());
         return Status::ERROR_UNKNOWN;
@@ -204,8 +197,7 @@ Status SdlVideoSinkPlugin::CreateSdlDispContext()
             SDL_DestroyWindow(ptr);
         }
     });
-    SDL_Renderer* renderer = SDL_CreateRenderer(
-        window_.get(), -1,
+    SDL_Renderer* renderer = SDL_CreateRenderer(window_.get(), -1,
         SDL_RENDERER_ACCELERATED |
             SDL_RENDERER_PRESENTVSYNC); // flags: SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC
     if (renderer != nullptr) {
@@ -363,8 +355,8 @@ bool SdlVideoSinkPlugin::IsFormatRGB()
 Status SdlVideoSinkPlugin::VideoImageDisaplay(const std::shared_ptr<Buffer>& inputInfo)
 {
     int32_t ret = -1;
-    const uint8_t* data[4] = {nullptr}; // 4
-    int32_t lineSize[4] = {0};          // 4
+    const uint8_t* data[4] = { nullptr }; // 4
+    int32_t lineSize[4] = { 0 };          // 4
     auto bufferMeta = inputInfo->GetBufferMeta();
     if (bufferMeta == nullptr || bufferMeta->GetType() != BufferMetaType::VIDEO) {
         MEDIA_LOG_E("Invalid video buffer");
@@ -378,7 +370,7 @@ Status SdlVideoSinkPlugin::VideoImageDisaplay(const std::shared_ptr<Buffer>& inp
     }
     if ((videoMeta->width != pixelWidth_) || (videoMeta->height != pixelHeight_)) {
         MEDIA_LOG_E("WH[" PUBLIC_LOG_U32 "," PUBLIC_LOG_U32 "] change to WH[" PUBLIC_LOG_U32 "," PUBLIC_LOG_U32 "]",
-                    pixelWidth_, pixelHeight_, videoMeta->width, videoMeta->height);
+            pixelWidth_, pixelHeight_, videoMeta->width, videoMeta->height);
         // do something
     }
     int32_t ySize = 0;
@@ -386,8 +378,8 @@ Status SdlVideoSinkPlugin::VideoImageDisaplay(const std::shared_ptr<Buffer>& inp
     auto ptr = bufferMem->GetReadOnlyData();
     data[0] = ptr;
     lineSize[0] = static_cast<int32_t>(videoMeta->stride[0]);
-    MEDIA_LOG_DD("Display one frame: WHS[" PUBLIC_LOG_U32 "," PUBLIC_LOG_U32 "," PUBLIC_LOG_U32 "]",
-                 pixelWidth_, pixelHeight_, lineSize[0]);
+    MEDIA_LOG_DD("Display one frame: WHS[" PUBLIC_LOG_U32 "," PUBLIC_LOG_U32 "," PUBLIC_LOG_U32 "]", pixelWidth_,
+        pixelHeight_, lineSize[0]);
     if (IsFormatYUV()) {
         if (videoMeta->planes != 3) { // 3
             MEDIA_LOG_E("Invalid video buffer, planes: " PUBLIC_LOG_U32, videoMeta->planes);
@@ -413,23 +405,21 @@ Status SdlVideoSinkPlugin::VideoImageDisaplay(const std::shared_ptr<Buffer>& inp
 }
 
 int32_t SdlVideoSinkPlugin::UpdateNVTexture(const uint8_t** data, int32_t* lineSize,
-                                            const std::shared_ptr<VideoBufferMeta>& videoMeta, int32_t ySize,
-                                            const uint8_t* ptr) const
+    const std::shared_ptr<VideoBufferMeta>& videoMeta, int32_t ySize, const uint8_t* ptr) const
 {
     int32_t ret;
     lineSize[1] = static_cast<int32_t>(videoMeta->stride[1]);
     ySize = lineSize[0] * static_cast<int32_t>(AlignUp(pixelHeight_, 16)); // 16
-    MEDIA_LOG_D("lineSize[0]: " PUBLIC_LOG_D32 ", lineSize[1]: " PUBLIC_LOG_D32 ", ySize: " PUBLIC_LOG_D32,
-                lineSize[0], lineSize[1], ySize);
+    MEDIA_LOG_D("lineSize[0]: " PUBLIC_LOG_D32 ", lineSize[1]: " PUBLIC_LOG_D32 ", ySize: " PUBLIC_LOG_D32, lineSize[0],
+        lineSize[1], ySize);
     data[1] = ptr + ySize;
 #ifdef DUMP_RAW_DATA
     if (dumpFd_ && data[0] != nullptr && lineSize[0] != 0) {
-        std::fwrite(reinterpret_cast<const char*>(data[0]), lineSize[0] * pixelHeight_,
-                    1, dumpFd_);
+        std::fwrite(reinterpret_cast<const char*>(data[0]), lineSize[0] * pixelHeight_, 1, dumpFd_);
     }
     if (dumpFd_ && data[1] != nullptr && lineSize[1] != 0) {
         std::fwrite(reinterpret_cast<const char*>(data[1]), lineSize[1] * pixelHeight_ / 2, // 2
-                    1, dumpFd_);
+            1, dumpFd_);
     }
 #endif
     ret = SDL_UpdateTexture(texture_.get(), nullptr, data[0], lineSize[0]);
@@ -437,32 +427,30 @@ int32_t SdlVideoSinkPlugin::UpdateNVTexture(const uint8_t** data, int32_t* lineS
 }
 
 int32_t SdlVideoSinkPlugin::UpdateYUVTexture(const uint8_t** data, int32_t* lineSize,
-                                             const std::shared_ptr<VideoBufferMeta>& videoMeta, int32_t ySize,
-                                             int32_t uvSize) const
+    const std::shared_ptr<VideoBufferMeta>& videoMeta, int32_t ySize, int32_t uvSize) const
 {
     int32_t ret;
     lineSize[1] = static_cast<int32_t>(videoMeta->stride[1]);
-    lineSize[2] = static_cast<int32_t>(videoMeta->stride[2]); // 2
-    ySize = lineSize[0] * static_cast<int32_t>(AlignUp(pixelHeight_, 16)); // 16
+    lineSize[2] = static_cast<int32_t>(videoMeta->stride[2]);                   // 2
+    ySize = lineSize[0] * static_cast<int32_t>(AlignUp(pixelHeight_, 16));      // 16
     uvSize = lineSize[1] * static_cast<int32_t>(AlignUp(pixelHeight_, 16)) / 2; // 2, 16
     data[1] = data[0] + ySize;
     data[2] = data[1] + uvSize; // 2
 #ifdef DUMP_RAW_DATA
     if (dumpFd_ && data[0] != nullptr && lineSize[0] != 0) {
-        std::fwrite(reinterpret_cast<const char*>(data[0]), lineSize[0] * pixelHeight_,
-                    1, dumpFd_);
+        std::fwrite(reinterpret_cast<const char*>(data[0]), lineSize[0] * pixelHeight_, 1, dumpFd_);
     }
     if (dumpFd_ && data[1] != nullptr && lineSize[1] != 0) {
         std::fwrite(reinterpret_cast<const char*>(data[1]), lineSize[1] * pixelHeight_ / 2, // 2
-                    1, dumpFd_);
+            1, dumpFd_);
     }
-    if (dumpFd_ && data[2] != nullptr && lineSize[2] != 0) {                        // 2
+    if (dumpFd_ && data[2] != nullptr && lineSize[2] != 0) {                                // 2
         std::fwrite(reinterpret_cast<const char*>(data[2]), lineSize[2] * pixelHeight_ / 2, // 2
-                    1, dumpFd_);
+            1, dumpFd_);
     }
 #endif
     ret = SDL_UpdateYUVTexture(texture_.get(), NULL, data[0], lineSize[0], data[1], lineSize[1], data[2], // 2
-                               lineSize[2]); // 2
+        lineSize[2]);                                                                                     // 2
     return ret;
 }
 

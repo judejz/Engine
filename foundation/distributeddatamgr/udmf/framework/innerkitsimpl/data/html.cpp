@@ -22,7 +22,7 @@ Html::Html()
     this->dataType_ = HTML;
 }
 
-Html::Html(const std::string &htmlContent, const std::string &plainContent)
+Html::Html(const std::string& htmlContent, const std::string& plainContent)
 {
     if (plainContent.length() >= MAX_TEXT_LEN || htmlContent.length() >= MAX_TEXT_LEN) {
         return;
@@ -58,7 +58,7 @@ std::string Html::GetHtmlContent() const
     return this->htmlContent_;
 }
 
-void Html::SetHtmlContent(const std::string &htmlContent)
+void Html::SetHtmlContent(const std::string& htmlContent)
 {
     if (htmlContent.length() >= MAX_TEXT_LEN) {
         return;
@@ -72,7 +72,7 @@ std::string Html::GetPlainContent() const
     return this->plainContent_;
 }
 
-void Html::SetPlainContent(const std::string &plainContent)
+void Html::SetPlainContent(const std::string& plainContent)
 {
     if (plainContent.length() >= MAX_TEXT_LEN) {
         return;

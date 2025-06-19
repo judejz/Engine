@@ -15,18 +15,18 @@
 
 #ifndef OHOS_BUNDLE_MANAGER_CONVERT_H
 #define OHOS_BUNDLE_MANAGER_CONVERT_H
- 
+
 #include <cstdint>
 #include <string>
 #include "cj_bundle_info.h"
 // #include "bundle_manager_utils.h"
 // #include "bundle_info.h"
 // #include "recoverable_application_info.h"
- 
+
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
- 
+
 // namespace Convert {
 //     RetApplicationInfo ConvertApplicationInfo(const AppExecFwk::ApplicationInfo& cAppInfo);
 //     RetExtensionAbilityInfo ConvertExtensionAbilityInfo(const AppExecFwk::ExtensionAbilityInfo& extensionInfos);
@@ -45,9 +45,9 @@ namespace Platform {
 // } // Convert
 
 RetHapModuleInfoV2 OHOS_ConvertHapInfoV2(void* param);
- 
-} // Platform
-} // AbilityRuntime
-} // OHOS
+
+} // namespace Platform
+} // namespace AbilityRuntime
+} // namespace OHOS
 
 #endif

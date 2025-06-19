@@ -23,12 +23,12 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-int AVMuxerFFmpegDemo::DoAddTrack(int32_t &trackIndex, std::shared_ptr<Meta> trackDesc)
+int AVMuxerFFmpegDemo::DoAddTrack(int32_t& trackIndex, std::shared_ptr<Meta> trackDesc)
 {
     int32_t tempTrackId = 0;
     ffmpegMuxer_->AddTrack(tempTrackId, trackDesc);
     if (tempTrackId < 0) {
-        std::cout<<"AVMuxerFFmpegDemo::DoAddTrack failed! trackId:"<<tempTrackId<<std::endl;
+        std::cout << "AVMuxerFFmpegDemo::DoAddTrack failed! trackId:" << tempTrackId << std::endl;
         return -1;
     }
     trackIndex = tempTrackId;
@@ -41,14 +41,14 @@ void AVMuxerFFmpegDemo::DoRunMuxer()
     std::string outFileName = GetOutputFileName("ffmpeg_mux");
     outFd_ = open(outFileName.c_str(), O_CREAT | O_RDWR | O_TRUNC, S_IRUSR | S_IWUSR);
     if (outFd_ < 0) {
-        std::cout<<"create muxer output file failed! fd:"<<outFd_<<std::endl;
+        std::cout << "create muxer output file failed! fd:" << outFd_ << std::endl;
         return;
     }
-    std::cout<<"==== open success! =====\noutputFileName: "<<outFileName<<"\n============"<<std::endl;
+    std::cout << "==== open success! =====\noutputFileName: " << outFileName << "\n============" << std::endl;
 
     ffmpegMuxer_ = CreatePlugin(Plugins::OutputFormat::MPEG_4);
     if (ffmpegMuxer_ == nullptr) {
-        std::cout<<"ffmpegMuxer create failed!"<<std::endl;
+        std::cout << "ffmpegMuxer create failed!" << std::endl;
         return;
     }
 
@@ -68,14 +68,13 @@ void AVMuxerFFmpegDemo::DoRunMuxer()
 
 void AVMuxerFFmpegDemo::DoRunMultiThreadCase()
 {
-    std::cout<<"ffmpeg plugin demo is not support multi-thread write!"<<std::endl;
+    std::cout << "ffmpeg plugin demo is not support multi-thread write!" << std::endl;
     return;
 }
 
 int AVMuxerFFmpegDemo::DoWriteSample(uint32_t trackIndex, std::shared_ptr<AVBuffer> sample)
 {
-    if (ffmpegMuxer_ != nullptr &&
-        ffmpegMuxer_->WriteSample(trackIndex, sample) == Status::OK) {
+    if (ffmpegMuxer_ != nullptr && ffmpegMuxer_->WriteSample(trackIndex, sample) == Status::OK) {
         return 0;
     }
     return -1;
@@ -84,10 +83,10 @@ int AVMuxerFFmpegDemo::DoWriteSample(uint32_t trackIndex, std::shared_ptr<AVBuff
 std::shared_ptr<Plugins::MuxerPlugin> AVMuxerFFmpegDemo::CreatePlugin(Plugins::OutputFormat format)
 {
     static const std::unordered_map<Plugins::OutputFormat, std::string> table = {
-        {Plugins::OutputFormat::DEFAULT, Plugins::MimeType::MEDIA_MP4},
-        {Plugins::OutputFormat::MPEG_4, Plugins::MimeType::MEDIA_MP4},
-        {Plugins::OutputFormat::M4A, Plugins::MimeType::MEDIA_M4A},
-        {Plugins::OutputFormat::MP3, Plugins::MimeType::MEDIA_MP3},
+        { Plugins::OutputFormat::DEFAULT, Plugins::MimeType::MEDIA_MP4 },
+        { Plugins::OutputFormat::MPEG_4, Plugins::MimeType::MEDIA_MP4 },
+        { Plugins::OutputFormat::M4A, Plugins::MimeType::MEDIA_M4A },
+        { Plugins::OutputFormat::MP3, Plugins::MimeType::MEDIA_MP3 },
     };
 
     auto plugin = Plugins::PluginManagerV2::Instance().CreatePluginByMime(Plugins::PluginType::MUXER, table.at(format));
@@ -96,5 +95,5 @@ std::shared_ptr<Plugins::MuxerPlugin> AVMuxerFFmpegDemo::CreatePlugin(Plugins::O
     }
     return std::reinterpret_pointer_cast<Plugins::MuxerPlugin>(plugin);
 }
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

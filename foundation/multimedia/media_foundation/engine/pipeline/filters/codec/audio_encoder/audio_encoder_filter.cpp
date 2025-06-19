@@ -59,17 +59,15 @@ ErrorCode AudioEncoderFilter::SetAudioEncoder(int32_t sourceId, std::shared_ptr<
 {
     std::string mime;
     FALSE_RETURN_V_MSG_E(encoderMeta->Get<Plugin::Tag::MIME>(mime), ErrorCode::ERROR_INVALID_PARAMETER_VALUE,
-                         "Encoder meta must contains mime");
+        "Encoder meta must contains mime");
     mime_ = mime;
     encoderMeta_ = std::move(encoderMeta);
     return ErrorCode::SUCCESS;
 }
 
 bool AudioEncoderFilter::Negotiate(const std::string& inPort,
-                                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                                   Plugin::Capability& negotiatedCap,
-                                   const Plugin::Meta& upstreamParams,
-                                   Plugin::Meta& downstreamParams)
+    const std::shared_ptr<const Plugin::Capability>& upstreamCap, Plugin::Capability& negotiatedCap,
+    const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     PROFILE_BEGIN("Audio Encoder Negotiate begin");
     FALSE_RETURN_V_MSG_E(state_ == FilterState::PREPARING, false, "not preparing when negotiate");
@@ -107,10 +105,10 @@ bool AudioEncoderFilter::Negotiate(const std::string& inPort,
     }
     FALSE_RETURN_V_MSG_E(atLeastOutCapMatched && selectedPluginInfo != nullptr, false,
         "can't find available encoder plugin with " PUBLIC_LOG_S, Capability2String(*upstreamCap).c_str());
-    auto res = UpdateAndInitPluginByInfo<Plugin::Codec>(plugin_, pluginInfo_, selectedPluginInfo,
-        [this](const std::string& name)-> std::shared_ptr<Plugin::Codec> {
-        return Plugin::PluginManager::Instance().CreateCodecPlugin(name, pluginType_);
-    });
+    auto res = UpdateAndInitPluginByInfo<Plugin::Codec>(
+        plugin_, pluginInfo_, selectedPluginInfo, [this](const std::string& name) -> std::shared_ptr<Plugin::Codec> {
+            return Plugin::PluginManager::Instance().CreateCodecPlugin(name, pluginType_);
+        });
     negotiatedCap = *upstreamCap;
     plugin_->SetDataCallback(this);
     PROFILE_END("audio encoder negotiate end");
@@ -134,12 +132,12 @@ uint32_t AudioEncoderFilter::CalculateBufferSize(const std::shared_ptr<const Plu
 }
 
 bool AudioEncoderFilter::Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
+    Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     PROFILE_BEGIN("Audio encoder configure begin");
     MEDIA_LOG_I("receive upstream meta " PUBLIC_LOG_S, Meta2String(*upstreamMeta).c_str());
-    FALSE_RETURN_V_MSG_E(plugin_ != nullptr && pluginInfo_ != nullptr, false,
-        "can't configure encoder when no plugin available");
+    FALSE_RETURN_V_MSG_E(
+        plugin_ != nullptr && pluginInfo_ != nullptr, false, "can't configure encoder when no plugin available");
     auto thisMeta = std::make_shared<Plugin::Meta>();
     // todo how to decide the caps ?
     FALSE_RETURN_V_MSG_E(MergeMetaWithCapability(*upstreamMeta, pluginInfo_->outCaps[0], *thisMeta), false,
@@ -149,14 +147,14 @@ bool AudioEncoderFilter::Configure(const std::string& inPort, const std::shared_
     auto err = ConfigureToStartPluginLocked(thisMeta);
     if (err != ErrorCode::SUCCESS) {
         MEDIA_LOG_E("encoder configure error");
-        OnEvent({name_, EventType::EVENT_ERROR, err});
+        OnEvent({ name_, EventType::EVENT_ERROR, err });
         return false;
     }
     FAIL_LOG(UpdateMetaFromPlugin(*thisMeta));
-    FALSE_RETURN_V_MSG_E(targetOutPort->Configure(thisMeta, upstreamParams, downstreamParams), false,
-        "fail to configure downstream");
+    FALSE_RETURN_V_MSG_E(
+        targetOutPort->Configure(thisMeta, upstreamParams, downstreamParams), false, "fail to configure downstream");
     state_ = FilterState::READY;
-    OnEvent({name_, EventType::EVENT_READY});
+    OnEvent({ name_, EventType::EVENT_READY });
     MEDIA_LOG_I("audio encoder send EVENT_READY");
     PROFILE_END("Audio encoder configure end");
     return true;
@@ -195,7 +193,7 @@ ErrorCode AudioEncoderFilter::ConfigureToStartPluginLocked(const std::shared_ptr
     rb_->Init();
     cacheBuffer_ = std::make_shared<AVBuffer>(Plugin::BufferMetaType::AUDIO);
     FALSE_RETURN_V_MSG_E(cacheBuffer_->AllocMemory(nullptr, frameSize_) != nullptr, ErrorCode::ERROR_NO_MEMORY,
-                         "alloc cache mem failed");
+        "alloc cache mem failed");
     return ErrorCode::SUCCESS;
 }
 
@@ -208,7 +206,7 @@ ErrorCode AudioEncoderFilter::PushData(const std::string& inPort, const AVBuffer
     }
     auto inputMemory = buffer->GetMemory();
     if (inputMemory && inputMemory->GetSize() > 0) {
-        rb_->WriteBuffer(const_cast<uint8_t *>(inputMemory->GetReadOnlyData()), inputMemory->GetSize());
+        rb_->WriteBuffer(const_cast<uint8_t*>(inputMemory->GetReadOnlyData()), inputMemory->GetSize());
     }
     bool shouldDrainRb = buffer->flag & BUFFER_FLAG_EOS;
     bool isRbDrained = false;
@@ -229,7 +227,7 @@ ErrorCode AudioEncoderFilter::PushData(const std::string& inPort, const AVBuffer
             cacheBuffer_->flag |= BUFFER_FLAG_EOS;
             isRbDrained = true;
         }
-        cacheBuffer_->pts  = buffer->pts;
+        cacheBuffer_->pts = buffer->pts;
         cacheBuffer_->UpdateBufferMeta(*buffer->GetBufferMeta());
         ErrorCode handleFrameRes;
         int8_t retryCnt = 0;
@@ -277,7 +275,7 @@ ErrorCode AudioEncoderFilter::HandleFrame(const std::shared_ptr<AVBuffer>& buffe
     MEDIA_LOG_DD("HandleFrame called");
     auto ret = TranslatePluginStatus(plugin_->QueueInputBuffer(buffer, 0));
     FALSE_LOG_MSG(ret == ErrorCode::SUCCESS || ret == ErrorCode::ERROR_TIMED_OUT,
-                    "Queue input buffer to plugin fail: " PUBLIC_LOG_D32, ret);
+        "Queue input buffer to plugin fail: " PUBLIC_LOG_D32, ret);
     return ret;
 }
 
@@ -317,7 +315,7 @@ void AudioEncoderFilter::OnOutputBufferDone(const std::shared_ptr<Plugin::Buffer
     // 释放buffer 如果没有被缓存使其回到buffer pool 如果被sink缓存 则从buffer pool拿其他的buffer
     std::const_pointer_cast<Plugin::Buffer>(output).reset();
 }
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // RECORDER_SUPPORT

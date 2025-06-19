@@ -31,6 +31,7 @@ enum class SideStatus {
 
 class ACE_EXPORT SideBarContainerComponent : public StackComponent {
     DECLARE_ACE_TYPE(SideBarContainerComponent, StackComponent);
+
 public:
     ACE_DEFINE_COMPONENT_EVENT(OnChange, void(bool));
 
@@ -161,7 +162,7 @@ public:
     {
         sideBarPosition_ = sideBarPosition;
     }
-    
+
     SideBarPosition GetSideBarPositon() const
     {
         return sideBarPosition_;

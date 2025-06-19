@@ -29,81 +29,76 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    // define some variables to init a KvStoreDelegateManager object.
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    string g_testDir;
-    KvStoreConfig g_config;
+// define some variables to init a KvStoreDelegateManager object.
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+string g_testDir;
+KvStoreConfig g_config;
 
-    // define the g_kvNbDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    KvStoreNbDelegate::Option g_nbOption;
+// define the g_kvNbDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+KvStoreNbDelegate::Option g_nbOption;
 
-    // the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+// the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
 #ifndef OMIT_MULTI_VER
-    KvStoreDelegate *g_kvDelegatePtr = nullptr;
+KvStoreDelegate* g_kvDelegatePtr = nullptr;
 
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
 #endif // OMIT_MULTI_VER
 
-    std::string g_storeId;
-    std::string g_identifier;
-    vector<string> g_singleVerFileNames;
-    vector<string> g_commitLogFileNames;
-    vector<string> g_metaStorageFileNames;
-    vector<string> g_multiVerDataFileNames;
-    vector<string> g_ValueStorageFileNames;
+std::string g_storeId;
+std::string g_identifier;
+vector<string> g_singleVerFileNames;
+vector<string> g_commitLogFileNames;
+vector<string> g_metaStorageFileNames;
+vector<string> g_multiVerDataFileNames;
+vector<string> g_ValueStorageFileNames;
 
-    void GetRealFileUrl()
-    {
-        std::string origIdentifier = USER_ID + "-" + APP_ID + "-" + g_storeId;
-        std::string hashIdentifier = DBCommon::TransferHashString(origIdentifier);
-        g_identifier = DBCommon::TransferStringToHex(hashIdentifier);
+void GetRealFileUrl()
+{
+    std::string origIdentifier = USER_ID + "-" + APP_ID + "-" + g_storeId;
+    std::string hashIdentifier = DBCommon::TransferHashString(origIdentifier);
+    g_identifier = DBCommon::TransferStringToHex(hashIdentifier);
 
-        g_singleVerFileNames = {
-            g_testDir + "/" + g_identifier + "/single_ver/main/gen_natural_store.db",
-            g_testDir + "/" + g_identifier + "/single_ver/main/gen_natural_store.db-shm",
-            g_testDir + "/" + g_identifier + "/single_ver/main/gen_natural_store.db-wal"};
-        g_commitLogFileNames = {
-            g_testDir + "/" + g_identifier + "/multi_ver/commit_logs.db",
-            g_testDir + "/" + g_identifier + "/multi_ver/commit_logs.db-shm",
-            g_testDir + "/" + g_identifier + "/multi_ver/commit_logs.db-wal"};
-        g_metaStorageFileNames = {
-            g_testDir + "/" + g_identifier + "/multi_ver/meta_storage.db",
-            g_testDir + "/" + g_identifier + "/multi_ver/meta_storage.db-shm",
-            g_testDir + "/" + g_identifier + "/multi_ver/meta_storage.db-wal"};
-        g_multiVerDataFileNames = {
-            g_testDir + "/" + g_identifier + "/multi_ver/multi_ver_data.db",
-            g_testDir + "/" + g_identifier + "/multi_ver/multi_ver_data.db-shm",
-            g_testDir + "/" + g_identifier + "/multi_ver/multi_ver_data.db-wal"};
-        g_ValueStorageFileNames = {
-            g_testDir + "/" + g_identifier + "/multi_ver/value_storage.db",
-            g_testDir + "/" + g_identifier + "/multi_ver/value_storage.db-shm",
-            g_testDir + "/" + g_identifier + "/multi_ver/value_storage.db-wal"};
-    }
-
-    vector<string> GetMultiVerFilelist()
-    {
-        vector<string> multiFileNames;
-        for (const auto &iter : g_commitLogFileNames) {
-            multiFileNames.push_back(iter);
-        }
-        for (const auto &iter : g_metaStorageFileNames) {
-            multiFileNames.push_back(iter);
-        }
-        for (const auto &iter : g_multiVerDataFileNames) {
-            multiFileNames.push_back(iter);
-        }
-        for (const auto &iter : g_ValueStorageFileNames) {
-            multiFileNames.push_back(iter);
-        }
-        return multiFileNames;
-    }
+    g_singleVerFileNames = { g_testDir + "/" + g_identifier + "/single_ver/main/gen_natural_store.db",
+        g_testDir + "/" + g_identifier + "/single_ver/main/gen_natural_store.db-shm",
+        g_testDir + "/" + g_identifier + "/single_ver/main/gen_natural_store.db-wal" };
+    g_commitLogFileNames = { g_testDir + "/" + g_identifier + "/multi_ver/commit_logs.db",
+        g_testDir + "/" + g_identifier + "/multi_ver/commit_logs.db-shm",
+        g_testDir + "/" + g_identifier + "/multi_ver/commit_logs.db-wal" };
+    g_metaStorageFileNames = { g_testDir + "/" + g_identifier + "/multi_ver/meta_storage.db",
+        g_testDir + "/" + g_identifier + "/multi_ver/meta_storage.db-shm",
+        g_testDir + "/" + g_identifier + "/multi_ver/meta_storage.db-wal" };
+    g_multiVerDataFileNames = { g_testDir + "/" + g_identifier + "/multi_ver/multi_ver_data.db",
+        g_testDir + "/" + g_identifier + "/multi_ver/multi_ver_data.db-shm",
+        g_testDir + "/" + g_identifier + "/multi_ver/multi_ver_data.db-wal" };
+    g_ValueStorageFileNames = { g_testDir + "/" + g_identifier + "/multi_ver/value_storage.db",
+        g_testDir + "/" + g_identifier + "/multi_ver/value_storage.db-shm",
+        g_testDir + "/" + g_identifier + "/multi_ver/value_storage.db-wal" };
 }
+
+vector<string> GetMultiVerFilelist()
+{
+    vector<string> multiFileNames;
+    for (const auto& iter : g_commitLogFileNames) {
+        multiFileNames.push_back(iter);
+    }
+    for (const auto& iter : g_metaStorageFileNames) {
+        multiFileNames.push_back(iter);
+    }
+    for (const auto& iter : g_multiVerDataFileNames) {
+        multiFileNames.push_back(iter);
+    }
+    for (const auto& iter : g_ValueStorageFileNames) {
+        multiFileNames.push_back(iter);
+    }
+    return multiFileNames;
+}
+} // namespace
 
 class DistributedDBInterfacesSpaceManagementTest : public testing::Test {
 public:
@@ -140,11 +135,11 @@ void DistributedDBInterfacesSpaceManagementTest::SetUp(void)
 void DistributedDBInterfacesSpaceManagementTest::TearDown(void) {}
 
 // use another way calculate small file size(2G)
-static uint64_t CheckRealFileSize(const vector<string> &fileNames)
+static uint64_t CheckRealFileSize(const vector<string>& fileNames)
 {
     uint64_t size = 0;
-    for (const auto &file : fileNames) {
-        FILE *fileHandle = nullptr;
+    for (const auto& file : fileNames) {
+        FILE* fileHandle = nullptr;
         fileHandle = fopen(file.c_str(), "rb");
         if (fileHandle == nullptr) {
             LOGE("Open file[%s] fail[%d]", file.c_str(), errno);
@@ -160,12 +155,12 @@ static uint64_t CheckRealFileSize(const vector<string> &fileNames)
 }
 
 /**
-  * @tc.name: GetKvStoreDiskSize001
-  * @tc.desc: ROM space occupied by applications in the distributed database can be calculated.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTD
-  * @tc.author: sunpeng
-  */
+ * @tc.name: GetKvStoreDiskSize001
+ * @tc.desc: ROM space occupied by applications in the distributed database can be calculated.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTD
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesSpaceManagementTest, GetKvStoreDiskSize001, TestSize.Level1)
 {
     g_storeId = "distributed_GetKvStoreDiskSize_001";
@@ -218,12 +213,12 @@ HWTEST_F(DistributedDBInterfacesSpaceManagementTest, GetKvStoreDiskSize001, Test
 }
 
 /**
-  * @tc.name: GetKvStoreDiskSize002
-  * @tc.desc: Obtain the size of the opened database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTD
-  * @tc.author: sunpeng
-  */
+ * @tc.name: GetKvStoreDiskSize002
+ * @tc.desc: Obtain the size of the opened database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTD
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesSpaceManagementTest, GetKvStoreDiskSize002, TestSize.Level2)
 {
     g_storeId = "distributed_GetKvStoreDiskSize_002";
@@ -291,7 +286,7 @@ HWTEST_F(DistributedDBInterfacesSpaceManagementTest, GetKvStoreDiskSize002, Test
 }
 
 // The file will be deleted after the test, it only for test, no security impact on permissions
-static void CreateFile(const std::string &fileUrl, uint64_t fileSize)
+static void CreateFile(const std::string& fileUrl, uint64_t fileSize)
 {
     ofstream mcfile;
     mcfile.open(fileUrl);
@@ -305,7 +300,7 @@ static void CreateFile(const std::string &fileUrl, uint64_t fileSize)
     return;
 }
 
-static void DeleteFile(const std::string &fileUrl)
+static void DeleteFile(const std::string& fileUrl)
 {
     std::ifstream walFile(fileUrl);
     if (walFile.good()) {
@@ -318,12 +313,12 @@ static void DeleteFile(const std::string &fileUrl)
 }
 
 /**
-  * @tc.name: GetKvStoreDiskSize003
-  * @tc.desc: Verification exception parameters
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTD
-  * @tc.author: sunpeng
-  */
+ * @tc.name: GetKvStoreDiskSize003
+ * @tc.desc: Verification exception parameters
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTD
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesSpaceManagementTest, GetKvStoreDiskSize003, TestSize.Level1)
 {
     g_storeId = "distributed_GetKvStoreDiskSize_003";
@@ -392,12 +387,12 @@ HWTEST_F(DistributedDBInterfacesSpaceManagementTest, GetKvStoreDiskSize003, Test
 }
 
 /**
-  * @tc.name: GetKvStoreDiskSize004
-  * @tc.desc: Calculate memory database size
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTD
-  * @tc.author: sunpeng
-  */
+ * @tc.name: GetKvStoreDiskSize004
+ * @tc.desc: Calculate memory database size
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTD
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesSpaceManagementTest, GetKvStoreDiskSize004, TestSize.Level1)
 {
     g_storeId = "distributed_GetKvStoreDiskSize_004";
@@ -421,7 +416,7 @@ HWTEST_F(DistributedDBInterfacesSpaceManagementTest, GetKvStoreDiskSize004, Test
     /**
      * @tc.steps: step3. Use the same storeId create memoryDb.
      */
-    nbOption = {true, true};
+    nbOption = { true, true };
     g_mgr.GetKvStore(g_storeId, nbOption, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -450,12 +445,12 @@ HWTEST_F(DistributedDBInterfacesSpaceManagementTest, GetKvStoreDiskSize004, Test
 }
 
 /**
-  * @tc.name: DeleteDbByStoreId001
-  * @tc.desc: Delete database by storeId.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTD
-  * @tc.author: sunpeng
-  */
+ * @tc.name: DeleteDbByStoreId001
+ * @tc.desc: Delete database by storeId.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTD
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesSpaceManagementTest, DeleteDbByStoreId001, TestSize.Level1)
 {
     std::string storeId1 = "distributed_DeleteDbByStoreId001";
@@ -523,12 +518,12 @@ HWTEST_F(DistributedDBInterfacesSpaceManagementTest, DeleteDbByStoreId001, TestS
 }
 
 /**
-  * @tc.name: DeleteDbByStoreId002
-  * @tc.desc: Delete database by not exist storeId.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTD
-  * @tc.author: sunpeng
-  */
+ * @tc.name: DeleteDbByStoreId002
+ * @tc.desc: Delete database by not exist storeId.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTD
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesSpaceManagementTest, DeleteDbByStoreId002, TestSize.Level1)
 {
     std::string storeId1 = "distributed_DeleteDbByStoreId001";

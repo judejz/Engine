@@ -46,7 +46,7 @@ int32_t DemuxerInnerMock::UnselectTrackByID(uint32_t trackIndex)
 }
 
 int32_t DemuxerInnerMock::ReadSample(uint32_t trackIndex, std::shared_ptr<AVMemoryMock> sample,
-    AVCodecBufferInfo *bufferInfo, uint32_t &flag, bool checkBufferInfo)
+    AVCodecBufferInfo* bufferInfo, uint32_t& flag, bool checkBufferInfo)
 {
     (void)checkBufferInfo;
     auto mem = std::static_pointer_cast<AVMemoryInnerMock>(sample);
@@ -67,8 +67,8 @@ int32_t DemuxerInnerMock::SeekToTime(int64_t mSeconds, SeekMode mode)
     return AV_ERR_UNKNOWN;
 }
 
-int32_t DemuxerInnerMock::GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-    const uint64_t relativePresentationTimeUs, uint32_t &index)
+int32_t DemuxerInnerMock::GetIndexByRelativePresentationTimeUs(
+    const uint32_t trackIndex, const uint64_t relativePresentationTimeUs, uint32_t& index)
 {
     if (demuxer_ != nullptr) {
         return demuxer_->GetIndexByRelativePresentationTimeUs(trackIndex, relativePresentationTimeUs, index);
@@ -76,8 +76,8 @@ int32_t DemuxerInnerMock::GetIndexByRelativePresentationTimeUs(const uint32_t tr
     return AV_ERR_UNKNOWN;
 }
 
-int32_t DemuxerInnerMock::GetRelativePresentationTimeUsByIndex(uint32_t trackIndex,
-    const uint32_t index, uint64_t &relativePresentationTimeUs)
+int32_t DemuxerInnerMock::GetRelativePresentationTimeUsByIndex(
+    uint32_t trackIndex, const uint32_t index, uint64_t& relativePresentationTimeUs)
 
 {
     if (demuxer_ != nullptr) {
@@ -85,5 +85,5 @@ int32_t DemuxerInnerMock::GetRelativePresentationTimeUsByIndex(uint32_t trackInd
     }
     return AV_ERR_UNKNOWN;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

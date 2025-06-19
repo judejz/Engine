@@ -33,8 +33,8 @@ const uint32_t DEFAULT_SAMPLE_RATE = 48000;
 const uint32_t DEFAULT_NUM_CHANNEL = STEREO;
 const uint64_t DEFAULT_NUM_CHANNELLAYOUT = CH_LAYOUT_STEREO;
 
-template <typename T>
-static void Swap(T &a, T &b)
+template<typename T>
+static void Swap(T& a, T& b)
 {
     T temp = a;
     a = b;
@@ -57,12 +57,10 @@ AudioEffectChain::AudioEffectChain(std::string scene, std::shared_ptr<HeadTracke
     ioBufferConfig_.outputCfg.format = DATA_FORMAT_F32;
     ioBufferConfig_.outputCfg.channelLayout = DEFAULT_NUM_CHANNELLAYOUT;
     headTracker_ = headTracker;
-    dumpNameIn_ = "dump_effect_in_" + scene + "_"
-        + std::to_string(ioBufferConfig_.inputCfg.samplingRate) + "_"
-        + std::to_string(ioBufferConfig_.inputCfg.channels) + "_4.pcm";
-    dumpNameOut_ = "dump_effect_out_" + scene + "_"
-        + std::to_string(ioBufferConfig_.outputCfg.samplingRate) + "_"
-        + std::to_string(ioBufferConfig_.outputCfg.channels) + "_4.pcm";
+    dumpNameIn_ = "dump_effect_in_" + scene + "_" + std::to_string(ioBufferConfig_.inputCfg.samplingRate) + "_" +
+                  std::to_string(ioBufferConfig_.inputCfg.channels) + "_4.pcm";
+    dumpNameOut_ = "dump_effect_out_" + scene + "_" + std::to_string(ioBufferConfig_.outputCfg.samplingRate) + "_" +
+                   std::to_string(ioBufferConfig_.outputCfg.channels) + "_4.pcm";
     DumpFileUtil::OpenDumpFile(DUMP_SERVER_PARA, dumpNameIn_, &dumpFileInput_);
     DumpFileUtil::OpenDumpFile(DUMP_SERVER_PARA, dumpNameOut_, &dumpFileOutput_);
 }
@@ -81,12 +79,10 @@ AudioEffectChain::AudioEffectChain(std::string scene)
     ioBufferConfig_.outputCfg.channels = DEFAULT_NUM_CHANNEL;
     ioBufferConfig_.outputCfg.format = DATA_FORMAT_F32;
     ioBufferConfig_.outputCfg.channelLayout = DEFAULT_NUM_CHANNELLAYOUT;
-    dumpNameIn_ = "dump_effect_in_" + scene + "_"
-        + std::to_string(ioBufferConfig_.inputCfg.samplingRate) + "_"
-        + std::to_string(ioBufferConfig_.inputCfg.channels) + "_4.pcm";
-    dumpNameOut_ = "dump_effect_out_" + scene + "_"
-        + std::to_string(ioBufferConfig_.outputCfg.samplingRate) + "_"
-        + std::to_string(ioBufferConfig_.outputCfg.channels) + "_4.pcm";
+    dumpNameIn_ = "dump_effect_in_" + scene + "_" + std::to_string(ioBufferConfig_.inputCfg.samplingRate) + "_" +
+                  std::to_string(ioBufferConfig_.inputCfg.channels) + "_4.pcm";
+    dumpNameOut_ = "dump_effect_out_" + scene + "_" + std::to_string(ioBufferConfig_.outputCfg.samplingRate) + "_" +
+                   std::to_string(ioBufferConfig_.outputCfg.channels) + "_4.pcm";
     DumpFileUtil::OpenDumpFile(DUMP_SERVER_PARA, dumpNameIn_, &dumpFileInput_);
     DumpFileUtil::OpenDumpFile(DUMP_SERVER_PARA, dumpNameOut_, &dumpFileOutput_);
 }
@@ -103,17 +99,17 @@ void AudioEffectChain::Dump()
 {
     std::lock_guard<std::mutex> lock(reloadMutex_);
     for (AudioEffectHandle handle : standByEffectHandles_) {
-        AUDIO_INFO_LOG("standByEffectHandle for [%{public}s], handle address is %{public}p", sceneType_.c_str(),
-            handle);
+        AUDIO_INFO_LOG(
+            "standByEffectHandle for [%{public}s], handle address is %{public}p", sceneType_.c_str(), handle);
     }
 }
 
-void AudioEffectChain::SetEffectMode(const std::string &mode)
+void AudioEffectChain::SetEffectMode(const std::string& mode)
 {
     effectMode_ = mode;
 }
 
-void AudioEffectChain::SetExtraSceneType(const std::string &extraSceneType)
+void AudioEffectChain::SetExtraSceneType(const std::string& extraSceneType)
 {
     extraEffectChainType_ = static_cast<uint32_t>(std::stoi(extraSceneType));
 }
@@ -142,17 +138,17 @@ void AudioEffectChain::ReleaseEffectChain()
     libHandles_.clear();
 }
 
-int32_t AudioEffectChain::SetEffectParamToHandle(AudioEffectHandle handle, int32_t &replyData)
+int32_t AudioEffectChain::SetEffectParamToHandle(AudioEffectHandle handle, int32_t& replyData)
 {
-    AudioEffectTransInfo cmdInfo = {sizeof(AudioEffectConfig), &ioBufferConfig_};
-    AudioEffectTransInfo replyInfo = {sizeof(int32_t), &replyData};
+    AudioEffectTransInfo cmdInfo = { sizeof(AudioEffectConfig), &ioBufferConfig_ };
+    AudioEffectTransInfo replyInfo = { sizeof(int32_t), &replyData };
     std::vector<uint8_t> paramBuffer(sizeof(AudioEffectParam) + NUM_SET_EFFECT_PARAM * sizeof(int32_t));
     // Set param
-    AudioEffectParam *effectParam = reinterpret_cast<AudioEffectParam*>(paramBuffer.data());
+    AudioEffectParam* effectParam = reinterpret_cast<AudioEffectParam*>(paramBuffer.data());
     effectParam->status = 0;
     effectParam->paramSize = sizeof(int32_t);
     effectParam->valueSize = 0;
-    int32_t *data = &(effectParam->data[0]);
+    int32_t* data = &(effectParam->data[0]);
     data[0] = EFFECT_SET_PARAM;
     data[1] = static_cast<int32_t>(currSceneType_);
     AUDIO_DEBUG_LOG("set ap integration scene type: %{public}d", data[1]);
@@ -175,23 +171,23 @@ int32_t AudioEffectChain::SetEffectParamToHandle(AudioEffectHandle handle, int32
         data[4] = audioEffectVolume->GetApVolume(sceneType_); // 4:volume index
     }
     AUDIO_DEBUG_LOG("set ap integration volume: %{public}d", data[4]); // 4:volume index
-    data[5] = extraEffectChainType_; // 5:extra effect chain type index
+    data[5] = extraEffectChainType_;                                   // 5:extra effect chain type index
     AUDIO_DEBUG_LOG("set extra effect chain type: %{public}d", extraEffectChainType_);
-    data[6] = spatialDeviceType_; // 6:spatial device type index
+    data[6] = spatialDeviceType_;                                                   // 6:spatial device type index
     AUDIO_DEBUG_LOG("set ap integration spatial device type: %{public}d", data[6]); // 6:spatial device type index
-    cmdInfo = {sizeof(AudioEffectParam) + sizeof(int32_t) * NUM_SET_EFFECT_PARAM, effectParam};
+    cmdInfo = { sizeof(AudioEffectParam) + sizeof(int32_t) * NUM_SET_EFFECT_PARAM, effectParam };
     int32_t ret = (*handle)->command(handle, EFFECT_CMD_SET_PARAM, &cmdInfo, &replyInfo);
     return ret;
 }
 
-void AudioEffectChain::AddEffectHandle(AudioEffectHandle handle, AudioEffectLibrary *libHandle,
-    AudioEffectScene currSceneType)
+void AudioEffectChain::AddEffectHandle(
+    AudioEffectHandle handle, AudioEffectLibrary* libHandle, AudioEffectScene currSceneType)
 {
     int32_t ret;
     int32_t replyData = 0;
     currSceneType_ = currSceneType;
-    AudioEffectTransInfo cmdInfo = {sizeof(AudioEffectConfig), &ioBufferConfig_};
-    AudioEffectTransInfo replyInfo = {sizeof(int32_t), &replyData};
+    AudioEffectTransInfo cmdInfo = { sizeof(AudioEffectConfig), &ioBufferConfig_ };
+    AudioEffectTransInfo replyInfo = { sizeof(int32_t), &replyData };
     ret = (*handle)->command(handle, EFFECT_CMD_INIT, &cmdInfo, &replyInfo);
     CHECK_AND_RETURN_LOG(ret == 0, "[%{public}s] with mode [%{public}s], %{public}s lib EFFECT_CMD_INIT fail",
         sceneType_.c_str(), effectMode_.c_str(), libHandle->name);
@@ -203,7 +199,7 @@ void AudioEffectChain::AddEffectHandle(AudioEffectHandle handle, AudioEffectLibr
         "[%{public}s] with mode [%{public}s], %{public}s lib EFFECT_CMD_SET_PARAM fail", sceneType_.c_str(),
         effectMode_.c_str(), libHandle->name);
 
-    cmdInfo = {sizeof(AudioEffectConfig), &ioBufferConfig_};
+    cmdInfo = { sizeof(AudioEffectConfig), &ioBufferConfig_ };
     ret = (*handle)->command(handle, EFFECT_CMD_SET_CONFIG, &cmdInfo, &replyInfo);
     CHECK_AND_RETURN_LOG(ret == 0, "[%{public}s] with mode [%{public}s], %{public}s lib EFFECT_CMD_SET_CONFIG fail",
         sceneType_.c_str(), effectMode_.c_str(), libHandle->name);
@@ -232,25 +228,25 @@ int32_t AudioEffectChain::UpdateEffectParam()
     return SUCCESS;
 }
 
-void AudioEffectChain::ApplyEffectChain(float *bufIn, float *bufOut, uint32_t frameLen, AudioEffectProcInfo procInfo)
+void AudioEffectChain::ApplyEffectChain(float* bufIn, float* bufOut, uint32_t frameLen, AudioEffectProcInfo procInfo)
 {
     size_t inTotlen = frameLen * ioBufferConfig_.inputCfg.channels * sizeof(float);
     size_t outTotlen = frameLen * ioBufferConfig_.outputCfg.channels * sizeof(float);
-    DumpFileUtil::WriteDumpFile(dumpFileInput_, static_cast<void *>(bufIn), inTotlen);
-    DumpEffectProcessData(dumpNameIn_, static_cast<void *>(bufIn), inTotlen);
+    DumpFileUtil::WriteDumpFile(dumpFileInput_, static_cast<void*>(bufIn), inTotlen);
+    DumpEffectProcessData(dumpNameIn_, static_cast<void*>(bufIn), inTotlen);
 
     if (IsEmptyEffectHandles()) {
         CHECK_AND_RETURN_LOG(memcpy_s(bufOut, outTotlen, bufIn, outTotlen) == 0, "memcpy error in apply effect");
-        DumpFileUtil::WriteDumpFile(dumpFileOutput_, static_cast<void *>(bufOut), outTotlen);
-        DumpEffectProcessData(dumpNameOut_, static_cast<void *>(bufOut), outTotlen);
+        DumpFileUtil::WriteDumpFile(dumpFileOutput_, static_cast<void*>(bufOut), outTotlen);
+        DumpEffectProcessData(dumpNameOut_, static_cast<void*>(bufOut), outTotlen);
         return;
     }
 
 #ifdef SENSOR_ENABLE
     int32_t replyData = 0;
     auto imuData = headTracker_->GetHeadPostureData();
-    AudioEffectTransInfo cmdInfo = {sizeof(HeadPostureData), &imuData};
-    AudioEffectTransInfo replyInfo = {sizeof(int32_t), &replyData};
+    AudioEffectTransInfo cmdInfo = { sizeof(HeadPostureData), &imuData };
+    AudioEffectTransInfo replyInfo = { sizeof(int32_t), &replyData };
 #endif
 
     audioBufIn_.frameLength = frameLen;
@@ -279,8 +275,8 @@ void AudioEffectChain::ApplyEffectChain(float *bufIn, float *bufOut, uint32_t fr
         CHECK_AND_RETURN_LOG(memcpy_s(bufOut, outTotlen, bufIn, outTotlen) == 0, "memcpy error when last copy");
     }
 
-    DumpFileUtil::WriteDumpFile(dumpFileOutput_, static_cast<void *>(bufOut), outTotlen);
-    DumpEffectProcessData(dumpNameOut_, static_cast<void *>(bufOut), outTotlen);
+    DumpFileUtil::WriteDumpFile(dumpFileOutput_, static_cast<void*>(bufOut), outTotlen);
+    DumpEffectProcessData(dumpNameOut_, static_cast<void*>(bufOut), outTotlen);
 }
 
 bool AudioEffectChain::IsEmptyEffectHandles()
@@ -289,7 +285,7 @@ bool AudioEffectChain::IsEmptyEffectHandles()
     return standByEffectHandles_.size() == 0;
 }
 
-int32_t AudioEffectChain::UpdateMultichannelIoBufferConfig(const uint32_t &channels, const uint64_t &channelLayout)
+int32_t AudioEffectChain::UpdateMultichannelIoBufferConfig(const uint32_t& channels, const uint64_t& channelLayout)
 {
     if (ioBufferConfig_.inputCfg.channels == channels && ioBufferConfig_.inputCfg.channelLayout == channelLayout) {
         return SUCCESS;
@@ -301,8 +297,8 @@ int32_t AudioEffectChain::UpdateMultichannelIoBufferConfig(const uint32_t &chann
     }
     std::lock_guard<std::mutex> lock(reloadMutex_);
     int32_t replyData = 0;
-    AudioEffectTransInfo cmdInfo = {sizeof(AudioEffectConfig), &ioBufferConfig_};
-    AudioEffectTransInfo replyInfo = {sizeof(int32_t), &replyData};
+    AudioEffectTransInfo cmdInfo = { sizeof(AudioEffectConfig), &ioBufferConfig_ };
+    AudioEffectTransInfo replyInfo = { sizeof(int32_t), &replyData };
     AudioEffectHandle preHandle = nullptr;
     ioBufferConfig_.outputCfg.channels = 0;
     ioBufferConfig_.outputCfg.channelLayout = 0;
@@ -344,7 +340,7 @@ AudioEffectConfig AudioEffectChain::GetIoBufferConfig()
     return ioBufferConfig_;
 }
 
-void AudioEffectChain::StoreOldEffectChainInfo(std::string &sceneMode, AudioEffectConfig &ioBufferConfig)
+void AudioEffectChain::StoreOldEffectChainInfo(std::string& sceneMode, AudioEffectConfig& ioBufferConfig)
 {
     sceneMode = effectMode_;
     ioBufferConfig = GetIoBufferConfig();
@@ -356,7 +352,7 @@ uint32_t AudioEffectChain::GetLatency()
     return latency_;
 }
 
-void AudioEffectChain::DumpEffectProcessData(std::string fileName, void *buffer, size_t len)
+void AudioEffectChain::DumpEffectProcessData(std::string fileName, void* buffer, size_t len)
 {
     if (AudioDump::GetInstance().GetVersionType() == BETA_VERSION) {
         Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteAudioBuffer(fileName, buffer, len);
@@ -373,9 +369,9 @@ void AudioEffectChain::SetHeadTrackingDisabled()
     std::lock_guard<std::mutex> lock(reloadMutex_);
     for (AudioEffectHandle handle : standByEffectHandles_) {
         int32_t replyData = 0;
-        HeadPostureData imuDataDisabled = {1, 1.0, 0.0, 0.0, 0.0};
-        AudioEffectTransInfo cmdInfo = {sizeof(HeadPostureData), &imuDataDisabled};
-        AudioEffectTransInfo replyInfo = {sizeof(int32_t), &replyData};
+        HeadPostureData imuDataDisabled = { 1, 1.0, 0.0, 0.0, 0.0 };
+        AudioEffectTransInfo cmdInfo = { sizeof(HeadPostureData), &imuDataDisabled };
+        AudioEffectTransInfo replyInfo = { sizeof(int32_t), &replyData };
         int32_t ret = (*handle)->command(handle, EFFECT_CMD_SET_IMU, &cmdInfo, &replyInfo);
         if (ret != SUCCESS) {
             AUDIO_WARNING_LOG("SetHeadTrackingDisabled failed");
@@ -392,8 +388,8 @@ void AudioEffectChain::InitEffectChain()
     std::lock_guard<std::mutex> lock(reloadMutex_);
     for (AudioEffectHandle handle : standByEffectHandles_) {
         int32_t replyData = 0;
-        AudioEffectTransInfo cmdInfo = {sizeof(int32_t), &replyData};
-        AudioEffectTransInfo replyInfo = {sizeof(int32_t), &replyData};
+        AudioEffectTransInfo cmdInfo = { sizeof(int32_t), &replyData };
+        AudioEffectTransInfo replyInfo = { sizeof(int32_t), &replyData };
         int32_t ret = (*handle)->command(handle, EFFECT_CMD_ENABLE, &cmdInfo, &replyInfo);
         CHECK_AND_RETURN_LOG(ret == 0, "[%{public}s] with mode [%{public}s], either one of libs EFFECT_CMD_ENABLE fail",
             sceneType_.c_str(), effectMode_.c_str());

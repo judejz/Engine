@@ -28,6 +28,7 @@ namespace OHOS {
 namespace MMI {
 class KeyboardInject final {
     DECLARE_DELAYED_SINGLETON(KeyboardInject);
+
 public:
     DISALLOW_COPY_AND_MOVE(KeyboardInject);
     void InjectKeyEvent(uint16_t code, uint32_t value) const;

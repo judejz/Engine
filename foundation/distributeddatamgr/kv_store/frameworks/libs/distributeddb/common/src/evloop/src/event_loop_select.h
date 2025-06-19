@@ -31,13 +31,13 @@ public:
     int Initialize() override;
 
 private:
-    int Prepare(const std::set<EventImpl *> &polling) override;
+    int Prepare(const std::set<EventImpl*>& polling) override;
     int Poll(EventTime sleepTime) override;
     int WakeUp() override;
-    int Exit(const std::set<EventImpl *> &polling) override;
-    int AddEvent(EventImpl *event) override;
-    int RemoveEvent(EventImpl *event) override;
-    int ModifyEvent(EventImpl *event, bool isAdd, EventsMask events) override;
+    int Exit(const std::set<EventImpl*>& polling) override;
+    int AddEvent(EventImpl* event) override;
+    int RemoveEvent(EventImpl* event) override;
+    int ModifyEvent(EventImpl* event, bool isAdd, EventsMask events) override;
 
     DECLARE_OBJECT_TAG(EventLoopSelect);
 

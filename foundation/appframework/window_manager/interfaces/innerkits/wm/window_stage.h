@@ -59,8 +59,7 @@ public:
      * @param windowStageView the java object of the WindowStageView
      * @return void
      */
-    void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context,
-        jobject windowStageView, JNIEnv* env);
+    void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, jobject windowStageView, JNIEnv* env);
 #endif
 
     /**

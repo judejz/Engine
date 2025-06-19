@@ -380,9 +380,8 @@ bool Matrix3<T>::operator==(const Matrix3& other) const
 {
     const T* oData = other.data_;
 
-    return (MMI_EQ<T>(data_[0], oData[0])) && (MMI_EQ<T>(data_[1], oData[1])) &&
-           (MMI_EQ<T>(data_[2], oData[2])) && (MMI_EQ<T>(data_[3], oData[3])) &&
-           (MMI_EQ<T>(data_[4], oData[4])) && (MMI_EQ<T>(data_[5], oData[5])) &&
+    return (MMI_EQ<T>(data_[0], oData[0])) && (MMI_EQ<T>(data_[1], oData[1])) && (MMI_EQ<T>(data_[2], oData[2])) &&
+           (MMI_EQ<T>(data_[3], oData[3])) && (MMI_EQ<T>(data_[4], oData[4])) && (MMI_EQ<T>(data_[5], oData[5])) &&
            (MMI_EQ<T>(data_[6], oData[6])) && (MMI_EQ<T>(data_[7], oData[7])) && (MMI_EQ<T>(data_[8], oData[8]));
 }
 
@@ -547,6 +546,6 @@ Matrix3<T> Matrix3<T>::ShearY(T x) const
     rShear.data_[3] = x;
     return (*this) * rShear;
 }
-} // namespace Rosen
+} // namespace MMI
 } // namespace OHOS
 #endif // RENDER_SERVICE_CLIENT_CORE_COMMON_RS_MATRIX3_H

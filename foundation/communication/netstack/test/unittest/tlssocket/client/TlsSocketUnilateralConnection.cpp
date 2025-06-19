@@ -34,14 +34,14 @@ using namespace testing::ext;
 using namespace Security::AccessToken;
 } // namespace
 
-void MockConnectionNetAddress(Socket::NetAddress &address)
+void MockConnectionNetAddress(Socket::NetAddress& address)
 {
     address.SetAddress(TlsUtilsTest::GetIp(TlsUtilsTest::ChangeToFile(IP_ADDRESS)));
     address.SetPort(std::atoi(TlsUtilsTest::ChangeToFile(PORT).c_str()));
     address.SetFamilyBySaFamily(AF_INET);
 }
 
-void MockConnectionParamOptions(Socket::NetAddress &address, TLSSecureOptions &secureOption, TLSConnectOptions &options)
+void MockConnectionParamOptions(Socket::NetAddress& address, TLSSecureOptions& secureOption, TLSConnectOptions& options)
 {
     secureOption.SetKey(SecureData(TlsUtilsTest::ChangeToFile(PRIVATE_KEY_PEM_CHAIN)));
     secureOption.SetCert(TlsUtilsTest::ChangeToFile(CLIENT_CRT_CHAIN));
@@ -51,7 +51,7 @@ void MockConnectionParamOptions(Socket::NetAddress &address, TLSSecureOptions &s
     options.SetNetAddress(address);
 }
 
-void SetUnilateralHwTestShortParam(TLSSocket &server)
+void SetUnilateralHwTestShortParam(TLSSocket& server)
 {
     TLSConnectOptions options;
     TLSSecureOptions secureOption;
@@ -65,11 +65,11 @@ void SetUnilateralHwTestShortParam(TLSSocket &server)
     server.Connect(options, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 }
 
-HapInfoParams testInfoParms = {.bundleName = "TlsSocketBranchTest",
-                               .userID = 1,
-                               .instIndex = 0,
-                               .appIDDesc = "test",
-                               .isSystemApp = true};
+HapInfoParams testInfoParms = { .bundleName = "TlsSocketBranchTest",
+    .userID = 1,
+    .instIndex = 0,
+    .appIDDesc = "test",
+    .isSystemApp = true };
 
 PermissionDef testPermDef = {
     .permissionName = "ohos.permission.INTERNET",
@@ -83,18 +83,18 @@ PermissionDef testPermDef = {
 };
 
 PermissionStateFull testState = {
-    .grantFlags = {2},
-    .grantStatus = {PermissionState::PERMISSION_GRANTED},
+    .grantFlags = { 2 },
+    .grantStatus = { PermissionState::PERMISSION_GRANTED },
     .isGeneral = true,
     .permissionName = "ohos.permission.INTERNET",
-    .resDeviceID = {"local"},
+    .resDeviceID = { "local" },
 };
 
 HapPolicyParams testPolicyPrams = {
     .apl = APL_SYSTEM_BASIC,
     .domain = "test.domain",
-    .permList = {testPermDef},
-    .permStateList = {testState},
+    .permList = { testPermDef },
+    .permStateList = { testState },
 };
 
 class AccessToken {
@@ -214,7 +214,7 @@ HWTEST_F(TlsSocketTest, getRemoteAddressInterface, testing::ext::TestSize.Level2
 
     AccessToken token;
     Socket::NetAddress netAddress;
-    tlsService.GetRemoteAddress([&netAddress](int32_t errCode, const Socket::NetAddress &address) {
+    tlsService.GetRemoteAddress([&netAddress](int32_t errCode, const Socket::NetAddress& address) {
         EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS);
         netAddress.SetFamilyBySaFamily(address.GetSaFamily());
         netAddress.SetAddress(address.GetAddress());
@@ -244,7 +244,7 @@ HWTEST_F(TlsSocketTest, getStateInterface, testing::ext::TestSize.Level2)
 
     AccessToken token;
     Socket::SocketStateBase TlsSocketstate;
-    tlsService.GetState([&TlsSocketstate](int32_t errCode, const Socket::SocketStateBase &state) {
+    tlsService.GetState([&TlsSocketstate](int32_t errCode, const Socket::SocketStateBase& state) {
         EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS);
         TlsSocketstate = state;
     });
@@ -277,7 +277,7 @@ HWTEST_F(TlsSocketTest, getRemoteCertificateInterface, testing::ext::TestSize.Le
     tlsService.Send(tcpSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 
     tlsService.GetRemoteCertificate(
-        [](int32_t errCode, const X509CertRawData &cert) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
+        [](int32_t errCode, const X509CertRawData& cert) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 
     (void)tlsService.Close([](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 }
@@ -311,7 +311,7 @@ HWTEST_F(TlsSocketTest, protocolInterface, testing::ext::TestSize.Level2)
 
     tlsService.Send(tcpSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
     std::string getProtocolVal;
-    tlsService.GetProtocol([&getProtocolVal](int32_t errCode, const std::string &protocol) {
+    tlsService.GetProtocol([&getProtocolVal](int32_t errCode, const std::string& protocol) {
         EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS);
         getProtocolVal = protocol;
     });
@@ -347,12 +347,12 @@ HWTEST_F(TlsSocketTest, getCipherSuiteInterface, testing::ext::TestSize.Level2)
     tlsService.Send(tcpSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 
     std::vector<std::string> cipherSuite;
-    tlsService.GetCipherSuite([&cipherSuite](int32_t errCode, const std::vector<std::string> &suite) {
+    tlsService.GetCipherSuite([&cipherSuite](int32_t errCode, const std::vector<std::string>& suite) {
         EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS);
         cipherSuite = suite;
     });
 
-    for (auto const &iter : cipherSuite) {
+    for (auto const& iter : cipherSuite) {
         if (iter == "ECDHE-RSA-AES128-GCM-SHA256") {
             flag = true;
         }
@@ -365,4 +365,3 @@ HWTEST_F(TlsSocketTest, getCipherSuiteInterface, testing::ext::TestSize.Level2)
 } // namespace TlsSocket
 } // namespace NetStack
 } // namespace OHOS
-

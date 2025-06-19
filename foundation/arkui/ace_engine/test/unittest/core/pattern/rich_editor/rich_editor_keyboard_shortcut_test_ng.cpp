@@ -367,7 +367,8 @@ HWTEST_F(RichEditorKeyboardShortcutTestNg, HandleTripleClickEvent001, TestSize.L
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
     TestParagraphRect paragraphRect = { .start = 0, .end = 2, .rects = { { -400.0, -400.0, 200.0, 200.0 } } };
-    TestParagraphItem paragraphItem = { .start = 0, .end = 2,
+    TestParagraphItem paragraphItem = { .start = 0,
+        .end = 2,
         .indexOffsetMap = { { 0, Offset(0, 0) }, { 6, Offset(50, 0) } },
         .testParagraphRects = { paragraphRect } };
     AddParagraph(paragraphItem);

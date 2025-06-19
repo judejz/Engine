@@ -30,11 +30,11 @@ public:
 
 public:
     virtual int32_t SystemReady() = 0;
-    virtual int32_t AddNetAdjIface(const sptr<NetAdjIfaceInfo> &adjIface) = 0;
-    virtual int32_t RemoveNetAdjIface(const std::string &ifaceName) = 0;
-    virtual int32_t RegisterAdjIfaceCallback(const sptr<INetAdjCallback> &callback) = 0;
-    virtual int32_t UnregisterAdjIfaceCallback(const sptr<INetAdjCallback> &callback) = 0;
-    virtual int32_t UpdateNetAdjInfo(const std::string &iface, const sptr<NetAdjIfaceInfo> &adjIfaceINfo) = 0;
+    virtual int32_t AddNetAdjIface(const sptr<NetAdjIfaceInfo>& adjIface) = 0;
+    virtual int32_t RemoveNetAdjIface(const std::string& ifaceName) = 0;
+    virtual int32_t RegisterAdjIfaceCallback(const sptr<INetAdjCallback>& callback) = 0;
+    virtual int32_t UnregisterAdjIfaceCallback(const sptr<INetAdjCallback>& callback) = 0;
+    virtual int32_t UpdateNetAdjInfo(const std::string& iface, const sptr<NetAdjIfaceInfo>& adjIfaceINfo) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

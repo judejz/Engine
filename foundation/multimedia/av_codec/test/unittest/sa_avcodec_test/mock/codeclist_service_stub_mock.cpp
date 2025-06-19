@@ -18,14 +18,14 @@
 #define PRINT_HILOG
 #include "unittest_log.h"
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "CodecListServiceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "CodecListServiceStub" };
 std::mutex g_mutex;
 std::weak_ptr<OHOS::MediaAVCodec::CodecListServiceStubMock> g_mockObject;
 } // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
-void CodecListServiceStub::RegisterMock(std::shared_ptr<CodecListServiceStubMock> &mock)
+void CodecListServiceStub::RegisterMock(std::shared_ptr<CodecListServiceStubMock>& mock)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("CodecListServiceStub:0x%" PRIXPTR, FAKE_POINTER(mock.get()));

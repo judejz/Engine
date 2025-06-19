@@ -22,16 +22,15 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-RelationalStoreInstance *RelationalStoreInstance::instance_ = nullptr;
+RelationalStoreInstance* RelationalStoreInstance::instance_ = nullptr;
 std::mutex RelationalStoreInstance::instanceLock_;
 
 static std::mutex storeLock_;
-static std::map<std::string, IRelationalStore *> dbs_;
+static std::map<std::string, IRelationalStore*> dbs_;
 
-RelationalStoreInstance::RelationalStoreInstance()
-{}
+RelationalStoreInstance::RelationalStoreInstance() {}
 
-RelationalStoreInstance *RelationalStoreInstance::GetInstance()
+RelationalStoreInstance* RelationalStoreInstance::GetInstance()
 {
     std::lock_guard<std::mutex> lockGuard(instanceLock_);
     if (instance_ == nullptr) {
@@ -44,7 +43,7 @@ RelationalStoreInstance *RelationalStoreInstance::GetInstance()
     return instance_;
 }
 
-int RelationalStoreInstance::ReleaseDataBaseConnection(RelationalStoreConnection *connection)
+int RelationalStoreInstance::ReleaseDataBaseConnection(RelationalStoreConnection* connection)
 {
     if (connection == nullptr) {
         return -E_INVALID_DB;
@@ -64,7 +63,7 @@ int RelationalStoreInstance::ReleaseDataBaseConnection(RelationalStoreConnection
     return errCode;
 }
 
-static IRelationalStore *GetFromCache(const RelationalDBProperties &properties, int &errCode)
+static IRelationalStore* GetFromCache(const RelationalDBProperties& properties, int& errCode)
 {
     errCode = E_OK;
     std::string identifier = properties.GetStringProp(RelationalDBProperties::IDENTIFIER_DATA, "");
@@ -75,7 +74,7 @@ static IRelationalStore *GetFromCache(const RelationalDBProperties &properties, 
         return nullptr;
     }
 
-    auto *db = iter->second;
+    auto* db = iter->second;
     if (db == nullptr) {
         LOGE("Store cache is nullptr, there may be a logic error");
         errCode = -E_INTERNAL_ERROR;
@@ -86,23 +85,23 @@ static IRelationalStore *GetFromCache(const RelationalDBProperties &properties, 
 }
 
 // Save to IKvDB to the global map
-void RelationalStoreInstance::RemoveKvDBFromCache(const RelationalDBProperties &properties)
+void RelationalStoreInstance::RemoveKvDBFromCache(const RelationalDBProperties& properties)
 {
     std::string identifier = properties.GetStringProp(RelationalDBProperties::IDENTIFIER_DATA, "");
     std::lock_guard<std::mutex> lockGuard(storeLock_);
     dbs_.erase(identifier);
 }
 
-void RelationalStoreInstance::SaveRelationalDBToCache(IRelationalStore *store, const RelationalDBProperties &properties)
+void RelationalStoreInstance::SaveRelationalDBToCache(IRelationalStore* store, const RelationalDBProperties& properties)
 {
     std::string identifier = properties.GetStringProp(RelationalDBProperties::IDENTIFIER_DATA, "");
     std::lock_guard<std::mutex> lockGuard(storeLock_);
     if (dbs_.count(identifier) == 0) {
-        dbs_.insert(std::pair<std::string, IRelationalStore *>(identifier, store));
+        dbs_.insert(std::pair<std::string, IRelationalStore*>(identifier, store));
     }
 }
 
-IRelationalStore *RelationalStoreInstance::OpenDatabase(const RelationalDBProperties &properties, int &errCode)
+IRelationalStore* RelationalStoreInstance::OpenDatabase(const RelationalDBProperties& properties, int& errCode)
 {
     auto db = new (std::nothrow) SQLiteRelationalStore();
     if (db == nullptr) {
@@ -128,16 +127,16 @@ IRelationalStore *RelationalStoreInstance::OpenDatabase(const RelationalDBProper
     return db;
 }
 
-IRelationalStore *RelationalStoreInstance::GetDataBase(const RelationalDBProperties &properties, int &errCode)
+IRelationalStore* RelationalStoreInstance::GetDataBase(const RelationalDBProperties& properties, int& errCode)
 {
-    auto *db = GetFromCache(properties, errCode);
+    auto* db = GetFromCache(properties, errCode);
     if (db != nullptr) {
         LOGD("Get db from cache.");
         return db;
     }
 
     // file lock
-    RelationalStoreInstance *manager = RelationalStoreInstance::GetInstance();
+    RelationalStoreInstance* manager = RelationalStoreInstance::GetInstance();
     if (manager == nullptr) {
         errCode = -E_OUT_OF_MEMORY;
         return nullptr;
@@ -151,7 +150,7 @@ IRelationalStore *RelationalStoreInstance::GetDataBase(const RelationalDBPropert
 }
 
 namespace {
-int CheckCompatibility(const RelationalDBProperties &prop, const RelationalDBProperties &existedProp)
+int CheckCompatibility(const RelationalDBProperties& prop, const RelationalDBProperties& existedProp)
 {
     std::string canonicalDir = prop.GetStringProp(DBProperties::DATA_DIR, "");
     if (canonicalDir.empty() || canonicalDir != existedProp.GetStringProp(DBProperties::DATA_DIR, "")) {
@@ -170,7 +169,7 @@ int CheckCompatibility(const RelationalDBProperties &prop, const RelationalDBPro
     }
     if (prop.IsEncrypted() &&
         (prop.GetPasswd() != existedProp.GetPasswd() || prop.GetIterTimes() != existedProp.GetIterTimes() ||
-         !DBCommon::IsSameCipher(prop.GetCipherType(), existedProp.GetCipherType()))) {
+            !DBCommon::IsSameCipher(prop.GetCipherType(), existedProp.GetCipherType()))) {
         LOGE("Failed to check cipher args.");
         return -E_INVALID_PASSWD_OR_CORRUPTED_DB;
     }
@@ -182,24 +181,24 @@ int CheckCompatibility(const RelationalDBProperties &prop, const RelationalDBPro
     }
     return E_OK;
 }
-}
+} // namespace
 
-RelationalStoreConnection *RelationalStoreInstance::GetDatabaseConnection(const RelationalDBProperties &properties,
-    int &errCode)
+RelationalStoreConnection* RelationalStoreInstance::GetDatabaseConnection(
+    const RelationalDBProperties& properties, int& errCode)
 {
     std::string identifier = properties.GetStringProp(DBProperties::IDENTIFIER_DATA, "");
     LOGD("Begin to get [%s] database connection.", STR_MASK(DBCommon::TransferStringToHex(identifier)));
-    RelationalStoreInstance *manager = RelationalStoreInstance::GetInstance();
+    RelationalStoreInstance* manager = RelationalStoreInstance::GetInstance();
     if (manager == nullptr) {
         errCode = -E_OUT_OF_MEMORY;
         return nullptr;
     }
     manager->EnterDBOpenCloseProcess(properties.GetStringProp(DBProperties::IDENTIFIER_DATA, ""));
-    RelationalStoreConnection *connection = nullptr;
-    IRelationalStore *db = GetDataBase(properties, errCode);
+    RelationalStoreConnection* connection = nullptr;
+    IRelationalStore* db = GetDataBase(properties, errCode);
     if (db == nullptr) {
         DBDfxAdapter::ReportBehavior(
-            {__func__, Scene::OPEN_CONN, State::BEGIN, Stage::GET_DB, StageResult::FAIL, errCode});
+            { __func__, Scene::OPEN_CONN, State::BEGIN, Stage::GET_DB, StageResult::FAIL, errCode });
         LOGE("Failed to open the db:%d", errCode);
         goto END;
     }
@@ -207,14 +206,14 @@ RelationalStoreConnection *RelationalStoreInstance::GetDatabaseConnection(const 
     errCode = CheckCompatibility(properties, db->GetProperties());
     if (errCode != E_OK) {
         DBDfxAdapter::ReportBehavior(
-            {__func__, Scene::OPEN_CONN, State::BEGIN, Stage::CHECK_OPT, StageResult::FAIL, errCode});
+            { __func__, Scene::OPEN_CONN, State::BEGIN, Stage::CHECK_OPT, StageResult::FAIL, errCode });
         goto END;
     }
 
     connection = db->GetDBConnection(errCode);
     if (connection == nullptr) { // not kill db, Other operations like import may be used concurrently
         DBDfxAdapter::ReportBehavior(
-            {__func__, Scene::OPEN_CONN, State::BEGIN, Stage::GET_DB_CONN, StageResult::FAIL, errCode});
+            { __func__, Scene::OPEN_CONN, State::BEGIN, Stage::GET_DB_CONN, StageResult::FAIL, errCode });
         LOGE("Failed to get the db connect for delegate:%d", errCode);
     }
 
@@ -224,16 +223,15 @@ END:
     return connection;
 }
 
-void RelationalStoreInstance::EnterDBOpenCloseProcess(const std::string &identifier)
+void RelationalStoreInstance::EnterDBOpenCloseProcess(const std::string& identifier)
 {
     std::unique_lock<std::mutex> lock(relationalDBOpenMutex_);
-    relationalDBOpenCondition_.wait(lock, [this, &identifier]() {
-        return this->relationalDBOpenSet_.count(identifier) == 0;
-    });
+    relationalDBOpenCondition_.wait(
+        lock, [this, &identifier]() { return this->relationalDBOpenSet_.count(identifier) == 0; });
     (void)relationalDBOpenSet_.insert(identifier);
 }
 
-void RelationalStoreInstance::ExitDBOpenCloseProcess(const std::string &identifier)
+void RelationalStoreInstance::ExitDBOpenCloseProcess(const std::string& identifier)
 {
     std::unique_lock<std::mutex> lock(relationalDBOpenMutex_);
     (void)relationalDBOpenSet_.erase(identifier);
@@ -243,7 +241,7 @@ void RelationalStoreInstance::ExitDBOpenCloseProcess(const std::string &identifi
 void RelationalStoreInstance::Dump(int fd)
 {
     std::lock_guard<std::mutex> autoLock(storeLock_);
-    for (const auto &entry : dbs_) {
+    for (const auto& entry : dbs_) {
         RefObject::IncObjRef(entry.second);
         entry.second->Dump(fd);
         RefObject::DecObjRef(entry.second);

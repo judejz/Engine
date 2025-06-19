@@ -653,8 +653,8 @@ void JSText::JsOnClick(const JSCallbackInfo& info)
         }
         auto frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
         auto jsOnClickFunc = AceType::MakeRefPtr<JsClickFunction>(JSRef<JSFunc>::Cast(args));
-        auto onClick = [execCtx = info.GetExecutionContext(), func = jsOnClickFunc, node = frameNode]
-            (BaseEventInfo* info) {
+        auto onClick = [execCtx = info.GetExecutionContext(), func = jsOnClickFunc, node = frameNode](
+                           BaseEventInfo* info) {
             JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
             auto* clickInfo = TypeInfoHelper::DynamicCast<GestureEvent>(info);
             ACE_SCORING_EVENT("Text.onClick");
@@ -724,7 +724,7 @@ void JSText::Create(const JSCallbackInfo& info)
     }
 
     if (info[0]->IsObject() && JSRef<JSObject>::Cast(info[0])->Unwrap<JSSpanString>()) {
-        auto *spanString = JSRef<JSObject>::Cast(info[0])->Unwrap<JSSpanString>();
+        auto* spanString = JSRef<JSObject>::Cast(info[0])->Unwrap<JSSpanString>();
         if (spanString == nullptr) {
             return;
         }

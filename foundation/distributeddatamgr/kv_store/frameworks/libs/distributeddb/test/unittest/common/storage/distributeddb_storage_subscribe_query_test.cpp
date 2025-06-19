@@ -40,9 +40,9 @@ string g_resourceDir;
 KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
 // define the g_kvDelegateCallback, used to get some information when open a kv store.
 DBStatus g_kvDelegateStatus = INVALID_ARGS;
-KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-    placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
 
 const uint8_t PRESET_DATA_SIZE = 2;
 const std::string SUBSCRIBE_ID = "680A20600517073AE306B11FEA8306C57DC5102CD33E322F7C513176AA707F0C";
@@ -59,29 +59,28 @@ const Value VALUE2 = { 'v', '2' };
 const Value VALUE3 = { 'v', '3' };
 
 const std::string NORMAL_FBS_FILE_NAME = "normal_fbs.bfbs";
-const string SCHEMA_STRING =
-    "{\"SCHEMA_VERSION\":\"1.0\","
-    "\"SCHEMA_MODE\":\"STRICT\","
-    "\"SCHEMA_DEFINE\":{"
-    "\"field_name1\":\"BOOL\","
-    "\"field_name2\":\"BOOL\","
-    "\"field_name3\":\"INTEGER, NOT NULL\","
-    "\"field_name4\":\"LONG, DEFAULT 100\","
-    "\"field_name5\":\"DOUBLE, DEFAULT 3.14\","
-    "\"field_name6\":\"STRING, DEFAULT '3.1415'\","
-    "\"field_name7\":\"LONG, DEFAULT 100\","
-    "\"field_name8\":\"LONG, DEFAULT 100\","
-    "\"field_name9\":\"LONG, DEFAULT 100\","
-    "\"field_name10\":\"LONG, DEFAULT 100\""
-    "},"
-    "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
+const string SCHEMA_STRING = "{\"SCHEMA_VERSION\":\"1.0\","
+                             "\"SCHEMA_MODE\":\"STRICT\","
+                             "\"SCHEMA_DEFINE\":{"
+                             "\"field_name1\":\"BOOL\","
+                             "\"field_name2\":\"BOOL\","
+                             "\"field_name3\":\"INTEGER, NOT NULL\","
+                             "\"field_name4\":\"LONG, DEFAULT 100\","
+                             "\"field_name5\":\"DOUBLE, DEFAULT 3.14\","
+                             "\"field_name6\":\"STRING, DEFAULT '3.1415'\","
+                             "\"field_name7\":\"LONG, DEFAULT 100\","
+                             "\"field_name8\":\"LONG, DEFAULT 100\","
+                             "\"field_name9\":\"LONG, DEFAULT 100\","
+                             "\"field_name10\":\"LONG, DEFAULT 100\""
+                             "},"
+                             "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
 
 void PreSetData(uint8_t dataNum)
 {
-    EXPECT_GE(dataNum, 0); // 0 No preset data
+    EXPECT_GE(dataNum, 0);   // 0 No preset data
     EXPECT_LT(dataNum, 128); // 128 Max preset data size
     for (uint8_t i = 0; i < dataNum; i++) {
-        Key keyA = {'K', i};
+        Key keyA = { 'K', i };
         Value value;
         std::string validJsonData;
         if (i % 2 == 0) { // 2 : for data construct
@@ -94,10 +93,10 @@ void PreSetData(uint8_t dataNum)
     }
 }
 
-void CreateAndGetStore(const std::string &storeId, const std::string &schemaString,
-    SQLiteSingleVerNaturalStoreConnection *&conn, SQLiteSingleVerNaturalStore *&store, uint8_t preSetDataNum = 0)
+void CreateAndGetStore(const std::string& storeId, const std::string& schemaString,
+    SQLiteSingleVerNaturalStoreConnection*& conn, SQLiteSingleVerNaturalStore*& store, uint8_t preSetDataNum = 0)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = schemaString;
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     EXPECT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -125,16 +124,16 @@ void CreateAndGetStore(const std::string &storeId, const std::string &schemaStri
     }
 
     int errCode = E_OK;
-    conn = static_cast<SQLiteSingleVerNaturalStoreConnection *>(KvDBManager::GetDatabaseConnection(property, errCode));
+    conn = static_cast<SQLiteSingleVerNaturalStoreConnection*>(KvDBManager::GetDatabaseConnection(property, errCode));
     EXPECT_EQ(errCode, E_OK);
     ASSERT_NE(conn, nullptr);
-    store = static_cast<SQLiteSingleVerNaturalStore *>(KvDBManager::OpenDatabase(property, errCode));
+    store = static_cast<SQLiteSingleVerNaturalStore*>(KvDBManager::OpenDatabase(property, errCode));
     EXPECT_EQ(errCode, E_OK);
     ASSERT_NE(store, nullptr);
 }
 
 #ifndef OMIT_FLATBUFFER
-std::string FbfFileToSchemaString(const std::string &fileName)
+std::string FbfFileToSchemaString(const std::string& fileName)
 {
     std::string filePath = g_resourceDir + "fbs_files_for_ut/" + fileName;
     std::ifstream is(filePath, std::ios::binary | std::ios::ate);
@@ -155,9 +154,9 @@ std::string FbfFileToSchemaString(const std::string &fileName)
 }
 #endif
 
-void CheckDataNumByKey(const std::string &storeId, const Key& key, size_t expSize)
+void CheckDataNumByKey(const std::string& storeId, const Key& key, size_t expSize)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_STRING;
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     EXPECT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -167,7 +166,7 @@ void CheckDataNumByKey(const std::string &storeId, const Key& key, size_t expSiz
     EXPECT_TRUE(entries.size() == expSize);
     EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
 }
-}
+} // namespace
 
 class DistributedDBStorageSubscribeQueryTest : public testing::Test {
 public:
@@ -214,20 +213,20 @@ void DistributedDBStorageSubscribeQueryTest::TearDown()
 }
 
 /**
-  * @tc.name: CheckAndInitQueryCondition001
-  * @tc.desc: Check the condition is legal or not with json schema
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: xulianhui
-  */
+ * @tc.name: CheckAndInitQueryCondition001
+ * @tc.desc: Check the condition is legal or not with json schema
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, CheckAndInitQueryCondition001, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. Create a json schema db, get the natural store instance.
      * @tc.expected: step1. Get results OK and non-null store.
      */
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore("SchemaCondition01", SCHEMA_STRING, conn, store);
 
     /**
@@ -261,8 +260,13 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, CheckAndInitQueryCondition001, 
      * @tc.steps:step5. Create a query with invalid format, check it as condition.
      * @tc.expected: step5. Check condition return E_INVALID_QUERY_FORMAT.
      */
-    Query query4 = Query::Select().GreaterThan("field_name3", 10).And().BeginGroup().
-        LessThan("field_name3", 100).OrderBy("field_name3").EndGroup();
+    Query query4 = Query::Select()
+                       .GreaterThan("field_name3", 10)
+                       .And()
+                       .BeginGroup()
+                       .LessThan("field_name3", 100)
+                       .OrderBy("field_name3")
+                       .EndGroup();
     QueryObject queryObject4(query4);
     errCode = store->CheckAndInitQueryCondition(queryObject4);
     EXPECT_EQ(errCode, -E_INVALID_QUERY_FORMAT);
@@ -277,12 +281,12 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, CheckAndInitQueryCondition001, 
 
 #ifndef OMIT_FLATBUFFER
 /**
-  * @tc.name: CheckAndInitQueryCondition002
-  * @tc.desc: Check the condition always illegal with flatbuffer schema
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: xulianhui
-  */
+ * @tc.name: CheckAndInitQueryCondition002
+ * @tc.desc: Check the condition always illegal with flatbuffer schema
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, CheckAndInitQueryCondition002, TestSize.Level1)
 {
     /**
@@ -291,8 +295,8 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, CheckAndInitQueryCondition002, 
      */
     std::string fbSchema = FbfFileToSchemaString(NORMAL_FBS_FILE_NAME);
     EXPECT_FALSE(fbSchema.empty());
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore("SchemaCondition02", fbSchema, conn, store);
 
     /**
@@ -315,20 +319,20 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, CheckAndInitQueryCondition002, 
 #endif
 
 /**
-  * @tc.name: CheckAndInitQueryCondition003
-  * @tc.desc: Check the condition always illegal with flatbuffer schema
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: xulianhui
-  */
+ * @tc.name: CheckAndInitQueryCondition003
+ * @tc.desc: Check the condition always illegal with flatbuffer schema
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, CheckAndInitQueryCondition003, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. Create a kv db, get the natural store instance.
      * @tc.expected: step1. Get results OK and non-null store.
      */
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore("SchemaCondition03", "", conn, store);
 
     /**
@@ -358,12 +362,12 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, CheckAndInitQueryCondition003, 
 }
 
 /**
-  * @tc.name: PutSyncDataTestWithQuery
-  * @tc.desc: put remote devices sync data(get by query sync or subscribe) with query.
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: xulianhui
-  */
+ * @tc.name: PutSyncDataTestWithQuery
+ * @tc.desc: put remote devices sync data(get by query sync or subscribe) with query.
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery, TestSize.Level1)
 {
     /**
@@ -371,8 +375,8 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery, TestS
      * @tc.expected: step1. open success
      */
     const std::string storeId = "PutSyncData01";
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore(storeId, SCHEMA_STRING, conn, store, PRESET_DATA_SIZE);
 
     /**
@@ -385,9 +389,9 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery, TestS
     LOGD("now time is : %ld", now);
     std::vector<DataItem> data;
     for (uint8_t i = 0; i < PRESET_DATA_SIZE; i++) {
-        DataItem item{key, value, now, DataItem::REMOTE_DEVICE_DATA_MISS_QUERY, REMOTE_DEVICE_ID, now};
+        DataItem item { key, value, now, DataItem::REMOTE_DEVICE_DATA_MISS_QUERY, REMOTE_DEVICE_ID, now };
         item.key.clear();
-        DBCommon::CalcValueHash({'K', i}, item.key);
+        DBCommon::CalcValueHash({ 'K', i }, item.key);
         EXPECT_EQ(item.key.empty(), false);
         data.push_back(item);
     }
@@ -407,16 +411,16 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery, TestS
      * @tc.steps:step4. Check sync data
      * @tc.expected: step4. check data ok
      */
-    CheckDataNumByKey(storeId, {'K'}, PRESET_DATA_SIZE / 2);
+    CheckDataNumByKey(storeId, { 'K' }, PRESET_DATA_SIZE / 2);
 }
 
 /**
-  * @tc.name: PutSyncDataTestWithQuery002
-  * @tc.desc: put remote devices sync data(timestamp is smaller then DB data) with query.
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: xulianhui
-  */
+ * @tc.name: PutSyncDataTestWithQuery002
+ * @tc.desc: put remote devices sync data(timestamp is smaller then DB data) with query.
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery002, TestSize.Level1)
 {
     /**
@@ -425,11 +429,11 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery002, Te
      */
     const std::string storeId = "PutSyncData02";
 
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore(storeId, SCHEMA_STRING, conn, store);
 
-    Key key({'K', 'e', 'y'});
+    Key key({ 'K', 'e', 'y' });
     Value value;
     Timestamp now = store->GetCurrentTimestamp();
     /**
@@ -439,7 +443,7 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery002, Te
     std::string validJsonData(R"({"field_name1":false,"field_name2":true,"field_name3":100})");
     value.assign(validJsonData.begin(), validJsonData.end());
     std::vector<DataItem> data;
-    DataItem item{key, value, now, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID, now};
+    DataItem item { key, value, now, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID, now };
     data.push_back(item);
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, data, REMOTE_DEVICE_ID), E_OK);
 
@@ -449,9 +453,9 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery002, Te
      */
     data.clear();
     value.clear();
-    DataItem itemMiss{key, value, now - 1, DataItem::REMOTE_DEVICE_DATA_MISS_QUERY, REMOTE_DEVICE_ID, now - 1};
+    DataItem itemMiss { key, value, now - 1, DataItem::REMOTE_DEVICE_DATA_MISS_QUERY, REMOTE_DEVICE_ID, now - 1 };
     itemMiss.key.clear();
-    DBCommon::CalcValueHash({'K', 'e', 'y'}, itemMiss.key);
+    DBCommon::CalcValueHash({ 'K', 'e', 'y' }, itemMiss.key);
     EXPECT_EQ(itemMiss.key.empty(), false);
     data.push_back(itemMiss);
     Query query = Query::Select().EqualTo("field_name2", true);
@@ -465,16 +469,16 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery002, Te
      * @tc.steps:step4. Check sync data
      * @tc.expected: check data ok, data {key} is not erased.
      */
-    CheckDataNumByKey(storeId, {'K', 'e', 'y'}, 1);
+    CheckDataNumByKey(storeId, { 'K', 'e', 'y' }, 1);
 }
 
 /**
-  * @tc.name: PutSyncDataTestWithQuery003
-  * @tc.desc: put remote devices sync data(with same timestamp in DB data but different devices) with query.
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: xulianhui
-  */
+ * @tc.name: PutSyncDataTestWithQuery003
+ * @tc.desc: put remote devices sync data(with same timestamp in DB data but different devices) with query.
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery003, TestSize.Level1)
 {
     /**
@@ -483,11 +487,11 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery003, Te
      */
     const std::string storeId = "PutSyncData03";
 
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore(storeId, SCHEMA_STRING, conn, store);
 
-    Key key({'K', 'e', 'y'});
+    Key key({ 'K', 'e', 'y' });
     Value value;
     Timestamp now = store->GetCurrentTimestamp();
     /**
@@ -497,7 +501,7 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery003, Te
     std::string validJsonData(R"({"field_name1":false,"field_name2":true,"field_name3":100})");
     value.assign(validJsonData.begin(), validJsonData.end());
     std::vector<DataItem> data;
-    DataItem item{key, value, now, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID, now};
+    DataItem item { key, value, now, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID, now };
     data.push_back(item);
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, data, REMOTE_DEVICE_ID), E_OK);
 
@@ -506,9 +510,9 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery003, Te
      * @tc.expected: OK
      */
     data.clear();
-    DataItem itemMiss{key, {}, now, DataItem::REMOTE_DEVICE_DATA_MISS_QUERY, REMOTE_DEVICE_ID, now};
+    DataItem itemMiss { key, {}, now, DataItem::REMOTE_DEVICE_DATA_MISS_QUERY, REMOTE_DEVICE_ID, now };
     itemMiss.key.clear();
-    DBCommon::CalcValueHash({'K', 'e', 'y'}, itemMiss.key);
+    DBCommon::CalcValueHash({ 'K', 'e', 'y' }, itemMiss.key);
     EXPECT_EQ(itemMiss.key.empty(), false);
     data.push_back(itemMiss);
     Query query = Query::Select().EqualTo("field_name2", true);
@@ -522,16 +526,16 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery003, Te
      * @tc.steps:step4. Check sync data
      * @tc.expected: check data ok, data {key} is not erased.
      */
-    CheckDataNumByKey(storeId, {'K', 'e', 'y'}, 1);
+    CheckDataNumByKey(storeId, { 'K', 'e', 'y' }, 1);
 }
 
 /**
-  * @tc.name: PutSyncDataTestWithQuery004
-  * @tc.desc: put remote devices sync data(with same timestamp in DB data but different devices) with query.
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: xulianhui
-  */
+ * @tc.name: PutSyncDataTestWithQuery004
+ * @tc.desc: put remote devices sync data(with same timestamp in DB data but different devices) with query.
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery004, TestSize.Level1)
 {
     /**
@@ -539,11 +543,11 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery004, Te
      * @tc.expected: step1. open success
      */
     const std::string storeId = "PutSyncData04";
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore(storeId, SCHEMA_STRING, conn, store);
 
-    Key key({'K', 'e', 'y'});
+    Key key({ 'K', 'e', 'y' });
     Value value;
     Timestamp now = store->GetCurrentTimestamp();
     /**
@@ -553,7 +557,7 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery004, Te
     std::string validJsonData(R"({"field_name1":false,"field_name2":true,"field_name3":100})");
     value.assign(validJsonData.begin(), validJsonData.end());
     std::vector<DataItem> data;
-    DataItem item{key, value, now, DataItem::LOCAL_FLAG, REMOTE_DEVICE_A, now};
+    DataItem item { key, value, now, DataItem::LOCAL_FLAG, REMOTE_DEVICE_A, now };
     data.push_back(item);
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, data, REMOTE_DEVICE_ID), E_OK);
 
@@ -562,9 +566,9 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery004, Te
      * @tc.expected: OK
      */
     data.clear();
-    DataItem itemMiss{key, {}, now, DataItem::REMOTE_DEVICE_DATA_MISS_QUERY, REMOTE_DEVICE_B, now};
+    DataItem itemMiss { key, {}, now, DataItem::REMOTE_DEVICE_DATA_MISS_QUERY, REMOTE_DEVICE_B, now };
     itemMiss.key.clear();
-    DBCommon::CalcValueHash({'K', 'e', 'y'}, itemMiss.key);
+    DBCommon::CalcValueHash({ 'K', 'e', 'y' }, itemMiss.key);
     EXPECT_EQ(itemMiss.key.empty(), false);
     data.push_back(itemMiss);
     Query query = Query::Select().EqualTo("field_name2", true);
@@ -578,28 +582,28 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, PutSyncDataTestWithQuery004, Te
      * @tc.steps:step4. Check sync data
      * @tc.expected: check data ok, data {key} is not erased.
      */
-    CheckDataNumByKey(storeId, {'K', 'e', 'y'}, 1);
+    CheckDataNumByKey(storeId, { 'K', 'e', 'y' }, 1);
 }
 
 /**
-  * @tc.name: AddSubscribeTest001
-  * @tc.desc: Add subscribe with query
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: xulianhui
-  */
+ * @tc.name: AddSubscribeTest001
+ * @tc.desc: Add subscribe with query
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeTest001, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. Create a json schema db, get the natural store instance.
      * @tc.expected: Get results OK and non-null store.
      */
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore("SubscribeTest01", SCHEMA_STRING, conn, store);
 
     std::vector<Query> queryList;
-    queryList.push_back(Query::Select().PrefixKey({10, 20}));
+    queryList.push_back(Query::Select().PrefixKey({ 10, 20 }));
     queryList.push_back(Query::Select().EqualTo("field_name3", 30));
     queryList.push_back(Query::Select().NotEqualTo("field_name3", 30));
     queryList.push_back(Query::Select().GreaterThan("field_name3", 10));
@@ -608,21 +612,27 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeTest001, TestSize.L
     queryList.push_back(Query::Select().LessThanOrEqualTo("field_name3", 30));
     queryList.push_back(Query::Select().Like("field_name6", "Abc%"));
     queryList.push_back(Query::Select().NotLike("field_name6", "Asd%"));
-    std::vector<int> set = {1, 2, 3, 4};
+    std::vector<int> set = { 1, 2, 3, 4 };
     queryList.push_back(Query::Select().In("field_name3", set));
     queryList.push_back(Query::Select().NotIn("field_name3", set));
     queryList.push_back(Query::Select().IsNull("field_name4"));
     queryList.push_back(Query::Select().IsNotNull("field_name5"));
     queryList.push_back(Query::Select().EqualTo("field_name3", 30).And().EqualTo("field_name1", true));
     queryList.push_back(Query::Select().EqualTo("field_name3", 30).Or().EqualTo("field_name1", true));
-    queryList.push_back(Query::Select().EqualTo("field_name2", false).Or().
-        BeginGroup().EqualTo("field_name3", 30).Or().EqualTo("field_name1", true).EndGroup());
+    queryList.push_back(Query::Select()
+                            .EqualTo("field_name2", false)
+                            .Or()
+                            .BeginGroup()
+                            .EqualTo("field_name3", 30)
+                            .Or()
+                            .EqualTo("field_name1", true)
+                            .EndGroup());
 
     /**
      * @tc.steps:step2. Add subscribe with query, remove subscribe.
      * @tc.expected: success.
      */
-    for (const auto &query : queryList) {
+    for (const auto& query : queryList) {
         QueryObject queryObj(query);
         EXPECT_EQ(store->AddSubscribe(SUBSCRIBE_ID, queryObj, false), E_OK);
         EXPECT_EQ(store->RemoveSubscribe(SUBSCRIBE_ID), E_OK);
@@ -637,24 +647,30 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeTest001, TestSize.L
 }
 
 /**
-  * @tc.name: AddSubscribeTest002
-  * @tc.desc: Add subscribe with same query not failed
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: xulianhui
-  */
+ * @tc.name: AddSubscribeTest002
+ * @tc.desc: Add subscribe with same query not failed
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeTest002, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. Create a json schema db, get the natural store instance.
      * @tc.expected: Get results OK and non-null store.
      */
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore("SubscribeTest02", SCHEMA_STRING, conn, store);
 
-    Query query = Query::Select().EqualTo("field_name2", false).Or().
-        BeginGroup().EqualTo("field_name3", 30).Or().EqualTo("field_name1", true).EndGroup();
+    Query query = Query::Select()
+                      .EqualTo("field_name2", false)
+                      .Or()
+                      .BeginGroup()
+                      .EqualTo("field_name3", 30)
+                      .Or()
+                      .EqualTo("field_name1", true)
+                      .EndGroup();
     /**
      * @tc.steps:step2. Add subscribe with same query
      * @tc.expected: step2. add success
@@ -674,15 +690,15 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeTest002, TestSize.L
 }
 
 /**
-  * @tc.name: AddSubscribeErrTest001
-  * @tc.desc: Test invalid parameters of Subscribe
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: AddSubscribeErrTest001
+ * @tc.desc: Test invalid parameters of Subscribe
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeErrTest001, TestSize.Level1)
 {
-    DistributedDB::SQLiteSingleVerNaturalStore *store = new (std::nothrow) SQLiteSingleVerNaturalStore;
+    DistributedDB::SQLiteSingleVerNaturalStore* store = new (std::nothrow) SQLiteSingleVerNaturalStore;
     ASSERT_NE(store, nullptr);
     Query query = Query::Select().EqualTo("field_name2", false);
     QueryObject queryObj(query);
@@ -693,32 +709,32 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeErrTest001, TestSiz
 }
 
 namespace {
-void PutSyncData(SQLiteSingleVerNaturalStore *store, const Key &key, const std::string &valStr)
+void PutSyncData(SQLiteSingleVerNaturalStore* store, const Key& key, const std::string& valStr)
 {
     Value value(valStr.begin(), valStr.end());
     std::vector<DataItem> data;
     Timestamp now = store->GetCurrentTimestamp();
-    DataItem item{key, value, now, DataItem::LOCAL_FLAG, REMOTE_DEVICE_A, now};
+    DataItem item { key, value, now, DataItem::LOCAL_FLAG, REMOTE_DEVICE_A, now };
     data.push_back(item);
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, data, REMOTE_DEVICE_ID), E_OK);
 }
-}
+} // namespace
 
 /**
-  * @tc.name: GetSyncDataTransTest001
-  * @tc.desc: Get sync data with put
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: xulianhui
-  */
+ * @tc.name: GetSyncDataTransTest001
+ * @tc.desc: Get sync data with put
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, GetSyncDataTransTest001, TestSize.Level3)
 {
     /**
      * @tc.steps:step1. Create a json schema db, get the natural store instance.
      * @tc.expected: Get results OK and non-null store.
      */
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore("SubscribeTest02", SCHEMA_STRING, conn, store);
 
     /**
@@ -736,10 +752,10 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, GetSyncDataTransTest001, TestSi
     std::this_thread::sleep_for(std::chrono::milliseconds(5)); // wait for 5 ms
     Query query = Query::Select().EqualTo("field_name1", false);
     QueryObject queryObj(query);
-    DataSizeSpecInfo  specInfo = {4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
-    std::vector<SingleVerKvEntry *> entries;
+    DataSizeSpecInfo specInfo = { 4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
+    std::vector<SingleVerKvEntry*> entries;
     ContinueToken token = nullptr;
-    EXPECT_EQ(store->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(store->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries), E_OK);
 
     th.join();
 
@@ -762,20 +778,20 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, GetSyncDataTransTest001, TestSi
 }
 
 /**
-  * @tc.name: AddSubscribeTest003
-  * @tc.desc: Test put sync data with subscribe trigger
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: lianhuix
-  */
+ * @tc.name: AddSubscribeTest003
+ * @tc.desc: Test put sync data with subscribe trigger
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: lianhuix
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeTest003, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. Create a json schema db, get the natural store instance.
      * @tc.expected: Get results OK and non-null store.
      */
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore("AddSubscribeErrTest002", SCHEMA_STRING, conn, store);
 
     /**
@@ -791,19 +807,19 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeTest003, TestSize.L
      * @tc.steps:step3. Reput same data with delete flag
      * @tc.expected: step3. put data success
      */
-    Key key ;
+    Key key;
     Value value;
     std::string validJsonData(R"({"field_name1":false,"field_name2":false,"field_name3":100})");
     DBCommon::StringToVector(validJsonData, value);
     Timestamp now = store->GetCurrentTimestamp();
     std::vector<DataItem> data;
-    data.push_back({{'K', '0'}, value, now, 0, REMOTE_DEVICE_ID, now});
+    data.push_back({ { 'K', '0' }, value, now, 0, REMOTE_DEVICE_ID, now });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, data, REMOTE_DEVICE_ID, queryObj), E_OK);
 
     data.clear();
     Key hashKey;
-    DBCommon::CalcValueHash({'K', '0'}, hashKey);
-    data.push_back({hashKey, {}, now + 1, 1, REMOTE_DEVICE_ID, now + 1});
+    DBCommon::CalcValueHash({ 'K', '0' }, hashKey);
+    data.push_back({ hashKey, {}, now + 1, 1, REMOTE_DEVICE_ID, now + 1 });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(store, data, REMOTE_DEVICE_ID, queryObj), E_OK);
 
     // repeat put with delete flag
@@ -818,20 +834,20 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeTest003, TestSize.L
 }
 
 /**
-  * @tc.name: AddSubscribeTest004
-  * @tc.desc: Add subscribe with query by prefixKey
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: xulianhui
-  */
+ * @tc.name: AddSubscribeTest004
+ * @tc.desc: Add subscribe with query by prefixKey
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeTest004, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. Create a json schema db, get the natural store instance.
      * @tc.expected: Get results OK and non-null store.
      */
-    SQLiteSingleVerNaturalStoreConnection *conn = nullptr;
-    SQLiteSingleVerNaturalStore *store = nullptr;
+    SQLiteSingleVerNaturalStoreConnection* conn = nullptr;
+    SQLiteSingleVerNaturalStore* store = nullptr;
     CreateAndGetStore("SubscribeTest02", "", conn, store);
 
     /**
@@ -843,7 +859,7 @@ HWTEST_F(DistributedDBStorageSubscribeQueryTest, AddSubscribeTest004, TestSize.L
     int errCode = store->AddSubscribe(SUBSCRIBE_ID, queryObj, false);
     EXPECT_EQ(errCode, E_OK);
 
-    IOption syncIOpt {IOption::SYNC_DATA};
+    IOption syncIOpt { IOption::SYNC_DATA };
     EXPECT_EQ(conn->Put(syncIOpt, KEY_1, {}), E_OK);
 
     Value valGot;

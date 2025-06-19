@@ -33,8 +33,8 @@ class Context;
 
 class CJAbilityStageContext : public FFI::FFIData {
 public:
-    explicit CJAbilityStageContext(std::weak_ptr<Context> &&abilityStageContext)
-        :abilityStageContext_(std::move(abilityStageContext)){};
+    explicit CJAbilityStageContext(std::weak_ptr<Context>&& abilityStageContext)
+        : abilityStageContext_(std::move(abilityStageContext)) {};
 
     std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo();
     RetHapModuleInfoV2 GetRetHapModuleInfo();

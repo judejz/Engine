@@ -48,7 +48,7 @@ NVal NRef::Deref(napi_env env)
 
     napi_value val = nullptr;
     napi_get_reference_value(env, ref_, &val);
-    return {env, val};
+    return { env, val };
 }
 } // namespace LibN
 } // namespace FileManagement

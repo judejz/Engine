@@ -22,70 +22,70 @@
 
 namespace OHOS {
 namespace DrmStandard {
-using ProcessRemoteRequestFunc = int32_t (*)(MediaKeySessionServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option);
+using ProcessRemoteRequestFunc = int32_t (*)(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 struct ProcessRemoteRequestFuncArray {
     OHOS::DrmStandard::MediaKeySessionServiceRequestCode requestCode;
     ProcessRemoteRequestFunc processFunc;
 };
 
-static int32_t ProcessGetMediaDecryptModule(MediaKeySessionServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option);
+static int32_t ProcessGetMediaDecryptModule(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessReleaseKeySession(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option);
+static int32_t ProcessReleaseKeySession(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessMediaKeyRequest(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option);
+static int32_t ProcessMediaKeyRequest(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessMediaKeyResponse(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option);
+static int32_t ProcessMediaKeyResponse(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessOfflineReleaseRequest(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option);
+static int32_t ProcessOfflineReleaseRequest(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessOfflineReleaseResponse(MediaKeySessionServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option);
+static int32_t ProcessOfflineReleaseResponse(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessCheckMediaKeyStatus(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option);
+static int32_t ProcessCheckMediaKeyStatus(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessRestoreOfflineMediaKey(MediaKeySessionServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option);
+static int32_t ProcessRestoreOfflineMediaKey(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessClearMediaKeys(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option);
+static int32_t ProcessClearMediaKeys(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessSetCallback(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option);
+static int32_t ProcessSetCallback(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessRequireSecureDecoder(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option);
+static int32_t ProcessRequireSecureDecoder(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessGetContentProtectionLevel(MediaKeySessionServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option);
+static int32_t ProcessGetContentProtectionLevel(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-static int32_t ProcessSetListenerObject(MediaKeySessionServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option);
+static int32_t ProcessSetListenerObject(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
 static struct ProcessRemoteRequestFuncArray g_mediaKeySessionServiceStubRequestProcessFunc[] = {
-    {GET_MEDIA_DECRYPT_MODULE, ProcessGetMediaDecryptModule},
-    {KEY_SESSION_RELEASE, ProcessReleaseKeySession},
-    {MEDIA_KEY_SESSION_GENERATE_LICENSE_REQUEST, ProcessMediaKeyRequest},
-    {MEDIA_KEY_SESSION_PROCESS_LICENSE_RESPONSE, ProcessMediaKeyResponse},
-    {MEDIA_KEY_SESSION_GENERATE_OFFLINE_RELEASE_REQUEST, ProcessOfflineReleaseRequest},
-    {MEDIA_KEY_SESSION_PROCESS_OFFLINE_RELEASE_RESPONSE, ProcessOfflineReleaseResponse},
-    {MEDIA_KEY_SESSION_GENERATE_CHECK_LICENSE_STATUS, ProcessCheckMediaKeyStatus},
-    {MEDIA_KEY_SESSION_RESTORE_OFFLINEKEYS, ProcessRestoreOfflineMediaKey},
-    {MEDIA_KEY_SESSION_REMOVE_LICENSE, ProcessClearMediaKeys},
-    {MEDIA_KEY_SESSION_SET_CALLBACK, ProcessSetCallback},
-    {MEDIA_KEY_SESSION_REQUIRE_SECURE_DECODER, ProcessRequireSecureDecoder},
-    {MEDIA_KEY_SESSION_SET_LISTENER_OBJ, ProcessSetListenerObject},
-    {MEDIA_KEY_SESSION_GETSECURITYLEVEL, ProcessGetContentProtectionLevel},
+    { GET_MEDIA_DECRYPT_MODULE, ProcessGetMediaDecryptModule },
+    { KEY_SESSION_RELEASE, ProcessReleaseKeySession },
+    { MEDIA_KEY_SESSION_GENERATE_LICENSE_REQUEST, ProcessMediaKeyRequest },
+    { MEDIA_KEY_SESSION_PROCESS_LICENSE_RESPONSE, ProcessMediaKeyResponse },
+    { MEDIA_KEY_SESSION_GENERATE_OFFLINE_RELEASE_REQUEST, ProcessOfflineReleaseRequest },
+    { MEDIA_KEY_SESSION_PROCESS_OFFLINE_RELEASE_RESPONSE, ProcessOfflineReleaseResponse },
+    { MEDIA_KEY_SESSION_GENERATE_CHECK_LICENSE_STATUS, ProcessCheckMediaKeyStatus },
+    { MEDIA_KEY_SESSION_RESTORE_OFFLINEKEYS, ProcessRestoreOfflineMediaKey },
+    { MEDIA_KEY_SESSION_REMOVE_LICENSE, ProcessClearMediaKeys },
+    { MEDIA_KEY_SESSION_SET_CALLBACK, ProcessSetCallback },
+    { MEDIA_KEY_SESSION_REQUIRE_SECURE_DECODER, ProcessRequireSecureDecoder },
+    { MEDIA_KEY_SESSION_SET_LISTENER_OBJ, ProcessSetListenerObject },
+    { MEDIA_KEY_SESSION_GETSECURITYLEVEL, ProcessGetContentProtectionLevel },
 };
 
-static int32_t ProcessGetMediaDecryptModule(MediaKeySessionServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+static int32_t ProcessGetMediaDecryptModule(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessGetMediaDecryptModule enter.");
     sptr<IMediaDecryptModuleService> decryptModuleServiceProxy = nullptr;
@@ -101,23 +101,23 @@ static int32_t ProcessGetMediaDecryptModule(MediaKeySessionServiceStub *stub, Me
     return DRM_OK;
 }
 
-static int32_t ProcessReleaseKeySession(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+static int32_t ProcessReleaseKeySession(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessReleaseKeySession enter.");
     int32_t ret = stub->Release();
     return ret;
 }
 
-static int32_t ProcessMediaKeyRequest(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+static int32_t ProcessMediaKeyRequest(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessMediaKeyRequest enter.");
     IMediaKeySessionService::MediaKeyRequestInfo licenseRequestInfo;
     IMediaKeySessionService::MediaKeyRequest licenseRequest;
     int32_t optionalDataMapSize = data.ReadInt32();
-    DRM_CHECK_AND_RETURN_RET_LOG(optionalDataMapSize < DATA_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of optionalData is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        optionalDataMapSize < DATA_MAX_LEN, DRM_MEMORY_ERROR, "The size of optionalData is too large.");
     for (int32_t i = 0; i < optionalDataMapSize; i++) {
         std::string name = data.ReadString();
         std::string value = data.ReadString();
@@ -128,7 +128,7 @@ static int32_t ProcessMediaKeyRequest(MediaKeySessionServiceStub *stub, MessageP
     int32_t initDataSize = data.ReadInt32();
     DRM_CHECK_AND_RETURN_RET_LOG(initDataSize < DATA_MAX_LEN, DRM_MEMORY_ERROR, "The size of initData is too large.");
     if (initDataSize != 0) {
-        const uint8_t *initDataBuf = static_cast<const uint8_t *>(data.ReadUnpadBuffer(initDataSize));
+        const uint8_t* initDataBuf = static_cast<const uint8_t*>(data.ReadUnpadBuffer(initDataSize));
         if (initDataBuf == nullptr) {
             DRM_ERR_LOG("ReadUnpadBuffer failed.");
             return IPC_STUB_WRITE_PARCEL_ERR;
@@ -150,8 +150,8 @@ static int32_t ProcessMediaKeyRequest(MediaKeySessionServiceStub *stub, MessageP
         DRM_ERR_LOG("Write licenseRequestmDatasize GenerateMediaKeyRequest failed.");
         return IPC_STUB_WRITE_PARCEL_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseRequest.mData.size() < REQUEST_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of mData is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseRequest.mData.size() < REQUEST_MAX_LEN, DRM_MEMORY_ERROR, "The size of mData is too large.");
     if (licenseRequest.mData.size() != 0) {
         if (!reply.WriteBuffer(licenseRequest.mData.data(), licenseRequest.mData.size())) {
             DRM_ERR_LOG("GenerateMediaKeyRequest write mData failed.");
@@ -161,17 +161,17 @@ static int32_t ProcessMediaKeyRequest(MediaKeySessionServiceStub *stub, MessageP
     return ret;
 }
 
-static int32_t ProcessMediaKeyResponse(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+static int32_t ProcessMediaKeyResponse(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessMediaKeyResponse enter.");
     std::vector<uint8_t> response;
     std::vector<uint8_t> licenseId;
     int32_t responseSize = data.ReadInt32();
-    DRM_CHECK_AND_RETURN_RET_LOG(responseSize < RESPONSE_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of response is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        responseSize < RESPONSE_MAX_LEN, DRM_MEMORY_ERROR, "The size of response is too large.");
     if (responseSize != 0) {
-        const uint8_t *responseBuf = static_cast<const uint8_t *>(data.ReadUnpadBuffer(responseSize));
+        const uint8_t* responseBuf = static_cast<const uint8_t*>(data.ReadUnpadBuffer(responseSize));
         if (responseBuf == nullptr) {
             DRM_ERR_LOG("ProcessMediaKeyResponse read response failed.");
             return IPC_STUB_WRITE_PARCEL_ERR;
@@ -184,8 +184,8 @@ static int32_t ProcessMediaKeyResponse(MediaKeySessionServiceStub *stub, Message
         DRM_ERR_LOG("GenerateMediaKeyRequest Write licenseId.size failed.");
         return IPC_STUB_WRITE_PARCEL_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of licenseId is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR, "The size of licenseId is too large.");
     if (licenseId.size() != 0) {
         if (!reply.WriteBuffer(licenseId.data(), licenseId.size())) {
             DRM_ERR_LOG("GenerateMediaKeyRequest write licenseId failed.");
@@ -195,16 +195,16 @@ static int32_t ProcessMediaKeyResponse(MediaKeySessionServiceStub *stub, Message
     return ret;
 }
 
-static int32_t ProcessOfflineReleaseRequest(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+static int32_t ProcessOfflineReleaseRequest(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessOfflineReleaseRequest enter.");
     std::vector<uint8_t> licenseId;
     int32_t licenseIdSize = data.ReadInt32();
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseIdSize < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of licenseId is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseIdSize < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR, "The size of licenseId is too large.");
     if (licenseIdSize != 0) {
-        const uint8_t *licenseIdBuf = static_cast<const uint8_t *>(data.ReadUnpadBuffer(licenseIdSize));
+        const uint8_t* licenseIdBuf = static_cast<const uint8_t*>(data.ReadUnpadBuffer(licenseIdSize));
         if (licenseIdBuf == nullptr) {
             DRM_ERR_LOG("ProcessOfflineReleaseRequest read licenseId failed.");
             return IPC_STUB_WRITE_PARCEL_ERR;
@@ -218,8 +218,8 @@ static int32_t ProcessOfflineReleaseRequest(MediaKeySessionServiceStub *stub, Me
         DRM_ERR_LOG("Write releaseRequest.size failed.");
         return IPC_STUB_WRITE_PARCEL_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(releaseRequest.size() < REQUEST_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of releaseRequest is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        releaseRequest.size() < REQUEST_MAX_LEN, DRM_MEMORY_ERROR, "The size of releaseRequest is too large.");
     if (releaseRequest.size() != 0) {
         if (!reply.WriteBuffer(releaseRequest.data(), releaseRequest.size())) {
             DRM_ERR_LOG("ProcessOfflineReleaseRequest Write licenseId failed.");
@@ -229,15 +229,15 @@ static int32_t ProcessOfflineReleaseRequest(MediaKeySessionServiceStub *stub, Me
     return ret;
 }
 
-static int32_t ProcessOfflineReleaseResponse(MediaKeySessionServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+static int32_t ProcessOfflineReleaseResponse(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessOfflineReleaseResponse enter.");
     int32_t licenseIdSize = data.ReadInt32();
     std::vector<uint8_t> licenseId;
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseIdSize < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of licenseId is too large.");
-    const uint8_t *licenseIdBuf = static_cast<const uint8_t *>(data.ReadUnpadBuffer(licenseIdSize));
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseIdSize < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR, "The size of licenseId is too large.");
+    const uint8_t* licenseIdBuf = static_cast<const uint8_t*>(data.ReadUnpadBuffer(licenseIdSize));
     if (licenseIdBuf == nullptr) {
         DRM_ERR_LOG("ProcessOfflineReleaseResponse read licenseId failed.");
         return IPC_STUB_WRITE_PARCEL_ERR;
@@ -245,10 +245,10 @@ static int32_t ProcessOfflineReleaseResponse(MediaKeySessionServiceStub *stub, M
     licenseId.assign(licenseIdBuf, licenseIdBuf + licenseIdSize);
     std::vector<uint8_t> response;
     int32_t responseSize = data.ReadInt32();
-    DRM_CHECK_AND_RETURN_RET_LOG(responseSize < RESPONSE_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of response is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        responseSize < RESPONSE_MAX_LEN, DRM_MEMORY_ERROR, "The size of response is too large.");
     if (responseSize != 0) {
-        const uint8_t *responseBuf = static_cast<const uint8_t *>(data.ReadUnpadBuffer(responseSize));
+        const uint8_t* responseBuf = static_cast<const uint8_t*>(data.ReadUnpadBuffer(responseSize));
         if (responseBuf == nullptr) {
             DRM_ERR_LOG("ProcessOfflineReleaseResponse read response failed.");
             return IPC_STUB_WRITE_PARCEL_ERR;
@@ -260,8 +260,8 @@ static int32_t ProcessOfflineReleaseResponse(MediaKeySessionServiceStub *stub, M
     return ret;
 }
 
-static int32_t ProcessCheckMediaKeyStatus(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+static int32_t ProcessCheckMediaKeyStatus(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessCheckMediaKeyStatus enter.");
     std::map<std::string, std::string> licenseStatus;
@@ -276,16 +276,16 @@ static int32_t ProcessCheckMediaKeyStatus(MediaKeySessionServiceStub *stub, Mess
     return ret;
 }
 
-static int32_t ProcessRestoreOfflineMediaKey(MediaKeySessionServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+static int32_t ProcessRestoreOfflineMediaKey(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessRestoreOfflineMediaKey enter.");
     std::vector<uint8_t> licenseId;
     int32_t licenseIdSize = data.ReadInt32();
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseIdSize < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of licenseId is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseIdSize < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR, "The size of licenseId is too large.");
     if (licenseIdSize != 0) {
-        const uint8_t *licenseIdBuf = static_cast<const uint8_t *>(data.ReadUnpadBuffer(licenseIdSize));
+        const uint8_t* licenseIdBuf = static_cast<const uint8_t*>(data.ReadUnpadBuffer(licenseIdSize));
         if (licenseIdBuf == nullptr) {
             DRM_ERR_LOG("ProcessRestoreOfflineMediaKey read licenseId failed.");
             return IPC_STUB_WRITE_PARCEL_ERR;
@@ -297,8 +297,8 @@ static int32_t ProcessRestoreOfflineMediaKey(MediaKeySessionServiceStub *stub, M
     return ret;
 }
 
-static int32_t ProcessClearMediaKeys(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+static int32_t ProcessClearMediaKeys(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessClearMediaKeys enter.");
     int32_t ret = stub->ClearMediaKeys();
@@ -306,8 +306,8 @@ static int32_t ProcessClearMediaKeys(MediaKeySessionServiceStub *stub, MessagePa
     return ret;
 }
 
-static int32_t ProcessSetCallback(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+static int32_t ProcessSetCallback(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessSetCallback enter.");
     auto remoteObject = data.ReadRemoteObject();
@@ -325,8 +325,8 @@ static int32_t ProcessSetCallback(MediaKeySessionServiceStub *stub, MessageParce
     return ret;
 }
 
-static int32_t ProcessRequireSecureDecoder(MediaKeySessionServiceStub *stub, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+static int32_t ProcessRequireSecureDecoder(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessRequireSecureDecoder enter.");
     std::string mimeType = data.ReadString();
@@ -342,7 +342,7 @@ void MediaKeySessionServiceStub::MediaKeySessionClientDied(pid_t pid)
     DRM_ERR_LOG("MediaKeySession client has died, pid:%{public}d", pid);
 }
 
-int32_t MediaKeySessionServiceStub::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t MediaKeySessionServiceStub::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     std::lock_guard<std::recursive_mutex> lock(drmSessionStubMutex_);
     pid_t pid = IPCSkeleton::GetCallingPid();
@@ -355,13 +355,10 @@ int32_t MediaKeySessionServiceStub::SetListenerObject(const sptr<IRemoteObject> 
 
     DRM_CHECK_AND_RETURN_RET_LOG(object != nullptr, DRM_MEMORY_ERROR, "set listener object is nullptr");
     sptr<IDrmListener> clientListener_ = iface_cast<IDrmListener>(object);
-    DRM_CHECK_AND_RETURN_RET_LOG(
-        clientListener_ != nullptr, DRM_MEMORY_ERROR, "failed to convert IDrmListener");
+    DRM_CHECK_AND_RETURN_RET_LOG(clientListener_ != nullptr, DRM_MEMORY_ERROR, "failed to convert IDrmListener");
     deathRecipient_ = new (std::nothrow) DrmDeathRecipient(pid);
     DRM_CHECK_AND_RETURN_RET_LOG(deathRecipient_ != nullptr, DRM_MEMORY_ERROR, "failed to new DrmDeathRecipient");
-    deathRecipient_->SetNotifyCb([this] (pid_t pid) {
-        this->MediaKeySessionClientDied(pid);
-    });
+    deathRecipient_->SetNotifyCb([this](pid_t pid) { this->MediaKeySessionClientDied(pid); });
     if (clientListener_->AsObject() != nullptr) {
         (void)clientListener_->AsObject()->AddDeathRecipient(deathRecipient_);
     }
@@ -369,20 +366,19 @@ int32_t MediaKeySessionServiceStub::SetListenerObject(const sptr<IRemoteObject> 
     return DRM_OK;
 }
 
-static int32_t ProcessSetListenerObject(MediaKeySessionServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+static int32_t ProcessSetListenerObject(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessSetListenerObject.");
     (void)reply;
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     int32_t ret = stub->SetListenerObject(object);
-    DRM_CHECK_AND_RETURN_RET_LOG(ret == DRM_OK, ret,
-        "ProcessSetListenerObject faild, errCode:%{public}d", ret);
+    DRM_CHECK_AND_RETURN_RET_LOG(ret == DRM_OK, ret, "ProcessSetListenerObject faild, errCode:%{public}d", ret);
     return ret;
 }
 
-static int32_t ProcessGetContentProtectionLevel(MediaKeySessionServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+static int32_t ProcessGetContentProtectionLevel(
+    MediaKeySessionServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessGetContentProtectionLevel enter.");
     IMediaKeySessionService::ContentProtectionLevel securityLevel =
@@ -396,21 +392,20 @@ static int32_t ProcessGetContentProtectionLevel(MediaKeySessionServiceStub *stub
     return ret;
 }
 
-int32_t MediaKeySessionServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int32_t MediaKeySessionServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("OnRemoteRequest enter.");
     int32_t ret = DRM_ERROR;
     DRM_DEBUG_LOG("OnRemoteRequest, cmd = %{public}u", code);
     DRM_DEBUG_LOG("0x%{public}06" PRIXPTR " is keySessionServiceStub", FAKE_POINTER(this));
 
-    DRM_CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(), ret,
-        "ReadInterfaceToken failed.");
+    DRM_CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(), ret, "ReadInterfaceToken failed.");
 
     DRM_CHECK_AND_RETURN_RET_LOG((code >= GET_MEDIA_DECRYPT_MODULE) && (code <= MEDIA_KEY_SESSION_GETSECURITYLEVEL),
         IPCObjectStub::OnRemoteRequest(code, data, reply, option),
         "code not match, need check MediaKeySessionServiceStub");
     return g_mediaKeySessionServiceStubRequestProcessFunc[code].processFunc(this, data, reply, option);
 }
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS

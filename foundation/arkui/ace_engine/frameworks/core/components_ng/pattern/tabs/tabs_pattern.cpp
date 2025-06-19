@@ -88,7 +88,8 @@ void TabsPattern::SetOnChangeEvent(std::function<void(const BaseEventInfo*)>&& e
                 [currentIndex, jsEvent]() {
                     TabContentChangeEvent eventInfo(currentIndex);
                     jsEvent(&eventInfo);
-                }, true);
+                },
+                true);
         }
     });
 
@@ -115,8 +116,8 @@ void TabsPattern::FireTabContentStateCallback(int32_t oldIndex, int32_t nextInde
     if (oldTabContent) {
         std::string oldTabContentId = oldTabContent->GetInspectorId().value_or("");
         int32_t oldTabContentUniqueId = oldTabContent->GetId();
-        TabContentInfo oldTabContentInfo(oldTabContentId, oldTabContentUniqueId, TabContentState::ON_HIDE, oldIndex,
-            id, uniqueId);
+        TabContentInfo oldTabContentInfo(
+            oldTabContentId, oldTabContentUniqueId, TabContentState::ON_HIDE, oldIndex, id, uniqueId);
         UIObserverHandler::GetInstance().NotifyTabContentStateUpdate(oldTabContentInfo);
     }
 
@@ -124,8 +125,8 @@ void TabsPattern::FireTabContentStateCallback(int32_t oldIndex, int32_t nextInde
     if (nextTabContent) {
         std::string nextTabContentId = nextTabContent->GetInspectorId().value_or("");
         int32_t nextTabContentUniqueId = nextTabContent->GetId();
-        TabContentInfo nextTabContentInfo(nextTabContentId, nextTabContentUniqueId, TabContentState::ON_SHOW, nextIndex,
-            id, uniqueId);
+        TabContentInfo nextTabContentInfo(
+            nextTabContentId, nextTabContentUniqueId, TabContentState::ON_SHOW, nextIndex, id, uniqueId);
         UIObserverHandler::GetInstance().NotifyTabContentStateUpdate(nextTabContentInfo);
     }
 }
@@ -427,9 +428,9 @@ WeakPtr<FocusHub> TabsPattern::GetNextFocusNode(FocusStep step, const WeakPtr<Fo
 
     if (curFocusNode->GetFrameName() == V2::TAB_BAR_ETS_TAG &&
         ((tabBarPosition == BarPosition::START && axis == Axis::HORIZONTAL && step == FocusStep::DOWN) ||
-        (tabBarPosition == BarPosition::START && axis == Axis::VERTICAL && step == FocusStep::RIGHT) ||
-        (tabBarPosition == BarPosition::END && axis == Axis::HORIZONTAL && step == FocusStep::UP) ||
-        (tabBarPosition == BarPosition::END && axis == Axis::VERTICAL && step == FocusStep::LEFT))) {
+            (tabBarPosition == BarPosition::START && axis == Axis::VERTICAL && step == FocusStep::RIGHT) ||
+            (tabBarPosition == BarPosition::END && axis == Axis::HORIZONTAL && step == FocusStep::UP) ||
+            (tabBarPosition == BarPosition::END && axis == Axis::VERTICAL && step == FocusStep::LEFT))) {
         return AceType::WeakClaim(AceType::RawPtr(swiperFocusNode));
     }
     if (curFocusNode->GetFrameName() == V2::SWIPER_ETS_TAG) {

@@ -50,14 +50,14 @@ void RosenRenderShadow::Paint(RenderContext& context, const Offset& offset)
     if (isNeedClip_) {
 #ifndef USE_ROSEN_DRAWING
         canvas->clipRect(SkRect::MakeXYWH(clipRect_.GetOffset().GetX() - NormalizeToPx(SHADOW_OFFSET) / 2,
-            clipRect_.GetOffset().GetY(), clipRect_.Width() + NormalizeToPx(SHADOW_OFFSET),
-            clipRect_.Height() + NormalizeToPx(SHADOW_OFFSET)), true);
+                             clipRect_.GetOffset().GetY(), clipRect_.Width() + NormalizeToPx(SHADOW_OFFSET),
+                             clipRect_.Height() + NormalizeToPx(SHADOW_OFFSET)),
+            true);
 #else
-        canvas->ClipRect(RSRect(
-            clipRect_.GetOffset().GetX() - NormalizeToPx(SHADOW_OFFSET) / 2,
-            clipRect_.GetOffset().GetY(),
-            clipRect_.Width() + NormalizeToPx(SHADOW_OFFSET) / 2 + clipRect_.GetOffset().GetX(),
-            clipRect_.Height() + NormalizeToPx(SHADOW_OFFSET) + clipRect_.GetOffset().GetY()),
+        canvas->ClipRect(
+            RSRect(clipRect_.GetOffset().GetX() - NormalizeToPx(SHADOW_OFFSET) / 2, clipRect_.GetOffset().GetY(),
+                clipRect_.Width() + NormalizeToPx(SHADOW_OFFSET) / 2 + clipRect_.GetOffset().GetX(),
+                clipRect_.Height() + NormalizeToPx(SHADOW_OFFSET) + clipRect_.GetOffset().GetY()),
             RSClipOp::INTERSECT, true);
 #endif
     }
@@ -81,15 +81,13 @@ void RosenRenderShadow::Paint(RenderContext& context, const Offset& offset)
     pen.SetColor(RSColor::ColorQuadSetARGB(SHADOW_COLOR_ALPHA, 0, 0, 0));
     brush.SetColor(RSColor::ColorQuadSetARGB(SHADOW_COLOR_ALPHA, 0, 0, 0));
     RSFilter filter;
-    filter.SetMaskFilter(
-        RSMaskFilter::CreateBlurMaskFilter(RSBlurType::NORMAL, SHADOW_BLUR_RADIUS));
+    filter.SetMaskFilter(RSMaskFilter::CreateBlurMaskFilter(RSBlurType::NORMAL, SHADOW_BLUR_RADIUS));
     pen.SetFilter(filter);
     brush.SetFilter(filter);
-    RSRect rect(
-        offset_.GetX(), offset_.GetY(), offset_.GetX() + rrect_.Width(), offset_.GetY() + rrect_.Height());
+    RSRect rect(offset_.GetX(), offset_.GetY(), offset_.GetX() + rrect_.Width(), offset_.GetY() + rrect_.Height());
     canvas->ClipRoundRect(RSRoundRect(rect, radiusX, radiusY), RSClipOp::DIFFERENCE, true);
-    rect = RSRect(offset_.GetX(), offset_.GetY() + NormalizeToPx(SHADOW_OFFSET),
-        rrect_.Width() + offset_.GetX(), rrect_.Height() +  offset_.GetY() + NormalizeToPx(SHADOW_OFFSET));
+    rect = RSRect(offset_.GetX(), offset_.GetY() + NormalizeToPx(SHADOW_OFFSET), rrect_.Width() + offset_.GetX(),
+        rrect_.Height() + offset_.GetY() + NormalizeToPx(SHADOW_OFFSET));
     canvas->AttachPen(pen);
     canvas->AttachBrush(brush);
     canvas->DrawRoundRect(RSRoundRect(rect, radiusX, radiusY));

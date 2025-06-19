@@ -36,21 +36,21 @@ public:
     ~AudioParamParser();
 
     bool LoadConfiguration(
-        std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>> &audioParameterKeys);
+        std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>>& audioParameterKeys);
 
 private:
-    bool ParseInternal(xmlNode *node,
-        std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>> &audioParameterKeys);
-    void ParseMainKeys(xmlNode *node,
-        std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>> &audioParameterKeys);
-    void ParseMainKey(xmlNode *node,
-        std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>> &audioParameterKeys);
-    void ParseSubKeys(xmlNode *node, std::string &className,
-        std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>> &audioParameterKeys);
+    bool ParseInternal(xmlNode* node,
+        std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>>& audioParameterKeys);
+    void ParseMainKeys(xmlNode* node,
+        std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>>& audioParameterKeys);
+    void ParseMainKey(xmlNode* node,
+        std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>>& audioParameterKeys);
+    void ParseSubKeys(xmlNode* node, std::string& className,
+        std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>>& audioParameterKeys);
 
-    std::string ExtractPropertyValue(const std::string &propName, xmlNode &node);
+    std::string ExtractPropertyValue(const std::string& propName, xmlNode& node);
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 
 #endif // AUDIO_PARAM_PARSER_H

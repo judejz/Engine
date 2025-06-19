@@ -39,7 +39,7 @@ public:
 
     void Wait(ScopedLock& lock) noexcept;
 
-    template <typename Predicate>
+    template<typename Predicate>
     void Wait(ScopedLock& lock, Predicate pred) noexcept
     {
         while (!pred()) {
@@ -49,13 +49,13 @@ public:
 
     bool WaitFor(ScopedLock& lock, int timeoutMs);
 
-    template <typename Predicate>
+    template<typename Predicate>
     bool WaitFor(ScopedLock& lock, int timeoutMs, Predicate pred)
     {
         if (timeoutMs < 0) {
             return false;
         }
-        struct timespec timeout = {0, 0};
+        struct timespec timeout = { 0, 0 };
 #ifdef USING_CLOCK_REALTIME
         clock_gettime(CLOCK_REALTIME, &timeout);
 #else
@@ -65,8 +65,7 @@ public:
         timeout.tv_nsec += (timeoutMs % 1000) * 1000000; // 1000 1000000
         int status = 0;
         while (!pred() && (status == 0)) {
-            status = pthread_cond_timedwait(&cond_, &(lock.mutex_->nativeHandle_),
-                                            &timeout);
+            status = pthread_cond_timedwait(&cond_, &(lock.mutex_->nativeHandle_), &timeout);
             if (status == ETIMEDOUT) {
                 return pred();
             }
@@ -76,7 +75,7 @@ public:
 
 private:
     bool condInited_;
-    pthread_cond_t cond_{};
+    pthread_cond_t cond_ {};
 };
 } // namespace OSAL
 } // namespace Media

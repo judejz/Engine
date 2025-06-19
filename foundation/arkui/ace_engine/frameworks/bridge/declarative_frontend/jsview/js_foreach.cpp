@@ -25,7 +25,6 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/common/container.h"
 
-
 namespace OHOS::Ace {
 ForEachModel* ForEachModel::GetInstance()
 {
@@ -85,8 +84,7 @@ void JSForEach::Create(const JSCallbackInfo& info)
         jsForEachFunction = AceType::MakeRefPtr<JsForEachFunction>(jsArray, JSRef<JSFunc>::Cast(jsViewMapperFunc));
     }
 
-    OHOS::Ace::ForEachFunc forEachFunc = {
-        [jsForEachFunction]() { return jsForEachFunction->ExecuteIdentityMapper(); },
+    OHOS::Ace::ForEachFunc forEachFunc = { [jsForEachFunction]() { return jsForEachFunction->ExecuteIdentityMapper(); },
         [jsForEachFunction](int32_t index) { jsForEachFunction->ExecuteBuilderForIndex(index); } };
     ForEachModel::GetInstance()->Create(info[0]->ToString(), forEachFunc);
 }
@@ -119,7 +117,7 @@ void JSForEach::GetIdArray(const JSCallbackInfo& info)
         return;
     }
     const auto elmtId = info[0]->ToNumber<int32_t>();
-    std::list<std::string> idList =  ForEachModel::GetInstance()->GetCurrentIdList(elmtId);
+    std::list<std::string> idList = ForEachModel::GetInstance()->GetCurrentIdList(elmtId);
 
     size_t index = 0;
     for (const auto& id : idList) {
@@ -140,8 +138,8 @@ void JSForEach::GetIdArray(const JSCallbackInfo& info)
 void JSForEach::SetIdArray(const JSCallbackInfo& info)
 {
     if (info.Length() != PARAM_ID_ARRAY_LENGTH || !info[PARAM_ELMT_ID]->IsNumber() ||
-        !info[PARAM_JS_ARRAY]->IsArray() || !info[PARAM_DIFF_ID]->IsArray() ||
-        !info[PARAM_DUPLICATE_ID]->IsArray() || !info[PARAM_DELETE_ID]->IsArray()) {
+        !info[PARAM_JS_ARRAY]->IsArray() || !info[PARAM_DIFF_ID]->IsArray() || !info[PARAM_DUPLICATE_ID]->IsArray() ||
+        !info[PARAM_DELETE_ID]->IsArray()) {
         TAG_LOGW(AceLogTag::ACE_FOREACH, "Invalid arguments for ForEach.SetIdArray");
         return;
     }
@@ -224,11 +222,11 @@ void JSForEach::CreateNewChildFinish(const JSCallbackInfo& info)
 void JSForEach::OnMove(const JSCallbackInfo& info)
 {
     if (info[0]->IsFunction()) {
-        auto onMove = [execCtx = info.GetExecutionContext(), func = JSRef<JSFunc>::Cast(info[0])]
-            (int32_t from, int32_t to) {
-                auto params = ConvertToJSValues(from, to);
-                func->Call(JSRef<JSObject>(), params.size(), params.data());
-            };
+        auto onMove = [execCtx = info.GetExecutionContext(), func = JSRef<JSFunc>::Cast(info[0])](
+                          int32_t from, int32_t to) {
+            auto params = ConvertToJSValues(from, to);
+            func->Call(JSRef<JSObject>(), params.size(), params.data());
+        };
         ForEachModel::GetInstance()->OnMove(std::move(onMove));
     } else {
         ForEachModel::GetInstance()->OnMove(nullptr);

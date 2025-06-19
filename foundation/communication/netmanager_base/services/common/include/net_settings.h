@@ -27,7 +27,7 @@ class NetSettings {
 public:
     NetSettings();
     ~NetSettings();
-    static NetSettings &GetInstance();
+    static NetSettings& GetInstance();
 
 public:
     bool IsUidForeground(uint32_t uid);

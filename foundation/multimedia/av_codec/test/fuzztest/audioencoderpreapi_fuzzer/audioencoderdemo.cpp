@@ -35,66 +35,66 @@ using namespace std;
 namespace OHOS {
 namespace MediaAVCodec {
 namespace AudioEncDemoAuto {
-    constexpr uint32_t CHANNEL_COUNT = 2;
-    constexpr uint32_t SAMPLE_RATE = 48000;
-    constexpr uint32_t SAMPLE_RATE_8000 = 8000;
-    constexpr uint32_t BIT_RATE_64000 = 64000;
-    constexpr int32_t CHANNEL_COUNT1 = 1;
-    constexpr uint32_t DEFAULT_AAC_TYPE = 1;
-    constexpr int32_t BIT_PER_CODE_COUNT = 16;
-    constexpr int32_t COMPLEXITY_COUNT = 10;
-    constexpr int32_t CHANNEL_1 = 1;
-    constexpr int32_t CHANNEL_2 = 2;
-    constexpr int32_t CHANNEL_3 = 3;
-    constexpr int32_t CHANNEL_4 = 4;
-    constexpr int32_t CHANNEL_5 = 5;
-    constexpr int32_t CHANNEL_6 = 6;
-    constexpr int32_t CHANNEL_7 = 7;
-    constexpr int32_t CHANNEL_8 = 8;
+constexpr uint32_t CHANNEL_COUNT = 2;
+constexpr uint32_t SAMPLE_RATE = 48000;
+constexpr uint32_t SAMPLE_RATE_8000 = 8000;
+constexpr uint32_t BIT_RATE_64000 = 64000;
+constexpr int32_t CHANNEL_COUNT1 = 1;
+constexpr uint32_t DEFAULT_AAC_TYPE = 1;
+constexpr int32_t BIT_PER_CODE_COUNT = 16;
+constexpr int32_t COMPLEXITY_COUNT = 10;
+constexpr int32_t CHANNEL_1 = 1;
+constexpr int32_t CHANNEL_2 = 2;
+constexpr int32_t CHANNEL_3 = 3;
+constexpr int32_t CHANNEL_4 = 4;
+constexpr int32_t CHANNEL_5 = 5;
+constexpr int32_t CHANNEL_6 = 6;
+constexpr int32_t CHANNEL_7 = 7;
+constexpr int32_t CHANNEL_8 = 8;
 
-    void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
-    {
-        (void)codec;
-        (void)errorCode;
-        (void)userData;
-    }
-
-    void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
-    {
-        (void)codec;
-        (void)format;
-        (void)userData;
-        cout << "OnOutputFormatChanged received" << endl;
-    }
-
-    void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
-    {
-        (void)codec;
-        AEncSignal* signal = static_cast<AEncSignal*>(userData);
-        unique_lock<mutex> lock(signal->inMutex_);
-        signal->inQueue_.push(index);
-        signal->inBufferQueue_.push(data);
-        signal->inCond_.notify_all();
-    }
-
-    void OnOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr,
-        void* userData)
-    {
-        (void)codec;
-        AEncSignal* signal = static_cast<AEncSignal*>(userData);
-        unique_lock<mutex> lock(signal->outMutex_);
-        signal->outQueue_.push(index);
-        signal->outBufferQueue_.push(data);
-        if (attr) {
-            signal->attrQueue_.push(*attr);
-        } else {
-            cout << "OnOutputBufferAvailable, attr is nullptr!" << endl;
-        }
-        signal->outCond_.notify_all();
-    }
+void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
+{
+    (void)codec;
+    (void)errorCode;
+    (void)userData;
 }
+
+void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
+{
+    (void)codec;
+    (void)format;
+    (void)userData;
+    cout << "OnOutputFormatChanged received" << endl;
 }
+
+void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
+{
+    (void)codec;
+    AEncSignal* signal = static_cast<AEncSignal*>(userData);
+    unique_lock<mutex> lock(signal->inMutex_);
+    signal->inQueue_.push(index);
+    signal->inBufferQueue_.push(data);
+    signal->inCond_.notify_all();
 }
+
+void OnOutputBufferAvailable(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
+{
+    (void)codec;
+    AEncSignal* signal = static_cast<AEncSignal*>(userData);
+    unique_lock<mutex> lock(signal->outMutex_);
+    signal->outQueue_.push(index);
+    signal->outBufferQueue_.push(data);
+    if (attr) {
+        signal->attrQueue_.push(*attr);
+    } else {
+        cout << "OnOutputBufferAvailable, attr is nullptr!" << endl;
+    }
+    signal->outCond_.notify_all();
+}
+} // namespace AudioEncDemoAuto
+} // namespace MediaAVCodec
+} // namespace OHOS
 
 static uint64_t GetChannelLayout(int32_t channel)
 {
@@ -179,7 +179,7 @@ OH_AVErrCode AEncDemoAuto::Stop(OH_AVCodec* codec)
 OH_AVErrCode AEncDemoAuto::Flush(OH_AVCodec* codec)
 {
     OH_AVErrCode ret = OH_AudioEncoder_Flush(codec);
-    std::cout << "Flush ret:"<< ret <<endl;
+    std::cout << "Flush ret:" << ret << endl;
     ClearQueue();
     return ret;
 }
@@ -289,7 +289,7 @@ bool AEncDemoAuto::InitFile(string inputFile)
     return true;
 }
 
-bool AEncDemoAuto::RunCase(const uint8_t *data, size_t size)
+bool AEncDemoAuto::RunCase(const uint8_t* data, size_t size)
 {
     std::string codecdata(reinterpret_cast<const char*>(data), size);
     inputdata = codecdata;
@@ -318,8 +318,8 @@ bool AEncDemoAuto::RunCase(const uint8_t *data, size_t size)
     }
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), channelCount);
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), sampleRate);
-    OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-        AudioSampleFormat::SAMPLE_S16LE);
+    OH_AVFormat_SetIntValue(
+        format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), AudioSampleFormat::SAMPLE_S16LE);
 
     DEMO_CHECK_AND_RETURN_RET_LOG(Configure(format) == AVCS_ERR_OK, false, "Fatal: Configure fail");
     DEMO_CHECK_AND_RETURN_RET_LOG(Start() == AVCS_ERR_OK, false, "Fatal: Start fail");
@@ -331,14 +331,13 @@ bool AEncDemoAuto::RunCase(const uint8_t *data, size_t size)
 
     auto end = chrono::steady_clock::now();
     std::cout << "Encode finished, time = " << std::chrono::duration_cast<chrono::milliseconds>(end - start).count()
-        << " ms" << std::endl;
+              << " ms" << std::endl;
     DEMO_CHECK_AND_RETURN_RET_LOG(Stop() == AVCS_ERR_OK, false, "Fatal: Stop fail");
     DEMO_CHECK_AND_RETURN_RET_LOG(Release() == AVCS_ERR_OK, false, "Fatal: Release fail");
     OH_AVFormat_Destroy(format);
     sleep(1);
     return true;
 }
-
 
 AEncDemoAuto::AEncDemoAuto()
 {
@@ -348,7 +347,6 @@ AEncDemoAuto::AEncDemoAuto()
     format_ = nullptr;
     audioType_ = TYPE_OPUS;
 }
-
 
 AEncDemoAuto::~AEncDemoAuto()
 {
@@ -499,7 +497,7 @@ int32_t AEncDemoAuto::Release()
         ClearQueue();
         delete signal_;
         signal_ = nullptr;
-        std::cout << "signal_Release" <<endl;
+        std::cout << "signal_Release" << endl;
     }
     int32_t ret = OH_AudioEncoder_Destroy(audioEnc_);
     audioEnc_ = nullptr;
@@ -519,7 +517,7 @@ void AEncDemoAuto::HandleInputEOS(const uint32_t index)
     info.pts = 0;
     info.flags = AVCODEC_BUFFER_FLAGS_EOS;
     OH_AVErrCode ret = OH_AudioEncoder_PushInputData(audioEnc_, index, info);
-    std::cout << "HandleInputEOS->ret:"<< ret <<endl;
+    std::cout << "HandleInputEOS->ret:" << ret << endl;
     signal_->inBufferQueue_.pop();
     signal_->inQueue_.pop();
 }
@@ -545,7 +543,6 @@ int32_t AEncDemoAuto::HandleNormalInput(const uint32_t& index, const int64_t pts
     return ret;
 }
 
-
 void AEncDemoAuto::InputFunc()
 {
     int64_t pts = 0;
@@ -570,7 +567,7 @@ void AEncDemoAuto::InputFunc()
         uint32_t index = signal_->inQueue_.front();
         auto buffer = signal_->inBufferQueue_.front();
         DEMO_CHECK_AND_BREAK_LOG(buffer != nullptr, "Fatal: GetInputBuffer fail");
-        strncpy_s((char *)OH_AVMemory_GetAddr(buffer), currentSize, inputdata.c_str(), currentSize);
+        strncpy_s((char*)OH_AVMemory_GetAddr(buffer), currentSize, inputdata.c_str(), currentSize);
         if (isFirstFrame_ == false || currentSize <= 0) {
             HandleInputEOS(index);
             std::cout << "end buffer\n";
@@ -579,7 +576,7 @@ void AEncDemoAuto::InputFunc()
         }
         int32_t ret = HandleNormalInput(index, pts, frameBytes);
         if (ret != AVCS_ERR_OK) {
-            cout << "Fatal, exit:" <<ret << endl;
+            cout << "Fatal, exit:" << ret << endl;
             isRunning_.store(false);
             break;
         }

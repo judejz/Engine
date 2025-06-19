@@ -26,20 +26,19 @@
 #include "result_set.h"
 #include "sqlite_utils.h"
 
-
 namespace OHOS {
 namespace NativeRdb {
 using namespace OHOS::Rdb;
 void RowEntity::Put(const std::string& name, int32_t index, ValueObject&& value)
 {
     if (index < 0 || index >= static_cast<int>(indexs_.size())) {
-        return ;
+        return;
     }
     auto it = values_.emplace(name, std::move(value));
     indexs_[index] = it.first;
 }
 
-ValueObject RowEntity::Get(const std::string &name) const
+ValueObject RowEntity::Get(const std::string& name) const
 {
     auto it = values_.find(name);
     if (it == values_.end()) {
@@ -56,7 +55,7 @@ ValueObject RowEntity::Get(int index) const
     return indexs_[index]->second;
 }
 
-const std::map<std::string, ValueObject> &RowEntity::Get() const
+const std::map<std::string, ValueObject>& RowEntity::Get() const
 {
     return values_;
 }
@@ -74,9 +73,7 @@ void RowEntity::Clear(int32_t size)
     indexs_.resize(size);
 }
 
-AbsResultSet::AbsResultSet() : rowPos_(INIT_POS), isClosed_(false), lastErr_(E_OK)
-{
-}
+AbsResultSet::AbsResultSet() : rowPos_(INIT_POS), isClosed_(false), lastErr_(E_OK) {}
 
 AbsResultSet::~AbsResultSet()
 {
@@ -84,7 +81,7 @@ AbsResultSet::~AbsResultSet()
     isClosed_ = true;
 }
 
-int AbsResultSet::GetRowCount(int &count)
+int AbsResultSet::GetRowCount(int& count)
 {
     count = rowCount_;
     if (lastErr_ != E_OK) {
@@ -103,7 +100,7 @@ int AbsResultSet::GetRowCount(int &count)
     return E_OK;
 }
 
-int AbsResultSet::GetAllColumnNames(std::vector<std::string> &columnNames)
+int AbsResultSet::GetAllColumnNames(std::vector<std::string>& columnNames)
 {
     int errCode = E_OK;
     if (columnCount_ < 0) {
@@ -114,7 +111,7 @@ int AbsResultSet::GetAllColumnNames(std::vector<std::string> &columnNames)
         return errCode;
     }
     columnNames.resize(columnCount_);
-    for (auto &[name, index] : columnMap_) {
+    for (auto& [name, index] : columnMap_) {
         if (index > columnCount_) {
             continue;
         }
@@ -141,7 +138,7 @@ int AbsResultSet::InitColumnNames()
     }
 
     for (size_t i = 0; i < names.size(); ++i) {
-        columnMap_.insert(std::pair{names[i], i});
+        columnMap_.insert(std::pair { names[i], i });
     }
     columnCount_ = static_cast<int>(names.size());
     return E_OK;
@@ -165,7 +162,7 @@ int AbsResultSet::GetBlob(int columnIndex, std::vector<uint8_t>& blob)
     return E_OK;
 }
 
-int AbsResultSet::GetString(int columnIndex, std::string &value)
+int AbsResultSet::GetString(int columnIndex, std::string& value)
 {
     ValueObject object;
     int errorCode = Get(columnIndex, object);
@@ -182,7 +179,7 @@ int AbsResultSet::GetString(int columnIndex, std::string &value)
     return E_OK;
 }
 
-int AbsResultSet::GetInt(int columnIndex, int &value)
+int AbsResultSet::GetInt(int columnIndex, int& value)
 {
     int64_t temp = 0;
     int errCode = GetLong(columnIndex, temp);
@@ -227,7 +224,7 @@ int AbsResultSet::GetDouble(int columnIndex, double& value)
     return E_OK;
 }
 
-int AbsResultSet::IsColumnNull(int columnIndex, bool &isNull)
+int AbsResultSet::IsColumnNull(int columnIndex, bool& isNull)
 {
     if (lastErr_ != E_OK) {
         return lastErr_;
@@ -242,7 +239,7 @@ int AbsResultSet::IsColumnNull(int columnIndex, bool &isNull)
     return E_OK;
 }
 
-int AbsResultSet::GetRow(RowEntity &rowEntity)
+int AbsResultSet::GetRow(RowEntity& rowEntity)
 {
     int errCode = E_OK;
     if (columnCount_ < 0) {
@@ -253,7 +250,7 @@ int AbsResultSet::GetRow(RowEntity &rowEntity)
         return errCode;
     }
     rowEntity.Clear(columnCount_);
-    for (auto &[name, index] : columnMap_) {
+    for (auto& [name, index] : columnMap_) {
         ValueObject value;
         auto ret = Get(index, value);
         if (ret != E_OK) {
@@ -270,12 +267,12 @@ int AbsResultSet::GoToRow(int position)
     return E_OK;
 }
 
-int AbsResultSet::GetColumnType(int columnIndex, ColumnType &columnType)
+int AbsResultSet::GetColumnType(int columnIndex, ColumnType& columnType)
 {
     return E_OK;
 }
 
-int AbsResultSet::GetRowIndex(int &position) const
+int AbsResultSet::GetRowIndex(int& position) const
 {
     position = rowPos_;
     return E_OK;
@@ -316,13 +313,13 @@ int AbsResultSet::GoToPreviousRow()
     return GoToRow(rowPos_ - 1);
 }
 
-int AbsResultSet::IsAtFirstRow(bool &result) const
+int AbsResultSet::IsAtFirstRow(bool& result) const
 {
     result = (rowPos_ == 0);
     return E_OK;
 }
 
-int AbsResultSet::IsAtLastRow(bool &result)
+int AbsResultSet::IsAtLastRow(bool& result)
 {
     int rowCnt = 0;
     int ret = GetRowCount(rowCnt);
@@ -334,7 +331,7 @@ int AbsResultSet::IsAtLastRow(bool &result)
     return E_OK;
 }
 
-int AbsResultSet::IsStarted(bool &result) const
+int AbsResultSet::IsStarted(bool& result) const
 {
     result = (rowPos_ != INIT_POS);
     return E_OK;
@@ -351,14 +348,14 @@ std::pair<int, bool> AbsResultSet::IsEnded()
     return { E_OK, (rowCnt == 0) || (rowPos_ == rowCnt) };
 }
 
-int AbsResultSet::IsEnded(bool &result)
+int AbsResultSet::IsEnded(bool& result)
 {
     int res = E_OK;
     std::tie(res, result) = IsEnded();
     return res;
 }
 
-int AbsResultSet::GetColumnCount(int &count)
+int AbsResultSet::GetColumnCount(int& count)
 {
     if (columnCount_ >= 0) {
         count = columnCount_;
@@ -373,7 +370,7 @@ int AbsResultSet::GetColumnCount(int &count)
     return E_OK;
 }
 
-int AbsResultSet::GetColumnIndex(const std::string &columnName, int &columnIndex)
+int AbsResultSet::GetColumnIndex(const std::string& columnName, int& columnIndex)
 {
     columnIndex = -1;
     int errCode = E_OK;
@@ -408,7 +405,7 @@ int AbsResultSet::GetColumnIndex(const std::string &columnName, int &columnIndex
     return E_ERROR;
 }
 
-int AbsResultSet::GetColumnName(int columnIndex, std::string &columnName)
+int AbsResultSet::GetColumnName(int columnIndex, std::string& columnName)
 {
     int32_t errCode = 0;
     if (columnCount_ < 0) {
@@ -447,7 +444,7 @@ int AbsResultSet::Close()
     return E_OK;
 }
 
-int AbsResultSet::GetAsset(int32_t col, ValueObject::Asset &value)
+int AbsResultSet::GetAsset(int32_t col, ValueObject::Asset& value)
 {
     ValueObject valueObject;
     int errorCode = Get(col, valueObject);
@@ -467,7 +464,7 @@ int AbsResultSet::GetAsset(int32_t col, ValueObject::Asset &value)
     return E_OK;
 }
 
-int AbsResultSet::GetAssets(int32_t col, ValueObject::Assets &value)
+int AbsResultSet::GetAssets(int32_t col, ValueObject::Assets& value)
 {
     ValueObject valueObject;
     int errorCode = Get(col, valueObject);
@@ -487,7 +484,7 @@ int AbsResultSet::GetAssets(int32_t col, ValueObject::Assets &value)
     return E_OK;
 }
 
-int AbsResultSet::GetFloat32Array(int32_t col, ValueObject::FloatVector &value)
+int AbsResultSet::GetFloat32Array(int32_t col, ValueObject::FloatVector& value)
 {
     ValueObject valueObject;
     int errorCode = Get(col, valueObject);

@@ -17,8 +17,8 @@
 
 namespace DistributedDB {
 
-OpType CloudMergeStrategy::TagSyncDataStatus(bool existInLocal, bool isCloudWin, const LogInfo &localInfo,
-    const LogInfo &cloudInfo)
+OpType CloudMergeStrategy::TagSyncDataStatus(
+    bool existInLocal, bool isCloudWin, const LogInfo& localInfo, const LogInfo& cloudInfo)
 {
     if (CloudStorageUtils::IsDataLocked(localInfo.status)) {
         return OpType::LOCKED_NOT_HANDLE;
@@ -66,8 +66,8 @@ bool CloudMergeStrategy::JudgeUpload()
     return true;
 }
 
-OpType CloudMergeStrategy::TagLocallyNewer(const LogInfo &localInfo, const LogInfo &cloudInfo,
-    bool isCloudDelete, bool isLocalDelete)
+OpType CloudMergeStrategy::TagLocallyNewer(
+    const LogInfo& localInfo, const LogInfo& cloudInfo, bool isCloudDelete, bool isLocalDelete)
 {
     if (localInfo.cloudGid.empty()) {
         return isCloudDelete ? OpType::NOT_HANDLE : (isLocalDelete ? OpType::INSERT : OpType::ONLY_UPDATE_GID);
@@ -81,8 +81,8 @@ OpType CloudMergeStrategy::TagLocallyNewer(const LogInfo &localInfo, const LogIn
     return OpType::NOT_HANDLE;
 }
 
-OpType CloudMergeStrategy::TagCloudUpdateLocal(const LogInfo &localInfo, const LogInfo &cloudInfo,
-    bool isCloudDelete, bool isLocalDelete)
+OpType CloudMergeStrategy::TagCloudUpdateLocal(
+    const LogInfo& localInfo, const LogInfo& cloudInfo, bool isCloudDelete, bool isLocalDelete)
 {
     if (isCloudDelete) {
         return isLocalDelete ? OpType::UPDATE_TIMESTAMP : OpType::DELETE;
@@ -101,4 +101,4 @@ OpType CloudMergeStrategy::TagLocalNotExist(bool isCloudDelete)
     }
     return OpType::INSERT;
 }
-}
+} // namespace DistributedDB

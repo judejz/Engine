@@ -24,15 +24,8 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 namespace {
-constexpr FlexAlign FLEX_ALIGNS[] = {
-    FlexAlign::AUTO,
-    FlexAlign::FLEX_START,
-    FlexAlign::CENTER,
-    FlexAlign::FLEX_END,
-    FlexAlign::SPACE_BETWEEN,
-    FlexAlign::SPACE_AROUND,
-    FlexAlign::SPACE_EVENLY
-};
+constexpr FlexAlign FLEX_ALIGNS[] = { FlexAlign::AUTO, FlexAlign::FLEX_START, FlexAlign::CENTER, FlexAlign::FLEX_END,
+    FlexAlign::SPACE_BETWEEN, FlexAlign::SPACE_AROUND, FlexAlign::SPACE_EVENLY };
 } // namespace
 
 extern "C" {
@@ -52,7 +45,7 @@ void FfiOHOSAceFrameworkRowCreateWithSpace(double space, int32_t unit)
 
 void FfiOHOSAceFrameworkRowSetAlignItems(int32_t alignItems)
 {
-    if (!Utils::CheckParamsValid(alignItems, sizeof(FLEX_ALIGNS)/sizeof(FLEX_ALIGNS[0]))) {
+    if (!Utils::CheckParamsValid(alignItems, sizeof(FLEX_ALIGNS) / sizeof(FLEX_ALIGNS[0]))) {
         LOGE("invalid value for align item");
         return;
     }
@@ -61,7 +54,7 @@ void FfiOHOSAceFrameworkRowSetAlignItems(int32_t alignItems)
 
 void FfiOHOSAceFrameworkRowSetJustifyContent(int32_t justifyContent)
 {
-    if (!Utils::CheckParamsValid(justifyContent, sizeof(FLEX_ALIGNS)/sizeof(FLEX_ALIGNS[0]))) {
+    if (!Utils::CheckParamsValid(justifyContent, sizeof(FLEX_ALIGNS) / sizeof(FLEX_ALIGNS[0]))) {
         LOGE("invalid value for justifyContent");
         return;
     }

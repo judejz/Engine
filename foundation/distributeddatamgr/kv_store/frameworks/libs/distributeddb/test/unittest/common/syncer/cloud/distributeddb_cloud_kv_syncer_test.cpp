@@ -47,16 +47,17 @@ public:
     static void TearDownTestCase();
     void SetUp();
     void TearDown();
+
 protected:
-    DBStatus GetKvStore(KvStoreNbDelegate *&delegate, const std::string &storeId, KvStoreNbDelegate::Option option,
+    DBStatus GetKvStore(KvStoreNbDelegate*& delegate, const std::string& storeId, KvStoreNbDelegate::Option option,
         bool invalidSchema = false);
-    void CloseKvStore(KvStoreNbDelegate *&delegate, const std::string &storeId);
-    void BlockSync(KvStoreNbDelegate *delegate, DBStatus expectDBStatus, CloudSyncOption option,
-        DBStatus expectSyncResult = OK);
+    void CloseKvStore(KvStoreNbDelegate*& delegate, const std::string& storeId);
+    void BlockSync(
+        KvStoreNbDelegate* delegate, DBStatus expectDBStatus, CloudSyncOption option, DBStatus expectSyncResult = OK);
     static DataBaseSchema GetDataBaseSchema(bool invalidSchema);
     void GetSingleStore();
     void ReleaseSingleStore();
-    void BlockCompensatedSync(int &actSyncCnt, int expSyncCnt);
+    void BlockCompensatedSync(int& actSyncCnt, int expSyncCnt);
     void CheckUploadAbnormal(OpType opType, int64_t expCnt, bool isCompensated = false);
     std::shared_ptr<VirtualCloudDb> virtualCloudDb_ = nullptr;
     std::shared_ptr<VirtualCloudDb> virtualCloudDb2_ = nullptr;
@@ -64,9 +65,9 @@ protected:
     KvStoreNbDelegate* kvDelegatePtrS1_ = nullptr;
     KvStoreNbDelegate* kvDelegatePtrS2_ = nullptr;
     SyncProcess lastProcess_;
-    VirtualCommunicatorAggregator *communicatorAggregator_ = nullptr;
-    KvVirtualDevice *deviceB_ = nullptr;
-    SQLiteSingleVerNaturalStore *singleStore_ = nullptr;
+    VirtualCommunicatorAggregator* communicatorAggregator_ = nullptr;
+    KvVirtualDevice* deviceB_ = nullptr;
+    SQLiteSingleVerNaturalStore* singleStore_ = nullptr;
     std::mutex comSyncMutex;
     std::condition_variable comSyncCv;
 };
@@ -145,8 +146,8 @@ void DistributedDBCloudKvSyncerTest::TearDown()
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(nullptr);
 }
 
-void DistributedDBCloudKvSyncerTest::BlockSync(KvStoreNbDelegate *delegate, DBStatus expectDBStatus,
-    CloudSyncOption option, DBStatus expectSyncResult)
+void DistributedDBCloudKvSyncerTest::BlockSync(
+    KvStoreNbDelegate* delegate, DBStatus expectDBStatus, CloudSyncOption option, DBStatus expectSyncResult)
 {
     if (delegate == nullptr) {
         return;
@@ -155,10 +156,10 @@ void DistributedDBCloudKvSyncerTest::BlockSync(KvStoreNbDelegate *delegate, DBSt
     std::condition_variable cv;
     bool finish = false;
     SyncProcess last;
-    auto callback = [expectDBStatus, &last, &cv, &dataMutex, &finish, &option](const std::map<std::string,
-        SyncProcess> &process) {
+    auto callback = [expectDBStatus, &last, &cv, &dataMutex, &finish, &option](
+                        const std::map<std::string, SyncProcess>& process) {
         size_t notifyCnt = 0;
-        for (const auto &item: process) {
+        for (const auto& item : process) {
             LOGD("user = %s, status = %d", item.first.c_str(), item.second.process);
             if (item.second.process != DistributedDB::FINISHED) {
                 continue;
@@ -180,9 +181,7 @@ void DistributedDBCloudKvSyncerTest::BlockSync(KvStoreNbDelegate *delegate, DBSt
     EXPECT_EQ(actualRet, expectSyncResult);
     if (actualRet == OK) {
         std::unique_lock<std::mutex> uniqueLock(dataMutex);
-        cv.wait(uniqueLock, [&finish]() {
-            return finish;
-        });
+        cv.wait(uniqueLock, [&finish]() { return finish; });
     }
     lastProcess_ = last;
 }
@@ -218,12 +217,12 @@ void DistributedDBCloudKvSyncerTest::GetSingleStore()
     prop.SetStringProp(KvDBProperties::APP_ID, APP_ID);
     prop.SetStringProp(KvDBProperties::STORE_ID, STORE_ID_1);
 
-    std::string hashIdentifier = DBCommon::TransferHashString(
-        DBCommon::GenerateIdentifierId(STORE_ID_1, APP_ID, USER_ID, "", 0));
+    std::string hashIdentifier =
+        DBCommon::TransferHashString(DBCommon::GenerateIdentifierId(STORE_ID_1, APP_ID, USER_ID, "", 0));
     prop.SetStringProp(DBProperties::IDENTIFIER_DATA, hashIdentifier);
     prop.SetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::SINGLE_VER_TYPE_SQLITE);
     int errCode = E_OK;
-    singleStore_ = static_cast<SQLiteSingleVerNaturalStore *>(KvDBManager::OpenDatabase(prop, errCode));
+    singleStore_ = static_cast<SQLiteSingleVerNaturalStore*>(KvDBManager::OpenDatabase(prop, errCode));
     ASSERT_NE(singleStore_, nullptr);
 }
 
@@ -233,22 +232,21 @@ void DistributedDBCloudKvSyncerTest::ReleaseSingleStore()
     singleStore_ = nullptr;
 }
 
-void DistributedDBCloudKvSyncerTest::BlockCompensatedSync(int &actSyncCnt, int expSyncCnt)
+void DistributedDBCloudKvSyncerTest::BlockCompensatedSync(int& actSyncCnt, int expSyncCnt)
 {
     {
         std::unique_lock<std::mutex> lock(comSyncMutex);
-        bool result = comSyncCv.wait_for(lock, std::chrono::seconds(WAIT_TIME),
-            [&actSyncCnt, expSyncCnt]() { return actSyncCnt == expSyncCnt; });
+        bool result = comSyncCv.wait_for(
+            lock, std::chrono::seconds(WAIT_TIME), [&actSyncCnt, expSyncCnt]() { return actSyncCnt == expSyncCnt; });
         ASSERT_EQ(result, true);
     }
 }
 
-
-DBStatus DistributedDBCloudKvSyncerTest::GetKvStore(KvStoreNbDelegate *&delegate, const std::string &storeId,
-    KvStoreNbDelegate::Option option, bool invalidSchema)
+DBStatus DistributedDBCloudKvSyncerTest::GetKvStore(
+    KvStoreNbDelegate*& delegate, const std::string& storeId, KvStoreNbDelegate::Option option, bool invalidSchema)
 {
     DBStatus openRet = OK;
-    g_mgr.GetKvStore(storeId, option, [&openRet, &delegate](DBStatus status, KvStoreNbDelegate *openDelegate) {
+    g_mgr.GetKvStore(storeId, option, [&openRet, &delegate](DBStatus status, KvStoreNbDelegate* openDelegate) {
         openRet = status;
         delegate = openDelegate;
     });
@@ -265,7 +263,7 @@ DBStatus DistributedDBCloudKvSyncerTest::GetKvStore(KvStoreNbDelegate *&delegate
     return delegate->SetCloudDbSchema(schemas);
 }
 
-void DistributedDBCloudKvSyncerTest::CloseKvStore(KvStoreNbDelegate *&delegate, const std::string &storeId)
+void DistributedDBCloudKvSyncerTest::CloseKvStore(KvStoreNbDelegate*& delegate, const std::string& storeId)
 {
     if (delegate != nullptr) {
         ASSERT_EQ(g_mgr.CloseKvStore(delegate), OK);
@@ -278,21 +276,23 @@ void DistributedDBCloudKvSyncerTest::CloseKvStore(KvStoreNbDelegate *&delegate, 
 
 void DistributedDBCloudKvSyncerTest::CheckUploadAbnormal(OpType opType, int64_t expCnt, bool isCompensated)
 {
-    sqlite3 *db_;
+    sqlite3* db_;
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
-    std::string fileUrl = g_testDir + "/" \
+    std::string fileUrl =
+        g_testDir +
+        "/"
         "2d23c8a0ffadafcaa03507a4ec2290c83babddcab07c0e2945fbba93efc7eec0/single_ver/main/gen_natural_store.db";
     EXPECT_EQ(sqlite3_open_v2(fileUrl.c_str(), &db_, flag, nullptr), SQLITE_OK);
 
     std::string sql = "SELECT count(*) FROM naturalbase_kv_aux_sync_data_log WHERE ";
     switch (opType) {
         case OpType::INSERT:
-            sql += isCompensated ? " cloud_gid != '' AND version !='' AND cloud_flag&0x10=0" :
-                " cloud_gid != '' AND version !='' AND cloud_flag=cloud_flag|0x10";
+            sql += isCompensated ? " cloud_gid != '' AND version !='' AND cloud_flag&0x10=0"
+                                 : " cloud_gid != '' AND version !='' AND cloud_flag=cloud_flag|0x10";
             break;
         case OpType::UPDATE:
-            sql += isCompensated ? " cloud_gid != '' AND version !='' AND cloud_flag&0x10=0" :
-                " cloud_gid == '' AND version =='' AND cloud_flag=cloud_flag|0x10";
+            sql += isCompensated ? " cloud_gid != '' AND version !='' AND cloud_flag&0x10=0"
+                                 : " cloud_gid == '' AND version =='' AND cloud_flag=cloud_flag|0x10";
             break;
         case OpType::DELETE:
             sql += " cloud_gid == '' AND version ==''";
@@ -300,8 +300,9 @@ void DistributedDBCloudKvSyncerTest::CheckUploadAbnormal(OpType opType, int64_t 
         default:
             break;
     }
-    EXPECT_EQ(sqlite3_exec(db_, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(expCnt), nullptr), SQLITE_OK);
+    EXPECT_EQ(sqlite3_exec(
+                  db_, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback, reinterpret_cast<void*>(expCnt), nullptr),
+        SQLITE_OK);
     sqlite3_close_v2(db_);
 }
 
@@ -314,15 +315,15 @@ void DistributedDBCloudKvSyncerTest::CheckUploadAbnormal(OpType opType, int64_t 
  */
 HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync001, TestSize.Level0)
 {
-    auto cloudHook = (ICloudSyncStorageHook *) singleStore_->GetCloudKvStore();
+    auto cloudHook = (ICloudSyncStorageHook*)singleStore_->GetCloudKvStore();
     ASSERT_NE(cloudHook, nullptr);
 
     /**
      * @tc.steps:step1. Device A inserts data and synchronizes
      * @tc.expected: step1 OK.
      */
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value), OK);
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
 
@@ -330,10 +331,10 @@ HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync001, TestSize.Level0)
      * @tc.steps:step2. Device A update data and synchronizes, cloud returned record not found
      * @tc.expected: step2 OK.
      */
-    Value value2 = {'x'};
+    Value value2 = { 'x' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value2), OK);
     int upIdx = 0;
-    virtualCloudDb_->ForkUpload([&upIdx](const std::string &tableName, VBucket &extend) {
+    virtualCloudDb_->ForkUpload([&upIdx](const std::string& tableName, VBucket& extend) {
         LOGD("cloud db upload index:%d", ++upIdx);
         if (upIdx == 1) { // 1 is index
             extend[CloudDbConstant::ERROR_FIELD] = static_cast<int64_t>(DBStatus::CLOUD_RECORD_NOT_FOUND);
@@ -342,7 +343,7 @@ HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync001, TestSize.Level0)
     int syncCnt = 0;
     cloudHook->SetSyncFinishHook([&syncCnt, this] {
         LOGD("sync finish times:%d", ++syncCnt);
-        if (syncCnt == 1) { // 1 is the first sync
+        if (syncCnt == 1) {                          // 1 is the first sync
             CheckUploadAbnormal(OpType::UPDATE, 1L); // 1 is expected count
         } else {
             CheckUploadAbnormal(OpType::UPDATE, 1L, true); // 1 is expected count
@@ -364,15 +365,15 @@ HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync001, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync002, TestSize.Level0)
 {
-    auto cloudHook = (ICloudSyncStorageHook *) singleStore_->GetCloudKvStore();
+    auto cloudHook = (ICloudSyncStorageHook*)singleStore_->GetCloudKvStore();
     ASSERT_NE(cloudHook, nullptr);
 
     /**
      * @tc.steps:step1. Device A inserts k-v and synchronizes
      * @tc.expected: step1 OK.
      */
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value), OK);
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
 
@@ -380,11 +381,11 @@ HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync002, TestSize.Level0)
      * @tc.steps:step2. Device A insert k2-v2 and synchronizes, Device B insert k2-v2 and sync before A upload
      * @tc.expected: step2 OK.
      */
-    Key key2 = {'x'};
-    Value value2 = {'y'};
+    Key key2 = { 'x' };
+    Value value2 = { 'y' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key2, value2), OK);
     int upIdx = 0;
-    virtualCloudDb_->ForkUpload([&upIdx](const std::string &tableName, VBucket &extend) {
+    virtualCloudDb_->ForkUpload([&upIdx](const std::string& tableName, VBucket& extend) {
         LOGD("cloud db upload index:%d", ++upIdx);
         if (upIdx == 2) { // 2 is index
             extend[CloudDbConstant::ERROR_FIELD] = static_cast<int64_t>(DBStatus::CLOUD_RECORD_ALREADY_EXISTED);
@@ -399,7 +400,7 @@ HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync002, TestSize.Level0)
     int syncCnt = 0;
     cloudHook->SetSyncFinishHook([&syncCnt, this] {
         LOGD("sync finish times:%d", ++syncCnt);
-        if (syncCnt == 1) { // 1 is the normal sync
+        if (syncCnt == 1) {                          // 1 is the normal sync
             CheckUploadAbnormal(OpType::INSERT, 1L); // 1 is expected count
         } else {
             CheckUploadAbnormal(OpType::INSERT, 2L, true); // 2 is expected count
@@ -422,15 +423,15 @@ HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync002, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync003, TestSize.Level0)
 {
-    auto cloudHook = (ICloudSyncStorageHook *) singleStore_->GetCloudKvStore();
+    auto cloudHook = (ICloudSyncStorageHook*)singleStore_->GetCloudKvStore();
     ASSERT_NE(cloudHook, nullptr);
 
     /**
      * @tc.steps:step1. Device A inserts data and synchronizes
      * @tc.expected: step1 OK.
      */
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value), OK);
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
     BlockSync(kvDelegatePtrS2_, OK, g_CloudSyncoption);
@@ -441,7 +442,7 @@ HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync003, TestSize.Level0)
      */
     ASSERT_EQ(kvDelegatePtrS1_->Delete(key), OK);
     int upIdx = 0;
-    virtualCloudDb_->ForkUpload([&upIdx](const std::string &tableName, VBucket &extend) {
+    virtualCloudDb_->ForkUpload([&upIdx](const std::string& tableName, VBucket& extend) {
         LOGD("cloud db upload index:%d", ++upIdx);
         if (upIdx == 2) { // 2 is index
             extend[CloudDbConstant::ERROR_FIELD] = static_cast<int64_t>(DBStatus::CLOUD_RECORD_NOT_FOUND);
@@ -456,7 +457,7 @@ HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync003, TestSize.Level0)
     int syncCnt = 0;
     cloudHook->SetSyncFinishHook([&syncCnt, this] {
         LOGD("sync finish times:%d", ++syncCnt);
-        if (syncCnt == 1) { // 1 is the normal sync
+        if (syncCnt == 1) {                          // 1 is the normal sync
             CheckUploadAbnormal(OpType::DELETE, 1L); // 1 is expected count
         } else {
             CheckUploadAbnormal(OpType::DELETE, 1L, true); // 1 is expected count
@@ -479,15 +480,15 @@ HWTEST_F(DistributedDBCloudKvSyncerTest, UploadAbnormalSync003, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvSyncerTest, QueryParsingProcessTest001, TestSize.Level0)
 {
-    auto cloudHook = (ICloudSyncStorageHook *) singleStore_->GetCloudKvStore();
+    auto cloudHook = (ICloudSyncStorageHook*)singleStore_->GetCloudKvStore();
     ASSERT_NE(cloudHook, nullptr);
 
     /**
      * @tc.steps:step1. Device A inserts data and synchronizes
      * @tc.expected: step1 OK.
      */
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value), OK);
 
     /**
@@ -541,8 +542,8 @@ HWTEST_F(DistributedDBCloudKvSyncerTest, DeviceCollaborationTest001, TestSize.Le
      * @tc.steps: step2. db3 put (k1,v1) sync to db4.
      * @tc.expected: step2. db4 get (k1,v1).
      */
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     EXPECT_EQ(kvDelegatePtrS3->Put(key, value), OK);
     communicatorAggregator_->SetLocalDeviceId("DB3");
     BlockSync(kvDelegatePtrS3, OK, g_CloudSyncoption);
@@ -566,4 +567,4 @@ HWTEST_F(DistributedDBCloudKvSyncerTest, DeviceCollaborationTest001, TestSize.Le
     CloseKvStore(kvDelegatePtrS3, STORE_ID_3);
     CloseKvStore(kvDelegatePtrS4, STORE_ID_4);
 }
-}
+} // namespace

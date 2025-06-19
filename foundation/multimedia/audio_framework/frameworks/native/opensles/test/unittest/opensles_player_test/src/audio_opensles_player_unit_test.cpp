@@ -29,26 +29,26 @@ using namespace testing::ext;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    const char *TEST_FILE_PATH = "/data/test_44100_2.wav";
-    const int64_t PERFORMANCE_TEST_TIME = 10;
-    const int64_t USEC_TIMES = 1000000000;
-    const int64_t EXPECT_TIME = 1000000000;
-    FILE *wavFile_;
-    wav_hdr wavHeader_;
-    SLObjectItf engineObject_;
-    SLObjectItf outputMixObject_;
-    SLPlayItf playItf_;
-    SLVolumeItf volumeItf_;
-    SLOHBufferQueueItf bufferQueueItf_;
-    SLObjectItf pcmPlayerObject_;
-    SLEngineItf engineEngine_;
+const char* TEST_FILE_PATH = "/data/test_44100_2.wav";
+const int64_t PERFORMANCE_TEST_TIME = 10;
+const int64_t USEC_TIMES = 1000000000;
+const int64_t EXPECT_TIME = 1000000000;
+FILE* wavFile_;
+wav_hdr wavHeader_;
+SLObjectItf engineObject_;
+SLObjectItf outputMixObject_;
+SLPlayItf playItf_;
+SLVolumeItf volumeItf_;
+SLOHBufferQueueItf bufferQueueItf_;
+SLObjectItf pcmPlayerObject_;
+SLEngineItf engineEngine_;
 } // namespace
 
-static void BufferQueueCallback(SLOHBufferQueueItf bufferQueueItf, void *pContext, SLuint32 size)
+static void BufferQueueCallback(SLOHBufferQueueItf bufferQueueItf, void* pContext, SLuint32 size)
 {
-    FILE *wavFile = (FILE *)pContext;
+    FILE* wavFile = (FILE*)pContext;
     if (!feof(wavFile)) {
-        SLuint8 *buffer = nullptr;
+        SLuint8* buffer = nullptr;
         SLuint32 bufferSize = 0;
         (*bufferQueueItf)->GetBuffer(bufferQueueItf, &buffer, &bufferSize);
         if (buffer != nullptr) {
@@ -59,13 +59,13 @@ static void BufferQueueCallback(SLOHBufferQueueItf bufferQueueItf, void *pContex
     return;
 }
 
-void AudioOpenslesPlayerUnitTest::SetUpTestCase(void) { }
+void AudioOpenslesPlayerUnitTest::SetUpTestCase(void) {}
 
-void AudioOpenslesPlayerUnitTest::TearDownTestCase(void) { }
+void AudioOpenslesPlayerUnitTest::TearDownTestCase(void) {}
 
-void AudioOpenslesPlayerUnitTest::SetUp(void) { }
+void AudioOpenslesPlayerUnitTest::SetUp(void) {}
 
-void AudioOpenslesPlayerUnitTest::TearDown(void) { }
+void AudioOpenslesPlayerUnitTest::TearDown(void) {}
 
 HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateEngine_001, TestSize.Level0)
 {
@@ -148,72 +148,42 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayer_001, TestSi
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
 
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        wavHeader_.NumOfChan,
-        wavHeader_.SamplesPerSec * 1000,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_,
-        &slSource, &slSink, 0, nullptr, nullptr);
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, wavHeader_.NumOfChan, wavHeader_.SamplesPerSec * 1000,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
 
 HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayerAdapter_001, TestSize.Level1)
 {
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        AudioChannel::MONO,
-        SL_SAMPLINGRATE_8,
-        SL_PCMSAMPLEFORMAT_FIXED_8,
-        0,
-        0,
-        0
-    };
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, AudioChannel::MONO, SL_SAMPLINGRATE_8, SL_PCMSAMPLEFORMAT_FIXED_8,
+        0, 0, 0 };
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
 
 HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayerAdapter_002, TestSize.Level1)
 {
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        AudioChannel::STEREO,
-        SL_SAMPLINGRATE_11_025,
-        SL_PCMSAMPLEFORMAT_FIXED_16,
-        0,
-        0,
-        0
-    };
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, AudioChannel::STEREO, SL_SAMPLINGRATE_11_025,
+        SL_PCMSAMPLEFORMAT_FIXED_16, 0, 0, 0 };
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -226,24 +196,14 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayerAdapter_003,
     }
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        AudioChannel::CHANNEL_3,
-        SL_SAMPLINGRATE_12,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, AudioChannel::CHANNEL_3, SL_SAMPLINGRATE_12,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -256,24 +216,14 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayerAdapter_004,
     }
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        AudioChannel::CHANNEL_4,
-        SL_SAMPLINGRATE_16,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, AudioChannel::CHANNEL_4, SL_SAMPLINGRATE_16,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -286,24 +236,14 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayerAdapter_005,
     }
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        wavHeader_.NumOfChan,
-        SL_SAMPLINGRATE_22_05,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, wavHeader_.NumOfChan, SL_SAMPLINGRATE_22_05,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -316,24 +256,14 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayerAdapter_006,
     }
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        wavHeader_.NumOfChan,
-        SL_SAMPLINGRATE_24,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, wavHeader_.NumOfChan, SL_SAMPLINGRATE_24,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -346,24 +276,14 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayerAdapter_007,
     }
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        wavHeader_.NumOfChan,
-        SL_SAMPLINGRATE_32,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, wavHeader_.NumOfChan, SL_SAMPLINGRATE_32,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -376,24 +296,14 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayerAdapter_008,
     }
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        AudioChannel::MONO,
-        SL_SAMPLINGRATE_44_1,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, AudioChannel::MONO, SL_SAMPLINGRATE_44_1,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -406,24 +316,14 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayerAdapter_009,
     }
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        wavHeader_.NumOfChan,
-        SL_SAMPLINGRATE_48,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, wavHeader_.NumOfChan, SL_SAMPLINGRATE_48,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -436,24 +336,14 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayerAdapter_010,
     }
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        wavHeader_.NumOfChan,
-        SL_SAMPLINGRATE_64,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, wavHeader_.NumOfChan, SL_SAMPLINGRATE_64,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -466,25 +356,15 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayerAdapter_011,
     }
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        wavHeader_.NumOfChan,
-        SL_SAMPLINGRATE_96,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, wavHeader_.NumOfChan, SL_SAMPLINGRATE_96,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -566,24 +446,14 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayer_004, TestSi
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
 
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        wavHeader_.NumOfChan,
-        SL_SAMPLINGRATE_44_1,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, nullptr,
-        &slSource, &slSink, 0, nullptr, nullptr);
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, wavHeader_.NumOfChan, SL_SAMPLINGRATE_44_1,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, nullptr, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_PARAMETER_INVALID);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -622,8 +492,9 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateVibraDevice_001, TestSi
 
 HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateMidiPlayer_001, TestSize.Level1)
 {
-    SLresult result = (*engineEngine_)->CreateMidiPlayer(engineEngine_, nullptr, nullptr,
-        nullptr, nullptr, nullptr, nullptr, 0, nullptr, nullptr);
+    SLresult result = (*engineEngine_)
+                          ->CreateMidiPlayer(
+                              engineEngine_, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_FEATURE_UNSUPPORTED);
 }
 
@@ -882,8 +753,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_Destroy_003, TestSize.Level0)
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_CreateEngine_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     for (int32_t i = 0; i < PERFORMANCE_TEST_TIME; i++) {
         clock_gettime(CLOCK_REALTIME, &tv1);
@@ -896,8 +767,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_CreateEngine_001, TestSiz
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_CreateEngine_002, TestSize.Level1)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     for (int32_t i = 0; i < PERFORMANCE_TEST_TIME; i++) {
         clock_gettime(CLOCK_REALTIME, &tv1);
@@ -910,8 +781,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_CreateEngine_002, TestSiz
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_DestoryEngine_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     for (int32_t i = 0; i < PERFORMANCE_TEST_TIME; i++) {
         engineObject_ = {};
@@ -926,8 +797,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_DestoryEngine_001, TestSi
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_Realize_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     engineObject_ = {};
     slCreateEngine(&engineObject_, 0, nullptr, 0, nullptr, nullptr);
@@ -942,8 +813,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_Realize_001, TestSize.Lev
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_GetInterface_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     for (int32_t i = 0; i < PERFORMANCE_TEST_TIME; i++) {
         clock_gettime(CLOCK_REALTIME, &tv1);
@@ -956,8 +827,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_GetInterface_001, TestSiz
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_CreateOutputMix_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     for (int32_t i = 0; i < PERFORMANCE_TEST_TIME; i++) {
         clock_gettime(CLOCK_REALTIME, &tv1);
@@ -976,24 +847,14 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_CreateAudioPlayer_001, Te
     }
     size_t headerSize = sizeof(wav_hdr);
     fread(&wavHeader_, 1, headerSize, wavFile_);
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        wavHeader_.NumOfChan,
-        wavHeader_.SamplesPerSec * 1000,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, wavHeader_.NumOfChan, wavHeader_.SamplesPerSec * 1000,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     for (int32_t i = 0; i < PERFORMANCE_TEST_TIME; i++) {
         clock_gettime(CLOCK_REALTIME, &tv1);
@@ -1007,8 +868,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_CreateAudioPlayer_001, Te
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_GetVolumeLevel_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     SLmillibel level = 0;
     (*pcmPlayerObject_)->GetInterface(pcmPlayerObject_, SL_IID_VOLUME, &volumeItf_);
@@ -1023,8 +884,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_GetVolumeLevel_001, TestS
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_GetVolumeLevel_002, TestSize.Level1)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     (*pcmPlayerObject_)->GetInterface(pcmPlayerObject_, SL_IID_VOLUME, &volumeItf_);
     for (int32_t i = 0; i < PERFORMANCE_TEST_TIME; i++) {
@@ -1038,8 +899,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_GetVolumeLevel_002, TestS
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_GetMaxVolumeLevel_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     SLmillibel level = 0;
     for (int32_t i = 0; i < PERFORMANCE_TEST_TIME; i++) {
@@ -1053,8 +914,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_GetMaxVolumeLevel_001, Te
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_GetMaxVolumeLevel_002, TestSize.Level1)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     for (int32_t i = 0; i < PERFORMANCE_TEST_TIME; i++) {
         clock_gettime(CLOCK_REALTIME, &tv1);
@@ -1067,8 +928,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_GetMaxVolumeLevel_002, Te
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_SetVolumeLevel_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     SLmillibel level = 0;
     for (int32_t i = 0; i < PERFORMANCE_TEST_TIME; i++) {
@@ -1082,8 +943,8 @@ HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_SetVolumeLevel_001, TestS
 
 HWTEST(AudioOpenslesPlayerUnitTest, Prf_Audio_Opensles_SetVolumeLevel_002, TestSize.Level1)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t totalTime = 0;
     SLmillibel level = 0;
     for (int32_t i = 0; i < PERFORMANCE_TEST_TIME; i++) {
@@ -1153,24 +1014,14 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayer_005, TestSi
     (*engineEngine_)->CreateOutputMix(engineEngine_, &outputMixObject_, 0, nullptr, nullptr);
     (*outputMixObject_)->Realize(outputMixObject_, SL_BOOLEAN_FALSE);
 
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        AudioChannel::MONO,
-        SL_SAMPLINGRATE_44_1,
-        SL_PCMSAMPLEFORMAT_FIXED_8,
-        0,
-        0,
-        0
-    };
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_,
-        &slSource, &slSink, 0, nullptr, nullptr);
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, AudioChannel::MONO, SL_SAMPLINGRATE_44_1,
+        SL_PCMSAMPLEFORMAT_FIXED_8, 0, 0, 0 };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Realize(pcmPlayerObject_, SL_BOOLEAN_FALSE);
     (*pcmPlayerObject_)->GetInterface(pcmPlayerObject_, SL_IID_PLAY, &playItf_);
@@ -1181,10 +1032,10 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_SetPlayState_007, TestSize.Le
 {
     AUDIO_INFO_LOG("Audio_Opensles_SetPlayState_007 start");
     SLmillibel level = 0; // Min Volume
-    SLmillibel temp = 2; // Half of MaxVolumeLevel
+    SLmillibel temp = 2;  // Half of MaxVolumeLevel
     SLresult result = (*volumeItf_)->GetMaxVolumeLevel(volumeItf_, &level);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
-    level = (SLmillibel) (level / temp);
+    level = (SLmillibel)(level / temp);
     result = (*volumeItf_)->SetVolumeLevel(volumeItf_, level);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     result = (*volumeItf_)->GetVolumeLevel(volumeItf_, &level);
@@ -1210,38 +1061,20 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_SetPlayState_007, TestSize.Le
 HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayer_006, TestSize.Level1)
 {
     AUDIO_INFO_LOG("Audio_Opensles_CreateAudioPlayer_006 start");
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        AudioChannel::MONO,
-        SL_SAMPLINGRATE_192,
-        SL_PCMSAMPLEFORMAT_FIXED_32,
-        0,
-        0,
-        0
-    };
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, AudioChannel::MONO, SL_SAMPLINGRATE_192,
+        SL_PCMSAMPLEFORMAT_FIXED_32, 0, 0, 0 };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 
-    pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        AudioChannel::MONO,
-        SL_SAMPLINGRATE_88_2,
-        SL_PCMSAMPLEFORMAT_FIXED_24,
-        0,
-        0,
-        0
-    };
-    result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    pcmFormat = { SL_DATAFORMAT_PCM, AudioChannel::MONO, SL_SAMPLINGRATE_88_2, SL_PCMSAMPLEFORMAT_FIXED_24, 0, 0, 0 };
+    result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 }
@@ -1249,52 +1082,26 @@ HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayer_006, TestSi
 HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_CreateAudioPlayer_007, TestSize.Level1)
 {
     AUDIO_INFO_LOG("Audio_Opensles_CreateAudioPlayer_007 start");
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject_};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        AudioChannel::CHANNEL_3,
-        SL_SAMPLINGRATE_44_1,
-        SL_PCMSAMPLEFORMAT_FIXED_28,
-        0,
-        0,
-        0
-    };
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
-    SLresult result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject_ };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, AudioChannel::CHANNEL_3, SL_SAMPLINGRATE_44_1,
+        SL_PCMSAMPLEFORMAT_FIXED_28, 0, 0, 0 };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
+    SLresult result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result != SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 
-    pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        AudioChannel::STEREO,
-        SL_SAMPLINGRATE_44_1,
-        SL_PCMSAMPLEFORMAT_FIXED_20,
-        0,
-        0,
-        0
-    };
-    result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    pcmFormat = { SL_DATAFORMAT_PCM, AudioChannel::STEREO, SL_SAMPLINGRATE_44_1, SL_PCMSAMPLEFORMAT_FIXED_20, 0, 0, 0 };
+    result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result != SL_RESULT_SUCCESS);
     (*pcmPlayerObject_)->Destroy(pcmPlayerObject_);
 
-    pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        AudioChannel::CHANNEL_4,
-        SL_SAMPLINGRATE_88_2,
-        -1,
-        0,
-        0,
-        0
-    };
-    result = (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource,
-        &slSink, 0, nullptr, nullptr);
+    pcmFormat = { SL_DATAFORMAT_PCM, AudioChannel::CHANNEL_4, SL_SAMPLINGRATE_88_2, -1, 0, 0, 0 };
+    result =
+        (*engineEngine_)->CreateAudioPlayer(engineEngine_, &pcmPlayerObject_, &slSource, &slSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result != SL_RESULT_SUCCESS);
 }
 HWTEST(AudioOpenslesPlayerUnitTest, Audio_Opensles_Destroy_004, TestSize.Level0)

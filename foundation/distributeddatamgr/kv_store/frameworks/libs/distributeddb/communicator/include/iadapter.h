@@ -25,10 +25,10 @@
 
 namespace DistributedDB {
 // SendableCallback only notify when status changed from unsendable to sendable
-using BytesReceiveCallback = std::function<void(const std::string &srcTarget, const uint8_t *bytes, uint32_t length,
-    const std::string &userId)>;
-using TargetChangeCallback = std::function<void(const std::string &target, bool isConnect)>;
-using SendableCallback = std::function<void(const std::string &target)>;
+using BytesReceiveCallback =
+    std::function<void(const std::string& srcTarget, const uint8_t* bytes, uint32_t length, const std::string& userId)>;
+using TargetChangeCallback = std::function<void(const std::string& target, bool isConnect)>;
+using SendableCallback = std::function<void(const std::string& target)>;
 
 class IAdapter {
 public:
@@ -43,35 +43,35 @@ public:
 
     // Should returns the multiples of 8
     virtual uint32_t GetMtuSize() = 0;
-    virtual uint32_t GetMtuSize(const std::string &target) = 0;
+    virtual uint32_t GetMtuSize(const std::string& target) = 0;
 
     // Should returns timeout in range [5s, 60s]
     virtual uint32_t GetTimeout() = 0;
-    virtual uint32_t GetTimeout(const std::string &target) = 0;
+    virtual uint32_t GetTimeout(const std::string& target) = 0;
 
     // Get local target name for identify self
-    virtual int GetLocalIdentity(std::string &outTarget) = 0;
+    virtual int GetLocalIdentity(std::string& outTarget) = 0;
 
     // Not assume bytes to be heap memory. Not assume SendBytes to be not blocking
     // Return 0 as success. Return negative as error
-    virtual int SendBytes(const std::string &dstTarget, const uint8_t *bytes, uint32_t length,
-        uint32_t totalLength) = 0;
+    virtual int SendBytes(
+        const std::string& dstTarget, const uint8_t* bytes, uint32_t length, uint32_t totalLength) = 0;
 
     // Pass nullptr as inHandle to do unReg if need (inDecRef also nullptr)
     // Return 0 as success. Return negative as error
-    virtual int RegBytesReceiveCallback(const BytesReceiveCallback &onReceive, const Finalizer &inOper) = 0;
+    virtual int RegBytesReceiveCallback(const BytesReceiveCallback& onReceive, const Finalizer& inOper) = 0;
 
     // Pass nullptr as inHandle to do unReg if need (inDecRef also nullptr)
     // Return 0 as success. Return negative as error
-    virtual int RegTargetChangeCallback(const TargetChangeCallback &onChange, const Finalizer &inOper) = 0;
+    virtual int RegTargetChangeCallback(const TargetChangeCallback& onChange, const Finalizer& inOper) = 0;
 
     // Pass nullptr as inHandle to do unReg if need (inDecRef also nullptr)
     // Return 0 as success. Return negative as error
-    virtual int RegSendableCallback(const SendableCallback &onSendable, const Finalizer &inOper) = 0;
+    virtual int RegSendableCallback(const SendableCallback& onSendable, const Finalizer& inOper) = 0;
 
-    virtual bool IsDeviceOnline(const std::string &device) = 0;
+    virtual bool IsDeviceOnline(const std::string& device) = 0;
 
-    virtual std::shared_ptr<ExtendHeaderHandle> GetExtendHeaderHandle(const ExtendInfo &paramInfo) = 0;
+    virtual std::shared_ptr<ExtendHeaderHandle> GetExtendHeaderHandle(const ExtendInfo& paramInfo) = 0;
 
     virtual ~IAdapter() {};
 };

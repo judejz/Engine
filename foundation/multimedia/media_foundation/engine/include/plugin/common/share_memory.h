@@ -43,9 +43,9 @@ private:
     void InitShareMemory(ShareMemType type);
 
     /// share buffer
-    std::shared_ptr<Ashmem> sharedMem_ {nullptr};
+    std::shared_ptr<Ashmem> sharedMem_ { nullptr };
 
-    std::shared_ptr<ShareAllocator> shareAllocator_ {nullptr};
+    std::shared_ptr<ShareAllocator> shareAllocator_ { nullptr };
 
     int fd_ = -1;
 };

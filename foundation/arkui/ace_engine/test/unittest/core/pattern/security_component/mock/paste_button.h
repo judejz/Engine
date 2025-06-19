@@ -20,9 +20,8 @@
 namespace OHOS {
 namespace Security {
 namespace SecurityComponent {
-class PasteButton : public SecCompBase {
-};
-}  // namespace SecurityComponent
-}  // namespace Security
-}  // namespace OHOS
-#endif  // ACE_MOCK_SECURITY_COMPONENT_PASTE_BUTTON_H
+class PasteButton : public SecCompBase {};
+} // namespace SecurityComponent
+} // namespace Security
+} // namespace OHOS
+#endif // ACE_MOCK_SECURITY_COMPONENT_PASTE_BUTTON_H

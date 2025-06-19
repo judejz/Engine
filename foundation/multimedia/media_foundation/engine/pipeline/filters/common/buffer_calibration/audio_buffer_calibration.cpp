@@ -66,7 +66,7 @@ void AudioBufferCalibration::ResetImpl()
 void AudioBufferCalibration::CorrectBufferImpl(const AVBufferPtr& bufferPtr)
 {
     auto tmpMeta = bufferPtr->GetBufferMeta();
-    if (tmpMeta!= nullptr && tmpMeta->GetType() != Plugin::BufferMetaType::AUDIO) {
+    if (tmpMeta != nullptr && tmpMeta->GetType() != Plugin::BufferMetaType::AUDIO) {
         MEDIA_LOG_DD("only concerns audio buffers, ignore others");
     }
     // correction must keep in order
@@ -87,7 +87,7 @@ void AudioBufferCalibration::CorrectDuration(const AVBufferPtr& bufferPtr) const
     }
 }
 
-void AudioBufferCalibration::CorrectPts(const AVBufferPtr &bufferPtr) const
+void AudioBufferCalibration::CorrectPts(const AVBufferPtr& bufferPtr) const
 {
     ptsCalibrationStrategy_->CorrectPts(bufferPtr);
 }

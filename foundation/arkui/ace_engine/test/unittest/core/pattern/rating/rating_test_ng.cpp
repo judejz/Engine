@@ -999,7 +999,7 @@ HWTEST_F(RatingTestNg, RatingTestBuilderFunc001, TestSize.Level1)
     rating.Create();
     rating.SetIndicator(false);
     rating.SetStepSize(1); // Default step size as 1.
-    rating.SetStars(5); // Default stars as 5.
+    rating.SetStars(5);    // Default stars as 5.
     auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
     auto ratingPattern = frameNode->GetPattern<RatingPattern>();
 
@@ -1077,7 +1077,7 @@ HWTEST_F(RatingTestNg, RatingTestBuilderFunc002, TestSize.Level1)
     rating.Create();
     rating.SetIndicator(false);
     rating.SetStepSize(1); // Default step size as 1.
-    rating.SetStars(5); // Default stars as 5.
+    rating.SetStars(5);    // Default stars as 5.
     auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
     EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::RATING_ETS_TAG);
     auto ratingPattern = frameNode->GetPattern<RatingPattern>();
@@ -1130,12 +1130,12 @@ HWTEST_F(RatingTestNg, RatingPatternTest059, TestSize.Level1)
      * @tc.steps: step3. Make builderFunc.
      */
     auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, RATING_SCORE_3);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+        EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+        EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+        EXPECT_EQ(config.rating_, RATING_SCORE_3);
+        EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step4. Set paramaters to pattern Builderfunc.
@@ -1172,12 +1172,12 @@ HWTEST_F(RatingTestNg, RatingPatternTest060, TestSize.Level1)
      * @tc.steps: step3. Make builderFunc.
      */
     auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, RATING_SCORE_4);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+        EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+        EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+        EXPECT_EQ(config.rating_, RATING_SCORE_4);
+        EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step4. Set paramaters to pattern Builderfunc.
@@ -1214,12 +1214,12 @@ HWTEST_F(RatingTestNg, RatingPatternTest061, TestSize.Level1)
      * @tc.steps: step3. Make builderFunc.
      */
     auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, RATING_SCORE_5);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+        EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+        EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+        EXPECT_EQ(config.rating_, RATING_SCORE_5);
+        EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step4. Set paramaters to pattern Builderfunc.
@@ -1256,12 +1256,12 @@ HWTEST_F(RatingTestNg, RatingPatternTest062, TestSize.Level1)
      * @tc.steps: step3. Make builderFunc.
      */
     auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
-            EXPECT_EQ(config.rating_, DEFAULT_RATING_SCORE);
-            EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
-            return nullptr;
-        };
+        EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+        EXPECT_EQ(config.isIndicator_, RATING_INDICATOR_FALSE);
+        EXPECT_EQ(config.rating_, DEFAULT_RATING_SCORE);
+        EXPECT_EQ(config.stepSize_, DEFAULT_STEP_SIZE);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step4. Set paramaters to pattern Builderfunc.
@@ -1493,12 +1493,12 @@ HWTEST_F(RatingTestNg, RatingPatternTest068, TestSize.Level1)
      * @tc.steps: step3. Make builderFunc.
      */
     auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE);
-            EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
-            return nullptr;
-        };
+        EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+        EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+        EXPECT_EQ(config.rating_, RATING_SCORE);
+        EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step4. Set paramaters to pattern Builderfunc.
@@ -1535,12 +1535,12 @@ HWTEST_F(RatingTestNg, RatingPatternTest069, TestSize.Level1)
      * @tc.steps: step3. Make builderFunc.
      */
     auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
-            EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
-            return nullptr;
-        };
+        EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+        EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+        EXPECT_EQ(config.rating_, RATING_LAST_SCORE);
+        EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step4. Set paramaters to pattern Builderfunc.
@@ -1577,12 +1577,12 @@ HWTEST_F(RatingTestNg, RatingPatternTest070, TestSize.Level1)
      * @tc.steps: step3. Make builderFunc.
      */
     auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE_4);
-            EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
-            return nullptr;
-        };
+        EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+        EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+        EXPECT_EQ(config.rating_, RATING_SCORE_4);
+        EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step4. Set paramaters to pattern Builderfunc.
@@ -1619,12 +1619,12 @@ HWTEST_F(RatingTestNg, RatingPatternTest071, TestSize.Level1)
      * @tc.steps: step3. Make builderFunc.
      */
     auto node = [](RatingConfiguration config) -> RefPtr<FrameNode> {
-            EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
-            EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
-            EXPECT_EQ(config.rating_, RATING_SCORE_5);
-            EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
-            return nullptr;
-        };
+        EXPECT_EQ(config.starNum_, DEFAULT_STAR_NUM);
+        EXPECT_EQ(config.isIndicator_, RATING_INDICATOR);
+        EXPECT_EQ(config.rating_, RATING_SCORE_5);
+        EXPECT_EQ(config.stepSize_, RATING_STEP_SIZE_1);
+        return nullptr;
+    };
 
     /**
      * @tc.steps: step4. Set paramaters to pattern Builderfunc.

@@ -66,24 +66,23 @@ public:
 private:
     Status ReceiveBuffer();
 
-    Status ReceiveBufferLocked(const std::shared_ptr<Buffer> &ioInfo);
+    Status ReceiveBufferLocked(const std::shared_ptr<Buffer>& ioInfo);
 
     Status AudioDecoderAACMp4Open();
 
-    void  AudioDecoderAACMp4Close();
+    void AudioDecoderAACMp4Close();
 
-    Status  AudioDecoderAACMp4Process(std::shared_ptr<Buffer> inBuffer, std::shared_ptr<Buffer> outBuffer);
+    Status AudioDecoderAACMp4Process(std::shared_ptr<Buffer> inBuffer, std::shared_ptr<Buffer> outBuffer);
 
     std::map<Tag, ValueType> audioParameter_ {};
     mutable OSAL::Mutex avMutex_ {};
     DataCallback* dataCb_ {};
-    std::shared_ptr<Buffer> inBuffer_ {nullptr};
-    std::shared_ptr<Buffer> outBuffer_ {nullptr};
+    std::shared_ptr<Buffer> inBuffer_ { nullptr };
+    std::shared_ptr<Buffer> outBuffer_ { nullptr };
 };
-} // LiteAacPlugin
+} // namespace LiteAacPlugin
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS
 
 #endif // HISTREAMER_MINIMP4_AAC_DECODER_PLUGIN_H
-

@@ -39,7 +39,7 @@ DashMpdDownloader::DashMpdDownloader()
 {
     downloader_ = std::make_shared<Downloader>("dashMpd");
 
-    dataSave_ =  [this] (uint8_t*&& data, uint32_t&& len) {
+    dataSave_ = [this](uint8_t*&& data, uint32_t&& len) {
         return SaveData(std::forward<decltype(data)>(data), std::forward<decltype(len)>(len));
     };
 
@@ -62,7 +62,7 @@ DashMpdDownloader::~DashMpdDownloader() noexcept
     streamDescriptions_.clear();
 }
 
-static int64_t ParseStartNumber(const std::string &numberStr)
+static int64_t ParseStartNumber(const std::string& numberStr)
 {
     int64_t startNum = 1;
     if (numberStr.length() > 0) {
@@ -105,8 +105,8 @@ static int64_t GetStartNumber(const DashPeriodInfo* periodInfo)
     return startNumberSeq;
 }
 
-static void MakeAbsoluteWithBaseUrl(const std::vector<std::shared_ptr<DashSegment>> &segmentsVector,
-                                    const std::string &baseUrl)
+static void MakeAbsoluteWithBaseUrl(
+    const std::vector<std::shared_ptr<DashSegment>>& segmentsVector, const std::string& baseUrl)
 {
     std::string segUrl;
     unsigned int size = segmentsVector.size();
@@ -120,7 +120,7 @@ static void MakeAbsoluteWithBaseUrl(const std::vector<std::shared_ptr<DashSegmen
     }
 }
 
-static void MakeAbsoluteWithBaseUrl(std::shared_ptr<DashInitSegment> initSegment, const std::string &baseUrl)
+static void MakeAbsoluteWithBaseUrl(std::shared_ptr<DashInitSegment> initSegment, const std::string& baseUrl)
 {
     if (initSegment == nullptr) {
         return;
@@ -135,8 +135,8 @@ static void MakeAbsoluteWithBaseUrl(std::shared_ptr<DashInitSegment> initSegment
     initSegment->url_ = segUrl;
 }
 
-static DashSegmentInitValue AddOneSegment(unsigned int segRealDur, int64_t segmentSeq, const std::string &tempUrl,
-                                          std::shared_ptr<DashStreamDescription> streamDesc)
+static DashSegmentInitValue AddOneSegment(unsigned int segRealDur, int64_t segmentSeq, const std::string& tempUrl,
+    std::shared_ptr<DashStreamDescription> streamDesc)
 {
     std::shared_ptr<DashSegment> segment = std::make_shared<DashSegment>();
     segment->streamId_ = streamDesc->streamId_;
@@ -150,8 +150,8 @@ static DashSegmentInitValue AddOneSegment(unsigned int segRealDur, int64_t segme
     return DASH_SEGMENT_INIT_SUCCESS;
 }
 
-static DashSegmentInitValue AddOneSegment(const DashSegment &srcSegment,
-                                          std::shared_ptr<DashStreamDescription> streamDesc)
+static DashSegmentInitValue AddOneSegment(
+    const DashSegment& srcSegment, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     std::shared_ptr<DashSegment> segment = std::make_shared<DashSegment>(srcSegment);
     streamDesc->mediaSegments_.push_back(segment);
@@ -173,7 +173,7 @@ static DashRepresentationInfo* GetRepresentationFromAdptSet(DashAdptSetInfo* adp
     }
 
     unsigned int index = 0;
-    for (DashList<DashRepresentationInfo *>::iterator it = adptSet->representationList_.begin();
+    for (DashList<DashRepresentationInfo*>::iterator it = adptSet->representationList_.begin();
          it != adptSet->representationList_.end(); ++it, ++index) {
         if (index == repreIndex) {
             return *it;
@@ -182,7 +182,7 @@ static DashRepresentationInfo* GetRepresentationFromAdptSet(DashAdptSetInfo* adp
     return nullptr;
 }
 
-void DashMpdDownloader::Open(const std::string &url)
+void DashMpdDownloader::Open(const std::string& url)
 {
     url_ = url;
     DoOpen(url);
@@ -202,7 +202,7 @@ void DashMpdDownloader::SetStatusCallback(StatusCallbackFunc cb)
     statusCallback_ = cb;
 }
 
-void DashMpdDownloader::UpdateDownloadFinished(const std::string &url)
+void DashMpdDownloader::UpdateDownloadFinished(const std::string& url)
 {
     MEDIA_LOG_I("UpdateDownloadFinished:ondemandSegBase_=%{public}u", ondemandSegBase_);
     if (ondemandSegBase_) {
@@ -222,26 +222,26 @@ int DashMpdDownloader::GetInUseVideoStreamId() const
     return -1;
 }
 
-DashMpdGetRet DashMpdDownloader::GetNextSegmentByStreamId(int streamId, std::shared_ptr<DashSegment> &seg)
+DashMpdGetRet DashMpdDownloader::GetNextSegmentByStreamId(int streamId, std::shared_ptr<DashSegment>& seg)
 {
     MEDIA_LOG_I("GetNextSegmentByStreamId streamId:" PUBLIC_LOG_D32, streamId);
     seg = nullptr;
     DashMpdGetRet ret = DASH_MPD_GET_ERROR;
-    for (auto &streamDescription : streamDescriptions_) {
+    for (auto& streamDescription : streamDescriptions_) {
         if (streamDescription->streamId_ != streamId) {
             continue;
         }
 
         if (streamDescription->segsState_ == DASH_SEGS_STATE_FINISH) {
-            int64_t segmentIndex = (streamDescription->currentNumberSeq_ == -1) ? 0 :
-                streamDescription->currentNumberSeq_ - streamDescription->startNumberSeq_ + 1;
-            MEDIA_LOG_D("get segment index :" PUBLIC_LOG_D64 ", id:" PUBLIC_LOG_D32 ", seq:"
-                PUBLIC_LOG_D64, segmentIndex, streamDescription->streamId_, streamDescription->currentNumberSeq_);
-            if (segmentIndex >= 0 && (unsigned int) segmentIndex < streamDescription->mediaSegments_.size()) {
+            int64_t segmentIndex = (streamDescription->currentNumberSeq_ == -1)
+                                       ? 0
+                                       : streamDescription->currentNumberSeq_ - streamDescription->startNumberSeq_ + 1;
+            MEDIA_LOG_D("get segment index :" PUBLIC_LOG_D64 ", id:" PUBLIC_LOG_D32 ", seq:" PUBLIC_LOG_D64,
+                segmentIndex, streamDescription->streamId_, streamDescription->currentNumberSeq_);
+            if (segmentIndex >= 0 && (unsigned int)segmentIndex < streamDescription->mediaSegments_.size()) {
                 seg = streamDescription->mediaSegments_[segmentIndex];
                 streamDescription->currentNumberSeq_ = seg->numberSeq_;
-                MEDIA_LOG_D("after get segment index :"
-                    PUBLIC_LOG_D64, streamDescription->currentNumberSeq_);
+                MEDIA_LOG_D("after get segment index :" PUBLIC_LOG_D64, streamDescription->currentNumberSeq_);
                 ret = DASH_MPD_GET_DONE;
             } else {
                 ret = DASH_MPD_GET_FINISH;
@@ -255,13 +255,13 @@ DashMpdGetRet DashMpdDownloader::GetNextSegmentByStreamId(int streamId, std::sha
     return ret;
 }
 
-DashMpdGetRet DashMpdDownloader::GetBreakPointSegment(int streamId, int64_t breakpoint,
-                                                      std::shared_ptr<DashSegment> &seg)
+DashMpdGetRet DashMpdDownloader::GetBreakPointSegment(
+    int streamId, int64_t breakpoint, std::shared_ptr<DashSegment>& seg)
 {
     MEDIA_LOG_I("GetBreakPointSegment streamId:" PUBLIC_LOG_D32 ", breakpoint:" PUBLIC_LOG_D64, streamId, breakpoint);
     seg = nullptr;
     DashMpdGetRet ret = DASH_MPD_GET_ERROR;
-    for (auto &streamDescription : streamDescriptions_) {
+    for (auto& streamDescription : streamDescriptions_) {
         if (streamDescription->streamId_ != streamId) {
             continue;
         }
@@ -273,7 +273,7 @@ DashMpdGetRet DashMpdDownloader::GetBreakPointSegment(int streamId, int64_t brea
         }
 
         int64_t segmentDuration = 0;
-        for (unsigned int index = 0; index <  streamDescription->mediaSegments_.size(); index++) {
+        for (unsigned int index = 0; index < streamDescription->mediaSegments_.size(); index++) {
             if (segmentDuration + (int64_t)(streamDescription->mediaSegments_[index]->duration_) > breakpoint) {
                 seg = streamDescription->mediaSegments_[index];
                 break;
@@ -282,8 +282,8 @@ DashMpdGetRet DashMpdDownloader::GetBreakPointSegment(int streamId, int64_t brea
 
         if (seg != nullptr) {
             streamDescription->currentNumberSeq_ = seg->numberSeq_;
-            MEDIA_LOG_I("GetBreakPointSegment find segment index :"
-                PUBLIC_LOG_D64, streamDescription->currentNumberSeq_);
+            MEDIA_LOG_I(
+                "GetBreakPointSegment find segment index :" PUBLIC_LOG_D64, streamDescription->currentNumberSeq_);
             ret = DASH_MPD_GET_DONE;
         } else {
             MEDIA_LOG_W("GetBreakPointSegment all segment finish");
@@ -295,19 +295,19 @@ DashMpdGetRet DashMpdDownloader::GetBreakPointSegment(int streamId, int64_t brea
     return ret;
 }
 
-DashMpdGetRet DashMpdDownloader::GetNextVideoStream(DashMpdBitrateParam &param, int &streamId)
+DashMpdGetRet DashMpdDownloader::GetNextVideoStream(DashMpdBitrateParam& param, int& streamId)
 {
     std::shared_ptr<DashStreamDescription> currentStream = nullptr;
     std::shared_ptr<DashStreamDescription> destStream = nullptr;
-    for (const auto &stream : streamDescriptions_) {
+    for (const auto& stream : streamDescriptions_) {
         if (stream->type_ != MediaAVCodec::MediaType::MEDIA_TYPE_VID) {
             continue;
         }
 
         if (stream->bandwidth_ == param.bitrate_) {
             destStream = stream;
-            MEDIA_LOG_I("switch to bandwidth:" PUBLIC_LOG_U32 ", id:" PUBLIC_LOG_D32 ", width:"
-                PUBLIC_LOG_U32, stream->bandwidth_, stream->streamId_, stream->width_);
+            MEDIA_LOG_I("switch to bandwidth:" PUBLIC_LOG_U32 ", id:" PUBLIC_LOG_D32 ", width:" PUBLIC_LOG_U32,
+                stream->bandwidth_, stream->streamId_, stream->width_);
         }
 
         if (stream->inUse_) {
@@ -325,9 +325,10 @@ DashMpdGetRet DashMpdDownloader::GetNextVideoStream(DashMpdBitrateParam &param, 
     streamId = destStream->streamId_;
 
     if (destStream->startNumberSeq_ != currentStream->startNumberSeq_) {
-        MEDIA_LOG_E("select bitrate:" PUBLIC_LOG_U32 " but seq:" PUBLIC_LOG_D64 " is not equal bitrate:"
-            PUBLIC_LOG_U32 ", seq:" PUBLIC_LOG_D64, destStream->bandwidth_, destStream->startNumberSeq_,
-        currentStream->bandwidth_, currentStream->startNumberSeq_);
+        MEDIA_LOG_E("select bitrate:" PUBLIC_LOG_U32 " but seq:" PUBLIC_LOG_D64 " is not equal bitrate:" PUBLIC_LOG_U32
+                    ", seq:" PUBLIC_LOG_D64,
+            destStream->bandwidth_, destStream->startNumberSeq_, currentStream->bandwidth_,
+            currentStream->startNumberSeq_);
     }
     if (param.position_ == -1) {
         destStream->currentNumberSeq_ = currentStream->currentNumberSeq_;
@@ -336,8 +337,9 @@ DashMpdGetRet DashMpdDownloader::GetNextVideoStream(DashMpdBitrateParam &param, 
     }
 
     param.nextSegTime_ = GetSegTimeBySeq(currentStream->mediaSegments_, destStream->currentNumberSeq_);
-    MEDIA_LOG_I("select bitrate current type:" PUBLIC_LOG_D32 ", change to:" PUBLIC_LOG_D32 ",nextSegTime:"
-        PUBLIC_LOG_U32, currentStream->videoType_, destStream->videoType_, param.nextSegTime_);
+    MEDIA_LOG_I("select bitrate current type:" PUBLIC_LOG_D32 ", change to:" PUBLIC_LOG_D32
+                ",nextSegTime:" PUBLIC_LOG_U32,
+        currentStream->videoType_, destStream->videoType_, param.nextSegTime_);
 
     DashMpdGetRet ret = GetSegmentsInNewStream(destStream);
     if (ret == DASH_MPD_GET_DONE && param.nextSegTime_ > 0) {
@@ -348,19 +350,19 @@ DashMpdGetRet DashMpdDownloader::GetNextVideoStream(DashMpdBitrateParam &param, 
     return ret;
 }
 
-DashMpdGetRet DashMpdDownloader::GetNextTrackStream(DashMpdTrackParam &param)
+DashMpdGetRet DashMpdDownloader::GetNextTrackStream(DashMpdTrackParam& param)
 {
     std::shared_ptr<DashStreamDescription> currentStream = nullptr;
     std::shared_ptr<DashStreamDescription> destStream = nullptr;
-    for (const auto &stream : streamDescriptions_) {
+    for (const auto& stream : streamDescriptions_) {
         if (stream->type_ != param.type_) {
             continue;
         }
 
         if (stream->streamId_ == param.streamId_) {
             destStream = stream;
-            MEDIA_LOG_I("switch to id:" PUBLIC_LOG_D32 ", lang:" PUBLIC_LOG_S,
-                stream->streamId_, stream->lang_.c_str());
+            MEDIA_LOG_I(
+                "switch to id:" PUBLIC_LOG_D32 ", lang:" PUBLIC_LOG_S, stream->streamId_, stream->lang_.c_str());
         }
 
         if (stream->inUse_) {
@@ -377,9 +379,10 @@ DashMpdGetRet DashMpdDownloader::GetNextTrackStream(DashMpdTrackParam &param)
     destStream->inUse_ = true;
 
     if (destStream->startNumberSeq_ != currentStream->startNumberSeq_) {
-        MEDIA_LOG_E("select track streamId:" PUBLIC_LOG_D32 " but seq:" PUBLIC_LOG_D64 " is not equal bitrate:"
-            PUBLIC_LOG_D32 ", seq:" PUBLIC_LOG_D64, destStream->streamId_, destStream->startNumberSeq_,
-        currentStream->streamId_, currentStream->startNumberSeq_);
+        MEDIA_LOG_E("select track streamId:" PUBLIC_LOG_D32 " but seq:" PUBLIC_LOG_D64
+                    " is not equal bitrate:" PUBLIC_LOG_D32 ", seq:" PUBLIC_LOG_D64,
+            destStream->streamId_, destStream->startNumberSeq_, currentStream->streamId_,
+            currentStream->startNumberSeq_);
     }
     if (param.position_ == -1) {
         destStream->currentNumberSeq_ = currentStream->currentNumberSeq_;
@@ -395,8 +398,8 @@ DashMpdGetRet DashMpdDownloader::GetNextTrackStream(DashMpdTrackParam &param)
     }
 
     param.nextSegTime_ = GetSegTimeBySeq(currentStream->mediaSegments_, destStream->currentNumberSeq_);
-    MEDIA_LOG_I("select track current lang:" PUBLIC_LOG_S ", change to:" PUBLIC_LOG_S ",nextSegTime:"
-        PUBLIC_LOG_U32, currentStream->lang_.c_str(), destStream->lang_.c_str(), param.nextSegTime_);
+    MEDIA_LOG_I("select track current lang:" PUBLIC_LOG_S ", change to:" PUBLIC_LOG_S ",nextSegTime:" PUBLIC_LOG_U32,
+        currentStream->lang_.c_str(), destStream->lang_.c_str(), param.nextSegTime_);
 
     DashMpdGetRet ret = GetSegmentsInNewStream(destStream);
     if (ret == DASH_MPD_GET_DONE && param.nextSegTime_ > 0) {
@@ -410,9 +413,7 @@ DashMpdGetRet DashMpdDownloader::GetNextTrackStream(DashMpdTrackParam &param)
 std::shared_ptr<DashStreamDescription> DashMpdDownloader::GetStreamByStreamId(int streamId)
 {
     auto iter = std::find_if(streamDescriptions_.begin(), streamDescriptions_.end(),
-        [&](const std::shared_ptr<DashStreamDescription> &stream) {
-            return stream->streamId_ == streamId;
-        });
+        [&](const std::shared_ptr<DashStreamDescription>& stream) { return stream->streamId_ == streamId; });
     if (iter == streamDescriptions_.end()) {
         return nullptr;
     }
@@ -423,9 +424,7 @@ std::shared_ptr<DashStreamDescription> DashMpdDownloader::GetStreamByStreamId(in
 std::shared_ptr<DashStreamDescription> DashMpdDownloader::GetUsingStreamByType(MediaAVCodec::MediaType type)
 {
     auto iter = std::find_if(streamDescriptions_.begin(), streamDescriptions_.end(),
-        [&](const std::shared_ptr<DashStreamDescription> &stream) {
-            return stream->type_ == type && stream->inUse_;
-        });
+        [&](const std::shared_ptr<DashStreamDescription>& stream) { return stream->type_ == type && stream->inUse_; });
     if (iter == streamDescriptions_.end()) {
         return nullptr;
     }
@@ -436,7 +435,7 @@ std::shared_ptr<DashStreamDescription> DashMpdDownloader::GetUsingStreamByType(M
 std::shared_ptr<DashInitSegment> DashMpdDownloader::GetInitSegmentByStreamId(int streamId)
 {
     auto iter = std::find_if(streamDescriptions_.begin(), streamDescriptions_.end(),
-        [&](const std::shared_ptr<DashStreamDescription> &streamDescription) {
+        [&](const std::shared_ptr<DashStreamDescription>& streamDescription) {
             return streamDescription->streamId_ == streamId;
         });
     if (iter == streamDescriptions_.end()) {
@@ -450,15 +449,15 @@ void DashMpdDownloader::SetCurrentNumberSeqByStreamId(int streamId, int64_t numb
     for (unsigned int index = 0; index < streamDescriptions_.size(); index++) {
         if (streamDescriptions_[index]->streamId_ == streamId) {
             streamDescriptions_[index]->currentNumberSeq_ = numberSeq;
-            MEDIA_LOG_I("SetCurrentNumberSeqByStreamId update id:" PUBLIC_LOG_D32 ", seq:"
-                PUBLIC_LOG_D64, streamId, numberSeq);
+            MEDIA_LOG_I(
+                "SetCurrentNumberSeqByStreamId update id:" PUBLIC_LOG_D32 ", seq:" PUBLIC_LOG_D64, streamId, numberSeq);
             break;
         }
     }
 }
 
-void DashMpdDownloader::UpdateCurrentNumberSeqByTime(const std::shared_ptr<DashStreamDescription> &streamDesc,
-    uint32_t nextSegTime)
+void DashMpdDownloader::UpdateCurrentNumberSeqByTime(
+    const std::shared_ptr<DashStreamDescription>& streamDesc, uint32_t nextSegTime)
 {
     if (streamDesc == nullptr) {
         return;
@@ -466,7 +465,7 @@ void DashMpdDownloader::UpdateCurrentNumberSeqByTime(const std::shared_ptr<DashS
 
     unsigned int previousSegsDuration = 0;
     int64_t numberSeq = -1;
-    for (unsigned int index = 0; index <  streamDesc->mediaSegments_.size(); index++) {
+    for (unsigned int index = 0; index < streamDesc->mediaSegments_.size(); index++) {
         previousSegsDuration += streamDesc->mediaSegments_[index]->duration_;
         // previousSegsDuration greater than nextSegTime 100ms, get this segment, otherwise find next segment to check
         if (previousSegsDuration > nextSegTime && (previousSegsDuration - nextSegTime) > SEGMENT_DURATION_DELTA) {
@@ -477,8 +476,9 @@ void DashMpdDownloader::UpdateCurrentNumberSeqByTime(const std::shared_ptr<DashS
         numberSeq = streamDesc->mediaSegments_[index]->numberSeq_;
     }
 
-    MEDIA_LOG_I("UpdateSeqByTime change current seq from:" PUBLIC_LOG_D64 " to:" PUBLIC_LOG_D64 ", nextSegTime:"
-        PUBLIC_LOG_U32, streamDesc->currentNumberSeq_, numberSeq, nextSegTime);
+    MEDIA_LOG_I("UpdateSeqByTime change current seq from:" PUBLIC_LOG_D64 " to:" PUBLIC_LOG_D64
+                ", nextSegTime:" PUBLIC_LOG_U32,
+        streamDesc->currentNumberSeq_, numberSeq, nextSegTime);
     streamDesc->currentNumberSeq_ = numberSeq;
 }
 
@@ -496,7 +496,7 @@ void DashMpdDownloader::SetInitResolution(unsigned int width, unsigned int heigh
     }
 }
 
-void DashMpdDownloader::SetDefaultLang(const std::string &lang, MediaAVCodec::MediaType type)
+void DashMpdDownloader::SetDefaultLang(const std::string& lang, MediaAVCodec::MediaType type)
 {
     MEDIA_LOG_I("SetDefaultLang, lang:" PUBLIC_LOG_S ", type:" PUBLIC_LOG_D32, lang.c_str(), (int)type);
     if (type == MediaAVCodec::MediaType::MEDIA_TYPE_AUD) {
@@ -554,21 +554,21 @@ void DashMpdDownloader::ParseManifest()
 void DashMpdDownloader::GetDrmInfos(std::vector<DashDrmInfo>& drmInfos)
 {
     std::list<DashPeriodInfo*> periods = mpdInfo_->periodInfoList_;
-    for (auto &periodInfo : periods) {
+    for (auto& periodInfo : periods) {
         if (periodInfo == nullptr) {
             continue;
         }
-        std::string periodDrmId{"PeriodId:"};
+        std::string periodDrmId { "PeriodId:" };
         periodDrmId.append(periodInfo->id_);
         GetAdpDrmInfos(drmInfos, periodInfo, periodDrmId);
     }
 }
 
-void DashMpdDownloader::GetAdpDrmInfos(std::vector<DashDrmInfo> &drmInfos, DashPeriodInfo *const &periodInfo,
-                                       const std::string &periodDrmId)
+void DashMpdDownloader::GetAdpDrmInfos(
+    std::vector<DashDrmInfo>& drmInfos, DashPeriodInfo* const& periodInfo, const std::string& periodDrmId)
 {
     DashList<DashAdptSetInfo*> adptSetList = periodInfo->adptSetList_;
-    for (const auto &adptSetInfo : adptSetList) {
+    for (const auto& adptSetInfo : adptSetList) {
         if (adptSetInfo == nullptr) {
             continue;
         }
@@ -578,15 +578,15 @@ void DashMpdDownloader::GetAdpDrmInfos(std::vector<DashDrmInfo> &drmInfos, DashP
         adptSetDrmId.append(std::to_string(adptSetInfo->id_));
         GetDrmInfos(adptSetDrmId, adptSetInfo->commonAttrsAndElements_.contentProtectionList_, drmInfos);
         DashList<DashRepresentationInfo*> representationList = adptSetInfo->representationList_;
-        for (auto &representationInfo : representationList) {
+        for (auto& representationInfo : representationList) {
             if (representationInfo == nullptr) {
                 continue;
             }
             std::string representationDrmId = adptSetDrmId;
             representationDrmId.append(":RepresentationId:");
             representationDrmId.append(representationInfo->id_);
-            GetDrmInfos(representationDrmId, representationInfo->commonAttrsAndElements_.contentProtectionList_,
-                        drmInfos);
+            GetDrmInfos(
+                representationDrmId, representationInfo->commonAttrsAndElements_.contentProtectionList_, drmInfos);
         }
     }
 }
@@ -597,9 +597,9 @@ void DashMpdDownloader::ProcessDrmInfos()
     GetDrmInfos(drmInfos);
 
     std::multimap<std::string, std::vector<uint8_t>> drmInfoMap;
-    for (const auto &drmInfo: drmInfos) {
-        bool isReported = std::any_of(localDrmInfos_.begin(), localDrmInfos_.end(),
-            [&](const DashDrmInfo &localDrmInfo) {
+    for (const auto& drmInfo : drmInfos) {
+        bool isReported =
+            std::any_of(localDrmInfos_.begin(), localDrmInfos_.end(), [&](const DashDrmInfo& localDrmInfo) {
                 return drmInfo.uuid_ == localDrmInfo.uuid_ && drmInfo.pssh_ == localDrmInfo.pssh_;
             });
         if (isReported) {
@@ -607,10 +607,10 @@ void DashMpdDownloader::ProcessDrmInfos()
         }
 
         std::string psshString = drmInfo.pssh_;
-        uint8_t pssh[2048]; // 2048: pssh len
+        uint8_t pssh[2048];       // 2048: pssh len
         uint32_t psshSize = 2048; // 2048: pssh len
-        if (Base64Utils::Base64Decode(reinterpret_cast<const uint8_t *>(psshString.c_str()),
-                                      static_cast<uint32_t>(psshString.length()), pssh, &psshSize)) {
+        if (Base64Utils::Base64Decode(reinterpret_cast<const uint8_t*>(psshString.c_str()),
+                static_cast<uint32_t>(psshString.length()), pssh, &psshSize)) {
             uint32_t uuidSize = 16; // 16: uuid len
             if (psshSize < DRM_UUID_OFFSET + uuidSize) {
                 continue;
@@ -628,7 +628,7 @@ void DashMpdDownloader::ProcessDrmInfos()
                 ssConverter << std::hex << static_cast<int32_t>(uuid[i]);
                 uuidString = ssConverter.str();
             }
-            drmInfoMap.insert({uuidString, std::vector<uint8_t>(pssh, pssh + psshSize)});
+            drmInfoMap.insert({ uuidString, std::vector<uint8_t>(pssh, pssh + psshSize) });
             localDrmInfos_.emplace_back(drmInfo);
         } else {
             MEDIA_LOG_W("Base64Decode pssh error, drmId " PUBLIC_LOG_S, drmInfo.drmId_.c_str());
@@ -640,10 +640,10 @@ void DashMpdDownloader::ProcessDrmInfos()
     }
 }
 
-void DashMpdDownloader::GetDrmInfos(const std::string &drmId, const DashList<DashDescriptor *> &contentProtections,
-                                    std::vector<DashDrmInfo> &drmInfoList)
+void DashMpdDownloader::GetDrmInfos(const std::string& drmId, const DashList<DashDescriptor*>& contentProtections,
+    std::vector<DashDrmInfo>& drmInfoList)
 {
-    for (const auto &contentProtection : contentProtections) {
+    for (const auto& contentProtection : contentProtections) {
         if (contentProtection == nullptr) {
             continue;
         }
@@ -655,7 +655,7 @@ void DashMpdDownloader::GetDrmInfos(const std::string &drmId, const DashList<Das
             std::string systemId = schemeIdUrl.substr(uuidPos + urnUuid.length());
             auto elementIt = contentProtection->elementMap_.find(MPD_LABEL_PSSH);
             if (elementIt != contentProtection->elementMap_.end()) {
-                DashDrmInfo drmInfo = {drmId, systemId, elementIt->second};
+                DashDrmInfo drmInfo = { drmId, systemId, elementIt->second };
                 drmInfoList.emplace_back(drmInfo);
             }
         }
@@ -674,21 +674,21 @@ void DashMpdDownloader::ParseSidx()
     if (CheckToDownloadSidxWithInitSeg(currentDownloadStream_)) {
         currentDownloadStream_->initSegment_->content_ = downloadContent_;
         currentDownloadStream_->initSegment_->isDownloadFinish_ = true;
-        MEDIA_LOG_I("ParseSidx update init segment content size is "
-            PUBLIC_LOG_ZU, currentDownloadStream_->initSegment_->content_.size());
-        int64_t initLen = currentDownloadStream_->indexSegment_->indexRangeBegin_ -
-                          currentDownloadStream_->initSegment_->rangeBegin_;
+        MEDIA_LOG_I("ParseSidx update init segment content size is " PUBLIC_LOG_ZU,
+            currentDownloadStream_->initSegment_->content_.size());
+        int64_t initLen =
+            currentDownloadStream_->indexSegment_->indexRangeBegin_ - currentDownloadStream_->initSegment_->rangeBegin_;
         if (initLen >= 0 && (unsigned int)initLen < downloadContent_.size()) {
             sidxContent = downloadContent_.substr((unsigned int)initLen);
-            MEDIA_LOG_I("ParseSidx update sidx segment content size is " PUBLIC_LOG_ZU ", "
-                PUBLIC_LOG_C "-" PUBLIC_LOG_C, sidxContent.size(), sidxContent[0], sidxContent[1]);
+            MEDIA_LOG_I("ParseSidx update sidx segment content size is " PUBLIC_LOG_ZU ", " PUBLIC_LOG_C
+                        "-" PUBLIC_LOG_C,
+                sidxContent.size(), sidxContent[0], sidxContent[1]);
         }
     }
 
     std::list<std::shared_ptr<SubSegmentIndex>> subSegIndexList;
-    int32_t parseRet = SidxBoxParser::ParseSidxBox(const_cast<char *>(sidxContent.c_str()), sidxContent.length(),
-                                                   currentDownloadStream_->indexSegment_->indexRangeEnd_,
-                                                   subSegIndexList);
+    int32_t parseRet = SidxBoxParser::ParseSidxBox(const_cast<char*>(sidxContent.c_str()), sidxContent.length(),
+        currentDownloadStream_->indexSegment_->indexRangeEnd_, subSegIndexList);
     if (parseRet != 0) {
         MEDIA_LOG_E("sidx box parse error");
         return;
@@ -711,12 +711,12 @@ void DashMpdDownloader::ParseSidx()
     }
 }
 
-void DashMpdDownloader::BuildDashSegment(std::list<std::shared_ptr<SubSegmentIndex>> &subSegIndexList) const
+void DashMpdDownloader::BuildDashSegment(std::list<std::shared_ptr<SubSegmentIndex>>& subSegIndexList) const
 {
-    uint64_t segDurSum = 0; // the sum of segment duration, not devide timescale
+    uint64_t segDurSum = 0;          // the sum of segment duration, not devide timescale
     unsigned int segAddDuration = 0; // add all segments duration(ms) before current segment
     int64_t segSeq = currentDownloadStream_->startNumberSeq_;
-    for (const auto &subSegIndex : subSegIndexList) {
+    for (const auto& subSegIndex : subSegIndexList) {
         unsigned int durationMS = (static_cast<uint64_t>(subSegIndex->duration_) * S_2_MS) / subSegIndex->timeScale_;
         segDurSum += subSegIndex->duration_;
         unsigned int segDurMsSum = static_cast<unsigned int>((segDurSum * S_2_MS) / subSegIndex->timeScale_);
@@ -742,8 +742,8 @@ void DashMpdDownloader::BuildDashSegment(std::list<std::shared_ptr<SubSegmentInd
     }
 
     if (currentDownloadStream_->mediaSegments_.size() > 0) {
-        std::shared_ptr<DashSegment> lastSegment = currentDownloadStream_->mediaSegments_[
-            currentDownloadStream_->mediaSegments_.size() - 1];
+        std::shared_ptr<DashSegment> lastSegment =
+            currentDownloadStream_->mediaSegments_[currentDownloadStream_->mediaSegments_.size() - 1];
         if (lastSegment != nullptr && mpdInfo_ != nullptr && mpdInfo_->type_ == DashType::DASH_TYPE_STATIC) {
             lastSegment->isLast_ = true;
         }
@@ -758,8 +758,8 @@ void DashMpdDownloader::OpenStream(std::shared_ptr<DashStreamDescription> stream
     int64_t endRange = stream->indexSegment_->indexRangeEnd_;
     // exist init segment, download together
     if (CheckToDownloadSidxWithInitSeg(stream)) {
-        MEDIA_LOG_I("update range begin from " PUBLIC_LOG_D64 " to "
-            PUBLIC_LOG_D64, startRange, stream->initSegment_->rangeBegin_);
+        MEDIA_LOG_I("update range begin from " PUBLIC_LOG_D64 " to " PUBLIC_LOG_D64, startRange,
+            stream->initSegment_->rangeBegin_);
         startRange = stream->initSegment_->rangeBegin_;
     }
     DoOpen(stream->indexSegment_->url_, startRange, endRange);
@@ -768,8 +768,8 @@ void DashMpdDownloader::OpenStream(std::shared_ptr<DashStreamDescription> stream
 void DashMpdDownloader::DoOpen(const std::string& url, int64_t startRange, int64_t endRange)
 {
     downloadContent_.clear();
-    auto realStatusCallback = [this](DownloadStatus &&status, std::shared_ptr<Downloader> &downloader,
-        std::shared_ptr<DownloadRequest> &request) {
+    auto realStatusCallback = [this](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                                  std::shared_ptr<DownloadRequest>& request) {
         if (statusCallback_ != nullptr) {
             statusCallback_(status, downloader_, std::forward<decltype(request)>(request));
         }
@@ -780,12 +780,12 @@ void DashMpdDownloader::DoOpen(const std::string& url, int64_t startRange, int64
         requestWholeFile = false;
     }
 
-    MEDIA_LOG_I("DoOpen:start=%{public}lld end=%{public}lld", (long long) startRange, (long long) endRange);
+    MEDIA_LOG_I("DoOpen:start=%{public}lld end=%{public}lld", (long long)startRange, (long long)endRange);
     MediaSouce mediaSource;
     mediaSource.url = url;
     mediaSource.timeoutMs = MPD_HTTP_TIME_OUT_MS;
     downloadRequest_ = std::make_shared<DownloadRequest>(dataSave_, realStatusCallback, mediaSource, requestWholeFile);
-    auto downloadDoneCallback = [this](const std::string &url, const std::string &location) {
+    auto downloadDoneCallback = [this](const std::string& url, const std::string& location) {
         UpdateDownloadFinished(url);
     };
     downloadRequest_->SetDownloadDoneCb(downloadDoneCallback);
@@ -804,7 +804,7 @@ bool DashMpdDownloader::SaveData(uint8_t* data, uint32_t len)
     return true;
 }
 
-void DashMpdDownloader::SetMpdCallback(DashMpdCallback *callback)
+void DashMpdDownloader::SetMpdCallback(DashMpdCallback* callback)
 {
     callback_ = callback;
 }
@@ -839,7 +839,7 @@ Seekable DashMpdDownloader::GetSeekable() const
 std::vector<uint32_t> DashMpdDownloader::GetBitRates() const
 {
     std::vector<uint32_t> bitRates;
-    for (const auto &item : streamDescriptions_) {
+    for (const auto& item : streamDescriptions_) {
         if (item->type_ == MediaAVCodec::MediaType::MEDIA_TYPE_VID && item->bandwidth_ > 0) {
             bitRates.push_back(item->bandwidth_);
         }
@@ -850,9 +850,8 @@ std::vector<uint32_t> DashMpdDownloader::GetBitRates() const
 std::vector<uint32_t> DashMpdDownloader::GetBitRatesByHdr(bool isHdr) const
 {
     std::vector<uint32_t> bitRates;
-    for (const auto &item : streamDescriptions_) {
-        if (item->type_ == MediaAVCodec::MediaType::MEDIA_TYPE_VID &&
-            item->bandwidth_ > 0 &&
+    for (const auto& item : streamDescriptions_) {
+        if (item->type_ == MediaAVCodec::MediaType::MEDIA_TYPE_VID && item->bandwidth_ > 0 &&
             (isHdr == (item->videoType_ != DASH_VIDEO_TYPE_SDR))) {
             bitRates.push_back(item->bandwidth_);
         }
@@ -867,7 +866,7 @@ bool DashMpdDownloader::IsBitrateSame(uint32_t bitRate)
     bool isFirstSelect = true;
     std::shared_ptr<DashStreamDescription> currentStream;
     std::shared_ptr<DashStreamDescription> newStream;
-    for (const auto &item: streamDescriptions_) {
+    for (const auto& item : streamDescriptions_) {
         if (item->type_ != MediaAVCodec::MediaType::MEDIA_TYPE_VID) {
             continue;
         }
@@ -890,12 +889,12 @@ bool DashMpdDownloader::IsBitrateSame(uint32_t bitRate)
     return false;
 }
 
-void DashMpdDownloader::SeekToTs(int streamId, int64_t seekTime, std::shared_ptr<DashSegment> &seg) const
+void DashMpdDownloader::SeekToTs(int streamId, int64_t seekTime, std::shared_ptr<DashSegment>& seg) const
 {
     seg = nullptr;
     std::vector<std::shared_ptr<DashSegment>> mediaSegments;
     std::shared_ptr<DashStreamDescription> streamDescription;
-    for (const auto &index : streamDescriptions_) {
+    for (const auto& index : streamDescriptions_) {
         streamDescription = index;
         if (streamDescription != nullptr && streamDescription->streamId_ == streamId &&
             streamDescription->segsState_ == DASH_SEGS_STATE_FINISH) {
@@ -906,7 +905,7 @@ void DashMpdDownloader::SeekToTs(int streamId, int64_t seekTime, std::shared_ptr
 
     if (!mediaSegments.empty()) {
         int64_t totalDuration = 0;
-        for (const auto &mediaSegment : mediaSegments) {
+        for (const auto& mediaSegment : mediaSegments) {
             if (mediaSegment == nullptr) {
                 continue;
             }
@@ -914,8 +913,8 @@ void DashMpdDownloader::SeekToTs(int streamId, int64_t seekTime, std::shared_ptr
             totalDuration += static_cast<int64_t>(mediaSegment->duration_);
             if (totalDuration > seekTime) {
                 seg = mediaSegment;
-                MEDIA_LOG_I("Dash SeekToTs segment totalDuration:" PUBLIC_LOG_D64 ", segNum:"
-                    PUBLIC_LOG_D64 ", duration:" PUBLIC_LOG_U32,
+                MEDIA_LOG_I("Dash SeekToTs segment totalDuration:" PUBLIC_LOG_D64 ", segNum:" PUBLIC_LOG_D64
+                            ", duration:" PUBLIC_LOG_U32,
                     totalDuration, mediaSegment->numberSeq_, mediaSegment->duration_);
                 return;
             }
@@ -933,10 +932,8 @@ void DashMpdDownloader::SeekToTs(int streamId, int64_t seekTime, std::shared_ptr
  *
  * @return   failed success undo
  */
-DashSegmentInitValue DashMpdDownloader::GetSegmentsByPeriodInfo(DashPeriodInfo *periodInfo,
-                                                                DashAdptSetInfo *adptSetInfo,
-                                                                std::string &periodBaseUrl,
-                                                                std::shared_ptr<DashStreamDescription> streamDesc)
+DashSegmentInitValue DashMpdDownloader::GetSegmentsByPeriodInfo(DashPeriodInfo* periodInfo,
+    DashAdptSetInfo* adptSetInfo, std::string& periodBaseUrl, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     DashSegmentInitValue initVal;
     // get segments from Period.SegmentTemplate
@@ -946,8 +943,8 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsByPeriodInfo(DashPeriodInfo *
         std::string representationId;
         // get Representation@id in the chosen AdaptationSet
         if (adptSetInfo != nullptr && streamDesc->bandwidth_ > 0) {
-            DashRepresentationInfo *repInfo = GetRepresentationFromAdptSet(adptSetInfo,
-                                                                           streamDesc->representationIndex_);
+            DashRepresentationInfo* repInfo =
+                GetRepresentationFromAdptSet(adptSetInfo, streamDesc->representationIndex_);
             if (repInfo != nullptr) {
                 representationId = repInfo->id_;
             }
@@ -970,7 +967,7 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsByPeriodInfo(DashPeriodInfo *
 
 void DashMpdDownloader::SetOndemandSegBase()
 {
-    for (const auto &periodInfo : mpdInfo_->periodInfoList_) {
+    for (const auto& periodInfo : mpdInfo_->periodInfoList_) {
         if (SetOndemandSegBase(periodInfo->adptSetList_)) {
             break;
         }
@@ -981,7 +978,7 @@ void DashMpdDownloader::SetOndemandSegBase()
 
 bool DashMpdDownloader::SetOndemandSegBase(std::list<DashAdptSetInfo*> adptSetList)
 {
-    for (const auto &adptSetInfo : adptSetList) {
+    for (const auto& adptSetInfo : adptSetList) {
         if (adptSetInfo->representationList_.size() == 0) {
             if (adptSetInfo->adptSetSegBase_ != nullptr && adptSetInfo->adptSetSegBase_->indexRange_.size() > 0) {
                 ondemandSegBase_ = true;
@@ -999,7 +996,7 @@ bool DashMpdDownloader::SetOndemandSegBase(std::list<DashAdptSetInfo*> adptSetLi
 
 bool DashMpdDownloader::SetOndemandSegBase(std::list<DashRepresentationInfo*> repList)
 {
-    for (const auto &rep : repList) {
+    for (const auto& rep : repList) {
         if (rep->representationSegList_ != nullptr || rep->representationSegTmplt_ != nullptr) {
             MEDIA_LOG_I("dash representation contain segmentlist or template");
             ondemandSegBase_ = false;
@@ -1038,7 +1035,7 @@ bool DashMpdDownloader::GetStreamsInfoInMpd()
     std::list<DashPeriodInfo*> periods = mpdInfo_->periodInfoList_;
     unsigned int periodIndex = 0;
     for (std::list<DashPeriodInfo*>::iterator it = periods.begin(); it != periods.end(); ++it, ++periodIndex) {
-        DashPeriodInfo *period = *it;
+        DashPeriodInfo* period = *it;
         if (period == nullptr) {
             continue;
         }
@@ -1058,8 +1055,8 @@ bool DashMpdDownloader::GetStreamsInfoInMpd()
     return true;
 }
 
-void DashMpdDownloader::GetStreamsInfoInPeriod(DashPeriodInfo *periodInfo, unsigned int periodIndex,
-                                               const std::string &mpdBaseUrl)
+void DashMpdDownloader::GetStreamsInfoInPeriod(
+    DashPeriodInfo* periodInfo, unsigned int periodIndex, const std::string& mpdBaseUrl)
 {
     periodManager_->SetPeriodInfo(periodInfo);
     DashStreamDescription streamDesc;
@@ -1079,16 +1076,16 @@ void DashMpdDownloader::GetStreamsInfoInPeriod(DashPeriodInfo *periodInfo, unsig
             desc->indexSegment_ = std::make_shared<DashIndexSegment>();
             desc->indexSegment_->url_ = periodBaseUrl;
             DashParseRange(periodInfo->periodSegBase_->indexRange_, desc->indexSegment_->indexRangeBegin_,
-                           desc->indexSegment_->indexRangeEnd_);
+                desc->indexSegment_->indexRangeEnd_);
         }
         streamDescriptions_.push_back(desc);
         return;
     }
 
     std::vector<DashAdptSetInfo*> adptSetVector;
-    DashAdptSetInfo *adptSetInfo = nullptr;
-    for (int32_t type = MediaAVCodec::MediaType::MEDIA_TYPE_AUD;
-        type <= MediaAVCodec::MediaType::MEDIA_TYPE_SUBTITLE; type++) {
+    DashAdptSetInfo* adptSetInfo = nullptr;
+    for (int32_t type = MediaAVCodec::MediaType::MEDIA_TYPE_AUD; type <= MediaAVCodec::MediaType::MEDIA_TYPE_SUBTITLE;
+         type++) {
         streamDesc.type_ = (MediaAVCodec::MediaType)type;
         periodManager_->GetAdptSetsByStreamType(adptSetVector, streamDesc.type_);
         if (adptSetVector.size() == 0) {
@@ -1104,8 +1101,8 @@ void DashMpdDownloader::GetStreamsInfoInPeriod(DashPeriodInfo *periodInfo, unsig
     }
 }
 
-void DashMpdDownloader::GetStreamsInfoInAdptSet(DashAdptSetInfo *adptSetInfo, const std::string &periodBaseUrl,
-                                                DashStreamDescription &streamDesc)
+void DashMpdDownloader::GetStreamsInfoInAdptSet(
+    DashAdptSetInfo* adptSetInfo, const std::string& periodBaseUrl, DashStreamDescription& streamDesc)
 {
     streamDesc.width_ = adptSetInfo->commonAttrsAndElements_.width_;
     streamDesc.height_ = adptSetInfo->commonAttrsAndElements_.height_;
@@ -1134,7 +1131,7 @@ void DashMpdDownloader::GetStreamsInfoInAdptSet(DashAdptSetInfo *adptSetInfo, co
             desc->indexSegment_ = std::make_shared<DashIndexSegment>();
             desc->indexSegment_->url_ = adptSetBaseUrl;
             DashParseRange(adptSetInfo->adptSetSegBase_->indexRange_, desc->indexSegment_->indexRangeBegin_,
-                           desc->indexSegment_->indexRangeEnd_);
+                desc->indexSegment_->indexRangeEnd_);
         }
         streamDescriptions_.push_back(desc);
         return;
@@ -1143,9 +1140,8 @@ void DashMpdDownloader::GetStreamsInfoInAdptSet(DashAdptSetInfo *adptSetInfo, co
     GetStreamDescriptions(periodBaseUrl, streamDesc, adptSetBaseUrl, repList);
 }
 
-void DashMpdDownloader::GetStreamDescriptions(const std::string &periodBaseUrl, DashStreamDescription &streamDesc,
-                                              const std::string &adptSetBaseUrl,
-                                              std::list<DashRepresentationInfo *> &repList)
+void DashMpdDownloader::GetStreamDescriptions(const std::string& periodBaseUrl, DashStreamDescription& streamDesc,
+    const std::string& adptSetBaseUrl, std::list<DashRepresentationInfo*>& repList)
 {
     std::string repBaseUrl;
     unsigned int repIndex = 0;
@@ -1185,16 +1181,15 @@ void DashMpdDownloader::GetStreamDescriptions(const std::string &periodBaseUrl, 
             }
         }
 
-        if (ondemandSegBase_ &&
-            (*it)->representationSegBase_ != nullptr &&
+        if (ondemandSegBase_ && (*it)->representationSegBase_ != nullptr &&
             (*it)->representationSegBase_->indexRange_.size() > 0) {
             desc->indexSegment_ = std::make_shared<DashIndexSegment>();
             desc->indexSegment_->url_ = repBaseUrl;
             DashParseRange((*it)->representationSegBase_->indexRange_, desc->indexSegment_->indexRangeBegin_,
-                           desc->indexSegment_->indexRangeEnd_);
+                desc->indexSegment_->indexRangeEnd_);
         }
-        MEDIA_LOG_I("add stream band:" PUBLIC_LOG_U32 ", hdr: " PUBLIC_LOG_D32,
-            streamDesc.bandwidth_, streamDesc.videoType_);
+        MEDIA_LOG_I(
+            "add stream band:" PUBLIC_LOG_U32 ", hdr: " PUBLIC_LOG_D32, streamDesc.bandwidth_, streamDesc.videoType_);
         streamDescriptions_.push_back(desc);
     }
 }
@@ -1209,19 +1204,18 @@ unsigned int DashMpdDownloader::GetResolutionDelta(unsigned int width, unsigned 
     }
 }
 
-bool DashMpdDownloader::IsChoosedVideoStream(const std::shared_ptr<DashStreamDescription> &choosedStream,
-    const std::shared_ptr<DashStreamDescription> &currentStream)
+bool DashMpdDownloader::IsChoosedVideoStream(const std::shared_ptr<DashStreamDescription>& choosedStream,
+    const std::shared_ptr<DashStreamDescription>& currentStream)
 {
-    if (choosedStream == nullptr ||
-        (initResolution_ == 0 && choosedStream->bandwidth_ > currentStream->bandwidth_) ||
+    if (choosedStream == nullptr || (initResolution_ == 0 && choosedStream->bandwidth_ > currentStream->bandwidth_) ||
         IsNearToInitResolution(choosedStream, currentStream)) {
         return true;
     }
     return false;
 }
 
-bool DashMpdDownloader::IsNearToInitResolution(const std::shared_ptr<DashStreamDescription> &choosedStream,
-    const std::shared_ptr<DashStreamDescription> &currentStream)
+bool DashMpdDownloader::IsNearToInitResolution(const std::shared_ptr<DashStreamDescription>& choosedStream,
+    const std::shared_ptr<DashStreamDescription>& currentStream)
 {
     if (choosedStream == nullptr || currentStream == nullptr || initResolution_ == 0) {
         return false;
@@ -1229,21 +1223,19 @@ bool DashMpdDownloader::IsNearToInitResolution(const std::shared_ptr<DashStreamD
 
     unsigned int choosedDelta = GetResolutionDelta(choosedStream->width_, choosedStream->height_);
     unsigned int currentDelta = GetResolutionDelta(currentStream->width_, currentStream->height_);
-    return (currentDelta < choosedDelta)
-           || (currentDelta == choosedDelta && currentStream->bandwidth_ < choosedStream->bandwidth_);
+    return (currentDelta < choosedDelta) ||
+           (currentDelta == choosedDelta && currentStream->bandwidth_ < choosedStream->bandwidth_);
 }
 
-bool DashMpdDownloader::IsLangMatch(const std::string &lang, MediaAVCodec::MediaType type)
+bool DashMpdDownloader::IsLangMatch(const std::string& lang, MediaAVCodec::MediaType type)
 {
-    if (type == MediaAVCodec::MediaType::MEDIA_TYPE_AUD &&
-        defaultAudioLang_.length() > 0) {
+    if (type == MediaAVCodec::MediaType::MEDIA_TYPE_AUD && defaultAudioLang_.length() > 0) {
         if (defaultAudioLang_.compare(lang) == 0) {
             return true;
         } else {
             return false;
         }
-    } else if (type == MediaAVCodec::MediaType::MEDIA_TYPE_SUBTITLE &&
-        defaultSubtitleLang_.length() > 0) {
+    } else if (type == MediaAVCodec::MediaType::MEDIA_TYPE_SUBTITLE && defaultSubtitleLang_.length() > 0) {
         if (defaultSubtitleLang_.compare(lang) == 0) {
             return true;
         } else {
@@ -1261,11 +1253,11 @@ bool DashMpdDownloader::ChooseStreamToPlay(MediaAVCodec::MediaType type)
 
     std::shared_ptr<DashStreamDescription> choosedStream = nullptr;
     std::shared_ptr<DashStreamDescription> backupStream = nullptr;
-    for (const auto &stream : streamDescriptions_) {
+    for (const auto& stream : streamDescriptions_) {
         if (stream->type_ != type || stream->inUse_) {
             continue;
         }
-        
+
         if (type != MediaAVCodec::MediaType::MEDIA_TYPE_VID) {
             // audio and subtitle choose first stream to play or get default lang
             if (choosedStream == nullptr) {
@@ -1278,16 +1270,16 @@ bool DashMpdDownloader::ChooseStreamToPlay(MediaAVCodec::MediaType type)
             choosedStream = stream;
             break;
         }
-        
+
         if (backupStream == nullptr || IsNearToInitResolution(backupStream, stream) ||
             (initResolution_ == 0 && backupStream->bandwidth_ > stream->bandwidth_)) {
             backupStream = stream;
         }
-        
+
         if ((stream->videoType_ != DASH_VIDEO_TYPE_SDR) != isHdrStart_) {
             continue;
         }
-        
+
         if (IsChoosedVideoStream(choosedStream, stream)) {
             choosedStream = stream;
         }
@@ -1300,8 +1292,8 @@ bool DashMpdDownloader::ChooseStreamToPlay(MediaAVCodec::MediaType type)
 
     if (choosedStream != nullptr) {
         choosedStream->inUse_ = true;
-        MEDIA_LOG_I("ChooseStreamToPlay type:" PUBLIC_LOG_D32 ", streamId:"
-            PUBLIC_LOG_D32, (int) type, choosedStream->streamId_);
+        MEDIA_LOG_I("ChooseStreamToPlay type:" PUBLIC_LOG_D32 ", streamId:" PUBLIC_LOG_D32, (int)type,
+            choosedStream->streamId_);
         if (!ondemandSegBase_) {
             GetSegmentsInMpd(choosedStream);
         }
@@ -1311,15 +1303,15 @@ bool DashMpdDownloader::ChooseStreamToPlay(MediaAVCodec::MediaType type)
     return false;
 }
 
-unsigned int DashMpdDownloader::GetSegTimeBySeq(const std::vector<std::shared_ptr<DashSegment>> &segments,
-                                                int64_t segSeq)
+unsigned int DashMpdDownloader::GetSegTimeBySeq(
+    const std::vector<std::shared_ptr<DashSegment>>& segments, int64_t segSeq)
 {
     if (segments.size() == 0) {
         return 0;
     }
 
     unsigned int nextSegTime = 0;
-    for (unsigned int index = 0; index <  segments.size(); index++) {
+    for (unsigned int index = 0; index < segments.size(); index++) {
         if (segments[index]->numberSeq_ > segSeq) {
             break;
         }
@@ -1343,12 +1335,12 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsInMpd(std::shared_ptr<DashStr
     mpdBaseUrl = mpdManager_->GetBaseUrl();
 
     unsigned int currentPeriodIndex = 0;
-    for (std::list<DashPeriodInfo *>::iterator it = mpdInfo_->periodInfoList_.begin();
+    for (std::list<DashPeriodInfo*>::iterator it = mpdInfo_->periodInfoList_.begin();
          it != mpdInfo_->periodInfoList_.end(); ++it, ++currentPeriodIndex) {
         if (*it != nullptr && currentPeriodIndex == streamDesc->periodIndex_) {
             if (GetSegmentsInPeriod(*it, mpdBaseUrl, streamDesc) == DASH_SEGMENT_INIT_FAILED) {
-                MEDIA_LOG_I("GetSegmentsInPeriod" PUBLIC_LOG_U32 " failed, type "
-                    PUBLIC_LOG_D32, currentPeriodIndex, streamDesc->type_);
+                MEDIA_LOG_I("GetSegmentsInPeriod" PUBLIC_LOG_U32 " failed, type " PUBLIC_LOG_D32, currentPeriodIndex,
+                    streamDesc->type_);
                 return DASH_SEGMENT_INIT_FAILED;
             }
 
@@ -1368,15 +1360,15 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsInMpd(std::shared_ptr<DashStr
     return DASH_SEGMENT_INIT_SUCCESS;
 }
 
-DashSegmentInitValue DashMpdDownloader::GetSegmentsInPeriod(DashPeriodInfo *periodInfo, const std::string &mpdBaseUrl,
-                                                            std::shared_ptr<DashStreamDescription> streamDesc)
+DashSegmentInitValue DashMpdDownloader::GetSegmentsInPeriod(
+    DashPeriodInfo* periodInfo, const std::string& mpdBaseUrl, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     std::vector<DashAdptSetInfo*> adptSetVector;
     DashSegmentInitValue initValue = DASH_SEGMENT_INIT_UNDO;
     std::string periodBaseUrl = mpdBaseUrl;
     periodManager_->SetPeriodInfo(periodInfo);
     periodManager_->GetAdptSetsByStreamType(adptSetVector, streamDesc->type_);
-    DashAdptSetInfo *adptSetInfo = nullptr;
+    DashAdptSetInfo* adptSetInfo = nullptr;
 
     if (streamDesc->adptSetIndex_ < adptSetVector.size()) {
         adptSetInfo = adptSetVector[streamDesc->adptSetIndex_];
@@ -1402,9 +1394,8 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsInPeriod(DashPeriodInfo *peri
     return initValue;
 }
 
-DashSegmentInitValue DashMpdDownloader::GetSegmentsInAdptSet(DashAdptSetInfo *adptSetInfo,
-                                                             const std::string &periodBaseUrl,
-                                                             std::shared_ptr<DashStreamDescription> streamDesc)
+DashSegmentInitValue DashMpdDownloader::GetSegmentsInAdptSet(
+    DashAdptSetInfo* adptSetInfo, const std::string& periodBaseUrl, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     if (adptSetInfo == nullptr) {
         return DASH_SEGMENT_INIT_UNDO;
@@ -1435,9 +1426,8 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsInAdptSet(DashAdptSetInfo *ad
     return initValue;
 }
 
-DashSegmentInitValue DashMpdDownloader::GetSegmentsInRepresentation(DashRepresentationInfo *repInfo,
-                                                                    const std::string &adptSetBaseUrl,
-                                                                    std::shared_ptr<DashStreamDescription> streamDesc)
+DashSegmentInitValue DashMpdDownloader::GetSegmentsInRepresentation(DashRepresentationInfo* repInfo,
+    const std::string& adptSetBaseUrl, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     std::string repBaseUrl = adptSetBaseUrl;
     DashSegmentInitValue initValue = DASH_SEGMENT_INIT_UNDO;
@@ -1460,8 +1450,8 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsInRepresentation(DashRepresen
     return initValue;
 }
 
-DashSegmentInitValue DashMpdDownloader::GetSegmentsWithSegTemplate(const DashSegTmpltInfo *segTmpltInfo, std::string id,
-                                                                   std::shared_ptr<DashStreamDescription> streamDesc)
+DashSegmentInitValue DashMpdDownloader::GetSegmentsWithSegTemplate(
+    const DashSegTmpltInfo* segTmpltInfo, std::string id, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     std::string media = segTmpltInfo->segTmpltMedia_;
     std::string::size_type posIden = media.find("$$");
@@ -1471,8 +1461,8 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsWithSegTemplate(const DashSeg
     }
 
     if (DashSubstituteTmpltStr(media, "$RepresentationID", id) == -1) {
-        MEDIA_LOG_E("media " PUBLIC_LOG_S " substitute $RepresentationID error "
-            PUBLIC_LOG_S, media.c_str(), id.c_str());
+        MEDIA_LOG_E(
+            "media " PUBLIC_LOG_S " substitute $RepresentationID error " PUBLIC_LOG_S, media.c_str(), id.c_str());
         return DASH_SEGMENT_INIT_FAILED;
     }
 
@@ -1490,9 +1480,8 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsWithSegTemplate(const DashSeg
     return DASH_SEGMENT_INIT_FAILED;
 }
 
-DashSegmentInitValue DashMpdDownloader::GetSegmentsWithTmpltStatic(const DashSegTmpltInfo *segTmpltInfo,
-                                                                   const std::string &mediaUrl,
-                                                                   std::shared_ptr<DashStreamDescription> streamDesc)
+DashSegmentInitValue DashMpdDownloader::GetSegmentsWithTmpltStatic(const DashSegTmpltInfo* segTmpltInfo,
+    const std::string& mediaUrl, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     unsigned int timeScale = 1;
     if (segTmpltInfo->multSegBaseInfo_.segBaseInfo_.timeScale_ > 0) {
@@ -1519,10 +1508,8 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsWithTmpltStatic(const DashSeg
  *
  * @return   DashSegmentInitValue
  */
-DashSegmentInitValue DashMpdDownloader::GetSegmentsWithTmpltDurationStatic(const DashSegTmpltInfo *segTmpltInfo,
-                                                                           const std::string &mediaUrl,
-                                                                           unsigned int timeScale,
-                                                                           std::shared_ptr<DashStreamDescription> desc)
+DashSegmentInitValue DashMpdDownloader::GetSegmentsWithTmpltDurationStatic(const DashSegTmpltInfo* segTmpltInfo,
+    const std::string& mediaUrl, unsigned int timeScale, std::shared_ptr<DashStreamDescription> desc)
 {
     unsigned int timeScaleTmp = timeScale > 0 ? timeScale : 1;
     // the segment duration in millisecond
@@ -1540,8 +1527,8 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsWithTmpltDurationStatic(const
         segmentBaseDurationSum += segTmpltInfo->multSegBaseInfo_.duration_;
         // the sum of segment duration(ms), devide timescale
         unsigned int durationSumWithScale = static_cast<unsigned int>(segmentBaseDurationSum * S_2_MS / timeScaleTmp);
-        unsigned int segRealDur = (durationSumWithScale > accumulateDuration) ?
-            (durationSumWithScale - accumulateDuration) : segmentDuration;
+        unsigned int segRealDur =
+            (durationSumWithScale > accumulateDuration) ? (durationSumWithScale - accumulateDuration) : segmentDuration;
 
         if (desc->duration_ - accumulateDuration < segRealDur) {
             segRealDur = desc->duration_ - accumulateDuration;
@@ -1575,10 +1562,8 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsWithTmpltDurationStatic(const
     return DASH_SEGMENT_INIT_SUCCESS;
 }
 
-DashSegmentInitValue DashMpdDownloader::GetSegmentsWithTmpltTimelineStatic(const DashSegTmpltInfo *segTmpltInfo,
-                                                                           const std::string &mediaUrl,
-                                                                           unsigned int timeScale,
-                                                                           std::shared_ptr<DashStreamDescription> desc)
+DashSegmentInitValue DashMpdDownloader::GetSegmentsWithTmpltTimelineStatic(const DashSegTmpltInfo* segTmpltInfo,
+    const std::string& mediaUrl, unsigned int timeScale, std::shared_ptr<DashStreamDescription> desc)
 {
     if (timeScale == 0) {
         return DASH_SEGMENT_INIT_FAILED;
@@ -1600,8 +1585,7 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsWithTmpltTimelineStatic(const
             sampleInfo.mediaUrl_ = mediaUrl;
             sampleInfo.segCount_ = segCount;
             sampleInfo.segDuration_ = segDuration;
-            if (GetSegmentsInOneTimeline(*it, sampleInfo, segmentSeq, startTime, desc) ==
-                DASH_SEGMENT_INIT_FAILED) {
+            if (GetSegmentsInOneTimeline(*it, sampleInfo, segmentSeq, startTime, desc) == DASH_SEGMENT_INIT_FAILED) {
                 return DASH_SEGMENT_INIT_FAILED;
             }
         }
@@ -1621,10 +1605,9 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsWithTmpltTimelineStatic(const
  *
  * @return   0 indicates success, -1 indicates failed
  */
-DashSegmentInitValue DashMpdDownloader::GetSegmentsInOneTimeline(const DashSegTimeline *timeline,
-                                                                 const MediaSegSampleInfo &sampleInfo,
-                                                                 int64_t &segmentSeq, uint64_t &startTime,
-                                                                 std::shared_ptr<DashStreamDescription> streamDesc)
+DashSegmentInitValue DashMpdDownloader::GetSegmentsInOneTimeline(const DashSegTimeline* timeline,
+    const MediaSegSampleInfo& sampleInfo, int64_t& segmentSeq, uint64_t& startTime,
+    std::shared_ptr<DashStreamDescription> streamDesc)
 {
     int repeat = 0;
 
@@ -1671,9 +1654,9 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsInOneTimeline(const DashSegTi
  *
  * @return   segment repeat count, 0 means only one segment, negative means no segment
  */
-int DashMpdDownloader::GetSegCountFromTimeline(DashList<DashSegTimeline *>::iterator &it,
-                                               const DashList<DashSegTimeline *>::iterator &end,
-                                               unsigned int periodDuration, unsigned int timeScale, uint64_t startTime)
+int DashMpdDownloader::GetSegCountFromTimeline(DashList<DashSegTimeline*>::iterator& it,
+    const DashList<DashSegTimeline*>::iterator& end, unsigned int periodDuration, unsigned int timeScale,
+    uint64_t startTime)
 {
     int segCount = (*it)->r_;
 
@@ -1689,8 +1672,9 @@ int DashMpdDownloader::GetSegCountFromTimeline(DashList<DashSegTimeline *>::iter
             it--;
 
             if (nextStartTime <= startTime) {
-                MEDIA_LOG_W("r is negative and next S@t " PUBLIC_LOG_U64 " is not larger than startTime "
-                    PUBLIC_LOG_U64, nextStartTime, startTime);
+                MEDIA_LOG_W("r is negative and next S@t " PUBLIC_LOG_U64
+                            " is not larger than startTime " PUBLIC_LOG_U64,
+                    nextStartTime, startTime);
                 return segCount;
             }
 
@@ -1700,8 +1684,9 @@ int DashMpdDownloader::GetSegCountFromTimeline(DashList<DashSegTimeline *>::iter
             it--;
             uint64_t scaleDuration = (uint64_t)periodDuration * timeScale / S_2_MS;
             if (scaleDuration <= startTime) {
-                MEDIA_LOG_W("r is negative, duration " PUBLIC_LOG_U32 " is not larger than startTime "
-                    PUBLIC_LOG_U64 ", timeScale " PUBLIC_LOG_U32, periodDuration, startTime, timeScale);
+                MEDIA_LOG_W("r is negative, duration " PUBLIC_LOG_U32 " is not larger than startTime " PUBLIC_LOG_U64
+                            ", timeScale " PUBLIC_LOG_U32,
+                    periodDuration, startTime, timeScale);
                 return segCount;
             }
 
@@ -1724,9 +1709,8 @@ int DashMpdDownloader::GetSegCountFromTimeline(DashList<DashSegTimeline *>::iter
  *
  * @return   failed success undo
  */
-DashSegmentInitValue DashMpdDownloader::GetSegmentsWithSegList(const DashSegListInfo *segListInfo,
-                                                               const std::string &baseUrl,
-                                                               std::shared_ptr<DashStreamDescription> streamDesc)
+DashSegmentInitValue DashMpdDownloader::GetSegmentsWithSegList(
+    const DashSegListInfo* segListInfo, const std::string& baseUrl, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     int64_t segmentSeq = -1;
     int segmentCount = 0;
@@ -1795,8 +1779,7 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsWithSegList(const DashSegList
  * @return   none
  */
 void DashMpdDownloader::GetSegDurationFromTimeline(unsigned int periodDuration, unsigned int timeScale,
-                                                   const DashMultSegBaseInfo *multSegBaseInfo,
-                                                   DashList<unsigned int> &durationList)
+    const DashMultSegBaseInfo* multSegBaseInfo, DashList<unsigned int>& durationList)
 {
     if (timeScale == 0 || mpdInfo_ == nullptr) {
         return;
@@ -1833,8 +1816,8 @@ void DashMpdDownloader::GetSegDurationFromTimeline(unsigned int periodDuration, 
  * @param    streamDesc             stream description, store segments
  * @return   failed success undo
  */
-DashSegmentInitValue DashMpdDownloader::GetSegmentsWithBaseUrl(std::list<std::string> baseUrlList,
-                                                               std::shared_ptr<DashStreamDescription> streamDesc)
+DashSegmentInitValue DashMpdDownloader::GetSegmentsWithBaseUrl(
+    std::list<std::string> baseUrlList, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     DashSegment srcSegment;
     srcSegment.streamId_ = streamDesc->streamId_;
@@ -1854,11 +1837,11 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsWithBaseUrl(std::list<std::st
     return DASH_SEGMENT_INIT_SUCCESS;
 }
 
-DashRepresentationInfo *DashMpdDownloader::GetRepresemtationFromAdptSet(DashAdptSetInfo *adptSetInfo,
-                                                                        unsigned int repIndex)
+DashRepresentationInfo* DashMpdDownloader::GetRepresemtationFromAdptSet(
+    DashAdptSetInfo* adptSetInfo, unsigned int repIndex)
 {
     unsigned int index = 0;
-    for (std::list<DashRepresentationInfo *>::iterator it = adptSetInfo->representationList_.begin();
+    for (std::list<DashRepresentationInfo*>::iterator it = adptSetInfo->representationList_.begin();
          it != adptSetInfo->representationList_.end(); ++it, ++index) {
         if (repIndex == index) {
             return *it;
@@ -1904,12 +1887,12 @@ DashSegmentInitValue DashMpdDownloader::GetSegmentsByAdptSetInfo(const DashAdptS
     return initValue;
 }
 
-bool DashMpdDownloader::GetInitSegFromPeriod(const std::string &periodBaseUrl, const std::string &repId,
-                                             std::shared_ptr<DashStreamDescription> streamDesc)
+bool DashMpdDownloader::GetInitSegFromPeriod(
+    const std::string& periodBaseUrl, const std::string& repId, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     int segTmpltFlag = 0;
     // should SetPeriodInfo before GetInitSegment
-    DashUrlType *initSegment = periodManager_->GetInitSegment(segTmpltFlag);
+    DashUrlType* initSegment = periodManager_->GetInitSegment(segTmpltFlag);
     if (initSegment != nullptr) {
         streamDesc->initSegment_ = std::make_shared<DashInitSegment>();
         UpdateInitSegUrl(streamDesc, initSegment, segTmpltFlag, repId);
@@ -1921,12 +1904,12 @@ bool DashMpdDownloader::GetInitSegFromPeriod(const std::string &periodBaseUrl, c
     return false;
 }
 
-bool DashMpdDownloader::GetInitSegFromAdptSet(const std::string &adptSetBaseUrl, const std::string &repId,
-                                              std::shared_ptr<DashStreamDescription> streamDesc)
+bool DashMpdDownloader::GetInitSegFromAdptSet(
+    const std::string& adptSetBaseUrl, const std::string& repId, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     int segTmpltFlag = 0;
     // should SetAdptSetInfo before GetInitSegment
-    DashUrlType *initSegment = adptSetManager_->GetInitSegment(segTmpltFlag);
+    DashUrlType* initSegment = adptSetManager_->GetInitSegment(segTmpltFlag);
     if (initSegment != nullptr) {
         streamDesc->initSegment_ = std::make_shared<DashInitSegment>();
         UpdateInitSegUrl(streamDesc, initSegment, segTmpltFlag, repId);
@@ -1938,11 +1921,11 @@ bool DashMpdDownloader::GetInitSegFromAdptSet(const std::string &adptSetBaseUrl,
     return false;
 }
 
-bool DashMpdDownloader::GetInitSegFromRepresentation(const std::string &repBaseUrl, const std::string &repId,
-                                                     std::shared_ptr<DashStreamDescription> streamDesc)
+bool DashMpdDownloader::GetInitSegFromRepresentation(
+    const std::string& repBaseUrl, const std::string& repId, std::shared_ptr<DashStreamDescription> streamDesc)
 {
     int segTmpltFlag = 0;
-    DashUrlType *initSegment = representationManager_->GetInitSegment(segTmpltFlag);
+    DashUrlType* initSegment = representationManager_->GetInitSegment(segTmpltFlag);
     // should SetRepresentationInfo before GetInitSegment
     if (initSegment != nullptr) {
         streamDesc->initSegment_ = std::make_shared<DashInitSegment>();
@@ -1957,8 +1940,8 @@ bool DashMpdDownloader::GetInitSegFromRepresentation(const std::string &repBaseU
 
 DashMpdGetRet DashMpdDownloader::GetSegmentsInNewStream(std::shared_ptr<DashStreamDescription> destStream)
 {
-    MEDIA_LOG_I("GetSegmentsInNewStream update id:" PUBLIC_LOG_D32 ", seq:"
-        PUBLIC_LOG_D64, destStream->streamId_, destStream->currentNumberSeq_);
+    MEDIA_LOG_I("GetSegmentsInNewStream update id:" PUBLIC_LOG_D32 ", seq:" PUBLIC_LOG_D64, destStream->streamId_,
+        destStream->currentNumberSeq_);
     DashMpdGetRet ret = DASH_MPD_GET_ERROR;
     if (destStream->segsState_ == DASH_SEGS_STATE_FINISH) {
         // segment list is ok
@@ -1972,14 +1955,14 @@ DashMpdGetRet DashMpdDownloader::GetSegmentsInNewStream(std::shared_ptr<DashStre
                 ret = DASH_MPD_GET_UNDONE;
                 OpenStream(destStream);
             } else {
-                MEDIA_LOG_E("GetNextSegmentByBitrate id:"
-                    PUBLIC_LOG_D32 " ondemandSegBase_ but indexSegment is null", destStream->streamId_);
+                MEDIA_LOG_E("GetNextSegmentByBitrate id:" PUBLIC_LOG_D32 " ondemandSegBase_ but indexSegment is null",
+                    destStream->streamId_);
             }
         } else {
             // get segment list
             if (GetSegmentsInMpd(destStream) == DASH_SEGMENT_INIT_FAILED) {
-                MEDIA_LOG_E("GetNextSegmentByBitrate id:"
-                    PUBLIC_LOG_D32 " GetSegmentsInMpd failed", destStream->streamId_);
+                MEDIA_LOG_E(
+                    "GetNextSegmentByBitrate id:" PUBLIC_LOG_D32 " GetSegmentsInMpd failed", destStream->streamId_);
             }
             // get segment by position
             ret = DASH_MPD_GET_DONE;
@@ -1988,8 +1971,8 @@ DashMpdGetRet DashMpdDownloader::GetSegmentsInNewStream(std::shared_ptr<DashStre
     return ret;
 }
 
-void DashMpdDownloader::UpdateInitSegUrl(std::shared_ptr<DashStreamDescription> streamDesc, const DashUrlType *urlType,
-                                         int segTmpltFlag, std::string representationID)
+void DashMpdDownloader::UpdateInitSegUrl(std::shared_ptr<DashStreamDescription> streamDesc, const DashUrlType* urlType,
+    int segTmpltFlag, std::string representationID)
 {
     if (streamDesc != nullptr && streamDesc->initSegment_ != nullptr) {
         streamDesc->initSegment_->url_ = urlType->sourceUrl_;
@@ -2005,14 +1988,13 @@ void DashMpdDownloader::UpdateInitSegUrl(std::shared_ptr<DashStreamDescription> 
             }
 
             if (DashSubstituteTmpltStr(streamDesc->initSegment_->url_, "$RepresentationID", representationID) == -1) {
-                MEDIA_LOG_E("UpdateInitSegUrl subtitute $RepresentationID error "
-                    PUBLIC_LOG_S, representationID.c_str());
+                MEDIA_LOG_E(
+                    "UpdateInitSegUrl subtitute $RepresentationID error " PUBLIC_LOG_S, representationID.c_str());
             }
 
-            if (DashSubstituteTmpltStr(streamDesc->initSegment_->url_, "$Bandwidth",
-                                       std::to_string(streamDesc->bandwidth_)) == -1) {
-                MEDIA_LOG_E("UpdateInitSegUrl subtitute $Bandwidth error "
-                    PUBLIC_LOG_U32, streamDesc->bandwidth_);
+            if (DashSubstituteTmpltStr(
+                    streamDesc->initSegment_->url_, "$Bandwidth", std::to_string(streamDesc->bandwidth_)) == -1) {
+                MEDIA_LOG_E("UpdateInitSegUrl subtitute $Bandwidth error " PUBLIC_LOG_U32, streamDesc->bandwidth_);
             }
         }
     }
@@ -2029,7 +2011,7 @@ static VideoType GetVideoType(DashVideoType videoType)
     }
 }
 
-Status DashMpdDownloader::GetStreamInfo(std::vector<StreamInfo> &streams)
+Status DashMpdDownloader::GetStreamInfo(std::vector<StreamInfo>& streams)
 {
     MEDIA_LOG_I("GetStreamInfo");
     // only support one audio/subtitle Representation in one AdaptationSet
@@ -2068,8 +2050,8 @@ Status DashMpdDownloader::GetStreamInfo(std::vector<StreamInfo> &streams)
             info.type = VIDEO;
         }
 
-        MEDIA_LOG_D("GetStreamInfo streamId:" PUBLIC_LOG_D32 ", type:" PUBLIC_LOG_D32 ", bitRate:"
-            PUBLIC_LOG_U32, info.streamId, info.type, info.bitRate);
+        MEDIA_LOG_D("GetStreamInfo streamId:" PUBLIC_LOG_D32 ", type:" PUBLIC_LOG_D32 ", bitRate:" PUBLIC_LOG_U32,
+            info.streamId, info.type, info.bitRate);
         if (streamDescriptions_[index]->inUse_ && streams.size() > 0) {
             // play stream insert begin
             streams.insert(streams.begin(), info);
@@ -2083,10 +2065,8 @@ Status DashMpdDownloader::GetStreamInfo(std::vector<StreamInfo> &streams)
 bool DashMpdDownloader::PutStreamToDownload()
 {
     auto iter = std::find_if(streamDescriptions_.begin(), streamDescriptions_.end(),
-        [&](const std::shared_ptr<DashStreamDescription> &stream) {
-            return stream->inUse_ &&
-                stream->indexSegment_ != nullptr &&
-                stream->segsState_ != DASH_SEGS_STATE_FINISH;
+        [&](const std::shared_ptr<DashStreamDescription>& stream) {
+            return stream->inUse_ && stream->indexSegment_ != nullptr && stream->segsState_ != DASH_SEGS_STATE_FINISH;
         });
     if (iter == streamDescriptions_.end()) {
         return false;
@@ -2096,7 +2076,7 @@ bool DashMpdDownloader::PutStreamToDownload()
     return true;
 }
 
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

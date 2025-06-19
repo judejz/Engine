@@ -94,9 +94,8 @@ void RSBackgroundThread::InitRenderContext(RenderContext* context)
         if (gpuContext_ == nullptr) {
             return;
         }
-        gpuContext_->RegisterPostFunc([](const std::function<void()>& task) {
-            RSBackgroundThread::Instance().PostTask(task);
-        });
+        gpuContext_->RegisterPostFunc(
+            [](const std::function<void()>& task) { RSBackgroundThread::Instance().PostTask(task); });
     });
 }
 
@@ -158,4 +157,4 @@ void RSBackgroundThread::CleanGrResource()
     });
 }
 #endif
-}
+} // namespace OHOS::Rosen

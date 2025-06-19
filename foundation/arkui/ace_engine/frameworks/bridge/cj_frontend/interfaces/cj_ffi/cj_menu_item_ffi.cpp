@@ -23,7 +23,7 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void(*builder)())
+void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void (*builder)())
 {
     auto builderFunc = CJLambda::Create(builder);
     RefPtr<NG::UINode> customNode;
@@ -35,8 +35,8 @@ void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void(*builder)())
     MenuItemModel::GetInstance()->Create(customNode);
 }
 
-void FfiOHOSAceFrameworkMenuItemCreateByOption(const char* startIcon,
-    const char* content, const char* endIcon, const char* labelInfo, void(*builder)())
+void FfiOHOSAceFrameworkMenuItemCreateByOption(
+    const char* startIcon, const char* content, const char* endIcon, const char* labelInfo, void (*builder)())
 {
     std::string startIconPath = startIcon;
     std::string contentStr = content;

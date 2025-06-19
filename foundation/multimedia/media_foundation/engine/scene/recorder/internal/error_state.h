@@ -27,9 +27,7 @@ namespace Media {
 namespace Record {
 class ErrorState : public State {
 public:
-    explicit ErrorState(StateId stateId, RecorderExecutor& executor) : State(stateId, "ErrorState", executor)
-    {
-    }
+    explicit ErrorState(StateId stateId, RecorderExecutor& executor) : State(stateId, "ErrorState", executor) {}
 
     ~ErrorState() override = default;
 };

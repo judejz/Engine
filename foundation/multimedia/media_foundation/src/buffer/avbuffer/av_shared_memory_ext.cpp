@@ -42,17 +42,17 @@ std::shared_ptr<AVAllocator> AVAllocatorFactory::CreateSharedAllocator(MemoryFla
     return allocator;
 }
 
-AVSharedAllocator::AVSharedAllocator(){};
+AVSharedAllocator::AVSharedAllocator() {};
 
-void *AVSharedAllocator::Alloc(int32_t capacity)
+void* AVSharedAllocator::Alloc(int32_t capacity)
 {
     int32_t fd = AshmemCreate(0, static_cast<size_t>(capacity)); // release by close(fd)
     FALSE_RETURN_V_MSG_E(fd > 0, nullptr, "fd is invalid, fd:%{public}d", fd);
 
-    return reinterpret_cast<void *>(fd);
+    return reinterpret_cast<void*>(fd);
 }
 
-bool AVSharedAllocator::Free(void *ptr)
+bool AVSharedAllocator::Free(void* ptr)
 {
     int32_t fd = reinterpret_cast<intptr_t>(ptr);
     if (fd > 0) {
@@ -84,7 +84,7 @@ AVSharedMemoryExt::~AVSharedMemoryExt()
         }
         return;
     }
-    bool ret = allocator_->Free(reinterpret_cast<void *>(fd_));
+    bool ret = allocator_->Free(reinterpret_cast<void*>(fd_));
     FALSE_RETURN_MSG(ret, "Free memory failed, instance: 0x%{public}06" PRIXPTR, FAKE_POINTER(this));
 }
 
@@ -102,7 +102,7 @@ Status AVSharedMemoryExt::Init()
     return Status::OK;
 }
 
-Status AVSharedMemoryExt::Init(MessageParcel &parcel)
+Status AVSharedMemoryExt::Init(MessageParcel& parcel)
 {
 #ifdef MEDIA_OHOS
     fd_ = parcel.ReadFileDescriptor();
@@ -114,7 +114,7 @@ Status AVSharedMemoryExt::Init(MessageParcel &parcel)
 #endif
 }
 
-bool AVSharedMemoryExt::WriteToMessageParcel(MessageParcel &parcel)
+bool AVSharedMemoryExt::WriteToMessageParcel(MessageParcel& parcel)
 {
 #ifdef MEDIA_OHOS
     MessageParcel bufferParcel;
@@ -128,7 +128,7 @@ bool AVSharedMemoryExt::WriteToMessageParcel(MessageParcel &parcel)
 #endif
 }
 
-bool AVSharedMemoryExt::ReadFromMessageParcel(MessageParcel &parcel)
+bool AVSharedMemoryExt::ReadFromMessageParcel(MessageParcel& parcel)
 {
 #ifdef MEDIA_OHOS
     int32_t fd = parcel.ReadFileDescriptor();
@@ -140,7 +140,7 @@ bool AVSharedMemoryExt::ReadFromMessageParcel(MessageParcel &parcel)
     return true;
 }
 
-uint8_t *AVSharedMemoryExt::GetAddr()
+uint8_t* AVSharedMemoryExt::GetAddr()
 {
     if (isFirstFlag_) {
         Status ret = MapMemoryAddr();
@@ -183,7 +183,7 @@ Status AVSharedMemoryExt::MapMemoryAddr()
     {
         MEDIA_LOG_E("create avsharedmemory failed. "
                     "uid:" PUBLIC_LOG_U64 ", size:%{public}d, flags:0x%{public}x, fd:%{public}d",
-                    uid_, capacity_, memFlag_, fd_);
+            uid_, capacity_, memFlag_, fd_);
         UnMapMemoryAddr();
         return Status::ERROR_NO_MEMORY;
     };
@@ -195,13 +195,13 @@ Status AVSharedMemoryExt::MapMemoryAddr()
         prot &= ~PROT_READ;
     }
     int result = AshmemSetProt(fd_, static_cast<int>(prot));
-    FALSE_RETURN_V_MSG_E(result >= 0, Status::ERROR_INVALID_OPERATION, "AshmemSetProt failed, result:%{public}d",
-                         result);
+    FALSE_RETURN_V_MSG_E(
+        result >= 0, Status::ERROR_INVALID_OPERATION, "AshmemSetProt failed, result:%{public}d", result);
 
-    void *addr = ::mmap(nullptr, static_cast<size_t>(capacity_), static_cast<int>(prot), MAP_SHARED, fd_, 0);
+    void* addr = ::mmap(nullptr, static_cast<size_t>(capacity_), static_cast<int>(prot), MAP_SHARED, fd_, 0);
     FALSE_RETURN_V_MSG_E(addr != MAP_FAILED, Status::ERROR_INVALID_OPERATION, "mmap failed, please check params");
 
-    base_ = static_cast<uint8_t *>(addr);
+    base_ = static_cast<uint8_t*>(addr);
     CANCEL_SCOPE_EXIT_GUARD(0);
 #endif
     return Status::OK;

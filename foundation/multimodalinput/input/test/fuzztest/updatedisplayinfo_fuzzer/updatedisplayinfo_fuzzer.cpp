@@ -29,7 +29,7 @@
 namespace OHOS {
 namespace MMI {
 template<class T>
-size_t GetObject(const uint8_t *data, size_t size, T &object)
+size_t GetObject(const uint8_t* data, size_t size, T& object)
 {
     size_t objSize = sizeof(object);
     if (objSize > size) {
@@ -42,7 +42,7 @@ size_t GetObject(const uint8_t *data, size_t size, T &object)
     return objSize;
 }
 
-size_t GetString(const uint8_t *data, size_t size, char *object, size_t itemSize)
+size_t GetString(const uint8_t* data, size_t size, char* object, size_t itemSize)
 {
     if (itemSize > size) {
         return 0;
@@ -54,7 +54,7 @@ size_t GetString(const uint8_t *data, size_t size, char *object, size_t itemSize
     return itemSize;
 }
 
-void UpdateHotAreas(const uint8_t* data, size_t size, WindowInfo &windowInfo)
+void UpdateHotAreas(const uint8_t* data, size_t size, WindowInfo& windowInfo)
 {
     size_t startPos = 0;
     std::vector<Rect> defaultHotAreasInfo;

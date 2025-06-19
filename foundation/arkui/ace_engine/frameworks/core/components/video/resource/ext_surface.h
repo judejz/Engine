@@ -26,10 +26,11 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT ExtSurface : public Resource {
     DECLARE_ACE_TYPE(ExtSurface, Resource);
-public:
 
+public:
     ExtSurface(const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : Resource("surface", context, std::move(onError)) {}
+        : Resource("surface", context, std::move(onError))
+    {}
     ~ExtSurface() override;
 
     void Create(const std::function<void(int64_t)>& onCreate);

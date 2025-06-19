@@ -29,8 +29,7 @@ FIXTURE(DataDriven3DaSinglePlayerTestFast)
         MEDIA_LOG_I("expectValue : %d, currentValue : %d", expectValue, currentValue);
         return fabs(expectValue - currentValue) < 1000; // if open debug log, should use value >= 1000
     }
-    DATA_PROVIDER(myTsUrls, 1,
-    DATA_GROUP(std::string(RESOURCE_DIR "/TS/h264_aac_270p_10r_voiced.ts")));
+    DATA_PROVIDER(myTsUrls, 1, DATA_GROUP(std::string(RESOURCE_DIR "/TS/h264_aac_270p_10r_voiced.ts")));
 
     // @test(data="myTsUrls", tags=3da_audio_play_fast)
     PTEST((std::string url), SUB_MEDIA_PLAYER_AudioPlayer_SRC_API_0200)
@@ -198,7 +197,7 @@ FIXTURE(DataDriven3DaSinglePlayerTestFast)
         ASSERT_EQ(0, player->Release());
     }
     // @test(data="myTsUrls", tags=3da_audio_play_fast)
-    PTEST((std::string url), SUB_MEDIA_PLAYER_AudioPlayer_SetVolume_API_0100/0200)
+    PTEST((std::string url), SUB_MEDIA_PLAYER_AudioPlayer_SetVolume_API_0100 / 0200)
     {
         float lv = 0.5;
         float rv = 0.5;
@@ -224,7 +223,7 @@ FIXTURE(DataDriven3DaSinglePlayerTestFast)
     }
 
     // @test(data="myTsUrls", tags=3da_audio_play_fast)
-    PTEST((std::string url), SUB_MEDIA_PLAYER_AudioPlayer_Release_API_0100/0200)
+    PTEST((std::string url), SUB_MEDIA_PLAYER_AudioPlayer_Release_API_0100 / 0200)
     {
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(url)));
@@ -288,4 +287,3 @@ FIXTURE(DataDriven3DaSinglePlayerTestFast)
         ASSERT_EQ(0, player->Release());
     }
 };
-

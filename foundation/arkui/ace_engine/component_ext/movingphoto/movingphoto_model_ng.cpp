@@ -29,10 +29,8 @@ void MovingPhotoModelNG::Create(const RefPtr<MovingPhotoController>& controller)
     auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
     ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::MOVING_PHOTO_ETS_TAG, nodeId);
-    auto movingPhotoNode = MovingPhotoNode::GetOrCreateMovingPhotoNode(
-        V2::MOVING_PHOTO_ETS_TAG, nodeId, [controller]() {
-            return AceType::MakeRefPtr<MovingPhotoPattern>(controller);
-        });
+    auto movingPhotoNode = MovingPhotoNode::GetOrCreateMovingPhotoNode(V2::MOVING_PHOTO_ETS_TAG, nodeId,
+        [controller]() { return AceType::MakeRefPtr<MovingPhotoPattern>(controller); });
     CHECK_NULL_VOID(movingPhotoNode);
     stack->Push(movingPhotoNode);
 

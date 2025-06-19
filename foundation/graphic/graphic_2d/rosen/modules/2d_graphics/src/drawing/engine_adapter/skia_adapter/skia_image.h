@@ -49,23 +49,22 @@ public:
         return AdapterType::SKIA_ADAPTER;
     }
 
-    static std::shared_ptr<Image> MakeFromRaster(const Pixmap& pixmap,
-        RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext);
-    static std::shared_ptr<Image> MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels,
-        size_t rowBytes);
+    static std::shared_ptr<Image> MakeFromRaster(
+        const Pixmap& pixmap, RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext);
+    static std::shared_ptr<Image> MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels, size_t rowBytes);
     bool BuildFromBitmap(const Bitmap& bitmap) override;
 #ifdef ACE_ENABLE_GPU
     static std::shared_ptr<Image> MakeFromYUVAPixmaps(GPUContext& gpuContext, const YUVInfo& info, void* memory);
-    bool BuildFromSurface(GPUContext& gpuContext, Surface& surface, TextureOrigin origin,
-        BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace) override;
+    bool BuildFromSurface(GPUContext& gpuContext, Surface& surface, TextureOrigin origin, BitmapFormat bitmapFormat,
+        const std::shared_ptr<ColorSpace>& colorSpace) override;
     bool BuildFromBitmap(GPUContext& gpuContext, const Bitmap& bitmap) override;
     bool MakeFromEncoded(const std::shared_ptr<Data>& data) override;
     bool BuildSubset(const std::shared_ptr<Image> image, const RectI& rect, GPUContext& gpuContext) override;
     bool BuildFromCompressed(GPUContext& gpuContext, const std::shared_ptr<Data>& data, int width, int height,
         CompressedType type, const std::shared_ptr<ColorSpace>& colorSpace = nullptr) override;
     bool BuildFromTexture(GPUContext& gpuContext, const TextureInfo& info, TextureOrigin origin,
-        BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace,
-        void (*deleteFunc)(void*) = nullptr, void* cleanupHelper = nullptr) override;
+        BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace, void (*deleteFunc)(void*) = nullptr,
+        void* cleanupHelper = nullptr) override;
     void DeleteCleanupHelper(void (*deleteFunc)(void*), void* cleanupHelper);
     BackendTexture GetBackendTexture(bool flushPendingGrContextIO, TextureOrigin* origin) override;
     void SetGrBackendTexture(const GrBackendTexture& grBackendTexture);
@@ -81,12 +80,12 @@ public:
     ImageInfo GetImageInfo() override;
     bool ReadPixels(Bitmap& bitmap, int x, int y) override;
     bool ReadPixels(Pixmap& pixmap, int x, int y) override;
-    bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-                    int32_t srcX, int32_t srcY) const override;
+    bool ReadPixels(
+        const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY) const override;
     bool IsTextureBacked() const override;
 
-    bool ScalePixels(const Bitmap& bitmap, const SamplingOptions& sampling,
-        bool allowCachingHint = true) const override;
+    bool ScalePixels(
+        const Bitmap& bitmap, const SamplingOptions& sampling, bool allowCachingHint = true) const override;
     std::shared_ptr<Data> EncodeToData(EncodedImageFormat encodedImageFormat, int quality) const override;
     bool IsLazyGenerated() const override;
     bool GetROPixels(Bitmap& bitmap) const override;
@@ -113,6 +112,7 @@ public:
     bool Deserialize(std::shared_ptr<Data> data) override;
 
     void PostSkImgToTargetThread();
+
 private:
 #ifdef ACE_ENABLE_GPU
     sk_sp<GrDirectContext> grContext_ = nullptr;

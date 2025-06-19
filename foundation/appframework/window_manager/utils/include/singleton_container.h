@@ -26,7 +26,7 @@
 namespace OHOS {
 namespace Rosen {
 class SingletonContainer {
-WM_DECLARE_SINGLE_INSTANCE_BASE(SingletonContainer);
+    WM_DECLARE_SINGLE_INSTANCE_BASE(SingletonContainer);
 
 public:
     void AddSingleton(const std::string& name, void* instance);

@@ -29,7 +29,7 @@ static const std::string AUDIO_SEGMENT_URL = "http://127.0.0.1:47777/test_dash/s
 static const std::string VIDEO_MEDIA_SEGMENT_URL_1 = "http://127.0.0.1:47777/test_dash/segment_list/video/1/seg-1.m4s";
 static const std::string VIDEO_MEDIA_SEGMENT_URL_2 = "http://127.0.0.1:47777/test_dash/segment_list/video/1/seg-2.m4s";
 static const std::string VIDEO_INIT_SEGMENT_URL = "http://127.0.0.1:47777/test_dash/segment_list/video/1/init.mp4";
-}
+} // namespace
 using namespace testing::ext;
 
 std::unique_ptr<MediaAVCodec::HttpServerDemo> g_server = nullptr;
@@ -59,9 +59,9 @@ void DashSegmentDownloaderUnitTest::TearDown(void) {}
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloader = std::make_shared<DashSegmentDownloader>(nullptr,
-            1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
-    
+    std::shared_ptr<DashSegmentDownloader> segmentDownloader =
+        std::make_shared<DashSegmentDownloader>(nullptr, 1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+
     EXPECT_NE(segmentDownloader, nullptr);
     EXPECT_EQ(segmentDownloader->GetStreamId(), 1);
     EXPECT_EQ(segmentDownloader->GetStreamType(), MediaAVCodec::MediaType::MEDIA_TYPE_VID);
@@ -69,9 +69,9 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER, TestSize.L
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_OPEN, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloader = std::make_shared<DashSegmentDownloader>(nullptr,
-            1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
-    
+    std::shared_ptr<DashSegmentDownloader> segmentDownloader =
+        std::make_shared<DashSegmentDownloader>(nullptr, 1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+
     std::shared_ptr<DashSegment> segmentSp = std::make_shared<DashSegment>();
     segmentSp->url_ = AUDIO_SEGMENT_URL;
     segmentSp->streamId_ = 1;
@@ -79,10 +79,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_OPEN, TestSize.Level1)
     segmentSp->bandwidth_ = 1024;
     segmentSp->startNumberSeq_ = 1;
     segmentSp->numberSeq_ = 1;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                  std::shared_ptr<DownloadRequest>& request) {};
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloader->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloader->SetDownloadDoneCallback(doneCallback);
     bool result = segmentDownloader->Open(segmentSp);
     segmentDownloader->Pause();
@@ -94,9 +94,9 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_OPEN, TestSize.Level1)
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_OPEN_WITH_RANGE, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloader = std::make_shared<DashSegmentDownloader>(nullptr,
-            1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
-    
+    std::shared_ptr<DashSegmentDownloader> segmentDownloader =
+        std::make_shared<DashSegmentDownloader>(nullptr, 1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+
     std::shared_ptr<DashSegment> segmentSp = std::make_shared<DashSegment>();
     segmentSp->url_ = AUDIO_SEGMENT_URL;
     segmentSp->streamId_ = 4;
@@ -106,10 +106,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_OPEN_WITH_RANGE, TestSize.Level1)
     segmentSp->numberSeq_ = 1;
     segmentSp->startRangeValue_ = 0;
     segmentSp->endRangeValue_ = 1065;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                  std::shared_ptr<DownloadRequest>& request) {};
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloader->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloader->SetDownloadDoneCallback(doneCallback);
     bool result = segmentDownloader->Open(segmentSp);
     segmentDownloader->GetRingBufferSize();
@@ -121,9 +121,9 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_OPEN_WITH_RANGE, TestSize.Level1)
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_OPEN_WITH_INIT_SEGMENT, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloader = std::make_shared<DashSegmentDownloader>(nullptr,
-            1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
-    
+    std::shared_ptr<DashSegmentDownloader> segmentDownloader =
+        std::make_shared<DashSegmentDownloader>(nullptr, 1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+
     std::shared_ptr<DashInitSegment> initSeg = std::make_shared<DashInitSegment>();
     initSeg->url_ = VIDEO_INIT_SEGMENT_URL;
     initSeg->streamId_ = 1;
@@ -136,10 +136,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_OPEN_WITH_INIT_SEGMENT, TestSize.Le
     segmentSp->bandwidth_ = 1024;
     segmentSp->startNumberSeq_ = 1;
     segmentSp->numberSeq_ = 1;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                  std::shared_ptr<DownloadRequest>& request) {};
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloader->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloader->SetDownloadDoneCallback(doneCallback);
     bool result = segmentDownloader->Open(segmentSp);
     segmentDownloader->Close(true, true);
@@ -150,9 +150,9 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_OPEN_WITH_INIT_SEGMENT, TestSize.Le
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_READ, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloader = std::make_shared<DashSegmentDownloader>(nullptr,
-            1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
-    
+    std::shared_ptr<DashSegmentDownloader> segmentDownloader =
+        std::make_shared<DashSegmentDownloader>(nullptr, 1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+
     std::shared_ptr<DashSegment> segmentSp = std::make_shared<DashSegment>();
     segmentSp->url_ = AUDIO_SEGMENT_URL;
     segmentSp->streamId_ = 1;
@@ -160,10 +160,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_READ, TestSize.Level1)
     segmentSp->bandwidth_ = 1024;
     segmentSp->startNumberSeq_ = 1;
     segmentSp->numberSeq_ = 1;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                  std::shared_ptr<DownloadRequest>& request) {};
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloader->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloader->SetDownloadDoneCallback(doneCallback);
     segmentDownloader->Open(segmentSp);
     int repeat = 0;
@@ -196,9 +196,9 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_READ, TestSize.Level1)
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_CLEAN_SEGMENT_BUFFER, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloader = std::make_shared<DashSegmentDownloader>(nullptr,
-            1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
-    
+    std::shared_ptr<DashSegmentDownloader> segmentDownloader =
+        std::make_shared<DashSegmentDownloader>(nullptr, 1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+
     std::shared_ptr<DashSegment> segmentSp = std::make_shared<DashSegment>();
     segmentSp->url_ = AUDIO_SEGMENT_URL;
     segmentSp->streamId_ = 1;
@@ -206,10 +206,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_CLEAN_SEGMENT_BUFFER, TestSize.Leve
     segmentSp->bandwidth_ = 1024;
     segmentSp->startNumberSeq_ = 1;
     segmentSp->numberSeq_ = 1;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                  std::shared_ptr<DownloadRequest>& request) {};
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloader->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloader->SetDownloadDoneCallback(doneCallback);
     segmentDownloader->Open(segmentSp);
     int repeat = 0;
@@ -232,9 +232,9 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_CLEAN_SEGMENT_BUFFER, TestSize.Leve
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_CLEAN_SEGMENT_BUFFER_ALL, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloader = std::make_shared<DashSegmentDownloader>(nullptr,
-            1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
-    
+    std::shared_ptr<DashSegmentDownloader> segmentDownloader =
+        std::make_shared<DashSegmentDownloader>(nullptr, 1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+
     std::shared_ptr<DashSegment> segmentSp = std::make_shared<DashSegment>();
     segmentSp->url_ = AUDIO_SEGMENT_URL;
     segmentSp->streamId_ = 1;
@@ -242,10 +242,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_CLEAN_SEGMENT_BUFFER_ALL, TestSize.
     segmentSp->bandwidth_ = 1024;
     segmentSp->startNumberSeq_ = 1;
     segmentSp->numberSeq_ = 1;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                  std::shared_ptr<DownloadRequest>& request) {};
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloader->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloader->SetDownloadDoneCallback(doneCallback);
     segmentDownloader->Open(segmentSp);
 
@@ -260,31 +260,31 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_CLEAN_SEGMENT_BUFFER_ALL, TestSize.
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_UPDATE_STREAM_ID, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloader = std::make_shared<DashSegmentDownloader>(nullptr,
-            1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+    std::shared_ptr<DashSegmentDownloader> segmentDownloader =
+        std::make_shared<DashSegmentDownloader>(nullptr, 1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
     segmentDownloader->UpdateStreamId(2);
     EXPECT_EQ(segmentDownloader->GetStreamId(), 2);
 }
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_GET_CONTENT_LENGTH, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloader = std::make_shared<DashSegmentDownloader>(nullptr,
-            1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+    std::shared_ptr<DashSegmentDownloader> segmentDownloader =
+        std::make_shared<DashSegmentDownloader>(nullptr, 1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
     EXPECT_EQ(segmentDownloader->GetContentLength(), 0);
 }
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_GET_IS_SEGMENT_FINISH, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloader = std::make_shared<DashSegmentDownloader>(nullptr,
-            1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+    std::shared_ptr<DashSegmentDownloader> segmentDownloader =
+        std::make_shared<DashSegmentDownloader>(nullptr, 1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
     EXPECT_FALSE(segmentDownloader->IsSegmentFinish());
 }
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_SEEK_TO_TIME, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloader = std::make_shared<DashSegmentDownloader>(nullptr,
-            1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
-    
+    std::shared_ptr<DashSegmentDownloader> segmentDownloader =
+        std::make_shared<DashSegmentDownloader>(nullptr, 1, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+
     std::shared_ptr<DashSegment> segmentSp = std::make_shared<DashSegment>();
     segmentSp->url_ = VIDEO_MEDIA_SEGMENT_URL_1;
     segmentSp->streamId_ = 1;
@@ -292,10 +292,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_SEEK_TO_TIME, TestSize.Level1)
     segmentSp->bandwidth_ = 1024;
     segmentSp->startNumberSeq_ = 1;
     segmentSp->numberSeq_ = 1;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                  std::shared_ptr<DownloadRequest>& request) {};
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloader->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloader->SetDownloadDoneCallback(doneCallback);
     segmentDownloader->Open(segmentSp);
 
@@ -310,14 +310,14 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_SEEK_TO_TIME, TestSize.Level1)
     bool result = segmentDownloader->SeekToTime(seekSegment);
     segmentDownloader->Close(true, true);
     segmentDownloader = nullptr;
-    
+
     EXPECT_FALSE(result);
 }
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_SUCCESS_001, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloaderSp = std::make_shared<DashSegmentDownloader>(nullptr,
-            0, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+    std::shared_ptr<DashSegmentDownloader> segmentDownloaderSp =
+        std::make_shared<DashSegmentDownloader>(nullptr, 0, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
     std::shared_ptr<DashSegment> segmentSp = std::make_shared<DashSegment>();
     segmentSp->url_ = VIDEO_MEDIA_SEGMENT_URL_1;
     segmentSp->streamId_ = 0;
@@ -325,10 +325,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_SUCCESS_001
     segmentSp->bandwidth_ = 1024;
     segmentSp->startNumberSeq_ = 0;
     segmentSp->numberSeq_ = 0;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                  std::shared_ptr<DownloadRequest>& request) {};
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                              std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloaderSp->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloaderSp->SetDownloadDoneCallback(doneCallback);
     segmentDownloaderSp->Open(segmentSp);
     OSAL::SleepFor(1000);
@@ -339,8 +339,8 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_SUCCESS_001
 
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_001, TestSize.Level1)
 {
-    std::shared_ptr<DashSegmentDownloader> segmentDownloaderSp = std::make_shared<DashSegmentDownloader>(nullptr,
-        0, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+    std::shared_ptr<DashSegmentDownloader> segmentDownloaderSp =
+        std::make_shared<DashSegmentDownloader>(nullptr, 0, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
     std::shared_ptr<DashSegment> segmentSp = std::make_shared<DashSegment>();
     segmentSp->url_ = VIDEO_MEDIA_SEGMENT_URL_1;
     segmentSp->streamId_ = 0;
@@ -348,10 +348,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_0
     segmentSp->bandwidth_ = 1024;
     segmentSp->startNumberSeq_ = 0;
     segmentSp->numberSeq_ = 0;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
                               std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloaderSp->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloaderSp->SetDownloadDoneCallback(doneCallback);
     segmentDownloaderSp->SetDemuxerState();
     segmentDownloaderSp->SetCurrentBitRate(1048576);
@@ -375,7 +375,7 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_0
 
 class SourceCallbackMock : public Plugins::Callback {
 public:
-    void OnEvent(const Plugins::PluginEvent &event) override
+    void OnEvent(const Plugins::PluginEvent& event) override
     {
         (void)event;
     }
@@ -394,8 +394,8 @@ public:
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_002, TestSize.Level1)
 {
     Plugins::Callback* sourceCallback = new SourceCallbackMock();
-    std::shared_ptr<DashSegmentDownloader> segmentDownloaderSp = std::make_shared<DashSegmentDownloader>(sourceCallback,
-        0, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+    std::shared_ptr<DashSegmentDownloader> segmentDownloaderSp =
+        std::make_shared<DashSegmentDownloader>(sourceCallback, 0, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
     std::shared_ptr<DashSegment> segmentSp = std::make_shared<DashSegment>();
     segmentSp->url_ = VIDEO_MEDIA_SEGMENT_URL_1;
     segmentSp->streamId_ = 0;
@@ -403,10 +403,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_0
     segmentSp->bandwidth_ = 1024;
     segmentSp->startNumberSeq_ = 0;
     segmentSp->numberSeq_ = 0;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
                               std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloaderSp->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloaderSp->SetDownloadDoneCallback(doneCallback);
     segmentDownloaderSp->SetDemuxerState();
     segmentDownloaderSp->SetCurrentBitRate(1048576);
@@ -433,8 +433,8 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_0
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_003, TestSize.Level1)
 {
     Plugins::Callback* sourceCallback = new SourceCallbackMock();
-    std::shared_ptr<DashSegmentDownloader> segmentDownloaderSp = std::make_shared<DashSegmentDownloader>(sourceCallback,
-        0, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+    std::shared_ptr<DashSegmentDownloader> segmentDownloaderSp =
+        std::make_shared<DashSegmentDownloader>(sourceCallback, 0, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
     std::shared_ptr<DashSegment> segmentSp = std::make_shared<DashSegment>();
     segmentSp->url_ = VIDEO_MEDIA_SEGMENT_URL_1;
     segmentSp->streamId_ = 0;
@@ -442,10 +442,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_0
     segmentSp->bandwidth_ = 1024;
     segmentSp->startNumberSeq_ = 0;
     segmentSp->numberSeq_ = 0;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
                               std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloaderSp->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloaderSp->SetDownloadDoneCallback(doneCallback);
     segmentDownloaderSp->SetDemuxerState();
     segmentDownloaderSp->SetCurrentBitRate(1048576000);
@@ -471,8 +471,8 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_0
 HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_004, TestSize.Level1)
 {
     Plugins::Callback* sourceCallback = new SourceCallbackMock();
-    std::shared_ptr<DashSegmentDownloader> segmentDownloaderSp = std::make_shared<DashSegmentDownloader>(sourceCallback,
-        0, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
+    std::shared_ptr<DashSegmentDownloader> segmentDownloaderSp =
+        std::make_shared<DashSegmentDownloader>(sourceCallback, 0, MediaAVCodec::MediaType::MEDIA_TYPE_VID, 10);
     std::shared_ptr<DashSegment> segmentSp = std::make_shared<DashSegment>();
     segmentSp->url_ = "http://test/index.mpd";
     segmentSp->streamId_ = 0;
@@ -480,10 +480,10 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_0
     segmentSp->bandwidth_ = 1024;
     segmentSp->startNumberSeq_ = 0;
     segmentSp->numberSeq_ = 0;
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
                               std::shared_ptr<DownloadRequest>& request) {};
     segmentDownloaderSp->SetStatusCallback(statusCallback);
-    auto doneCallback = [] (int streamId) {};
+    auto doneCallback = [](int streamId) {};
     segmentDownloaderSp->SetDownloadDoneCallback(doneCallback);
     segmentDownloaderSp->SetDemuxerState();
     segmentDownloaderSp->SetCurrentBitRate(1048576);
@@ -506,7 +506,7 @@ HWTEST_F(DashSegmentDownloaderUnitTest, TEST_DASH_SEGMENT_DOWNLOADER_WATERLINE_0
     delete sourceCallback;
     sourceCallback = nullptr;
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

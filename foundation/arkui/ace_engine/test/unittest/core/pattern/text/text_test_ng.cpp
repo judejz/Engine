@@ -759,7 +759,7 @@ HWTEST_F(TextTestNg, GrayDisplayAISpan001, TestSize.Level1)
     /**
      * @tc.steps: step2. change param and call function.
      * spanStart <= dragStart && spanEnd >= dragStart && spanEnd <= dragEnd
-    */
+     */
     DragSpanPosition dragSpanPosition;
     dragSpanPosition.dragStart = 2;
     dragSpanPosition.dragEnd = 4;
@@ -773,7 +773,7 @@ HWTEST_F(TextTestNg, GrayDisplayAISpan001, TestSize.Level1)
     /**
      * @tc.steps: step3. change param and call function.
      * spanStart >= dragStart && spanEnd <= dragEnd
-    */
+     */
     dragSpanPosition.dragStart = 1;
     dragSpanPosition.dragEnd = 4;
     dragSpanPosition.spanStart = 2;
@@ -820,7 +820,7 @@ HWTEST_F(TextTestNg, GrayDisplayAISpan002, TestSize.Level1)
     /**
      * @tc.steps: step2. change param and call function.
      * spanStart <= dragStart && spanEnd >= dragEnd
-    */
+     */
     DragSpanPosition dragSpanPosition;
     dragSpanPosition.dragStart = 2;
     dragSpanPosition.dragEnd = 3;
@@ -834,7 +834,7 @@ HWTEST_F(TextTestNg, GrayDisplayAISpan002, TestSize.Level1)
     /**
      * @tc.steps: step3. change param and call function.
      * default
-    */
+     */
     dragSpanPosition.dragStart = 1;
     dragSpanPosition.dragEnd = 3;
     dragSpanPosition.spanStart = 2;
@@ -881,7 +881,7 @@ HWTEST_F(TextTestNg, GrayDisplayAISpan003, TestSize.Level1)
     /**
      * @tc.steps: step2. change param and call function.
      * spanStart <= dragStart && spanEnd >= dragEnd
-    */
+     */
     DragSpanPosition dragSpanPosition;
     dragSpanPosition.dragStart = 2;
     dragSpanPosition.dragEnd = 15;
@@ -2541,7 +2541,7 @@ HWTEST_F(TextTestNg, TextSelectOverlayTestCheckAndAdjustHandle001, TestSize.Leve
     auto theme = AceType::MakeRefPtr<MockThemeManager>();
     pipeline->SetThemeManager(theme);
     EXPECT_CALL(*theme, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<TextOverlayTheme>()));
- 
+
     auto pattern = AceType::MakeRefPtr<TextPattern>();
     ASSERT_NE(pattern, nullptr);
     auto textSelectOverlay = pattern->selectOverlay_;
@@ -2579,7 +2579,7 @@ HWTEST_F(TextTestNg, TextSelectOverlayTestCheckAndAdjustHandle002, TestSize.Leve
     auto theme = AceType::MakeRefPtr<MockThemeManager>();
     pipeline->SetThemeManager(theme);
     EXPECT_CALL(*theme, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<TextOverlayTheme>()));
- 
+
     auto pattern = AceType::MakeRefPtr<TextPattern>();
     ASSERT_NE(pattern, nullptr);
     auto frameNode = FrameNode::CreateFrameNode("Test", DEFAULT_NODE_ID, pattern);
@@ -2934,7 +2934,7 @@ HWTEST_F(TextTestNg, TextStylesTestGetFontFamilyInJson001, TestSize.Level1)
 {
     std::optional<std::vector<std::string>> value;
 
-    value = std::vector<std::string>{ "Arial", "Calibri" };
+    value = std::vector<std::string> { "Arial", "Calibri" };
 
     ASSERT_EQ(GetFontFamilyInJson(value), "Arial,Calibri");
 }
@@ -3070,7 +3070,7 @@ HWTEST_F(TextTestNg, Create001, TestSize.Level1)
     textModelNG.Create(CREATE_VALUE);
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(frameNode, nullptr);
-     /**
+    /**
      * @tc.steps: step1. Create spanBases
      */
     auto spanStringWithSpans = AceType::MakeRefPtr<SpanString>("01234567891");

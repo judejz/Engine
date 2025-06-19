@@ -23,9 +23,10 @@ namespace OHOS::Ace {
 
 class ACE_FORCE_EXPORT BackgroundTaskHelper : public virtual AceType {
     DECLARE_ACE_TYPE(BackgroundTaskHelper, AceType);
+
 public:
     static BackgroundTaskHelper& GetInstance();
-    
+
     virtual bool HasBackgroundTask() = 0;
 };
 

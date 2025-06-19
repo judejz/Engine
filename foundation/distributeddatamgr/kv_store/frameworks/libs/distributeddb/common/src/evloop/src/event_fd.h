@@ -28,7 +28,10 @@ static const int INVALID_HANDLE = -1;
 using Handle = int;
 static const int INVALID_HANDLE = -1;
 #define IS_VALID_HANDLE(h) ((h) > 0)
-#define CLOSE_HANDLE(h) do { close(h); } while (0)
+#define CLOSE_HANDLE(h) \
+    do {                \
+        close(h);       \
+    } while (0)
 #endif
 
 namespace DistributedDB {
@@ -53,7 +56,7 @@ public:
         return fd_;
     }
 
-    bool operator==(const EventFd &other) const
+    bool operator==(const EventFd& other) const
     {
         return other.fd_ == fd_;
     }
@@ -69,6 +72,6 @@ public:
 private:
     Handle fd_;
 };
-}
+} // namespace DistributedDB
 
 #endif // EVENT_FD_H

@@ -97,14 +97,14 @@ private:
     void MeasureTargetIndex(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint);
     void MeasureJumpIndex(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint);
     void MeasureWithOffset(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint);
-    void AdjustPosition(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint,
-        int32_t startIndex, int32_t endIndex, float startPos, float endPos);
+    void AdjustPosition(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint, int32_t startIndex,
+        int32_t endIndex, float startPos, float endPos);
     void MeasureItem(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint, int32_t index);
     void MeasureItemSecond(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint, SizeF& frameSize);
-    void LayoutForward(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint,
-        int32_t& endIndex, float& endPos);
-    void LayoutBackward(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint,
-        int32_t& startIndex, float& startPos);
+    void LayoutForward(
+        LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint, int32_t& endIndex, float& endPos);
+    void LayoutBackward(
+        LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint, int32_t& startIndex, float& startPos);
     void MeasureMaxHeight(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint);
     GridSizeType GetGridSizeType(const SizeF& frameSize) const;
     float GetGridWidth(const BarGridColumnOptions& option, const SizeF& frameSize, int32_t columns) const;

@@ -39,9 +39,8 @@ public:
         return branchId_;
     }
 
-    static void ComponentToElementLocalizedUpdate(
-        const RefPtr<Component>& component, RefPtr<Element>& element);
-        
+    static void ComponentToElementLocalizedUpdate(const RefPtr<Component>& component, RefPtr<Element>& element);
+
 private:
     int32_t branchId_ = -1;
 };

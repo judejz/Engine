@@ -1313,7 +1313,6 @@ HWTEST_F(DialogPatternTestNg, PopDialog02, TestSize.Level1)
     EXPECT_EQ(overlayManager->dialogMap_.size(), 0);
 }
 
-
 /**
  * @tc.name: DialogLayoutAlgorithm001
  * @tc.desc: Test DialogLayoutAlgorithm::ComputeInnerLayoutParam function
@@ -1349,9 +1348,9 @@ HWTEST_F(DialogPatternTestNg, DialogLayoutAlgorithm001, TestSize.Level1)
         dialogWithCustom, dialogWithCustom->GetGeometryNode(), dialogWithCustom->GetLayoutProperty());
     layoutWrapper->AppendChild(childLayoutWrapper);
     /**
-        * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
-        * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::DEFAULT.
-        */
+     * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
+     * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::DEFAULT.
+     */
     dialogLayoutAlgorithm.Measure(layoutWrapper.rawPtr_);
     dialogLayoutAlgorithm.expandDisplay_ = true;
     dialogLayoutAlgorithm.Layout(layoutWrapper.rawPtr_);
@@ -1394,9 +1393,9 @@ HWTEST_F(DialogPatternTestNg, DialogLayoutAlgorithm002, TestSize.Level1)
         dialogWithCustom, dialogWithCustom->GetGeometryNode(), dialogWithCustom->GetLayoutProperty());
     layoutWrapper->AppendChild(childLayoutWrapper);
     /**
-        * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
-        * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::DEFAULT.
-        */
+     * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
+     * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::DEFAULT.
+     */
     dialogLayoutAlgorithm.Measure(layoutWrapper.rawPtr_);
     dialogLayoutAlgorithm.Layout(layoutWrapper.rawPtr_);
     EXPECT_FALSE(property->GetIsScenceBoardDialog().value_or(false));
@@ -1629,11 +1628,11 @@ HWTEST_F(DialogPatternTestNg, CustomDialogControllerModelNGTest001, TestSize.Lev
      * @tc.steps: step1. Create CustomDialogControllerModelNG.
      */
     CustomDialogControllerModelNG controllerModel;
-    DialogProperties props{
-            .type = DialogType::ACTION_SHEET,
-            .title = "dialog test",
-            .content = "dialog content test",
-        };
+    DialogProperties props {
+        .type = DialogType::ACTION_SHEET,
+        .title = "dialog test",
+        .content = "dialog content test",
+    };
     bool pending = true, isShown = true;
     auto controller = AceType::MakeRefPtr<AceType>();
     std::vector<WeakPtr<AceType>> dialogs;
@@ -1645,19 +1644,19 @@ HWTEST_F(DialogPatternTestNg, CustomDialogControllerModelNGTest001, TestSize.Lev
      * @tc.steps: step2. execute SetOpenDialog and SetCloseDialog
      * @tc.expected: prop is set as expected
      */
-    controllerModel.SetOpenDialog(props, controller, dialogs, pending, isShown,
-        []() {}, []() {}, dialogComponent, customDialog, dialogOperation);
+    controllerModel.SetOpenDialog(
+        props, controller, dialogs, pending, isShown, []() {}, []() {}, dialogComponent, customDialog, dialogOperation);
     props.onStatusChanged(true);
     props.onStatusChanged(false);
-    controllerModel.SetCloseDialog(props, controller, dialogs, pending, isShown,
-        []() {}, dialogComponent, customDialog, dialogOperation);
+    controllerModel.SetCloseDialog(
+        props, controller, dialogs, pending, isShown, []() {}, dialogComponent, customDialog, dialogOperation);
 
     props.isShowInSubWindow = true;
     props.isModal = false;
-    controllerModel.SetOpenDialog(props, controller, dialogs, pending, isShown,
-        []() {}, []() {}, dialogComponent, customDialog, dialogOperation);
-    controllerModel.SetCloseDialog(props, controller, dialogs, pending, isShown,
-        []() {}, dialogComponent, customDialog, dialogOperation);
+    controllerModel.SetOpenDialog(
+        props, controller, dialogs, pending, isShown, []() {}, []() {}, dialogComponent, customDialog, dialogOperation);
+    controllerModel.SetCloseDialog(
+        props, controller, dialogs, pending, isShown, []() {}, dialogComponent, customDialog, dialogOperation);
     EXPECT_TRUE(props.isShowInSubWindow);
     EXPECT_FALSE(props.isModal);
 }
@@ -1673,11 +1672,11 @@ HWTEST_F(DialogPatternTestNg, CustomDialogControllerModelNGTest002, TestSize.Lev
      * @tc.steps: step1. Create CustomDialogControllerModelNG.
      */
     CustomDialogControllerModelNG controllerModel;
-    DialogProperties props{
-            .type = DialogType::ACTION_SHEET,
-            .title = "dialog test",
-            .content = "dialog content test",
-        };
+    DialogProperties props {
+        .type = DialogType::ACTION_SHEET,
+        .title = "dialog test",
+        .content = "dialog content test",
+    };
 
     /**
      * @tc.steps: step2. execute SetOpenDialogWithNode
@@ -1709,8 +1708,8 @@ HWTEST_F(DialogPatternTestNg, DialogPatternTest013, TestSize.Level1)
      * @tc.steps: step2. create dialogNode.
      * @tc.expected: the dialogNode created successfully.
      */
-    RefPtr<FrameNode> dialogNode = FrameNode::CreateFrameNode(V2::ALERT_DIALOG_ETS_TAG, 1,
-        AceType::MakeRefPtr<DialogPattern>(dialogTheme, nullptr));
+    RefPtr<FrameNode> dialogNode = FrameNode::CreateFrameNode(
+        V2::ALERT_DIALOG_ETS_TAG, 1, AceType::MakeRefPtr<DialogPattern>(dialogTheme, nullptr));
     ASSERT_NE(dialogNode, nullptr);
     /**
      * @tc.steps: step3. create pattern.
@@ -1729,8 +1728,8 @@ HWTEST_F(DialogPatternTestNg, DialogPatternTest013, TestSize.Level1)
     NG::BorderRadiusProperty borderRadius;
     borderRadius.SetRadius(DIMENSION_RADIUS);
     props.borderRadius = borderRadius;
-    auto borderStyle = NG::BorderStyleProperty({BorderStyle::SOLID,
-        BorderStyle::SOLID, BorderStyle::SOLID, BorderStyle::SOLID});
+    auto borderStyle =
+        NG::BorderStyleProperty({ BorderStyle::SOLID, BorderStyle::SOLID, BorderStyle::SOLID, BorderStyle::SOLID });
     props.borderStyle = borderStyle;
     pattern->UpdateContentRenderContext(dialogNode, props);
     /**
@@ -1983,7 +1982,7 @@ HWTEST_F(DialogPatternTestNg, DialogPatternTest021, TestSize.Level1)
     auto dialogPattern = dialog->GetPattern<DialogPattern>();
     ASSERT_NE(dialogPattern, nullptr);
     EXPECT_EQ(dialogPattern->buttonContainer_->GetTag(), V2::ROW_ETS_TAG);
-    
+
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<ButtonTheme>()));
     dialogPattern->isSuitableForElderly_ = true;
@@ -2053,7 +2052,6 @@ HWTEST_F(DialogPatternTestNg, DialogPatternTest022, TestSize.Level1)
     }
 }
 
-
 /**
  * @tc.name: DialogLayoutAlgorithm023
  * @tc.desc: Test DialogLayoutAlgorithm::ComputeInnerLayoutParam function
@@ -2094,9 +2092,9 @@ HWTEST_F(DialogPatternTestNg, DialogLayoutAlgorithm023, TestSize.Level1)
         dialogWithCustom, dialogWithCustom->GetGeometryNode(), dialogWithCustom->GetLayoutProperty());
     layoutWrapper->AppendChild(childLayoutWrapper);
     /**
-        * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
-        * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::CENTER_START.
-        */
+     * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
+     * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::CENTER_START.
+     */
     dialogLayoutAlgorithm.Measure(layoutWrapper.rawPtr_);
     dialogLayoutAlgorithm.expandDisplay_ = true;
     dialogLayoutAlgorithm.Layout(layoutWrapper.rawPtr_);
@@ -2143,15 +2141,14 @@ HWTEST_F(DialogPatternTestNg, DialogLayoutAlgorithm024, TestSize.Level1)
         dialogWithCustom, dialogWithCustom->GetGeometryNode(), dialogWithCustom->GetLayoutProperty());
     layoutWrapper->AppendChild(childLayoutWrapper);
     /**
-        * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
-        * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::CENTER_END.
-        */
+     * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
+     * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::CENTER_END.
+     */
     dialogLayoutAlgorithm.Measure(layoutWrapper.rawPtr_);
     dialogLayoutAlgorithm.expandDisplay_ = true;
     dialogLayoutAlgorithm.Layout(layoutWrapper.rawPtr_);
     EXPECT_EQ(dialogLayoutAlgorithm.alignment_, DialogAlignment::CENTER_END);
 }
-
 
 /**
  * @tc.name: DialogLayoutAlgorithm025
@@ -2193,15 +2190,14 @@ HWTEST_F(DialogPatternTestNg, DialogLayoutAlgorithm025, TestSize.Level1)
         dialogWithCustom, dialogWithCustom->GetGeometryNode(), dialogWithCustom->GetLayoutProperty());
     layoutWrapper->AppendChild(childLayoutWrapper);
     /**
-        * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
-        * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::BOTTOM_START.
-        */
+     * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
+     * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::BOTTOM_START.
+     */
     dialogLayoutAlgorithm.Measure(layoutWrapper.rawPtr_);
     dialogLayoutAlgorithm.expandDisplay_ = true;
     dialogLayoutAlgorithm.Layout(layoutWrapper.rawPtr_);
     EXPECT_EQ(dialogLayoutAlgorithm.alignment_, DialogAlignment::BOTTOM_START);
 }
-
 
 /**
  * @tc.name: DialogLayoutAlgorithm026
@@ -2243,9 +2239,9 @@ HWTEST_F(DialogPatternTestNg, DialogLayoutAlgorithm026, TestSize.Level1)
         dialogWithCustom, dialogWithCustom->GetGeometryNode(), dialogWithCustom->GetLayoutProperty());
     layoutWrapper->AppendChild(childLayoutWrapper);
     /**
-        * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
-        * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::BOTTOM_END.
-        */
+     * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
+     * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::BOTTOM_END.
+     */
     dialogLayoutAlgorithm.Measure(layoutWrapper.rawPtr_);
     dialogLayoutAlgorithm.expandDisplay_ = true;
     dialogLayoutAlgorithm.Layout(layoutWrapper.rawPtr_);
@@ -2291,9 +2287,9 @@ HWTEST_F(DialogPatternTestNg, DialogLayoutAlgorithm027, TestSize.Level1)
         dialogWithCustom, dialogWithCustom->GetGeometryNode(), dialogWithCustom->GetLayoutProperty());
     layoutWrapper->AppendChild(childLayoutWrapper);
     /**
-        * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
-        * @tc.expected: dialogLayoutAlgorithm.topLeftPoint_.GetX() equal to 10.0.
-        */
+     * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
+     * @tc.expected: dialogLayoutAlgorithm.topLeftPoint_.GetX() equal to 10.0.
+     */
     dialogLayoutAlgorithm.Measure(layoutWrapper.rawPtr_);
     dialogLayoutAlgorithm.expandDisplay_ = true;
     dialogLayoutAlgorithm.Layout(layoutWrapper.rawPtr_);
@@ -2348,7 +2344,6 @@ HWTEST_F(DialogPatternTestNg, DialogPatternTest028, TestSize.Level1)
     EXPECT_EQ(pattern->dialogProperties_.borderWidth.value(), testPropertyT);
 }
 
-
 /**
  * @tc.name: DialogPatternTest029
  * @tc.desc: Test CreateDialogNode function with maskRect.
@@ -2368,7 +2363,7 @@ HWTEST_F(DialogPatternTestNg, DialogPatternTest029, TestSize.Level1)
      */
     auto dialog = DialogView::CreateDialogNode(props, nullptr);
     ASSERT_NE(dialog, nullptr);
-    //isRightToLeft is true
+    // isRightToLeft is true
     AceApplicationInfo::GetInstance().isRightToLeft_ = true;
     OffsetF topLeftPoint_(30.0, 10.0);
 
@@ -2437,15 +2432,14 @@ HWTEST_F(DialogPatternTestNg, DialogLayoutAlgorithm030, TestSize.Level1)
         dialogWithCustom, dialogWithCustom->GetGeometryNode(), dialogWithCustom->GetLayoutProperty());
     layoutWrapper->AppendChild(childLayoutWrapper);
     /**
-        * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
-        * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::TOP_START.
-        */
+     * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
+     * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::TOP_START.
+     */
     dialogLayoutAlgorithm.Measure(layoutWrapper.rawPtr_);
     dialogLayoutAlgorithm.expandDisplay_ = true;
     dialogLayoutAlgorithm.Layout(layoutWrapper.rawPtr_);
     EXPECT_EQ(dialogLayoutAlgorithm.alignment_, DialogAlignment::TOP_START);
 }
-
 
 /**
  * @tc.name: DialogLayoutAlgorithm031
@@ -2487,9 +2481,9 @@ HWTEST_F(DialogPatternTestNg, DialogLayoutAlgorithm031, TestSize.Level1)
         dialogWithCustom, dialogWithCustom->GetGeometryNode(), dialogWithCustom->GetLayoutProperty());
     layoutWrapper->AppendChild(childLayoutWrapper);
     /**
-        * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
-        * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::TOP_END.
-        */
+     * @tc.steps: step3. test DialogLayoutAlgorithm's Measure function.
+     * @tc.expected: dialogLayoutAlgorithm.alignment_ equal to DialogAlignment::TOP_END.
+     */
 
     dialogLayoutAlgorithm.Measure(layoutWrapper.rawPtr_);
     dialogLayoutAlgorithm.expandDisplay_ = true;

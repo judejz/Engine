@@ -86,7 +86,7 @@ HWTEST_F(RSRenderServiceListenerTest, OnCleanCache001, TestSize.Level1)
     std::weak_ptr<RSSurfaceRenderNode> wp;
     std::shared_ptr<RSRenderServiceListener> rsListener = std::make_shared<RSRenderServiceListener>(wp);
     rsListener->OnCleanCache();
-    
+
     std::shared_ptr<RSSurfaceRenderNode> node = RSTestUtil::CreateSurfaceNode();
     rsListener = std::make_shared<RSRenderServiceListener>(node);
     rsListener->OnCleanCache();

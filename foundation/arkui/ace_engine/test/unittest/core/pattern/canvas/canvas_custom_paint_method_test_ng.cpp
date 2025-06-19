@@ -53,7 +53,7 @@ const double END_ANGLE = 8.0;
 const double MAX_END_ANGLE = 1160.0;
 const double HALF = 0.5;
 const double HANGING_PERCENT = 0.8;
-}
+} // namespace
 
 class CanvasCustomPaintMethodTestNg : public testing::Test {
 public:
@@ -402,7 +402,7 @@ HWTEST_F(CanvasCustomPaintMethodTestNg, CanvasCustomPaintMethodTest012, TestSize
     result = paintMethod->CalcTextScale(1.0, std::nullopt);
     EXPECT_FALSE(result.has_value());
 
-    result =paintMethod->CalcTextScale(0.0, std::nullopt);
+    result = paintMethod->CalcTextScale(0.0, std::nullopt);
     EXPECT_FALSE(result.has_value());
 
     result = paintMethod->CalcTextScale(1.0, -1.0);
@@ -860,7 +860,7 @@ HWTEST_F(CanvasCustomPaintMethodTestNg, CanvasCustomPaintMethodTest024, TestSize
     param.startAngle = 0.0;
     param.endAngle = 1.0;
     param.rotation = 1.0;
-    
+
     EXPECT_CALL(matrix, Rotate(_, _, _)).WillRepeatedly(Return());
     EXPECT_CALL(path, Transform(_)).WillRepeatedly(Return());
     paintMethod->Ellipse(param);

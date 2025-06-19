@@ -26,6 +26,7 @@ public:
     static void TearDownTestCase(void);
     void SetUp(void);
     void TearDown(void);
+
 protected:
     std::shared_ptr<RecorderMock> recorder_ = nullptr;
 };

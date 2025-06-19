@@ -33,9 +33,9 @@ struct MetaDataValue {
     uint64_t peerWaterMark = 0;
     Timestamp dbCreateTime = 0;
     uint64_t clearDeviceDataMark = 0; // Default 0 for not remove device data.
-    uint64_t syncMark = 0; // 0x1 ability sync finish 0x2 time sync finish
+    uint64_t syncMark = 0;            // 0x1 ability sync finish 0x2 time sync finish
     uint64_t remoteSchemaVersion = 0; // reset zero when local schema change
-    int64_t systemTimeOffset = 0; // record dev time offset
+    int64_t systemTimeOffset = 0;     // record dev time offset
 };
 
 struct LocalMetaData {
@@ -55,6 +55,7 @@ public:
     public:
         explicit MetaWaterMarkAutoLock(std::shared_ptr<Metadata> metadata);
         ~MetaWaterMarkAutoLock();
+
     private:
         DISABLE_COPY_ASSIGN_MOVE(MetaWaterMarkAutoLock);
         const std::shared_ptr<Metadata> metadataPtr_;
@@ -63,154 +64,153 @@ public:
     Metadata();
     virtual ~Metadata();
 
-    int Initialize(ISyncInterface *storage);
+    int Initialize(ISyncInterface* storage);
 
-    int SaveTimeOffset(const DeviceID &deviceId, TimeOffset inValue);
+    int SaveTimeOffset(const DeviceID& deviceId, TimeOffset inValue);
 
-    void GetTimeOffset(const DeviceID &deviceId, TimeOffset &outValue);
+    void GetTimeOffset(const DeviceID& deviceId, TimeOffset& outValue);
 
-    virtual void GetLocalWaterMark(const DeviceID &deviceId, uint64_t &outValue);
+    virtual void GetLocalWaterMark(const DeviceID& deviceId, uint64_t& outValue);
 
-    int SaveLocalWaterMark(const DeviceID &deviceId, uint64_t inValue);
+    int SaveLocalWaterMark(const DeviceID& deviceId, uint64_t inValue);
 
-    void GetPeerWaterMark(const DeviceID &deviceId, uint64_t &outValue, bool isNeedHash = true);
+    void GetPeerWaterMark(const DeviceID& deviceId, uint64_t& outValue, bool isNeedHash = true);
 
-    int SavePeerWaterMark(const DeviceID &deviceId, uint64_t inValue, bool isNeedHash);
+    int SavePeerWaterMark(const DeviceID& deviceId, uint64_t inValue, bool isNeedHash);
 
     int SaveLocalTimeOffset(TimeOffset timeOffset);
 
     TimeOffset GetLocalTimeOffset() const;
 
-    int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash);
+    int EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash);
 
-    int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash, const std::string &tableName);
+    int EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash, const std::string& tableName);
 
     void SetLastLocalTime(Timestamp lastLocalTime);
 
     Timestamp GetLastLocalTime() const;
 
-    int SetSendQueryWaterMark(const std::string &queryIdentify,
-        const std::string &deviceId, const WaterMark &waterMark);
+    int SetSendQueryWaterMark(
+        const std::string& queryIdentify, const std::string& deviceId, const WaterMark& waterMark);
 
     // the querySync's sendWatermark will increase by the device watermark
     // if the sendWatermark less than device watermark
-    int GetSendQueryWaterMark(const std::string &queryIdentify,
-        const std::string &deviceId, WaterMark &waterMark, bool isAutoLift = true);
+    int GetSendQueryWaterMark(
+        const std::string& queryIdentify, const std::string& deviceId, WaterMark& waterMark, bool isAutoLift = true);
 
-    int SetRecvQueryWaterMark(const std::string &queryIdentify,
-        const std::string &deviceId, const WaterMark &waterMark);
+    int SetRecvQueryWaterMark(
+        const std::string& queryIdentify, const std::string& deviceId, const WaterMark& waterMark);
 
     // the querySync's recvWatermark will increase by the device watermark
     // if the watermark less than device watermark
-    int GetRecvQueryWaterMark(const std::string &queryIdentify,
-        const std::string &deviceId, WaterMark &waterMark);
+    int GetRecvQueryWaterMark(const std::string& queryIdentify, const std::string& deviceId, WaterMark& waterMark);
 
-    virtual int SetLastQueryTime(const std::string &queryIdentify, const std::string &deviceId,
-        const Timestamp &timestamp);
+    virtual int SetLastQueryTime(
+        const std::string& queryIdentify, const std::string& deviceId, const Timestamp& timestamp);
 
-    virtual int GetLastQueryTime(const std::string &queryIdentify, const std::string &deviceId, Timestamp &timestamp);
+    virtual int GetLastQueryTime(const std::string& queryIdentify, const std::string& deviceId, Timestamp& timestamp);
 
-    int SetSendDeleteSyncWaterMark(const std::string &deviceId, const WaterMark &waterMark);
+    int SetSendDeleteSyncWaterMark(const std::string& deviceId, const WaterMark& waterMark);
 
     // the deleteSync's sendWatermark will increase by the device watermark
     // if the sendWatermark less than device watermark
-    int GetSendDeleteSyncWaterMark(const std::string &deviceId, WaterMark &waterMark, bool isAutoLift = true);
+    int GetSendDeleteSyncWaterMark(const std::string& deviceId, WaterMark& waterMark, bool isAutoLift = true);
 
-    int SetRecvDeleteSyncWaterMark(const std::string &deviceId, const WaterMark &waterMark, bool isNeedHash = true);
+    int SetRecvDeleteSyncWaterMark(const std::string& deviceId, const WaterMark& waterMark, bool isNeedHash = true);
 
     // the deleteSync's recvWatermark will increase by the device watermark
     // if the recvWatermark less than device watermark
-    int GetRecvDeleteSyncWaterMark(const std::string &deviceId, WaterMark &waterMark);
+    int GetRecvDeleteSyncWaterMark(const std::string& deviceId, WaterMark& waterMark);
 
-    void GetDbCreateTime(const DeviceID &deviceId, uint64_t &outValue);
+    void GetDbCreateTime(const DeviceID& deviceId, uint64_t& outValue);
 
-    int SetDbCreateTime(const DeviceID &deviceId, uint64_t inValue, bool isNeedHash);
+    int SetDbCreateTime(const DeviceID& deviceId, uint64_t inValue, bool isNeedHash);
 
-    int ResetMetaDataAfterRemoveData(const DeviceID &deviceId);
+    int ResetMetaDataAfterRemoveData(const DeviceID& deviceId);
 
-    void GetRemoveDataMark(const DeviceID &deviceId, uint64_t &outValue);
+    void GetRemoveDataMark(const DeviceID& deviceId, uint64_t& outValue);
 
     // always get value from db, value updated from storage trigger
-    uint64_t GetQueryLastTimestamp(const DeviceID &deviceId, const std::string &queryId) const;
+    uint64_t GetQueryLastTimestamp(const DeviceID& deviceId, const std::string& queryId) const;
 
-    void RemoveQueryFromRecordSet(const DeviceID &deviceId, const std::string &queryId);
+    void RemoveQueryFromRecordSet(const DeviceID& deviceId, const std::string& queryId);
 
-    int SaveClientId(const std::string &deviceId, const std::string &clientId);
+    int SaveClientId(const std::string& deviceId, const std::string& clientId);
 
-    int GetHashDeviceId(const std::string &clientId, std::string &hashDevId) const;
+    int GetHashDeviceId(const std::string& clientId, std::string& hashDevId) const;
 
     void LockWaterMark() const;
 
     void UnlockWaterMark() const;
 
-    int GetWaterMarkInfoFromDB(const std::string &dev, bool isNeedHash, WatermarkInfo &info);
+    int GetWaterMarkInfoFromDB(const std::string& dev, bool isNeedHash, WatermarkInfo& info);
 
     int ClearAllAbilitySyncFinishMark();
 
-    int SetAbilitySyncFinishMark(const std::string &deviceId, bool finish);
+    int SetAbilitySyncFinishMark(const std::string& deviceId, bool finish);
 
-    bool IsAbilitySyncFinish(const std::string &deviceId);
+    bool IsAbilitySyncFinish(const std::string& deviceId);
 
     int ClearAllTimeSyncFinishMark();
 
-    int SetTimeSyncFinishMark(const std::string &deviceId, bool finish);
+    int SetTimeSyncFinishMark(const std::string& deviceId, bool finish);
 
-    int SetTimeChangeMark(const std::string &deviceId, bool change);
+    int SetTimeChangeMark(const std::string& deviceId, bool change);
 
-    bool IsTimeSyncFinish(const std::string &deviceId);
+    bool IsTimeSyncFinish(const std::string& deviceId);
 
-    bool IsTimeChange(const std::string &deviceId);
+    bool IsTimeChange(const std::string& deviceId);
 
-    int SetRemoteSchemaVersion(const std::string &deviceId, uint64_t schemaVersion);
+    int SetRemoteSchemaVersion(const std::string& deviceId, uint64_t schemaVersion);
 
-    uint64_t GetRemoteSchemaVersion(const std::string &deviceId);
+    uint64_t GetRemoteSchemaVersion(const std::string& deviceId);
 
-    int SetSystemTimeOffset(const std::string &deviceId, int64_t systemTimeOffset);
+    int SetSystemTimeOffset(const std::string& deviceId, int64_t systemTimeOffset);
 
-    int64_t GetSystemTimeOffset(const std::string &deviceId);
+    int64_t GetSystemTimeOffset(const std::string& deviceId);
 
     std::pair<int, uint64_t> GetLocalSchemaVersion();
 
     int SetLocalSchemaVersion(uint64_t schemaVersion);
-private:
 
-    int SaveMetaDataValue(const DeviceID &deviceId, const MetaDataValue &inValue, bool isNeedHash = true);
+private:
+    int SaveMetaDataValue(const DeviceID& deviceId, const MetaDataValue& inValue, bool isNeedHash = true);
 
     // sync module need hash devices id
-    void GetMetaDataValue(const DeviceID &deviceId, MetaDataValue &outValue, bool isNeedHash);
+    void GetMetaDataValue(const DeviceID& deviceId, MetaDataValue& outValue, bool isNeedHash);
 
-    static int SerializeMetaData(const MetaDataValue &inValue, std::vector<uint8_t> &outValue);
+    static int SerializeMetaData(const MetaDataValue& inValue, std::vector<uint8_t>& outValue);
 
-    static int DeSerializeMetaData(const std::vector<uint8_t> &inValue, MetaDataValue &outValue);
+    static int DeSerializeMetaData(const std::vector<uint8_t>& inValue, MetaDataValue& outValue);
 
-    int GetMetadataFromDb(const std::vector<uint8_t> &key, std::vector<uint8_t> &outValue) const;
+    int GetMetadataFromDb(const std::vector<uint8_t>& key, std::vector<uint8_t>& outValue) const;
 
-    int SetMetadataToDb(const std::vector<uint8_t> &key, const std::vector<uint8_t> &inValue);
+    int SetMetadataToDb(const std::vector<uint8_t>& key, const std::vector<uint8_t>& inValue);
 
-    void PutMetadataToMap(const DeviceID &deviceId, const MetaDataValue &value);
+    void PutMetadataToMap(const DeviceID& deviceId, const MetaDataValue& value);
 
-    void GetMetadataFromMap(const DeviceID &deviceId, MetaDataValue &outValue);
+    void GetMetadataFromMap(const DeviceID& deviceId, MetaDataValue& outValue);
 
-    int64_t StringToLong(const std::vector<uint8_t> &value) const;
+    int64_t StringToLong(const std::vector<uint8_t>& value) const;
 
-    int GetAllMetadataKey(std::vector<std::vector<uint8_t>> &keys);
+    int GetAllMetadataKey(std::vector<std::vector<uint8_t>>& keys);
 
     int LoadAllMetadata();
 
-    void GetHashDeviceId(const DeviceID &deviceId, DeviceID &hashDeviceId, bool isNeedHash);
+    void GetHashDeviceId(const DeviceID& deviceId, DeviceID& hashDeviceId, bool isNeedHash);
 
     // this function will read data from db by metaData's key
     // and then serialize it and put to map
-    int LoadDeviceIdDataToMap(const Key &key);
+    int LoadDeviceIdDataToMap(const Key& key);
 
     // reset the waterMark to zero
-    int ResetRecvQueryWaterMark(const DeviceID &deviceId, const std::string &tableName, bool isNeedHash);
+    int ResetRecvQueryWaterMark(const DeviceID& deviceId, const std::string& tableName, bool isNeedHash);
 
-    int SetSyncMark(const std::string &deviceId, SyncMark syncMark, bool finish);
+    int SetSyncMark(const std::string& deviceId, SyncMark syncMark, bool finish);
 
-    bool IsContainSyncMark(const std::string &deviceId, SyncMark syncMark);
+    bool IsContainSyncMark(const std::string& deviceId, SyncMark syncMark);
 
-    int SaveLocalMetaData(const LocalMetaData &localMetaData);
+    int SaveLocalMetaData(const LocalMetaData& localMetaData);
 
     std::pair<int, LocalMetaData> GetLocalMetaData();
 
@@ -225,11 +225,11 @@ private:
 
     int ClearAllMetaDataValue(uint32_t innerAction);
 
-    static void ClearMetaDataValue(uint32_t innerAction, MetaDataValue &metaDataValue);
+    static void ClearMetaDataValue(uint32_t innerAction, MetaDataValue& metaDataValue);
 
-    static std::pair<int, Value> SerializeLocalMetaData(const LocalMetaData &localMetaData);
+    static std::pair<int, Value> SerializeLocalMetaData(const LocalMetaData& localMetaData);
 
-    static std::pair<int, LocalMetaData> DeSerializeLocalMetaData(const Value &value);
+    static std::pair<int, LocalMetaData> DeSerializeLocalMetaData(const Value& value);
 
     static uint64_t CalculateLocalMetaDataLength();
 
@@ -239,7 +239,7 @@ private:
     // then release lock
     std::atomic<TimeOffset> localTimeOffset_;
     std::mutex localTimeOffsetLock_;
-    ISyncInterface *naturalStoragePtr_;
+    ISyncInterface* naturalStoragePtr_;
 
     // if changed, it should be locked from save-to-db to change-in-memory.save to db must be first,
     // if save to db fail, it will not be changed in memory.
@@ -264,5 +264,5 @@ private:
     mutable std::recursive_mutex waterMarkMutex_;
     mutable std::mutex localMetaDataMutex_;
 };
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif

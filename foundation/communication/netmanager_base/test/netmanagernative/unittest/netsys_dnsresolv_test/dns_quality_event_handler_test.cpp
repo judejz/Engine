@@ -22,16 +22,15 @@
 namespace OHOS::nmd {
 namespace {
 using namespace testing::ext;
-const char *DNS_DIAG_WORK_THREAD = "DNS_DIAG_WORK_THREAD";
-}  // namespace
+const char* DNS_DIAG_WORK_THREAD = "DNS_DIAG_WORK_THREAD";
+} // namespace
 
 class DnsQualityEventHandlerMock : public DnsQualityEventHandler {
 public:
-    explicit DnsQualityEventHandlerMock(const std::shared_ptr<AppExecFwk::EventRunner> &runner)
+    explicit DnsQualityEventHandlerMock(const std::shared_ptr<AppExecFwk::EventRunner>& runner)
         : DnsQualityEventHandler(runner)
-    {
-    }
-    MOCK_METHOD1(ProcessEvent, void(const AppExecFwk::InnerEvent::Pointer &event));
+    {}
+    MOCK_METHOD1(ProcessEvent, void(const AppExecFwk::InnerEvent::Pointer& event));
 };
 
 class DnsQualityEventHandlerTest : public testing::Test {
@@ -60,4 +59,4 @@ HWTEST_F(DnsQualityEventHandlerTest, ProcessEvent_ShouldCallHandleEvent_WhenEven
         pMockHandler->ProcessEvent(event);
     }
 }
-}  // namespace OHOS::nmd
+} // namespace OHOS::nmd

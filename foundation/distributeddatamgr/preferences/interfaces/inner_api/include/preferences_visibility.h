@@ -17,11 +17,11 @@
 #define SYMBOL_PREFERENCES_VISIBILITY_H
 
 #ifndef PREF_API_EXPORT
-#define PREF_API_EXPORT __attribute__((visibility ("default")))
+#define PREF_API_EXPORT __attribute__((visibility("default")))
 #endif
 
 #ifndef PREF_API_LOCAL
-#define PREF_API_LOCAL __attribute__((visibility ("hidden")))
+#define PREF_API_LOCAL __attribute__((visibility("hidden")))
 #endif
 
-#endif //SYMBOL_PREFERENCES_VISIBILITY_H
+#endif // SYMBOL_PREFERENCES_VISIBILITY_H
