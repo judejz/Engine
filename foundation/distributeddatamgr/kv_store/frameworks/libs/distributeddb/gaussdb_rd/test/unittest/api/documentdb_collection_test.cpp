@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include <gtest/gtest.h>
 
@@ -29,7 +29,7 @@ using namespace DocumentDBUnitTest;
 
 namespace {
 std::string g_path = "./document.db";
-GRD_DB *g_db = nullptr;
+GRD_DB* g_db = nullptr;
 
 class DocumentDBCollectionTest : public testing::Test {
 public:
@@ -87,20 +87,20 @@ HWTEST_F(DocumentDBCollectionTest, CollectionTest002, TestSize.Level0)
     EXPECT_EQ(GRD_CreateCollection(g_db, overLenName.c_str(), "", 0), GRD_OVER_LIMIT);
     EXPECT_EQ(GRD_DropCollection(g_db, overLenName.c_str(), 0), GRD_OVER_LIMIT);
 
-    std::vector<const char *> invalidName = {
+    std::vector<const char*> invalidName = {
         nullptr,
         "",
     };
 
-    for (auto *it : invalidName) {
+    for (auto* it : invalidName) {
         GLOGD("CollectionTest002: create collection with name: %s", it);
         EXPECT_EQ(GRD_CreateCollection(g_db, it, "", 0), GRD_INVALID_ARGS);
         EXPECT_EQ(GRD_DropCollection(g_db, it, 0), GRD_INVALID_ARGS);
     }
 
-    std::vector<const char *> invalidNameFormat = { "GRD_123", "grd_123", "GM_SYS_123", "gm_sys_123" };
+    std::vector<const char*> invalidNameFormat = { "GRD_123", "grd_123", "GM_SYS_123", "gm_sys_123" };
 
-    for (auto *it : invalidNameFormat) {
+    for (auto* it : invalidNameFormat) {
         GLOGD("CollectionTest002: create collection with name: %s", it);
         EXPECT_EQ(GRD_CreateCollection(g_db, it, "", 0), GRD_INVALID_FORMAT);
         EXPECT_EQ(GRD_DropCollection(g_db, it, 0), GRD_INVALID_FORMAT);
@@ -117,11 +117,11 @@ HWTEST_F(DocumentDBCollectionTest, CollectionTest002, TestSize.Level0)
 HWTEST_F(DocumentDBCollectionTest, CollectionTest003, TestSize.Level0)
 {
     string overLenName(MAX_COLLECTION_LEN - 1, 'a');
-    std::vector<const char *> validName = { "123", "&^%@", "中文字符", "sqlite_master", "NULL", "SELECT", "CREATE",
+    std::vector<const char*> validName = { "123", "&^%@", "中文字符", "sqlite_master", "NULL", "SELECT", "CREATE",
         "student/", "student'", "student\"", "student[", "student]", "student%", "student&", "student_", "student(",
         "student)", overLenName.c_str() };
 
-    for (auto *it : validName) {
+    for (auto* it : validName) {
         GLOGD("CollectionTest003: create collection with name: %s", it);
         EXPECT_EQ(GRD_CreateCollection(g_db, it, "", 0), GRD_OK);
         EXPECT_EQ(GRD_DropCollection(g_db, it, 0), GRD_OK);
@@ -153,7 +153,7 @@ HWTEST_F(DocumentDBCollectionTest, CollectionTest005, TestSize.Level0)
 {
     EXPECT_EQ(GRD_CreateCollection(g_db, "student", R""({aa})"", 0), GRD_INVALID_FORMAT);
 
-    std::vector<const char *> invalidOption = {
+    std::vector<const char*> invalidOption = {
         R""({"maxDoc":0})"",
         R""({"maxDoc":"123"})"",
         R""({"maxDoc":{"value":1024}})"",

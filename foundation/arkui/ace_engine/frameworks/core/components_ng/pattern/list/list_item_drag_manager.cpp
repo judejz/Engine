@@ -26,7 +26,7 @@ static constexpr Dimension HOT_ZONE_HEIGHT_VP_DIM = 59.0_vp;
 static constexpr Dimension HOT_ZONE_WIDTH_VP_DIM = 26.0_vp;
 static constexpr int32_t DEFAULT_Z_INDEX = 100;
 static constexpr float DEFAULT_SCALE = 1.05f;
-}
+} // namespace
 
 RefPtr<FrameNode> ListItemDragManager::GetListFrameNode() const
 {
@@ -144,7 +144,9 @@ void ListItemDragManager::HandleOnItemLongPress(const GestureEvent& info)
     AnimationOption option;
     option.SetCurve(Curves::FRICTION);
     option.SetDuration(300); /* 300:animate duration */
-    AnimationUtils::Animate(option, [weak = WeakClaim(this)]() {
+    AnimationUtils::Animate(
+        option,
+        [weak = WeakClaim(this)]() {
             auto manager = weak.Upgrade();
             CHECK_NULL_VOID(manager);
             auto host = manager->GetHost();
@@ -156,8 +158,7 @@ void ListItemDragManager::HandleOnItemLongPress(const GestureEvent& info)
             renderContext->UpdateZIndex(DEFAULT_Z_INDEX);
             renderContext->UpdateBackShadow(ShadowConfig::DefaultShadowS);
         },
-        option.GetOnFinishEvent()
-    );
+        option.GetOnFinishEvent());
 }
 
 void ListItemDragManager::SetNearbyNodeScale(RefPtr<FrameNode> node, float scale)
@@ -165,8 +166,7 @@ void ListItemDragManager::SetNearbyNodeScale(RefPtr<FrameNode> node, float scale
     auto renderContext = node->GetRenderContext();
     CHECK_NULL_VOID(renderContext);
     auto it = prevScaleNode_.find(renderContext);
-    VectorF prevScale = it != prevScaleNode_.end() ? it->second :
-        renderContext->GetTransformScaleValue({ 1.0f, 1.0f });
+    VectorF prevScale = it != prevScaleNode_.end() ? it->second : renderContext->GetTransformScaleValue({ 1.0f, 1.0f });
     renderContext->UpdateTransformScale(prevScale * scale);
     scaleNode_.emplace(renderContext, prevScale);
 }
@@ -216,7 +216,8 @@ ListItemDragManager::ScaleResult ListItemDragManager::ScaleAxisNearItem(
 
     if (Positive(mainDelta)) {
         float th = (nearRect.GetOffset().GetMainOffset(axis) + nearRect.GetSize().MainSize(axis) -
-            rect.GetOffset().GetMainOffset(axis) - rect.GetSize().MainSize(axis)) / 2;
+                       rect.GetOffset().GetMainOffset(axis) - rect.GetSize().MainSize(axis)) /
+                   2;
         if (GreatNotEqual(mainDelta, th)) {
             res.needMove = true;
             return res;
@@ -309,8 +310,8 @@ bool ListItemDragManager::IsInHotZone(int32_t index, const RectF& frameRect) con
     auto listGeometry = parent->GetGeometryNode();
     CHECK_NULL_RETURN(listGeometry, false);
     auto listSize = listGeometry->GetFrameSize();
-    float hotZone = axis_ == Axis::VERTICAL ?
-        HOT_ZONE_HEIGHT_VP_DIM.ConvertToPx() : HOT_ZONE_WIDTH_VP_DIM.ConvertToPx();
+    float hotZone =
+        axis_ == Axis::VERTICAL ? HOT_ZONE_HEIGHT_VP_DIM.ConvertToPx() : HOT_ZONE_WIDTH_VP_DIM.ConvertToPx();
     float startOffset = frameRect.GetOffset().GetMainOffset(axis_);
     float endOffset = startOffset + frameRect.GetSize().MainSize(axis_);
     bool reachStart = (index == 0 && startOffset > hotZone);
@@ -371,8 +372,8 @@ void ListItemDragManager::SetPosition(const OffsetF& offset)
     CHECK_NULL_VOID(host);
     auto renderContext = host->GetRenderContext();
     CHECK_NULL_VOID(renderContext);
-    renderContext->UpdatePosition({ Dimension(offset.GetX(), DimensionUnit::PX),
-        Dimension(offset.GetY(), DimensionUnit::PX) });
+    renderContext->UpdatePosition(
+        { Dimension(offset.GetX(), DimensionUnit::PX), Dimension(offset.GetY(), DimensionUnit::PX) });
 }
 
 void ListItemDragManager::HandleOnItemDragUpdate(const GestureEvent& info)
@@ -422,7 +423,9 @@ void ListItemDragManager::HandleSwapAnimation(int32_t from, int32_t to)
     auto curve = AceType::MakeRefPtr<InterpolatingSpring>(0, 1, 400, 38); /* 400:stiffness, 38:damping */
     option.SetCurve(curve);
     option.SetDuration(30); /* 30:duration */
-    AnimationUtils::Animate(option, [weak = forEachNode_, from, to]() {
+    AnimationUtils::Animate(
+        option,
+        [weak = forEachNode_, from, to]() {
             auto forEach = weak.Upgrade();
             CHECK_NULL_VOID(forEach);
             forEach->MoveData(from, to);
@@ -431,8 +434,7 @@ void ListItemDragManager::HandleSwapAnimation(int32_t from, int32_t to)
                 pipeline->FlushUITasks();
             }
         },
-        option.GetOnFinishEvent()
-    );
+        option.GetOnFinishEvent());
 }
 
 void ListItemDragManager::HandleDragEndAnimation()
@@ -441,7 +443,9 @@ void ListItemDragManager::HandleDragEndAnimation()
     auto curve = AceType::MakeRefPtr<InterpolatingSpring>(0, 1, 400, 38); /* 400:stiffness, 38:damping */
     option.SetCurve(curve);
     option.SetDuration(30); /* 30:duration */
-    AnimationUtils::Animate(option, [weak = WeakClaim(this)]() {
+    AnimationUtils::Animate(
+        option,
+        [weak = WeakClaim(this)]() {
             auto manager = weak.Upgrade();
             CHECK_NULL_VOID(manager);
             manager->ResetPrevScaleNode();
@@ -453,12 +457,13 @@ void ListItemDragManager::HandleDragEndAnimation()
             renderContext->ResetPosition();
             renderContext->OnPositionUpdate(OffsetT<Dimension>());
         },
-        option.GetOnFinishEvent()
-    );
+        option.GetOnFinishEvent());
 
     option.SetCurve(Curves::FRICTION);
     option.SetDuration(300); /* animate duration:300ms */
-    AnimationUtils::Animate(option, [weak = WeakClaim(this)]() {
+    AnimationUtils::Animate(
+        option,
+        [weak = WeakClaim(this)]() {
             auto manager = weak.Upgrade();
             CHECK_NULL_VOID(manager);
             auto host = manager->GetHost();
@@ -467,14 +472,15 @@ void ListItemDragManager::HandleDragEndAnimation()
             CHECK_NULL_VOID(renderContext);
             renderContext->UpdateBackShadow(manager->prevShadow_);
         },
-        option.GetOnFinishEvent()
-    );
+        option.GetOnFinishEvent());
 
     /* 14:init velocity, 170:stiffness, 17:damping */
     option.SetCurve(AceType::MakeRefPtr<InterpolatingSpring>(14, 1, 170, 17));
-    option.SetDuration(30);  /* 30:duration */
-    option.SetDelay(150); /* 150:animate delay */
-    AnimationUtils::Animate(option, [weak = WeakClaim(this)]() {
+    option.SetDuration(30); /* 30:duration */
+    option.SetDelay(150);   /* 150:animate delay */
+    AnimationUtils::Animate(
+        option,
+        [weak = WeakClaim(this)]() {
             auto manager = weak.Upgrade();
             CHECK_NULL_VOID(manager);
             auto host = manager->GetHost();
@@ -483,8 +489,7 @@ void ListItemDragManager::HandleDragEndAnimation()
             CHECK_NULL_VOID(renderContext);
             renderContext->UpdateTransformScale(manager->prevScale_);
         },
-        option.GetOnFinishEvent()
-    );
+        option.GetOnFinishEvent());
 }
 
 void ListItemDragManager::HandleOnItemDragEnd(const GestureEvent& info)

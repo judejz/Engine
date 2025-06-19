@@ -754,8 +754,7 @@ void JSParticle::Create(const JSCallbackInfo& args)
     }
     ParticleModel::GetInstance()->Create(arrayValue);
 }
-void JSParticle::AddDisturbance(
-    std::vector<OHOS::Ace::ParticleDisturbance>& dataArray, const JSRef<JSObject>& paramObj)
+void JSParticle::AddDisturbance(std::vector<OHOS::Ace::ParticleDisturbance>& dataArray, const JSRef<JSObject>& paramObj)
 {
     float strength = paramObj->GetProperty("strength")->ToNumber<float>();
     int shape = paramObj->GetProperty("shape")->ToNumber<int>();
@@ -834,8 +833,7 @@ void JSParticle::JsDisturbanceFields(const JSCallbackInfo& args)
     ParticleModel::GetInstance()->DisturbanceField(dataArray);
 }
 
-void JSParticle::ParseEmitterProperty(
-    std::vector<OHOS::Ace::EmitterProperty>& data, const JSRef<JSObject>& paramObj)
+void JSParticle::ParseEmitterProperty(std::vector<OHOS::Ace::EmitterProperty>& data, const JSRef<JSObject>& paramObj)
 {
     EmitterProperty emitterProperty;
     uint32_t index = 0u;

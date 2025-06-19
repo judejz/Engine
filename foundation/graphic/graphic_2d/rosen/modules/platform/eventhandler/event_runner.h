@@ -46,7 +46,7 @@ public:
      * @param threadName Thread name of the new created thread.
      * @return Returns shared pointer of the new 'EventRunner'.
      */
-    static std::shared_ptr<EventRunner> Create(const std::string &threadName);
+    static std::shared_ptr<EventRunner> Create(const std::string& threadName);
 
     /**
      * Create new 'EventRunner' and start to run in a new thread.
@@ -55,7 +55,7 @@ public:
      * @param threadName Thread name of the new created thread.
      * @return Returns shared pointer of the new 'EventRunner'.
      */
-    static inline std::shared_ptr<EventRunner> Create(const char *threadName)
+    static inline std::shared_ptr<EventRunner> Create(const char* threadName)
     {
         return Create((threadName != nullptr) ? std::string(threadName) : std::string());
     }
@@ -96,7 +96,7 @@ public:
      *
      * @return Returns event queue.
      */
-    inline const std::shared_ptr<EventQueue> &GetEventQueue() const
+    inline const std::shared_ptr<EventQueue>& GetEventQueue() const
     {
         return queue_;
     }
@@ -114,7 +114,7 @@ public:
      *
      * @param dumpr The Dumper object you have implemented to process the output internal information.
      */
-    void Dump(Dumper &dumper);
+    void Dump(Dumper& dumper);
 
     /**
      * Print out the internal information about an object in the specified format,
@@ -129,7 +129,7 @@ public:
      *
      * @param logger The Logger object you have implemented for logging messages.
      */
-    void SetLogger(const std::shared_ptr<Logger> &logger);
+    void SetLogger(const std::shared_ptr<Logger>& logger);
 
     /**
      * Obtain the ID of the worker thread associated with this EventRunner.
@@ -210,14 +210,14 @@ private:
 
     int64_t deliveryTimeout_ = 0;
     int64_t distributeTimeout_ = 0;
-    bool deposit_{true};
-    std::atomic<bool> running_{false};
+    bool deposit_ { true };
+    std::atomic<bool> running_ { false };
     std::shared_ptr<EventQueue> queue_;
     std::shared_ptr<EventInnerRunner> innerRunner_;
     static std::shared_ptr<EventRunner> mainRunner_;
 };
-}  // namespace AppExecFwk
+} // namespace AppExecFwk
 namespace EventHandling = AppExecFwk;
-}  // namespace OHOS
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_RUNNER_H
+#endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_RUNNER_H

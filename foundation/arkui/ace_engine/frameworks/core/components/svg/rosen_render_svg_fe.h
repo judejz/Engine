@@ -38,7 +38,8 @@ public:
 #else
     virtual void OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter) const {}
     virtual void OnAsImageFilter(const std::shared_ptr<RSImageFilter>& backImageFilter,
-        const std::shared_ptr<RSImageFilter>& foreImageFilter, std::shared_ptr<RSImageFilter>& imageFilter) const {}
+        const std::shared_ptr<RSImageFilter>& foreImageFilter, std::shared_ptr<RSImageFilter>& imageFilter) const
+    {}
 #endif
 };
 

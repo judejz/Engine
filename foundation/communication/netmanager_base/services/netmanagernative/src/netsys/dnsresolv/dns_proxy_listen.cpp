@@ -59,7 +59,7 @@ DnsProxyListen::~DnsProxyListen()
     serverIdxOfSocket.clear();
 }
 
-void DnsProxyListen::DnsParseBySocket(std::unique_ptr<RecvBuff> &recvBuff, std::unique_ptr<AlignedSockAddr> &clientSock)
+void DnsProxyListen::DnsParseBySocket(std::unique_ptr<RecvBuff>& recvBuff, std::unique_ptr<AlignedSockAddr>& clientSock)
 {
     int32_t socketFd = -1;
     if (clientSock->sa.sa_family == AF_INET) {
@@ -77,17 +77,17 @@ void DnsProxyListen::DnsParseBySocket(std::unique_ptr<RecvBuff> &recvBuff, std::
         return;
     }
     serverIdxOfSocket.emplace(std::piecewise_construct, std::forward_as_tuple(socketFd),
-                              std::forward_as_tuple(socketFd, std::move(clientSock), std::move(recvBuff)));
+        std::forward_as_tuple(socketFd, std::move(clientSock), std::move(recvBuff)));
     SendRequest2Server(socketFd);
 }
 
-bool DnsProxyListen::GetDnsProxyServers(std::vector<std::string> &servers, size_t serverIdx)
+bool DnsProxyListen::GetDnsProxyServers(std::vector<std::string>& servers, size_t serverIdx)
 {
     std::vector<std::string> domains;
     uint16_t baseTimeoutMsec;
     uint8_t retryCount;
-    DnsParamCache::GetInstance().GetResolverConfig(DnsProxyListen::netId_, servers, domains, baseTimeoutMsec,
-                                                   retryCount);
+    DnsParamCache::GetInstance().GetResolverConfig(
+        DnsProxyListen::netId_, servers, domains, baseTimeoutMsec, retryCount);
     if (serverIdx >= servers.size()) {
         NETNATIVE_LOGE("no server useful");
         return false;
@@ -95,8 +95,8 @@ bool DnsProxyListen::GetDnsProxyServers(std::vector<std::string> &servers, size_
     return true;
 }
 
-bool DnsProxyListen::MakeAddrInfo(std::vector<std::string> &servers, size_t serverIdx, AlignedSockAddr &addrParse,
-                                  AlignedSockAddr &clientSock)
+bool DnsProxyListen::MakeAddrInfo(
+    std::vector<std::string>& servers, size_t serverIdx, AlignedSockAddr& addrParse, AlignedSockAddr& clientSock)
 {
     if (clientSock.sa.sa_family == AF_INET) {
         if (servers[serverIdx].find(".") == std::string::npos) {
@@ -143,13 +143,13 @@ void DnsProxyListen::SendRequest2Server(int32_t socketFd)
     iter->second.IncreaseIdx();
     epoll_ctl(epollFd_, EPOLL_CTL_DEL, socketFd, nullptr);
     socklen_t addrLen;
-    AlignedSockAddr &addrParse = iter->second.GetAddr();
-    AlignedSockAddr &clientSock = iter->second.GetClientSock();
+    AlignedSockAddr& addrParse = iter->second.GetAddr();
+    AlignedSockAddr& clientSock = iter->second.GetClientSock();
     if (!MakeAddrInfo(servers, serverIdx, addrParse, clientSock)) {
         return SendRequest2Server(socketFd);
     }
     if (PollUdpDataTransfer::PollUdpSendData(socketFd, iter->second.GetRecvBuff().questionsBuff,
-                                             iter->second.GetRecvBuff().questionLen, addrParse, addrLen) < 0) {
+            iter->second.GetRecvBuff().questionLen, addrParse, addrLen) < 0) {
         NETNATIVE_LOGE("send failed %{public}d: %{public}s", errno, strerror(errno));
         return SendRequest2Server(socketFd);
     }
@@ -168,8 +168,8 @@ void DnsProxyListen::SendDnsBack2Client(int32_t socketFd)
         NETNATIVE_LOGE("no idx found");
         return;
     }
-    AlignedSockAddr &addrParse = iter->second.GetAddr();
-    AlignedSockAddr &clientSock = iter->second.GetClientSock();
+    AlignedSockAddr& addrParse = iter->second.GetAddr();
+    AlignedSockAddr& clientSock = iter->second.GetClientSock();
     int32_t proxySocket = proxySockFd_;
     socklen_t addrLen = 0;
     if (clientSock.sa.sa_family == AF_INET) {
@@ -179,7 +179,7 @@ void DnsProxyListen::SendDnsBack2Client(int32_t socketFd)
         proxySocket = proxySockFd6_;
         addrLen = sizeof(sockaddr_in6);
     }
-    char requesData[MAX_REQUESTDATA_LEN] = {0};
+    char requesData[MAX_REQUESTDATA_LEN] = { 0 };
     int32_t resLen =
         PollUdpDataTransfer::PollUdpRecvData(socketFd, requesData, MAX_REQUESTDATA_LEN, addrParse, addrLen);
     if (resLen > 0 && CheckDnsResponse(requesData, MAX_REQUESTDATA_LEN)) {
@@ -192,8 +192,8 @@ void DnsProxyListen::SendDnsBack2Client(int32_t socketFd)
     SendRequest2Server(socketFd);
 }
 
-void DnsProxyListen::DnsSendRecvParseData(int32_t clientSocket, char *requesData, int32_t resLen,
-                                          AlignedSockAddr &proxyAddr)
+void DnsProxyListen::DnsSendRecvParseData(
+    int32_t clientSocket, char* requesData, int32_t resLen, AlignedSockAddr& proxyAddr)
 {
     socklen_t addrLen = 0;
     if (proxyAddr.sa.sa_family == AF_INET) {
@@ -258,11 +258,11 @@ void DnsProxyListen::GetRequestAndTransmit(int32_t family)
     if (family == AF_INET) {
         socklen_t len = sizeof(sockaddr_in);
         recvBuff->questionLen = recvfrom(proxySockFd_, recvBuff->questionsBuff, MAX_REQUESTDATA_LEN, 0,
-                                         reinterpret_cast<sockaddr *>(&(clientAddr->sin)), &len);
+            reinterpret_cast<sockaddr*>(&(clientAddr->sin)), &len);
     } else {
         socklen_t len = sizeof(sockaddr_in6);
         recvBuff->questionLen = recvfrom(proxySockFd6_, recvBuff->questionsBuff, MAX_REQUESTDATA_LEN, 0,
-                                         reinterpret_cast<sockaddr *>(&(clientAddr->sin6)), &len);
+            reinterpret_cast<sockaddr*>(&(clientAddr->sin6)), &len);
     }
     if (recvBuff->questionLen <= 0) {
         NETNATIVE_LOGE("read errno %{public}d", errno);
@@ -285,11 +285,11 @@ void DnsProxyListen::InitListenForIpv4()
             return;
         }
     }
-    sockaddr_in proxyAddr{};
+    sockaddr_in proxyAddr {};
     proxyAddr.sin_family = AF_INET;
     proxyAddr.sin_addr.s_addr = htonl(INADDR_ANY);
     proxyAddr.sin_port = htons(DNS_PROXY_PORT);
-    if (bind(proxySockFd_, (sockaddr *)&proxyAddr, sizeof(proxyAddr)) == -1) {
+    if (bind(proxySockFd_, (sockaddr*)&proxyAddr, sizeof(proxyAddr)) == -1) {
         NETNATIVE_LOGE("bind errno %{public}d: %{public}s", errno, strerror(errno));
         close(proxySockFd_);
         proxySockFd_ = -1;
@@ -307,7 +307,7 @@ void DnsProxyListen::InitListenForIpv6()
             return;
         }
     }
-    sockaddr_in6 proxyAddr6{};
+    sockaddr_in6 proxyAddr6 {};
     proxyAddr6.sin6_family = AF_INET6;
     proxyAddr6.sin6_addr = in6addr_any;
     proxyAddr6.sin6_port = htons(DNS_PROXY_PORT);
@@ -318,7 +318,7 @@ void DnsProxyListen::InitListenForIpv6()
         proxySockFd6_ = -1;
         return;
     }
-    if (bind(proxySockFd6_, (sockaddr *)&proxyAddr6, sizeof(proxyAddr6)) == -1) {
+    if (bind(proxySockFd6_, (sockaddr*)&proxyAddr6, sizeof(proxyAddr6)) == -1) {
         NETNATIVE_LOGE("bind6 errno %{public}d: %{public}s", errno, strerror(errno));
         close(proxySockFd6_);
         proxySockFd6_ = -1;
@@ -326,7 +326,7 @@ void DnsProxyListen::InitListenForIpv6()
     }
 }
 
-bool DnsProxyListen::InitForListening(epoll_event &proxyEvent, epoll_event &proxy6Event)
+bool DnsProxyListen::InitForListening(epoll_event& proxyEvent, epoll_event& proxy6Event)
 {
     InitListenForIpv4();
     InitListenForIpv6();
@@ -368,7 +368,7 @@ void DnsProxyListen::CollectSocks()
     if (std::chrono::system_clock::now() >= collectTime) {
         NETNATIVE_LOG_D("collect socks");
         std::list<int32_t> sockTemp;
-        for (const auto &[sock, request] : serverIdxOfSocket) {
+        for (const auto& [sock, request] : serverIdxOfSocket) {
             if (std::chrono::system_clock::now() >= request.endTime) {
                 sockTemp.push_back(sock);
             }
@@ -386,7 +386,7 @@ void DnsProxyListen::EpollTimeout()
     if (serverIdxOfSocket.size() > 0) {
         std::list<int32_t> sockTemp;
         std::transform(serverIdxOfSocket.cbegin(), serverIdxOfSocket.cend(), std::back_inserter(sockTemp),
-                       [](auto &iter) { return iter.first; });
+            [](auto& iter) { return iter.first; });
         for (const auto sock : sockTemp) {
             SendRequest2Server(sock);
         }
@@ -394,14 +394,14 @@ void DnsProxyListen::EpollTimeout()
     collectTime = std::chrono::system_clock::now() + std::chrono::milliseconds(EPOLL_TIMEOUT);
 }
 
-bool DnsProxyListen::CheckDnsQuestion(char *recBuff, size_t recLen)
+bool DnsProxyListen::CheckDnsQuestion(char* recBuff, size_t recLen)
 {
     if (recLen < DNS_HEAD_LENGTH) {
         return false;
     }
     uint8_t flagBuff;
-    char *recFlagBuff = recBuff + FLAG_BUFF_OFFSET;
-    if (memcpy_s(reinterpret_cast<char *>(&flagBuff), FLAG_BUFF_LEN, recFlagBuff, FLAG_BUFF_LEN) != 0) {
+    char* recFlagBuff = recBuff + FLAG_BUFF_OFFSET;
+    if (memcpy_s(reinterpret_cast<char*>(&flagBuff), FLAG_BUFF_LEN, recFlagBuff, FLAG_BUFF_LEN) != 0) {
         return false;
     }
     int reqFlag = (flagBuff & RESPONSE_FLAG) / RESPONSE_FLAG_USED;
@@ -412,14 +412,14 @@ bool DnsProxyListen::CheckDnsQuestion(char *recBuff, size_t recLen)
     }
 }
 
-bool DnsProxyListen::CheckDnsResponse(char *recBuff, size_t recLen)
+bool DnsProxyListen::CheckDnsResponse(char* recBuff, size_t recLen)
 {
     if (recLen < FLAG_BUFF_LEN + FLAG_BUFF_OFFSET) {
         return false;
     }
     uint8_t flagBuff;
-    char *recFlagBuff = recBuff + FLAG_BUFF_OFFSET;
-    if (memcpy_s(reinterpret_cast<char *>(&flagBuff), FLAG_BUFF_LEN, recFlagBuff, FLAG_BUFF_LEN) != 0) {
+    char* recFlagBuff = recBuff + FLAG_BUFF_OFFSET;
+    if (memcpy_s(reinterpret_cast<char*>(&flagBuff), FLAG_BUFF_LEN, recFlagBuff, FLAG_BUFF_LEN) != 0) {
         return false;
     }
     int reqFlag = (flagBuff & RESPONSE_FLAG) / RESPONSE_FLAG_USED;
@@ -473,8 +473,8 @@ void DnsProxyListen::clearResource()
 }
 
 template<typename... Args>
-auto DnsProxyListen::DnsSocketHolder::emplace(Args&&... args) ->
-decltype(DnsSocketHolderBase::emplace(std::forward<Args>(args)...))
+auto DnsProxyListen::DnsSocketHolder::emplace(Args&&... args)
+    -> decltype(DnsSocketHolderBase::emplace(std::forward<Args>(args)...))
 {
     if (size() >= MAX_SOCKET_CAPACITY) {
         NETNATIVE_LOG_D("Socket num over capacity, throw oldest socket.");

@@ -39,8 +39,8 @@ const unsigned int REQUEST_THREAD_PRIORITY_TIME_OUT_SECONDS = 10;
 constexpr unsigned int GET_BUNDLE_INFO_TIME_OUT_SECONDS = 10;
 constexpr unsigned int XCOLLIE_TIME_OUT_SECONDS = 10;
 
-const map<pair<ContentType, StreamUsage>, AudioStreamType> AudioSystemManager::streamTypeMap_
-    = AudioSystemManager::CreateStreamMap();
+const map<pair<ContentType, StreamUsage>, AudioStreamType> AudioSystemManager::streamTypeMap_ =
+    AudioSystemManager::CreateStreamMap();
 mutex g_asProxyMutex;
 sptr<IStandardAudioService> g_asProxy = nullptr;
 
@@ -62,7 +62,7 @@ AudioSystemManager::~AudioSystemManager()
     }
 }
 
-AudioSystemManager *AudioSystemManager::GetInstance()
+AudioSystemManager* AudioSystemManager::GetInstance()
 {
     static AudioSystemManager audioManager;
     return &audioManager;
@@ -109,7 +109,7 @@ map<pair<ContentType, StreamUsage>, AudioStreamType> AudioSystemManager::CreateS
     return streamMap;
 }
 
-void AudioSystemManager::CreateStreamMap(map<pair<ContentType, StreamUsage>, AudioStreamType> &streamMap)
+void AudioSystemManager::CreateStreamMap(map<pair<ContentType, StreamUsage>, AudioStreamType>& streamMap)
 {
     // Only use stream usage to choose stream type
     streamMap[make_pair(CONTENT_TYPE_UNKNOWN, STREAM_USAGE_MEDIA)] = STREAM_MUSIC;
@@ -171,10 +171,9 @@ inline const sptr<IStandardAudioService> GetAudioSystemManagerProxy()
         xcollieGetSystemAbility.CancelXCollieTimer();
 
         // register death recipent to restore proxy
-        sptr<AudioServerDeathRecipient> asDeathRecipient = new(std::nothrow) AudioServerDeathRecipient(getpid());
+        sptr<AudioServerDeathRecipient> asDeathRecipient = new (std::nothrow) AudioServerDeathRecipient(getpid());
         if (asDeathRecipient != nullptr) {
-            asDeathRecipient->SetNotifyCb(std::bind(&AudioSystemManager::AudioServerDied,
-                std::placeholders::_1));
+            asDeathRecipient->SetNotifyCb(std::bind(&AudioSystemManager::AudioServerDied, std::placeholders::_1));
             bool result = object->AddDeathRecipient(asDeathRecipient);
             if (!result) {
                 AUDIO_ERR_LOG("failed to add deathRecipient");
@@ -228,7 +227,7 @@ AudioRingerMode AudioSystemManager::GetRingerMode()
     return ringModeBackup_;
 }
 
-int32_t AudioSystemManager::SetAudioScene(const AudioScene &scene)
+int32_t AudioSystemManager::SetAudioScene(const AudioScene& scene)
 {
     AUDIO_DEBUG_LOG("audioScene_=%{public}d done", scene);
     return AudioPolicyManager::GetInstance().SetAudioScene(scene);
@@ -299,7 +298,7 @@ bool AudioSystemManager::IsStreamActive(AudioVolumeType volumeType) const
         case STREAM_ACCESSIBILITY:
         case STREAM_VOICE_RING:
             break;
-        case STREAM_ULTRASONIC:{
+        case STREAM_ULTRASONIC: {
             bool ret = PermissionUtil::VerifySelfPermission();
             CHECK_AND_RETURN_RET_LOG(ret, false, "volumeType=%{public}d. No system permission", volumeType);
             break;
@@ -320,7 +319,7 @@ int32_t AudioSystemManager::SetAsrAecMode(const AsrAecMode asrAecMode)
     return gasp->SetAsrAecMode(asrAecMode);
 }
 
-int32_t AudioSystemManager::GetAsrAecMode(AsrAecMode &asrAecMode)
+int32_t AudioSystemManager::GetAsrAecMode(AsrAecMode& asrAecMode)
 {
     const sptr<IStandardAudioService> gasp = GetAudioSystemManagerProxy();
     CHECK_AND_RETURN_RET_LOG(gasp != nullptr, 0, "Audio service unavailable.");
@@ -336,7 +335,7 @@ int32_t AudioSystemManager::SetAsrNoiseSuppressionMode(const AsrNoiseSuppression
     return gasp->SetAsrNoiseSuppressionMode(asrNoiseSuppressionMode);
 }
 
-int32_t AudioSystemManager::GetAsrNoiseSuppressionMode(AsrNoiseSuppressionMode &asrNoiseSuppressionMode)
+int32_t AudioSystemManager::GetAsrNoiseSuppressionMode(AsrNoiseSuppressionMode& asrNoiseSuppressionMode)
 {
     const sptr<IStandardAudioService> gasp = GetAudioSystemManagerProxy();
     CHECK_AND_RETURN_RET_LOG(gasp != nullptr, 0, "Audio service unavailable.");
@@ -352,7 +351,7 @@ int32_t AudioSystemManager::SetAsrWhisperDetectionMode(const AsrWhisperDetection
     return gasp->SetAsrWhisperDetectionMode(asrWhisperDetectionMode);
 }
 
-int32_t AudioSystemManager::GetAsrWhisperDetectionMode(AsrWhisperDetectionMode &asrWhisperDetectionMode)
+int32_t AudioSystemManager::GetAsrWhisperDetectionMode(AsrWhisperDetectionMode& asrWhisperDetectionMode)
 {
     const sptr<IStandardAudioService> gasp = GetAudioSystemManagerProxy();
     CHECK_AND_RETURN_RET_LOG(gasp != nullptr, 0, "Audio service unavailable.");
@@ -389,23 +388,23 @@ const std::string AudioSystemManager::GetAudioParameter(const std::string key)
     return gasp->GetAudioParameter(key);
 }
 
-void AudioSystemManager::SetAudioParameter(const std::string &key, const std::string &value)
+void AudioSystemManager::SetAudioParameter(const std::string& key, const std::string& value)
 {
     const sptr<IStandardAudioService> gasp = GetAudioSystemManagerProxy();
     CHECK_AND_RETURN_LOG(gasp != nullptr, "Audio service unavailable.");
     gasp->SetAudioParameter(key, value);
 }
 
-int32_t AudioSystemManager::GetExtraParameters(const std::string &mainKey,
-    const std::vector<std::string> &subKeys, std::vector<std::pair<std::string, std::string>> &result)
+int32_t AudioSystemManager::GetExtraParameters(const std::string& mainKey, const std::vector<std::string>& subKeys,
+    std::vector<std::pair<std::string, std::string>>& result)
 {
     const sptr<IStandardAudioService> gasp = GetAudioSystemManagerProxy();
     CHECK_AND_RETURN_RET_LOG(gasp != nullptr, 0, "Audio service unavailable.");
     return gasp->GetExtraParameters(mainKey, subKeys, result);
 }
 
-int32_t AudioSystemManager::SetExtraParameters(const std::string &key,
-    const std::vector<std::pair<std::string, std::string>> &kvpairs)
+int32_t AudioSystemManager::SetExtraParameters(
+    const std::string& key, const std::vector<std::pair<std::string, std::string>>& kvpairs)
 {
     const sptr<IStandardAudioService> gasp = GetAudioSystemManagerProxy();
     CHECK_AND_RETURN_RET_LOG(gasp != nullptr, 0, "Audio service unavailable.");
@@ -435,7 +434,7 @@ int32_t AudioSystemManager::SetVolume(AudioVolumeType volumeType, int32_t volume
         case STREAM_VOICE_RING:
             break;
         case STREAM_ULTRASONIC:
-        case STREAM_ALL:{
+        case STREAM_ALL: {
             bool ret = PermissionUtil::VerifySelfPermission();
             CHECK_AND_RETURN_RET_LOG(ret, ERR_PERMISSION_DENIED, "No system permission");
             break;
@@ -463,7 +462,7 @@ int32_t AudioSystemManager::GetVolume(AudioVolumeType volumeType) const
         case STREAM_VOICE_RING:
             break;
         case STREAM_ULTRASONIC:
-        case STREAM_ALL:{
+        case STREAM_ALL: {
             bool ret = PermissionUtil::VerifySelfPermission();
             CHECK_AND_RETURN_RET_LOG(ret, ERR_PERMISSION_DENIED, "No system permission");
             break;
@@ -479,8 +478,7 @@ int32_t AudioSystemManager::GetVolume(AudioVolumeType volumeType) const
 int32_t AudioSystemManager::SetLowPowerVolume(int32_t streamId, float volume) const
 {
     AUDIO_INFO_LOG("streamId:%{public}d, vol:%{public}f.", streamId, volume);
-    CHECK_AND_RETURN_RET_LOG((volume >= 0) && (volume <= 1.0), ERR_INVALID_PARAM,
-        "Invalid Volume Input!");
+    CHECK_AND_RETURN_RET_LOG((volume >= 0) && (volume <= 1.0), ERR_INVALID_PARAM, "Invalid Volume Input!");
 
     return AudioPolicyManager::GetInstance().SetLowPowerVolume(streamId, volume);
 }
@@ -540,7 +538,7 @@ int32_t AudioSystemManager::SetMute(AudioVolumeType volumeType, bool mute) const
         case STREAM_VOICE_RING:
             break;
         case STREAM_ULTRASONIC:
-        case STREAM_ALL:{
+        case STREAM_ALL: {
             bool ret = PermissionUtil::VerifySelfPermission();
             CHECK_AND_RETURN_RET_LOG(ret, ERR_PERMISSION_DENIED, "No system permission");
             break;
@@ -570,7 +568,7 @@ bool AudioSystemManager::IsStreamMute(AudioVolumeType volumeType) const
         case STREAM_VOICE_RING:
             break;
         case STREAM_ULTRASONIC:
-        case STREAM_ALL:{
+        case STREAM_ALL: {
             bool ret = PermissionUtil::VerifySelfPermission();
             CHECK_AND_RETURN_RET_LOG(ret, ERR_PERMISSION_DENIED, "No system permission");
             break;
@@ -583,8 +581,8 @@ bool AudioSystemManager::IsStreamMute(AudioVolumeType volumeType) const
     return AudioPolicyManager::GetInstance().GetStreamMute(volumeType);
 }
 
-int32_t AudioSystemManager::SetDeviceChangeCallback(const DeviceFlag flag,
-    const std::shared_ptr<AudioManagerDeviceChangeCallback>& callback)
+int32_t AudioSystemManager::SetDeviceChangeCallback(
+    const DeviceFlag flag, const std::shared_ptr<AudioManagerDeviceChangeCallback>& callback)
 {
     AUDIO_INFO_LOG("Entered %{public}s", __func__);
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "callback is nullptr");
@@ -593,16 +591,16 @@ int32_t AudioSystemManager::SetDeviceChangeCallback(const DeviceFlag flag,
     return AudioPolicyManager::GetInstance().SetDeviceChangeCallback(clientId, flag, callback);
 }
 
-int32_t AudioSystemManager::UnsetDeviceChangeCallback(DeviceFlag flag,
-    std::shared_ptr<AudioManagerDeviceChangeCallback> cb)
+int32_t AudioSystemManager::UnsetDeviceChangeCallback(
+    DeviceFlag flag, std::shared_ptr<AudioManagerDeviceChangeCallback> cb)
 {
     AUDIO_INFO_LOG("Entered %{public}s", __func__);
     int32_t clientId = GetCallingPid();
     return AudioPolicyManager::GetInstance().UnsetDeviceChangeCallback(clientId, flag, cb);
 }
 
-int32_t AudioSystemManager::SetRingerModeCallback(const int32_t clientId,
-                                                  const std::shared_ptr<AudioRingerModeCallback> &callback)
+int32_t AudioSystemManager::SetRingerModeCallback(
+    const int32_t clientId, const std::shared_ptr<AudioRingerModeCallback>& callback)
 {
     std::lock_guard<std::mutex> lockSet(ringerModeCallbackMutex_);
     bool ret = PermissionUtil::VerifySelfPermission();
@@ -638,15 +636,15 @@ int32_t AudioSystemManager::SelectOutputDevice(std::vector<sptr<AudioDeviceDescr
 {
     CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors.size() == 1 && audioDeviceDescriptors[0] != nullptr,
         ERR_INVALID_PARAM, "invalid parameter");
-    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors[0]->deviceRole_ == DeviceRole::OUTPUT_DEVICE,
-        ERR_INVALID_OPERATION, "not an output device.");
+    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors[0]->deviceRole_ == DeviceRole::OUTPUT_DEVICE, ERR_INVALID_OPERATION,
+        "not an output device.");
     size_t validSize = 64;
     if (audioDeviceDescriptors[0]->networkId_ != LOCAL_NETWORK_ID &&
         audioDeviceDescriptors[0]->networkId_.size() != validSize) {
         AUDIO_ERR_LOG("SelectOutputDevice: invalid networkId.");
         return ERR_INVALID_PARAM;
     }
-    sptr<AudioRendererFilter> audioRendererFilter = new(std::nothrow) AudioRendererFilter();
+    sptr<AudioRendererFilter> audioRendererFilter = new (std::nothrow) AudioRendererFilter();
     audioRendererFilter->uid = -1;
     int32_t ret = AudioPolicyManager::GetInstance().SelectOutputDevice(audioRendererFilter, audioDeviceDescriptors);
     return ret;
@@ -656,9 +654,9 @@ int32_t AudioSystemManager::SelectInputDevice(std::vector<sptr<AudioDeviceDescri
 {
     CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors.size() == 1 && audioDeviceDescriptors[0] != nullptr,
         ERR_INVALID_PARAM, "invalid parameter");
-    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors[0]->deviceRole_ == DeviceRole::INPUT_DEVICE,
-        ERR_INVALID_OPERATION, "not an output device.");
-    sptr<AudioCapturerFilter> audioCapturerFilter = new(std::nothrow) AudioCapturerFilter();
+    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors[0]->deviceRole_ == DeviceRole::INPUT_DEVICE, ERR_INVALID_OPERATION,
+        "not an output device.");
+    sptr<AudioCapturerFilter> audioCapturerFilter = new (std::nothrow) AudioCapturerFilter();
     audioCapturerFilter->uid = -1;
     int32_t ret = AudioPolicyManager::GetInstance().SelectInputDevice(audioCapturerFilter, audioDeviceDescriptors);
     return ret;
@@ -673,23 +671,24 @@ int32_t AudioSystemManager::SelectOutputDevice(sptr<AudioRendererFilter> audioRe
     std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors) const
 {
     // basic check
-    CHECK_AND_RETURN_RET_LOG(audioRendererFilter != nullptr && audioDeviceDescriptors.size() != 0,
-        ERR_INVALID_PARAM, "invalid parameter");
+    CHECK_AND_RETURN_RET_LOG(
+        audioRendererFilter != nullptr && audioDeviceDescriptors.size() != 0, ERR_INVALID_PARAM, "invalid parameter");
 
     size_t validDeviceSize = 1;
-    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors.size() <= validDeviceSize &&
-        audioDeviceDescriptors[0] != nullptr, ERR_INVALID_OPERATION, "device error");
-    audioRendererFilter->streamType = AudioSystemManager::GetStreamType(audioRendererFilter->rendererInfo.contentType,
-        audioRendererFilter->rendererInfo.streamUsage);
+    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors.size() <= validDeviceSize && audioDeviceDescriptors[0] != nullptr,
+        ERR_INVALID_OPERATION, "device error");
+    audioRendererFilter->streamType = AudioSystemManager::GetStreamType(
+        audioRendererFilter->rendererInfo.contentType, audioRendererFilter->rendererInfo.streamUsage);
     // operation chack
-    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors[0]->deviceRole_ == DeviceRole::OUTPUT_DEVICE,
-        ERR_INVALID_OPERATION, "not an output device.");
+    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors[0]->deviceRole_ == DeviceRole::OUTPUT_DEVICE, ERR_INVALID_OPERATION,
+        "not an output device.");
     size_t validSize = 64;
 
     CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors[0]->networkId_ == LOCAL_NETWORK_ID ||
-        audioDeviceDescriptors[0]->networkId_.size() == validSize, ERR_INVALID_PARAM, "invalid networkId.");
-    CHECK_AND_RETURN_RET_LOG(audioRendererFilter->uid >= 0 || (audioRendererFilter->uid == -1),
-        ERR_INVALID_PARAM, "invalid uid.");
+                                 audioDeviceDescriptors[0]->networkId_.size() == validSize,
+        ERR_INVALID_PARAM, "invalid networkId.");
+    CHECK_AND_RETURN_RET_LOG(
+        audioRendererFilter->uid >= 0 || (audioRendererFilter->uid == -1), ERR_INVALID_PARAM, "invalid uid.");
 
     AUDIO_DEBUG_LOG("[%{public}d] SelectOutputDevice: uid<%{public}d> streamType<%{public}d> device<name:%{public}s>",
         getpid(), audioRendererFilter->uid, static_cast<int32_t>(audioRendererFilter->streamType),
@@ -702,18 +701,18 @@ int32_t AudioSystemManager::SelectInputDevice(sptr<AudioCapturerFilter> audioCap
     std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors) const
 {
     // basic check
-    CHECK_AND_RETURN_RET_LOG(audioCapturerFilter != nullptr && audioDeviceDescriptors.size() != 0,
-        ERR_INVALID_PARAM, "invalid parameter");
+    CHECK_AND_RETURN_RET_LOG(
+        audioCapturerFilter != nullptr && audioDeviceDescriptors.size() != 0, ERR_INVALID_PARAM, "invalid parameter");
 
     size_t validDeviceSize = 1;
     CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors.size() <= validDeviceSize && audioDeviceDescriptors[0] != nullptr,
         ERR_INVALID_OPERATION, "device error.");
     // operation chack
-    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors[0]->deviceRole_ == DeviceRole::INPUT_DEVICE,
-        ERR_INVALID_OPERATION, "not an input device");
+    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptors[0]->deviceRole_ == DeviceRole::INPUT_DEVICE, ERR_INVALID_OPERATION,
+        "not an input device");
     CHECK_AND_RETURN_RET_LOG(audioCapturerFilter->uid >= 0, ERR_INVALID_PARAM, "invalid uid.");
-    AUDIO_DEBUG_LOG("[%{public}d] SelectInputDevice: uid<%{public}d> device<type:%{public}d>",
-        getpid(), audioCapturerFilter->uid, static_cast<int32_t>(audioDeviceDescriptors[0]->deviceType_));
+    AUDIO_DEBUG_LOG("[%{public}d] SelectInputDevice: uid<%{public}d> device<type:%{public}d>", getpid(),
+        audioCapturerFilter->uid, static_cast<int32_t>(audioDeviceDescriptors[0]->deviceType_));
 
     return AudioPolicyManager::GetInstance().SelectInputDevice(audioCapturerFilter, audioDeviceDescriptors);
 }
@@ -742,15 +741,14 @@ int32_t AudioSystemManager::GetPreferredInputDeviceDescriptors()
     return SUCCESS;
 }
 
-
-int32_t AudioSystemManager::GetAudioFocusInfoList(std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList)
+int32_t AudioSystemManager::GetAudioFocusInfoList(std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList)
 {
     AUDIO_DEBUG_LOG("Entered %{public}s", __func__);
     return AudioPolicyManager::GetInstance().GetAudioFocusInfoList(focusInfoList);
 }
 
 int32_t AudioSystemManager::RegisterFocusInfoChangeCallback(
-    const std::shared_ptr<AudioFocusInfoChangeCallback> &callback)
+    const std::shared_ptr<AudioFocusInfoChangeCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "callback is null");
 
@@ -758,10 +756,10 @@ int32_t AudioSystemManager::RegisterFocusInfoChangeCallback(
     AUDIO_DEBUG_LOG("RegisterFocusInfoChangeCallback clientId:%{public}d", clientId);
     if (audioFocusInfoCallback_ == nullptr) {
         audioFocusInfoCallback_ = std::make_shared<AudioFocusInfoChangeCallbackImpl>();
-        CHECK_AND_RETURN_RET_LOG(audioFocusInfoCallback_ != nullptr, ERROR,
-            "Failed to allocate memory for audioInterruptCallback");
-        int32_t ret = AudioPolicyManager::GetInstance().RegisterFocusInfoChangeCallback(clientId,
-            audioFocusInfoCallback_);
+        CHECK_AND_RETURN_RET_LOG(
+            audioFocusInfoCallback_ != nullptr, ERROR, "Failed to allocate memory for audioInterruptCallback");
+        int32_t ret =
+            AudioPolicyManager::GetInstance().RegisterFocusInfoChangeCallback(clientId, audioFocusInfoCallback_);
         CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ERROR, "Failed set callback");
     }
 
@@ -774,7 +772,7 @@ int32_t AudioSystemManager::RegisterFocusInfoChangeCallback(
 }
 
 int32_t AudioSystemManager::UnregisterFocusInfoChangeCallback(
-    const std::shared_ptr<AudioFocusInfoChangeCallback> &callback)
+    const std::shared_ptr<AudioFocusInfoChangeCallback>& callback)
 {
     int32_t clientId = GetCallingPid();
     int32_t ret = 0;
@@ -788,8 +786,8 @@ int32_t AudioSystemManager::UnregisterFocusInfoChangeCallback(
         }
         return ret;
     }
-    CHECK_AND_RETURN_RET_LOG(audioFocusInfoCallback_ != nullptr, ERROR,
-        "Failed to allocate memory for audioInterruptCallback");
+    CHECK_AND_RETURN_RET_LOG(
+        audioFocusInfoCallback_ != nullptr, ERROR, "Failed to allocate memory for audioInterruptCallback");
     std::shared_ptr<AudioFocusInfoChangeCallbackImpl> cbFocusInfo =
         std::static_pointer_cast<AudioFocusInfoChangeCallbackImpl>(audioFocusInfoCallback_);
     cbFocusInfo->RemoveCallback(callback);
@@ -807,7 +805,7 @@ AudioFocusInfoChangeCallbackImpl::~AudioFocusInfoChangeCallbackImpl()
     AUDIO_INFO_LOG("AudioFocusInfoChangeCallbackImpl: destroy");
 }
 
-void AudioFocusInfoChangeCallbackImpl::SaveCallback(const std::weak_ptr<AudioFocusInfoChangeCallback> &callback)
+void AudioFocusInfoChangeCallbackImpl::SaveCallback(const std::weak_ptr<AudioFocusInfoChangeCallback>& callback)
 {
     AUDIO_INFO_LOG("Entered %{public}s", __func__);
     bool hasCallback = false;
@@ -822,17 +820,17 @@ void AudioFocusInfoChangeCallbackImpl::SaveCallback(const std::weak_ptr<AudioFoc
     }
 }
 
-void AudioFocusInfoChangeCallbackImpl::RemoveCallback(const std::weak_ptr<AudioFocusInfoChangeCallback> &callback)
+void AudioFocusInfoChangeCallbackImpl::RemoveCallback(const std::weak_ptr<AudioFocusInfoChangeCallback>& callback)
 {
     AUDIO_INFO_LOG("Entered %{public}s", __func__);
     std::lock_guard<std::mutex> cbListLock(cbListMutex_);
-    callbackList_.remove_if([&callback](std::weak_ptr<AudioFocusInfoChangeCallback> &callback_) {
+    callbackList_.remove_if([&callback](std::weak_ptr<AudioFocusInfoChangeCallback>& callback_) {
         return callback_.lock() == callback.lock();
     });
 }
 
 void AudioFocusInfoChangeCallbackImpl::OnAudioFocusInfoChange(
-    const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList)
+    const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList)
 {
     AUDIO_DEBUG_LOG("on callback Entered AudioFocusInfoChangeCallbackImpl %{public}s", __func__);
     std::vector<std::shared_ptr<AudioFocusInfoChangeCallback>> temp_;
@@ -853,7 +851,7 @@ void AudioFocusInfoChangeCallbackImpl::OnAudioFocusInfoChange(
     return;
 }
 
-void AudioFocusInfoChangeCallbackImpl::OnAudioFocusRequested(const AudioInterrupt &requestFocus)
+void AudioFocusInfoChangeCallbackImpl::OnAudioFocusRequested(const AudioInterrupt& requestFocus)
 {
     AUDIO_DEBUG_LOG("on callback Entered OnAudioFocusRequested %{public}s", __func__);
     std::vector<std::shared_ptr<AudioFocusInfoChangeCallback>> temp_;
@@ -874,7 +872,7 @@ void AudioFocusInfoChangeCallbackImpl::OnAudioFocusRequested(const AudioInterrup
     return;
 }
 
-void AudioFocusInfoChangeCallbackImpl::OnAudioFocusAbandoned(const AudioInterrupt &abandonFocus)
+void AudioFocusInfoChangeCallbackImpl::OnAudioFocusAbandoned(const AudioInterrupt& abandonFocus)
 {
     AUDIO_DEBUG_LOG("on callback Entered OnAudioFocusAbandoned %{public}s", __func__);
 
@@ -896,20 +894,20 @@ void AudioFocusInfoChangeCallbackImpl::OnAudioFocusAbandoned(const AudioInterrup
     return;
 }
 
-int32_t AudioSystemManager::RegisterVolumeKeyEventCallback(const int32_t clientPid,
-    const std::shared_ptr<VolumeKeyEventCallback> &callback, API_VERSION api_v)
+int32_t AudioSystemManager::RegisterVolumeKeyEventCallback(
+    const int32_t clientPid, const std::shared_ptr<VolumeKeyEventCallback>& callback, API_VERSION api_v)
 {
     AUDIO_DEBUG_LOG("AudioSystemManager RegisterVolumeKeyEventCallback");
 
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM,
-        "RegisterVolumeKeyEventCallbackcallback is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        callback != nullptr, ERR_INVALID_PARAM, "RegisterVolumeKeyEventCallbackcallback is nullptr");
     volumeChangeClientPid_ = clientPid;
 
     return AudioPolicyManager::GetInstance().SetVolumeKeyEventCallback(clientPid, callback, api_v);
 }
 
-int32_t AudioSystemManager::UnregisterVolumeKeyEventCallback(const int32_t clientPid,
-    const std::shared_ptr<VolumeKeyEventCallback> &callback)
+int32_t AudioSystemManager::UnregisterVolumeKeyEventCallback(
+    const int32_t clientPid, const std::shared_ptr<VolumeKeyEventCallback>& callback)
 {
     AUDIO_DEBUG_LOG("UnregisterVolumeKeyEventCallback");
     int32_t ret = AudioPolicyManager::GetInstance().UnsetVolumeKeyEventCallback(callback);
@@ -934,20 +932,20 @@ void AudioSystemManager::SetAudioBalanceValue(float balanceValue)
     gasp->SetAudioBalanceValue(balanceValue);
 }
 
-int32_t AudioSystemManager::SetSystemSoundUri(const std::string &key, const std::string &uri)
+int32_t AudioSystemManager::SetSystemSoundUri(const std::string& key, const std::string& uri)
 {
     return AudioPolicyManager::GetInstance().SetSystemSoundUri(key, uri);
 }
 
-std::string AudioSystemManager::GetSystemSoundUri(const std::string &key)
+std::string AudioSystemManager::GetSystemSoundUri(const std::string& key)
 {
     return AudioPolicyManager::GetInstance().GetSystemSoundUri(key);
 }
 
 // Below stub implementation is added to handle compilation error in call manager
 // Once call manager adapt to new interrupt implementation, this will be removed
-int32_t AudioSystemManager::SetAudioManagerCallback(const AudioVolumeType streamType,
-                                                    const std::shared_ptr<AudioManagerCallback> &callback)
+int32_t AudioSystemManager::SetAudioManagerCallback(
+    const AudioVolumeType streamType, const std::shared_ptr<AudioManagerCallback>& callback)
 {
     AUDIO_DEBUG_LOG("stub implementation");
     return SUCCESS;
@@ -959,19 +957,19 @@ int32_t AudioSystemManager::UnsetAudioManagerCallback(const AudioVolumeType stre
     return SUCCESS;
 }
 
-int32_t AudioSystemManager::ActivateAudioInterrupt(const AudioInterrupt &audioInterrupt)
+int32_t AudioSystemManager::ActivateAudioInterrupt(const AudioInterrupt& audioInterrupt)
 {
     AUDIO_DEBUG_LOG("stub implementation");
     return SUCCESS;
 }
 
-int32_t AudioSystemManager::DeactivateAudioInterrupt(const AudioInterrupt &audioInterrupt) const
+int32_t AudioSystemManager::DeactivateAudioInterrupt(const AudioInterrupt& audioInterrupt) const
 {
     AUDIO_DEBUG_LOG("stub implementation");
     return SUCCESS;
 }
 
-int32_t AudioSystemManager::SetAudioManagerInterruptCallback(const std::shared_ptr<AudioManagerCallback> &callback)
+int32_t AudioSystemManager::SetAudioManagerInterruptCallback(const std::shared_ptr<AudioManagerCallback>& callback)
 {
     int32_t clientId = GetCallingPid();
     AUDIO_INFO_LOG("client id: %{public}d", clientId);
@@ -987,8 +985,8 @@ int32_t AudioSystemManager::SetAudioManagerInterruptCallback(const std::shared_p
     }
 
     audioInterruptCallback_ = std::make_shared<AudioManagerInterruptCallbackImpl>();
-    CHECK_AND_RETURN_RET_LOG(audioInterruptCallback_ != nullptr, ERROR,
-        "Failed to allocate memory for audioInterruptCallback");
+    CHECK_AND_RETURN_RET_LOG(
+        audioInterruptCallback_ != nullptr, ERROR, "Failed to allocate memory for audioInterruptCallback");
 
     int32_t ret = AudioPolicyManager::GetInstance().SetAudioManagerInterruptCallback(clientId, audioInterruptCallback_);
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ERROR, "Failed set callback");
@@ -1015,38 +1013,44 @@ int32_t AudioSystemManager::UnsetAudioManagerInterruptCallback()
     return ret;
 }
 
-int32_t AudioSystemManager::RequestAudioFocus(const AudioInterrupt &audioInterrupt)
+int32_t AudioSystemManager::RequestAudioFocus(const AudioInterrupt& audioInterrupt)
 {
     int32_t clientId = GetCallingPid();
     AUDIO_INFO_LOG("RequestAudioFocus client id: %{public}d", clientId);
-    CHECK_AND_RETURN_RET_LOG(audioInterrupt.contentType >= CONTENT_TYPE_UNKNOWN &&
-        audioInterrupt.contentType <= CONTENT_TYPE_ULTRASONIC, ERR_INVALID_PARAM, "Invalid content type");
-    CHECK_AND_RETURN_RET_LOG(audioInterrupt.streamUsage >= STREAM_USAGE_UNKNOWN &&
-        audioInterrupt.streamUsage <= STREAM_USAGE_ULTRASONIC, ERR_INVALID_PARAM, "Invalid stream usage");
+    CHECK_AND_RETURN_RET_LOG(
+        audioInterrupt.contentType >= CONTENT_TYPE_UNKNOWN && audioInterrupt.contentType <= CONTENT_TYPE_ULTRASONIC,
+        ERR_INVALID_PARAM, "Invalid content type");
+    CHECK_AND_RETURN_RET_LOG(
+        audioInterrupt.streamUsage >= STREAM_USAGE_UNKNOWN && audioInterrupt.streamUsage <= STREAM_USAGE_ULTRASONIC,
+        ERR_INVALID_PARAM, "Invalid stream usage");
     CHECK_AND_RETURN_RET_LOG(audioInterrupt.audioFocusType.streamType >= STREAM_VOICE_CALL &&
-        audioInterrupt.audioFocusType.streamType <= STREAM_TYPE_MAX, ERR_INVALID_PARAM, "Invalid stream type");
+                                 audioInterrupt.audioFocusType.streamType <= STREAM_TYPE_MAX,
+        ERR_INVALID_PARAM, "Invalid stream type");
     return AudioPolicyManager::GetInstance().RequestAudioFocus(clientId, audioInterrupt);
 }
 
-int32_t AudioSystemManager::AbandonAudioFocus(const AudioInterrupt &audioInterrupt)
+int32_t AudioSystemManager::AbandonAudioFocus(const AudioInterrupt& audioInterrupt)
 {
     int32_t clientId = GetCallingPid();
     AUDIO_INFO_LOG("AbandonAudioFocus client id: %{public}d", clientId);
-    CHECK_AND_RETURN_RET_LOG(audioInterrupt.contentType >= CONTENT_TYPE_UNKNOWN &&
-        audioInterrupt.contentType <= CONTENT_TYPE_ULTRASONIC, ERR_INVALID_PARAM, "Invalid content type");
-    CHECK_AND_RETURN_RET_LOG(audioInterrupt.streamUsage >= STREAM_USAGE_UNKNOWN &&
-        audioInterrupt.streamUsage <= STREAM_USAGE_ULTRASONIC, ERR_INVALID_PARAM, "Invalid stream usage");
+    CHECK_AND_RETURN_RET_LOG(
+        audioInterrupt.contentType >= CONTENT_TYPE_UNKNOWN && audioInterrupt.contentType <= CONTENT_TYPE_ULTRASONIC,
+        ERR_INVALID_PARAM, "Invalid content type");
+    CHECK_AND_RETURN_RET_LOG(
+        audioInterrupt.streamUsage >= STREAM_USAGE_UNKNOWN && audioInterrupt.streamUsage <= STREAM_USAGE_ULTRASONIC,
+        ERR_INVALID_PARAM, "Invalid stream usage");
     CHECK_AND_RETURN_RET_LOG(audioInterrupt.audioFocusType.streamType >= STREAM_VOICE_CALL &&
-        audioInterrupt.audioFocusType.streamType <= STREAM_TYPE_MAX, ERR_INVALID_PARAM, "Invalid stream type");
+                                 audioInterrupt.audioFocusType.streamType <= STREAM_TYPE_MAX,
+        ERR_INVALID_PARAM, "Invalid stream type");
     return AudioPolicyManager::GetInstance().AbandonAudioFocus(clientId, audioInterrupt);
 }
 
-int32_t AudioSystemManager::ReconfigureAudioChannel(const uint32_t &count, DeviceType deviceType)
+int32_t AudioSystemManager::ReconfigureAudioChannel(const uint32_t& count, DeviceType deviceType)
 {
     return AudioPolicyManager::GetInstance().ReconfigureAudioChannel(count, deviceType);
 }
 
-int32_t AudioSystemManager::GetVolumeGroups(std::string networkId, std::vector<sptr<VolumeGroupInfo>> &infos)
+int32_t AudioSystemManager::GetVolumeGroups(std::string networkId, std::vector<sptr<VolumeGroupInfo>>& infos)
 {
     return AudioPolicyManager::GetInstance().GetVolumeGroupInfos(networkId, infos);
 }
@@ -1081,7 +1085,7 @@ AudioManagerInterruptCallbackImpl::~AudioManagerInterruptCallbackImpl()
     AUDIO_DEBUG_LOG("AudioManagerInterruptCallbackImpl: instance destroy");
 }
 
-void AudioManagerInterruptCallbackImpl::SaveCallback(const std::weak_ptr<AudioManagerCallback> &callback)
+void AudioManagerInterruptCallbackImpl::SaveCallback(const std::weak_ptr<AudioManagerCallback>& callback)
 {
     auto wp = callback.lock();
     if (wp != nullptr) {
@@ -1091,14 +1095,14 @@ void AudioManagerInterruptCallbackImpl::SaveCallback(const std::weak_ptr<AudioMa
     }
 }
 
-void AudioManagerInterruptCallbackImpl::OnInterrupt(const InterruptEventInternal &interruptEvent)
+void AudioManagerInterruptCallbackImpl::OnInterrupt(const InterruptEventInternal& interruptEvent)
 {
     cb_ = callback_.lock();
     if (cb_ != nullptr) {
         cb_->cbMutex_.lock();
         InterruptAction interruptAction = {};
-        interruptAction.actionType = (interruptEvent.eventType == INTERRUPT_TYPE_BEGIN)
-            ? TYPE_INTERRUPT : TYPE_ACTIVATED;
+        interruptAction.actionType =
+            (interruptEvent.eventType == INTERRUPT_TYPE_BEGIN) ? TYPE_INTERRUPT : TYPE_ACTIVATED;
         interruptAction.interruptType = interruptEvent.eventType;
         interruptAction.interruptHint = interruptEvent.hintType;
         interruptAction.activated = (interruptEvent.eventType == INTERRUPT_TYPE_BEGIN) ? false : true;
@@ -1124,7 +1128,7 @@ bool AudioSystemManager::RequestIndependentInterrupt(FocusType focusType)
     int32_t result = AudioPolicyManager::GetInstance().ActivateAudioInterrupt(audioInterrupt);
 
     AUDIO_DEBUG_LOG("Rresult -> %{public}d", result);
-    return (result == SUCCESS) ? true:false;
+    return (result == SUCCESS) ? true : false;
 }
 bool AudioSystemManager::AbandonIndependentInterrupt(FocusType focusType)
 {
@@ -1137,7 +1141,7 @@ bool AudioSystemManager::AbandonIndependentInterrupt(FocusType focusType)
     audioInterrupt.sessionId = static_cast<uint32_t>(clientId);
     int32_t result = AudioPolicyManager::GetInstance().DeactivateAudioInterrupt(audioInterrupt);
     AUDIO_DEBUG_LOG("result -> %{public}d", result);
-    return (result == SUCCESS) ? true:false;
+    return (result == SUCCESS) ? true : false;
 }
 
 int32_t AudioSystemManager::GetAudioLatencyFromXml() const
@@ -1150,11 +1154,11 @@ uint32_t AudioSystemManager::GetSinkLatencyFromXml() const
     return AudioPolicyManager::GetInstance().GetSinkLatencyFromXml();
 }
 
-int32_t AudioSystemManager::UpdateStreamState(const int32_t clientUid,
-    StreamSetState streamSetState, StreamUsage streamUsage)
+int32_t AudioSystemManager::UpdateStreamState(
+    const int32_t clientUid, StreamSetState streamSetState, StreamUsage streamUsage)
 {
-    AUDIO_INFO_LOG("clientUid:%{public}d streamSetState:%{public}d streamUsage:%{public}d",
-        clientUid, streamSetState, streamUsage);
+    AUDIO_INFO_LOG("clientUid:%{public}d streamSetState:%{public}d streamUsage:%{public}d", clientUid, streamSetState,
+        streamUsage);
     return AudioPolicyManager::GetInstance().UpdateStreamState(clientUid, streamSetState, streamUsage);
 }
 
@@ -1192,14 +1196,14 @@ void AudioSystemManager::RequestThreadPriority(uint32_t tid)
     gasp->RequestThreadPriority(tid, bundleName);
 }
 
-int32_t AudioSystemManager::SetDeviceAbsVolumeSupported(const std::string &macAddress, const bool support)
+int32_t AudioSystemManager::SetDeviceAbsVolumeSupported(const std::string& macAddress, const bool support)
 {
     AUDIO_INFO_LOG("AudioSystemManager::SetDeviceAbsVolumeSupported");
     return AudioPolicyManager::GetInstance().SetDeviceAbsVolumeSupported(macAddress, support);
 }
 
-int32_t AudioSystemManager::SetA2dpDeviceVolume(const std::string &macAddress, const int32_t volume,
-    const bool updateUi)
+int32_t AudioSystemManager::SetA2dpDeviceVolume(
+    const std::string& macAddress, const int32_t volume, const bool updateUi)
 {
     AUDIO_INFO_LOG("volume: %{public}d, update ui: %{public}d", volume, updateUi);
     return AudioPolicyManager::GetInstance().SetA2dpDeviceVolume(macAddress, volume, updateUi);
@@ -1315,9 +1319,8 @@ int32_t AudioSystemManager::RegisterWakeupSourceCallback()
     AUDIO_INFO_LOG("RegisterWakeupSourceCallback");
     remoteWakeUpCallback_ = std::make_shared<WakeUpCallbackImpl>(this);
 
-    auto wakeupCloseCbStub = new(std::nothrow) AudioManagerListenerStub();
-    CHECK_AND_RETURN_RET_LOG(wakeupCloseCbStub != nullptr, ERROR,
-        "wakeupCloseCbStub is null");
+    auto wakeupCloseCbStub = new (std::nothrow) AudioManagerListenerStub();
+    CHECK_AND_RETURN_RET_LOG(wakeupCloseCbStub != nullptr, ERROR, "wakeupCloseCbStub is null");
     wakeupCloseCbStub->SetWakeupSourceCallback(remoteWakeUpCallback_);
 
     const sptr<IStandardAudioService> gasp = GetAudioSystemManagerProxy();
@@ -1332,20 +1335,20 @@ int32_t AudioSystemManager::RegisterWakeupSourceCallback()
     return gasp->SetWakeupSourceCallback(object);
 }
 
-int32_t AudioSystemManager::SetAudioCapturerSourceCallback(const std::shared_ptr<AudioCapturerSourceCallback> &callback)
+int32_t AudioSystemManager::SetAudioCapturerSourceCallback(const std::shared_ptr<AudioCapturerSourceCallback>& callback)
 {
     audioCapturerSourceCallback_ = callback;
     return RegisterWakeupSourceCallback();
 }
 
-int32_t AudioSystemManager::SetWakeUpSourceCloseCallback(const std::shared_ptr<WakeUpSourceCloseCallback> &callback)
+int32_t AudioSystemManager::SetWakeUpSourceCloseCallback(const std::shared_ptr<WakeUpSourceCloseCallback>& callback)
 {
     audioWakeUpSourceCloseCallback_ = callback;
     return RegisterWakeupSourceCallback();
 }
 
-int32_t AudioSystemManager::SetAvailableDeviceChangeCallback(const AudioDeviceUsage usage,
-    const std::shared_ptr<AudioManagerAvailableDeviceChangeCallback>& callback)
+int32_t AudioSystemManager::SetAvailableDeviceChangeCallback(
+    const AudioDeviceUsage usage, const std::shared_ptr<AudioManagerAvailableDeviceChangeCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "callback is nullptr");
 
@@ -1359,7 +1362,7 @@ int32_t AudioSystemManager::UnsetAvailableDeviceChangeCallback(AudioDeviceUsage 
     return AudioPolicyManager::GetInstance().UnsetAvailableDeviceChangeCallback(clientId, usage);
 }
 
-int32_t AudioSystemManager::ConfigDistributedRoutingRole(AudioDeviceDescriptor *descriptor, CastType type)
+int32_t AudioSystemManager::ConfigDistributedRoutingRole(AudioDeviceDescriptor* descriptor, CastType type)
 {
     if (descriptor == nullptr) {
         AUDIO_ERR_LOG("ConfigDistributedRoutingRole: invalid parameter");
@@ -1372,8 +1375,7 @@ int32_t AudioSystemManager::ConfigDistributedRoutingRole(AudioDeviceDescriptor *
     }
 
     size_t validSize = 64;
-    if (descriptor->networkId_ != LOCAL_NETWORK_ID &&
-        descriptor->networkId_.size() != validSize) {
+    if (descriptor->networkId_ != LOCAL_NETWORK_ID && descriptor->networkId_.size() != validSize) {
         AUDIO_ERR_LOG("ConfigDistributedRoutingRole: invalid networkId");
         return ERR_INVALID_PARAM;
     }
@@ -1383,7 +1385,7 @@ int32_t AudioSystemManager::ConfigDistributedRoutingRole(AudioDeviceDescriptor *
 }
 
 int32_t AudioSystemManager::SetDistributedRoutingRoleCallback(
-    const std::shared_ptr<AudioDistributedRoutingRoleCallback> &callback)
+    const std::shared_ptr<AudioDistributedRoutingRoleCallback>& callback)
 {
     if (callback == nullptr) {
         AUDIO_ERR_LOG("SetDistributedRoutingRoleCallback: callback is nullptr");
@@ -1396,8 +1398,8 @@ int32_t AudioSystemManager::SetDistributedRoutingRoleCallback(
             AUDIO_ERR_LOG("AudioSystemManger failed to allocate memory for distributedRoutingRole callback");
             return ERROR;
         }
-        int32_t ret = AudioPolicyManager::GetInstance().
-            SetDistributedRoutingRoleCallback(audioDistributedRoutingRoleCallback_);
+        int32_t ret =
+            AudioPolicyManager::GetInstance().SetDistributedRoutingRoleCallback(audioDistributedRoutingRoleCallback_);
         if (ret != SUCCESS) {
             AUDIO_ERR_LOG("AudioSystemManger failed to set distributedRoutingRole callback");
             return ERROR;
@@ -1415,7 +1417,7 @@ int32_t AudioSystemManager::SetDistributedRoutingRoleCallback(
 }
 
 int32_t AudioSystemManager::UnsetDistributedRoutingRoleCallback(
-    const std::shared_ptr<AudioDistributedRoutingRoleCallback> &callback)
+    const std::shared_ptr<AudioDistributedRoutingRoleCallback>& callback)
 {
     int32_t ret = AudioPolicyManager::GetInstance().UnsetDistributedRoutingRoleCallback();
     if (audioDistributedRoutingRoleCallback_ != nullptr) {
@@ -1434,7 +1436,7 @@ int32_t AudioSystemManager::UnsetDistributedRoutingRoleCallback(
 }
 
 void AudioDistributedRoutingRoleCallbackImpl::SaveCallback(
-    const std::shared_ptr<AudioDistributedRoutingRoleCallback> &callback)
+    const std::shared_ptr<AudioDistributedRoutingRoleCallback>& callback)
 {
     bool hasCallback = false;
     std::lock_guard<std::mutex> cbListLock(cbListMutex_);
@@ -1449,17 +1451,16 @@ void AudioDistributedRoutingRoleCallbackImpl::SaveCallback(
 }
 
 void AudioDistributedRoutingRoleCallbackImpl::RemoveCallback(
-    const std::shared_ptr<AudioDistributedRoutingRoleCallback> &callback)
+    const std::shared_ptr<AudioDistributedRoutingRoleCallback>& callback)
 {
     AUDIO_INFO_LOG("Entered %{public}s", __func__);
     std::lock_guard<std::mutex> cbListLock(cbListMutex_);
-    callbackList_.remove_if([&callback](std::shared_ptr<AudioDistributedRoutingRoleCallback> &callback_) {
-        return callback_ == callback;
-    });
+    callbackList_.remove_if(
+        [&callback](std::shared_ptr<AudioDistributedRoutingRoleCallback>& callback_) { return callback_ == callback; });
 }
 
 void AudioDistributedRoutingRoleCallbackImpl::OnDistributedRoutingRoleChange(
-    const AudioDeviceDescriptor *descriptor, const CastType type)
+    const AudioDeviceDescriptor* descriptor, const CastType type)
 {
     std::vector<std::shared_ptr<AudioDistributedRoutingRoleCallback>> temp_;
     std::unique_lock<mutex> cbListLock(cbListMutex_);
@@ -1492,11 +1493,11 @@ AudioDistributedRoutingRoleCallbackImpl::~AudioDistributedRoutingRoleCallbackImp
 int32_t AudioSystemManager::SetCallDeviceActive(ActiveDeviceType deviceType, bool flag, std::string address) const
 {
     AUDIO_INFO_LOG("device: %{public}d", deviceType);
-    return (AudioPolicyManager::GetInstance().SetCallDeviceActive(static_cast<InternalDeviceType>(deviceType),
-        flag, address));
+    return (AudioPolicyManager::GetInstance().SetCallDeviceActive(
+        static_cast<InternalDeviceType>(deviceType), flag, address));
 }
 
-uint32_t AudioSystemManager::GetEffectLatency(const std::string &sessionId)
+uint32_t AudioSystemManager::GetEffectLatency(const std::string& sessionId)
 {
     const sptr<IStandardAudioService> gasp = GetAudioSystemManagerProxy();
     CHECK_AND_RETURN_RET_LOG(gasp != nullptr, ERR_INVALID_PARAM, "Audio service unavailable.");
@@ -1508,7 +1509,7 @@ int32_t AudioSystemManager::DisableSafeMediaVolume()
     return AudioPolicyManager::GetInstance().DisableSafeMediaVolume();
 }
 
-int32_t AudioSystemManager::InjectInterruption(const std::string networkId, InterruptEvent &event)
+int32_t AudioSystemManager::InjectInterruption(const std::string networkId, InterruptEvent& event)
 {
     return AudioPolicyManager::GetInstance().InjectInterruption(networkId, event);
 }

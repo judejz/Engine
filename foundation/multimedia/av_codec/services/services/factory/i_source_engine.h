@@ -28,15 +28,16 @@ class ISourceEngine {
 public:
     virtual ~ISourceEngine() = default;
     virtual int32_t Init() = 0;
-    virtual int32_t GetTrackCount(uint32_t &trackCount) = 0;
-    virtual int32_t GetSourceFormat(Format &format) = 0;
-    virtual int32_t GetTrackFormat(Format &format, uint32_t trackIndex) = 0;
+    virtual int32_t GetTrackCount(uint32_t& trackCount) = 0;
+    virtual int32_t GetSourceFormat(Format& format) = 0;
+    virtual int32_t GetTrackFormat(Format& format, uint32_t trackIndex) = 0;
     virtual uintptr_t GetSourceAddr() = 0;
 };
 
 class __attribute__((visibility("default"))) ISourceEngineFactory {
 public:
     static std::shared_ptr<ISourceEngine> CreateSourceEngine(const std::string& uri);
+
 private:
     ISourceEngineFactory() = default;
     ~ISourceEngineFactory() = default;

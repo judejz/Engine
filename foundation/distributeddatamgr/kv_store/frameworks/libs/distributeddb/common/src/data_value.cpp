@@ -20,9 +20,7 @@
 #include "securec.h"
 
 namespace DistributedDB {
-Blob::Blob() : ptr_(nullptr), size_(0)
-{
-}
+Blob::Blob() : ptr_(nullptr), size_(0) {}
 
 Blob::~Blob()
 {
@@ -33,13 +31,13 @@ Blob::~Blob()
     size_ = 0;
 }
 
-Blob::Blob(Blob &&blob) : ptr_(blob.ptr_), size_(blob.size_)
+Blob::Blob(Blob&& blob) : ptr_(blob.ptr_), size_(blob.size_)
 {
     blob.ptr_ = nullptr;
     blob.size_ = 0;
 }
 
-Blob &Blob::operator=(Blob &&blob) noexcept
+Blob& Blob::operator=(Blob&& blob) noexcept
 {
     if (&blob != this) {
         delete[] ptr_;
@@ -51,7 +49,7 @@ Blob &Blob::operator=(Blob &&blob) noexcept
     return *this;
 }
 
-const uint8_t *Blob::GetData() const
+const uint8_t* Blob::GetData() const
 {
     return ptr_;
 }
@@ -61,7 +59,7 @@ uint32_t Blob::GetSize() const
     return size_;
 }
 
-int Blob::WriteBlob(const uint8_t *ptrArray, const uint32_t &size)
+int Blob::WriteBlob(const uint8_t* ptrArray, const uint32_t& size)
 {
     if (ptrArray == nullptr || size == 0) {
         return E_OK;
@@ -97,17 +95,17 @@ DataValue::~DataValue()
     ResetValue();
 }
 
-DataValue::DataValue(const DataValue &dataValue)
+DataValue::DataValue(const DataValue& dataValue)
 {
     *this = dataValue;
 }
 
-DataValue::DataValue(DataValue &&dataValue) noexcept
+DataValue::DataValue(DataValue&& dataValue) noexcept
 {
     *this = std::move(dataValue);
 }
 
-DataValue &DataValue::operator=(const DataValue &dataValue)
+DataValue& DataValue::operator=(const DataValue& dataValue)
 {
     if (&dataValue == this) {
         return *this;
@@ -131,7 +129,7 @@ DataValue &DataValue::operator=(const DataValue &dataValue)
     return *this;
 }
 
-DataValue &DataValue::operator=(DataValue &&dataValue) noexcept
+DataValue& DataValue::operator=(DataValue&& dataValue) noexcept
 {
     if (&dataValue == this) {
         return *this;
@@ -150,7 +148,7 @@ DataValue &DataValue::operator=(DataValue &&dataValue) noexcept
     return *this;
 }
 
-DataValue &DataValue::operator=(int64_t intVal)
+DataValue& DataValue::operator=(int64_t intVal)
 {
     ResetValue();
     type_ = StorageType::STORAGE_TYPE_INTEGER;
@@ -158,7 +156,7 @@ DataValue &DataValue::operator=(int64_t intVal)
     return *this;
 }
 
-DataValue &DataValue::operator=(double doubleVal)
+DataValue& DataValue::operator=(double doubleVal)
 {
     ResetValue();
     type_ = StorageType::STORAGE_TYPE_REAL;
@@ -166,13 +164,13 @@ DataValue &DataValue::operator=(double doubleVal)
     return *this;
 }
 
-DataValue &DataValue::operator=(const Blob &blob)
+DataValue& DataValue::operator=(const Blob& blob)
 {
     (void)SetBlob(blob);
     return *this;
 }
 
-int DataValue::Set(Blob *&blob)
+int DataValue::Set(Blob*& blob)
 {
     ResetValue();
     if (blob == nullptr || blob->GetSize() < 0) {
@@ -185,13 +183,13 @@ int DataValue::Set(Blob *&blob)
     return E_OK;
 }
 
-DataValue &DataValue::operator=(const std::string &string)
+DataValue& DataValue::operator=(const std::string& string)
 {
     (void)SetText(string);
     return *this;
 }
 
-bool DataValue::operator==(const DataValue &dataValue) const
+bool DataValue::operator==(const DataValue& dataValue) const
 {
     if (dataValue.type_ != type_) {
         return false;
@@ -217,12 +215,12 @@ bool DataValue::operator==(const DataValue &dataValue) const
     }
 }
 
-bool DataValue::operator!=(const DataValue &dataValue) const
+bool DataValue::operator!=(const DataValue& dataValue) const
 {
     return !(*this == dataValue);
 }
 
-int DataValue::GetDouble(double &outVal) const
+int DataValue::GetDouble(double& outVal) const
 {
     if (type_ != StorageType::STORAGE_TYPE_REAL) {
         return -E_NOT_SUPPORT;
@@ -231,7 +229,7 @@ int DataValue::GetDouble(double &outVal) const
     return E_OK;
 }
 
-int DataValue::GetInt64(int64_t &outVal) const
+int DataValue::GetInt64(int64_t& outVal) const
 {
     if (type_ != StorageType::STORAGE_TYPE_INTEGER) {
         return -E_NOT_SUPPORT;
@@ -240,7 +238,7 @@ int DataValue::GetInt64(int64_t &outVal) const
     return E_OK;
 }
 
-int DataValue::GetBlob(Blob *&outVal) const
+int DataValue::GetBlob(Blob*& outVal) const
 {
     if (type_ != StorageType::STORAGE_TYPE_BLOB && type_ != StorageType::STORAGE_TYPE_TEXT) {
         return -E_NOT_SUPPORT;
@@ -254,13 +252,13 @@ int DataValue::GetBlob(Blob *&outVal) const
     return outVal->WriteBlob(value_.blobPtr->GetData(), value_.blobPtr->GetSize());
 }
 
-int DataValue::SetBlob(const Blob &val)
+int DataValue::SetBlob(const Blob& val)
 {
     ResetValue();
     if (val.GetSize() < 0) {
         return E_OK;
     }
-    value_.blobPtr = new(std::nothrow) Blob();
+    value_.blobPtr = new (std::nothrow) Blob();
     if (value_.blobPtr == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
@@ -272,7 +270,7 @@ int DataValue::SetBlob(const Blob &val)
     return errCode;
 }
 
-int DataValue::GetBlob(Blob &outVal) const
+int DataValue::GetBlob(Blob& outVal) const
 {
     if (type_ != StorageType::STORAGE_TYPE_BLOB && type_ != StorageType::STORAGE_TYPE_TEXT) {
         return -E_NOT_SUPPORT;
@@ -280,15 +278,15 @@ int DataValue::GetBlob(Blob &outVal) const
     return outVal.WriteBlob(value_.blobPtr->GetData(), value_.blobPtr->GetSize());
 }
 
-int DataValue::SetText(const std::string &val)
+int DataValue::SetText(const std::string& val)
 {
-    return SetText(reinterpret_cast<const uint8_t *>(val.c_str()), val.length());
+    return SetText(reinterpret_cast<const uint8_t*>(val.c_str()), val.length());
 }
 
-int DataValue::SetText(const uint8_t *val, uint32_t length)
+int DataValue::SetText(const uint8_t* val, uint32_t length)
 {
     ResetValue();
-    value_.blobPtr = new(std::nothrow) Blob();
+    value_.blobPtr = new (std::nothrow) Blob();
     if (value_.blobPtr == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
@@ -296,12 +294,12 @@ int DataValue::SetText(const uint8_t *val, uint32_t length)
     return value_.blobPtr->WriteBlob(val, length);
 }
 
-int DataValue::GetText(std::string &outValue) const
+int DataValue::GetText(std::string& outValue) const
 {
     if (type_ != StorageType::STORAGE_TYPE_TEXT) {
         return -E_NOT_SUPPORT;
     }
-    const uint8_t *data = value_.blobPtr->GetData();
+    const uint8_t* data = value_.blobPtr->GetData();
     uint32_t len = value_.blobPtr->GetSize();
     if (len == 0) {
         outValue = "";

@@ -39,8 +39,8 @@ protected:
     virtual int32_t StartThread();
     virtual void Release();
     void StartRelease();
-    void DumpOutput(const CodecBufferInfo &bufferInfo);
-    void WriteOutputFileWithStrideYUV420(uint8_t *bufferAddr, uint32_t size);
+    void DumpOutput(const CodecBufferInfo& bufferInfo);
+    void WriteOutputFileWithStrideYUV420(uint8_t* bufferAddr, uint32_t size);
     void PushEosFrame();
 
     std::unique_ptr<std::thread> releaseThread_ = nullptr;
@@ -51,7 +51,7 @@ protected:
 
     std::shared_ptr<SampleContext> context_ = nullptr;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_VIDEO_SAMPLE_BASE_H

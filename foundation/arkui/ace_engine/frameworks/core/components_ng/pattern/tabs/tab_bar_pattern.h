@@ -421,7 +421,7 @@ public:
     LabelStyle GetBottomTabLabelStyle(uint32_t position) const
     {
         if (position < 0 || position >= labelStyles_.size()) {
-            LabelStyle labelStyle{};
+            LabelStyle labelStyle {};
             return labelStyle;
         }
         return labelStyles_[position];
@@ -455,7 +455,7 @@ public:
     {
         surfaceChangedCallbackId_ = id;
     }
-    
+
     bool ContentWillChange(int32_t comingIndex);
     bool ContentWillChange(int32_t currentIndex, int32_t comingIndex);
 
@@ -497,13 +497,13 @@ private:
     void HandleTouchEvent(const TouchLocationInfo& info);
     void HandleSubTabBarClick(const RefPtr<TabBarLayoutProperty>& layoutProperty, int32_t index);
     void HandleBottomTabBarClick(int32_t selectedIndex, int32_t unselectedIndex);
-    void ChangeMask(int32_t index, float imageSize, const OffsetF& originalMaskOffset, float opacity,
-        float radiusRatio, bool isSelected);
+    void ChangeMask(int32_t index, float imageSize, const OffsetF& originalMaskOffset, float opacity, float radiusRatio,
+        bool isSelected);
     void PlayMaskAnimation(float selectedImageSize, const OffsetF& originalSelectedMaskOffset, int32_t selectedIndex,
         float unselectedImageSize, const OffsetF& originalUnselectedMaskOffset, int32_t unselectedIndex);
     static void MaskAnimationFinish(const RefPtr<FrameNode>& host, int32_t selectedIndex, bool isSelected);
-    void GetBottomTabBarImageSizeAndOffset(const std::vector<int32_t>& selectedIndexes,
-        int32_t maskIndex, float& selectedImageSize, float& unselectedImageSize, OffsetF& originalSelectedMaskOffset,
+    void GetBottomTabBarImageSizeAndOffset(const std::vector<int32_t>& selectedIndexes, int32_t maskIndex,
+        float& selectedImageSize, float& unselectedImageSize, OffsetF& originalSelectedMaskOffset,
         OffsetF& originalUnselectedMaskOffset);
     void UpdateBottomTabBarImageColor(const std::vector<int32_t>& selectedIndexes, int32_t maskIndex);
     void UpdateSymbolApply(const RefPtr<NG::FrameNode>& symbolNode, RefPtr<TextLayoutProperty>& symbolProperty,
@@ -516,8 +516,8 @@ private:
 
     void PlayPressAnimation(int32_t index, const Color& pressColor, AnimationType animationType);
     void PlayTabBarTranslateAnimation(AnimationOption option, float targetCurrentOffset);
-    void PlayIndicatorTranslateAnimation(AnimationOption option, RectF originalPaintRect, RectF targetPaintRect,
-        float targetOffset);
+    void PlayIndicatorTranslateAnimation(
+        AnimationOption option, RectF originalPaintRect, RectF targetPaintRect, float targetOffset);
     void StopTranslateAnimation();
     float CalculateTargetOffset(int32_t targetIndex);
     void UpdateIndicatorCurrentOffset(float offset);
@@ -615,7 +615,7 @@ private:
     BottomTabBarStyle bottomTabBarStyle_;
 
     RefPtr<TabBarModifier> tabBarModifier_;
-    std::vector<bool> gradientRegions_ = {false, false, false, false};
+    std::vector<bool> gradientRegions_ = { false, false, false, false };
     bool isAnimating_ = false;
     bool changeByClick_ = false;
     float scrollMargin_ = 0.0f;

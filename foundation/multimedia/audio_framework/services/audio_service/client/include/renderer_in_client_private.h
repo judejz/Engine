@@ -47,7 +47,7 @@ public:
     virtual ~RendererInClientPolicyServiceDiedCallbackImpl();
     void OnAudioPolicyServiceDied() override;
     void SaveRendererOrCapturerPolicyServiceDiedCB(
-        const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback> &callback);
+        const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback>& callback);
     void RemoveRendererOrCapturerPolicyServiceDiedCB();
 
 private:
@@ -55,8 +55,10 @@ private:
     std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback> policyServiceDiedCallback_;
 };
 
-class RendererInClientInner : public RendererInClient, public IStreamListener, public IHandler,
-    public std::enable_shared_from_this<RendererInClientInner> {
+class RendererInClientInner : public RendererInClient,
+                              public IStreamListener,
+                              public IHandler,
+                              public std::enable_shared_from_this<RendererInClientInner> {
 public:
     RendererInClientInner(AudioStreamType eStreamType, int32_t appUid);
     ~RendererInClientInner();
@@ -67,49 +69,49 @@ public:
     // IAudioStream
     void SetClientID(int32_t clientPid, int32_t clientUid, uint32_t appTokenId, uint64_t fullTokenId) override;
 
-    int32_t UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config) override;
-    void SetRendererInfo(const AudioRendererInfo &rendererInfo) override;
-    void SetCapturerInfo(const AudioCapturerInfo &capturerInfo) override;
-    int32_t SetAudioStreamInfo(const AudioStreamParams info,
-        const std::shared_ptr<AudioClientTracker> &proxyObj) override;
-    int32_t GetAudioStreamInfo(AudioStreamParams &info) override;
-    bool CheckRecordingCreate(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, SourceType sourceType =
-        SOURCE_TYPE_MIC) override;
-    bool CheckRecordingStateChange(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-        AudioPermissionState state) override;
-    int32_t GetAudioSessionID(uint32_t &sessionID) override;
-    void GetAudioPipeType(AudioPipeType &pipeType) override;
+    int32_t UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig& config) override;
+    void SetRendererInfo(const AudioRendererInfo& rendererInfo) override;
+    void SetCapturerInfo(const AudioCapturerInfo& capturerInfo) override;
+    int32_t SetAudioStreamInfo(
+        const AudioStreamParams info, const std::shared_ptr<AudioClientTracker>& proxyObj) override;
+    int32_t GetAudioStreamInfo(AudioStreamParams& info) override;
+    bool CheckRecordingCreate(
+        uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, SourceType sourceType = SOURCE_TYPE_MIC) override;
+    bool CheckRecordingStateChange(
+        uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, AudioPermissionState state) override;
+    int32_t GetAudioSessionID(uint32_t& sessionID) override;
+    void GetAudioPipeType(AudioPipeType& pipeType) override;
     State GetState() override;
-    bool GetAudioTime(Timestamp &timestamp, Timestamp::Timestampbase base) override;
-    bool GetAudioPosition(Timestamp &timestamp, Timestamp::Timestampbase base) override;
-    int32_t GetBufferSize(size_t &bufferSize) override;
-    int32_t GetFrameCount(uint32_t &frameCount) override;
-    int32_t GetLatency(uint64_t &latency) override;
+    bool GetAudioTime(Timestamp& timestamp, Timestamp::Timestampbase base) override;
+    bool GetAudioPosition(Timestamp& timestamp, Timestamp::Timestampbase base) override;
+    int32_t GetBufferSize(size_t& bufferSize) override;
+    int32_t GetFrameCount(uint32_t& frameCount) override;
+    int32_t GetLatency(uint64_t& latency) override;
     int32_t SetAudioStreamType(AudioStreamType audioStreamType) override;
     int32_t SetVolume(float volume) override;
     float GetVolume() override;
     int32_t SetDuckVolume(float volume) override;
     int32_t SetRenderRate(AudioRendererRate renderRate) override;
     AudioRendererRate GetRenderRate() override;
-    int32_t SetStreamCallback(const std::shared_ptr<AudioStreamCallback> &callback) override;
+    int32_t SetStreamCallback(const std::shared_ptr<AudioStreamCallback>& callback) override;
     int32_t SetRendererFirstFrameWritingCallback(
-        const std::shared_ptr<AudioRendererFirstFrameWritingCallback> &callback) override;
+        const std::shared_ptr<AudioRendererFirstFrameWritingCallback>& callback) override;
     void OnFirstFrameWriting() override;
     int32_t SetSpeed(float speed) override;
     float GetSpeed() override;
-    int32_t ChangeSpeed(uint8_t *buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]> &outBuffer,
-        int32_t &outBufferSize) override;
+    int32_t ChangeSpeed(
+        uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize) override;
 
     // callback mode api
     int32_t SetRenderMode(AudioRenderMode renderMode) override;
     AudioRenderMode GetRenderMode() override;
-    int32_t SetRendererWriteCallback(const std::shared_ptr<AudioRendererWriteCallback> &callback) override;
+    int32_t SetRendererWriteCallback(const std::shared_ptr<AudioRendererWriteCallback>& callback) override;
     int32_t SetCaptureMode(AudioCaptureMode captureMode) override;
     AudioCaptureMode GetCaptureMode() override;
-    int32_t SetCapturerReadCallback(const std::shared_ptr<AudioCapturerReadCallback> &callback) override;
-    int32_t GetBufferDesc(BufferDesc &bufDesc) override;
-    int32_t GetBufQueueState(BufferQueueState &bufState) override;
-    int32_t Enqueue(const BufferDesc &bufDesc) override;
+    int32_t SetCapturerReadCallback(const std::shared_ptr<AudioCapturerReadCallback>& callback) override;
+    int32_t GetBufferDesc(BufferDesc& bufDesc) override;
+    int32_t GetBufQueueState(BufferQueueState& bufState) override;
+    int32_t Enqueue(const BufferDesc& bufDesc) override;
     int32_t Clear() override;
 
     int32_t SetLowPowerVolume(float volume) override;
@@ -137,29 +139,29 @@ public:
 
     // Playback related APIs
     bool DrainAudioStream(bool stopFlag = false) override;
-    int32_t Write(uint8_t *buffer, size_t bufferSize) override;
-    int32_t Write(uint8_t *pcmBuffer, size_t pcmBufferSize, uint8_t *metaBuffer, size_t metaBufferSize) override;
+    int32_t Write(uint8_t* buffer, size_t bufferSize) override;
+    int32_t Write(uint8_t* pcmBuffer, size_t pcmBufferSize, uint8_t* metaBuffer, size_t metaBufferSize) override;
     void SetPreferredFrameSize(int32_t frameSize) override;
 
     // Recording related APIs
-    int32_t Read(uint8_t &buffer, size_t userSize, bool isBlockingRead) override;
+    int32_t Read(uint8_t& buffer, size_t userSize, bool isBlockingRead) override;
 
     uint32_t GetUnderflowCount() override;
     uint32_t GetOverflowCount() override;
     void SetUnderflowCount(uint32_t underflowCount) override;
     void SetOverflowCount(uint32_t overflowCount) override;
 
-    void SetRendererPositionCallback(int64_t markPosition, const std::shared_ptr<RendererPositionCallback> &callback)
-        override;
+    void SetRendererPositionCallback(
+        int64_t markPosition, const std::shared_ptr<RendererPositionCallback>& callback) override;
     void UnsetRendererPositionCallback() override;
-    void SetRendererPeriodPositionCallback(int64_t periodPosition,
-        const std::shared_ptr<RendererPeriodPositionCallback> &callback) override;
+    void SetRendererPeriodPositionCallback(
+        int64_t periodPosition, const std::shared_ptr<RendererPeriodPositionCallback>& callback) override;
     void UnsetRendererPeriodPositionCallback() override;
-    void SetCapturerPositionCallback(int64_t markPosition, const std::shared_ptr<CapturerPositionCallback> &callback)
-        override;
+    void SetCapturerPositionCallback(
+        int64_t markPosition, const std::shared_ptr<CapturerPositionCallback>& callback) override;
     void UnsetCapturerPositionCallback() override;
-    void SetCapturerPeriodPositionCallback(int64_t periodPosition,
-        const std::shared_ptr<CapturerPeriodPositionCallback> &callback) override;
+    void SetCapturerPeriodPositionCallback(
+        int64_t periodPosition, const std::shared_ptr<CapturerPeriodPositionCallback>& callback) override;
     void UnsetCapturerPeriodPositionCallback() override;
     int32_t SetRendererSamplingRate(uint32_t sampleRate) override;
     uint32_t GetRendererSamplingRate() override;
@@ -180,8 +182,8 @@ public:
     void InitCallbackHandler();
     void SafeSendCallbackEvent(uint32_t eventCode, int64_t data);
 
-    int32_t StateCmdTypeToParams(int64_t &params, State state, StateChangeCmdType cmdType);
-    int32_t ParamsToStateCmdType(int64_t params, State &state, StateChangeCmdType &cmdType);
+    int32_t StateCmdTypeToParams(int64_t& params, State state, StateChangeCmdType cmdType);
+    int32_t ParamsToStateCmdType(int64_t params, State& state, StateChangeCmdType& cmdType);
 
     void SendRenderMarkReachedEvent(int64_t rendererMarkPosition);
     void SendRenderPeriodReachedEvent(int64_t rendererPeriodSize);
@@ -191,15 +193,15 @@ public:
     void HandleRenderMarkReachedEvent(int64_t rendererMarkPosition);
     void HandleRenderPeriodReachedEvent(int64_t rendererPeriodNumber);
 
-    void OnSpatializationStateChange(const AudioSpatializationState &spatializationState);
-    void UpdateLatencyTimestamp(std::string &timestamp, bool isRenderer) override;
+    void OnSpatializationStateChange(const AudioSpatializationState& spatializationState);
+    void UpdateLatencyTimestamp(std::string& timestamp, bool isRenderer) override;
 
     int32_t RegisterRendererOrCapturerPolicyServiceDiedCB(
-        const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback> &callback) override;
+        const std::shared_ptr<RendererOrCapturerPolicyServiceDiedCallback>& callback) override;
     int32_t RemoveRendererOrCapturerPolicyServiceDiedCB() override;
     bool RestoreAudioStream() override;
 
-    void GetStreamSwitchInfo(SwitchInfo &info);
+    void GetStreamSwitchInfo(SwitchInfo& info);
 
     bool GetOffloadEnable() override;
     bool GetSpatializationEnabled() override;
@@ -209,8 +211,8 @@ public:
     bool GetSilentModeAndMixWithOthers() override;
 
 private:
-    void RegisterTracker(const std::shared_ptr<AudioClientTracker> &proxyObj);
-    void UpdateTracker(const std::string &updateCase);
+    void RegisterTracker(const std::shared_ptr<AudioClientTracker>& proxyObj);
+    void UpdateTracker(const std::string& updateCase);
 
     int32_t DeinitIpcStream();
 
@@ -230,10 +232,10 @@ private:
     void WriteCallbackFunc();
     // for callback mode. Check status if not running, wait for start or release.
     bool WaitForRunning();
-    bool ProcessSpeed(uint8_t *&buffer, size_t &bufferSize, bool &speedCached);
-    int32_t WriteInner(uint8_t *buffer, size_t bufferSize);
-    int32_t WriteInner(uint8_t *pcmBuffer, size_t pcmBufferSize, uint8_t *metaBuffer, size_t metaBufferSize);
-    void WriteMuteDataSysEvent(uint8_t *buffer, size_t bufferSize);
+    bool ProcessSpeed(uint8_t*& buffer, size_t& bufferSize, bool& speedCached);
+    int32_t WriteInner(uint8_t* buffer, size_t bufferSize);
+    int32_t WriteInner(uint8_t* pcmBuffer, size_t pcmBufferSize, uint8_t* metaBuffer, size_t metaBufferSize);
+    void WriteMuteDataSysEvent(uint8_t* buffer, size_t bufferSize);
 
     int32_t RegisterSpatializationStateEventListener();
 
@@ -241,7 +243,7 @@ private:
 
     void FirstFrameProcess();
 
-    int32_t WriteRingCache(uint8_t *buffer, size_t bufferSize, bool speedCached, size_t oriBufferSize);
+    int32_t WriteRingCache(uint8_t* buffer, size_t bufferSize, bool speedCached, size_t oriBufferSize);
 
     void ResetFramePosition();
 
@@ -254,7 +256,8 @@ private:
 
     bool IsHighResolution() const noexcept;
 
-    void ProcessWriteInner(BufferDesc &bufferDesc);
+    void ProcessWriteInner(BufferDesc& bufferDesc);
+
 private:
     AudioStreamType eStreamType_ = AudioStreamType::STREAM_DEFAULT;
     int32_t appUid_ = 0;
@@ -274,8 +277,8 @@ private:
 
     bool needSetThreadPriority_ = true;
 
-    AudioStreamParams curStreamParams_ = {0}; // in plan next: replace it with AudioRendererParams
-    AudioStreamParams streamParams_ = {0};
+    AudioStreamParams curStreamParams_ = { 0 }; // in plan next: replace it with AudioRendererParams
+    AudioStreamParams streamParams_ = { 0 };
 
     // for data process
     bool isBlendSet_ = false;
@@ -294,7 +297,7 @@ private:
     uint32_t bufferSizeInMsec_ = 20; // 20ms
     std::string cachePath_ = "";
     std::string dumpOutFile_ = "";
-    FILE *dumpOutFd_ = nullptr;
+    FILE* dumpOutFd_ = nullptr;
 
     std::shared_ptr<AudioRendererFirstFrameWritingCallback> firstFrameWritingCb_ = nullptr;
     bool hasFirstFrameWrited_ = false;
@@ -308,7 +311,7 @@ private:
     std::shared_ptr<AudioRendererWriteCallback> writeCb_ = nullptr;
     std::mutex cbBufferMutex_;
     std::condition_variable cbBufferCV_;
-    std::unique_ptr<uint8_t[]> cbBuffer_ {nullptr};
+    std::unique_ptr<uint8_t[]> cbBuffer_ { nullptr };
     size_t cbBufferSize_ = 0;
     AudioSafeBlockQueue<BufferDesc> cbBufferQueue_; // only one cbBuffer_
 
@@ -361,7 +364,7 @@ private:
     AudioEffectMode effectMode_ = EFFECT_DEFAULT;
 
     float speed_ = 1.0;
-    std::unique_ptr<uint8_t[]> speedBuffer_ {nullptr};
+    std::unique_ptr<uint8_t[]> speedBuffer_ { nullptr };
     size_t bufferSize_ = 0;
     std::unique_ptr<AudioSpeed> audioSpeed_ = nullptr;
 
@@ -418,8 +421,9 @@ public:
     SpatializationStateChangeCallbackImpl();
     virtual ~SpatializationStateChangeCallbackImpl();
 
-    void OnSpatializationStateChange(const AudioSpatializationState &spatializationState) override;
+    void OnSpatializationStateChange(const AudioSpatializationState& spatializationState) override;
     void SetRendererInClientPtr(std::shared_ptr<RendererInClientInner> rendererInClientPtr);
+
 private:
     std::weak_ptr<RendererInClientInner> rendererInClientPtr_;
 };

@@ -30,16 +30,16 @@ namespace MultimediaPlugin {
 class PlatformAdp final : public NoCopyable {
 public:
 #ifdef _WIN32
-    HMODULE AdpLoadLibrary(const std::string &packageName);
+    HMODULE AdpLoadLibrary(const std::string& packageName);
     void AdpFreeLibrary(HMODULE handle);
-    FARPROC AdpGetSymAddress(HMODULE handle, const std::string &symbol);
+    FARPROC AdpGetSymAddress(HMODULE handle, const std::string& symbol);
 #else
-    void *LoadLibrary(const std::string &packageName);
-    void FreeLibrary(void *handle);
-    void *GetSymAddress(void *handle, const std::string &symbol);
+    void* LoadLibrary(const std::string& packageName);
+    void FreeLibrary(void* handle);
+    void* GetSymAddress(void* handle, const std::string& symbol);
 #endif
 
-    uint32_t CheckAndNormalizePath(std::string &path);
+    uint32_t CheckAndNormalizePath(std::string& path);
     DECLARE_DELAYED_REF_SINGLETON(PlatformAdp);
 
 public:

@@ -90,8 +90,8 @@ bool DOMList::SetSpecializedAttr(const std::pair<std::string, std::string>& attr
         {
             DOM_LIST_INDEXER_MULTI,
             [](DOMList& list, const std::string& val) {
-              list.multiLanguage_.first = StringToBool(val);
-              list.multiLanguage_.second = true;
+                list.multiLanguage_.first = StringToBool(val);
+                list.multiLanguage_.second = true;
             },
         },
         {
@@ -489,46 +489,46 @@ bool DOMList::SetSpecializedStyle(const std::pair<std::string, std::string>& sty
     static const LinearMapNode<bool (*)(const std::string& val, DOMList& list)> styleOperators[] = {
         { DOM_ALIGN_ITEMS,
             [](const std::string& val, DOMList& list) {
-              list.crossAxisAlign_ = ConvertStrToFlexAlign(val);
-              return true;
+                list.crossAxisAlign_ = ConvertStrToFlexAlign(val);
+                return true;
             } },
         { DOM_BACKGROUND_COLOR,
             [](const std::string& val, DOMList& list) {
-              // The list component uses backgroundColor as the foreground color.
-              // The backgroundColor still needs to be set to the background color of the box component, so return
-              // false.
-              list.backgroundColor_ = list.ParseColor(val);
-              return false;
+                // The list component uses backgroundColor as the foreground color.
+                // The backgroundColor still needs to be set to the background color of the box component, so return
+                // false.
+                list.backgroundColor_ = list.ParseColor(val);
+                return false;
             } },
         { DOM_LIST_COLUMNS,
             [](const std::string& val, DOMList& list) {
-              list.listColumns_ = StringUtils::StringToInt(val);
-              return true;
+                list.listColumns_ = StringUtils::StringToInt(val);
+                return true;
             } },
         { DOM_LIST_DIVIDER_COLOR,
             [](const std::string& val, DOMList& list) {
-              list.dividerColor_ = list.ParseColor(val);
-              return true;
+                list.dividerColor_ = list.ParseColor(val);
+                return true;
             } },
         { DOM_LIST_DIVIDER_HEIGHT,
             [](const std::string& val, DOMList& list) {
-              list.dividerHeight_ = list.ParseDimension(val);
-              return true;
+                list.dividerHeight_ = list.ParseDimension(val);
+                return true;
             } },
         { DOM_LIST_DIVIDER_LENGTH,
             [](const std::string& val, DOMList& list) {
-              list.dividerLength_ = list.ParseDimension(val);
-              return true;
+                list.dividerLength_ = list.ParseDimension(val);
+                return true;
             } },
         { DOM_LIST_DIVIDER_ORIGIN,
             [](const std::string& val, DOMList& list) {
-              list.dividerOrigin_ = list.ParseDimension(val);
-              return true;
+                list.dividerOrigin_ = list.ParseDimension(val);
+                return true;
             } },
         { DOM_FADE_COLOR,
             [](const std::string& val, DOMList& list) {
-              list.fadeColor_ = list.ParseColor(val);
-              return true;
+                list.fadeColor_ = list.ParseColor(val);
+                return true;
             } },
         { DOM_FLEX_DIRECTION,
             [](const std::string& val, DOMList& list) {
@@ -938,8 +938,8 @@ void DOMList::UpdateAccessibilityByVisible()
     std::list<RefPtr<AccessibilityNode>> children;
     for (auto& child : children_) {
         auto childAccessibilityNode = accessibilityManager->GetAccessibilityNodeById(child->GetNodeId());
-        if (childAccessibilityNode &&
-            childAccessibilityNode->GetWidth() != 0 && childAccessibilityNode->GetHeight() != 0) {
+        if (childAccessibilityNode && childAccessibilityNode->GetWidth() != 0 &&
+            childAccessibilityNode->GetHeight() != 0) {
             children.emplace_back(childAccessibilityNode);
             visibleRange = true;
         } else {

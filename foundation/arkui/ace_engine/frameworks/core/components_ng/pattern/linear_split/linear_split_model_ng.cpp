@@ -83,5 +83,5 @@ void LinearSplitModelNG::SetDivider(FrameNode* frameNode, NG::SplitType splitTyp
     CHECK_NULL_VOID(frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearSplitLayoutProperty, Divider, divider, frameNode);
 }
-}
+} // namespace OHOS::Ace::NG
 // namespace OHOS::Ace::NG

@@ -109,10 +109,8 @@ static DrawingPiecewiseParameter ConvertPiecewiseParameter(const PiecewiseParame
     out.curveType = static_cast<DrawingCurveType>(in.curveType);
     out.duration = in.duration;
     out.delay = in.delay;
-    std::copy(in.curveArgs.begin(), in.curveArgs.end(),
-        std::inserter(out.curveArgs, out.curveArgs.begin()));
-    std::copy(in.properties.begin(), in.properties.end(),
-        std::inserter(out.properties, out.properties.begin()));
+    std::copy(in.curveArgs.begin(), in.curveArgs.end(), std::inserter(out.curveArgs, out.curveArgs.begin()));
+    std::copy(in.properties.begin(), in.properties.end(), std::inserter(out.properties, out.properties.begin()));
     return out;
 }
 
@@ -131,8 +129,8 @@ std::vector<std::vector<DrawingPiecewiseParameter>> SkiaHmSymbolConfigOhos::GetG
 {
     auto animationType = static_cast<AnimationType>(type);
     auto subType = static_cast<CommonSubType>(commonSubType);
-    auto parametersPtr = HmSymbolConfig_OHOS::GetInstance()->GetGroupParameters(
-        animationType, groupSum, animationMode, subType);
+    auto parametersPtr =
+        HmSymbolConfig_OHOS::GetInstance()->GetGroupParameters(animationType, groupSum, animationMode, subType);
 
     std::vector<std::vector<DrawingPiecewiseParameter>> parameters;
     for (auto& paraTmp : parametersPtr) {

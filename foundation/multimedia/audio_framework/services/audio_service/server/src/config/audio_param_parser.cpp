@@ -35,13 +35,13 @@ AudioParamParser::~AudioParamParser()
 }
 
 bool AudioParamParser::LoadConfiguration(
-    std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>> &audioParameterKeys)
+    std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>>& audioParameterKeys)
 {
     AUDIO_INFO_LOG("start LoadConfiguration");
-    xmlDoc *doc = nullptr;
+    xmlDoc* doc = nullptr;
 
 #ifdef USE_CONFIG_POLICY
-    CfgFiles *cfgFiles = GetCfgFiles(CONFIG_FILE);
+    CfgFiles* cfgFiles = GetCfgFiles(CONFIG_FILE);
     if (cfgFiles == nullptr) {
         AUDIO_ERR_LOG("Not found audio_param_config.xml");
         return false;
@@ -62,7 +62,7 @@ bool AudioParamParser::LoadConfiguration(
         return false;
     }
 
-    xmlNode *root = xmlDocGetRootElement(doc);
+    xmlNode* root = xmlDocGetRootElement(doc);
     if (root == nullptr) {
         AUDIO_ERR_LOG("xmlDocGetRootElement Failed");
         xmlFreeDoc(doc);
@@ -78,10 +78,10 @@ bool AudioParamParser::LoadConfiguration(
     return true;
 }
 
-bool AudioParamParser::ParseInternal(xmlNode *node,
-    std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>> &audioParameterKeys)
+bool AudioParamParser::ParseInternal(xmlNode* node,
+    std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>>& audioParameterKeys)
 {
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
     if (currNode == nullptr) {
         AUDIO_ERR_LOG("parse node is null");
         return false;
@@ -99,8 +99,8 @@ bool AudioParamParser::ParseInternal(xmlNode *node,
     return true;
 }
 
-void AudioParamParser::ParseMainKeys(xmlNode *node,
-    std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>> &audioParameterKeys)
+void AudioParamParser::ParseMainKeys(xmlNode* node,
+    std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>>& audioParameterKeys)
 {
     xmlNode* mainKeysNode = node->xmlChildrenNode;
     while (mainKeysNode != nullptr) {
@@ -111,8 +111,8 @@ void AudioParamParser::ParseMainKeys(xmlNode *node,
     }
 }
 
-void AudioParamParser::ParseMainKey(xmlNode *node,
-    std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>> &audioParameterKeys)
+void AudioParamParser::ParseMainKey(xmlNode* node,
+    std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>>& audioParameterKeys)
 {
     std::string mainKeyName = ExtractPropertyValue("name", *node);
     if (mainKeyName.empty()) {
@@ -120,7 +120,7 @@ void AudioParamParser::ParseMainKey(xmlNode *node,
         return;
     }
 
-    xmlNode *mainKeyNode = node->xmlChildrenNode;
+    xmlNode* mainKeyNode = node->xmlChildrenNode;
     while (mainKeyNode != nullptr) {
         if (mainKeyNode->type == XML_ELEMENT_NODE) {
             ParseSubKeys(mainKeyNode, mainKeyName, audioParameterKeys);
@@ -129,12 +129,12 @@ void AudioParamParser::ParseMainKey(xmlNode *node,
     }
 }
 
-void AudioParamParser::ParseSubKeys(xmlNode *node, std::string &mainKeyName,
-    std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>> &audioParameterKeys)
+void AudioParamParser::ParseSubKeys(xmlNode* node, std::string& mainKeyName,
+    std::unordered_map<std::string, std::unordered_map<std::string, std::set<std::string>>>& audioParameterKeys)
 {
     std::unordered_map<std::string, std::set<std::string>> subKeyMap = {};
     std::set<std::string> supportedUsage;
-    xmlNode *subKeyNode = node->xmlChildrenNode;
+    xmlNode* subKeyNode = node->xmlChildrenNode;
 
     while (subKeyNode != nullptr) {
         if (subKeyNode->type == XML_ELEMENT_NODE) {
@@ -153,10 +153,10 @@ void AudioParamParser::ParseSubKeys(xmlNode *node, std::string &mainKeyName,
     audioParameterKeys.emplace(mainKeyName, subKeyMap);
 }
 
-std::string AudioParamParser::ExtractPropertyValue(const std::string &propName, xmlNode &node)
+std::string AudioParamParser::ExtractPropertyValue(const std::string& propName, xmlNode& node)
 {
     std::string propValue = "";
-    xmlChar *tempValue = nullptr;
+    xmlChar* tempValue = nullptr;
 
     if (xmlHasProp(&node, reinterpret_cast<const xmlChar*>(propName.c_str()))) {
         tempValue = xmlGetProp(&node, reinterpret_cast<const xmlChar*>(propName.c_str()));
@@ -169,5 +169,5 @@ std::string AudioParamParser::ExtractPropertyValue(const std::string &propName, 
 
     return propValue;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

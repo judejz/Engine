@@ -864,8 +864,8 @@ HWTEST_F(NavrouterGroupTestNg, UpdateTitlebarVisibility004, TestSize.Level1)
     opts.edges = SAFE_AREA_EDGE_TOP;
     hostNode->GetLayoutProperty()->safeAreaExpandOpts_ = std::make_unique<SafeAreaExpandOpts>(opts);
     // Make navDestinationContentNode return true
-    auto navigationContentNode = FrameNode::GetOrCreateFrameNode(V2::NAVIGATION_CONTENT_ETS_TAG, 12,
-        []() { return AceType::MakeRefPtr<NavigationContentPattern>(); });
+    auto navigationContentNode = FrameNode::GetOrCreateFrameNode(
+        V2::NAVIGATION_CONTENT_ETS_TAG, 12, []() { return AceType::MakeRefPtr<NavigationContentPattern>(); });
     hostNode->SetContentNode(navigationContentNode);
 
     EXPECT_NE(hostNode->GetLayoutProperty<NavDestinationLayoutProperty>(), nullptr);
@@ -1106,8 +1106,7 @@ HWTEST_F(NavrouterGroupTestNg, GetBackButtonState006, TestSize.Level1)
     navDestinationPattern->name_ = "Page01";
     navDestinationPattern->customNode_ = navDestinationNode;
     auto routeInfo = AceType::MakeRefPtr<RouteInfo>();
-    navigationStack->Add(
-        "Page01", navDestinationNode, NavRouteMode::PUSH, routeInfo);
+    navigationStack->Add("Page01", navDestinationNode, NavRouteMode::PUSH, routeInfo);
     navigationNode->GetPattern<NavigationPattern>()->SetNavigationStack(std::move(navigationStack));
     // Make GetNavigationMode return not SPLIT
     navigationNode->GetPattern<NavigationPattern>()->navigationMode_ = NavigationMode::AUTO;
@@ -1181,8 +1180,7 @@ HWTEST_F(NavrouterGroupTestNg, GetBackButtonState007, TestSize.Level1)
     navDestinationPattern->name_ = "Page01";
     navDestinationPattern->customNode_ = navDestinationNode;
     auto routeInfo = AceType::MakeRefPtr<RouteInfo>();
-    navigationStack->Add(
-        "Page01", navDestinationNode, NavRouteMode::PUSH, routeInfo);
+    navigationStack->Add("Page01", navDestinationNode, NavRouteMode::PUSH, routeInfo);
     navigationNode->GetPattern<NavigationPattern>()->SetNavigationStack(std::move(navigationStack));
     // Make GetNavigationMode return SPLIT
     navigationNode->GetPattern<NavigationPattern>()->navigationMode_ = NavigationMode::SPLIT;

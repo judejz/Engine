@@ -32,21 +32,13 @@ public:
     void TearDown();
 };
 
-void QoSNdkTest::SetUpTestCase()
-{
-}
+void QoSNdkTest::SetUpTestCase() {}
 
-void QoSNdkTest::TearDownTestCase()
-{
-}
+void QoSNdkTest::TearDownTestCase() {}
 
-void QoSNdkTest::SetUp()
-{
-}
+void QoSNdkTest::SetUp() {}
 
-void QoSNdkTest::TearDown()
-{
-}
+void QoSNdkTest::TearDown() {}
 
 /**
  * @tc.name: QoSNdkTest
@@ -84,22 +76,22 @@ HWTEST_F(QoSNdkTest, ResetThreadQoSNdkTest, TestSize.Level1)
 
     ret = OH_QoS_SetThreadQoS(QoS_Level::QOS_UTILITY);
     EXPECT_EQ(ret, 0);
-    ret =  OH_QoS_ResetThreadQoS();
+    ret = OH_QoS_ResetThreadQoS();
     EXPECT_EQ(ret, 0);
 
     ret = OH_QoS_SetThreadQoS(QoS_Level::QOS_DEFAULT);
     EXPECT_EQ(ret, 0);
-    ret =  OH_QoS_ResetThreadQoS();
+    ret = OH_QoS_ResetThreadQoS();
     EXPECT_EQ(ret, 0);
 
     ret = OH_QoS_SetThreadQoS(QoS_Level::QOS_USER_INITIATED);
     EXPECT_EQ(ret, 0);
-    ret =  OH_QoS_ResetThreadQoS();
+    ret = OH_QoS_ResetThreadQoS();
     EXPECT_EQ(ret, 0);
 
     ret = OH_QoS_SetThreadQoS(QoS_Level::QOS_DEADLINE_REQUEST);
     EXPECT_EQ(ret, 0);
-    ret =  OH_QoS_ResetThreadQoS();
+    ret = OH_QoS_ResetThreadQoS();
     EXPECT_EQ(ret, 0);
 
     ret = OH_QoS_SetThreadQoS(QoS_Level::QOS_USER_INTERACTIVE);
@@ -155,5 +147,5 @@ HWTEST_F(QoSNdkTest, GetThreadQoSNdkTest1, TestSize.Level1)
     ret = OH_QoS_GetThreadQoS(&level);
     EXPECT_EQ(ret, -1);
 }
-} // QOS
-} // OHOS
+} // namespace QOS
+} // namespace OHOS

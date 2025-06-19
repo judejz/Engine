@@ -27,9 +27,9 @@ using namespace OHOS::Media;
 
 void RunNormalEncoder()
 {
-    VEncFuzzSample *vEncSample = new VEncFuzzSample();
+    VEncFuzzSample* vEncSample = new VEncFuzzSample();
     vEncSample->inpDir = "/data/test/media/1280_720_nv.yuv";
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory("video/avc", true, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory("video/avc", true, HARDWARE);
     string tmpCodecName = OH_AVCapability_GetName(cap);
     vEncSample->CreateVideoEncoder(tmpCodecName.c_str());
     vEncSample->SetVideoEncoderCallback();
@@ -40,7 +40,7 @@ void RunNormalEncoder()
 }
 bool g_needRunNormalEncoder = true;
 namespace OHOS {
-bool EncoderConfigureFuzzTest(const uint8_t *data, size_t size)
+bool EncoderConfigureFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int32_t)) {
         return false;
@@ -50,10 +50,10 @@ bool EncoderConfigureFuzzTest(const uint8_t *data, size_t size)
         RunNormalEncoder();
     }
     bool result = false;
-    int32_t data_ = *reinterpret_cast<const int32_t *>(data);
-    VEncFuzzSample *vEncSample = new VEncFuzzSample();
+    int32_t data_ = *reinterpret_cast<const int32_t*>(data);
+    VEncFuzzSample* vEncSample = new VEncFuzzSample();
     vEncSample->inpDir = "/data/test/media/1280_720_nv.yuv";
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory("video/avc", true, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory("video/avc", true, HARDWARE);
     string tmpCodecName = OH_AVCapability_GetName(cap);
     vEncSample->CreateVideoEncoder(tmpCodecName.c_str());
     vEncSample->SetVideoEncoderCallback();
@@ -67,7 +67,7 @@ bool EncoderConfigureFuzzTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::EncoderConfigureFuzzTest(data, size);

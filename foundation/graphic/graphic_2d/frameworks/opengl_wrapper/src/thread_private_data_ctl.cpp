@@ -38,7 +38,7 @@ void ThreadPrivateDataCtl::ValidateKey()
 ThreadPrivateData* ThreadPrivateDataCtl::GetPrivateData()
 {
     ValidateKey();
-    ThreadPrivateData *data = static_cast<ThreadPrivateData *>(pthread_getspecific(key_));
+    ThreadPrivateData* data = static_cast<ThreadPrivateData*>(pthread_getspecific(key_));
     if (data == nullptr) {
         data = new ThreadPrivateData;
         pthread_setspecific(key_, data);
@@ -49,7 +49,7 @@ ThreadPrivateData* ThreadPrivateDataCtl::GetPrivateData()
 void ThreadPrivateDataCtl::ClearPrivateData()
 {
     if (key_ != static_cast<pthread_key_t>(PTHREAD_KEY_T_NOT_INITIALIZED)) {
-        ThreadPrivateData *data = static_cast<ThreadPrivateData *>(pthread_getspecific(key_));
+        ThreadPrivateData* data = static_cast<ThreadPrivateData*>(pthread_getspecific(key_));
         if (data) {
             pthread_setspecific(key_, nullptr);
             delete data;
@@ -70,7 +70,7 @@ EGLint ThreadPrivateDataCtl::GetError()
         return EGL_SUCCESS;
     }
 
-    ThreadPrivateData *data = static_cast<ThreadPrivateData *>(pthread_getspecific(key_));
+    ThreadPrivateData* data = static_cast<ThreadPrivateData*>(pthread_getspecific(key_));
     if (!data) {
         return EGL_SUCCESS;
     }
@@ -84,7 +84,7 @@ EGLint ThreadPrivateDataCtl::GetError()
 void ThreadPrivateDataCtl::SetError(EGLint error)
 {
     ValidateKey();
-    ThreadPrivateData *data = GetPrivateData();
+    ThreadPrivateData* data = GetPrivateData();
     if (data->error != error) {
         WLOGW("ThreadPrivateDataCtl::SetError error = %{public}d.", error);
         data->error = error;
@@ -103,7 +103,7 @@ EGLContext ThreadPrivateDataCtl::GetContext()
         return EGL_NO_CONTEXT;
     }
 
-    ThreadPrivateData *data = static_cast<ThreadPrivateData *>(pthread_getspecific(key_));
+    ThreadPrivateData* data = static_cast<ThreadPrivateData*>(pthread_getspecific(key_));
     if (!data) {
         return EGL_NO_CONTEXT;
     }
@@ -111,19 +111,19 @@ EGLContext ThreadPrivateDataCtl::GetContext()
     return data->ctx;
 }
 
-void ThreadPrivateDataCtl::SetGlHookTable(GlHookTable *table)
+void ThreadPrivateDataCtl::SetGlHookTable(GlHookTable* table)
 {
     ValidateKey();
     GetPrivateData()->table = table;
 }
 
-GlHookTable *ThreadPrivateDataCtl::GetGlHookTable()
+GlHookTable* ThreadPrivateDataCtl::GetGlHookTable()
 {
     if (key_ == static_cast<pthread_key_t>(PTHREAD_KEY_T_NOT_INITIALIZED)) {
         return nullptr;
     }
 
-    ThreadPrivateData *data = static_cast<ThreadPrivateData *>(pthread_getspecific(key_));
+    ThreadPrivateData* data = static_cast<ThreadPrivateData*>(pthread_getspecific(key_));
     if (!data) {
         return nullptr;
     }

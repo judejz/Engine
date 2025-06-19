@@ -54,20 +54,20 @@ int32_t StreamListenerHolder::OnOperationHandled(Operation operation, int64_t re
     return streamListener_->OnOperationHandled(operation, result);
 }
 
-sptr<IpcStreamInServer> IpcStreamInServer::Create(const AudioProcessConfig &config, int32_t &ret)
+sptr<IpcStreamInServer> IpcStreamInServer::Create(const AudioProcessConfig& config, int32_t& ret)
 {
     AudioMode mode = config.audioMode;
     sptr<IpcStreamInServer> streamInServer = sptr<IpcStreamInServer>::MakeSptr(config, mode);
     ret = streamInServer->Config();
     if (ret != SUCCESS) {
-        AUDIO_ERR_LOG("IpcStreamInServer Config failed: %{public}d, uid: %{public}d",
-            ret, config.appInfo.appUid); // waiting for review: add uid.
+        AUDIO_ERR_LOG("IpcStreamInServer Config failed: %{public}d, uid: %{public}d", ret,
+            config.appInfo.appUid); // waiting for review: add uid.
         streamInServer = nullptr;
     }
     return streamInServer;
 }
 
-IpcStreamInServer::IpcStreamInServer(const AudioProcessConfig &config, AudioMode mode) : config_(config), mode_(mode)
+IpcStreamInServer::IpcStreamInServer(const AudioProcessConfig& config, AudioMode mode) : config_(config), mode_(mode)
 {
     AUDIO_INFO_LOG("IpcStreamInServer(), uid: %{public}d", config.appInfo.appUid); // waiting for review: add uid.
 }
@@ -77,7 +77,7 @@ IpcStreamInServer::~IpcStreamInServer()
     AUDIO_INFO_LOG("~IpcStreamInServer(), uid: %{public}d", config_.appInfo.appUid); // waiting for review: add uid.
     // avoid unexpected release in proRenderStreamImpl working thread
     if (rendererInServer_ && (rendererInServer_->GetActualStreamManagerType() == DIRECT_PLAYBACK ||
-        rendererInServer_->GetActualStreamManagerType() == VOIP_PLAYBACK)) {
+                                 rendererInServer_->GetActualStreamManagerType() == VOIP_PLAYBACK)) {
         rendererInServer_->Release();
     }
 }
@@ -99,8 +99,8 @@ int32_t IpcStreamInServer::Config()
 std::shared_ptr<RendererInServer> IpcStreamInServer::GetRenderer()
 {
     if (mode_ != AUDIO_MODE_PLAYBACK || rendererInServer_ == nullptr) {
-        AUDIO_ERR_LOG("GetRenderer failed, mode is %{public}s", (mode_ != AUDIO_MODE_PLAYBACK ? " not playback" :
-            "playback, but renderer is null!"));
+        AUDIO_ERR_LOG("GetRenderer failed, mode is %{public}s",
+            (mode_ != AUDIO_MODE_PLAYBACK ? " not playback" : "playback, but renderer is null!"));
         return nullptr;
     }
     return rendererInServer_;
@@ -137,13 +137,13 @@ int32_t IpcStreamInServer::RegisterStreamListener(sptr<IRemoteObject> object)
     return SUCCESS;
 }
 
-int32_t IpcStreamInServer::ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer)
+int32_t IpcStreamInServer::ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer)
 {
     AUDIO_INFO_LOG("Resolve buffer, mode: %{public}d", mode_);
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->ResolveBuffer(buffer);
     }
-    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_!= nullptr) {
+    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_ != nullptr) {
         return capturerInServer_->ResolveBuffer(buffer);
     }
     AUDIO_ERR_LOG("GetAudioSessionID failed, invalid mode: %{public}d", static_cast<int32_t>(mode_));
@@ -155,19 +155,19 @@ int32_t IpcStreamInServer::UpdatePosition()
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->UpdateWriteIndex();
     }
-    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_!= nullptr) {
+    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_ != nullptr) {
         return capturerInServer_->UpdateReadIndex();
     }
     AUDIO_ERR_LOG("UpdatePosition failed, invalid mode: %{public}d", static_cast<int32_t>(mode_));
     return ERR_OPERATION_FAILED;
 }
 
-int32_t IpcStreamInServer::GetAudioSessionID(uint32_t &sessionId)
+int32_t IpcStreamInServer::GetAudioSessionID(uint32_t& sessionId)
 {
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->GetSessionId(sessionId);
     }
-    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_!= nullptr) {
+    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_ != nullptr) {
         return capturerInServer_->GetSessionId(sessionId);
     }
     AUDIO_ERR_LOG("GetAudioSessionID failed, invalid mode: %{public}d", static_cast<int32_t>(mode_));
@@ -181,7 +181,7 @@ int32_t IpcStreamInServer::Start()
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->Start();
     }
-    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_!= nullptr) {
+    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_ != nullptr) {
         return capturerInServer_->Start();
     }
     AUDIO_ERR_LOG("Start failed, invalid mode: %{public}d", static_cast<int32_t>(mode_));
@@ -193,7 +193,7 @@ int32_t IpcStreamInServer::Pause()
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->Pause();
     }
-    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_!= nullptr) {
+    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_ != nullptr) {
         return capturerInServer_->Pause();
     }
     AUDIO_ERR_LOG("Pause failed, invalid mode: %{public}d", static_cast<int32_t>(mode_));
@@ -205,7 +205,7 @@ int32_t IpcStreamInServer::Stop()
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->Stop();
     }
-    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_!= nullptr) {
+    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_ != nullptr) {
         return capturerInServer_->Stop();
     }
     AUDIO_ERR_LOG("Stop failed, invalid mode: %{public}d", static_cast<int32_t>(mode_));
@@ -219,7 +219,7 @@ int32_t IpcStreamInServer::Release()
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->Release();
     }
-    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_!= nullptr) {
+    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_ != nullptr) {
         return capturerInServer_->Release();
     }
     AUDIO_ERR_LOG("Release failed, invalid mode: %{public}d", static_cast<int32_t>(mode_));
@@ -231,7 +231,7 @@ int32_t IpcStreamInServer::Flush()
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->Flush();
     }
-    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_!= nullptr) {
+    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_ != nullptr) {
         return capturerInServer_->Flush();
     }
     AUDIO_ERR_LOG("Flush failed, invalid mode: %{public}d", static_cast<int32_t>(mode_));
@@ -247,7 +247,7 @@ int32_t IpcStreamInServer::Drain(bool stopFlag)
     return ERR_OPERATION_FAILED;
 }
 
-int32_t IpcStreamInServer::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config)
+int32_t IpcStreamInServer::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig& config)
 {
     if (mode_ == AUDIO_MODE_RECORD && capturerInServer_ != nullptr) {
         return capturerInServer_->UpdatePlaybackCaptureConfig(config);
@@ -256,19 +256,19 @@ int32_t IpcStreamInServer::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptur
     return ERR_OPERATION_FAILED;
 }
 
-int32_t IpcStreamInServer::GetAudioTime(uint64_t &framePos, uint64_t &timestamp)
+int32_t IpcStreamInServer::GetAudioTime(uint64_t& framePos, uint64_t& timestamp)
 {
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->GetAudioTime(framePos, timestamp);
     }
-    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_!= nullptr) {
+    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_ != nullptr) {
         return capturerInServer_->GetAudioTime(framePos, timestamp);
     }
     AUDIO_ERR_LOG("GetAudioTime failed, invalid mode: %{public}d", static_cast<int32_t>(mode_));
     return ERR_OPERATION_FAILED;
 }
 
-int32_t IpcStreamInServer::GetAudioPosition(uint64_t &framePos, uint64_t &timestamp)
+int32_t IpcStreamInServer::GetAudioPosition(uint64_t& framePos, uint64_t& timestamp)
 {
     if (mode_ != AUDIO_MODE_PLAYBACK || rendererInServer_ == nullptr) {
         AUDIO_ERR_LOG("unsupported mode: %{public}d or renderer obj is nullptr", static_cast<int32_t>(mode_));
@@ -277,12 +277,12 @@ int32_t IpcStreamInServer::GetAudioPosition(uint64_t &framePos, uint64_t &timest
     return rendererInServer_->GetAudioPosition(framePos, timestamp);
 }
 
-int32_t IpcStreamInServer::GetLatency(uint64_t &latency)
+int32_t IpcStreamInServer::GetLatency(uint64_t& latency)
 {
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->GetLatency(latency);
     }
-    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_!= nullptr) {
+    if (mode_ == AUDIO_MODE_RECORD && capturerInServer_ != nullptr) {
         return capturerInServer_->GetLatency(latency);
     }
     AUDIO_ERR_LOG("GetAudioSessionID failed, invalid mode: %{public}d", static_cast<int32_t>(mode_));
@@ -298,7 +298,7 @@ int32_t IpcStreamInServer::SetRate(int32_t rate)
     return ERR_OPERATION_FAILED;
 }
 
-int32_t IpcStreamInServer::GetRate(int32_t &rate)
+int32_t IpcStreamInServer::GetRate(int32_t& rate)
 {
     // In plan
     return ERR_OPERATION_FAILED;
@@ -313,7 +313,7 @@ int32_t IpcStreamInServer::SetLowPowerVolume(float volume)
     return ERR_OPERATION_FAILED;
 }
 
-int32_t IpcStreamInServer::GetLowPowerVolume(float &volume)
+int32_t IpcStreamInServer::GetLowPowerVolume(float& volume)
 {
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->GetLowPowerVolume(volume);
@@ -331,7 +331,7 @@ int32_t IpcStreamInServer::SetAudioEffectMode(int32_t effectMode)
     return ERR_OPERATION_FAILED;
 }
 
-int32_t IpcStreamInServer::GetAudioEffectMode(int32_t &effectMode)
+int32_t IpcStreamInServer::GetAudioEffectMode(int32_t& effectMode)
 {
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->GetAudioEffectMode(effectMode);
@@ -349,7 +349,7 @@ int32_t IpcStreamInServer::SetPrivacyType(int32_t privacyType)
     return ERR_OPERATION_FAILED;
 }
 
-int32_t IpcStreamInServer::GetPrivacyType(int32_t &privacyType)
+int32_t IpcStreamInServer::GetPrivacyType(int32_t& privacyType)
 {
     if (mode_ == AUDIO_MODE_PLAYBACK && rendererInServer_ != nullptr) {
         return rendererInServer_->GetPrivacyType(privacyType);
@@ -378,8 +378,8 @@ int32_t IpcStreamInServer::UnsetOffloadMode()
     return rendererInServer_->UnsetOffloadMode();
 }
 
-int32_t IpcStreamInServer::GetOffloadApproximatelyCacheTime(uint64_t &timestamp, uint64_t &paWriteIndex,
-    uint64_t &cacheTimeDsp, uint64_t &cacheTimePa)
+int32_t IpcStreamInServer::GetOffloadApproximatelyCacheTime(
+    uint64_t& timestamp, uint64_t& paWriteIndex, uint64_t& cacheTimeDsp, uint64_t& cacheTimePa)
 {
     if (mode_ != AUDIO_MODE_PLAYBACK || rendererInServer_ == nullptr) {
         AUDIO_ERR_LOG("failed, invalid mode: %{public}d, or rendererInServer_ is null: %{public}d,",
@@ -437,7 +437,7 @@ int32_t IpcStreamInServer::SetClientVolume()
     return ERR_OPERATION_FAILED;
 }
 
-int32_t IpcStreamInServer::RegisterThreadPriority(uint32_t tid, const std::string &bundleName)
+int32_t IpcStreamInServer::RegisterThreadPriority(uint32_t tid, const std::string& bundleName)
 {
     if (!clientThreadPriorityRequested_) {
         clientTid_ = tid;

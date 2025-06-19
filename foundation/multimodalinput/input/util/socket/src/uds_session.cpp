@@ -35,13 +35,9 @@ namespace {
 const std::string FOUNDATION = "foundation";
 } // namespace
 
-UDSSession::UDSSession(const std::string &programName, const int32_t moduleType, const int32_t fd,
-    const int32_t uid, const int32_t pid)
-    : programName_(programName),
-      moduleType_(moduleType),
-      fd_(fd),
-      uid_(uid),
-      pid_(pid)
+UDSSession::UDSSession(
+    const std::string& programName, const int32_t moduleType, const int32_t fd, const int32_t uid, const int32_t pid)
+    : programName_(programName), moduleType_(moduleType), fd_(fd), uid_(uid), pid_(pid)
 {
     UpdateDescript();
     events_[ANR_DISPATCH] = {};
@@ -50,7 +46,7 @@ UDSSession::UDSSession(const std::string &programName, const int32_t moduleType,
     isAnrProcess_[ANR_MONITOR] = false;
 }
 
-bool UDSSession::SendMsg(const char *buf, size_t size) const
+bool UDSSession::SendMsg(const char* buf, size_t size) const
 {
     CHKPF(buf);
     if ((size == 0) || (size > MAX_PACKET_BUF_SIZE)) {
@@ -89,8 +85,8 @@ bool UDSSession::SendMsg(const char *buf, size_t size) const
         }
     }
     if (retryCount >= SEND_RETRY_LIMIT || remSize != 0) {
-        MMI_HILOGE("Send too many times:%{public}d/%{public}d,size:%{public}d/%{public}d fd:%{public}d",
-            retryCount, SEND_RETRY_LIMIT, idx, bufSize, fd_);
+        MMI_HILOGE("Send too many times:%{public}d/%{public}d,size:%{public}d/%{public}d fd:%{public}d", retryCount,
+            SEND_RETRY_LIMIT, idx, bufSize, fd_);
         return false;
     }
     return true;
@@ -110,18 +106,13 @@ void UDSSession::Close()
 void UDSSession::UpdateDescript()
 {
     std::ostringstream oss;
-    oss << "fd = " << fd_
-        << ", programName = " << programName_
-        << ", moduleType = " << moduleType_
-        << ((fd_ < 0) ? ", closed" : ", opened")
-        << ", uid = " << uid_
-        << ", pid = " << pid_
-        << ", tokenType = " << tokenType_
-        << std::endl;
+    oss << "fd = " << fd_ << ", programName = " << programName_ << ", moduleType = " << moduleType_
+        << ((fd_ < 0) ? ", closed" : ", opened") << ", uid = " << uid_ << ", pid = " << pid_
+        << ", tokenType = " << tokenType_ << std::endl;
     descript_ = oss.str().c_str();
 }
 
-bool UDSSession::SendMsg(NetPacket &pkt) const
+bool UDSSession::SendMsg(NetPacket& pkt) const
 {
     if (pkt.ChkRWError()) {
         MMI_HILOGE("Read and write status is error");
@@ -150,7 +141,7 @@ std::vector<int32_t> UDSSession::GetTimerIds(int32_t type)
         return {};
     }
     std::vector<int32_t> timers;
-    for (auto &item : iter->second) {
+    for (auto& item : iter->second) {
         timers.push_back(item.timerId);
         item.timerId = -1;
     }
@@ -167,10 +158,10 @@ std::list<int32_t> UDSSession::DelEvents(int32_t type, int32_t id)
         MMI_HILOGE("Current events have no event type:%{public}d", type);
         return {};
     }
-    auto &events = iter->second;
+    auto& events = iter->second;
     int32_t canDelEventCount = 0;
     std::list<int32_t> timerIds;
-    for (auto &item : events) {
+    for (auto& item : events) {
         if (item.id > id) {
             break;
         }
@@ -188,8 +179,8 @@ std::list<int32_t> UDSSession::DelEvents(int32_t type, int32_t id)
         isAnrProcess_[type] = false;
         return timerIds;
     }
-    MMI_HILOGD("First event, anr type:%{public}d, id:%{public}d, timerId:%{public}d", type,
-        events.begin()->id, events.begin()->timerId);
+    MMI_HILOGD("First event, anr type:%{public}d, id:%{public}d, timerId:%{public}d", type, events.begin()->id,
+        events.begin()->timerId);
     int64_t endTime = 0;
     if (!AddInt64(events.begin()->eventTime, INPUT_UI_TIMEOUT_TIME, endTime)) {
         MMI_HILOGE("The addition of endTime overflows");

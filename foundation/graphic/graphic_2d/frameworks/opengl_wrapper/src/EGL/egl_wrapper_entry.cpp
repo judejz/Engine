@@ -41,9 +41,9 @@ static inline void ClearError()
     ThreadPrivateDataCtl::ClearError();
 }
 
-static EglWrapperDisplay *ValidateDisplay(EGLDisplay dpy)
+static EglWrapperDisplay* ValidateDisplay(EGLDisplay dpy)
 {
-    EglWrapperDisplay *display = EglWrapperDisplay::GetWrapperDisplay(dpy);
+    EglWrapperDisplay* display = EglWrapperDisplay::GetWrapperDisplay(dpy);
     if (!display) {
         WLOGE("EGLDislay is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_DISPLAY);
@@ -58,12 +58,12 @@ static EglWrapperDisplay *ValidateDisplay(EGLDisplay dpy)
     return display;
 }
 
-EGLBoolean EglChooseConfigImpl(EGLDisplay dpy, const EGLint *attribList,
-    EGLConfig *configs, EGLint configSize, EGLint *numConfig)
+EGLBoolean EglChooseConfigImpl(
+    EGLDisplay dpy, const EGLint* attribList, EGLConfig* configs, EGLint configSize, EGLint* numConfig)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -79,8 +79,7 @@ EGLBoolean EglChooseConfigImpl(EGLDisplay dpy, const EGLint *attribList,
 
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglChooseConfig) {
-        ret = table->egl.eglChooseConfig(display->GetEglDisplay(),
-            attribList, configs, configSize, numConfig);
+        ret = table->egl.eglChooseConfig(display->GetEglDisplay(), attribList, configs, configSize, numConfig);
     } else {
         WLOGE("eglChooseConfig is invalid.");
     }
@@ -92,7 +91,7 @@ EGLBoolean EglCopyBuffersImpl(EGLDisplay dpy, EGLSurface surf, NativePixmapType 
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -100,12 +99,11 @@ EGLBoolean EglCopyBuffersImpl(EGLDisplay dpy, EGLSurface surf, NativePixmapType 
     return display->CopyBuffers(surf, target);
 }
 
-EGLContext EglCreateContextImpl(EGLDisplay dpy, EGLConfig config,
-    EGLContext shareList, const EGLint *attribList)
+EGLContext EglCreateContextImpl(EGLDisplay dpy, EGLConfig config, EGLContext shareList, const EGLint* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_CONTEXT;
     }
@@ -113,12 +111,11 @@ EGLContext EglCreateContextImpl(EGLDisplay dpy, EGLConfig config,
     return display->CreateEglContext(config, shareList, attribList);
 }
 
-EGLSurface EglCreatePbufferSurfaceImpl(EGLDisplay dpy, EGLConfig config,
-    const EGLint* attribList)
+EGLSurface EglCreatePbufferSurfaceImpl(EGLDisplay dpy, EGLConfig config, const EGLint* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_CONTEXT;
     }
@@ -126,12 +123,12 @@ EGLSurface EglCreatePbufferSurfaceImpl(EGLDisplay dpy, EGLConfig config,
     return display->CreatePbufferSurface(config, attribList);
 }
 
-EGLSurface EglCreatePixmapSurfaceImpl(EGLDisplay dpy, EGLConfig config,
-    EGLNativePixmapType pixmap, const EGLint* attribList)
+EGLSurface EglCreatePixmapSurfaceImpl(
+    EGLDisplay dpy, EGLConfig config, EGLNativePixmapType pixmap, const EGLint* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_CONTEXT;
     }
@@ -139,12 +136,12 @@ EGLSurface EglCreatePixmapSurfaceImpl(EGLDisplay dpy, EGLConfig config,
     return display->CreatePixmapSurface(config, pixmap, attribList);
 }
 
-EGLSurface EglCreateWindowSurfaceImpl(EGLDisplay dpy,
-    EGLConfig config, NativeWindowType window, const EGLint* attribList)
+EGLSurface EglCreateWindowSurfaceImpl(
+    EGLDisplay dpy, EGLConfig config, NativeWindowType window, const EGLint* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_SURFACE;
     }
@@ -156,7 +153,7 @@ EGLBoolean EglDestroyContextImpl(EGLDisplay dpy, EGLContext ctx)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -168,7 +165,7 @@ EGLBoolean EglDestroySurfaceImpl(EGLDisplay dpy, EGLSurface surf)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -176,12 +173,11 @@ EGLBoolean EglDestroySurfaceImpl(EGLDisplay dpy, EGLSurface surf)
     return display->DestroyEglSurface(surf);
 }
 
-EGLBoolean EglGetConfigAttribImpl(EGLDisplay dpy, EGLConfig config,
-    EGLint attribute, EGLint *value)
+EGLBoolean EglGetConfigAttribImpl(EGLDisplay dpy, EGLConfig config, EGLint attribute, EGLint* value)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -196,12 +192,11 @@ EGLBoolean EglGetConfigAttribImpl(EGLDisplay dpy, EGLConfig config,
     return ret;
 }
 
-EGLBoolean EglGetConfigsImpl(EGLDisplay dpy, EGLConfig *configs,
-    EGLint configSize, EGLint *numConfig)
+EGLBoolean EglGetConfigsImpl(EGLDisplay dpy, EGLConfig* configs, EGLint configSize, EGLint* numConfig)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -227,7 +222,7 @@ EGLDisplay EglGetCurrentDisplayImpl(void)
     ClearError();
     EGLContext ctx = ThreadPrivateDataCtl::GetContext();
     if (ctx) {
-        EglWrapperContext *ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
+        EglWrapperContext* ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
         if (ctxPtr == nullptr) {
             WLOGE("current is bad context.");
             ThreadPrivateDataCtl::SetError(EGL_BAD_CONTEXT);
@@ -243,7 +238,7 @@ EGLSurface EglGetCurrentSurfaceImpl(EGLint type)
     ClearError();
     EGLContext ctx = ThreadPrivateDataCtl::GetContext();
     if (ctx) {
-        EglWrapperContext *ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
+        EglWrapperContext* ctxPtr = EglWrapperContext::GetWrapperContext(ctx);
         if (ctxPtr == nullptr) {
             WLOGE("current is bad context.");
             ThreadPrivateDataCtl::SetError(EGL_BAD_CONTEXT);
@@ -254,8 +249,8 @@ EGLSurface EglGetCurrentSurfaceImpl(EGLint type)
     return EGL_NO_SURFACE;
 }
 
-static EGLDisplay EglGetPlatformDisplayInternal(EGLenum platform,
-    EGLNativeDisplayType type, const EGLAttrib *attribList)
+static EGLDisplay EglGetPlatformDisplayInternal(
+    EGLenum platform, EGLNativeDisplayType type, const EGLAttrib* attribList)
 {
     WLOGD("");
     if (type != EGL_DEFAULT_DISPLAY) {
@@ -312,7 +307,7 @@ static __eglMustCastToProperFunctionPointerType FindBuiltinWrapper(const char* p
     return nullptr;
 }
 
-__eglMustCastToProperFunctionPointerType EglGetProcAddressImpl(const char *procname)
+__eglMustCastToProperFunctionPointerType EglGetProcAddressImpl(const char* procname)
 {
     ClearError();
     WLOGD("");
@@ -326,12 +321,12 @@ __eglMustCastToProperFunctionPointerType EglGetProcAddressImpl(const char *procn
     }
 
     EglWrapperLoader& loader(EglWrapperLoader::GetInstance());
-    void *func = loader.GetProcAddrFromDriver(procname);
+    void* func = loader.GetProcAddrFromDriver(procname);
 
     if (!func) {
         EglWrapperDispatchTablePtr table = &gWrapperHook;
         if (table->isLoad && table->egl.eglGetProcAddress) {
-            func = reinterpret_cast<void *>(table->egl.eglGetProcAddress(procname));
+            func = reinterpret_cast<void*>(table->egl.eglGetProcAddress(procname));
         }
     }
 
@@ -343,13 +338,13 @@ __eglMustCastToProperFunctionPointerType EglGetProcAddressImpl(const char *procn
     return nullptr;
 }
 
-EGLBoolean EglInitializeImpl(EGLDisplay dpy, EGLint *major, EGLint *minor)
+EGLBoolean EglInitializeImpl(EGLDisplay dpy, EGLint* major, EGLint* minor)
 {
     WLOGD("");
 #if USE_APS_IGAMESERVICE_FUNC
     OHOS::GameService::EglSliceReport::GetInstance().InitSliceReport();
 #endif
-    EglWrapperDisplay *display = EglWrapperDisplay::GetWrapperDisplay(dpy);
+    EglWrapperDisplay* display = EglWrapperDisplay::GetWrapperDisplay(dpy);
     if (!display) {
         WLOGE("EGLDislay is invalid.");
         ThreadPrivateDataCtl::SetError(EGL_BAD_DISPLAY);
@@ -359,12 +354,11 @@ EGLBoolean EglInitializeImpl(EGLDisplay dpy, EGLint *major, EGLint *minor)
     return display->Init(major, minor);
 }
 
-EGLBoolean EglMakeCurrentImpl(EGLDisplay dpy, EGLSurface draw,
-    EGLSurface read, EGLContext ctx)
+EGLBoolean EglMakeCurrentImpl(EGLDisplay dpy, EGLSurface draw, EGLSurface read, EGLContext ctx)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -372,12 +366,11 @@ EGLBoolean EglMakeCurrentImpl(EGLDisplay dpy, EGLSurface draw,
     return display->MakeCurrent(draw, read, ctx);
 }
 
-EGLBoolean EglQueryContextImpl(EGLDisplay dpy, EGLContext ctx,
-    EGLint attribute, EGLint *value)
+EGLBoolean EglQueryContextImpl(EGLDisplay dpy, EGLContext ctx, EGLint attribute, EGLint* value)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -391,13 +384,13 @@ EGLBoolean EglQueryContextImpl(EGLDisplay dpy, EGLContext ctx,
     return display->QueryContext(ctx, attribute, value);
 }
 
-const char *EglQueryStringImpl(EGLDisplay dpy, EGLint name)
+const char* EglQueryStringImpl(EGLDisplay dpy, EGLint name)
 {
     ClearError();
 #ifdef IS_EMULATOR
     EGLDisplay actualDpy = EGL_NO_DISPLAY;
     if (dpy != EGL_NO_DISPLAY) {
-        EglWrapperDisplay *display = ValidateDisplay(dpy);
+        EglWrapperDisplay* display = ValidateDisplay(dpy);
         if (!display) {
             return nullptr;
         }
@@ -411,7 +404,7 @@ const char *EglQueryStringImpl(EGLDisplay dpy, EGLint name)
     }
     return nullptr;
 #else
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return nullptr;
     }
@@ -431,12 +424,11 @@ const char *EglQueryStringImpl(EGLDisplay dpy, EGLint name)
 #endif // IS_EMULATOR
 }
 
-EGLBoolean EglQuerySurfaceImpl(EGLDisplay dpy, EGLSurface surf,
-    EGLint attribute, EGLint* value)
+EGLBoolean EglQuerySurfaceImpl(EGLDisplay dpy, EGLSurface surf, EGLint attribute, EGLint* value)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -458,7 +450,7 @@ EGLBoolean EglSwapBuffersImpl(EGLDisplay dpy, EGLSurface surf)
     OHOS::GameService::EglSliceReport::GetInstance().AddGraphicCount();
     OHOS::Rosen::ApsGameFpsController::GetInstance().PowerCtrllofEglswapbuffer();
 #endif
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -470,7 +462,7 @@ EGLBoolean EglTerminateImpl(EGLDisplay dpy)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -510,7 +502,7 @@ EGLBoolean EglBindTexImageImpl(EGLDisplay dpy, EGLSurface surf, EGLint buffer)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -522,7 +514,7 @@ EGLBoolean EglReleaseTexImageImpl(EGLDisplay dpy, EGLSurface surf, EGLint buffer
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -530,12 +522,11 @@ EGLBoolean EglReleaseTexImageImpl(EGLDisplay dpy, EGLSurface surf, EGLint buffer
     return display->ReleaseTexImage(surf, buffer);
 }
 
-EGLBoolean EglSurfaceAttribImpl(EGLDisplay dpy, EGLSurface surf,
-    EGLint attribute, EGLint value)
+EGLBoolean EglSurfaceAttribImpl(EGLDisplay dpy, EGLSurface surf, EGLint attribute, EGLint value)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -547,7 +538,7 @@ EGLBoolean EglSwapIntervalImpl(EGLDisplay dpy, EGLint interval)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -591,13 +582,12 @@ EGLBoolean EglQueryAPIImpl(void)
     return EGL_OPENGL_ES_API;
 }
 
-EGLSurface EglCreatePbufferFromClientBufferImpl(EGLDisplay dpy,
-    EGLenum buftype, EGLClientBuffer buffer,
-    EGLConfig config, const EGLint *attribList)
+EGLSurface EglCreatePbufferFromClientBufferImpl(
+    EGLDisplay dpy, EGLenum buftype, EGLClientBuffer buffer, EGLConfig config, const EGLint* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_SURFACE;
     }
@@ -641,11 +631,11 @@ EGLContext EglGetCurrentContextImpl(void)
     return ctx;
 }
 
-EGLSync EglCreateSyncImpl(EGLDisplay dpy, EGLenum type, const EGLAttrib *attribList)
+EGLSync EglCreateSyncImpl(EGLDisplay dpy, EGLenum type, const EGLAttrib* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_SYNC;
     }
@@ -665,7 +655,7 @@ EGLBoolean EglDestroySyncImpl(EGLDisplay dpy, EGLSync sync)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -681,12 +671,11 @@ EGLBoolean EglDestroySyncImpl(EGLDisplay dpy, EGLSync sync)
     return ret;
 }
 
-EGLint EglClientWaitSyncImpl(EGLDisplay dpy, EGLSync sync,
-    EGLint flags, EGLTimeKHR timeout)
+EGLint EglClientWaitSyncImpl(EGLDisplay dpy, EGLSync sync, EGLint flags, EGLTimeKHR timeout)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -694,8 +683,7 @@ EGLint EglClientWaitSyncImpl(EGLDisplay dpy, EGLSync sync,
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglClientWaitSync) {
-        ret = table->egl.eglClientWaitSync(display->GetEglDisplay(),
-            sync, flags, timeout);
+        ret = table->egl.eglClientWaitSync(display->GetEglDisplay(), sync, flags, timeout);
     } else {
         WLOGE("eglClientWaitSync is not found.");
     }
@@ -703,12 +691,11 @@ EGLint EglClientWaitSyncImpl(EGLDisplay dpy, EGLSync sync,
     return ret;
 }
 
-EGLBoolean EglGetSyncAttribImpl(EGLDisplay dpy, EGLSync sync,
-    EGLint attribute, EGLAttrib *value)
+EGLBoolean EglGetSyncAttribImpl(EGLDisplay dpy, EGLSync sync, EGLint attribute, EGLAttrib* value)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -722,8 +709,7 @@ EGLBoolean EglGetSyncAttribImpl(EGLDisplay dpy, EGLSync sync,
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglGetSyncAttrib) {
-        ret = table->egl.eglGetSyncAttrib(display->GetEglDisplay(),
-            sync, attribute, value);
+        ret = table->egl.eglGetSyncAttrib(display->GetEglDisplay(), sync, attribute, value);
     } else {
         WLOGE("eglGetSyncAttrib is not found.");
     }
@@ -731,12 +717,12 @@ EGLBoolean EglGetSyncAttribImpl(EGLDisplay dpy, EGLSync sync,
     return ret;
 }
 
-EGLImage EglCreateImageImpl(EGLDisplay dpy, EGLContext ctx,
-    EGLenum target, EGLClientBuffer buffer, const EGLAttrib *attribList)
+EGLImage EglCreateImageImpl(
+    EGLDisplay dpy, EGLContext ctx, EGLenum target, EGLClientBuffer buffer, const EGLAttrib* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_IMAGE;
     }
@@ -748,7 +734,7 @@ EGLBoolean EglDestroyImageImpl(EGLDisplay dpy, EGLImage img)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -756,20 +742,18 @@ EGLBoolean EglDestroyImageImpl(EGLDisplay dpy, EGLImage img)
     return display->DestroyImage(img);
 }
 
-EGLDisplay EglGetPlatformDisplayImpl(EGLenum platform,
-    void *nativeDisplay, const EGLAttrib *attribList)
+EGLDisplay EglGetPlatformDisplayImpl(EGLenum platform, void* nativeDisplay, const EGLAttrib* attribList)
 {
     ClearError();
-    return EglGetPlatformDisplayInternal(platform,
-        static_cast<EGLNativeDisplayType>(nativeDisplay), attribList);
+    return EglGetPlatformDisplayInternal(platform, static_cast<EGLNativeDisplayType>(nativeDisplay), attribList);
 }
 
-EGLSurface EglCreatePlatformWindowSurfaceImpl(EGLDisplay dpy,
-    EGLConfig config, void *nativeWindow, const EGLAttrib *attribList)
+EGLSurface EglCreatePlatformWindowSurfaceImpl(
+    EGLDisplay dpy, EGLConfig config, void* nativeWindow, const EGLAttrib* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_SURFACE;
     }
@@ -777,13 +761,12 @@ EGLSurface EglCreatePlatformWindowSurfaceImpl(EGLDisplay dpy,
     return display->CreatePlatformWindowSurface(config, nativeWindow, attribList);
 }
 
-
-EGLSurface EglCreatePlatformPixmapSurfaceImpl(EGLDisplay dpy,
-    EGLConfig config, void *nativePixmap, const EGLAttrib *attribList)
+EGLSurface EglCreatePlatformPixmapSurfaceImpl(
+    EGLDisplay dpy, EGLConfig config, void* nativePixmap, const EGLAttrib* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_SURFACE;
     }
@@ -795,7 +778,7 @@ EGLBoolean EglWaitSyncImpl(EGLDisplay dpy, EGLSync sync, EGLint flags)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -811,12 +794,11 @@ EGLBoolean EglWaitSyncImpl(EGLDisplay dpy, EGLSync sync, EGLint flags)
     return ret;
 }
 
-EGLBoolean EglLockSurfaceKHRImpl(EGLDisplay dpy, EGLSurface surf,
-    const EGLint *attribList)
+EGLBoolean EglLockSurfaceKHRImpl(EGLDisplay dpy, EGLSurface surf, const EGLint* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -828,7 +810,7 @@ EGLBoolean EglUnlockSurfaceKHRImpl(EGLDisplay dpy, EGLSurface surf)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -836,12 +818,12 @@ EGLBoolean EglUnlockSurfaceKHRImpl(EGLDisplay dpy, EGLSurface surf)
     return display->UnlockSurfaceKHR(surf);
 }
 
-EGLImageKHR EglCreateImageKHRImpl(EGLDisplay dpy, EGLContext ctx,
-    EGLenum target, EGLClientBuffer buffer, const EGLint *attribList)
+EGLImageKHR EglCreateImageKHRImpl(
+    EGLDisplay dpy, EGLContext ctx, EGLenum target, EGLClientBuffer buffer, const EGLint* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_IMAGE_KHR;
     }
@@ -853,7 +835,7 @@ EGLBoolean EglDestroyImageKHRImpl(EGLDisplay dpy, EGLImageKHR img)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -865,7 +847,7 @@ EGLSyncKHR EglCreateSyncKHRImpl(EGLDisplay dpy, EGLenum type, const EGLint* attr
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_SYNC_KHR;
     }
@@ -885,7 +867,7 @@ EGLBoolean EglDestroySyncKHRImpl(EGLDisplay dpy, EGLSyncKHR sync)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -901,12 +883,11 @@ EGLBoolean EglDestroySyncKHRImpl(EGLDisplay dpy, EGLSyncKHR sync)
     return ret;
 }
 
-EGLint EglClientWaitSyncKHRImpl(EGLDisplay dpy, EGLSyncKHR sync,
-    EGLint flags, EGLTimeKHR timeout)
+EGLint EglClientWaitSyncKHRImpl(EGLDisplay dpy, EGLSyncKHR sync, EGLint flags, EGLTimeKHR timeout)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -914,8 +895,7 @@ EGLint EglClientWaitSyncKHRImpl(EGLDisplay dpy, EGLSyncKHR sync,
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglClientWaitSyncKHR) {
-        ret = table->egl.eglClientWaitSyncKHR(display->GetEglDisplay(),
-            sync, flags, timeout);
+        ret = table->egl.eglClientWaitSyncKHR(display->GetEglDisplay(), sync, flags, timeout);
     } else {
         WLOGE("eglClientWaitSyncKHR is not found.");
     }
@@ -923,12 +903,11 @@ EGLint EglClientWaitSyncKHRImpl(EGLDisplay dpy, EGLSyncKHR sync,
     return ret;
 }
 
-EGLBoolean EglGetSyncAttribKHRImpl(EGLDisplay dpy, EGLSyncKHR sync,
-    EGLint attribute, EGLint *value)
+EGLBoolean EglGetSyncAttribKHRImpl(EGLDisplay dpy, EGLSyncKHR sync, EGLint attribute, EGLint* value)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -942,8 +921,7 @@ EGLBoolean EglGetSyncAttribKHRImpl(EGLDisplay dpy, EGLSyncKHR sync,
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglGetSyncAttribKHR) {
-        ret = table->egl.eglGetSyncAttribKHR(display->GetEglDisplay(),
-            sync, attribute, value);
+        ret = table->egl.eglGetSyncAttribKHR(display->GetEglDisplay(), sync, attribute, value);
     } else {
         WLOGE("eglGetSyncAttribKHR is not found.");
     }
@@ -955,7 +933,7 @@ EGLBoolean EglSignalSyncKHRImpl(EGLDisplay dpy, EGLSyncKHR sync, EGLenum mode)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -971,11 +949,11 @@ EGLBoolean EglSignalSyncKHRImpl(EGLDisplay dpy, EGLSyncKHR sync, EGLenum mode)
     return ret;
 }
 
-EGLStreamKHR EglCreateStreamKHRImpl(EGLDisplay dpy, const EGLint *attribList)
+EGLStreamKHR EglCreateStreamKHRImpl(EGLDisplay dpy, const EGLint* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_STREAM_KHR;
     }
@@ -995,7 +973,7 @@ EGLBoolean EglDestroyStreamKHRImpl(EGLDisplay dpy, EGLStreamKHR stream)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1011,12 +989,11 @@ EGLBoolean EglDestroyStreamKHRImpl(EGLDisplay dpy, EGLStreamKHR stream)
     return ret;
 }
 
-EGLBoolean EglStreamAttribKHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
-    EGLenum attribute, EGLint value)
+EGLBoolean EglStreamAttribKHRImpl(EGLDisplay dpy, EGLStreamKHR stream, EGLenum attribute, EGLint value)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1024,8 +1001,7 @@ EGLBoolean EglStreamAttribKHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglStreamAttribKHR) {
-        ret = table->egl.eglStreamAttribKHR(display->GetEglDisplay(),
-            stream, attribute, value);
+        ret = table->egl.eglStreamAttribKHR(display->GetEglDisplay(), stream, attribute, value);
     } else {
         WLOGE("eglStreamAttribKHR is not found.");
     }
@@ -1033,12 +1009,11 @@ EGLBoolean EglStreamAttribKHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
     return ret;
 }
 
-EGLBoolean EglQueryStreamKHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
-    EGLenum attribute, EGLint *value)
+EGLBoolean EglQueryStreamKHRImpl(EGLDisplay dpy, EGLStreamKHR stream, EGLenum attribute, EGLint* value)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1052,8 +1027,7 @@ EGLBoolean EglQueryStreamKHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglQueryStreamKHR) {
-        ret = table->egl.eglQueryStreamKHR(display->GetEglDisplay(),
-            stream, attribute, value);
+        ret = table->egl.eglQueryStreamKHR(display->GetEglDisplay(), stream, attribute, value);
     } else {
         WLOGE("eglQueryStreamKHR is not found.");
     }
@@ -1061,12 +1035,11 @@ EGLBoolean EglQueryStreamKHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
     return ret;
 }
 
-EGLBoolean EglQueryStreamu64KHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
-    EGLenum attribute, EGLuint64KHR *value)
+EGLBoolean EglQueryStreamu64KHRImpl(EGLDisplay dpy, EGLStreamKHR stream, EGLenum attribute, EGLuint64KHR* value)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1080,8 +1053,7 @@ EGLBoolean EglQueryStreamu64KHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglQueryStreamu64KHR) {
-        ret = table->egl.eglQueryStreamu64KHR(display->GetEglDisplay(),
-            stream, attribute, value);
+        ret = table->egl.eglQueryStreamu64KHR(display->GetEglDisplay(), stream, attribute, value);
     } else {
         WLOGE("eglQueryStreamu64KHR is not found.");
     }
@@ -1089,12 +1061,11 @@ EGLBoolean EglQueryStreamu64KHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
     return ret;
 }
 
-EGLBoolean EglStreamConsumerGLTextureExternalKHRImpl(EGLDisplay dpy,
-    EGLStreamKHR stream)
+EGLBoolean EglStreamConsumerGLTextureExternalKHRImpl(EGLDisplay dpy, EGLStreamKHR stream)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1102,8 +1073,7 @@ EGLBoolean EglStreamConsumerGLTextureExternalKHRImpl(EGLDisplay dpy,
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglStreamConsumerGLTextureExternalKHR) {
-        ret = table->egl.eglStreamConsumerGLTextureExternalKHR(
-            display->GetEglDisplay(), stream);
+        ret = table->egl.eglStreamConsumerGLTextureExternalKHR(display->GetEglDisplay(), stream);
     } else {
         WLOGE("eglStreamConsumerGLTextureExternalKHR is not found.");
     }
@@ -1115,7 +1085,7 @@ EGLBoolean EglStreamConsumerAcquireKHRImpl(EGLDisplay dpy, EGLStreamKHR stream)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1123,8 +1093,7 @@ EGLBoolean EglStreamConsumerAcquireKHRImpl(EGLDisplay dpy, EGLStreamKHR stream)
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglStreamConsumerAcquireKHR) {
-        ret = table->egl.eglStreamConsumerAcquireKHR(
-            display->GetEglDisplay(), stream);
+        ret = table->egl.eglStreamConsumerAcquireKHR(display->GetEglDisplay(), stream);
     } else {
         WLOGE("eglStreamConsumerAcquireKHR is not found.");
     }
@@ -1136,7 +1105,7 @@ EGLBoolean EglStreamConsumerReleaseKHRImpl(EGLDisplay dpy, EGLStreamKHR stream)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1144,8 +1113,7 @@ EGLBoolean EglStreamConsumerReleaseKHRImpl(EGLDisplay dpy, EGLStreamKHR stream)
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglStreamConsumerReleaseKHR) {
-        ret = table->egl.eglStreamConsumerReleaseKHR(
-            display->GetEglDisplay(), stream);
+        ret = table->egl.eglStreamConsumerReleaseKHR(display->GetEglDisplay(), stream);
     } else {
         WLOGE("eglStreamConsumerReleaseKHR is not found.");
     }
@@ -1153,12 +1121,12 @@ EGLBoolean EglStreamConsumerReleaseKHRImpl(EGLDisplay dpy, EGLStreamKHR stream)
     return ret;
 }
 
-EGLSurface EglCreateStreamProducerSurfaceKHRImpl(EGLDisplay dpy, EGLConfig config,
-    EGLStreamKHR stream, const EGLint *attribList)
+EGLSurface EglCreateStreamProducerSurfaceKHRImpl(
+    EGLDisplay dpy, EGLConfig config, EGLStreamKHR stream, const EGLint* attribList)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_SURFACE;
     }
@@ -1166,12 +1134,11 @@ EGLSurface EglCreateStreamProducerSurfaceKHRImpl(EGLDisplay dpy, EGLConfig confi
     return display->CreateStreamProducerSurfaceKHR(config, stream, attribList);
 }
 
-EGLBoolean EglQueryStreamTimeKHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
-    EGLenum attribute, EGLTimeKHR *value)
+EGLBoolean EglQueryStreamTimeKHRImpl(EGLDisplay dpy, EGLStreamKHR stream, EGLenum attribute, EGLTimeKHR* value)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1185,8 +1152,7 @@ EGLBoolean EglQueryStreamTimeKHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
     EGLBoolean ret = EGL_FALSE;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglQueryStreamTimeKHR) {
-        ret = table->egl.eglQueryStreamTimeKHR(display->GetEglDisplay(),
-            stream, attribute, value);
+        ret = table->egl.eglQueryStreamTimeKHR(display->GetEglDisplay(), stream, attribute, value);
     } else {
         WLOGE("eglQueryStreamTimeKHR is not found.");
     }
@@ -1194,11 +1160,10 @@ EGLBoolean EglQueryStreamTimeKHRImpl(EGLDisplay dpy, EGLStreamKHR stream,
     return ret;
 }
 
-EGLNativeFileDescriptorKHR EglGetStreamFileDescriptorKHRImpl(
-    EGLDisplay dpy, EGLStreamKHR stream)
+EGLNativeFileDescriptorKHR EglGetStreamFileDescriptorKHRImpl(EGLDisplay dpy, EGLStreamKHR stream)
 {
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_FILE_DESCRIPTOR_KHR;
     }
@@ -1206,8 +1171,7 @@ EGLNativeFileDescriptorKHR EglGetStreamFileDescriptorKHRImpl(
     EGLNativeFileDescriptorKHR ret = EGL_NO_FILE_DESCRIPTOR_KHR;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglGetStreamFileDescriptorKHR) {
-        ret = table->egl.eglGetStreamFileDescriptorKHR(
-            display->GetEglDisplay(), stream);
+        ret = table->egl.eglGetStreamFileDescriptorKHR(display->GetEglDisplay(), stream);
     } else {
         WLOGE("eglGetStreamFileDescriptorKHR is not found.");
     }
@@ -1215,12 +1179,11 @@ EGLNativeFileDescriptorKHR EglGetStreamFileDescriptorKHRImpl(
     return ret;
 }
 
-EGLStreamKHR EglCreateStreamFromFileDescriptorKHRImpl(
-    EGLDisplay dpy, EGLNativeFileDescriptorKHR fd)
+EGLStreamKHR EglCreateStreamFromFileDescriptorKHRImpl(EGLDisplay dpy, EGLNativeFileDescriptorKHR fd)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_NO_STREAM_KHR;
     }
@@ -1228,8 +1191,7 @@ EGLStreamKHR EglCreateStreamFromFileDescriptorKHRImpl(
     EGLStreamKHR ret = EGL_NO_STREAM_KHR;
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglCreateStreamFromFileDescriptorKHR) {
-        ret = table->egl.eglCreateStreamFromFileDescriptorKHR(
-            display->GetEglDisplay(), fd);
+        ret = table->egl.eglCreateStreamFromFileDescriptorKHR(display->GetEglDisplay(), fd);
     } else {
         WLOGE("eglCreateStreamFromFileDescriptorKHR is not found.");
     }
@@ -1241,7 +1203,7 @@ EGLBoolean EglWaitSyncKHRImpl(EGLDisplay dpy, EGLSyncKHR sync, EGLint flags)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1257,8 +1219,7 @@ EGLBoolean EglWaitSyncKHRImpl(EGLDisplay dpy, EGLSyncKHR sync, EGLint flags)
     return ret;
 }
 
-EGLDisplay EglGetPlatformDisplayEXTImpl(EGLenum platform,
-    void *nativeDisplay, const EGLint *attribList)
+EGLDisplay EglGetPlatformDisplayEXTImpl(EGLenum platform, void* nativeDisplay, const EGLint* attribList)
 {
     WLOGD("");
     if (nativeDisplay != EGL_DEFAULT_DISPLAY) {
@@ -1276,12 +1237,11 @@ EGLDisplay EglGetPlatformDisplayEXTImpl(EGLenum platform,
     return EglWrapperDisplay::GetEglDisplayExt(platform, nativeDisplay, attribList);
 }
 
-EGLBoolean EglSwapBuffersWithDamageKHRImpl(EGLDisplay dpy, EGLSurface draw,
-    EGLint *rects, EGLint nRects)
+EGLBoolean EglSwapBuffersWithDamageKHRImpl(EGLDisplay dpy, EGLSurface draw, EGLint* rects, EGLint nRects)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1289,12 +1249,11 @@ EGLBoolean EglSwapBuffersWithDamageKHRImpl(EGLDisplay dpy, EGLSurface draw,
     return display->SwapBuffersWithDamageKHR(draw, rects, nRects);
 }
 
-EGLBoolean EglSetDamageRegionKHRImpl(EGLDisplay dpy, EGLSurface surf,
-    EGLint *rects, EGLint nRects)
+EGLBoolean EglSetDamageRegionKHRImpl(EGLDisplay dpy, EGLSurface surf, EGLint* rects, EGLint nRects)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1306,7 +1265,7 @@ EGLint EglDupNativeFenceFDANDROIDImpl(EGLDisplay dpy, EGLSyncKHR sync)
 {
     ClearError();
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1323,15 +1282,15 @@ EGLint EglDupNativeFenceFDANDROIDImpl(EGLDisplay dpy, EGLSyncKHR sync)
 void EglSetBlobCacheFuncsANDROIDImpl(EGLDisplay dpy, EGLSetBlobFuncANDROID set, EGLGetBlobFuncANDROID get)
 {
     WLOGD("");
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return;
     }
 
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglSetBlobCacheFuncsANDROID) {
-        table->egl.eglSetBlobCacheFuncsANDROID(display->GetEglDisplay(),
-                                               BlobCache::SetBlobFunc, BlobCache::GetBlobFunc);
+        table->egl.eglSetBlobCacheFuncsANDROID(
+            display->GetEglDisplay(), BlobCache::SetBlobFunc, BlobCache::GetBlobFunc);
     } else {
         WLOGE("EglSetBlobCacheFuncsANDROIDImpl platform is not found.");
     }
@@ -1340,7 +1299,7 @@ void EglSetBlobCacheFuncsANDROIDImpl(EGLDisplay dpy, EGLSetBlobFuncANDROID set, 
 EGLBoolean EglGetCompositorTimingSupportedANDROIDImpl(EGLDisplay dpy, EGLSurface surface, EGLint name)
 {
     ClearError();
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1350,7 +1309,7 @@ EGLBoolean EglGetCompositorTimingSupportedANDROIDImpl(EGLDisplay dpy, EGLSurface
 EGLBoolean EglGetFrameTimestampSupportedANDROIDImpl(EGLDisplay dpy, EGLSurface surface, EGLint timestamp)
 {
     ClearError();
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
@@ -1360,46 +1319,46 @@ EGLBoolean EglGetFrameTimestampSupportedANDROIDImpl(EGLDisplay dpy, EGLSurface s
 EGLBoolean EglPresentationTimeANDROIDImpl(EGLDisplay dpy, EGLSurface surface, EGLnsecsANDROID time)
 {
     ClearError();
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
     return display->PresentationTimeANDROID(surface, time);
 }
 
-EGLSurface EglCreatePlatformWindowSurfaceEXTImpl(EGLDisplay dpy, EGLConfig config, void *nativeWindow,
-    const EGLint *attribList)
+EGLSurface EglCreatePlatformWindowSurfaceEXTImpl(
+    EGLDisplay dpy, EGLConfig config, void* nativeWindow, const EGLint* attribList)
 {
     ClearError();
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
     return display->CreatePlatformWindowSurfaceEXT(config, nativeWindow, attribList);
 }
 
-EGLSurface EglCreatePlatformPixmapSurfaceEXTImpl(EGLDisplay dpy, EGLConfig config, void *nativePixmap,
-    const EGLint *attribList)
+EGLSurface EglCreatePlatformPixmapSurfaceEXTImpl(
+    EGLDisplay dpy, EGLConfig config, void* nativePixmap, const EGLint* attribList)
 {
     ClearError();
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
     return display->CreatePlatformPixmapSurfaceEXT(config, nativePixmap, attribList);
 }
 
-EGLBoolean EglSwapBuffersWithDamageEXTImpl(EGLDisplay dpy, EGLSurface surface, const EGLint *rects, EGLint nRects)
+EGLBoolean EglSwapBuffersWithDamageEXTImpl(EGLDisplay dpy, EGLSurface surface, const EGLint* rects, EGLint nRects)
 {
     ClearError();
-    EglWrapperDisplay *display = ValidateDisplay(dpy);
+    EglWrapperDisplay* display = ValidateDisplay(dpy);
     if (!display) {
         return EGL_FALSE;
     }
     return display->SwapBuffersWithDamageEXT(surface, rects, nRects);
 }
 
-EGLClientBuffer EglGetNativeClientBufferANDROIDImpl(const struct AHardwareBuffer *buffer)
+EGLClientBuffer EglGetNativeClientBufferANDROIDImpl(const struct AHardwareBuffer* buffer)
 {
     ClearError();
     if (buffer == nullptr) {
@@ -1408,8 +1367,8 @@ EGLClientBuffer EglGetNativeClientBufferANDROIDImpl(const struct AHardwareBuffer
         return nullptr;
     }
 
-    auto nativeWindowBuffer = CreateNativeWindowBufferFromNativeBuffer(reinterpret_cast<OH_NativeBuffer*>(
-        const_cast<AHardwareBuffer*>(buffer)));
+    auto nativeWindowBuffer = CreateNativeWindowBufferFromNativeBuffer(
+        reinterpret_cast<OH_NativeBuffer*>(const_cast<AHardwareBuffer*>(buffer)));
     if (nativeWindowBuffer == nullptr) {
         WLOGE("EglGetNativeClientBufferANDROIDImpl nativeWindowBuffer is nullptr.");
     }
@@ -1528,7 +1487,7 @@ static const std::map<std::string, EglWrapperFuncPointer> gEglWrapperMap = {
     { "eglGetNativeClientBufferANDROID", (EglWrapperFuncPointer)&EglGetNativeClientBufferANDROIDImpl },
 };
 
-EglWrapperFuncPointer FindEglWrapperApi(const std::string &name)
+EglWrapperFuncPointer FindEglWrapperApi(const std::string& name)
 {
     if (gEglWrapperMap.find(name) != gEglWrapperMap.end()) {
         return gEglWrapperMap.at(name);
@@ -1538,7 +1497,7 @@ EglWrapperFuncPointer FindEglWrapperApi(const std::string &name)
     return nullptr;
 }
 
-bool CheckEglWrapperApi(const std::string &name)
+bool CheckEglWrapperApi(const std::string& name)
 {
     if (gEglWrapperMap.find(name) != gEglWrapperMap.end()) {
         return true;

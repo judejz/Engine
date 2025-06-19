@@ -64,7 +64,7 @@ HWTEST_F(ImagePackerTest, StartPacking001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePackerTest: StartPacking001 start";
     ImagePacker pack;
-    uint8_t *outputData = nullptr;
+    uint8_t* outputData = nullptr;
     uint32_t maxSize = 0;
     const PackOption option;
     uint32_t startpc = pack.StartPacking(outputData, maxSize, option);
@@ -81,7 +81,7 @@ HWTEST_F(ImagePackerTest, StartPacking002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePackerTest: StartPacking002 start";
     ImagePacker pack;
-    uint8_t *outputData = nullptr;
+    uint8_t* outputData = nullptr;
     uint32_t maxSize = 0;
     PackOption option;
     option.format = "image/jpeg";
@@ -102,7 +102,7 @@ HWTEST_F(ImagePackerTest, StartPacking003, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImagePackerTest: StartPacking003 start";
     ImagePacker pack;
     int64_t bufferSize = BUFFER_SIZE;
-    uint8_t *outputData = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* outputData = static_cast<uint8_t*>(malloc(bufferSize));
     uint32_t maxSize = 0;
     PackOption option;
     option.format = "image/jpeg";
@@ -195,7 +195,7 @@ HWTEST_F(ImagePackerTest, StartPacking008, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePackerTest: StartPacking008 start";
     ImagePacker pack;
-    std::ostream &outputStream = std::cout;
+    std::ostream& outputStream = std::cout;
     const PackOption option;
     uint32_t ret = pack.StartPacking(outputStream, option);
     ASSERT_NE(ret, OHOS::Media::SUCCESS);
@@ -211,7 +211,7 @@ HWTEST_F(ImagePackerTest, StartPacking009, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePackerTest: StartPacking009 start";
     ImagePacker pack;
-    std::ostream &outputStream = std::cout;
+    std::ostream& outputStream = std::cout;
     PackOption option;
     option.format = "image/jpeg";
     option.quality = NUM_100;
@@ -230,7 +230,7 @@ HWTEST_F(ImagePackerTest, StartPacking010, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePackerTest: StartPacking010 start";
     ImagePacker pack;
-    uint8_t *outPut = nullptr;
+    uint8_t* outPut = nullptr;
     PackOption option;
     option.format = "";
     option.quality = NUM_100;
@@ -380,7 +380,7 @@ HWTEST_F(ImagePackerTest, StartPacking013, TestSize.Level3)
     ASSERT_EQ(retAddimgae, OHOS::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
     ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
-    fileDestJpg.write(reinterpret_cast<char *>(outputData.data()), fileSize);
+    fileDestJpg.write(reinterpret_cast<char*>(outputData.data()), fileSize);
     ASSERT_FALSE(fileDestJpg.bad());
     fileDestJpg.close();
 
@@ -532,7 +532,7 @@ HWTEST_F(ImagePackerTest, StartPacking017, TestSize.Level3)
     ASSERT_EQ(retAddimgae, OHOS::Media::SUCCESS);
     uint32_t retFinalizePacking = pack.FinalizePacking();
     ASSERT_EQ(retFinalizePacking, OHOS::Media::SUCCESS);
-    fileDestJpg.write(reinterpret_cast<char *>(outputData.data()), MAX_IMAGE_SIZE);
+    fileDestJpg.write(reinterpret_cast<char*>(outputData.data()), MAX_IMAGE_SIZE);
     ASSERT_FALSE(fileDestJpg.bad());
     fileDestJpg.close();
 

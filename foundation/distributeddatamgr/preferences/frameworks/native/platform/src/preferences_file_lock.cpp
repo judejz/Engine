@@ -45,7 +45,7 @@ std::shared_ptr<std::mutex> PreferencesLockManager::Get(const std::string fileNa
 #if !defined(WINDOWS_PLATFORM)
 static const std::chrono::microseconds WAIT_CONNECT_TIMEOUT(20);
 static const int ATTEMPTS = 5;
-PreferencesFileLock::PreferencesFileLock(const std::string &path, const std::string &dataGroupId)
+PreferencesFileLock::PreferencesFileLock(const std::string& path, const std::string& dataGroupId)
     : inProcessMutex_(PreferencesLockManager::Get(path))
 {
     inProcessMutex_->lock();
@@ -93,15 +93,13 @@ PreferencesFileLock::~PreferencesFileLock()
 
 #else
 
-PreferencesFileLock::PreferencesFileLock(const std::string &path, const std::string &dataGroupId)
+PreferencesFileLock::PreferencesFileLock(const std::string& path, const std::string& dataGroupId)
 {
     fd_ = -1;
     inProcessMutex_.reset();
 }
 
-PreferencesFileLock::~PreferencesFileLock()
-{
-}
+PreferencesFileLock::~PreferencesFileLock() {}
 
 #endif
 } // End of namespace NativePreferences

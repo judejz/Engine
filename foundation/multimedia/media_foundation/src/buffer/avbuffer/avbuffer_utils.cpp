@@ -21,7 +21,7 @@
 namespace {
 using namespace OHOS;
 using namespace OHOS::Media;
-bool WriteSurfaceBufferConfig(MessageParcel &parcel, const BufferRequestConfig &config)
+bool WriteSurfaceBufferConfig(MessageParcel& parcel, const BufferRequestConfig& config)
 {
 #ifdef MEDIA_OHOS
     return parcel.WriteInt32(config.width) && parcel.WriteInt32(config.height) &&
@@ -34,7 +34,7 @@ bool WriteSurfaceBufferConfig(MessageParcel &parcel, const BufferRequestConfig &
 #endif
 }
 
-void ReadSurfaceBufferConfig(MessageParcel &parcel, BufferRequestConfig &config)
+void ReadSurfaceBufferConfig(MessageParcel& parcel, BufferRequestConfig& config)
 {
 #ifdef MEDIA_OHOS
     config.width = parcel.ReadInt32();
@@ -50,7 +50,7 @@ void ReadSurfaceBufferConfig(MessageParcel &parcel, BufferRequestConfig &config)
 } // namespace
 namespace OHOS {
 namespace Media {
-bool MarshallingConfig(MessageParcel &parcel, const AVBufferConfig &config)
+bool MarshallingConfig(MessageParcel& parcel, const AVBufferConfig& config)
 {
 #ifdef MEDIA_OHOS
     MessageParcel configParcel;
@@ -68,7 +68,7 @@ bool MarshallingConfig(MessageParcel &parcel, const AVBufferConfig &config)
 #endif
 }
 
-bool UnmarshallingConfig(MessageParcel &parcel, AVBufferConfig &config)
+bool UnmarshallingConfig(MessageParcel& parcel, AVBufferConfig& config)
 {
 #ifdef MEDIA_OHOS
     config.size = static_cast<int32_t>(parcel.ReadUint32());

@@ -19,12 +19,12 @@ namespace OHOS {
 namespace Rosen {
 namespace AdapterTextEngine {
 std::shared_ptr<OHOS::Rosen::AdapterTextEngine::FontCollection> Convert(
-    const std::shared_ptr<OHOS::Rosen::FontCollection> &fontCollection)
+    const std::shared_ptr<OHOS::Rosen::FontCollection>& fontCollection)
 {
     return std::static_pointer_cast<OHOS::Rosen::AdapterTextEngine::FontCollection>(fontCollection);
 }
 
-TextEngine::TypographyStyle Convert(const TypographyStyle &style)
+TextEngine::TypographyStyle Convert(const TypographyStyle& style)
 {
     TextEngine::TypographyStyle ys = {
         .fontWeight = Convert(style.fontWeight),
@@ -61,12 +61,12 @@ TextEngine::TypographyStyle Convert(const TypographyStyle &style)
     return ys;
 }
 
-TextEngine::TextStyle Convert(const TextStyle &style)
+TextEngine::TextStyle Convert(const TextStyle& style)
 {
-    auto color = SkColorSetARGB(
-        style.color.GetAlpha(), style.color.GetRed(), style.color.GetGreen(), style.color.GetBlue());
-    auto decorationColor = SkColorSetARGB(style.decorationColor.GetAlpha(),
-        style.decorationColor.GetRed(), style.decorationColor.GetGreen(), style.decorationColor.GetBlue());
+    auto color =
+        SkColorSetARGB(style.color.GetAlpha(), style.color.GetRed(), style.color.GetGreen(), style.color.GetBlue());
+    auto decorationColor = SkColorSetARGB(style.decorationColor.GetAlpha(), style.decorationColor.GetRed(),
+        style.decorationColor.GetGreen(), style.decorationColor.GetBlue());
 
     std::optional<TextEngine::TexginePaint> foreground = std::nullopt;
     if (style.foregroundBrush.has_value() || style.foregroundPen.has_value()) {
@@ -126,14 +126,14 @@ TextEngine::TextStyle Convert(const TextStyle &style)
         xs.symbol.effectStrategy_ = style.symbol.GetEffectStrategy();
     }
 
-    for (const auto &[tag, value] : style.fontFeatures.GetFontFeatures()) {
+    for (const auto& [tag, value] : style.fontFeatures.GetFontFeatures()) {
         xs.fontFeature.SetFeature(tag, value);
     }
 
-    for (const auto &[color, offset, radius] : style.shadows) {
+    for (const auto& [color, offset, radius] : style.shadows) {
         // 24, 16, 8, 0: How many bits are moved to the right
-        auto shadowColor = (color.GetAlpha() << 24) | (color.GetRed() << 16) |
-            (color.GetGreen() << 8) | (color.GetBlue() << 0);
+        auto shadowColor =
+            (color.GetAlpha() << 24) | (color.GetRed() << 16) | (color.GetGreen() << 8) | (color.GetBlue() << 0);
         TextEngine::TextShadow shadow = {
             .offsetX = offset.GetX(),
             .offsetY = offset.GetY(),
@@ -145,23 +145,23 @@ TextEngine::TextStyle Convert(const TextStyle &style)
     return xs;
 }
 
-IndexAndAffinity Convert(const TextEngine::IndexAndAffinity &pos)
+IndexAndAffinity Convert(const TextEngine::IndexAndAffinity& pos)
 {
     return { pos.index, Convert(pos.affinity) };
 }
 
-Boundary Convert(const TextEngine::Boundary &range)
+Boundary Convert(const TextEngine::Boundary& range)
 {
     return { range.leftIndex, range.rightIndex };
 }
 
-TextRect Convert(const TextEngine::TextRect &box)
+TextRect Convert(const TextEngine::TextRect& box)
 {
     Drawing::RectF rect(*box.rect.fLeft_, *box.rect.fTop_, *box.rect.fRight_, *box.rect.fBottom_);
     return { rect, Convert(box.direction) };
 }
 
-Affinity Convert(const TextEngine::Affinity &affinity)
+Affinity Convert(const TextEngine::Affinity& affinity)
 {
     switch (affinity) {
         case TextEngine::Affinity::PREV:
@@ -172,7 +172,7 @@ Affinity Convert(const TextEngine::Affinity &affinity)
     return Affinity::PREV;
 }
 
-TextDirection Convert(const TextEngine::TextDirection &direction)
+TextDirection Convert(const TextEngine::TextDirection& direction)
 {
     switch (direction) {
         case TextEngine::TextDirection::LTR:
@@ -183,7 +183,7 @@ TextDirection Convert(const TextEngine::TextDirection &direction)
     return TextDirection::LTR;
 }
 
-TextEngine::TextRectHeightStyle Convert(const TextRectHeightStyle &style)
+TextEngine::TextRectHeightStyle Convert(const TextRectHeightStyle& style)
 {
     switch (style) {
         case TextRectHeightStyle::TIGHT:
@@ -202,7 +202,7 @@ TextEngine::TextRectHeightStyle Convert(const TextRectHeightStyle &style)
     return TextEngine::TextRectHeightStyle::TIGHT;
 }
 
-TextEngine::TextRectWidthStyle Convert(const TextRectWidthStyle &style)
+TextEngine::TextRectWidthStyle Convert(const TextRectWidthStyle& style)
 {
     switch (style) {
         case TextRectWidthStyle::TIGHT:
@@ -213,7 +213,7 @@ TextEngine::TextRectWidthStyle Convert(const TextRectWidthStyle &style)
     return TextEngine::TextRectWidthStyle::TIGHT;
 }
 
-TextEngine::WordBreakType Convert(const WordBreakType &style)
+TextEngine::WordBreakType Convert(const WordBreakType& style)
 {
     switch (style) {
         case WordBreakType::NORMAL:
@@ -226,7 +226,7 @@ TextEngine::WordBreakType Convert(const WordBreakType &style)
     return TextEngine::WordBreakType::NORMAL;
 }
 
-TextEngine::BreakStrategy Convert(const BreakStrategy &style)
+TextEngine::BreakStrategy Convert(const BreakStrategy& style)
 {
     switch (style) {
         case BreakStrategy::GREEDY:
@@ -239,7 +239,7 @@ TextEngine::BreakStrategy Convert(const BreakStrategy &style)
     return TextEngine::BreakStrategy::GREEDY;
 }
 
-TextEngine::FontWeight Convert(const FontWeight &style)
+TextEngine::FontWeight Convert(const FontWeight& style)
 {
     switch (style) {
         case FontWeight::W100:
@@ -264,7 +264,7 @@ TextEngine::FontWeight Convert(const FontWeight &style)
     return TextEngine::FontWeight::W400;
 }
 
-TextEngine::FontStyle Convert(const FontStyle &style)
+TextEngine::FontStyle Convert(const FontStyle& style)
 {
     switch (style) {
         case FontStyle::NORMAL:
@@ -275,7 +275,7 @@ TextEngine::FontStyle Convert(const FontStyle &style)
     return TextEngine::FontStyle::NORMAL;
 }
 
-TextEngine::TextAlign Convert(const TextAlign &align)
+TextEngine::TextAlign Convert(const TextAlign& align)
 {
     switch (align) {
         case TextAlign::LEFT:
@@ -294,7 +294,7 @@ TextEngine::TextAlign Convert(const TextAlign &align)
     return TextEngine::TextAlign::START;
 }
 
-TextEngine::TextBaseline Convert(const TextBaseline &baseline)
+TextEngine::TextBaseline Convert(const TextBaseline& baseline)
 {
     switch (baseline) {
         case TextBaseline::ALPHABETIC:
@@ -305,7 +305,7 @@ TextEngine::TextBaseline Convert(const TextBaseline &baseline)
     return TextEngine::TextBaseline::ALPHABETIC;
 }
 
-TextEngine::TextDirection Convert(const TextDirection &direction)
+TextEngine::TextDirection Convert(const TextDirection& direction)
 {
     switch (direction) {
         case TextDirection::LTR:
@@ -316,7 +316,7 @@ TextEngine::TextDirection Convert(const TextDirection &direction)
     return TextEngine::TextDirection::LTR;
 }
 
-TextEngine::TextDecorationStyle Convert(const TextDecorationStyle &style)
+TextEngine::TextDecorationStyle Convert(const TextDecorationStyle& style)
 {
     switch (style) {
         case TextDecorationStyle::SOLID:
@@ -333,7 +333,7 @@ TextEngine::TextDecorationStyle Convert(const TextDecorationStyle &style)
     return TextEngine::TextDecorationStyle::SOLID;
 }
 
-TextEngine::TextDecoration Convert(const TextDecoration &decoration)
+TextEngine::TextDecoration Convert(const TextDecoration& decoration)
 {
     TextEngine::TextDecoration retval = TextEngine::TextDecoration::NONE;
     if (decoration & TextDecoration::UNDERLINE) {
@@ -348,7 +348,7 @@ TextEngine::TextDecoration Convert(const TextDecoration &decoration)
     return retval;
 }
 
-TextEngine::AnySpanAlignment Convert(const PlaceholderVerticalAlignment &alignment)
+TextEngine::AnySpanAlignment Convert(const PlaceholderVerticalAlignment& alignment)
 {
     switch (alignment) {
         case PlaceholderVerticalAlignment::OFFSET_AT_BASELINE:
@@ -367,7 +367,7 @@ TextEngine::AnySpanAlignment Convert(const PlaceholderVerticalAlignment &alignme
     return TextEngine::AnySpanAlignment::OFFSET_AT_BASELINE;
 }
 
-TextEngine::EllipsisModal Convert(const EllipsisModal &ellipsisModal)
+TextEngine::EllipsisModal Convert(const EllipsisModal& ellipsisModal)
 {
     switch (ellipsisModal) {
         case EllipsisModal::HEAD:
@@ -380,10 +380,10 @@ TextEngine::EllipsisModal Convert(const EllipsisModal &ellipsisModal)
     }
 }
 
-TextEngine::RectStyle Convert(const RectStyle &rectStyle)
+TextEngine::RectStyle Convert(const RectStyle& rectStyle)
 {
-    return { rectStyle.color, rectStyle.leftTopRadius, rectStyle.rightTopRadius,
-        rectStyle.rightBottomRadius, rectStyle.leftBottomRadius };
+    return { rectStyle.color, rectStyle.leftTopRadius, rectStyle.rightTopRadius, rectStyle.rightBottomRadius,
+        rectStyle.leftBottomRadius };
 }
 } // namespace AdapterTextEngine
 } // namespace Rosen

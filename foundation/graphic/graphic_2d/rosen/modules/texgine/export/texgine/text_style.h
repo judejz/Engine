@@ -50,7 +50,7 @@ public:
     /*
      * @brief Implements the equality operator.
      */
-    bool operator ==(const FontFeatures& rhs) const;
+    bool operator==(const FontFeatures& rhs) const;
 
 private:
     friend void ReportMemoryUsage(const std::string& member, const FontFeatures& that, const bool needThis);
@@ -71,7 +71,7 @@ struct TextShadow {
 
     bool HasShadow() const;
     // Implements the equality operator.
-    bool operator ==(TextShadow const& rhs) const;
+    bool operator==(TextShadow const& rhs) const;
 };
 
 /*
@@ -85,22 +85,16 @@ struct RectStyle {
     double rightBottomRadius = 0.0;
     double leftBottomRadius = 0.0;
 
-    bool operator ==(const RectStyle& rhs) const
+    bool operator==(const RectStyle& rhs) const
     {
-        return color == rhs.color &&
-            leftTopRadius == rhs.leftTopRadius &&
-            rightTopRadius == rhs.rightTopRadius &&
-            rightBottomRadius == rhs.rightBottomRadius &&
-            leftBottomRadius == rhs.leftBottomRadius;
+        return color == rhs.color && leftTopRadius == rhs.leftTopRadius && rightTopRadius == rhs.rightTopRadius &&
+               rightBottomRadius == rhs.rightBottomRadius && leftBottomRadius == rhs.leftBottomRadius;
     }
 
-    bool operator !=(const RectStyle& rhs) const
+    bool operator!=(const RectStyle& rhs) const
     {
-        return color != rhs.color ||
-            leftTopRadius != rhs.leftTopRadius ||
-            rightTopRadius != rhs.rightTopRadius ||
-            rightBottomRadius != rhs.rightBottomRadius ||
-            leftBottomRadius != rhs.leftBottomRadius;
+        return color != rhs.color || leftTopRadius != rhs.leftTopRadius || rightTopRadius != rhs.rightTopRadius ||
+               rightBottomRadius != rhs.rightBottomRadius || leftBottomRadius != rhs.leftBottomRadius;
     }
 };
 
@@ -141,10 +135,10 @@ struct TextStyle {
     std::optional<TexginePaint> foreground = std::nullopt;
     std::optional<TexginePaint> background = std::nullopt;
     std::vector<TextShadow> shadows;
-    RectStyle backgroundRect = {0, 0.0, 0.0, 0.0, 0.0};
+    RectStyle backgroundRect = { 0, 0.0, 0.0, 0.0, 0.0 };
     int styleId = 0;
     // Implements the equality operator.
-    bool operator ==(TextStyle const& rhs) const;
+    bool operator==(TextStyle const& rhs) const;
 
     // symbol glyph
     bool isSymbolGlyph = false;

@@ -33,20 +33,20 @@ namespace AudioStandard {
 static bool g_socketRunThread = false;
 static bool g_inputRunThread = false;
 #ifdef AUDIO_DOUBLE_PNP_DETECT
-AudioEvent g_usbHeadset = {0};
+AudioEvent g_usbHeadset = { 0 };
 #endif
 
 static std::string GetAudioEventInfo(const AudioEvent audioEvent)
 {
     int32_t ret;
-    char event[AUDIO_PNP_INFO_LEN_MAX] = {0};
+    char event[AUDIO_PNP_INFO_LEN_MAX] = { 0 };
     if (audioEvent.eventType == AUDIO_EVENT_UNKNOWN || audioEvent.deviceType == AUDIO_DEVICE_UNKNOWN) {
         AUDIO_ERR_LOG("audio event is not updated");
         return event;
     }
     ret = snprintf_s(event, AUDIO_PNP_INFO_LEN_MAX, AUDIO_PNP_INFO_LEN_MAX - 1,
-        "EVENT_TYPE=%u;DEVICE_TYPE=%u;EVENT_NAME=%s;DEVICE_ADDRESS=%s",
-        audioEvent.eventType, audioEvent.deviceType, audioEvent.name.c_str(), audioEvent.address.c_str());
+        "EVENT_TYPE=%u;DEVICE_TYPE=%u;EVENT_NAME=%s;DEVICE_ADDRESS=%s", audioEvent.eventType, audioEvent.deviceType,
+        audioEvent.name.c_str(), audioEvent.address.c_str());
     if (ret < 0) {
         AUDIO_ERR_LOG("snprintf_s failed");
         return event;
@@ -102,7 +102,7 @@ int32_t AudioPnpServer::UnRegisterPnpStatusListener()
     return SUCCESS;
 }
 
-void AudioPnpServer::OnPnpDeviceStatusChanged(const std::string &info)
+void AudioPnpServer::OnPnpDeviceStatusChanged(const std::string& info)
 {
     std::lock_guard<std::mutex> lock(pnpMutex_);
     if (pnpCallback_ != nullptr) {
@@ -136,7 +136,7 @@ void AudioPnpServer::OpenAndReadWithSocket()
     ssize_t rcvLen;
     int32_t socketFd = -1;
     struct pollfd fd;
-    char msg[UEVENT_MSG_LEN + 1] = {0};
+    char msg[UEVENT_MSG_LEN + 1] = { 0 };
 
     int32_t ret = AudioSocketThread::AudioPnpUeventOpen(&socketFd);
     if (ret != SUCCESS) {
@@ -177,12 +177,12 @@ void AudioPnpServer::OpenAndReadWithSocket()
 #ifdef AUDIO_DOUBLE_PNP_DETECT
 void AudioPnpServer::UpdateUsbHeadset()
 {
-    char pnpInfo[AUDIO_EVENT_INFO_LEN_MAX] = {0};
+    char pnpInfo[AUDIO_EVENT_INFO_LEN_MAX] = { 0 };
     int32_t ret;
     bool status = AudioSocketThread::IsUpdatePnpDeviceState(&g_usbHeadset);
     if (!status) {
-        AUDIO_ERR_LOG("audio first pnp device[%{public}u] state[%{public}u] not need flush !",
-            g_usbHeadset.deviceType, g_usbHeadset.eventType);
+        AUDIO_ERR_LOG("audio first pnp device[%{public}u] state[%{public}u] not need flush !", g_usbHeadset.deviceType,
+            g_usbHeadset.eventType);
         return;
     }
     ret = snprintf_s(pnpInfo, AUDIO_EVENT_INFO_LEN_MAX, AUDIO_EVENT_INFO_LEN_MAX - 1, "EVENT_TYPE=%u;DEVICE_TYPE=%u",
@@ -191,8 +191,8 @@ void AudioPnpServer::UpdateUsbHeadset()
         AUDIO_ERR_LOG("snprintf_s fail!");
         return;
     }
-    AUDIO_DEBUG_LOG("g_usbHeadset.eventType [%{public}u], g_usbHeadset.deviceType [%{public}u]",
-        g_usbHeadset.eventType, g_usbHeadset.deviceType);
+    AUDIO_DEBUG_LOG("g_usbHeadset.eventType [%{public}u], g_usbHeadset.deviceType [%{public}u]", g_usbHeadset.eventType,
+        g_usbHeadset.deviceType);
     AudioSocketThread::UpdatePnpDeviceState(&g_usbHeadset);
     return;
 }
@@ -202,7 +202,7 @@ void AudioPnpServer::DetectAudioDevice()
 {
     AUDIO_INFO_LOG("Enter");
     int32_t ret;
-    AudioEvent audioEvent = {0};
+    AudioEvent audioEvent = { 0 };
 
     ret = AudioSocketThread::DetectAnalogHeadsetState(&audioEvent);
     if ((ret == SUCCESS) && (audioEvent.eventType == AUDIO_DEVICE_ADD)) {

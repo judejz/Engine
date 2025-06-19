@@ -38,8 +38,8 @@ public:
     static EventMarker GetClickEventMarker(std::function<void(const ClickInfo& clickInfo)> callback);
 
 private:
-    static RefPtr<Gesture> GetTapGesture(std::function<void(const ClickInfo& clickInfo)> callback,
-        int32_t countNum = 1, int32_t fingerNum = 1);
+    static RefPtr<Gesture> GetTapGesture(
+        std::function<void(const ClickInfo& clickInfo)> callback, int32_t countNum = 1, int32_t fingerNum = 1);
 };
 
 } // namespace OHOS::Ace::Framework

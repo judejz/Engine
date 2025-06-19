@@ -28,7 +28,7 @@ using TestDisplayCanvas = Drawing::RecordingCanvas;
 
 class TestBase {
 public:
-    TestBase(){};
+    TestBase() {};
     virtual ~TestBase() = default;
     void SetCanvas(TestDisplayCanvas* canvas);
     void SetFileName(std::string fileName);

@@ -37,9 +37,9 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-    constexpr Dimension MIN_OPTION_WIDTH = 56.0_vp;
-    constexpr Dimension OPTION_MARGIN = 8.0_vp;
-    constexpr int32_t COLUMN_NUM = 2;
+constexpr Dimension MIN_OPTION_WIDTH = 56.0_vp;
+constexpr Dimension OPTION_MARGIN = 8.0_vp;
+constexpr int32_t COLUMN_NUM = 2;
 } // namespace
 
 void OptionPattern::OnAttachToFrameNode()
@@ -500,7 +500,7 @@ void OptionPattern::UpdateIcon(const std::string& src, const std::function<void(
             return;
         }
     }
-  
+
     row->RemoveChild(icon_); // it's safe even if icon_ is nullptr
     row->MarkModifyDone();
     row->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
@@ -531,7 +531,7 @@ float OptionPattern::GetSelectOptionWidth()
     auto optionNode = GetHost();
     CHECK_NULL_RETURN(optionNode, MIN_OPTION_WIDTH.ConvertToPx());
     float finalWidth = MIN_OPTION_WIDTH.ConvertToPx();
-    
+
     if (IsWidthModifiedBySelect()) {
         auto optionPatintProperty = optionNode->GetPaintProperty<OptionPaintProperty>();
         CHECK_NULL_RETURN(optionPatintProperty, MIN_OPTION_WIDTH.ConvertToPx());
@@ -540,7 +540,7 @@ float OptionPattern::GetSelectOptionWidth()
     } else {
         finalWidth = defaultWidth;
     }
-    
+
     if (finalWidth < MIN_OPTION_WIDTH.ConvertToPx()) {
         finalWidth = defaultWidth;
     }

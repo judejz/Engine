@@ -28,10 +28,7 @@ AbsInfo absInfos[] = {
     { ABS_MISC, 0, 0, 0, 0 },
 };
 
-ResolutionInfo resolutionInfos[] = {
-    { ABS_X, ABS_RANGE },
-    { ABS_Y, ABS_RANGE }
-};
+ResolutionInfo resolutionInfos[] = { { ABS_X, ABS_RANGE }, { ABS_Y, ABS_RANGE } };
 } // namespace
 
 VirtualTouchpad::VirtualTouchpad() : VirtualDevice("Virtual Touchpad", BUS_USB, 0x56a, 0x392)
@@ -40,11 +37,11 @@ VirtualTouchpad::VirtualTouchpad() : VirtualDevice("Virtual Touchpad", BUS_USB, 
     abs_ = { ABS_X, ABS_Y, ABS_WHEEL, ABS_MISC };
     keys_ = { BTN_0, BTN_1, BTN_2, BTN_3, BTN_4, BTN_5, BTN_6, BTN_STYLUS, BTN_TOOL_PEN };
 
-    for (const auto &item : absInfos) {
+    for (const auto& item : absInfos) {
         SetAbsValue(item);
     }
 
-    for (const auto &item : resolutionInfos) {
+    for (const auto& item : resolutionInfos) {
         SetResolution(item);
     }
 }

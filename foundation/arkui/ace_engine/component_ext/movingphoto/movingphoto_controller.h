@@ -62,5 +62,5 @@ private:
 };
 
 } // namespace OHOS::Ace::NG
- 
+
 #endif // COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_CONTROLLER_H

@@ -18,13 +18,13 @@
 #define PRINT_HILOG
 #include "unittest_log.h"
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "SystemAbilityMock"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "SystemAbilityMock" };
 std::mutex g_mutex;
 std::weak_ptr<OHOS::SystemAbilityMock> g_mockObject;
 } // namespace
 
 namespace OHOS {
-void SystemAbility::RegisterMock(std::shared_ptr<SystemAbilityMock> &mock)
+void SystemAbility::RegisterMock(std::shared_ptr<SystemAbilityMock>& mock)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("systemAbility:0x%" PRIXPTR, FAKE_POINTER(mock.get()));
@@ -58,7 +58,7 @@ SystemAbility::~SystemAbility()
     mock->SystemAbilityDtor();
 }
 
-bool SystemAbility::Publish(SystemAbility *systemAbility)
+bool SystemAbility::Publish(SystemAbility* systemAbility)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("systemAbility:0x%" PRIXPTR, FAKE_POINTER(systemAbility));
@@ -82,7 +82,7 @@ void SystemAbility::OnStop()
     UNITTEST_INFO_LOG("");
 }
 
-void SystemAbility::OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId)
+void SystemAbility::OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId)
 {
     UNITTEST_INFO_LOG("systemAbilityId: %{public}d, deviceId: %{public}s", systemAbilityId, deviceId.c_str());
 }

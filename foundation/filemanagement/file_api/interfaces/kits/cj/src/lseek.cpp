@@ -47,5 +47,5 @@ RetDataI64 LseekImpl::Lseek(int32_t fd, int64_t offset, int pos)
     return ret;
 }
 
-} // CJSystemapi
-} // OHOS
+} // namespace CJSystemapi
+} // namespace OHOS

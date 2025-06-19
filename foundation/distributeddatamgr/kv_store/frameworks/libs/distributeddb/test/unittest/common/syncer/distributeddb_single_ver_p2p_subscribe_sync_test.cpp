@@ -37,64 +37,61 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    const string SCHEMA_STORE_ID = "kv_store_sync_schema_test";
-    const std::string DEVICE_A = "deviceA";
-    const std::string DEVICE_B = "deviceB";
-    const std::string DEVICE_C = "deviceC";
+string g_testDir;
+const string SCHEMA_STORE_ID = "kv_store_sync_schema_test";
+const std::string DEVICE_A = "deviceA";
+const std::string DEVICE_B = "deviceB";
+const std::string DEVICE_C = "deviceC";
 
-    KvStoreDelegateManager g_schemaMgr(SCHEMA_APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    DistributedDBToolsUnitTest g_tool;
-    DBStatus g_schemaKvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate* g_schemaKvDelegatePtr = nullptr;
-    VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-    KvVirtualDevice* g_deviceB = nullptr;
-    KvVirtualDevice* g_deviceC = nullptr;
+KvStoreDelegateManager g_schemaMgr(SCHEMA_APP_ID, USER_ID);
+KvStoreConfig g_config;
+DistributedDBToolsUnitTest g_tool;
+DBStatus g_schemaKvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_schemaKvDelegatePtr = nullptr;
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
+KvVirtualDevice* g_deviceB = nullptr;
+KvVirtualDevice* g_deviceC = nullptr;
 
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_schemaKvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_schemaKvDelegateStatus), std::ref(g_schemaKvDelegatePtr));
-    const string SCHEMA_STRING =
-    "{\"SCHEMA_VERSION\":\"1.0\","
-    "\"SCHEMA_MODE\":\"STRICT\","
-    "\"SCHEMA_DEFINE\":{"
-    "\"field_name1\":\"BOOL\","
-    "\"field_name2\":\"BOOL\","
-    "\"field_name3\":\"INTEGER, NOT NULL\","
-    "\"field_name4\":\"LONG, DEFAULT 100\","
-    "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
-    "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
-    "\"field_name7\":\"LONG, DEFAULT 100\","
-    "\"field_name8\":\"LONG, DEFAULT 100\","
-    "\"field_name9\":\"LONG, DEFAULT 100\","
-    "\"field_name10\":\"LONG, DEFAULT 100\""
-    "},"
-    "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_schemaKvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_schemaKvDelegateStatus), std::ref(g_schemaKvDelegatePtr));
+const string SCHEMA_STRING = "{\"SCHEMA_VERSION\":\"1.0\","
+                             "\"SCHEMA_MODE\":\"STRICT\","
+                             "\"SCHEMA_DEFINE\":{"
+                             "\"field_name1\":\"BOOL\","
+                             "\"field_name2\":\"BOOL\","
+                             "\"field_name3\":\"INTEGER, NOT NULL\","
+                             "\"field_name4\":\"LONG, DEFAULT 100\","
+                             "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
+                             "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
+                             "\"field_name7\":\"LONG, DEFAULT 100\","
+                             "\"field_name8\":\"LONG, DEFAULT 100\","
+                             "\"field_name9\":\"LONG, DEFAULT 100\","
+                             "\"field_name10\":\"LONG, DEFAULT 100\""
+                             "},"
+                             "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
 
-    const std::string SCHEMA_VALUE1 =
-    "{\"field_name1\":true,"
-    "\"field_name2\":false,"
-    "\"field_name3\":10,"
-    "\"field_name4\":20,"
-    "\"field_name5\":3.14,"
-    "\"field_name6\":\"3.1415\","
-    "\"field_name7\":100,"
-    "\"field_name8\":100,"
-    "\"field_name9\":100,"
-    "\"field_name10\":100}";
+const std::string SCHEMA_VALUE1 = "{\"field_name1\":true,"
+                                  "\"field_name2\":false,"
+                                  "\"field_name3\":10,"
+                                  "\"field_name4\":20,"
+                                  "\"field_name5\":3.14,"
+                                  "\"field_name6\":\"3.1415\","
+                                  "\"field_name7\":100,"
+                                  "\"field_name8\":100,"
+                                  "\"field_name9\":100,"
+                                  "\"field_name10\":100}";
 
-    const std::string SCHEMA_VALUE2 =
-    "{\"field_name1\":false,"
-    "\"field_name2\":true,"
-    "\"field_name3\":100,"
-    "\"field_name4\":200,"
-    "\"field_name5\":3.14,"
-    "\"field_name6\":\"3.1415\","
-    "\"field_name7\":100,"
-    "\"field_name8\":100,"
-    "\"field_name9\":100,"
-    "\"field_name10\":100}";
+const std::string SCHEMA_VALUE2 = "{\"field_name1\":false,"
+                                  "\"field_name2\":true,"
+                                  "\"field_name3\":100,"
+                                  "\"field_name4\":200,"
+                                  "\"field_name5\":3.14,"
+                                  "\"field_name6\":\"3.1415\","
+                                  "\"field_name7\":100,"
+                                  "\"field_name8\":100,"
+                                  "\"field_name9\":100,"
+                                  "\"field_name10\":100}";
 
 class DistributedDBSingleVerP2PSubscribeSyncTest : public testing::Test {
 public:
@@ -102,8 +99,9 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 protected:
-    static void WaitUntilNotify(KvVirtualDevice &virtualDevice);
+    static void WaitUntilNotify(KvVirtualDevice& virtualDevice);
 };
 
 void DistributedDBSingleVerP2PSubscribeSyncTest::SetUpTestCase(void)
@@ -147,12 +145,12 @@ void DistributedDBSingleVerP2PSubscribeSyncTest::SetUp(void)
      */
     g_deviceB = new (std::nothrow) KvVirtualDevice(DEVICE_B);
     ASSERT_TRUE(g_deviceB != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceB != nullptr);
     ASSERT_EQ(g_deviceB->Initialize(g_communicatorAggregator, syncInterfaceB), E_OK);
     g_deviceC = new (std::nothrow) KvVirtualDevice(DEVICE_C);
     ASSERT_TRUE(g_deviceC != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceC = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceC = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceC != nullptr);
     ASSERT_EQ(g_deviceC->Initialize(g_communicatorAggregator, syncInterfaceC), E_OK);
 }
@@ -181,12 +179,12 @@ void DistributedDBSingleVerP2PSubscribeSyncTest::TearDown(void)
     EXPECT_EQ(g_schemaMgr.SetPermissionCheckCallback(nullCallback), OK);
 }
 
-void DistributedDBSingleVerP2PSubscribeSyncTest::WaitUntilNotify(KvVirtualDevice &virtualDevice)
+void DistributedDBSingleVerP2PSubscribeSyncTest::WaitUntilNotify(KvVirtualDevice& virtualDevice)
 {
     bool notify = false;
     std::condition_variable cv;
     std::mutex notifyMutex;
-    virtualDevice.SetPushNotifier([&notify, &cv, &notifyMutex](const std::string &) {
+    virtualDevice.SetPushNotifier([&notify, &cv, &notifyMutex](const std::string&) {
         {
             std::lock_guard<std::mutex> autoLock(notifyMutex);
             notify = true;
@@ -196,9 +194,8 @@ void DistributedDBSingleVerP2PSubscribeSyncTest::WaitUntilNotify(KvVirtualDevice
     {
         LOGI("Begin wait notify");
         std::unique_lock<std::mutex> uniqueLock(notifyMutex);
-        (void)cv.wait_for(uniqueLock, std::chrono::milliseconds(DBConstant::MIN_TIMEOUT), [&notify]() {
-            return notify;
-        });
+        (void)cv.wait_for(
+            uniqueLock, std::chrono::milliseconds(DBConstant::MIN_TIMEOUT), [&notify]() { return notify; });
         LOGI("End wait notify");
     }
     virtualDevice.SetPushNotifier(nullptr);
@@ -215,25 +212,25 @@ void InitSubSchemaDb()
     ASSERT_TRUE(g_schemaKvDelegatePtr != nullptr);
 }
 
-void CheckUnFinishedMap(uint32_t sizeA, uint32_t sizeB, std::vector<std::string> &deviceAQueies,
-    std::vector<std::string> &deviceBQueies, SubscribeManager &subManager)
+void CheckUnFinishedMap(uint32_t sizeA, uint32_t sizeB, std::vector<std::string>& deviceAQueies,
+    std::vector<std::string>& deviceBQueies, SubscribeManager& subManager)
 {
     std::map<std::string, std::vector<QuerySyncObject>> allSyncQueries;
     subManager.GetAllUnFinishSubQueries(allSyncQueries);
     ASSERT_TRUE(allSyncQueries[DEVICE_A].size() == sizeA);
     ASSERT_TRUE(allSyncQueries[DEVICE_B].size() == sizeB);
-    for (auto &item : allSyncQueries[DEVICE_A]) {
+    for (auto& item : allSyncQueries[DEVICE_A]) {
         std::string queryId = item.GetIdentify();
         ASSERT_TRUE(std::find(deviceAQueies.begin(), deviceAQueies.end(), queryId) != deviceAQueies.end());
     }
-    for (auto &item : allSyncQueries[DEVICE_B]) {
+    for (auto& item : allSyncQueries[DEVICE_B]) {
         std::string queryId = item.GetIdentify();
         ASSERT_TRUE(std::find(deviceBQueies.begin(), deviceBQueies.end(), queryId) != deviceBQueies.end());
     }
 }
 
-void InitLocalSubscribeMap(QuerySyncObject &queryCommonObj, std::map<std::string, QuerySyncObject> &queryMap,
-    std::vector<std::string> &deviceAQueies, std::vector<std::string> &deviceBQueies, SubscribeManager &subManager)
+void InitLocalSubscribeMap(QuerySyncObject& queryCommonObj, std::map<std::string, QuerySyncObject>& queryMap,
+    std::vector<std::string>& deviceAQueies, std::vector<std::string>& deviceBQueies, SubscribeManager& subManager)
 {
     ASSERT_TRUE(subManager.ReserveLocalSubscribeQuery(DEVICE_A, queryCommonObj) == E_OK);
     ASSERT_TRUE(subManager.ActiveLocalSubscribeQuery(DEVICE_A, queryCommonObj) == E_OK);
@@ -243,14 +240,14 @@ void InitLocalSubscribeMap(QuerySyncObject &queryCommonObj, std::map<std::string
     deviceAQueies.push_back(queryCommonObj.GetIdentify());
     deviceBQueies.push_back(queryCommonObj.GetIdentify());
     for (int i = 0; i < 3; i++) { // 3 subscribe
-        QuerySyncObject querySyncObj(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + i)}));
+        QuerySyncObject querySyncObj(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + i) }));
         deviceAQueies.push_back(querySyncObj.GetIdentify());
         queryMap[querySyncObj.GetIdentify()] = querySyncObj;
         ASSERT_TRUE(subManager.ReserveLocalSubscribeQuery(DEVICE_A, querySyncObj) == E_OK);
         ASSERT_TRUE(subManager.ActiveLocalSubscribeQuery(DEVICE_A, querySyncObj) == E_OK);
     }
     for (int i = 0; i < 1; i++) {
-        QuerySyncObject querySyncObj(Query::Select().PrefixKey({'a', static_cast<uint8_t>('b' + i)}));
+        QuerySyncObject querySyncObj(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('b' + i) }));
         deviceBQueies.push_back(querySyncObj.GetIdentify());
         queryMap[querySyncObj.GetIdentify()] = querySyncObj;
         ASSERT_TRUE(subManager.ReserveLocalSubscribeQuery(DEVICE_B, querySyncObj) == E_OK);
@@ -289,7 +286,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeRequestTest001, Te
      */
     int len = static_cast<int>(SingleVerSerializeManager::CalculateLen(&msg));
     LOGE("test leng = %d", len);
-    uint8_t *buffer = new (nothrow) uint8_t[len];
+    uint8_t* buffer = new (nothrow) uint8_t[len];
     ASSERT_TRUE(buffer != nullptr);
     ASSERT_EQ(SingleVerSerializeManager::Serialization(buffer, len, &msg), E_OK);
 
@@ -342,7 +339,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, ControlAckTest001, TestSize
      */
     int len = static_cast<int>(SingleVerSerializeManager::CalculateLen(&msg));
     LOGE("test leng = %d", len);
-    uint8_t *buffer = new (nothrow) uint8_t[len];
+    uint8_t* buffer = new (nothrow) uint8_t[len];
     ASSERT_TRUE(buffer != nullptr);
     int errCode = SingleVerSerializeManager::Serialization(buffer, len, &msg);
     ASSERT_EQ(errCode, E_OK);
@@ -384,7 +381,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager001, TestSi
      */
     LOGI("============step 1============");
     for (int i = 0; i < 4; i++) {
-        QuerySyncObject querySyncObj(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + i)}));
+        QuerySyncObject querySyncObj(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + i) }));
         ASSERT_TRUE(subManager.ReserveLocalSubscribeQuery(device, querySyncObj) == E_OK);
         ASSERT_TRUE(subManager.ActiveLocalSubscribeQuery(device, querySyncObj) == E_OK);
     }
@@ -392,14 +389,14 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager001, TestSi
     subManager.GetLocalSubscribeQueries(device, subscribeQueries);
     ASSERT_TRUE(subscribeQueries.size() == 4);
     subscribeQueries.clear();
-    QuerySyncObject querySyncObj1(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + 4)}));
+    QuerySyncObject querySyncObj1(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + 4) }));
     int errCode = subManager.ReserveLocalSubscribeQuery(device, querySyncObj1);
     ASSERT_TRUE(errCode != E_OK);
     /**
      * @tc.steps: step2. allow to subscribe existed query
      */
     LOGI("============step 2============");
-    QuerySyncObject querySyncObj2(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + 3)}));
+    QuerySyncObject querySyncObj2(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + 3) }));
     ASSERT_TRUE(subManager.ReserveLocalSubscribeQuery(device, querySyncObj2) == E_OK);
     ASSERT_TRUE(subManager.ActiveLocalSubscribeQuery(device, querySyncObj2) == E_OK);
     subManager.GetLocalSubscribeQueries(device, subscribeQueries);
@@ -418,7 +415,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager001, TestSi
      */
     LOGI("============step 4============");
     for (int i = 0; i < 4; i++) {
-        QuerySyncObject querySyncObj(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + i)}));
+        QuerySyncObject querySyncObj(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + i) }));
         subManager.RemoveLocalSubscribeQuery(device, querySyncObj);
     }
     subManager.GetLocalSubscribeQueries(device, subscribeQueries);
@@ -455,21 +452,21 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager002, TestSi
      */
     LOGI("============step 1============");
     for (int i = 0; i < 4; i++) {
-        QuerySyncObject querySyncObj(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + i)}));
+        QuerySyncObject querySyncObj(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + i) }));
         ASSERT_TRUE(subManager.ReserveRemoteSubscribeQuery(device, querySyncObj) == E_OK);
         ASSERT_TRUE(subManager.ActiveRemoteSubscribeQuery(device, querySyncObj) == E_OK);
     }
-    QuerySyncObject querySyncObj1(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + 4)}));
+    QuerySyncObject querySyncObj1(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + 4) }));
     ASSERT_TRUE(subManager.ReserveRemoteSubscribeQuery(device, querySyncObj1) != E_OK);
     std::vector<std::string> subscribeQueryId;
     subManager.GetRemoteSubscribeQueryIds(device, subscribeQueryId);
-ASSERT_TRUE(subscribeQueryId.size() == 4);
+    ASSERT_TRUE(subscribeQueryId.size() == 4);
     subscribeQueryId.clear();
     /**
      * @tc.steps: step2. allow to subscribe existed query
      */
     LOGI("============step 2============");
-    QuerySyncObject querySyncObj2(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + 3)}));
+    QuerySyncObject querySyncObj2(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + 3) }));
     ASSERT_TRUE(subManager.ReserveRemoteSubscribeQuery(device, querySyncObj2) == E_OK);
     ASSERT_TRUE(subManager.ActiveRemoteSubscribeQuery(device, querySyncObj2) == E_OK);
     subManager.GetRemoteSubscribeQueryIds(device, subscribeQueryId);
@@ -488,7 +485,7 @@ ASSERT_TRUE(subscribeQueryId.size() == 4);
      */
     LOGI("============step 4============");
     for (int i = 0; i < 4; i++) {
-        QuerySyncObject querySyncObj(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + i)}));
+        QuerySyncObject querySyncObj(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + i) }));
         subManager.RemoveRemoteSubscribeQuery(device, querySyncObj);
     }
     subManager.GetRemoteSubscribeQueryIds(device, subscribeQueryId);
@@ -511,7 +508,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager003, TestSi
      * @tc.steps: step1. test mutil device limit 32 devices in remote map and check each device has one subscribe
      */
     LOGI("============step 1============");
-    QuerySyncObject querySyncObj(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + 1)}));
+    QuerySyncObject querySyncObj(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + 1) }));
     for (int i = 0; i < 32; i++) {
         ASSERT_TRUE(subManager.ReserveLocalSubscribeQuery(device + std::to_string(i), querySyncObj) == E_OK);
         ASSERT_TRUE(subManager.ActiveLocalSubscribeQuery(device + std::to_string(i), querySyncObj) == E_OK);
@@ -537,11 +534,11 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager003, TestSi
      */
     LOGI("============step 3============");
     for (int i = 0; i < 8; i++) {
-        QuerySyncObject querySyncObj2(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + i)}));
+        QuerySyncObject querySyncObj2(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + i) }));
         ASSERT_TRUE(subManager.ReserveLocalSubscribeQuery(device + std::to_string(i), querySyncObj2) == E_OK);
         ASSERT_TRUE(subManager.ActiveLocalSubscribeQuery(device + std::to_string(i), querySyncObj2) == E_OK);
     }
-    QuerySyncObject querySyncObj1(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + 8)}));
+    QuerySyncObject querySyncObj1(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + 8) }));
     ASSERT_TRUE(subManager.ReserveLocalSubscribeQuery(device + std::to_string(8), querySyncObj1) != E_OK);
 }
 
@@ -561,7 +558,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager004, TestSi
      * @tc.steps: step1. test mutil device limit 32 devices in remote map and check each device has one subscribe
      */
     LOGI("============step 1============");
-    QuerySyncObject querySyncObj(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + 1)}));
+    QuerySyncObject querySyncObj(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + 1) }));
     for (int i = 0; i < 32; i++) {
         ASSERT_TRUE(subManager.ReserveRemoteSubscribeQuery(device + std::to_string(i), querySyncObj) == E_OK);
         ASSERT_TRUE(subManager.ActiveRemoteSubscribeQuery(device + std::to_string(i), querySyncObj) == E_OK);
@@ -588,11 +585,11 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager004, TestSi
      */
     LOGI("============step 3============");
     for (int i = 0; i < 8; i++) {
-        QuerySyncObject querySyncObj2(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + i)}));
+        QuerySyncObject querySyncObj2(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + i) }));
         ASSERT_TRUE(subManager.ReserveRemoteSubscribeQuery(device + std::to_string(i), querySyncObj2) == E_OK);
         ASSERT_TRUE(subManager.ActiveRemoteSubscribeQuery(device + std::to_string(i), querySyncObj2) == E_OK);
     }
-    QuerySyncObject querySyncObj1(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + 8)}));
+    QuerySyncObject querySyncObj1(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + 8) }));
     ASSERT_TRUE(subManager.ReserveRemoteSubscribeQuery(device + std::to_string(8), querySyncObj1) != E_OK);
 }
 
@@ -610,7 +607,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager005, TestSi
     std::map<std::string, QuerySyncObject> queryMap;
     std::vector<std::string> deviceAQueies;
     std::vector<std::string> deviceBQueies;
-    QuerySyncObject queryCommonObj(Query::Select().PrefixKey({'a'}));
+    QuerySyncObject queryCommonObj(Query::Select().PrefixKey({ 'a' }));
     /**
      * @tc.steps: step1. test one devices has 4 subscribes and another has 2 in local map, put into unfinished map
      */
@@ -654,7 +651,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager005, TestSi
      */
     LOGI("============step 6============");
     for (int i = 0; i < 2; i++) {
-        QuerySyncObject querySyncObj(Query::Select().PrefixKey({'a', static_cast<uint8_t>('a' + i)}));
+        QuerySyncObject querySyncObj(Query::Select().PrefixKey({ 'a', static_cast<uint8_t>('a' + i) }));
         subManager.RemoveLocalSubscribeQuery(DEVICE_A, querySyncObj);
     }
     subManager.RemoveLocalSubscribeQuery(DEVICE_A, queryCommonObj);
@@ -680,7 +677,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager006, TestSi
      * @tc.expected:step1 return -E_INTERNAL_ERROR
      */
     SubscribeManager subManager;
-    QuerySyncObject queryCommonObj(Query::Select().PrefixKey({'a'}));
+    QuerySyncObject queryCommonObj(Query::Select().PrefixKey({ 'a' }));
     EXPECT_EQ(subManager.ActiveLocalSubscribeQuery(DEVICE_A, queryCommonObj), -E_INTERNAL_ERROR);
     subManager.DeleteLocalSubscribeQuery(DEVICE_A, queryCommonObj);
     subManager.RemoveLocalSubscribeQuery(DEVICE_A, queryCommonObj);
@@ -708,7 +705,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager006, TestSi
     ASSERT_TRUE(queryMap.size() > 0);
     std::string devNotExists = "device_not_exists";
     EXPECT_EQ(subManager.ActiveLocalSubscribeQuery(devNotExists, queryMap.begin()->second), -E_INTERNAL_ERROR);
-    QuerySyncObject queryObj(Query::Select().PrefixKey({'b'}));
+    QuerySyncObject queryObj(Query::Select().PrefixKey({ 'b' }));
     EXPECT_EQ(subManager.ReserveLocalSubscribeQuery("test_dev", queryObj), E_OK);
     subManager.DeleteLocalSubscribeQuery(DEVICE_A, queryObj);
 
@@ -724,7 +721,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeManager006, TestSi
      * @tc.steps: step4. add MAX_DEVICES_NUM device, then call LocalSubscribeLimitCheck
      * @tc.expected: step4 return -E_MAX_LIMITS
      */
-    for (size_t i = 0 ; i < MAX_DEVICES_NUM; i++) {
+    for (size_t i = 0; i < MAX_DEVICES_NUM; i++) {
         deviceAQueies.push_back("device_" + std::to_string(i));
     }
     EXPECT_EQ(subManager.LocalSubscribeLimitCheck(deviceAQueies, queryCommonObj), -E_MAX_LIMITS);
@@ -741,7 +738,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync001, TestSize.
 {
     /**
      * @tc.steps: step1. InitSchemaDb
-    */
+     */
     LOGI("============step 1============");
     InitSubSchemaDb();
     DBStatus status = OK;
@@ -752,22 +749,22 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync001, TestSize.
 
     /**
      * @tc.steps: step2. deviceB subscribe query to deviceA
-    */
+     */
     LOGI("============step 2============");
     g_deviceB->Subscribe(querySyncObj, true, 1);
 
     /**
      * @tc.steps: step3. deviceA put {key1, SCHEMA_VALUE1} and wait 1s
-    */
+     */
     LOGI("============step 3============");
     Value value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end());
-    Key key = {'1'};
+    Key key = { '1' };
     status = g_schemaKvDelegatePtr->Put(key, value);
     EXPECT_EQ(status, OK);
     WaitUntilNotify(*g_deviceB);
     /**
      * @tc.steps: step4. deviceB has {key11, SCHEMA_VALUE1}
-    */
+     */
     LOGI("============step 4============");
     VirtualDataItem item;
     g_deviceB->GetData(key, item);
@@ -775,21 +772,21 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync001, TestSize.
 
     /**
      * @tc.steps: step5. deviceB unsubscribe query to deviceA
-    */
+     */
     g_deviceB->UnSubscribe(querySyncObj, true, 2);
 
     /**
      * @tc.steps: step5. deviceA put {key2, SCHEMA_VALUE1} and wait 1s
-    */
+     */
     LOGI("============step 5============");
     Value value2(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end());
-    Key key2 = {'2'};
+    Key key2 = { '2' };
     status = g_schemaKvDelegatePtr->Put(key2, value2);
     EXPECT_EQ(status, OK);
     WaitUntilNotify(*g_deviceB);
     /**
      * @tc.steps: step6. deviceB don't has {key2, SCHEMA_VALUE1}
-    */
+     */
     LOGI("============step 6============");
     VirtualDataItem item2;
     EXPECT_TRUE(g_deviceB->GetData(key2, item2) != E_OK);
@@ -806,7 +803,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync002, TestSize.
 {
     /**
      * @tc.steps: step1. InitSchemaDb
-    */
+     */
     LOGI("============step 1============");
     InitSubSchemaDb();
     std::vector<std::string> devices;
@@ -815,7 +812,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync002, TestSize.
 
     /**
      * @tc.steps: step2. deviceA subscribe query to 33 devices, and return overlimit
-    */
+     */
     LOGI("============step 2============");
     for (int i = 0; i < 33; i++) {
         devices.push_back(device + std::to_string(i));
@@ -824,7 +821,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync002, TestSize.
 
     /**
      * @tc.steps: step3. deviceA subscribe query with limit
-    */
+     */
     LOGI("============step 3============");
     devices.clear();
     devices.push_back("device_B");
@@ -833,7 +830,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync002, TestSize.
 
     /**
      * @tc.steps: step4. deviceA subscribe query with orderBy
-    */
+     */
     LOGI("============step 4============");
     Query query3 = Query::Select().EqualTo("$.field_name1", 1).OrderBy("$.field_name7");
     EXPECT_TRUE(g_schemaKvDelegatePtr->SubscribeRemoteQuery(devices, nullptr, query3, true) == NOT_SUPPORT);
@@ -861,7 +858,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync003, TestSize.
      * @tc.steps: step2. deviceB subscribe inkeys(k2k4) query to deviceA
      */
     LOGI("============step 2============");
-    Query query = Query::Select().InKeys({KEY_2, KEY_4});
+    Query query = Query::Select().InKeys({ KEY_2, KEY_4 });
     g_deviceB->Subscribe(QuerySyncObject(query), true, 1);
 
     /**
@@ -869,12 +866,12 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync003, TestSize.
      */
     LOGI("============step 3============");
     EXPECT_EQ(OK, g_schemaKvDelegatePtr->PutBatch({
-        {KEY_1, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end())},
-        {KEY_2, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end())},
-        {KEY_3, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end())},
-        {KEY_4, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end())},
-        {KEY_5, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end())},
-    }));
+                      { KEY_1, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()) },
+                      { KEY_2, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()) },
+                      { KEY_3, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()) },
+                      { KEY_4, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()) },
+                      { KEY_5, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()) },
+                  }));
     WaitUntilNotify(*g_deviceB);
 
     /**
@@ -912,7 +909,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync004, TestSize.
      * @tc.steps: step2. deviceB subscribe inkeys(k3k5) and equal to query to deviceA
      */
     LOGI("============step 2============");
-    Query query = Query::Select().InKeys({KEY_3, KEY_5}).EqualTo("$.field_name3", 100); // 100 for test.
+    Query query = Query::Select().InKeys({ KEY_3, KEY_5 }).EqualTo("$.field_name3", 100); // 100 for test.
     g_deviceB->Subscribe(QuerySyncObject(query), true, 2);
 
     /**
@@ -920,10 +917,10 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync004, TestSize.
      */
     LOGI("============step 3============");
     EXPECT_EQ(OK, g_schemaKvDelegatePtr->PutBatch({
-        {KEY_1, Value(SCHEMA_VALUE2.begin(), SCHEMA_VALUE2.end())},
-        {KEY_3, Value(SCHEMA_VALUE2.begin(), SCHEMA_VALUE2.end())},
-        {KEY_5, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end())},
-    }));
+                      { KEY_1, Value(SCHEMA_VALUE2.begin(), SCHEMA_VALUE2.end()) },
+                      { KEY_3, Value(SCHEMA_VALUE2.begin(), SCHEMA_VALUE2.end()) },
+                      { KEY_5, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()) },
+                  }));
     WaitUntilNotify(*g_deviceB);
 
     /**
@@ -959,7 +956,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync005, TestSize.
      */
     LOGI("============step 2============");
     Key key6 { 'k', '6' };
-    Query query = Query::Select().InKeys({KEY_1, key6}).PrefixKey({ 'k' });
+    Query query = Query::Select().InKeys({ KEY_1, key6 }).PrefixKey({ 'k' });
     g_deviceB->Subscribe(QuerySyncObject(query), true, 3);
 
     /**
@@ -967,9 +964,9 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync005, TestSize.
      */
     LOGI("============step 3============");
     EXPECT_EQ(OK, g_schemaKvDelegatePtr->PutBatch({
-        {key6, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end())},
-        {KEY_1, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end())},
-    }));
+                      { key6, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()) },
+                      { KEY_1, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()) },
+                  }));
     WaitUntilNotify(*g_deviceB);
 
     /**
@@ -981,7 +978,6 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync005, TestSize.
     EXPECT_EQ(item.value, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()));
     EXPECT_EQ(g_deviceB->GetData(KEY_1, item), -E_NOT_FOUND);
 }
-
 
 /**
  * @tc.name: subscribeSync006
@@ -1006,7 +1002,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync006, TestSize.
      */
     LOGI("============step 2============");
     Key key6 { 'k', '6' };
-    Query query = Query::Select().InKeys({KEY_1, key6}).PrefixKey({ 'k' });
+    Query query = Query::Select().InKeys({ KEY_1, key6 }).PrefixKey({ 'k' });
     g_deviceB->Online();
     g_deviceC->Online();
     g_deviceB->Subscribe(QuerySyncObject(query), true, 3);
@@ -1023,9 +1019,9 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync006, TestSize.
      */
     LOGI("============step 4============");
     EXPECT_EQ(OK, g_schemaKvDelegatePtr->PutBatch({
-        {key6, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end())},
-        {KEY_1, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end())},
-    }));
+                      { key6, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()) },
+                      { KEY_1, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()) },
+                  }));
     WaitUntilNotify(*g_deviceB);
 
     /**
@@ -1049,15 +1045,15 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync007, TestSize.
 {
     /**
      * @tc.steps: step1. InitSchemaDb
-    */
+     */
     LOGI("============step 1============");
     InitSubSchemaDb();
-    std::vector<std::string> devices = {"DEVICE_B"};
+    std::vector<std::string> devices = { "DEVICE_B" };
 
     /**
      * @tc.steps: step2. deviceA subscribe query with order by write time
      * * @tc.expected: step2. interface return not support
-    */
+     */
     Query query = Query::Select().EqualTo("$.field_name1", 1).OrderByWriteTime(false);
     EXPECT_TRUE(g_schemaKvDelegatePtr->SubscribeRemoteQuery(devices, nullptr, query, true) == NOT_SUPPORT);
     EXPECT_TRUE(g_schemaKvDelegatePtr->UnSubscribeRemoteQuery(devices, nullptr, query, true) == NOT_SUPPORT);
@@ -1096,8 +1092,8 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync008, TestSize.
      */
     LOGI("============step 3============");
     EXPECT_EQ(OK, g_schemaKvDelegatePtr->PutBatch({
-        {key6, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end())},
-    }));
+                      { key6, Value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end()) },
+                  }));
     EXPECT_EQ(g_schemaMgr.CloseKvStore(g_schemaKvDelegatePtr), OK);
     g_schemaKvDelegatePtr = nullptr;
     InitSubSchemaDb();
@@ -1116,9 +1112,9 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync008, TestSize.
 }
 
 namespace {
-KvVirtualDevice *CreateKvVirtualDevice(const std::string &deviceName)
+KvVirtualDevice* CreateKvVirtualDevice(const std::string& deviceName)
 {
-    KvVirtualDevice *device = nullptr;
+    KvVirtualDevice* device = nullptr;
     do {
         if (g_communicatorAggregator == nullptr) {
             break;
@@ -1137,7 +1133,7 @@ KvVirtualDevice *CreateKvVirtualDevice(const std::string &deviceName)
     } while (false);
     return device;
 }
-}
+} // namespace
 
 /**
  * @tc.name: SubscribeSync009
@@ -1154,7 +1150,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync009, TestSize.
     LOGI("============step 1============");
     InitSubSchemaDb();
     const int maxDeviceCount = 32;
-    std::vector<KvVirtualDevice *> devices;
+    std::vector<KvVirtualDevice*> devices;
     for (int i = 0; i < maxDeviceCount; ++i) {
         std::string deviceName = "D_" + std::to_string(i);
         auto device = CreateKvVirtualDevice(deviceName);
@@ -1170,7 +1166,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync009, TestSize.
      */
     LOGI("============step 2============");
     Query query = Query::Select();
-    for (const auto &dev: devices) {
+    for (const auto& dev : devices) {
         dev->Online();
         dev->Subscribe(QuerySyncObject(query), true, 1); // sync id is 1
     }
@@ -1183,7 +1179,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync009, TestSize.
         ASSERT_EQ(res.size(), 1u);
         EXPECT_EQ(res["real_device"], SyncOperation::OP_FINISHED_ALL);
     };
-    for (const auto &dev: devices) {
+    for (const auto& dev : devices) {
         dev->UnSubscribe(QuerySyncObject(query), true, 1, callback); // sync id is 1
         delete dev;
     }
@@ -1199,13 +1195,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync009, TestSize.
 HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync010, TestSize.Level1)
 {
     SubscribeRecorder recorder;
-    DBInfo dbInfo = {
-        USER_ID,
-        APP_ID,
-        STORE_ID_1,
-        false,
-        true
-    };
+    DBInfo dbInfo = { USER_ID, APP_ID, STORE_ID_1, false, true };
     Query query = Query::Select();
     QuerySyncObject querySyncObject(query);
     /**
@@ -1216,7 +1206,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync010, TestSize.
     recorder.RemoveRemoteSubscribe(dbInfo, DEVICE_A, querySyncObject);
     std::map<std::string, std::vector<QuerySyncObject>> subscribeQuery;
     recorder.GetSubscribeQuery(dbInfo, subscribeQuery);
-    for (const auto &entry: subscribeQuery) {
+    for (const auto& entry : subscribeQuery) {
         EXPECT_EQ(entry.second.size(), 0u);
     }
     /**
@@ -1224,7 +1214,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync010, TestSize.
      */
     recorder.RemoveRemoteSubscribe(dbInfo, DEVICE_A, querySyncObject);
     recorder.GetSubscribeQuery(dbInfo, subscribeQuery);
-    for (const auto &entry: subscribeQuery) {
+    for (const auto& entry : subscribeQuery) {
         EXPECT_EQ(entry.second.size(), 0u);
     }
     /**
@@ -1235,7 +1225,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync010, TestSize.
     recorder.RecordSubscribe(dbInfo, DEVICE_A, QuerySyncObject(query2));
     recorder.RemoveRemoteSubscribe(dbInfo, DEVICE_A, querySyncObject);
     recorder.GetSubscribeQuery(dbInfo, subscribeQuery);
-    for (const auto &entry: subscribeQuery) {
+    for (const auto& entry : subscribeQuery) {
         EXPECT_EQ(entry.second.size(), 1u);
     }
     /**
@@ -1245,7 +1235,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync010, TestSize.
     recorder.RemoveRemoteSubscribe(dbInfo, DEVICE_A);
     dbInfo.storeId = STORE_ID_1;
     recorder.GetSubscribeQuery(dbInfo, subscribeQuery);
-    for (const auto &entry: subscribeQuery) {
+    for (const auto& entry : subscribeQuery) {
         EXPECT_EQ(entry.second.size(), 1u);
     }
 }
@@ -1260,13 +1250,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync010, TestSize.
 HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync011, TestSize.Level1)
 {
     SubscribeRecorder recorder;
-    DBInfo dbInfo = {
-            USER_ID,
-            APP_ID,
-            STORE_ID_1,
-            false,
-            true
-    };
+    DBInfo dbInfo = { USER_ID, APP_ID, STORE_ID_1, false, true };
     /**
      * @tc.steps: step1. Insert 2 record in db1 and 1 record in db2
      */
@@ -1346,7 +1330,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync012, TestSize.
      * @tc.steps: step5. deviceB has key6, has no k1
      */
     LOGI("============step 5============");
-    for (const auto &key: dataKeys) {
+    for (const auto& key : dataKeys) {
         VirtualDataItem item;
         EXPECT_EQ(g_deviceB->GetData(key, item), E_OK);
         EXPECT_EQ(g_deviceC->GetData(key, item), -E_NOT_FOUND);
@@ -1365,13 +1349,7 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync013, TestSize.
     std::shared_ptr<DBInfoHandleTest> handle = std::make_shared<DBInfoHandleTest>();
     RuntimeConfig::SetDBInfoHandle(handle);
     handle->SetLocalIsSupport(true);
-    DBInfo dbInfo = {
-        USER_ID,
-        APP_ID,
-        STORE_ID_1,
-        false,
-        true
-    };
+    DBInfo dbInfo = { USER_ID, APP_ID, STORE_ID_1, false, true };
     RuntimeContext::GetInstance()->SetRemoteOptimizeCommunication(DEVICE_A, false);
     Query query = Query::Select();
     QuerySyncObject querySyncObject(query);
@@ -1421,8 +1399,8 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync013, TestSize.
 HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync014, TestSize.Level3)
 {
     /**
-    * @tc.steps: step1. InitSchemaDb
-    */
+     * @tc.steps: step1. InitSchemaDb
+     */
     LOGI("============step 1============");
     InitSubSchemaDb();
     std::vector<std::string> devices;
@@ -1468,15 +1446,15 @@ HWTEST_F(DistributedDBSingleVerP2PSubscribeSyncTest, SubscribeSync015, TestSize.
 {
     /**
      * @tc.steps: step1. InitSchemaDb
-    */
+     */
     LOGI("============step 1============");
     InitSubSchemaDb();
-    std::vector<std::string> devices = {"DEVICE_B"};
+    std::vector<std::string> devices = { "DEVICE_B" };
 
     /**
      * @tc.steps: step2. deviceA subscribe query by Range.
      * * @tc.expected: step2. interface return not support
-    */
+     */
     Query query = Query::Select().Range({}, {});
     EXPECT_EQ(g_schemaKvDelegatePtr->SubscribeRemoteQuery(devices, nullptr, query, true), NOT_SUPPORT);
     EXPECT_EQ(g_schemaKvDelegatePtr->UnSubscribeRemoteQuery(devices, nullptr, query, true), NOT_SUPPORT);

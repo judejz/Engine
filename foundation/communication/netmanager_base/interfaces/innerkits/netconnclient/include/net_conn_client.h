@@ -41,7 +41,7 @@ namespace NetManagerStandard {
 constexpr uint32_t RESERVED_BUFFER_SIZE = 512;
 class NetConnClient {
 public:
-    static NetConnClient &GetInstance();
+    static NetConnClient& GetInstance();
 
     /**
      * The interface in NetConnService can be called when the system is ready
@@ -72,8 +72,8 @@ public:
      * @param supplierId out param, return supplier id
      * @return Returns 0, unregister the network successfully, otherwise it will fail
      */
-    int32_t RegisterNetSupplier(NetBearType bearerType, const std::string &ident, const std::set<NetCap> &netCaps,
-                                uint32_t &supplierId);
+    int32_t RegisterNetSupplier(
+        NetBearType bearerType, const std::string& ident, const std::set<NetCap>& netCaps, uint32_t& supplierId);
 
     /**
      * The interface is unregister the network
@@ -94,7 +94,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t RegisterNetSupplierCallback(uint32_t supplierId, const sptr<NetSupplierCallbackBase> &callback);
+    int32_t RegisterNetSupplierCallback(uint32_t supplierId, const sptr<NetSupplierCallbackBase>& callback);
 
     /**
      * The interface is update network connection status information
@@ -105,7 +105,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo);
+    int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo>& netSupplierInfo);
 
     /**
      * The interface is update network link attribute information
@@ -116,7 +116,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo> &netLinkInfo);
+    int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo>& netLinkInfo);
 
     /**
      * Register net connection callback
@@ -138,8 +138,8 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t RegisterNetConnCallback(const sptr<NetSpecifier> &netSpecifier, const sptr<INetConnCallback> callback,
-                                    const uint32_t &timeoutMS);
+    int32_t RegisterNetConnCallback(
+        const sptr<NetSpecifier>& netSpecifier, const sptr<INetConnCallback> callback, const uint32_t& timeoutMS);
 
     /**
      * Request net connection callback by NetSpecifier
@@ -151,8 +151,8 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t RequestNetConnection(const sptr<NetSpecifier> netSpecifier, const sptr<INetConnCallback> callback,
-                                    const uint32_t timeoutMS);
+    int32_t RequestNetConnection(
+        const sptr<NetSpecifier> netSpecifier, const sptr<INetConnCallback> callback, const uint32_t timeoutMS);
     /**
      * Unregister net connection callback
      *
@@ -161,7 +161,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t UnregisterNetConnCallback(const sptr<INetConnCallback> &callback);
+    int32_t UnregisterNetConnCallback(const sptr<INetConnCallback>& callback);
 
     /**
      * Register net detection callback by netId
@@ -173,7 +173,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t RegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback);
+    int32_t RegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback>& callback);
     /**
      * Unregister net detection callback by netId
      *
@@ -182,8 +182,8 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t UnRegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback);
-    
+    int32_t UnRegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback>& callback);
+
     /**
      * The interface is to get default network
      *
@@ -194,7 +194,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetDefaultNet(NetHandle &netHandle);
+    int32_t GetDefaultNet(NetHandle& netHandle);
 
     /**
      * The interface is to check whether has default network
@@ -204,7 +204,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t HasDefaultNet(bool &flag);
+    int32_t HasDefaultNet(bool& flag);
 
     /**
      * The interface is to get all acvite network
@@ -214,7 +214,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetAllNets(std::list<sptr<NetHandle>> &netList);
+    int32_t GetAllNets(std::list<sptr<NetHandle>>& netList);
 
     /**
      * get the network link information of the connection
@@ -225,7 +225,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetConnectionProperties(const NetHandle &netHandle, NetLinkInfo &info);
+    int32_t GetConnectionProperties(const NetHandle& netHandle, NetLinkInfo& info);
 
     /**
      * get all capabilities from network
@@ -236,7 +236,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetNetCapabilities(const NetHandle &netHandle, NetAllCapabilities &netAllCap);
+    int32_t GetNetCapabilities(const NetHandle& netHandle, NetAllCapabilities& netAllCap);
 
     /**
      * The interface is to get addresses by network name
@@ -248,7 +248,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetAddressesByName(const std::string &host, int32_t netId, std::vector<INetAddr> &addrList);
+    int32_t GetAddressesByName(const std::string& host, int32_t netId, std::vector<INetAddr>& addrList);
 
     /**
      * The interface is to get address by network name
@@ -260,7 +260,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetAddressByName(const std::string &host, int32_t netId, INetAddr &addr);
+    int32_t GetAddressByName(const std::string& host, int32_t netId, INetAddr& addr);
 
     /**
      * The interface is to get all iface and ident maps
@@ -271,7 +271,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetIfaceNameIdentMaps(NetBearType bearerType, SafeMap<std::string, std::string> &ifaceNameIdentMaps);
+    int32_t GetIfaceNameIdentMaps(NetBearType bearerType, SafeMap<std::string, std::string>& ifaceNameIdentMaps);
 
     /**
      * The interface is to bind socket
@@ -292,7 +292,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t NetDetection(const NetHandle &netHandle);
+    int32_t NetDetection(const NetHandle& netHandle);
 
     /**
      * set air plane mode on or off
@@ -312,7 +312,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t IsDefaultNetMetered(bool &isMetered);
+    int32_t IsDefaultNetMetered(bool& isMetered);
 
     /**
      * set global http proxy in the network
@@ -322,7 +322,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t SetGlobalHttpProxy(const HttpProxy &httpProxy);
+    int32_t SetGlobalHttpProxy(const HttpProxy& httpProxy);
 
     /**
      * get global http proxy in the network
@@ -332,7 +332,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetGlobalHttpProxy(HttpProxy &httpProxy);
+    int32_t GetGlobalHttpProxy(HttpProxy& httpProxy);
 
     /**
      * set network id of app binding network
@@ -342,7 +342,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetDefaultHttpProxy(HttpProxy &httpProxy);
+    int32_t GetDefaultHttpProxy(HttpProxy& httpProxy);
 
     /**
      * set network id of app binding network
@@ -362,7 +362,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetAppNet(int32_t &netId);
+    int32_t GetAppNet(int32_t& netId);
 
     /**
      * Get network id by identifier
@@ -373,7 +373,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetNetIdByIdentifier(const std::string &ident, std::list<int32_t> &netIdList);
+    int32_t GetNetIdByIdentifier(const std::string& ident, std::list<int32_t>& netIdList);
 
     /**
      * Register network interface state change callback
@@ -383,7 +383,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t RegisterNetInterfaceCallback(const sptr<INetInterfaceStateCallback> &callback);
+    int32_t RegisterNetInterfaceCallback(const sptr<INetInterfaceStateCallback>& callback);
 
     /**
      * Get network interface configuration
@@ -394,30 +394,28 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetNetInterfaceConfiguration(const std::string &iface, NetInterfaceConfiguration &config);
+    int32_t GetNetInterfaceConfiguration(const std::string& iface, NetInterfaceConfiguration& config);
 
-    int32_t AddNetworkRoute(int32_t netId, const std::string &ifName, const std::string &destination,
-                            const std::string &nextHop);
-    int32_t RemoveNetworkRoute(int32_t netId, const std::string &ifName, const std::string &destination,
-                               const std::string &nextHop);
-    int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                int32_t prefixLength);
-    int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                int32_t prefixLength);
-    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName);
-    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName);
-    int32_t GetPinSetForHostName(const std::string &hostname, std::string &pins);
-    bool IsPinOpenMode(const std::string &hostname);
-    int32_t GetTrustAnchorsForHostName(const std::string &hostname, std::vector<std::string> &certs);
+    int32_t AddNetworkRoute(
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop);
+    int32_t RemoveNetworkRoute(
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop);
+    int32_t AddInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength);
+    int32_t DelInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength);
+    int32_t AddStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName);
+    int32_t DelStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName);
+    int32_t GetPinSetForHostName(const std::string& hostname, std::string& pins);
+    bool IsPinOpenMode(const std::string& hostname);
+    int32_t GetTrustAnchorsForHostName(const std::string& hostname, std::vector<std::string>& certs);
 
     int32_t RegisterSlotType(uint32_t supplierId, int32_t type);
-    int32_t GetSlotType(std::string &type);
+    int32_t GetSlotType(std::string& type);
     int32_t FactoryResetNetwork();
-    int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback);
-    void RegisterAppHttpProxyCallback(std::function<void(const HttpProxy &httpProxy)> callback, uint32_t &callbackid);
+    int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback>& callback);
+    void RegisterAppHttpProxyCallback(std::function<void(const HttpProxy& httpProxy)> callback, uint32_t& callbackid);
     void UnregisterAppHttpProxyCallback(uint32_t callbackid);
-    int32_t SetAppHttpProxy(const HttpProxy &httpProxy);
-     /**
+    int32_t SetAppHttpProxy(const HttpProxy& httpProxy);
+    /**
      * Whether this url prefer cellular
      *
      * @param url url input
@@ -432,7 +430,7 @@ public:
 
     int32_t UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t& supplierId);
 
-    int32_t EnableVnicNetwork(const sptr<NetLinkInfo> &netLinkInfo, const std::set<int32_t> &uids);
+    int32_t EnableVnicNetwork(const sptr<NetLinkInfo>& netLinkInfo, const std::set<int32_t>& uids);
 
     int32_t DisableVnicNetwork();
 
@@ -460,15 +458,15 @@ public:
 private:
     class NetConnDeathRecipient : public IRemoteObject::DeathRecipient {
     public:
-        explicit NetConnDeathRecipient(NetConnClient &client) : client_(client) {}
+        explicit NetConnDeathRecipient(NetConnClient& client) : client_(client) {}
         ~NetConnDeathRecipient() override = default;
-        void OnRemoteDied(const wptr<IRemoteObject> &remote) override
+        void OnRemoteDied(const wptr<IRemoteObject>& remote) override
         {
             client_.OnRemoteDied(remote);
         }
 
     private:
-        NetConnClient &client_;
+        NetConnClient& client_;
     };
 
 private:
@@ -479,17 +477,17 @@ private:
 
     sptr<INetConnService> GetProxy();
     void RecoverCallbackAndGlobalProxy();
-    void OnRemoteDied(const wptr<IRemoteObject> &remote);
+    void OnRemoteDied(const wptr<IRemoteObject>& remote);
     static std::optional<int32_t> ObtainTargetApiVersionForSelf();
     static std::optional<std::string> ObtainBundleNameFromBundleMgr();
 
 private:
     std::mutex appHttpProxyCbMapMutex_;
     uint32_t currentCallbackId_ = 0;
-    std::map<uint32_t, std::function<void(const HttpProxy &httpProxy)>> appHttpProxyCbMap_;
+    std::map<uint32_t, std::function<void(const HttpProxy& httpProxy)>> appHttpProxyCbMap_;
     HttpProxy appHttpProxy_;
     HttpProxy globalHttpProxy_;
-    char buffer_[RESERVED_BUFFER_SIZE] = {0};
+    char buffer_[RESERVED_BUFFER_SIZE] = { 0 };
     std::mutex mutex_;
     sptr<INetConnService> NetConnService_;
     sptr<IRemoteObject::DeathRecipient> deathRecipient_;

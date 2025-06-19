@@ -30,7 +30,7 @@ constexpr const int32_t TEST_PID = 1000;
 constexpr const int32_t TEST_TIME = 500;
 constexpr const int32_t TEST_PASS = 0;
 constexpr const int32_t TEST_FAIL = -1;
-constexpr const char *TEST_HOST = "www.test.com";
+constexpr const char* TEST_HOST = "www.test.com";
 
 class TestDnsResultCallback : public testing::Test {
 public:

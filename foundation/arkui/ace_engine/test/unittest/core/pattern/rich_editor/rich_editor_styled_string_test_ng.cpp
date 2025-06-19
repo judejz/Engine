@@ -33,9 +33,9 @@ const BorderRadiusProperty TEST_BORDER_RADIUS = { 4.0_vp, 4.0_vp, 4.0_vp, 4.0_vp
 const LeadingMarginSize TEST_LEADING_MARGIN_SIZE = { Dimension(5.0), Dimension(10.0) };
 const LeadingMargin TEST_LEADING_MARGIN = { .size = TEST_LEADING_MARGIN_SIZE };
 const Font TEST_FONT = { FONT_WEIGHT_BOLD, FONT_SIZE_VALUE, ITALIC_FONT_STYLE_VALUE, FONT_FAMILY_VALUE,
-    OHOS::Ace::Color::RED, FONT_FAMILY_VALUE};
+    OHOS::Ace::Color::RED, FONT_FAMILY_VALUE };
 const SpanParagraphStyle TEST_PARAGRAPH_STYLE = { TextAlign::END, TEST_MAX_LINE, WordBreak::BREAK_ALL,
-    TextOverflow::ELLIPSIS, TEST_LEADING_MARGIN, TEST_TEXT_INDENT};
+    TextOverflow::ELLIPSIS, TEST_LEADING_MARGIN, TEST_TEXT_INDENT };
 StyledStringChangeValue onStyledStringWillChangeValue;
 StyledStringChangeValue onStyledStringDidChangeValue;
 } // namespace
@@ -86,8 +86,8 @@ RefPtr<MutableSpanString> RichEditorStyledStringTestNg::CreateTextStyledString(c
     auto styledString = AceType::MakeRefPtr<MutableSpanString>(content);
     auto length = styledString->GetLength();
     styledString->AddSpan(AceType::MakeRefPtr<FontSpan>(TEST_FONT, 0, length));
-    styledString->AddSpan(AceType::MakeRefPtr<DecorationSpan>(TEXT_DECORATION_VALUE, TEXT_DECORATION_COLOR_VALUE,
-        TextDecorationStyle::WAVY, 0, length));
+    styledString->AddSpan(AceType::MakeRefPtr<DecorationSpan>(
+        TEXT_DECORATION_VALUE, TEXT_DECORATION_COLOR_VALUE, TextDecorationStyle::WAVY, 0, length));
     styledString->AddSpan(AceType::MakeRefPtr<BaselineOffsetSpan>(TEST_BASELINE_OFFSET, 0, length));
     styledString->AddSpan(AceType::MakeRefPtr<LetterSpacingSpan>(LETTER_SPACING, 0, length));
     styledString->AddSpan(AceType::MakeRefPtr<TextShadowSpan>(SHADOWS, 0, length));
@@ -495,9 +495,7 @@ HWTEST_F(RichEditorStyledStringTestNg, StyledStringController007, TestSize.Level
     /**
      * @tc.steps: step3. SetOnDidChange
      */
-    auto onDidChange = [](const StyledStringChangeValue& changeValue) {
-        onStyledStringDidChangeValue = changeValue;
-    };
+    auto onDidChange = [](const StyledStringChangeValue& changeValue) { onStyledStringDidChangeValue = changeValue; };
     styledStringController->SetOnDidChange(onDidChange);
 
     /**
@@ -841,8 +839,9 @@ HWTEST_F(RichEditorStyledStringTestNg, CustomSpan001, TestSize.Level1)
      */
     CaretMetricsF caretMetricsLeft = { OffsetF(0, 0), 50.0f };
     CaretMetricsF caretMetricsRight = { OffsetF(100.f, 0), 50.0f };
-    TestParagraphItem paragraphItem = { .start = 0, .end = 8,
-        .testCursorItems = { { 0, caretMetricsLeft, caretMetricsLeft}, {1, caretMetricsRight, caretMetricsRight} } };
+    TestParagraphItem paragraphItem = { .start = 0,
+        .end = 8,
+        .testCursorItems = { { 0, caretMetricsLeft, caretMetricsLeft }, { 1, caretMetricsRight, caretMetricsRight } } };
     AddParagraph(paragraphItem);
     LayoutConstraintF layoutConstraintF { .selfIdealSize = OptionalSizeF(240.f, 60.f) };
     richEditorNode_->Measure(layoutConstraintF);

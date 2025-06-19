@@ -45,7 +45,6 @@ std::wstring SpanString::GetWideStringSubstr(const std::wstring& content, int32_
     return content.substr(start);
 }
 
-
 SpanString::SpanString(const std::string& text) : text_(text)
 {
     auto spanItem = MakeRefPtr<NG::SpanItem>();
@@ -257,8 +256,7 @@ int32_t SpanString::GetStepsByPosition(int32_t pos)
 void SpanString::AddSpecialSpan(const RefPtr<SpanBase>& span, SpanType type, int32_t start)
 {
     auto wStr = GetWideString();
-    text_ = StringUtils::ToString(
-        wStr.substr(0, start) + StringUtils::ToWstring(" ") + wStr.substr(start));
+    text_ = StringUtils::ToString(wStr.substr(0, start) + StringUtils::ToWstring(" ") + wStr.substr(start));
     auto iter = spans_.begin();
     auto step = GetStepsByPosition(start);
     std::advance(iter, step);
@@ -321,24 +319,21 @@ RefPtr<NG::CustomSpanItem> SpanString::MakeCustomSpanItem(const RefPtr<CustomSpa
 void SpanString::ChangeStartAndEndToCorrectNum(int32_t& start, int32_t& end)
 {
     auto text = GetWideString();
-    TextEmojiSubStringRange range = TextEmojiProcessor::CalSubWstringRange(
-        start, end-start, text, true);
+    TextEmojiSubStringRange range = TextEmojiProcessor::CalSubWstringRange(start, end - start, text, true);
     int startIndex = range.startIndex;
     int endIndex = range.endIndex;
 
     if (start == startIndex) {
         ChangeStartToCorrectNum(start);
     } else {
-        LOGI("SpanString: Get Emoji, Change Start %{public}d to %{public}d",
-            start, startIndex);
+        LOGI("SpanString: Get Emoji, Change Start %{public}d to %{public}d", start, startIndex);
         start = startIndex;
     }
 
     if (end == endIndex) {
         ChangeEndToCorrectNum(end);
     } else {
-        LOGI("SpanString: Get Emoji, Change End %{public}d to %{public}d",
-            end, endIndex);
+        LOGI("SpanString: Get Emoji, Change End %{public}d to %{public}d", end, endIndex);
         end = endIndex;
     }
 
@@ -363,7 +358,7 @@ void SpanString::ChangeStartToCorrectNum(int32_t& start)
         if (tmpStart == textLen) {
             break;
         }
-        tmpStart --;
+        tmpStart--;
         if (tmpStart <= 0) {
             break;
         }
@@ -388,7 +383,7 @@ void SpanString::ChangeEndToCorrectNum(int32_t& end)
         if (tmpEnd == textLen) {
             break;
         }
-        tmpEnd ++;
+        tmpEnd++;
         if (tmpEnd >= textLen) {
             break;
         }
@@ -594,7 +589,7 @@ RefPtr<SpanString> SpanString::GetSubSpanString(int32_t start, int32_t length) c
 
     std::list<RefPtr<NG::SpanItem>> subSpans_;
     for (const auto& spanItem : spans_) {
-        auto intersection = spanItem->GetIntersectionInterval({start, start+length});
+        auto intersection = spanItem->GetIntersectionInterval({ start, start + length });
         if (intersection) {
             int32_t oldStart = spanItem->interval.first;
             int32_t oldEnd = spanItem->interval.second;
@@ -797,9 +792,9 @@ void SpanString::RemoveSpecialSpan(int32_t start, int32_t end, SpanType type)
     }
     count = 0;
     for (auto iter = spans_.begin(); iter != spans_.end();) {
-        if ((*iter)->interval.first >= start && (*iter)->interval.first < end - count
-            && ((type == SpanType::Image && (*iter)->spanItemType == NG::SpanItemType::IMAGE)
-                || (type == SpanType::CustomSpan && (*iter)->spanItemType == NG::SpanItemType::CustomSpan))) {
+        if ((*iter)->interval.first >= start && (*iter)->interval.first < end - count &&
+            ((type == SpanType::Image && (*iter)->spanItemType == NG::SpanItemType::IMAGE) ||
+                (type == SpanType::CustomSpan && (*iter)->spanItemType == NG::SpanItemType::CustomSpan))) {
             UpdateSpansWithOffset((*iter)->interval.first, -1);
             iter = spans_.erase(iter);
             ++count;

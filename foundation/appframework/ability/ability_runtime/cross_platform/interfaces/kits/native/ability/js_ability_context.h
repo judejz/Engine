@@ -36,8 +36,8 @@ public:
     static void Finalizer(napi_env env, void* data, void* hint);
     static napi_value StartAbility(napi_env env, napi_callback_info info);
     static napi_value TerminateSelf(napi_env env, napi_callback_info info);
-    static void ConfigurationUpdated(napi_env env, std::shared_ptr<NativeReference>& jsContext,
-        const std::shared_ptr<Configuration>& config);
+    static void ConfigurationUpdated(
+        napi_env env, std::shared_ptr<NativeReference>& jsContext, const std::shared_ptr<Configuration>& config);
     static napi_value StartAbilityForResult(napi_env env, napi_callback_info info);
     static napi_value TerminateSelfWithResult(napi_env env, napi_callback_info info);
     static napi_value ReportDrawnCompleted(napi_env env, napi_callback_info info);

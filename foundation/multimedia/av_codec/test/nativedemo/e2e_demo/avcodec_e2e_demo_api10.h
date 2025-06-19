@@ -30,31 +30,32 @@ namespace MediaAVCodec {
 namespace E2EDemo {
 class AVCodecE2EDemoAPI10 {
 public:
-    explicit AVCodecE2EDemoAPI10(const char *file);
+    explicit AVCodecE2EDemoAPI10(const char* file);
     ~AVCodecE2EDemoAPI10();
     void Configure();
     void Start();
     void WaitForEOS();
     void Stop();
     void WriteAudioTrack();
-    OH_AVDemuxer *demuxer = nullptr;
-    OH_AVMuxer *muxer = nullptr;
+    OH_AVDemuxer* demuxer = nullptr;
+    OH_AVMuxer* muxer = nullptr;
     uint32_t videoTrackID = -1;
     uint32_t audioTrackID = -1;
-    OH_AVCodec *dec = nullptr;
-    OH_AVCodec *enc = nullptr;
+    OH_AVCodec* dec = nullptr;
+    OH_AVCodec* enc = nullptr;
     std::condition_variable waitCond;
     std::atomic<bool> isFinish;
     uint32_t frameDuration = 0;
     std::unique_ptr<std::thread> audioThread;
+
 private:
-    OH_AVSource *inSource = nullptr;
+    OH_AVSource* inSource = nullptr;
     int32_t trackCount = 0;
     int32_t fd;
     int32_t outFd;
 };
-}
-}
-}
+} // namespace E2EDemo
+} // namespace MediaAVCodec
+} // namespace OHOS
 
 #endif

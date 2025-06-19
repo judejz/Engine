@@ -31,8 +31,7 @@ namespace Rosen {
 
 class RSC_EXPORT RSDividedUICapture {
 public:
-    RSDividedUICapture(NodeId nodeId, float scaleX, float scaleY)
-        : nodeId_(nodeId), scaleX_(scaleX), scaleY_(scaleY) {}
+    RSDividedUICapture(NodeId nodeId, float scaleX, float scaleY) : nodeId_(nodeId), scaleX_(scaleX), scaleY_(scaleY) {}
     ~RSDividedUICapture() = default;
 
     std::shared_ptr<Media::PixelMap> TakeLocalCapture();
@@ -41,7 +40,8 @@ private:
     class RSDividedUICaptureVisitor : public RSNodeVisitor {
     public:
         RSDividedUICaptureVisitor(NodeId nodeId, float scaleX, float scaleY)
-            : nodeId_(nodeId), scaleX_(scaleX), scaleY_(scaleY) {}
+            : nodeId_(nodeId), scaleX_(scaleX), scaleY_(scaleY)
+        {}
         ~RSDividedUICaptureVisitor() noexcept override = default;
         void PrepareChildren(RSRenderNode& node) override;
         void PrepareCanvasRenderNode(RSCanvasRenderNode& node) override;

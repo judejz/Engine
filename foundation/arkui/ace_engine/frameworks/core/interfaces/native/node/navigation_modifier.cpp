@@ -85,7 +85,7 @@ void SetMaxNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 maxValue, int maxUnit
     if (LessNotEqual(maxNavBarWidth.Value(), 0.0)) {
         maxNavBarWidth = DEFAULT_MAX_NAV_BAR_WIDTH;
     }
-    
+
     NavigationModelNG::SetMaxNavBarWidth(frameNode, maxNavBarWidth);
 }
 
@@ -230,7 +230,7 @@ void SetNavIgnoreLayoutSafeArea(ArkUINodeHandle node, const char* typeStr, const
     std::string safeAreaTypeStr = std::string(typeStr);
     std::string safeAreaEdgeStr = std::string(edgesStr);
     if (safeAreaTypeStr == "" || safeAreaEdgeStr == "") {
-        NG::SafeAreaExpandOpts opts { .type = NG::SAFE_AREA_TYPE_NONE, .edges = NG::SAFE_AREA_EDGE_NONE};
+        NG::SafeAreaExpandOpts opts { .type = NG::SAFE_AREA_TYPE_NONE, .edges = NG::SAFE_AREA_EDGE_NONE };
         NavigationModelNG::SetIgnoreLayoutSafeArea(frameNode, opts);
         return;
     }
@@ -269,70 +269,26 @@ void ResetNavIgnoreLayoutSafeArea(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUINavigationModifier* GetNavigationModifier()
 {
-    static const ArkUINavigationModifier modifier = {
-        SetHideToolBar,
-        ResetHideToolBar,
-        SetHideNavBar,
-        ResetHideNavBar,
-        SetTitleMode,
-        ResetTitleMode,
-        SetHideBackButton,
-        ResetHideBackButton,
-        SetSubtitle,
-        ResetSubtitle,
-        ResetUsrNavigationMode,
-        SetUsrNavigationMode,
-        SetNavHideTitleBar,
-        ResetNavHideTitleBar,
-        SetNavBarPosition,
-        ResetNavBarPosition,
-        SetMinContentWidth,
-        ResetMinContentWidth,
-        SetMaxNavBarWidth,
-        ResetMaxNavBarWidth,
-        SetMinNavBarWidth,
-        ResetMinNavBarWidth,
-        SetNavBarWidth,
-        ResetNavBarWidth,
-        SetNavIgnoreLayoutSafeArea,
-        ResetNavIgnoreLayoutSafeArea
-    };
+    static const ArkUINavigationModifier modifier = { SetHideToolBar, ResetHideToolBar, SetHideNavBar, ResetHideNavBar,
+        SetTitleMode, ResetTitleMode, SetHideBackButton, ResetHideBackButton, SetSubtitle, ResetSubtitle,
+        ResetUsrNavigationMode, SetUsrNavigationMode, SetNavHideTitleBar, ResetNavHideTitleBar, SetNavBarPosition,
+        ResetNavBarPosition, SetMinContentWidth, ResetMinContentWidth, SetMaxNavBarWidth, ResetMaxNavBarWidth,
+        SetMinNavBarWidth, ResetMinNavBarWidth, SetNavBarWidth, ResetNavBarWidth, SetNavIgnoreLayoutSafeArea,
+        ResetNavIgnoreLayoutSafeArea };
 
     return &modifier;
 }
 
 const CJUINavigationModifier* GetCJUINavigationModifier()
 {
-    static const CJUINavigationModifier modifier = {
-        SetHideToolBar,
-        ResetHideToolBar,
-        SetHideNavBar,
-        ResetHideNavBar,
-        SetTitleMode,
-        ResetTitleMode,
-        SetHideBackButton,
-        ResetHideBackButton,
-        SetSubtitle,
-        ResetSubtitle,
-        ResetUsrNavigationMode,
-        SetUsrNavigationMode,
-        SetNavHideTitleBar,
-        ResetNavHideTitleBar,
-        SetNavBarPosition,
-        ResetNavBarPosition,
-        SetMinContentWidth,
-        ResetMinContentWidth,
-        SetMaxNavBarWidth,
-        ResetMaxNavBarWidth,
-        SetMinNavBarWidth,
-        ResetMinNavBarWidth,
-        SetNavBarWidth,
-        ResetNavBarWidth,
-        SetNavIgnoreLayoutSafeArea,
-        ResetNavIgnoreLayoutSafeArea
-    };
+    static const CJUINavigationModifier modifier = { SetHideToolBar, ResetHideToolBar, SetHideNavBar, ResetHideNavBar,
+        SetTitleMode, ResetTitleMode, SetHideBackButton, ResetHideBackButton, SetSubtitle, ResetSubtitle,
+        ResetUsrNavigationMode, SetUsrNavigationMode, SetNavHideTitleBar, ResetNavHideTitleBar, SetNavBarPosition,
+        ResetNavBarPosition, SetMinContentWidth, ResetMinContentWidth, SetMaxNavBarWidth, ResetMaxNavBarWidth,
+        SetMinNavBarWidth, ResetMinNavBarWidth, SetNavBarWidth, ResetNavBarWidth, SetNavIgnoreLayoutSafeArea,
+        ResetNavIgnoreLayoutSafeArea };
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

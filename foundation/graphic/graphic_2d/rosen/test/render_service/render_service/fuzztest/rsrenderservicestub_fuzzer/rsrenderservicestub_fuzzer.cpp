@@ -64,7 +64,7 @@ bool RSRenderServiceStubFuzztest001(const uint8_t* data, size_t size)
     DATA = data;
     g_size = size;
     g_pos = 0;
-    
+
     // get data
     uint32_t code = GetData<uint32_t>();
     sptr<RSRenderServiceStub> stub = new RSRenderService();
@@ -84,7 +84,7 @@ bool RSRenderServiceStubFuzztest002(const uint8_t* data, size_t size)
     DATA = data;
     g_size = size;
     g_pos = 0;
-    
+
     // get data
     uint32_t code = static_cast<uint32_t>(RSIRenderServiceInterfaceCode::CREATE_CONNECTION);
     sptr<RSRenderServiceStub> stub = new RSRenderService();
@@ -105,7 +105,7 @@ bool RSRenderServiceStubFuzztest003(const uint8_t* data, size_t size)
     DATA = data;
     g_size = size;
     g_pos = 0;
-    
+
     // get data
     uint32_t code = GetData<uint32_t>();
     sptr<RSRenderServiceStub> stub = new RSRenderService();
@@ -128,14 +128,14 @@ bool RSRenderServiceStubFuzztest004(const uint8_t* data, size_t size)
     DATA = data;
     g_size = size;
     g_pos = 0;
-    
+
     // get data
     uint32_t code = GetData<uint32_t>();
     auto samgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
     auto remoteObject = samgr->GetSystemAbility(RENDER_SERVICE);
     sptr<RSIRenderService> renderService = iface_cast<RSRenderServiceProxy>(remoteObject);
     sptr<RSRenderServiceStub> stub = new RSRenderService();
-    sptr<RSIConnectionToken>  token = new IRemoteStub<RSIConnectionToken>();
+    sptr<RSIConnectionToken> token = new IRemoteStub<RSIConnectionToken>();
     sptr<RSIRenderServiceConnection> conn = renderService->CreateConnection(token);
     MessageOption option;
     MessageParcel data1;

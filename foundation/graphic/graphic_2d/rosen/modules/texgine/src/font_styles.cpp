@@ -28,19 +28,17 @@ namespace TextEngine {
 namespace {
 FontStyles::Slant ToSlant(const FontStyle style)
 {
-    std::map<FontStyle, FontStyles::Slant> switchMap = {
-        {FontStyle::NORMAL, FontStyles::Slant::UPRIGHT},
-        {FontStyle::ITALIC, FontStyles::Slant::ITALIC}
-    };
+    std::map<FontStyle, FontStyles::Slant> switchMap = { { FontStyle::NORMAL, FontStyles::Slant::UPRIGHT },
+        { FontStyle::ITALIC, FontStyles::Slant::ITALIC } };
     return switchMap[style];
 }
 
 TexgineFontStyle::Slant ToTexgineSlant(const FontStyles::Slant slant)
 {
     std::map<FontStyles::Slant, TexgineFontStyle::Slant> switchMap = {
-        {FontStyles::Slant::UPRIGHT, TexgineFontStyle::Slant::K_UPRIGHT_SLANT},
-        {FontStyles::Slant::ITALIC, TexgineFontStyle::Slant::K_ITALIC_SLANT},
-        {FontStyles::Slant::OBLIQUE, TexgineFontStyle::Slant::K_OBLIQUE_SLANT},
+        { FontStyles::Slant::UPRIGHT, TexgineFontStyle::Slant::K_UPRIGHT_SLANT },
+        { FontStyles::Slant::ITALIC, TexgineFontStyle::Slant::K_ITALIC_SLANT },
+        { FontStyles::Slant::OBLIQUE, TexgineFontStyle::Slant::K_OBLIQUE_SLANT },
     };
     return switchMap[slant];
 }
@@ -86,8 +84,8 @@ FontStyles::FontStyles(FontStyles::Weight weight, FontStyles::Width width, FontS
 
 TexgineFontStyle FontStyles::ToTexgineFontStyle() const
 {
-    return TexgineFontStyle(static_cast<int>(weight_) * MULTIPLE,
-        static_cast<int>(width_) + DIFFERENCE, ToTexgineSlant(slant_));
+    return TexgineFontStyle(
+        static_cast<int>(weight_) * MULTIPLE, static_cast<int>(width_) + DIFFERENCE, ToTexgineSlant(slant_));
 }
 
 int FontStyles::GetWeight() const
@@ -105,12 +103,12 @@ void FontStyles::SetWeight(const int weight)
     weight_ = static_cast<Weight>(weight);
 }
 
-bool FontStyles::operator==(const FontStyles &rhs) const
+bool FontStyles::operator==(const FontStyles& rhs) const
 {
     return weight_ == rhs.weight_ && width_ == rhs.width_ && slant_ == rhs.slant_;
 }
 
-bool FontStyles::operator!=(const FontStyles &rhs) const
+bool FontStyles::operator!=(const FontStyles& rhs) const
 {
     return !(*this == rhs);
 }

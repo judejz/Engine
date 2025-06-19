@@ -30,9 +30,9 @@
 
 using namespace std;
 
-static void BufferQueueCallback(SLOHBufferQueueItf bufferQueueItf, void *pContext, SLuint32 size);
+static void BufferQueueCallback(SLOHBufferQueueItf bufferQueueItf, void* pContext, SLuint32 size);
 
-static void PlayerStart(SLPlayItf playItf, SLOHBufferQueueItf bufferQueueItf, FILE *wavFile);
+static void PlayerStart(SLPlayItf playItf, SLOHBufferQueueItf bufferQueueItf, FILE* wavFile);
 
 static void PlayerStop(SLPlayItf playItf, SLOHBufferQueueItf bufferQueueItf);
 
@@ -41,9 +41,9 @@ static void OpenSlTest();
 static void OpenSlTestConcurrent();
 
 const SLuint32 number = 3;
-FILE *wavFile_ = nullptr;
-FILE *wavFile1_ = nullptr;
-FILE *wavFile2_ = nullptr;
+FILE* wavFile_ = nullptr;
+FILE* wavFile1_ = nullptr;
+FILE* wavFile2_ = nullptr;
 wav_hdr wavHeader_;
 wav_hdr wavHeader1_;
 wav_hdr wavHeader2_;
@@ -61,12 +61,12 @@ SLObjectItf pcmPlayerObject = nullptr;
 SLObjectItf pcmPlayerObject1 = nullptr;
 SLObjectItf pcmPlayerObject2 = nullptr;
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     if (argc == 4) {
         size_t headerSize = sizeof(wav_hdr);
-        char *inputPath = argv[1];
-        char path[PATH_MAX + 1] = {0x00};
+        char* inputPath = argv[1];
+        char path[PATH_MAX + 1] = { 0x00 };
         if ((strlen(inputPath) > PATH_MAX) || (realpath(inputPath, path) == nullptr)) {
             AUDIO_ERR_LOG("Invalid path");
             return -1;
@@ -109,8 +109,8 @@ int main(int argc, char *argv[])
             return -1;
         }
         size_t headerSize = sizeof(wav_hdr);
-        char *inputPath = argv[1];
-        char path[PATH_MAX + 1] = {0x00};
+        char* inputPath = argv[1];
+        char path[PATH_MAX + 1] = { 0x00 };
         if ((strlen(inputPath) > PATH_MAX) || (realpath(inputPath, path) == nullptr)) {
             AUDIO_ERR_LOG("Invalid path");
             return -1;
@@ -133,8 +133,8 @@ int main(int argc, char *argv[])
         if (argc < 3) {
             return 0;
         }
-        char *inputPath2 = argv[2];
-        char path2[PATH_MAX + 1] = {0x00};
+        char* inputPath2 = argv[2];
+        char path2[PATH_MAX + 1] = { 0x00 };
         if ((strlen(inputPath2) > PATH_MAX) || (realpath(inputPath2, path2) == nullptr)) {
             AUDIO_ERR_LOG("Invalid path");
             return -1;
@@ -170,22 +170,12 @@ static void OpenSlTest()
     (*engineEngine)->CreateOutputMix(engineEngine, &outputMixObject, 0, nullptr, nullptr);
     (*outputMixObject)->Realize(outputMixObject, SL_BOOLEAN_FALSE);
 
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat = {
-        SL_DATAFORMAT_PCM,
-        wavHeader_.NumOfChan,
-        wavHeader_.SamplesPerSec * 1000,
-        wavHeader_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataSource slSource = {&slBufferQueue, &pcmFormat};
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat = { SL_DATAFORMAT_PCM, wavHeader_.NumOfChan, wavHeader_.SamplesPerSec * 1000,
+        wavHeader_.bitsPerSample, 0, 0, 0 };
+    SLDataSource slSource = { &slBufferQueue, &pcmFormat };
     (*engineEngine)->CreateAudioPlayer(engineEngine, &pcmPlayerObject, &slSource, &slSink, number, nullptr, nullptr);
     (*pcmPlayerObject)->Realize(pcmPlayerObject, SL_BOOLEAN_FALSE);
 
@@ -214,32 +204,15 @@ static void OpenSlTestConcurrent()
     (*engineEngine)->CreateOutputMix(engineEngine, &outputMixObject, 0, nullptr, nullptr);
     (*outputMixObject)->Realize(outputMixObject, SL_BOOLEAN_FALSE);
 
-    SLDataLocator_OutputMix slOutputMix = {SL_DATALOCATOR_OUTPUTMIX, outputMixObject};
-    SLDataSink slSink = {&slOutputMix, nullptr};
-    SLDataLocator_BufferQueue slBufferQueue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        0
-    };
-    SLDataFormat_PCM pcmFormat1 = {
-        SL_DATAFORMAT_PCM,
-        wavHeader1_.NumOfChan,
-        wavHeader1_.SamplesPerSec * 1000,
-        wavHeader1_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataFormat_PCM pcmFormat2 = {
-        SL_DATAFORMAT_PCM,
-        wavHeader2_.NumOfChan,
-        wavHeader2_.SamplesPerSec * 1000,
-        wavHeader2_.bitsPerSample,
-        0,
-        0,
-        0
-    };
-    SLDataSource slSource1 = {&slBufferQueue, &pcmFormat1};
-    SLDataSource slSource2 = {&slBufferQueue, &pcmFormat2};
+    SLDataLocator_OutputMix slOutputMix = { SL_DATALOCATOR_OUTPUTMIX, outputMixObject };
+    SLDataSink slSink = { &slOutputMix, nullptr };
+    SLDataLocator_BufferQueue slBufferQueue = { SL_DATALOCATOR_BUFFERQUEUE, 0 };
+    SLDataFormat_PCM pcmFormat1 = { SL_DATAFORMAT_PCM, wavHeader1_.NumOfChan, wavHeader1_.SamplesPerSec * 1000,
+        wavHeader1_.bitsPerSample, 0, 0, 0 };
+    SLDataFormat_PCM pcmFormat2 = { SL_DATAFORMAT_PCM, wavHeader2_.NumOfChan, wavHeader2_.SamplesPerSec * 1000,
+        wavHeader2_.bitsPerSample, 0, 0, 0 };
+    SLDataSource slSource1 = { &slBufferQueue, &pcmFormat1 };
+    SLDataSource slSource2 = { &slBufferQueue, &pcmFormat2 };
 
     (*engineEngine)->CreateAudioPlayer(engineEngine, &pcmPlayerObject1, &slSource1, &slSink, number, nullptr, nullptr);
     (*pcmPlayerObject1)->Realize(pcmPlayerObject1, SL_BOOLEAN_FALSE);
@@ -254,13 +227,13 @@ static void OpenSlTestConcurrent()
     SLmillibel level1 = 0;
     (*volumeItf1)->GetMaxVolumeLevel(volumeItf1, &level1);
     SLmillibel temp = 2;
-    level1 = (SLmillibel) (level1 / temp);
+    level1 = (SLmillibel)(level1 / temp);
     (*volumeItf1)->SetVolumeLevel(volumeItf1, level1);
     (*pcmPlayerObject2)->GetInterface(pcmPlayerObject2, SL_IID_VOLUME, &volumeItf2);
     SLmillibel level2 = 0;
     (*volumeItf2)->GetMaxVolumeLevel(volumeItf2, &level2);
     temp = 15; // MaxVolumeLevel
-    level2 = (SLmillibel) (level2 / temp);
+    level2 = (SLmillibel)(level2 / temp);
     (*volumeItf2)->SetVolumeLevel(volumeItf2, level2);
 
     (*pcmPlayerObject1)->GetInterface(pcmPlayerObject1, SL_IID_OH_BUFFERQUEUE, &bufferQueueItf1);
@@ -271,11 +244,11 @@ static void OpenSlTestConcurrent()
     PlayerStart(playItf2, bufferQueueItf2, wavFile2_);
 }
 
-static void BufferQueueCallback(SLOHBufferQueueItf bufferQueueItf, void *pContext, SLuint32 size)
+static void BufferQueueCallback(SLOHBufferQueueItf bufferQueueItf, void* pContext, SLuint32 size)
 {
-    FILE *wavFile = (FILE *)pContext;
+    FILE* wavFile = (FILE*)pContext;
     if (!feof(wavFile)) {
-        SLuint8 *buffer = nullptr;
+        SLuint8* buffer = nullptr;
         SLuint32 bufferSize = 0;
         (*bufferQueueItf)->GetBuffer(bufferQueueItf, &buffer, &bufferSize);
         if (buffer != nullptr) {
@@ -286,7 +259,7 @@ static void BufferQueueCallback(SLOHBufferQueueItf bufferQueueItf, void *pContex
     return;
 }
 
-static void PlayerStart(SLPlayItf playItf, SLOHBufferQueueItf bufferQueueItf, FILE *wavFile)
+static void PlayerStart(SLPlayItf playItf, SLOHBufferQueueItf bufferQueueItf, FILE* wavFile)
 {
     AUDIO_INFO_LOG("PlayerStart");
     (*playItf)->SetPlayState(playItf, SL_PLAYSTATE_PLAYING);

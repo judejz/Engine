@@ -35,7 +35,7 @@ size_t GetFileSize(const std::string& fileName)
     }
     return fileSize;
 }
-}
+} // namespace
 std::shared_ptr<SourcePlugin> FileSourcePluginCreator(const std::string& name)
 {
     return std::make_shared<FileSourcePlugin>(name);

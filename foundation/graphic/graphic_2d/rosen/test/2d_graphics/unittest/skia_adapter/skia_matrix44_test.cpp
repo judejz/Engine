@@ -45,12 +45,12 @@ void SkiaMatrix44Test::TearDown() {}
 HWTEST_F(SkiaMatrix44Test, SkiaMatrix44001, TestSize.Level1)
 {
     std::shared_ptr<SkiaMatrix44> skiaMatrix44 = std::make_shared<SkiaMatrix44>();
-    skiaMatrix44->Translate(2, 2, 2); // 2: dx, dy and dz
-    skiaMatrix44->PreTranslate(2, 2, 2); // 2: dx, dy and dz
+    skiaMatrix44->Translate(2, 2, 2);     // 2: dx, dy and dz
+    skiaMatrix44->PreTranslate(2, 2, 2);  // 2: dx, dy and dz
     skiaMatrix44->PostTranslate(2, 2, 2); // 2: dx, dy and dz
-    skiaMatrix44->Scale(2, 2, 2); // 2: sx, sy and sz
-    skiaMatrix44->PreScale(2, 2, 2); // 2: sx, sy and sz
-    skiaMatrix44->SetCol(2, 2, 2, 2, 2); // 2: column, x, y, z and w
+    skiaMatrix44->Scale(2, 2, 2);         // 2: sx, sy and sz
+    skiaMatrix44->PreScale(2, 2, 2);      // 2: sx, sy and sz
+    skiaMatrix44->SetCol(2, 2, 2, 2, 2);  // 2: column, x, y, z and w
 }
 } // namespace Drawing
 } // namespace Rosen

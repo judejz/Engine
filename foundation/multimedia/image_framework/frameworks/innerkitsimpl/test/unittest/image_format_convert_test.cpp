@@ -71,24 +71,22 @@ public:
     ImageFormatConvertTest() {}
     ~ImageFormatConvertTest() {}
     static ConvertFunction TestGetConvertFuncByFormat(PixelFormat srcFormat, PixelFormat destFormat);
-    void WriteToFile(const std::string &outpath, Size &imageSize, const std::string &outname, const uint8_t *data,
+    void WriteToFile(const std::string& outpath, Size& imageSize, const std::string& outname, const uint8_t* data,
         const uint32_t size);
-    bool ReadFile(void *chOrg, std::string path, int32_t totalsize, int32_t srcNum);
-    void RgbConvertToYuv(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize);
-    void RgbConvertToYuvP010(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize);
-    void Rgba1010102ConvertToYuvP010(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize,
-        uint32_t destBuffersize);
-    void YuvConvertToRgb(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize, uint32_t destBuffersize);
-    void YuvP010ConvertToRgb(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize, uint32_t destBuffersize);
-    void RgbConvertToYuvByPixelMap(PixelFormat &tempFormat, PixelFormat &srcFormat,
-        PixelFormat &destFormat, Size &srcSize);
-    void RgbConvertToYuvP010ByPixelMap(PixelFormat &tempFormat, PixelFormat &srcFormat,
-        PixelFormat &destFormat, Size &srcSize);
-    void *GetOrignData(PixelFormat srcFormat, Size imageSize);
-    void PixelMapFormatConvert(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize,
-        uint32_t destBuffersize);
-    void PixelMap10bitConvert(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize,
-        uint32_t destBuffersize);
+    bool ReadFile(void* chOrg, std::string path, int32_t totalsize, int32_t srcNum);
+    void RgbConvertToYuv(PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize);
+    void RgbConvertToYuvP010(PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize);
+    void Rgba1010102ConvertToYuvP010(
+        PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize);
+    void YuvConvertToRgb(PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize);
+    void YuvP010ConvertToRgb(PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize);
+    void RgbConvertToYuvByPixelMap(
+        PixelFormat& tempFormat, PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize);
+    void RgbConvertToYuvP010ByPixelMap(
+        PixelFormat& tempFormat, PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize);
+    void* GetOrignData(PixelFormat srcFormat, Size imageSize);
+    void PixelMapFormatConvert(PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize);
+    void PixelMap10bitConvert(PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize);
 };
 
 ConvertFunction ImageFormatConvertTest::TestGetConvertFuncByFormat(PixelFormat srcFormat, PixelFormat destFormat)
@@ -127,8 +125,8 @@ static const string GetNamedPixelFormat(const PixelFormat pixelFormat)
     return "UNKNOWN";
 }
 
-void ImageFormatConvertTest::WriteToFile(const std::string &outpath, Size &imageSize, const std::string &outname,
-    const uint8_t *data, const uint32_t size)
+void ImageFormatConvertTest::WriteToFile(
+    const std::string& outpath, Size& imageSize, const std::string& outname, const uint8_t* data, const uint32_t size)
 {
     std::filesystem::path dir(outpath);
     if (!std::filesystem::exists(dir)) {
@@ -140,14 +138,14 @@ void ImageFormatConvertTest::WriteToFile(const std::string &outpath, Size &image
 
     std::ofstream outfile(filepath, std::ios::out | std::ios::binary);
     if (outfile.is_open()) {
-        outfile.write(reinterpret_cast<const char *>(data), size);
+        outfile.write(reinterpret_cast<const char*>(data), size);
         outfile.close();
     } else {
         ASSERT_TRUE(false);
     }
 }
 
-void ImageFormatConvertTest::RgbConvertToYuv(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize)
+void ImageFormatConvertTest::RgbConvertToYuv(PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -177,7 +175,7 @@ void ImageFormatConvertTest::RgbConvertToYuv(PixelFormat &srcFormat, PixelFormat
     ret = ImageFormatConvert::ConvertImageFormat(srcPixelMap, destFormat);
     ASSERT_NE(ret, SUCCESS);
 
-    srcPixelMap->yuvDataInfo_.yHeight= PIXEL_MAP_MAX_RAM_SIZE;
+    srcPixelMap->yuvDataInfo_.yHeight = PIXEL_MAP_MAX_RAM_SIZE;
     srcPixelMap->yuvDataInfo_.yWidth = 2; // 2:Special case, anomalous branching
     ret = ImageFormatConvert::ConvertImageFormat(srcPixelMap, destFormat);
     ASSERT_NE(ret, SUCCESS);
@@ -186,12 +184,13 @@ void ImageFormatConvertTest::RgbConvertToYuv(PixelFormat &srcFormat, PixelFormat
     srcPixelMap->imageInfo_ = imageInfoTemp;
     ret = ImageFormatConvert::ConvertImageFormat(srcPixelMap, destFormat);
     ASSERT_EQ(ret, SUCCESS);
-    uint8_t *data = const_cast<uint8_t *>(srcPixelMap->GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(srcPixelMap->GetPixels());
     ASSERT_NE(data, nullptr);
 
     ImageInfo destImageInfo;
     srcPixelMap->GetImageInfo(destImageInfo);
-    uint32_t buffersize = static_cast<size_t>(destImageInfo.size.width * destImageInfo.size.height +
+    uint32_t buffersize = static_cast<size_t>(
+        destImageInfo.size.width * destImageInfo.size.height +
         ((destImageInfo.size.width + 1) / TWO_SLICES) * ((destImageInfo.size.height + 1) / TWO_SLICES) * TWO_SLICES);
     ASSERT_EQ(srcPixelMap->GetPixelFormat(), destFormat);
 
@@ -202,8 +201,8 @@ void ImageFormatConvertTest::RgbConvertToYuv(PixelFormat &srcFormat, PixelFormat
     WriteToFile(outpath, size, outname, data, buffersize);
 }
 
-void ImageFormatConvertTest::YuvConvertToRgb(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize,
-    uint32_t destBuffersize)
+void ImageFormatConvertTest::YuvConvertToRgb(
+    PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -223,7 +222,7 @@ void ImageFormatConvertTest::YuvConvertToRgb(PixelFormat &srcFormat, PixelFormat
 
     uint32_t ret = ImageFormatConvert::ConvertImageFormat(srcPixelMap, destFormat);
     ASSERT_EQ(ret, SUCCESS);
-    uint8_t *data = const_cast<uint8_t *>(srcPixelMap->GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(srcPixelMap->GetPixels());
     ASSERT_NE(data, nullptr);
     ASSERT_EQ(srcPixelMap->GetPixelFormat(), destFormat);
 
@@ -236,7 +235,7 @@ void ImageFormatConvertTest::YuvConvertToRgb(PixelFormat &srcFormat, PixelFormat
     WriteToFile(outpath, size, outname, data, destBuffersize);
 }
 
-bool ImageFormatConvertTest::ReadFile(void *chOrg, std::string path, int32_t totalsize, int32_t srcNum)
+bool ImageFormatConvertTest::ReadFile(void* chOrg, std::string path, int32_t totalsize, int32_t srcNum)
 {
     FILE* const fileOrg = fopen(path.c_str(), "rb");
     if (fileOrg == NULL) {
@@ -260,8 +259,8 @@ bool ImageFormatConvertTest::ReadFile(void *chOrg, std::string path, int32_t tot
     return true;
 }
 
-void ImageFormatConvertTest::YuvP010ConvertToRgb(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize,
-    uint32_t destBuffersize)
+void ImageFormatConvertTest::YuvP010ConvertToRgb(
+    PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize)
 {
     ImageSize imageSize;
     imageSize.width = srcSize.width;
@@ -274,7 +273,7 @@ void ImageFormatConvertTest::YuvP010ConvertToRgb(PixelFormat &srcFormat, PixelFo
     ASSERT_EQ(result, true);
 
     const uint32_t dataLength = totalSize * NUM_2;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = srcFormat;
     opts.pixelFormat = srcFormat;
@@ -296,13 +295,13 @@ void ImageFormatConvertTest::YuvP010ConvertToRgb(PixelFormat &srcFormat, PixelFo
     std::string formatName = GetNamedPixelFormat(srcFormat) + "To" + GetNamedPixelFormat(destFormat) + ".yuv";
     std::string outname = size.width % EVEN_ODD_DIVISOR == 0 ? "Tree_" + formatName : "Odd_" + formatName;
     std::string outpath = IMAGE_OUTPUT_JPG_PATH + "P010ToRgba1010102/";
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
     ASSERT_NE(data8, nullptr);
     WriteToFile(outpath, size, outname, data8, destBuffersize);
 }
 
-void ImageFormatConvertTest::Rgba1010102ConvertToYuvP010(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize,
-    uint32_t destBuffersize)
+void ImageFormatConvertTest::Rgba1010102ConvertToYuvP010(
+    PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize)
 {
     ImageSize imageSize;
     imageSize.width = srcSize.width;
@@ -314,7 +313,7 @@ void ImageFormatConvertTest::Rgba1010102ConvertToYuvP010(PixelFormat &srcFormat,
     ASSERT_EQ(result, true);
 
     const uint32_t dataLength = totalSize;
-    uint32_t *data = (uint32_t *)chOrg;
+    uint32_t* data = (uint32_t*)chOrg;
     InitializationOptions opts;
     opts.srcPixelFormat = srcFormat;
     opts.pixelFormat = srcFormat;
@@ -336,13 +335,13 @@ void ImageFormatConvertTest::Rgba1010102ConvertToYuvP010(PixelFormat &srcFormat,
     std::string formatName = GetNamedPixelFormat(srcFormat) + "To" + GetNamedPixelFormat(destFormat) + ".yuv";
     std::string outname = size.width % EVEN_ODD_DIVISOR == 0 ? "Tree_" + formatName : "Odd_" + formatName;
     std::string outpath = IMAGE_OUTPUT_JPG_PATH + "Rgba1010102ToP010/";
-    uint8_t *data8 = const_cast<uint8_t *>(srcPixelMap->GetPixels());
+    uint8_t* data8 = const_cast<uint8_t*>(srcPixelMap->GetPixels());
     ASSERT_NE(data8, nullptr);
     WriteToFile(outpath, size, outname, data8, destBuffersize);
 }
 
-void ImageFormatConvertTest::RgbConvertToYuvByPixelMap(PixelFormat &tempFormat, PixelFormat &srcFormat,
-    PixelFormat &destFormat, Size &srcSize)
+void ImageFormatConvertTest::RgbConvertToYuvByPixelMap(
+    PixelFormat& tempFormat, PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -373,7 +372,7 @@ void ImageFormatConvertTest::RgbConvertToYuvByPixelMap(PixelFormat &tempFormat, 
     tmpRet = ImageFormatConvert::ConvertImageFormat(srcPixelMap, srcFormat);
     ASSERT_NE(tmpRet, SUCCESS);
 
-    srcPixelMap->yuvDataInfo_.yHeight= PIXEL_MAP_MAX_RAM_SIZE;
+    srcPixelMap->yuvDataInfo_.yHeight = PIXEL_MAP_MAX_RAM_SIZE;
     srcPixelMap->yuvDataInfo_.yWidth = 2; // 2:Special case, anomalous branching
     tmpRet = ImageFormatConvert::ConvertImageFormat(srcPixelMap, srcFormat);
     ASSERT_NE(tmpRet, SUCCESS);
@@ -387,12 +386,13 @@ void ImageFormatConvertTest::RgbConvertToYuvByPixelMap(PixelFormat &tempFormat, 
     uint32_t ret = ImageFormatConvert::ConvertImageFormat(srcPixelMap, destFormat);
     ASSERT_EQ(ret, SUCCESS);
     ASSERT_EQ(srcPixelMap->GetPixelFormat(), destFormat);
-    uint8_t *data = const_cast<uint8_t *>(srcPixelMap->GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(srcPixelMap->GetPixels());
     ASSERT_NE(data, nullptr);
 
     ImageInfo destImageInfo;
     srcPixelMap->GetImageInfo(destImageInfo);
-    uint32_t buffersize = static_cast<size_t>(destImageInfo.size.width * destImageInfo.size.height +
+    uint32_t buffersize = static_cast<size_t>(
+        destImageInfo.size.width * destImageInfo.size.height +
         ((destImageInfo.size.width + 1) / TWO_SLICES) * ((destImageInfo.size.height + 1) / TWO_SLICES) * TWO_SLICES);
 
     Size size = destImageInfo.size;
@@ -402,8 +402,8 @@ void ImageFormatConvertTest::RgbConvertToYuvByPixelMap(PixelFormat &tempFormat, 
     WriteToFile(outpath, size, outname, data, buffersize);
 }
 
-void ImageFormatConvertTest::RgbConvertToYuvP010ByPixelMap(PixelFormat &tempFormat, PixelFormat &srcFormat,
-    PixelFormat &destFormat, Size &srcSize)
+void ImageFormatConvertTest::RgbConvertToYuvP010ByPixelMap(
+    PixelFormat& tempFormat, PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -429,14 +429,15 @@ void ImageFormatConvertTest::RgbConvertToYuvP010ByPixelMap(PixelFormat &tempForm
     uint32_t ret = ImageFormatConvert::ConvertImageFormat(srcPixelMap, destFormat);
     ASSERT_EQ(ret, SUCCESS);
     ASSERT_EQ(srcPixelMap->GetPixelFormat(), destFormat);
-    uint8_t *data = const_cast<uint8_t *>(srcPixelMap->GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(srcPixelMap->GetPixels());
     ASSERT_NE(data, nullptr);
 
     ImageInfo destImageInfo;
     srcPixelMap->GetImageInfo(destImageInfo);
     uint32_t buffersize = static_cast<size_t>((destImageInfo.size.width * destImageInfo.size.height +
-        ((destImageInfo.size.width + 1) / TWO_SLICES) * ((destImageInfo.size.height + 1) / TWO_SLICES)
-        * TWO_SLICES) * TWO_SLICES);
+                                                  ((destImageInfo.size.width + 1) / TWO_SLICES) *
+                                                      ((destImageInfo.size.height + 1) / TWO_SLICES) * TWO_SLICES) *
+                                              TWO_SLICES);
     Size size = destImageInfo.size;
     std::string formatName = GetNamedPixelFormat(srcFormat) + "To" + GetNamedPixelFormat(destFormat) + "P010.yuv";
     std::string outname = size.width % EVEN_ODD_DIVISOR == 0 ? "Tree_" + formatName : "Odd_" + formatName;
@@ -444,7 +445,7 @@ void ImageFormatConvertTest::RgbConvertToYuvP010ByPixelMap(PixelFormat &tempForm
     WriteToFile(outpath, size, outname, data, buffersize);
 }
 
-void ImageFormatConvertTest::RgbConvertToYuvP010(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize)
+void ImageFormatConvertTest::RgbConvertToYuvP010(PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
@@ -464,14 +465,15 @@ void ImageFormatConvertTest::RgbConvertToYuvP010(PixelFormat &srcFormat, PixelFo
 
     uint32_t ret = ImageFormatConvert::ConvertImageFormat(srcPixelMap, destFormat);
     ASSERT_EQ(ret, SUCCESS);
-    uint8_t *data = const_cast<uint8_t *>(srcPixelMap->GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(srcPixelMap->GetPixels());
     ASSERT_NE(data, nullptr);
 
     ImageInfo destImageInfo;
     srcPixelMap->GetImageInfo(destImageInfo);
     uint32_t buffersize = static_cast<size_t>((destImageInfo.size.width * destImageInfo.size.height +
-        ((destImageInfo.size.width + 1) / TWO_SLICES) * ((destImageInfo.size.height + 1) / TWO_SLICES)
-        * TWO_SLICES) * TWO_SLICES);
+                                                  ((destImageInfo.size.width + 1) / TWO_SLICES) *
+                                                      ((destImageInfo.size.height + 1) / TWO_SLICES) * TWO_SLICES) *
+                                              TWO_SLICES);
     ASSERT_EQ(srcPixelMap->GetPixelFormat(), destFormat);
 
     Size size = destImageInfo.size;
@@ -481,10 +483,9 @@ void ImageFormatConvertTest::RgbConvertToYuvP010(PixelFormat &srcFormat, PixelFo
     WriteToFile(outpath, size, outname, data, buffersize);
 }
 
-void *ImageFormatConvertTest::GetOrignData(PixelFormat srcFormat, Size imageSize)
+void* ImageFormatConvertTest::GetOrignData(PixelFormat srcFormat, Size imageSize)
 {
-    if (srcFormat == PixelFormat::YCBCR_P010 ||
-        srcFormat == PixelFormat::YCRCB_P010) {
+    if (srcFormat == PixelFormat::YCBCR_P010 || srcFormat == PixelFormat::YCRCB_P010) {
         int32_t ySize = imageSize.width * imageSize.height;
         int32_t uvSize = ((imageSize.width + 1) / NUM_2) * ((imageSize.height + 1) / NUM_2);
         const size_t totalSize = (ySize + NUM_2 * uvSize);
@@ -502,8 +503,8 @@ void *ImageFormatConvertTest::GetOrignData(PixelFormat srcFormat, Size imageSize
     }
 }
 
-void ImageFormatConvertTest::PixelMapFormatConvert(PixelFormat &srcFormat, PixelFormat &destFormat,
-    Size &srcSize, uint32_t destBuffersize)
+void ImageFormatConvertTest::PixelMapFormatConvert(
+    PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize)
 {
     uint32_t errorCode = 0;
     SourceOptions srcopts;
@@ -521,7 +522,7 @@ void ImageFormatConvertTest::PixelMapFormatConvert(PixelFormat &srcFormat, Pixel
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(srcPixelMap.get(), nullptr);
 
-    uint32_t *data = (uint32_t *)srcPixelMap->GetPixels();
+    uint32_t* data = (uint32_t*)srcPixelMap->GetPixels();
     const uint32_t dataLength = srcPixelMap->GetByteCount();
     InitializationOptions opts;
     opts.srcPixelFormat = srcFormat;
@@ -539,15 +540,15 @@ void ImageFormatConvertTest::PixelMapFormatConvert(PixelFormat &srcFormat, Pixel
     std::string formatName = GetNamedPixelFormat(srcFormat) + "To" + GetNamedPixelFormat(destFormat) + ".yuv";
     std::string outname = size.width % EVEN_ODD_DIVISOR == 0 ? "Tree_" + formatName : "Odd_" + formatName;
     std::string outpath = IMAGE_OUTPUT_JPG_PATH + "PixelConvert/";
-    uint8_t *data8 = const_cast<uint8_t *>(pixelMap->GetPixels());
+    uint8_t* data8 = const_cast<uint8_t*>(pixelMap->GetPixels());
     ASSERT_NE(data8, nullptr);
     WriteToFile(outpath, size, outname, data8, destBuffersize);
 }
 
-void ImageFormatConvertTest::PixelMap10bitConvert(PixelFormat &srcFormat, PixelFormat &destFormat, Size &srcSize,
-    uint32_t destBuffersize)
+void ImageFormatConvertTest::PixelMap10bitConvert(
+    PixelFormat& srcFormat, PixelFormat& destFormat, Size& srcSize, uint32_t destBuffersize)
 {
-    uint32_t *data = (uint32_t *)GetOrignData(srcFormat, srcSize);
+    uint32_t* data = (uint32_t*)GetOrignData(srcFormat, srcSize);
     const uint32_t dataLength = ImageFormatConvert::GetBufferSizeByFormat(srcFormat, srcSize);
     InitializationOptions opts;
     opts.srcPixelFormat = srcFormat;
@@ -565,7 +566,7 @@ void ImageFormatConvertTest::PixelMap10bitConvert(PixelFormat &srcFormat, PixelF
     std::string formatName = GetNamedPixelFormat(srcFormat) + "To" + GetNamedPixelFormat(destFormat) + ".yuv";
     std::string outname = size.width % EVEN_ODD_DIVISOR == 0 ? "Tree_" + formatName : "Odd_" + formatName;
     std::string outpath = IMAGE_OUTPUT_JPG_PATH + "PixelConvert/";
-    uint8_t *data8 = const_cast<uint8_t *>(pixelMap->GetPixels());
+    uint8_t* data8 = const_cast<uint8_t*>(pixelMap->GetPixels());
     ASSERT_NE(data8, nullptr);
     WriteToFile(outpath, size, outname, data8, destBuffersize);
 }
@@ -877,7 +878,8 @@ HWTEST_F(ImageFormatConvertTest, NV21ToNV12_001, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV12;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV21ToNV12_001 end";
 }
@@ -889,7 +891,8 @@ HWTEST_F(ImageFormatConvertTest, NV21ToNV12_002, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV12;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV21ToNV12_002 end";
 }
@@ -901,7 +904,8 @@ HWTEST_F(ImageFormatConvertTest, NV12ToNV21_001, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV21;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV12ToNV21_001 end";
 }
@@ -913,7 +917,8 @@ HWTEST_F(ImageFormatConvertTest, NV12ToNV21_002, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV21;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV12ToNV21_002 end";
 }
@@ -1055,8 +1060,10 @@ HWTEST_F(ImageFormatConvertTest, NV21ToNV12P010_001, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::NV21;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV21ToNV12P010_001 end";
 }
@@ -1067,8 +1074,10 @@ HWTEST_F(ImageFormatConvertTest, NV21ToNV12P010_002, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::NV21;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV21ToNV12P010_002 end";
 }
@@ -1080,7 +1089,8 @@ HWTEST_F(ImageFormatConvertTest, NV12P010ToNV12_003, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV12;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvP010ConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV12P010ToNV12_003 end";
 }
@@ -1091,8 +1101,10 @@ HWTEST_F(ImageFormatConvertTest, NV12ToNV12P010_001, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::NV12;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES)  * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV12ToNV12P010_001 end";
 }
@@ -1103,8 +1115,10 @@ HWTEST_F(ImageFormatConvertTest, NV12ToNV12P010_002, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::NV12;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV12ToNV12P010_002 end";
 }
@@ -1116,7 +1130,8 @@ HWTEST_F(ImageFormatConvertTest, NV12P010ToNV21_003, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV21;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvP010ConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV12P010ToNV21_003 end";
 }
@@ -1127,8 +1142,10 @@ HWTEST_F(ImageFormatConvertTest, NV12P010ToNV21P010_003, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::YCBCR_P010;
     PixelFormat destFormat = PixelFormat::YCRCB_P010;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvP010ConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV12P010ToNV21P010_003 end";
 }
@@ -1194,8 +1211,10 @@ HWTEST_F(ImageFormatConvertTest, NV21ToNV21P010_003, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::NV21;
     PixelFormat destFormat = PixelFormat::YCRCB_P010;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV21ToNV21P010_003 end";
 }
@@ -1207,7 +1226,8 @@ HWTEST_F(ImageFormatConvertTest, NV21P010ToNV12_003, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV12;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvP010ConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV21P010ToNV12_003 end";
 }
@@ -1218,8 +1238,10 @@ HWTEST_F(ImageFormatConvertTest, NV12ToNV21P010_003, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::NV12;
     PixelFormat destFormat = PixelFormat::YCRCB_P010;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV12ToNV21P010_003 end";
 }
@@ -1253,7 +1275,8 @@ HWTEST_F(ImageFormatConvertTest, NV21P010ToNV21_003, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV21;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     YuvP010ConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV21P010ToNV21_003 end";
 }
@@ -1264,8 +1287,10 @@ HWTEST_F(ImageFormatConvertTest, NV12P010ToNV12P010_003, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::YCRCB_P010;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     YuvP010ConvertToRgb(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: NV12P010ToNV12P010_003 end";
 }
@@ -1566,7 +1591,8 @@ HWTEST_F(ImageFormatConvertTest, RGBA_1010102ToNV12_003, TestSize.Level3)
     PixelFormat destFormat = PixelFormat::NV12;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     Rgba1010102ConvertToYuvP010(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.RGBA_1010102ToNV12_003: end";
 }
@@ -1578,7 +1604,8 @@ HWTEST_F(ImageFormatConvertTest, RGBA_1010102ToNV21_003, TestSize.Level3)
     PixelFormat destFormat = PixelFormat::NV21;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     Rgba1010102ConvertToYuvP010(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.RGBAF16ToNV21P010_003: end";
 }
@@ -1589,8 +1616,10 @@ HWTEST_F(ImageFormatConvertTest, RGBA_1010102ToNV12P010_003, TestSize.Level3)
     PixelFormat srcFormat = PixelFormat::RGBA_1010102;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     Rgba1010102ConvertToYuvP010(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.RGBA_1010102ToNV12P010_003: end";
 }
@@ -1601,8 +1630,10 @@ HWTEST_F(ImageFormatConvertTest, RGBA_1010102ToNV21P010_003, TestSize.Level3)
     PixelFormat srcFormat = PixelFormat::RGBA_1010102;
     PixelFormat destFormat = PixelFormat::YCRCB_P010;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     Rgba1010102ConvertToYuvP010(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.RGBA_1010102ToNV21P010_003: end";
 }
@@ -1617,7 +1648,7 @@ HWTEST_F(ImageFormatConvertTest, GetConvertFuncByFormat_Test_001, TestSize.Level
     const_uint8_buffer_type srcBuffer = nullptr;
     RGBDataInfo rgbInfo = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
     ColorSpace colorspace = ColorSpace::UNKNOWN;
-    DestConvertInfo destInfo = {TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT};
+    DestConvertInfo destInfo = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
 
     EXPECT_EQ(cvtFunc(srcBuffer, rgbInfo, destInfo, colorspace), false);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: GetConvertFuncByFormat_Test_001 end";
@@ -1705,10 +1736,10 @@ HWTEST_F(ImageFormatConvertTest, CheckConvertDataInfo_Test_001, TestSize.Level1)
     cvtFunc = ImageFormatConvert::CheckConvertDataInfo(convertDataInfo);
     EXPECT_EQ(cvtFunc, false);
     convertDataInfo.pixelFormat = PixelFormat::ARGB_8888;
-    convertDataInfo.imageSize = {0, 0};
+    convertDataInfo.imageSize = { 0, 0 };
     cvtFunc = ImageFormatConvert::CheckConvertDataInfo(convertDataInfo);
     EXPECT_EQ(cvtFunc, false);
-    convertDataInfo.imageSize = {1, 1};
+    convertDataInfo.imageSize = { 1, 1 };
     EXPECT_EQ(ImageFormatConvert::GetBufferSizeByFormat(convertDataInfo.pixelFormat, convertDataInfo.imageSize), 4);
     convertDataInfo.bufferSize = 1;
     cvtFunc = ImageFormatConvert::CheckConvertDataInfo(convertDataInfo);
@@ -1722,7 +1753,7 @@ HWTEST_F(ImageFormatConvertTest, CheckConvertDataInfo_Test_001, TestSize.Level1)
 HWTEST_F(ImageFormatConvertTest, GetBufferSizeByFormat_Test_001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: GetBufferSizeByFormat_Test_001 start";
-    Size size = {1, 1};
+    Size size = { 1, 1 };
     EXPECT_EQ(ImageFormatConvert::GetBufferSizeByFormat(PixelFormat::RGB_565, size), 2);
     EXPECT_EQ(ImageFormatConvert::GetBufferSizeByFormat(PixelFormat::RGB_888, size), 3);
     EXPECT_EQ(ImageFormatConvert::GetBufferSizeByFormat(PixelFormat::ARGB_8888, size), 4);
@@ -1749,10 +1780,9 @@ HWTEST_F(ImageFormatConvertTest, MakeDestPixelMap_Test_001, TestSize.Level1)
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: MakeDestPixelMap_Test_001 start";
     std::shared_ptr<PixelMap> destPixelMap = nullptr;
     ImageInfo info;
-    info.size = {0, 0};
+    info.size = { 0, 0 };
     DestConvertInfo destInfo;
-    EXPECT_EQ(ImageFormatConvert::MakeDestPixelMap(destPixelMap, info, destInfo, nullptr),
-        ERR_IMAGE_INVALID_PARAMETER);
+    EXPECT_EQ(ImageFormatConvert::MakeDestPixelMap(destPixelMap, info, destInfo, nullptr), ERR_IMAGE_INVALID_PARAMETER);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: MakeDestPixelMap_Test_001 end";
 }
 
@@ -1763,11 +1793,11 @@ HWTEST_F(ImageFormatConvertTest, YUVConvertImageFormatOption_Test_001, TestSize.
     PixelFormat srcFormat = PixelFormat::UNKNOWN;
     PixelFormat destFormat = PixelFormat::ARGB_8888;
     EXPECT_EQ(ImageFormatConvert::YUVConvertImageFormatOption(srcPiexlMap, srcFormat, destFormat),
-    ERR_IMAGE_INVALID_PARAMETER);
+        ERR_IMAGE_INVALID_PARAMETER);
     srcFormat = PixelFormat::NV21;
     destFormat = PixelFormat::RGB_888;
     EXPECT_EQ(ImageFormatConvert::YUVConvertImageFormatOption(srcPiexlMap, srcFormat, destFormat),
-    ERR_IMAGE_INVALID_PARAMETER);
+        ERR_IMAGE_INVALID_PARAMETER);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: YUVConvertImageFormatOption_Test_001 end";
 }
 
@@ -1797,7 +1827,7 @@ HWTEST_F(ImageFormatConvertTest, ConvertImageFormat_Test_005, TestSize.Level1)
     uint8_t data = 0;
     srcDataInfo.buffer = &data;
     srcDataInfo.pixelFormat = PixelFormat::ARGB_8888;
-    srcDataInfo.imageSize = {1, 1};
+    srcDataInfo.imageSize = { 1, 1 };
     srcDataInfo.bufferSize = 4;
     destInfo.format = PixelFormat::UNKNOWN;
     destInfo.width = srcDataInfo.imageSize.width;
@@ -1822,8 +1852,10 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_001, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::NV21;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMapFormatConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: PixelMapFormatConvert_001 end";
 }
@@ -1834,8 +1866,10 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_002, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::NV21;
     PixelFormat destFormat = PixelFormat::YCRCB_P010;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMapFormatConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: PixelMapFormatConvert_002 end";
 }
@@ -1846,8 +1880,10 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_003, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::NV12;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMapFormatConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: PixelMapFormatConvert_003 end";
 }
@@ -1858,8 +1894,10 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_004, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::NV12;
     PixelFormat destFormat = PixelFormat::YCRCB_P010;
     Size srcSize = { TREE_ORIGINAL_WIDTH, TREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMapFormatConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: PixelMapFormatConvert_004 end";
 }
@@ -1871,7 +1909,8 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_005, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV12;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     PixelMap10bitConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: PixelMapFormatConvert_005 end";
 }
@@ -1883,7 +1922,8 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_006, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV21;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     PixelMap10bitConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: PixelMapFormatConvert_006 end";
 }
@@ -1895,7 +1935,8 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_007, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV12;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     PixelMap10bitConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: PixelMapFormatConvert_007 end";
 }
@@ -1907,7 +1948,8 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_008, TestSize.Level1)
     PixelFormat destFormat = PixelFormat::NV21;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     PixelMap10bitConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: PixelMapFormatConvert_008 end";
 }
@@ -1918,8 +1960,10 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_009, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::YCRCB_P010;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMap10bitConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: PixelMapFormatConvert_009 end";
 }
@@ -1996,8 +2040,10 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_016, TestSize.Level1)
     PixelFormat srcFormat = PixelFormat::YCBCR_P010;
     PixelFormat destFormat = PixelFormat::YCRCB_P010;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMap10bitConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: PixelMapFormatConvert_016 end";
 }
@@ -2068,15 +2114,16 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_022, TestSize.Level1)
     GTEST_LOG_(INFO) << "ImageFormatConvertTest: PixelMapFormatConvert_022 end";
 }
 
-
 HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_023, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.PixelMapFormatConvert_023: start";
     PixelFormat srcFormat = PixelFormat::RGB_565;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMapFormatConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.PixelMapFormatConvert_023: end";
 }
@@ -2087,8 +2134,10 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_024, TestSize.Level3)
     PixelFormat srcFormat = PixelFormat::BGRA_8888;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMapFormatConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.PixelMapFormatConvert_024: end";
 }
@@ -2099,8 +2148,10 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_025, TestSize.Level3)
     PixelFormat srcFormat = PixelFormat::RGBA_1010102;
     PixelFormat destFormat = PixelFormat::YCBCR_P010;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMap10bitConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.PixelMapFormatConvert_025: end";
 }
@@ -2111,8 +2162,10 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_026, TestSize.Level3)
     PixelFormat srcFormat = PixelFormat::RGB_565;
     PixelFormat destFormat = PixelFormat::YCRCB_P010;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMapFormatConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.PixelMapFormatConvert_026: end";
 }
@@ -2123,8 +2176,10 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_027, TestSize.Level3)
     PixelFormat srcFormat = PixelFormat::BGRA_8888;
     PixelFormat destFormat = PixelFormat::YCRCB_P010;
     Size srcSize = { ODDTREE_ORIGINAL_WIDTH, ODDTREE_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMapFormatConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.PixelMapFormatConvert_027: end";
 }
@@ -2135,8 +2190,10 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_028, TestSize.Level3)
     PixelFormat srcFormat = PixelFormat::RGBA_1010102;
     PixelFormat destFormat = PixelFormat::YCRCB_P010;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
-    uint32_t destBuffersize = (srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) * TWO_SLICES;
+    uint32_t destBuffersize =
+        (srcSize.width * srcSize.height +
+            ((srcSize.width + 1) / EVEN_ODD_DIVISOR) * ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES) *
+        TWO_SLICES;
     PixelMap10bitConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.PixelMapFormatConvert_028: end";
 }
@@ -2170,7 +2227,8 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_031, TestSize.Level3)
     PixelFormat destFormat = PixelFormat::NV12;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     PixelMap10bitConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.PixelMapFormatConvert_031: end";
 }
@@ -2182,7 +2240,8 @@ HWTEST_F(ImageFormatConvertTest, PixelMapFormatConvert_032, TestSize.Level3)
     PixelFormat destFormat = PixelFormat::NV21;
     Size srcSize = { P010_ORIGINAL_WIDTH, P010_ORIGINAL_HEIGHT };
     uint32_t destBuffersize = srcSize.width * srcSize.height + ((srcSize.width + 1) / EVEN_ODD_DIVISOR) *
-        ((srcSize.height + 1) / EVEN_ODD_DIVISOR) * TWO_SLICES;
+                                                                   ((srcSize.height + 1) / EVEN_ODD_DIVISOR) *
+                                                                   TWO_SLICES;
     PixelMap10bitConvert(srcFormat, destFormat, srcSize, destBuffersize);
     GTEST_LOG_(INFO) << "ImageFormatConvertTest.PixelMapFormatConvert_032: end";
 }

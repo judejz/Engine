@@ -37,10 +37,10 @@ constexpr uint32_t BADPOC = 1000;
 constexpr uint32_t LTR_INTERVAL = 5;
 sptr<Surface> cs = nullptr;
 sptr<Surface> ps = nullptr;
-OH_AVCapability *cap = nullptr;
-VEncAPI11Sample *enc_sample = nullptr;
+OH_AVCapability* cap = nullptr;
+VEncAPI11Sample* enc_sample = nullptr;
 
-void clearIntqueue(std::queue<uint32_t> &q)
+void clearIntqueue(std::queue<uint32_t>& q)
 {
     std::queue<uint32_t> empty;
     swap(empty, q);
@@ -56,35 +56,35 @@ VEncAPI11Sample::~VEncAPI11Sample()
     Release();
 }
 
-static void VencError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void VencError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     cout << "Error errorCode=" << errorCode << endl;
 }
 
-static void VencFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void VencFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     cout << "Format Changed" << endl;
 }
 
-static void onEncInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void onEncInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    VEncAPI11Signal *signal = static_cast<VEncAPI11Signal *>(userData);
+    VEncAPI11Signal* signal = static_cast<VEncAPI11Signal*>(userData);
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inIdxQueue_.push(index);
     signal->inBufferQueue_.push(buffer);
     signal->inCond_.notify_all();
 }
 
-static void onEncOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void onEncOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    VEncAPI11Signal *signal = static_cast<VEncAPI11Signal *>(userData);
+    VEncAPI11Signal* signal = static_cast<VEncAPI11Signal*>(userData);
     unique_lock<mutex> lock(signal->outMutex_);
     signal->outIdxQueue_.push(index);
     signal->outBufferQueue_.push(buffer);
     signal->outCond_.notify_all();
 }
 
-static void onEncInputParam(OH_AVCodec *codec, uint32_t index, OH_AVFormat *parameter, void *userData)
+static void onEncInputParam(OH_AVCodec* codec, uint32_t index, OH_AVFormat* parameter, void* userData)
 {
     static bool useLtrOnce = false;
     if (!parameter || !userData) {
@@ -126,25 +126,25 @@ static void onEncInputParam(OH_AVCodec *codec, uint32_t index, OH_AVFormat *para
     OH_VideoEncoder_PushInputParameter(codec, index);
 }
 
-void VEncAPI11Sample::DumpLtrInfo(OH_AVBuffer *buffer)
+void VEncAPI11Sample::DumpLtrInfo(OH_AVBuffer* buffer)
 {
-    OH_AVFormat *format = OH_AVBuffer_GetParameter(buffer);
+    OH_AVFormat* format = OH_AVBuffer_GetParameter(buffer);
     int32_t isLtr = 0;
     int32_t framePoc = 0;
     OH_AVFormat_GetIntValue(format, OH_MD_KEY_VIDEO_PER_FRAME_IS_LTR, &isLtr);
     OH_AVFormat_GetIntValue(format, OH_MD_KEY_VIDEO_PER_FRAME_POC, &framePoc);
 }
 
-void VEncAPI11Sample::DumpQPInfo(OH_AVBuffer *buffer)
+void VEncAPI11Sample::DumpQPInfo(OH_AVBuffer* buffer)
 {
-    OH_AVFormat *format = OH_AVBuffer_GetParameter(buffer);
+    OH_AVFormat* format = OH_AVBuffer_GetParameter(buffer);
     int32_t qp_average = 0;
     double mse = 0;
     OH_AVFormat_GetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_QP_AVERAGE, &qp_average);
     OH_AVFormat_GetDoubleValue(format, OH_MD_KEY_VIDEO_ENCODER_MSE, &mse);
 }
 
-void VEncAPI11Sample::DumpInfo(OH_AVCodecBufferAttr attr, OH_AVBuffer *buffer)
+void VEncAPI11Sample::DumpInfo(OH_AVCodecBufferAttr attr, OH_AVBuffer* buffer)
 {
     if (enableLTR && attr.flags == AVCODEC_BUFFER_FLAGS_NONE) {
         DumpLtrInfo(buffer);
@@ -165,7 +165,7 @@ int64_t VEncAPI11Sample::GetSystemTimeUs()
 
 int32_t VEncAPI11Sample::ConfigureVideoEncoder()
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (format == nullptr) {
         cout << "Fatal: Failed to create format" << endl;
         return AV_ERR_UNKNOWN;
@@ -207,7 +207,7 @@ int32_t VEncAPI11Sample::ConfigureVideoEncoder()
 
 int32_t VEncAPI11Sample::ConfigureVideoEncoder_Temporal(int32_t temporal_gop_size)
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (format == nullptr) {
         cout << "Fatal: Failed to create format" << endl;
         return AV_ERR_UNKNOWN;
@@ -222,8 +222,7 @@ int32_t VEncAPI11Sample::ConfigureVideoEncoder_Temporal(int32_t temporal_gop_siz
 
     if (TEMPORAL_CONFIG) {
         (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_SIZE, temporal_gop_size);
-        (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-            ADJACENT_REFERENCE);
+        (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE, ADJACENT_REFERENCE);
     }
     if (TEMPORAL_ENABLE) {
         (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 1);
@@ -238,8 +237,8 @@ int32_t VEncAPI11Sample::ConfigureVideoEncoder_Temporal(int32_t temporal_gop_siz
     }
     if (TEMPORAL_UNIFORMLY) {
         (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_SIZE, temporal_gop_size);
-        (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-            UNIFORMLY_SCALED_REFERENCE);
+        (void)OH_AVFormat_SetIntValue(
+            format, OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE, UNIFORMLY_SCALED_REFERENCE);
     }
     int ret = OH_VideoEncoder_Configure(venc_, format);
     OH_AVFormat_Destroy(format);
@@ -248,7 +247,7 @@ int32_t VEncAPI11Sample::ConfigureVideoEncoder_Temporal(int32_t temporal_gop_siz
 
 int32_t VEncAPI11Sample::ConfigureVideoEncoder_fuzz(int32_t data)
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (format == nullptr) {
         cout << "Fatal: Failed to create format" << endl;
         return AV_ERR_UNKNOWN;
@@ -283,7 +282,7 @@ int32_t VEncAPI11Sample::SetVideoEncoderCallback()
         return AV_ERR_UNKNOWN;
     }
     if (SURF_INPUT) {
-        int32_t ret = OH_VideoEncoder_RegisterParameterCallback(venc_, onEncInputParam, static_cast<void *>(this));
+        int32_t ret = OH_VideoEncoder_RegisterParameterCallback(venc_, onEncInputParam, static_cast<void*>(this));
         if (ret != AV_ERR_OK) {
             return ret;
         }
@@ -292,8 +291,8 @@ int32_t VEncAPI11Sample::SetVideoEncoderCallback()
     cb_.onStreamChanged = VencFormatChanged;
     cb_.onNeedInputBuffer = onEncInputBufferAvailable;
     cb_.onNewOutputBuffer = onEncOutputBufferAvailable;
-    
-    return OH_VideoEncoder_RegisterCallback(venc_, cb_, static_cast<void *>(signal_));
+
+    return OH_VideoEncoder_RegisterCallback(venc_, cb_, static_cast<void*>(signal_));
 }
 
 int32_t VEncAPI11Sample::state_EOS()
@@ -301,7 +300,7 @@ int32_t VEncAPI11Sample::state_EOS()
     unique_lock<mutex> lock(signal_->inMutex_);
     signal_->inCond_.wait(lock, [this]() { return signal_->inIdxQueue_.size() > 0; });
     uint32_t index = signal_->inIdxQueue_.front();
-    OH_AVBuffer *buffer = signal_->inBufferQueue_.front();
+    OH_AVBuffer* buffer = signal_->inBufferQueue_.front();
     signal_->inIdxQueue_.pop();
     signal_->inBufferQueue_.pop();
     lock.unlock();
@@ -344,7 +343,7 @@ void VEncAPI11Sample::testApi()
     OH_VideoEncoder_Prepare(venc_);
     OH_VideoEncoder_GetInputDescription(venc_);
     OH_VideoEncoder_Start(venc_);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_REQUEST_I_FRAME, 1);
     OH_VideoEncoder_SetParameter(venc_, format);
     OH_VideoEncoder_NotifyEndOfStream(venc_);
@@ -380,7 +379,7 @@ int32_t VEncAPI11Sample::CreateSurface()
 
 void VEncAPI11Sample::GetStride()
 {
-    OH_AVFormat *format = OH_VideoEncoder_GetInputDescription(venc_);
+    OH_AVFormat* format = OH_VideoEncoder_GetInputDescription(venc_);
     int32_t inputStride = 0;
     OH_AVFormat_GetIntValue(format, "stride", &inputStride);
     stride_ = inputStride;
@@ -454,10 +453,10 @@ int32_t VEncAPI11Sample::StartVideoEncoder()
     return AV_ERR_OK;
 }
 
-int32_t VEncAPI11Sample::CreateVideoEncoder(const char *codecName)
+int32_t VEncAPI11Sample::CreateVideoEncoder(const char* codecName)
 {
     cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
-    const char *tmpCodecName = OH_AVCapability_GetName(cap);
+    const char* tmpCodecName = OH_AVCapability_GetName(cap);
     if (!strcmp(codecName, tmpCodecName)) {
         isAVCEncoder = true;
     } else {
@@ -487,19 +486,19 @@ uint32_t VEncAPI11Sample::ReturnZeroIfEOS(uint32_t expectedSize)
     return 1;
 }
 
-uint32_t VEncAPI11Sample::ReadOneFrameYUV420SP(uint8_t *dst)
+uint32_t VEncAPI11Sample::ReadOneFrameYUV420SP(uint8_t* dst)
 {
-    uint8_t *start = dst;
+    uint8_t* start = dst;
     // copy Y
     for (uint32_t i = 0; i < DEFAULT_HEIGHT; i++) {
-        inFile_->read(reinterpret_cast<char *>(dst), DEFAULT_WIDTH);
+        inFile_->read(reinterpret_cast<char*>(dst), DEFAULT_WIDTH);
         if (!ReturnZeroIfEOS(DEFAULT_WIDTH))
             return 0;
         dst += stride_;
     }
     // copy UV
     for (uint32_t i = 0; i < DEFAULT_HEIGHT / SAMPLE_RATIO; i++) {
-        inFile_->read(reinterpret_cast<char *>(dst), DEFAULT_WIDTH);
+        inFile_->read(reinterpret_cast<char*>(dst), DEFAULT_WIDTH);
         if (!ReturnZeroIfEOS(DEFAULT_WIDTH))
             return 0;
         dst += stride_;
@@ -507,18 +506,18 @@ uint32_t VEncAPI11Sample::ReadOneFrameYUV420SP(uint8_t *dst)
     return dst - start;
 }
 
-void VEncAPI11Sample::ReadOneFrameRGBA8888(uint8_t *dst)
+void VEncAPI11Sample::ReadOneFrameRGBA8888(uint8_t* dst)
 {
     for (uint32_t i = 0; i < DEFAULT_HEIGHT; i++) {
-        inFile_->read(reinterpret_cast<char *>(dst), DEFAULT_WIDTH * RGBA_SIZE);
+        inFile_->read(reinterpret_cast<char*>(dst), DEFAULT_WIDTH * RGBA_SIZE);
         dst += stride_;
     }
 }
 
-uint32_t VEncAPI11Sample::FlushSurf(OHNativeWindowBuffer *ohNativeWindowBuffer, OH_NativeBuffer *nativeBuffer)
+uint32_t VEncAPI11Sample::FlushSurf(OHNativeWindowBuffer* ohNativeWindowBuffer, OH_NativeBuffer* nativeBuffer)
 {
     struct Region region;
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0;
     rect->y = 0;
     rect->w = DEFAULT_WIDTH;
@@ -542,7 +541,7 @@ uint32_t VEncAPI11Sample::FlushSurf(OHNativeWindowBuffer *ohNativeWindowBuffer, 
 void VEncAPI11Sample::InputFuncSurface()
 {
     while (true) {
-        OHNativeWindowBuffer *ohNativeWindowBuffer;
+        OHNativeWindowBuffer* ohNativeWindowBuffer;
         int fenceFd = -1;
         if (nativeWindow == nullptr) {
             cout << "nativeWindow == nullptr" << endl;
@@ -557,16 +556,16 @@ void VEncAPI11Sample::InputFuncSurface()
         if (fenceFd > 0) {
             close(fenceFd);
         }
-        OH_NativeBuffer *nativeBuffer = OH_NativeBufferFromNativeWindowBuffer(ohNativeWindowBuffer);
-        void *virAddr = nullptr;
+        OH_NativeBuffer* nativeBuffer = OH_NativeBufferFromNativeWindowBuffer(ohNativeWindowBuffer);
+        void* virAddr = nullptr;
         err = OH_NativeBuffer_Map(nativeBuffer, &virAddr);
         if (err != 0) {
             cout << "OH_NativeBuffer_Map failed, GSError=" << err << endl;
             isRunning_.store(false);
             break;
         }
-        uint8_t *dst = (uint8_t *)virAddr;
-        const SurfaceBuffer *sbuffer = SurfaceBuffer::NativeBufferToSurfaceBuffer(nativeBuffer);
+        uint8_t* dst = (uint8_t*)virAddr;
+        const SurfaceBuffer* sbuffer = SurfaceBuffer::NativeBufferToSurfaceBuffer(nativeBuffer);
         int stride = sbuffer->GetStride();
         if (dst == nullptr || stride < DEFAULT_WIDTH) {
             cout << "invalid va or stride=" << stride << endl;
@@ -592,7 +591,7 @@ void VEncAPI11Sample::Flush_buffer()
 {
     unique_lock<mutex> inLock(signal_->inMutex_);
     clearIntqueue(signal_->inIdxQueue_);
-    std::queue<OH_AVBuffer *> empty;
+    std::queue<OH_AVBuffer*> empty;
     swap(empty, signal_->inBufferQueue_);
     signal_->inCond_.notify_all();
     inLock.unlock();
@@ -610,7 +609,7 @@ void VEncAPI11Sample::RepeatStartBeforeEOS()
         Flush_buffer();
         OH_VideoEncoder_Start(venc_);
     }
-    
+
     if (REPEAT_START_STOP_BEFORE_EOS > 0) {
         REPEAT_START_STOP_BEFORE_EOS--;
         OH_VideoEncoder_Stop(venc_);
@@ -640,7 +639,7 @@ void VEncAPI11Sample::AutoSwitchParam()
     double currentFrameRate = DEFAULT_FRAME_RATE;
     int32_t currentQP = DEFAULT_QP;
     if (frameCount == switchParamsTimeSec * (int32_t)DEFAULT_FRAME_RATE) {
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         if (needResetBitrate) {
             currentBitrate = DEFAULT_BITRATE >> 1;
             (void)OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, currentBitrate);
@@ -658,15 +657,15 @@ void VEncAPI11Sample::AutoSwitchParam()
         OH_AVFormat_Destroy(format);
     }
     if (frameCount == switchParamsTimeSec * (int32_t)DEFAULT_FRAME_RATE * DOUBLE) {
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         if (needResetBitrate) {
             currentBitrate = DEFAULT_BITRATE << 1;
-            cout<<"switch bitrate "<< currentBitrate;
+            cout << "switch bitrate " << currentBitrate;
             (void)OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, currentBitrate);
         }
         if (needResetFrameRate) {
             currentFrameRate = DEFAULT_FRAME_RATE / DOUBLE;
-            cout<< "switch framerate" << currentFrameRate << endl;
+            cout << "switch framerate" << currentFrameRate << endl;
             (void)OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, currentFrameRate);
         }
         if (needResetQP) {
@@ -679,7 +678,7 @@ void VEncAPI11Sample::AutoSwitchParam()
     }
 }
 
-void VEncAPI11Sample::SetEOS(uint32_t index, OH_AVBuffer *buffer)
+void VEncAPI11Sample::SetEOS(uint32_t index, OH_AVBuffer* buffer)
 {
     OH_AVCodecBufferAttr attr;
     attr.pts = 0;
@@ -696,18 +695,18 @@ void VEncAPI11Sample::SetEOS(uint32_t index, OH_AVBuffer *buffer)
 
 void VEncAPI11Sample::SetForceIDR()
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_REQUEST_I_FRAME, 1);
     OH_VideoEncoder_SetParameter(venc_, format);
     OH_AVFormat_Destroy(format);
 }
 
-void VEncAPI11Sample::SetLTRParameter(OH_AVBuffer *buffer)
+void VEncAPI11Sample::SetLTRParameter(OH_AVBuffer* buffer)
 {
     if (!ltrParam.enableUseLtr) {
         return;
     }
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (frameCount % ltrParam.ltrInterval == 0) {
         OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_MARK_LTR, 1);
     }
@@ -743,14 +742,14 @@ void VEncAPI11Sample::SetLTRParameter(OH_AVBuffer *buffer)
     OH_AVFormat_Destroy(format);
 }
 
-void VEncAPI11Sample::SetBufferParameter(OH_AVBuffer *buffer)
+void VEncAPI11Sample::SetBufferParameter(OH_AVBuffer* buffer)
 {
     int32_t currentQP = DEFAULT_QP;
     if (!enableAutoSwitchBufferParam) {
         return;
     }
     if (frameCount == switchParamsTimeSec * (int32_t)DEFAULT_FRAME_RATE) {
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         if (needResetQP) {
             currentQP = DEFAULT_QP;
             (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_QP_MAX, currentQP);
@@ -760,7 +759,7 @@ void VEncAPI11Sample::SetBufferParameter(OH_AVBuffer *buffer)
         OH_AVFormat_Destroy(format);
     }
     if (frameCount == switchParamsTimeSec * (int32_t)DEFAULT_FRAME_RATE * DOUBLE) {
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         if (needResetQP) {
             currentQP = DEFAULT_QP * DOUBLE;
             (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_QP_MAX, currentQP);
@@ -771,11 +770,11 @@ void VEncAPI11Sample::SetBufferParameter(OH_AVBuffer *buffer)
     }
 }
 
-int32_t VEncAPI11Sample::PushData(OH_AVBuffer *buffer, uint32_t index, int32_t &result)
+int32_t VEncAPI11Sample::PushData(OH_AVBuffer* buffer, uint32_t index, int32_t& result)
 {
     int32_t res = -2;
     OH_AVCodecBufferAttr attr;
-    uint8_t *fileBuffer = OH_AVBuffer_GetAddr(buffer);
+    uint8_t* fileBuffer = OH_AVBuffer_GetAddr(buffer);
     if (fileBuffer == nullptr) {
         cout << "Fatal: no memory" << endl;
         return -1;
@@ -797,7 +796,8 @@ int32_t VEncAPI11Sample::PushData(OH_AVBuffer *buffer, uint32_t index, int32_t &
         inFile_->clear();
         inFile_->seekg(0, ios::beg);
         encode_count++;
-        cout << "repeat"<< "   encode_count:" << encode_count << endl;
+        cout << "repeat"
+             << "   encode_count:" << encode_count << endl;
         return -1;
     }
     if (inFile_->eof()) {
@@ -915,7 +915,7 @@ void VEncAPI11Sample::OutputFuncFail()
 
 void VEncAPI11Sample::OutputFunc()
 {
-    FILE *outFile = fopen(OUT_DIR, "wb");
+    FILE* outFile = fopen(OUT_DIR, "wb");
     while (true) {
         if (!isRunning_.load()) {
             break;
@@ -932,7 +932,7 @@ void VEncAPI11Sample::OutputFunc()
             break;
         }
         uint32_t index = signal_->outIdxQueue_.front();
-        OH_AVBuffer *buffer = signal_->outBufferQueue_.front();
+        OH_AVBuffer* buffer = signal_->outBufferQueue_.front();
         signal_->outBufferQueue_.pop();
         signal_->outIdxQueue_.pop();
         lock.unlock();
@@ -1019,7 +1019,7 @@ void VEncAPI11Sample::StopOutloop()
     }
 }
 
-int32_t VEncAPI11Sample::SetParameter(OH_AVFormat *format)
+int32_t VEncAPI11Sample::SetParameter(OH_AVFormat* format)
 {
     if (venc_) {
         return OH_VideoEncoder_SetParameter(venc_, format);

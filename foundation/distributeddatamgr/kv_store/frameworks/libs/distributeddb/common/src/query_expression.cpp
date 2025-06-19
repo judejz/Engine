@@ -19,11 +19,11 @@
 
 namespace DistributedDB {
 namespace {
-    const int MAX_OPR_TIMES = 256;
+const int MAX_OPR_TIMES = 256;
 } // namespace
 
 void QueryExpression::AssemblyQueryInfo(const QueryObjType queryOperType, const std::string& field,
-    const QueryValueType type, const std::vector<FieldValue> &values, bool isNeedFieldPath = true)
+    const QueryValueType type, const std::vector<FieldValue>& values, bool isNeedFieldPath = true)
 {
     if (useFromTable_) {
         expressions_[fromTable_].AssemblyQueryInfo(queryOperType, field, type, values, isNeedFieldPath);
@@ -66,64 +66,63 @@ void QueryExpression::AssemblyQueryInfo(const QueryObjType queryOperType, const 
     if (!queryInfo_.empty() && queryInfo_.back().operFlag == queryOperType) {
         validStatus_ = -E_INVALID_ARGS;
     }
-    queryInfo_.emplace_back(QueryObjNode{queryOperType, formatedField, type, values});
+    queryInfo_.emplace_back(QueryObjNode { queryOperType, formatedField, type, values });
 }
 
 QueryExpression::QueryExpression()
-    : errFlag_(true),
-      tableName_("sync_data"), // default kv type store table name
-      isTableNameSpecified_(false) // default no specify for kv type store table name
+    : errFlag_(true), tableName_("sync_data"), // default kv type store table name
+      isTableNameSpecified_(false)             // default no specify for kv type store table name
 {}
 
-void QueryExpression::EqualTo(const std::string& field, const QueryValueType type, const FieldValue &value)
+void QueryExpression::EqualTo(const std::string& field, const QueryValueType type, const FieldValue& value)
 {
-    std::vector<FieldValue> fieldValues{value};
+    std::vector<FieldValue> fieldValues { value };
     AssemblyQueryInfo(QueryObjType::EQUALTO, field, type, fieldValues);
 }
 
-void QueryExpression::NotEqualTo(const std::string& field, const QueryValueType type, const FieldValue &value)
+void QueryExpression::NotEqualTo(const std::string& field, const QueryValueType type, const FieldValue& value)
 {
-    std::vector<FieldValue> fieldValues{value};
+    std::vector<FieldValue> fieldValues { value };
     AssemblyQueryInfo(QueryObjType::NOT_EQUALTO, field, type, fieldValues);
 }
 
-void QueryExpression::GreaterThan(const std::string& field, const QueryValueType type, const FieldValue &value)
+void QueryExpression::GreaterThan(const std::string& field, const QueryValueType type, const FieldValue& value)
 {
     if (type == QueryValueType::VALUE_TYPE_BOOL) {
         LOGD("Prohibit the use of bool for comparison!");
         SetErrFlag(false);
     }
-    std::vector<FieldValue> fieldValues{value};
+    std::vector<FieldValue> fieldValues { value };
     AssemblyQueryInfo(QueryObjType::GREATER_THAN, field, type, fieldValues);
 }
 
-void QueryExpression::LessThan(const std::string& field, const QueryValueType type, const FieldValue &value)
+void QueryExpression::LessThan(const std::string& field, const QueryValueType type, const FieldValue& value)
 {
     if (type == QueryValueType::VALUE_TYPE_BOOL) {
         LOGD("Prohibit the use of bool for comparison!");
         SetErrFlag(false);
     }
-    std::vector<FieldValue> fieldValues{value};
+    std::vector<FieldValue> fieldValues { value };
     AssemblyQueryInfo(QueryObjType::LESS_THAN, field, type, fieldValues);
 }
 
-void QueryExpression::GreaterThanOrEqualTo(const std::string& field, const QueryValueType type, const FieldValue &value)
+void QueryExpression::GreaterThanOrEqualTo(const std::string& field, const QueryValueType type, const FieldValue& value)
 {
     if (type == QueryValueType::VALUE_TYPE_BOOL) {
         LOGD("Prohibit the use of bool for comparison!");
         SetErrFlag(false);
     }
-    std::vector<FieldValue> fieldValues{value};
+    std::vector<FieldValue> fieldValues { value };
     AssemblyQueryInfo(QueryObjType::GREATER_THAN_OR_EQUALTO, field, type, fieldValues);
 }
 
-void QueryExpression::LessThanOrEqualTo(const std::string& field, const QueryValueType type, const FieldValue &value)
+void QueryExpression::LessThanOrEqualTo(const std::string& field, const QueryValueType type, const FieldValue& value)
 {
     if (type == QueryValueType::VALUE_TYPE_BOOL) {
         LOGD("Prohibit the use of bool for comparison!");
         SetErrFlag(false);
     }
-    std::vector<FieldValue> fieldValues{value};
+    std::vector<FieldValue> fieldValues { value };
     AssemblyQueryInfo(QueryObjType::LESS_THAN_OR_EQUALTO, field, type, fieldValues);
 }
 
@@ -131,23 +130,23 @@ void QueryExpression::OrderBy(const std::string& field, bool isAsc)
 {
     FieldValue fieldValue;
     fieldValue.boolValue = isAsc;
-    std::vector<FieldValue> fieldValues{fieldValue};
+    std::vector<FieldValue> fieldValues { fieldValue };
     AssemblyQueryInfo(QueryObjType::ORDERBY, field, QueryValueType::VALUE_TYPE_BOOL, fieldValues);
 }
 
-void QueryExpression::Like(const std::string& field, const std::string &value)
+void QueryExpression::Like(const std::string& field, const std::string& value)
 {
     FieldValue fieldValue;
     fieldValue.stringValue = value;
-    std::vector<FieldValue> fieldValues{fieldValue};
+    std::vector<FieldValue> fieldValues { fieldValue };
     AssemblyQueryInfo(QueryObjType::LIKE, field, QueryValueType::VALUE_TYPE_STRING, fieldValues);
 }
 
-void QueryExpression::NotLike(const std::string& field, const std::string &value)
+void QueryExpression::NotLike(const std::string& field, const std::string& value)
 {
     FieldValue fieldValue;
     fieldValue.stringValue = value;
-    std::vector<FieldValue> fieldValues{fieldValue};
+    std::vector<FieldValue> fieldValues { fieldValue };
     AssemblyQueryInfo(QueryObjType::NOT_LIKE, field, QueryValueType::VALUE_TYPE_STRING, fieldValues);
 }
 
@@ -157,7 +156,7 @@ void QueryExpression::Limit(int number, int offset)
     fieldNumber.integerValue = number;
     FieldValue fieldOffset;
     fieldOffset.integerValue = offset;
-    std::vector<FieldValue> fieldValues{fieldNumber, fieldOffset};
+    std::vector<FieldValue> fieldValues { fieldNumber, fieldOffset };
     AssemblyQueryInfo(QueryObjType::LIMIT, std::string(), QueryValueType::VALUE_TYPE_INTEGER, fieldValues, false);
 }
 
@@ -171,29 +170,29 @@ void QueryExpression::IsNotNull(const std::string& field)
     AssemblyQueryInfo(QueryObjType::IS_NOT_NULL, field, QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>());
 }
 
-void QueryExpression::In(const std::string& field, const QueryValueType type, const std::vector<FieldValue> &values)
+void QueryExpression::In(const std::string& field, const QueryValueType type, const std::vector<FieldValue>& values)
 {
     AssemblyQueryInfo(QueryObjType::IN, field, type, values);
 }
 
-void QueryExpression::NotIn(const std::string& field, const QueryValueType type, const std::vector<FieldValue> &values)
+void QueryExpression::NotIn(const std::string& field, const QueryValueType type, const std::vector<FieldValue>& values)
 {
     AssemblyQueryInfo(QueryObjType::NOT_IN, field, type, values);
 }
 
 void QueryExpression::And()
 {
-    AssemblyQueryInfo(QueryObjType::AND, std::string(), QueryValueType::VALUE_TYPE_NULL,
-        std::vector<FieldValue>(), false);
+    AssemblyQueryInfo(
+        QueryObjType::AND, std::string(), QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>(), false);
 }
 
 void QueryExpression::Or()
 {
-    AssemblyQueryInfo(QueryObjType::OR, std::string(), QueryValueType::VALUE_TYPE_NULL,
-        std::vector<FieldValue>(), false);
+    AssemblyQueryInfo(
+        QueryObjType::OR, std::string(), QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>(), false);
 }
 
-void QueryExpression::QueryByPrefixKey(const std::vector<uint8_t> &key)
+void QueryExpression::QueryByPrefixKey(const std::vector<uint8_t>& key)
 {
     if (useFromTable_) {
         expressions_[fromTable_].QueryByPrefixKey(key);
@@ -201,12 +200,12 @@ void QueryExpression::QueryByPrefixKey(const std::vector<uint8_t> &key)
         return;
     }
     SetNotSupportIfFromTables();
-    queryInfo_.emplace_front(QueryObjNode{QueryObjType::QUERY_BY_KEY_PREFIX, std::string(),
-        QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>()});
+    queryInfo_.emplace_front(QueryObjNode {
+        QueryObjType::QUERY_BY_KEY_PREFIX, std::string(), QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>() });
     prefixKey_ = key;
 }
 
-void QueryExpression::QueryByKeyRange(const std::vector<uint8_t> &keyBegin, const std::vector<uint8_t> &keyEnd)
+void QueryExpression::QueryByKeyRange(const std::vector<uint8_t>& keyBegin, const std::vector<uint8_t>& keyEnd)
 {
     if (useFromTable_) {
         expressions_[fromTable_].QueryByKeyRange(keyBegin, keyEnd);
@@ -214,13 +213,13 @@ void QueryExpression::QueryByKeyRange(const std::vector<uint8_t> &keyBegin, cons
         return;
     }
     SetNotSupportIfFromTables();
-    queryInfo_.emplace_front(QueryObjNode{QueryObjType::KEY_RANGE, std::string(),
-        QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>()});
+    queryInfo_.emplace_front(QueryObjNode {
+        QueryObjType::KEY_RANGE, std::string(), QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>() });
     beginKey_ = keyBegin;
     endKey_ = keyEnd;
 }
 
-void QueryExpression::QueryBySuggestIndex(const std::string &indexName)
+void QueryExpression::QueryBySuggestIndex(const std::string& indexName)
 {
     if (useFromTable_) {
         expressions_[fromTable_].QueryBySuggestIndex(indexName);
@@ -228,12 +227,12 @@ void QueryExpression::QueryBySuggestIndex(const std::string &indexName)
         return;
     }
     SetNotSupportIfFromTables();
-    queryInfo_.emplace_back(QueryObjNode{QueryObjType::SUGGEST_INDEX, indexName,
-        QueryValueType::VALUE_TYPE_STRING, std::vector<FieldValue>()});
+    queryInfo_.emplace_back(QueryObjNode {
+        QueryObjType::SUGGEST_INDEX, indexName, QueryValueType::VALUE_TYPE_STRING, std::vector<FieldValue>() });
     suggestIndex_ = indexName;
 }
 
-void QueryExpression::InKeys(const std::set<Key> &keys)
+void QueryExpression::InKeys(const std::set<Key>& keys)
 {
     if (useFromTable_) {
         expressions_[fromTable_].InKeys(keys);
@@ -241,16 +240,16 @@ void QueryExpression::InKeys(const std::set<Key> &keys)
         return;
     }
     SetNotSupportIfFromTables();
-    queryInfo_.emplace_front(QueryObjNode{QueryObjType::IN_KEYS, std::string(), QueryValueType::VALUE_TYPE_NULL,
-        std::vector<FieldValue>()});
+    queryInfo_.emplace_front(QueryObjNode {
+        QueryObjType::IN_KEYS, std::string(), QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>() });
     keys_ = keys;
 }
 
-const std::list<QueryObjNode> &QueryExpression::GetQueryExpression()
+const std::list<QueryObjNode>& QueryExpression::GetQueryExpression()
 {
     if (!GetErrFlag()) {
         queryInfo_.clear();
-        queryInfo_.emplace_back(QueryObjNode{QueryObjType::OPER_ILLEGAL});
+        queryInfo_.emplace_back(QueryObjNode { QueryObjType::OPER_ILLEGAL });
         LOGE("Query operate illegal!");
     }
     return queryInfo_;
@@ -271,13 +270,13 @@ std::vector<uint8_t> QueryExpression::GetPreFixKey() const
     return prefixKey_;
 }
 
-void QueryExpression::SetTableName(const std::string &tableName)
+void QueryExpression::SetTableName(const std::string& tableName)
 {
     tableName_ = tableName;
     isTableNameSpecified_ = true;
 }
 
-const std::string &QueryExpression::GetTableName()
+const std::string& QueryExpression::GetTableName()
 {
     return tableName_;
 }
@@ -292,7 +291,7 @@ std::string QueryExpression::GetSuggestIndex() const
     return suggestIndex_;
 }
 
-const std::set<Key> &QueryExpression::GetKeys() const
+const std::set<Key>& QueryExpression::GetKeys() const
 {
     return keys_;
 }
@@ -304,8 +303,8 @@ void QueryExpression::BeginGroup()
         return;
     }
     SetNotSupportIfFromTables();
-    queryInfo_.emplace_back(QueryObjNode{QueryObjType::BEGIN_GROUP, std::string(),
-        QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>()});
+    queryInfo_.emplace_back(QueryObjNode {
+        QueryObjType::BEGIN_GROUP, std::string(), QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>() });
 }
 
 void QueryExpression::EndGroup()
@@ -315,8 +314,8 @@ void QueryExpression::EndGroup()
         return;
     }
     SetNotSupportIfFromTables();
-    queryInfo_.emplace_back(QueryObjNode{QueryObjType::END_GROUP, std::string(),
-        QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>()});
+    queryInfo_.emplace_back(QueryObjNode {
+        QueryObjType::END_GROUP, std::string(), QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>() });
 }
 
 void QueryExpression::Reset()
@@ -361,12 +360,12 @@ std::vector<std::string> QueryExpression::GetTables()
     return tables_;
 }
 
-void QueryExpression::SetTables(const std::vector<std::string> &tableNames)
+void QueryExpression::SetTables(const std::vector<std::string>& tableNames)
 {
     // filter same table
     std::vector<std::string> syncTable;
     std::set<std::string> addTable;
-    for (const auto &table: tableNames) {
+    for (const auto& table : tableNames) {
         if (addTable.find(table) == addTable.end()) {
             addTable.insert(table);
             syncTable.push_back(table);
@@ -379,11 +378,11 @@ void QueryExpression::SetTables(const std::vector<std::string> &tableNames)
     SetNotSupportIfCondition();
 }
 
-void QueryExpression::From(const std::string &tableName)
+void QueryExpression::From(const std::string& tableName)
 {
     useFromTable_ = true;
     fromTable_ = tableName;
-    for (const auto &item: tableSequence_) {
+    for (const auto& item : tableSequence_) {
         if (item == tableName) {
             return;
         }
@@ -410,7 +409,7 @@ std::vector<QueryExpression> QueryExpression::GetQueryExpressions() const
         return {};
     }
     std::vector<QueryExpression> res;
-    for (const auto &item : tableSequence_) {
+    for (const auto& item : tableSequence_) {
         res.push_back(expressions_.at(item));
     }
     return res;
@@ -448,7 +447,7 @@ void QueryExpression::SetNotSupportIfNeed(QueryObjType type)
     if (validStatus_ != E_OK) {
         return;
     }
-    for (const auto &item: queryInfo_) {
+    for (const auto& item : queryInfo_) {
         if (((item.operFlag == QueryObjType::EQUALTO) && (type == QueryObjType::IN)) ||
             ((item.operFlag == QueryObjType::IN) && (type == QueryObjType::EQUALTO))) {
             validStatus_ = -E_NOT_SUPPORT;
@@ -463,13 +462,12 @@ int QueryExpression::RangeParamCheck() const
     if (queryInfo_.size() != 1) { // the query filter must have 1 filter and only the Range query.
         return -E_INVALID_ARGS;
     }
-    for (const auto &queryObjNode : queryInfo_) {
+    for (const auto& queryObjNode : queryInfo_) {
         if (queryObjNode.operFlag != QueryObjType::KEY_RANGE) {
             return -E_INVALID_ARGS;
         }
     }
-    if (this->beginKey_.size() > DBConstant::MAX_KEY_SIZE ||
-        this->endKey_.size() > DBConstant::MAX_KEY_SIZE) {
+    if (this->beginKey_.size() > DBConstant::MAX_KEY_SIZE || this->endKey_.size() > DBConstant::MAX_KEY_SIZE) {
         return -E_INVALID_ARGS;
     }
     return E_OK;

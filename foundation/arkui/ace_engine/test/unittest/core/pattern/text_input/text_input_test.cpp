@@ -588,9 +588,7 @@ HWTEST_F(TextFieldUXTest, MaxLength002, TestSize.Level1)
      * @tc.steps: Create Text filed node with set maxLength 20
      * @tc.expected: maxLength is 20
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetMaxLength(5);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetMaxLength(5); });
     TextEditingValue value;
     TextSelection selection;
     value.text = "1234567890";
@@ -617,9 +615,7 @@ HWTEST_F(TextFieldUXTest, MaxLength003, TestSize.Level1)
      * @tc.steps: Create Text filed node with set maxLength 0
      * @tc.expected: maxLength is 0
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetMaxLength(0);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetMaxLength(0); });
     TextEditingValue value;
     TextSelection selection;
     value.text = "1234567890";
@@ -646,9 +642,7 @@ HWTEST_F(TextFieldUXTest, MaxLength004, TestSize.Level1)
      * @tc.steps: Create Text filed node with reset maxLength
      * @tc.expected: maxLength is 1000000
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.ResetMaxLength();
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.ResetMaxLength(); });
 
     /**
      * @tc.step: step2. test maxLength
@@ -667,9 +661,7 @@ HWTEST_F(TextFieldUXTest, MaxLength005, TestSize.Level1)
      * @tc.steps: Create Text filed node with set maxLength -1
      * @tc.expected: maxLength is -1
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetMaxLength(-1);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetMaxLength(-1); });
     TextEditingValue value;
     TextSelection selection;
     value.text = "1234567890";
@@ -696,9 +688,7 @@ HWTEST_F(TextFieldUXTest, MaxLength006, TestSize.Level1)
      * @tc.steps: Create Text filed node with set maxLength 1000023
      * @tc.expected: maxLength is 1000023
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetMaxLength(1000023);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetMaxLength(1000023); });
 
     /**
      * @tc.step: step2. test maxLength
@@ -757,7 +747,7 @@ HWTEST_F(TextFieldUXTest, CopyOption002, TestSize.Level1)
  */
 HWTEST_F(TextFieldUXTest, CopyOption003, TestSize.Level1)
 {
-     /**
+    /**
      * @tc.steps: Create Text filed node with set copyOption
      * @tc.expected: CopyOption is inApp
      */
@@ -781,13 +771,11 @@ HWTEST_F(TextFieldUXTest, CopyOption003, TestSize.Level1)
  */
 HWTEST_F(TextFieldUXTest, CopyOption004, TestSize.Level1)
 {
-     /**
+    /**
      * @tc.steps: Create Text filed node with set copyOption
      * @tc.expected: CopyOption is none
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetCopyOption(CopyOptions::None);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetCopyOption(CopyOptions::None); });
 
     /**
      * @tc.step: step2. Test CopyOption
@@ -804,13 +792,11 @@ HWTEST_F(TextFieldUXTest, CopyOption004, TestSize.Level1)
  */
 HWTEST_F(TextFieldUXTest, enableAutoFill001, TestSize.Level1)
 {
-     /**
+    /**
      * @tc.steps: Create Text filed node
      * @tc.expected: enableAutoFill is true
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetEnableAutoFill(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetEnableAutoFill(true); });
 
     /**
      * @tc.step: step2. Test default enableAutoFill
@@ -827,13 +813,11 @@ HWTEST_F(TextFieldUXTest, enableAutoFill001, TestSize.Level1)
  */
 HWTEST_F(TextFieldUXTest, enableAutoFill002, TestSize.Level1)
 {
-     /**
+    /**
      * @tc.steps: Create Text filed node
      * @tc.expected: enableAutoFill is false
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetEnableAutoFill(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetEnableAutoFill(false); });
 
     /**
      * @tc.step: step2. Test enableAutoFill
@@ -849,13 +833,11 @@ HWTEST_F(TextFieldUXTest, enableAutoFill002, TestSize.Level1)
  */
 HWTEST_F(TextFieldUXTest, testMaxLines001, TestSize.Level1)
 {
-     /**
+    /**
      * @tc.steps: Create Text filed node
      * @tc.expected: maxLines is 5
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetMaxViewLines(5);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetMaxViewLines(5); });
 
     /**
      * @tc.step: step2. Test maxLines
@@ -871,13 +853,11 @@ HWTEST_F(TextFieldUXTest, testMaxLines001, TestSize.Level1)
  */
 HWTEST_F(TextFieldUXTest, testBarState001, TestSize.Level1)
 {
-     /**
+    /**
      * @tc.steps: Create Text filed node
      * @tc.expected: barState is DisplayMode::OFF
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetBarState(DisplayMode::OFF);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetBarState(DisplayMode::OFF); });
 
     /**
      * @tc.step: step2. Test barState
@@ -893,13 +873,11 @@ HWTEST_F(TextFieldUXTest, testBarState001, TestSize.Level1)
  */
 HWTEST_F(TextFieldUXTest, testBarState002, TestSize.Level1)
 {
-     /**
+    /**
      * @tc.steps: Create Text filed node
      * @tc.expected: barState is DisplayMode::AUTO
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetBarState(DisplayMode::AUTO);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetBarState(DisplayMode::AUTO); });
 
     /**
      * @tc.step: step2. Test barState
@@ -915,13 +893,11 @@ HWTEST_F(TextFieldUXTest, testBarState002, TestSize.Level1)
  */
 HWTEST_F(TextFieldUXTest, testBarState003, TestSize.Level1)
 {
-     /**
+    /**
      * @tc.steps: Create Text filed node
      * @tc.expected: barState is DisplayMode::ON
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetBarState(DisplayMode::ON);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetBarState(DisplayMode::ON); });
 
     /**
      * @tc.step: step2. Test barState
@@ -941,9 +917,7 @@ HWTEST_F(TextFieldUXTest, testSelectionMenuHidden001, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: selectionMenuHidden is DisplayMode::ON
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(false); });
 
     /**
      * @tc.step: step2. Set selectionMenuHidden
@@ -1043,7 +1017,6 @@ HWTEST_F(TextFieldUXTest, testTextAlign001, TestSize.Level1)
     EXPECT_EQ(layoutProperty_->GetTextAlign(), TextAlign::END);
 }
 
-
 /**
  * @tc.name: testTextAlign002
  * @tc.desc: test testInput textAlign
@@ -1052,9 +1025,8 @@ HWTEST_F(TextFieldUXTest, testTextAlign001, TestSize.Level1)
 HWTEST_F(TextFieldUXTest, testTextAlign002, TestSize.Level1)
 {
     CreateTextField(DEFAULT_TEXT);
-    TextAlign textAligns[] = {TextAlign::CENTER, TextAlign::JUSTIFY, TextAlign::START,
-        TextAlign::END};
-    TextDirection textDirectoins[] = {TextDirection::LTR, TextDirection::RTL, TextDirection::AUTO};
+    TextAlign textAligns[] = { TextAlign::CENTER, TextAlign::JUSTIFY, TextAlign::START, TextAlign::END };
+    TextDirection textDirectoins[] = { TextDirection::LTR, TextDirection::RTL, TextDirection::AUTO };
     for (auto textAlign : textAligns) {
         for (auto textDirectoin : textDirectoins) {
             layoutProperty_->UpdateTextAlign(textAlign);
@@ -1077,9 +1049,7 @@ HWTEST_F(TextFieldUXTest, testTextOverFlow001, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textOverflow CLIP
@@ -1107,9 +1077,7 @@ HWTEST_F(TextFieldUXTest, testTextIndent001, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set textIndent
@@ -1130,9 +1098,7 @@ HWTEST_F(TextFieldUXTest, testShowUnderline001, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: showUnderline is true
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowUnderline(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetShowUnderline(true); });
 
     /**
      * @tc.step: step2. Set showUnderline
@@ -1159,9 +1125,7 @@ HWTEST_F(TextFieldUXTest, testUnderlineColor001, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: underlineColor is Red
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowUnderline(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetShowUnderline(true); });
 
     /**
      * @tc.step: step2. Set normalUnderlineColor is Red
@@ -1173,7 +1137,7 @@ HWTEST_F(TextFieldUXTest, testUnderlineColor001, TestSize.Level1)
     /**
      * @tc.step: step3. Set userUnderlineColor is RED, GREEN, BLUE, BLACK
      */
-    UserUnderlineColor userColor = {Color::RED, Color::GREEN, Color::BLUE, Color::BLACK};
+    UserUnderlineColor userColor = { Color::RED, Color::GREEN, Color::BLUE, Color::BLACK };
     pattern_->SetUserUnderlineColor(userColor);
     frameNode_->MarkModifyDone();
     UserUnderlineColor userColorRes = pattern_->GetUserUnderlineColor();
@@ -1241,9 +1205,7 @@ HWTEST_F(TextFieldUXTest, testShowPasswordIcon001, TestSize.Level1)
      * @tc.steps: Create Text filed node
      * @tc.expected: showPasswordIcon is false
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowPasswordIcon(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetShowPasswordIcon(false); });
 
     /**
      * @tc.step: step2. Set showPasswordIcon
@@ -1252,7 +1214,7 @@ HWTEST_F(TextFieldUXTest, testShowPasswordIcon001, TestSize.Level1)
     EXPECT_EQ(pattern_->GetCaretUpdateType(), CaretUpdateType::NONE);
     EXPECT_EQ(layoutProperty_->GetShowPasswordIcon(), false);
 
-     /**
+    /**
      * @tc.step: step3. Set showPasswordIcon
      */
     layoutProperty_->UpdateShowPasswordIcon(true);
@@ -1472,9 +1434,8 @@ HWTEST_F(TextFieldUXTest, testSelectedBackgroundColor001, TestSize.Level1)
     /**
      * @tc.steps: Create Text filed node
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectedBackgroundColor(DEFAULT_SELECTED_BACKFROUND_COLOR);
-    });
+    CreateTextField(DEFAULT_TEXT, "",
+        [](TextFieldModelNG model) { model.SetSelectedBackgroundColor(DEFAULT_SELECTED_BACKFROUND_COLOR); });
     auto paintProperty = frameNode_->GetPaintProperty<TextFieldPaintProperty>();
 
     /**
@@ -1501,9 +1462,7 @@ HWTEST_F(TextFieldUXTest, testCaretStyle001, TestSize.Level1)
     /**
      * @tc.steps: Create Text filed node
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetCaretStyle(DEFAULT_CARET_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetCaretStyle(DEFAULT_CARET_STYLE); });
     auto paintProperty = frameNode_->GetPaintProperty<TextFieldPaintProperty>();
 
     /**
@@ -1530,7 +1489,6 @@ HWTEST_F(TextFieldUXTest, HandleOnEscape001, TestSize.Level1)
      * @tc.steps: step2. Call ProcessOverlay
      */
     pattern_->ProcessOverlay();
-
 
     /**
      * @tc.steps: step3. Press esc
@@ -1590,9 +1548,7 @@ HWTEST_F(TextFieldUXTest, ConvertTouchOffsetToCaretPosition001, TestSize.Level1)
     /**
      * @tc.steps: Create Text field node
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetCaretStyle(DEFAULT_CARET_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetCaretStyle(DEFAULT_CARET_STYLE); });
     GetFocus();
 
     /**
@@ -1676,9 +1632,7 @@ HWTEST_F(TextFieldUXTest, TextInputMinFontSize001, TestSize.Level1)
      * @tc.steps: Create Text field node with set minFontSize 1.0_fp
      * @tc.expected: minFontSize is 1.0_fp
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetAdaptMinFontSize(1.0_fp);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetAdaptMinFontSize(1.0_fp); });
 
     /**
      * @tc.step: step2. test minFontSize
@@ -1697,9 +1651,7 @@ HWTEST_F(TextFieldUXTest, TextInputMaxFontSize001, TestSize.Level1)
      * @tc.steps: Create Text field node with set maxFontSize 2.0_fp
      * @tc.expected: maxFontSize is 2.0_fp
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetAdaptMaxFontSize(2.0_fp);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetAdaptMaxFontSize(2.0_fp); });
 
     /**
      * @tc.step: step2. test maxFontSize
@@ -1718,9 +1670,8 @@ HWTEST_F(TextFieldUXTest, TextInputHeightAdaptivePolicy001, TestSize.Level1)
      * @tc.steps: Create Text field node with set heightAdaptivePolicy TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST
      * @tc.expected: heightAdaptivePolicy is TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetHeightAdaptivePolicy(TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST);
-    });
+    CreateTextField(DEFAULT_TEXT, "",
+        [](TextFieldModelNG model) { model.SetHeightAdaptivePolicy(TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST); });
     TextEditingValue value;
     TextSelection selection;
     value.text = "1234567890";
@@ -1750,9 +1701,7 @@ HWTEST_F(TextFieldUXTest, TextInputLetterSpacing001, TestSize.Level1)
      * @tc.steps: Create Text filed node with set letterSpacing 1.0_fp
      * @tc.expected: letterSpacing is 1.0_fp
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetLetterSpacing(1.0_fp);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetLetterSpacing(1.0_fp); });
 
     /**
      * @tc.step: step2. test letterSpacing
@@ -1771,9 +1720,7 @@ HWTEST_F(TextFieldUXTest, TextInputLineHeight001, TestSize.Level1)
      * @tc.steps: Create Text filed node with set lineHeight 2.0_fp
      * @tc.expected: lineHeight is 2.0_fp
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetLineHeight(2.0_fp);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetLineHeight(2.0_fp); });
 
     /**
      * @tc.step: step2. test maxLength
@@ -1840,9 +1787,7 @@ HWTEST_F(TextFieldUXTest, TextInputLineBreakStrategy001, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set lineBreakStrategy GREEDY

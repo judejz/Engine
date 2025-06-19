@@ -30,8 +30,8 @@ RefPtr<RenderNode> ShapeContainerComponent::CreateRenderNode()
     return RenderShapeContainer::Create();
 }
 
-void ShapeContainerComponent::InheritShapeStyle(const FillState& fillState, const StrokeState& strokeState,
-    bool antiAlias)
+void ShapeContainerComponent::InheritShapeStyle(
+    const FillState& fillState, const StrokeState& strokeState, bool antiAlias)
 {
     fillState_.Inherit(fillState);
     strokeState_.Inherit(strokeState);

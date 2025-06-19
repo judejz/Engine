@@ -27,12 +27,12 @@ public:
     MockInputDataStream() = default;
     ~MockInputDataStream() {}
 
-    uint32_t UpdateData(const uint8_t *data, uint32_t size, bool isCompleted) override
+    uint32_t UpdateData(const uint8_t* data, uint32_t size, bool isCompleted) override
     {
         return Media::ERR_IMAGE_DATA_UNSUPPORT;
     }
 
-    bool Read(uint32_t desiredSize, DataStreamBuffer &outData) override
+    bool Read(uint32_t desiredSize, DataStreamBuffer& outData) override
     {
         if (streamSize == NUMBER_ONE) {
             streamBuffer = std::make_shared<uint8_t>(streamSize);
@@ -43,17 +43,17 @@ public:
         return returnValue_;
     }
 
-    bool Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override
+    bool Read(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) override
     {
         return returnValue_;
     }
 
-    bool Peek(uint32_t desiredSize, DataStreamBuffer &outData) override
+    bool Peek(uint32_t desiredSize, DataStreamBuffer& outData) override
     {
         return returnValue_;
     }
 
-    bool Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override
+    bool Peek(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) override
     {
         return returnValue_;
     }
@@ -73,7 +73,7 @@ public:
         return -1;
     }
 
-    uint8_t *GetDataPtr() override
+    uint8_t* GetDataPtr() override
     {
         return nullptr;
     }
@@ -109,7 +109,7 @@ public:
     MockOutputDataStream() = default;
     ~MockOutputDataStream() {}
 
-    bool Write(const uint8_t *buffer, uint32_t size)
+    bool Write(const uint8_t* buffer, uint32_t size)
     {
         return bool_;
     }

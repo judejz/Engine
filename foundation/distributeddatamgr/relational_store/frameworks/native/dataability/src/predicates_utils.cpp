@@ -19,15 +19,13 @@
 
 namespace OHOS {
 namespace NativeRdb {
-PredicatesUtils::PredicatesUtils()
-{
-}
+PredicatesUtils::PredicatesUtils() {}
 
 /**
  * Set the param of whereClause and bindArgs of the specified Predicates.
  */
 void PredicatesUtils::SetWhereClauseAndArgs(
-    AbsPredicates *predicates, const std::string &whereClause, const std::vector<std::string> &whereArgs)
+    AbsPredicates* predicates, const std::string& whereClause, const std::vector<std::string>& whereArgs)
 {
     predicates->SetWhereClause(whereClause);
     predicates->SetWhereArgs(whereArgs);
@@ -36,8 +34,8 @@ void PredicatesUtils::SetWhereClauseAndArgs(
 /**
  * Set the param of whereClause and bindArgs of the specified Predicates.
  */
-void PredicatesUtils::SetWhereClauseAndArgs(AbsPredicates *predicates, const std::string &whereClause,
-    const std::vector<ValueObject> &bindArgs)
+void PredicatesUtils::SetWhereClauseAndArgs(
+    AbsPredicates* predicates, const std::string& whereClause, const std::vector<ValueObject>& bindArgs)
 {
     predicates->SetWhereClause(whereClause);
     predicates->SetBindArgs(bindArgs);
@@ -46,8 +44,8 @@ void PredicatesUtils::SetWhereClauseAndArgs(AbsPredicates *predicates, const std
 /**
  * Sets params of the specified Predicates including distinct, index, group, order, limit and offset.
  */
-void PredicatesUtils::SetAttributes(AbsPredicates *predicates, bool isDistinct, const std::string &index,
-    const std::string &group, const std::string &order, const int limit, const int offset)
+void PredicatesUtils::SetAttributes(AbsPredicates* predicates, bool isDistinct, const std::string& index,
+    const std::string& group, const std::string& order, const int limit, const int offset)
 {
     if (isDistinct) {
         predicates->Distinct();

@@ -20,31 +20,25 @@
 #include "osal/utils/util.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-FFmpegBaseEncoder"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-FFmpegBaseEncoder" };
 constexpr int32_t NS_PER_US = 1000;
-}  // namespace
+} // namespace
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace Ffmpeg {
 FFmpegBaseEncoder::FFmpegBaseEncoder()
-    : maxInputSize_(-1),
-      avCodec_(nullptr),
-      avCodecContext_(nullptr),
-      cachedFrame_(nullptr),
-      avPacket_(nullptr),
-      prevPts_(0),
-      codecContextValid_(false)
-{
-}
+    : maxInputSize_(-1), avCodec_(nullptr), avCodecContext_(nullptr), cachedFrame_(nullptr), avPacket_(nullptr),
+      prevPts_(0), codecContextValid_(false)
+{}
 
 FFmpegBaseEncoder::~FFmpegBaseEncoder()
 {
     CloseCtxLocked();
 }
 
-Status FFmpegBaseEncoder::ProcessSendData(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status FFmpegBaseEncoder::ProcessSendData(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     auto memory = inputBuffer->memory_;
     if (memory == nullptr) {
@@ -76,7 +70,7 @@ Status FFmpegBaseEncoder::ProcessSendData(const std::shared_ptr<AVBuffer> &input
     return ret;
 }
 
-Status FFmpegBaseEncoder::PcmFillFrame(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status FFmpegBaseEncoder::PcmFillFrame(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     auto memory = inputBuffer->memory_;
     auto usedSize = memory->GetSize();
@@ -85,7 +79,8 @@ Status FFmpegBaseEncoder::PcmFillFrame(const std::shared_ptr<AVBuffer> &inputBuf
     AVCODEC_LOGI("sampleRate : %{public}d, frameSize : %{public}d", avCodecContext_->sample_rate, frameSize);
     if (cachedFrame_->nb_samples > frameSize) {
         AVCODEC_LOGE("cachedFrame_->nb_samples is greater than frameSize, please enter a correct frameBytes."
-                     "hint: nb_samples is %{public}d. frameSize is %{public}d.", cachedFrame_->nb_samples, frameSize);
+                     "hint: nb_samples is %{public}d. frameSize is %{public}d.",
+            cachedFrame_->nb_samples, frameSize);
         return Status::ERROR_UNKNOWN;
     }
     cachedFrame_->data[0] = memory->GetAddr();
@@ -94,7 +89,7 @@ Status FFmpegBaseEncoder::PcmFillFrame(const std::shared_ptr<AVBuffer> &inputBuf
     return Status::OK;
 }
 
-Status FFmpegBaseEncoder::SendBuffer(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status FFmpegBaseEncoder::SendBuffer(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     int ret = av_frame_make_writable(cachedFrame_.get());
     if (ret != 0) {
@@ -128,7 +123,7 @@ Status FFmpegBaseEncoder::SendBuffer(const std::shared_ptr<AVBuffer> &inputBuffe
     }
 }
 
-Status FFmpegBaseEncoder::ProcessReceiveData(std::shared_ptr<AVBuffer> &outputBuffer)
+Status FFmpegBaseEncoder::ProcessReceiveData(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     if (!outputBuffer) {
         AVCODEC_LOGE("queue out buffer is nullptr.");
@@ -143,7 +138,7 @@ Status FFmpegBaseEncoder::ProcessReceiveData(std::shared_ptr<AVBuffer> &outputBu
     return ret;
 }
 
-Status FFmpegBaseEncoder::ReceiveBuffer(std::shared_ptr<AVBuffer> &outputBuffer)
+Status FFmpegBaseEncoder::ReceiveBuffer(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     (void)memset_s(avPacket_.get(), sizeof(AVPacket), 0, sizeof(AVPacket));
     auto ret = avcodec_receive_packet(avCodecContext_.get(), avPacket_.get());
@@ -165,7 +160,7 @@ Status FFmpegBaseEncoder::ReceiveBuffer(std::shared_ptr<AVBuffer> &outputBuffer)
     return status;
 }
 
-Status FFmpegBaseEncoder::ReceivePacketSucc(std::shared_ptr<AVBuffer> &outputBuffer)
+Status FFmpegBaseEncoder::ReceivePacketSucc(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     auto memory = outputBuffer->memory_;
 
@@ -181,16 +176,15 @@ Status FFmpegBaseEncoder::ReceivePacketSucc(std::shared_ptr<AVBuffer> &outputBuf
         return Status::ERROR_UNKNOWN;
     }
     // pts us
-    outputBuffer->duration_ = ConvertTimeFromFFmpeg(avPacket_->duration, avCodecContext_->time_base) /
-	                      NS_PER_US;
-    outputBuffer->pts_ = ((INT64_MAX - prevPts_) < avPacket_->duration) ?
-                    (outputBuffer->duration_ - (INT64_MAX - prevPts_)) :
-                    (prevPts_ + outputBuffer->duration_);
+    outputBuffer->duration_ = ConvertTimeFromFFmpeg(avPacket_->duration, avCodecContext_->time_base) / NS_PER_US;
+    outputBuffer->pts_ = ((INT64_MAX - prevPts_) < avPacket_->duration)
+                             ? (outputBuffer->duration_ - (INT64_MAX - prevPts_))
+                             : (prevPts_ + outputBuffer->duration_);
     prevPts_ = outputBuffer->pts_;
     return Status::OK;
 }
 
-Status FFmpegBaseEncoder::SendOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer)
+Status FFmpegBaseEncoder::SendOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     Status status = ReceiveBuffer(outputBuffer);
     if (status == Status::OK || status == Status::END_OF_STREAM) {
@@ -241,26 +235,24 @@ Status FFmpegBaseEncoder::Flush()
     return ReAllocateContext();
 }
 
-Status FFmpegBaseEncoder::AllocateContext(const std::string &name)
+Status FFmpegBaseEncoder::AllocateContext(const std::string& name)
 {
     {
         std::lock_guard<std::mutex> lock(avMutext_);
-        avCodec_ = std::shared_ptr<AVCodec>(const_cast<AVCodec *>(avcodec_find_encoder_by_name(name.c_str())),
-            [](AVCodec *p) {
-                AVCODEC_LOGI("free avCodec_");
-            });
-        cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame *fp) { av_frame_free(&fp); });
-        avPacket_ = std::shared_ptr<AVPacket>(av_packet_alloc(), [](AVPacket *ptr) { av_packet_free(&ptr); });
+        avCodec_ = std::shared_ptr<AVCodec>(const_cast<AVCodec*>(avcodec_find_encoder_by_name(name.c_str())),
+            [](AVCodec* p) { AVCODEC_LOGI("free avCodec_"); });
+        cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame* fp) { av_frame_free(&fp); });
+        avPacket_ = std::shared_ptr<AVPacket>(av_packet_alloc(), [](AVPacket* ptr) { av_packet_free(&ptr); });
     }
     if (avCodec_ == nullptr) {
         return Status::ERROR_INVALID_OPERATION;
     }
 
-    AVCodecContext *context = nullptr;
+    AVCodecContext* context = nullptr;
     {
         std::lock_guard<std::mutex> lock(avMutext_);
         context = avcodec_alloc_context3(avCodec_.get());
-        avCodecContext_ = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext *ptr) {
+        avCodecContext_ = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext* ptr) {
             if (ptr) {
                 avcodec_free_context(&ptr);
                 ptr = nullptr;
@@ -271,7 +263,7 @@ Status FFmpegBaseEncoder::AllocateContext(const std::string &name)
     return Status::OK;
 }
 
-Status FFmpegBaseEncoder::InitContext(const std::shared_ptr<Meta> &format)
+Status FFmpegBaseEncoder::InitContext(const std::shared_ptr<Meta>& format)
 {
     format_ = format;
     format_->GetData(Tag::AUDIO_CHANNEL_COUNT, avCodecContext_->channels);
@@ -325,8 +317,8 @@ Status FFmpegBaseEncoder::ReAllocateContext()
         return Status::OK;
     }
 
-    AVCodecContext *context = avcodec_alloc_context3(avCodec_.get());
-    auto tmpContext = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext *ptr) {
+    AVCodecContext* context = avcodec_alloc_context3(avCodec_.get());
+    auto tmpContext = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext* ptr) {
         if (ptr) {
             avcodec_free_context(&ptr);
             ptr = nullptr;
@@ -373,7 +365,7 @@ int32_t FFmpegBaseEncoder::GetMaxInputSize() const noexcept
     return maxInputSize_;
 }
 
-void FFmpegBaseEncoder::SetCallback(DataCallback *callback)
+void FFmpegBaseEncoder::SetCallback(DataCallback* callback)
 {
     dataCallback_ = callback;
 }

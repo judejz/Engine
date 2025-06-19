@@ -33,10 +33,10 @@ class ScreenCaptureSetCanvasRotationFuzzer : public TestScreenCapture {
 public:
     ScreenCaptureSetCanvasRotationFuzzer();
     ~ScreenCaptureSetCanvasRotationFuzzer();
-    bool FuzzScreenCaptureSetCanvasRotation(uint8_t *data, size_t size);
+    bool FuzzScreenCaptureSetCanvasRotation(uint8_t* data, size_t size);
     std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
-bool FuzzTestScreenCaptureSetCanvasRotation(uint8_t *data, size_t size);
+bool FuzzTestScreenCaptureSetCanvasRotation(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

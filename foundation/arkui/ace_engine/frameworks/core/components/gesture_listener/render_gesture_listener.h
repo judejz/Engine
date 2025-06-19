@@ -46,6 +46,7 @@ public:
     void SetOnPinchEndCallback(const GestureEventFunc& callback);
     void SetOnPinchCancelCallback(const GestureEventNoParameter& callback);
     RefPtr<DragWindow> dragWindow_;
+
 protected:
     void OnTouchTestHit(
         const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;

@@ -54,17 +54,17 @@ void NativeDrawingRoundRectTest001(const uint8_t* data, size_t size)
     OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(nullptr, xRad, yRad);
     roundRect = OH_Drawing_RoundRectCreate(rect, xRad, yRad);
 
-    OH_Drawing_Corner_Radii radiusXY = {GetObject<float>(), GetObject<float>()};
-    OH_Drawing_RoundRectSetCorner(nullptr,
-        static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE), radiusXY);
-    OH_Drawing_RoundRectSetCorner(roundRect,
-        static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE), radiusXY);
+    OH_Drawing_Corner_Radii radiusXY = { GetObject<float>(), GetObject<float>() };
+    OH_Drawing_RoundRectSetCorner(
+        nullptr, static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE), radiusXY);
+    OH_Drawing_RoundRectSetCorner(
+        roundRect, static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE), radiusXY);
     OH_Drawing_RoundRectSetCorner(roundRect, static_cast<OH_Drawing_CornerPos>(cornerPos), radiusXY);
 
-    OH_Drawing_RoundRectGetCorner(nullptr,
-        static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
-    OH_Drawing_RoundRectGetCorner(roundRect,
-        static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
+    OH_Drawing_RoundRectGetCorner(
+        nullptr, static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
+    OH_Drawing_RoundRectGetCorner(
+        roundRect, static_cast<OH_Drawing_CornerPos>(cornerPos % ROUND_RECT_CORNER_POS_ENUM_SIZE));
     OH_Drawing_RoundRectGetCorner(roundRect, static_cast<OH_Drawing_CornerPos>(cornerPos));
 
     OH_Drawing_RoundRectOffset(roundRect, dx, dy);

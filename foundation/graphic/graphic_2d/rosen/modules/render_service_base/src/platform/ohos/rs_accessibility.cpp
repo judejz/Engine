@@ -24,13 +24,13 @@ namespace OHOS {
 namespace Rosen {
 class RSAccessibilityOHOS : public RSAccessibility {
 public:
-    static RSAccessibilityOHOS &GetInstance();
+    static RSAccessibilityOHOS& GetInstance();
     void ListenHighContrastChange(OnHighContrastChange callback) override;
 
 private:
     class Observer : public AccessibilityConfigObserver {
     public:
-        virtual void OnConfigChanged(const CONFIG_ID id, const ConfigValue &value) override;
+        virtual void OnConfigChanged(const CONFIG_ID id, const ConfigValue& value) override;
     };
 
     void ListenHighContrast();
@@ -40,13 +40,13 @@ private:
     OnHighContrastChange onHighContrastChange_ = nullptr;
 };
 
-RSAccessibilityOHOS &RSAccessibilityOHOS::GetInstance()
+RSAccessibilityOHOS& RSAccessibilityOHOS::GetInstance()
 {
     static RSAccessibilityOHOS instance;
     return instance;
 }
 
-RSAccessibility &RSAccessibility::GetInstance()
+RSAccessibility& RSAccessibility::GetInstance()
 {
     return RSAccessibilityOHOS::GetInstance();
 }
@@ -60,17 +60,17 @@ void RSAccessibilityOHOS::ListenHighContrastChange(OnHighContrastChange callback
 void RSAccessibilityOHOS::ListenHighContrast()
 {
     if (!listeningHighContrast_) {
-        auto &config = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
+        auto& config = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
         config.InitializeContext();
         config.SubscribeConfigObserver(CONFIG_ID::CONFIG_HIGH_CONTRAST_TEXT, observer_);
         listeningHighContrast_ = true;
     }
 }
 
-void RSAccessibilityOHOS::Observer::OnConfigChanged(const CONFIG_ID id, const ConfigValue &value)
+void RSAccessibilityOHOS::Observer::OnConfigChanged(const CONFIG_ID id, const ConfigValue& value)
 {
     ROSEN_LOGD("OnConfigChanged %{public}d", static_cast<int>(id));
-    auto &accessbility = RSAccessibilityOHOS::GetInstance();
+    auto& accessbility = RSAccessibilityOHOS::GetInstance();
     if (id == CONFIG_ID::CONFIG_HIGH_CONTRAST_TEXT && accessbility.onHighContrastChange_) {
         accessbility.onHighContrastChange_(value.highContrastText);
     }

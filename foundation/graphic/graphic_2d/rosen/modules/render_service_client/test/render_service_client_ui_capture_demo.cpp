@@ -47,9 +47,9 @@ using WriteToPngParam = struct {
     uint32_t height;
     uint32_t stride;
     uint32_t bitDepth;
-    const uint8_t *data;
+    const uint8_t* data;
 };
-    
+
 constexpr int BITMAP_DEPTH = 8;
 
 shared_ptr<RSNode> rootNode;
@@ -59,10 +59,10 @@ shared_ptr<RSSurfaceNode> surfaceNode1;
 shared_ptr<RSSurfaceNode> surfaceNode2;
 
 #ifdef ACE_ENABLE_GPU
-    RenderContext* rc_ = nullptr;
+RenderContext* rc_ = nullptr;
 #endif
 
-bool WriteToPng(const string &fileName, const WriteToPngParam &param)
+bool WriteToPng(const string& fileName, const WriteToPngParam& param)
 {
     png_structp pngStruct = png_create_write_struct(PNG_LIBPNG_VER_STRING, nullptr, nullptr, nullptr);
     if (pngStruct == nullptr) {
@@ -71,11 +71,11 @@ bool WriteToPng(const string &fileName, const WriteToPngParam &param)
     }
     png_infop pngInfo = png_create_info_struct(pngStruct);
     if (pngInfo == nullptr) {
-        cout << "png_create_info_struct error, nullptr!" <<endl;
+        cout << "png_create_info_struct error, nullptr!" << endl;
         png_destroy_write_struct(&pngStruct, nullptr);
         return false;
     }
-    FILE *fp = fopen(fileName.c_str(), "wb");
+    FILE* fp = fopen(fileName.c_str(), "wb");
     if (fp == nullptr) {
         cout << "open file error, nullptr!" << endl;
         png_destroy_write_struct(&pngStruct, &pngInfo);
@@ -84,14 +84,9 @@ bool WriteToPng(const string &fileName, const WriteToPngParam &param)
     png_init_io(pngStruct, fp);
 
     // set png header
-    png_set_IHDR(pngStruct, pngInfo,
-        param.width, param.height,
-        param.bitDepth,
-        PNG_COLOR_TYPE_RGBA,
-        PNG_INTERLACE_NONE,
-        PNG_COMPRESSION_TYPE_BASE,
-        PNG_FILTER_TYPE_BASE);
-    png_set_packing(pngStruct); // set packing info
+    png_set_IHDR(pngStruct, pngInfo, param.width, param.height, param.bitDepth, PNG_COLOR_TYPE_RGBA, PNG_INTERLACE_NONE,
+        PNG_COMPRESSION_TYPE_BASE, PNG_FILTER_TYPE_BASE);
+    png_set_packing(pngStruct);         // set packing info
     png_write_info(pngStruct, pngInfo); // write to header
 
     for (uint32_t i = 0; i < param.height; i++) {
@@ -163,8 +158,7 @@ void DrawSurfaceNode(shared_ptr<RSSurfaceNode> surfaceNode)
     string scaleInfo = "Hello World";
     Font font = Font();
     font.SetSize(16); // text size 16
-    std::shared_ptr<TextBlob> scaleInfoTextBlob = TextBlob::MakeFromString(scaleInfo.c_str(),
-        font, TextEncoding::UTF8);
+    std::shared_ptr<TextBlob> scaleInfoTextBlob = TextBlob::MakeFromString(scaleInfo.c_str(), font, TextEncoding::UTF8);
     canvas->AttachBrush(brush);
     canvas->DrawTextBlob(scaleInfoTextBlob.get(), 20, 50); // start point is (20, 50)
     canvas->DetachBrush();
@@ -173,7 +167,7 @@ void DrawSurfaceNode(shared_ptr<RSSurfaceNode> surfaceNode)
     return;
 }
 
-bool WriteToPngWithPixelMap(const string &fileName, Media::PixelMap &pixelMap)
+bool WriteToPngWithPixelMap(const string& fileName, Media::PixelMap& pixelMap)
 {
     WriteToPngParam param;
     param.width = static_cast<uint32_t>(pixelMap.GetWidth());
@@ -236,7 +230,7 @@ int main()
     sptr<WindowOption> option = new WindowOption();
     option->SetWindowType(WindowType::WINDOW_TYPE_FLOAT);
     option->SetWindowMode(WindowMode::WINDOW_MODE_FLOATING);
-    option->SetWindowRect({0, 0, 680, 1100});
+    option->SetWindowRect({ 0, 0, 680, 1100 });
     string demoName = "offscreen_render_demo";
     auto window = Window::Create(demoName, option);
 

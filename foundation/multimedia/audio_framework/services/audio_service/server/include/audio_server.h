@@ -37,9 +37,13 @@
 
 namespace OHOS {
 namespace AudioStandard {
-class AudioServer : public SystemAbility, public AudioManagerStub, public IAudioSinkCallback, IAudioSourceCallback,
-    public IAudioServerInnerCall {
+class AudioServer : public SystemAbility,
+                    public AudioManagerStub,
+                    public IAudioSinkCallback,
+                    IAudioSourceCallback,
+                    public IAudioServerInnerCall {
     DECLARE_SYSTEM_ABILITY(AudioServer);
+
 public:
     DISALLOW_COPY_AND_MOVE(AudioServer);
     explicit AudioServer(int32_t systemAbilityId, bool runOnCreate = true);
@@ -48,47 +52,47 @@ public:
     void OnStart() override;
     void OnStop() override;
 
-    int32_t Dump(int32_t fd, const std::vector<std::u16string> &args) override;
+    int32_t Dump(int32_t fd, const std::vector<std::u16string>& args) override;
 
-    bool LoadAudioEffectLibraries(std::vector<Library> libraries, std::vector<Effect> effects,
-        std::vector<Effect>& successEffectList) override;
+    bool LoadAudioEffectLibraries(
+        std::vector<Library> libraries, std::vector<Effect> effects, std::vector<Effect>& successEffectList) override;
     bool CreatePlaybackCapturerManager() override;
-    bool CreateEffectChainManager(std::vector<EffectChain> &effectChains,
-        std::unordered_map<std::string, std::string> &effectMap,
-        std::unordered_map<std::string, std::string> &enhanceMap) override;
-    void SetOutputDeviceSink(int32_t deviceType, std::string &sinkName) override;
+    bool CreateEffectChainManager(std::vector<EffectChain>& effectChains,
+        std::unordered_map<std::string, std::string>& effectMap,
+        std::unordered_map<std::string, std::string>& enhanceMap) override;
+    void SetOutputDeviceSink(int32_t deviceType, std::string& sinkName) override;
     int32_t SetMicrophoneMute(bool isMute) override;
     int32_t SetVoiceVolume(float volume) override;
     int32_t OffloadSetVolume(float volume) override;
-    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeOutputDevices,
+    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeOutputDevices,
         DeviceType activeInputDevice, BluetoothOffloadState a2dpOffloadFlag) override;
-    static void *paDaemonThread(void *arg);
-    int32_t SetExtraParameters(const std::string& key,
-        const std::vector<std::pair<std::string, std::string>>& kvpairs) override;
+    static void* paDaemonThread(void* arg);
+    int32_t SetExtraParameters(
+        const std::string& key, const std::vector<std::pair<std::string, std::string>>& kvpairs) override;
     void SetAudioParameter(const std::string& key, const std::string& value) override;
     void SetAudioParameter(const std::string& networkId, const AudioParamKey key, const std::string& condition,
         const std::string& value) override;
-    int32_t GetExtraParameters(const std::string &mainKey, const std::vector<std::string> &subKeys,
-        std::vector<std::pair<std::string, std::string>> &result) override;
-    const std::string GetAudioParameter(const std::string &key) override;
-    const std::string GetAudioParameter(const std::string& networkId, const AudioParamKey key,
-        const std::string& condition) override;
+    int32_t GetExtraParameters(const std::string& mainKey, const std::vector<std::string>& subKeys,
+        std::vector<std::pair<std::string, std::string>>& result) override;
+    const std::string GetAudioParameter(const std::string& key) override;
+    const std::string GetAudioParameter(
+        const std::string& networkId, const AudioParamKey key, const std::string& condition) override;
     uint64_t GetTransactionId(DeviceType deviceType, DeviceRole deviceRole) override;
     int32_t UpdateActiveDeviceRoute(DeviceType type, DeviceFlag flag, BluetoothOffloadState a2dpOffloadFlag) override;
-    int32_t UpdateActiveDevicesRoute(std::vector<std::pair<DeviceType, DeviceFlag>> &activeDevices,
-        BluetoothOffloadState a2dpOffloadFlag) override;
+    int32_t UpdateActiveDevicesRoute(
+        std::vector<std::pair<DeviceType, DeviceFlag>>& activeDevices, BluetoothOffloadState a2dpOffloadFlag) override;
     int32_t UpdateDualToneState(bool enable, int32_t sessionId) override;
     void SetAudioMonoState(bool audioMono) override;
     void SetAudioBalanceValue(float audioBalance) override;
-    int32_t SuspendRenderSink(const std::string &sinkName) override;
-    int32_t RestoreRenderSink(const std::string &sinkName) override;
+    int32_t SuspendRenderSink(const std::string& sinkName) override;
+    int32_t RestoreRenderSink(const std::string& sinkName) override;
 
     int32_t SetAsrAecMode(AsrAecMode asrAecMode) override;
-    int32_t GetAsrAecMode(AsrAecMode &asrAecMode) override;
+    int32_t GetAsrAecMode(AsrAecMode& asrAecMode) override;
     int32_t SetAsrNoiseSuppressionMode(AsrNoiseSuppressionMode asrNoiseSuppressionMode) override;
-    int32_t GetAsrNoiseSuppressionMode(AsrNoiseSuppressionMode &asrNoiseSuppressionMode) override;
+    int32_t GetAsrNoiseSuppressionMode(AsrNoiseSuppressionMode& asrNoiseSuppressionMode) override;
     int32_t SetAsrWhisperDetectionMode(AsrWhisperDetectionMode asrWhisperDetectionMode) override;
-    int32_t GetAsrWhisperDetectionMode(AsrWhisperDetectionMode &asrWhisperDetectionMode) override;
+    int32_t GetAsrWhisperDetectionMode(AsrWhisperDetectionMode& asrWhisperDetectionMode) override;
     int32_t SetAsrVoiceControlMode(AsrVoiceControlMode asrVoiceControlMode, bool on) override;
     int32_t SetAsrVoiceMuteMode(AsrVoiceMuteMode asrVoiceMuteMode, bool on) override;
     int32_t IsWhispering() override;
@@ -97,20 +101,20 @@ public:
 
     int32_t CheckRemoteDeviceState(std::string networkId, DeviceRole deviceRole, bool isStartDevice) override;
 
-    sptr<IRemoteObject> CreateAudioProcess(const AudioProcessConfig &config) override;
+    sptr<IRemoteObject> CreateAudioProcess(const AudioProcessConfig& config) override;
 
     // ISinkParameterCallback
-    void OnAudioSinkParamChange(const std::string &netWorkId, const AudioParamKey key,
-        const std::string &condition, const std::string &value) override;
+    void OnAudioSinkParamChange(const std::string& netWorkId, const AudioParamKey key, const std::string& condition,
+        const std::string& value) override;
 
     // IAudioSourceCallback
     void OnWakeupClose() override;
-    void OnAudioSourceParamChange(const std::string &netWorkId, const AudioParamKey key,
-        const std::string &condition, const std::string &value) override;
+    void OnAudioSourceParamChange(const std::string& netWorkId, const AudioParamKey key, const std::string& condition,
+        const std::string& value) override;
 
     int32_t SetParameterCallback(const sptr<IRemoteObject>& object) override;
 
-    int32_t RegiestPolicyProvider(const sptr<IRemoteObject> &object) override;
+    int32_t RegiestPolicyProvider(const sptr<IRemoteObject>& object) override;
 
     int32_t SetWakeupSourceCallback(const sptr<IRemoteObject>& object) override;
 
@@ -130,61 +134,62 @@ public:
 
     int32_t ResetRouteForDisconnect(DeviceType type) override;
 
-    uint32_t GetEffectLatency(const std::string &sessionId) override;
+    uint32_t GetEffectLatency(const std::string& sessionId) override;
 
     float GetMaxAmplitude(bool isOutputDevice, int32_t deviceType) override;
 
     void ResetAudioEndpoint() override;
 
-    void UpdateLatencyTimestamp(std::string &timestamp, bool isRenderer) override;
+    void UpdateLatencyTimestamp(std::string& timestamp, bool isRenderer) override;
 
     bool GetEffectOffloadEnabled() override;
 
     void OnCapturerState(bool isActive, int32_t num);
 
     // IAudioServerInnerCall
-    int32_t SetSinkRenderEmpty(const std::string &devceClass, int32_t durationUs) final;
+    int32_t SetSinkRenderEmpty(const std::string& devceClass, int32_t durationUs) final;
 
-    int32_t SetSinkMuteForSwitchDevice(const std::string &devceClass, int32_t durationUs, bool mute) override;
+    int32_t SetSinkMuteForSwitchDevice(const std::string& devceClass, int32_t durationUs, bool mute) override;
 
     void LoadHdiEffectModel() override;
 
-    void UpdateEffectBtOffloadSupported(const bool &isSupported) override;
+    void UpdateEffectBtOffloadSupported(const bool& isSupported) override;
 
     void SetRotationToEffect(const uint32_t rotate) override;
+
 protected:
     void OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
 
 private:
-    bool VerifyClientPermission(const std::string &permissionName,
+    bool VerifyClientPermission(const std::string& permissionName,
         Security::AccessToken::AccessTokenID tokenId = Security::AccessToken::INVALID_TOKENID);
-    bool PermissionChecker(const AudioProcessConfig &config);
-    bool CheckPlaybackPermission(const AudioProcessConfig &config);
-    bool CheckRecorderPermission(const AudioProcessConfig &config);
+    bool PermissionChecker(const AudioProcessConfig& config);
+    bool CheckPlaybackPermission(const AudioProcessConfig& config);
+    bool CheckRecorderPermission(const AudioProcessConfig& config);
     bool CheckVoiceCallRecorderPermission(Security::AccessToken::AccessTokenID tokenId);
 
-    void ResetRecordConfig(AudioProcessConfig &config);
-    AudioProcessConfig ResetProcessConfig(const AudioProcessConfig &config);
-    bool CheckStreamInfoFormat(const AudioProcessConfig &config);
-    bool CheckRendererFormat(const AudioProcessConfig &config);
-    bool CheckRecorderFormat(const AudioProcessConfig &config);
-    bool CheckConfigFormat(const AudioProcessConfig &config);
+    void ResetRecordConfig(AudioProcessConfig& config);
+    AudioProcessConfig ResetProcessConfig(const AudioProcessConfig& config);
+    bool CheckStreamInfoFormat(const AudioProcessConfig& config);
+    bool CheckRendererFormat(const AudioProcessConfig& config);
+    bool CheckRecorderFormat(const AudioProcessConfig& config);
+    bool CheckConfigFormat(const AudioProcessConfig& config);
     int32_t GetHapBuildApiVersion(int32_t callerUid);
 
     void AudioServerDied(pid_t pid);
     void RegisterPolicyServerDeathRecipient();
     void RegisterAudioCapturerSourceCallback();
-    int32_t SetIORoutes(std::vector<std::pair<DeviceType, DeviceFlag>> &activeDevices,
-        BluetoothOffloadState a2dpOffloadFlag);
-    int32_t SetIORoutes(DeviceType type, DeviceFlag flag, std::vector<DeviceType> deviceTypes,
-        BluetoothOffloadState a2dpOffloadFlag);
-    bool CheckAndPrintStacktrace(const std::string &key);
-    const std::string GetDPParameter(const std::string &condition);
+    int32_t SetIORoutes(
+        std::vector<std::pair<DeviceType, DeviceFlag>>& activeDevices, BluetoothOffloadState a2dpOffloadFlag);
+    int32_t SetIORoutes(
+        DeviceType type, DeviceFlag flag, std::vector<DeviceType> deviceTypes, BluetoothOffloadState a2dpOffloadFlag);
+    bool CheckAndPrintStacktrace(const std::string& key);
+    const std::string GetDPParameter(const std::string& condition);
     const std::string GetUsbParameter();
     void WriteServiceStartupError();
-    bool IsNormalIpcStream(const AudioProcessConfig &config) const;
-    void RecognizeAudioEffectType(const std::string &mainkey, const std::string &subkey,
-        const std::string &extraSceneType);
+    bool IsNormalIpcStream(const AudioProcessConfig& config) const;
+    void RecognizeAudioEffectType(
+        const std::string& mainkey, const std::string& subkey, const std::string& extraSceneType);
     const std::string GetBundleNameFromUid(int32_t uid);
     bool IsFastBlocked(int32_t uid);
 

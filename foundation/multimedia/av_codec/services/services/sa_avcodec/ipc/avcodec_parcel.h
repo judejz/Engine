@@ -25,8 +25,8 @@ class AVCodecParcel {
 public:
     AVCodecParcel() = delete;
     ~AVCodecParcel() = delete;
-    static bool Marshalling(MessageParcel &parcel, const Media::Format &format);
-    static bool Unmarshalling(MessageParcel &parcel, Media::Format &format);
+    static bool Marshalling(MessageParcel& parcel, const Media::Format& format);
+    static bool Unmarshalling(MessageParcel& parcel, Media::Format& format);
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

@@ -50,9 +50,8 @@ static std::shared_ptr<Media::PixelMap> CreatePixelMap(int width, int height)
     if (address == nullptr) {
         return nullptr;
     }
-    Drawing::ImageInfo info =
-        Drawing::ImageInfo(pixelmap->GetWidth(), pixelmap->GetHeight(),
-        Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL);
+    Drawing::ImageInfo info = Drawing::ImageInfo(
+        pixelmap->GetWidth(), pixelmap->GetHeight(), Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL);
     auto surface = Drawing::Surface::MakeRasterDirect(info, address, pixelmap->GetRowBytes());
     if (surface == nullptr) {
         return nullptr;
@@ -92,8 +91,8 @@ HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest002, TestSize.Level1)
     int width = 200;
     int height = 300;
     std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
-    RSPixelMapShader* rsPixelMapShader = new RSPixelMapShader(pixelMap, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
+    RSPixelMapShader* rsPixelMapShader = new RSPixelMapShader(
+        pixelMap, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
     ASSERT_NE(rsPixelMapShader, nullptr);
     delete rsPixelMapShader;
 }
@@ -105,8 +104,8 @@ HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest002, TestSize.Level1)
  */
 HWTEST_F(RSPixelMapShaderTest, CreateRSPixelMapShaderTest003, TestSize.Level1)
 {
-    RSPixelMapShader* rsPixelMapShader = new RSPixelMapShader(nullptr, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
+    RSPixelMapShader* rsPixelMapShader = new RSPixelMapShader(
+        nullptr, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
     ASSERT_NE(rsPixelMapShader, nullptr);
     delete rsPixelMapShader;
 }
@@ -127,14 +126,14 @@ HWTEST_F(RSPixelMapShaderTest, MarshallingTest, TestSize.Level1)
     int width = 200;
     int height = 300;
     std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
-    RSPixelMapShader* rsPixelMapShader2 = new RSPixelMapShader(pixelMap, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
+    RSPixelMapShader* rsPixelMapShader2 = new RSPixelMapShader(
+        pixelMap, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
     ASSERT_NE(rsPixelMapShader2, nullptr);
     ASSERT_EQ(rsPixelMapShader2->Marshalling(parcel), true);
     delete rsPixelMapShader2;
 
-    RSPixelMapShader* rsPixelMapShader3 = new RSPixelMapShader(nullptr, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
+    RSPixelMapShader* rsPixelMapShader3 = new RSPixelMapShader(
+        nullptr, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
     ASSERT_NE(rsPixelMapShader3, nullptr);
     ASSERT_EQ(rsPixelMapShader3->Marshalling(parcel), true);
     delete rsPixelMapShader3;
@@ -151,8 +150,8 @@ HWTEST_F(RSPixelMapShaderTest, UnmarshallingTest, TestSize.Level1)
     int width = 200;
     int height = 300;
     std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
-    RSPixelMapShader* rsPixelMapShader1 = new RSPixelMapShader(pixelMap, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
+    RSPixelMapShader* rsPixelMapShader1 = new RSPixelMapShader(
+        pixelMap, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
     ASSERT_NE(rsPixelMapShader1, nullptr);
     ASSERT_EQ(rsPixelMapShader1->Marshalling(parcel), true);
     delete rsPixelMapShader1;
@@ -179,8 +178,8 @@ HWTEST_F(RSPixelMapShaderTest, GenerateBaseObjectTest, TestSize.Level1)
     int width = 200;
     int height = 300;
     std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMap(width, height);
-    RSPixelMapShader* rsPixelMapShader2 = new RSPixelMapShader(pixelMap, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
+    RSPixelMapShader* rsPixelMapShader2 = new RSPixelMapShader(
+        pixelMap, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
     ASSERT_NE(rsPixelMapShader2, nullptr);
     void* base2 = rsPixelMapShader2->GenerateBaseObject();
     ASSERT_NE(base2, nullptr);
@@ -188,8 +187,8 @@ HWTEST_F(RSPixelMapShaderTest, GenerateBaseObjectTest, TestSize.Level1)
     shaderEffect.reset(reinterpret_cast<Drawing::ShaderEffect*>(base2));
     delete rsPixelMapShader2;
 
-    RSPixelMapShader* rsPixelMapShader3 = new RSPixelMapShader(nullptr, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
+    RSPixelMapShader* rsPixelMapShader3 = new RSPixelMapShader(
+        nullptr, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, Drawing::SamplingOptions(), Drawing::Matrix());
     ASSERT_NE(rsPixelMapShader3, nullptr);
     void* base3 = rsPixelMapShader3->GenerateBaseObject();
     ASSERT_EQ(base3, nullptr);

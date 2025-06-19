@@ -22,21 +22,11 @@
 
 namespace DistributedDB {
 SyncStateMachine::SyncStateMachine()
-    : syncContext_(nullptr),
-      storageInterface_(nullptr),
-      communicator_(nullptr),
-      metadata_(nullptr),
-      currentState_(0),
-      watchDogStarted_(false),
-      currentSyncProctolVersion_(SINGLE_VER_SYNC_PROCTOL_V3),
-      saveDataNotifyTimerId_(0),
-      saveDataNotifyCount_(0),
-      waitingResetLockBySaveData_(false),
-      saveDataNotifyRefCount_(0),
-      getDataNotifyTimerId_(0),
+    : syncContext_(nullptr), storageInterface_(nullptr), communicator_(nullptr), metadata_(nullptr), currentState_(0),
+      watchDogStarted_(false), currentSyncProctolVersion_(SINGLE_VER_SYNC_PROCTOL_V3), saveDataNotifyTimerId_(0),
+      saveDataNotifyCount_(0), waitingResetLockBySaveData_(false), saveDataNotifyRefCount_(0), getDataNotifyTimerId_(0),
       getDataNotifyCount_(0)
-{
-}
+{}
 
 SyncStateMachine::~SyncStateMachine()
 {
@@ -50,8 +40,8 @@ SyncStateMachine::~SyncStateMachine()
     }
 }
 
-int SyncStateMachine::Initialize(ISyncTaskContext *context, ISyncInterface *syncInterface,
-    const std::shared_ptr<Metadata> &metadata, ICommunicator *communicator)
+int SyncStateMachine::Initialize(ISyncTaskContext* context, ISyncInterface* syncInterface,
+    const std::shared_ptr<Metadata>& metadata, ICommunicator* communicator)
 {
     if ((context == nullptr) || (syncInterface == nullptr) || (metadata == nullptr) || (communicator == nullptr)) {
         return -E_INVALID_ARGS;
@@ -129,31 +119,27 @@ void SyncStateMachine::AbortImmediately()
 
 int SyncStateMachine::SwitchMachineState(uint8_t event)
 {
-    const std::vector<StateSwitchTable> &tables = GetStateSwitchTables();
+    const std::vector<StateSwitchTable>& tables = GetStateSwitchTables();
     auto tableIter = std::find_if(tables.begin(), tables.end(),
-        [this](const StateSwitchTable &table) {
-            return table.version <= currentSyncProctolVersion_;
-        });
+        [this](const StateSwitchTable& table) { return table.version <= currentSyncProctolVersion_; });
     if (tableIter == tables.end()) {
         LOGE("[SyncStateMachine][SwitchState] Can't find a compatible version by version %u",
             currentSyncProctolVersion_);
         return -E_NOT_FOUND;
     }
 
-    const std::map<uint8_t, EventToState> &table = (*tableIter).switchTable;
+    const std::map<uint8_t, EventToState>& table = (*tableIter).switchTable;
     auto eventToStateIter = table.find(currentState_);
     if (eventToStateIter == table.end()) {
-        LOGE("[SyncStateMachine][SwitchState] Can't find EventToState with currentSate %u",
-            currentState_);
+        LOGE("[SyncStateMachine][SwitchState] Can't find EventToState with currentSate %u", currentState_);
         SetCurStateErrStatus();
         return E_OK;
     }
 
-    const EventToState &eventToState = eventToStateIter->second;
+    const EventToState& eventToState = eventToStateIter->second;
     auto stateIter = eventToState.find(event);
     if (stateIter == eventToState.end()) {
-        LOGD("[SyncStateMachine][SwitchState] Can't find event %u int currentSate %u ignore",
-            event, currentState_);
+        LOGD("[SyncStateMachine][SwitchState] Can't find event %u int currentSate %u ignore", event, currentState_);
         return -E_NOT_FOUND;
     }
 
@@ -251,8 +237,7 @@ bool SyncStateMachine::StartSaveDataNotify(uint32_t sessionId, uint32_t sequence
             }
             return ret;
         },
-        [this]() { RefObject::DecObjRef(syncContext_); },
-        saveDataNotifyTimerId_);
+        [this]() { RefObject::DecObjRef(syncContext_); }, saveDataNotifyTimerId_);
     if (errCode != E_OK) {
         LOGW("[SyncStateMachine][SaveDataNotify] start timer failed err %d !", errCode);
         saveDataNotifyRefCount_--;
@@ -325,8 +310,7 @@ bool SyncStateMachine::StartFeedDogForSync(uint32_t time, SyncDirectionFlag flag
             }
             return ret;
         },
-        [this]() { RefObject::DecObjRef(syncContext_); },
-        watchDogController_[flag].feedDogTimerId);
+        [this]() { RefObject::DecObjRef(syncContext_); }, watchDogController_[flag].feedDogTimerId);
     if (errCode != E_OK) {
         LOGW("[SyncStateMachine][feedDog] start timer failed err %d !", errCode);
         return false;
@@ -368,9 +352,7 @@ void SyncStateMachine::StopFeedDogForSyncNoLock(SyncDirectionFlag flag)
     watchDogController_[flag].refCount = 0;
 }
 
-void SyncStateMachine::SetCurStateErrStatus()
-{
-}
+void SyncStateMachine::SetCurStateErrStatus() {}
 
 void SyncStateMachine::DecRefCountOfFeedDogTimer(SyncDirectionFlag flag)
 {
@@ -426,7 +408,7 @@ void SyncStateMachine::DoFeedDogForSync(SyncDirectionFlag flag)
 void SyncStateMachine::InnerErrorAbort(uint32_t sessionId)
 {
     // do nothing
-    (void) sessionId;
+    (void)sessionId;
 }
 
 void SyncStateMachine::NotifyClosing()
@@ -466,8 +448,7 @@ void SyncStateMachine::StartFeedDogForGetData(uint32_t sessionId)
             }
             return ret;
         },
-        [this]() { RefObject::DecObjRef(syncContext_); },
-        getDataNotifyTimerId_);
+        [this]() { RefObject::DecObjRef(syncContext_); }, getDataNotifyTimerId_);
     if (errCode != E_OK) {
         LOGW("[SyncStateMachine][StartFeedDogForGetData] start timer failed err %d !", errCode);
     }
@@ -510,11 +491,7 @@ void SyncStateMachine::StopFeedDogForGetDataInner(TimerId timerId)
     getDataNotifyCount_ = 0;
 }
 
-void SyncStateMachine::SchemaChange()
-{
-}
+void SyncStateMachine::SchemaChange() {}
 
-void SyncStateMachine::TimeChange()
-{
-}
+void SyncStateMachine::TimeChange() {}
 } // namespace DistributedDB

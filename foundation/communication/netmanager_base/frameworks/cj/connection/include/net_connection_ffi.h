@@ -28,14 +28,14 @@
 EXTERN_C_START
 FFI_EXPORT int64_t CJ_CreateNetConnection(CNetSpecifier netSpecifier, uint32_t timeout);
 FFI_EXPORT void CJ_ReleaseNetConnection(int64_t connId);
-FFI_EXPORT int32_t CJ_GetDefaultNet(int32_t &netId);
-FFI_EXPORT RetNetAddressArr CJ_GetAddressesByName(int32_t netId, const char *host);
-FFI_EXPORT int32_t CJ_IsDefaultNetMetered(bool &ret);
-FFI_EXPORT int32_t CJ_HasDefaultNet(bool &ret);
-FFI_EXPORT int32_t CJ_GetNetCapabilities(int32_t netId, CNetCapabilities &ret);
-FFI_EXPORT int32_t CJ_GetConnectionProperties(int32_t netId, CConnectionProperties &ret);
-FFI_EXPORT int32_t CJ_GetGlobalHttpProxy(CHttpProxy &chttpProxy);
-FFI_EXPORT int32_t CJ_GetDefaultHttpProxy(CHttpProxy &chttpProxy);
+FFI_EXPORT int32_t CJ_GetDefaultNet(int32_t& netId);
+FFI_EXPORT RetNetAddressArr CJ_GetAddressesByName(int32_t netId, const char* host);
+FFI_EXPORT int32_t CJ_IsDefaultNetMetered(bool& ret);
+FFI_EXPORT int32_t CJ_HasDefaultNet(bool& ret);
+FFI_EXPORT int32_t CJ_GetNetCapabilities(int32_t netId, CNetCapabilities& ret);
+FFI_EXPORT int32_t CJ_GetConnectionProperties(int32_t netId, CConnectionProperties& ret);
+FFI_EXPORT int32_t CJ_GetGlobalHttpProxy(CHttpProxy& chttpProxy);
+FFI_EXPORT int32_t CJ_GetDefaultHttpProxy(CHttpProxy& chttpProxy);
 FFI_EXPORT int32_t CJ_SetGlobalHttpProxy(CHttpProxy cHttpProxy);
 FFI_EXPORT RetDataCArrI32 CJ_GetAllNets();
 FFI_EXPORT int32_t CJ_EnableAirplaneMode();
@@ -51,11 +51,11 @@ FFI_EXPORT void CJ_OnNetCapabilitiesChange(int64_t connId, void (*callback)(CNet
 FFI_EXPORT void CJ_OnNetConnectionPropertiesChange(int64_t connId, void (*callback)(int32_t, CConnectionProperties));
 FFI_EXPORT void CJ_OnNetLost(int64_t connId, void (*callback)(int32_t));
 FFI_EXPORT void CJ_OnNetUnavailable(int64_t connId, void (*callback)());
-FFI_EXPORT int32_t CJ_GetAppNet(int32_t &netId);
+FFI_EXPORT int32_t CJ_GetAppNet(int32_t& netId);
 FFI_EXPORT int32_t CJ_SetAppNet(int32_t netId);
 
-char *MallocCString(const std::string &origin);
-char **MallocCStringList(std::list<std::string> &list);
+char* MallocCString(const std::string& origin);
+char** MallocCStringList(std::list<std::string>& list);
 EXTERN_C_END
 
 #endif

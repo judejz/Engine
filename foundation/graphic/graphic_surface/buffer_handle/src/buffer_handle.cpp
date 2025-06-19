@@ -34,14 +34,14 @@
 #define UTILS_LOGD(...) (void)HILOG_DEBUG(LOG_CORE, __VA_ARGS__)
 #define BUFFER_HANDLE_RESERVE_MAX_SIZE 1024
 
-BufferHandle *AllocateBufferHandle(uint32_t reserveFds, uint32_t reserveInts)
+BufferHandle* AllocateBufferHandle(uint32_t reserveFds, uint32_t reserveInts)
 {
     if (reserveFds > BUFFER_HANDLE_RESERVE_MAX_SIZE || reserveInts > BUFFER_HANDLE_RESERVE_MAX_SIZE) {
         UTILS_LOGE("AllocateBufferHandle reserveFds or reserveInts too lager");
         return nullptr;
     }
     size_t handleSize = sizeof(BufferHandle) + (sizeof(int32_t) * (reserveFds + reserveInts));
-    BufferHandle *handle = static_cast<BufferHandle *>(malloc(handleSize));
+    BufferHandle* handle = static_cast<BufferHandle*>(malloc(handleSize));
     if (handle != nullptr) {
         errno_t ret = memset_s(handle, handleSize, 0, handleSize);
         if (ret != 0) {
@@ -61,7 +61,7 @@ BufferHandle *AllocateBufferHandle(uint32_t reserveFds, uint32_t reserveInts)
     return handle;
 }
 
-int32_t FreeBufferHandle(BufferHandle *handle)
+int32_t FreeBufferHandle(BufferHandle* handle)
 {
     if (handle == nullptr) {
         UTILS_LOGW("FreeBufferHandle with nullptr handle");
@@ -83,7 +83,7 @@ int32_t FreeBufferHandle(BufferHandle *handle)
 }
 
 namespace OHOS {
-bool WriteBufferHandle(MessageParcel &parcel, const BufferHandle &handle)
+bool WriteBufferHandle(MessageParcel& parcel, const BufferHandle& handle)
 {
     if (!parcel.WriteUint32(handle.reserveFds) || !parcel.WriteUint32(handle.reserveInts) ||
         !parcel.WriteInt32(handle.width) || !parcel.WriteInt32(handle.stride) || !parcel.WriteInt32(handle.height) ||
@@ -117,7 +117,7 @@ bool WriteBufferHandle(MessageParcel &parcel, const BufferHandle &handle)
     return true;
 }
 
-BufferHandle *ReadBufferHandle(MessageParcel &parcel)
+BufferHandle* ReadBufferHandle(MessageParcel& parcel)
 {
     uint32_t reserveFds = 0;
     uint32_t reserveInts = 0;
@@ -126,7 +126,7 @@ BufferHandle *ReadBufferHandle(MessageParcel &parcel)
         return nullptr;
     }
 
-    BufferHandle *handle = AllocateBufferHandle(reserveFds, reserveInts);
+    BufferHandle* handle = AllocateBufferHandle(reserveFds, reserveInts);
     if (handle == nullptr) {
         UTILS_LOGE("%{public}s AllocateBufferHandle failed", __func__);
         return nullptr;

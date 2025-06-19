@@ -29,14 +29,12 @@ static const int32_t DEVICE_CHANGE_VALID_SIZE = 128;
 static const int32_t PREFERRED_DEVICE_VALID_SIZE = 128;
 static const int32_t STATE_VALID_SIZE = 128;
 
-AudioPolicyClientStub::AudioPolicyClientStub()
-{}
+AudioPolicyClientStub::AudioPolicyClientStub() {}
 
-AudioPolicyClientStub::~AudioPolicyClientStub()
-{}
+AudioPolicyClientStub::~AudioPolicyClientStub() {}
 
-int AudioPolicyClientStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int AudioPolicyClientStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     if (data.ReadInterfaceToken() != GetDescriptor()) {
         AUDIO_ERR_LOG("AudioPolicyClientStub: ReadInterfaceToken failed");
@@ -59,7 +57,7 @@ int AudioPolicyClientStub::OnRemoteRequest(uint32_t code, MessageParcel &data, M
     return SUCCESS;
 }
 
-void AudioPolicyClientStub::HandleVolumeKeyEvent(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleVolumeKeyEvent(MessageParcel& data, MessageParcel& reply)
 {
     VolumeEvent event;
     event.volumeType = static_cast<AudioStreamType>(data.ReadInt32());
@@ -70,7 +68,7 @@ void AudioPolicyClientStub::HandleVolumeKeyEvent(MessageParcel &data, MessagePar
     OnVolumeKeyEvent(event);
 }
 
-void AudioPolicyClientStub::HandleAudioFocusInfoChange(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleAudioFocusInfoChange(MessageParcel& data, MessageParcel& reply)
 {
     std::list<std::pair<AudioInterrupt, AudioFocuState>> infoList;
     std::pair<AudioInterrupt, AudioFocuState> focusInfo = {};
@@ -85,21 +83,21 @@ void AudioPolicyClientStub::HandleAudioFocusInfoChange(MessageParcel &data, Mess
     OnAudioFocusInfoChange(infoList);
 }
 
-void AudioPolicyClientStub::HandleAudioFocusRequested(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleAudioFocusRequested(MessageParcel& data, MessageParcel& reply)
 {
     AudioInterrupt requestFocus = {};
     AudioInterrupt::Unmarshalling(data, requestFocus);
     OnAudioFocusRequested(requestFocus);
 }
 
-void AudioPolicyClientStub::HandleAudioFocusAbandoned(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleAudioFocusAbandoned(MessageParcel& data, MessageParcel& reply)
 {
     AudioInterrupt abandonFocus = {};
     AudioInterrupt::Unmarshalling(data, abandonFocus);
     OnAudioFocusAbandoned(abandonFocus);
 }
 
-void AudioPolicyClientStub::HandleDeviceChange(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleDeviceChange(MessageParcel& data, MessageParcel& reply)
 {
     DeviceChangeAction deviceChange;
     deviceChange.type = static_cast<DeviceChangeType>(data.ReadUint32());
@@ -113,20 +111,20 @@ void AudioPolicyClientStub::HandleDeviceChange(MessageParcel &data, MessageParce
     OnDeviceChange(deviceChange);
 }
 
-void AudioPolicyClientStub::HandleRingerModeUpdated(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleRingerModeUpdated(MessageParcel& data, MessageParcel& reply)
 {
     AudioRingerMode ringMode = static_cast<AudioRingerMode>(data.ReadInt32());
     OnRingerModeUpdated(ringMode);
 }
 
-void AudioPolicyClientStub::HandleMicStateChange(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleMicStateChange(MessageParcel& data, MessageParcel& reply)
 {
     MicStateChangeEvent micState;
     micState.mute = data.ReadBool();
     OnMicStateUpdated(micState);
 }
 
-void AudioPolicyClientStub::HandlePreferredOutputDeviceUpdated(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandlePreferredOutputDeviceUpdated(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<sptr<AudioDeviceDescriptor>> deviceDescriptor;
     int32_t size = data.ReadInt32();
@@ -138,7 +136,7 @@ void AudioPolicyClientStub::HandlePreferredOutputDeviceUpdated(MessageParcel &da
     OnPreferredOutputDeviceUpdated(deviceDescriptor);
 }
 
-void AudioPolicyClientStub::HandlePreferredInputDeviceUpdated(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandlePreferredInputDeviceUpdated(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<sptr<AudioDeviceDescriptor>> deviceDescriptor;
     int32_t size = data.ReadInt32();
@@ -150,7 +148,7 @@ void AudioPolicyClientStub::HandlePreferredInputDeviceUpdated(MessageParcel &dat
     OnPreferredInputDeviceUpdated(deviceDescriptor);
 }
 
-void AudioPolicyClientStub::HandleRendererStateChange(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleRendererStateChange(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<std::unique_ptr<AudioRendererChangeInfo>> audioRenderChangeInfo;
     int32_t size = data.ReadInt32();
@@ -169,7 +167,7 @@ void AudioPolicyClientStub::HandleRendererStateChange(MessageParcel &data, Messa
     OnRendererStateChange(audioRenderChangeInfo);
 }
 
-void AudioPolicyClientStub::HandleCapturerStateChange(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleCapturerStateChange(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<std::unique_ptr<AudioCapturerChangeInfo>> audioCapturerChangeInfo;
     int32_t size = data.ReadInt32();
@@ -188,36 +186,36 @@ void AudioPolicyClientStub::HandleCapturerStateChange(MessageParcel &data, Messa
     OnCapturerStateChange(audioCapturerChangeInfo);
 }
 
-void AudioPolicyClientStub::HandleRendererDeviceChange(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleRendererDeviceChange(MessageParcel& data, MessageParcel& reply)
 {
     const uint32_t sessionId = data.ReadUint32();
     DeviceInfo deviceInfo;
     deviceInfo.Unmarshalling(data);
-    const AudioStreamDeviceChangeReasonExt reason
-        = static_cast<AudioStreamDeviceChangeReasonExt::ExtEnum> (data.ReadInt32());
+    const AudioStreamDeviceChangeReasonExt reason =
+        static_cast<AudioStreamDeviceChangeReasonExt::ExtEnum>(data.ReadInt32());
 
     OnRendererDeviceChange(sessionId, deviceInfo, reason);
 }
 
-void AudioPolicyClientStub::HandleRecreateRendererStreamEvent(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleRecreateRendererStreamEvent(MessageParcel& data, MessageParcel& reply)
 {
     const uint32_t sessionId = data.ReadUint32();
     const uint32_t streamFlag = data.ReadUint32();
-    const AudioStreamDeviceChangeReasonExt reason
-        = static_cast<AudioStreamDeviceChangeReasonExt::ExtEnum> (data.ReadInt32());
+    const AudioStreamDeviceChangeReasonExt reason =
+        static_cast<AudioStreamDeviceChangeReasonExt::ExtEnum>(data.ReadInt32());
     OnRecreateRendererStreamEvent(sessionId, streamFlag, reason);
 }
 
-void AudioPolicyClientStub::HandleRecreateCapturerStreamEvent(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleRecreateCapturerStreamEvent(MessageParcel& data, MessageParcel& reply)
 {
     const uint32_t sessionId = data.ReadUint32();
     const uint32_t streamFlag = data.ReadUint32();
-    const AudioStreamDeviceChangeReasonExt reason
-        = static_cast<AudioStreamDeviceChangeReasonExt::ExtEnum> (data.ReadInt32());
+    const AudioStreamDeviceChangeReasonExt reason =
+        static_cast<AudioStreamDeviceChangeReasonExt::ExtEnum>(data.ReadInt32());
     OnRecreateCapturerStreamEvent(sessionId, streamFlag, reason);
 }
 
-void AudioPolicyClientStub::HandleHeadTrackingDeviceChange(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleHeadTrackingDeviceChange(MessageParcel& data, MessageParcel& reply)
 {
     std::unordered_map<std::string, bool> changeInfo;
     int32_t size = data.ReadInt32();
@@ -232,13 +230,13 @@ void AudioPolicyClientStub::HandleHeadTrackingDeviceChange(MessageParcel &data, 
     OnHeadTrackingDeviceChange(changeInfo);
 }
 
-void AudioPolicyClientStub::HandleSpatializationEnabledChange(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleSpatializationEnabledChange(MessageParcel& data, MessageParcel& reply)
 {
     bool enabled = data.ReadBool();
     OnSpatializationEnabledChange(enabled);
 }
 
-void AudioPolicyClientStub::HandleSpatializationEnabledChangeForAnyDevice(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleSpatializationEnabledChangeForAnyDevice(MessageParcel& data, MessageParcel& reply)
 {
     sptr<AudioDeviceDescriptor> audioDeviceDescriptor = AudioDeviceDescriptor::Unmarshalling(data);
     CHECK_AND_RETURN_LOG(audioDeviceDescriptor != nullptr, "Unmarshalling fail.");
@@ -246,13 +244,13 @@ void AudioPolicyClientStub::HandleSpatializationEnabledChangeForAnyDevice(Messag
     OnSpatializationEnabledChangeForAnyDevice(audioDeviceDescriptor, enabled);
 }
 
-void AudioPolicyClientStub::HandleHeadTrackingEnabledChange(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleHeadTrackingEnabledChange(MessageParcel& data, MessageParcel& reply)
 {
     bool enabled = data.ReadBool();
     OnHeadTrackingEnabledChange(enabled);
 }
 
-void AudioPolicyClientStub::HandleHeadTrackingEnabledChangeForAnyDevice(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleHeadTrackingEnabledChangeForAnyDevice(MessageParcel& data, MessageParcel& reply)
 {
     sptr<AudioDeviceDescriptor> audioDeviceDescriptor = AudioDeviceDescriptor::Unmarshalling(data);
     CHECK_AND_RETURN_LOG(audioDeviceDescriptor != nullptr, "Unmarshalling fail.");
@@ -260,7 +258,7 @@ void AudioPolicyClientStub::HandleHeadTrackingEnabledChangeForAnyDevice(MessageP
     OnHeadTrackingEnabledChangeForAnyDevice(audioDeviceDescriptor, enabled);
 }
 
-void AudioPolicyClientStub::HandleAudioSessionCallback(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyClientStub::HandleAudioSessionCallback(MessageParcel& data, MessageParcel& reply)
 {
     AUDIO_INFO_LOG("HandleAudioSessionCallback");
     AudioSessionDeactiveEvent deactiveEvent;

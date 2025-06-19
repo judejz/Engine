@@ -73,15 +73,15 @@ namespace Rosen {
 namespace {
 static bool g_isUniRenderEnabled = false;
 static const std::unordered_map<RSUINodeType, std::string> RSUINodeTypeStrs = {
-    {RSUINodeType::UNKNOW,              "UNKNOW"},
-    {RSUINodeType::DISPLAY_NODE,        "DisplayNode"},
-    {RSUINodeType::RS_NODE,             "RsNode"},
-    {RSUINodeType::SURFACE_NODE,        "SurfaceNode"},
-    {RSUINodeType::PROXY_NODE,          "ProxyNode"},
-    {RSUINodeType::CANVAS_NODE,         "CanvasNode"},
-    {RSUINodeType::ROOT_NODE,           "RootNode"},
-    {RSUINodeType::EFFECT_NODE,         "EffectNode"},
-    {RSUINodeType::CANVAS_DRAWING_NODE, "CanvasDrawingNode"},
+    { RSUINodeType::UNKNOW, "UNKNOW" },
+    { RSUINodeType::DISPLAY_NODE, "DisplayNode" },
+    { RSUINodeType::RS_NODE, "RsNode" },
+    { RSUINodeType::SURFACE_NODE, "SurfaceNode" },
+    { RSUINodeType::PROXY_NODE, "ProxyNode" },
+    { RSUINodeType::CANVAS_NODE, "CanvasNode" },
+    { RSUINodeType::ROOT_NODE, "RootNode" },
+    { RSUINodeType::EFFECT_NODE, "EffectNode" },
+    { RSUINodeType::CANVAS_DRAWING_NODE, "CanvasDrawingNode" },
 };
 std::once_flag flag_;
 bool IsPathAnimatableModifier(const RSModifierType& type)
@@ -91,11 +91,11 @@ bool IsPathAnimatableModifier(const RSModifierType& type)
     }
     return false;
 }
-}
+} // namespace
 
 RSNode::RSNode(bool isRenderServiceNode, NodeId id, bool isTextureExportNode)
-    : isRenderServiceNode_(isRenderServiceNode), isTextureExportNode_(isTextureExportNode),
-    id_(id), stagingPropertiesExtractor_(this), showingPropertiesFreezer_(id)
+    : isRenderServiceNode_(isRenderServiceNode), isTextureExportNode_(isTextureExportNode), id_(id),
+      stagingPropertiesExtractor_(this), showingPropertiesFreezer_(id)
 {
     InitUniRenderEnabled();
     if (g_isUniRenderEnabled && isTextureExportNode) {
@@ -111,7 +111,8 @@ RSNode::RSNode(bool isRenderServiceNode, NodeId id, bool isTextureExportNode)
 }
 
 RSNode::RSNode(bool isRenderServiceNode, bool isTextureExportNode)
-    : RSNode(isRenderServiceNode, GenerateId(), isTextureExportNode) {}
+    : RSNode(isRenderServiceNode, GenerateId(), isTextureExportNode)
+{}
 
 RSNode::~RSNode()
 {
@@ -990,8 +991,8 @@ void RSNode::SetEnvForegroundColor(uint32_t colorValue)
 // Set the foreground color strategy of the control
 void RSNode::SetEnvForegroundColorStrategy(ForegroundColorStrategyType strategyType)
 {
-    SetProperty<RSEnvForegroundColorStrategyModifier,
-        RSProperty<ForegroundColorStrategyType>>(RSModifierType::ENV_FOREGROUND_COLOR_STRATEGY, strategyType);
+    SetProperty<RSEnvForegroundColorStrategyModifier, RSProperty<ForegroundColorStrategyType>>(
+        RSModifierType::ENV_FOREGROUND_COLOR_STRATEGY, strategyType);
 }
 
 // Set ParticleParams
@@ -1117,8 +1118,7 @@ void RSNode::SetBgImage(const std::shared_ptr<RSImage>& image)
 
 void RSNode::SetBgImageInnerRect(const Vector4f& rect)
 {
-    SetProperty<RSBgImageInnerRectModifier, RSAnimatableProperty<Vector4f>>(
-        RSModifierType::BG_IMAGE_INNER_RECT, rect);
+    SetProperty<RSBgImageInnerRectModifier, RSAnimatableProperty<Vector4f>>(RSModifierType::BG_IMAGE_INNER_RECT, rect);
 }
 
 void RSNode::SetBgImageSize(float width, float height)
@@ -1164,8 +1164,8 @@ void RSNode::SetBorderColor(uint32_t colorValue)
 // set inner border color
 void RSNode::SetBorderColor(uint32_t left, uint32_t top, uint32_t right, uint32_t bottom)
 {
-    Vector4<Color> color(Color::FromArgbInt(left), Color::FromArgbInt(top),
-                         Color::FromArgbInt(right), Color::FromArgbInt(bottom));
+    Vector4<Color> color(
+        Color::FromArgbInt(left), Color::FromArgbInt(top), Color::FromArgbInt(right), Color::FromArgbInt(bottom));
     SetBorderColor(color);
 }
 
@@ -1204,7 +1204,7 @@ void RSNode::SetBorderStyle(uint32_t styleValue)
 void RSNode::SetBorderStyle(uint32_t left, uint32_t top, uint32_t right, uint32_t bottom)
 {
     Vector4<BorderStyle> style(static_cast<BorderStyle>(left), static_cast<BorderStyle>(top),
-                               static_cast<BorderStyle>(right), static_cast<BorderStyle>(bottom));
+        static_cast<BorderStyle>(right), static_cast<BorderStyle>(bottom));
     SetBorderStyle(style);
 }
 
@@ -1212,22 +1212,20 @@ void RSNode::SetBorderStyle(uint32_t left, uint32_t top, uint32_t right, uint32_
 void RSNode::SetBorderStyle(const Vector4<BorderStyle>& style)
 {
     Vector4<uint32_t> styles(static_cast<uint32_t>(style.x_), static_cast<uint32_t>(style.y_),
-                             static_cast<uint32_t>(style.z_), static_cast<uint32_t>(style.w_));
+        static_cast<uint32_t>(style.z_), static_cast<uint32_t>(style.w_));
     SetProperty<RSBorderStyleModifier, RSProperty<Vector4<uint32_t>>>(RSModifierType::BORDER_STYLE, styles);
 }
 
 // set dash width for border
 void RSNode::SetBorderDashWidth(const Vector4f& dashWidth)
 {
-    SetProperty<RSBorderDashWidthModifier, RSProperty<Vector4f>>(
-        RSModifierType::BORDER_DASH_WIDTH, dashWidth);
+    SetProperty<RSBorderDashWidthModifier, RSProperty<Vector4f>>(RSModifierType::BORDER_DASH_WIDTH, dashWidth);
 }
 
 // set dash gap for border
 void RSNode::SetBorderDashGap(const Vector4f& dashGap)
 {
-    SetProperty<RSBorderDashGapModifier, RSProperty<Vector4f>>(
-        RSModifierType::BORDER_DASH_GAP, dashGap);
+    SetProperty<RSBorderDashGapModifier, RSProperty<Vector4f>>(RSModifierType::BORDER_DASH_GAP, dashGap);
 }
 
 void RSNode::SetOuterBorderColor(const Vector4<Color>& color)
@@ -1252,22 +1250,19 @@ void RSNode::SetOuterBorderRadius(const Vector4f& radius)
 
 void RSNode::SetOutlineColor(const Vector4<Color>& color)
 {
-    SetProperty<RSOutlineColorModifier, RSAnimatableProperty<Vector4<Color>>>(
-        RSModifierType::OUTLINE_COLOR, color);
+    SetProperty<RSOutlineColorModifier, RSAnimatableProperty<Vector4<Color>>>(RSModifierType::OUTLINE_COLOR, color);
 }
 
 void RSNode::SetOutlineWidth(const Vector4f& width)
 {
-    SetProperty<RSOutlineWidthModifier, RSAnimatableProperty<Vector4f>>(
-        RSModifierType::OUTLINE_WIDTH, width);
+    SetProperty<RSOutlineWidthModifier, RSAnimatableProperty<Vector4f>>(RSModifierType::OUTLINE_WIDTH, width);
 }
 
 void RSNode::SetOutlineStyle(const Vector4<BorderStyle>& style)
 {
     Vector4<uint32_t> styles(static_cast<uint32_t>(style.x_), static_cast<uint32_t>(style.y_),
-                             static_cast<uint32_t>(style.z_), static_cast<uint32_t>(style.w_));
-    SetProperty<RSOutlineStyleModifier, RSProperty<Vector4<uint32_t>>>(
-        RSModifierType::OUTLINE_STYLE, styles);
+        static_cast<uint32_t>(style.z_), static_cast<uint32_t>(style.w_));
+    SetProperty<RSOutlineStyleModifier, RSProperty<Vector4<uint32_t>>>(RSModifierType::OUTLINE_STYLE, styles);
 }
 
 void RSNode::SetOutlineDashWidth(const Vector4f& dashWidth)
@@ -1278,14 +1273,12 @@ void RSNode::SetOutlineDashWidth(const Vector4f& dashWidth)
 
 void RSNode::SetOutlineDashGap(const Vector4f& dashGap)
 {
-    SetProperty<RSOutlineDashGapModifier, RSAnimatableProperty<Vector4f>>(
-        RSModifierType::OUTLINE_DASH_GAP, dashGap);
+    SetProperty<RSOutlineDashGapModifier, RSAnimatableProperty<Vector4f>>(RSModifierType::OUTLINE_DASH_GAP, dashGap);
 }
 
 void RSNode::SetOutlineRadius(const Vector4f& radius)
 {
-    SetProperty<RSOutlineRadiusModifier, RSAnimatableProperty<Vector4f>>(
-        RSModifierType::OUTLINE_RADIUS, radius);
+    SetProperty<RSOutlineRadiusModifier, RSAnimatableProperty<Vector4f>>(RSModifierType::OUTLINE_RADIUS, radius);
 }
 
 void RSNode::SetUIBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter)
@@ -1310,12 +1303,7 @@ void RSNode::SetUIBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter)
             auto rippleCenterY = waterRipplePara->GetRippleCenterY();
             auto progress = waterRipplePara->GetProgress();
             auto rippleMode = waterRipplePara->GetRippleMode();
-            RSWaterRipplePara params = {
-                waveCount,
-                rippleCenterX,
-                rippleCenterY,
-                rippleMode
-            };
+            RSWaterRipplePara params = { waveCount, rippleCenterX, rippleCenterY, rippleMode };
             SetWaterRippleParams(params, progress);
         }
     }
@@ -1475,7 +1463,7 @@ void RSNode::SetLinearGradientBlurPara(const std::shared_ptr<RSLinearGradientBlu
 
 void RSNode::SetMotionBlurPara(const float radius, const Vector2f& anchor)
 {
-    Vector2f anchor1 = {anchor[0], anchor[1]};
+    Vector2f anchor1 = { anchor[0], anchor[1] };
     std::shared_ptr<MotionBlurParam> para = std::make_shared<MotionBlurParam>(radius, anchor1);
     SetProperty<RSMotionBlurParaModifier, RSProperty<std::shared_ptr<MotionBlurParam>>>(
         RSModifierType::MOTION_BLUR_PARA, para);
@@ -1488,8 +1476,8 @@ void RSNode::SetDynamicLightUpRate(const float rate)
 
 void RSNode::SetDynamicLightUpDegree(const float lightUpDegree)
 {
-    SetProperty<RSDynamicLightUpDegreeModifier,
-        RSAnimatableProperty<float>>(RSModifierType::DYNAMIC_LIGHT_UP_DEGREE, lightUpDegree);
+    SetProperty<RSDynamicLightUpDegreeModifier, RSAnimatableProperty<float>>(
+        RSModifierType::DYNAMIC_LIGHT_UP_DEGREE, lightUpDegree);
 }
 
 void RSNode::SetFgBrightnessParams(const RSDynamicBrightnessPara& params)
@@ -1503,32 +1491,32 @@ void RSNode::SetFgBrightnessParams(const RSDynamicBrightnessPara& params)
 
 void RSNode::SetFgBrightnessRates(const Vector4f& rates)
 {
-    SetProperty<RSFgBrightnessRatesModifier,
-        RSAnimatableProperty<Vector4f>>(RSModifierType::FG_BRIGHTNESS_RATES, rates);
+    SetProperty<RSFgBrightnessRatesModifier, RSAnimatableProperty<Vector4f>>(
+        RSModifierType::FG_BRIGHTNESS_RATES, rates);
 }
 
 void RSNode::SetFgBrightnessSaturation(const float& saturation)
 {
-    SetProperty<RSFgBrightnessSaturationModifier,
-        RSAnimatableProperty<float>>(RSModifierType::FG_BRIGHTNESS_SATURATION, saturation);
+    SetProperty<RSFgBrightnessSaturationModifier, RSAnimatableProperty<float>>(
+        RSModifierType::FG_BRIGHTNESS_SATURATION, saturation);
 }
 
 void RSNode::SetFgBrightnessPosCoeff(const Vector4f& coeff)
 {
-    SetProperty<RSFgBrightnessPosCoeffModifier,
-        RSAnimatableProperty<Vector4f>>(RSModifierType::FG_BRIGHTNESS_POSCOEFF, coeff);
+    SetProperty<RSFgBrightnessPosCoeffModifier, RSAnimatableProperty<Vector4f>>(
+        RSModifierType::FG_BRIGHTNESS_POSCOEFF, coeff);
 }
 
 void RSNode::SetFgBrightnessNegCoeff(const Vector4f& coeff)
 {
-    SetProperty<RSFgBrightnessNegCoeffModifier,
-        RSAnimatableProperty<Vector4f>>(RSModifierType::FG_BRIGHTNESS_NEGCOEFF, coeff);
+    SetProperty<RSFgBrightnessNegCoeffModifier, RSAnimatableProperty<Vector4f>>(
+        RSModifierType::FG_BRIGHTNESS_NEGCOEFF, coeff);
 }
 
 void RSNode::SetFgBrightnessFract(const float& fract)
 {
-    SetProperty<RSFgBrightnessFractModifier,
-        RSAnimatableProperty<float>>(RSModifierType::FG_BRIGHTNESS_FRACTION, fract);
+    SetProperty<RSFgBrightnessFractModifier, RSAnimatableProperty<float>>(
+        RSModifierType::FG_BRIGHTNESS_FRACTION, fract);
 }
 
 void RSNode::SetBgBrightnessParams(const RSDynamicBrightnessPara& params)
@@ -1543,38 +1531,37 @@ void RSNode::SetBgBrightnessParams(const RSDynamicBrightnessPara& params)
 
 void RSNode::SetBgBrightnessRates(const Vector4f& rates)
 {
-    SetProperty<RSBgBrightnessRatesModifier,
-        RSAnimatableProperty<Vector4f>>(RSModifierType::BG_BRIGHTNESS_RATES, rates);
+    SetProperty<RSBgBrightnessRatesModifier, RSAnimatableProperty<Vector4f>>(
+        RSModifierType::BG_BRIGHTNESS_RATES, rates);
 }
 
 void RSNode::SetBgBrightnessSaturation(const float& saturation)
 {
-    SetProperty<RSBgBrightnessSaturationModifier,
-        RSAnimatableProperty<float>>(RSModifierType::BG_BRIGHTNESS_SATURATION, saturation);
+    SetProperty<RSBgBrightnessSaturationModifier, RSAnimatableProperty<float>>(
+        RSModifierType::BG_BRIGHTNESS_SATURATION, saturation);
 }
 
 void RSNode::SetBgBrightnessPosCoeff(const Vector4f& coeff)
 {
-    SetProperty<RSBgBrightnessPosCoeffModifier,
-        RSAnimatableProperty<Vector4f>>(RSModifierType::BG_BRIGHTNESS_POSCOEFF, coeff);
+    SetProperty<RSBgBrightnessPosCoeffModifier, RSAnimatableProperty<Vector4f>>(
+        RSModifierType::BG_BRIGHTNESS_POSCOEFF, coeff);
 }
 
 void RSNode::SetBgBrightnessNegCoeff(const Vector4f& coeff)
 {
-    SetProperty<RSBgBrightnessNegCoeffModifier,
-        RSAnimatableProperty<Vector4f>>(RSModifierType::BG_BRIGHTNESS_NEGCOEFF, coeff);
+    SetProperty<RSBgBrightnessNegCoeffModifier, RSAnimatableProperty<Vector4f>>(
+        RSModifierType::BG_BRIGHTNESS_NEGCOEFF, coeff);
 }
 
 void RSNode::SetBgBrightnessFract(const float& fract)
 {
-    SetProperty<RSBgBrightnessFractModifier,
-        RSAnimatableProperty<float>>(RSModifierType::BG_BRIGHTNESS_FRACTION, fract);
+    SetProperty<RSBgBrightnessFractModifier, RSAnimatableProperty<float>>(
+        RSModifierType::BG_BRIGHTNESS_FRACTION, fract);
 }
 
 void RSNode::SetDynamicDimDegree(const float dimDegree)
 {
-    SetProperty<RSDynamicDimDegreeModifier,
-        RSAnimatableProperty<float>>(RSModifierType::DYNAMIC_DIM_DEGREE, dimDegree);
+    SetProperty<RSDynamicDimDegreeModifier, RSAnimatableProperty<float>>(RSModifierType::DYNAMIC_DIM_DEGREE, dimDegree);
 }
 
 void RSNode::SetGreyCoef(const Vector2f greyCoef)
@@ -1657,8 +1644,7 @@ void RSNode::SetClipRRect(const Vector4f& clipRect, const Vector4f& clipRadius)
 
 void RSNode::SetClipRRect(const std::shared_ptr<RRect>& rrect)
 {
-    SetProperty<RSClipRRectModifier, RSAnimatableProperty<RRect>>(
-        RSModifierType::CLIP_RRECT, rrect ? *rrect : RRect());
+    SetProperty<RSClipRRectModifier, RSAnimatableProperty<RRect>>(RSModifierType::CLIP_RRECT, rrect ? *rrect : RRect());
 }
 
 void RSNode::SetClipBounds(const std::shared_ptr<RSPath>& path)
@@ -1722,26 +1708,24 @@ void RSNode::SetPixelStretch(const Vector4f& stretchSize, Drawing::TileMode stre
 
 void RSNode::SetPixelStretchPercent(const Vector4f& stretchPercent, Drawing::TileMode stretchTileMode)
 {
-    SetProperty<RSPixelStretchPercentModifier, RSAnimatableProperty<Vector4f>>(RSModifierType::PIXEL_STRETCH_PERCENT,
-        stretchPercent);
+    SetProperty<RSPixelStretchPercentModifier, RSAnimatableProperty<Vector4f>>(
+        RSModifierType::PIXEL_STRETCH_PERCENT, stretchPercent);
     SetProperty<RSPixelStretchTileModeModifier, RSProperty<int>>(
         RSModifierType::PIXEL_STRETCH_TILE_MODE, static_cast<int>(stretchTileMode));
 }
 
 void RSNode::SetWaterRippleParams(const RSWaterRipplePara& params, float progress)
 {
-    SetProperty<RSWaterRippleParamsModifier,
-        RSProperty<RSWaterRipplePara>>(RSModifierType::WATER_RIPPLE_PARAMS, params);
-    SetProperty<RSWaterRippleProgressModifier,
-        RSAnimatableProperty<float>>(RSModifierType::WATER_RIPPLE_PROGRESS, progress);
+    SetProperty<RSWaterRippleParamsModifier, RSProperty<RSWaterRipplePara>>(
+        RSModifierType::WATER_RIPPLE_PARAMS, params);
+    SetProperty<RSWaterRippleProgressModifier, RSAnimatableProperty<float>>(
+        RSModifierType::WATER_RIPPLE_PROGRESS, progress);
 }
 
 void RSNode::SetFlyOutParams(const RSFlyOutPara& params, float degree)
 {
-    SetProperty<RSFlyOutParamsModifier,
-        RSProperty<RSFlyOutPara>>(RSModifierType::FLY_OUT_PARAMS, params);
-    SetProperty<RSFlyOutDegreeModifier,
-        RSAnimatableProperty<float>>(RSModifierType::FLY_OUT_DEGREE, degree);
+    SetProperty<RSFlyOutParamsModifier, RSProperty<RSFlyOutPara>>(RSModifierType::FLY_OUT_PARAMS, params);
+    SetProperty<RSFlyOutDegreeModifier, RSAnimatableProperty<float>>(RSModifierType::FLY_OUT_DEGREE, degree);
 }
 
 void RSNode::SetNodeName(const std::string& nodeName)
@@ -1978,8 +1962,8 @@ void RSNode::AddModifier(const std::shared_ptr<RSModifier> modifier)
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy != nullptr) {
         transactionProxy->AddCommand(command, IsRenderServiceNode(), GetFollowType(), GetId());
-        ROSEN_LOGI_IF(DEBUG_MODIFIER, "RSNode::add modifier, node id: %{public}" PRIu64 ", type: %{public}s",
-            GetId(), modifier->GetModifierTypeString().c_str());
+        ROSEN_LOGI_IF(DEBUG_MODIFIER, "RSNode::add modifier, node id: %{public}" PRIu64 ", type: %{public}s", GetId(),
+            modifier->GetModifierTypeString().c_str());
     }
 }
 
@@ -1998,8 +1982,8 @@ void RSNode::DoFlushModifier()
     for (const auto& [_, modifier] : modifiers_) {
         std::unique_ptr<RSCommand> command = std::make_unique<RSAddModifier>(GetId(), modifier->CreateRenderModifier());
         transactionProxy->AddCommand(command, IsRenderServiceNode(), GetFollowType(), GetId());
-        ROSEN_LOGI_IF(DEBUG_MODIFIER, "RSNode::flush modifier, node id: %{public}" PRIu64 ", type: %{public}s",
-            GetId(), modifier->GetModifierTypeString().c_str());
+        ROSEN_LOGI_IF(DEBUG_MODIFIER, "RSNode::flush modifier, node id: %{public}" PRIu64 ", type: %{public}s", GetId(),
+            modifier->GetModifierTypeString().c_str());
     }
 }
 
@@ -2137,13 +2121,9 @@ void RSNode::SetDrawRegion(std::shared_ptr<RectF> rect)
     }
 }
 
-void RSNode::RegisterTransitionPair(NodeId inNodeId, NodeId outNodeId)
-{
-}
+void RSNode::RegisterTransitionPair(NodeId inNodeId, NodeId outNodeId) {}
 
-void RSNode::UnregisterTransitionPair(NodeId inNodeId, NodeId outNodeId)
-{
-}
+void RSNode::UnregisterTransitionPair(NodeId inNodeId, NodeId outNodeId) {}
 
 void RSNode::MarkNodeGroup(bool isNodeGroup, bool isForced, bool includeProperty)
 {
@@ -2151,8 +2131,8 @@ void RSNode::MarkNodeGroup(bool isNodeGroup, bool isForced, bool includeProperty
         return;
     }
     isNodeGroup_ = isNodeGroup;
-    std::unique_ptr<RSCommand> command = std::make_unique<RSMarkNodeGroup>(GetId(), isNodeGroup, isForced,
-        includeProperty);
+    std::unique_ptr<RSCommand> command =
+        std::make_unique<RSMarkNodeGroup>(GetId(), isNodeGroup, isForced, includeProperty);
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy != nullptr) {
         transactionProxy->AddCommand(command, IsRenderServiceNode());
@@ -2178,8 +2158,8 @@ void RSNode::MarkSuggestOpincNode(bool isOpincNode, bool isNeedCalculate)
         return;
     }
     isSuggestOpincNode_ = isOpincNode;
-    std::unique_ptr<RSCommand> command = std::make_unique<RSMarkSuggestOpincNode>(GetId(),
-        isOpincNode, isNeedCalculate);
+    std::unique_ptr<RSCommand> command =
+        std::make_unique<RSMarkSuggestOpincNode>(GetId(), isOpincNode, isNeedCalculate);
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy != nullptr) {
         transactionProxy->AddCommand(command, IsRenderServiceNode());
@@ -2233,8 +2213,7 @@ void RSNode::SetIlluminatedBorderWidth(float illuminatedBorderWidth)
 
 void RSNode::SetIlluminatedType(uint32_t illuminatedType)
 {
-    SetProperty<RSIlluminatedTypeModifier, RSProperty<int>>(
-        RSModifierType::ILLUMINATED_TYPE, illuminatedType);
+    SetProperty<RSIlluminatedTypeModifier, RSProperty<int>>(RSModifierType::ILLUMINATED_TYPE, illuminatedType);
 }
 
 void RSNode::SetBloom(float bloomIntensity)
@@ -2332,7 +2311,6 @@ void RSNode::InitUniRenderEnabled()
     }
 }
 
-
 // RSNode::~RSNode()
 // {
 
@@ -2389,8 +2367,8 @@ void RSNode::AddChild(SharedPtr child, int index)
         auto surfaceNode = RSBaseNode::ReinterpretCast<RSSurfaceNode>(child);
         ROSEN_LOGI("RSNode::AddChild, Id: %{public}" PRIu64 ", SurfaceNode:[Id: %{public}" PRIu64 ", name: %{public}s]",
             id_, childId, surfaceNode->GetName().c_str());
-        RS_TRACE_NAME_FMT("RSNode::AddChild, Id: %" PRIu64 ", SurfaceNode:[Id: %" PRIu64 ", name: %s]",
-            id_, childId, surfaceNode->GetName().c_str());
+        RS_TRACE_NAME_FMT("RSNode::AddChild, Id: %" PRIu64 ", SurfaceNode:[Id: %" PRIu64 ", name: %s]", id_, childId,
+            surfaceNode->GetName().c_str());
     }
 }
 
@@ -2445,9 +2423,10 @@ void RSNode::RemoveChild(SharedPtr child)
     if (child->GetType() == RSUINodeType::SURFACE_NODE) {
         auto surfaceNode = RSBaseNode::ReinterpretCast<RSSurfaceNode>(child);
         ROSEN_LOGI("RSNode::RemoveChild, Id: %{public}" PRIu64 ", SurfaceNode:[Id: %{public}" PRIu64 ", "
-            "name: %{public}s]", id_, childId, surfaceNode->GetName().c_str());
-        RS_TRACE_NAME_FMT("RSNode::RemoveChild, Id: %" PRIu64 ", SurfaceNode:[Id: %" PRIu64 ", name: %s]",
+                   "name: %{public}s]",
             id_, childId, surfaceNode->GetName().c_str());
+        RS_TRACE_NAME_FMT("RSNode::RemoveChild, Id: %" PRIu64 ", SurfaceNode:[Id: %" PRIu64 ", name: %s]", id_, childId,
+            surfaceNode->GetName().c_str());
     }
 }
 

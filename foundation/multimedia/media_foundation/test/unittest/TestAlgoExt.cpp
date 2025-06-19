@@ -28,19 +28,19 @@ namespace Media {
 namespace Test {
 HWTEST(TestAnyOf, any_of_should_return_true_if_int_item_exists, TestSize.Level1)
 {
-    std::vector<int> vec {1, 2, 3, 4};
+    std::vector<int> vec { 1, 2, 3, 4 };
     ASSERT_EQ(true, CppExt::AnyOf(std::begin(vec), std::end(vec), [](int item) { return item == 3; }));
 }
 HWTEST(TestAnyOf, any_of_should_return_true_if_string_item_exists, TestSize.Level1)
 {
-    std::vector<std::string> vec {"one", "two", "three"};
-    ASSERT_EQ(true, CppExt::AnyOf(std::begin(vec), std::end(vec),
-                          [](const std::string& item) { return item == "two"; }));
+    std::vector<std::string> vec { "one", "two", "three" };
+    ASSERT_EQ(
+        true, CppExt::AnyOf(std::begin(vec), std::end(vec), [](const std::string& item) { return item == "two"; }));
 }
 
 HWTEST(TestAnyOf, any_of_should_return_false_if_item_not_exists, TestSize.Level1)
 {
-    std::vector<int> vec {1, 2, 3, 4};
+    std::vector<int> vec { 1, 2, 3, 4 };
     ASSERT_EQ(false, CppExt::AnyOf(std::begin(vec), std::end(vec), [](int item) { return item == 8; }));
 }
 } // namespace Test

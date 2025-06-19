@@ -255,8 +255,8 @@ void SwiperIndicatorPattern::HandleMouseEvent(const MouseInfo& info)
     auto mouseOffsetX = static_cast<float>(info.GetLocalLocation().GetX());
     auto mouseOffsetY = static_cast<float>(info.GetLocalLocation().GetY());
     auto mouseAction = info.GetAction();
-    if ((mouseAction == MouseAction::PRESS || mouseAction == MouseAction::RELEASE) &&
-        isClicked_ && NearEqual(hoverPoint_, PointF(mouseOffsetX, mouseOffsetY))) {
+    if ((mouseAction == MouseAction::PRESS || mouseAction == MouseAction::RELEASE) && isClicked_ &&
+        NearEqual(hoverPoint_, PointF(mouseOffsetX, mouseOffsetY))) {
         isRepeatClicked_ = true;
         return;
     }
@@ -490,8 +490,8 @@ void SwiperIndicatorPattern::UpdateTextContentSub(const RefPtr<SwiperIndicatorLa
     lastTextLayoutProperty->UpdateLayoutDirection(swiperPattern->GetNonAutoLayoutDirection());
     bool isRtl = swiperPattern->GetNonAutoLayoutDirection() == TextDirection::RTL;
     std::string firstContent = isRtl ? std::to_string(swiperPattern->RealTotalCount()) : std::to_string(currentIndex);
-    std::string lastContent = isRtl ? std::to_string(currentIndex) + "\\" :
-        "/" + std::to_string(swiperPattern->RealTotalCount());
+    std::string lastContent =
+        isRtl ? std::to_string(currentIndex) + "\\" : "/" + std::to_string(swiperPattern->RealTotalCount());
 
     firstTextLayoutProperty->UpdateContent(firstContent);
     lastTextLayoutProperty = lastTextNode->GetLayoutProperty<TextLayoutProperty>();

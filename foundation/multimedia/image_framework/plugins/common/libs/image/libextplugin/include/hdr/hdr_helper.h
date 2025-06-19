@@ -30,8 +30,9 @@ public:
 
 class HdrJpegPackerHelper {
 public:
-    static uint32_t SpliceHdrStream(sk_sp<SkData>& baseImage, sk_sp<SkData>& gainmapImage,
-        SkWStream& output, Media::HdrMetadata& metadata);
+    static uint32_t SpliceHdrStream(
+        sk_sp<SkData>& baseImage, sk_sp<SkData>& gainmapImage, SkWStream& output, Media::HdrMetadata& metadata);
+
 private:
     static std::vector<uint8_t> PackVividMetadataMarker(Media::HdrMetadata& metadata);
     static std::vector<uint8_t> PackISOMetadataMarker(Media::HdrMetadata& metadata);
@@ -46,7 +47,7 @@ class HdrHeifPackerHelper {
 public:
     static bool PackIT35Info(Media::HdrMetadata& metadata, std::vector<uint8_t>& info);
 };
-} // namespace Media
+} // namespace ImagePlugin
 } // namespace OHOS
 
 #endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HDR_HDR_HELPER_H

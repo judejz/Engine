@@ -34,25 +34,27 @@ namespace OHOS {
 namespace MMI {
 class DisplayEventMonitor final {
     DECLARE_DELAYED_SINGLETON(DisplayEventMonitor);
-    public:
-        DISALLOW_COPY_AND_MOVE(DisplayEventMonitor);
 
-        void UpdateShieldStatusOnScreenOn();
-        void UpdateShieldStatusOnScreenOff();
-        void InitCommonEventSubscriber();
-        bool IsCommonEventSubscriberInit();
-        void SetScreenStatus(const std::string &screenStatus)
-        {
-            screenStatus_ = screenStatus;
-        }
-        const std::string GetScreenStatus()
-        {
-            return screenStatus_;
-        }
-    private:
-        int32_t shieldModeBeforeSreenOff_ { -1 };
-        bool hasInit_ { false };
-        std::string screenStatus_;
+public:
+    DISALLOW_COPY_AND_MOVE(DisplayEventMonitor);
+
+    void UpdateShieldStatusOnScreenOn();
+    void UpdateShieldStatusOnScreenOff();
+    void InitCommonEventSubscriber();
+    bool IsCommonEventSubscriberInit();
+    void SetScreenStatus(const std::string& screenStatus)
+    {
+        screenStatus_ = screenStatus;
+    }
+    const std::string GetScreenStatus()
+    {
+        return screenStatus_;
+    }
+
+private:
+    int32_t shieldModeBeforeSreenOff_ { -1 };
+    bool hasInit_ { false };
+    std::string screenStatus_;
 };
 #define DISPLAY_MONITOR ::OHOS::DelayedSingleton<DisplayEventMonitor>::GetInstance()
 } // namespace MMI

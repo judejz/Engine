@@ -37,6 +37,7 @@ public:
     virtual void PreProcess(std::shared_ptr<Drawing::Image>& image) override;
     virtual void PostProcess(Drawing::Canvas& canvas) override;
     static Drawing::ColorQuad CalcAverageColor(std::shared_ptr<Drawing::Image> image);
+
 private:
     int colorMode_;
     RSColor maskColor_ = RSColor();

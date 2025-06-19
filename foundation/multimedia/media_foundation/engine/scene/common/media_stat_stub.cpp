@@ -54,8 +54,8 @@ void MediaStatStub::ReceiveEvent(const Event& event)
             break;
         }
         default:
-            MEDIA_LOG_W("MediaStats::ReceiveEvent receive unexpected event " PUBLIC_LOG_D32,
-                        static_cast<int>(event.type));
+            MEDIA_LOG_W(
+                "MediaStats::ReceiveEvent receive unexpected event " PUBLIC_LOG_D32, static_cast<int>(event.type));
             break;
     }
 }
@@ -63,9 +63,8 @@ void MediaStatStub::ReceiveEvent(const Event& event)
 bool MediaStatStub::IsEventCompleteAllReceived()
 {
     OSAL::ScopedLock lock(mediaStatMutex_);
-    return std::all_of(mediaStats_.begin(), mediaStats_.end(), [](const MediaStat& stat) {
-        return stat.completeEventReceived.load();
-    });
+    return std::all_of(mediaStats_.begin(), mediaStats_.end(),
+        [](const MediaStat& stat) { return stat.completeEventReceived.load(); });
 }
 
 void MediaStatStub::ResetEventCompleteAllReceived()
@@ -75,5 +74,5 @@ void MediaStatStub::ResetEventCompleteAllReceived()
         mediaStat.completeEventReceived = false;
     }
 }
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS

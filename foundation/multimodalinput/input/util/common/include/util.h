@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef UTIL_H
 #define UTIL_H
 
@@ -26,7 +26,7 @@
 namespace OHOS {
 
 extern "C" {
-    int32_t ReadConfigInfo(const char* line, int32_t len, int32_t* element_key, int32_t* element_value);
+int32_t ReadConfigInfo(const char* line, int32_t len, int32_t* element_key, int32_t* element_value);
 }
 
 namespace MMI {
@@ -38,46 +38,46 @@ struct DeviceConfig {
 };
 
 int64_t GetSysClockTime();
- 
+
 int64_t GetMillisTime();
 
 uint64_t GetThisThreadId();
 
-size_t StringSplit(const std::string &str, const std::string &sep, std::vector<std::string> &vecList);
+size_t StringSplit(const std::string& str, const std::string& sep, std::vector<std::string>& vecList);
 
-std::string IdsListToString(const std::vector<int32_t> &list, const std::string &sep = ", ");
+std::string IdsListToString(const std::vector<int32_t>& list, const std::string& sep = ", ");
 
 int32_t GetPid();
 
 const char* GetProgramName();
 
-void SetThreadName(const std::string &name);
+void SetThreadName(const std::string& name);
 
-void ReadProFile(const std::string &filePath, int32_t deviceId,
-    std::map<int32_t, std::map<int32_t, int32_t>> &configMap);
+void ReadProFile(
+    const std::string& filePath, int32_t deviceId, std::map<int32_t, std::map<int32_t, int32_t>>& configMap);
 
-void ReadProConfigFile(const std::string &realPath, int32_t deviceId,
-    std::map<int32_t, std::map<int32_t, int32_t>> &configKey);
+void ReadProConfigFile(
+    const std::string& realPath, int32_t deviceId, std::map<int32_t, std::map<int32_t, int32_t>>& configKey);
 
-bool IsValidJsonPath(const std::string &filePath);
+bool IsValidJsonPath(const std::string& filePath);
 
-std::string ReadJsonFile(const std::string &filePath);
+std::string ReadJsonFile(const std::string& filePath);
 
-int32_t ReadCursorStyleFile(const std::string &filePath);
+int32_t ReadCursorStyleFile(const std::string& filePath);
 
-int32_t ReadTomlFile(const std::string &filePath, DeviceConfig &devConf);
+int32_t ReadTomlFile(const std::string& filePath, DeviceConfig& devConf);
 
-std::string FileVerification(std::string &filePath, const std::string &checkExtension);
+std::string FileVerification(std::string& filePath, const std::string& checkExtension);
 
-std::string StringPrintf(const char *format, ...);
+std::string StringPrintf(const char* format, ...);
 
-inline void RemoveSpace(std::string &str)
+inline void RemoveSpace(std::string& str)
 {
-    str.erase(remove_if(str.begin(), str.end(), [](unsigned char c) { return std::isspace(c);}), str.end());
+    str.erase(remove_if(str.begin(), str.end(), [](unsigned char c) { return std::isspace(c); }), str.end());
 }
 
 template<typename T>
-bool AddInt(T op1, T op2, T minVal, T maxVal, T &res)
+bool AddInt(T op1, T op2, T minVal, T maxVal, T& res)
 {
     if (op1 >= 0) {
         if (op2 > maxVal - op1) {
@@ -92,12 +92,12 @@ bool AddInt(T op1, T op2, T minVal, T maxVal, T &res)
     return true;
 }
 
-inline bool AddInt32(int32_t op1, int32_t op2, int32_t &res)
+inline bool AddInt32(int32_t op1, int32_t op2, int32_t& res)
 {
     return AddInt(op1, op2, INT32_MIN, INT32_MAX, res);
 }
 
-inline bool AddInt64(int64_t op1, int64_t op2, int64_t &res)
+inline bool AddInt64(int64_t op1, int64_t op2, int64_t& res)
 {
     return AddInt(op1, op2, INT64_MIN, INT64_MAX, res);
 }
@@ -124,25 +124,25 @@ inline bool MMI_EQ(const std::weak_ptr<T>& x, const std::weak_ptr<T>& y)
     return !(x.owner_before(y) || y.owner_before(x));
 }
 
-inline bool MMI_LNE(float left, float right) //less not equal
+inline bool MMI_LNE(float left, float right) // less not equal
 {
     constexpr float epsilon = -0.001f;
     return (left - right) < epsilon;
 }
 
-inline bool MMI_GNE(float left, float right) //great not equal
+inline bool MMI_GNE(float left, float right) // great not equal
 {
     constexpr float epsilon = 0.001f;
     return (left - right) > epsilon;
 }
 
-inline bool MMI_GE(float left, float right) //great or equal
+inline bool MMI_GE(float left, float right) // great or equal
 {
     constexpr float epsilon = -0.001f;
     return (left - right) > epsilon;
 }
 
-inline bool MMI_LE(float left, float right) //less or equal
+inline bool MMI_LE(float left, float right) // less or equal
 {
     constexpr float epsilon = 0.001f;
     return (left - right) < epsilon;

@@ -29,36 +29,36 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetManagerCenter {
 public:
-    static NetManagerCenter &GetInstance();
-    int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string> &ifaceNames);
-    int32_t GetIfaceNameByType(NetBearType bearerType, const std::string &ident, std::string &ifaceName);
-    int32_t RegisterNetSupplier(NetBearType bearerType, const std::string &ident, const std::set<NetCap> &netCaps,
-                                uint32_t &supplierId);
+    static NetManagerCenter& GetInstance();
+    int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string>& ifaceNames);
+    int32_t GetIfaceNameByType(NetBearType bearerType, const std::string& ident, std::string& ifaceName);
+    int32_t RegisterNetSupplier(
+        NetBearType bearerType, const std::string& ident, const std::set<NetCap>& netCaps, uint32_t& supplierId);
     int32_t UnregisterNetSupplier(uint32_t supplierId);
-    int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo> &netLinkInfo);
-    int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo);
-    int32_t RegisterNetConnCallback(const sptr<INetConnCallback> &callback);
-    void RegisterConnService(const sptr<NetConnBaseService> &service);
+    int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo>& netLinkInfo);
+    int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo>& netSupplierInfo);
+    int32_t RegisterNetConnCallback(const sptr<INetConnCallback>& callback);
+    void RegisterConnService(const sptr<NetConnBaseService>& service);
 
-    int32_t GetIfaceStatsDetail(const std::string &iface, uint64_t start, uint64_t end, NetStatsInfo &info);
+    int32_t GetIfaceStatsDetail(const std::string& iface, uint64_t start, uint64_t end, NetStatsInfo& info);
     int32_t ResetStatsFactory();
-    void RegisterStatsService(const sptr<NetStatsBaseService> &service);
+    void RegisterStatsService(const sptr<NetStatsBaseService>& service);
 
     int32_t ResetPolicyFactory();
     int32_t ResetPolicies();
-    void RegisterPolicyService(const sptr<NetPolicyBaseService> &service);
+    void RegisterPolicyService(const sptr<NetPolicyBaseService>& service);
 
     int32_t ResetEthernetFactory();
-    void RegisterEthernetService(const sptr<NetEthernetBaseService> &service);
+    void RegisterEthernetService(const sptr<NetEthernetBaseService>& service);
 
-    int32_t GetAddressesByName(const std::string &hostName, int32_t netId, std::vector<INetAddr> &addrInfo);
-    void RegisterDnsService(const sptr<DnsBaseService> &service);
+    int32_t GetAddressesByName(const std::string& hostName, int32_t netId, std::vector<INetAddr>& addrInfo);
+    void RegisterDnsService(const sptr<DnsBaseService>& service);
 
     int32_t RestrictBackgroundChanged(bool isRestrictBackground);
     bool IsUidNetAccess(uint32_t uid, bool metered);
     bool IsUidNetAllowed(uint32_t uid, bool metered);
 
-    int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback);
+    int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback>& callback);
 
 private:
     sptr<NetConnBaseService> connService_;

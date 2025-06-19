@@ -60,8 +60,8 @@ void ListItemLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const
     }
     if (propEdgeEffect_.has_value()) {
         auto swipeAction = JsonUtil::Create(true);
-        swipeAction->Put("edgeEffect", propEdgeEffect_.value() == V2::SwipeEdgeEffect::Spring ?
-            "SwipeEdgeEffect.Spring" : "SwipeEdgeEffect.Node");
+        swipeAction->Put("edgeEffect",
+            propEdgeEffect_.value() == V2::SwipeEdgeEffect::Spring ? "SwipeEdgeEffect.Spring" : "SwipeEdgeEffect.Node");
         json->PutExtAttr("swipeAction", swipeAction, filter);
     } else {
         auto swipeAction = JsonUtil::Create(true);
@@ -72,4 +72,4 @@ void ListItemLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const
     json->PutExtAttr("endDeleteAreaDistance",
         propEndDeleteAreaDistance_.value_or(Dimension(0, DimensionUnit::VP)).ToString().c_str(), filter);
 }
-}
+} // namespace OHOS::Ace::NG

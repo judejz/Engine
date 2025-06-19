@@ -29,7 +29,7 @@ class PageNodeInfoWrapOhos : public PageNodeInfoWrap {
 
 public:
     PageNodeInfoWrapOhos() {}
-    PageNodeInfoWrapOhos(const AbilityBase::PageNodeInfo& pageNodeInfo): pageNodeInfo_(pageNodeInfo) {}
+    PageNodeInfoWrapOhos(const AbilityBase::PageNodeInfo& pageNodeInfo) : pageNodeInfo_(pageNodeInfo) {}
     ~PageNodeInfoWrapOhos() = default;
 
     const AbilityBase::PageNodeInfo& GetPageNodeInfo() const;

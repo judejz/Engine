@@ -20,7 +20,7 @@
 #include "ipc_skeleton.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MonitorServiceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MonitorServiceStub" };
 }
 
 namespace OHOS {
@@ -39,7 +39,7 @@ sptr<MonitorServiceStub> MonitorServiceStub::GetInstance()
 {
     static sptr<MonitorServiceStub> monitor = nullptr;
     if (monitor == nullptr) {
-        monitor = new(std::nothrow) MonitorServiceStub();
+        monitor = new (std::nothrow) MonitorServiceStub();
         (void)monitor->Init();
     }
     return monitor;
@@ -48,9 +48,9 @@ sptr<MonitorServiceStub> MonitorServiceStub::GetInstance()
 int32_t MonitorServiceStub::Init()
 {
     monitorFuncs_ = {
-        { MONITOR_CLICK, [this](MessageParcel &data, MessageParcel &reply) { return Click(); } },
-        { MONITOR_ENABLE, [this](MessageParcel &data, MessageParcel &reply) { return EnableMonitor(); } },
-        { MONITOR_DISABLE, [this](MessageParcel &data, MessageParcel &reply) { return DisableMonitor(); } },
+        { MONITOR_CLICK, [this](MessageParcel& data, MessageParcel& reply) { return Click(); } },
+        { MONITOR_ENABLE, [this](MessageParcel& data, MessageParcel& reply) { return EnableMonitor(); } },
+        { MONITOR_DISABLE, [this](MessageParcel& data, MessageParcel& reply) { return DisableMonitor(); } },
     };
     return MSERR_OK;
 }
@@ -65,14 +65,13 @@ int32_t MonitorServiceStub::OnClientDie(int32_t pid)
     return MonitorServer::GetInstance().OnClientDie(pid);
 }
 
-int MonitorServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int MonitorServiceStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     MEDIA_LOGD("Stub: OnRemoteRequest of code: %{public}d is received", code);
 
     auto remoteDescriptor = data.ReadInterfaceToken();
-    CHECK_AND_RETURN_RET_LOG(MonitorServiceStub::GetDescriptor() == remoteDescriptor,
-        MSERR_INVALID_OPERATION, "Invalid descriptor");
+    CHECK_AND_RETURN_RET_LOG(
+        MonitorServiceStub::GetDescriptor() == remoteDescriptor, MSERR_INVALID_OPERATION, "Invalid descriptor");
 
     auto itFunc = monitorFuncs_.find(code);
     CHECK_AND_RETURN_RET_LOG(itFunc != monitorFuncs_.end(), IPCObjectStub::OnRemoteRequest(code, data, reply, option),
@@ -105,21 +104,21 @@ int32_t MonitorServiceStub::DisableMonitor()
     return MonitorServer::GetInstance().DisableMonitor(pid);
 }
 
-int32_t MonitorServiceStub::Click(MessageParcel &data, MessageParcel &reply)
+int32_t MonitorServiceStub::Click(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Click());
     return MSERR_OK;
 }
 
-int32_t MonitorServiceStub::EnableMonitor(MessageParcel &data, MessageParcel &reply)
+int32_t MonitorServiceStub::EnableMonitor(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(EnableMonitor());
     return MSERR_OK;
 }
 
-int32_t MonitorServiceStub::DisableMonitor(MessageParcel &data, MessageParcel &reply)
+int32_t MonitorServiceStub::DisableMonitor(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(DisableMonitor());

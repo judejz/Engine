@@ -49,7 +49,7 @@ void DistributedTestSysInfo::GetSysMemOccpy(SeqNo seqNo)
         memOccupy = &memStatSecond_;
     }
 
-    FILE *fp = nullptr;
+    FILE* fp = nullptr;
     char buff[PROC_BUFFER_LENGTH] = { 0 };
 
     fp = fopen(SYS_MEM_FILE.c_str(), FILE_READ_PERMISSION.c_str());
@@ -59,36 +59,36 @@ void DistributedTestSysInfo::GetSysMemOccpy(SeqNo seqNo)
     }
 
     fgets(buff, sizeof(buff), fp);
-    int result1 = sscanf_s(buff, "%s %llu ",
-        memOccupy->memTotalName_, sizeof(memOccupy->memTotalName_), &memOccupy->memTotal_);
+    int result1 =
+        sscanf_s(buff, "%s %llu ", memOccupy->memTotalName_, sizeof(memOccupy->memTotalName_), &memOccupy->memTotal_);
     fgets(buff, sizeof(buff), fp);
-    int result2 = sscanf_s(buff, "%s %llu ",
-        memOccupy->memFreeName_, sizeof(memOccupy->memFreeName_), &memOccupy->memFree_);
+    int result2 =
+        sscanf_s(buff, "%s %llu ", memOccupy->memFreeName_, sizeof(memOccupy->memFreeName_), &memOccupy->memFree_);
     fgets(buff, sizeof(buff), fp);
-    int result3 = sscanf_s(buff, "%s %llu ",
-        memOccupy->buffersName_, sizeof(memOccupy->buffersName_), &memOccupy->buffers_);
+    int result3 =
+        sscanf_s(buff, "%s %llu ", memOccupy->buffersName_, sizeof(memOccupy->buffersName_), &memOccupy->buffers_);
     fgets(buff, sizeof(buff), fp);
-    int result4 = sscanf_s(buff, "%s %llu ",
-        memOccupy->cachedName_, sizeof(memOccupy->cachedName_), &memOccupy->cached_);
+    int result4 =
+        sscanf_s(buff, "%s %llu ", memOccupy->cachedName_, sizeof(memOccupy->cachedName_), &memOccupy->cached_);
     fgets(buff, sizeof(buff), fp);
-    int result5 = sscanf_s(buff, "%s %llu",
-        memOccupy->swapCachedName_, sizeof(memOccupy->swapCachedName_), &memOccupy->swapCached_);
+    int result5 = sscanf_s(
+        buff, "%s %llu", memOccupy->swapCachedName_, sizeof(memOccupy->swapCachedName_), &memOccupy->swapCached_);
     if (result1 != 2 || result2 != 2) { // there are 2 incoming param.
         MST_LOG("get mem1 info failed.");
     }
     if (result3 != 2 || result4 != 2 || result5 != 2) { // there are 2 incoming param.
         MST_LOG("get mem2 info failed.");
     }
-    MST_LOG(" [MemTotal] = %" PRIu64 " \n [MemFree] = %" PRIu64 " \n [Buffers] = %" PRIu64 " \n [Cached] = %" PRIu64 \
-        " \n [SwapCached] = %" PRIu64, memOccupy->memTotal_, memOccupy->memFree_, memOccupy->buffers_,
-        memOccupy->cached_, memOccupy->swapCached_);
+    MST_LOG(" [MemTotal] = %" PRIu64 " \n [MemFree] = %" PRIu64 " \n [Buffers] = %" PRIu64 " \n [Cached] = %" PRIu64
+            " \n [SwapCached] = %" PRIu64,
+        memOccupy->memTotal_, memOccupy->memFree_, memOccupy->buffers_, memOccupy->cached_, memOccupy->swapCached_);
     fclose(fp);
     fp = nullptr;
 }
 
-void GetSysCpuInfo(CpuOccupy &cpuStatFirst_, CpuOccupy &cpuStatSecond_, uint64_t microSeconds, float *&cpuStatUsage)
+void GetSysCpuInfo(CpuOccupy& cpuStatFirst_, CpuOccupy& cpuStatSecond_, uint64_t microSeconds, float*& cpuStatUsage)
 {
-    FILE *fp = nullptr;
+    FILE* fp = nullptr;
     char buff[PROC_BUFFER_LENGTH] = { 0 };
     uint64_t allFirst, allSecond, idleFirst, idleSecond;
     fp = fopen(SYS_CPU_FILE.c_str(), FILE_READ_PERMISSION.c_str());
@@ -97,17 +97,15 @@ void GetSysCpuInfo(CpuOccupy &cpuStatFirst_, CpuOccupy &cpuStatSecond_, uint64_t
         exit(0);
     }
     fgets(buff, sizeof(buff), fp);
-    int result = sscanf_s(buff, "%s %llu %llu %llu %llu %llu %llu %llu",
-        cpuStatFirst_.name_, sizeof(cpuStatFirst_.name_),
-        &cpuStatFirst_.user_, &cpuStatFirst_.nice_,
-        &cpuStatFirst_.system_, &cpuStatFirst_.idle_, &cpuStatFirst_.iowait_,
-        &cpuStatFirst_.irq_, &cpuStatFirst_.softirq_);
+    int result = sscanf_s(buff, "%s %llu %llu %llu %llu %llu %llu %llu", cpuStatFirst_.name_,
+        sizeof(cpuStatFirst_.name_), &cpuStatFirst_.user_, &cpuStatFirst_.nice_, &cpuStatFirst_.system_,
+        &cpuStatFirst_.idle_, &cpuStatFirst_.iowait_, &cpuStatFirst_.irq_, &cpuStatFirst_.softirq_);
     if (result != 8) { // there are 8 incoming param.
         fclose(fp);
         return;
     }
     allFirst = cpuStatFirst_.user_ + cpuStatFirst_.nice_ + cpuStatFirst_.system_ + cpuStatFirst_.idle_ +
-        cpuStatFirst_.iowait_ + cpuStatFirst_.irq_ + cpuStatFirst_.softirq_;
+               cpuStatFirst_.iowait_ + cpuStatFirst_.irq_ + cpuStatFirst_.softirq_;
     idleFirst = cpuStatFirst_.idle_;
     rewind(fp);
     std::this_thread::sleep_for(std::chrono::microseconds(microSeconds));
@@ -117,21 +115,19 @@ void GetSysCpuInfo(CpuOccupy &cpuStatFirst_, CpuOccupy &cpuStatSecond_, uint64_t
         return;
     }
     fgets(buff, sizeof(buff), fp);
-    result = sscanf_s(buff, "%s %llu %llu %llu %llu %llu %llu %llu",
-        cpuStatSecond_.name_, sizeof(cpuStatSecond_.name_),
-        &cpuStatSecond_.user_, &cpuStatSecond_.nice_,
-        &cpuStatSecond_.system_, &cpuStatSecond_.idle_, &cpuStatSecond_.iowait_,
-        &cpuStatSecond_.irq_, &cpuStatSecond_.softirq_);
+    result = sscanf_s(buff, "%s %llu %llu %llu %llu %llu %llu %llu", cpuStatSecond_.name_, sizeof(cpuStatSecond_.name_),
+        &cpuStatSecond_.user_, &cpuStatSecond_.nice_, &cpuStatSecond_.system_, &cpuStatSecond_.idle_,
+        &cpuStatSecond_.iowait_, &cpuStatSecond_.irq_, &cpuStatSecond_.softirq_);
     if (result < 0) {
         fclose(fp);
         return;
     }
 
     allSecond = cpuStatSecond_.user_ + cpuStatSecond_.nice_ + cpuStatSecond_.system_ + cpuStatSecond_.idle_ +
-        cpuStatSecond_.iowait_ + cpuStatSecond_.irq_ + cpuStatSecond_.softirq_;
+                cpuStatSecond_.iowait_ + cpuStatSecond_.irq_ + cpuStatSecond_.softirq_;
     idleSecond = cpuStatSecond_.idle_;
-    *cpuStatUsage = (static_cast<float>(allSecond - allFirst - (idleSecond - idleFirst)))
-        / (allSecond - allFirst) * PERCENTAGE_FACTOR;
+    *cpuStatUsage = (static_cast<float>(allSecond - allFirst - (idleSecond - idleFirst))) / (allSecond - allFirst) *
+                    PERCENTAGE_FACTOR;
     MST_LOG(" [CpuUsage] = %.2f%%", *cpuStatUsage);
     fclose(fp);
     fp = nullptr;
@@ -139,7 +135,7 @@ void GetSysCpuInfo(CpuOccupy &cpuStatFirst_, CpuOccupy &cpuStatSecond_, uint64_t
 }
 void DistributedTestSysInfo::GetSysCpuUsage(SeqNo seqNo, uint64_t microSeconds)
 {
-    float *cpuStatUsage = nullptr;
+    float* cpuStatUsage = nullptr;
     if (seqNo == FIRST) {
         cpuStatUsage = &cpuStatFirstUsage_;
     } else {
@@ -152,9 +148,9 @@ void DistributedTestSysInfo::GetSysCpuUsage(SeqNo seqNo, uint64_t microSeconds)
     }
 }
 
-float DistributedTestSysInfo::ReadSysValFromFile(const std::string &filePath)
+float DistributedTestSysInfo::ReadSysValFromFile(const std::string& filePath)
 {
-    FILE *fp = nullptr;
+    FILE* fp = nullptr;
     char buff[SYSTEM_INFO_BUFFER_SIZE] = { 0 };
 
     char path[PATH_MAX] = { 0 };
@@ -178,8 +174,7 @@ float DistributedTestSysInfo::ReadSysValFromFile(const std::string &filePath)
     return val_;
 }
 
-float DistributedTestSysInfo::GetSysMeanCurrentVal(
-    const std::string &filePath, int totalCount, uint64_t microSeconds)
+float DistributedTestSysInfo::GetSysMeanCurrentVal(const std::string& filePath, int totalCount, uint64_t microSeconds)
 {
     float meanVal = 0.0f;
     if (totalCount <= 0 || microSeconds <= 0) {
@@ -206,8 +201,8 @@ void DistributedTestSysInfo::GetSysCurrentPower(SeqNo seqNo, int totalCount, uin
         powerCons = &powerStatSecond_;
     }
 
-    *powerCons = GetSysMeanCurrentVal(POWER_FOLLOW_FILE, totalCount, microSeconds) \
-        * GetSysMeanCurrentVal(VOLTAGE_FILE, totalCount, microSeconds);
+    *powerCons = GetSysMeanCurrentVal(POWER_FOLLOW_FILE, totalCount, microSeconds) *
+                 GetSysMeanCurrentVal(VOLTAGE_FILE, totalCount, microSeconds);
     MST_LOG(" [Power] = %.2f", *powerCons);
 }
 
@@ -233,14 +228,13 @@ void DistributedTestSysInfo::GetSysCpuUsage(SeqNo seqNo, uint64_t microSeconds)
     (void)microSeconds;
 }
 
-float DistributedTestSysInfo::ReadSysValFromFile(const std::string &filePath)
+float DistributedTestSysInfo::ReadSysValFromFile(const std::string& filePath)
 {
     (void)filePath;
     return 0.0f;
 }
 
-float DistributedTestSysInfo::GetSysMeanCurrentVal(
-    const std::string &filePath, int totalCount, uint64_t microSeconds)
+float DistributedTestSysInfo::GetSysMeanCurrentVal(const std::string& filePath, int totalCount, uint64_t microSeconds)
 {
     (void)filePath;
     (void)totalCount;
@@ -296,7 +290,5 @@ void DistributedTestSysInfo::SaveSecondToFirst()
     powerStatFirst_ = powerStatSecond_;
 }
 #elif defined RUNNING_ON_WIN
-void DistributedTestSysInfo::SaveSecondToFirst()
-{
-}
+void DistributedTestSysInfo::SaveSecondToFirst() {}
 #endif

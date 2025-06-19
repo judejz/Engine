@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "command/rs_base_node_command.h"
 #include "platform/common/rs_log.h"
 #include "transaction/rs_render_service_client.h"
@@ -33,12 +32,13 @@ int main()
         transactionProxy->FlushImplicitTransaction();
     }
     // create surface
-    RSSurfaceRenderNodeConfig config = {.id=0, .name="testSurface"};
+    RSSurfaceRenderNodeConfig config = { .id = 0, .name = "testSurface" };
     std::shared_ptr<RSSurface> testSurface =
         std::static_pointer_cast<RSRenderServiceClient>(renderClient)->CreateNodeAndSurface(config);
     auto frame = testSurface->RequestFrame(1600, 1600);
     frame->SetDamageRegion(0, 0, 1600, 1600);
     testSurface->FlushFrame(frame);
-    while(1);
+    while (1)
+        ;
     return 0;
 }

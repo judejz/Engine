@@ -20,12 +20,12 @@
 #include "net_specifier.h"
 
 namespace OHOS::NetManagerStandard {
-std::map<ConnectionCallbackObserver *, NetConnectionImpl *> NET_CONNECTIONS;
+std::map<ConnectionCallbackObserver*, NetConnectionImpl*> NET_CONNECTIONS;
 std::mutex g_netConnectionsMutex;
 
 NetConnectionProxy::NetConnectionProxy(CNetSpecifier specifier, uint32_t timeout)
 {
-    NetConnectionImpl *netConnection = NetConnectionImpl::MakeNetConnection();
+    NetConnectionImpl* netConnection = NetConnectionImpl::MakeNetConnection();
     if (netConnection == nullptr) {
         return;
     }
@@ -113,10 +113,9 @@ void NetConnectionProxy::Release()
 
 NetConnectionImpl::NetConnectionImpl()
     : hasNetSpecifier_(false), hasTimeout_(false), timeout_(0), observer_(new ConnectionCallbackObserver)
-{
-}
+{}
 
-NetConnectionImpl *NetConnectionImpl::MakeNetConnection()
+NetConnectionImpl* NetConnectionImpl::MakeNetConnection()
 {
     std::lock_guard<std::mutex> lock(g_netConnectionsMutex);
     auto netConnection = new NetConnectionImpl();
@@ -126,7 +125,7 @@ NetConnectionImpl *NetConnectionImpl::MakeNetConnection()
     return netConnection;
 }
 
-void NetConnectionImpl::DeleteNetConnection(NetConnectionImpl *netConnection)
+void NetConnectionImpl::DeleteNetConnection(NetConnectionImpl* netConnection)
 {
     std::lock_guard<std::mutex> lock(g_netConnectionsMutex);
     NET_CONNECTIONS.erase(netConnection->observer_.GetRefPtr());

@@ -61,8 +61,8 @@ static inline bool IsBase64Char(const char c)
     return (isalnum(c) || (c == '+') || (c == '/'));
 }
 
-static void MakeCharFour(const std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> &charArrayThree,
-    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> &charArrayFour)
+static void MakeCharFour(const std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE>& charArrayThree,
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR>& charArrayFour)
 {
     const uint8_t table[CHAR_ARRAY_LENGTH_FOUR] = {
         static_cast<uint8_t>((charArrayThree[BASE64_ENCODE_INDEX0] & BASE64_ENCODE_MASK1) >> BASE64_ENCODE_OFFSET2),
@@ -77,8 +77,8 @@ static void MakeCharFour(const std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> &cha
     }
 }
 
-static void MakeCharTree(const std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> &charArrayFour,
-    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> &charArrayThree)
+static void MakeCharTree(const std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR>& charArrayFour,
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE>& charArrayThree)
 {
     const uint8_t table[CHAR_ARRAY_LENGTH_THREE] = {
         static_cast<uint8_t>((charArrayFour[BASE64_DECODE_INDEX0] << BASE64_DECODE_OFFSET2) +
@@ -93,7 +93,7 @@ static void MakeCharTree(const std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> &char
     }
 }
 
-std::string DBBase64Utils::Encode(const std::vector<uint8_t> &source)
+std::string DBBase64Utils::Encode(const std::vector<uint8_t>& source)
 {
     auto it = source.begin();
     std::string ret;
@@ -109,9 +109,7 @@ std::string DBBase64Utils::Encode(const std::vector<uint8_t> &source)
             continue;
         }
         MakeCharFour(charArrayThree, charArrayFour);
-        std::for_each(charArrayFour.begin(), charArrayFour.end(), [&ret](uint8_t idx) {
-            ret += BASE64_CHARS[idx];
-        });
+        std::for_each(charArrayFour.begin(), charArrayFour.end(), [&ret](uint8_t idx) { ret += BASE64_CHARS[idx]; });
         index = 0;
     }
     if (index == 0) {
@@ -134,7 +132,7 @@ std::string DBBase64Utils::Encode(const std::vector<uint8_t> &source)
     return ret;
 }
 
-std::vector<uint8_t> DBBase64Utils::Decode(const std::string &encoded)
+std::vector<uint8_t> DBBase64Utils::Decode(const std::string& encoded)
 {
     auto it = encoded.begin();
     size_t index = 0;
@@ -153,9 +151,7 @@ std::vector<uint8_t> DBBase64Utils::Decode(const std::string &encoded)
             charArrayFour[index] = BASE64_CHARS.find(static_cast<char>(charArrayFour[index]));
         }
         MakeCharTree(charArrayFour, charArrayThree);
-        std::for_each(charArrayThree.begin(), charArrayThree.end(), [&ret](uint8_t idx) {
-            ret.emplace_back(idx);
-        });
+        std::for_each(charArrayThree.begin(), charArrayThree.end(), [&ret](uint8_t idx) { ret.emplace_back(idx); });
         index = 0;
     }
     if (index == 0) {
@@ -165,7 +161,7 @@ std::vector<uint8_t> DBBase64Utils::Decode(const std::string &encoded)
     for (auto i = index; i < CHAR_ARRAY_LENGTH_FOUR; ++i) {
         charArrayFour[i] = 0;
     }
-    for (unsigned char &i : charArrayFour) {
+    for (unsigned char& i : charArrayFour) {
         std::string::size_type idx = BASE64_CHARS.find(static_cast<char>(i));
         if (idx != std::string::npos) {
             i = static_cast<unsigned char>(idx);
@@ -178,4 +174,4 @@ std::vector<uint8_t> DBBase64Utils::Decode(const std::string &encoded)
     }
     return ret;
 }
-}
+} // namespace DistributedDB

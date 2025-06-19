@@ -27,54 +27,33 @@ using namespace OHOS;
 using namespace Media;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE,
-                                               "ScreenCaptureAudioBitrateFileNdkFuzzer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE,
+    "ScreenCaptureAudioBitrateFileNdkFuzzer" };
 }
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureAudioBitrateFileNdkFuzzer::ScreenCaptureAudioBitrateFileNdkFuzzer()
-{
-}
+ScreenCaptureAudioBitrateFileNdkFuzzer::ScreenCaptureAudioBitrateFileNdkFuzzer() {}
 
-ScreenCaptureAudioBitrateFileNdkFuzzer::~ScreenCaptureAudioBitrateFileNdkFuzzer()
-{
-}
+ScreenCaptureAudioBitrateFileNdkFuzzer::~ScreenCaptureAudioBitrateFileNdkFuzzer() {}
 
-void SetConfig(OH_AVScreenCaptureConfig &config)
+void SetConfig(OH_AVScreenCaptureConfig& config)
 {
-    OH_AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = OH_ALL_PLAYBACK
-    };
+    OH_AudioCaptureInfo innerCapInfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK };
 
-    OH_AudioEncInfo audioEncInfo = {
-        .audioBitrate = 48000,
-        .audioCodecformat = OH_AudioCodecFormat::OH_AAC_LC
-    };
+    OH_AudioEncInfo audioEncInfo = { .audioBitrate = 48000, .audioCodecformat = OH_AudioCodecFormat::OH_AAC_LC };
 
     OH_VideoCaptureInfo videoCapInfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1080,
-        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1080, .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
     };
 
     OH_VideoEncInfo videoEncInfo = {
-        .videoCodec = OH_VideoCodecFormat::OH_MPEG4,
-        .videoBitrate = 2000000,
-        .videoFrameRate = 30
+        .videoCodec = OH_VideoCodecFormat::OH_MPEG4, .videoBitrate = 2000000, .videoFrameRate = 30
     };
 
-    OH_AudioInfo audioInfo = {
-        .innerCapInfo = innerCapInfo,
-        .audioEncInfo = audioEncInfo
-    };
+    OH_AudioInfo audioInfo = { .innerCapInfo = innerCapInfo, .audioEncInfo = audioEncInfo };
 
-    OH_VideoInfo videoInfo = {
-        .videoCapInfo = videoCapInfo,
-        .videoEncInfo = videoEncInfo
-    };
+    OH_VideoInfo videoInfo = { .videoCapInfo = videoCapInfo, .videoEncInfo = videoEncInfo };
 
     config = {
         .captureMode = OH_CAPTURE_HOME_SCREEN,
@@ -84,7 +63,7 @@ void SetConfig(OH_AVScreenCaptureConfig &config)
     };
 }
 
-bool ScreenCaptureAudioBitrateFileNdkFuzzer::FuzzScreenCaptureAudioBitrateFileNdk(uint8_t *data, size_t size)
+bool ScreenCaptureAudioBitrateFileNdkFuzzer::FuzzScreenCaptureAudioBitrateFileNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(int32_t)) {
         return false;
@@ -95,16 +74,16 @@ bool ScreenCaptureAudioBitrateFileNdkFuzzer::FuzzScreenCaptureAudioBitrateFileNd
     SetConfig(config);
     constexpr uint32_t recorderTime = 3;
 
-    int32_t randomBitrate = *reinterpret_cast<int32_t *>(data);
+    int32_t randomBitrate = *reinterpret_cast<int32_t*>(data);
     MEDIA_LOGI("FuzzTest ScreenCaptureAudioBitrateFileNdkFuzzer randomBitrate: %{public}d ", randomBitrate);
     config.audioInfo.audioEncInfo.audioBitrate = randomBitrate;
 
     OH_RecorderInfo recorderInfo;
     const std::string screenCaptureRoot = "/data/test/media/";
-    int32_t outputFd = open((screenCaptureRoot + "screen_capture_fuzz_ndk_audiobitrate_file_01.mp4").c_str(),
-        O_RDWR | O_CREAT, 0777);
+    int32_t outputFd =
+        open((screenCaptureRoot + "screen_capture_fuzz_ndk_audiobitrate_file_01.mp4").c_str(), O_RDWR | O_CREAT, 0777);
     std::string fileUrl = "fd://" + to_string(outputFd);
-    recorderInfo.url = const_cast<char *>(fileUrl.c_str());
+    recorderInfo.url = const_cast<char*>(fileUrl.c_str());
     recorderInfo.fileFormat = OH_ContainerFormatType::CFT_MPEG_4;
     config.recorderInfo = recorderInfo;
 
@@ -117,7 +96,7 @@ bool ScreenCaptureAudioBitrateFileNdkFuzzer::FuzzScreenCaptureAudioBitrateFileNd
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureAudioBitrateFileNdk(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureAudioBitrateFileNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -132,7 +111,7 @@ bool FuzzTestScreenCaptureAudioBitrateFileNdk(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     MEDIA_LOGI("FuzzTest ScreenCaptureAudioBitrateFileNdkFuzzer start");
     MEDIA_LOGI("FuzzTest ScreenCaptureAudioBitrateFileNdkFuzzer data: %{public}d ", *data);

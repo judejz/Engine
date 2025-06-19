@@ -31,7 +31,7 @@ constexpr uint32_t TEST_NETID = 999;
 
 class TestMonitorCallback : public INetMonitorCallback {
 public:
-    inline void OnHandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string &urlRedirect) override
+    inline void OnHandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string& urlRedirect) override
     {
         (void)netDetectionState;
         (void)urlRedirect;

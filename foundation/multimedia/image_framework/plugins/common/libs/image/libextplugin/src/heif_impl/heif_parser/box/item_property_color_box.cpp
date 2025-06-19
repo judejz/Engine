@@ -16,7 +16,7 @@
 #include "box/item_property_color_box.h"
 
 namespace {
-    const uint8_t FILL_RANGE_FLAG_SHIFT = 7;
+const uint8_t FILL_RANGE_FLAG_SHIFT = 7;
 }
 
 namespace OHOS {
@@ -42,8 +42,8 @@ heif_error HeifColrBox::ParseContent(HeifStreamReader& reader)
         uint16_t transferCharacteristics = reader.Read16();
         uint16_t matrixCoefficients = reader.Read16();
         uint8_t fullRangeFlag = (reader.Read8() & 0x80) >> FILL_RANGE_FLAG_SHIFT;
-        colorProfile_ = std::make_shared<HeifNclxColorProfile>(colorPrimaries, transferCharacteristics,
-            matrixCoefficients, fullRangeFlag);
+        colorProfile_ = std::make_shared<HeifNclxColorProfile>(
+            colorPrimaries, transferCharacteristics, matrixCoefficients, fullRangeFlag);
     } else {
         return heif_error_invalid_color_profile;
     }

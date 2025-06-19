@@ -17,7 +17,7 @@
 
 namespace OHOS::ImagePlugin {
 extern "C" {
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     CommandOpt opt = Parse(argc, argv);
     if (opt.width > 0 && opt.height > 0) {
@@ -28,4 +28,4 @@ int main(int argc, char *argv[])
     return 0;
 }
 }
-}
+} // namespace OHOS::ImagePlugin

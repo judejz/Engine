@@ -25,8 +25,8 @@ namespace OHOS {
 namespace NetStack {
 namespace Ssl {
 
-const char *const SslConstant::SYSPRECAPATH = "/etc/security/certificates";
-const char *const SslConstant::USERINSTALLEDCAPATH = "/data/certificates/user_cacerts";
+const char* const SslConstant::SYSPRECAPATH = "/etc/security/certificates";
+const char* const SslConstant::USERINSTALLEDCAPATH = "/data/certificates/user_cacerts";
 const int SslConstant::UIDTRANSFORMDIVISOR = 200000;
 
 std::string GetUserInstalledCaPath()
@@ -38,15 +38,15 @@ std::string GetUserInstalledCaPath()
     return userInstalledCaPath.append("/").append(std::to_string(uid).c_str());
 }
 
-X509 *PemToX509(const uint8_t *pemCert, size_t pemSize)
+X509* PemToX509(const uint8_t* pemCert, size_t pemSize)
 {
-    BIO *bio = BIO_new_mem_buf(pemCert, pemSize);
+    BIO* bio = BIO_new_mem_buf(pemCert, pemSize);
     if (bio == nullptr) {
         NETSTACK_LOGE("Failed to create BIO of PEM\n");
         return nullptr;
     }
 
-    X509 *x509 = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr);
+    X509* x509 = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr);
     if (x509 == nullptr) {
         NETSTACK_LOGE("Failed to convert PEM to X509\n");
         BIO_free(bio);
@@ -59,15 +59,15 @@ X509 *PemToX509(const uint8_t *pemCert, size_t pemSize)
     return x509;
 }
 
-X509 *DerToX509(const uint8_t *derCert, size_t derSize)
+X509* DerToX509(const uint8_t* derCert, size_t derSize)
 {
-    BIO *bio = BIO_new_mem_buf(derCert, derSize);
+    BIO* bio = BIO_new_mem_buf(derCert, derSize);
     if (bio == nullptr) {
         NETSTACK_LOGE("Failed to create BIO of DER\n");
         return nullptr;
     }
 
-    X509 *x509 = d2i_X509_bio(bio, nullptr);
+    X509* x509 = d2i_X509_bio(bio, nullptr);
     if (x509 == nullptr) {
         NETSTACK_LOGE("Failed to convert DER to X509\n");
         BIO_free(bio);
@@ -80,9 +80,9 @@ X509 *DerToX509(const uint8_t *derCert, size_t derSize)
     return x509;
 }
 
-X509 *CertBlobToX509(const CertBlob *cert)
+X509* CertBlobToX509(const CertBlob* cert)
 {
-    X509 *x509 = nullptr;
+    X509* x509 = nullptr;
     do {
         if (cert == nullptr) {
             continue;
@@ -107,12 +107,12 @@ X509 *CertBlobToX509(const CertBlob *cert)
     return x509;
 }
 
-uint32_t VerifyCert(const CertBlob *cert)
+uint32_t VerifyCert(const CertBlob* cert)
 {
     uint32_t verifyResult = SSL_X509_V_ERR_UNSPECIFIED;
-    X509 *certX509 = nullptr;
-    X509_STORE *store = nullptr;
-    X509_STORE_CTX *ctx = nullptr;
+    X509* certX509 = nullptr;
+    X509_STORE* store = nullptr;
+    X509_STORE_CTX* ctx = nullptr;
     do {
         certX509 = CertBlobToX509(cert);
         if (certX509 == nullptr) {
@@ -138,7 +138,7 @@ uint32_t VerifyCert(const CertBlob *cert)
         if (verifyResult != VERIFY_RESULT_SUCCESS) {
             verifyResult = static_cast<uint32_t>(X509_STORE_CTX_get_error(ctx) + SSL_ERROR_CODE_BASE);
             NETSTACK_LOGE("failed to verify certificate: %{public}s (%{public}d)\n",
-                          X509_verify_cert_error_string(X509_STORE_CTX_get_error(ctx)), verifyResult);
+                X509_verify_cert_error_string(X509_STORE_CTX_get_error(ctx)), verifyResult);
             break;
         } else {
             verifyResult = X509_V_OK;
@@ -150,13 +150,13 @@ uint32_t VerifyCert(const CertBlob *cert)
     return verifyResult;
 }
 
-uint32_t VerifyCert(const CertBlob *cert, const CertBlob *caCert)
+uint32_t VerifyCert(const CertBlob* cert, const CertBlob* caCert)
 {
     uint32_t verifyResult = SSL_X509_V_ERR_UNSPECIFIED;
-    X509 *certX509 = nullptr;
-    X509 *caX509 = nullptr;
-    X509_STORE *store = nullptr;
-    X509_STORE_CTX *ctx = nullptr;
+    X509* certX509 = nullptr;
+    X509* caX509 = nullptr;
+    X509_STORE* store = nullptr;
+    X509_STORE_CTX* ctx = nullptr;
     do {
         certX509 = CertBlobToX509(cert);
         if (certX509 == nullptr) {
@@ -182,7 +182,7 @@ uint32_t VerifyCert(const CertBlob *cert, const CertBlob *caCert)
         if (verifyResult != VERIFY_RESULT_SUCCESS) {
             verifyResult = static_cast<uint32_t>(X509_STORE_CTX_get_error(ctx) + SSL_ERROR_CODE_BASE);
             NETSTACK_LOGE("failed to verify certificate: %{public}s (%{public}d)\n",
-                          X509_verify_cert_error_string(X509_STORE_CTX_get_error(ctx)), verifyResult);
+                X509_verify_cert_error_string(X509_STORE_CTX_get_error(ctx)), verifyResult);
             break;
         } else {
             verifyResult = X509_V_OK;
@@ -194,7 +194,7 @@ uint32_t VerifyCert(const CertBlob *cert, const CertBlob *caCert)
     return verifyResult;
 }
 
-void FreeResources(X509 **certX509, X509 **caX509, X509_STORE **store, X509_STORE_CTX **ctx)
+void FreeResources(X509** certX509, X509** caX509, X509_STORE** store, X509_STORE_CTX** ctx)
 {
     if (certX509 != nullptr) {
         if (*certX509 != nullptr) {

@@ -21,12 +21,12 @@
 #include "media_log.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "AVSharedMemoryIPC"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "AVSharedMemoryIPC" };
 }
 
 namespace OHOS {
 namespace Media {
-int32_t WriteAVSharedMemoryToParcel(const std::shared_ptr<AVSharedMemory> &memory, MessageParcel &parcel)
+int32_t WriteAVSharedMemoryToParcel(const std::shared_ptr<AVSharedMemory>& memory, MessageParcel& parcel)
 {
     std::shared_ptr<AVSharedMemoryBase> baseMem = std::static_pointer_cast<AVSharedMemoryBase>(memory);
     CHECK_AND_RETURN_RET_LOG(baseMem != nullptr, MSERR_INVALID_VAL, "memory is nullptr");
@@ -42,31 +42,31 @@ int32_t WriteAVSharedMemoryToParcel(const std::shared_ptr<AVSharedMemory> &memor
     return MSERR_OK;
 }
 
-std::shared_ptr<AVSharedMemory> ReadAVSharedMemoryFromParcel(MessageParcel &parcel)
+std::shared_ptr<AVSharedMemory> ReadAVSharedMemoryFromParcel(MessageParcel& parcel)
 {
-    int32_t fd  = parcel.ReadFileDescriptor();
+    int32_t fd = parcel.ReadFileDescriptor();
     int32_t size = parcel.ReadInt32();
     uint32_t flags = parcel.ReadUint32();
     std::string name = parcel.ReadString();
 
     std::shared_ptr<AVSharedMemory> memory = AVSharedMemoryBase::CreateFromRemote(fd, size, flags, name);
-    CHECK_AND_RETURN_RET_LOG(memory != nullptr && memory->GetBase() != nullptr, nullptr,
-        "create remote AVSharedMemoryBase failed");
+    CHECK_AND_RETURN_RET_LOG(
+        memory != nullptr && memory->GetBase() != nullptr, nullptr, "create remote AVSharedMemoryBase failed");
 
     (void)::close(fd);
     return memory;
 }
 
-std::shared_ptr<AVSharedMemory> ReadAVDataSrcMemoryFromParcel(MessageParcel &parcel)
+std::shared_ptr<AVSharedMemory> ReadAVDataSrcMemoryFromParcel(MessageParcel& parcel)
 {
-    int32_t fd  = parcel.ReadFileDescriptor();
+    int32_t fd = parcel.ReadFileDescriptor();
     int32_t size = parcel.ReadInt32();
     uint32_t flags = parcel.ReadUint32();
     std::string name = parcel.ReadString();
 
     std::shared_ptr<AVSharedMemory> memory = AVDataSrcMemory::CreateFromRemote(fd, size, flags, name);
-    CHECK_AND_RETURN_RET_LOG(memory != nullptr && memory->GetBase() != nullptr, nullptr,
-        "create remote AVDataSrcMemory failed");
+    CHECK_AND_RETURN_RET_LOG(
+        memory != nullptr && memory->GetBase() != nullptr, nullptr, "create remote AVDataSrcMemory failed");
 
     (void)::close(fd);
     return memory;

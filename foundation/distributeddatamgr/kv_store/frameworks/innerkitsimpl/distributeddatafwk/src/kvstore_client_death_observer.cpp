@@ -29,5 +29,5 @@ KvStoreClientDeathObserver::~KvStoreClientDeathObserver()
 {
     ZLOGI("destructor this client death observer");
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS

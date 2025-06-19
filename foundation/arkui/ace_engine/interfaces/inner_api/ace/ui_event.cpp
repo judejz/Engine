@@ -28,8 +28,7 @@ void UIEvent::UnregisterUIEventObserver(const std::shared_ptr<UIEventObserver>& 
     UIEventFunc::UnregisterUIEventObserver(observer);
 }
 
-void UIEvent::GetNodeProperty(
-    const std::string& pageUrl, std::unordered_map<std::string, std::string>& nodeProperties)
+void UIEvent::GetNodeProperty(const std::string& pageUrl, std::unordered_map<std::string, std::string>& nodeProperties)
 {
     UIEventFunc::GetNodeProperty(pageUrl, nodeProperties);
 }

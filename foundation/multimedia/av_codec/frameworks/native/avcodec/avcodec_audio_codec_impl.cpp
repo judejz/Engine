@@ -22,9 +22,9 @@
 #include "codec_server.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AVCodecAudioCodecImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AVCodecAudioCodecImpl" };
 constexpr int32_t DEFAULT_BUFFER_NUM = 4;
-constexpr const char *INPUT_BUFFER_QUEUE_NAME = "AVCodecAudioCodecImpl";
+constexpr const char* INPUT_BUFFER_QUEUE_NAME = "AVCodecAudioCodecImpl";
 const std::string_view ASYNC_HANDLE_INPUT = "OS_ACodecIn";
 const std::string_view ASYNC_OUTPUT_FRAME = "OS_ACodecOut";
 constexpr uint8_t LOGD_FREQUENCY = 5;
@@ -37,7 +37,7 @@ constexpr int64_t MILLISECONDS = 100;
 namespace OHOS {
 namespace MediaAVCodec {
 
-AudioCodecConsumerListener::AudioCodecConsumerListener(AVCodecAudioCodecImpl *impl)
+AudioCodecConsumerListener::AudioCodecConsumerListener(AVCodecAudioCodecImpl* impl)
 {
     impl_ = impl;
 }
@@ -47,15 +47,15 @@ void AudioCodecConsumerListener::OnBufferAvailable()
     impl_->Notify();
 }
 
-int32_t AVCodecAudioCodecImpl::Init(AVCodecType type, bool isMimeType, const std::string &name)
+int32_t AVCodecAudioCodecImpl::Init(AVCodecType type, bool isMimeType, const std::string& name)
 {
     AVCODEC_SYNC_TRACE;
     Format format;
     codecService_ = CodecServer::Create();
     CHECK_AND_RETURN_RET_LOG(codecService_ != nullptr, AVCS_ERR_UNKNOWN, "failed to create codec service");
 
-    implBufferQueue_ = Media::AVBufferQueue::Create(DEFAULT_BUFFER_NUM, Media::MemoryType::SHARED_MEMORY,
-        INPUT_BUFFER_QUEUE_NAME);
+    implBufferQueue_ =
+        Media::AVBufferQueue::Create(DEFAULT_BUFFER_NUM, Media::MemoryType::SHARED_MEMORY, INPUT_BUFFER_QUEUE_NAME);
 
     inputTask_ = std::make_unique<TaskThread>(ASYNC_HANDLE_INPUT);
     outputTask_ = std::make_unique<TaskThread>(ASYNC_OUTPUT_FRAME);
@@ -74,11 +74,11 @@ AVCodecAudioCodecImpl::~AVCodecAudioCodecImpl()
     AVCODEC_LOGD("AVCodecAudioCodecImpl:0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int32_t AVCodecAudioCodecImpl::Configure(const Format &format)
+int32_t AVCodecAudioCodecImpl::Configure(const Format& format)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(codecService_ != nullptr, AVCS_ERR_INVALID_STATE, "service died");
-    auto meta = const_cast<Format &>(format).GetMeta();
+    auto meta = const_cast<Format&>(format).GetMeta();
     inputBufferSize_ = 0;
     return codecService_->Configure(meta);
 }
@@ -91,8 +91,7 @@ int32_t AVCodecAudioCodecImpl::Prepare()
     implProducer_ = implBufferQueue_->GetProducer();
     codecService_->SetOutputBufferQueue(implProducer_);
     int32_t ret = codecService_->Prepare();
-    CHECK_AND_RETURN_RET_LOG_LIMIT(ret != AVCS_ERR_TRY_AGAIN, AVCS_ERR_OK,
-        LOGD_FREQUENCY, "no need prepare");
+    CHECK_AND_RETURN_RET_LOG_LIMIT(ret != AVCS_ERR_TRY_AGAIN, AVCS_ERR_OK, LOGD_FREQUENCY, "no need prepare");
     CHECK_AND_RETURN_RET_LOG(ret == 0, AVCS_ERR_INVALID_STATE, "prepare fail, ret:%{public}d", ret);
 
     implConsumer_ = implBufferQueue_->GetConsumer();
@@ -187,15 +186,13 @@ int32_t AVCodecAudioCodecImpl::QueueInputBuffer(uint32_t index)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(codecService_ != nullptr, AVCS_ERR_INVALID_STATE, "service died");
-    CHECK_AND_RETURN_RET_LOG(mediaCodecProducer_ != nullptr, AVCS_ERR_INVALID_STATE,
-                             "mediaCodecProducer_ is nullptr");
+    CHECK_AND_RETURN_RET_LOG(mediaCodecProducer_ != nullptr, AVCS_ERR_INVALID_STATE, "mediaCodecProducer_ is nullptr");
     CHECK_AND_RETURN_RET_LOG(codecService_->CheckRunning(), AVCS_ERR_INVALID_STATE, "CheckRunning is not running");
     std::shared_ptr<AVBuffer> buffer;
     {
         std::unique_lock lock(inputMutex_);
         auto it = inputBufferObjMap_.find(index);
-        CHECK_AND_RETURN_RET_LOG(it != inputBufferObjMap_.end(), AVCS_ERR_INVALID_VAL,
-            "Index does not exist");
+        CHECK_AND_RETURN_RET_LOG(it != inputBufferObjMap_.end(), AVCS_ERR_INVALID_VAL, "Index does not exist");
         buffer = it->second;
         inputBufferObjMap_.erase(index);
     }
@@ -213,16 +210,16 @@ int32_t AVCodecAudioCodecImpl::QueueInputBuffer(uint32_t index)
 }
 
 #ifdef SUPPORT_DRM
-int32_t AVCodecAudioCodecImpl::SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-    const bool svpFlag)
+int32_t AVCodecAudioCodecImpl::SetAudioDecryptionConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(codecService_ != nullptr, AVCS_ERR_INVALID_STATE, "service died");
     return codecService_->SetAudioDecryptionConfig(keySession, svpFlag);
 }
 #else
-int32_t AVCodecAudioCodecImpl::SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-    const bool svpFlag)
+int32_t AVCodecAudioCodecImpl::SetAudioDecryptionConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
     (void)keySession;
     (void)svpFlag;
@@ -230,7 +227,7 @@ int32_t AVCodecAudioCodecImpl::SetAudioDecryptionConfig(const sptr<DrmStandard::
 }
 #endif
 
-int32_t AVCodecAudioCodecImpl::GetOutputFormat(Format &format)
+int32_t AVCodecAudioCodecImpl::GetOutputFormat(Format& format)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(codecService_ != nullptr, AVCS_ERR_INVALID_STATE, "service died");
@@ -249,8 +246,7 @@ int32_t AVCodecAudioCodecImpl::ReleaseOutputBuffer(uint32_t index)
     {
         std::unique_lock lock(outputMutex_);
         auto it = outputBufferObjMap_.find(index);
-        CHECK_AND_RETURN_RET_LOG(it != outputBufferObjMap_.end(), AVCS_ERR_INVALID_VAL,
-            "Index does not exist");
+        CHECK_AND_RETURN_RET_LOG(it != outputBufferObjMap_.end(), AVCS_ERR_INVALID_VAL, "Index does not exist");
         buffer = it->second;
         outputBufferObjMap_.erase(index);
     }
@@ -259,21 +255,21 @@ int32_t AVCodecAudioCodecImpl::ReleaseOutputBuffer(uint32_t index)
         AVCODEC_LOGI("EOS detected, QueueInputBuffer set eos status.");
         codecService_->NotifyEos();
     }
-    
+
     Media::Status ret = implConsumer_->ReleaseBuffer(buffer);
     return StatusToAVCodecServiceErrCode(ret);
 }
 
-int32_t AVCodecAudioCodecImpl::SetParameter(const Format &format)
+int32_t AVCodecAudioCodecImpl::SetParameter(const Format& format)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(codecService_ != nullptr, AVCS_ERR_INVALID_STATE, "service died");
-    auto meta = const_cast<Format &>(format).GetMeta();
+    auto meta = const_cast<Format&>(format).GetMeta();
     inputBufferSize_ = 0;
     return codecService_->SetParameter(meta);
 }
 
-int32_t AVCodecAudioCodecImpl::SetCallback(const std::shared_ptr<MediaCodecCallback> &callback)
+int32_t AVCodecAudioCodecImpl::SetCallback(const std::shared_ptr<MediaCodecCallback>& callback)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(codecService_ != nullptr, AVCS_ERR_INVALID_STATE, "service died");
@@ -286,8 +282,8 @@ int32_t AVCodecAudioCodecImpl::SetCallback(const std::shared_ptr<MediaCodecCallb
 void AVCodecAudioCodecImpl::Notify()
 {
     bufferConsumerAvailableCount_++;
-	// The medicCodec has filled the buffer with the output data in this producer.
-	// Notify the ProduceInputBuffer thread that it can continue fetching data from the user.
+    // The medicCodec has filled the buffer with the output data in this producer.
+    // Notify the ProduceInputBuffer thread that it can continue fetching data from the user.
     inputCondition_.notify_one();
     outputCondition_.notify_one();
 }
@@ -303,8 +299,8 @@ int32_t AVCodecAudioCodecImpl::GetInputBufferSize()
     CHECK_AND_RETURN_RET_LOG(bufferConfig != nullptr, capacity, "bufferConfig is nullptr");
     int32_t ret = codecService_->GetOutputFormat(bufferConfig);
     CHECK_AND_RETURN_RET_LOG(ret == 0, capacity, "GetOutputFormat fail");
-    CHECK_AND_RETURN_RET_LOG(bufferConfig->Get<Media::Tag::AUDIO_MAX_INPUT_SIZE>(capacity), capacity,
-                             "get max input buffer size fail");
+    CHECK_AND_RETURN_RET_LOG(
+        bufferConfig->Get<Media::Tag::AUDIO_MAX_INPUT_SIZE>(capacity), capacity, "get max input buffer size fail");
     inputBufferSize_ = capacity;
     return capacity;
 }
@@ -341,7 +337,7 @@ void AVCodecAudioCodecImpl::ProduceInputBuffer()
     }
 
     inputCondition_.wait_for(lock2, std::chrono::milliseconds(MILLISECONDS),
-                             [this] { return ((mediaCodecProducer_->GetQueueSize() > 0) || !isRunning_); });
+        [this] { return ((mediaCodecProducer_->GetQueueSize() > 0) || !isRunning_); });
     AVCODEC_LOGD_LIMIT(LOGD_FREQUENCY, "produceInputBuffer exit");
 }
 
@@ -370,8 +366,8 @@ void AVCodecAudioCodecImpl::ConsumerOutputBuffer()
         inputCondition_.notify_all();
     }
     std::unique_lock lock2(outputMutex_2);
-    outputCondition_.wait_for(lock2, std::chrono::milliseconds(MILLISECONDS),
-                              [this] { return ((!inputIndexQueue.empty()) || !isRunning_); });
+    outputCondition_.wait_for(
+        lock2, std::chrono::milliseconds(MILLISECONDS), [this] { return ((!inputIndexQueue.empty()) || !isRunning_); });
     AVCODEC_LOGD_LIMIT(LOGD_FREQUENCY, "ConsumerOutputBuffer exit");
 }
 
@@ -386,7 +382,7 @@ void AVCodecAudioCodecImpl::ClearCache()
 
 void AVCodecAudioCodecImpl::ReturnInputBuffer()
 {
-    for (const auto &inputMap : inputBufferObjMap_) {
+    for (const auto& inputMap : inputBufferObjMap_) {
         mediaCodecProducer_->PushBuffer(inputMap.second, false);
     }
     inputBufferObjMap_.clear();
@@ -463,7 +459,7 @@ void AVCodecAudioCodecImpl::PauseTask()
     }
 }
 
-AVCodecAudioCodecImpl::AVCodecInnerCallback::AVCodecInnerCallback(AVCodecAudioCodecImpl *impl) : impl_(impl) {}
+AVCodecAudioCodecImpl::AVCodecInnerCallback::AVCodecInnerCallback(AVCodecAudioCodecImpl* impl) : impl_(impl) {}
 
 void AVCodecAudioCodecImpl::AVCodecInnerCallback::OnError(AVCodecErrorType errorType, int32_t errorCode)
 {
@@ -472,22 +468,22 @@ void AVCodecAudioCodecImpl::AVCodecInnerCallback::OnError(AVCodecErrorType error
     }
 }
 
-void AVCodecAudioCodecImpl::AVCodecInnerCallback::OnOutputFormatChanged(const Format &format)
+void AVCodecAudioCodecImpl::AVCodecInnerCallback::OnOutputFormatChanged(const Format& format)
 {
     if (impl_->callback_) {
         impl_->callback_->OnOutputFormatChanged(format);
     }
 }
 
-void AVCodecAudioCodecImpl::AVCodecInnerCallback::OnInputBufferAvailable(uint32_t index,
-                                                                         std::shared_ptr<AVBuffer> buffer)
+void AVCodecAudioCodecImpl::AVCodecInnerCallback::OnInputBufferAvailable(
+    uint32_t index, std::shared_ptr<AVBuffer> buffer)
 {
     (void)index;
     (void)buffer;
 }
 
-void AVCodecAudioCodecImpl::AVCodecInnerCallback::OnOutputBufferAvailable(uint32_t index,
-                                                                          std::shared_ptr<AVBuffer> buffer)
+void AVCodecAudioCodecImpl::AVCodecInnerCallback::OnOutputBufferAvailable(
+    uint32_t index, std::shared_ptr<AVBuffer> buffer)
 {
     if (impl_->callback_) {
         Media::Status ret = impl_->implConsumer_->AcquireBuffer(buffer);

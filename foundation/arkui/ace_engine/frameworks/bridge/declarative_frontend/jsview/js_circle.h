@@ -23,10 +23,11 @@ namespace OHOS::Ace::Framework {
 
 class JSCircle : public JSShapeAbstract {
     DECLARE_ACE_TYPE(JSCircle, JSShapeAbstract);
+
 public:
     static void JSBind(BindingTarget globalObj);
     static void Create(const JSCallbackInfo& info);
-    
+
     static void ConstructorCallback(const JSCallbackInfo& info);
     static void DestructorCallback(JSCircle* obj);
 };

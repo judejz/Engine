@@ -36,17 +36,17 @@ public:
 
     std::vector<Reference> GetReferencesFrom(heif_item_id itemId) const;
 
-    void AddReferences(heif_item_id from_id, uint32_t type, const std::vector<heif_item_id> &to_ids);
+    void AddReferences(heif_item_id from_id, uint32_t type, const std::vector<heif_item_id>& to_ids);
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+    heif_error ParseContent(HeifStreamReader& reader) override;
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+    heif_error Write(HeifStreamWriter& writer) const override;
 
     void InferFullBoxVersion() override;
 
 private:
-    void ParseItemRef(HeifStreamReader &reader, Reference& ref);
+    void ParseItemRef(HeifStreamReader& reader, Reference& ref);
 
     std::vector<Reference> references_;
 };

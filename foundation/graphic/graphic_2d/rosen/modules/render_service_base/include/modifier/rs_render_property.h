@@ -63,9 +63,7 @@ public:
         UpdatePropertyUnit(type);
     }
 
-    virtual void Dump(std::string& out) const
-    {
-    }
+    virtual void Dump(std::string& out) const {}
 
     static bool Marshalling(Parcel& parcel, const std::shared_ptr<RSRenderPropertyBase>& val);
     [[nodiscard]] static bool Unmarshalling(Parcel& parcel, std::shared_ptr<RSRenderPropertyBase>& val);
@@ -204,9 +202,7 @@ public:
         return stagingValue_;
     }
 
-    void Dump(std::string& out) const override
-    {
-    }
+    void Dump(std::string& out) const override {}
 
     void SetUpdateUIPropertyFunc(
         const std::function<void(const std::shared_ptr<RSRenderPropertyBase>&)>& updateUIPropertyFunc)
@@ -234,8 +230,8 @@ public:
     RSRenderAnimatableProperty(const T& value, const PropertyId& id, const RSRenderPropertyType type)
         : RSRenderProperty<T>(value, id), type_(type)
     {}
-    RSRenderAnimatableProperty(const T& value, const PropertyId& id,
-        const RSRenderPropertyType type, const RSPropertyUnit unit)
+    RSRenderAnimatableProperty(
+        const T& value, const PropertyId& id, const RSRenderPropertyType type, const RSPropertyUnit unit)
         : RSRenderProperty<T>(value, id), type_(type), unit_(unit)
     {}
     virtual ~RSRenderAnimatableProperty() = default;

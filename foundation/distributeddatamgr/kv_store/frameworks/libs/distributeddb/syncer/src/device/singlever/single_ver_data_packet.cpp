@@ -25,28 +25,28 @@
 namespace DistributedDB {
 DataRequestPacket::~DataRequestPacket()
 {
-    for (auto &entry : data_) {
+    for (auto& entry : data_) {
         delete entry;
         entry = nullptr;
     }
 }
 
-void DataRequestPacket::SetData(std::vector<SendDataItem> &data)
+void DataRequestPacket::SetData(std::vector<SendDataItem>& data)
 {
     data_ = std::move(data);
 }
 
-const std::vector<SendDataItem> &DataRequestPacket::GetData() const
+const std::vector<SendDataItem>& DataRequestPacket::GetData() const
 {
     return data_;
 }
 
-void DataRequestPacket::SetCompressData(std::vector<uint8_t> &compressData)
+void DataRequestPacket::SetCompressData(std::vector<uint8_t>& compressData)
 {
     compressData_ = std::move(compressData);
 }
 
-const std::vector<uint8_t> &DataRequestPacket::GetCompressData() const
+const std::vector<uint8_t>& DataRequestPacket::GetCompressData() const
 {
     return compressData_;
 }
@@ -121,12 +121,12 @@ uint32_t DataRequestPacket::GetVersion() const
     return version_;
 }
 
-void DataRequestPacket::SetReserved(std::vector<uint64_t> &reserved)
+void DataRequestPacket::SetReserved(std::vector<uint64_t>& reserved)
 {
     reserved_ = std::move(reserved);
 }
 
-void DataRequestPacket::SetReserved(std::vector<uint64_t> &&reserved)
+void DataRequestPacket::SetReserved(std::vector<uint64_t>&& reserved)
 {
     reserved_ = reserved;
 }
@@ -154,13 +154,13 @@ uint32_t DataRequestPacket::CalculateLen(uint32_t messageId) const
     if (totalLen == 0) {
         return 0;
     }
-    totalLen += Parcel::GetUInt64Len(); // endWaterMark
-    totalLen += Parcel::GetUInt64Len(); // localWaterMark
-    totalLen += Parcel::GetUInt64Len(); // peerWaterMark
-    totalLen += Parcel::GetIntLen(); // sendCode
-    totalLen += Parcel::GetIntLen(); // mode
-    totalLen += Parcel::GetUInt32Len(); // sessionId
-    totalLen += Parcel::GetUInt32Len(); // version
+    totalLen += Parcel::GetUInt64Len();                    // endWaterMark
+    totalLen += Parcel::GetUInt64Len();                    // localWaterMark
+    totalLen += Parcel::GetUInt64Len();                    // peerWaterMark
+    totalLen += Parcel::GetIntLen();                       // sendCode
+    totalLen += Parcel::GetIntLen();                       // mode
+    totalLen += Parcel::GetUInt32Len();                    // sessionId
+    totalLen += Parcel::GetUInt32Len();                    // version
     totalLen += Parcel::GetVectorLen<uint64_t>(reserved_); // reserved
 
     if (version_ > SOFTWARE_VERSION_RELEASE_2_0) {
@@ -184,7 +184,7 @@ uint32_t DataRequestPacket::CalculateLen(uint32_t messageId) const
 
     if (version_ > SOFTWARE_VERSION_RELEASE_2_0 && IsExtraConditionData()) {
         totalLen += Parcel::GetUInt32Len(); // extraCondition size
-        for (const auto &entry : extraConditions_) {
+        for (const auto& entry : extraConditions_) {
             totalLen += Parcel::GetStringLen(entry.first);
             totalLen += Parcel::GetStringLen(entry.second);
         }
@@ -192,10 +192,10 @@ uint32_t DataRequestPacket::CalculateLen(uint32_t messageId) const
     }
     if (version_ >= SOFTWARE_VERSION_RELEASE_9_0) {
         totalLen += Parcel::GetUInt64Len(); // schemaVersion
-        totalLen += Parcel::GetInt64Len(); // systemTimeOffset
-        totalLen += Parcel::GetInt64Len(); // senderTimeOffset
-        totalLen += Parcel::GetIntLen();   // security label
-        totalLen += Parcel::GetIntLen();   // security flag
+        totalLen += Parcel::GetInt64Len();  // systemTimeOffset
+        totalLen += Parcel::GetInt64Len();  // senderTimeOffset
+        totalLen += Parcel::GetIntLen();    // security label
+        totalLen += Parcel::GetIntLen();    // security flag
     }
     if (totalLen > INT32_MAX) {
         return 0;
@@ -267,7 +267,7 @@ void DataRequestPacket::SetWaterMark(WaterMark localMark, WaterMark peerMark, Wa
     deletedWatermark_ = deletedWatermark;
 }
 
-void DataRequestPacket::SetQuery(const QuerySyncObject &query)
+void DataRequestPacket::SetQuery(const QuerySyncObject& query)
 {
     query_ = query;
 }
@@ -277,7 +277,7 @@ QuerySyncObject DataRequestPacket::GetQuery() const
     return query_;
 }
 
-void DataRequestPacket::SetQueryId(const std::string &queryId)
+void DataRequestPacket::SetQueryId(const std::string& queryId)
 {
     queryId_ = queryId;
 }
@@ -297,7 +297,7 @@ WaterMark DataRequestPacket::GetDeletedWaterMark() const
     return deletedWatermark_;
 }
 
-void DataRequestPacket::SetExtraConditions(const std::map<std::string, std::string> &extraConditions)
+void DataRequestPacket::SetExtraConditions(const std::map<std::string, std::string>& extraConditions)
 {
     extraConditions_ = extraConditions;
     flag_ |= IS_CONDITION_DATA;
@@ -343,7 +343,7 @@ int64_t DataRequestPacket::GetSenderTimeOffset() const
     return senderTimeOffset_;
 }
 
-void DataRequestPacket::SetSecurityOption(const SecurityOption &option)
+void DataRequestPacket::SetSecurityOption(const SecurityOption& option)
 {
     securityOption_ = option;
 }
@@ -383,7 +383,7 @@ uint32_t DataAckPacket::GetVersion() const
     return version_;
 }
 
-void DataAckPacket::SetReserved(std::vector<uint64_t> &reserved)
+void DataAckPacket::SetReserved(std::vector<uint64_t>& reserved)
 {
     reserved_ = std::move(reserved);
 }
@@ -415,9 +415,9 @@ bool DataAckPacket::IsPacketIdValid(uint64_t packetId)
 
 uint32_t DataAckPacket::CalculateLen() const
 {
-    uint64_t len = Parcel::GetUInt64Len(); // ackWaterMark
-    len += Parcel::GetIntLen(); // recvCode
-    len += Parcel::GetUInt32Len(); // version
+    uint64_t len = Parcel::GetUInt64Len();            // ackWaterMark
+    len += Parcel::GetIntLen();                       // recvCode
+    len += Parcel::GetUInt32Len();                    // version
     len += Parcel::GetVectorLen<uint64_t>(reserved_); // reserved
 
     len = Parcel::GetEightByteAlign(len);
@@ -455,7 +455,7 @@ uint32_t ControlRequestPacket::GetFlag() const
     return flag_;
 }
 
-void ControlRequestPacket::SetQuery(const QuerySyncObject &query)
+void ControlRequestPacket::SetQuery(const QuerySyncObject& query)
 {
     (void)query;
 }
@@ -463,9 +463,9 @@ void ControlRequestPacket::SetQuery(const QuerySyncObject &query)
 uint32_t ControlRequestPacket::CalculateLen() const
 {
     uint64_t len = Parcel::GetUInt32Len(); // version_
-    len += Parcel::GetIntLen(); // sendCode_
-    len += Parcel::GetUInt32Len(); // controlCmdType_
-    len += Parcel::GetUInt32Len(); // flag
+    len += Parcel::GetIntLen();            // sendCode_
+    len += Parcel::GetUInt32Len();         // controlCmdType_
+    len += Parcel::GetUInt32Len();         // flag
 
     len = Parcel::GetEightByteAlign(len);
     if (len > INT32_MAX) {
@@ -474,7 +474,7 @@ uint32_t ControlRequestPacket::CalculateLen() const
     return len;
 }
 
-void SubscribeRequest::SetQuery(const QuerySyncObject &query)
+void SubscribeRequest::SetQuery(const QuerySyncObject& query)
 {
     query_ = query;
 }
@@ -535,9 +535,9 @@ uint32_t ControlAckPacket::GetFlag() const
 uint32_t ControlAckPacket::CalculateLen() const
 {
     uint64_t len = Parcel::GetUInt32Len(); // version_
-    len += Parcel::GetIntLen(); // recvCode_
-    len += Parcel::GetUInt32Len(); // controlCmdType_
-    len += Parcel::GetUInt32Len(); // flag
+    len += Parcel::GetIntLen();            // recvCode_
+    len += Parcel::GetUInt32Len();         // controlCmdType_
+    len += Parcel::GetUInt32Len();         // flag
     len = Parcel::GetEightByteAlign(len);
     if (len > INT32_MAX) {
         return 0;

@@ -28,12 +28,10 @@ namespace TextEngine {
 
 class MyAnySpan : public AnySpan {
 public:
-    MyAnySpan(double width, double height,
-              AnySpanAlignment align = AnySpanAlignment::ABOVE_BASELINE,
-              TextBaseline baseline = TextBaseline::ALPHABETIC
-              ): width_(width), height_(height), align_(align), baseline_(baseline), offset_(0.0), color_(COLOR_GRAY)
-    {
-    }
+    MyAnySpan(double width, double height, AnySpanAlignment align = AnySpanAlignment::ABOVE_BASELINE,
+        TextBaseline baseline = TextBaseline::ALPHABETIC)
+        : width_(width), height_(height), align_(align), baseline_(baseline), offset_(0.0), color_(COLOR_GRAY)
+    {}
 
     ~MyAnySpan() = default;
 
@@ -62,7 +60,7 @@ public:
         return offset_;
     }
 
-    void Paint(TexgineCanvas &canvas, double offsetx, double offsety) override
+    void Paint(TexgineCanvas& canvas, double offsetx, double offsety) override
     {
         TexginePaint paint;
         paint.SetColor(color_);

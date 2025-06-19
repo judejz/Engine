@@ -44,14 +44,14 @@ protected:
     VideoProcessing_ErrorCode SetParameter(const OHOS::Media::Format& parameter) final;
     VideoProcessing_ErrorCode GetParameter(OHOS::Media::Format& parameter) final;
     VideoProcessing_ErrorCode SetProducerSurface(const OHNativeWindow& window, BufferRequestConfig& requestCfg) final;
-    VideoProcessing_ErrorCode Process(const sptr<SurfaceBuffer>& sourceImage,
-        sptr<SurfaceBuffer>& destinationImage) final;
+    VideoProcessing_ErrorCode Process(
+        const sptr<SurfaceBuffer>& sourceImage, sptr<SurfaceBuffer>& destinationImage) final;
     void UpdateRequestCfg(const sptr<SurfaceBuffer>& consumerBuffer, BufferRequestConfig& requestCfg) final;
 
 private:
     int NDKLevelToInner(int level) const;
 
-    DetailEnhancer detailEnhancer_{};
+    DetailEnhancer detailEnhancer_ {};
 };
 } // namespace VideoProcessingEngine
 } // namespace Media

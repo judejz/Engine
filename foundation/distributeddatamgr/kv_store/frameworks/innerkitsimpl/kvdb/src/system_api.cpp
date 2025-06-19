@@ -24,15 +24,11 @@ namespace OHOS::DistributedKv {
 using Label = DistributedDB::SecurityLabel;
 using Flag = DistributedDB::SecurityFlag;
 using SecurityLabel = OHOS::FileManagement::ModuleSecurityLabel::SecurityLabel;
-SystemApi::SystemApi()
-{
-}
+SystemApi::SystemApi() {}
 
-SystemApi::~SystemApi()
-{
-}
+SystemApi::~SystemApi() {}
 
-SystemApi::DBStatus SystemApi::RegOnAccessControlledEvent(const AccessEventHanle &callback)
+SystemApi::DBStatus SystemApi::RegOnAccessControlledEvent(const AccessEventHanle& callback)
 {
     return DBStatus::NOT_SUPPORT;
 }
@@ -42,7 +38,7 @@ bool SystemApi::IsAccessControlled() const
     return false;
 }
 
-SystemApi::DBStatus SystemApi::SetSecurityOption(const std::string &filePath, const DBOption &option)
+SystemApi::DBStatus SystemApi::SetSecurityOption(const std::string& filePath, const DBOption& option)
 {
     if (filePath.empty() || option.securityLabel < Label::NOT_SET || option.securityLabel > Label::S4) {
         return DBStatus::INVALID_ARGS;
@@ -73,7 +69,7 @@ SystemApi::DBStatus SystemApi::SetSecurityOption(const std::string &filePath, co
     return DBStatus::OK;
 }
 
-SystemApi::DBStatus SystemApi::GetSecurityOption(const std::string &filePath, DBOption &option) const
+SystemApi::DBStatus SystemApi::GetSecurityOption(const std::string& filePath, DBOption& option) const
 {
     if (filePath.empty()) {
         return DBStatus::INVALID_ARGS;
@@ -86,20 +82,20 @@ SystemApi::DBStatus SystemApi::GetSecurityOption(const std::string &filePath, DB
     }
 
     if (access(filePath.c_str(), F_OK) != 0) {
-        option = {Label::NOT_SET, Flag::ECE};
+        option = { Label::NOT_SET, Flag::ECE };
         return DBStatus::OK;
     }
 
     std::string value = SecurityLabel::GetSecurityLabel(filePath);
     if (!std::regex_match(value, std::regex("s([01234])"))) {
-        option = {Label::NOT_SET, Flag::ECE};
+        option = { Label::NOT_SET, Flag::ECE };
         return DBStatus::OK;
     }
-    option = { (value[1] - '0') + 1, value[1] == '3' ? Flag::SECE : Flag::ECE};
+    option = { (value[1] - '0') + 1, value[1] == '3' ? Flag::SECE : Flag::ECE };
     return DBStatus::OK;
 }
 
-bool SystemApi::CheckDeviceSecurityAbility(const std::string &devId, const DBOption &option) const
+bool SystemApi::CheckDeviceSecurityAbility(const std::string& devId, const DBOption& option) const
 {
     return false;
 }

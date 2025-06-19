@@ -173,8 +173,8 @@ RefPtr<FrameNode> GetLastPage()
     return pageNode;
 }
 
-void ShowPreviewBgDisappearAnimationProc(const RefPtr<RenderContext>& previewRenderContext,
-    const RefPtr<MenuTheme>& menuTheme, bool isShowHoverImage)
+void ShowPreviewBgDisappearAnimationProc(
+    const RefPtr<RenderContext>& previewRenderContext, const RefPtr<MenuTheme>& menuTheme, bool isShowHoverImage)
 {
     auto shadow = previewRenderContext->GetBackShadow();
     if (!shadow.has_value()) {
@@ -201,8 +201,8 @@ void ShowPreviewBgDisappearAnimationProc(const RefPtr<RenderContext>& previewRen
     });
 }
 
-void UpdateHoverImagePreviewOpacityAnimation(const RefPtr<MenuTheme>& menuTheme,
-    const RefPtr<MenuPattern>& menuPattern, RefPtr<FrameNode>& previewChild)
+void UpdateHoverImagePreviewOpacityAnimation(
+    const RefPtr<MenuTheme>& menuTheme, const RefPtr<MenuPattern>& menuPattern, RefPtr<FrameNode>& previewChild)
 {
     CHECK_NULL_VOID(menuPattern);
     CHECK_NULL_VOID(menuPattern->GetIsShowHoverImage());
@@ -218,15 +218,14 @@ void UpdateHoverImagePreviewOpacityAnimation(const RefPtr<MenuTheme>& menuTheme,
     AnimationOption option;
     option.SetDuration(menuTheme->GetHoverImagePreviewDisAppearDuration());
     option.SetCurve(Curves::FRICTION);
-    AnimationUtils::Animate(
-        option, [previewRenderContext]() {
-            CHECK_NULL_VOID(previewRenderContext);
-            previewRenderContext->UpdateOpacity(0.0);
-        });
+    AnimationUtils::Animate(option, [previewRenderContext]() {
+        CHECK_NULL_VOID(previewRenderContext);
+        previewRenderContext->UpdateOpacity(0.0);
+    });
 }
 
-void ShowPreviewDisappearAnimationProc(const RefPtr<MenuWrapperPattern>& menuWrapperPattern,
-    RefPtr<FrameNode>& previewChild)
+void ShowPreviewDisappearAnimationProc(
+    const RefPtr<MenuWrapperPattern>& menuWrapperPattern, RefPtr<FrameNode>& previewChild)
 {
     CHECK_NULL_VOID(menuWrapperPattern);
     CHECK_NULL_VOID(previewChild);
@@ -268,8 +267,7 @@ void ShowPreviewDisappearAnimationProc(const RefPtr<MenuWrapperPattern>& menuWra
     ShowPreviewBgDisappearAnimationProc(previewRenderContext, menuTheme, menuWrapperPattern->GetIsShowHoverImage());
 
     CHECK_NULL_VOID(!menuPattern->GetIsShowHoverImage());
-    AnimationUtils::Animate(scaleOption,
-        [previewRenderContext, previewPosition, previewScale]() {
+    AnimationUtils::Animate(scaleOption, [previewRenderContext, previewPosition, previewScale]() {
         CHECK_NULL_VOID(previewRenderContext);
         previewRenderContext->UpdatePosition(
             OffsetT<Dimension>(Dimension(previewPosition.GetX()), Dimension(previewPosition.GetY())));
@@ -277,17 +275,17 @@ void ShowPreviewDisappearAnimationProc(const RefPtr<MenuWrapperPattern>& menuWra
     });
 }
 
-void UpdatePreivewVisibleAreaWhenDisappear(const RefPtr<FrameNode>& hoverImageStackNode,
-    const RefPtr<FrameNode>& previewNode)
+void UpdatePreivewVisibleAreaWhenDisappear(
+    const RefPtr<FrameNode>& hoverImageStackNode, const RefPtr<FrameNode>& previewNode)
 {
     auto previewPattern = previewNode->GetPattern<MenuPreviewPattern>();
     CHECK_NULL_VOID(previewPattern);
 
     // reverse
-    auto clipStartValue = previewPattern->GetIsWidthDistLarger() ?
-        previewPattern->GetCustomPreviewAfterScaleWidth() : previewPattern->GetCustomPreviewAfterScaleHeight();
-    auto clipEndValue = previewPattern->GetIsWidthDistLarger() ? previewPattern->GetHoverImageAfterScaleWidth() :
-        previewPattern->GetHoverImageAfterScaleHeight();
+    auto clipStartValue = previewPattern->GetIsWidthDistLarger() ? previewPattern->GetCustomPreviewAfterScaleWidth()
+                                                                 : previewPattern->GetCustomPreviewAfterScaleHeight();
+    auto clipEndValue = previewPattern->GetIsWidthDistLarger() ? previewPattern->GetHoverImageAfterScaleWidth()
+                                                               : previewPattern->GetHoverImageAfterScaleHeight();
 
     hoverImageStackNode->CreateAnimatablePropertyFloat(HOVER_IMAGE_CLIP_DISAPPEAR_PROPERTY_NAME, 0,
         [weak = AceType::WeakClaim(AceType::RawPtr(hoverImageStackNode)),
@@ -322,8 +320,8 @@ void UpdatePreivewVisibleAreaWhenDisappear(const RefPtr<FrameNode>& hoverImageSt
                 currentHeight = value;
             }
             auto imageOffset = previewPattern->GetHoverImageAfterScaleOffset();
-            clipContext->ClipWithRect(RectF(OffsetF(rate * imageOffset.GetX(), rate * imageOffset.GetY()),
-                SizeF(currentWidth, currentHeight)));
+            clipContext->ClipWithRect(RectF(
+                OffsetF(rate * imageOffset.GetX(), rate * imageOffset.GetY()), SizeF(currentWidth, currentHeight)));
         });
     AnimationOption option;
     option.SetCurve(CUSTOM_PREVIEW_ANIMATION_CURVE);
@@ -333,8 +331,8 @@ void UpdatePreivewVisibleAreaWhenDisappear(const RefPtr<FrameNode>& hoverImageSt
     });
 }
 
-void UpdateHoverImageDisappearScaleAndPosition(const RefPtr<MenuWrapperPattern>& menuWrapperPattern,
-    const RefPtr<MenuPreviewPattern>& previewPattern)
+void UpdateHoverImageDisappearScaleAndPosition(
+    const RefPtr<MenuWrapperPattern>& menuWrapperPattern, const RefPtr<MenuPreviewPattern>& previewPattern)
 {
     CHECK_NULL_VOID(menuWrapperPattern);
     CHECK_NULL_VOID(menuWrapperPattern->GetIsShowHoverImage());
@@ -367,15 +365,14 @@ void UpdateHoverImageDisappearScaleAndPosition(const RefPtr<MenuWrapperPattern>&
     menuWrapperPattern->StopHoverImageToPreviewAnimation();
     AnimationOption option = AnimationOption();
     option.SetCurve(CUSTOM_PREVIEW_ANIMATION_CURVE);
-    AnimationUtils::Animate(
-        option, [stackContext, scaleAfter, flexContext, previewPosition]() {
-            CHECK_NULL_VOID(stackContext);
-            stackContext->UpdateTransformScale(VectorF(scaleAfter, scaleAfter));
+    AnimationUtils::Animate(option, [stackContext, scaleAfter, flexContext, previewPosition]() {
+        CHECK_NULL_VOID(stackContext);
+        stackContext->UpdateTransformScale(VectorF(scaleAfter, scaleAfter));
 
-            CHECK_NULL_VOID(flexContext);
-            flexContext->UpdatePosition(
-                OffsetT<Dimension>(Dimension(previewPosition.GetX()), Dimension(previewPosition.GetY())));
-        });
+        CHECK_NULL_VOID(flexContext);
+        flexContext->UpdatePosition(
+            OffsetT<Dimension>(Dimension(previewPosition.GetX()), Dimension(previewPosition.GetY())));
+    });
 
     ShowPreviewBgDisappearAnimationProc(stackContext, menuTheme, menuWrapperPattern->GetHoverImageStackNode());
 }
@@ -403,8 +400,8 @@ void ShowPreviewDisappearAnimation(const RefPtr<MenuWrapperPattern>& menuWrapper
     UpdateHoverImageDisappearScaleAndPosition(menuWrapperPattern, previewPattern);
 }
 
-void UpdateContextMenuDisappearPositionAnimation(const RefPtr<FrameNode>& menu, const NG::OffsetF& offset,
-    float menuScale)
+void UpdateContextMenuDisappearPositionAnimation(
+    const RefPtr<FrameNode>& menu, const NG::OffsetF& offset, float menuScale)
 {
     CHECK_NULL_VOID(menu);
     auto menuWrapperPattern = menu->GetPattern<MenuWrapperPattern>();
@@ -443,8 +440,8 @@ void UpdateContextMenuDisappearPositionAnimation(const RefPtr<FrameNode>& menu, 
 }
 
 void ContextMenuSwitchDragPreviewScaleAnimationProc(const RefPtr<RenderContext>& dragPreviewContext,
-    const RefPtr<RenderContext>& previewRenderContext, const RefPtr<FrameNode>& previewChild,
-    const NG::OffsetF& offset, int32_t duration)
+    const RefPtr<RenderContext>& previewRenderContext, const RefPtr<FrameNode>& previewChild, const NG::OffsetF& offset,
+    int32_t duration)
 {
     CHECK_NULL_VOID(previewChild);
     auto previewPattern = previewChild->GetPattern<MenuPreviewPattern>();
@@ -472,16 +469,14 @@ void ContextMenuSwitchDragPreviewScaleAnimationProc(const RefPtr<RenderContext>&
     AnimationOption option = AnimationOption();
     option.SetDuration(duration);
     option.SetCurve(Curves::FRICTION);
-    AnimationUtils::Animate(
-        option,
-        [previewRenderContext, dragPreviewContext, scaleAfter, offset]() {
-            CHECK_NULL_VOID(previewRenderContext);
-            previewRenderContext->UpdateTransformScale(VectorF(scaleAfter, scaleAfter));
-            previewRenderContext->UpdateTransformTranslate({ offset.GetX(), offset.GetY(), 0.0f });
+    AnimationUtils::Animate(option, [previewRenderContext, dragPreviewContext, scaleAfter, offset]() {
+        CHECK_NULL_VOID(previewRenderContext);
+        previewRenderContext->UpdateTransformScale(VectorF(scaleAfter, scaleAfter));
+        previewRenderContext->UpdateTransformTranslate({ offset.GetX(), offset.GetY(), 0.0f });
 
-            CHECK_NULL_VOID(dragPreviewContext);
-            dragPreviewContext->UpdateTransformTranslate({ offset.GetX(), offset.GetY(), 0.0f });
-        });
+        CHECK_NULL_VOID(dragPreviewContext);
+        dragPreviewContext->UpdateTransformTranslate({ offset.GetX(), offset.GetY(), 0.0f });
+    });
 }
 
 void UpdateContextMenuSwitchDragPreviewBefore(const RefPtr<FrameNode>& menu)
@@ -501,8 +496,8 @@ void UpdateContextMenuSwitchDragPreviewBefore(const RefPtr<FrameNode>& menu)
     }
 }
 
-void ContextMenuSwitchDragPreviewAnimationProc(const RefPtr<FrameNode>& menu,
-    const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset)
+void ContextMenuSwitchDragPreviewAnimationProc(
+    const RefPtr<FrameNode>& menu, const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset)
 {
     CHECK_NULL_VOID(dragPreviewNode && menu);
     auto menuWrapperPattern = menu->GetPattern<MenuWrapperPattern>();
@@ -523,8 +518,8 @@ void ContextMenuSwitchDragPreviewAnimationProc(const RefPtr<FrameNode>& menu,
     CHECK_NULL_VOID(dragPreviewContext);
 
     // update custom preview scale and position
-    ContextMenuSwitchDragPreviewScaleAnimationProc(dragPreviewContext, previewRenderContext, previewChild, offset,
-        duration);
+    ContextMenuSwitchDragPreviewScaleAnimationProc(
+        dragPreviewContext, previewRenderContext, previewChild, offset, duration);
 
     // custom preview and drag preview update Opacity
     CHECK_NULL_VOID(!menuWrapperPattern->GetIsShowHoverImagePreviewStartDrag());
@@ -540,13 +535,13 @@ void ContextMenuSwitchDragPreviewAnimationProc(const RefPtr<FrameNode>& menu,
     AnimationOption option;
     option.SetDuration(duration);
     option.SetCurve(Curves::FRICTION);
-    option.SetOnFinishEvent(
-        [id = Container::CurrentId(), menuWrapperPattern] {
-            ContainerScope scope(id);
-            menuWrapperPattern->SetIsShowHoverImagePreviewStartDrag(false);
-        });
+    option.SetOnFinishEvent([id = Container::CurrentId(), menuWrapperPattern] {
+        ContainerScope scope(id);
+        menuWrapperPattern->SetIsShowHoverImagePreviewStartDrag(false);
+    });
     AnimationUtils::Animate(
-        option, [previewRenderContext, dragPreviewContext]() mutable {
+        option,
+        [previewRenderContext, dragPreviewContext]() mutable {
             CHECK_NULL_VOID(previewRenderContext);
             previewRenderContext->UpdateOpacity(0.0);
 
@@ -622,12 +617,15 @@ void FireMenuDisappear(AnimationOption& option, const RefPtr<MenuWrapperPattern>
     CHECK_NULL_VOID(menuRenderContext);
     MENU_ANIMATION_CURVE->UpdateMinimumAmplitudeRatio(MINIMUM_AMPLITUDE_RATION);
     option.SetCurve(MENU_ANIMATION_CURVE);
-    AnimationUtils::Animate(option, [menuRenderContext]() {
-        if (menuRenderContext) {
-            menuRenderContext->UpdateTransformScale(VectorF(MENU_ORIGINAL_SCALE, MENU_ORIGINAL_SCALE));
-            menuRenderContext->UpdateOpacity(0.0f);
-        }
-    }, option.GetOnFinishEvent());
+    AnimationUtils::Animate(
+        option,
+        [menuRenderContext]() {
+            if (menuRenderContext) {
+                menuRenderContext->UpdateTransformScale(VectorF(MENU_ORIGINAL_SCALE, MENU_ORIGINAL_SCALE));
+                menuRenderContext->UpdateOpacity(0.0f);
+            }
+        },
+        option.GetOnFinishEvent());
 }
 } // namespace
 
@@ -650,7 +648,7 @@ void OverlayManager::UpdateContextMenuDisappearPosition(const NG::OffsetF& offse
     if (menuMap_.empty()) {
         return;
     }
-    
+
     overlayManager->UpdateDragMoveVector(offset);
 
     if (overlayManager->IsOriginDragMoveVector() || !overlayManager->IsUpdateDragMoveVector()) {
@@ -717,8 +715,8 @@ bool OverlayManager::GetMenuPreviewCenter(NG::OffsetF& offset)
     return false;
 }
 
-void OverlayManager::ContextMenuSwitchDragPreviewAnimation(const RefPtr<NG::FrameNode>& dragPreviewNode,
-    const NG::OffsetF& offset)
+void OverlayManager::ContextMenuSwitchDragPreviewAnimation(
+    const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset)
 {
     CHECK_NULL_VOID(dragPreviewNode);
     if (menuMap_.empty()) {
@@ -808,8 +806,7 @@ void OverlayManager::OnDialogCloseEvent(const RefPtr<FrameNode>& node)
     ContainerScope scope(currentId);
     auto root = node->GetParent();
     CHECK_NULL_VOID(root);
-    node->OnAccessibilityEvent(
-        AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
+    node->OnAccessibilityEvent(AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
     DeleteDialogHotAreas(node);
     root->RemoveChild(node, node->GetIsUseTransitionAnimator());
     root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
@@ -850,22 +847,21 @@ void OverlayManager::OpenDialogAnimation(const RefPtr<FrameNode>& node)
     option.SetIteration(1);
     option.SetAnimationDirection(AnimationDirection::NORMAL);
     auto onFinish = option.GetOnFinishEvent();
-    option.SetOnFinishEvent(
-        [weak = WeakClaim(this), nodeWK = WeakPtr<FrameNode>(node), onFinish] {
-            if (onFinish) {
-                onFinish();
-            }
-            auto overlayManager = weak.Upgrade();
-            auto node = nodeWK.Upgrade();
-            CHECK_NULL_VOID(overlayManager && node);
-            overlayManager->FocusOverlayNode(node);
-            auto dialogPattern = node->GetPattern<DialogPattern>();
-            dialogPattern->CallDialogDidAppearCallback();
-        });
+    option.SetOnFinishEvent([weak = WeakClaim(this), nodeWK = WeakPtr<FrameNode>(node), onFinish] {
+        if (onFinish) {
+            onFinish();
+        }
+        auto overlayManager = weak.Upgrade();
+        auto node = nodeWK.Upgrade();
+        CHECK_NULL_VOID(overlayManager && node);
+        overlayManager->FocusOverlayNode(node);
+        auto dialogPattern = node->GetPattern<DialogPattern>();
+        dialogPattern->CallDialogDidAppearCallback();
+    });
     auto ctx = node->GetRenderContext();
     option.SetFinishCallbackType(dialogPattern->GetOpenAnimation().has_value()
-                            ? dialogPattern->GetOpenAnimation().value().GetFinishCallbackType()
-                            : FinishCallbackType::REMOVED);
+                                     ? dialogPattern->GetOpenAnimation().value().GetFinishCallbackType()
+                                     : FinishCallbackType::REMOVED);
     CHECK_NULL_VOID(ctx);
     ctx->OpacityAnimation(option, theme->GetOpacityStart(), theme->GetOpacityEnd());
     // scale animation on dialog content
@@ -917,8 +913,8 @@ void OverlayManager::CloseDialogAnimation(const RefPtr<FrameNode>& node)
     auto ctx = node->GetRenderContext();
     CHECK_NULL_VOID(ctx);
     option.SetFinishCallbackType(dialogPattern->GetOpenAnimation().has_value()
-                            ? dialogPattern->GetOpenAnimation().value().GetFinishCallbackType()
-                            : FinishCallbackType::REMOVED);
+                                     ? dialogPattern->GetOpenAnimation().value().GetFinishCallbackType()
+                                     : FinishCallbackType::REMOVED);
     ctx->OpacityAnimation(option, theme->GetOpacityEnd(), theme->GetOpacityStart());
 
     // scale animation
@@ -948,16 +944,14 @@ void OverlayManager::SetDialogTransitionEffect(const RefPtr<FrameNode>& node)
 
     auto ctx = node->GetRenderContext();
     CHECK_NULL_VOID(ctx);
-    ctx->SetTransitionInCallback(
-        [weak = WeakClaim(this), nodeWK = WeakPtr<FrameNode>(node)] {
-            auto overlayManager = weak.Upgrade();
-            auto node = nodeWK.Upgrade();
-            CHECK_NULL_VOID(overlayManager && node);
-            overlayManager->FocusOverlayNode(node);
-            auto dialogPattern = node->GetPattern<DialogPattern>();
-            dialogPattern->CallDialogDidAppearCallback();
-        }
-    );
+    ctx->SetTransitionInCallback([weak = WeakClaim(this), nodeWK = WeakPtr<FrameNode>(node)] {
+        auto overlayManager = weak.Upgrade();
+        auto node = nodeWK.Upgrade();
+        CHECK_NULL_VOID(overlayManager && node);
+        overlayManager->FocusOverlayNode(node);
+        auto dialogPattern = node->GetPattern<DialogPattern>();
+        dialogPattern->CallDialogDidAppearCallback();
+    });
 
     auto container = Container::Current();
     if (container && container->IsScenceBoardWindow()) {
@@ -997,7 +991,7 @@ void OverlayManager::CloseDialogMatchTransition(const RefPtr<FrameNode>& node)
                 CHECK_NULL_VOID(node);
                 auto dialogPattern = node->GetPattern<DialogPattern>();
                 dialogPattern->CallDialogDidDisappearCallback();
-        });
+            });
     } else {
         auto id = Container::CurrentId();
         ContainerScope scope(id);
@@ -1024,8 +1018,8 @@ void OverlayManager::UpdateMenuVisibility(const RefPtr<FrameNode>& menu)
     layoutProperty->UpdateVisibility(VisibleType::VISIBLE, true);
 }
 
-void OverlayManager::OnShowMenuAnimationFinished(const WeakPtr<FrameNode> menuWK, const WeakPtr<OverlayManager> weak,
-    int32_t instanceId)
+void OverlayManager::OnShowMenuAnimationFinished(
+    const WeakPtr<FrameNode> menuWK, const WeakPtr<OverlayManager> weak, int32_t instanceId)
 {
     auto menu = menuWK.Upgrade();
     auto overlayManager = weak.Upgrade();
@@ -1068,12 +1062,11 @@ void OverlayManager::ShowMenuAnimation(const RefPtr<FrameNode>& menu)
     option.SetCurve(Curves::FAST_OUT_SLOW_IN);
     option.SetDuration(MENU_ANIMATION_DURATION);
     option.SetFillMode(FillMode::FORWARDS);
-    option.SetOnFinishEvent(
-        [weak = WeakClaim(this), menuWK = WeakClaim(RawPtr(menu)), id = Container::CurrentId()] {
-            auto overlayManager = weak.Upgrade();
-            CHECK_NULL_VOID(overlayManager);
-            overlayManager->OnShowMenuAnimationFinished(menuWK, weak, id);
-        });
+    option.SetOnFinishEvent([weak = WeakClaim(this), menuWK = WeakClaim(RawPtr(menu)), id = Container::CurrentId()] {
+        auto overlayManager = weak.Upgrade();
+        CHECK_NULL_VOID(overlayManager);
+        overlayManager->OnShowMenuAnimationFinished(menuWK, weak, id);
+    });
 
     if (wrapperPattern->GetPreviewMode() == MenuPreviewMode::CUSTOM) {
         auto pipelineContext = PipelineContext::GetCurrentContext();
@@ -1186,14 +1179,13 @@ void OverlayManager::PopMenuAnimation(const RefPtr<FrameNode>& menu, bool showPr
         layoutProperty->UpdateVisibility(VisibleType::INVISIBLE, true);
         auto renderContext = menu->GetRenderContext();
         if (renderContext->HasDisappearTransition()) {
-            renderContext->SetTransitionOutCallback(
-                [rootWeak = rootNodeWeak_, menuWK = WeakClaim(RawPtr(menu)), id = Container::CurrentId(),
-                                    weak = WeakClaim(this)] {
-                    ContainerScope scope(id);
-                    auto overlayManager = weak.Upgrade();
-                    CHECK_NULL_VOID(overlayManager);
-                    overlayManager->OnPopMenuAnimationFinished(menuWK, rootWeak, weak, id);
-                });
+            renderContext->SetTransitionOutCallback([rootWeak = rootNodeWeak_, menuWK = WeakClaim(RawPtr(menu)),
+                                                        id = Container::CurrentId(), weak = WeakClaim(this)] {
+                ContainerScope scope(id);
+                auto overlayManager = weak.Upgrade();
+                CHECK_NULL_VOID(overlayManager);
+                overlayManager->OnPopMenuAnimationFinished(menuWK, rootWeak, weak, id);
+            });
         } else {
             auto context = PipelineContext::GetCurrentContext();
             CHECK_NULL_VOID(context);
@@ -1262,8 +1254,8 @@ void OverlayManager::ClearMenuAnimation(const RefPtr<FrameNode>& menu, bool show
     ShowMenuClearAnimation(menu, option, showPreviewAnimation, startDrag);
 }
 
-void OverlayManager::ShowMenuClearAnimation(const RefPtr<FrameNode>& menuWrapper, AnimationOption& option,
-    bool showPreviewAnimation, bool startDrag)
+void OverlayManager::ShowMenuClearAnimation(
+    const RefPtr<FrameNode>& menuWrapper, AnimationOption& option, bool showPreviewAnimation, bool startDrag)
 {
     TAG_LOGI(AceLogTag::ACE_OVERLAY, "show menuWrapper clear animation enter");
     auto context = menuWrapper->GetRenderContext();
@@ -1279,8 +1271,8 @@ void OverlayManager::ShowMenuClearAnimation(const RefPtr<FrameNode>& menuWrapper
     CHECK_NULL_VOID(outterMenuPattern);
     bool isShow = outterMenuPattern->GetDisappearAnimation();
     bool isPreviewModeNone = menuWrapperPattern->GetPreviewMode() == MenuPreviewMode::NONE;
-    if (!isPreviewModeNone
-        || (isPreviewModeNone && IsContextMenuBindedOnOrigNode() && !showPreviewAnimation && startDrag)) {
+    if (!isPreviewModeNone ||
+        (isPreviewModeNone && IsContextMenuBindedOnOrigNode() && !showPreviewAnimation && startDrag)) {
         if (!showPreviewAnimation) {
             CleanPreviewInSubWindow();
         } else {
@@ -1722,9 +1714,9 @@ void OverlayManager::HidePopup(int32_t targetId, const PopupInfo& popupInfo)
     CheckReturnFocus(popupNode);
     // detach popupNode after exiting animation
     popupMap_[targetId].isCurrentOnShow = false;
-    auto onFinish = [isShowInSubWindow, isTypeWithOption, isUseCustom, focusable,
-        targetId, popupNodeWk = WeakPtr<FrameNode>(popupNode),
-        rootNodeWk = WeakPtr<UINode>(rootNode), weak = WeakClaim(this)]() {
+    auto onFinish = [isShowInSubWindow, isTypeWithOption, isUseCustom, focusable, targetId,
+                        popupNodeWk = WeakPtr<FrameNode>(popupNode), rootNodeWk = WeakPtr<UINode>(rootNode),
+                        weak = WeakClaim(this)]() {
         auto rootNode = rootNodeWk.Upgrade();
         auto popupNode = popupNodeWk.Upgrade();
         auto overlayManager = weak.Upgrade();
@@ -2016,7 +2008,7 @@ void OverlayManager::ShowMenuInSubWindow(int32_t targetId, const NG::OffsetF& of
     CHECK_NULL_VOID(rootNode);
 
     std::vector<int32_t> idsNeedClean;
-    for (auto child: rootNode->GetChildren()) {
+    for (auto child : rootNode->GetChildren()) {
         idsNeedClean.push_back(child->GetId());
     }
     auto pipeline = rootNode->GetContext();
@@ -2207,8 +2199,9 @@ void OverlayManager::CleanPreviewInSubWindow()
         if (node && node->GetTag() == V2::MENU_WRAPPER_ETS_TAG) {
             for (auto& childNode : node->GetChildren()) {
                 auto frameNode = DynamicCast<FrameNode>(childNode);
-                if (frameNode && (frameNode->GetTag() == V2::FLEX_ETS_TAG ||
-                    frameNode->GetTag() == V2::MENU_PREVIEW_ETS_TAG || frameNode->GetTag() == V2::IMAGE_ETS_TAG)) {
+                if (frameNode &&
+                    (frameNode->GetTag() == V2::FLEX_ETS_TAG || frameNode->GetTag() == V2::MENU_PREVIEW_ETS_TAG ||
+                        frameNode->GetTag() == V2::IMAGE_ETS_TAG)) {
                     CleanHoverImagePreviewInSubWindow(frameNode);
                     auto imagelayoutProperty = frameNode->GetLayoutProperty();
                     if (imagelayoutProperty) {
@@ -2244,8 +2237,9 @@ void OverlayManager::CleanMenuInSubWindow(int32_t targetId)
 
         for (auto& childNode : node->GetChildren()) {
             auto frameNode = DynamicCast<FrameNode>(childNode);
-            if (frameNode && (frameNode->GetTag() == V2::FLEX_ETS_TAG ||
-                frameNode->GetTag() == V2::MENU_PREVIEW_ETS_TAG || frameNode->GetTag() == V2::IMAGE_ETS_TAG)) {
+            if (frameNode &&
+                (frameNode->GetTag() == V2::FLEX_ETS_TAG || frameNode->GetTag() == V2::MENU_PREVIEW_ETS_TAG ||
+                    frameNode->GetTag() == V2::IMAGE_ETS_TAG)) {
                 CleanHoverImagePreviewInSubWindow(frameNode);
                 node->RemoveChild(frameNode);
                 break;
@@ -2345,8 +2339,7 @@ RefPtr<FrameNode> OverlayManager::ShowDialog(
     SetContainerButtonEnable(false);
     if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
         Recorder::EventParamsBuilder builder;
-        builder
-            .SetType("Dialog")
+        builder.SetType("Dialog")
             .SetEventType(Recorder::EventType::DIALOG_SHOW)
             .SetExtra(Recorder::KEY_TITLE, dialogProps.title)
             .SetExtra(Recorder::KEY_SUB_TITLE, dialogProps.subtitle);
@@ -2371,8 +2364,7 @@ RefPtr<FrameNode> OverlayManager::ShowDialogWithNode(
     SetContainerButtonEnable(false);
     if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
         Recorder::EventParamsBuilder builder;
-        builder
-            .SetType("Dialog")
+        builder.SetType("Dialog")
             .SetEventType(Recorder::EventType::DIALOG_SHOW)
             .SetExtra(Recorder::KEY_TITLE, dialogProps.title)
             .SetExtra(Recorder::KEY_SUB_TITLE, dialogProps.subtitle);
@@ -2422,8 +2414,7 @@ void OverlayManager::CustomDialogRecordEvent(const DialogProperties& dialogProps
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
         Recorder::EventParamsBuilder builder;
-        builder
-            .SetType("Dialog")
+        builder.SetType("Dialog")
             .SetEventType(Recorder::EventType::DIALOG_SHOW)
             .SetExtra(Recorder::KEY_TITLE, dialogProps.title)
             .SetExtra(Recorder::KEY_SUB_TITLE, dialogProps.subtitle);
@@ -2482,7 +2473,7 @@ void OverlayManager::ReloadBuilderNodeConfig()
 #endif
 }
 
-void OverlayManager::OpenCustomDialog(const DialogProperties& dialogProps, std::function<void(int32_t)> &&callback)
+void OverlayManager::OpenCustomDialog(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     RefPtr<UINode> customNode;
@@ -2572,7 +2563,7 @@ void OverlayManager::CloseCustomDialog(const int32_t dialogId)
 #endif
 }
 
-void OverlayManager::CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)> &&callback)
+void OverlayManager::CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     if (!callback) {
@@ -2601,7 +2592,7 @@ void OverlayManager::CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::fun
 }
 
 void OverlayManager::UpdateCustomDialog(
-    const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps, std::function<void(int32_t)> &&callback)
+    const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     if (!callback) {
@@ -2728,8 +2719,8 @@ void OverlayManager::ShowCalendarDialog(const DialogProperties& dialogProps, con
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show calendar dialog enter");
-    auto dialogNode = CalendarDialogView::Show(dialogProps, settingData,
-        buttonInfos, std::move(dialogEvent), std::move(dialogCancelEvent));
+    auto dialogNode = CalendarDialogView::Show(
+        dialogProps, settingData, buttonInfos, std::move(dialogEvent), std::move(dialogCancelEvent));
     RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent));
     BeforeShowDialog(dialogNode);
     OpenDialogAnimation(dialogNode);
@@ -3151,8 +3142,8 @@ RefPtr<FrameNode> OverlayManager::GetOverlayFrameNode()
     return overlay;
 }
 
-int32_t OverlayManager::ExceptComponent(const RefPtr<NG::UINode>& rootNode, RefPtr<NG::FrameNode>& overlay,
-    bool isBackPressed, bool isPageRouter)
+int32_t OverlayManager::ExceptComponent(
+    const RefPtr<NG::UINode>& rootNode, RefPtr<NG::FrameNode>& overlay, bool isBackPressed, bool isPageRouter)
 {
     auto pattern = overlay->GetPattern();
 #ifdef VIDEO_SUPPORTED
@@ -3268,8 +3259,7 @@ bool OverlayManager::RemoveAllModalInOverlay()
     auto topModalNode = modalStack_.top().Upgrade();
     bool isModalUiextensionNode = IsModalUiextensionNode(topModalNode);
     bool isProhibitedRemoveByRouter = IsProhibitedRemoveByRouter(topModalNode);
-    TAG_LOGI(AceLogTag::ACE_OVERLAY,
-        "isModalUiextensionNode: %{public}d, isProhibitedRemoveByRouter: %{public}d,",
+    TAG_LOGI(AceLogTag::ACE_OVERLAY, "isModalUiextensionNode: %{public}d, isProhibitedRemoveByRouter: %{public}d,",
         isModalUiextensionNode, isProhibitedRemoveByRouter);
     if (isModalUiextensionNode && isProhibitedRemoveByRouter) {
         return RemoveAllModalInOverlayByList();
@@ -3324,10 +3314,11 @@ bool OverlayManager::RemoveAllModalInOverlayByList()
 {
     TAG_LOGI(AceLogTag::ACE_OVERLAY,
         "RemoveAllModalInOverlayByList modalStack size: %{public}zu, "
-        "modalList size: %{public}zu", modalStack_.size(), modalList_.size());
+        "modalList size: %{public}zu",
+        modalStack_.size(), modalList_.size());
     if (modalStack_.size() != modalList_.size()) {
-        TAG_LOGI(AceLogTag::ACE_OVERLAY,
-            "Not RemoveAllModalInOverlayByList due to modalStack not same with modalList.");
+        TAG_LOGI(
+            AceLogTag::ACE_OVERLAY, "Not RemoveAllModalInOverlayByList due to modalStack not same with modalList.");
         return true;
     }
 
@@ -3378,8 +3369,8 @@ bool OverlayManager::OnRemoveAllModalInOverlayByList()
 
 void OverlayManager::AfterRemoveAllModalInOverlayByList()
 {
-    TAG_LOGI(AceLogTag::ACE_OVERLAY,
-        "AfterRemoveAllModalInOverlayByList modalList size: %{public}zu", modalList_.size());
+    TAG_LOGI(
+        AceLogTag::ACE_OVERLAY, "AfterRemoveAllModalInOverlayByList modalList size: %{public}zu", modalList_.size());
     std::stack<WeakPtr<FrameNode>> modalStack;
     modalStack_.swap(modalStack);
     for (auto modal = modalList_.begin(); modal != modalList_.end(); ++modal) {
@@ -3537,8 +3528,8 @@ bool OverlayManager::SheetPageExitProcess(const RefPtr<FrameNode>& topModalNode)
 }
 
 #ifdef BUBBLE_POPUP_SUPPORTED
-bool OverlayManager::RemovePopupInSubwindow(const RefPtr<Pattern>& pattern, const RefPtr<FrameNode>& overlay,
-    const RefPtr<UINode>& rootNode)
+bool OverlayManager::RemovePopupInSubwindow(
+    const RefPtr<Pattern>& pattern, const RefPtr<FrameNode>& overlay, const RefPtr<UINode>& rootNode)
 {
     if (PopupInteractiveDismiss(overlay)) {
         return true;
@@ -3710,9 +3701,9 @@ void OverlayManager::BindContentCover(bool isShow, std::function<void(const std:
     std::function<void()>&& onDisappear, std::function<void()>&& onWillAppear, std::function<void()>&& onWillDisappear,
     const NG::ContentCoverParam& contentCoverParam, const RefPtr<FrameNode>& targetNode, int32_t sessionId)
 {
-    return OnBindContentCover(isShow, std::move(callback), std::move(buildNodeFunc), modalStyle,
-        std::move(onAppear), std::move(onDisappear), std::move(onWillAppear), std::move(onWillDisappear),
-        contentCoverParam, targetNode, sessionId);
+    return OnBindContentCover(isShow, std::move(callback), std::move(buildNodeFunc), modalStyle, std::move(onAppear),
+        std::move(onDisappear), std::move(onWillAppear), std::move(onWillDisappear), contentCoverParam, targetNode,
+        sessionId);
 }
 
 void OverlayManager::OnBindContentCover(bool isShow, std::function<void(const std::string&)>&& callback,
@@ -4041,40 +4032,35 @@ void OverlayManager::BindSheet(bool isShow, std::function<void(const std::string
     NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear, std::function<void()>&& onDisappear,
     std::function<void()>&& shouldDismiss, std::function<void(const int32_t)>&& onWillDismiss,
     std::function<void()>&& onWillAppear, std::function<void()>&& onWillDisappear,
-    std::function<void(const float)>&& onHeightDidChange,
-    std::function<void(const float)>&& onDetentsDidChange,
-    std::function<void(const float)>&& onWidthDidChange,
-    std::function<void(const float)>&& onTypeDidChange,
+    std::function<void(const float)>&& onHeightDidChange, std::function<void(const float)>&& onDetentsDidChange,
+    std::function<void(const float)>&& onWidthDidChange, std::function<void(const float)>&& onTypeDidChange,
     std::function<void()>&& sheetSpringBack, const RefPtr<FrameNode>& targetNode)
 {
     auto instanceId = sheetStyle.instanceId.has_value() ? sheetStyle.instanceId.value() : Container::CurrentId();
     ContainerScope scope(instanceId);
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
-    auto bindSheetTask = [weak = AceType::WeakClaim(this), isShow, callback = std::move(callback),
-                             buildNodeFunc = std::move(buildNodeFunc),
-                             buildtitleNodeFunc = std::move(buildtitleNodeFunc), sheetStyle,
-                             onAppear = std::move(onAppear), onDisappear = std::move(onDisappear),
-                             shouldDismiss = std::move(shouldDismiss), onWillDismiss = std::move(onWillDismiss),
-                             onWillAppear = std::move(onWillAppear), onWillDisappear = std::move(onWillDisappear),
-                             onHeightDidChange = std::move(onHeightDidChange),
-                             onDetentsDidChange = std::move(onDetentsDidChange),
-                             onWidthDidChange = std::move(onWidthDidChange),
-                             onTypeDidChange  = std::move(onTypeDidChange),
-                             sheetSpringBack = std::move(sheetSpringBack),
-                             targetNode, instanceId]() mutable {
-        ContainerScope scope(instanceId);
-        auto overlay = weak.Upgrade();
-        CHECK_NULL_VOID(overlay);
-        overlay->OnBindSheet(isShow, std::move(callback), std::move(buildNodeFunc), std::move(buildtitleNodeFunc),
-            sheetStyle, std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss), std::move(onWillDismiss),
-            std::move(onWillAppear), std::move(onWillDisappear), std::move(onHeightDidChange),
-            std::move(onDetentsDidChange), std::move(onWidthDidChange),
-            std::move(onTypeDidChange), std::move(sheetSpringBack), targetNode);
-        auto pipeline = PipelineContext::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        pipeline->FlushUITasks();
-    };
+    auto bindSheetTask =
+        [weak = AceType::WeakClaim(this), isShow, callback = std::move(callback),
+            buildNodeFunc = std::move(buildNodeFunc), buildtitleNodeFunc = std::move(buildtitleNodeFunc), sheetStyle,
+            onAppear = std::move(onAppear), onDisappear = std::move(onDisappear),
+            shouldDismiss = std::move(shouldDismiss), onWillDismiss = std::move(onWillDismiss),
+            onWillAppear = std::move(onWillAppear), onWillDisappear = std::move(onWillDisappear),
+            onHeightDidChange = std::move(onHeightDidChange), onDetentsDidChange = std::move(onDetentsDidChange),
+            onWidthDidChange = std::move(onWidthDidChange), onTypeDidChange = std::move(onTypeDidChange),
+            sheetSpringBack = std::move(sheetSpringBack), targetNode, instanceId]() mutable {
+            ContainerScope scope(instanceId);
+            auto overlay = weak.Upgrade();
+            CHECK_NULL_VOID(overlay);
+            overlay->OnBindSheet(isShow, std::move(callback), std::move(buildNodeFunc), std::move(buildtitleNodeFunc),
+                sheetStyle, std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss),
+                std::move(onWillDismiss), std::move(onWillAppear), std::move(onWillDisappear),
+                std::move(onHeightDidChange), std::move(onDetentsDidChange), std::move(onWidthDidChange),
+                std::move(onTypeDidChange), std::move(sheetSpringBack), targetNode);
+            auto pipeline = PipelineContext::GetCurrentContext();
+            CHECK_NULL_VOID(pipeline);
+            pipeline->FlushUITasks();
+        };
     pipeline->RequestFrame();
     pipeline->AddAnimationClosure(bindSheetTask);
 }
@@ -4085,8 +4071,7 @@ void OverlayManager::UpdateSheetMaskBackgroundColor(
     if (sheetStyle.maskColor.has_value()) {
         maskRenderContext->UpdateBackgroundColor(sheetStyle.maskColor.value());
     } else {
-        maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(
-            HitTestMode::HTMTRANSPARENT);
+        maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(HitTestMode::HTMTRANSPARENT);
         maskRenderContext->UpdateBackgroundColor(Color::TRANSPARENT);
     }
 }
@@ -4336,8 +4321,7 @@ void OverlayManager::RemoveSheetNode(const RefPtr<FrameNode>& sheetNode)
     }
 }
 
-void OverlayManager::PlaySheetTransition(
-    RefPtr<FrameNode> sheetNode, bool isTransitionIn, bool isFirstTransition)
+void OverlayManager::PlaySheetTransition(RefPtr<FrameNode> sheetNode, bool isTransitionIn, bool isFirstTransition)
 {
     CHECK_NULL_VOID(sheetNode);
     sheetNode->OnAccessibilityEvent(
@@ -4453,10 +4437,9 @@ void OverlayManager::OnBindSheet(bool isShow, std::function<void(const std::stri
     if (iter != sheetMap_.end()) {
         auto sheetNode = iter->second.Upgrade();
         CHECK_NULL_VOID(sheetNode);
-        UpdateSheetPage(sheetNode, sheetStyle, targetId, false, false,
-            std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss), std::move(onWillDismiss),
-            std::move(onWillDisappear), std::move(onHeightDidChange),
-            std::move(onDetentsDidChange), std::move(onWidthDidChange),
+        UpdateSheetPage(sheetNode, sheetStyle, targetId, false, false, std::move(onAppear), std::move(onDisappear),
+            std::move(shouldDismiss), std::move(onWillDismiss), std::move(onWillDisappear),
+            std::move(onHeightDidChange), std::move(onDetentsDidChange), std::move(onWidthDidChange),
             std::move(onTypeDidChange), std::move(sheetSpringBack));
         return;
     }
@@ -4464,36 +4447,31 @@ void OverlayManager::OnBindSheet(bool isShow, std::function<void(const std::stri
     auto buildNode = buildNodeFunc();
     CHECK_NULL_VOID(buildNode);
     auto sheetContentNode = AceType::DynamicCast<FrameNode>(buildNode->GetFrameChildByIndex(0, true));
-    OnBindSheetInner(std::move(callback), sheetContentNode, std::move(buildtitleNodeFunc),
-        sheetStyle, std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss), std::move(onWillDismiss),
+    OnBindSheetInner(std::move(callback), sheetContentNode, std::move(buildtitleNodeFunc), sheetStyle,
+        std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss), std::move(onWillDismiss),
         std::move(onWillAppear), std::move(onWillDisappear), std::move(onHeightDidChange),
-        std::move(onDetentsDidChange), std::move(onWidthDidChange),
-        std::move(onTypeDidChange), std::move(sheetSpringBack), targetNode);
+        std::move(onDetentsDidChange), std::move(onWidthDidChange), std::move(onTypeDidChange),
+        std::move(sheetSpringBack), targetNode);
 }
 
-void OverlayManager::OpenBindSheetByUIContext(
-    const RefPtr<FrameNode>& sheetContentNode, std::function<RefPtr<UINode>()>&& buildtitleNodeFunc,
-    NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear, std::function<void()>&& onDisappear,
-    std::function<void()>&& shouldDismiss, std::function<void(const int32_t)>&& onWillDismiss,
-    std::function<void()>&& onWillAppear, std::function<void()>&& onWillDisappear,
-    std::function<void(const float)>&& onHeightDidChange,
-    std::function<void(const float)>&& onDetentsDidChange,
-    std::function<void(const float)>&& onWidthDidChange,
-    std::function<void(const float)>&& onTypeDidChange,
-    std::function<void()>&& sheetSpringBack,
-    std::function<void(const int32_t, const int32_t)> cleanViewContextMapCallback,
-    const RefPtr<FrameNode>& targetNode)
+void OverlayManager::OpenBindSheetByUIContext(const RefPtr<FrameNode>& sheetContentNode,
+    std::function<RefPtr<UINode>()>&& buildtitleNodeFunc, NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear,
+    std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
+    std::function<void(const int32_t)>&& onWillDismiss, std::function<void()>&& onWillAppear,
+    std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
+    std::function<void(const float)>&& onDetentsDidChange, std::function<void(const float)>&& onWidthDidChange,
+    std::function<void(const float)>&& onTypeDidChange, std::function<void()>&& sheetSpringBack,
+    std::function<void(const int32_t, const int32_t)> cleanViewContextMapCallback, const RefPtr<FrameNode>& targetNode)
 {
     if (cleanViewContextMapCallback_ == nullptr) {
         cleanViewContextMapCallback_ = cleanViewContextMapCallback;
     }
     auto instanceId = sheetStyle.instanceId.has_value() ? sheetStyle.instanceId.value() : Container::CurrentId();
     ContainerScope scope(instanceId);
-    OnBindSheetInner(nullptr, sheetContentNode, std::move(buildtitleNodeFunc),
-        sheetStyle, std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss), std::move(onWillDismiss),
-        std::move(onWillAppear), std::move(onWillDisappear), std::move(onHeightDidChange),
-        std::move(onDetentsDidChange), std::move(onWidthDidChange),
-        std::move(onTypeDidChange), std::move(sheetSpringBack), targetNode, true);
+    OnBindSheetInner(nullptr, sheetContentNode, std::move(buildtitleNodeFunc), sheetStyle, std::move(onAppear),
+        std::move(onDisappear), std::move(shouldDismiss), std::move(onWillDismiss), std::move(onWillAppear),
+        std::move(onWillDisappear), std::move(onHeightDidChange), std::move(onDetentsDidChange),
+        std::move(onWidthDidChange), std::move(onTypeDidChange), std::move(sheetSpringBack), targetNode, true);
 }
 
 void OverlayManager::UpdateBindSheetByUIContext(
@@ -4544,8 +4522,8 @@ void OverlayManager::UpdateSheetRender(
         sheetRenderContext->UpdateBackShadow(ShadowConfig::NoneShadow);
     }
 }
-void OverlayManager::UpdateSheetProperty(const RefPtr<FrameNode>& sheetNode,
-    NG::SheetStyle& currentStyle, bool isPartialUpdate)
+void OverlayManager::UpdateSheetProperty(
+    const RefPtr<FrameNode>& sheetNode, NG::SheetStyle& currentStyle, bool isPartialUpdate)
 {
     auto pipeline = sheetNode->GetContext();
     CHECK_NULL_VOID(pipeline);
@@ -4559,14 +4537,12 @@ void OverlayManager::UpdateSheetProperty(const RefPtr<FrameNode>& sheetNode,
     ComputeSheetOffset(currentStyle, sheetNode);
 }
 
-void OverlayManager::UpdateSheetPage(const RefPtr<FrameNode>& sheetNode, NG::SheetStyle& sheetStyle,
-    int32_t targetId, bool isStartByUIContext, bool isPartialUpdate,
-    std::function<void()>&& onAppear, std::function<void()>&& onDisappear,
-    std::function<void()>&& shouldDismiss, std::function<void(const int32_t)>&& onWillDismiss,
-    std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
-    std::function<void(const float)>&& onDetentsDidChange,
-    std::function<void(const float)>&& onWidthDidChange,
-    std::function<void(const float)>&& onTypeDidChange,
+void OverlayManager::UpdateSheetPage(const RefPtr<FrameNode>& sheetNode, NG::SheetStyle& sheetStyle, int32_t targetId,
+    bool isStartByUIContext, bool isPartialUpdate, std::function<void()>&& onAppear,
+    std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
+    std::function<void(const int32_t)>&& onWillDismiss, std::function<void()>&& onWillDisappear,
+    std::function<void(const float)>&& onHeightDidChange, std::function<void(const float)>&& onDetentsDidChange,
+    std::function<void(const float)>&& onWidthDidChange, std::function<void(const float)>&& onTypeDidChange,
     std::function<void()>&& sheetSpringBack)
 {
     if (sheetNode->GetTag() != V2::SHEET_PAGE_TAG ||
@@ -4635,8 +4611,7 @@ void OverlayManager::OnBindSheetInner(std::function<void(const std::string&)>&& 
     std::function<void()>&& shouldDismiss, std::function<void(const int32_t)>&& onWillDismiss,
     std::function<void()>&& onWillAppear, std::function<void()>&& onWillDisappear,
     std::function<void(const float)>&& onHeightDidChange, std::function<void(const float)>&& onDetentsDidChange,
-    std::function<void(const float)>&& onWidthDidChange,
-    std::function<void(const float)>&& onTypeDidChange,
+    std::function<void(const float)>&& onWidthDidChange, std::function<void(const float)>&& onTypeDidChange,
     std::function<void()>&& sheetSpringBack, const RefPtr<FrameNode>& targetNode, bool isStartByUIContext)
 {
     CHECK_NULL_VOID(sheetContentNode);
@@ -4650,11 +4625,10 @@ void OverlayManager::OnBindSheetInner(std::function<void(const std::string&)>&& 
     auto sheetNode = SheetView::CreateSheetPage(
         targetNode->GetId(), targetNode->GetTag(), sheetContentNode, titleBuilder, std::move(callback), sheetStyle);
     CHECK_NULL_VOID(sheetNode);
-    SetSheetProperty(sheetNode, sheetStyle, std::move(onAppear), std::move(onDisappear),
-        std::move(shouldDismiss), std::move(onWillDismiss),
-        std::move(onWillAppear), std::move(onWillDisappear), std::move(onHeightDidChange),
-        std::move(onDetentsDidChange), std::move(onWidthDidChange),
-        std::move(onTypeDidChange), std::move(sheetSpringBack));
+    SetSheetProperty(sheetNode, sheetStyle, std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss),
+        std::move(onWillDismiss), std::move(onWillAppear), std::move(onWillDisappear), std::move(onHeightDidChange),
+        std::move(onDetentsDidChange), std::move(onWidthDidChange), std::move(onTypeDidChange),
+        std::move(sheetSpringBack));
     SaveSheePageNode(sheetNode, sheetContentNode, targetNode, isStartByUIContext);
     auto maskNode = CreateSheetMask(sheetNode, targetNode, sheetStyle);
     CHECK_NULL_VOID(maskNode);
@@ -4679,9 +4653,9 @@ void OverlayManager::OnBindSheetInner(std::function<void(const std::string&)>&& 
 
     auto pageNode = AceType::DynamicCast<FrameNode>(maskNode->GetParent());
     CHECK_NULL_VOID(pageNode);
-    //when sheet shows in page
+    // when sheet shows in page
     if (pageNode->GetTag() == V2::PAGE_ETS_TAG) {
-        //set focus on sheet when page has more than one child
+        // set focus on sheet when page has more than one child
         auto focusView = pageNode->GetPattern<FocusView>();
         CHECK_NULL_VOID(focusView);
         auto focusHub = sheetNode->GetFocusHub();
@@ -4690,15 +4664,12 @@ void OverlayManager::OnBindSheetInner(std::function<void(const std::string&)>&& 
     }
 }
 
-void OverlayManager::SetSheetProperty(
-    const RefPtr<FrameNode>& sheetPageNode,
-    NG::SheetStyle& sheetStyle, std::function<void()>&& onAppear, std::function<void()>&& onDisappear,
-    std::function<void()>&& shouldDismiss, std::function<void(const int32_t)>&& onWillDismiss,
-    std::function<void()>&& onWillAppear, std::function<void()>&& onWillDisappear,
-    std::function<void(const float)>&& onHeightDidChange, std::function<void(const float)>&& onDetentsDidChange,
-    std::function<void(const float)>&& onWidthDidChange,
-    std::function<void(const float)>&& onTypeDidChange,
-    std::function<void()>&& sheetSpringBack)
+void OverlayManager::SetSheetProperty(const RefPtr<FrameNode>& sheetPageNode, NG::SheetStyle& sheetStyle,
+    std::function<void()>&& onAppear, std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
+    std::function<void(const int32_t)>&& onWillDismiss, std::function<void()>&& onWillAppear,
+    std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
+    std::function<void(const float)>&& onDetentsDidChange, std::function<void(const float)>&& onWidthDidChange,
+    std::function<void(const float)>&& onTypeDidChange, std::function<void()>&& sheetSpringBack)
 {
     UpdateSheetRender(sheetPageNode, sheetStyle, true);
     auto sheetNodePattern = sheetPageNode->GetPattern<SheetPresentationPattern>();
@@ -4715,8 +4686,7 @@ void OverlayManager::SetSheetProperty(
     sheetNodePattern->UpdateSheetSpringBack(std::move(sheetSpringBack));
 }
 
-void OverlayManager::SaveSheePageNode(
-    const RefPtr<FrameNode>& sheetPageNode, const RefPtr<FrameNode>& sheetContentNode,
+void OverlayManager::SaveSheePageNode(const RefPtr<FrameNode>& sheetPageNode, const RefPtr<FrameNode>& sheetContentNode,
     const RefPtr<FrameNode>& targetNode, bool isStartByUIContext)
 {
     int32_t targetId = targetNode->GetId();
@@ -4750,8 +4720,8 @@ bool OverlayManager::CheckTargetIdIsValid(int32_t targetId)
     return rootId != targetId;
 }
 
-RefPtr<FrameNode> OverlayManager::CreateSheetMask(const RefPtr<FrameNode>& sheetPageNode,
-    const RefPtr<FrameNode>& targetNode, NG::SheetStyle& sheetStyle)
+RefPtr<FrameNode> OverlayManager::CreateSheetMask(
+    const RefPtr<FrameNode>& sheetPageNode, const RefPtr<FrameNode>& targetNode, NG::SheetStyle& sheetStyle)
 {
     // create maskColor node(sheetWrapper)
     auto maskNode = FrameNode::CreateFrameNode(V2::SHEET_WRAPPER_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
@@ -4779,8 +4749,7 @@ RefPtr<FrameNode> OverlayManager::CreateSheetMask(const RefPtr<FrameNode>& sheet
     return maskNode;
 }
 
-bool OverlayManager::CreateSheetKey(const RefPtr<NG::FrameNode>& sheetContentNode, int32_t targetId,
-    SheetKey& sheetKey)
+bool OverlayManager::CreateSheetKey(const RefPtr<NG::FrameNode>& sheetContentNode, int32_t targetId, SheetKey& sheetKey)
 {
     CHECK_NULL_RETURN(sheetContentNode, false);
     bool isTargetIdValid = CheckTargetIdIsValid(targetId);
@@ -4793,8 +4762,8 @@ bool OverlayManager::CreateSheetKey(const RefPtr<NG::FrameNode>& sheetContentNod
     return true;
 }
 
-void OverlayManager::UpdateSheetMask(const RefPtr<FrameNode>& maskNode,
-    const RefPtr<FrameNode>& sheetNode, const SheetStyle& sheetStyle, bool isPartialUpdate)
+void OverlayManager::UpdateSheetMask(const RefPtr<FrameNode>& maskNode, const RefPtr<FrameNode>& sheetNode,
+    const SheetStyle& sheetStyle, bool isPartialUpdate)
 {
     auto maskRenderContext = maskNode->GetRenderContext();
     CHECK_NULL_VOID(maskRenderContext);
@@ -4817,8 +4786,8 @@ void OverlayManager::UpdateSheetMask(const RefPtr<FrameNode>& maskNode,
 
         auto maskNodeId = maskNode->GetId();
         auto iter = sheetMaskClickEventMap_.find(maskNodeId);
-        if (iter == sheetMaskClickEventMap_.end() &&
-            sheetStyle.interactive.has_value() && !sheetStyle.interactive.value()) {
+        if (iter == sheetMaskClickEventMap_.end() && sheetStyle.interactive.has_value() &&
+            !sheetStyle.interactive.value()) {
             auto sheetMaskClickEvent = AceType::MakeRefPtr<NG::ClickEvent>(
                 [weak = AceType::WeakClaim(AceType::RawPtr(sheetNode))](const GestureEvent& /* info */) {
                     auto sheet = weak.Upgrade();
@@ -4890,7 +4859,7 @@ void OverlayManager::PlayBubbleStyleSheetTransition(RefPtr<FrameNode> sheetNode,
                         CHECK_NULL_VOID(root);
                         auto sheetParent = DynamicCast<FrameNode>(sheet->GetParent());
                         CHECK_NULL_VOID(sheetParent);
-                         overlayManager->RemoveChildWithService(root, sheetParent);
+                        overlayManager->RemoveChildWithService(root, sheetParent);
                         root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
                     },
                     TaskExecutor::TaskType::UI, "ArkUIOverlaySheetExitingAnimation");
@@ -4917,8 +4886,7 @@ void OverlayManager::PlaySheetMaskTransition(RefPtr<FrameNode> maskNode, bool is
             eventConfirmHub->RemoveClickEvent(iter->second);
         }
         option.SetOnFinishEvent(
-            [rootWeak = rootNodeWeak_, maskNodeWK = WeakClaim(RawPtr(maskNode)),
-                    weakOverlayManager = WeakClaim(this)] {
+            [rootWeak = rootNodeWeak_, maskNodeWK = WeakClaim(RawPtr(maskNode)), weakOverlayManager = WeakClaim(this)] {
                 auto mask = maskNodeWK.Upgrade();
                 auto overlayManager = weakOverlayManager.Upgrade();
                 CHECK_NULL_VOID(mask && overlayManager);
@@ -4939,8 +4907,8 @@ void OverlayManager::SetSheetBackgroundColor(const RefPtr<FrameNode>& sheetNode,
             sheetNode->GetRenderContext()->UpdateBackgroundColor(sheetStyle.backgroundColor.value());
         }
     } else if (sheetStyle.backgroundColor.has_value() || !isPartialUpdate) {
-        sheetNode->GetRenderContext()->UpdateBackgroundColor(sheetStyle.backgroundColor.value_or(
-            sheetTheme->GetSheetBackgoundColor()));
+        sheetNode->GetRenderContext()->UpdateBackgroundColor(
+            sheetStyle.backgroundColor.value_or(sheetTheme->GetSheetBackgoundColor()));
     }
 }
 
@@ -5712,8 +5680,8 @@ bool OverlayManager::AddCurSessionId(int32_t sessionId)
     return true;
 }
 
-int32_t OverlayManager::CreateModalUIExtension(const RefPtr<WantWrap>& wantWrap,
-    const ModalUIExtensionCallbacks& callbacks, const ModalUIExtensionConfig& config)
+int32_t OverlayManager::CreateModalUIExtension(
+    const RefPtr<WantWrap>& wantWrap, const ModalUIExtensionCallbacks& callbacks, const ModalUIExtensionConfig& config)
 {
     auto& want = wantWrap->GetWant();
     return CreateModalUIExtension(want, callbacks, config);
@@ -5734,8 +5702,8 @@ bool OverlayManager::HandleUIExtNodeSize(const AAFwk::Want& want, RefPtr<FrameNo
         CalcLength((uiExtNodeWidth > 0) ? Dimension(uiExtNodeWidth) : Dimension(1.0, DimensionUnit::PERCENT));
     auto calcHeight =
         CalcLength((uiExtNodeHeight > 0) ? Dimension(uiExtNodeHeight) : Dimension(1.0, DimensionUnit::PERCENT));
-    TAG_LOGD(AceLogTag::ACE_UIEXTENSIONCOMPONENT,
-        "UIExtensionNode Size[%{public}d, [%{public}d].", uiExtNodeWidth, uiExtNodeHeight);
+    TAG_LOGD(AceLogTag::ACE_UIEXTENSIONCOMPONENT, "UIExtensionNode Size[%{public}d, [%{public}d].", uiExtNodeWidth,
+        uiExtNodeHeight);
     layoutProperty->UpdateUserDefinedIdealSize(CalcSize(calcWidth, calcHeight));
     return true;
 }
@@ -5750,8 +5718,8 @@ bool OverlayManager::HandleUIExtNodeAngle(int32_t uiExtNodeAngle, RefPtr<FrameNo
         GetRootWidth(), GetRootHeight(), uiExtNodeAngle);
     switch (uiExtNodeAngle) {
         case UIEXTNODE_ANGLE_90: {
-            layoutProperty->UpdateUserDefinedIdealSize(CalcSize(CalcLength(Dimension(GetRootHeight())),
-                CalcLength(Dimension(GetRootWidth()))));
+            layoutProperty->UpdateUserDefinedIdealSize(
+                CalcSize(CalcLength(Dimension(GetRootHeight())), CalcLength(Dimension(GetRootWidth()))));
             TranslateOptions translate(GetRootWidth(), 0, 0);
             renderContext->UpdateTransformTranslate(translate);
             NG::Vector5F rotate(0.0f, 0.0f, 1.0f, 90.0f, 0.0f);
@@ -5770,8 +5738,8 @@ bool OverlayManager::HandleUIExtNodeAngle(int32_t uiExtNodeAngle, RefPtr<FrameNo
             break;
         }
         case UIEXTNODE_ANGLE_270: {
-            layoutProperty->UpdateUserDefinedIdealSize(CalcSize(CalcLength(Dimension(GetRootHeight())),
-                CalcLength(Dimension(GetRootWidth()))));
+            layoutProperty->UpdateUserDefinedIdealSize(
+                CalcSize(CalcLength(Dimension(GetRootHeight())), CalcLength(Dimension(GetRootWidth()))));
             TranslateOptions translate(0, GetRootHeight(), 0);
             renderContext->UpdateTransformTranslate(translate);
             NG::Vector5F rotate(0.0f, 0.0f, 1.0f, 270.0f, 0.0f);
@@ -5806,13 +5774,12 @@ bool OverlayManager::HandleUIExtNodeTransform(const AAFwk::Want& want, RefPtr<Fr
 
 bool OverlayManager::UIExtNodeAngleValid(int32_t uiExtNodeAngle)
 {
-    return (uiExtNodeAngle == UIEXTNODE_ANGLE_90) ||
-        (uiExtNodeAngle == UIEXTNODE_ANGLE_180) || (uiExtNodeAngle == UIEXTNODE_ANGLE_270);
+    return (uiExtNodeAngle == UIEXTNODE_ANGLE_90) || (uiExtNodeAngle == UIEXTNODE_ANGLE_180) ||
+           (uiExtNodeAngle == UIEXTNODE_ANGLE_270);
 }
 
 int32_t OverlayManager::CreateModalUIExtension(
-    const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks,
-    const ModalUIExtensionConfig& config)
+    const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks, const ModalUIExtensionConfig& config)
 {
     isProhibitBack_ = config.isProhibitBack;
     auto uiExtNode = ModalUIExtension::Create(want, callbacks, config.isAsyncModalBinding);
@@ -5836,9 +5803,9 @@ int32_t OverlayManager::CreateModalUIExtension(
         SetIsAllowedBeCovered(true); // Reset isAllowedBeCovered
     } else {
         auto bindModalCallback = [weak = WeakClaim(this), buildNodeFunc, sessionId, id = Container::CurrentId(),
-            isAllowedBeCovered = config.isAllowedBeCovered,
-            prohibitedRemoveByRouter = config.prohibitedRemoveByRouter,
-            doAfterAsyncModalBinding = std::move(config.doAfterAsyncModalBinding)]() {
+                                     isAllowedBeCovered = config.isAllowedBeCovered,
+                                     prohibitedRemoveByRouter = config.prohibitedRemoveByRouter,
+                                     doAfterAsyncModalBinding = std::move(config.doAfterAsyncModalBinding)]() {
             ContainerScope scope(id);
             auto overlayManager = weak.Upgrade();
             CHECK_NULL_VOID(overlayManager);
@@ -5862,7 +5829,7 @@ int32_t OverlayManager::CreateModalUIExtension(
 
 void OverlayManager::ClearUIExtensionNode()
 {
-    for (auto& item: uiExtNodes_) {
+    for (auto& item : uiExtNodes_) {
         auto uiExtNode = item.second.Upgrade();
         if (uiExtNode) {
             ModalUIExtension::SetBindModalCallback(uiExtNode, nullptr);
@@ -5949,17 +5916,18 @@ bool OverlayManager::ShowAIEntityMenu(const std::vector<std::pair<std::string, s
     auto safeAreaManager = pipeline->GetSafeAreaManager();
     CHECK_NULL_RETURN(safeAreaManager, false);
     auto targetId = targetNode->GetId();
-    wrapperPattern->RegisterMenuAppearCallback([overlayWk = WeakClaim(this),
-        safeAreaWK = WeakClaim(RawPtr(safeAreaManager)), targetId, containerId = Container::CurrentId()]() {
+    wrapperPattern->RegisterMenuAppearCallback(
+        [overlayWk = WeakClaim(this), safeAreaWK = WeakClaim(RawPtr(safeAreaManager)), targetId,
+            containerId = Container::CurrentId()]() {
             ContainerScope scope(containerId);
             auto safeAreaManager = safeAreaWK.Upgrade();
             CHECK_NULL_VOID(safeAreaManager);
             safeAreaManager->AddKeyboardChangeCallbackConsideringUIExt(targetId, [overlayWk, targetId, containerId]() {
-                    ContainerScope scope(containerId);
-                    auto overlayManager = overlayWk.Upgrade();
-                    CHECK_NULL_VOID(overlayManager);
-                    overlayManager->CloseAIEntityMenu(targetId);
-                });
+                ContainerScope scope(containerId);
+                auto overlayManager = overlayWk.Upgrade();
+                CHECK_NULL_VOID(overlayManager);
+                overlayManager->CloseAIEntityMenu(targetId);
+            });
         });
     wrapperPattern->RegisterMenuDisappearCallback(
         [safeAreaWK = WeakClaim(RawPtr(safeAreaManager)), targetId, containerId = Container::CurrentId()]() {
@@ -6267,8 +6235,8 @@ int32_t OverlayManager::GetMaskNodeIdWithDialogId(int32_t dialogId)
 #endif
 }
 
-void OverlayManager::MountGatherNodeToRootNode(const RefPtr<FrameNode>& frameNode,
-    const std::vector<GatherNodeChildInfo>& gatherNodeChildrenInfo)
+void OverlayManager::MountGatherNodeToRootNode(
+    const RefPtr<FrameNode>& frameNode, const std::vector<GatherNodeChildInfo>& gatherNodeChildrenInfo)
 {
     auto rootNode = rootNodeWeak_.Upgrade();
     CHECK_NULL_VOID(rootNode);
@@ -6281,8 +6249,7 @@ void OverlayManager::MountGatherNodeToRootNode(const RefPtr<FrameNode>& frameNod
 }
 
 void OverlayManager::MountGatherNodeToWindowScene(const RefPtr<FrameNode>& frameNode,
-    const std::vector<GatherNodeChildInfo>& gatherNodeChildrenInfo,
-    const RefPtr<UINode>& windowScene)
+    const std::vector<GatherNodeChildInfo>& gatherNodeChildrenInfo, const RefPtr<UINode>& windowScene)
 {
     CHECK_NULL_VOID(windowScene);
     frameNode->MountToParent(windowScene);
@@ -6344,8 +6311,8 @@ void OverlayManager::RemoveGatherNodeWithAnimation()
                 CHECK_NULL_VOID(imageNode);
                 auto imageContext = imageNode->GetRenderContext();
                 CHECK_NULL_VOID(imageContext);
-                imageContext->UpdatePosition(OffsetT<Dimension>(Dimension(child.offset.GetX()),
-                    Dimension(child.offset.GetY())));
+                imageContext->UpdatePosition(
+                    OffsetT<Dimension>(Dimension(child.offset.GetX()), Dimension(child.offset.GetY())));
                 imageContext->UpdateTransformScale({ 1.0f, 1.0f });
                 Vector5F rotate = Vector5F(0.0f, 0.0f, 1.0f, 0.0f, 0.0f);
                 imageContext->UpdateTransformRotate(rotate);
@@ -6417,8 +6384,8 @@ void OverlayManager::UpdatePixelMapPosition(bool isSubwindowOverlay)
     auto imageContext = imageNode->GetRenderContext();
     CHECK_NULL_VOID(imageContext);
     auto rect = imageNode->GetOffsetRelativeToWindow();
-    imageContext->UpdatePosition(OffsetT<Dimension>(Dimension(moveVector.GetX() + rect.GetX()),
-        Dimension(moveVector.GetY() + rect.GetY())));
+    imageContext->UpdatePosition(
+        OffsetT<Dimension>(Dimension(moveVector.GetX() + rect.GetX()), Dimension(moveVector.GetY() + rect.GetY())));
     imageContext->OnModifyDone();
 }
 
@@ -6617,8 +6584,7 @@ void OverlayManager::DumpMapInfo(
 }
 
 void OverlayManager::DumpSheetMapInfo(
-    const std::unordered_map<SheetKey, WeakPtr<FrameNode>, SheetKeyHash>& map,
-    const std::string mapName) const
+    const std::unordered_map<SheetKey, WeakPtr<FrameNode>, SheetKeyHash>& map, const std::string mapName) const
 {
     DumpLog::GetInstance().Print(mapName + ": ");
     DumpLog::GetInstance().Print(DUMP_LOG_DEPTH_1, "Size: " + std::to_string(map.size()));

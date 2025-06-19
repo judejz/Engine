@@ -23,17 +23,17 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT UnifiedDataHelper {
 public:
-    static void SetRootPath(const std::string &rootPath);
-    static bool ExceedKVSizeLimit(UnifiedData &data);
-    static bool IsTempUData(UnifiedData &data);
-    static bool Pack(UnifiedData &data);
-    static bool Unpack(UnifiedData &data);
-    static void GetSummary(const UnifiedData &data, Summary &summary);
+    static void SetRootPath(const std::string& rootPath);
+    static bool ExceedKVSizeLimit(UnifiedData& data);
+    static bool IsTempUData(UnifiedData& data);
+    static bool Pack(UnifiedData& data);
+    static bool Unpack(UnifiedData& data);
+    static void GetSummary(const UnifiedData& data, Summary& summary);
 
 private:
     static void CreateDirIfNotExist(const std::string& dirPath, const mode_t& mode);
-    static bool SaveUDataToFile(const std::string &dataFile, UnifiedData &data);
-    static bool LoadUDataFromFile(const std::string &dataFile, UnifiedData &data);
+    static bool SaveUDataToFile(const std::string& dataFile, UnifiedData& data);
+    static bool LoadUDataFromFile(const std::string& dataFile, UnifiedData& data);
     static std::string GetRootPath();
 
 private:

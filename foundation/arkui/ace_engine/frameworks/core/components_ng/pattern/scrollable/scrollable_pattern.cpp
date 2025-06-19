@@ -41,8 +41,8 @@ constexpr Color SELECT_FILL_COLOR = Color(0x1A000000);
 constexpr Color SELECT_STROKE_COLOR = Color(0x33FFFFFF);
 constexpr float CUSTOM_ANIMATION_DURATION = 1000.0;
 constexpr uint32_t MILLOS_PER_NANO_SECONDS = 1000 * 1000 * 1000;
-constexpr uint64_t MIN_DIFF_VSYNC = 1000 * 1000; // min is 1ms
-constexpr uint32_t MAX_VSYNC_DIFF_TIME = 100 * 1000 * 1000; //max 100ms
+constexpr uint64_t MIN_DIFF_VSYNC = 1000 * 1000;            // min is 1ms
+constexpr uint32_t MAX_VSYNC_DIFF_TIME = 100 * 1000 * 1000; // max 100ms
 constexpr uint32_t EVENTS_FIRED_INFO_COUNT = 50;
 constexpr uint32_t SCROLLABLE_FRAME_INFO_COUNT = 50;
 constexpr float SPRING_ACCURACY = 0.1f;
@@ -91,8 +91,7 @@ void ScrollablePattern::ToJsonValue(std::unique_ptr<JsonValue>& json, const Insp
     } else {
         json->PutExtAttr("edgeEffect", "EdgeEffect.None", filter);
     }
-    json->PutExtAttr("flingSpeedLimit",
-        Dimension(maxFlingVelocity_, DimensionUnit::VP).ToString().c_str(), filter);
+    json->PutExtAttr("flingSpeedLimit", Dimension(maxFlingVelocity_, DimensionUnit::VP).ToString().c_str(), filter);
     auto JsonEdgeEffectOptions = JsonUtil::Create(true);
     JsonEdgeEffectOptions->Put("alwaysEnabled", GetAlwaysEnabled());
     json->PutExtAttr("edgeEffectOptions", JsonEdgeEffectOptions, filter);
@@ -214,8 +213,7 @@ bool ScrollablePattern::NeedSplitScroll(OverScrollOffset& overOffsets, int32_t s
 {
     return GreatNotEqual(overOffsets.start, 0.0) && refreshCoordination_ && refreshCoordination_->InCoordination() &&
            !isRefreshInReactive_ &&
-           (FromDrag(source) || source == SCROLL_FROM_ANIMATION_SPRING ||
-               source == SCROLL_FROM_ANIMATION) &&
+           (FromDrag(source) || source == SCROLL_FROM_ANIMATION_SPRING || source == SCROLL_FROM_ANIMATION) &&
            axis_ == Axis::VERTICAL;
 }
 
@@ -237,15 +235,13 @@ RefreshCoordinationMode ScrollablePattern::CoordinateWithRefresh(double& offset,
         refreshCoordination_->OnScrollStart(FromDrag(source), GetVelocity());
     }
     bool hasScrollSpace = Positive(offset) || (Negative(offset) && refreshCoordination_->IsRefreshInScroll());
-    if (IsAtTop() && hasScrollSpace &&
-        (FromDrag(source) || source == SCROLL_FROM_ANIMATION) &&
-        !isRefreshInReactive_ && (axis_ == Axis::VERTICAL)) {
+    if (IsAtTop() && hasScrollSpace && (FromDrag(source) || source == SCROLL_FROM_ANIMATION) && !isRefreshInReactive_ &&
+        (axis_ == Axis::VERTICAL)) {
         isRefreshInReactive_ = true;
         refreshCoordination_->OnScrollStart(FromDrag(source), GetVelocity());
     }
-    if (Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN) &&
-        refreshCoordination_->InCoordination() && source != SCROLL_FROM_UPDATE &&
-        source != SCROLL_FROM_AXIS && isRefreshInReactive_) {
+    if (Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN) && refreshCoordination_->InCoordination() &&
+        source != SCROLL_FROM_UPDATE && source != SCROLL_FROM_AXIS && isRefreshInReactive_) {
         isRefreshInReactive_ = false;
         refreshCoordination_->OnScrollEnd(GetVelocity());
     }
@@ -496,8 +492,8 @@ void ScrollablePattern::AddScrollEvent()
     };
     scrollable->SetOnScrollSnapCallback(scrollSnap);
 
-    auto calePredictSnapOffsetCallback =
-            [weak = WeakClaim(this)](float delta, float dragDistance, float velocity) -> std::optional<float> {
+    auto calePredictSnapOffsetCallback = [weak = WeakClaim(this)](
+                                             float delta, float dragDistance, float velocity) -> std::optional<float> {
         auto pattern = weak.Upgrade();
         std::optional<float> predictSnapOffset;
         CHECK_NULL_RETURN(pattern, predictSnapOffset);
@@ -639,12 +635,12 @@ void ScrollablePattern::SetEdgeEffect(EdgeEffect edgeEffect)
     }
 }
 
-void ScrollablePattern::HandleFadeEffect(float offset, int32_t source, const SizeF& size,
-    bool isNotPositiveScrollableDistance)
+void ScrollablePattern::HandleFadeEffect(
+    float offset, int32_t source, const SizeF& size, bool isNotPositiveScrollableDistance)
 {
     auto isScrollFromUpdate = source == SCROLL_FROM_UPDATE;
-    scrollEffect_->HandleOverScroll(GetAxis(), IsReverse() ? offset : -offset,
-        size, isScrollFromUpdate, isNotPositiveScrollableDistance);
+    scrollEffect_->HandleOverScroll(
+        GetAxis(), IsReverse() ? offset : -offset, size, isScrollFromUpdate, isNotPositiveScrollableDistance);
 }
 
 bool ScrollablePattern::HandleEdgeEffect(float offset, int32_t source, const SizeF& size)
@@ -674,7 +670,7 @@ bool ScrollablePattern::HandleEdgeEffect(float offset, int32_t source, const Siz
     }
     animateOverScroll_ = (source == SCROLL_FROM_ANIMATION_CONTROLLER) && (isAtTop || isAtBottom);
     isAnimateOverScroll_ = (source == SCROLL_FROM_ANIMATION_CONTROLLER) && animateCanOverScroll_ &&
-                            ((isAtTop && Positive(offset)) || (isAtBottom && Negative(offset)));
+                           ((isAtTop && Positive(offset)) || (isAtBottom && Negative(offset)));
     return true;
 }
 
@@ -701,8 +697,8 @@ void ScrollablePattern::RegisterScrollBarEventTask()
         pattern->OnScrollEnd();
     };
     scrollBar_->SetScrollEndCallback(std::move(scrollEnd));
-    auto calePredictSnapOffsetCallback =
-            [weak = WeakClaim(this)](float delta, float dragDistance, float velocity) -> std::optional<float> {
+    auto calePredictSnapOffsetCallback = [weak = WeakClaim(this)](
+                                             float delta, float dragDistance, float velocity) -> std::optional<float> {
         auto pattern = weak.Upgrade();
         CHECK_NULL_RETURN(pattern, std::optional<float>());
         return pattern->CalePredictSnapOffset(delta, dragDistance, velocity);
@@ -903,8 +899,8 @@ void ScrollablePattern::SetScrollBarProxy(const RefPtr<ScrollBarProxy>& scrollBa
         CHECK_NULL_VOID(pattern);
         pattern->OnScrollEnd();
     };
-    auto calePredictSnapOffsetCallback =
-            [weak = WeakClaim(this)](float delta, float dragDistance, float velocity) -> std::optional<float> {
+    auto calePredictSnapOffsetCallback = [weak = WeakClaim(this)](
+                                             float delta, float dragDistance, float velocity) -> std::optional<float> {
         auto pattern = weak.Upgrade();
         CHECK_NULL_RETURN(pattern, std::optional<float>());
         return pattern->CalePredictSnapOffset(delta, dragDistance, velocity);
@@ -947,10 +943,8 @@ void ScrollablePattern::HandleScrollBarOutBoundary(float scrollBarOutBoundaryExt
 void ScrollablePattern::SetFriction(double friction)
 {
     if (LessOrEqual(friction, 0.0)) {
-        friction =
-            Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_ELEVEN) ? API11_FRICTION : FRICTION;
-        friction =
-            Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) ? API12_FRICTION : friction;
+        friction = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_ELEVEN) ? API11_FRICTION : FRICTION;
+        friction = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) ? API12_FRICTION : friction;
     }
     friction_ = friction;
     CHECK_NULL_VOID(scrollableEvent_);
@@ -1077,8 +1071,8 @@ void ScrollablePattern::AnimateTo(
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     if (smooth) {
-        PlaySpringAnimation(position, DEFAULT_SCROLL_TO_VELOCITY, DEFAULT_SCROLL_TO_MASS,
-            DEFAULT_SCROLL_TO_STIFFNESS, DEFAULT_SCROLL_TO_DAMPING, useTotalOffset);
+        PlaySpringAnimation(position, DEFAULT_SCROLL_TO_VELOCITY, DEFAULT_SCROLL_TO_MASS, DEFAULT_SCROLL_TO_STIFFNESS,
+            DEFAULT_SCROLL_TO_DAMPING, useTotalOffset);
     } else {
         PlayCurveAnimation(position, duration, curve, canOverScroll);
     }
@@ -1108,8 +1102,8 @@ void ScrollablePattern::OnAnimateFinish()
     }
 }
 
-void ScrollablePattern::PlaySpringAnimation(float position, float velocity, float mass, float stiffness, float damping,
-                                            bool useTotalOffset)
+void ScrollablePattern::PlaySpringAnimation(
+    float position, float velocity, float mass, float stiffness, float damping, bool useTotalOffset)
 {
     if (!springOffsetProperty_) {
         InitSpringOffsetProperty();
@@ -1141,7 +1135,7 @@ void ScrollablePattern::PlaySpringAnimation(float position, float velocity, floa
             CHECK_NULL_VOID(pattern);
             pattern->OnAnimateFinish();
             pattern->SetScrollEdgeType(ScrollEdgeType::SCROLL_NONE);
-    });
+        });
     NotifyFRCSceneInfo(SCROLLABLE_MULTI_TASK_SCENE, GetCurrentVelocity(), SceneStatus::START);
 }
 
@@ -1241,8 +1235,8 @@ void ScrollablePattern::InitCurveOffsetProperty()
         }
         bool stopAnimation = false;
         auto delta = pattern->GetScrollDelta(offset, stopAnimation);
-        if (!pattern->UpdateCurrentOffset(delta, SCROLL_FROM_ANIMATION_CONTROLLER) ||
-            stopAnimation || pattern->isAnimateOverScroll_) {
+        if (!pattern->UpdateCurrentOffset(delta, SCROLL_FROM_ANIMATION_CONTROLLER) || stopAnimation ||
+            pattern->isAnimateOverScroll_) {
             if (pattern->isAnimateOverScroll_) {
                 pattern->isAnimateOverScroll_ = false;
                 auto pauseVelocity = -pattern->currentVelocity_;
@@ -1262,7 +1256,7 @@ void ScrollablePattern::InitCurveOffsetProperty()
     renderContext->AttachNodeAnimatableProperty(curveOffsetProperty_);
 }
 
-void ScrollablePattern::InitOption(AnimationOption &option, float duration, const RefPtr<Curve>& curve)
+void ScrollablePattern::InitOption(AnimationOption& option, float duration, const RefPtr<Curve>& curve)
 {
     if (!curve) {
         option.SetCurve(Curves::EASE); // default curve
@@ -1947,7 +1941,7 @@ bool ScrollablePattern::HandleOutBoundary(float& offset, int32_t source, NestedS
         if (NearZero(backOverOffset)) {
             return false;
         }
-        result = {offset - backOverOffset, true};
+        result = { offset - backOverOffset, true };
         offset = backOverOffset;
         return true;
     }
@@ -1955,11 +1949,10 @@ bool ScrollablePattern::HandleOutBoundary(float& offset, int32_t source, NestedS
     auto isAtTopOrBottom = !NearZero(backOverOffset) || !NearZero(oppositeOverOffset);
     if (!NestedScrollOutOfBoundary() && nestedScroll.NeedParent()) {
         for (auto ancestor = GetNestedScrollParent(); ancestor != nullptr;
-            ancestor = ancestor->GetNestedScrollParent()) {
+             ancestor = ancestor->GetNestedScrollParent()) {
             if (ancestor->NestedScrollOutOfBoundary()) {
                 auto ancestorResult = ancestor->HandleScroll(offset, source,
-                    isAtTopOrBottom ? NestedState::CHILD_OVER_SCROLL : NestedState::CHILD_SCROLL,
-                    GetVelocity());
+                    isAtTopOrBottom ? NestedState::CHILD_OVER_SCROLL : NestedState::CHILD_SCROLL, GetVelocity());
                 offset = ancestorResult.remain;
                 SetCanOverScroll(NearZero(offset));
                 return true;
@@ -1974,14 +1967,14 @@ bool ScrollablePattern::HandleOutBoundary(float& offset, int32_t source, NestedS
     return HandleSelfOutBoundary(offset, source, backOverOffset, oppositeOverOffset);
 }
 
-bool ScrollablePattern::HandleSelfOutBoundary(float& offset, int32_t source, const float backOverOffset,
-    const float oppositeOverOffset)
+bool ScrollablePattern::HandleSelfOutBoundary(
+    float& offset, int32_t source, const float backOverOffset, const float oppositeOverOffset)
 {
     if (NearZero(backOverOffset)) {
         return false;
     }
     offset -= backOverOffset;
-    ScrollResult result = { 0.f, false};
+    ScrollResult result = { 0.f, false };
     auto parent = GetNestedScrollParent();
     if (!NearZero(offset) && parent) {
         auto nestedScrollOptions = GetNestedScroll();
@@ -2027,14 +2020,14 @@ ScrollResult ScrollablePattern::HandleScroll(float offset, int32_t source, Neste
         ExecuteScrollFrameBegin(offset, scrollState);
     } else if (!HandleOutBoundary(offset, source, state, result)) {
         if (parent && !IsScrollSnap() &&
-                ((offset < 0 && nestedScroll.forward == NestedScrollMode::PARENT_FIRST) ||
-                    (offset > 0 && nestedScroll.backward == NestedScrollMode::PARENT_FIRST))) {
+            ((offset < 0 && nestedScroll.forward == NestedScrollMode::PARENT_FIRST) ||
+                (offset > 0 && nestedScroll.backward == NestedScrollMode::PARENT_FIRST))) {
             result = HandleScrollParentFirst(offset, source, state);
         } else if (parent && ((offset < 0 && nestedScroll.forward == NestedScrollMode::SELF_FIRST) ||
-                                (offset > 0 && nestedScroll.backward == NestedScrollMode::SELF_FIRST))) {
+                                 (offset > 0 && nestedScroll.backward == NestedScrollMode::SELF_FIRST))) {
             result = HandleScrollSelfFirst(offset, source, state);
         } else if (parent && ((offset < 0 && nestedScroll.forward == NestedScrollMode::PARALLEL) ||
-                                (offset > 0 && nestedScroll.backward == NestedScrollMode::PARALLEL))) {
+                                 (offset > 0 && nestedScroll.backward == NestedScrollMode::PARALLEL))) {
             result = HandleScrollParallel(offset, source, state);
         } else {
             result = HandleScrollSelfOnly(offset, source, state);
@@ -2042,14 +2035,14 @@ ScrollResult ScrollablePattern::HandleScroll(float offset, int32_t source, Neste
     }
     ACE_SCOPED_TRACE("HandleScroll, initOffset:%f, processedOffset:%f, "
                      "source:%d, nestedState:%d, canOverScroll:%u, id:%d, tag:%s",
-        initOffset, offset, source, state, GetCanOverScroll(),
-        static_cast<int32_t>(host->GetAccessibilityId()), host->GetTag().c_str());
+        initOffset, offset, source, state, GetCanOverScroll(), static_cast<int32_t>(host->GetAccessibilityId()),
+        host->GetTag().c_str());
     bool moved = HandleScrollImpl(offset, source);
     NotifyMoved(moved);
     return result;
 }
 
-bool ScrollablePattern::HandleScrollVelocity(float velocity,  const RefPtr<NestableScrollContainer>& child)
+bool ScrollablePattern::HandleScrollVelocity(float velocity, const RefPtr<NestableScrollContainer>& child)
 {
     // if scrollable try to over scroll when it is at the boundary,
     // scrollable does not start fling animation.
@@ -2080,8 +2073,8 @@ void ScrollablePattern::RemainVelocityToChild(float remainVelocity)
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);
-    ACE_SCOPED_TRACE("RemainVelocityToChild, remainVelocity:%f id:%d, tag:%s",
-        remainVelocity, static_cast<int32_t>(host->GetAccessibilityId()), host->GetTag().c_str());
+    ACE_SCOPED_TRACE("RemainVelocityToChild, remainVelocity:%f id:%d, tag:%s", remainVelocity,
+        static_cast<int32_t>(host->GetAccessibilityId()), host->GetTag().c_str());
     Fling(remainVelocity);
 }
 
@@ -2438,7 +2431,7 @@ void ScrollablePattern::OnScrollStop(const OnScrollStopEvent& onScrollStop)
         PerfMonitor::GetPerfMonitor()->End(PerfConstants::APP_LIST_FLING, false);
         AceAsyncTraceEnd(
             0, (TRAILING_ANIMATION + std::to_string(host->GetAccessibilityId()) + std::string(" ") + host->GetTag())
-                .c_str());
+                   .c_str());
         scrollStop_ = false;
         SetScrollAbort(false);
     }
@@ -2603,7 +2596,7 @@ void ScrollablePattern::HotZoneScroll(const float offsetPct)
                 CHECK_NULL_RETURN(pattern, true);
                 // Stop scrolling when reach the bottom or top
                 return ((LessNotEqual(offset, 0) && pattern->IsAtBottom()) ||
-                    (GreatNotEqual(offset, 0) && pattern->IsAtTop()));
+                        (GreatNotEqual(offset, 0) && pattern->IsAtTop()));
             });
         velocityMotion_->AddListener([weakScroll = AceType::WeakClaim(this)](double offset) {
             // Get the distance component need to roll from BezierVariableVelocityMotion
@@ -2750,8 +2743,8 @@ void ScrollablePattern::ScrollPage(bool reverse, bool smooth, AccessibilityScrol
 void ScrollablePattern::PrintOffsetLog(AceLogTag tag, int32_t id, double finalOffset)
 {
     if (SystemProperties::GetDebugOffsetLogEnabled() && !NearZero(finalOffset)) {
-        TAG_LOGD(tag, "Scrollable id:%{public}d, scrollSource:%{public}d, scrollOffset:%{public}f",
-            id, scrollSource_, finalOffset);
+        TAG_LOGD(tag, "Scrollable id:%{public}d, scrollSource:%{public}d, scrollOffset:%{public}f", id, scrollSource_,
+            finalOffset);
     }
 }
 
@@ -2908,8 +2901,9 @@ void ScrollablePattern::GetPaintPropertyDumpInfo()
             }
         }
         auto scrollBarWidth = paintProperty->GetScrollBarWidth();
-        scrollBarWidth.has_value() ? DumpLog::GetInstance().AddDesc(std::string("scrollBarWidth: ")
-            .append(paintProperty->GetScrollBarWidth().value().ToString()))
+        scrollBarWidth.has_value()
+            ? DumpLog::GetInstance().AddDesc(
+                  std::string("scrollBarWidth: ").append(paintProperty->GetScrollBarWidth().value().ToString()))
             : DumpLog::GetInstance().AddDesc("scrollBarWidth: None");
     }
 }
@@ -3047,7 +3041,8 @@ void ScrollablePattern::ScrollAtFixedVelocity(float velocity)
             CHECK_NULL_VOID(host);
             AceAsyncTraceEnd(
                 host->GetId(), (SCROLLER_FIX_VELOCITY_ANIMATION + std::to_string(host->GetAccessibilityId()) +
-                                   std::string(" ") + host->GetTag()).c_str());
+                                   std::string(" ") + host->GetTag())
+                                   .c_str());
         });
     }
 
@@ -3077,7 +3072,8 @@ void ScrollablePattern::ScrollAtFixedVelocity(float velocity)
         fixedVelocityMotion_->SetVelocity(velocity);
     }
     AceAsyncTraceBegin(host->GetId(), (SCROLLER_FIX_VELOCITY_ANIMATION + std::to_string(host->GetAccessibilityId()) +
-        std::string(" ") + host->GetTag()).c_str());
+                                          std::string(" ") + host->GetTag())
+                                          .c_str());
     animator_->PlayMotion(fixedVelocityMotion_);
     FireOnScrollStart();
 }

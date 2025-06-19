@@ -27,17 +27,13 @@ class BigIntegerTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
     static void TearDownTestCase(void);
-    void SetUp(void){};
-    void TearDown(void){};
+    void SetUp(void) {};
+    void TearDown(void) {};
 };
 
-void BigIntegerTest::SetUpTestCase(void)
-{
-}
+void BigIntegerTest::SetUpTestCase(void) {}
 
-void BigIntegerTest::TearDownTestCase(void)
-{
-}
+void BigIntegerTest::TearDownTestCase(void) {}
 
 /**
  * @tc.name: RdbStore_SqliteUtils_001

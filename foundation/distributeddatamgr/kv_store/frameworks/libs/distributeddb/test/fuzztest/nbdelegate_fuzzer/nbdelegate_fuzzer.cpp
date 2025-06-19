@@ -33,20 +33,20 @@ class KvStoreObserverFuzzTest : public DistributedDB::KvStoreObserver {
 public:
     KvStoreObserverFuzzTest();
     ~KvStoreObserverFuzzTest() = default;
-    KvStoreObserverFuzzTest(const KvStoreObserverFuzzTest &) = delete;
-    KvStoreObserverFuzzTest& operator=(const KvStoreObserverFuzzTest &) = delete;
-    KvStoreObserverFuzzTest(KvStoreObserverFuzzTest &&) = delete;
-    KvStoreObserverFuzzTest& operator=(KvStoreObserverFuzzTest &&) = delete;
+    KvStoreObserverFuzzTest(const KvStoreObserverFuzzTest&) = delete;
+    KvStoreObserverFuzzTest& operator=(const KvStoreObserverFuzzTest&) = delete;
+    KvStoreObserverFuzzTest(KvStoreObserverFuzzTest&&) = delete;
+    KvStoreObserverFuzzTest& operator=(KvStoreObserverFuzzTest&&) = delete;
     // callback function will be called when the db data is changed.
-    void OnChange(const DistributedDB::KvStoreChangedData &);
+    void OnChange(const DistributedDB::KvStoreChangedData&);
 
     // reset the callCount_ to zero.
     void ResetToZero();
     // get callback results.
     unsigned long GetCallCount() const;
-    const std::list<DistributedDB::Entry> &GetEntriesInserted() const;
-    const std::list<DistributedDB::Entry> &GetEntriesUpdated() const;
-    const std::list<DistributedDB::Entry> &GetEntriesDeleted() const;
+    const std::list<DistributedDB::Entry>& GetEntriesInserted() const;
+    const std::list<DistributedDB::Entry>& GetEntriesUpdated() const;
+    const std::list<DistributedDB::Entry>& GetEntriesDeleted() const;
     bool IsCleared() const;
 
 private:
@@ -62,7 +62,7 @@ KvStoreObserverFuzzTest::KvStoreObserverFuzzTest()
     callCount_ = 0;
 }
 
-void KvStoreObserverFuzzTest::OnChange(const KvStoreChangedData &data)
+void KvStoreObserverFuzzTest::OnChange(const KvStoreChangedData& data)
 {
     callCount_++;
     inserted_ = data.GetEntriesInserted();
@@ -85,16 +85,16 @@ unsigned long KvStoreObserverFuzzTest::GetCallCount() const
     return callCount_;
 }
 
-const std::list<Entry> &KvStoreObserverFuzzTest::GetEntriesInserted() const
+const std::list<Entry>& KvStoreObserverFuzzTest::GetEntriesInserted() const
 {
     return inserted_;
 }
 
-const std::list<Entry> &KvStoreObserverFuzzTest::GetEntriesUpdated() const
+const std::list<Entry>& KvStoreObserverFuzzTest::GetEntriesUpdated() const
 {
     return updated_;
 }
-const std::list<Entry> &KvStoreObserverFuzzTest::GetEntriesDeleted() const
+const std::list<Entry>& KvStoreObserverFuzzTest::GetEntriesDeleted() const
 {
     return deleted_;
 }
@@ -104,7 +104,7 @@ bool KvStoreObserverFuzzTest::IsCleared() const
     return isCleared_;
 }
 
-std::vector<Entry> CreateEntries(const uint8_t* data, size_t size, std::vector<Key> &keys)
+std::vector<Entry> CreateEntries(const uint8_t* data, size_t size, std::vector<Key>& keys)
 {
     std::vector<Entry> entries;
     // key'length is less than 1024.
@@ -119,13 +119,13 @@ std::vector<Entry> CreateEntries(const uint8_t* data, size_t size, std::vector<K
     return entries;
 }
 
-void FuzzSetInterceptorTest(KvStoreNbDelegate *kvNbDelegatePtr)
+void FuzzSetInterceptorTest(KvStoreNbDelegate* kvNbDelegatePtr)
 {
     if (kvNbDelegatePtr == nullptr) {
         return;
     }
     kvNbDelegatePtr->SetPushDataInterceptor(
-        [](InterceptedData &data, const std::string &sourceID, const std::string &targetID) {
+        [](InterceptedData& data, const std::string& sourceID, const std::string& targetID) {
             int errCode = OK;
             auto entries = data.GetEntries();
             for (size_t i = 0; i < entries.size(); i++) {
@@ -140,11 +140,10 @@ void FuzzSetInterceptorTest(KvStoreNbDelegate *kvNbDelegatePtr)
                 }
             }
             return errCode;
-        }
-    );
+        });
 }
 
-void TestCRUD(const Key &key, const Value &value, KvStoreNbDelegate *kvNbDelegatePtr)
+void TestCRUD(const Key& key, const Value& value, KvStoreNbDelegate* kvNbDelegatePtr)
 {
     Value valueRead;
     kvNbDelegatePtr->PutLocal(key, value);
@@ -152,7 +151,7 @@ void TestCRUD(const Key &key, const Value &value, KvStoreNbDelegate *kvNbDelegat
     kvNbDelegatePtr->DeleteLocal(key);
     kvNbDelegatePtr->Put(key, value);
     kvNbDelegatePtr->Put(key, value);
-    kvNbDelegatePtr->UpdateKey([](const Key &origin, Key &newKey) {
+    kvNbDelegatePtr->UpdateKey([](const Key& origin, Key& newKey) {
         newKey = origin;
         newKey.push_back('0');
     });
@@ -162,7 +161,7 @@ void TestCRUD(const Key &key, const Value &value, KvStoreNbDelegate *kvNbDelegat
     kvNbDelegatePtr->Get(key, valueRead);
 }
 
-void FuzzCURD(const uint8_t* data, size_t size, KvStoreNbDelegate *kvNbDelegatePtr)
+void FuzzCURD(const uint8_t* data, size_t size, KvStoreNbDelegate* kvNbDelegatePtr)
 {
     auto observer = new (std::nothrow) KvStoreObserverFuzzTest;
     if ((observer == nullptr) || (kvNbDelegatePtr == nullptr)) {
@@ -171,16 +170,14 @@ void FuzzCURD(const uint8_t* data, size_t size, KvStoreNbDelegate *kvNbDelegateP
     Key key = std::vector<uint8_t>(data, data + (size % 1024)); /* 1024 is max */
     Value value = std::vector<uint8_t>(data, data + size);
     kvNbDelegatePtr->RegisterObserver(key, size, observer);
-    kvNbDelegatePtr->SetConflictNotifier(size, [](const KvStoreNbConflictData &data) {
-        (void)data.GetType();
-    });
+    kvNbDelegatePtr->SetConflictNotifier(size, [](const KvStoreNbConflictData& data) { (void)data.GetType(); });
     TestCRUD(key, value, kvNbDelegatePtr);
     std::vector<Key> keys;
     std::vector<Entry> tmp = CreateEntries(data, size, keys);
     kvNbDelegatePtr->PutBatch(tmp);
     if (!keys.empty()) {
         /* random deletePublic updateTimestamp 2 */
-        bool deletePublic = (size > 3u) ? (data[0] > data[1]) : true; // use index 0 and 1
+        bool deletePublic = (size > 3u) ? (data[0] > data[1]) : true;    // use index 0 and 1
         bool updateTimestamp = (size > 3u) ? (data[2] > data[1]) : true; // use index 2 and 1
         kvNbDelegatePtr->UnpublishToLocal(keys[0], deletePublic, updateTimestamp);
     }
@@ -196,18 +193,18 @@ void FuzzCURD(const uint8_t* data, size_t size, KvStoreNbDelegate *kvNbDelegateP
     kvNbDelegatePtr->CheckIntegrity();
     FuzzSetInterceptorTest(kvNbDelegatePtr);
     if (!keys.empty()) {
-        bool deleteLocal = (size > 3u) ? (data[0] > data[1]) : true; // use index 0 and 1
+        bool deleteLocal = (size > 3u) ? (data[0] > data[1]) : true;     // use index 0 and 1
         bool updateTimestamp = (size > 3u) ? (data[2] > data[1]) : true; // use index 2 and 1
         /* random deletePublic updateTimestamp 2 */
         kvNbDelegatePtr->PublishLocal(keys[0], deleteLocal, updateTimestamp, nullptr);
     }
     kvNbDelegatePtr->DeleteBatch(keys);
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     kvNbDelegatePtr->RemoveDeviceData(rawString);
     kvNbDelegatePtr->RemoveDeviceData();
 }
 
-void EncryptOperation(const uint8_t* data, size_t size, std::string &DirPath, KvStoreNbDelegate *kvNbDelegatePtr)
+void EncryptOperation(const uint8_t* data, size_t size, std::string& DirPath, KvStoreNbDelegate* kvNbDelegatePtr)
 {
     if (kvNbDelegatePtr == nullptr) {
         return;
@@ -223,15 +220,15 @@ void EncryptOperation(const uint8_t* data, size_t size, std::string &DirPath, Kv
     kvNbDelegatePtr->Import(mulitExportFileName, passwd);
 }
 
-void CombineTest(const uint8_t* data, size_t size, KvStoreNbDelegate::Option &option)
+void CombineTest(const uint8_t* data, size_t size, KvStoreNbDelegate::Option& option)
 {
     static auto kvManager = KvStoreDelegateManager("APP_ID", "USER_ID");
     KvStoreConfig config;
     DistributedDBToolsTest::TestDirInit(config.dataDir);
     kvManager.SetKvStoreConfig(config);
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
-    kvManager.GetKvStore("distributed_nb_delegate_test", option,
-        [&kvNbDelegatePtr] (DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
+    KvStoreNbDelegate* kvNbDelegatePtr = nullptr;
+    kvManager.GetKvStore(
+        "distributed_nb_delegate_test", option, [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
             if (status == DBStatus::OK) {
                 kvNbDelegatePtr = kvNbDelegate;
             }
@@ -244,15 +241,14 @@ void CombineTest(const uint8_t* data, size_t size, KvStoreNbDelegate::Option &op
     kvManager.DeleteKvStore("distributed_nb_delegate_test");
     DistributedDBToolsTest::RemoveTestDbFiles(config.dataDir);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
-    DistributedDB::KvStoreNbDelegate::Option option = {true, false, false};
+    DistributedDB::KvStoreNbDelegate::Option option = { true, false, false };
     OHOS::CombineTest(data, size, option);
-    option = {true, true, false};
+    option = { true, true, false };
     OHOS::CombineTest(data, size, option);
     return 0;
 }
-

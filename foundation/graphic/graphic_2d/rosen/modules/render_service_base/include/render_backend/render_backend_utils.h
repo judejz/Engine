@@ -26,6 +26,6 @@ class RenderBackendUtils {
 public:
     static bool IsValidFrame(const std::shared_ptr<RSRenderSurfaceFrame>& frame);
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

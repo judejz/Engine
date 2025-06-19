@@ -104,7 +104,7 @@ public:
     {
         return clipFrameNode_;
     }
-    
+
     const std::vector<std::vector<float>>& GetArrowOffsetsFromClip() const
     {
         return arrowOffsetsFromClip_;
@@ -263,8 +263,8 @@ private:
     SizeF measureChildSizeAfter_;
     SizeF measureChildSizeBefore_;
     ACE_DISALLOW_COPY_AND_MOVE(BubbleLayoutAlgorithm);
-    std::vector<std::vector<float>> arrowOffsetsFromClip_
-        = { {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f} };
+    std::vector<std::vector<float>> arrowOffsetsFromClip_ = { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f },
+        { 0.0f, 0.0f } };
     bool isGreatWrapperWidth_ = false;
 };
 } // namespace OHOS::Ace::NG

@@ -27,26 +27,26 @@ public:
     MockAbsImageDecoder() = default;
     ~MockAbsImageDecoder() {}
 
-    void SetSource(InputDataStream &sourceStream) {}
+    void SetSource(InputDataStream& sourceStream) {}
 
     void Reset() {}
 
-    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
     {
         return Media::SUCCESS;
     }
 
-    uint32_t Decode(uint32_t index, DecodeContext &context)
+    uint32_t Decode(uint32_t index, DecodeContext& context)
     {
         return Media::SUCCESS;
     }
 
-    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context)
+    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context)
     {
         return returnValue_;
     }
 
-    uint32_t GetImageSize(uint32_t index, Size &size)
+    uint32_t GetImageSize(uint32_t index, Size& size)
     {
         return Media::SUCCESS;
     }

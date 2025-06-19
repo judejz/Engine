@@ -43,7 +43,7 @@ void CapsUnitTest::SetUp(void)
     frameRateKey_ = MediaDescriptionKey::MD_KEY_FRAME_RATE;
     channelCountKey_ = MediaDescriptionKey::MD_KEY_CHANNEL_COUNT;
     sampleRateKey_ = MediaDescriptionKey::MD_KEY_SAMPLE_RATE;
-    CapabilityData *capabilityData =
+    CapabilityData* capabilityData =
         avCodecList_->GetCapability(DEFAULT_VIDEO_MIME, false, AVCodecCategory::AVCODEC_NONE);
     if (capabilityData != nullptr && capabilityData->isVendor) {
         isHardIncluded_ = true;
@@ -101,7 +101,7 @@ std::vector<std::shared_ptr<VideoCaps>> CapsUnitTest::GetVideoDecoderCaps()
 {
     std::vector<std::shared_ptr<VideoCaps>> ret;
     for (auto it : videoDecoderList) {
-        CapabilityData *capabilityData = avCodecList_->GetCapability(it, false, AVCodecCategory::AVCODEC_NONE);
+        CapabilityData* capabilityData = avCodecList_->GetCapability(it, false, AVCodecCategory::AVCODEC_NONE);
         ret.push_back(std::make_shared<VideoCaps>(capabilityData));
     }
     return ret;
@@ -112,7 +112,7 @@ std::vector<std::shared_ptr<VideoCaps>> CapsUnitTest::GetVideoEncoderCaps()
     std::vector<std::shared_ptr<VideoCaps>> ret;
     if (isHardIncluded_) {
         for (auto it : videoEncoderList) {
-            CapabilityData *capabilityData = avCodecList_->GetCapability(it, true, AVCodecCategory::AVCODEC_NONE);
+            CapabilityData* capabilityData = avCodecList_->GetCapability(it, true, AVCodecCategory::AVCODEC_NONE);
             ret.push_back(std::make_shared<VideoCaps>(capabilityData));
         }
     }
@@ -123,7 +123,7 @@ std::vector<std::shared_ptr<AudioCaps>> CapsUnitTest::GetAudioDecoderCaps()
 {
     std::vector<std::shared_ptr<AudioCaps>> ret;
     for (auto it : audioDecoderList) {
-        CapabilityData *capabilityData = avCodecList_->GetCapability(it, false, AVCodecCategory::AVCODEC_NONE);
+        CapabilityData* capabilityData = avCodecList_->GetCapability(it, false, AVCodecCategory::AVCODEC_NONE);
         ret.push_back(std::make_shared<AudioCaps>(capabilityData));
     }
     return ret;
@@ -133,14 +133,14 @@ std::vector<std::shared_ptr<AudioCaps>> CapsUnitTest::GetAudioEncoderCaps()
 {
     std::vector<std::shared_ptr<AudioCaps>> ret;
     for (auto it : audioEncoderList) {
-        CapabilityData *capabilityData = avCodecList_->GetCapability(it, true, AVCodecCategory::AVCODEC_NONE);
+        CapabilityData* capabilityData = avCodecList_->GetCapability(it, true, AVCodecCategory::AVCODEC_NONE);
         ret.push_back(std::make_shared<AudioCaps>(capabilityData));
     }
     return ret;
 }
 #endif
 
-void CapsUnitTest::CheckVideoCapsArray(const std::vector<std::shared_ptr<VideoCaps>> &videoCapsArray) const
+void CapsUnitTest::CheckVideoCapsArray(const std::vector<std::shared_ptr<VideoCaps>>& videoCapsArray) const
 {
     for (auto iter = videoCapsArray.begin(); iter != videoCapsArray.end(); iter++) {
         std::shared_ptr<VideoCaps> pVideoCaps = *iter;
@@ -152,7 +152,7 @@ void CapsUnitTest::CheckVideoCapsArray(const std::vector<std::shared_ptr<VideoCa
     }
 }
 
-void CapsUnitTest::CheckVideoCaps(const std::shared_ptr<VideoCaps> &videoCaps) const
+void CapsUnitTest::CheckVideoCaps(const std::shared_ptr<VideoCaps>& videoCaps) const
 {
     std::shared_ptr<AVCodecInfo> videoCodecCaps;
     videoCodecCaps = videoCaps->GetCodecInfo();
@@ -166,7 +166,7 @@ void CapsUnitTest::CheckVideoCaps(const std::shared_ptr<VideoCaps> &videoCaps) c
     }
 }
 
-void CapsUnitTest::CheckAVDecH264(const std::shared_ptr<VideoCaps> &videoCaps) const
+void CapsUnitTest::CheckAVDecH264(const std::shared_ptr<VideoCaps>& videoCaps) const
 {
     std::shared_ptr<AVCodecInfo> videoCodecCaps = videoCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_VIDEO_DECODER, videoCodecCaps->GetType());
@@ -194,11 +194,11 @@ void CapsUnitTest::CheckAVDecH264(const std::shared_ptr<VideoCaps> &videoCaps) c
     EXPECT_EQ(0, videoCaps->GetSupportedBitrateMode().size());
     EXPECT_EQ(0, videoCaps->GetSupportedLevels().size());
     EXPECT_EQ(false, videoCaps->IsSupportDynamicIframe());
-    EXPECT_EQ(true, videoCaps->IsSizeSupported(videoCaps->GetSupportedWidth().minVal,
-                                               videoCaps->GetSupportedHeight().maxVal));
+    EXPECT_EQ(true,
+        videoCaps->IsSizeSupported(videoCaps->GetSupportedWidth().minVal, videoCaps->GetSupportedHeight().maxVal));
 }
 
-void CapsUnitTest::CheckAVDecH263(const std::shared_ptr<VideoCaps> &videoCaps) const
+void CapsUnitTest::CheckAVDecH263(const std::shared_ptr<VideoCaps>& videoCaps) const
 {
     std::shared_ptr<AVCodecInfo> videoCodecCaps = videoCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_VIDEO_DECODER, videoCodecCaps->GetType());
@@ -227,11 +227,11 @@ void CapsUnitTest::CheckAVDecH263(const std::shared_ptr<VideoCaps> &videoCaps) c
     EXPECT_EQ(0, videoCaps->GetSupportedBitrateMode().size());
     EXPECT_EQ(0, videoCaps->GetSupportedLevels().size());
     EXPECT_EQ(false, videoCaps->IsSupportDynamicIframe());
-    EXPECT_EQ(false, videoCaps->IsSizeSupported(videoCaps->GetSupportedWidth().minVal - 1,
-                                                videoCaps->GetSupportedHeight().maxVal));
+    EXPECT_EQ(false,
+        videoCaps->IsSizeSupported(videoCaps->GetSupportedWidth().minVal - 1, videoCaps->GetSupportedHeight().maxVal));
 }
 
-void CapsUnitTest::CheckAVDecMpeg2Video(const std::shared_ptr<VideoCaps> &videoCaps) const
+void CapsUnitTest::CheckAVDecMpeg2Video(const std::shared_ptr<VideoCaps>& videoCaps) const
 {
     std::shared_ptr<AVCodecInfo> videoCodecCaps = videoCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_VIDEO_DECODER, videoCodecCaps->GetType());
@@ -261,14 +261,12 @@ void CapsUnitTest::CheckAVDecMpeg2Video(const std::shared_ptr<VideoCaps> &videoC
     EXPECT_EQ(0, videoCaps->GetSupportedLevels().size());
     EXPECT_EQ(false, videoCaps->IsSupportDynamicIframe());
     EXPECT_EQ(0, videoCaps->IsSizeAndRateSupported(videoCaps->GetSupportedWidth().minVal,
-                                                   videoCaps->GetSupportedHeight().maxVal,
-                                                   videoCaps->GetSupportedFrameRate().maxVal));
+                     videoCaps->GetSupportedHeight().maxVal, videoCaps->GetSupportedFrameRate().maxVal));
     EXPECT_EQ(false, videoCaps->IsSizeAndRateSupported(videoCaps->GetSupportedWidth().minVal - 1,
-                                                       videoCaps->GetSupportedHeight().maxVal + 1,
-                                                       videoCaps->GetSupportedFrameRate().maxVal));
+                         videoCaps->GetSupportedHeight().maxVal + 1, videoCaps->GetSupportedFrameRate().maxVal));
 }
 
-void CapsUnitTest::CheckAVDecMpeg4(const std::shared_ptr<VideoCaps> &videoCaps) const
+void CapsUnitTest::CheckAVDecMpeg4(const std::shared_ptr<VideoCaps>& videoCaps) const
 {
     std::shared_ptr<AVCodecInfo> videoCodecCaps = videoCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_VIDEO_DECODER, videoCodecCaps->GetType());
@@ -298,11 +296,10 @@ void CapsUnitTest::CheckAVDecMpeg4(const std::shared_ptr<VideoCaps> &videoCaps) 
     EXPECT_EQ(0, videoCaps->GetSupportedLevels().size());
     EXPECT_EQ(false, videoCaps->IsSupportDynamicIframe());
     EXPECT_EQ(false, videoCaps->IsSizeAndRateSupported(videoCaps->GetSupportedWidth().minVal,
-                                                       videoCaps->GetSupportedHeight().maxVal,
-                                                       videoCaps->GetSupportedFrameRate().maxVal + 1));
+                         videoCaps->GetSupportedHeight().maxVal, videoCaps->GetSupportedFrameRate().maxVal + 1));
 }
 
-void CapsUnitTest::CheckAVDecAVC(const std::shared_ptr<VideoCaps> &videoCaps) const
+void CapsUnitTest::CheckAVDecAVC(const std::shared_ptr<VideoCaps>& videoCaps) const
 {
     std::shared_ptr<AVCodecInfo> videoCodecCaps = videoCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_VIDEO_DECODER, videoCodecCaps->GetType());
@@ -332,11 +329,10 @@ void CapsUnitTest::CheckAVDecAVC(const std::shared_ptr<VideoCaps> &videoCaps) co
     EXPECT_EQ(0, videoCaps->GetSupportedLevels().size());
     EXPECT_EQ(false, videoCaps->IsSupportDynamicIframe());
     EXPECT_EQ(false, videoCaps->IsSizeAndRateSupported(videoCaps->GetSupportedWidth().minVal,
-                                                       videoCaps->GetSupportedHeight().maxVal,
-                                                       videoCaps->GetSupportedFrameRate().maxVal + 1));
+                         videoCaps->GetSupportedHeight().maxVal, videoCaps->GetSupportedFrameRate().maxVal + 1));
 }
 
-void CapsUnitTest::CheckAVEncAVC(const std::shared_ptr<VideoCaps> &videoCaps) const
+void CapsUnitTest::CheckAVEncAVC(const std::shared_ptr<VideoCaps>& videoCaps) const
 {
     std::shared_ptr<AVCodecInfo> videoCodecCaps = videoCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_VIDEO_ENCODER, videoCodecCaps->GetType());
@@ -365,11 +361,10 @@ void CapsUnitTest::CheckAVEncAVC(const std::shared_ptr<VideoCaps> &videoCaps) co
     EXPECT_EQ(0, videoCaps->GetSupportedLevels().size());
     EXPECT_EQ(false, videoCaps->IsSupportDynamicIframe());
     EXPECT_EQ(false, videoCaps->IsSizeAndRateSupported(videoCaps->GetSupportedWidth().minVal,
-                                                       videoCaps->GetSupportedHeight().maxVal,
-                                                       videoCaps->GetSupportedFrameRate().maxVal + 1));
+                         videoCaps->GetSupportedHeight().maxVal, videoCaps->GetSupportedFrameRate().maxVal + 1));
 }
 
-void CapsUnitTest::CheckAVEncMpeg4(const std::shared_ptr<VideoCaps> &videoCaps) const
+void CapsUnitTest::CheckAVEncMpeg4(const std::shared_ptr<VideoCaps>& videoCaps) const
 {
     std::shared_ptr<AVCodecInfo> videoCodecCaps = videoCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_VIDEO_ENCODER, videoCodecCaps->GetType());
@@ -400,7 +395,7 @@ void CapsUnitTest::CheckAVEncMpeg4(const std::shared_ptr<VideoCaps> &videoCaps) 
     EXPECT_EQ(false, videoCaps->IsSupportDynamicIframe());
 }
 
-void CapsUnitTest::CheckAudioCapsArray(const std::vector<std::shared_ptr<AudioCaps>> &audioCapsArray) const
+void CapsUnitTest::CheckAudioCapsArray(const std::vector<std::shared_ptr<AudioCaps>>& audioCapsArray) const
 {
     for (auto iter = audioCapsArray.begin(); iter != audioCapsArray.end(); iter++) {
         std::shared_ptr<AudioCaps> pAudioCaps = *iter;
@@ -412,7 +407,7 @@ void CapsUnitTest::CheckAudioCapsArray(const std::vector<std::shared_ptr<AudioCa
     }
 }
 
-void CapsUnitTest::CheckAudioCaps(const std::shared_ptr<AudioCaps> &audioCaps) const
+void CapsUnitTest::CheckAudioCaps(const std::shared_ptr<AudioCaps>& audioCaps) const
 {
     std::shared_ptr<AVCodecInfo> audioCodecCaps;
     audioCodecCaps = audioCaps->GetCodecInfo();
@@ -434,7 +429,7 @@ void CapsUnitTest::CheckAudioCaps(const std::shared_ptr<AudioCaps> &audioCaps) c
     }
 }
 
-void CapsUnitTest::CheckAVDecMP3(const std::shared_ptr<AudioCaps> &audioCaps) const
+void CapsUnitTest::CheckAVDecMP3(const std::shared_ptr<AudioCaps>& audioCaps) const
 {
     std::shared_ptr<AVCodecInfo> audioCodecCaps = audioCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_AUDIO_DECODER, audioCodecCaps->GetType());
@@ -454,7 +449,7 @@ void CapsUnitTest::CheckAVDecMP3(const std::shared_ptr<AudioCaps> &audioCaps) co
     EXPECT_EQ(0, audioCaps->GetSupportedLevels().size());
 }
 
-void CapsUnitTest::CheckAVDecAAC(const std::shared_ptr<AudioCaps> &audioCaps) const
+void CapsUnitTest::CheckAVDecAAC(const std::shared_ptr<AudioCaps>& audioCaps) const
 {
     std::shared_ptr<AVCodecInfo> audioCodecCaps = audioCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_AUDIO_DECODER, audioCodecCaps->GetType());
@@ -465,7 +460,7 @@ void CapsUnitTest::CheckAVDecAAC(const std::shared_ptr<AudioCaps> &audioCaps) co
     EXPECT_EQ(8000, audioCaps->GetSupportedBitrate().minVal);   // 8000: min supported bitrate
     EXPECT_EQ(960000, audioCaps->GetSupportedBitrate().maxVal); // 960000: max supported bitrate
     EXPECT_EQ(1, audioCaps->GetSupportedChannel().minVal);
-    EXPECT_EQ(MAX_CHANNEL_COUNT, audioCaps->GetSupportedChannel().maxVal);      // 8: max channal count
+    EXPECT_EQ(MAX_CHANNEL_COUNT, audioCaps->GetSupportedChannel().maxVal); // 8: max channal count
     EXPECT_EQ(0, audioCaps->GetSupportedComplexity().minVal);
     EXPECT_EQ(0, audioCaps->GetSupportedComplexity().maxVal);
     EXPECT_EQ(0, audioCaps->GetSupportedFormats().size());
@@ -474,7 +469,7 @@ void CapsUnitTest::CheckAVDecAAC(const std::shared_ptr<AudioCaps> &audioCaps) co
     EXPECT_EQ(0, audioCaps->GetSupportedLevels().size());
 }
 
-void CapsUnitTest::CheckAVDecVorbis(const std::shared_ptr<AudioCaps> &audioCaps) const
+void CapsUnitTest::CheckAVDecVorbis(const std::shared_ptr<AudioCaps>& audioCaps) const
 {
     std::shared_ptr<AVCodecInfo> audioCodecCaps = audioCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_AUDIO_DECODER, audioCodecCaps->GetType());
@@ -485,7 +480,7 @@ void CapsUnitTest::CheckAVDecVorbis(const std::shared_ptr<AudioCaps> &audioCaps)
     EXPECT_EQ(32000, audioCaps->GetSupportedBitrate().minVal);  // 32000: min supported bitrate
     EXPECT_EQ(500000, audioCaps->GetSupportedBitrate().maxVal); // 500000: max supported bitrate
     EXPECT_EQ(1, audioCaps->GetSupportedChannel().minVal);
-    EXPECT_EQ(MAX_CHANNEL_COUNT, audioCaps->GetSupportedChannel().maxVal);      // 8: max channal count
+    EXPECT_EQ(MAX_CHANNEL_COUNT, audioCaps->GetSupportedChannel().maxVal); // 8: max channal count
     EXPECT_EQ(0, audioCaps->GetSupportedComplexity().minVal);
     EXPECT_EQ(0, audioCaps->GetSupportedComplexity().maxVal);
     EXPECT_EQ(0, audioCaps->GetSupportedFormats().size());
@@ -494,7 +489,7 @@ void CapsUnitTest::CheckAVDecVorbis(const std::shared_ptr<AudioCaps> &audioCaps)
     EXPECT_EQ(0, audioCaps->GetSupportedLevels().size());
 }
 
-void CapsUnitTest::CheckAVDecFlac(const std::shared_ptr<AudioCaps> &audioCaps) const
+void CapsUnitTest::CheckAVDecFlac(const std::shared_ptr<AudioCaps>& audioCaps) const
 {
     std::shared_ptr<AVCodecInfo> audioCodecCaps = audioCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_AUDIO_DECODER, audioCodecCaps->GetType());
@@ -505,7 +500,7 @@ void CapsUnitTest::CheckAVDecFlac(const std::shared_ptr<AudioCaps> &audioCaps) c
     EXPECT_EQ(1, audioCaps->GetSupportedBitrate().minVal);
     EXPECT_EQ(2100000, audioCaps->GetSupportedBitrate().maxVal); // 2100000: max supported bitrate
     EXPECT_EQ(1, audioCaps->GetSupportedChannel().minVal);
-    EXPECT_EQ(MAX_CHANNEL_COUNT, audioCaps->GetSupportedChannel().maxVal);       // 8: max channal count
+    EXPECT_EQ(MAX_CHANNEL_COUNT, audioCaps->GetSupportedChannel().maxVal); // 8: max channal count
     EXPECT_EQ(0, audioCaps->GetSupportedComplexity().minVal);
     EXPECT_EQ(0, audioCaps->GetSupportedComplexity().maxVal);
     EXPECT_EQ(0, audioCaps->GetSupportedFormats().size());
@@ -514,7 +509,7 @@ void CapsUnitTest::CheckAVDecFlac(const std::shared_ptr<AudioCaps> &audioCaps) c
     EXPECT_EQ(0, audioCaps->GetSupportedLevels().size());
 }
 
-void CapsUnitTest::CheckAVDecOpus(const std::shared_ptr<AudioCaps> &audioCaps) const
+void CapsUnitTest::CheckAVDecOpus(const std::shared_ptr<AudioCaps>& audioCaps) const
 {
     std::shared_ptr<AVCodecInfo> audioCodecCaps = audioCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_AUDIO_DECODER, audioCodecCaps->GetType());
@@ -534,7 +529,7 @@ void CapsUnitTest::CheckAVDecOpus(const std::shared_ptr<AudioCaps> &audioCaps) c
     EXPECT_EQ(0, audioCaps->GetSupportedLevels().size());
 }
 
-void CapsUnitTest::CheckAVDecVivid(const std::shared_ptr<AudioCaps> &audioCaps) const
+void CapsUnitTest::CheckAVDecVivid(const std::shared_ptr<AudioCaps>& audioCaps) const
 {
     std::shared_ptr<AVCodecInfo> audioCodecCaps = audioCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_AUDIO_DECODER, audioCodecCaps->GetType());
@@ -549,7 +544,7 @@ void CapsUnitTest::CheckAVDecVivid(const std::shared_ptr<AudioCaps> &audioCaps) 
     EXPECT_EQ(AUDIO_SAMPLE_RATE_COUNT_VIVID, audioCaps->GetSupportedSampleRates().size());
 }
 
-void CapsUnitTest::CheckAVEncAAC(const std::shared_ptr<AudioCaps> &audioCaps) const
+void CapsUnitTest::CheckAVEncAAC(const std::shared_ptr<AudioCaps>& audioCaps) const
 {
     std::shared_ptr<AVCodecInfo> audioCodecCaps = audioCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_AUDIO_ENCODER, audioCodecCaps->GetType());
@@ -571,7 +566,7 @@ void CapsUnitTest::CheckAVEncAAC(const std::shared_ptr<AudioCaps> &audioCaps) co
     EXPECT_EQ(0, audioCaps->GetSupportedLevels().size());
 }
 
-void CapsUnitTest::CheckAVEncOpus(const std::shared_ptr<AudioCaps> &audioCaps) const
+void CapsUnitTest::CheckAVEncOpus(const std::shared_ptr<AudioCaps>& audioCaps) const
 {
     std::shared_ptr<AVCodecInfo> audioCodecCaps = audioCaps->GetCodecInfo();
     EXPECT_EQ(AVCODEC_TYPE_AUDIO_ENCODER, audioCodecCaps->GetType());
@@ -755,7 +750,7 @@ HWTEST_F(CapsUnitTest, AVCaps_NullvalToCapi_001, TestSize.Level1)
 
     EXPECT_EQ(OH_AVCapability_GetMaxSupportedInstances(nullptr), 0);
 
-    const int32_t *sampleRates = nullptr;
+    const int32_t* sampleRates = nullptr;
     uint32_t sampleRateNum = 0;
     EXPECT_EQ(OH_AVCapability_GetAudioSupportedSampleRates(nullptr, &sampleRates, &sampleRateNum), AV_ERR_INVALID_VAL);
     EXPECT_EQ(sampleRates, nullptr);
@@ -767,22 +762,22 @@ HWTEST_F(CapsUnitTest, AVCaps_NullvalToCapi_001, TestSize.Level1)
         OH_AVCapability_AreVideoSizeAndFrameRateSupported(nullptr, DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_FRAMERATE),
         false);
 
-    const int32_t *pixFormats = nullptr;
+    const int32_t* pixFormats = nullptr;
     uint32_t pixFormatNum = -1;
     EXPECT_EQ(OH_AVCapability_GetVideoSupportedPixelFormats(nullptr, &pixFormats, &pixFormatNum), AV_ERR_INVALID_VAL);
     EXPECT_EQ(pixFormats, nullptr);
     EXPECT_EQ(pixFormatNum, 0);
 
-    const int32_t *profiles = nullptr;
+    const int32_t* profiles = nullptr;
     uint32_t profileNum = -1;
     EXPECT_EQ(OH_AVCapability_GetSupportedProfiles(nullptr, &profiles, &profileNum), AV_ERR_INVALID_VAL);
     EXPECT_EQ(profiles, nullptr);
     EXPECT_EQ(profileNum, 0);
 
-    const int32_t *levels = nullptr;
+    const int32_t* levels = nullptr;
     uint32_t levelNum = -1;
     EXPECT_EQ(OH_AVCapability_GetSupportedLevelsForProfile(nullptr, DEFAULT_VIDEO_AVC_PROFILE, &levels, &levelNum),
-              AV_ERR_INVALID_VAL);
+        AV_ERR_INVALID_VAL);
     EXPECT_EQ(levels, nullptr);
     EXPECT_EQ(levelNum, 0);
 
@@ -797,54 +792,54 @@ HWTEST_F(CapsUnitTest, AVCaps_NullvalToCapi_001, TestSize.Level1)
  */
 HWTEST_F(CapsUnitTest, AVCaps_NullvalToCapi_002, TestSize.Level1)
 {
-    OH_AVRange range = {-1, -1};
+    OH_AVRange range = { -1, -1 };
     EXPECT_EQ(OH_AVCapability_GetEncoderBitrateRange(nullptr, &range), AV_ERR_INVALID_VAL);
     EXPECT_EQ(range.minVal, 0);
     EXPECT_EQ(range.maxVal, 0);
 
-    range = {-1, -1};
+    range = { -1, -1 };
     EXPECT_EQ(OH_AVCapability_GetEncoderQualityRange(nullptr, &range), AV_ERR_INVALID_VAL);
     EXPECT_EQ(range.minVal, 0);
     EXPECT_EQ(range.maxVal, 0);
 
-    range = {-1, -1};
+    range = { -1, -1 };
     EXPECT_EQ(OH_AVCapability_GetEncoderComplexityRange(nullptr, &range), AV_ERR_INVALID_VAL);
     EXPECT_EQ(range.minVal, 0);
     EXPECT_EQ(range.maxVal, 0);
 
-    range = {-1, -1};
+    range = { -1, -1 };
     EXPECT_EQ(OH_AVCapability_GetAudioChannelCountRange(nullptr, &range), AV_ERR_INVALID_VAL);
     EXPECT_EQ(range.minVal, 0);
     EXPECT_EQ(range.maxVal, 0);
 
-    range = {-1, -1};
+    range = { -1, -1 };
     EXPECT_EQ(OH_AVCapability_GetVideoWidthRangeForHeight(nullptr, DEFAULT_HEIGHT, &range), AV_ERR_INVALID_VAL);
     EXPECT_EQ(range.minVal, 0);
     EXPECT_EQ(range.maxVal, 0);
 
-    range = {-1, -1};
+    range = { -1, -1 };
     EXPECT_EQ(OH_AVCapability_GetVideoHeightRangeForWidth(nullptr, DEFAULT_WIDTH, &range), AV_ERR_INVALID_VAL);
     EXPECT_EQ(range.minVal, 0);
     EXPECT_EQ(range.maxVal, 0);
 
-    range = {-1, -1};
+    range = { -1, -1 };
     EXPECT_EQ(OH_AVCapability_GetVideoWidthRange(nullptr, &range), AV_ERR_INVALID_VAL);
     EXPECT_EQ(range.minVal, 0);
     EXPECT_EQ(range.maxVal, 0);
 
-    range = {-1, -1};
+    range = { -1, -1 };
     EXPECT_EQ(OH_AVCapability_GetVideoHeightRange(nullptr, &range), AV_ERR_INVALID_VAL);
     EXPECT_EQ(range.minVal, 0);
     EXPECT_EQ(range.maxVal, 0);
 
-    range = {-1, -1};
+    range = { -1, -1 };
     EXPECT_EQ(OH_AVCapability_GetVideoFrameRateRange(nullptr, &range), AV_ERR_INVALID_VAL);
     EXPECT_EQ(range.minVal, 0);
     EXPECT_EQ(range.maxVal, 0);
 
-    range = {-1, -1};
+    range = { -1, -1 };
     EXPECT_EQ(OH_AVCapability_GetVideoFrameRateRangeForSize(nullptr, DEFAULT_WIDTH, DEFAULT_HEIGHT, &range),
-              AV_ERR_INVALID_VAL);
+        AV_ERR_INVALID_VAL);
     EXPECT_EQ(range.minVal, 0);
     EXPECT_EQ(range.maxVal, 0);
 }
@@ -857,7 +852,7 @@ HWTEST_F(CapsUnitTest, AVCaps_NullvalToCapi_002, TestSize.Level1)
  */
 HWTEST_F(CapsUnitTest, AVCaps_FeatureCheck_001, TestSize.Level1)
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
     EXPECT_NE(cap, nullptr);
     std::string nameStr = OH_AVCapability_GetName(cap);
     std::string mimeStr = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
@@ -883,7 +878,7 @@ HWTEST_F(CapsUnitTest, AVCaps_FeatureCheck_001, TestSize.Level1)
  */
 HWTEST_F(CapsUnitTest, AVCaps_FeatureCheck_002, TestSize.Level1)
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
     EXPECT_NE(cap, nullptr);
     EXPECT_EQ(OH_AVCapability_IsFeatureSupported(cap, static_cast<OH_AVCapabilityFeature>(-1)), false);
     EXPECT_EQ(OH_AVCapability_IsFeatureSupported(cap, static_cast<OH_AVCapabilityFeature>(4)), false);
@@ -897,22 +892,23 @@ HWTEST_F(CapsUnitTest, AVCaps_FeatureCheck_002, TestSize.Level1)
  */
 HWTEST_F(CapsUnitTest, AVCaps_FeatureProperties_001, TestSize.Level1)
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
     EXPECT_NE(cap, nullptr);
     std::string nameStr = OH_AVCapability_GetName(cap);
     std::string mimeStr = OH_AVCODEC_MIMETYPE_VIDEO_AVC;
     auto it = CAPABILITY_ENCODER_HARD_NAME.find(mimeStr);
     if (it != CAPABILITY_ENCODER_HARD_NAME.end()) {
         if (nameStr.compare(it->second) == 0) {
-            OH_AVFormat *property = OH_AVCapability_GetFeatureProperties(cap, VIDEO_ENCODER_LONG_TERM_REFERENCE);
+            OH_AVFormat* property = OH_AVCapability_GetFeatureProperties(cap, VIDEO_ENCODER_LONG_TERM_REFERENCE);
             EXPECT_NE(property, nullptr);
             int ltrNum = 0;
-            EXPECT_EQ(OH_AVFormat_GetIntValue(
-                property, OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT, &ltrNum), true);
+            EXPECT_EQ(
+                OH_AVFormat_GetIntValue(property, OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT, &ltrNum),
+                true);
             EXPECT_GT(ltrNum, 0);
             OH_AVFormat_Destroy(property);
         } else {
-            OH_AVFormat *property = OH_AVCapability_GetFeatureProperties(cap, VIDEO_ENCODER_LONG_TERM_REFERENCE);
+            OH_AVFormat* property = OH_AVCapability_GetFeatureProperties(cap, VIDEO_ENCODER_LONG_TERM_REFERENCE);
             EXPECT_EQ(property, nullptr);
         }
     }
@@ -926,9 +922,9 @@ HWTEST_F(CapsUnitTest, AVCaps_FeatureProperties_001, TestSize.Level1)
  */
 HWTEST_F(CapsUnitTest, AVCaps_FeatureProperties_002, TestSize.Level1)
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
     EXPECT_NE(cap, nullptr);
-    OH_AVFormat *property = OH_AVCapability_GetFeatureProperties(cap, VIDEO_ENCODER_TEMPORAL_SCALABILITY);
+    OH_AVFormat* property = OH_AVCapability_GetFeatureProperties(cap, VIDEO_ENCODER_TEMPORAL_SCALABILITY);
     EXPECT_EQ(property, nullptr);
 }
 
@@ -940,9 +936,9 @@ HWTEST_F(CapsUnitTest, AVCaps_FeatureProperties_002, TestSize.Level1)
  */
 HWTEST_F(CapsUnitTest, AVCaps_FeatureProperties_003, TestSize.Level1)
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
     EXPECT_NE(cap, nullptr);
-    OH_AVFormat *property = OH_AVCapability_GetFeatureProperties(cap, VIDEO_LOW_LATENCY);
+    OH_AVFormat* property = OH_AVCapability_GetFeatureProperties(cap, VIDEO_LOW_LATENCY);
     EXPECT_EQ(property, nullptr);
 }
 
@@ -954,9 +950,9 @@ HWTEST_F(CapsUnitTest, AVCaps_FeatureProperties_003, TestSize.Level1)
  */
 HWTEST_F(CapsUnitTest, AVCaps_Levels_001, TestSize.Level1)
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false, HARDWARE);
     EXPECT_NE(cap, nullptr);
-    const int32_t *profiles = nullptr;
+    const int32_t* profiles = nullptr;
     uint32_t profilesNum = -1;
     EXPECT_EQ(OH_AVCapability_GetSupportedProfiles(cap, &profiles, &profilesNum), AV_ERR_OK);
     EXPECT_GT(profilesNum, 0);
@@ -964,7 +960,7 @@ HWTEST_F(CapsUnitTest, AVCaps_Levels_001, TestSize.Level1)
         int32_t profile = profiles[i];
         EXPECT_GE(profile, AVC_PROFILE_BASELINE);
         EXPECT_LE(profile, AVC_PROFILE_MAIN);
-        const int32_t *levels = nullptr;
+        const int32_t* levels = nullptr;
         uint32_t levelsNum = -1;
         EXPECT_EQ(OH_AVCapability_GetSupportedLevelsForProfile(cap, profile, &levels, &levelsNum), AV_ERR_OK);
         EXPECT_GT(levelsNum, 0);
@@ -985,9 +981,9 @@ HWTEST_F(CapsUnitTest, AVCaps_Levels_001, TestSize.Level1)
  */
 HWTEST_F(CapsUnitTest, AVCaps_Levels_002, TestSize.Level1)
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, false, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, false, HARDWARE);
     EXPECT_NE(cap, nullptr);
-    const int32_t *profiles = nullptr;
+    const int32_t* profiles = nullptr;
     uint32_t profilesNum = -1;
     EXPECT_EQ(OH_AVCapability_GetSupportedProfiles(cap, &profiles, &profilesNum), AV_ERR_OK);
     EXPECT_GT(profilesNum, 0);
@@ -995,7 +991,7 @@ HWTEST_F(CapsUnitTest, AVCaps_Levels_002, TestSize.Level1)
         int32_t profile = profiles[i];
         EXPECT_GE(profile, HEVC_PROFILE_MAIN);
         EXPECT_LE(profile, HEVC_PROFILE_MAIN_10_HDR10_PLUS);
-        const int32_t *levels = nullptr;
+        const int32_t* levels = nullptr;
         uint32_t levelsNum = -1;
         EXPECT_EQ(OH_AVCapability_GetSupportedLevelsForProfile(cap, profile, &levels, &levelsNum), AV_ERR_OK);
         EXPECT_GT(levelsNum, 0);
@@ -1016,9 +1012,9 @@ HWTEST_F(CapsUnitTest, AVCaps_Levels_002, TestSize.Level1)
  */
 HWTEST_F(CapsUnitTest, AVCaps_Levels_003, TestSize.Level1)
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
     EXPECT_NE(cap, nullptr);
-    const int32_t *profiles = nullptr;
+    const int32_t* profiles = nullptr;
     uint32_t profilesNum = -1;
     EXPECT_EQ(OH_AVCapability_GetSupportedProfiles(cap, &profiles, &profilesNum), AV_ERR_OK);
     EXPECT_GT(profilesNum, 0);
@@ -1026,7 +1022,7 @@ HWTEST_F(CapsUnitTest, AVCaps_Levels_003, TestSize.Level1)
         int32_t profile = profiles[i];
         EXPECT_GE(profile, AVC_PROFILE_BASELINE);
         EXPECT_LE(profile, AVC_PROFILE_MAIN);
-        const int32_t *levels = nullptr;
+        const int32_t* levels = nullptr;
         uint32_t levelsNum = -1;
         EXPECT_EQ(OH_AVCapability_GetSupportedLevelsForProfile(cap, profile, &levels, &levelsNum), AV_ERR_OK);
         EXPECT_GT(levelsNum, 0);
@@ -1047,9 +1043,9 @@ HWTEST_F(CapsUnitTest, AVCaps_Levels_003, TestSize.Level1)
  */
 HWTEST_F(CapsUnitTest, AVCaps_Levels_004, TestSize.Level1)
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true, HARDWARE);
     EXPECT_NE(cap, nullptr);
-    const int32_t *profiles = nullptr;
+    const int32_t* profiles = nullptr;
     uint32_t profilesNum = -1;
     EXPECT_EQ(OH_AVCapability_GetSupportedProfiles(cap, &profiles, &profilesNum), AV_ERR_OK);
     EXPECT_GT(profilesNum, 0);
@@ -1057,7 +1053,7 @@ HWTEST_F(CapsUnitTest, AVCaps_Levels_004, TestSize.Level1)
         int32_t profile = profiles[i];
         EXPECT_GE(profile, HEVC_PROFILE_MAIN);
         EXPECT_LE(profile, HEVC_PROFILE_MAIN_10_HDR10_PLUS);
-        const int32_t *levels = nullptr;
+        const int32_t* levels = nullptr;
         uint32_t levelsNum = -1;
         EXPECT_EQ(OH_AVCapability_GetSupportedLevelsForProfile(cap, profile, &levels, &levelsNum), AV_ERR_OK);
         EXPECT_GT(levelsNum, 0);
@@ -1078,9 +1074,9 @@ HWTEST_F(CapsUnitTest, AVCaps_Levels_004, TestSize.Level1)
  */
 HWTEST_F(CapsUnitTest, AVCaps_Levels_005, TestSize.Level1)
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false, SOFTWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false, SOFTWARE);
     EXPECT_NE(cap, nullptr);
-    const int32_t *profiles = nullptr;
+    const int32_t* profiles = nullptr;
     uint32_t profilesNum = -1;
     EXPECT_EQ(OH_AVCapability_GetSupportedProfiles(cap, &profiles, &profilesNum), AV_ERR_OK);
     EXPECT_GT(profilesNum, 0);
@@ -1088,7 +1084,7 @@ HWTEST_F(CapsUnitTest, AVCaps_Levels_005, TestSize.Level1)
         int32_t profile = profiles[i];
         EXPECT_GE(profile, AVC_PROFILE_BASELINE);
         EXPECT_LE(profile, AVC_PROFILE_MAIN);
-        const int32_t *levels = nullptr;
+        const int32_t* levels = nullptr;
         uint32_t levelsNum = -1;
         EXPECT_EQ(OH_AVCapability_GetSupportedLevelsForProfile(cap, profile, &levels, &levelsNum), AV_ERR_OK);
         EXPECT_GT(levelsNum, 0);

@@ -25,10 +25,10 @@ namespace OHOS {
 namespace Rosen {
 
 #undef LOG_DOMAIN
-#define LOG_DOMAIN 0xD005830  // 设置domainID
+#define LOG_DOMAIN 0xD005830 // 设置domainID
 
 #undef LOG_TAG
-#define LOG_TAG "FrameReport"  // 设置tag
+#define LOG_TAG "FrameReport" // 设置tag
 
 #define LOGF(format, ...) HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
 #define LOGE(format, ...) HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
@@ -37,9 +37,9 @@ namespace Rosen {
 #define LOGD(format, ...) HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
 
 #if (defined(__aarch64__) || defined(__x86_64__))
-    const std::string GAME_ACCELERATE_SCHEDULE_SO_PATH = "libgame_acc_sched_client.z.so";
+const std::string GAME_ACCELERATE_SCHEDULE_SO_PATH = "libgame_acc_sched_client.z.so";
 #else
-    const std::string GAME_ACCELERATE_SCHEDULE_SO_PATH = "libgame_acc_sched_client.z.so";
+const std::string GAME_ACCELERATE_SCHEDULE_SO_PATH = "libgame_acc_sched_client.z.so";
 #endif
 const std::string GAME_ACCELERATE_SCHEDULE_NOTIFYFRAMEINFO = "GAS_NotifyFrameInfo";
 
@@ -61,9 +61,7 @@ FrameReport& FrameReport::GetInstance()
     return instance;
 }
 
-FrameReport::FrameReport()
-{
-}
+FrameReport::FrameReport() {}
 
 FrameReport::~FrameReport()
 {
@@ -77,7 +75,8 @@ void FrameReport::SetGameScene(int32_t pid, int32_t state)
         case FR_GAME_BACKGROUND: {
             if (IsActiveGameWithPid(pid)) {
                 LOGI("FrameReport::SetGameScene Game Background Current Pid = %{public}d "
-                     "state = 0", pid);
+                     "state = 0",
+                    pid);
                 DeletePidInfo();
             }
             break;
@@ -197,7 +196,7 @@ void FrameReport::CloseLibrary()
 void* FrameReport::LoadSymbol(const std::string& symName)
 {
     dlerror();
-    void *funcSym = dlsym(gameSoHandle_, symName.c_str());
+    void* funcSym = dlsym(gameSoHandle_, symName.c_str());
     if (funcSym == nullptr) {
         LOGE("FrameReport::LoadSymbol Get %{public}s symbol failed: %{public}s", symName.c_str(), dlerror());
         return nullptr;
@@ -216,18 +215,17 @@ void FrameReport::Report(const std::string& layerName)
     if (!IsReportBySurfaceName(layerName)) {
         return;
     }
-    int64_t timeStamp = std::chrono::duration_cast<std::chrono::nanoseconds>(
-        std::chrono::steady_clock::now().time_since_epoch()).count();
+    int64_t timeStamp =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+            .count();
     std::string bufferMsg = "";
     char msg[REPORT_BUFFER_SIZE] = { 0 };
     int32_t ret = sprintf_s(msg, sizeof(msg),
-                            "{\"dequeueBufferTime\":\"%d\",\"queueBufferTime\":\"%d\",\"pendingBufferNum\":\"%d\","
-                            "\"swapBufferTime\":\"%d\", \"skipHint\":\"%d\"}",
-                            static_cast<int32_t>(dequeueBufferTime_.load() / THOUSAND_COUNT),
-                            static_cast<int32_t>(queueBufferTime_.load() / THOUSAND_COUNT),
-                            pendingBufferNum_.load(),
-                            static_cast<int32_t>(lastSwapBufferTime_.load() / THOUSAND_COUNT),
-                            SKIP_HINT_STATUS);
+        "{\"dequeueBufferTime\":\"%d\",\"queueBufferTime\":\"%d\",\"pendingBufferNum\":\"%d\","
+        "\"swapBufferTime\":\"%d\", \"skipHint\":\"%d\"}",
+        static_cast<int32_t>(dequeueBufferTime_.load() / THOUSAND_COUNT),
+        static_cast<int32_t>(queueBufferTime_.load() / THOUSAND_COUNT), pendingBufferNum_.load(),
+        static_cast<int32_t>(lastSwapBufferTime_.load() / THOUSAND_COUNT), SKIP_HINT_STATUS);
     if (ret == -1) {
         return;
     }
@@ -240,8 +238,8 @@ void FrameReport::ReportCommitTime(int64_t commitTime)
     NotifyFrameInfo(COMMIT_PID, TYPE_COMMIT, commitTime, BUFFER_MSG);
 }
 
-void FrameReport::NotifyFrameInfo(int32_t pid, const std::string& layerName, int64_t timeStamp,
-                                  const std::string& bufferMsg)
+void FrameReport::NotifyFrameInfo(
+    int32_t pid, const std::string& layerName, int64_t timeStamp, const std::string& bufferMsg)
 {
     std::shared_lock lock(mutex_);
     if (notifyFrameInfoFunc_ == nullptr) {

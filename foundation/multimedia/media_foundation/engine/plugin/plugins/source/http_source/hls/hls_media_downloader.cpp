@@ -35,7 +35,7 @@ HlsMediaDownloader::HlsMediaDownloader() noexcept
     buffer_ = std::make_shared<RingBuffer>(RING_BUFFER_SIZE);
     buffer_->Init();
     downloader_ = std::make_shared<Downloader>("hlsMedia");
-    dataSave_ =  [this] (uint8_t*&& data, uint32_t&& len) {
+    dataSave_ = [this](uint8_t*&& data, uint32_t&& len) {
         return SaveData(std::forward<decltype(data)>(data), std::forward<decltype(len)>(len));
     };
     playListDownloader_ = std::make_shared<HlsPlayListDownloader>();
@@ -46,10 +46,10 @@ HlsMediaDownloader::HlsMediaDownloader() noexcept
 }
 
 void HlsMediaDownloader::FragmentDownloadLoop()
-{   
+{
     auto playInfo = playList_->Pop();
     std::string url = playInfo.url_;
-    if (url.empty()) { // when monitor pause, playList_ set active false, it's empty
+    if (url.empty()) {      // when monitor pause, playList_ set active false, it's empty
         OSAL::SleepFor(10); // 10
         return;
     }
@@ -61,12 +61,13 @@ void HlsMediaDownloader::FragmentDownloadLoop()
 
 void HlsMediaDownloader::PutRequestIntoDownloader(const PlayInfo& playInfo)
 {
-    auto realStatusCallback = [this] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                        std::shared_ptr<DownloadRequest>& request) {
+    auto realStatusCallback = [this](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                                  std::shared_ptr<DownloadRequest>& request) {
         statusCallback_(status, downloader_, std::forward<decltype(request)>(request));
     };
     // TO DO: If the fragment file is too large, should not requestWholeFile.
-    downloadRequest_ = std::make_shared<DownloadRequest>(playInfo.url_, playInfo.duration_, dataSave_, realStatusCallback, true);
+    downloadRequest_ =
+        std::make_shared<DownloadRequest>(playInfo.url_, playInfo.duration_, dataSave_, realStatusCallback, true);
     // push request to back queue for seek
     backPlayList_.push_back(downloadRequest_);
     downloader_->Download(downloadRequest_, -1); // -1
@@ -108,18 +109,18 @@ void HlsMediaDownloader::Resume()
     downloader_->Resume();
 }
 
-bool HlsMediaDownloader::Read(unsigned char* buff, unsigned int wantReadLength,
-                              unsigned int& realReadLength, bool& isEos)
+bool HlsMediaDownloader::Read(
+    unsigned char* buff, unsigned int wantReadLength, unsigned int& realReadLength, bool& isEos)
 {
     FALSE_RETURN_V(buffer_ != nullptr, false);
     realReadLength = buffer_->ReadBuffer(buff, wantReadLength, 2); // wait 2 times
-    MEDIA_LOG_D("Read: wantReadLength " PUBLIC_LOG_D32 ", realReadLength " PUBLIC_LOG_D32 ", isEos "
-                PUBLIC_LOG_D32, wantReadLength, realReadLength, isEos);
+    MEDIA_LOG_D("Read: wantReadLength " PUBLIC_LOG_D32 ", realReadLength " PUBLIC_LOG_D32 ", isEos " PUBLIC_LOG_D32,
+        wantReadLength, realReadLength, isEos);
     return true;
 }
 
 bool HlsMediaDownloader::SeekToTime(int64_t offset)
-{   
+{
     FALSE_RETURN_V(buffer_ != nullptr, false);
     MEDIA_LOG_I("Seek: buffer size " PUBLIC_LOG_ZU ", offset " PUBLIC_LOG_D32, buffer_->GetSize(), offset);
     if (buffer_->Seek(offset)) {
@@ -140,8 +141,8 @@ size_t HlsMediaDownloader::GetContentLength() const
 }
 
 int64_t HlsMediaDownloader::GetDuration() const
-{   
-    MEDIA_LOG_I("GetDuration " PUBLIC_LOG_D64 , playListDownloader_->GetDuration());
+{
+    MEDIA_LOG_I("GetDuration " PUBLIC_LOG_D64, playListDownloader_->GetDuration());
     return playListDownloader_->GetDuration();
 }
 
@@ -156,7 +157,7 @@ void HlsMediaDownloader::SetCallback(Callback* cb)
 }
 
 void HlsMediaDownloader::OnPlayListChanged(const std::vector<PlayInfo>& playList)
-{   
+{
     for (auto& fragment : playList) {
         playList_->Push(fragment);
     }
@@ -180,12 +181,12 @@ void HlsMediaDownloader::SetStatusCallback(StatusCallbackFunc cb)
 }
 
 std::vector<uint32_t> HlsMediaDownloader::GetBitRates()
-{   
+{
     return playListDownloader_->GetBitRates();
 }
 
 bool HlsMediaDownloader::SelectBitRate(uint32_t bitRate)
-{   
+{
     if (playListDownloader_->IsBitrateSame(bitRate)) {
         return 0;
     }
@@ -199,7 +200,7 @@ bool HlsMediaDownloader::SelectBitRate(uint32_t bitRate)
     playList_->SetActive(true);
     fragmentDownloadStart.clear();
     backPlayList_.clear();
-    
+
     // switch to des bitrate
     playListDownloader_->SelectBitRate(bitRate);
     downloader_->Start();
@@ -209,23 +210,24 @@ bool HlsMediaDownloader::SelectBitRate(uint32_t bitRate)
 }
 
 void HlsMediaDownloader::FindSeekRequest(int64_t offset)
-{   
+{
     int64_t totalDuration = 0;
-    for (const auto &item : backPlayList_) {
+    for (const auto& item : backPlayList_) {
         int64_t hstTime;
         Plugin::Sec2HstTime(item->GetDuration(), hstTime);
         totalDuration += Plugin::HstTime2Ns(hstTime);
-        if (offset < totalDuration) {   
+        if (offset < totalDuration) {
             PlayInfo playInfo;
             playInfo.url_ = item->GetUrl();
             playInfo.duration_ = item->GetDuration();
-            MEDIA_LOG_I("FindSeekRequest  url_" PUBLIC_LOG_S " totalDuration " PUBLIC_LOG_D64, playInfo.url_.c_str(), totalDuration);
+            MEDIA_LOG_I("FindSeekRequest  url_" PUBLIC_LOG_S " totalDuration " PUBLIC_LOG_D64, playInfo.url_.c_str(),
+                totalDuration);
             PutRequestIntoDownloader(playInfo);
-        } 
+        }
     }
 }
 
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

@@ -69,7 +69,8 @@ public:
         return nullptr;
     }
 
-    void SetStageInTrasition (bool stageInTrasition) {
+    void SetStageInTrasition(bool stageInTrasition)
+    {
         stageInTrasition_ = stageInTrasition;
     }
 
@@ -86,7 +87,7 @@ public:
 #endif
 
     virtual void SyncPageSafeArea(bool keyboardSafeArea);
-    
+
     virtual bool CheckPageFocus();
 
 protected:

@@ -23,7 +23,7 @@ using namespace Lbvc;
 using namespace Hdi;
 using namespace OHOS::HDI::Codec::V3_0;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioLbvcEncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioLbvcEncoderPlugin" };
 const std::string LBVC_ENCODER_COMPONENT_NAME = "OMX.audio.encoder.lbvc";
 constexpr uint32_t BUFFER_FLAG_EOS = 1;
 constexpr AudioSampleFormat SUPPORT_SAMPLE_FORMAT = AudioSampleFormat::SAMPLE_S16LE;
@@ -39,7 +39,7 @@ Status RegisterAudioEncoderPlugins(const std::shared_ptr<Register>& reg)
     CodecPluginDef definition;
     definition.name = std::string(OHOS::MediaAVCodec::AVCodecCodecName::AUDIO_ENCODER_LBVC_NAME);
     definition.pluginType = PluginType::AUDIO_ENCODER;
-    definition.rank = 100;  // 100
+    definition.rank = 100; // 100
     definition.SetCreator([](const std::string& name) -> std::shared_ptr<CodecPlugin> {
         return std::make_shared<AudioLbvcEncoderPlugin>(name);
     });
@@ -60,24 +60,16 @@ Status RegisterAudioEncoderPlugins(const std::shared_ptr<Register>& reg)
 
 void UnRegisterAudioEncoderPlugin() {}
 
-PLUGIN_DEFINITION(LbvcAudioEncoder, LicenseType::VENDOR, RegisterAudioEncoderPlugins,
-    UnRegisterAudioEncoderPlugin);
+PLUGIN_DEFINITION(LbvcAudioEncoder, LicenseType::VENDOR, RegisterAudioEncoderPlugins, UnRegisterAudioEncoderPlugin);
 } // namespace
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace Lbvc {
-AudioLbvcEncoderPlugin::AudioLbvcEncoderPlugin(const std::string &name)
-    : CodecPlugin(std::move(name)),
-      audioSampleFormat_(AudioSampleFormat::INVALID_WIDTH),
-      channels_(0),
-      sampleRate_(0),
-      bitRate_(0),
-      maxInputSize_(0),
-      maxOutputSize_(0),
-      eosFlag_(false),
-      dataCallback_(nullptr),
+AudioLbvcEncoderPlugin::AudioLbvcEncoderPlugin(const std::string& name)
+    : CodecPlugin(std::move(name)), audioSampleFormat_(AudioSampleFormat::INVALID_WIDTH), channels_(0), sampleRate_(0),
+      bitRate_(0), maxInputSize_(0), maxOutputSize_(0), eosFlag_(false), dataCallback_(nullptr),
       hdiCodec_(std::make_shared<HdiCodec>())
 {
     AVCODEC_LOGI("AudioLbvcEncoderPlugin init");
@@ -118,7 +110,7 @@ Status AudioLbvcEncoderPlugin::Stop()
     return ret;
 }
 
-Status AudioLbvcEncoderPlugin::SetParameter(const std::shared_ptr<Meta> &parameter)
+Status AudioLbvcEncoderPlugin::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     Status ret = GetMetaData(parameter);
     if (ret != Status::OK) {
@@ -140,7 +132,7 @@ Status AudioLbvcEncoderPlugin::SetParameter(const std::shared_ptr<Meta> &paramet
     maxInputSize_ = INPUT_BUFFER_SIZE_DEFAULT;
     maxOutputSize_ = OUTPUT_BUFFER_SIZE_DEFAULT;
 
-    int8_t *p = reinterpret_cast<int8_t *>(&param);
+    int8_t* p = reinterpret_cast<int8_t*>(&param);
     std::vector<int8_t> paramVec(p, p + sizeof(AudioCodecOmxParam));
     ret = hdiCodec_->SetParameter(OMX_AUDIO_CODEC_PARAM_INDEX, paramVec);
     if (ret != Status::OK) {
@@ -154,7 +146,7 @@ Status AudioLbvcEncoderPlugin::SetParameter(const std::shared_ptr<Meta> &paramet
     return Status::OK;
 }
 
-Status AudioLbvcEncoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
+Status AudioLbvcEncoderPlugin::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     AudioCodecOmxParam param;
     hdiCodec_->InitParameter(param);
@@ -163,7 +155,7 @@ Status AudioLbvcEncoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
         AVCODEC_LOGE("GetParameter failed!");
         return ret;
     }
-    
+
     parameter->Set<Tag::AUDIO_CHANNEL_COUNT>(static_cast<int32_t>(param.channels));
     parameter->Set<Tag::AUDIO_SAMPLE_RATE>(static_cast<int32_t>(param.sampleRate));
     parameter->Set<Tag::AUDIO_SAMPLE_FORMAT>(static_cast<AudioSampleFormat>(param.sampleFormat));
@@ -173,7 +165,7 @@ Status AudioLbvcEncoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
     return Status::OK;
 }
 
-Status AudioLbvcEncoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status AudioLbvcEncoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     if (inputBuffer->flag_ == BUFFER_FLAG_EOS) {
         AVCODEC_LOGI("QueueInputBuffer Eos!");
@@ -192,7 +184,7 @@ Status AudioLbvcEncoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer> 
     return Status::OK;
 }
 
-Status AudioLbvcEncoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer)
+Status AudioLbvcEncoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     if (eosFlag_ == true) {
         AVCODEC_LOGI("QueueOutputBuffer Eos!");
@@ -214,12 +206,12 @@ Status AudioLbvcEncoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer> &outp
     return Status::OK;
 }
 
-Status AudioLbvcEncoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers)
+Status AudioLbvcEncoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers)
 {
     return Status::OK;
 }
 
-Status AudioLbvcEncoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers)
+Status AudioLbvcEncoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers)
 {
     return Status::OK;
 }
@@ -236,7 +228,7 @@ Status AudioLbvcEncoderPlugin::Release()
     return Status::OK;
 }
 
-Status AudioLbvcEncoderPlugin::GetMetaData(const std::shared_ptr<Meta> &meta)
+Status AudioLbvcEncoderPlugin::GetMetaData(const std::shared_ptr<Meta>& meta)
 {
     if (!meta->Get<Tag::AUDIO_CHANNEL_COUNT>(channels_)) {
         AVCODEC_LOGE("AudioLbvcEncoderPlugin no AUDIO_CHANNEL_COUNT");

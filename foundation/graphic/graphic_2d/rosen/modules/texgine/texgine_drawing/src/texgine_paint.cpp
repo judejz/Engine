@@ -18,8 +18,8 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-TexginePaint::TexginePaint()
-    : style_(Style::FILL), brush_(std::make_shared<RSBrush>()), pen_(std::make_shared<RSPen>()) {}
+TexginePaint::TexginePaint() : style_(Style::FILL), brush_(std::make_shared<RSBrush>()), pen_(std::make_shared<RSPen>())
+{}
 
 RSBrush TexginePaint::GetBrush() const
 {
@@ -36,12 +36,12 @@ TexginePaint::Style TexginePaint::GetStyle() const
     return style_;
 }
 
-void TexginePaint::SetBrush(const RSBrush &brush)
+void TexginePaint::SetBrush(const RSBrush& brush)
 {
     *brush_ = brush;
 }
 
-void TexginePaint::SetPen(const RSPen &pen)
+void TexginePaint::SetPen(const RSPen& pen)
 {
     *pen_ = pen;
 }
@@ -69,8 +69,7 @@ void TexginePaint::SetAntiAlias(const bool aa)
     pen_->SetAntiAlias(aa);
 }
 
-void TexginePaint::SetARGB(const unsigned int a, const unsigned int r,
-    const unsigned int g, const unsigned int b)
+void TexginePaint::SetARGB(const unsigned int a, const unsigned int r, const unsigned int g, const unsigned int b)
 {
     brush_->SetARGB(a, r, g, b);
     pen_->SetARGB(a, r, g, b);
@@ -112,7 +111,7 @@ void TexginePaint::SetBlendMode(TexgineBlendMode mode)
     pen_->SetBlendMode(static_cast<Drawing::BlendMode>(mode));
 }
 
-bool TexginePaint::operator ==(const TexginePaint &rhs) const
+bool TexginePaint::operator==(const TexginePaint& rhs) const
 {
     return style_ == rhs.GetStyle() && *brush_ == rhs.GetBrush() && *pen_ == rhs.GetPen();
 }

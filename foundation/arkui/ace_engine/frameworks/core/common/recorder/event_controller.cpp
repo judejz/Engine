@@ -100,8 +100,7 @@ void EventController::NotifyConfigChange()
             auto exposureIt = mergedConfig->exposureNodes.find(iter->first);
             if (exposureIt != mergedConfig->exposureNodes.end()) {
                 std::for_each(iter->second.exposureCfgs.begin(), iter->second.exposureCfgs.end(),
-                    [&exposureIt](
-                        const std::list<ExposureCfg>::value_type& cfg) { exposureIt->second.emplace(cfg); });
+                    [&exposureIt](const std::list<ExposureCfg>::value_type& cfg) { exposureIt->second.emplace(cfg); });
             } else {
                 std::unordered_set<ExposureCfg, ExposureCfgHash> exposureSet;
                 std::for_each(iter->second.exposureCfgs.begin(), iter->second.exposureCfgs.end(),

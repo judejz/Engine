@@ -32,7 +32,7 @@ namespace OHOS {
 namespace Rosen {
 class FontCollection;
 }
-}
+} // namespace OHOS
 #endif
 
 namespace OHOS {

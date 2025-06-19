@@ -27,25 +27,25 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    KvStoreConfig g_config;
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
+string g_testDir;
+KvStoreConfig g_config;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
 
-    const int OBSERVER_SLEEP_TIME = 100;
-    const int BATCH_PRESET_SIZE_TEST = 10;
-    const int DIVIDE_BATCH_PRESET_SIZE = 5;
+const int OBSERVER_SLEEP_TIME = 100;
+const int BATCH_PRESET_SIZE_TEST = 10;
+const int DIVIDE_BATCH_PRESET_SIZE = 5;
 
-    const Key KEY1{'k', 'e', 'y', '1'};
-    const Key KEY2{'k', 'e', 'y', '2'};
-    const Value VALUE1{'v', 'a', 'l', 'u', 'e', '1'};
-    const Value VALUE2{'v', 'a', 'l', 'u', 'e', '2'};
+const Key KEY1 { 'k', 'e', 'y', '1' };
+const Key KEY2 { 'k', 'e', 'y', '2' };
+const Value VALUE1 { 'v', 'a', 'l', 'u', 'e', '1' };
+const Value VALUE2 { 'v', 'a', 'l', 'u', 'e', '2' };
 
-    // the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
-}
+// the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+} // namespace
 
 class DistributedDBInterfacesTransactionOptimizationTest : public testing::Test {
 public:
@@ -85,12 +85,12 @@ void DistributedDBInterfacesTransactionOptimizationTest::TearDown(void)
 }
 
 /**
-  * @tc.name: BatchOperationsOfSyncAndLocal001
-  * @tc.desc: Verify the batch put and query functions of the sync and local data in the same transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: BatchOperationsOfSyncAndLocal001
+ * @tc.desc: Verify the batch put and query functions of the sync and local data in the same transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalBatchOperations001, TestSize.Level1)
 {
     /**
@@ -98,7 +98,7 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalBatchOp
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
     std::string storeId("SyncAndLocalBatchOperations001");
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -163,12 +163,12 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalBatchOp
 }
 
 /**
-  * @tc.name: SyncAndLocalSingleOperations001
-  * @tc.desc: Verify the single put and query functions of the sync and local data in the same transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SyncAndLocalSingleOperations001
+ * @tc.desc: Verify the single put and query functions of the sync and local data in the same transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalSingleOperations001, TestSize.Level1)
 {
     /**
@@ -176,7 +176,7 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalSingleO
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
     std::string storeId("SyncAndLocalSingleOperations001");
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -230,12 +230,12 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalSingleO
 }
 
 /**
-  * @tc.name: DeleteInTransaction001
-  * @tc.desc: Verify that the sync and local functions can be deleted in the same transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: DeleteInTransaction001
+ * @tc.desc: Verify that the sync and local functions can be deleted in the same transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, DeleteInTransaction001, TestSize.Level1)
 {
     /**
@@ -243,7 +243,7 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, DeleteInTransaction
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
     std::string storeId("DeleteInTransaction001");
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -293,12 +293,12 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, DeleteInTransaction
 }
 
 /**
-  * @tc.name: DeleteBatchInTransaction001
-  * @tc.desc: Local data does not check readOnly.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: DeleteBatchInTransaction001
+ * @tc.desc: Local data does not check readOnly.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, DeleteBatchInTransaction001, TestSize.Level1)
 {
     /**
@@ -306,7 +306,7 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, DeleteBatchInTransa
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
     std::string storeId("DeleteBatchInTransaction001");
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -367,12 +367,12 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, DeleteBatchInTransa
 }
 
 /**
-  * @tc.name: SyncAndLocalObserver001
-  * @tc.desc: Verify the observer functions of the sync and local data in the same transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SyncAndLocalObserver001
+ * @tc.desc: Verify the observer functions of the sync and local data in the same transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalObserver001, TestSize.Level1)
 {
     /**
@@ -380,14 +380,14 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalObserve
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
     std::string storeId("SyncAndLocalObserver001");
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(syncObserver != nullptr);
-    KvStoreObserverUnitTest *localObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* localObserver = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(localObserver != nullptr);
 
     /**
@@ -455,12 +455,12 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalObserve
 }
 
 /**
-  * @tc.name: OnlyDeleteInTransaction001
-  * @tc.desc: Verify the observer functions of delete operation in the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: OnlyDeleteInTransaction001
+ * @tc.desc: Verify the observer functions of delete operation in the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, OnlyDeleteInTransaction001, TestSize.Level1)
 {
     /**
@@ -468,7 +468,7 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, OnlyDeleteInTransac
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
     std::string storeId("OnlyDeleteInTransaction001");
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -489,9 +489,9 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, OnlyDeleteInTransac
     EXPECT_TRUE(localEntries.size() == DIVIDE_BATCH_PRESET_SIZE);
     EXPECT_EQ(g_kvNbDelegatePtr->PutLocalBatch(localEntries), OK);
 
-    KvStoreObserverUnitTest *syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(syncObserver != nullptr);
-    KvStoreObserverUnitTest *localObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* localObserver = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(localObserver != nullptr);
 
     /**
@@ -550,12 +550,12 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, OnlyDeleteInTransac
 }
 
 /**
-  * @tc.name: SyncAndLocalObserver002
-  * @tc.desc: Verify the observer functions of the sync and local data in the same transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SyncAndLocalObserver002
+ * @tc.desc: Verify the observer functions of the sync and local data in the same transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalObserver002, TestSize.Level1)
 {
     /**
@@ -563,14 +563,14 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalObserve
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
     std::string storeId("SyncAndLocalObserver002");
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(syncObserver != nullptr);
-    KvStoreObserverUnitTest *localObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* localObserver = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(localObserver != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -600,10 +600,10 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalObserve
     EXPECT_EQ(g_kvNbDelegatePtr->Commit(), OK);
 
     std::vector<DistributedDB::Entry> syncEntries;
-    Entry syncEntry{KEY1, VALUE1};
+    Entry syncEntry { KEY1, VALUE1 };
     syncEntries.emplace_back(syncEntry);
     std::vector<DistributedDB::Entry> localEntries;
-    Entry localEntry{KEY2, VALUE2};
+    Entry localEntry { KEY2, VALUE2 };
     localEntries.emplace_back(localEntry);
 
     /**
@@ -635,12 +635,12 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, SyncAndLocalObserve
 }
 
 /**
-  * @tc.name: PutRollback001
-  * @tc.desc: Verify that a transaction can be rolled back after data is put.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: PutRollback001
+ * @tc.desc: Verify that a transaction can be rolled back after data is put.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, PutRollback001, TestSize.Level1)
 {
     /**
@@ -648,14 +648,14 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, PutRollback001, Tes
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
     std::string storeId("PutRollback001");
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(syncObserver != nullptr);
-    KvStoreObserverUnitTest *localObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* localObserver = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(localObserver != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -718,12 +718,12 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, PutRollback001, Tes
 }
 
 /**
-  * @tc.name: PutBatchRollback001
-  * @tc.desc: Verify that a transaction can be rolled back after data is put.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: PutBatchRollback001
+ * @tc.desc: Verify that a transaction can be rolled back after data is put.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, PutBatchRollback001, TestSize.Level1)
 {
     /**
@@ -731,14 +731,14 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, PutBatchRollback001
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
     std::string storeId("OptimizeObserver008");
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(syncObserver != nullptr);
-    KvStoreObserverUnitTest *localObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* localObserver = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(localObserver != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -808,4 +808,3 @@ HWTEST_F(DistributedDBInterfacesTransactionOptimizationTest, PutBatchRollback001
     EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
     g_kvNbDelegatePtr = nullptr;
 }
-

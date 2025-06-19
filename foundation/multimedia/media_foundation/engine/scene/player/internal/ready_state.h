@@ -26,9 +26,7 @@ namespace OHOS {
 namespace Media {
 class ReadyState : public State {
 public:
-    explicit ReadyState(StateId stateId, PlayExecutor& executor) : State(stateId, "ReadyState", executor)
-    {
-    }
+    explicit ReadyState(StateId stateId, PlayExecutor& executor) : State(stateId, "ReadyState", executor) {}
 
     ~ReadyState() override = default;
 
@@ -37,32 +35,32 @@ public:
         (void)intent;
         auto rtv = executor_.DoOnReady();
         if (rtv == ErrorCode::SUCCESS) {
-            return {rtv, Action::ACTION_BUTT};
+            return { rtv, Action::ACTION_BUTT };
         } else {
-            return {rtv, Action::TRANS_TO_INIT};
+            return { rtv, Action::TRANS_TO_INIT };
         }
     }
 
     std::tuple<ErrorCode, Action> Seek(const Plugin::Any& param) override
     {
         MEDIA_LOG_D("Seek in ready state.");
-        std::tuple<ErrorCode, Action> err {ErrorCode::ERROR_INVALID_PARAMETER_TYPE, Action::ACTION_BUTT};
+        std::tuple<ErrorCode, Action> err { ErrorCode::ERROR_INVALID_PARAMETER_TYPE, Action::ACTION_BUTT };
         FALSE_RETURN_V(Plugin::Any::IsSameTypeWith<SeekInfo>(param), err);
         auto info = Plugin::AnyCast<SeekInfo>(param);
         auto ret = executor_.DoSeek(info.hstTime, info.mode, true);
-        return {ret, Action::ACTION_BUTT};
+        return { ret, Action::ACTION_BUTT };
     }
 
     std::tuple<ErrorCode, Action> Play() override
     {
         MEDIA_LOG_D("Play in ready state.");
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_PLAYING};
+        return { ErrorCode::SUCCESS, Action::TRANS_TO_PLAYING };
     }
 
     std::tuple<ErrorCode, Action> Stop() override
     {
         MEDIA_LOG_D("Stop in ready state.");
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_STOPPED};
+        return { ErrorCode::SUCCESS, Action::TRANS_TO_STOPPED };
     }
 };
 } // namespace Media

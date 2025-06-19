@@ -33,7 +33,7 @@ extern "C" {
  * @since 10
  * @version 1.0
  */
-struct OH_AVScreenCapture *OH_AVScreenCapture_Create(void);
+struct OH_AVScreenCapture* OH_AVScreenCapture_Create(void);
 
 /**
  * @brief To init the screen capture, typically, you need to configure the description information of the audio
@@ -47,8 +47,8 @@ struct OH_AVScreenCapture *OH_AVScreenCapture_Create(void);
  * @since 10
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_Init(struct OH_AVScreenCapture *capture,
-    OH_AVScreenCaptureConfig config);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_Init(
+    struct OH_AVScreenCapture* capture, OH_AVScreenCaptureConfig config);
 
 /**
  * @brief Start the av screen capture
@@ -59,7 +59,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_Init(struct OH_AVScreenCapture *c
  * @since 10
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StartScreenCapture(struct OH_AVScreenCapture *capture);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StartScreenCapture(struct OH_AVScreenCapture* capture);
 
 /**
  * @brief Start the av screen capture
@@ -71,8 +71,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StartScreenCapture(struct OH_AVSc
  * @since 12
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StartScreenCaptureWithSurface(struct OH_AVScreenCapture *capture,
-    OHNativeWindow* window);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StartScreenCaptureWithSurface(
+    struct OH_AVScreenCapture* capture, OHNativeWindow* window);
 
 /**
  * @brief Stop the av screen capture
@@ -83,7 +83,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StartScreenCaptureWithSurface(str
  * @since 10
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StopScreenCapture(struct OH_AVScreenCapture *capture);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StopScreenCapture(struct OH_AVScreenCapture* capture);
 
 /**
  * @brief Start av screen record use to start save screen record file.
@@ -94,7 +94,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StopScreenCapture(struct OH_AVScr
  * @since 10
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StartScreenRecording(struct OH_AVScreenCapture *capture);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StartScreenRecording(struct OH_AVScreenCapture* capture);
 
 /**
  * @brief Start av screen record use to stop save screen record file.
@@ -105,7 +105,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StartScreenRecording(struct OH_AV
  * @since 10
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StopScreenRecording(struct OH_AVScreenCapture *capture);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StopScreenRecording(struct OH_AVScreenCapture* capture);
 
 /**
  * @brief Acquire the audio buffer for the av screen capture
@@ -120,8 +120,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_StopScreenRecording(struct OH_AVS
  * @since 10
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_AcquireAudioBuffer(struct OH_AVScreenCapture *capture,
-    OH_AudioBuffer **audiobuffer, OH_AudioCaptureSourceType type);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_AcquireAudioBuffer(
+    struct OH_AVScreenCapture* capture, OH_AudioBuffer** audiobuffer, OH_AudioCaptureSourceType type);
 
 /**
  * @brief Acquire the video buffer for the av screen capture
@@ -136,8 +136,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_AcquireAudioBuffer(struct OH_AVSc
  * @since 10
  * @version 1.0
  */
-OH_NativeBuffer* OH_AVScreenCapture_AcquireVideoBuffer(struct OH_AVScreenCapture *capture,
-    int32_t *fence, int64_t *timestamp, struct OH_Rect *region);
+OH_NativeBuffer* OH_AVScreenCapture_AcquireVideoBuffer(
+    struct OH_AVScreenCapture* capture, int32_t* fence, int64_t* timestamp, struct OH_Rect* region);
 
 /**
  * @brief Release the audio buffer for the av screen capture
@@ -151,8 +151,8 @@ OH_NativeBuffer* OH_AVScreenCapture_AcquireVideoBuffer(struct OH_AVScreenCapture
  * @since 10
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ReleaseAudioBuffer(struct OH_AVScreenCapture *capture,
-    OH_AudioCaptureSourceType type);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ReleaseAudioBuffer(
+    struct OH_AVScreenCapture* capture, OH_AudioCaptureSourceType type);
 
 /**
  * @brief Release the video buffer for the av screen capture
@@ -165,7 +165,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ReleaseAudioBuffer(struct OH_AVSc
  * @since 10
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ReleaseVideoBuffer(struct OH_AVScreenCapture *capture);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ReleaseVideoBuffer(struct OH_AVScreenCapture* capture);
 
 /**
  * @brief Set the callback function so that your application
@@ -180,8 +180,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ReleaseVideoBuffer(struct OH_AVSc
  * @since 10
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetCallback(struct OH_AVScreenCapture *capture,
-    struct OH_AVScreenCaptureCallback callback);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetCallback(
+    struct OH_AVScreenCapture* capture, struct OH_AVScreenCaptureCallback callback);
 
 /**
  * @brief Release the av screen capture
@@ -192,7 +192,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetCallback(struct OH_AVScreenCap
  * @since 10
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_Release(struct OH_AVScreenCapture *capture);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_Release(struct OH_AVScreenCapture* capture);
 
 /**
  * @brief Controls the switch of the microphone, which is turned on by default
@@ -204,8 +204,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_Release(struct OH_AVScreenCapture
  * @since 10
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetMicrophoneEnabled(struct OH_AVScreenCapture *capture,
-    bool isMicrophone);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetMicrophoneEnabled(
+    struct OH_AVScreenCapture* capture, bool isMicrophone);
 /**
  * @brief Set the state callback function so that your application can respond to the
  * state change events generated by the av screen capture. This interface must be called before Start is called.
@@ -218,8 +218,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetMicrophoneEnabled(struct OH_AV
  * @since 12
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetStateCallback(struct OH_AVScreenCapture *capture,
-    OH_AVScreenCapture_OnStateChange callback, void *userData);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetStateCallback(
+    struct OH_AVScreenCapture* capture, OH_AVScreenCapture_OnStateChange callback, void* userData);
 
 /**
  * @brief Set the data callback function so that your application can respond to the
@@ -233,8 +233,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetStateCallback(struct OH_AVScre
  * @since 12
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetDataCallback(struct OH_AVScreenCapture *capture,
-    OH_AVScreenCapture_OnBufferAvailable callback, void *userData);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetDataCallback(
+    struct OH_AVScreenCapture* capture, OH_AVScreenCapture_OnBufferAvailable callback, void* userData);
 
 /**
  * @brief Set the error callback function so that your application can respond to the
@@ -248,8 +248,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetDataCallback(struct OH_AVScree
  * @since 12
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetErrorCallback(struct OH_AVScreenCapture *capture,
-    OH_AVScreenCapture_OnError callback, void *userData);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetErrorCallback(
+    struct OH_AVScreenCapture* capture, OH_AVScreenCapture_OnError callback, void* userData);
 
 /**
  * @brief Controls the Rotation of the Screen, which is no rotate by default
@@ -261,8 +261,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetErrorCallback(struct OH_AVScre
  * @since 12
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetCanvasRotation(struct OH_AVScreenCapture *capture,
-    bool canvasRotation);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetCanvasRotation(
+    struct OH_AVScreenCapture* capture, bool canvasRotation);
 
 /**
  * @brief Create a screen capture content filter
@@ -271,7 +271,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SetCanvasRotation(struct OH_AVScr
  * @since 12
  * @version 1.0
  */
-struct OH_AVScreenCapture_ContentFilter *OH_AVScreenCapture_CreateContentFilter(void);
+struct OH_AVScreenCapture_ContentFilter* OH_AVScreenCapture_CreateContentFilter(void);
 
 /**
  * @brief Release the screen capture content filter
@@ -282,7 +282,7 @@ struct OH_AVScreenCapture_ContentFilter *OH_AVScreenCapture_CreateContentFilter(
  * @since 12
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ReleaseContentFilter(struct OH_AVScreenCapture_ContentFilter *filter);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ReleaseContentFilter(struct OH_AVScreenCapture_ContentFilter* filter);
 
 /**
  * @brief Add content to the screen capture content filter
@@ -295,7 +295,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ReleaseContentFilter(struct OH_AV
  * @version 1.0
  */
 OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ContentFilter_AddAudioContent(
-    struct OH_AVScreenCapture_ContentFilter *filter, OH_AVScreenCaptureFilterableAudioContent content);
+    struct OH_AVScreenCapture_ContentFilter* filter, OH_AVScreenCaptureFilterableAudioContent content);
 
 /**
  * @brief Set content filter to screen capture
@@ -307,8 +307,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ContentFilter_AddAudioContent(
  * @since 12
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ExcludeContent(struct OH_AVScreenCapture *capture,
-    struct OH_AVScreenCapture_ContentFilter *filter);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ExcludeContent(
+    struct OH_AVScreenCapture* capture, struct OH_AVScreenCapture_ContentFilter* filter);
 
 /**
  * @brief Add Window content to the screen capture content filter
@@ -322,7 +322,7 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ExcludeContent(struct OH_AVScreen
  * @version 1.0
  */
 OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ContentFilter_AddWindowContent(
-    struct OH_AVScreenCapture_ContentFilter *filter, int32_t *windowIDs, int32_t windowCount);
+    struct OH_AVScreenCapture_ContentFilter* filter, int32_t* windowIDs, int32_t windowCount);
 
 /**
  * @brief Resize the Resolution of the Screen
@@ -337,8 +337,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ContentFilter_AddWindowContent(
  * @since 12
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ResizeCanvas(struct OH_AVScreenCapture *capture,
-    int32_t width, int32_t height);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ResizeCanvas(
+    struct OH_AVScreenCapture* capture, int32_t width, int32_t height);
 
 /**
  * @brief skip some windows' privacy mode of current app during the screen recording
@@ -354,8 +354,8 @@ OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_ResizeCanvas(struct OH_AVScreenCa
  * @since 12
  * @version 1.0
  */
-OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SkipPrivacyMode(struct OH_AVScreenCapture *capture,
-    int32_t *windowIDs, int32_t windowCount);
+OH_AVSCREEN_CAPTURE_ErrCode OH_AVScreenCapture_SkipPrivacyMode(
+    struct OH_AVScreenCapture* capture, int32_t* windowIDs, int32_t windowCount);
 #ifdef __cplusplus
 }
 #endif

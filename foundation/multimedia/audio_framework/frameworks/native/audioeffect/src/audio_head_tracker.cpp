@@ -23,10 +23,10 @@
 namespace OHOS {
 namespace AudioStandard {
 #ifdef SENSOR_ENABLE
-HeadPostureData HeadTracker::headPostureData_ = {1, 1.0, 0.0, 0.0, 0.0};
+HeadPostureData HeadTracker::headPostureData_ = { 1, 1.0, 0.0, 0.0, 0.0 };
 std::mutex HeadTracker::headTrackerMutex_;
 
-void HeadTracker::HeadPostureDataProcCb(SensorEvent *event)
+void HeadTracker::HeadPostureDataProcCb(SensorEvent* event)
 {
     std::lock_guard<std::mutex> lock(headTrackerMutex_);
 
@@ -44,7 +44,7 @@ void HeadTracker::HeadPostureDataProcCb(SensorEvent *event)
         AUDIO_ERR_LOG("Event dataLen less than head posture data size, event.dataLen:%{public}u", event[0].dataLen);
         return;
     }
-    HeadPostureData *headPostureDataTmp = reinterpret_cast<HeadPostureData *>(event[0].data);
+    HeadPostureData* headPostureDataTmp = reinterpret_cast<HeadPostureData*>(event[0].data);
     headPostureData_.order = headPostureDataTmp->order;
     headPostureData_.w = headPostureDataTmp->w;
     headPostureData_.x = headPostureDataTmp->x;
@@ -78,13 +78,12 @@ int32_t HeadTracker::SensorSetConfig(int32_t spatializerEngineState)
             break;
         case ARM_SPATIALIZER_ENGINE:
             AUDIO_INFO_LOG("system uses arm spatializer engine!");
-            ret = SetBatch(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_,
-                sensorSamplingInterval_, sensorSamplingInterval_);
+            ret = SetBatch(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_, sensorSamplingInterval_, sensorSamplingInterval_);
             break;
         case DSP_SPATIALIZER_ENGINE:
             AUDIO_INFO_LOG("system uses dsp spatializer engine!");
-            ret = SetBatch(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_,
-                sensorSamplingInterval_, sensorSamplingInterval_ * 2); // 2 * sampling for DSP
+            ret = SetBatch(SENSOR_TYPE_ID_HEADPOSTURE, &sensorUser_, sensorSamplingInterval_,
+                sensorSamplingInterval_ * 2); // 2 * sampling for DSP
             break;
         default:
             AUDIO_ERR_LOG("spatializerEngineState error!");
@@ -121,5 +120,5 @@ void HeadTracker::SetHeadPostureData(HeadPostureData headPostureData)
     headPostureData_ = headPostureData;
 }
 #endif
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

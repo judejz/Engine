@@ -30,8 +30,7 @@ namespace Media {
 namespace Pipeline {
 Filter::Filter(std::string name, FilterType type, bool isAsyncMode)
     : name_(std::move(name)), filterType_(type), isAsyncMode_(isAsyncMode)
-{
-}
+{}
 
 Filter::~Filter()
 {
@@ -65,8 +64,8 @@ void Filter::LinkPipeLine(const std::string& groupId)
         }
         filterTask_ = std::make_unique<Task>(name_, groupId_, taskType, TaskPriority::HIGH, false);
         filterTask_->SubmitJobOnce([this] {
-           DoInitAfterLink();
-           ChangeState(FilterState::INITIALIZED);
+            DoInitAfterLink();
+            ChangeState(FilterState::INITIALIZED);
         });
     } else {
         DoInitAfterLink();
@@ -78,9 +77,7 @@ Status Filter::Prepare()
 {
     MEDIA_LOG_D("Prepare %{public}s, pState:%{public}d", name_.c_str(), curState_);
     if (filterTask_) {
-        filterTask_->SubmitJobOnce([this] {
-            PrepareDone();
-        });
+        filterTask_->SubmitJobOnce([this] { PrepareDone(); });
     } else {
         return PrepareDone();
     }
@@ -290,9 +287,7 @@ Status Filter::Release()
 {
     MEDIA_LOG_D("Release %{public}s, pState:%{public}d", name_.c_str(), curState_);
     if (filterTask_) {
-        filterTask_->SubmitJobOnce([this]() {
-            ReleaseDone();
-        });
+        filterTask_->SubmitJobOnce([this]() { ReleaseDone(); });
         for (auto iter : nextFiltersMap_) {
             for (auto filter : iter.second) {
                 filter->Release();
@@ -340,10 +335,12 @@ Status Filter::ProcessInputBuffer(int sendArg, int64_t delayUs)
     MEDIA_LOG_D("Filter::ProcessInputBuffer  %{public}s", name_.c_str());
     if (filterTask_) {
         jobIdx_++;
-        filterTask_->SubmitJob([this, sendArg]() {
-            processIdx_++;
-            DoProcessInputBuffer(sendArg, processIdx_ <= jobIdxBase_);  // drop frame after flush
-        }, delayUs, 0);
+        filterTask_->SubmitJob(
+            [this, sendArg]() {
+                processIdx_++;
+                DoProcessInputBuffer(sendArg, processIdx_ <= jobIdxBase_); // drop frame after flush
+            },
+            delayUs, 0);
     } else {
         Task::SleepInTask(delayUs / 1000); // 1000 convert to ms
         DoProcessInputBuffer(sendArg, false);
@@ -357,11 +354,13 @@ Status Filter::ProcessOutputBuffer(int sendArg, int64_t delayUs, bool byIdx, uin
     if (filterTask_) {
         jobIdx_++;
         int64_t processIdx = jobIdx_;
-        filterTask_->SubmitJob([this, sendArg, processIdx, byIdx, idx, renderTime]() {
-            processIdx_++;
-            // drop frame after flush
-            DoProcessOutputBuffer(sendArg, processIdx <= jobIdxBase_, byIdx, idx, renderTime);
-        }, delayUs, 0);
+        filterTask_->SubmitJob(
+            [this, sendArg, processIdx, byIdx, idx, renderTime]() {
+                processIdx_++;
+                // drop frame after flush
+                DoProcessOutputBuffer(sendArg, processIdx <= jobIdxBase_, byIdx, idx, renderTime);
+            },
+            delayUs, 0);
     } else {
         Task::SleepInTask(delayUs / 1000); // 1000 convert to ms
         DoProcessOutputBuffer(sendArg, false, false, idx, renderTime);
@@ -452,8 +451,8 @@ Status Filter::WaitAllState(FilterState state)
             return curState_ == state || curState_ == FilterState::ERROR;
         });
         if (curState_ != state) {
-            MEDIA_LOG_E("Filter(%{public}s) wait state %{public}d fail, curState %{public}d",
-                name_.c_str(), state, curState_);
+            MEDIA_LOG_E(
+                "Filter(%{public}s) wait state %{public}d fail, curState %{public}d", name_.c_str(), state, curState_);
             return GetErrCode();
         }
     }

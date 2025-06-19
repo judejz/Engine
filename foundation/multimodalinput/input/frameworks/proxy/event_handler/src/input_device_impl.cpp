@@ -34,7 +34,7 @@ InputDeviceImpl& InputDeviceImpl::GetInstance()
     return instance;
 }
 
-int32_t InputDeviceImpl::RegisterDevListener(const std::string &type, InputDevListenerPtr listener)
+int32_t InputDeviceImpl::RegisterDevListener(const std::string& type, InputDevListenerPtr listener)
 {
     CALL_DEBUG_ENTER;
     CHKPR(listener, RET_ERR);
@@ -47,7 +47,7 @@ int32_t InputDeviceImpl::RegisterDevListener(const std::string &type, InputDevLi
         MMI_HILOGE("Find change failed");
         return RET_ERR;
     }
-    auto &listeners = iter->second;
+    auto& listeners = iter->second;
 
     if (!isListeningProcess_) {
         MMI_HILOGI("Start monitoring");
@@ -59,9 +59,7 @@ int32_t InputDeviceImpl::RegisterDevListener(const std::string &type, InputDevLi
         }
     }
     if (std::all_of(listeners.cbegin(), listeners.cend(),
-                    [listener](InputDevListenerPtr tListener) {
-                        return (tListener != listener);
-                    })) {
+            [listener](InputDevListenerPtr tListener) { return (tListener != listener); })) {
         MMI_HILOGI("Add device listener");
         listeners.push_back(listener);
     } else {
@@ -70,7 +68,7 @@ int32_t InputDeviceImpl::RegisterDevListener(const std::string &type, InputDevLi
     return RET_OK;
 }
 
-int32_t InputDeviceImpl::UnregisterDevListener(const std::string &type, InputDevListenerPtr listener)
+int32_t InputDeviceImpl::UnregisterDevListener(const std::string& type, InputDevListenerPtr listener)
 {
     CALL_DEBUG_ENTER;
     if (type != CHANGED_TYPE) {
@@ -101,7 +99,7 @@ listenerLabel:
     return RET_OK;
 }
 
-void InputDeviceImpl::OnDevListener(int32_t deviceId, const std::string &type)
+void InputDeviceImpl::OnDevListener(int32_t deviceId, const std::string& type)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mtx_);
@@ -110,7 +108,7 @@ void InputDeviceImpl::OnDevListener(int32_t deviceId, const std::string &type)
         MMI_HILOGE("Find change failed");
         return;
     }
-    for (const auto &item : iter->second) {
+    for (const auto& item : iter->second) {
         MMI_HILOGI("Report device change task, event type:%{public}s", type.c_str());
         if (type == "add") {
             item->OnDeviceAdded(deviceId, type);

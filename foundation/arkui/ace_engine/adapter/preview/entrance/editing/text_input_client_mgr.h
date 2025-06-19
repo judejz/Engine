@@ -26,6 +26,7 @@ namespace OHOS::Ace::Platform {
 
 class TextInputClientMgr : public Singleton<TextInputClientMgr> {
     DECLARE_SINGLETON(TextInputClientMgr);
+
 public:
     void InitTextInputProxy();
     void SetClientId(const int32_t clientId);

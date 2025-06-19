@@ -28,7 +28,7 @@ constexpr PropertyChangeFlag TEST_PROPERTY_UPDATE_MEASURE = 1;
 constexpr PropertyChangeFlag TEST_PROPERTY_UPDATE_BY_CHILD_REQUEST = 1 << 5;
 constexpr PropertyChangeFlag TEST_PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT = 1 << 4;
 constexpr PropertyChangeFlag TEST_PROPERTY_UPDATE_MEASURE_SELF = 1 << 3;
-}
+} // namespace
 
 class PropertyTestNg : public testing::Test {};
 

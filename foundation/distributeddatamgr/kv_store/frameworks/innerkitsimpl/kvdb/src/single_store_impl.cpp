@@ -34,7 +34,7 @@ using namespace OHOS::DistributedDataDfx;
 using namespace std::chrono;
 using namespace Security::AccessToken;
 SingleStoreImpl::SingleStoreImpl(
-    std::shared_ptr<DBStore> dbStore, const AppId &appId, const Options &options, const Convertor &cvt)
+    std::shared_ptr<DBStore> dbStore, const AppId& appId, const Options& options, const Convertor& cvt)
     : convertor_(cvt), dbStore_(std::move(dbStore))
 {
     std::string path = options.GetDatabaseDir();
@@ -84,7 +84,7 @@ Status SingleStoreImpl::RetryWithCheckPoint(std::function<DistributedDB::DBStatu
     return StoreUtil::ConvertStatus(dbStatus);
 }
 
-Status SingleStoreImpl::Put(const Key &key, const Value &value)
+Status SingleStoreImpl::Put(const Key& key, const Value& value)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
@@ -95,8 +95,8 @@ Status SingleStoreImpl::Put(const Key &key, const Value &value)
 
     DBKey dbKey = convertor_.ToLocalDBKey(key);
     if (dbKey.empty() || value.Size() > MAX_VALUE_LENGTH) {
-        ZLOGE("invalid key:%{public}s size:[k:%{public}zu v:%{public}zu]",
-            StoreUtil::Anonymous(key.ToString()).c_str(), key.Size(), value.Size());
+        ZLOGE("invalid key:%{public}s size:[k:%{public}zu v:%{public}zu]", StoreUtil::Anonymous(key.ToString()).c_str(),
+            key.Size(), value.Size());
         return INVALID_ARGUMENT;
     }
 
@@ -111,7 +111,7 @@ Status SingleStoreImpl::Put(const Key &key, const Value &value)
     return status;
 }
 
-Status SingleStoreImpl::PutBatch(const std::vector<Entry> &entries)
+Status SingleStoreImpl::PutBatch(const std::vector<Entry>& entries)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
@@ -121,7 +121,7 @@ Status SingleStoreImpl::PutBatch(const std::vector<Entry> &entries)
     }
 
     std::vector<DBEntry> dbEntries;
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         DBEntry dbEntry;
         dbEntry.key = convertor_.ToLocalDBKey(entry.key);
         if (dbEntry.key.empty() || entry.value.Size() > MAX_VALUE_LENGTH) {
@@ -143,7 +143,7 @@ Status SingleStoreImpl::PutBatch(const std::vector<Entry> &entries)
     return status;
 }
 
-Status SingleStoreImpl::Delete(const Key &key)
+Status SingleStoreImpl::Delete(const Key& key)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
@@ -168,7 +168,7 @@ Status SingleStoreImpl::Delete(const Key &key)
     return status;
 }
 
-Status SingleStoreImpl::DeleteBatch(const std::vector<Key> &keys)
+Status SingleStoreImpl::DeleteBatch(const std::vector<Key>& keys)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
@@ -178,7 +178,7 @@ Status SingleStoreImpl::DeleteBatch(const std::vector<Key> &keys)
     }
 
     std::vector<DBKey> dbKeys;
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         DBKey dbKey = convertor_.ToLocalDBKey(key);
         if (dbKey.empty()) {
             ZLOGE("invalid key:%{public}s size:%{public}zu", StoreUtil::Anonymous(key.ToString()).c_str(), key.Size());
@@ -337,7 +337,7 @@ Status SingleStoreImpl::UnSubscribeKvStore(SubscribeType type, std::shared_ptr<O
     return status;
 }
 
-Status SingleStoreImpl::Get(const Key &key, Value &value)
+Status SingleStoreImpl::Get(const Key& key, Value& value)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
@@ -363,8 +363,8 @@ Status SingleStoreImpl::Get(const Key &key, Value &value)
     return status;
 }
 
-void SingleStoreImpl::Get(const Key &key, const std::string &networkId,
-    const std::function<void(Status, Value &&)> &onResult)
+void SingleStoreImpl::Get(
+    const Key& key, const std::string& networkId, const std::function<void(Status, Value&&)>& onResult)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     Value value;
@@ -372,8 +372,8 @@ void SingleStoreImpl::Get(const Key &key, const std::string &networkId,
     onResult(status, std::move(value));
 }
 
-void SingleStoreImpl::GetEntries(const Key &prefix, const std::string &networkId,
-    const std::function<void(Status, std::vector<Entry> &&)> &onResult)
+void SingleStoreImpl::GetEntries(
+    const Key& prefix, const std::string& networkId, const std::function<void(Status, std::vector<Entry>&&)>& onResult)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     std::vector<Entry> entries;
@@ -381,7 +381,7 @@ void SingleStoreImpl::GetEntries(const Key &prefix, const std::string &networkId
     onResult(status, std::move(entries));
 }
 
-Status SingleStoreImpl::SyncExt(const std::string &networkId, uint64_t sequenceId)
+Status SingleStoreImpl::SyncExt(const std::string& networkId, uint64_t sequenceId)
 {
     auto clientUuid = DevManager::GetInstance().ToUUID(networkId);
     if (clientUuid.empty()) {
@@ -401,16 +401,16 @@ Status SingleStoreImpl::SyncExt(const std::string &networkId, uint64_t sequenceI
     return SUCCESS;
 }
 
-void SingleStoreImpl::SyncCompleted(const std::map<std::string, Status> &results, uint64_t sequenceId)
+void SingleStoreImpl::SyncCompleted(const std::map<std::string, Status>& results, uint64_t sequenceId)
 {
     AsyncFunc asyncFunc;
-    auto exist = asyncFuncs_.ComputeIfPresent(sequenceId, [&asyncFunc](const auto &key, const auto &value) -> bool {
+    auto exist = asyncFuncs_.ComputeIfPresent(sequenceId, [&asyncFunc](const auto& key, const auto& value) -> bool {
         asyncFunc = value;
         return false;
     });
     if (!exist) {
         ZLOGD("not exist, sequenceId:%{public}" PRIu64, sequenceId);
-        return ;
+        return;
     }
     if (asyncFunc.toGet) {
         Value value;
@@ -428,7 +428,7 @@ void SingleStoreImpl::SyncCompleted(const std::map<std::string, Status> &results
         StoreUtil::Anonymous(asyncFunc.key.ToString()).c_str(), sequenceId);
 }
 
-bool SingleStoreImpl::IsRemoteChanged(const std::string &deviceId)
+bool SingleStoreImpl::IsRemoteChanged(const std::string& deviceId)
 {
     auto clientUuid = DevManager::GetInstance().ToUUID(deviceId);
     if (clientUuid.empty()) {
@@ -445,10 +445,9 @@ bool SingleStoreImpl::IsRemoteChanged(const std::string &deviceId)
     return serviceAgent->IsChanged(clientUuid, static_cast<DataType>(dataType_));
 }
 
-void SingleStoreImpl::SyncCompleted(const std::map<std::string, Status> &results)
-{}
+void SingleStoreImpl::SyncCompleted(const std::map<std::string, Status>& results) {}
 
-Status SingleStoreImpl::GetEntries(const Key &prefix, std::vector<Entry> &entries) const
+Status SingleStoreImpl::GetEntries(const Key& prefix, std::vector<Entry>& entries) const
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     DBKey dbPrefix = convertor_.GetPrefix(prefix);
@@ -467,7 +466,7 @@ Status SingleStoreImpl::GetEntries(const Key &prefix, std::vector<Entry> &entrie
     return status;
 }
 
-Status SingleStoreImpl::GetEntries(const DataQuery &query, std::vector<Entry> &entries) const
+Status SingleStoreImpl::GetEntries(const DataQuery& query, std::vector<Entry>& entries) const
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     DBQuery dbQuery = convertor_.GetDBQuery(query);
@@ -478,7 +477,7 @@ Status SingleStoreImpl::GetEntries(const DataQuery &query, std::vector<Entry> &e
     return status;
 }
 
-Status SingleStoreImpl::GetResultSet(const Key &prefix, std::shared_ptr<ResultSet> &resultSet) const
+Status SingleStoreImpl::GetResultSet(const Key& prefix, std::shared_ptr<ResultSet>& resultSet) const
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     DBKey dbPrefix = convertor_.GetPrefix(prefix);
@@ -497,7 +496,7 @@ Status SingleStoreImpl::GetResultSet(const Key &prefix, std::shared_ptr<ResultSe
     return status;
 }
 
-Status SingleStoreImpl::GetDeviceEntries(const std::string &device, std::vector<Entry> &entries) const
+Status SingleStoreImpl::GetDeviceEntries(const std::string& device, std::vector<Entry>& entries) const
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -520,8 +519,8 @@ Status SingleStoreImpl::GetDeviceEntries(const std::string &device, std::vector<
     }
     entries.resize(dbEntries.size());
     auto it = entries.begin();
-    for (auto &dbEntry : dbEntries) {
-        auto &entry = *it;
+    for (auto& dbEntry : dbEntries) {
+        auto& entry = *it;
         entry.key = convertor_.ToKey(std::move(dbEntry.key), devId);
         entry.value = std::move(dbEntry.value);
         ++it;
@@ -535,7 +534,7 @@ Status SingleStoreImpl::GetDeviceEntries(const std::string &device, std::vector<
     return status;
 }
 
-Status SingleStoreImpl::GetResultSet(const DataQuery &query, std::shared_ptr<ResultSet> &resultSet) const
+Status SingleStoreImpl::GetResultSet(const DataQuery& query, std::shared_ptr<ResultSet>& resultSet) const
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     DBQuery dbQuery = convertor_.GetDBQuery(query);
@@ -546,7 +545,7 @@ Status SingleStoreImpl::GetResultSet(const DataQuery &query, std::shared_ptr<Res
     return status;
 }
 
-Status SingleStoreImpl::CloseResultSet(std::shared_ptr<ResultSet> &resultSet)
+Status SingleStoreImpl::CloseResultSet(std::shared_ptr<ResultSet>& resultSet)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     if (resultSet == nullptr) {
@@ -562,7 +561,7 @@ Status SingleStoreImpl::CloseResultSet(std::shared_ptr<ResultSet> &resultSet)
     return status;
 }
 
-Status SingleStoreImpl::GetCount(const DataQuery &query, int &result) const
+Status SingleStoreImpl::GetCount(const DataQuery& query, int& result) const
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
@@ -581,7 +580,7 @@ Status SingleStoreImpl::GetCount(const DataQuery &query, int &result) const
     return status;
 }
 
-Status SingleStoreImpl::GetSecurityLevel(SecurityLevel &secLevel) const
+Status SingleStoreImpl::GetSecurityLevel(SecurityLevel& secLevel) const
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
@@ -601,7 +600,7 @@ Status SingleStoreImpl::GetSecurityLevel(SecurityLevel &secLevel) const
     return status;
 }
 
-Status SingleStoreImpl::RemoveDeviceData(const std::string &device)
+Status SingleStoreImpl::RemoveDeviceData(const std::string& device)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
@@ -622,7 +621,7 @@ Status SingleStoreImpl::RemoveDeviceData(const std::string &device)
     return status;
 }
 
-Status SingleStoreImpl::Sync(const std::vector<std::string> &devices, SyncMode mode, uint32_t delay)
+Status SingleStoreImpl::Sync(const std::vector<std::string>& devices, SyncMode mode, uint32_t delay)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     KVDBService::SyncInfo syncInfo;
@@ -633,7 +632,7 @@ Status SingleStoreImpl::Sync(const std::vector<std::string> &devices, SyncMode m
     return DoSync(syncInfo, syncObserver_);
 }
 
-Status SingleStoreImpl::Sync(const std::vector<std::string> &devices, SyncMode mode, const DataQuery &query,
+Status SingleStoreImpl::Sync(const std::vector<std::string>& devices, SyncMode mode, const DataQuery& query,
     std::shared_ptr<SyncCallback> syncCallback, uint32_t delay)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
@@ -646,7 +645,7 @@ Status SingleStoreImpl::Sync(const std::vector<std::string> &devices, SyncMode m
     return DoSync(syncInfo, syncCallback);
 }
 
-Status SingleStoreImpl::CloudSync(const AsyncDetail &async)
+Status SingleStoreImpl::CloudSync(const AsyncDetail& async)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     auto service = KVDBServiceClient::GetInstance();
@@ -656,7 +655,7 @@ Status SingleStoreImpl::CloudSync(const AsyncDetail &async)
     auto serviceAgent = service->GetServiceAgent({ appId_ });
     if (serviceAgent == nullptr) {
         ZLOGE("failed! invalid agent app:%{public}s store:%{public}s!", appId_.c_str(),
-              StoreUtil::Anonymous(storeId_).c_str());
+            StoreUtil::Anonymous(storeId_).c_str());
         return ILLEGAL_STATE;
     }
     KVDBService::SyncInfo syncInfo;
@@ -688,7 +687,7 @@ Status SingleStoreImpl::UnRegisterSyncCallback()
     return SUCCESS;
 }
 
-Status SingleStoreImpl::SetSyncParam(const KvSyncParam &syncParam)
+Status SingleStoreImpl::SetSyncParam(const KvSyncParam& syncParam)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON);
     auto service = KVDBServiceClient::GetInstance();
@@ -698,7 +697,7 @@ Status SingleStoreImpl::SetSyncParam(const KvSyncParam &syncParam)
     return service->SetSyncParam({ appId_ }, { storeId_ }, syncParam);
 }
 
-Status SingleStoreImpl::GetSyncParam(KvSyncParam &syncParam)
+Status SingleStoreImpl::GetSyncParam(KvSyncParam& syncParam)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON);
     auto service = KVDBServiceClient::GetInstance();
@@ -722,7 +721,7 @@ Status SingleStoreImpl::SetCapabilityEnabled(bool enabled) const
 }
 
 Status SingleStoreImpl::SetCapabilityRange(
-    const std::vector<std::string> &localLabels, const std::vector<std::string> &remoteLabels) const
+    const std::vector<std::string>& localLabels, const std::vector<std::string>& remoteLabels) const
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON);
     auto service = KVDBServiceClient::GetInstance();
@@ -732,7 +731,7 @@ Status SingleStoreImpl::SetCapabilityRange(
     return service->SetCapability({ appId_ }, { storeId_ }, localLabels, remoteLabels);
 }
 
-Status SingleStoreImpl::SubscribeWithQuery(const std::vector<std::string> &devices, const DataQuery &query)
+Status SingleStoreImpl::SubscribeWithQuery(const std::vector<std::string>& devices, const DataQuery& query)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON);
     auto service = KVDBServiceClient::GetInstance();
@@ -754,7 +753,7 @@ Status SingleStoreImpl::SubscribeWithQuery(const std::vector<std::string> &devic
     return service->AddSubscribeInfo({ appId_ }, { storeId_ }, syncInfo);
 }
 
-Status SingleStoreImpl::UnsubscribeWithQuery(const std::vector<std::string> &devices, const DataQuery &query)
+Status SingleStoreImpl::UnsubscribeWithQuery(const std::vector<std::string>& devices, const DataQuery& query)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON);
     auto service = KVDBServiceClient::GetInstance();
@@ -800,7 +799,7 @@ int32_t SingleStoreImpl::Close(bool isForce)
     return ref_;
 }
 
-Status SingleStoreImpl::Backup(const std::string &file, const std::string &baseDir)
+Status SingleStoreImpl::Backup(const std::string& file, const std::string& baseDir)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     auto status = BackupManager::GetInstance().Backup(file, baseDir, storeId_, dbStore_);
@@ -811,7 +810,7 @@ Status SingleStoreImpl::Backup(const std::string &file, const std::string &baseD
     return status;
 }
 
-Status SingleStoreImpl::Restore(const std::string &file, const std::string &baseDir)
+Status SingleStoreImpl::Restore(const std::string& file, const std::string& baseDir)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
     auto service = KVDBServiceClient::GetInstance();
@@ -824,8 +823,11 @@ Status SingleStoreImpl::Restore(const std::string &file, const std::string &base
             StoreUtil::Anonymous(storeId_).c_str(), file.c_str());
     }
     if (status == SUCCESS) {
-        Options options = { .encrypt = encrypt_, .autoSync = autoSync_, .securityLevel = securityLevel_,
-            .area = area_, .hapName = hapName_ };
+        Options options = { .encrypt = encrypt_,
+            .autoSync = autoSync_,
+            .securityLevel = securityLevel_,
+            .area = area_,
+            .hapName = hapName_ };
         KvStoreTuple tuple = { .appId = appId_, .storeId = storeId_ };
         KVDBFaultHiViewReporter::ReportKVDBCorruptedFault(options, status, errno, tuple, DATABASE_REBUILD);
         auto repoterDir = KVDBFaultHiViewReporter::GetDBPath(path_, storeId_);
@@ -834,11 +836,11 @@ Status SingleStoreImpl::Restore(const std::string &file, const std::string &base
     return status;
 }
 
-Status SingleStoreImpl::DeleteBackup(const std::vector<std::string> &files, const std::string &baseDir,
-    std::map<std::string, DistributedKv::Status> &results)
+Status SingleStoreImpl::DeleteBackup(const std::vector<std::string>& files, const std::string& baseDir,
+    std::map<std::string, DistributedKv::Status>& results)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
-    for (auto &file : files) {
+    for (auto& file : files) {
         results.emplace(file, DEVICE_NOT_FOUND);
     }
     auto status = BackupManager::GetInstance().DeleteBackup(results, baseDir, storeId_);
@@ -848,9 +850,9 @@ Status SingleStoreImpl::DeleteBackup(const std::vector<std::string> &files, cons
     return status;
 }
 
-std::function<void(ObserverBridge *)> SingleStoreImpl::BridgeReleaser()
+std::function<void(ObserverBridge*)> SingleStoreImpl::BridgeReleaser()
 {
-    return [this](ObserverBridge *obj) {
+    return [this](ObserverBridge* obj) {
         if (obj == nullptr) {
             return;
         }
@@ -873,11 +875,11 @@ std::function<void(ObserverBridge *)> SingleStoreImpl::BridgeReleaser()
     };
 }
 
-std::shared_ptr<ObserverBridge> SingleStoreImpl::PutIn(uint32_t &realType, std::shared_ptr<Observer> observer)
+std::shared_ptr<ObserverBridge> SingleStoreImpl::PutIn(uint32_t& realType, std::shared_ptr<Observer> observer)
 {
     std::shared_ptr<ObserverBridge> bridge = nullptr;
     observers_.Compute(uintptr_t(observer.get()),
-        [this, &realType, observer, &bridge](const auto &, std::pair<uint32_t, std::shared_ptr<ObserverBridge>> &pair) {
+        [this, &realType, observer, &bridge](const auto&, std::pair<uint32_t, std::shared_ptr<ObserverBridge>>& pair) {
             if ((pair.first & realType) == realType) {
                 realType = (realType & (~pair.first));
                 return (pair.first != 0);
@@ -889,8 +891,8 @@ std::shared_ptr<ObserverBridge> SingleStoreImpl::PutIn(uint32_t &realType, std::
 
             if (pair.first == 0) {
                 auto release = BridgeReleaser();
-                StoreId storeId{ storeId_ };
-                AppId appId{ appId_ };
+                StoreId storeId { storeId_ };
+                AppId appId { appId_ };
                 pair.second = { new ObserverBridge(appId, storeId, observer, convertor_), release };
             }
             bridge = pair.second;
@@ -901,11 +903,11 @@ std::shared_ptr<ObserverBridge> SingleStoreImpl::PutIn(uint32_t &realType, std::
     return bridge;
 }
 
-std::shared_ptr<ObserverBridge> SingleStoreImpl::TakeOut(uint32_t &realType, std::shared_ptr<Observer> observer)
+std::shared_ptr<ObserverBridge> SingleStoreImpl::TakeOut(uint32_t& realType, std::shared_ptr<Observer> observer)
 {
     std::shared_ptr<ObserverBridge> bridge = nullptr;
     observers_.ComputeIfPresent(uintptr_t(observer.get()),
-        [&realType, observer, &bridge](const auto &, std::pair<uint32_t, std::shared_ptr<ObserverBridge>> &pair) {
+        [&realType, observer, &bridge](const auto&, std::pair<uint32_t, std::shared_ptr<ObserverBridge>>& pair) {
             if ((pair.first & realType) == 0) {
                 return (pair.first != 0);
             }
@@ -917,7 +919,7 @@ std::shared_ptr<ObserverBridge> SingleStoreImpl::TakeOut(uint32_t &realType, std
     return bridge;
 }
 
-Status SingleStoreImpl::GetResultSet(const DBQuery &query, std::shared_ptr<ResultSet> &resultSet) const
+Status SingleStoreImpl::GetResultSet(const DBQuery& query, std::shared_ptr<ResultSet>& resultSet) const
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -925,7 +927,7 @@ Status SingleStoreImpl::GetResultSet(const DBQuery &query, std::shared_ptr<Resul
         return ALREADY_CLOSED;
     }
 
-    DistributedDB::KvStoreResultSet *dbResultSet = nullptr;
+    DistributedDB::KvStoreResultSet* dbResultSet = nullptr;
     auto status = dbStore_->GetEntries(query, dbResultSet);
     if (dbResultSet == nullptr) {
         return StoreUtil::ConvertStatus(status);
@@ -934,7 +936,7 @@ Status SingleStoreImpl::GetResultSet(const DBQuery &query, std::shared_ptr<Resul
     return SUCCESS;
 }
 
-Status SingleStoreImpl::GetEntries(const DBQuery &query, std::vector<Entry> &entries) const
+Status SingleStoreImpl::GetEntries(const DBQuery& query, std::vector<Entry>& entries) const
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -947,8 +949,8 @@ Status SingleStoreImpl::GetEntries(const DBQuery &query, std::vector<Entry> &ent
     auto dbStatus = dbStore_->GetEntries(query, dbEntries);
     entries.resize(dbEntries.size());
     auto it = entries.begin();
-    for (auto &dbEntry : dbEntries) {
-        auto &entry = *it;
+    for (auto& dbEntry : dbEntries) {
+        auto& entry = *it;
         entry.key = convertor_.ToKey(std::move(dbEntry.key), deviceId);
         entry.value = std::move(dbEntry.value);
         ++it;
@@ -962,14 +964,14 @@ Status SingleStoreImpl::GetEntries(const DBQuery &query, std::vector<Entry> &ent
     return status;
 }
 
-Status SingleStoreImpl::DoClientSync(SyncInfo &syncInfo, std::shared_ptr<SyncCallback> observer)
+Status SingleStoreImpl::DoClientSync(SyncInfo& syncInfo, std::shared_ptr<SyncCallback> observer)
 {
-    auto complete = [observer](const std::map<std::string, DistributedDB::DBStatus> &devicesMap) {
+    auto complete = [observer](const std::map<std::string, DistributedDB::DBStatus>& devicesMap) {
         if (observer == nullptr) {
             return;
         }
         std::map<std::string, Status> result;
-        for (auto &[key, dbStatus] : devicesMap) {
+        for (auto& [key, dbStatus] : devicesMap) {
             result[key] = StoreUtil::ConvertStatus(dbStatus);
         }
         observer->SyncCompleted(result);
@@ -983,7 +985,7 @@ Status SingleStoreImpl::DoClientSync(SyncInfo &syncInfo, std::shared_ptr<SyncCal
     return status;
 }
 
-Status SingleStoreImpl::DoSync(SyncInfo &syncInfo, std::shared_ptr<SyncCallback> observer)
+Status SingleStoreImpl::DoSync(SyncInfo& syncInfo, std::shared_ptr<SyncCallback> observer)
 {
     Status cStatus = Status::SUCCESS;
     if (isClientSync_) {
@@ -1019,7 +1021,7 @@ Status SingleStoreImpl::DoSync(SyncInfo &syncInfo, std::shared_ptr<SyncCallback>
     }
 }
 
-Status SingleStoreImpl::DoSyncExt(SyncInfo &syncInfo, std::shared_ptr<SyncCallback> observer)
+Status SingleStoreImpl::DoSyncExt(SyncInfo& syncInfo, std::shared_ptr<SyncCallback> observer)
 {
     auto service = KVDBServiceClient::GetInstance();
     if (service == nullptr) {
@@ -1027,8 +1029,8 @@ Status SingleStoreImpl::DoSyncExt(SyncInfo &syncInfo, std::shared_ptr<SyncCallba
     }
     auto serviceAgent = service->GetServiceAgent({ appId_ });
     if (serviceAgent == nullptr) {
-        ZLOGE("failed! invalid agent app:%{public}s store:%{public}s!",
-            appId_.c_str(), StoreUtil::Anonymous(storeId_).c_str());
+        ZLOGE("failed! invalid agent app:%{public}s store:%{public}s!", appId_.c_str(),
+            StoreUtil::Anonymous(storeId_).c_str());
         return ILLEGAL_STATE;
     }
     serviceAgent->AddSyncCallback(observer, syncInfo.seqId);
@@ -1039,7 +1041,7 @@ Status SingleStoreImpl::DoSyncExt(SyncInfo &syncInfo, std::shared_ptr<SyncCallba
     return status;
 }
 
-Status SingleStoreImpl::SetConfig(const StoreConfig &storeConfig)
+Status SingleStoreImpl::SetConfig(const StoreConfig& storeConfig)
 {
     auto service = KVDBServiceClient::GetInstance();
     if (service == nullptr) {
@@ -1087,23 +1089,21 @@ void SingleStoreImpl::OnRemoteDied()
     if (taskId_ > 0) {
         return;
     }
-    observers_.ForEach([](const auto &, std::pair<uint32_t, std::shared_ptr<ObserverBridge>> &pair) {
+    observers_.ForEach([](const auto&, std::pair<uint32_t, std::shared_ptr<ObserverBridge>>& pair) {
         if ((pair.first & SUBSCRIBE_TYPE_REMOTE) == SUBSCRIBE_TYPE_REMOTE ||
             (pair.first & SUBSCRIBE_TYPE_CLOUD) == SUBSCRIBE_TYPE_CLOUD) {
             pair.second->OnServiceDeath();
         }
         return false;
     });
-    taskId_ = TaskExecutor::GetInstance().Schedule(std::chrono::milliseconds(INTERVAL), [this]() {
-        Register();
-    });
+    taskId_ = TaskExecutor::GetInstance().Schedule(std::chrono::milliseconds(INTERVAL), [this]() { Register(); });
 }
 
 void SingleStoreImpl::Register()
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     Status status = SUCCESS;
-    observers_.ForEach([&status](const auto &, std::pair<uint32_t, std::shared_ptr<ObserverBridge>> &pair) {
+    observers_.ForEach([&status](const auto&, std::pair<uint32_t, std::shared_ptr<ObserverBridge>>& pair) {
         if ((pair.first & SUBSCRIBE_TYPE_REMOTE) == SUBSCRIBE_TYPE_REMOTE ||
             (pair.first & SUBSCRIBE_TYPE_CLOUD) == SUBSCRIBE_TYPE_CLOUD) {
             status = pair.second->RegisterRemoteObserver(pair.first);
@@ -1114,16 +1114,14 @@ void SingleStoreImpl::Register()
         return false;
     });
     if (status != SUCCESS) {
-        taskId_ = TaskExecutor::GetInstance().Schedule(std::chrono::milliseconds(INTERVAL), [this]() {
-            Register();
-        });
+        taskId_ = TaskExecutor::GetInstance().Schedule(std::chrono::milliseconds(INTERVAL), [this]() { Register(); });
     } else {
         taskId_ = 0;
     }
 }
 
-Status SingleStoreImpl::SetIdentifier(const std::string &accountId, const std::string &appId,
-    const std::string &storeId, const std::vector<std::string> &tagretDev)
+Status SingleStoreImpl::SetIdentifier(const std::string& accountId, const std::string& appId,
+    const std::string& storeId, const std::vector<std::string>& tagretDev)
 {
     auto syncIdentifier = DistributedDB::KvStoreDelegateManager::GetKvStoreIdentifier(accountId, appId, storeId);
     auto dbStatus = dbStore_->SetEqualIdentifier(syncIdentifier, tagretDev);
@@ -1137,8 +1135,11 @@ Status SingleStoreImpl::SetIdentifier(const std::string &accountId, const std::s
 void SingleStoreImpl::ReportDBCorruptedFault(Status status) const
 {
     if (status == CRYPT_ERROR) {
-        Options options = { .encrypt = encrypt_, .autoSync = autoSync_, .securityLevel = securityLevel_,
-            .area = area_, .hapName = hapName_ };
+        Options options = { .encrypt = encrypt_,
+            .autoSync = autoSync_,
+            .securityLevel = securityLevel_,
+            .area = area_,
+            .hapName = hapName_ };
         KvStoreTuple tuple = { .appId = appId_, .storeId = storeId_ };
         auto repoterDir = KVDBFaultHiViewReporter::GetDBPath(path_, storeId_);
         KVDBFaultHiViewReporter::ReportKVDBCorruptedFault(options, status, errno, tuple, repoterDir);

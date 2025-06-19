@@ -22,14 +22,19 @@
 #include <hilog/log.h>
 
 namespace {
-const char *GetLevelStr(enum Gslogger::LOG_LEVEL level)
+const char* GetLevelStr(enum Gslogger::LOG_LEVEL level)
 {
     switch (level) {
-        case Gslogger::LOG_LEVEL::DEBUG: return "D";
-        case Gslogger::LOG_LEVEL::INFO: return "I";
-        case Gslogger::LOG_LEVEL::WARN: return "W";
-        case Gslogger::LOG_LEVEL::ERROR: return "E";
-        case Gslogger::LOG_LEVEL::FATAL: return "F";
+        case Gslogger::LOG_LEVEL::DEBUG:
+            return "D";
+        case Gslogger::LOG_LEVEL::INFO:
+            return "I";
+        case Gslogger::LOG_LEVEL::WARN:
+            return "W";
+        case Gslogger::LOG_LEVEL::ERROR:
+            return "E";
+        case Gslogger::LOG_LEVEL::FATAL:
+            return "F";
     }
     return "?";
 }
@@ -62,7 +67,7 @@ void Gslogger::Hilog(Gslogger& logger, enum LOG_PHASE phase)
     };
     auto data = logger.GetData<struct HilogData>();
     if (phase == LOG_PHASE::BEGIN) {
-        auto label = va_arg(logger.GetVariousArgument(), const char *);
+        auto label = va_arg(logger.GetVariousArgument(), const char*);
         data->hiLogLabel = { LOG_CORE, 0, label };
         return;
     }
@@ -92,11 +97,11 @@ void Gslogger::Hilog(Gslogger& logger, enum LOG_PHASE phase)
 void Gslogger::FileLog(Gslogger& logger, enum LOG_PHASE phase)
 {
     struct FileLogData {
-        const char *filename;
+        const char* filename;
     };
     auto data = logger.GetData<struct FileLogData>();
     if (phase == LOG_PHASE::BEGIN) {
-        auto filename = va_arg(logger.GetVariousArgument(), const char *);
+        auto filename = va_arg(logger.GetVariousArgument(), const char*);
         data->filename = filename;
         return;
     }
@@ -147,14 +152,14 @@ void Gslogger::FileFuncLine(Gslogger& logger, enum LOG_PHASE phase)
     }
 }
 
-void Gslogger::PidTid(Gslogger &logger, enum LOG_PHASE phase)
+void Gslogger::PidTid(Gslogger& logger, enum LOG_PHASE phase)
 {
     if (phase == LOG_PHASE::BEGIN) {
         logger << "[" << getpid() << "][" << gettid() << "]";
     }
 }
 
-Gslogger::Gslogger(const std::string &file, const std::string &func, int line, enum LOG_LEVEL level, ...)
+Gslogger::Gslogger(const std::string& file, const std::string& func, int line, enum LOG_LEVEL level, ...)
 {
     file_ = file;
     func_ = func;
@@ -175,17 +180,17 @@ Gslogger::Gslogger(const std::string &file, const std::string &func, int line, e
 
 Gslogger::~Gslogger()
 {
-    for (const auto &wrapper : wrappers_) {
+    for (const auto& wrapper : wrappers_) {
         wrapper(*this, LOG_PHASE::END);
     }
 }
 
-const std::string &Gslogger::GetFile() const
+const std::string& Gslogger::GetFile() const
 {
     return file_;
 }
 
-const std::string &Gslogger::GetFunc() const
+const std::string& Gslogger::GetFunc() const
 {
     return func_;
 }
@@ -200,7 +205,7 @@ enum Gslogger::LOG_LEVEL Gslogger::GetLevel() const
     return level_;
 }
 
-va_list &Gslogger::GetVariousArgument()
+va_list& Gslogger::GetVariousArgument()
 {
     return vl_;
 }

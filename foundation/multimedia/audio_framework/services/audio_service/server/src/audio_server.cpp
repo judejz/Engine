@@ -56,7 +56,7 @@
 #define PA
 #ifdef PA
 extern "C" {
-    extern int ohos_pa_main(int argc, char *argv[]);
+extern int ohos_pa_main(int argc, char* argv[]);
 }
 #endif
 
@@ -71,119 +71,91 @@ const string DEFAULT_COOKIE_PATH = "/data/data/.pulse_dir/state/cookie";
 const std::string CHECK_FAST_BLOCK_PREFIX = "Is_Fast_Blocked_For_AppName#";
 const unsigned int TIME_OUT_SECONDS = 10;
 const unsigned int SCHEDULE_REPORT_TIME_OUT_SECONDS = 2;
-static const std::vector<StreamUsage> STREAMS_NEED_VERIFY_SYSTEM_PERMISSION = {
-    STREAM_USAGE_SYSTEM,
-    STREAM_USAGE_DTMF,
-    STREAM_USAGE_ENFORCED_TONE,
-    STREAM_USAGE_ULTRASONIC,
-    STREAM_USAGE_VOICE_MODEM_COMMUNICATION
-};
+static const std::vector<StreamUsage> STREAMS_NEED_VERIFY_SYSTEM_PERMISSION = { STREAM_USAGE_SYSTEM, STREAM_USAGE_DTMF,
+    STREAM_USAGE_ENFORCED_TONE, STREAM_USAGE_ULTRASONIC, STREAM_USAGE_VOICE_MODEM_COMMUNICATION };
 static const int32_t MODERN_INNER_API_VERSION = 12;
 const int32_t API_VERSION_REMAINDER = 1000;
 static constexpr int32_t VM_MANAGER_UID = 7700;
 static const int32_t FAST_DUMPINFO_LEN = 2;
 static const int32_t BUNDLENAME_LENGTH_LIMIT = 1024;
 constexpr int32_t UID_CAMERA = 1047;
-static const std::set<int32_t> RECORD_CHECK_FORWARD_LIST = {
-    VM_MANAGER_UID,
-    UID_CAMERA
-};
+static const std::set<int32_t> RECORD_CHECK_FORWARD_LIST = { VM_MANAGER_UID, UID_CAMERA };
 // using pass-in appInfo for uids:
 constexpr int32_t UID_MEDIA_SA = 1013;
 
-const std::set<int32_t> RECORD_PASS_APPINFO_LIST = {
-    UID_MEDIA_SA
-};
+const std::set<int32_t> RECORD_PASS_APPINFO_LIST = { UID_MEDIA_SA };
 
-const std::set<SourceType> VALID_SOURCE_TYPE = {
-    SOURCE_TYPE_MIC,
-    SOURCE_TYPE_VOICE_RECOGNITION,
-    SOURCE_TYPE_PLAYBACK_CAPTURE,
-    SOURCE_TYPE_WAKEUP,
-    SOURCE_TYPE_VOICE_CALL,
-    SOURCE_TYPE_VOICE_COMMUNICATION,
-    SOURCE_TYPE_ULTRASONIC,
-    SOURCE_TYPE_VIRTUAL_CAPTURE,
-    SOURCE_TYPE_VOICE_MESSAGE,
-    SOURCE_TYPE_REMOTE_CAST,
-    SOURCE_TYPE_VOICE_TRANSCRIPTION
-};
-
+const std::set<SourceType> VALID_SOURCE_TYPE = { SOURCE_TYPE_MIC, SOURCE_TYPE_VOICE_RECOGNITION,
+    SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_WAKEUP, SOURCE_TYPE_VOICE_CALL, SOURCE_TYPE_VOICE_COMMUNICATION,
+    SOURCE_TYPE_ULTRASONIC, SOURCE_TYPE_VIRTUAL_CAPTURE, SOURCE_TYPE_VOICE_MESSAGE, SOURCE_TYPE_REMOTE_CAST,
+    SOURCE_TYPE_VOICE_TRANSCRIPTION };
 
 static constexpr unsigned int GET_BUNDLE_TIME_OUT_SECONDS = 10;
 
-static const std::map<std::string, AsrAecMode> AEC_MODE_MAP = {
-    {"BYPASS", AsrAecMode::BYPASS},
-    {"STANDARD", AsrAecMode::STANDARD}
-};
+static const std::map<std::string, AsrAecMode> AEC_MODE_MAP = { { "BYPASS", AsrAecMode::BYPASS },
+    { "STANDARD", AsrAecMode::STANDARD } };
 
-static const std::map<AsrAecMode, std::string> AEC_MODE_MAP_VERSE = {
-    {AsrAecMode::BYPASS, "BYPASS"},
-    {AsrAecMode::STANDARD, "STANDARD"}
-};
+static const std::map<AsrAecMode, std::string> AEC_MODE_MAP_VERSE = { { AsrAecMode::BYPASS, "BYPASS" },
+    { AsrAecMode::STANDARD, "STANDARD" } };
 
 static const std::map<std::string, AsrNoiseSuppressionMode> NS_MODE_MAP = {
-    {"BYPASS", AsrNoiseSuppressionMode::BYPASS},
-    {"STANDARD", AsrNoiseSuppressionMode::STANDARD},
-    {"NEAR_FIELD", AsrNoiseSuppressionMode::NEAR_FIELD},
-    {"FAR_FIELD", AsrNoiseSuppressionMode::FAR_FIELD}
+    { "BYPASS", AsrNoiseSuppressionMode::BYPASS }, { "STANDARD", AsrNoiseSuppressionMode::STANDARD },
+    { "NEAR_FIELD", AsrNoiseSuppressionMode::NEAR_FIELD }, { "FAR_FIELD", AsrNoiseSuppressionMode::FAR_FIELD }
 };
 
 static const std::map<AsrNoiseSuppressionMode, std::string> NS_MODE_MAP_VERSE = {
-    {AsrNoiseSuppressionMode::BYPASS, "BYPASS"},
-    {AsrNoiseSuppressionMode::STANDARD, "STANDARD"},
-    {AsrNoiseSuppressionMode::NEAR_FIELD, "NEAR_FIELD"},
-    {AsrNoiseSuppressionMode::FAR_FIELD, "FAR_FIELD"}
+    { AsrNoiseSuppressionMode::BYPASS, "BYPASS" }, { AsrNoiseSuppressionMode::STANDARD, "STANDARD" },
+    { AsrNoiseSuppressionMode::NEAR_FIELD, "NEAR_FIELD" }, { AsrNoiseSuppressionMode::FAR_FIELD, "FAR_FIELD" }
 };
 
 static const std::map<std::string, AsrWhisperDetectionMode> WHISPER_DETECTION_MODE_MAP = {
-    {"BYPASS", AsrWhisperDetectionMode::BYPASS},
-    {"STANDARD", AsrWhisperDetectionMode::STANDARD},
+    { "BYPASS", AsrWhisperDetectionMode::BYPASS },
+    { "STANDARD", AsrWhisperDetectionMode::STANDARD },
 };
 
 static const std::map<AsrWhisperDetectionMode, std::string> WHISPER_DETECTION_MODE_MAP_VERSE = {
-    {AsrWhisperDetectionMode::BYPASS, "BYPASS"},
-    {AsrWhisperDetectionMode::STANDARD, "STANDARD"},
+    { AsrWhisperDetectionMode::BYPASS, "BYPASS" },
+    { AsrWhisperDetectionMode::STANDARD, "STANDARD" },
 };
 
 static const std::map<std::string, AsrVoiceControlMode> VC_MODE_MAP = {
-    {"audio2voicetx", AsrVoiceControlMode::AUDIO_2_VOICETX},
-    {"audiomix2voicetx", AsrVoiceControlMode::AUDIO_MIX_2_VOICETX},
-    {"audio2voicetxex", AsrVoiceControlMode::AUDIO_2_VOICE_TX_EX},
-    {"audiomix2voicetxex", AsrVoiceControlMode::AUDIO_MIX_2_VOICE_TX_EX},
+    { "audio2voicetx", AsrVoiceControlMode::AUDIO_2_VOICETX },
+    { "audiomix2voicetx", AsrVoiceControlMode::AUDIO_MIX_2_VOICETX },
+    { "audio2voicetxex", AsrVoiceControlMode::AUDIO_2_VOICE_TX_EX },
+    { "audiomix2voicetxex", AsrVoiceControlMode::AUDIO_MIX_2_VOICE_TX_EX },
 };
 
 static const std::map<AsrVoiceControlMode, std::string> VC_MODE_MAP_VERSE = {
-    {AsrVoiceControlMode::AUDIO_2_VOICETX, "audio2voicetx"},
-    {AsrVoiceControlMode::AUDIO_MIX_2_VOICETX, "audiomix2voicetx"},
-    {AsrVoiceControlMode::AUDIO_2_VOICE_TX_EX, "audio2voicetxex"},
-    {AsrVoiceControlMode::AUDIO_MIX_2_VOICE_TX_EX, "audiomix2voicetxex"},
+    { AsrVoiceControlMode::AUDIO_2_VOICETX, "audio2voicetx" },
+    { AsrVoiceControlMode::AUDIO_MIX_2_VOICETX, "audiomix2voicetx" },
+    { AsrVoiceControlMode::AUDIO_2_VOICE_TX_EX, "audio2voicetxex" },
+    { AsrVoiceControlMode::AUDIO_MIX_2_VOICE_TX_EX, "audiomix2voicetxex" },
 };
 
 static const std::map<std::string, AsrVoiceMuteMode> VM_MODE_MAP = {
-    {"output_mute", AsrVoiceMuteMode::OUTPUT_MUTE},
-    {"input_mute", AsrVoiceMuteMode::INPUT_MUTE},
-    {"mute_tts", AsrVoiceMuteMode::TTS_MUTE},
-    {"mute_call", AsrVoiceMuteMode::CALL_MUTE},
-    {"ouput_mute_ex", AsrVoiceMuteMode::OUTPUT_MUTE_EX},
+    { "output_mute", AsrVoiceMuteMode::OUTPUT_MUTE },
+    { "input_mute", AsrVoiceMuteMode::INPUT_MUTE },
+    { "mute_tts", AsrVoiceMuteMode::TTS_MUTE },
+    { "mute_call", AsrVoiceMuteMode::CALL_MUTE },
+    { "ouput_mute_ex", AsrVoiceMuteMode::OUTPUT_MUTE_EX },
 };
 
 static const std::map<AsrVoiceMuteMode, std::string> VM_MODE_MAP_VERSE = {
-    {AsrVoiceMuteMode::OUTPUT_MUTE, "output_mute"},
-    {AsrVoiceMuteMode::INPUT_MUTE, "input_mute"},
-    {AsrVoiceMuteMode::TTS_MUTE, "mute_tts"},
-    {AsrVoiceMuteMode::CALL_MUTE, "mute_call"},
-    {AsrVoiceMuteMode::OUTPUT_MUTE_EX, "ouput_mute_ex"},
+    { AsrVoiceMuteMode::OUTPUT_MUTE, "output_mute" },
+    { AsrVoiceMuteMode::INPUT_MUTE, "input_mute" },
+    { AsrVoiceMuteMode::TTS_MUTE, "mute_tts" },
+    { AsrVoiceMuteMode::CALL_MUTE, "mute_call" },
+    { AsrVoiceMuteMode::OUTPUT_MUTE_EX, "ouput_mute_ex" },
 };
 
 static const std::map<std::string, bool> RES_MAP = {
-    {"true", true},
-    {"false", false},
+    { "true", true },
+    { "false", false },
 };
 
 static const std::map<bool, std::string> RES_MAP_VERSE = {
-    {true, "true"},
-    {false, "false"},
+    { true, "true" },
+    { false, "false" },
 };
 
 class CapturerStateOb final : public ICapturerStateCallback {
@@ -233,10 +205,10 @@ REGISTER_SYSTEM_ABILITY_BY_ID(AudioServer, AUDIO_DISTRIBUTED_SERVICE_ID, true)
 #ifdef PA
 constexpr int PA_ARG_COUNT = 1;
 
-void *AudioServer::paDaemonThread(void *arg)
+void* AudioServer::paDaemonThread(void* arg)
 {
     /* Load the mandatory pulseaudio modules at start */
-    char *argv[] = {
+    char* argv[] = {
         (char*)"pulseaudio",
     };
     paDaemonTid_ = static_cast<uint32_t>(gettid());
@@ -248,16 +220,16 @@ void *AudioServer::paDaemonThread(void *arg)
 #endif
 
 AudioServer::AudioServer(int32_t systemAbilityId, bool runOnCreate)
-    : SystemAbility(systemAbilityId, runOnCreate),
-    audioEffectServer_(std::make_unique<AudioEffectServer>()) {}
+    : SystemAbility(systemAbilityId, runOnCreate), audioEffectServer_(std::make_unique<AudioEffectServer>())
+{}
 
 void AudioServer::OnDump() {}
 
-int32_t AudioServer::Dump(int32_t fd, const std::vector<std::u16string> &args)
+int32_t AudioServer::Dump(int32_t fd, const std::vector<std::u16string>& args)
 {
     AUDIO_INFO_LOG("Dump Process Invoked");
     if (args.size() == FAST_DUMPINFO_LEN && args[0] == u"-fb") {
-        std::string bundleName = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.to_bytes(args[1]);
+        std::string bundleName = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.to_bytes(args[1]);
         std::string result = GetAudioParameter(CHECK_FAST_BLOCK_PREFIX + bundleName);
         std::string dumpString = "check fast list :bundle name is" + bundleName + " result is " + result + "\n";
         return write(fd, dumpString.c_str(), dumpString.size());
@@ -270,8 +242,7 @@ int32_t AudioServer::Dump(int32_t fd, const std::vector<std::u16string> &args)
 
     AudioServerDump dumpObj;
     int32_t res = dumpObj.Initialize();
-    CHECK_AND_RETURN_RET_LOG(res == AUDIO_DUMP_SUCCESS, AUDIO_DUMP_INIT_ERR,
-        "Audio Service Dump Not initialised\n");
+    CHECK_AND_RETURN_RET_LOG(res == AUDIO_DUMP_SUCCESS, AUDIO_DUMP_INIT_ERR, "Audio Service Dump Not initialised\n");
     dumpObj.AudioDataDump(dumpString, argQue);
     return write(fd, dumpString.c_str(), dumpString.size());
 }
@@ -313,8 +284,7 @@ void AudioServer::OnStart()
 void AudioServer::WriteServiceStartupError()
 {
     std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-        Media::MediaMonitor::AUDIO, Media::MediaMonitor::AUDIO_SERVICE_STARTUP_ERROR,
-        Media::MediaMonitor::FAULT_EVENT);
+        Media::MediaMonitor::AUDIO, Media::MediaMonitor::AUDIO_SERVICE_STARTUP_ERROR, Media::MediaMonitor::FAULT_EVENT);
     bean->Add("SERVICE_ID", static_cast<int32_t>(Media::MediaMonitor::AUDIO_SERVER_ID));
     bean->Add("ERROR_CODE", static_cast<int32_t>(Media::MediaMonitor::AUDIO_SERVER));
     Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
@@ -343,12 +313,12 @@ void AudioServer::OnStop()
     AUDIO_DEBUG_LOG("OnStop");
 }
 
-void AudioServer::RecognizeAudioEffectType(const std::string &mainkey, const std::string &subkey,
-    const std::string &extraSceneType)
+void AudioServer::RecognizeAudioEffectType(
+    const std::string& mainkey, const std::string& subkey, const std::string& extraSceneType)
 {
-    AUDIO_DEBUG_LOG("mainkey is %{public}s, subkey is %{public}s, extraSceneType is %{public}s",
-        mainkey.c_str(), subkey.c_str(), extraSceneType.c_str());
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AUDIO_DEBUG_LOG("mainkey is %{public}s, subkey is %{public}s, extraSceneType is %{public}s", mainkey.c_str(),
+        subkey.c_str(), extraSceneType.c_str());
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     if (audioEffectChainManager == nullptr) {
         AUDIO_ERR_LOG("audioEffectChainManager is nullptr");
         return;
@@ -356,8 +326,8 @@ void AudioServer::RecognizeAudioEffectType(const std::string &mainkey, const std
     audioEffectChainManager->UpdateExtraSceneType(extraSceneType);
 }
 
-int32_t AudioServer::SetExtraParameters(const std::string& key,
-    const std::vector<std::pair<std::string, std::string>>& kvpairs)
+int32_t AudioServer::SetExtraParameters(
+    const std::string& key, const std::vector<std::pair<std::string, std::string>>& kvpairs)
 {
     bool ret = PermissionUtil::VerifySystemPermission();
     CHECK_AND_RETURN_RET_LOG(ret, ERR_SYSTEM_PERMISSION_DENIED, "set extra parameters failed: not system app.");
@@ -407,7 +377,7 @@ int32_t AudioServer::SetExtraParameters(const std::string& key,
     return SUCCESS;
 }
 
-void AudioServer::SetAudioParameter(const std::string &key, const std::string &value)
+void AudioServer::SetAudioParameter(const std::string& key, const std::string& value)
 {
     std::lock_guard<std::mutex> lockSet(audioParameterMutex_);
     AudioXCollie audioXCollie("AudioServer::SetAudioParameter", TIME_OUT_SECONDS);
@@ -486,7 +456,7 @@ int32_t AudioServer::SetAsrAecMode(AsrAecMode asrAecMode)
     AudioServer::audioParameters[key] = value;
     AudioServer::audioParameters[keyAec] = valueAec;
     AudioParamKey parmKey = AudioParamKey::NONE;
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
     audioRendererSinkInstance->SetAudioParameter(parmKey, "", value);
     audioRendererSinkInstance->SetAudioParameter(parmKey, "", valueAec);
@@ -501,7 +471,7 @@ int32_t AudioServer::GetAsrAecMode(AsrAecMode& asrAecMode)
     std::string key = "asr_aec_mode";
     std::string keyAec = "ASR_AEC";
     AudioParamKey parmKey = AudioParamKey::NONE;
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
     std::string asrAecModeSink = audioRendererSinkInstance->GetAudioParameter(parmKey, key);
     auto it = AudioServer::audioParameters.find(key);
@@ -542,7 +512,7 @@ int32_t AudioServer::GetAsrAecMode(AsrAecMode& asrAecMode)
     return 0;
 }
 
-int32_t AudioServer::SuspendRenderSink(const std::string &sinkName)
+int32_t AudioServer::SuspendRenderSink(const std::string& sinkName)
 {
     int32_t audio_policy_server_id = 1041;
     if (IPCSkeleton::GetCallingUid() != audio_policy_server_id) {
@@ -553,7 +523,7 @@ int32_t AudioServer::SuspendRenderSink(const std::string &sinkName)
     return audioRendererSinkInstance->SuspendRenderSink();
 }
 
-int32_t AudioServer::RestoreRenderSink(const std::string &sinkName)
+int32_t AudioServer::RestoreRenderSink(const std::string& sinkName)
 {
     int32_t audio_policy_server_id = 1041;
     if (IPCSkeleton::GetCallingUid() != audio_policy_server_id) {
@@ -581,7 +551,7 @@ int32_t AudioServer::SetAsrNoiseSuppressionMode(AsrNoiseSuppressionMode asrNoise
     }
     AudioServer::audioParameters[key] = value;
     AudioParamKey parmKey = AudioParamKey::NONE;
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
     audioRendererSinkInstance->SetAudioParameter(parmKey, "", value);
     return 0;
@@ -594,7 +564,7 @@ int32_t AudioServer::GetAsrNoiseSuppressionMode(AsrNoiseSuppressionMode& asrNois
     std::lock_guard<std::mutex> lockSet(audioParameterMutex_);
     std::string key = "asr_ns_mode";
     AudioParamKey parmKey = AudioParamKey::NONE;
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
     std::string asrNoiseSuppressionModeSink = audioRendererSinkInstance->GetAudioParameter(parmKey, key);
     auto it = AudioServer::audioParameters.find(key);
@@ -641,7 +611,7 @@ int32_t AudioServer::SetAsrWhisperDetectionMode(AsrWhisperDetectionMode asrWhisp
     }
     AudioServer::audioParameters[key] = value;
     AudioParamKey parmKey = AudioParamKey::NONE;
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
     audioRendererSinkInstance->SetAudioParameter(parmKey, "", value);
     return 0;
@@ -654,7 +624,7 @@ int32_t AudioServer::GetAsrWhisperDetectionMode(AsrWhisperDetectionMode& asrWhis
     std::lock_guard<std::mutex> lockSet(audioParameterMutex_);
     std::string key = "asr_wd_mode";
     AudioParamKey parmKey = AudioParamKey::NONE;
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
     std::string asrWhisperDetectionModeSink = audioRendererSinkInstance->GetAudioParameter(parmKey, key);
     auto it = AudioServer::audioParameters.find(key);
@@ -702,7 +672,7 @@ int32_t AudioServer::SetAsrVoiceControlMode(AsrVoiceControlMode asrVoiceControlM
     }
     AudioServer::audioParameters[key] = value;
     AudioParamKey parmKey = AudioParamKey::NONE;
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
     audioRendererSinkInstance->SetAudioParameter(parmKey, "", value);
     return 0;
@@ -726,7 +696,7 @@ int32_t AudioServer::SetAsrVoiceMuteMode(AsrVoiceMuteMode asrVoiceMuteMode, bool
     }
     AudioServer::audioParameters[key] = value;
     AudioParamKey parmKey = AudioParamKey::NONE;
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
     audioRendererSinkInstance->SetAudioParameter(parmKey, "", value);
     return 0;
@@ -739,7 +709,7 @@ int32_t AudioServer::IsWhispering()
     std::lock_guard<std::mutex> lockSet(audioParameterMutex_);
     std::string key = "asr_is_whisper";
     AudioParamKey parmKey = AudioParamKey::NONE;
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
 
     std::string isWhisperSink = audioRendererSinkInstance->GetAudioParameter(parmKey, key);
@@ -750,20 +720,20 @@ int32_t AudioServer::IsWhispering()
     return whisperRes;
 }
 
-void AudioServer::SetAudioParameter(const std::string& networkId, const AudioParamKey key, const std::string& condition,
-    const std::string& value)
+void AudioServer::SetAudioParameter(
+    const std::string& networkId, const AudioParamKey key, const std::string& condition, const std::string& value)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     bool ret = VerifyClientPermission(ACCESS_NOTIFICATION_POLICY_PERMISSION);
     CHECK_AND_RETURN_LOG(callingUid == audioUid_ || ret, "SetAudioParameter refused for %{public}d", callingUid);
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("remote", networkId.c_str());
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("remote", networkId.c_str());
     CHECK_AND_RETURN_LOG(audioRendererSinkInstance != nullptr, "has no valid sink");
 
     audioRendererSinkInstance->SetAudioParameter(key, condition, value);
 }
 
-int32_t AudioServer::GetExtraParameters(const std::string &mainKey,
-    const std::vector<std::string> &subKeys, std::vector<std::pair<std::string, std::string>> &result)
+int32_t AudioServer::GetExtraParameters(const std::string& mainKey, const std::vector<std::string>& subKeys,
+    std::vector<std::pair<std::string, std::string>>& result)
 {
     if (audioParameterKeys.empty()) {
         AUDIO_ERR_LOG("audio extra parameters mainKey and subKey is empty");
@@ -775,7 +745,7 @@ int32_t AudioServer::GetExtraParameters(const std::string &mainKey,
         return ERR_INVALID_PARAM;
     }
 
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
     std::unordered_map<std::string, std::set<std::string>> subKeyMap = mainKeyIt->second;
     if (subKeys.empty()) {
@@ -804,16 +774,16 @@ int32_t AudioServer::GetExtraParameters(const std::string &mainKey,
     return SUCCESS;
 }
 
-bool AudioServer::CheckAndPrintStacktrace(const std::string &key)
+bool AudioServer::CheckAndPrintStacktrace(const std::string& key)
 {
     AUDIO_WARNING_LOG("Start handle forced xcollie event for key %{public}s", key.c_str());
     if (key == "dump_pulseaudio_stacktrace") {
         AudioXCollie audioXCollie("AudioServer::PrintStackTrace", 1); // 1 means XCOLLIE_FLAG_LOG
-        sleep(2); // sleep 2 seconds to dump stacktrace
+        sleep(2);                                                     // sleep 2 seconds to dump stacktrace
         return true;
     } else if (key == "recovery_audio_server") {
         AudioXCollie audioXCollie("AudioServer::Kill", 1, nullptr, nullptr, 2); // 2 means RECOVERY
-        sleep(2); // sleep 2 seconds to dump stacktrace
+        sleep(2);                                                               // sleep 2 seconds to dump stacktrace
         return true;
     } else if (key == "dump_pa_stacktrace_and_kill") {
         uint32_t targetFlag = 3; // 3 means LOG & RECOVERY
@@ -824,7 +794,7 @@ bool AudioServer::CheckAndPrintStacktrace(const std::string &key)
     return false;
 }
 
-const std::string AudioServer::GetAudioParameter(const std::string &key)
+const std::string AudioServer::GetAudioParameter(const std::string& key)
 {
     if (IPCSkeleton::GetCallingUid() == MEDIA_SERVICE_UID && CheckAndPrintStacktrace(key) == true) {
         return "";
@@ -832,7 +802,7 @@ const std::string AudioServer::GetAudioParameter(const std::string &key)
     std::lock_guard<std::mutex> lockSet(audioParameterMutex_);
     AudioXCollie audioXCollie("GetAudioParameter", TIME_OUT_SECONDS);
 
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     if (audioRendererSinkInstance != nullptr) {
         AudioParamKey parmKey = AudioParamKey::NONE;
         if (key == "AUDIO_EXT_PARAM_KEY_LOWPOWER") {
@@ -858,8 +828,8 @@ const std::string AudioServer::GetAudioParameter(const std::string &key)
         if (key.size() > mmiPre.size()) {
             if (key.substr(0, mmiPre.size()) == mmiPre) {
                 parmKey = AudioParamKey::MMI;
-                return audioRendererSinkInstance->GetAudioParameter(AudioParamKey(parmKey),
-                    key.substr(mmiPre.size(), key.size() - mmiPre.size()));
+                return audioRendererSinkInstance->GetAudioParameter(
+                    AudioParamKey(parmKey), key.substr(mmiPre.size(), key.size() - mmiPre.size()));
             }
         }
     }
@@ -871,9 +841,9 @@ const std::string AudioServer::GetAudioParameter(const std::string &key)
     }
 }
 
-const std::string AudioServer::GetDPParameter(const std::string &condition)
+const std::string AudioServer::GetDPParameter(const std::string& condition)
 {
-    IAudioRendererSink *dpAudioRendererSinkInstance = IAudioRendererSink::GetInstance("dp", "");
+    IAudioRendererSink* dpAudioRendererSinkInstance = IAudioRendererSink::GetInstance("dp", "");
     CHECK_AND_RETURN_RET_LOG(dpAudioRendererSinkInstance != nullptr, "", "get dp instance failed");
 
     return dpAudioRendererSinkInstance->GetAudioParameter(AudioParamKey::GET_DP_DEVICE_INFO, condition);
@@ -881,8 +851,8 @@ const std::string AudioServer::GetDPParameter(const std::string &condition)
 
 const std::string AudioServer::GetUsbParameter()
 {
-    IAudioRendererSink *usbAudioRendererSinkInstance = IAudioRendererSink::GetInstance("usb", "");
-    IAudioCapturerSource *usbAudioCapturerSinkInstance = IAudioCapturerSource::GetInstance("usb", "");
+    IAudioRendererSink* usbAudioRendererSinkInstance = IAudioRendererSink::GetInstance("usb", "");
+    IAudioCapturerSource* usbAudioCapturerSinkInstance = IAudioCapturerSource::GetInstance("usb", "");
     if (usbAudioRendererSinkInstance != nullptr && usbAudioCapturerSinkInstance != nullptr) {
         std::string usbInfoStr =
             usbAudioRendererSinkInstance->GetAudioParameter(AudioParamKey::USB_DEVICE, "get_usb_info");
@@ -894,8 +864,8 @@ const std::string AudioServer::GetUsbParameter()
     return "";
 }
 
-const std::string AudioServer::GetAudioParameter(const std::string& networkId, const AudioParamKey key,
-    const std::string& condition)
+const std::string AudioServer::GetAudioParameter(
+    const std::string& networkId, const AudioParamKey key, const std::string& condition)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     bool ret = VerifyClientPermission(ACCESS_NOTIFICATION_POLICY_PERMISSION);
@@ -910,7 +880,7 @@ const std::string AudioServer::GetAudioParameter(const std::string& networkId, c
             return GetDPParameter(condition);
         }
     } else {
-        IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("remote", networkId.c_str());
+        IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("remote", networkId.c_str());
         CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, "", "has no valid sink");
         return audioRendererSinkInstance->GetAudioParameter(key, condition);
     }
@@ -926,7 +896,7 @@ uint64_t AudioServer::GetTransactionId(DeviceType deviceType, DeviceRole deviceR
         return ERR_INVALID_PARAM;
     }
     if (deviceRole == INPUT_DEVICE) {
-        AudioCapturerSource *audioCapturerSourceInstance;
+        AudioCapturerSource* audioCapturerSourceInstance;
         if (deviceType == DEVICE_TYPE_USB_ARM_HEADSET) {
             audioCapturerSourceInstance = AudioCapturerSource::GetInstance("usb");
         } else {
@@ -939,7 +909,7 @@ uint64_t AudioServer::GetTransactionId(DeviceType deviceType, DeviceRole deviceR
     }
 
     // deviceRole OUTPUT_DEVICE
-    IAudioRendererSink *iRendererInstance = nullptr;
+    IAudioRendererSink* iRendererInstance = nullptr;
     if (deviceType == DEVICE_TYPE_BLUETOOTH_A2DP) {
         iRendererInstance = IAudioRendererSink::GetInstance("a2dp", "");
     } else if (deviceType == DEVICE_TYPE_USB_ARM_HEADSET) {
@@ -959,12 +929,12 @@ uint64_t AudioServer::GetTransactionId(DeviceType deviceType, DeviceRole deviceR
     return transactionId;
 }
 
-bool AudioServer::LoadAudioEffectLibraries(const std::vector<Library> libraries, const std::vector<Effect> effects,
-    std::vector<Effect>& successEffectList)
+bool AudioServer::LoadAudioEffectLibraries(
+    const std::vector<Library> libraries, const std::vector<Effect> effects, std::vector<Effect>& successEffectList)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
-    CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, false, "LoadAudioEffectLibraries refused for %{public}d",
-        callingUid);
+    CHECK_AND_RETURN_RET_LOG(
+        callingUid == audioUid_, false, "LoadAudioEffectLibraries refused for %{public}d", callingUid);
     bool loadSuccess = audioEffectServer_->LoadAudioEffects(libraries, effects, successEffectList);
     if (!loadSuccess) {
         AUDIO_WARNING_LOG("Load audio effect failed, please check log");
@@ -972,31 +942,30 @@ bool AudioServer::LoadAudioEffectLibraries(const std::vector<Library> libraries,
     return loadSuccess;
 }
 
-bool AudioServer::CreateEffectChainManager(std::vector<EffectChain> &effectChains,
-    std::unordered_map<std::string, std::string> &effectMap,
-    std::unordered_map<std::string, std::string> &enhanceMap)
+bool AudioServer::CreateEffectChainManager(std::vector<EffectChain>& effectChains,
+    std::unordered_map<std::string, std::string>& effectMap, std::unordered_map<std::string, std::string>& enhanceMap)
 {
     int32_t audio_policy_server_id = 1041;
     if (IPCSkeleton::GetCallingUid() != audio_policy_server_id) {
         return false;
     }
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
-    audioEffectChainManager->InitAudioEffectChainManager(effectChains, effectMap,
-        audioEffectServer_->GetEffectEntries());
-    AudioEnhanceChainManager *audioEnhanceChainManager = AudioEnhanceChainManager::GetInstance();
-    audioEnhanceChainManager->InitAudioEnhanceChainManager(effectChains, enhanceMap,
-        audioEffectServer_->GetEffectEntries());
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    audioEffectChainManager->InitAudioEffectChainManager(
+        effectChains, effectMap, audioEffectServer_->GetEffectEntries());
+    AudioEnhanceChainManager* audioEnhanceChainManager = AudioEnhanceChainManager::GetInstance();
+    audioEnhanceChainManager->InitAudioEnhanceChainManager(
+        effectChains, enhanceMap, audioEffectServer_->GetEffectEntries());
     return true;
 }
 
-void AudioServer::SetOutputDeviceSink(int32_t deviceType, std::string &sinkName)
+void AudioServer::SetOutputDeviceSink(int32_t deviceType, std::string& sinkName)
 {
     Trace trace("AudioServer::SetOutputDeviceSink:" + std::to_string(deviceType) + " sink:" + sinkName);
     int32_t audio_policy_server_id = 1041;
     if (IPCSkeleton::GetCallingUid() != audio_policy_server_id) {
         return;
     }
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     audioEffectChainManager->SetOutputDeviceSink(deviceType, sinkName);
     return;
 }
@@ -1004,10 +973,10 @@ void AudioServer::SetOutputDeviceSink(int32_t deviceType, std::string &sinkName)
 int32_t AudioServer::SetMicrophoneMute(bool isMute)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
-    CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_PERMISSION_DENIED, "SetMicrophoneMute refused for %{public}d",
-        callingUid);
+    CHECK_AND_RETURN_RET_LOG(
+        callingUid == audioUid_, ERR_PERMISSION_DENIED, "SetMicrophoneMute refused for %{public}d", callingUid);
 
-    std::vector<IAudioCapturerSource *> allSourcesInstance;
+    std::vector<IAudioCapturerSource*> allSourcesInstance;
     IAudioCapturerSource::GetAllInstance(allSourcesInstance);
     for (auto it = allSourcesInstance.begin(); it != allSourcesInstance.end(); ++it) {
         (*it)->SetMute(isMute);
@@ -1019,9 +988,9 @@ int32_t AudioServer::SetMicrophoneMute(bool isMute)
 int32_t AudioServer::SetVoiceVolume(float volume)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
-    CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_NOT_SUPPORTED, "SetVoiceVolume refused for %{public}d",
-        callingUid);
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    CHECK_AND_RETURN_RET_LOG(
+        callingUid == audioUid_, ERR_NOT_SUPPORTED, "SetVoiceVolume refused for %{public}d", callingUid);
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
 
     if (audioRendererSinkInstance == nullptr) {
         AUDIO_WARNING_LOG("Renderer is null.");
@@ -1035,7 +1004,7 @@ int32_t AudioServer::OffloadSetVolume(float volume)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_NOT_SUPPORTED, "refused for %{public}d", callingUid);
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("offload", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("offload", "");
 
     if (audioRendererSinkInstance == nullptr) {
         AUDIO_ERR_LOG("Renderer is null.");
@@ -1044,7 +1013,7 @@ int32_t AudioServer::OffloadSetVolume(float volume)
     return audioRendererSinkInstance->SetVolume(volume, volume);
 }
 
-int32_t AudioServer::SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeOutputDevices,
+int32_t AudioServer::SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeOutputDevices,
     DeviceType activeInputDevice, BluetoothOffloadState a2dpOffloadFlag)
 {
     std::lock_guard<std::mutex> lock(audioSceneMutex_);
@@ -1053,8 +1022,8 @@ int32_t AudioServer::SetAudioScene(AudioScene audioScene, std::vector<DeviceType
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_NOT_SUPPORTED, "refused for %{public}d", callingUid);
     AudioXCollie audioXCollie("AudioServer::SetAudioScene", TIME_OUT_SECONDS);
-    AudioCapturerSource *audioCapturerSourceInstance;
-    IAudioRendererSink *audioRendererSinkInstance;
+    AudioCapturerSource* audioCapturerSourceInstance;
+    IAudioRendererSink* audioRendererSinkInstance;
     if (activeOutputDevice == DEVICE_TYPE_USB_ARM_HEADSET) {
         audioRendererSinkInstance = IAudioRendererSink::GetInstance("usb", "");
     } else {
@@ -1085,8 +1054,8 @@ int32_t AudioServer::SetAudioScene(AudioScene audioScene, std::vector<DeviceType
     return SUCCESS;
 }
 
-int32_t  AudioServer::SetIORoutes(std::vector<std::pair<DeviceType, DeviceFlag>> &activeDevices,
-    BluetoothOffloadState a2dpOffloadFlag)
+int32_t AudioServer::SetIORoutes(
+    std::vector<std::pair<DeviceType, DeviceFlag>>& activeDevices, BluetoothOffloadState a2dpOffloadFlag)
 {
     CHECK_AND_RETURN_RET_LOG(!activeDevices.empty() && activeDevices.size() <= AUDIO_CONCURRENT_ACTIVE_DEVICES_LIMIT,
         ERR_INVALID_PARAM, "Invalid audio devices.");
@@ -1103,11 +1072,11 @@ int32_t  AudioServer::SetIORoutes(std::vector<std::pair<DeviceType, DeviceFlag>>
     return ret;
 }
 
-int32_t AudioServer::SetIORoutes(DeviceType type, DeviceFlag flag, std::vector<DeviceType> deviceTypes,
-    BluetoothOffloadState a2dpOffloadFlag)
+int32_t AudioServer::SetIORoutes(
+    DeviceType type, DeviceFlag flag, std::vector<DeviceType> deviceTypes, BluetoothOffloadState a2dpOffloadFlag)
 {
-    IAudioCapturerSource *audioCapturerSourceInstance;
-    IAudioRendererSink *audioRendererSinkInstance;
+    IAudioCapturerSource* audioCapturerSourceInstance;
+    IAudioRendererSink* audioRendererSinkInstance;
     if (type == DEVICE_TYPE_USB_ARM_HEADSET) {
         audioCapturerSourceInstance = AudioCapturerSource::GetInstance("usb");
         audioRendererSinkInstance = IAudioRendererSink::GetInstance("usb", "");
@@ -1117,8 +1086,8 @@ int32_t AudioServer::SetIORoutes(DeviceType type, DeviceFlag flag, std::vector<D
         if (!audioCapturerSourceInstance->IsInited()) {
             audioCapturerSourceInstance = FastAudioCapturerSource::GetInstance();
         }
-        if (type == DEVICE_TYPE_BLUETOOTH_A2DP && a2dpOffloadFlag != A2DP_OFFLOAD &&
-            deviceTypes.size() == 1 && deviceTypes[0] == DEVICE_TYPE_BLUETOOTH_A2DP) {
+        if (type == DEVICE_TYPE_BLUETOOTH_A2DP && a2dpOffloadFlag != A2DP_OFFLOAD && deviceTypes.size() == 1 &&
+            deviceTypes[0] == DEVICE_TYPE_BLUETOOTH_A2DP) {
             deviceTypes[0] = DEVICE_TYPE_NONE;
         }
     }
@@ -1165,8 +1134,8 @@ int32_t AudioServer::UpdateActiveDeviceRoute(DeviceType type, DeviceFlag flag, B
     return UpdateActiveDevicesRoute(activeDevices, a2dpOffloadFlag);
 }
 
-int32_t AudioServer::UpdateActiveDevicesRoute(std::vector<std::pair<DeviceType, DeviceFlag>> &activeDevices,
-    BluetoothOffloadState a2dpOffloadFlag)
+int32_t AudioServer::UpdateActiveDevicesRoute(
+    std::vector<std::pair<DeviceType, DeviceFlag>>& activeDevices, BluetoothOffloadState a2dpOffloadFlag)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_NOT_SUPPORTED, "refused for %{public}d", callingUid);
@@ -1175,11 +1144,11 @@ int32_t AudioServer::UpdateActiveDevicesRoute(std::vector<std::pair<DeviceType, 
 
 void AudioServer::SetAudioMonoState(bool audioMono)
 {
-    AUDIO_INFO_LOG("AudioMonoState = [%{public}s]", audioMono ? "true": "false");
+    AUDIO_INFO_LOG("AudioMonoState = [%{public}s]", audioMono ? "true" : "false");
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_LOG(callingUid == audioUid_, "refused for %{public}d", callingUid);
     // Set mono for audio_renderer_sink (primary)
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     if (audioRendererSinkInstance != nullptr) {
         audioRendererSinkInstance->SetAudioMonoState(audioMono);
     } else {
@@ -1187,7 +1156,7 @@ void AudioServer::SetAudioMonoState(bool audioMono)
     }
 
     // Set mono for bluetooth_renderer_sink (a2dp)
-    IAudioRendererSink *a2dpIAudioRendererSink = IAudioRendererSink::GetInstance("a2dp", "");
+    IAudioRendererSink* a2dpIAudioRendererSink = IAudioRendererSink::GetInstance("a2dp", "");
     if (a2dpIAudioRendererSink != nullptr) {
         a2dpIAudioRendererSink->SetAudioMonoState(audioMono);
     } else {
@@ -1195,7 +1164,7 @@ void AudioServer::SetAudioMonoState(bool audioMono)
     }
 
     // Set mono for offload_audio_renderer_sink (offload)
-    IAudioRendererSink *offloadIAudioRendererSink = IAudioRendererSink::GetInstance("offload", "");
+    IAudioRendererSink* offloadIAudioRendererSink = IAudioRendererSink::GetInstance("offload", "");
     if (offloadIAudioRendererSink != nullptr) {
         offloadIAudioRendererSink->SetAudioMonoState(audioMono);
     } else {
@@ -1203,7 +1172,7 @@ void AudioServer::SetAudioMonoState(bool audioMono)
     }
 
     // Set mono for audio_renderer_sink (direct)
-    IAudioRendererSink *directRenderSink = AudioRendererSink::GetInstance("direct");
+    IAudioRendererSink* directRenderSink = AudioRendererSink::GetInstance("direct");
     if (directRenderSink != nullptr) {
         directRenderSink->SetAudioMonoState(audioMono);
     } else {
@@ -1211,7 +1180,7 @@ void AudioServer::SetAudioMonoState(bool audioMono)
     }
 
     // Set mono for audio_renderer_sink (voip)
-    IAudioRendererSink *voipRenderSink = AudioRendererSink::GetInstance("voip");
+    IAudioRendererSink* voipRenderSink = AudioRendererSink::GetInstance("voip");
     if (voipRenderSink != nullptr) {
         voipRenderSink->SetAudioMonoState(audioMono);
     } else {
@@ -1228,7 +1197,7 @@ void AudioServer::SetAudioBalanceValue(float audioBalance)
         "audioBalance value %{public}f is out of range [-1.0, 1.0]", audioBalance);
 
     // Set balance for audio_renderer_sink (primary)
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     if (audioRendererSinkInstance != nullptr) {
         audioRendererSinkInstance->SetAudioBalanceValue(audioBalance);
     } else {
@@ -1236,7 +1205,7 @@ void AudioServer::SetAudioBalanceValue(float audioBalance)
     }
 
     // Set balance for bluetooth_renderer_sink (a2dp)
-    IAudioRendererSink *a2dpIAudioRendererSink = IAudioRendererSink::GetInstance("a2dp", "");
+    IAudioRendererSink* a2dpIAudioRendererSink = IAudioRendererSink::GetInstance("a2dp", "");
     if (a2dpIAudioRendererSink != nullptr) {
         a2dpIAudioRendererSink->SetAudioBalanceValue(audioBalance);
     } else {
@@ -1244,7 +1213,7 @@ void AudioServer::SetAudioBalanceValue(float audioBalance)
     }
 
     // Set balance for offload_audio_renderer_sink (offload)
-    IAudioRendererSink *offloadIAudioRendererSink = IAudioRendererSink::GetInstance("offload", "");
+    IAudioRendererSink* offloadIAudioRendererSink = IAudioRendererSink::GetInstance("offload", "");
     if (offloadIAudioRendererSink != nullptr) {
         offloadIAudioRendererSink->SetAudioBalanceValue(audioBalance);
     } else {
@@ -1252,7 +1221,7 @@ void AudioServer::SetAudioBalanceValue(float audioBalance)
     }
 
     // Set balance for audio_renderer_sink (direct)
-    IAudioRendererSink *directRenderSink = AudioRendererSink::GetInstance("direct");
+    IAudioRendererSink* directRenderSink = AudioRendererSink::GetInstance("direct");
     if (directRenderSink != nullptr) {
         directRenderSink->SetAudioBalanceValue(audioBalance);
     } else {
@@ -1260,7 +1229,7 @@ void AudioServer::SetAudioBalanceValue(float audioBalance)
     }
 
     // Set balance for audio_renderer_sink (voip)
-    IAudioRendererSink *voipRenderSink = AudioRendererSink::GetInstance("voip");
+    IAudioRendererSink* voipRenderSink = AudioRendererSink::GetInstance("voip");
     if (voipRenderSink != nullptr) {
         voipRenderSink->SetAudioBalanceValue(audioBalance);
     } else {
@@ -1272,15 +1241,15 @@ void AudioServer::NotifyDeviceInfo(std::string networkId, bool connected)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_LOG(callingUid == audioUid_, "refused for %{public}d", callingUid);
-    AUDIO_INFO_LOG("notify device info: networkId(%{public}s), connected(%{public}d)",
-        GetEncryptStr(networkId).c_str(), connected);
+    AUDIO_INFO_LOG("notify device info: networkId(%{public}s), connected(%{public}d)", GetEncryptStr(networkId).c_str(),
+        connected);
     IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("remote", networkId.c_str());
     if (audioRendererSinkInstance != nullptr && connected) {
         audioRendererSinkInstance->RegisterParameterCallback(this);
     }
 }
 
-inline bool IsParamEnabled(std::string key, bool &isEnabled)
+inline bool IsParamEnabled(std::string key, bool& isEnabled)
 {
     int32_t policyFlag = 0;
     if (GetSysPara(key.c_str(), policyFlag) && policyFlag == 1) {
@@ -1291,13 +1260,12 @@ inline bool IsParamEnabled(std::string key, bool &isEnabled)
     return false;
 }
 
-int32_t AudioServer::RegiestPolicyProvider(const sptr<IRemoteObject> &object)
+int32_t AudioServer::RegiestPolicyProvider(const sptr<IRemoteObject>& object)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_NOT_SUPPORTED, "refused for %{public}d", callingUid);
     sptr<IPolicyProviderIpc> policyProvider = iface_cast<IPolicyProviderIpc>(object);
-    CHECK_AND_RETURN_RET_LOG(policyProvider != nullptr, ERR_INVALID_PARAM,
-        "policyProvider obj cast failed");
+    CHECK_AND_RETURN_RET_LOG(policyProvider != nullptr, ERR_INVALID_PARAM, "policyProvider obj cast failed");
     bool ret = PolicyHandler::GetInstance().ConfigPolicyProvider(policyProvider);
     CHECK_AND_RETURN_RET_LOG(ret, ERR_OPERATION_FAILED, "ConfigPolicyProvider failed!");
     return SUCCESS;
@@ -1305,9 +1273,9 @@ int32_t AudioServer::RegiestPolicyProvider(const sptr<IRemoteObject> &object)
 
 int32_t AudioServer::GetHapBuildApiVersion(int32_t callerUid)
 {
-    AudioXCollie audioXCollie("AudioPolicyServer::PerStateChangeCbCustomizeCallback::getUidByBundleName",
-        GET_BUNDLE_TIME_OUT_SECONDS);
-    std::string bundleName {""};
+    AudioXCollie audioXCollie(
+        "AudioPolicyServer::PerStateChangeCbCustomizeCallback::getUidByBundleName", GET_BUNDLE_TIME_OUT_SECONDS);
+    std::string bundleName { "" };
     AppExecFwk::BundleInfo bundleInfo;
     auto saManager = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
     CHECK_AND_RETURN_RET_LOG(saManager != nullptr, 0, "failed: saManager is nullptr");
@@ -1319,19 +1287,17 @@ int32_t AudioServer::GetHapBuildApiVersion(int32_t callerUid)
     CHECK_AND_RETURN_RET_LOG(bundleMgrProxy != nullptr, 0, "failed: bundleMgrProxy is nullptr");
 
     bundleMgrProxy->GetNameForUid(callerUid, bundleName);
-    bundleMgrProxy->GetBundleInfoV9(bundleName, AppExecFwk::BundleFlag::GET_BUNDLE_DEFAULT |
-        AppExecFwk::BundleFlag::GET_BUNDLE_WITH_ABILITIES |
-        AppExecFwk::BundleFlag::GET_BUNDLE_WITH_REQUESTED_PERMISSION |
-        AppExecFwk::BundleFlag::GET_BUNDLE_WITH_EXTENSION_INFO |
-        AppExecFwk::BundleFlag::GET_BUNDLE_WITH_HASH_VALUE,
-        bundleInfo,
-        AppExecFwk::Constants::ALL_USERID);
+    bundleMgrProxy->GetBundleInfoV9(bundleName,
+        AppExecFwk::BundleFlag::GET_BUNDLE_DEFAULT | AppExecFwk::BundleFlag::GET_BUNDLE_WITH_ABILITIES |
+            AppExecFwk::BundleFlag::GET_BUNDLE_WITH_REQUESTED_PERMISSION |
+            AppExecFwk::BundleFlag::GET_BUNDLE_WITH_EXTENSION_INFO | AppExecFwk::BundleFlag::GET_BUNDLE_WITH_HASH_VALUE,
+        bundleInfo, AppExecFwk::Constants::ALL_USERID);
     int32_t hapApiVersion = bundleInfo.applicationInfo.apiTargetVersion % API_VERSION_REMAINDER;
     AUDIO_INFO_LOG("callerUid %{public}d, version %{public}d", callerUid, hapApiVersion);
     return hapApiVersion;
 }
 
-void AudioServer::ResetRecordConfig(AudioProcessConfig &config)
+void AudioServer::ResetRecordConfig(AudioProcessConfig& config)
 {
     if (config.capturerInfo.sourceType == SOURCE_TYPE_PLAYBACK_CAPTURE) {
         config.isInnerCapturer = true;
@@ -1356,7 +1322,7 @@ void AudioServer::ResetRecordConfig(AudioProcessConfig &config)
     }
 }
 
-AudioProcessConfig AudioServer::ResetProcessConfig(const AudioProcessConfig &config)
+AudioProcessConfig AudioServer::ResetProcessConfig(const AudioProcessConfig& config)
 {
     AudioProcessConfig resetConfig(config);
 
@@ -1386,7 +1352,7 @@ AudioProcessConfig AudioServer::ResetProcessConfig(const AudioProcessConfig &con
     return resetConfig;
 }
 
-bool AudioServer::CheckStreamInfoFormat(const AudioProcessConfig &config)
+bool AudioServer::CheckStreamInfoFormat(const AudioProcessConfig& config)
 {
     if (NotContain(AUDIO_SUPPORTED_SAMPLING_RATES, config.streamInfo.samplingRate)) {
         AUDIO_ERR_LOG("Check format failed invalid samplingRate:%{public}d", config.streamInfo.samplingRate);
@@ -1405,12 +1371,13 @@ bool AudioServer::CheckStreamInfoFormat(const AudioProcessConfig &config)
 
     // both renderer and capturer check RENDERER_SUPPORTED_CHANNELLAYOUTS, should we rename it?
     if (NotContain(RENDERER_SUPPORTED_CHANNELLAYOUTS, config.streamInfo.channelLayout)) {
-        AUDIO_ERR_LOG("Check format failed invalid channelLayout:%{public}" PRId64".", config.streamInfo.channelLayout);
+        AUDIO_ERR_LOG(
+            "Check format failed invalid channelLayout:%{public}" PRId64 ".", config.streamInfo.channelLayout);
         return false;
     }
 
-    if (config.audioMode == AUDIO_MODE_PLAYBACK && NotContain(RENDERER_SUPPORTED_CHANNELS,
-        config.streamInfo.channels)) {
+    if (config.audioMode == AUDIO_MODE_PLAYBACK &&
+        NotContain(RENDERER_SUPPORTED_CHANNELS, config.streamInfo.channels)) {
         AUDIO_ERR_LOG("Check format failed invalid renderer channels:%{public}d", config.streamInfo.channels);
         return false;
     }
@@ -1423,7 +1390,7 @@ bool AudioServer::CheckStreamInfoFormat(const AudioProcessConfig &config)
     return true;
 }
 
-bool AudioServer::CheckRendererFormat(const AudioProcessConfig &config)
+bool AudioServer::CheckRendererFormat(const AudioProcessConfig& config)
 {
     if (NotContain(AUDIO_SUPPORTED_STREAM_USAGES, config.rendererInfo.streamUsage)) {
         AUDIO_ERR_LOG("Check format failed invalid streamUsage:%{public}d", config.rendererInfo.streamUsage);
@@ -1432,21 +1399,21 @@ bool AudioServer::CheckRendererFormat(const AudioProcessConfig &config)
     return true;
 }
 
-bool AudioServer::CheckRecorderFormat(const AudioProcessConfig &config)
+bool AudioServer::CheckRecorderFormat(const AudioProcessConfig& config)
 {
     if (NotContain(AUDIO_SUPPORTED_SOURCE_TYPES, config.capturerInfo.sourceType)) {
         AUDIO_ERR_LOG("Check format failed invalid sourceType:%{public}d", config.capturerInfo.sourceType);
         return false;
     }
-    if (config.capturerInfo.capturerFlags != AUDIO_FLAG_NORMAL && NotContain(AUDIO_FAST_STREAM_SUPPORTED_SOURCE_TYPES,
-        config.capturerInfo.sourceType)) {
+    if (config.capturerInfo.capturerFlags != AUDIO_FLAG_NORMAL &&
+        NotContain(AUDIO_FAST_STREAM_SUPPORTED_SOURCE_TYPES, config.capturerInfo.sourceType)) {
         AUDIO_ERR_LOG("Check format failed invalid fast sourceType:%{public}d", config.capturerInfo.sourceType);
         return false;
     }
     return true;
 }
 
-bool AudioServer::CheckConfigFormat(const AudioProcessConfig &config)
+bool AudioServer::CheckConfigFormat(const AudioProcessConfig& config)
 {
     if (!CheckStreamInfoFormat(config)) {
         return false;
@@ -1465,9 +1432,8 @@ bool AudioServer::CheckConfigFormat(const AudioProcessConfig &config)
 
 const std::string AudioServer::GetBundleNameFromUid(int32_t uid)
 {
-    AudioXCollie audioXCollie("AudioServer::GetBundleNameFromUid",
-        GET_BUNDLE_TIME_OUT_SECONDS);
-    std::string bundleName {""};
+    AudioXCollie audioXCollie("AudioServer::GetBundleNameFromUid", GET_BUNDLE_TIME_OUT_SECONDS);
+    std::string bundleName { "" };
     auto systemAbilityManager = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
     CHECK_AND_RETURN_RET_LOG(systemAbilityManager != nullptr, "", "systemAbilityManager is nullptr");
 
@@ -1489,12 +1455,14 @@ bool AudioServer::IsFastBlocked(int32_t uid)
     return result == "true";
 }
 
-sptr<IRemoteObject> AudioServer::CreateAudioProcess(const AudioProcessConfig &config)
+sptr<IRemoteObject> AudioServer::CreateAudioProcess(const AudioProcessConfig& config)
 {
     Trace trace("AudioServer::CreateAudioProcess");
     AudioProcessConfig resetConfig = ResetProcessConfig(config);
-    CHECK_AND_RETURN_RET_LOG(CheckConfigFormat(resetConfig), nullptr, "AudioProcessConfig format is wrong, please check"
-        ":%{public}s", ProcessConfig::DumpProcessConfig(resetConfig).c_str());
+    CHECK_AND_RETURN_RET_LOG(CheckConfigFormat(resetConfig), nullptr,
+        "AudioProcessConfig format is wrong, please check"
+        ":%{public}s",
+        ProcessConfig::DumpProcessConfig(resetConfig).c_str());
     CHECK_AND_RETURN_RET_LOG(PermissionChecker(resetConfig), nullptr, "Create audio process failed, no permission");
 
     if ((IsNormalIpcStream(resetConfig)) || IsFastBlocked(resetConfig.appInfo.appUid)) {
@@ -1502,21 +1470,21 @@ sptr<IRemoteObject> AudioServer::CreateAudioProcess(const AudioProcessConfig &co
         int32_t ret = 0;
         sptr<IpcStreamInServer> ipcStream = AudioService::GetInstance()->GetIpcStream(resetConfig, ret);
         CHECK_AND_RETURN_RET_LOG(ipcStream != nullptr, nullptr, "GetIpcStream failed.");
-        sptr<IRemoteObject> remoteObject= ipcStream->AsObject();
+        sptr<IRemoteObject> remoteObject = ipcStream->AsObject();
         return remoteObject;
     }
 
     sptr<IAudioProcess> process = AudioService::GetInstance()->GetAudioProcess(resetConfig);
     CHECK_AND_RETURN_RET_LOG(process != nullptr, nullptr, "GetAudioProcess failed.");
-    sptr<IRemoteObject> remoteObject= process->AsObject();
+    sptr<IRemoteObject> remoteObject = process->AsObject();
     return remoteObject;
 }
 
-bool AudioServer::IsNormalIpcStream(const AudioProcessConfig &config) const
+bool AudioServer::IsNormalIpcStream(const AudioProcessConfig& config) const
 {
     if (config.audioMode == AUDIO_MODE_PLAYBACK) {
         return config.rendererInfo.rendererFlags == AUDIO_FLAG_NORMAL ||
-            config.rendererInfo.rendererFlags == AUDIO_FLAG_VOIP_DIRECT;
+               config.rendererInfo.rendererFlags == AUDIO_FLAG_VOIP_DIRECT;
     } else if (config.audioMode == AUDIO_MODE_RECORD) {
         return config.capturerInfo.capturerFlags == AUDIO_FLAG_NORMAL;
     }
@@ -1535,26 +1503,24 @@ int32_t AudioServer::CheckRemoteDeviceState(std::string networkId, DeviceRole de
 
     int32_t ret = SUCCESS;
     switch (deviceRole) {
-        case OUTPUT_DEVICE:
-            {
-                IAudioRendererSink* rendererInstance = IAudioRendererSink::GetInstance("remote", networkId.c_str());
-                if (rendererInstance == nullptr || !rendererInstance->IsInited()) {
-                    AUDIO_ERR_LOG("Remote renderer[%{public}s] is uninit.", networkId.c_str());
-                    return ERR_ILLEGAL_STATE;
-                }
-                ret = rendererInstance->Start();
-                break;
+        case OUTPUT_DEVICE: {
+            IAudioRendererSink* rendererInstance = IAudioRendererSink::GetInstance("remote", networkId.c_str());
+            if (rendererInstance == nullptr || !rendererInstance->IsInited()) {
+                AUDIO_ERR_LOG("Remote renderer[%{public}s] is uninit.", networkId.c_str());
+                return ERR_ILLEGAL_STATE;
             }
-        case INPUT_DEVICE:
-            {
-                IAudioCapturerSource *capturerInstance = IAudioCapturerSource::GetInstance("remote", networkId.c_str());
-                if (capturerInstance == nullptr || !capturerInstance->IsInited()) {
-                    AUDIO_ERR_LOG("Remote capturer[%{public}s] is uninit.", networkId.c_str());
-                    return ERR_ILLEGAL_STATE;
-                }
-                ret = capturerInstance->Start();
-                break;
+            ret = rendererInstance->Start();
+            break;
+        }
+        case INPUT_DEVICE: {
+            IAudioCapturerSource* capturerInstance = IAudioCapturerSource::GetInstance("remote", networkId.c_str());
+            if (capturerInstance == nullptr || !capturerInstance->IsInited()) {
+                AUDIO_ERR_LOG("Remote capturer[%{public}s] is uninit.", networkId.c_str());
+                return ERR_ILLEGAL_STATE;
             }
+            ret = capturerInstance->Start();
+            break;
+        }
         default:
             AUDIO_ERR_LOG("Remote device role %{public}d is not supported.", deviceRole);
             return ERR_NOT_SUPPORTED;
@@ -1565,8 +1531,8 @@ int32_t AudioServer::CheckRemoteDeviceState(std::string networkId, DeviceRole de
     return ret;
 }
 
-void AudioServer::OnAudioSinkParamChange(const std::string &netWorkId, const AudioParamKey key,
-    const std::string &condition, const std::string &value)
+void AudioServer::OnAudioSinkParamChange(
+    const std::string& netWorkId, const AudioParamKey key, const std::string& condition, const std::string& value)
 {
     std::shared_ptr<AudioParameterCallback> callback = nullptr;
     {
@@ -1578,8 +1544,8 @@ void AudioServer::OnAudioSinkParamChange(const std::string &netWorkId, const Aud
     callback->OnAudioParameterChange(netWorkId, key, condition, value);
 }
 
-void AudioServer::OnAudioSourceParamChange(const std::string &netWorkId, const AudioParamKey key,
-    const std::string &condition, const std::string &value)
+void AudioServer::OnAudioSourceParamChange(
+    const std::string& netWorkId, const AudioParamKey key, const std::string& condition, const std::string& value)
 {
     std::shared_ptr<AudioParameterCallback> callback = nullptr;
     {
@@ -1661,21 +1627,20 @@ int32_t AudioServer::SetParameterCallback(const sptr<IRemoteObject>& object)
 int32_t AudioServer::SetWakeupSourceCallback(const sptr<IRemoteObject>& object)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
-    CHECK_AND_RETURN_RET_LOG(callingUid == INTELL_VOICE_SERVICR_UID, false,
-        "SetWakeupSourceCallback refused for %{public}d", callingUid);
+    CHECK_AND_RETURN_RET_LOG(
+        callingUid == INTELL_VOICE_SERVICR_UID, false, "SetWakeupSourceCallback refused for %{public}d", callingUid);
 
-    CHECK_AND_RETURN_RET_LOG(object != nullptr, ERR_INVALID_PARAM,
-        "SetWakeupCloseCallback set listener object is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        object != nullptr, ERR_INVALID_PARAM, "SetWakeupCloseCallback set listener object is nullptr");
 
     sptr<IStandardAudioServerManagerListener> listener = iface_cast<IStandardAudioServerManagerListener>(object);
 
-    CHECK_AND_RETURN_RET_LOG(listener != nullptr, ERR_INVALID_PARAM,
-        "SetWakeupCloseCallback listener obj cast failed");
+    CHECK_AND_RETURN_RET_LOG(listener != nullptr, ERR_INVALID_PARAM, "SetWakeupCloseCallback listener obj cast failed");
 
-    std::shared_ptr<AudioManagerListenerCallback> wakeupCallback
-        = std::make_shared<AudioManagerListenerCallback>(listener);
-    CHECK_AND_RETURN_RET_LOG(wakeupCallback != nullptr, ERR_INVALID_PARAM,
-        "SetWakeupCloseCallback failed to create cb obj");
+    std::shared_ptr<AudioManagerListenerCallback> wakeupCallback =
+        std::make_shared<AudioManagerListenerCallback>(listener);
+    CHECK_AND_RETURN_RET_LOG(
+        wakeupCallback != nullptr, ERR_INVALID_PARAM, "SetWakeupCloseCallback failed to create cb obj");
 
     {
         std::lock_guard<std::mutex> lockSet(setWakeupCloseCallbackMutex_);
@@ -1692,8 +1657,8 @@ int32_t AudioServer::SetWakeupSourceCallback(const sptr<IRemoteObject>& object)
     return SUCCESS;
 }
 
-bool AudioServer::VerifyClientPermission(const std::string &permissionName,
-    Security::AccessToken::AccessTokenID tokenId)
+bool AudioServer::VerifyClientPermission(
+    const std::string& permissionName, Security::AccessToken::AccessTokenID tokenId)
 {
     auto callerUid = IPCSkeleton::GetCallingUid();
     AUDIO_INFO_LOG("[%{public}s] for uid:%{public}d tokenId:%{public}u", permissionName.c_str(), callerUid, tokenId);
@@ -1710,13 +1675,13 @@ bool AudioServer::VerifyClientPermission(const std::string &permissionName,
         clientTokenId = IPCSkeleton::GetCallingTokenID();
     }
     int res = Security::AccessToken::AccessTokenKit::VerifyAccessToken(clientTokenId, permissionName);
-    CHECK_AND_RETURN_RET_LOG(res == Security::AccessToken::PermissionState::PERMISSION_GRANTED,
-        false, "Permission denied [tid:%{public}d]", clientTokenId);
+    CHECK_AND_RETURN_RET_LOG(res == Security::AccessToken::PermissionState::PERMISSION_GRANTED, false,
+        "Permission denied [tid:%{public}d]", clientTokenId);
 
     return true;
 }
 
-bool AudioServer::PermissionChecker(const AudioProcessConfig &config)
+bool AudioServer::PermissionChecker(const AudioProcessConfig& config)
 {
     if (config.audioMode == AUDIO_MODE_PLAYBACK) {
         return CheckPlaybackPermission(config);
@@ -1730,7 +1695,7 @@ bool AudioServer::PermissionChecker(const AudioProcessConfig &config)
     return false;
 }
 
-bool AudioServer::CheckPlaybackPermission(const AudioProcessConfig &config)
+bool AudioServer::CheckPlaybackPermission(const AudioProcessConfig& config)
 {
     StreamUsage streamUsage = config.rendererInfo.streamUsage;
 
@@ -1744,12 +1709,12 @@ bool AudioServer::CheckPlaybackPermission(const AudioProcessConfig &config)
     if (needVerifyPermission == false) {
         return true;
     }
-    CHECK_AND_RETURN_RET_LOG(PermissionUtil::VerifySystemPermission(), false,
-        "Check playback permission failed, no system permission");
+    CHECK_AND_RETURN_RET_LOG(
+        PermissionUtil::VerifySystemPermission(), false, "Check playback permission failed, no system permission");
     return true;
 }
 
-bool AudioServer::CheckRecorderPermission(const AudioProcessConfig &config)
+bool AudioServer::CheckRecorderPermission(const AudioProcessConfig& config)
 {
     Security::AccessToken::AccessTokenID tokenId = config.appInfo.appTokenId;
     uint64_t fullTokenId = config.appInfo.appFullTokenId;
@@ -1775,8 +1740,7 @@ bool AudioServer::CheckRecorderPermission(const AudioProcessConfig &config)
 
     if (sourceType == SOURCE_TYPE_REMOTE_CAST) {
         bool hasSystemPermission = PermissionUtil::VerifySystemPermission();
-        CHECK_AND_RETURN_RET_LOG(hasSystemPermission, false,
-            "Create source remote cast failed: no system permission.");
+        CHECK_AND_RETURN_RET_LOG(hasSystemPermission, false, "Create source remote cast failed: no system permission.");
 
         bool hasCastAudioOutputPermission = VerifyClientPermission(CAST_AUDIO_OUTPUT_PERMISSION, tokenId);
         CHECK_AND_RETURN_RET_LOG(hasCastAudioOutputPermission, false, "No cast audio output permission");
@@ -1826,7 +1790,7 @@ void AudioServer::RegisterPolicyServerDeathRecipient()
 {
     AUDIO_INFO_LOG("Register policy server death recipient");
     pid_t pid = IPCSkeleton::GetCallingPid();
-    sptr<AudioServerDeathRecipient> deathRecipient_ = new(std::nothrow) AudioServerDeathRecipient(pid);
+    sptr<AudioServerDeathRecipient> deathRecipient_ = new (std::nothrow) AudioServerDeathRecipient(pid);
     if (deathRecipient_ != nullptr) {
         auto samgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
         CHECK_AND_RETURN_LOG(samgr != nullptr, "Failed to obtain system ability manager");
@@ -1856,7 +1820,7 @@ bool AudioServer::CreatePlaybackCapturerManager()
         return false;
     }
     std::vector<int32_t> usage;
-    PlaybackCapturerManager *playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
+    PlaybackCapturerManager* playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
     playbackCapturerMgr->SetSupportStreamUsage(usage);
     return true;
 }
@@ -1869,7 +1833,7 @@ int32_t AudioServer::SetSupportStreamUsage(std::vector<int32_t> usage)
     if (IPCSkeleton::GetCallingUid() != audio_policy_server_id) {
         return ERR_OPERATION_FAILED;
     }
-    PlaybackCapturerManager *playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
+    PlaybackCapturerManager* playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
     playbackCapturerMgr->SetSupportStreamUsage(usage);
     return SUCCESS;
 }
@@ -1884,21 +1848,15 @@ void AudioServer::RegisterAudioCapturerSourceCallback()
 
     IAudioCapturerSource* primaryAudioCapturerSourceInstance =
         IAudioCapturerSource::GetInstance("primary", nullptr, SOURCE_TYPE_MIC);
-    IAudioCapturerSource *usbAudioCapturerSinkInstance = IAudioCapturerSource::GetInstance("usb", "");
-    IAudioCapturerSource *fastAudioCapturerSourceInstance = FastAudioCapturerSource::GetInstance();
-    IAudioCapturerSource *voipFastAudioCapturerSourceInstance = FastAudioCapturerSource::GetVoipInstance();
+    IAudioCapturerSource* usbAudioCapturerSinkInstance = IAudioCapturerSource::GetInstance("usb", "");
+    IAudioCapturerSource* fastAudioCapturerSourceInstance = FastAudioCapturerSource::GetInstance();
+    IAudioCapturerSource* voipFastAudioCapturerSourceInstance = FastAudioCapturerSource::GetVoipInstance();
 
-    for (auto audioCapturerSourceInstance : {
-        primaryAudioCapturerSourceInstance,
-        usbAudioCapturerSinkInstance,
-        fastAudioCapturerSourceInstance,
-        voipFastAudioCapturerSourceInstance
-    }) {
+    for (auto audioCapturerSourceInstance : { primaryAudioCapturerSourceInstance, usbAudioCapturerSinkInstance,
+             fastAudioCapturerSourceInstance, voipFastAudioCapturerSourceInstance }) {
         if (audioCapturerSourceInstance != nullptr) {
             audioCapturerSourceInstance->RegisterAudioCapturerSourceCallback(make_unique<CapturerStateOb>(
-                [this] (bool isActive, int32_t num) {
-                    this->OnCapturerState(isActive, num);
-                }));
+                [this](bool isActive, int32_t num) { this->OnCapturerState(isActive, num); }));
         }
     }
 }
@@ -1910,7 +1868,7 @@ int32_t AudioServer::SetCaptureSilentState(bool state)
         return ERR_OPERATION_FAILED;
     }
 
-    PlaybackCapturerManager *playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
+    PlaybackCapturerManager* playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
     playbackCapturerMgr->SetCaptureSilentState(state);
     return SUCCESS;
 }
@@ -1919,7 +1877,7 @@ int32_t AudioServer::UpdateSpatializationState(AudioSpatializationState spatiali
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_NOT_SUPPORTED, "refused for %{public}d", callingUid);
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     if (audioEffectChainManager == nullptr) {
         AUDIO_ERR_LOG("audioEffectChainManager is nullptr");
         return ERROR;
@@ -1932,7 +1890,7 @@ int32_t AudioServer::UpdateSpatialDeviceType(AudioSpatialDeviceType spatialDevic
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_NOT_SUPPORTED, "refused for %{public}d", callingUid);
 
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERROR, "audioEffectChainManager is nullptr");
 
     return audioEffectChainManager->UpdateSpatialDeviceType(spatialDeviceType);
@@ -1953,7 +1911,7 @@ int32_t AudioServer::SetSpatializationSceneType(AudioSpatializationSceneType spa
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_NOT_SUPPORTED, "refused for %{public}d", callingUid);
 
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERROR, "audioEffectChainManager is nullptr");
     return audioEffectChainManager->SetSpatializationSceneType(spatializationSceneType);
 }
@@ -1963,7 +1921,7 @@ int32_t AudioServer::ResetRouteForDisconnect(DeviceType type)
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_NOT_SUPPORTED, "refused for %{public}d", callingUid);
 
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     if (audioRendererSinkInstance == nullptr) {
         AUDIO_ERR_LOG("audioRendererSinkInstance is null!");
         return ERROR;
@@ -1975,9 +1933,9 @@ int32_t AudioServer::ResetRouteForDisconnect(DeviceType type)
     return SUCCESS;
 }
 
-uint32_t AudioServer::GetEffectLatency(const std::string &sessionId)
+uint32_t AudioServer::GetEffectLatency(const std::string& sessionId)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERROR, "audioEffectChainManager is nullptr");
     return audioEffectChainManager->GetLatency(sessionId);
 }
@@ -1989,7 +1947,7 @@ float AudioServer::GetMaxAmplitude(bool isOutputDevice, int32_t deviceType)
 
     float fastMaxAmplitude = AudioService::GetInstance()->GetMaxAmplitude(isOutputDevice);
     if (isOutputDevice) {
-        IAudioRendererSink *iRendererInstance = nullptr;
+        IAudioRendererSink* iRendererInstance = nullptr;
         if (deviceType == DEVICE_TYPE_BLUETOOTH_A2DP) {
             iRendererInstance = IAudioRendererSink::GetInstance("a2dp", "");
         } else if (deviceType == DEVICE_TYPE_USB_ARM_HEADSET) {
@@ -2002,7 +1960,7 @@ float AudioServer::GetMaxAmplitude(bool isOutputDevice, int32_t deviceType)
             return (normalMaxAmplitude > fastMaxAmplitude) ? normalMaxAmplitude : fastMaxAmplitude;
         }
     } else {
-        AudioCapturerSource *audioCapturerSourceInstance;
+        AudioCapturerSource* audioCapturerSourceInstance;
         if (deviceType == DEVICE_TYPE_USB_ARM_HEADSET) {
             audioCapturerSourceInstance = AudioCapturerSource::GetInstance("usb");
         } else {
@@ -2024,7 +1982,7 @@ void AudioServer::ResetAudioEndpoint()
     AudioService::GetInstance()->ResetAudioEndpoint();
 }
 
-void AudioServer::UpdateLatencyTimestamp(std::string &timestamp, bool isRenderer)
+void AudioServer::UpdateLatencyTimestamp(std::string& timestamp, bool isRenderer)
 {
     if (isRenderer) {
         LatencyMonitor::GetInstance().UpdateClientTime(true, timestamp);
@@ -2039,7 +1997,7 @@ bool AudioServer::GetEffectOffloadEnabled()
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_NOT_SUPPORTED, "refused for %{public}d", callingUid);
 
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERROR, "audioEffectChainManager is nullptr");
     return audioEffectChainManager->GetOffloadEnabled();
 }
@@ -2056,18 +2014,18 @@ int32_t AudioServer::UpdateDualToneState(bool enable, int32_t sessionId)
     }
 }
 
-int32_t AudioServer::SetSinkRenderEmpty(const std::string &devceClass, int32_t durationUs)
+int32_t AudioServer::SetSinkRenderEmpty(const std::string& devceClass, int32_t durationUs)
 {
     if (durationUs <= 0) {
         return SUCCESS;
     }
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance("primary", "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
 
     return audioRendererSinkInstance->SetRenderEmpty(durationUs);
 }
 
-int32_t AudioServer::SetSinkMuteForSwitchDevice(const std::string &devceClass, int32_t durationUs, bool mute)
+int32_t AudioServer::SetSinkMuteForSwitchDevice(const std::string& devceClass, int32_t durationUs, bool mute)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_RET_LOG(callingUid == audioUid_, ERR_PERMISSION_DENIED, "refused for %{public}d", callingUid);
@@ -2076,7 +2034,7 @@ int32_t AudioServer::SetSinkMuteForSwitchDevice(const std::string &devceClass, i
         return SUCCESS;
     }
 
-    IAudioRendererSink *audioRendererSinkInstance = IAudioRendererSink::GetInstance(devceClass.c_str(), "");
+    IAudioRendererSink* audioRendererSinkInstance = IAudioRendererSink::GetInstance(devceClass.c_str(), "");
     CHECK_AND_RETURN_RET_LOG(audioRendererSinkInstance != nullptr, ERROR, "has no valid sink");
     return audioRendererSinkInstance->SetSinkMuteForSwitchDevice(mute);
 }
@@ -2086,17 +2044,17 @@ void AudioServer::LoadHdiEffectModel()
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_LOG(callingUid == audioUid_, "load hdi effect model refused for %{public}d", callingUid);
 
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_LOG(audioEffectChainManager != nullptr, "audioEffectChainManager is nullptr");
     audioEffectChainManager->InitHdiState();
 }
 
-void AudioServer::UpdateEffectBtOffloadSupported(const bool &isSupported)
+void AudioServer::UpdateEffectBtOffloadSupported(const bool& isSupported)
 {
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_LOG(callingUid == audioUid_, "refused for %{public}d", callingUid);
 
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_LOG(audioEffectChainManager != nullptr, "audioEffectChainManager is nullptr");
     audioEffectChainManager->UpdateEffectBtOffloadSupported(isSupported);
 }
@@ -2106,7 +2064,7 @@ void AudioServer::SetRotationToEffect(const uint32_t rotate)
     int32_t callingUid = IPCSkeleton::GetCallingUid();
     CHECK_AND_RETURN_LOG(callingUid == audioUid_, "set rotation to effect refused for %{public}d", callingUid);
 
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_LOG(audioEffectChainManager != nullptr, "audioEffectChainManager is nullptr");
     audioEffectChainManager->EffectRotationUpdate(rotate);
 }

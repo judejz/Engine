@@ -47,18 +47,18 @@ public:
 
 protected:
     bool createCodecSuccess_ = false;
-    OH_AVCodec *vdec_;
-    const char *INP_DIR_720_30 = "/data/test/media/1280x720_30_10M.h264";
-    const char *INP_DIR_1080_30 = "/data/test/media/1920_1080_10_30Mb.h264";
-    const char *INP_DIR_720_30_ARRAY[16] = {
-        "/data/test/media/1280x720_30_10M.h264",    "/data/test/media/1280x720_30_10M_1.h264",
-        "/data/test/media/1280x720_30_10M_2.h264",  "/data/test/media/1280x720_30_10M_3.h264",
-        "/data/test/media/1280x720_30_10M_8.h264",  "/data/test/media/1280x720_30_10M_12.h264",
-        "/data/test/media/1280x720_30_10M_4.h264",  "/data/test/media/1280x720_30_10M_9.h264",
-        "/data/test/media/1280x720_30_10M_13.h264", "/data/test/media/1280x720_30_10M_5.h264",
-        "/data/test/media/1280x720_30_10M_10.h264", "/data/test/media/1280x720_30_10M_14.h264",
-        "/data/test/media/1280x720_30_10M_6.h264",  "/data/test/media/1280x720_30_10M_11.h264",
-        "/data/test/media/1280x720_30_10M_15.h264", "/data/test/media/1280x720_30_10M_7.h264"};
+    OH_AVCodec* vdec_;
+    const char* INP_DIR_720_30 = "/data/test/media/1280x720_30_10M.h264";
+    const char* INP_DIR_1080_30 = "/data/test/media/1920_1080_10_30Mb.h264";
+    const char* INP_DIR_720_30_ARRAY[16] = { "/data/test/media/1280x720_30_10M.h264",
+        "/data/test/media/1280x720_30_10M_1.h264", "/data/test/media/1280x720_30_10M_2.h264",
+        "/data/test/media/1280x720_30_10M_3.h264", "/data/test/media/1280x720_30_10M_8.h264",
+        "/data/test/media/1280x720_30_10M_12.h264", "/data/test/media/1280x720_30_10M_4.h264",
+        "/data/test/media/1280x720_30_10M_9.h264", "/data/test/media/1280x720_30_10M_13.h264",
+        "/data/test/media/1280x720_30_10M_5.h264", "/data/test/media/1280x720_30_10M_10.h264",
+        "/data/test/media/1280x720_30_10M_14.h264", "/data/test/media/1280x720_30_10M_6.h264",
+        "/data/test/media/1280x720_30_10M_11.h264", "/data/test/media/1280x720_30_10M_15.h264",
+        "/data/test/media/1280x720_30_10M_7.h264" };
 };
 } // namespace Media
 } // namespace OHOS
@@ -80,7 +80,7 @@ HWTEST_F(SwdecReliNdkTest, VIDEO_SWDEC_RELI_0200, TestSize.Level4)
     vdec_ = OH_VideoDecoder_CreateByName("OH.Media.Codec.Decoder.Video.AVC");
     for (int i = 0; i < 1000; i++) {
         ASSERT_NE(nullptr, vdec_);
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         ASSERT_NE(nullptr, format);
         string widthStr = "width";
         string heightStr = "height";
@@ -108,7 +108,7 @@ HWTEST_F(SwdecReliNdkTest, VIDEO_SWDEC_RELI_0400, TestSize.Level4)
 {
     vdec_ = OH_VideoDecoder_CreateByName("OH.Media.Codec.Decoder.Video.AVC");
     ASSERT_NE(nullptr, vdec_);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     ASSERT_NE(nullptr, format);
     string widthStr = "width";
     string heightStr = "height";
@@ -136,7 +136,7 @@ HWTEST_F(SwdecReliNdkTest, VIDEO_SWDEC_RELI_0400, TestSize.Level4)
 HWTEST_F(SwdecReliNdkTest, VIDEO_SWDEC_RELI_WHILE_0100, TestSize.Level3)
 {
     for (int i = 0; i < 16; i++) {
-        VDecNdkSample *vDecSample = new VDecNdkSample();
+        VDecNdkSample* vDecSample = new VDecNdkSample();
         vDecSample->SURFACE_OUTPUT = false;
         vDecSample->INP_DIR = INP_DIR_720_30_ARRAY[i];
         vDecSample->DEFAULT_WIDTH = 1280;
@@ -162,10 +162,10 @@ HWTEST_F(SwdecReliNdkTest, VIDEO_SWDEC_RELI_WHILE_0100, TestSize.Level3)
  */
 HWTEST_F(SwdecReliNdkTest, VIDEO_SWDEC_RELI_WHILE_0200, TestSize.Level3)
 {
-    VDecNdkSample *vDecList[16] = {};
+    VDecNdkSample* vDecList[16] = {};
     while (true) {
         for (int i = 0; i < 16; i++) {
-            VDecNdkSample *vDecSample = new VDecNdkSample();
+            VDecNdkSample* vDecSample = new VDecNdkSample();
             vDecList[i] = vDecSample;
             vDecSample->SURFACE_OUTPUT = false;
             vDecSample->INP_DIR = INP_DIR_720_30_ARRAY[i];
@@ -298,7 +298,7 @@ HWTEST_F(SwdecReliNdkTest, VIDEO_SWDEC_RELI_ATTIME_0010, TestSize.Level3)
 {
     while (true) {
         auto vDecSample = make_shared<VDecAPI11Sample>();
-        const char *INP_DIR_720_30 = "/data/test/media/1280_720_30_10Mb.h264";
+        const char* INP_DIR_720_30 = "/data/test/media/1280_720_30_10Mb.h264";
         vDecSample->INP_DIR = INP_DIR_720_30;
         vDecSample->DEFAULT_WIDTH = 1280;
         vDecSample->DEFAULT_HEIGHT = 720;

@@ -41,7 +41,7 @@ public:
     bool init(void);
     int32_t RegisterPnpStatusListener(std::shared_ptr<AudioPnpDeviceChangeCallback> callback);
     int32_t UnRegisterPnpStatusListener();
-    void OnPnpDeviceStatusChanged(const std::string &info);
+    void OnPnpDeviceStatusChanged(const std::string& info);
     void StopPnpServer();
 
 private:

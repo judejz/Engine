@@ -81,8 +81,7 @@ constexpr double PAN_DISTANCE = 1.0;
 constexpr int32_t TEST_EVENT_ID = 11;
 } // namespace
 
-class GesturesCommonTestNg : public testing::Test {
-};
+class GesturesCommonTestNg : public testing::Test {};
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_GESTURES_GESTURES_COMMON_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_GESTURES_GESTURES_COMMON_TEST_NG_H

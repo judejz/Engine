@@ -39,8 +39,7 @@ class XComponentResource : public virtual AceType {
 public:
     using ErrorCallback = std::function<void(const std::string&, const std::string&)>;
 
-    XComponentResource(const std::string& type,
-        const WeakPtr<PipelineContext>& context, ErrorCallback&& onError)
+    XComponentResource(const std::string& type, const WeakPtr<PipelineContext>& context, ErrorCallback&& onError)
         : type_(type), context_(context), onError_(std::move(onError))
     {}
     virtual ~XComponentResource() = default;
@@ -48,7 +47,7 @@ public:
     void Release(const std::function<void(bool)>& onRelease = nullptr);
 
     void CallResRegisterMethod(const std::string& method, const std::string& param,
-                               const std::function<void(std::string&)>& callback = nullptr);
+        const std::function<void(std::string&)>& callback = nullptr);
 
     int64_t GetId() const
     {

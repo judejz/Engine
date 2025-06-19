@@ -21,18 +21,10 @@
 
 namespace DistributedDB {
 GenericVirtualDevice::GenericVirtualDevice(std::string deviceId)
-    : communicateHandle_(nullptr),
-      communicatorAggregator_(nullptr),
-      storage_(nullptr),
-      metadata_(nullptr),
-      deviceId_(std::move(deviceId)),
-      remoteDeviceId_("real_device"),
-      context_(nullptr),
-      onRemoteDataChanged_(nullptr),
-      subManager_(nullptr),
-      executor_(nullptr)
-{
-}
+    : communicateHandle_(nullptr), communicatorAggregator_(nullptr), storage_(nullptr), metadata_(nullptr),
+      deviceId_(std::move(deviceId)), remoteDeviceId_("real_device"), context_(nullptr), onRemoteDataChanged_(nullptr),
+      subManager_(nullptr), executor_(nullptr)
+{}
 
 GenericVirtualDevice::~GenericVirtualDevice()
 {
@@ -49,7 +41,7 @@ GenericVirtualDevice::~GenericVirtualDevice()
     communicatorAggregator_ = nullptr;
 
     if (context_ != nullptr) {
-        ISyncInterface *storage = storage_;
+        ISyncInterface* storage = storage_;
         context_->OnLastRef([storage, &cv, &cvMutex, &finished]() {
             delete storage;
             {
@@ -73,7 +65,7 @@ GenericVirtualDevice::~GenericVirtualDevice()
     }
 }
 
-int GenericVirtualDevice::Initialize(VirtualCommunicatorAggregator *comAggregator, ISyncInterface *syncInterface)
+int GenericVirtualDevice::Initialize(VirtualCommunicatorAggregator* comAggregator, ISyncInterface* syncInterface)
 {
     if ((comAggregator == nullptr) || (syncInterface == nullptr)) {
         return -E_INVALID_ARGS;
@@ -95,14 +87,14 @@ int GenericVirtualDevice::Initialize(VirtualCommunicatorAggregator *comAggregato
     if (storage_->GetInterfaceType() == IKvDBSyncInterface::SYNC_SVD) {
         context_ = new (std::nothrow) SingleVerKvSyncTaskContext;
         subManager_ = std::make_shared<SubscribeManager>();
-        static_cast<SingleVerSyncTaskContext *>(context_)->SetSubscribeManager(subManager_);
+        static_cast<SingleVerSyncTaskContext*>(context_)->SetSubscribeManager(subManager_);
     } else if (storage_->GetInterfaceType() == IKvDBSyncInterface::SYNC_RELATION) {
         context_ = new (std::nothrow) SingleVerRelationalSyncTaskContext;
     } else {
 #ifndef OMIT_MULTI_VER
         context_ = new (std::nothrow) MultiVerSyncTaskContext;
 #else
-	return -E_NOT_SUPPORT;
+        return -E_NOT_SUPPORT;
 #endif // OMIT_MULTI_VER
     }
     if (context_ == nullptr) {
@@ -122,7 +114,7 @@ int GenericVirtualDevice::Initialize(VirtualCommunicatorAggregator *comAggregato
     return E_OK;
 }
 
-void GenericVirtualDevice::SetDeviceId(const std::string &deviceId)
+void GenericVirtualDevice::SetDeviceId(const std::string& deviceId)
 {
     deviceId_ = deviceId;
 }
@@ -132,7 +124,7 @@ std::string GenericVirtualDevice::GetDeviceId() const
     return deviceId_;
 }
 
-int GenericVirtualDevice::MessageCallback(const std::string &deviceId, Message *inMsg)
+int GenericVirtualDevice::MessageCallback(const std::string& deviceId, Message* inMsg)
 {
     if (inMsg->GetMessageId() == LOCAL_DATA_CHANGED) {
         if (onRemoteDataChanged_) {
@@ -156,8 +148,8 @@ int GenericVirtualDevice::MessageCallback(const std::string &deviceId, Message *
 
     RefObject::IncObjRef(context_);
     RefObject::IncObjRef(communicateHandle_);
-    SyncTaskContext *context = context_;
-    ICommunicator *communicateHandle = communicateHandle_;
+    SyncTaskContext* context = context_;
+    ICommunicator* communicateHandle = communicateHandle_;
     std::thread thread([context, communicateHandle, inMsg]() {
         int errCode = context->ReceiveMessageCallback(inMsg);
         if (errCode != -E_NOT_NEED_DELETE_MSG) {
@@ -170,20 +162,20 @@ int GenericVirtualDevice::MessageCallback(const std::string &deviceId, Message *
     return E_OK;
 }
 
-void GenericVirtualDevice::OnRemoteDataChanged(const std::function<void(const std::string &)> &callback)
+void GenericVirtualDevice::OnRemoteDataChanged(const std::function<void(const std::string&)>& callback)
 {
     onRemoteDataChanged_ = callback;
 }
 
 void GenericVirtualDevice::Online()
 {
-    static_cast<VirtualCommunicator *>(communicateHandle_)->Enable();
+    static_cast<VirtualCommunicator*>(communicateHandle_)->Enable();
     communicatorAggregator_->OnlineDevice(deviceId_);
 }
 
 void GenericVirtualDevice::Offline()
 {
-    static_cast<VirtualCommunicator *>(communicateHandle_)->Disable();
+    static_cast<VirtualCommunicator*>(communicateHandle_)->Disable();
     communicatorAggregator_->OfflineDevice(deviceId_);
 }
 
@@ -220,36 +212,32 @@ TimeOffset GenericVirtualDevice::GetLocalTimeOffset() const
 
 int GenericVirtualDevice::Sync(SyncMode mode, bool wait)
 {
-    auto operation = new (std::nothrow) SyncOperation(1, {remoteDeviceId_}, mode, nullptr, wait);
+    auto operation = new (std::nothrow) SyncOperation(1, { remoteDeviceId_ }, mode, nullptr, wait);
     if (operation == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
     operation->Initialize();
-    operation->SetOnSyncFinished([operation](int id) {
-        operation->NotifyIfNeed();
-    });
+    operation->SetOnSyncFinished([operation](int id) { operation->NotifyIfNeed(); });
     context_->AddSyncOperation(operation);
     operation->WaitIfNeed();
     RefObject::KillAndDecObjRef(operation);
     return E_OK;
 }
 
-int GenericVirtualDevice::Sync(SyncMode mode, const Query &query, bool wait)
+int GenericVirtualDevice::Sync(SyncMode mode, const Query& query, bool wait)
 {
     return Sync(mode, query, nullptr, wait);
 }
 
-int GenericVirtualDevice::Sync(SyncMode mode, const Query &query,
-    const SyncOperation::UserCallback &callBack, bool wait)
+int GenericVirtualDevice::Sync(
+    SyncMode mode, const Query& query, const SyncOperation::UserCallback& callBack, bool wait)
 {
-    auto operation = new (std::nothrow) SyncOperation(1, {remoteDeviceId_}, mode, callBack, wait);
+    auto operation = new (std::nothrow) SyncOperation(1, { remoteDeviceId_ }, mode, callBack, wait);
     if (operation == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
     operation->Initialize();
-    operation->SetOnSyncFinished([operation](int id) {
-        operation->NotifyIfNeed();
-    });
+    operation->SetOnSyncFinished([operation](int id) { operation->NotifyIfNeed(); });
     QuerySyncObject querySyncObject(query);
     int errCode = querySyncObject.Init();
     if (errCode != E_OK) {
@@ -262,8 +250,8 @@ int GenericVirtualDevice::Sync(SyncMode mode, const Query &query,
     return errCode;
 }
 
-int GenericVirtualDevice::RemoteQuery(const std::string &device, const RemoteCondition &condition,
-    uint64_t timeout, std::shared_ptr<ResultSet> &result)
+int GenericVirtualDevice::RemoteQuery(
+    const std::string& device, const RemoteCondition& condition, uint64_t timeout, std::shared_ptr<ResultSet>& result)
 {
     if (executor_ == nullptr) {
         result = nullptr;
@@ -279,8 +267,8 @@ int GenericVirtualDevice::RemoteQuery(const std::string &device, const RemoteCon
 void GenericVirtualDevice::SetClearRemoteStaleData(bool isStaleData)
 {
     if (context_ != nullptr) {
-        static_cast<SingleVerSyncTaskContext *>(context_)->EnableClearRemoteStaleData(isStaleData);
+        static_cast<SingleVerSyncTaskContext*>(context_)->EnableClearRemoteStaleData(isStaleData);
         LOGD("set clear remote stale data mark");
     }
 }
-} // DistributedDB
+} // namespace DistributedDB

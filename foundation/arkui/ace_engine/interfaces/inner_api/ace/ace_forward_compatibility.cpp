@@ -45,10 +45,7 @@ constexpr char ARKUI_LIB_NAME[] = "libace.so";
 constexpr char ARKUI_LIB_NAME_COMPATIBLE[] = "libace_compatible.z.so";
 constexpr char ARKUI_LIB_NAME[] = "libace.z.so";
 #endif
-const std::unordered_set<std::string> FORCE_OLD_PIPELINE {
-    "com.ohos.launcher",
-    "com.ohos.sceneboard"
-};
+const std::unordered_set<std::string> FORCE_OLD_PIPELINE { "com.ohos.launcher", "com.ohos.sceneboard" };
 #ifdef OHOS_PLATFORM
 const std::string KERNEL_TYPE_HM = "hongmeng";
 const std::string RECLAIM_FILEPAGE_STRING_FOR_HM = "1";
@@ -56,7 +53,8 @@ const std::string RECLAIM_FILEPAGE_STRING_FOR_HM = "1";
 const std::string RECLAIM_FILEPAGE_STRING_FOR_LINUX = "file";
 } // namespace
 
-void AceForwardCompatibility::Init(const std::string& bundleName, const uint32_t apiCompatibleVersion, bool forceFullUpdate)
+void AceForwardCompatibility::Init(
+    const std::string& bundleName, const uint32_t apiCompatibleVersion, bool forceFullUpdate)
 {
     if (FORCE_OLD_PIPELINE.find(bundleName) != FORCE_OLD_PIPELINE.end()) {
         isForceOldPipeline_ = true;
@@ -123,7 +121,7 @@ void AceForwardCompatibility::ReclaimFileCache(int32_t pid)
         LOGE("get invalid pid:%{public}d", pid);
         return;
     }
-    std::string path = "/proc/" + std::to_string(pid) +"/reclaim";
+    std::string path = "/proc/" + std::to_string(pid) + "/reclaim";
     std::string content = RECLAIM_FILEPAGE_STRING_FOR_LINUX;
 #ifdef OHOS_PLATFORM
 

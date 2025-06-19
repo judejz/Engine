@@ -348,9 +348,7 @@ void ThreadWatcher::HiviewReport() const
     }
 }
 
-void ThreadWatcher::RawReport(RawEventType type) const
-{
-}
+void ThreadWatcher::RawReport(RawEventType type) const {}
 
 void ThreadWatcher::ShowDialog() const
 {

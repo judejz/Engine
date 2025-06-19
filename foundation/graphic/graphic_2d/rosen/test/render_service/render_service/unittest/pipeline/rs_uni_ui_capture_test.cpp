@@ -269,7 +269,7 @@ HWTEST_F(RSUniUiCaptureTest, PostTaskToRSRecord, TestSize.Level1)
     std::shared_ptr<RSUniUICapture::RSUniUICaptureVisitor> rsUniUICaptureVisitor =
         std::make_shared<RSUniUICapture::RSUniUICaptureVisitor>(nodeId, captureConfig);
     EXPECT_NE(rsUniUICaptureVisitor, nullptr);
-    
+
     std::shared_ptr<ExtendRecordingCanvas> canvas = nullptr;
     rsUniUICapture.PostTaskToRSRecord(canvas, node, rsUniUICaptureVisitor);
 }
@@ -345,7 +345,7 @@ HWTEST_F(RSUniUiCaptureTest, ProcessSurfaceRenderNodeWithUni, TestSize.Level1)
     std::unique_ptr<Drawing::Canvas> drawingCanvas = std::make_unique<Drawing::Canvas>(10, 10);
     std::shared_ptr<RSPaintFilterCanvas> recordingCanvas = std::make_shared<RSPaintFilterCanvas>(drawingCanvas.get());
     rsUniUICaptureVisitor->SetPaintFilterCanvas(recordingCanvas);
-    
+
     std::weak_ptr<RSContext> context;
     RSSurfaceRenderNode node(nodeId, context);
     rsUniUICaptureVisitor->ProcessSurfaceRenderNodeWithUni(node);

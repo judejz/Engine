@@ -18,4 +18,3 @@
 #define FUZZ_PROJECT_NAME "rsrenderservicestub_fuzzer"
 
 #endif // RSRENDERSERVICESTUB_FUZZER_H
-

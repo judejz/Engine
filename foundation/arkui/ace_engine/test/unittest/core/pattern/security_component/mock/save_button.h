@@ -20,9 +20,8 @@
 namespace OHOS {
 namespace Security {
 namespace SecurityComponent {
-class SaveButton : public SecCompBase {
-};
-}  // namespace SecurityComponent
-}  // namespace Security
-}  // namespace OHOS
-#endif  // ACE_MOCK_SECURITY_COMPONENT_SAVE_BUTTON_H
+class SaveButton : public SecCompBase {};
+} // namespace SecurityComponent
+} // namespace Security
+} // namespace OHOS
+#endif // ACE_MOCK_SECURITY_COMPONENT_SAVE_BUTTON_H

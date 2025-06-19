@@ -28,7 +28,7 @@
 #include <sys/time.h>
 
 namespace OHOS {
-void ReadFileDescriptor(MessageParcel &parcel, int32_t &fd)
+void ReadFileDescriptor(MessageParcel& parcel, int32_t& fd)
 {
     fd = parcel.ReadInt32();
     if (fd < 0) {
@@ -38,7 +38,7 @@ void ReadFileDescriptor(MessageParcel &parcel, int32_t &fd)
     fd = parcel.ReadFileDescriptor();
 }
 
-void WriteFileDescriptor(MessageParcel &parcel, int32_t fd)
+void WriteFileDescriptor(MessageParcel& parcel, int32_t fd)
 {
     if (fd >= 0 && fcntl(fd, F_GETFL) == -1 && errno == EBADF) {
         fd = -1;
@@ -54,7 +54,7 @@ void WriteFileDescriptor(MessageParcel &parcel, int32_t fd)
     close(fd);
 }
 
-void ReadRequestConfig(MessageParcel &parcel, BufferRequestConfig &config)
+void ReadRequestConfig(MessageParcel& parcel, BufferRequestConfig& config)
 {
     config.width = parcel.ReadInt32();
     config.height = parcel.ReadInt32();
@@ -66,7 +66,7 @@ void ReadRequestConfig(MessageParcel &parcel, BufferRequestConfig &config)
     config.transform = static_cast<GraphicTransformType>(parcel.ReadInt32());
 }
 
-void WriteRequestConfig(MessageParcel &parcel, BufferRequestConfig const & config)
+void WriteRequestConfig(MessageParcel& parcel, BufferRequestConfig const& config)
 {
     parcel.WriteInt32(config.width);
     parcel.WriteInt32(config.height);
@@ -78,7 +78,7 @@ void WriteRequestConfig(MessageParcel &parcel, BufferRequestConfig const & confi
     parcel.WriteInt32(static_cast<int32_t>(config.transform));
 }
 
-void ReadFlushConfig(MessageParcel &parcel, BufferFlushConfigWithDamages &config)
+void ReadFlushConfig(MessageParcel& parcel, BufferFlushConfigWithDamages& config)
 {
     uint32_t size = parcel.ReadUint32();
     if (size == 0) {
@@ -103,7 +103,7 @@ void ReadFlushConfig(MessageParcel &parcel, BufferFlushConfigWithDamages &config
     config.timestamp = parcel.ReadInt64();
 }
 
-void WriteFlushConfig(MessageParcel &parcel, BufferFlushConfigWithDamages const & config)
+void WriteFlushConfig(MessageParcel& parcel, BufferFlushConfigWithDamages const& config)
 {
     uint32_t size = config.damages.size();
     if (size > SURFACE_PARCEL_SIZE_LIMIT) {
@@ -120,8 +120,7 @@ void WriteFlushConfig(MessageParcel &parcel, BufferFlushConfigWithDamages const 
     parcel.WriteInt64(config.timestamp);
 }
 
-GSError ReadSurfaceBufferImpl(MessageParcel &parcel,
-                              uint32_t &sequence, sptr<SurfaceBuffer>& buffer)
+GSError ReadSurfaceBufferImpl(MessageParcel& parcel, uint32_t& sequence, sptr<SurfaceBuffer>& buffer)
 {
     GSError ret = GSERROR_OK;
     sequence = parcel.ReadUint32();
@@ -132,8 +131,7 @@ GSError ReadSurfaceBufferImpl(MessageParcel &parcel,
     return ret;
 }
 
-void WriteSurfaceBufferImpl(MessageParcel &parcel,
-    uint32_t sequence, const sptr<SurfaceBuffer> &buffer)
+void WriteSurfaceBufferImpl(MessageParcel& parcel, uint32_t sequence, const sptr<SurfaceBuffer>& buffer)
 {
     parcel.WriteUint32(sequence);
     parcel.WriteBool(buffer != nullptr);
@@ -143,7 +141,7 @@ void WriteSurfaceBufferImpl(MessageParcel &parcel,
     buffer->WriteToMessageParcel(parcel);
 }
 
-void ReadVerifyAllocInfo(MessageParcel &parcel, std::vector<BufferVerifyAllocInfo> &infos)
+void ReadVerifyAllocInfo(MessageParcel& parcel, std::vector<BufferVerifyAllocInfo>& infos)
 {
     uint32_t size = parcel.ReadUint32();
     if (size > SURFACE_PARCEL_SIZE_LIMIT) {
@@ -161,7 +159,7 @@ void ReadVerifyAllocInfo(MessageParcel &parcel, std::vector<BufferVerifyAllocInf
     }
 }
 
-void WriteVerifyAllocInfo(MessageParcel &parcel, const std::vector<BufferVerifyAllocInfo> &infos)
+void WriteVerifyAllocInfo(MessageParcel& parcel, const std::vector<BufferVerifyAllocInfo>& infos)
 {
     uint32_t size = infos.size();
     if (size > SURFACE_PARCEL_SIZE_LIMIT) {
@@ -169,7 +167,7 @@ void WriteVerifyAllocInfo(MessageParcel &parcel, const std::vector<BufferVerifyA
         return;
     }
     parcel.WriteUint32(size);
-    for (const auto &info : infos) {
+    for (const auto& info : infos) {
         parcel.WriteUint32(info.width);
         parcel.WriteUint32(info.height);
         parcel.WriteUint64(info.usage);
@@ -177,7 +175,7 @@ void WriteVerifyAllocInfo(MessageParcel &parcel, const std::vector<BufferVerifyA
     }
 }
 
-void ReadHDRMetaData(MessageParcel &parcel, std::vector<GraphicHDRMetaData> &metaData)
+void ReadHDRMetaData(MessageParcel& parcel, std::vector<GraphicHDRMetaData>& metaData)
 {
     uint32_t size = parcel.ReadUint32();
     if (size > SURFACE_PARCEL_SIZE_LIMIT) {
@@ -193,7 +191,7 @@ void ReadHDRMetaData(MessageParcel &parcel, std::vector<GraphicHDRMetaData> &met
     }
 }
 
-void WriteHDRMetaData(MessageParcel &parcel, const std::vector<GraphicHDRMetaData> &metaData)
+void WriteHDRMetaData(MessageParcel& parcel, const std::vector<GraphicHDRMetaData>& metaData)
 {
     uint32_t size = metaData.size();
     if (size > SURFACE_PARCEL_SIZE_LIMIT) {
@@ -201,13 +199,13 @@ void WriteHDRMetaData(MessageParcel &parcel, const std::vector<GraphicHDRMetaDat
         return;
     }
     parcel.WriteUint32(size);
-    for (const auto &data : metaData) {
+    for (const auto& data : metaData) {
         parcel.WriteUint32(static_cast<uint32_t>(data.key));
         parcel.WriteFloat(data.value);
     }
 }
 
-void ReadHDRMetaDataSet(MessageParcel &parcel, std::vector<uint8_t> &metaData)
+void ReadHDRMetaDataSet(MessageParcel& parcel, std::vector<uint8_t>& metaData)
 {
     uint32_t size = parcel.ReadUint32();
     if (size > SURFACE_PARCEL_SIZE_LIMIT) {
@@ -221,7 +219,7 @@ void ReadHDRMetaDataSet(MessageParcel &parcel, std::vector<uint8_t> &metaData)
     }
 }
 
-void WriteHDRMetaDataSet(MessageParcel &parcel, const std::vector<uint8_t> &metaData)
+void WriteHDRMetaDataSet(MessageParcel& parcel, const std::vector<uint8_t>& metaData)
 {
     uint32_t size = metaData.size();
     if (size > SURFACE_PARCEL_SIZE_LIMIT) {
@@ -229,12 +227,12 @@ void WriteHDRMetaDataSet(MessageParcel &parcel, const std::vector<uint8_t> &meta
         return;
     }
     parcel.WriteUint32(size);
-    for (const auto &data : metaData) {
+    for (const auto& data : metaData) {
         parcel.WriteUint8(data);
     }
 }
 
-void ReadExtDataHandle(MessageParcel &parcel, sptr<SurfaceTunnelHandle> &handle)
+void ReadExtDataHandle(MessageParcel& parcel, sptr<SurfaceTunnelHandle>& handle)
 {
     if (handle == nullptr) {
         BLOGE("ReadExtDataHandle failed, handle is null");
@@ -245,7 +243,7 @@ void ReadExtDataHandle(MessageParcel &parcel, sptr<SurfaceTunnelHandle> &handle)
         BLOGE("Too much data obtained from parcel");
         return;
     }
-    GraphicExtDataHandle *tunnelHandle = AllocExtDataHandle(reserveInts);
+    GraphicExtDataHandle* tunnelHandle = AllocExtDataHandle(reserveInts);
     if (tunnelHandle == nullptr) {
         BLOGE("AllocExtDataHandle failed");
         return;
@@ -262,7 +260,7 @@ void ReadExtDataHandle(MessageParcel &parcel, sptr<SurfaceTunnelHandle> &handle)
     FreeExtDataHandle(tunnelHandle);
 }
 
-void WriteExtDataHandle(MessageParcel &parcel, const GraphicExtDataHandle *handle)
+void WriteExtDataHandle(MessageParcel& parcel, const GraphicExtDataHandle* handle)
 {
     if (handle == nullptr) {
         BLOGE("WriteExtDataHandle failed, handle is null");
@@ -329,8 +327,8 @@ void CloneBuffer(uint8_t* dest, const uint8_t* src, size_t totalSize)
     }
 }
 
-void WriteToFile(std::string pid, void* dest, size_t size, int32_t format, int32_t width, int32_t height,
-    const std::string name)
+void WriteToFile(
+    std::string pid, void* dest, size_t size, int32_t format, int32_t width, int32_t height, const std::string name)
 {
     struct timeval now;
     gettimeofday(&now, nullptr);
@@ -338,8 +336,8 @@ void WriteToFile(std::string pid, void* dest, size_t size, int32_t format, int32
     int64_t nowVal = (int64_t)now.tv_sec * secToUsec + (int64_t)now.tv_usec;
 
     std::stringstream ss;
-    ss << "/data/bq_" << pid << "_" << name << "_" << nowVal << "_" << format << "_"
-        << width << "x" << height << ".raw";
+    ss << "/data/bq_" << pid << "_" << name << "_" << nowVal << "_" << format << "_" << width << "x" << height
+       << ".raw";
 
     // Open the file for writing in binary mode
     std::ofstream rawDataFile(ss.str(), std::ofstream::binary);
@@ -348,9 +346,9 @@ void WriteToFile(std::string pid, void* dest, size_t size, int32_t format, int32
         free(dest);
         return;
     }
-    
+
     // Write the data to the file
-    rawDataFile.write(static_cast<const char *>(dest), size);
+    rawDataFile.write(static_cast<const char*>(dest), size);
     rawDataFile.flush();
     rawDataFile.close();
 
@@ -358,7 +356,7 @@ void WriteToFile(std::string pid, void* dest, size_t size, int32_t format, int32
     free(dest);
 }
 
-GSError DumpToFileAsync(pid_t pid, std::string name, sptr<SurfaceBuffer> &buffer)
+GSError DumpToFileAsync(pid_t pid, std::string name, sptr<SurfaceBuffer>& buffer)
 {
     if (buffer == nullptr) {
         BLOGE("BufferDump failed: buffer is a nullptr.");

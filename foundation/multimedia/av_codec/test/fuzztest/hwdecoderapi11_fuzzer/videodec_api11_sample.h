@@ -44,7 +44,7 @@ public:
     std::condition_variable outCond_;
     std::queue<uint32_t> inIdxQueue_;
     std::queue<uint32_t> outIdxQueue_;
-    std::queue<OH_AVBuffer *> inBufferQueue_;
+    std::queue<OH_AVBuffer*> inBufferQueue_;
 };
 
 class VDecApi11FuzzSample : public NoCopyable {
@@ -52,8 +52,8 @@ public:
     VDecApi11FuzzSample() = default;
     ~VDecApi11FuzzSample();
     int32_t RunVideoDec(std::string codeName = "");
-    const char *inpDir = "/data/test/media/1280_720_30_10Mb.h264";
-    const char *outDir = "/data/test/media/VDecTest.yuv";
+    const char* inpDir = "/data/test/media/1280_720_30_10Mb.h264";
+    const char* outDir = "/data/test/media/VDecTest.yuv";
     uint32_t defaultWidth = 1920;
     uint32_t defaultHeight = 1080;
     uint32_t defaultFrameRate = 30;
@@ -64,7 +64,7 @@ public:
     int32_t Stop();
     int32_t Flush();
     int32_t Reset();
-    void SetEOS(OH_AVBuffer *buffer, uint32_t index);
+    void SetEOS(OH_AVBuffer* buffer, uint32_t index);
     void WaitForEOS();
     int32_t ConfigureVideoDecoder();
     int32_t StartVideoDecoder();
@@ -76,25 +76,26 @@ public:
     void OutputFuncTest();
     void ReleaseInFile();
     void StopInloop();
-    int32_t PushData(uint32_t index, OH_AVBuffer *buffer);
-    uint32_t SendData(uint32_t bufferSize, uint32_t index, OH_AVBuffer *buffer);
+    int32_t PushData(uint32_t index, OH_AVBuffer* buffer);
+    uint32_t SendData(uint32_t bufferSize, uint32_t index, OH_AVBuffer* buffer);
     void SetParameter(int32_t data);
-    OH_AVErrCode InputFuncFUZZ(const uint8_t *data, size_t size);
+    OH_AVErrCode InputFuncFUZZ(const uint8_t* data, size_t size);
     void ReleaseSignal();
-    VDecSignal *signal_;
+    VDecSignal* signal_;
     uint32_t errCount = 0;
     bool isSurfMode = false;
     bool setParameters = false;
-    OH_AVCodec *vdec_;
-    OHNativeWindow *nativeWindow = nullptr;
+    OH_AVCodec* vdec_;
+    OHNativeWindow* nativeWindow = nullptr;
     sptr<Surface> cs = nullptr;
     sptr<Surface> ps = nullptr;
+
 private:
     std::atomic<bool> isRunning_ { false };
     std::unique_ptr<std::ifstream> inFile_;
     std::unique_ptr<std::thread> inputLoop_;
-    std::unordered_map<uint32_t, OH_AVBuffer *> inBufferMap_;
-    std::unordered_map<uint32_t, OH_AVBuffer *> outBufferMap_;
+    std::unordered_map<uint32_t, OH_AVBuffer*> inBufferMap_;
+    std::unordered_map<uint32_t, OH_AVBuffer*> outBufferMap_;
     OH_AVCodecCallback cb_;
     int64_t timeStamp_ { 0 };
     int64_t lastRenderedTimeUs_ { 0 };
@@ -103,8 +104,8 @@ private:
 } // namespace Media
 } // namespace OHOS
 
-void VdecError(OH_AVCodec *codec, int32_t errorCode, void *userData);
-void VdecFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData);
-void VdecInputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData);
-void VdecOutputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData);
+void VdecError(OH_AVCodec* codec, int32_t errorCode, void* userData);
+void VdecFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData);
+void VdecInputDataReady(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData);
+void VdecOutputDataReady(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData);
 #endif // VIDEODEC_SAMPLE_H

@@ -26,7 +26,7 @@ namespace OHOS {
 namespace AudioStandard {
 // in plan: Using a globally unified buffer description in AudioStandard namesapce.
 struct BufferWrap {
-    uint8_t *dataPtr = nullptr;
+    uint8_t* dataPtr = nullptr;
     size_t dataSize = 0;
 };
 enum RetType : uint32_t {
@@ -47,7 +47,7 @@ struct OptResult {
  * AudioRingCache itself is thread safe, but you must be careful when combining calls to GetWriteableSize and Enqueue.
  * As the actual writable size may have changed when Enqueue is called. In this case, enqueue will return a error, and
  * you need to handle it. The combination of calling GetReadableSize and Dequeue all also requires handling this issue.
-*/
+ */
 class AudioRingCache {
 public:
     static std::unique_ptr<AudioRingCache> Create(size_t cacheSize);
@@ -69,18 +69,19 @@ public:
 
     // Call GetWritableSize first, than call Enqueue with valid buffer size that <= WritableSize.
     // Call Enqueue will move write index ahead.
-    OptResult Enqueue(const BufferWrap &buffer);
+    OptResult Enqueue(const BufferWrap& buffer);
 
     // Call GetReadableSize first, than call Dequeue with valid buffer size that <= ReadableSize.
     // Call Dequeue will move read index ahead, together with inner base index ahead.
-    OptResult Dequeue(const BufferWrap &buffer);
+    OptResult Dequeue(const BufferWrap& buffer);
 
 private:
     bool Init();
     OptResult GetWritableSizeNoLock();
     OptResult GetReadableSizeNoLock();
-    OptResult HandleCrossDequeue(size_t tempReadIndex, size_t readableSize, const BufferWrap &buffer);
+    OptResult HandleCrossDequeue(size_t tempReadIndex, size_t readableSize, const BufferWrap& buffer);
     void ReIndex();
+
 private:
     std::mutex cacheMutex_;
     std::unique_ptr<uint8_t[]> basePtr_;

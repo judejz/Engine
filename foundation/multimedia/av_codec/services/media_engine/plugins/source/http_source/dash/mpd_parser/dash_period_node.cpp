@@ -39,7 +39,7 @@ void DashPeriodNode::ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared
     }
 }
 
-void DashPeriodNode::GetAttr(const std::string &attrName, std::string &sAttrVal)
+void DashPeriodNode::GetAttr(const std::string& attrName, std::string& sAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, periodAttrs_, DASH_PERIOD_ATTR_NUM);
     if (index < DASH_PERIOD_ATTR_NUM) {
@@ -51,7 +51,7 @@ void DashPeriodNode::GetAttr(const std::string &attrName, std::string &sAttrVal)
     }
 }
 
-void DashPeriodNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
+void DashPeriodNode::GetAttr(const std::string& attrName, uint32_t& uiAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, periodAttrs_, DASH_PERIOD_ATTR_NUM);
     if (index < DASH_PERIOD_ATTR_NUM) {
@@ -63,7 +63,7 @@ void DashPeriodNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
     }
 }
 
-void DashPeriodNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
+void DashPeriodNode::GetAttr(const std::string& attrName, int32_t& iAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, periodAttrs_, DASH_PERIOD_ATTR_NUM);
     if (index < DASH_PERIOD_ATTR_NUM) {
@@ -75,7 +75,7 @@ void DashPeriodNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
     }
 }
 
-void DashPeriodNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
+void DashPeriodNode::GetAttr(const std::string& attrName, uint64_t& ullAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, periodAttrs_, DASH_PERIOD_ATTR_NUM);
     if (index < DASH_PERIOD_ATTR_NUM) {
@@ -87,7 +87,7 @@ void DashPeriodNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
     }
 }
 
-void DashPeriodNode::GetAttr(const std::string &attrName, double &dAttrVal)
+void DashPeriodNode::GetAttr(const std::string& attrName, double& dAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, periodAttrs_, DASH_PERIOD_ATTR_NUM);
     if (index < DASH_PERIOD_ATTR_NUM) {
@@ -98,7 +98,7 @@ void DashPeriodNode::GetAttr(const std::string &attrName, double &dAttrVal)
         }
     }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

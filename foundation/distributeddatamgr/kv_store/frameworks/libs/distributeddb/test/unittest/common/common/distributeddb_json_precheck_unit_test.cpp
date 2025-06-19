@@ -25,39 +25,41 @@ using namespace testing::ext;
 using namespace DistributedDB;
 
 namespace {
-    const int MAX_DEPTH_FOR_TEST = 10;
-    const int STRING1_DEPTH = 12;
-    const int STRING3_DEPTH = 6;
+const int MAX_DEPTH_FOR_TEST = 10;
+const int STRING1_DEPTH = 12;
+const int STRING3_DEPTH = 6;
 
-    // nest depth = 12 and valid.
-    const string JSON_STRING1 = "{\"#14\":[[{\"#11\":{\"#8\":[{\"#5\":[[{\"#2\":[{\"#0\":\"value_\"},\"value_\"],"
-        "\"#3\":\"value_\"},\"value_\"],\"value_\"],\"#6\":\"value_\"},\"value_\"],\"#9\":\"value_\"},"
-        "\"#12\":\"value_\"},\"value_\"],\"value_\"],\"#15\":{\"#18\":{\"#16\":\"value_\"},\"#19\":\"value_\"}}";
+// nest depth = 12 and valid.
+const string JSON_STRING1 =
+    "{\"#14\":[[{\"#11\":{\"#8\":[{\"#5\":[[{\"#2\":[{\"#0\":\"value_\"},\"value_\"],"
+    "\"#3\":\"value_\"},\"value_\"],\"value_\"],\"#6\":\"value_\"},\"value_\"],\"#9\":\"value_\"},"
+    "\"#12\":\"value_\"},\"value_\"],\"value_\"],\"#15\":{\"#18\":{\"#16\":\"value_\"},\"#19\":\"value_\"}}";
 
-    // nest depth = 12 and invalid happens in nest depth = 2.
-    const string JSON_STRING2 = "{\"#17\":[\"just for mistake pls.[{\"#14\":[[{\"#11\":{\"#8\":{\"#5\":[{\"#2\":"
-        "{\"#0\":\"value_\"},\"#3\":\"value_\"},\"value_\"],\"#6\":\"value_\"},\"#9\":\"value_\"},"
-        "\"#12\":\"value_\"},\"value_\"],\"value_\"],\"#15\":\"value_\"},\"value_\"],\"value_\"],"
-        "\"#18\":{\"#21\":{\"#19\":\"value_\"},\"#22\":\"value_\"}}";
+// nest depth = 12 and invalid happens in nest depth = 2.
+const string JSON_STRING2 = "{\"#17\":[\"just for mistake pls.[{\"#14\":[[{\"#11\":{\"#8\":{\"#5\":[{\"#2\":"
+                            "{\"#0\":\"value_\"},\"#3\":\"value_\"},\"value_\"],\"#6\":\"value_\"},\"#9\":\"value_\"},"
+                            "\"#12\":\"value_\"},\"value_\"],\"value_\"],\"#15\":\"value_\"},\"value_\"],\"value_\"],"
+                            "\"#18\":{\"#21\":{\"#19\":\"value_\"},\"#22\":\"value_\"}}";
 
-    // nest depth = 6 and valid.
-    const string JSON_STRING3 = "{\"#5\":[{\"#2\":[[{\"#0\":\"value_\"},\"value_\"],\"value_\"],\"#3\":\"value_\"},"
-        "\"value_\"],\"#6\":{\"#7\":\"value_\",\"#8\":\"value_\"}}";
+// nest depth = 6 and valid.
+const string JSON_STRING3 = "{\"#5\":[{\"#2\":[[{\"#0\":\"value_\"},\"value_\"],\"value_\"],\"#3\":\"value_\"},"
+                            "\"value_\"],\"#6\":{\"#7\":\"value_\",\"#8\":\"value_\"}}";
 
-    // nest depth = 6 and invalid happens in nest depth = 3.
-    const string JSON_STRING4 = "{\"#6\":[{\"#3\":\"just for mistake pls.[{\"#0\":[\"value_\"],\"#1\":\"value_\"},"
-        "\"value_\"],\"#4\":\"value_\"},\"value_\"],\"#7\":{\"#8\":\"value_\",\"#9\":\"value_\"}}";
+// nest depth = 6 and invalid happens in nest depth = 3.
+const string JSON_STRING4 = "{\"#6\":[{\"#3\":\"just for mistake pls.[{\"#0\":[\"value_\"],\"#1\":\"value_\"},"
+                            "\"value_\"],\"#4\":\"value_\"},\"value_\"],\"#7\":{\"#8\":\"value_\",\"#9\":\"value_\"}}";
 
-    // nest depth = 15 and invalid happens in nest depth = 11.
-    const string JSON_STRING5 = "{\"#35\":[{\"#29\":{\"#23\":{\"#17\":{\"#11\":{\"#8\":[{\"#5\":[{\"#2\":"
-        "\"just for mistake pls.[[[{\"#0\":\"value_\"},\"value_\"],\"value_\"],\"value_\"],\"#3\":\"value_\"},"
-        "\"value_\"],\"#6\":\"value_\"},\"value_\"],\"#9\":\"value_\"},\"#12\":{\"#13\":\"value_\","
-        "\"#14\":\"value_\"}},\"#18\":{\"#19\":\"value_\",\"#20\":\"value_\"}},\"#24\":{\"#25\":\"value_\","
-        "\"#26\":\"value_\"}},\"#30\":{\"#31\":\"value_\",\"#32\":\"value_\"}},\"value_\"],\"#36\":"
-        "{\"#37\":[\"value_\"],\"#38\":\"value_\"}}";
+// nest depth = 15 and invalid happens in nest depth = 11.
+const string JSON_STRING5 =
+    "{\"#35\":[{\"#29\":{\"#23\":{\"#17\":{\"#11\":{\"#8\":[{\"#5\":[{\"#2\":"
+    "\"just for mistake pls.[[[{\"#0\":\"value_\"},\"value_\"],\"value_\"],\"value_\"],\"#3\":\"value_\"},"
+    "\"value_\"],\"#6\":\"value_\"},\"value_\"],\"#9\":\"value_\"},\"#12\":{\"#13\":\"value_\","
+    "\"#14\":\"value_\"}},\"#18\":{\"#19\":\"value_\",\"#20\":\"value_\"}},\"#24\":{\"#25\":\"value_\","
+    "\"#26\":\"value_\"}},\"#30\":{\"#31\":\"value_\",\"#32\":\"value_\"}},\"value_\"],\"#36\":"
+    "{\"#37\":[\"value_\"],\"#38\":\"value_\"}}";
 
-    uint32_t g_oriMaxNestDepth = 0;
-}
+uint32_t g_oriMaxNestDepth = 0;
+} // namespace
 
 class DistributedDBJsonPrecheckUnitTest : public testing::Test {
 public:

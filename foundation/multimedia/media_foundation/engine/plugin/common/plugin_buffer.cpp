@@ -21,14 +21,13 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 Memory::Memory(size_t capacity, std::shared_ptr<uint8_t> bufData, size_t align, MemoryType type)
-    : memoryType(type), capacity(capacity), alignment(align),
-      offset(0), size(0), allocator(nullptr), addr(std::move(bufData))
-{
-}
+    : memoryType(type), capacity(capacity), alignment(align), offset(0), size(0), allocator(nullptr),
+      addr(std::move(bufData))
+{}
 
 Memory::Memory(size_t capacity, std::shared_ptr<Allocator> allocator, size_t align, MemoryType type, bool allocMem)
-    : memoryType(type), capacity(capacity), alignment(align), offset(0),
-      size(0), allocator(std::move(allocator)), addr(nullptr)
+    : memoryType(type), capacity(capacity), alignment(align), offset(0), size(0), allocator(std::move(allocator)),
+      addr(nullptr)
 {
     if (!allocMem) { // SurfaceMemory alloc mem in subclass
         return;
@@ -36,12 +35,12 @@ Memory::Memory(size_t capacity, std::shared_ptr<Allocator> allocator, size_t ali
     size_t allocSize = align ? (capacity + align - 1) : capacity;
     if (this->allocator) {
         addr = std::shared_ptr<uint8_t>(static_cast<uint8_t*>(this->allocator->Alloc(allocSize)),
-                                        [this](uint8_t* ptr) { this->allocator->Free(static_cast<void*>(ptr)); });
+            [this](uint8_t* ptr) { this->allocator->Free(static_cast<void*>(ptr)); });
     } else {
         addr = std::shared_ptr<uint8_t>(new uint8_t[allocSize], std::default_delete<uint8_t[]>());
     }
     offset = static_cast<size_t>(AlignUp(reinterpret_cast<uintptr_t>(addr.get()), static_cast<uintptr_t>(align)) -
-        reinterpret_cast<uintptr_t>(addr.get()));
+                                 reinterpret_cast<uintptr_t>(addr.get()));
 }
 
 size_t Memory::GetCapacity()
@@ -126,9 +125,7 @@ MemoryType Memory::GetMemoryType()
     return memoryType;
 }
 
-BufferMeta::BufferMeta(BufferMetaType type) : type_(type), tags_(std::make_shared<Meta>())
-{
-}
+BufferMeta::BufferMeta(BufferMetaType type) : type_(type), tags_(std::make_shared<Meta>()) {}
 
 ValueType BufferMeta::GetMeta(Tag tag)
 {
@@ -187,7 +184,7 @@ std::shared_ptr<BufferMeta> VideoBufferMeta::Clone()
     return bufferMeta;
 }
 
-Buffer::Buffer(BufferMetaType type) : trackID(0), pts(0), dts(0), duration(0), flag (0), meta()
+Buffer::Buffer(BufferMetaType type) : trackID(0), pts(0), dts(0), duration(0), flag(0), meta()
 {
     if (type == BufferMetaType::AUDIO) {
         meta = std::shared_ptr<AudioBufferMeta>(new AudioBufferMeta());
@@ -196,8 +193,8 @@ Buffer::Buffer(BufferMetaType type) : trackID(0), pts(0), dts(0), duration(0), f
     }
 }
 
-std::shared_ptr<Buffer> Buffer::CreateDefaultBuffer(BufferMetaType type, size_t capacity,
-                                                    std::shared_ptr<Allocator> allocator, size_t align)
+std::shared_ptr<Buffer> Buffer::CreateDefaultBuffer(
+    BufferMetaType type, size_t capacity, std::shared_ptr<Allocator> allocator, size_t align)
 {
     auto buffer = std::make_shared<Buffer>(type);
     std::shared_ptr<Memory> memory = std::shared_ptr<Memory>(new Memory(capacity, allocator, align));

@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "rd_log_print.h"
 
@@ -20,7 +20,7 @@
 
 namespace DocumentDB {
 namespace {
-void PrintLog(LogPrint::Level level, const char *tag, const std::string &msg)
+void PrintLog(LogPrint::Level level, const char* tag, const std::string& msg)
 {
     if (msg.empty()) {
         return;
@@ -52,7 +52,7 @@ void PrintLog(LogPrint::Level level, const char *tag, const std::string &msg)
     }
 }
 
-void PreparePrivateLog(const char *format, std::string &outStrFormat)
+void PreparePrivateLog(const char* format, std::string& outStrFormat)
 {
     static const std::string PRIVATE_TAG = "s{private}";
     outStrFormat = format;
@@ -63,7 +63,7 @@ void PreparePrivateLog(const char *format, std::string &outStrFormat)
 }
 } // namespace
 
-void LogPrint::Log(Level level, const char *tag, const char *format, ...)
+void LogPrint::Log(Level level, const char* tag, const char* format, ...)
 {
     static const int maxLogLength = 1024;
 

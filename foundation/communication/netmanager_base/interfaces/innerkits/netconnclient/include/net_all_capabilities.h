@@ -48,7 +48,7 @@ enum NetBearType {
     BEARER_DEFAULT
 };
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE NetAllCapabilities final : public Parcelable {
     uint32_t linkUpBandwidthKbps_ = 0;
     uint32_t linkDownBandwidthKbps_ = 0;
@@ -56,18 +56,18 @@ struct NET_SYMBOL_VISIBLE NetAllCapabilities final : public Parcelable {
     std::set<NetBearType> bearerTypes_;
 
     NetAllCapabilities() = default;
-    NetAllCapabilities(const NetAllCapabilities &cap);
-    NetAllCapabilities &operator=(const NetAllCapabilities &cap);
+    NetAllCapabilities(const NetAllCapabilities& cap);
+    NetAllCapabilities& operator=(const NetAllCapabilities& cap);
 
     bool CapsIsValid() const;
     bool CapsIsNull() const;
-    bool Marshalling(Parcel &parcel) const override;
-    bool Unmarshalling(Parcel &parcel);
-    std::string ToString(const std::string &tab) const;
+    bool Marshalling(Parcel& parcel) const override;
+    bool Unmarshalling(Parcel& parcel);
+    std::string ToString(const std::string& tab) const;
 
 private:
-    void ToStrNetCaps(const std::set<NetCap> &netCaps, std::string &str) const;
-    void ToStrNetBearTypes(const std::set<NetBearType> &bearerTypes, std::string &str) const;
+    void ToStrNetCaps(const std::set<NetCap>& netCaps, std::string& str) const;
+    void ToStrNetBearTypes(const std::set<NetBearType>& bearerTypes, std::string& str) const;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

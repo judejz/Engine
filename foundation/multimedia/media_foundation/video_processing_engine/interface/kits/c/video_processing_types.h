@@ -235,8 +235,8 @@ typedef struct VideoProcessing_Callback VideoProcessing_Callback;
  * @param userData User's custom data.
  * @since 12
  */
-typedef void (*OH_VideoProcessingCallback_OnError)(OH_VideoProcessing* videoProcessor,
-    VideoProcessing_ErrorCode error, void* userData);
+typedef void (*OH_VideoProcessingCallback_OnError)(
+    OH_VideoProcessing* videoProcessor, VideoProcessing_ErrorCode error, void* userData);
 
 /**
  * @brief The callback function pointer definition for reporting video processing state.
@@ -251,8 +251,8 @@ typedef void (*OH_VideoProcessingCallback_OnError)(OH_VideoProcessing* videoProc
  * @param userData User's custom data.
  * @since 12
  */
-typedef void (*OH_VideoProcessingCallback_OnState)(OH_VideoProcessing* videoProcessor, VideoProcessing_State state,
-    void* userData);
+typedef void (*OH_VideoProcessingCallback_OnState)(
+    OH_VideoProcessing* videoProcessor, VideoProcessing_State state, void* userData);
 
 /**
  * @brief The callback function pointer definition for reporting a new output buffer is filled with processed data.
@@ -267,8 +267,8 @@ typedef void (*OH_VideoProcessingCallback_OnState)(OH_VideoProcessing* videoProc
  * @param userData The user's custom data.
  * @since 12
  */
-typedef void (*OH_VideoProcessingCallback_OnNewOutputBuffer)(OH_VideoProcessing* videoProcessor, uint32_t index,
-    void* userData);
+typedef void (*OH_VideoProcessingCallback_OnNewOutputBuffer)(
+    OH_VideoProcessing* videoProcessor, uint32_t index, void* userData);
 
 #ifdef __cplusplus
 }

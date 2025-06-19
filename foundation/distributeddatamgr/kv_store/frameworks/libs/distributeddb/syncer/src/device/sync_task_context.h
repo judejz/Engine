@@ -44,7 +44,7 @@ public:
     SyncTaskContext();
 
     // Add a sync task target to the queue
-    int AddSyncTarget(ISyncTarget *target) override;
+    int AddSyncTarget(ISyncTarget* target) override;
 
     // Set the status of this task
     void SetOperationStatus(int status) override;
@@ -128,7 +128,7 @@ public:
     // Get the current watch timeout time
     int GetTimeoutTime() const override;
 
-    void SetTimeoutCallback(const TimerAction &timeOutCallback) override;
+    void SetTimeoutCallback(const TimerAction& timeOutCallback) override;
 
     // Start the sync state machine
     int StartStateMachine() override;
@@ -140,10 +140,10 @@ public:
     TimeOffset GetTimeOffset() const override;
 
     // Used for sync message callback
-    int ReceiveMessageCallback(Message *inMsg) override;
+    int ReceiveMessageCallback(Message* inMsg) override;
 
     // used to register a callback, called when new SyncTarget added
-    void RegOnSyncTask(const std::function<int(void)> &callback) override;
+    void RegOnSyncTask(const std::function<int(void)>& callback) override;
 
     // When schedule a new task, should call this function to inc usedcount
     int IncUsedCount() override;
@@ -174,7 +174,7 @@ public:
     virtual void Abort(int status);
 
     // Used in send msg, as execution is asynchronous, should use this function to handle result.
-    static void CommErrHandlerFunc(int errCode, ISyncTaskContext *context, int32_t sessionId);
+    static void CommErrHandlerFunc(int errCode, ISyncTaskContext* context, int32_t sessionId);
 
     int GetTaskErrCode() const override;
 
@@ -195,7 +195,7 @@ public:
     void IncNegotiationCount() override;
 
     // check if need trigger query auto sync and get query from inMsg
-    bool IsNeedTriggerQueryAutoSync(Message *inMsg, QuerySyncObject &query) override;
+    bool IsNeedTriggerQueryAutoSync(Message* inMsg, QuerySyncObject& query) override;
 
     bool IsAutoSubscribe() const override;
 
@@ -211,11 +211,12 @@ public:
 
     bool IsSchemaCompatible() const override;
 
-    void SetDbAbility(DbAbility &remoteDbAbility) override;
+    void SetDbAbility(DbAbility& remoteDbAbility) override;
 
     void TimeChange() override;
 
     int32_t GetResponseTaskCount() override;
+
 protected:
     const static int KILL_WAIT_SECONDS = INT32_MAX;
 
@@ -223,7 +224,7 @@ protected:
 
     virtual int TimeOut(TimerId id);
 
-    virtual void CopyTargetData(const ISyncTarget *target, const TaskParam &taskParam);
+    virtual void CopyTargetData(const ISyncTarget* target, const TaskParam& taskParam);
 
     void CommErrHandlerFuncInner(int errCode, uint32_t sessionId);
 
@@ -237,16 +238,16 @@ protected:
 
     int RunPermissionCheck(uint8_t flag) const;
 
-    SyncOperation *GetAndIncSyncOperation() const;
+    SyncOperation* GetAndIncSyncOperation() const;
 
     uint32_t GenerateRequestSessionId();
 
     static uint8_t GetPermissionCheckFlag(bool isAutoSync, int syncMode);
 
     mutable std::mutex targetQueueLock_;
-    std::list<ISyncTarget *> requestTargetQueue_;
-    std::list<ISyncTarget *> responseTargetQueue_;
-    SyncOperation *syncOperation_;
+    std::list<ISyncTarget*> requestTargetQueue_;
+    std::list<ISyncTarget*> responseTargetQueue_;
+    SyncOperation* syncOperation_;
     mutable std::mutex operationLock_;
     volatile uint32_t syncId_;
     volatile int mode_;
@@ -255,9 +256,9 @@ protected:
     volatile int taskExecStatus_;
     std::string deviceId_;
     std::string syncActionName_;
-    ISyncInterface *syncInterface_;
-    ICommunicator *communicator_;
-    ISyncStateMachine *stateMachine_;
+    ISyncInterface* syncInterface_;
+    ICommunicator* communicator_;
+    ISyncStateMachine* stateMachine_;
     TimeOffset timeOffset_ = 0;
     volatile int retryTime_ = 0;
     volatile int isNeedRetry_ = SyncTaskContext::NO_NEED_RETRY;
@@ -292,7 +293,7 @@ protected:
 
     // For global ISyncTaskContext Set, used by CommErrCallback.
     static std::mutex synTaskContextSetLock_;
-    static std::set<ISyncTaskContext *> synTaskContextSet_;
+    static std::set<ISyncTaskContext*> synTaskContextSet_;
 };
 } // namespace DistributedDB
 

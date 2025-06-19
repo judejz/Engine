@@ -31,7 +31,10 @@ public:
 
     void Draw() override;
     bool IsValid() const override;
-    const char *Name() const override { return "RSGPUOverdrawCanvasListener"; }
+    const char* Name() const override
+    {
+        return "RSGPUOverdrawCanvasListener";
+    }
 
     // shapes
     void DrawPoint(const Drawing::Point& point) override;
@@ -45,9 +48,9 @@ public:
     void DrawCircle(const Drawing::Point& centerPt, Drawing::scalar radius) override;
     void DrawPath(const Drawing::Path& path) override;
     void DrawBackground(const Drawing::Brush& brush) override;
-    void DrawShadow(const Drawing::Path& path, const Drawing::Point3& planeParams,
-        const Drawing::Point3& devLightPos, Drawing::scalar lightRadius,
-        Drawing::Color ambientColor, Drawing::Color spotColor, Drawing::ShadowFlags flag) override;
+    void DrawShadow(const Drawing::Path& path, const Drawing::Point3& planeParams, const Drawing::Point3& devLightPos,
+        Drawing::scalar lightRadius, Drawing::Color ambientColor, Drawing::Color spotColor,
+        Drawing::ShadowFlags flag) override;
     void DrawShadowStyle(const Drawing::Path& path, const Drawing::Point3& planeParams,
         const Drawing::Point3& devLightPos, Drawing::scalar lightRadius, Drawing::Color ambientColor,
         Drawing::Color spotColor, Drawing::ShadowFlags flag, bool isLimitElevation) override;
@@ -55,13 +58,13 @@ public:
 
     // image
     void DrawBitmap(const Drawing::Bitmap& bitmap, const Drawing::scalar px, const Drawing::scalar py) override;
-    void DrawImage(const Drawing::Image& image,
-        const Drawing::scalar px, const Drawing::scalar py, const Drawing::SamplingOptions& sampling) override;
-    void DrawImageRect(const Drawing::Image& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling,
+    void DrawImage(const Drawing::Image& image, const Drawing::scalar px, const Drawing::scalar py,
+        const Drawing::SamplingOptions& sampling) override;
+    void DrawImageRect(const Drawing::Image& image, const Drawing::Rect& src, const Drawing::Rect& dst,
+        const Drawing::SamplingOptions& sampling,
         Drawing::SrcRectConstraint constraint = Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT) override;
-    void DrawImageRect(const Drawing::Image& image,
-        const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling) override;
+    void DrawImageRect(
+        const Drawing::Image& image, const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling) override;
     void DrawPicture(const Drawing::Picture& picture) override;
 
     void Clear(Drawing::ColorQuad color) override;

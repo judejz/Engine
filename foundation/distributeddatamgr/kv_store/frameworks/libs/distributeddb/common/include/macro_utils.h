@@ -17,20 +17,20 @@
 #define MACRO_UTILS_H
 
 namespace DistributedDB {
-#define DISABLE_COPY_ASSIGN_MOVE(ClassName) \
-    ClassName(const ClassName &) = delete; \
-    ClassName(ClassName &&) = delete; \
-    ClassName& operator=(const ClassName &) = delete; \
-    ClassName& operator=(ClassName &&) = delete
+#define DISABLE_COPY_ASSIGN_MOVE(ClassName)          \
+    ClassName(const ClassName&) = delete;            \
+    ClassName(ClassName&&) = delete;                 \
+    ClassName& operator=(const ClassName&) = delete; \
+    ClassName& operator=(ClassName&&) = delete
 
-#define DECLARE_OBJECT_TAG(ClassName) \
+#define DECLARE_OBJECT_TAG(ClassName)          \
     std::string GetObjectTag() const override; \
-    constexpr static const char * const classTag = "Class-"#ClassName
+    constexpr static const char* const classTag = "Class-" #ClassName
 
 #define DEFINE_OBJECT_TAG_FACILITIES(ClassName) \
     std::string ClassName::GetObjectTag() const \
-    { \
-        return ClassName::classTag; \
+    {                                           \
+        return ClassName::classTag;             \
     }
 
 #define BYTE_8_ALIGN(x) (((x) + (8 - 1)) & ~(8 - 1))
@@ -41,5 +41,5 @@ namespace DistributedDB {
 
 // Convert var or enum to variable name for printf
 #define VNAME(name) (#name)
-}
+} // namespace DistributedDB
 #endif // MACRO_UTILS_H

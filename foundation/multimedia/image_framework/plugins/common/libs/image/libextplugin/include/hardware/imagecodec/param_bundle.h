@@ -32,14 +32,14 @@ public:
     ~ParamBundle() = default;
 
     template<typename T>
-    void SetValue(const std::string &key, const T &value)
+    void SetValue(const std::string& key, const T& value)
     {
         std::lock_guard<std::mutex> lock(m_mtx);
         m_items[key] = value;
     }
 
     template<typename T>
-    bool GetValue(const std::string &key, T &value) const
+    bool GetValue(const std::string& key, T& value) const
     {
         std::lock_guard<std::mutex> lock(m_mtx);
         const auto it = m_items.find(key);
@@ -50,10 +50,10 @@ public:
         return true;
     }
 
-    ParamBundle(const ParamBundle &) = delete;
-    ParamBundle &operator=(const ParamBundle &) = delete;
-    ParamBundle(ParamBundle &&) = delete;
-    ParamBundle &operator=(ParamBundle &&) = delete;
+    ParamBundle(const ParamBundle&) = delete;
+    ParamBundle& operator=(const ParamBundle&) = delete;
+    ParamBundle(ParamBundle&&) = delete;
+    ParamBundle& operator=(ParamBundle&&) = delete;
 
 private:
     mutable std::mutex m_mtx;

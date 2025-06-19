@@ -276,8 +276,8 @@ void RSDirtyRegionManager::UpdateDirtyByAligned(int32_t alignedBits)
     currentFrameDirtyRegion_ = GetPixelAlignedRect(currentFrameDirtyRegion_, alignedBits);
 }
 
-void RSDirtyRegionManager::UpdateDirtyRegionInfoForDfx(NodeId id, RSRenderNodeType nodeType,
-    DirtyRegionType dirtyType, const RectI& rect)
+void RSDirtyRegionManager::UpdateDirtyRegionInfoForDfx(
+    NodeId id, RSRenderNodeType nodeType, DirtyRegionType dirtyType, const RectI& rect)
 {
     if (dirtyType >= DirtyRegionType::TYPE_AMOUNT || dirtyType < 0 || rect.IsEmpty()) {
         return;
@@ -289,8 +289,8 @@ void RSDirtyRegionManager::UpdateDirtyRegionInfoForDfx(NodeId id, RSRenderNodeTy
     }
 }
 
-void RSDirtyRegionManager::GetDirtyRegionInfo(std::map<NodeId, RectI>& target,
-    RSRenderNodeType nodeType, DirtyRegionType dirtyType) const
+void RSDirtyRegionManager::GetDirtyRegionInfo(
+    std::map<NodeId, RectI>& target, RSRenderNodeType nodeType, DirtyRegionType dirtyType) const
 {
     target.clear();
     if (dirtyType >= DirtyRegionType::TYPE_AMOUNT || dirtyType < 0) {

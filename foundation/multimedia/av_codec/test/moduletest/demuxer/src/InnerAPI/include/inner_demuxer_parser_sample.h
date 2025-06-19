@@ -66,16 +66,11 @@ enum struct MP4Scene : uint32_t {
     FOUR_LAYER_FRAME_HEVC
 };
 
-enum struct WorkPts : uint32_t {
-    START_PTS = 0,
-    END_PTS = 1,
-    RANDOM_PTS,
-    SPECIFIED_PTS
-};
+enum struct WorkPts : uint32_t { START_PTS = 0, END_PTS = 1, RANDOM_PTS, SPECIFIED_PTS };
 
 class InnerDemuxerParserSample {
 public:
-    InnerDemuxerParserSample(const std::string &filePath);
+    InnerDemuxerParserSample(const std::string& filePath);
     ~InnerDemuxerParserSample();
     size_t GetFileSize(const std::string& filePath);
     void InitParameter(MP4Scene scene);
@@ -85,12 +80,13 @@ public:
     std::shared_ptr<AVDemuxer> demuxer_ = nullptr;
     std::shared_ptr<OHOS::Media::AVBuffer> avBuffer;
     int64_t specified_pts = 0;
+
 private:
     void InitMP4Scene(MP4Scene scene);
     void InitAVCScene(MP4Scene scene);
     void InitHEVCScene(MP4Scene scene);
-    bool CheckGopLayerResult(GopLayerInfo &info, int32_t gopId);
-    bool CheckFrameLayerResult(FrameLayerInfo &info, int64_t dts, bool speedScene);
+    bool CheckGopLayerResult(GopLayerInfo& info, int32_t gopId);
+    bool CheckFrameLayerResult(FrameLayerInfo& info, int64_t dts, bool speedScene);
     uint32_t GetGopIdFromFrameId(int32_t frameId);
     int64_t GetPtsFromWorkPts(WorkPts workPts);
     std::shared_ptr<AVSource> avsource_ = nullptr;
@@ -109,6 +105,6 @@ private:
     std::map<int64_t, JsonFrameLayerInfo> frameMap_;
     std::map<int32_t, JsonGopInfo> frameGopMap_;
 };
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif

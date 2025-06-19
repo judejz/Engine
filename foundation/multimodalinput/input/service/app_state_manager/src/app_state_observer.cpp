@@ -26,14 +26,12 @@ std::mutex mutex_;
 AppObserverManager::AppObserverManager() {}
 AppObserverManager::~AppObserverManager() {}
 
-void ApplicationStateObserver::OnProcessStateChanged(const AppExecFwk::ProcessData &processData)
+void ApplicationStateObserver::OnProcessStateChanged(const AppExecFwk::ProcessData& processData)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);
     MMI_HILOGD("process state change app name = %{public}s, uid = %{public}d, state = %{public}d ",
-        processData.bundleName.c_str(),
-        processData.uid,
-        processData.state);
+        processData.bundleName.c_str(), processData.uid, processData.state);
     std::vector<AppExecFwk::AppStateData> list {};
     GetForegroundApplicationInfo(list);
 }
@@ -55,7 +53,7 @@ OHOS::sptr<OHOS::AppExecFwk::IAppMgr> ApplicationStateObserver::GetAppMgr()
     return appManager_;
 }
 
-int32_t ApplicationStateObserver::GetForegroundApplicationInfo(std::vector<AppExecFwk::AppStateData> &list)
+int32_t ApplicationStateObserver::GetForegroundApplicationInfo(std::vector<AppExecFwk::AppStateData>& list)
 {
     CALL_DEBUG_ENTER;
     auto appMgr = GetAppMgr();

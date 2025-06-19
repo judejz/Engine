@@ -34,11 +34,11 @@ private:
     void CorrectDuration(const AVBufferPtr& bufferPtr) const;
     void CorrectPts(const AVBufferPtr& bufferPtr) const;
 
-    Plugin::AudioSampleFormat sampleFormat_ {Plugin::AudioSampleFormat::NONE};
-    uint32_t bytesPerSample_ {0};
-    uint32_t channels_ {0};
-    uint32_t sampleRate_ {0};
-    int64_t startTime_ {-1};
+    Plugin::AudioSampleFormat sampleFormat_ { Plugin::AudioSampleFormat::NONE };
+    uint32_t bytesPerSample_ { 0 };
+    uint32_t channels_ { 0 };
+    uint32_t sampleRate_ { 0 };
+    int64_t startTime_ { -1 };
 };
 } // namespace Pipeline
 } // namespace Media

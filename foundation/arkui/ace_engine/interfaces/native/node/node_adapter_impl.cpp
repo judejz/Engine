@@ -86,8 +86,7 @@ int32_t OH_ArkUI_NodeAdapter_ReloadAllItems(ArkUI_NodeAdapterHandle handle)
     return fullImpl->getNodeAdapterAPI()->notifyItemReloaded(reinterpret_cast<ArkUINodeAdapterHandle>(handle));
 }
 
-int32_t OH_ArkUI_NodeAdapter_ReloadItem(
-    ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount)
+int32_t OH_ArkUI_NodeAdapter_ReloadItem(ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount)
 {
     CHECK_NULL_RETURN(handle, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
     auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
@@ -96,8 +95,7 @@ int32_t OH_ArkUI_NodeAdapter_ReloadItem(
         reinterpret_cast<ArkUINodeAdapterHandle>(handle), startPosition, itemCount);
 }
 
-int32_t OH_ArkUI_NodeAdapter_RemoveItem(
-    ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount)
+int32_t OH_ArkUI_NodeAdapter_RemoveItem(ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount)
 {
     CHECK_NULL_RETURN(handle, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
     auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
@@ -106,8 +104,7 @@ int32_t OH_ArkUI_NodeAdapter_RemoveItem(
         reinterpret_cast<ArkUINodeAdapterHandle>(handle), startPosition, itemCount);
 }
 
-int32_t OH_ArkUI_NodeAdapter_InsertItem(
-    ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount)
+int32_t OH_ArkUI_NodeAdapter_InsertItem(ArkUI_NodeAdapterHandle handle, uint32_t startPosition, uint32_t itemCount)
 {
     CHECK_NULL_RETURN(handle, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
     auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();

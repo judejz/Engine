@@ -22,7 +22,7 @@
 #include "cloud/cloud_db_constant.h"
 
 namespace DistributedDB {
-int SQLiteRelationalUtils::GetDataValueByType(sqlite3_stmt *statement, int cid, DataValue &value)
+int SQLiteRelationalUtils::GetDataValueByType(sqlite3_stmt* statement, int cid, DataValue& value)
 {
     if (statement == nullptr || cid < 0 || cid >= sqlite3_column_count(statement)) {
         return -E_INVALID_ARGS;
@@ -72,7 +72,7 @@ int SQLiteRelationalUtils::GetDataValueByType(sqlite3_stmt *statement, int cid, 
     return errCode;
 }
 
-std::vector<DataValue> SQLiteRelationalUtils::GetSelectValues(sqlite3_stmt *stmt)
+std::vector<DataValue> SQLiteRelationalUtils::GetSelectValues(sqlite3_stmt* stmt)
 {
     std::vector<DataValue> values;
     for (int cid = 0, colCount = sqlite3_column_count(stmt); cid < colCount; ++cid) {
@@ -83,7 +83,7 @@ std::vector<DataValue> SQLiteRelationalUtils::GetSelectValues(sqlite3_stmt *stmt
     return values;
 }
 
-int SQLiteRelationalUtils::GetCloudValueByType(sqlite3_stmt *statement, int type, int cid, Type &cloudValue)
+int SQLiteRelationalUtils::GetCloudValueByType(sqlite3_stmt* statement, int type, int cid, Type& cloudValue)
 {
     if (statement == nullptr || cid < 0 || cid >= sqlite3_column_count(statement)) {
         return -E_INVALID_ARGS;
@@ -133,7 +133,7 @@ int SQLiteRelationalUtils::GetCloudValueByType(sqlite3_stmt *statement, int type
     return E_OK;
 }
 
-void SQLiteRelationalUtils::CalCloudValueLen(Type &cloudValue, uint32_t &totalSize)
+void SQLiteRelationalUtils::CalCloudValueLen(Type& cloudValue, uint32_t& totalSize)
 {
     switch (cloudValue.index()) {
         case TYPE_INDEX<int64_t>:
@@ -159,7 +159,7 @@ void SQLiteRelationalUtils::CalCloudValueLen(Type &cloudValue, uint32_t &totalSi
     }
 }
 
-int SQLiteRelationalUtils::BindStatementByType(sqlite3_stmt *statement, int cid, Type &typeVal)
+int SQLiteRelationalUtils::BindStatementByType(sqlite3_stmt* statement, int cid, Type& typeVal)
 {
     int errCode = E_OK;
     switch (typeVal.index()) {
@@ -195,7 +195,7 @@ int SQLiteRelationalUtils::BindStatementByType(sqlite3_stmt *statement, int cid,
     return errCode;
 }
 
-int SQLiteRelationalUtils::BindExtendStatementByType(sqlite3_stmt *statement, int cid, Type &typeVal)
+int SQLiteRelationalUtils::BindExtendStatementByType(sqlite3_stmt* statement, int cid, Type& typeVal)
 {
     int errCode = E_OK;
     switch (typeVal.index()) {
@@ -235,7 +235,7 @@ int SQLiteRelationalUtils::BindExtendStatementByType(sqlite3_stmt *statement, in
     return errCode;
 }
 
-int SQLiteRelationalUtils::GetSelectVBucket(sqlite3_stmt *stmt, VBucket &bucket)
+int SQLiteRelationalUtils::GetSelectVBucket(sqlite3_stmt* stmt, VBucket& bucket)
 {
     if (stmt == nullptr) {
         return -E_INVALID_ARGS;
@@ -247,13 +247,13 @@ int SQLiteRelationalUtils::GetSelectVBucket(sqlite3_stmt *stmt, VBucket &bucket)
             LOGE("get typeVal from stmt failed");
             return errCode;
         }
-        const char *colName = sqlite3_column_name(stmt, cid);
+        const char* colName = sqlite3_column_name(stmt, cid);
         bucket.insert_or_assign(colName, std::move(typeVal));
     }
     return E_OK;
 }
 
-bool SQLiteRelationalUtils::GetDbFileName(sqlite3 *db, std::string &fileName)
+bool SQLiteRelationalUtils::GetDbFileName(sqlite3* db, std::string& fileName)
 {
     if (db == nullptr) {
         return false;
@@ -267,7 +267,7 @@ bool SQLiteRelationalUtils::GetDbFileName(sqlite3 *db, std::string &fileName)
     return true;
 }
 
-int SQLiteRelationalUtils::GetTypeValByStatement(sqlite3_stmt *stmt, int cid, Type &typeVal)
+int SQLiteRelationalUtils::GetTypeValByStatement(sqlite3_stmt* stmt, int cid, Type& typeVal)
 {
     if (stmt == nullptr || cid < 0 || cid >= sqlite3_column_count(stmt)) {
         return -E_INVALID_ARGS;
@@ -275,7 +275,7 @@ int SQLiteRelationalUtils::GetTypeValByStatement(sqlite3_stmt *stmt, int cid, Ty
     int errCode = E_OK;
     switch (sqlite3_column_type(stmt, cid)) {
         case SQLITE_INTEGER: {
-            const char *declType = sqlite3_column_decltype(stmt, cid);
+            const char* declType = sqlite3_column_decltype(stmt, cid);
             if (declType == nullptr) {
                 typeVal = static_cast<int64_t>(sqlite3_column_int64(stmt, cid));
                 break;
@@ -313,9 +313,9 @@ int SQLiteRelationalUtils::GetTypeValByStatement(sqlite3_stmt *stmt, int cid, Ty
     return errCode;
 }
 
-int SQLiteRelationalUtils::GetBlobByStatement(sqlite3_stmt *stmt, int cid, Type &typeVal)
+int SQLiteRelationalUtils::GetBlobByStatement(sqlite3_stmt* stmt, int cid, Type& typeVal)
 {
-    const char *declType = sqlite3_column_decltype(stmt, cid);
+    const char* declType = sqlite3_column_decltype(stmt, cid);
     int errCode = E_OK;
     if (declType != nullptr && strcasecmp(declType, CloudDbConstant::ASSET) == 0) {
         std::vector<uint8_t> blobValue;
@@ -352,7 +352,7 @@ int SQLiteRelationalUtils::GetBlobByStatement(sqlite3_stmt *stmt, int cid, Type 
     return E_OK;
 }
 
-int SQLiteRelationalUtils::SelectServerObserver(sqlite3 *db, const std::string &tableName, bool isChanged)
+int SQLiteRelationalUtils::SelectServerObserver(sqlite3* db, const std::string& tableName, bool isChanged)
 {
     if (db == nullptr || tableName.empty()) {
         return -E_INVALID_ARGS;
@@ -363,7 +363,7 @@ int SQLiteRelationalUtils::SelectServerObserver(sqlite3 *db, const std::string &
     } else {
         sql = "SELECT server_observer('" + tableName + "', 0);";
     }
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         LOGE("get select server observer stmt failed. %d", errCode);
@@ -379,20 +379,19 @@ int SQLiteRelationalUtils::SelectServerObserver(sqlite3 *db, const std::string &
     return ret == E_OK ? E_OK : ret;
 }
 
-void SQLiteRelationalUtils::AddUpgradeSqlToList(const TableInfo &tableInfo,
-    const std::vector<std::pair<std::string, std::string>> &fieldList, std::vector<std::string> &sqlList)
+void SQLiteRelationalUtils::AddUpgradeSqlToList(const TableInfo& tableInfo,
+    const std::vector<std::pair<std::string, std::string>>& fieldList, std::vector<std::string>& sqlList)
 {
-    for (const auto &[colName, colType] : fieldList) {
+    for (const auto& [colName, colType] : fieldList) {
         auto it = tableInfo.GetFields().find(colName);
         if (it != tableInfo.GetFields().end()) {
             continue;
         }
-        sqlList.push_back("alter table " + tableInfo.GetTableName() + " add " + colName +
-            " " + colType + ";");
+        sqlList.push_back("alter table " + tableInfo.GetTableName() + " add " + colName + " " + colType + ";");
     }
 }
 
-int SQLiteRelationalUtils::AnalysisTrackerTable(sqlite3 *db, const TrackerTable &trackerTable, TableInfo &tableInfo)
+int SQLiteRelationalUtils::AnalysisTrackerTable(sqlite3* db, const TrackerTable& trackerTable, TableInfo& tableInfo)
 {
     int errCode = SQLiteUtils::AnalysisSchema(db, trackerTable.GetTableName(), tableInfo, true);
     if (errCode != E_OK) {
@@ -407,10 +406,10 @@ int SQLiteRelationalUtils::AnalysisTrackerTable(sqlite3 *db, const TrackerTable 
     return errCode;
 }
 
-int SQLiteRelationalUtils::QueryCount(sqlite3 *db, const std::string &tableName, int64_t &count)
+int SQLiteRelationalUtils::QueryCount(sqlite3* db, const std::string& tableName, int64_t& count)
 {
-    std::string sql = "SELECT COUNT(1) FROM " + tableName ;
-    sqlite3_stmt *stmt = nullptr;
+    std::string sql = "SELECT COUNT(1) FROM " + tableName;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         LOGE("Query count failed. %d", errCode);

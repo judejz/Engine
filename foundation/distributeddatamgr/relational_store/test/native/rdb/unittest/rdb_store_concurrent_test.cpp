@@ -39,12 +39,12 @@ public:
     static void InsertThread(int n);
     static void QueryThread(int n);
     static int Query();
-    static int CheckResultSet(ResultSet &resultSet);
-    static int CheckId(ResultSet &resultSet);
-    static int CheckName(ResultSet &resultSet);
-    static int CheckAge(ResultSet &resultSet);
-    static int CheckSalary(ResultSet &resultSet);
-    static int CheckBlob(ResultSet &resultSet);
+    static int CheckResultSet(ResultSet& resultSet);
+    static int CheckId(ResultSet& resultSet);
+    static int CheckName(ResultSet& resultSet);
+    static int CheckAge(ResultSet& resultSet);
+    static int CheckSalary(ResultSet& resultSet);
+    static int CheckBlob(ResultSet& resultSet);
     static int insertResult;
     static int queryResult;
 };
@@ -56,8 +56,8 @@ int RdbConcurrentTest::queryResult = E_OK;
 
 class ConcurrentTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -67,12 +67,12 @@ const std::string ConcurrentTestOpenCallback::CREATE_TABLE_TEST =
                                                                   "age INTEGER, salary REAL, blobType "
                                                                   "BLOB)");
 
-int ConcurrentTestOpenCallback::OnCreate(RdbStore &store)
+int ConcurrentTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int ConcurrentTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int ConcurrentTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -98,14 +98,12 @@ void RdbConcurrentTest::SetUp(void)
     store->ExecuteSql("DELETE FROM test");
 }
 
-void RdbConcurrentTest::TearDown(void)
-{
-}
+void RdbConcurrentTest::TearDown(void) {}
 
 void RdbConcurrentTest::InsertThread(int n)
 {
     insertResult = E_OK;
-    std::shared_ptr<RdbStore> &store = RdbConcurrentTest::store;
+    std::shared_ptr<RdbStore>& store = RdbConcurrentTest::store;
     ValuesBucket values;
     int64_t id;
 
@@ -116,7 +114,7 @@ void RdbConcurrentTest::InsertThread(int n)
         values.PutString("name", std::string("zhangsan"));
         values.PutInt("age", 18);
         values.PutDouble("salary", 100.5);
-        values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+        values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
         int ret = store->Insert(id, "test", values);
         if (ret != E_OK) {
             insertResult = ret;
@@ -143,7 +141,7 @@ void RdbConcurrentTest::QueryThread(int n)
 
 int RdbConcurrentTest::Query()
 {
-    std::shared_ptr<RdbStore> &store = RdbConcurrentTest::store;
+    std::shared_ptr<RdbStore>& store = RdbConcurrentTest::store;
     std::shared_ptr<ResultSet> resultSet = store->QuerySql("SELECT * FROM test");
     if (resultSet == nullptr) {
         return E_ERROR;
@@ -166,7 +164,7 @@ int RdbConcurrentTest::Query()
     return E_OK;
 }
 
-int RdbConcurrentTest::CheckResultSet(ResultSet &resultSet)
+int RdbConcurrentTest::CheckResultSet(ResultSet& resultSet)
 {
     int errCode = CheckId(resultSet);
     if (errCode != E_OK) {
@@ -195,7 +193,7 @@ int RdbConcurrentTest::CheckResultSet(ResultSet &resultSet)
     return errCode;
 }
 
-int RdbConcurrentTest::CheckId(ResultSet &resultSet)
+int RdbConcurrentTest::CheckId(ResultSet& resultSet)
 {
     int columnIndex;
     int intVal;
@@ -212,7 +210,7 @@ int RdbConcurrentTest::CheckId(ResultSet &resultSet)
     return E_OK;
 }
 
-int RdbConcurrentTest::CheckName(ResultSet &resultSet)
+int RdbConcurrentTest::CheckName(ResultSet& resultSet)
 {
     int columnIndex;
     std::string strVal;
@@ -234,7 +232,7 @@ int RdbConcurrentTest::CheckName(ResultSet &resultSet)
     return E_OK;
 }
 
-int RdbConcurrentTest::CheckAge(ResultSet &resultSet)
+int RdbConcurrentTest::CheckAge(ResultSet& resultSet)
 {
     int columnIndex;
     int intVal;
@@ -256,7 +254,7 @@ int RdbConcurrentTest::CheckAge(ResultSet &resultSet)
     return E_OK;
 }
 
-int RdbConcurrentTest::CheckSalary(ResultSet &resultSet)
+int RdbConcurrentTest::CheckSalary(ResultSet& resultSet)
 {
     int columnIndex;
     double dVal;
@@ -276,7 +274,7 @@ int RdbConcurrentTest::CheckSalary(ResultSet &resultSet)
     return E_OK;
 }
 
-int RdbConcurrentTest::CheckBlob(ResultSet &resultSet)
+int RdbConcurrentTest::CheckBlob(ResultSet& resultSet)
 {
     int columnIndex;
     std::vector<uint8_t> blob;

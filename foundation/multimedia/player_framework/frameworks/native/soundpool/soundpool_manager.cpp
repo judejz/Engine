@@ -18,7 +18,7 @@
 #include "soundpool_manager.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "SoundPoolManager"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "SoundPoolManager" };
 }
 
 namespace OHOS {
@@ -29,7 +29,6 @@ SoundPoolManager::~SoundPoolManager()
     std::lock_guard<std::mutex> lock(mutex_);
     soundPools_.clear();
 };
-
 
 int32_t SoundPoolManager::GetSoundPool(const pid_t pid, std::shared_ptr<SoundPool>& soundPool)
 {

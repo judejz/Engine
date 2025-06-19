@@ -25,10 +25,10 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-constexpr const char *TEST_IPV4_ADDR = "127.0.0.1";
-constexpr const char *PROXY_NAME = "123456789";
+constexpr const char* TEST_IPV4_ADDR = "127.0.0.1";
+constexpr const char* PROXY_NAME = "123456789";
 constexpr const int32_t PROXY_NAME_SIZE = 9;
-}
+} // namespace
 using namespace testing::ext;
 
 class NetProxyUserinfoTest : public testing::Test {
@@ -49,8 +49,8 @@ void NetProxyUserinfoTest::TearDown() {}
 
 HWTEST_F(NetProxyUserinfoTest, SaveHttpProxyUserAndPassTest001, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_IPV4_ADDR, 8080, {}};
-    HttpProxy httpProxyForGet = {TEST_IPV4_ADDR, 8080, {}};
+    HttpProxy httpProxy = { TEST_IPV4_ADDR, 8080, {} };
+    HttpProxy httpProxyForGet = { TEST_IPV4_ADDR, 8080, {} };
     SecureData name;
     name.append(PROXY_NAME, PROXY_NAME_SIZE);
     SecureData pwd;

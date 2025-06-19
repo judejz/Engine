@@ -21,7 +21,7 @@
 #include "net_mgr_log_wrapper.h"
 namespace OHOS {
 namespace NetManagerStandard {
-bool NetSupplierInfo::Marshalling(Parcel &parcel) const
+bool NetSupplierInfo::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteBool(isAvailable_)) {
         return false;
@@ -50,7 +50,7 @@ bool NetSupplierInfo::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<NetSupplierInfo> NetSupplierInfo::Unmarshalling(Parcel &parcel)
+sptr<NetSupplierInfo> NetSupplierInfo::Unmarshalling(Parcel& parcel)
 {
     sptr<NetSupplierInfo> ptr = new (std::nothrow) NetSupplierInfo();
     if (ptr == nullptr) {
@@ -85,7 +85,7 @@ sptr<NetSupplierInfo> NetSupplierInfo::Unmarshalling(Parcel &parcel)
     return ptr;
 }
 
-bool NetSupplierInfo::Marshalling(Parcel &parcel, const sptr<NetSupplierInfo> &object)
+bool NetSupplierInfo::Marshalling(Parcel& parcel, const sptr<NetSupplierInfo>& object)
 {
     if (object == nullptr) {
         NETMGR_LOG_E("NetSupplierInfo object ptr is nullptr");
@@ -118,7 +118,7 @@ bool NetSupplierInfo::Marshalling(Parcel &parcel, const sptr<NetSupplierInfo> &o
     return true;
 }
 
-std::string NetSupplierInfo::ToString(const std::string &tab) const
+std::string NetSupplierInfo::ToString(const std::string& tab) const
 {
     std::string str;
     str.append(tab);

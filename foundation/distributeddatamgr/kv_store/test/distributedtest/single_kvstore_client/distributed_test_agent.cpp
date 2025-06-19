@@ -38,15 +38,15 @@ public:
     bool SetUp() override;
     bool TearDown() override;
 
-    int OnProcessMsg(const std::string &msg, int len, std::string &ret, int retLen) override;
-    int OnProcessCmd(const std::string &command, int len, const std::string &args,
-        int argsLen, const std::string &expectValue, int expectValueLen) override;
+    int OnProcessMsg(const std::string& msg, int len, std::string& ret, int retLen) override;
+    int OnProcessCmd(const std::string& command, int len, const std::string& args, int argsLen,
+        const std::string& expectValue, int expectValueLen) override;
 
-    int Get(const std::string &msg, std::string &ret);
+    int Get(const std::string& msg, std::string& ret);
 
-    int Put(const std::string &args);
-    int Delete(const std::string &args);
-    int Sync(const std::string &args);
+    int Put(const std::string& args);
+    int Delete(const std::string& args);
+    int Sync(const std::string& args);
 
 private:
     static DistributedKvDataManager manager_;
@@ -54,9 +54,9 @@ private:
     static constexpr int FILE_PERMISSION = 0777;
     static constexpr int WAIT_TIME = 5;
 
-    using MessageFunction = int (DistributedTestAgent::*)(const std::string &msg, std::string &ret);
+    using MessageFunction = int (DistributedTestAgent::*)(const std::string& msg, std::string& ret);
     std::map<std::string, MessageFunction> messageFunctionMap_;
-    using CommandFunction = int (DistributedTestAgent::*)(const std::string &args);
+    using CommandFunction = int (DistributedTestAgent::*)(const std::string& args);
     std::map<std::string, CommandFunction> commandFunctionMap_;
 };
 
@@ -72,10 +72,10 @@ public:
         return flag;
     }
 
-    void SyncCompleted(const std::map<std::string, Status> &results) override
+    void SyncCompleted(const std::map<std::string, Status>& results) override
     {
         ZLOGI("SyncCallback Called!");
-        for (const auto &result : results) {
+        for (const auto& result : results) {
             if (result.second == SUCCESS) {
                 completed_ = true;
             }
@@ -91,7 +91,7 @@ bool KvStoreSyncCallbackTestImpl::completed_ = false;
 
 bool DistributedTestAgent::SetUp()
 {
-    const char **perms = new const char *[1];
+    const char** perms = new const char*[1];
     perms[0] = "ohos.permission.DISTRIBUTED_DATASYNC";
     TokenInfoParams info = {
         .dcapsNum = 0,
@@ -108,8 +108,9 @@ bool DistributedTestAgent::SetUp()
     AccessTokenKit::ReloadNativeTokenInfo();
     delete[] perms;
 
-    Options options = { .createIfMissing = true, .encrypt = false, .autoSync = false,
-        .kvStoreType = KvStoreType::SINGLE_VERSION };
+    Options options = {
+        .createIfMissing = true, .encrypt = false, .autoSync = false, .kvStoreType = KvStoreType::SINGLE_VERSION
+    };
     options.area = EL1;
     options.securityLevel = S1;
     options.baseDir = std::string("/data/service/el1/public/database/odmf");
@@ -145,7 +146,7 @@ bool DistributedTestAgent::TearDown()
     return true;
 }
 
-int DistributedTestAgent::OnProcessMsg(const std::string &msg, int len, std::string &ret, int retLen)
+int DistributedTestAgent::OnProcessMsg(const std::string& msg, int len, std::string& ret, int retLen)
 {
     if (msg == "SendMessage") {
         ret = "Send Message OK!";
@@ -160,8 +161,8 @@ int DistributedTestAgent::OnProcessMsg(const std::string &msg, int len, std::str
     return DistributedAgent::OnProcessMsg(msg, len, ret, retLen);
 }
 
-int DistributedTestAgent::OnProcessCmd(const std::string &command, int len,
-    const std::string &args, int argsLen, const std::string &expectValue, int expectValueLen)
+int DistributedTestAgent::OnProcessCmd(const std::string& command, int len, const std::string& args, int argsLen,
+    const std::string& expectValue, int expectValueLen)
 {
     if (command == "CommandTest") {
         return SUCCESS;
@@ -173,7 +174,7 @@ int DistributedTestAgent::OnProcessCmd(const std::string &command, int len,
     return DistributedAgent::OnProcessCmd(command, len, args, argsLen, expectValue, expectValueLen);
 }
 
-int DistributedTestAgent::Get(const std::string &msg, std::string &ret)
+int DistributedTestAgent::Get(const std::string& msg, std::string& ret)
 {
     Key key(msg);
     Value value;
@@ -186,7 +187,7 @@ int DistributedTestAgent::Get(const std::string &msg, std::string &ret)
     return ret.size();
 }
 
-int DistributedTestAgent::Put(const std::string &args)
+int DistributedTestAgent::Put(const std::string& args)
 {
     auto index = args.find(",");
     Key key(args.substr(0, index));
@@ -195,7 +196,7 @@ int DistributedTestAgent::Put(const std::string &args)
     return status;
 }
 
-int DistributedTestAgent::Sync(const std::string &args)
+int DistributedTestAgent::Sync(const std::string& args)
 {
     SyncMode syncMode = static_cast<SyncMode>(std::stoi(args));
     std::vector<std::string> devices;

@@ -24,12 +24,10 @@
 namespace DistributedDB {
 DEFINE_OBJECT_TAG_FACILITIES(MultiVerSyncTaskContext)
 
-MultiVerSyncTaskContext::~MultiVerSyncTaskContext()
-{
-}
+MultiVerSyncTaskContext::~MultiVerSyncTaskContext() {}
 
-int MultiVerSyncTaskContext::Initialize(const std::string &deviceId, ISyncInterface *syncInterface,
-    const std::shared_ptr<Metadata> &metadata, ICommunicator *communicator)
+int MultiVerSyncTaskContext::Initialize(const std::string& deviceId, ISyncInterface* syncInterface,
+    const std::shared_ptr<Metadata>& metadata, ICommunicator* communicator)
 {
     if (deviceId.empty() || (syncInterface == nullptr) || (communicator == nullptr)) {
         return -E_INVALID_ARGS;
@@ -52,8 +50,8 @@ int MultiVerSyncTaskContext::Initialize(const std::string &deviceId, ISyncInterf
     }
 
     errCode = stateMachine_->Initialize(this, syncInterface, metadata, communicator);
-    TimerAction timeOutCallback = [stateMachine = static_cast<MultiVerSyncStateMachine *>(stateMachine_)](
-        TimerId timerId) -> int { return stateMachine->TimeoutCallback(timerId); };
+    TimerAction timeOutCallback = [stateMachine = static_cast<MultiVerSyncStateMachine*>(stateMachine_)](
+                                      TimerId timerId) -> int { return stateMachine->TimeoutCallback(timerId); };
     SetTimeoutCallback(timeOutCallback);
     OnKill([this]() { this->KillWait(); });
     {
@@ -62,12 +60,11 @@ int MultiVerSyncTaskContext::Initialize(const std::string &deviceId, ISyncInterf
     }
     std::vector<uint8_t> label = syncInterface_->GetIdentifier();
     label.resize(3); // only show 3 bytes
-    syncActionName_ = DBDfxAdapter::SYNC_ACTION + "_" +
-        DBCommon::VectorToHexString(label) + "_" + deviceId_.c_str();
+    syncActionName_ = DBDfxAdapter::SYNC_ACTION + "_" + DBCommon::VectorToHexString(label) + "_" + deviceId_.c_str();
     return errCode;
 }
 
-int MultiVerSyncTaskContext::AddSyncOperation(SyncOperation *operation)
+int MultiVerSyncTaskContext::AddSyncOperation(SyncOperation* operation)
 {
     if (operation == nullptr) {
         return -E_INVALID_ARGS;
@@ -79,7 +76,7 @@ int MultiVerSyncTaskContext::AddSyncOperation(SyncOperation *operation)
         return E_OK;
     }
 
-    MultiVerSyncTarget *target = new (std::nothrow) MultiVerSyncTarget;
+    MultiVerSyncTarget* target = new (std::nothrow) MultiVerSyncTarget;
     if (target == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
@@ -109,7 +106,7 @@ void MultiVerSyncTaskContext::SetEntriesIndex(int index)
     entriesIndex_ = index;
 }
 
-int  MultiVerSyncTaskContext::GetValueSlicesIndex() const
+int MultiVerSyncTaskContext::GetValueSlicesIndex() const
 {
     return valueSlicesIndex_;
 }
@@ -119,36 +116,36 @@ void MultiVerSyncTaskContext::SetValueSlicesIndex(int index)
     valueSlicesIndex_ = index;
 }
 
-void MultiVerSyncTaskContext::GetCommits(std::vector<MultiVerCommitNode> &commits)
+void MultiVerSyncTaskContext::GetCommits(std::vector<MultiVerCommitNode>& commits)
 {
     commits = commits_;
 }
 
-void MultiVerSyncTaskContext::SetCommits(const std::vector<MultiVerCommitNode> &commits)
+void MultiVerSyncTaskContext::SetCommits(const std::vector<MultiVerCommitNode>& commits)
 {
     commits_ = commits;
 }
 
-void MultiVerSyncTaskContext::GetCommit(int index, MultiVerCommitNode &commit) const
+void MultiVerSyncTaskContext::GetCommit(int index, MultiVerCommitNode& commit) const
 {
     commit = commits_[index];
 }
 
-void MultiVerSyncTaskContext::SetCommit(int index, const MultiVerCommitNode &commit)
+void MultiVerSyncTaskContext::SetCommit(int index, const MultiVerCommitNode& commit)
 {
     commits_[index] = commit;
 }
 
-void MultiVerSyncTaskContext::SetEntries(const std::vector<MultiVerKvEntry *> &entries)
+void MultiVerSyncTaskContext::SetEntries(const std::vector<MultiVerKvEntry*>& entries)
 {
     entries_ = entries;
 }
 
 void MultiVerSyncTaskContext::ReleaseEntries(void)
 {
-    for (auto &item : entries_) {
+    for (auto& item : entries_) {
         if (syncInterface_ != nullptr) {
-            static_cast<MultiVerKvDBSyncInterface *>(syncInterface_)->ReleaseKvEntry(item);
+            static_cast<MultiVerKvDBSyncInterface*>(syncInterface_)->ReleaseKvEntry(item);
         }
         item = nullptr;
     }
@@ -156,12 +153,12 @@ void MultiVerSyncTaskContext::ReleaseEntries(void)
     entries_.shrink_to_fit();
 }
 
-void MultiVerSyncTaskContext::GetEntries(std::vector<MultiVerKvEntry *> &entries) const
+void MultiVerSyncTaskContext::GetEntries(std::vector<MultiVerKvEntry*>& entries) const
 {
     entries = entries_;
 }
 
-void MultiVerSyncTaskContext::GetEntry(int index, MultiVerKvEntry *&entry)
+void MultiVerSyncTaskContext::GetEntry(int index, MultiVerKvEntry*& entry)
 {
     entry = entries_[index];
 }
@@ -196,17 +193,17 @@ int MultiVerSyncTaskContext::GetValueSlicesSize() const
     return valueSlicesSize_;
 }
 
-void MultiVerSyncTaskContext::GetValueSliceHashNode(int index, ValueSliceHash &hashNode) const
+void MultiVerSyncTaskContext::GetValueSliceHashNode(int index, ValueSliceHash& hashNode) const
 {
     hashNode = valueSliceHashNodes_[index];
 }
 
-void MultiVerSyncTaskContext::SetValueSliceHashNodes(const std::vector<ValueSliceHash> &valueSliceHashNodes)
+void MultiVerSyncTaskContext::SetValueSliceHashNodes(const std::vector<ValueSliceHash>& valueSliceHashNodes)
 {
     valueSliceHashNodes_ = valueSliceHashNodes;
 }
 
-void MultiVerSyncTaskContext::GetValueSliceHashNodes(std::vector<ValueSliceHash> &valueSliceHashNodes) const
+void MultiVerSyncTaskContext::GetValueSliceHashNodes(std::vector<ValueSliceHash>& valueSliceHashNodes) const
 {
     valueSliceHashNodes = valueSliceHashNodes_;
 }
@@ -231,9 +228,9 @@ void MultiVerSyncTaskContext::Clear()
     syncId_ = 0;
 }
 
-void MultiVerSyncTaskContext::CopyTargetData(const ISyncTarget *target, const TaskParam &taskParam)
+void MultiVerSyncTaskContext::CopyTargetData(const ISyncTarget* target, const TaskParam& taskParam)
 {
     SyncTaskContext::CopyTargetData(target, taskParam);
 }
-}
+} // namespace DistributedDB
 #endif

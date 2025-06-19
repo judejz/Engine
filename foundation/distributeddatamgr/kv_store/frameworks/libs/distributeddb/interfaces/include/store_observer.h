@@ -43,19 +43,9 @@ struct ChangedData {
     ChangeProperties properties;
 };
 
-enum Origin : int32_t {
-    ORIGIN_CLOUD,
-    ORIGIN_LOCAL,
-    ORIGIN_REMOTE,
-    ORIGIN_ALL,
-    ORIGIN_BUTT
-};
+enum Origin : int32_t { ORIGIN_CLOUD, ORIGIN_LOCAL, ORIGIN_REMOTE, ORIGIN_ALL, ORIGIN_BUTT };
 
-enum class CallbackDetailsType : uint32_t {
-    DEFAULT = 0x01,
-    BRIEF = 0x02,
-    DETAILED = DEFAULT | BRIEF
-};
+enum class CallbackDetailsType : uint32_t { DEFAULT = 0x01, BRIEF = 0x02, DETAILED = DEFAULT | BRIEF };
 
 class StoreObserver {
 public:
@@ -64,11 +54,11 @@ public:
     using StoreChangedInfo = std::vector<ChangedData>;
 
     // Data change callback
-    virtual void OnChange(const StoreChangedData &data) {};
+    virtual void OnChange(const StoreChangedData& data) {};
 
-    virtual void OnChange(Origin origin, const std::string &originalId, ChangedData &&data) {};
+    virtual void OnChange(Origin origin, const std::string& originalId, ChangedData&& data) {};
 
-    virtual void OnChange(StoreChangedInfo &&data) {};
+    virtual void OnChange(StoreChangedInfo&& data) {};
 
     virtual uint32_t GetCallbackDetailsType() const
     {

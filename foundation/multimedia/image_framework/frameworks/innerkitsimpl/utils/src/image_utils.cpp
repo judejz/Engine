@@ -66,7 +66,7 @@ constexpr int32_t RGB565_BYTES = 2;
 constexpr int32_t RGB888_BYTES = 3;
 constexpr int32_t ARGB8888_BYTES = 4;
 constexpr int32_t RGBA_F16_BYTES = 8;
-constexpr int32_t NV21_BYTES = 2;  // Each pixel is sorted on 3/2 bytes.
+constexpr int32_t NV21_BYTES = 2; // Each pixel is sorted on 3/2 bytes.
 constexpr uint8_t MOVE_BITS_8 = 8;
 constexpr uint8_t MOVE_BITS_16 = 16;
 constexpr uint8_t MOVE_BITS_24 = 24;
@@ -88,7 +88,7 @@ static const uint8_t NUM_3 = 3;
 static const uint8_t NUM_4 = 4;
 static const string FILE_DIR_IN_THE_SANDBOX = "/data/storage/el2/base/files/";
 
-bool ImageUtils::GetFileSize(const string &pathName, size_t &size)
+bool ImageUtils::GetFileSize(const string& pathName, size_t& size)
 {
     if (pathName.empty()) {
         IMAGE_LOGE("[ImageUtil]input parameter exception.");
@@ -104,7 +104,7 @@ bool ImageUtils::GetFileSize(const string &pathName, size_t &size)
     return true;
 }
 
-bool ImageUtils::GetFileSize(const int fd, size_t &size)
+bool ImageUtils::GetFileSize(const int fd, size_t& size)
 {
     struct stat statbuf;
 
@@ -121,7 +121,7 @@ bool ImageUtils::GetFileSize(const int fd, size_t &size)
     return true;
 }
 
-bool ImageUtils::GetInputStreamSize(istream &inputStream, size_t &size)
+bool ImageUtils::GetInputStreamSize(istream& inputStream, size_t& size)
 {
     if (inputStream.rdbuf() == nullptr) {
         IMAGE_LOGE("[ImageUtil]input parameter exception.");
@@ -134,7 +134,7 @@ bool ImageUtils::GetInputStreamSize(istream &inputStream, size_t &size)
     return true;
 }
 
-int32_t ImageUtils::GetPixelBytes(const PixelFormat &pixelFormat)
+int32_t ImageUtils::GetPixelBytes(const PixelFormat& pixelFormat)
 {
     int pixelBytes = 0;
     switch (pixelFormat) {
@@ -160,7 +160,7 @@ int32_t ImageUtils::GetPixelBytes(const PixelFormat &pixelFormat)
             break;
         case PixelFormat::NV21:
         case PixelFormat::NV12:
-            pixelBytes = NV21_BYTES;  // perl pixel 1.5 Bytes but return int so return 2
+            pixelBytes = NV21_BYTES; // perl pixel 1.5 Bytes but return int so return 2
             break;
         case PixelFormat::ASTC_4x4:
         case PixelFormat::ASTC_6x6:
@@ -172,8 +172,7 @@ int32_t ImageUtils::GetPixelBytes(const PixelFormat &pixelFormat)
             pixelBytes = NV21P010_BYTES;
             break;
         default:
-            IMAGE_LOGE("[ImageUtil]get pixel bytes failed, pixelFormat:%{public}d.",
-                static_cast<int32_t>(pixelFormat));
+            IMAGE_LOGE("[ImageUtil]get pixel bytes failed, pixelFormat:%{public}d.", static_cast<int32_t>(pixelFormat));
             break;
     }
     return pixelBytes;
@@ -190,7 +189,7 @@ uint32_t ImageUtils::RegisterPluginServer()
 #else
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/image" };
 #endif
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     uint32_t result = pluginServer.Register(std::move(pluginPaths));
     if (result != SUCCESS) {
         IMAGE_LOGE("[ImageUtil]failed to register plugin server, ERRNO: %{public}u.", result);
@@ -212,7 +211,7 @@ PluginServer& ImageUtils::GetPluginServer()
     return DelayedRefSingleton<PluginServer>::GetInstance();
 }
 
-bool ImageUtils::PathToRealPath(const string &path, string &realPath)
+bool ImageUtils::PathToRealPath(const string& path, string& realPath)
 {
     if (path.empty()) {
         IMAGE_LOGE("path is empty!");
@@ -246,7 +245,7 @@ bool ImageUtils::FloatCompareZero(float src)
     return fabs(src - 0) < EPSILON;
 }
 
-AlphaType ImageUtils::GetValidAlphaTypeByFormat(const AlphaType &dstType, const PixelFormat &format)
+AlphaType ImageUtils::GetValidAlphaTypeByFormat(const AlphaType& dstType, const PixelFormat& format)
 {
     switch (format) {
         case PixelFormat::RGBA_8888:
@@ -282,17 +281,18 @@ AlphaType ImageUtils::GetValidAlphaTypeByFormat(const AlphaType &dstType, const 
     return dstType;
 }
 
-AllocatorType ImageUtils::GetPixelMapAllocatorType(const Size &size, const PixelFormat &format, bool useDMA)
+AllocatorType ImageUtils::GetPixelMapAllocatorType(const Size& size, const PixelFormat& format, bool useDMA)
 {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-    return useDMA && format == PixelFormat::RGBA_8888 && size.width * size.height >= DMA_SIZE ?
-        AllocatorType::DMA_ALLOC : AllocatorType::SHARE_MEM_ALLOC;
+    return useDMA && format == PixelFormat::RGBA_8888 && size.width * size.height >= DMA_SIZE
+               ? AllocatorType::DMA_ALLOC
+               : AllocatorType::SHARE_MEM_ALLOC;
 #else
     return AllocatorType::HEAP_ALLOC;
 #endif
 }
 
-bool ImageUtils::IsValidImageInfo(const ImageInfo &info)
+bool ImageUtils::IsValidImageInfo(const ImageInfo& info)
 {
     if (info.size.width <= 0 || info.size.height <= 0 || info.size.width > MAX_DIMENSION ||
         info.size.height > MAX_DIMENSION) {
@@ -345,9 +345,9 @@ static void ReversePixels(uint8_t* srcPixels, uint8_t* dstPixels, uint32_t byteC
         IMAGE_LOGE("Pixel count must multiple of 4.");
         return;
     }
-    uint8_t *src = srcPixels;
-    uint8_t *dst = dstPixels;
-    for (uint32_t i = NUM_0 ; i < byteCount; i += NUM_4) {
+    uint8_t* src = srcPixels;
+    uint8_t* dst = dstPixels;
+    for (uint32_t i = NUM_0; i < byteCount; i += NUM_4) {
         // 0-B 1-G 2-R 3-A
         dst[NUM_0] = src[NUM_3];
         dst[NUM_1] = src[NUM_2];
@@ -375,7 +375,7 @@ int32_t ImageUtils::SurfaceBuffer_Reference(void* buffer)
         IMAGE_LOGE("parameter error, please check input parameter");
         return ERR_SURFACEBUFFER_REFERENCE_FAILED;
     }
-    OHOS::RefBase *ref = reinterpret_cast<OHOS::RefBase *>(buffer);
+    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(buffer);
     ref->IncStrongRef(ref);
     return SUCCESS;
 }
@@ -386,7 +386,7 @@ int32_t ImageUtils::SurfaceBuffer_Unreference(void* buffer)
         IMAGE_LOGE("parameter error, please check input parameter");
         return ERR_SURFACEBUFFER_UNREFERENCE_FAILED;
     }
-    OHOS::RefBase *ref = reinterpret_cast<OHOS::RefBase *>(buffer);
+    OHOS::RefBase* ref = reinterpret_cast<OHOS::RefBase*>(buffer);
     ref->DecStrongRef(ref);
     return SUCCESS;
 }
@@ -395,7 +395,7 @@ void ImageUtils::DumpPixelMap(PixelMap* pixelMap, std::string customFileName, ui
 {
     IMAGE_LOGI("ImageUtils::DumpPixelMap start");
     std::string fileName = FILE_DIR_IN_THE_SANDBOX + GetLocalTime() + customFileName + std::to_string(imageId) +
-        GetPixelMapName(pixelMap) + ".dat";
+                           GetPixelMapName(pixelMap) + ".dat";
     int32_t totalSize = pixelMap->GetRowStride() * pixelMap->GetHeight();
     if (pixelMap->GetPixelFormat() == PixelFormat::NV12 || pixelMap->GetPixelFormat() == PixelFormat::NV21) {
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
@@ -437,14 +437,14 @@ void ImageUtils::DumpPixelMapBeforeEncode(PixelMap& pixelMap)
     DumpPixelMap(&pixelMap, "_beforeEncode");
 }
 
-void ImageUtils::DumpDataIfDumpEnabled(const char* data, const size_t& totalSize,
-    const std::string& fileSuffix, uint64_t imageId)
+void ImageUtils::DumpDataIfDumpEnabled(
+    const char* data, const size_t& totalSize, const std::string& fileSuffix, uint64_t imageId)
 {
     if (!ImageSystemProperties::GetDumpImageEnabled()) {
         return;
     }
     std::string fileName = FILE_DIR_IN_THE_SANDBOX + GetLocalTime() + "_imageId" + std::to_string(imageId) +
-        "_data_total" + std::to_string(totalSize) + "." + fileSuffix;
+                           "_data_total" + std::to_string(totalSize) + "." + fileSuffix;
     if (SUCCESS != SaveDataToFile(fileName, data, totalSize)) {
         IMAGE_LOGI("ImageUtils::DumpDataIfDumpEnabled failed");
         return;
@@ -473,7 +473,7 @@ std::string ImageUtils::GetCurrentProcessName()
         oss << cmdlineFile.rdbuf();
         cmdlineFile.close();
 
-        //Extrace process name from the command line
+        // Extrace process name from the command line
         std::string cmdline = oss.str();
         size_t pos = cmdline.find_first_of('\0');
         if (pos != std::string::npos) {
@@ -519,41 +519,33 @@ std::string ImageUtils::GetPixelMapName(PixelMap* pixelMap)
         return "";
     }
 #ifdef IOS_PLATFORM
-    std::string pixelMapStr = "_pixelMap_w" + std::to_string(pixelMap->GetWidth()) +
-        "_h" + std::to_string(pixelMap->GetHeight()) +
-        "_rowStride" + std::to_string(pixelMap->GetRowStride()) +
-        "_pixelFormat" + std::to_string((int32_t)pixelMap->GetPixelFormat()) +
-        "_total" + std::to_string(pixelMap->GetRowStride() * pixelMap->GetHeight()) +
-        "_pid" + std::to_string(getpid()) +
-        "_tid" + std::to_string(syscall(SYS_thread_selfid)) +
-        "_uniqueId" + std::to_string(pixelMap->GetUniqueId());
+    std::string pixelMapStr =
+        "_pixelMap_w" + std::to_string(pixelMap->GetWidth()) + "_h" + std::to_string(pixelMap->GetHeight()) +
+        "_rowStride" + std::to_string(pixelMap->GetRowStride()) + "_pixelFormat" +
+        std::to_string((int32_t)pixelMap->GetPixelFormat()) + "_total" +
+        std::to_string(pixelMap->GetRowStride() * pixelMap->GetHeight()) + "_pid" + std::to_string(getpid()) + "_tid" +
+        std::to_string(syscall(SYS_thread_selfid)) + "_uniqueId" + std::to_string(pixelMap->GetUniqueId());
 #else
     std::string yuvInfoStr = "";
     if (pixelMap->GetPixelFormat() == PixelFormat::NV12 || pixelMap->GetPixelFormat() == PixelFormat::NV21) {
         YUVDataInfo yuvInfo;
         pixelMap->GetImageYUVInfo(yuvInfo);
-        yuvInfoStr += "_yWidth" + std::to_string(yuvInfo.yWidth) +
-            "_yHeight" + std::to_string(yuvInfo.yHeight) +
-            "_yStride" + std::to_string(yuvInfo.yStride) +
-            "_yOffset" + std::to_string(yuvInfo.yOffset) +
-            "_uvWidth" + std::to_string(yuvInfo.uvWidth) +
-            "_uvHeight" + std::to_string(yuvInfo.uvHeight) +
-            "_uvStride" + std::to_string(yuvInfo.uvStride) +
-            "_uvOffset" + std::to_string(yuvInfo.uvOffset);
+        yuvInfoStr += "_yWidth" + std::to_string(yuvInfo.yWidth) + "_yHeight" + std::to_string(yuvInfo.yHeight) +
+                      "_yStride" + std::to_string(yuvInfo.yStride) + "_yOffset" + std::to_string(yuvInfo.yOffset) +
+                      "_uvWidth" + std::to_string(yuvInfo.uvWidth) + "_uvHeight" + std::to_string(yuvInfo.uvHeight) +
+                      "_uvStride" + std::to_string(yuvInfo.uvStride) + "_uvOffset" + std::to_string(yuvInfo.uvOffset);
     }
-    std::string pixelMapStr = "_pixelMap_w" + std::to_string(pixelMap->GetWidth()) +
-        "_h" + std::to_string(pixelMap->GetHeight()) +
-        "_rowStride" + std::to_string(pixelMap->GetRowStride()) +
-        "_pixelFormat" + std::to_string((int32_t)pixelMap->GetPixelFormat()) +
-        "_total" + std::to_string(pixelMap->GetRowStride() * pixelMap->GetHeight()) +
-        "_pid" + std::to_string(getpid()) +
-        "_tid" + std::to_string(gettid()) +
-        "_uniqueId" + std::to_string(pixelMap->GetUniqueId());
+    std::string pixelMapStr =
+        "_pixelMap_w" + std::to_string(pixelMap->GetWidth()) + "_h" + std::to_string(pixelMap->GetHeight()) +
+        "_rowStride" + std::to_string(pixelMap->GetRowStride()) + "_pixelFormat" +
+        std::to_string((int32_t)pixelMap->GetPixelFormat()) + "_total" +
+        std::to_string(pixelMap->GetRowStride() * pixelMap->GetHeight()) + "_pid" + std::to_string(getpid()) + "_tid" +
+        std::to_string(gettid()) + "_uniqueId" + std::to_string(pixelMap->GetUniqueId());
 #endif
     return pixelMapStr;
 }
 
- // BytesToUint16 function will modify the offset value.
+// BytesToUint16 function will modify the offset value.
 uint16_t ImageUtils::BytesToUint16(uint8_t* bytes, uint32_t& offset, bool isBigEndian)
 {
     uint16_t data = 0;
@@ -578,10 +570,10 @@ uint32_t ImageUtils::BytesToUint32(uint8_t* bytes, uint32_t& offset, bool isBigE
     }
     if (isBigEndian) {
         data = (bytes[offset] << MOVE_BITS_24) | (bytes[offset + NUM_1] << MOVE_BITS_16) |
-                (bytes[offset + NUM_2] << MOVE_BITS_8) | (bytes[offset + NUM_3]);
+               (bytes[offset + NUM_2] << MOVE_BITS_8) | (bytes[offset + NUM_3]);
     } else {
         data = (bytes[offset + NUM_3] << MOVE_BITS_24) | (bytes[offset + NUM_2] << MOVE_BITS_16) |
-                (bytes[offset + NUM_1] << MOVE_BITS_8) | bytes[offset];
+               (bytes[offset + NUM_1] << MOVE_BITS_8) | bytes[offset];
     }
     offset += NUM_4;
     return data;
@@ -596,10 +588,10 @@ int32_t ImageUtils::BytesToInt32(uint8_t* bytes, uint32_t& offset, bool isBigEnd
     }
     if (isBigEndian) {
         data = (bytes[offset] << MOVE_BITS_24) | (bytes[offset + NUM_1] << MOVE_BITS_16) |
-                (bytes[offset + NUM_2] << MOVE_BITS_8) | (bytes[offset + NUM_3]);
+               (bytes[offset + NUM_2] << MOVE_BITS_8) | (bytes[offset + NUM_3]);
     } else {
         data = (bytes[offset + NUM_3] << MOVE_BITS_24) | (bytes[offset + NUM_2] << MOVE_BITS_16) |
-                (bytes[offset + NUM_1] << MOVE_BITS_8) | bytes[offset];
+               (bytes[offset + NUM_1] << MOVE_BITS_8) | bytes[offset];
     }
     offset += NUM_4;
     return data;
@@ -719,13 +711,14 @@ size_t ImageUtils::GetAstcBytesCount(const ImageInfo& imageInfo)
             blockHeight = ASTC_8X8_BLOCK;
             break;
         default:
-            IMAGE_LOGE("ImageUtils GetAstcBytesCount failed, format is not supported %{public}d",
-                imageInfo.pixelFormat);
+            IMAGE_LOGE(
+                "ImageUtils GetAstcBytesCount failed, format is not supported %{public}d", imageInfo.pixelFormat);
             return 0;
     }
     if ((blockWidth >= ASTC_4X4_BLOCK) && (blockHeight >= ASTC_4X4_BLOCK)) {
         astcBytesCount = ((imageInfo.size.width + blockWidth - 1) / blockWidth) *
-            ((imageInfo.size.height + blockHeight - 1) / blockHeight) * ASTC_BLOCK_SIZE + ASTC_HEADER_SIZE;
+                             ((imageInfo.size.height + blockHeight - 1) / blockHeight) * ASTC_BLOCK_SIZE +
+                         ASTC_HEADER_SIZE;
     }
     return astcBytesCount;
 }

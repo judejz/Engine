@@ -47,22 +47,22 @@ public:
     int32_t Stop();
 
 protected:
-    const char *inpDir720 = "/data/test/media/1280_720_nv.yuv";
-    const char *inpDir720Array[16] = {"/data/test/media/1280_720_nv.yuv",    "/data/test/media/1280_720_nv_1.yuv",
-                                      "/data/test/media/1280_720_nv_2.yuv",  "/data/test/media/1280_720_nv_3.yuv",
-                                      "/data/test/media/1280_720_nv_7.yuv",  "/data/test/media/1280_720_nv_10.yuv",
-                                      "/data/test/media/1280_720_nv_13.yuv", "/data/test/media/1280_720_nv_4.yuv",
-                                      "/data/test/media/1280_720_nv_8.yuv",  "/data/test/media/1280_720_nv_11.yuv",
-                                      "/data/test/media/1280_720_nv_14.yuv", "/data/test/media/1280_720_nv_5.yuv",
-                                      "/data/test/media/1280_720_nv_9.yuv",  "/data/test/media/1280_720_nv_12.yuv",
-                                      "/data/test/media/1280_720_nv_15.yuv", "/data/test/media/1280_720_nv_6.yuv"};
+    const char* inpDir720 = "/data/test/media/1280_720_nv.yuv";
+    const char* inpDir720Array[16] = { "/data/test/media/1280_720_nv.yuv", "/data/test/media/1280_720_nv_1.yuv",
+        "/data/test/media/1280_720_nv_2.yuv", "/data/test/media/1280_720_nv_3.yuv",
+        "/data/test/media/1280_720_nv_7.yuv", "/data/test/media/1280_720_nv_10.yuv",
+        "/data/test/media/1280_720_nv_13.yuv", "/data/test/media/1280_720_nv_4.yuv",
+        "/data/test/media/1280_720_nv_8.yuv", "/data/test/media/1280_720_nv_11.yuv",
+        "/data/test/media/1280_720_nv_14.yuv", "/data/test/media/1280_720_nv_5.yuv",
+        "/data/test/media/1280_720_nv_9.yuv", "/data/test/media/1280_720_nv_12.yuv",
+        "/data/test/media/1280_720_nv_15.yuv", "/data/test/media/1280_720_nv_6.yuv" };
     bool createCodecSuccess_ = false;
 };
 } // namespace Media
 } // namespace OHOS
 namespace {
-OH_AVCapability *cap = nullptr;
-OH_AVCapability *cap_hevc = nullptr;
+OH_AVCapability* cap = nullptr;
+OH_AVCapability* cap_hevc = nullptr;
 string g_codecNameAvc;
 string g_codecNameHEVC;
 } // namespace
@@ -112,7 +112,7 @@ HWTEST_F(HwEncReliNdkTest, VIDEO_HWENC_RELI_WHILE_0100, TestSize.Level3)
 HWTEST_F(HwEncReliNdkTest, VIDEO_HWENC_RELI_WHILE_0200, TestSize.Level3)
 {
     for (int i = 0; i < 16; i++) {
-        VEncAPI11Sample *vEncSample = new VEncAPI11Sample();
+        VEncAPI11Sample* vEncSample = new VEncAPI11Sample();
         vEncSample->INP_DIR = inpDir720Array[i];
         vEncSample->DEFAULT_WIDTH = 1280;
         vEncSample->DEFAULT_HEIGHT = 720;
@@ -191,7 +191,7 @@ HWTEST_F(HwEncReliNdkTest, VIDEO_HWENC_RELI_WHILE_0010, TestSize.Level3)
     int loop = 0;
     while (loop < 1) {
         loop++;
-        cout << "loop: "<<loop<<endl;
+        cout << "loop: " << loop << endl;
         vector<shared_ptr<VEncAPI11Sample>> encVec;
         for (int i = 0; i < 16; i++) {
             char file[256] = {};
@@ -205,7 +205,7 @@ HWTEST_F(HwEncReliNdkTest, VIDEO_HWENC_RELI_WHILE_0010, TestSize.Level3)
             vEncSample->TEMPORAL_CONFIG = true;
             ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecNameHEVC.c_str()));
             ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
-            ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder_Temporal(i+2));
+            ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder_Temporal(i + 2));
             ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
             vEncSample->WaitForEOS();
             ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
@@ -214,7 +214,7 @@ HWTEST_F(HwEncReliNdkTest, VIDEO_HWENC_RELI_WHILE_0010, TestSize.Level3)
             vEncSample->TEMPORAL_CONFIG = false;
 
             ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
-            ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder_Temporal(i+2));
+            ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder_Temporal(i + 2));
             ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
             vEncSample->WaitForEOS();
             ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
@@ -237,7 +237,7 @@ HWTEST_F(HwEncReliNdkTest, VIDEO_HWENC_RELI_WHILE_0020, TestSize.Level3)
     int loop = 0;
     while (loop < 1) {
         loop++;
-        cout << "loop: "<<loop<<endl;
+        cout << "loop: " << loop << endl;
         vector<shared_ptr<VEncAPI11Sample>> encVec;
         for (int i = 0; i < 16; i++) {
             char file[256] = {};
@@ -251,7 +251,7 @@ HWTEST_F(HwEncReliNdkTest, VIDEO_HWENC_RELI_WHILE_0020, TestSize.Level3)
             vEncSample->TEMPORAL_CONFIG = true;
             ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecNameHEVC.c_str()));
             ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
-            ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder_Temporal(i+2));
+            ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder_Temporal(i + 2));
             ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
             vEncSample->WaitForEOS();
             ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
@@ -279,11 +279,11 @@ HWTEST_F(HwEncReliNdkTest, VIDEO_HWENC_RELI_WHILE_0020, TestSize.Level3)
  */
 HWTEST_F(HwEncReliNdkTest, VIDEO_HWENC_RELI_WHILE_0030, TestSize.Level3)
 {
-    int len =256;
+    int len = 256;
     int loop = 0;
     while (loop < 1) {
         loop++;
-        cout << "loop: "<<loop<<endl;
+        cout << "loop: " << loop << endl;
         vector<shared_ptr<VEncAPI11Sample>> encVec;
         for (int i = 0; i < 16; i++) {
             char file[256] = {};
@@ -317,11 +317,11 @@ HWTEST_F(HwEncReliNdkTest, VIDEO_HWENC_RELI_WHILE_0030, TestSize.Level3)
  */
 HWTEST_F(HwEncReliNdkTest, VIDEO_HWENC_RELI_WHILE_0040, TestSize.Level3)
 {
-    int len =256;
+    int len = 256;
     int loop = 0;
     while (loop < 10) {
         loop++;
-        cout << "loop: "<<loop<<endl;
+        cout << "loop: " << loop << endl;
         vector<shared_ptr<VEncAPI11Sample>> encVec;
         for (int i = 0; i < 16; i++) {
             char file[256] = {};
@@ -364,7 +364,7 @@ HWTEST_F(HwEncReliNdkTest, RESET_BITRATE_RELI_001, TestSize.Level3)
             vEncSample->DEFAULT_WIDTH = 1280;
             vEncSample->DEFAULT_HEIGHT = 720;
             vEncSample->DEFAULT_FRAME_RATE = 30;
-            vEncSample->enableAutoSwitchParam =  true;
+            vEncSample->enableAutoSwitchParam = true;
             vEncSample->needResetBitrate = true;
             vEncSample->OUT_DIR = "/data/test/media/1280_720_buffer.h264";
             ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecNameAvc.c_str()));

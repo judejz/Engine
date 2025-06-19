@@ -125,7 +125,7 @@ public:
     }
 
     TextDirection GetNonAutoLayoutDirection() const;
-    
+
     RefPtr<GeometryTransition> GetGeometryTransition() const
     {
         return geometryTransition_.Upgrade();
@@ -153,14 +153,15 @@ public:
         pixelRoundFlag_ = value;
     }
 
-    uint8_t GetPixelRound() const {
+    uint8_t GetPixelRound() const
+    {
         return pixelRoundFlag_;
     }
 
     void UpdateLayoutDirection(TextDirection value);
 
-    void UpdateGeometryTransition(const std::string& id,
-        bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
+    void UpdateGeometryTransition(
+        const std::string& id, bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
 
     void ResetGeometryTransition();
 
@@ -424,7 +425,7 @@ private:
 
     bool usingPosition_ = true;
 
-    uint8_t pixelRoundFlag_  = 0;
+    uint8_t pixelRoundFlag_ = 0;
 
     bool isOverlayNode_ = false;
     Dimension overlayOffsetX_;

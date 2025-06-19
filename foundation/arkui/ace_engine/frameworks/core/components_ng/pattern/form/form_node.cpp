@@ -43,8 +43,8 @@ const std::unordered_map<TouchType, int32_t> TOUCH_TYPE_MAP = {
     { TouchType::PULL_OUT_WINDOW, MMI::PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW },
 };
 
-std::shared_ptr<MMI::PointerEvent> ConvertPointerEvent(const OffsetF offsetF, const TouchEvent& point,
-    const WeakPtr<FrameNode>& node)
+std::shared_ptr<MMI::PointerEvent> ConvertPointerEvent(
+    const OffsetF offsetF, const TouchEvent& point, const WeakPtr<FrameNode>& node)
 {
     std::shared_ptr<MMI::PointerEvent> pointerEvent = MMI::PointerEvent::Create();
     if (pointerEvent == nullptr) {
@@ -83,7 +83,7 @@ std::shared_ptr<MMI::PointerEvent> ConvertPointerEvent(const OffsetF offsetF, co
 
 class FormAccessibilityChildTreeCallback : public AccessibilityChildTreeCallback {
 public:
-    FormAccessibilityChildTreeCallback(const WeakPtr<FormNode> &weakFormNode, int64_t accessibilityId)
+    FormAccessibilityChildTreeCallback(const WeakPtr<FormNode>& weakFormNode, int64_t accessibilityId)
         : AccessibilityChildTreeCallback(accessibilityId), weakFormNode_(weakFormNode)
     {}
 
@@ -145,11 +145,12 @@ public:
         }
         isReg_ = false;
     }
+
 private:
     bool isReg_ = false;
     WeakPtr<FormNode> weakFormNode_;
 };
-}
+} // namespace
 
 FormNode::~FormNode()
 {
@@ -204,8 +205,7 @@ HitTestResult FormNode::TouchTest(const PointF& globalPoint, const PointF& paren
     return testResult;
 }
 
-void FormNode::DispatchPointerEvent(const TouchEvent& touchEvent,
-    SerializedGesture& serializedGesture)
+void FormNode::DispatchPointerEvent(const TouchEvent& touchEvent, SerializedGesture& serializedGesture)
 {
     auto pattern = GetPattern<FormPattern>();
     CHECK_NULL_VOID(pattern);
@@ -266,10 +266,9 @@ void FormNode::InitializeFormAccessibility()
     CHECK_NULL_VOID(pipeline);
     auto accessibilityManager = pipeline->GetAccessibilityManager();
     CHECK_NULL_VOID(accessibilityManager);
-    accessibilityChildTreeCallback_ = std::make_shared<FormAccessibilityChildTreeCallback>(
-        WeakClaim(this), GetAccessibilityId());
+    accessibilityChildTreeCallback_ =
+        std::make_shared<FormAccessibilityChildTreeCallback>(WeakClaim(this), GetAccessibilityId());
     accessibilityManager->RegisterAccessibilityChildTreeCallback(GetAccessibilityId(), accessibilityChildTreeCallback_);
-
 }
 
 void FormNode::NotifyAccessibilityChildTreeRegister()

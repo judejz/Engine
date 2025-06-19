@@ -116,15 +116,12 @@ std::shared_ptr<Typeface> SkiaTypeface::MakeClone(const FontArguments& args) con
 
     SkFontArguments::VariationPosition pos;
     pos.coordinates = reinterpret_cast<const SkFontArguments::VariationPosition::Coordinate*>(
-        args.GetVariationDesignPosition().coordinates
-    );
+        args.GetVariationDesignPosition().coordinates);
     pos.coordinateCount = args.GetVariationDesignPosition().coordinateCount;
     skArgs.setVariationDesignPosition(pos);
 
     SkFontArguments::Palette pal;
-    pal.overrides = reinterpret_cast<const SkFontArguments::Palette::Override*>(
-        args.GetPalette().overrides
-    );
+    pal.overrides = reinterpret_cast<const SkFontArguments::Palette::Override*>(args.GetPalette().overrides);
     pal.index = args.GetPalette().index;
     pal.overrideCount = args.GetPalette().overrideCount;
     skArgs.setPalette(pal);

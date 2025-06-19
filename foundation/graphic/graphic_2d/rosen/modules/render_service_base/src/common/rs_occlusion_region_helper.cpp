@@ -18,12 +18,12 @@ namespace OHOS {
 namespace Rosen {
 namespace Occlusion {
 
-void Assembler::Insert(const Rect&r)
+void Assembler::Insert(const Rect& r)
 {
     if (rectsRow_.size() > 0) {
-        if (cur_->top_ != r.top_) {                 // current rect r is not in same row of current span
-            FlushVerticalSpan();                    // current span will be cleared
-        } else if (cur_->right_ == r.left_) {      // merge rect in horizon (X) direction
+        if (cur_->top_ != r.top_) {           // current rect r is not in same row of current span
+            FlushVerticalSpan();              // current span will be cleared
+        } else if (cur_->right_ == r.left_) { // merge rect in horizon (X) direction
             cur_->right_ = r.right_;
             return;
         }
@@ -60,8 +60,7 @@ bool Assembler::CurrentSpanCanMerge() const
         }
         merge = true;
         while (lastRowPtr != end_) {
-            if ((curRowPtr->left_ != lastRowPtr->left_) ||
-                (curRowPtr->right_ != lastRowPtr->right_)) {
+            if ((curRowPtr->left_ != lastRowPtr->left_) || (curRowPtr->right_ != lastRowPtr->right_)) {
                 merge = false;
                 break;
             }
@@ -93,8 +92,7 @@ Assembler::~Assembler()
     }
 }
 
-inline RectType Looper::GetEdgeRelation(int &head, int &tail,
-    bool &moreLhs, bool &moreRhs)
+inline RectType Looper::GetEdgeRelation(int& head, int& tail, bool& moreLhs, bool& moreRhs)
 {
     RectType relationship;
     moreLhs = false;
@@ -134,7 +132,7 @@ inline RectType Looper::GetEdgeRelation(int &head, int &tail,
     return relationship;
 }
 
-RectType OuterLooper::NextScanline(int &curTop, int &curBottom)
+RectType OuterLooper::NextScanline(int& curTop, int& curBottom)
 {
     bool moreLhs;
     bool moreRhs;
@@ -154,7 +152,7 @@ inline void OuterLooper::MoveScanline(bool moreLhs, bool moreRhs)
     return;
 }
 
-void OuterLooper::MoveScanline(RectsPtr &r, int &top, int &bottom)
+void OuterLooper::MoveScanline(RectsPtr& r, int& top, int& bottom)
 {
     auto rect = r.rects_;
     auto count = r.count_;
@@ -204,7 +202,7 @@ void InnerLooper::Init(RectType relationship)
     }
 }
 
-RectType InnerLooper::NextRect(int &curLeft, int &curRight)
+RectType InnerLooper::NextRect(int& curLeft, int& curRight)
 {
     bool moreLhs;
     bool moreRhs;
@@ -224,7 +222,7 @@ inline void InnerLooper::MoveRect(bool moreLhs, bool moreRhs)
     return;
 }
 
-void InnerLooper::MoveRect(RectsPtr &r, int &left, int &right)
+void InnerLooper::MoveRect(RectsPtr& r, int& left, int& right)
 {
     if (r.count_) {
         int curTop = r.rects_->top_;

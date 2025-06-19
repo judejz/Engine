@@ -86,5 +86,5 @@ int Filter::GetMaxOutputNumber()
 {
     return nextPtrMax_;
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

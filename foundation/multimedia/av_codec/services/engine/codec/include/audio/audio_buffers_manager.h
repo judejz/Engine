@@ -29,20 +29,20 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AudioBuffersManager : public NoCopyable {
 public:
-    AudioBuffersManager(const uint32_t bufferSize, const std::string_view &name, const uint16_t count,
-                        const uint32_t metaSize = 0);
+    AudioBuffersManager(
+        const uint32_t bufferSize, const std::string_view& name, const uint16_t count, const uint32_t metaSize = 0);
 
     ~AudioBuffersManager();
 
-    std::shared_ptr<AudioBufferInfo> getMemory(const uint32_t &index) const noexcept;
+    std::shared_ptr<AudioBufferInfo> getMemory(const uint32_t& index) const noexcept;
 
-    bool ReleaseBuffer(const uint32_t &index);
+    bool ReleaseBuffer(const uint32_t& index);
 
-    bool SetBufferBusy(const uint32_t &index);
+    bool SetBufferBusy(const uint32_t& index);
 
-    bool RequestNewBuffer(uint32_t &index, std::shared_ptr<AudioBufferInfo> &buffer);
+    bool RequestNewBuffer(uint32_t& index, std::shared_ptr<AudioBufferInfo>& buffer);
 
-    bool RequestAvailableIndex(uint32_t &index);
+    bool RequestAvailableIndex(uint32_t& index);
 
     void ReleaseAll();
 

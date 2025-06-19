@@ -108,8 +108,8 @@ bool RSModifierManager::Animate(int64_t time, int64_t vsyncPeriod)
             OnAnimationFinished(animation);
         } else {
             hasRunningAnimation = animation->IsRunning() || hasRunningAnimation;
-            rateDecider_.AddDecisionElement(animation->GetPropertyId(),
-                animation->GetAnimateVelocity(), animation->GetFrameRateRange());
+            rateDecider_.AddDecisionElement(
+                animation->GetPropertyId(), animation->GetAnimateVelocity(), animation->GetFrameRateRange());
         }
         return isFinished;
     });
@@ -161,8 +161,7 @@ void RSModifierManager::OnAnimationFinished(const std::shared_ptr<RSRenderAnimat
     AnimationId animationId = animation->GetAnimationId();
     displaySyncs_.erase(animationId);
 
-    RSAnimationTraceUtils::GetInstance().addAnimationFinishTrace(
-        "Animation Send Finish", targetId, animationId, false);
+    RSAnimationTraceUtils::GetInstance().addAnimationFinishTrace("Animation Send Finish", targetId, animationId, false);
     std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCallback>(targetId, animationId, FINISHED);
     RSMessageProcessor::Instance().AddUIMessage(ExtractPid(animationId), command);
 

@@ -28,21 +28,23 @@ namespace NetManagerStandard {
 class INetConnCallback : public IRemoteBroker {
 public:
     virtual ~INetConnCallback() = default;
+
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetConnCallback");
 
 public:
-    virtual int32_t NetAvailable(sptr<NetHandle> &netHandle) = 0;
-    virtual int32_t NetCapabilitiesChange(sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap) = 0;
-    virtual int32_t NetConnectionPropertiesChange(sptr<NetHandle> &netHandle, const sptr<NetLinkInfo> &info) = 0;
-    virtual int32_t NetLost(sptr<NetHandle> &netHandle) = 0;
+    virtual int32_t NetAvailable(sptr<NetHandle>& netHandle) = 0;
+    virtual int32_t NetCapabilitiesChange(sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap) = 0;
+    virtual int32_t NetConnectionPropertiesChange(sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info) = 0;
+    virtual int32_t NetLost(sptr<NetHandle>& netHandle) = 0;
     virtual int32_t NetUnavailable() = 0;
-    virtual int32_t NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked) = 0;
+    virtual int32_t NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked) = 0;
 };
 
 class IPreAirplaneCallback : public IRemoteBroker {
 public:
     virtual ~IPreAirplaneCallback() = default;
+
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.IPreAirplaneCallback");
 

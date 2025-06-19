@@ -48,11 +48,11 @@ void AudioBalanceUnitTest::TearDown(void)
 }
 
 /**
-* @tc.name  : Test SetAudioMonoState API
-* @tc.type  : FUNC
-* @tc.number: SetAudioMonoState_001
-* @tc.desc  : Test SetAudioMonoState interface. Set audio mono state to true
-*/
+ * @tc.name  : Test SetAudioMonoState API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioMonoState_001
+ * @tc.desc  : Test SetAudioMonoState interface. Set audio mono state to true
+ */
 HWTEST(AudioBalanceUnitTest, SetAudioMonoState_001, TestSize.Level1)
 {
     bool audioMonoState = true;
@@ -60,11 +60,11 @@ HWTEST(AudioBalanceUnitTest, SetAudioMonoState_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetAudioMonoState API
-* @tc.type  : FUNC
-* @tc.number: SetAudioMonoState_002
-* @tc.desc  : Test SetAudioMonoState interface. Set audio mono state to false
-*/
+ * @tc.name  : Test SetAudioMonoState API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioMonoState_002
+ * @tc.desc  : Test SetAudioMonoState interface. Set audio mono state to false
+ */
 HWTEST(AudioBalanceUnitTest, SetAudioMonoState_002, TestSize.Level1)
 {
     bool audioMonoState = false;
@@ -72,11 +72,11 @@ HWTEST(AudioBalanceUnitTest, SetAudioMonoState_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetAudioBalanceValue API
-* @tc.type  : FUNC
-* @tc.number: SetAudioBalanceValue_001
-* @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to -1.0f
-*/
+ * @tc.name  : Test SetAudioBalanceValue API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioBalanceValue_001
+ * @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to -1.0f
+ */
 HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_001, TestSize.Level1)
 {
     float audioBalanceValue = -1.0f;
@@ -84,11 +84,11 @@ HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetAudioBalanceValue API
-* @tc.type  : FUNC
-* @tc.number: SetAudioBalanceValue_002
-* @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to -0.5f
-*/
+ * @tc.name  : Test SetAudioBalanceValue API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioBalanceValue_002
+ * @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to -0.5f
+ */
 HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_002, TestSize.Level1)
 {
     float audioBalanceValue = -0.5f;
@@ -96,11 +96,11 @@ HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetAudioBalanceValue API
-* @tc.type  : FUNC
-* @tc.number: SetAudioBalanceValue_003
-* @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to 0.5f
-*/
+ * @tc.name  : Test SetAudioBalanceValue API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioBalanceValue_003
+ * @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to 0.5f
+ */
 HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_003, TestSize.Level1)
 {
     float audioBalanceValue = 0.5f;
@@ -108,11 +108,11 @@ HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_003, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetAudioBalanceValue API
-* @tc.type  : FUNC
-* @tc.number: SetAudioBalanceValue_004
-* @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to 1.0f
-*/
+ * @tc.name  : Test SetAudioBalanceValue API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioBalanceValue_004
+ * @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to 1.0f
+ */
 HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_004, TestSize.Level1)
 {
     float audioBalanceValue = 1.0f;
@@ -120,11 +120,11 @@ HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_004, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetAudioBalanceValue API
-* @tc.type  : FUNC
-* @tc.number: SetAudioBalanceValue_005
-* @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to 0.0f
-*/
+ * @tc.name  : Test SetAudioBalanceValue API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioBalanceValue_005
+ * @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to 0.0f
+ */
 HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_005, TestSize.Level1)
 {
     float audioBalanceValue = 0.0f;

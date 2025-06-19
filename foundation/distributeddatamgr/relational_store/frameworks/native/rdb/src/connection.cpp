@@ -21,7 +21,7 @@ namespace OHOS::NativeRdb {
 static Connection::Creator g_creators[DB_BUTT] = { nullptr, nullptr };
 static Connection::Repairer g_repairers[DB_BUTT] = { nullptr, nullptr };
 static Connection::Deleter g_fileDeleter[DB_BUTT] = { nullptr, nullptr };
-std::pair<int, std::shared_ptr<Connection>> Connection::Create(const RdbStoreConfig &config, bool isWriter)
+std::pair<int, std::shared_ptr<Connection>> Connection::Create(const RdbStoreConfig& config, bool isWriter)
 {
     auto dbType = config.GetDBType();
     if (dbType < static_cast<int32_t>(DB_SQLITE) || dbType >= static_cast<int32_t>(DB_BUTT)) {
@@ -36,7 +36,7 @@ std::pair<int, std::shared_ptr<Connection>> Connection::Create(const RdbStoreCon
     return creator(config, isWriter);
 }
 
-int32_t Connection::Repair(const RdbStoreConfig &config)
+int32_t Connection::Repair(const RdbStoreConfig& config)
 {
     auto dbType = config.GetDBType();
     if (dbType < static_cast<int32_t>(DB_SQLITE) || dbType >= static_cast<int32_t>(DB_BUTT)) {
@@ -51,7 +51,7 @@ int32_t Connection::Repair(const RdbStoreConfig &config)
     return repairer(config);
 }
 
-int32_t Connection::Delete(const RdbStoreConfig &config)
+int32_t Connection::Delete(const RdbStoreConfig& config)
 {
     auto dbType = config.GetDBType();
     if (dbType < static_cast<int32_t>(DB_SQLITE) || dbType >= static_cast<int32_t>(DB_BUTT)) {
@@ -62,7 +62,7 @@ int32_t Connection::Delete(const RdbStoreConfig &config)
     if (deleter == nullptr) {
         return E_NOT_SUPPORT;
     }
-    
+
     return deleter(config);
 }
 
@@ -75,7 +75,7 @@ int32_t Connection::RegisterCreator(int32_t dbType, Creator creator)
     if (g_creators[dbType] != nullptr) {
         return E_OK;
     }
-    
+
     g_creators[dbType] = creator;
     return E_OK;
 }

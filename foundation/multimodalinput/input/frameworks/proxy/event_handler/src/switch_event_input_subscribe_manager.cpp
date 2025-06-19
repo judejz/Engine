@@ -90,8 +90,8 @@ int32_t SwitchEventInputSubscribeManager::UnsubscribeSwitchEvent(int32_t subscri
     return RET_ERR;
 }
 
-int32_t SwitchEventInputSubscribeManager::OnSubscribeSwitchEventCallback(std::shared_ptr<SwitchEvent> event,
-    int32_t subscribeId)
+int32_t SwitchEventInputSubscribeManager::OnSubscribeSwitchEventCallback(
+    std::shared_ptr<SwitchEvent> event, int32_t subscribeId)
 {
     CHK_PID_AND_TID();
     CHKPR(event, ERROR_NULL_POINTER);

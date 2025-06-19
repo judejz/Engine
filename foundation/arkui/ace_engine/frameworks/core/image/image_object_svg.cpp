@@ -17,10 +17,10 @@
 #include "core/image/image_object.h"
 
 namespace OHOS::Ace {
-RefPtr<ImageObject> GetImageSvgDomObj(ImageSourceInfo source, const std::unique_ptr<SkMemoryStream >& svgStream,
+RefPtr<ImageObject> GetImageSvgDomObj(ImageSourceInfo source, const std::unique_ptr<SkMemoryStream>& svgStream,
     const RefPtr<PipelineBase>& context, std::optional<Color>& color)
 {
     auto svgDom = SvgDom::CreateSvgDom(*svgStream, AceType::DynamicCast<PipelineContext>(context), color);
     return svgDom ? AceType::MakeRefPtr<SvgImageObject>(source, Size(), 1, svgDom) : nullptr;
 }
-}
+} // namespace OHOS::Ace

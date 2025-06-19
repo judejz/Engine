@@ -64,11 +64,11 @@ public:
             if (pattern) {
                 const double defaultTertiaryColorAlpha = 0.4;
 
-                theme->menuBorder_ = Border(BorderEdge(
-                    pattern->GetAttr<Color>("text_overlay_menu_border_color", Color()),
-                    pattern->GetAttr<Dimension>("text_overlay_menu_border_width", 0.0_vp),
-                    BorderStyle(
-                        static_cast<int32_t>(pattern->GetAttr<double>("text_overlay_menu_border_style", 0.0)))));
+                theme->menuBorder_ =
+                    Border(BorderEdge(pattern->GetAttr<Color>("text_overlay_menu_border_color", Color()),
+                        pattern->GetAttr<Dimension>("text_overlay_menu_border_width", 0.0_vp),
+                        BorderStyle(
+                            static_cast<int32_t>(pattern->GetAttr<double>("text_overlay_menu_border_style", 0.0)))));
                 theme->menuPadding_ = Edge(pattern->GetAttr<Dimension>("text_overlay_menu_padding_left", 0.0_vp),
                     pattern->GetAttr<Dimension>("text_overlay_menu_padding_top", 0.0_vp),
                     pattern->GetAttr<Dimension>("text_overlay_menu_padding_right", 0.0_vp),

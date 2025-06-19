@@ -42,7 +42,7 @@ napi_value MyXNode::NapiFunction(napi_env env, napi_callback_info info)
     }
 
     size_t argc = 2;
-    napi_value argv[2] = {nullptr};
+    napi_value argv[2] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiFunction: napi_get_cb_info fail");
         return nullptr;
@@ -61,7 +61,7 @@ napi_value MyXNode::NapiFunction(napi_env env, napi_callback_info info)
         return nullptr;
     }
     DRAWING_LOGI("NapiFunction: caseName = %{public}s", caseName.c_str());
-    
+
     TestFunction(canvas, caseName);
     return nullptr;
 }
@@ -74,7 +74,7 @@ napi_value MyXNode::NapiPerformance(napi_env env, napi_callback_info info)
     }
 
     size_t argc = 3;
-    napi_value argv[3] = {nullptr};
+    napi_value argv[3] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiFunction: napi_get_cb_info fail");
         return nullptr;
@@ -93,14 +93,14 @@ napi_value MyXNode::NapiPerformance(napi_env env, napi_callback_info info)
         return nullptr;
     }
     DRAWING_LOGI("NapiFunction: caseName = %{public}s", caseName.c_str());
-    
+
     uint32_t testCount;
     if (!ConvertIntFromJsValue(env, argv[2], testCount)) { // 2:count
         DRAWING_LOGE("NapiDrawPattern: get caseName fail");
         return nullptr;
     }
     DRAWING_LOGI("NapiFunction: testCount = %{public}u", testCount);
-    
+
     uint32_t time = TestPerformance(canvas, caseName, testCount);
     napi_value value = nullptr;
     (void)napi_create_int32(env, time, &value);
@@ -115,7 +115,7 @@ napi_value MyXNode::NapiGetPixelMapWidth(napi_env env, napi_callback_info info)
     }
 
     size_t argc = 1;
-    napi_value argv[1] = {nullptr};
+    napi_value argv[1] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiFunction: napi_get_cb_info fail");
         return nullptr;
@@ -133,7 +133,7 @@ napi_value MyXNode::NapiGetPixelMapWidth(napi_env env, napi_callback_info info)
         DRAWING_LOGE("failed to get testcase");
         return nullptr;
     }
-    
+
     auto width = testCase->GetBitmapWidth();
     napi_value value = nullptr;
     (void)napi_create_uint32(env, width, &value);
@@ -148,7 +148,7 @@ napi_value MyXNode::NapiGetPixelMapHeight(napi_env env, napi_callback_info info)
     }
 
     size_t argc = 1;
-    napi_value argv[1] = {nullptr};
+    napi_value argv[1] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiFunction: napi_get_cb_info fail");
         return nullptr;
@@ -166,7 +166,7 @@ napi_value MyXNode::NapiGetPixelMapHeight(napi_env env, napi_callback_info info)
         DRAWING_LOGE("failed to get testcase");
         return nullptr;
     }
-    
+
     auto height = testCase->GetBitmapHeight();
     napi_value value = nullptr;
     (void)napi_create_uint32(env, height, &value);
@@ -194,7 +194,7 @@ uint32_t MyXNode::TestPerformance(OH_Drawing_Canvas* canvas, std::string caseNam
         DRAWING_LOGE("failed to get testcase");
         return 0;
     }
-    
+
     testCase->SetTestCount(testCount);
     testCase->TestPerformanceGpu(canvas);
     return testCase->GetTime();
@@ -209,7 +209,7 @@ napi_value MyXNode::NapiGetTestNames(napi_env env, napi_callback_info info)
 
     napi_value value = nullptr;
     std::string str = "";
-    for (auto map: TestCaseFactory::GetFunctionCpuCaseAll()) {
+    for (auto map : TestCaseFactory::GetFunctionCpuCaseAll()) {
         if (str == "") {
             str += map.first;
         } else {
@@ -229,12 +229,13 @@ void MyXNode::Export(napi_env env, napi_value exports)
     }
 
     napi_property_descriptor desc[] = {
-        {"TestFunctional", nullptr, MyXNode::NapiFunction, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"TestPerformance", nullptr, MyXNode::NapiPerformance, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"GetXnodeTestNames", nullptr, MyXNode::NapiGetTestNames, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"GetPixelMapWidth", nullptr, MyXNode::NapiGetPixelMapWidth, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"GetPixelMapHeight", nullptr, MyXNode::NapiGetPixelMapHeight,
-            nullptr, nullptr, nullptr, napi_default, nullptr},
+        { "TestFunctional", nullptr, MyXNode::NapiFunction, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "TestPerformance", nullptr, MyXNode::NapiPerformance, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "GetXnodeTestNames", nullptr, MyXNode::NapiGetTestNames, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "GetPixelMapWidth", nullptr, MyXNode::NapiGetPixelMapWidth, nullptr, nullptr, nullptr, napi_default,
+            nullptr },
+        { "GetPixelMapHeight", nullptr, MyXNode::NapiGetPixelMapHeight, nullptr, nullptr, nullptr, napi_default,
+            nullptr },
     };
     if (napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc) != napi_ok) {
         DRAWING_LOGE("Export: napi_define_properties failed");
@@ -255,8 +256,11 @@ static napi_module demoModule = {
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "myxnode",
-    .nm_priv = ((void *)0),
-    .reserved = {0},
+    .nm_priv = ((void*)0),
+    .reserved = { 0 },
 };
 
-extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&demoModule); }
+extern "C" __attribute__((constructor)) void RegisterEntryModule(void)
+{
+    napi_module_register(&demoModule);
+}

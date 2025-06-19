@@ -109,8 +109,7 @@ const RefPtr<Component> PopupComponentV2::CreateMessage()
 const RefPtr<Component> PopupComponentV2::CreateButtons()
 {
     std::list<RefPtr<Component>> rowChildren;
-    rowChildren.emplace_back(SetPadding(CreateButton(primaryButtonProperties_),
-        Edge(BUTTON_ZERO_PADDING)));
+    rowChildren.emplace_back(SetPadding(CreateButton(primaryButtonProperties_), Edge(BUTTON_ZERO_PADDING)));
     rowChildren.emplace_back(SetPadding(CreateButton(secondaryButtonProperties_),
         Edge(BUTTON_ROW_PADDING, BUTTON_ZERO_PADDING, BUTTON_ZERO_PADDING, BUTTON_ZERO_PADDING)));
     auto row = AceType::MakeRefPtr<RowComponent>(FlexAlign::FLEX_END, FlexAlign::CENTER, rowChildren);

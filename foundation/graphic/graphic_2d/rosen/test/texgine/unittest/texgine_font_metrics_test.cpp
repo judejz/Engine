@@ -24,8 +24,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineFontMetricsTest : public testing::Test {
-};
+class TexgineFontMetricsTest : public testing::Test {};
 
 /**
  * @tc.name:SetFontMetrics

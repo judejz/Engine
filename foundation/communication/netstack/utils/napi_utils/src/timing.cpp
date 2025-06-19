@@ -20,15 +20,15 @@
 static constexpr const double MICROSECONDS_TO_MILLISECONDS = 1000.0;
 
 namespace OHOS::NetStack::Timing {
-Timer &TimerMap::RecieveTimer(const char *const type)
+Timer& TimerMap::RecieveTimer(const char* const type)
 {
-    std::map<const char *const, Timer>::iterator it = timerMap_.find(type);
+    std::map<const char* const, Timer>::iterator it = timerMap_.find(type);
     if (it != timerMap_.end()) {
         return it->second;
     } else {
         Timer timer;
         timer.timerName_ = type;
-        timerMap_.insert(std::pair<const char *const, Timer>(type, timer));
+        timerMap_.insert(std::pair<const char* const, Timer>(type, timer));
         return timerMap_[type];
     }
 }

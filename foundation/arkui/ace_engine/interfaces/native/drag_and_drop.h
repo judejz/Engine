@@ -280,7 +280,7 @@ int32_t OH_ArkUI_DragEvent_SetData(ArkUI_DragEvent* event, OH_UdmfData* data);
  *         Returns {@link ARKUI_ERROR_CODE_PARAM_INVALID} if a parameter error occurs.
  * @since 12
  */
-int32_t OH_ArkUI_DragEvent_GetUdmfData(ArkUI_DragEvent* event, OH_UdmfData *data);
+int32_t OH_ArkUI_DragEvent_GetUdmfData(ArkUI_DragEvent* event, OH_UdmfData* data);
 
 /**
  * @brief Obtains the number of drag data types from a drag event.
@@ -309,7 +309,7 @@ int32_t OH_ArkUI_DragEvent_GetDataTypeCount(ArkUI_DragEvent* event, int32_t* cou
  * @since 12
  */
 int32_t OH_ArkUI_DragEvent_GetDataTypes(
-    ArkUI_DragEvent *event, char *eventTypeArray[], int32_t length, int32_t maxStrLen);
+    ArkUI_DragEvent* event, char* eventTypeArray[], int32_t length, int32_t maxStrLen);
 
 /**
  * @brief Obtains the drag result from a drag event.
@@ -764,7 +764,7 @@ int32_t OH_ArkUI_DragAction_SetDragPreviewOption(ArkUI_DragAction* dragAction, A
  * @since 12
  */
 int32_t OH_ArkUI_DragAction_RegisterStatusListener(ArkUI_DragAction* dragAction, void* userData,
-    void(*listener)(ArkUI_DragAndDropInfo* dragAndDropInfo, void* userData));
+    void (*listener)(ArkUI_DragAndDropInfo* dragAndDropInfo, void* userData));
 
 /**
  * @brief Unregisters a drag status listener.
@@ -810,4 +810,4 @@ int32_t OH_ArkUI_StartDrag(ArkUI_DragAction* dragAction);
 #endif
 
 #endif // ARKUI_NATIVE_DRAG_AND_DROP_H
-/** @} */
+       /** @} */

@@ -34,7 +34,7 @@ AVBuffer::AVBuffer() : pts_(0), dts_(0), duration_(0), flag_(0), meta_(nullptr),
 
 AVBuffer::~AVBuffer() {}
 
-std::shared_ptr<AVBuffer> AVBuffer::CreateAVBuffer(const AVBufferConfig &config)
+std::shared_ptr<AVBuffer> AVBuffer::CreateAVBuffer(const AVBufferConfig& config)
 {
     std::shared_ptr<AVAllocator> allocator = nullptr;
     int32_t capacity = std::max(config.size, config.capacity);
@@ -70,7 +70,7 @@ std::shared_ptr<AVBuffer> AVBuffer::CreateAVBuffer(const AVBufferConfig &config)
     return buffer;
 }
 
-const AVBufferConfig &AVBuffer::GetConfig()
+const AVBufferConfig& AVBuffer::GetConfig()
 {
     FALSE_RETURN_V(memory_ != nullptr, config_);
     config_.size = memory_->GetSize();
@@ -108,8 +108,8 @@ const AVBufferConfig &AVBuffer::GetConfig()
     return config_;
 }
 
-std::shared_ptr<AVBuffer> AVBuffer::CreateAVBuffer(std::shared_ptr<AVAllocator> allocator, int32_t capacity,
-                                                   int32_t align)
+std::shared_ptr<AVBuffer> AVBuffer::CreateAVBuffer(
+    std::shared_ptr<AVAllocator> allocator, int32_t capacity, int32_t align)
 {
     FALSE_RETURN_V_MSG_E(allocator != nullptr, nullptr, "allocator is nullptr");
     FALSE_RETURN_V_MSG_E(capacity >= 0, nullptr, "capacity is invalid");
@@ -126,7 +126,7 @@ std::shared_ptr<AVBuffer> AVBuffer::CreateAVBuffer(std::shared_ptr<AVAllocator> 
     return buffer;
 }
 
-std::shared_ptr<AVBuffer> AVBuffer::CreateAVBuffer(uint8_t *ptr, int32_t capacity, int32_t size)
+std::shared_ptr<AVBuffer> AVBuffer::CreateAVBuffer(uint8_t* ptr, int32_t capacity, int32_t size)
 {
     FALSE_RETURN_V_MSG_E(ptr != nullptr, nullptr, "ptr is nullptr");
     FALSE_RETURN_V_MSG_E(capacity >= 0, nullptr, "capacity is invalid");
@@ -147,7 +147,7 @@ std::shared_ptr<AVBuffer> AVBuffer::CreateAVBuffer(sptr<SurfaceBuffer> surfaceBu
 {
     FALSE_RETURN_V_MSG_E(surfaceBuffer != nullptr, nullptr, "surfaceBuffer is nullptr");
     FALSE_RETURN_V_MSG_E(surfaceBuffer->GetSptrRefCount() > 0, nullptr, "GetSptrRefCount is invalid, count:%{public}d",
-                         surfaceBuffer->GetSptrRefCount());
+        surfaceBuffer->GetSptrRefCount());
 
     auto buffer = std::shared_ptr<AVBuffer>(new AVBuffer());
     FALSE_RETURN_V_MSG_E(buffer != nullptr, nullptr, "Create AVBuffer failed, no memory");
@@ -177,7 +177,7 @@ Status AVBuffer::Init(std::shared_ptr<AVAllocator> allocator, int32_t capacity, 
     return Status::OK;
 }
 
-Status AVBuffer::Init(uint8_t *ptr, int32_t capacity, int32_t size)
+Status AVBuffer::Init(uint8_t* ptr, int32_t capacity, int32_t size)
 {
     memory_ = AVMemory::CreateAVMemory(ptr, capacity, size);
     FALSE_RETURN_V_MSG_E(memory_ != nullptr, Status::ERROR_UNKNOWN, "Create memory failed");
@@ -199,7 +199,7 @@ uint64_t AVBuffer::GetUniqueId()
     return memory_->uid_;
 }
 
-bool AVBuffer::WriteToMessageParcel(MessageParcel &parcel)
+bool AVBuffer::WriteToMessageParcel(MessageParcel& parcel)
 {
 #ifdef MEDIA_OHOS
     MessageParcel bufferParcel;
@@ -223,7 +223,7 @@ bool AVBuffer::WriteToMessageParcel(MessageParcel &parcel)
 #endif
 }
 
-bool AVBuffer::ReadFromMessageParcel(MessageParcel &parcel, bool isSurfaceBuffer)
+bool AVBuffer::ReadFromMessageParcel(MessageParcel& parcel, bool isSurfaceBuffer)
 {
 #ifdef MEDIA_OHOS
     if (isSurfaceBuffer) {

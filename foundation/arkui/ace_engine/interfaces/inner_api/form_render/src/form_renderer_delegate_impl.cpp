@@ -98,7 +98,7 @@ int32_t FormRendererDelegateImpl::OnFormLinkInfoUpdate(const std::vector<std::st
     return ERR_OK;
 }
 
-int32_t FormRendererDelegateImpl::OnGetRectRelativeToWindow(int32_t &top, int32_t &left)
+int32_t FormRendererDelegateImpl::OnGetRectRelativeToWindow(int32_t& top, int32_t& left)
 {
     HILOG_DEBUG("%{public}s called.", __func__);
     if (!getRectRelativeToWindowHandler_) {

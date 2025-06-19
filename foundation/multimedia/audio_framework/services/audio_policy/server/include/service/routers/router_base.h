@@ -33,8 +33,8 @@ public:
     virtual std::unique_ptr<AudioDeviceDescriptor> GetMediaRenderDevice(StreamUsage streamUsage, int32_t clientUID) = 0;
     virtual std::unique_ptr<AudioDeviceDescriptor> GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID) = 0;
     virtual std::unique_ptr<AudioDeviceDescriptor> GetCallCaptureDevice(SourceType sourceType, int32_t clientUID) = 0;
-    virtual vector<std::unique_ptr<AudioDeviceDescriptor>> GetRingRenderDevices(StreamUsage streamUsage,
-        int32_t clientUID) = 0;
+    virtual vector<std::unique_ptr<AudioDeviceDescriptor>> GetRingRenderDevices(
+        StreamUsage streamUsage, int32_t clientUID) = 0;
     virtual std::unique_ptr<AudioDeviceDescriptor> GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID) = 0;
     virtual std::unique_ptr<AudioDeviceDescriptor> GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID) = 0;
     virtual RouterType GetRouterType() = 0;
@@ -44,7 +44,7 @@ public:
         return name_;
     }
     std::unique_ptr<AudioDeviceDescriptor> GetLatestConnectDeivce(
-        std::vector<std::unique_ptr<AudioDeviceDescriptor>> &descs)
+        std::vector<std::unique_ptr<AudioDeviceDescriptor>>& descs)
     {
         // remove abnormal device
         for (size_t i = 0; i < descs.size(); i++) {
@@ -55,8 +55,8 @@ public:
             }
         }
         if (descs.size() > 0) {
-            auto compare = [&] (std::unique_ptr<AudioDeviceDescriptor> &desc1,
-                std::unique_ptr<AudioDeviceDescriptor> &desc2) {
+            auto compare = [&](std::unique_ptr<AudioDeviceDescriptor>& desc1,
+                               std::unique_ptr<AudioDeviceDescriptor>& desc2) {
                 return desc1->connectTimeStamp_ < desc2->connectTimeStamp_;
             };
             sort(descs.begin(), descs.end(), compare);
@@ -65,21 +65,22 @@ public:
         return std::make_unique<AudioDeviceDescriptor>();
     }
 
-    std::unique_ptr<AudioDeviceDescriptor> GetPairCaptureDevice(std::unique_ptr<AudioDeviceDescriptor> &desc,
-        std::vector<std::unique_ptr<AudioDeviceDescriptor>> &captureDescs)
+    std::unique_ptr<AudioDeviceDescriptor> GetPairCaptureDevice(
+        std::unique_ptr<AudioDeviceDescriptor>& desc, std::vector<std::unique_ptr<AudioDeviceDescriptor>>& captureDescs)
     {
-        for (auto &captureDesc : captureDescs) {
+        for (auto& captureDesc : captureDescs) {
             if (captureDesc->deviceId_ != desc->deviceId_) {
                 continue;
             }
             if (!captureDesc->exceptionFlag_ && captureDesc->isEnable_ &&
                 (captureDesc->deviceType_ != DEVICE_TYPE_BLUETOOTH_SCO ||
-                 captureDesc->connectState_ != SUSPEND_CONNECTED)) {
+                    captureDesc->connectState_ != SUSPEND_CONNECTED)) {
                 return std::move(captureDesc);
             }
-            AUDIO_INFO_LOG("unavailable device state, type[%{public}d] connectState[%{public}d] isEnable[%{public}d]" \
-                "exceptionFlag[%{public}d]", captureDesc->deviceType_, captureDesc->connectState_,
-                captureDesc->isEnable_, captureDesc->exceptionFlag_);
+            AUDIO_INFO_LOG("unavailable device state, type[%{public}d] connectState[%{public}d] isEnable[%{public}d]"
+                           "exceptionFlag[%{public}d]",
+                captureDesc->deviceType_, captureDesc->connectState_, captureDesc->isEnable_,
+                captureDesc->exceptionFlag_);
         }
         return std::make_unique<AudioDeviceDescriptor>();
     }

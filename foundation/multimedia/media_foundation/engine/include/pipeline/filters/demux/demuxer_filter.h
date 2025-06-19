@@ -63,14 +63,11 @@ public:
      */
     ErrorCode PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset) override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+    bool Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+        Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+        Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     ErrorCode SeekTo(int64_t seekTime, Plugin::SeekMode mode, int64_t& realSeekTime);
 
@@ -92,8 +89,7 @@ private:
 
         StreamTrackInfo(uint32_t trackId, std::shared_ptr<OutPort> port, bool needNegoCaps)
             : trackId(trackId), port(std::move(port)), needNegoCaps(needNegoCaps)
-        {
-        }
+        {}
     };
 
     struct MediaMetaData {
@@ -132,8 +128,8 @@ private:
 
     void NegotiateDownstream();
 
-    void UpdateStreamMeta(std::shared_ptr<Plugin::Meta>& streamMeta,
-        Plugin::Capability& negotiatedCap, Plugin::Meta& downstreamParams);
+    void UpdateStreamMeta(
+        std::shared_ptr<Plugin::Meta>& streamMeta, Plugin::Capability& negotiatedCap, Plugin::Meta& downstreamParams);
 
     void DemuxerLoop();
 

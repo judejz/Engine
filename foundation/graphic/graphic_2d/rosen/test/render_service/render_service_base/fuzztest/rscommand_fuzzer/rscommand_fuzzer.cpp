@@ -87,7 +87,7 @@ bool RSSurfaceNodeCommandFuzzTest(const uint8_t* data, size_t size)
     SurfaceNodeCommandHelper::UpdateSurfaceDefaultSize(context, static_cast<NodeId>(id), width, height);
     SurfaceNodeCommandHelper::ConnectToNodeInRenderService(context, static_cast<NodeId>(id));
     SurfaceNodeCommandHelper::SetCallbackForRenderThreadRefresh(context, static_cast<NodeId>(id), isRefresh);
-    Vector4f bounds = {GetData<float>(), GetData<float>(), GetData<float>(), GetData<float>()};
+    Vector4f bounds = { GetData<float>(), GetData<float>(), GetData<float>(), GetData<float>() };
     SurfaceNodeCommandHelper::SetContextBounds(context, static_cast<NodeId>(id), bounds);
     SurfaceNodeCommandHelper::SetAbilityBGAlpha(context, static_cast<NodeId>(id), alpha);
     SurfaceNodeCommandHelper::SetIsNotifyUIBufferAvailable(context, static_cast<NodeId>(id), available);
@@ -121,11 +121,10 @@ bool RSBaseNodeCommandFuzzTest(const uint8_t* data, size_t size)
     BaseNodeCommandHelper::AddChild(context, static_cast<NodeId>(nodeId), static_cast<NodeId>(childNodeId), index);
     BaseNodeCommandHelper::MoveChild(context, static_cast<NodeId>(nodeId), static_cast<NodeId>(childNodeId), index);
     BaseNodeCommandHelper::RemoveChild(context, static_cast<NodeId>(nodeId), static_cast<NodeId>(childNodeId));
-    BaseNodeCommandHelper::AddCrossParentChild(context, static_cast<NodeId>(nodeId), static_cast<NodeId>(childNodeId),
-                                               index);
-    BaseNodeCommandHelper::RemoveCrossParentChild(context, static_cast<NodeId>(nodeId),
-                                                  static_cast<NodeId>(childNodeId),
-                                                  static_cast<NodeId>(newParentId));
+    BaseNodeCommandHelper::AddCrossParentChild(
+        context, static_cast<NodeId>(nodeId), static_cast<NodeId>(childNodeId), index);
+    BaseNodeCommandHelper::RemoveCrossParentChild(
+        context, static_cast<NodeId>(nodeId), static_cast<NodeId>(childNodeId), static_cast<NodeId>(newParentId));
     BaseNodeCommandHelper::RemoveFromTree(context, static_cast<NodeId>(nodeId));
     BaseNodeCommandHelper::ClearChildren(context, static_cast<NodeId>(nodeId));
 
@@ -157,7 +156,7 @@ bool RSRootNodeCommandFuzzTest(const uint8_t* data, size_t size)
     RootNodeCommandHelper::AttachToUniSurfaceNode(context, static_cast<NodeId>(id), static_cast<NodeId>(surfaceNodeId));
     RootNodeCommandHelper::SetEnableRender(context, static_cast<NodeId>(id), flag);
     RootNodeCommandHelper::UpdateSuggestedBufferSize(context, static_cast<NodeId>(id), width, height);
-    
+
     return true;
 }
 
@@ -182,7 +181,7 @@ bool RSCanvasNodeCommandFuzzTest(const uint8_t* data, size_t size)
     std::shared_ptr<Drawing::DrawCmdList> drawCmds;
     RSCanvasNodeCommandHelper::UpdateRecording(context, static_cast<NodeId>(id), drawCmds, static_cast<uint16_t>(type));
     RSCanvasNodeCommandHelper::ClearRecording(context, static_cast<NodeId>(id));
-    
+
     return true;
 }
 
@@ -205,7 +204,7 @@ bool RSProxyNodeCommandFuzzTest(const uint8_t* data, size_t size)
     RSContext context;
     ProxyNodeCommandHelper::Create(context, static_cast<NodeId>(id), static_cast<NodeId>(target));
     ProxyNodeCommandHelper::ResetContextVariableCache(context, static_cast<NodeId>(id));
-    
+
     return true;
 }
 
@@ -229,7 +228,7 @@ bool RSMessageProcessFuzzTest(const uint8_t* data, size_t size)
     RSMessageProcessor::Instance().AddUIMessage(pid, command);
     RSMessageProcessor::Instance().HasTransaction(pid);
     RSMessageProcessor::Instance().GetTransaction(pid);
-    
+
     return true;
 }
 } // namespace Rosen

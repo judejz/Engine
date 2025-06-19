@@ -20,14 +20,14 @@
 constexpr int32_t SIGNAL_NUM = 3;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "UIExtensionAbilityConnection"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "UIExtensionAbilityConnection" };
 }
 
 namespace OHOS {
 namespace Media {
 
-void UIExtensionAbilityConnection::OnAbilityConnectDone(const AppExecFwk::ElementName &element,
-    const sptr<IRemoteObject> &remoteObject, int32_t resultCode)
+void UIExtensionAbilityConnection::OnAbilityConnectDone(
+    const AppExecFwk::ElementName& element, const sptr<IRemoteObject>& remoteObject, int32_t resultCode)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -44,8 +44,7 @@ void UIExtensionAbilityConnection::OnAbilityConnectDone(const AppExecFwk::Elemen
     MEDIA_LOGE("UIExtensionAbilityConnection::OnAbilityConnectDone  end ");
 }
 
-void UIExtensionAbilityConnection::OnAbilityDisconnectDone(const AppExecFwk::ElementName &element,
-    int32_t resultCode)
+void UIExtensionAbilityConnection::OnAbilityDisconnectDone(const AppExecFwk::ElementName& element, int32_t resultCode)
 {
     MEDIA_LOGE("UIExtensionAbilityConnection::OnAbilityDisconnectDone  start ");
 }

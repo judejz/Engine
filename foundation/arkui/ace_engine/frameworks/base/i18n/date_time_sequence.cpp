@@ -48,8 +48,8 @@ OrderResult DateTimeSequence::GetDateOrder(const std::string& locale)
         orderResult.dateOrder = DATE_ORDER_MAP.find(languageTag)->second;
         return orderResult;
     }
-    icu::SimpleDateFormat* formatter = static_cast<icu::SimpleDateFormat*>
-        (icu::DateFormat::createDateInstance(icu::DateFormat::EStyle::kDefault, localeObj));
+    icu::SimpleDateFormat* formatter = static_cast<icu::SimpleDateFormat*>(
+        icu::DateFormat::createDateInstance(icu::DateFormat::EStyle::kDefault, localeObj));
     if (U_FAILURE(icuStatus) || formatter == nullptr) {
         return orderResult;
     }
@@ -62,7 +62,7 @@ OrderResult DateTimeSequence::GetDateOrder(const std::string& locale)
     std::regex reg("M+");
     value = regex_replace(value, pattern, "d");
     value = regex_replace(value, reg, "M");
-    orderResult = {value};
+    orderResult = { value };
     delete formatter;
     return orderResult;
 }
@@ -90,8 +90,8 @@ OrderResult DateTimeSequence::GetDateTimeOrder(const std::string& locale)
         orderResult.dateTimeOrder = DATETIME_ORDER_MAP.find(languageTag)->second;
         return orderResult;
     }
-    icu::SimpleDateFormat* formatter = static_cast<icu::SimpleDateFormat*>
-        (icu::DateFormat::createDateInstance(icu::DateFormat::EStyle::kDateTime, localeObj));
+    icu::SimpleDateFormat* formatter = static_cast<icu::SimpleDateFormat*>(
+        icu::DateFormat::createDateInstance(icu::DateFormat::EStyle::kDateTime, localeObj));
     if (status != U_ZERO_ERROR || formatter == nullptr) {
         orderResult.dateTimeOrder = "-1";
         return orderResult;
@@ -106,7 +106,7 @@ OrderResult DateTimeSequence::GetDateTimeOrder(const std::string& locale)
     bool found = std::regex_search(result, match, pattrn);
     // 1 represent date position, 0 represent time position
     std::string dateTimeOrder = found ? "01" : "10";
-    orderResult = {result, dateTimeOrder};
+    orderResult = { result, dateTimeOrder };
     delete formatter;
     return orderResult;
 }
@@ -153,14 +153,14 @@ OrderResult DateTimeSequence::GetAmPmTimeOrder(const std::string& locale)
     bool found = std::regex_search(result, match, pattrn);
     // 0 represent am/pm position
     std::string amPmTimeOrder = found ? "10" : "01"; // 1 represent time position
-    orderResult = {result, "", amPmTimeOrder};
+    orderResult = { result, "", amPmTimeOrder };
     delete gen;
     return orderResult;
 }
 
 std::string DateTimeSequence::ModifyOrder(std::string& pattern)
 {
-    int order[3] = { 0 }; // total 3 elements 'y', 'M'/'L', 'd'
+    int order[3] = { 0 };   // total 3 elements 'y', 'M'/'L', 'd'
     int lengths[4] = { 0 }; // first elements is the currently found elememnts, thus 4 elements totally.
     bool flag = true;
     for (size_t i = 0; i < pattern.length(); ++i) {

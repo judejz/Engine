@@ -47,11 +47,11 @@ public:
     NetsysBpfRingBuffer() = default;
     ~NetsysBpfRingBuffer() = default;
 
-    static uint64_t BpfMapPathNameToU64(const std::string &pathName);
-    static int32_t BpfSyscall(int32_t cmd, const bpf_attr &attr);
-    static int GetRingbufFd(const std::string &path, uint32_t fileFlags);
+    static uint64_t BpfMapPathNameToU64(const std::string& pathName);
+    static int32_t BpfSyscall(int32_t cmd, const bpf_attr& attr);
+    static int GetRingbufFd(const std::string& path, uint32_t fileFlags);
 
-    static int HandleNetworkPolicyEventCallback(void *ctx, void *data, size_t data_sz);
+    static int HandleNetworkPolicyEventCallback(void* ctx, void* data, size_t data_sz);
     static void ListenRingBufferThread(void);
     static void ListenNetworkAccessPolicyEvent();
     static void ExistRingBufferPoll(void);

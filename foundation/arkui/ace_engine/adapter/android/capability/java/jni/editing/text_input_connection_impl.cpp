@@ -33,9 +33,7 @@ void TextInputConnectionImpl::Show(bool isFocusViewChanged, int32_t instanceId)
 {
     if (taskExecutor_ && Attached(instanceId)) {
         taskExecutor_->PostDelayedTask(
-            [instanceId, isFocusViewChanged] {
-                TextInputJni::ShowTextInput(isFocusViewChanged, instanceId);
-            },
+            [instanceId, isFocusViewChanged] { TextInputJni::ShowTextInput(isFocusViewChanged, instanceId); },
             TaskExecutor::TaskType::PLATFORM, KEYBOARD_SHOW_DELAY_TIME, "KeelsTextInputConnectionImplShow");
     }
 }

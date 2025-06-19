@@ -29,7 +29,6 @@
  * @since 10
  */
 
-
 /**
  * @file relational_store_error_code.h
  *
@@ -300,7 +299,7 @@ typedef enum OH_Rdb_ErrCode {
 
     /**
      * @brief The error when the wal file size over default limit.
-    */
+     */
     RDB_E_WAL_SIZE_OVER_LIMIT = (E_BASE + 47),
 
     /**

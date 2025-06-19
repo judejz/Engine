@@ -30,7 +30,7 @@ struct MediaInfoHelper {
 
 struct DataSourceHelper {
     virtual ~DataSourceHelper() = default;
-    virtual Status ReadAt(int64_t offset, std::shared_ptr<Buffer> &buffer, size_t expectedLen) = 0;
+    virtual Status ReadAt(int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen) = 0;
     virtual Status GetSize(uint64_t& size) = 0;
     virtual Seekable GetSeekable() = 0;
 };
@@ -39,17 +39,17 @@ struct DemuxerPlugin;
 
 class Demuxer : public Base {
 public:
-    Demuxer(const Demuxer &) = delete;
-    Demuxer operator=(const Demuxer &) = delete;
+    Demuxer(const Demuxer&) = delete;
+    Demuxer operator=(const Demuxer&) = delete;
     ~Demuxer() override = default;
 
     Status SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode, int64_t& realSeekTime);
 
-    Status SetDataSource(const std::shared_ptr<DataSourceHelper> &source);
+    Status SetDataSource(const std::shared_ptr<DataSourceHelper>& source);
 
-    Status GetMediaInfo(MediaInfoHelper &mediaInfo);
+    Status GetMediaInfo(MediaInfoHelper& mediaInfo);
 
-    Status ReadFrame(Buffer &info, int32_t timeOutMs);
+    Status ReadFrame(Buffer& info, int32_t timeOutMs);
 
 private:
     friend class PluginManager;

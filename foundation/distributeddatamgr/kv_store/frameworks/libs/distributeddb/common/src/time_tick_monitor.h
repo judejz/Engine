@@ -36,8 +36,8 @@ public:
     void StopTimeTickMonitor();
 
     // Register a time changed lister, it will be callback when local time changed.
-    NotificationChain::Listener *RegisterTimeChangedLister(const TimeChangedAction &action,
-        const TimeFinalizeAction &finalize, int &errCode);
+    NotificationChain::Listener* RegisterTimeChangedLister(
+        const TimeChangedAction& action, const TimeFinalizeAction& finalize, int& errCode);
 
     // Notify TIME_CHANGE_EVENT.
     void NotifyTimeChange(TimeOffset offset) const;
@@ -47,9 +47,10 @@ public:
     bool IsTimeChanged() const;
 
     void SetTimeChanged(bool timeChange);
+
 private:
-    static constexpr  uint64_t MONITOR_INTERVAL = 1 * 1000; // 1s
-    static constexpr int64_t MAX_NOISE = 9 * 100 * 1000; // 900ms
+    static constexpr uint64_t MONITOR_INTERVAL = 1 * 1000; // 1s
+    static constexpr int64_t MAX_NOISE = 9 * 100 * 1000;   // 900ms
     static const EventType TIME_CHANGE_EVENT = 1;
     static const uint64_t INVALID_TIMESTAMP = 0;
 
@@ -66,8 +67,8 @@ private:
     int TimeTick(TimerId timerId);
 
     mutable std::mutex timeTickMonitorLock_;
-    NotificationChain *timeChangedNotifier_;
-    RuntimeContext *runtimeCxt_;
+    NotificationChain* timeChangedNotifier_;
+    RuntimeContext* runtimeCxt_;
     TimerId monitorTimerId_ = 0;
     TimerAction monitorCallback_;
     Timestamp lastMonotonicTime_ = 0;

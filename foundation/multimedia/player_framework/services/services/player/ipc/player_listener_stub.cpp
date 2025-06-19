@@ -21,7 +21,7 @@
 #include "media_parcel.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerListenerStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerListenerStub" };
 }
 
 namespace OHOS {
@@ -36,12 +36,11 @@ PlayerListenerStub::~PlayerListenerStub()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int PlayerListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int PlayerListenerStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     auto remoteDescriptor = data.ReadInterfaceToken();
-    CHECK_AND_RETURN_RET_LOG(PlayerListenerStub::GetDescriptor() == remoteDescriptor,
-        MSERR_INVALID_OPERATION, "Invalid descriptor");
+    CHECK_AND_RETURN_RET_LOG(
+        PlayerListenerStub::GetDescriptor() == remoteDescriptor, MSERR_INVALID_OPERATION, "Invalid descriptor");
 
     switch (code) {
         case PlayerListenerMsg::ON_ERROR: {
@@ -57,7 +56,7 @@ int PlayerListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Mess
             (void)MediaParcel::Unmarshalling(data, format);
             std::string info = format.Stringify();
             MEDIA_LOGD("0x%{public}06" PRIXPTR " listen on info type: %{public}d extra %{public}d, format %{public}s",
-                       FAKE_POINTER(this), type, extra, info.c_str());
+                FAKE_POINTER(this), type, extra, info.c_str());
             OnInfo(static_cast<PlayerOnInfoType>(type), extra, format);
             return MSERR_OK;
         }
@@ -83,7 +82,7 @@ void PlayerListenerStub::OnError(PlayerErrorType errorType, int32_t errorCode)
     cb->OnError(errorCode, errorMsg);
 }
 
-void PlayerListenerStub::OnMonitor(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void PlayerListenerStub::OnMonitor(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     std::shared_ptr<MonitorClientObject> monitor = monitor_.lock();
     CHECK_AND_RETURN(monitor != nullptr);
@@ -99,8 +98,8 @@ void PlayerListenerStub::OnMonitor(PlayerOnInfoType type, int32_t extra, const F
     }
 }
 
-__attribute__((no_sanitize("cfi"))) void PlayerListenerStub::OnInfo(PlayerOnInfoType type,
-    int32_t extra, const Format &infoBody)
+__attribute__((no_sanitize("cfi"))) void PlayerListenerStub::OnInfo(
+    PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     std::shared_ptr<PlayerCallback> cb = callback_.lock();
     CHECK_AND_RETURN(cb != nullptr);
@@ -116,19 +115,19 @@ __attribute__((no_sanitize("cfi"))) void PlayerListenerStub::OnInfo(PlayerOnInfo
     OnMonitor(type, extra, infoBody);
 }
 
-void PlayerListenerStub::OnError(int32_t errorCode, const std::string &errorMsg)
+void PlayerListenerStub::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     std::shared_ptr<PlayerCallback> cb = callback_.lock();
     CHECK_AND_RETURN(cb != nullptr);
     cb->OnError(errorCode, errorMsg);
 }
 
-void PlayerListenerStub::SetPlayerCallback(const std::weak_ptr<PlayerCallback> &callback)
+void PlayerListenerStub::SetPlayerCallback(const std::weak_ptr<PlayerCallback>& callback)
 {
     callback_ = callback;
 }
 
-void PlayerListenerStub::SetMonitor(const std::weak_ptr<MonitorClientObject> &monitor)
+void PlayerListenerStub::SetMonitor(const std::weak_ptr<MonitorClientObject>& monitor)
 {
     MEDIA_LOGD("SetMonitor");
     monitor_ = monitor;

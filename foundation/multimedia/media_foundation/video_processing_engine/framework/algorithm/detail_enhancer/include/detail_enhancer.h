@@ -47,10 +47,10 @@ public:
     AlgoErrorCode Process(const sptr<SurfaceBuffer>& sourceImage, sptr<SurfaceBuffer>& destinationImage);
 
 private:
-    mutable std::mutex lock_{};
+    mutable std::mutex lock_ {};
     // Guarded by lock_ begin
-    bool isInitialized_{false};
-    Level level_{LEVEL_LOW};
+    bool isInitialized_ { false };
+    Level level_ { LEVEL_LOW };
     // Guarded by lock_ end
 };
 } // namespace VideoProcessingEngine

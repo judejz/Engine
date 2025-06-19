@@ -21,14 +21,14 @@
 #include "cloud/cloud_sync_utils.h"
 
 namespace DistributedDB {
-int CloudSyncUtils::GetCloudPkVals(const VBucket &datum, const std::vector<std::string> &pkColNames, int64_t dataKey,
-    std::vector<Type> &cloudPkVals)
+int CloudSyncUtils::GetCloudPkVals(
+    const VBucket& datum, const std::vector<std::string>& pkColNames, int64_t dataKey, std::vector<Type>& cloudPkVals)
 {
     if (!cloudPkVals.empty()) {
         LOGE("[CloudSyncer] Output paramater should be empty");
         return -E_INVALID_ARGS;
     }
-    for (const auto &pkColName : pkColNames) {
+    for (const auto& pkColName : pkColNames) {
         // If data is primary key or is a composite primary key, then use rowID as value
         // The single primary key table, does not contain rowid.
         if (pkColName == CloudDbConstant::ROW_ID_FIELD_NAME) {
@@ -60,27 +60,24 @@ ChangeType CloudSyncUtils::OpTypeToChangeType(OpType strategy)
     }
 }
 
-bool CloudSyncUtils::IsSinglePrimaryKey(const std::vector<std::string> &pkColNames)
+bool CloudSyncUtils::IsSinglePrimaryKey(const std::vector<std::string>& pkColNames)
 {
     return pkColNames.size() == 1 && pkColNames[0] != CloudDbConstant::ROW_ID_FIELD_NAME;
 }
 
-void CloudSyncUtils::RemoveDataExceptExtendInfo(VBucket &datum, const std::vector<std::string> &pkColNames)
+void CloudSyncUtils::RemoveDataExceptExtendInfo(VBucket& datum, const std::vector<std::string>& pkColNames)
 {
     for (auto item = datum.begin(); item != datum.end();) {
-        const auto &key = item->first;
-        if (key != CloudDbConstant::GID_FIELD &&
-            key != CloudDbConstant::CREATE_FIELD &&
-            key != CloudDbConstant::MODIFY_FIELD &&
-            key != CloudDbConstant::DELETE_FIELD &&
-            key != CloudDbConstant::CURSOR_FIELD &&
-            key != CloudDbConstant::VERSION_FIELD &&
+        const auto& key = item->first;
+        if (key != CloudDbConstant::GID_FIELD && key != CloudDbConstant::CREATE_FIELD &&
+            key != CloudDbConstant::MODIFY_FIELD && key != CloudDbConstant::DELETE_FIELD &&
+            key != CloudDbConstant::CURSOR_FIELD && key != CloudDbConstant::VERSION_FIELD &&
             key != CloudDbConstant::SHARING_RESOURCE_FIELD &&
             (std::find(pkColNames.begin(), pkColNames.end(), key) == pkColNames.end())) {
-                item = datum.erase(item);
-            } else {
-                item++;
-            }
+            item = datum.erase(item);
+        } else {
+            item++;
+        }
     }
 }
 
@@ -98,27 +95,27 @@ AssetOpType CloudSyncUtils::StatusToFlag(AssetStatus status)
             return AssetOpType::NO_CHANGE;
         default:
             LOGW("[CloudSyncer] Unexpected Situation and won't be handled"
-                ", Caller should ensure that current situation won't occur");
+                 ", Caller should ensure that current situation won't occur");
             return AssetOpType::NO_CHANGE;
     }
 }
 
-void CloudSyncUtils::StatusToFlagForAsset(Asset &asset)
+void CloudSyncUtils::StatusToFlagForAsset(Asset& asset)
 {
     asset.flag = static_cast<uint32_t>(StatusToFlag(static_cast<AssetStatus>(asset.status)));
     asset.status = static_cast<uint32_t>(AssetStatus::NORMAL);
 }
 
-void CloudSyncUtils::StatusToFlagForAssets(Assets &assets)
+void CloudSyncUtils::StatusToFlagForAssets(Assets& assets)
 {
-    for (Asset &asset : assets) {
+    for (Asset& asset : assets) {
         StatusToFlagForAsset(asset);
     }
 }
 
-void CloudSyncUtils::StatusToFlagForAssetsInRecord(const std::vector<Field> &fields, VBucket &record)
+void CloudSyncUtils::StatusToFlagForAssetsInRecord(const std::vector<Field>& fields, VBucket& record)
 {
-    for (const Field &field : fields) {
+    for (const Field& field : fields) {
         if (field.type == TYPE_INDEX<Assets> && record[field.colName].index() == TYPE_INDEX<Assets>) {
             StatusToFlagForAssets(std::get<Assets>(record[field.colName]));
         } else if (field.type == TYPE_INDEX<Asset> && record[field.colName].index() == TYPE_INDEX<Asset>) {
@@ -127,7 +124,7 @@ void CloudSyncUtils::StatusToFlagForAssetsInRecord(const std::vector<Field> &fie
     }
 }
 
-bool CloudSyncUtils::IsChangeDataEmpty(const ChangedData &changedData)
+bool CloudSyncUtils::IsChangeDataEmpty(const ChangedData& changedData)
 {
     return changedData.primaryData[ChangeType::OP_INSERT].empty() ||
            changedData.primaryData[ChangeType::OP_UPDATE].empty() ||
@@ -139,7 +136,7 @@ bool CloudSyncUtils::EqualInMsLevel(const Timestamp cmp, const Timestamp beCmp)
     return (cmp / CloudDbConstant::TEN_THOUSAND) == (beCmp / CloudDbConstant::TEN_THOUSAND);
 }
 
-bool CloudSyncUtils::NeedSaveData(const LogInfo &localLogInfo, const LogInfo &cloudLogInfo)
+bool CloudSyncUtils::NeedSaveData(const LogInfo& localLogInfo, const LogInfo& cloudLogInfo)
 {
     // If timeStamp, write timestamp, cloudGid are all the same,
     // We thought that the datum is mostly be the same between cloud and local
@@ -147,21 +144,21 @@ bool CloudSyncUtils::NeedSaveData(const LogInfo &localLogInfo, const LogInfo &cl
     // So, during the strategy policy [i.e. TagSyncDataStatus], the datum was tagged as UPDATE
     // But we won't notify the datum
     bool isSame = localLogInfo.timestamp == cloudLogInfo.timestamp &&
-        EqualInMsLevel(localLogInfo.wTimestamp, cloudLogInfo.wTimestamp) &&
-        localLogInfo.cloudGid == cloudLogInfo.cloudGid &&
-        localLogInfo.sharingResource == cloudLogInfo.sharingResource &&
-        localLogInfo.version == cloudLogInfo.version &&
-        (localLogInfo.flag & static_cast<uint64_t>(LogInfoFlag::FLAG_WAIT_COMPENSATED_SYNC)) == 0;
+                  EqualInMsLevel(localLogInfo.wTimestamp, cloudLogInfo.wTimestamp) &&
+                  localLogInfo.cloudGid == cloudLogInfo.cloudGid &&
+                  localLogInfo.sharingResource == cloudLogInfo.sharingResource &&
+                  localLogInfo.version == cloudLogInfo.version &&
+                  (localLogInfo.flag & static_cast<uint64_t>(LogInfoFlag::FLAG_WAIT_COMPENSATED_SYNC)) == 0;
     return !isSame;
 }
 
-int CloudSyncUtils::CheckParamValid(const std::vector<DeviceID> &devices, SyncMode mode)
+int CloudSyncUtils::CheckParamValid(const std::vector<DeviceID>& devices, SyncMode mode)
 {
     if (devices.size() != 1) {
         LOGE("[CloudSyncer] invalid devices size %zu", devices.size());
         return -E_INVALID_ARGS;
     }
-    for (const auto &dev: devices) {
+    for (const auto& dev : devices) {
         if (dev.empty() || dev.size() > DBConstant::MAX_DEV_LENGTH) {
             LOGE("[CloudSyncer] invalid device, size %zu", dev.size());
             return -E_INVALID_ARGS;
@@ -178,7 +175,7 @@ int CloudSyncUtils::CheckParamValid(const std::vector<DeviceID> &devices, SyncMo
     return E_OK;
 }
 
-LogInfo CloudSyncUtils::GetCloudLogInfo(DistributedDB::VBucket &datum)
+LogInfo CloudSyncUtils::GetCloudLogInfo(DistributedDB::VBucket& datum)
 {
     LogInfo cloudLogInfo;
     cloudLogInfo.dataKey = 0;
@@ -186,21 +183,21 @@ LogInfo CloudSyncUtils::GetCloudLogInfo(DistributedDB::VBucket &datum)
     cloudLogInfo.wTimestamp = (Timestamp)std::get<int64_t>(datum[CloudDbConstant::CREATE_FIELD]);
     cloudLogInfo.flag = (std::get<bool>(datum[CloudDbConstant::DELETE_FIELD])) ? 1u : 0u;
     cloudLogInfo.cloudGid = std::get<std::string>(datum[CloudDbConstant::GID_FIELD]);
-    (void)CloudStorageUtils::GetValueFromVBucket<std::string>(CloudDbConstant::SHARING_RESOURCE_FIELD,
-        datum, cloudLogInfo.sharingResource);
-    (void)CloudStorageUtils::GetValueFromVBucket<std::string>(CloudDbConstant::VERSION_FIELD,
-        datum, cloudLogInfo.version);
+    (void)CloudStorageUtils::GetValueFromVBucket<std::string>(
+        CloudDbConstant::SHARING_RESOURCE_FIELD, datum, cloudLogInfo.sharingResource);
+    (void)CloudStorageUtils::GetValueFromVBucket<std::string>(
+        CloudDbConstant::VERSION_FIELD, datum, cloudLogInfo.version);
     return cloudLogInfo;
 }
 
-int CloudSyncUtils::SaveChangedDataByType(const VBucket &datum, ChangedData &changedData,
-    const DataInfoWithLog &localInfo, ChangeType type)
+int CloudSyncUtils::SaveChangedDataByType(
+    const VBucket& datum, ChangedData& changedData, const DataInfoWithLog& localInfo, ChangeType type)
 {
     int ret = E_OK;
     std::vector<Type> cloudPkVals;
     if (type == ChangeType::OP_DELETE) {
-        ret = CloudSyncUtils::GetCloudPkVals(localInfo.primaryKeys, changedData.field, localInfo.logInfo.dataKey,
-            cloudPkVals);
+        ret = CloudSyncUtils::GetCloudPkVals(
+            localInfo.primaryKeys, changedData.field, localInfo.logInfo.dataKey, cloudPkVals);
     } else {
         ret = CloudSyncUtils::GetCloudPkVals(datum, changedData.field, localInfo.logInfo.dataKey, cloudPkVals);
     }
@@ -211,8 +208,8 @@ int CloudSyncUtils::SaveChangedDataByType(const VBucket &datum, ChangedData &cha
     return E_OK;
 }
 
-int CloudSyncUtils::CheckCloudSyncDataValid(const CloudSyncData &uploadData, const std::string &tableName,
-    const int64_t &count, uint64_t &taskId)
+int CloudSyncUtils::CheckCloudSyncDataValid(
+    const CloudSyncData& uploadData, const std::string& tableName, const int64_t& count, uint64_t& taskId)
 {
     size_t insRecordLen = uploadData.insData.record.size();
     size_t insExtendLen = uploadData.insData.extend.size();
@@ -222,17 +219,17 @@ int CloudSyncUtils::CheckCloudSyncDataValid(const CloudSyncData &uploadData, con
     size_t delExtendLen = uploadData.delData.extend.size();
 
     bool syncDataValid = (uploadData.tableName == tableName) &&
-        ((insRecordLen > 0 && insExtendLen > 0 && insRecordLen == insExtendLen) ||
-        (updRecordLen > 0 && updExtendLen > 0 && updRecordLen == updExtendLen) ||
-        (delRecordLen > 0 && delExtendLen > 0 && delRecordLen == delExtendLen) ||
-        (uploadData.lockData.extend.size() > 0));
+                         ((insRecordLen > 0 && insExtendLen > 0 && insRecordLen == insExtendLen) ||
+                             (updRecordLen > 0 && updExtendLen > 0 && updRecordLen == updExtendLen) ||
+                             (delRecordLen > 0 && delExtendLen > 0 && delRecordLen == delExtendLen) ||
+                             (uploadData.lockData.extend.size() > 0));
     if (!syncDataValid) {
         LOGE("[CloudSyncUtils] upload data is empty but upload count is not zero or upload table name"
-            " is not the same as table name of sync data.");
+             " is not the same as table name of sync data.");
         return -E_INTERNAL_ERROR;
     }
-    int64_t syncDataCount = static_cast<int64_t>(insRecordLen) + static_cast<int64_t>(updRecordLen) +
-        static_cast<int64_t>(delRecordLen);
+    int64_t syncDataCount =
+        static_cast<int64_t>(insRecordLen) + static_cast<int64_t>(updRecordLen) + static_cast<int64_t>(delRecordLen);
     if (syncDataCount > count) {
         LOGE("[CloudSyncUtils] Size of a batch of sync data is greater than upload data size. count %d", count);
         return -E_INTERNAL_ERROR;
@@ -240,7 +237,7 @@ int CloudSyncUtils::CheckCloudSyncDataValid(const CloudSyncData &uploadData, con
     return E_OK;
 }
 
-void CloudSyncUtils::ClearCloudSyncData(CloudSyncData &uploadData)
+void CloudSyncUtils::ClearCloudSyncData(CloudSyncData& uploadData)
 {
     std::vector<VBucket>().swap(uploadData.insData.record);
     std::vector<VBucket>().swap(uploadData.insData.extend);
@@ -251,9 +248,9 @@ void CloudSyncUtils::ClearCloudSyncData(CloudSyncData &uploadData)
     std::vector<VBucket>().swap(uploadData.delData.extend);
 }
 
-int CloudSyncUtils::GetWaterMarkAndUpdateTime(std::vector<VBucket> &extend, Timestamp &waterMark)
+int CloudSyncUtils::GetWaterMarkAndUpdateTime(std::vector<VBucket>& extend, Timestamp& waterMark)
 {
-    for (auto &extendData: extend) {
+    for (auto& extendData : extend) {
         if (extendData.empty() || extendData.find(CloudDbConstant::MODIFY_FIELD) == extendData.end()) {
             LOGE("[CloudSyncer] VBucket is empty or MODIFY_FIELD doesn't exist.");
             return -E_INTERNAL_ERROR;
@@ -281,15 +278,14 @@ int CloudSyncUtils::GetWaterMarkAndUpdateTime(std::vector<VBucket> &extend, Time
     return E_OK;
 }
 
-bool CloudSyncUtils::CheckCloudSyncDataEmpty(const CloudSyncData &uploadData)
+bool CloudSyncUtils::CheckCloudSyncDataEmpty(const CloudSyncData& uploadData)
 {
     return uploadData.insData.extend.empty() && uploadData.insData.record.empty() &&
-        uploadData.updData.extend.empty() && uploadData.updData.record.empty() &&
-        uploadData.delData.extend.empty() && uploadData.delData.record.empty() &&
-        uploadData.lockData.rowid.empty();
+           uploadData.updData.extend.empty() && uploadData.updData.record.empty() &&
+           uploadData.delData.extend.empty() && uploadData.delData.record.empty() && uploadData.lockData.rowid.empty();
 }
 
-void CloudSyncUtils::ModifyCloudDataTime(DistributedDB::VBucket &data)
+void CloudSyncUtils::ModifyCloudDataTime(DistributedDB::VBucket& data)
 {
     // data already check field modify_field and create_field
     int64_t modifyTime = std::get<int64_t>(data[CloudDbConstant::MODIFY_FIELD]) * CloudDbConstant::TEN_THOUSAND;
@@ -299,8 +295,8 @@ void CloudSyncUtils::ModifyCloudDataTime(DistributedDB::VBucket &data)
 }
 
 // After doing a batch upload, we need to use CloudSyncData's maximum timestamp to update the water mark;
-int CloudSyncUtils::UpdateExtendTime(CloudSyncData &uploadData, const int64_t &count, uint64_t taskId,
-    Timestamp &waterMark)
+int CloudSyncUtils::UpdateExtendTime(
+    CloudSyncData& uploadData, const int64_t& count, uint64_t taskId, Timestamp& waterMark)
 {
     int ret = CloudSyncUtils::CheckCloudSyncDataValid(uploadData, uploadData.tableName, count, taskId);
     if (ret != E_OK) {
@@ -342,15 +338,15 @@ int CloudSyncUtils::UpdateExtendTime(CloudSyncData &uploadData, const int64_t &c
     return E_OK;
 }
 
-void CloudSyncUtils::UpdateLocalCache(OpType opType, const LogInfo &cloudInfo, const LogInfo &localInfo,
-    std::map<std::string, LogInfo> &localLogInfoCache)
+void CloudSyncUtils::UpdateLocalCache(OpType opType, const LogInfo& cloudInfo, const LogInfo& localInfo,
+    std::map<std::string, LogInfo>& localLogInfoCache)
 {
     LogInfo updateLogInfo;
     std::string hashKey(localInfo.hashKey.begin(), localInfo.hashKey.end());
     bool updateCache = true;
     switch (opType) {
-        case OpType::INSERT :
-        case OpType::UPDATE :
+        case OpType::INSERT:
+        case OpType::UPDATE:
         case OpType::DELETE: {
             updateLogInfo = cloudInfo;
             updateLogInfo.device = CloudDbConstant::DEFAULT_CLOUD_DEV;
@@ -378,8 +374,8 @@ void CloudSyncUtils::UpdateLocalCache(OpType opType, const LogInfo &cloudInfo, c
     }
 }
 
-int CloudSyncUtils::SaveChangedData(ICloudSyncer::SyncParam &param, size_t dataIndex,
-    const ICloudSyncer::DataInfo &dataInfo, std::vector<std::pair<Key, size_t>> &deletedList)
+int CloudSyncUtils::SaveChangedData(ICloudSyncer::SyncParam& param, size_t dataIndex,
+    const ICloudSyncer::DataInfo& dataInfo, std::vector<std::pair<Key, size_t>>& deletedList)
 {
     OpType opType = CalOpType(param, dataIndex);
     Key hashKey = dataInfo.localInfo.logInfo.hashKey;
@@ -389,8 +385,8 @@ int CloudSyncUtils::SaveChangedData(ICloudSyncer::SyncParam &param, size_t dataI
             opType = OpType::UPDATE;
             // only composite primary key needs to be processed.
             if (!param.isSinglePrimaryKey) {
-                param.withoutRowIdData.updateData.emplace_back(dataIndex,
-                    param.changedData.primaryData[ChangeType::OP_UPDATE].size());
+                param.withoutRowIdData.updateData.emplace_back(
+                    dataIndex, param.changedData.primaryData[ChangeType::OP_UPDATE].size());
             }
         } else {
             LOGW("[CloudSyncer] deletePrimaryKeySet ignore opType %d.", opType);
@@ -410,27 +406,27 @@ int CloudSyncUtils::SaveChangedData(ICloudSyncer::SyncParam &param, size_t dataI
         case OpType::UPDATE:
             param.info.downLoadInfo.updateCount++;
             if (CloudSyncUtils::NeedSaveData(dataInfo.localInfo.logInfo, dataInfo.cloudLogInfo)) {
-                return CloudSyncUtils::SaveChangedDataByType(param.downloadData.data[dataIndex], param.changedData,
-                    dataInfo.localInfo, ChangeType::OP_UPDATE);
+                return CloudSyncUtils::SaveChangedDataByType(
+                    param.downloadData.data[dataIndex], param.changedData, dataInfo.localInfo, ChangeType::OP_UPDATE);
             }
             return E_OK;
         case OpType::DELETE:
             param.info.downLoadInfo.deleteCount++;
-            return CloudSyncUtils::SaveChangedDataByType(param.downloadData.data[dataIndex], param.changedData,
-                dataInfo.localInfo, ChangeType::OP_DELETE);
+            return CloudSyncUtils::SaveChangedDataByType(
+                param.downloadData.data[dataIndex], param.changedData, dataInfo.localInfo, ChangeType::OP_DELETE);
         default:
             return E_OK;
     }
 }
 
-void CloudSyncUtils::ClearWithoutData(ICloudSyncer::SyncParam &param)
+void CloudSyncUtils::ClearWithoutData(ICloudSyncer::SyncParam& param)
 {
     param.withoutRowIdData.insertData.clear();
     param.withoutRowIdData.updateData.clear();
     param.withoutRowIdData.assetInsertData.clear();
 }
 
-bool CloudSyncUtils::IsSkipAssetsMissingRecord(const std::vector<VBucket> &extend)
+bool CloudSyncUtils::IsSkipAssetsMissingRecord(const std::vector<VBucket>& extend)
 {
     if (extend.empty()) {
         return false;
@@ -443,7 +439,7 @@ bool CloudSyncUtils::IsSkipAssetsMissingRecord(const std::vector<VBucket> &exten
     return true;
 }
 
-int CloudSyncUtils::FillAssetIdToAssets(CloudSyncBatch &data, int errorCode, const CloudWaterType &type)
+int CloudSyncUtils::FillAssetIdToAssets(CloudSyncBatch& data, int errorCode, const CloudWaterType& type)
 {
     if (data.extend.size() != data.assets.size()) {
         LOGE("[CloudSyncUtils] size not match, extend:%zu assets:%zu.", data.extend.size(), data.assets.size());
@@ -461,7 +457,7 @@ int CloudSyncUtils::FillAssetIdToAssets(CloudSyncBatch &data, int errorCode, con
             continue;
         }
         for (auto it = data.assets[i].begin(); it != data.assets[i].end();) {
-            auto &[col, value] = *it;
+            auto& [col, value] = *it;
             if (!CheckIfContainsInsertAssets(value)) {
                 ++it;
                 continue;
@@ -473,8 +469,8 @@ int CloudSyncUtils::FillAssetIdToAssets(CloudSyncBatch &data, int errorCode, con
                 continue;
             }
             if (extendIt->second.index() != value.index()) {
-                LOGE("[CloudSyncUtils] Asset field type not same. extend:%zu, data:%zu",
-                    extendIt->second.index(), value.index());
+                LOGE("[CloudSyncUtils] Asset field type not same. extend:%zu, data:%zu", extendIt->second.index(),
+                    value.index());
                 errCode = -E_CLOUD_ERROR;
                 ++it;
                 continue;
@@ -490,7 +486,7 @@ int CloudSyncUtils::FillAssetIdToAssets(CloudSyncBatch &data, int errorCode, con
     return errCode;
 }
 
-int CloudSyncUtils::FillAssetIdToAssetData(const Type &extend, Type &assetData)
+int CloudSyncUtils::FillAssetIdToAssetData(const Type& extend, Type& assetData)
 {
     if (extend.index() == TYPE_INDEX<Asset>) {
         if (std::get<Asset>(assetData).name != std::get<Asset>(extend).name) {
@@ -509,17 +505,17 @@ int CloudSyncUtils::FillAssetIdToAssetData(const Type &extend, Type &assetData)
     return E_OK;
 }
 
-void CloudSyncUtils::FillAssetIdToAssetsData(const Assets &extend, Assets &assets)
+void CloudSyncUtils::FillAssetIdToAssetsData(const Assets& extend, Assets& assets)
 {
     for (auto it = assets.begin(); it != assets.end();) {
-        auto &asset = *it;
+        auto& asset = *it;
         if (asset.flag != static_cast<uint32_t>(AssetOpType::INSERT)) {
             ++it;
             continue;
         }
         auto extendAssets = extend;
         bool isAssetExisted = false;
-        for (const auto &extendAsset : extendAssets) {
+        for (const auto& extendAsset : extendAssets) {
             if (asset.name == extendAsset.name && !extendAsset.assetId.empty()) {
                 asset.assetId = extendAsset.assetId;
                 isAssetExisted = true;
@@ -535,7 +531,7 @@ void CloudSyncUtils::FillAssetIdToAssetsData(const Assets &extend, Assets &asset
     }
 }
 
-bool CloudSyncUtils::CheckIfContainsInsertAssets(const Type &assetData)
+bool CloudSyncUtils::CheckIfContainsInsertAssets(const Type& assetData)
 {
     if (assetData.index() == TYPE_INDEX<Asset>) {
         if (std::get<Asset>(assetData).flag != static_cast<uint32_t>(AssetOpType::INSERT)) {
@@ -543,7 +539,7 @@ bool CloudSyncUtils::CheckIfContainsInsertAssets(const Type &assetData)
         }
     } else if (assetData.index() == TYPE_INDEX<Assets>) {
         bool hasInsertAsset = false;
-        for (const auto &asset : std::get<Assets>(assetData)) {
+        for (const auto& asset : std::get<Assets>(assetData)) {
             if (asset.flag == static_cast<uint32_t>(AssetOpType::INSERT)) {
                 hasInsertAsset = true;
                 break;
@@ -556,28 +552,27 @@ bool CloudSyncUtils::CheckIfContainsInsertAssets(const Type &assetData)
     return true;
 }
 
-void CloudSyncUtils::UpdateAssetsFlag(CloudSyncData &uploadData)
+void CloudSyncUtils::UpdateAssetsFlag(CloudSyncData& uploadData)
 {
     AssetOperationUtils::UpdateAssetsFlag(uploadData.insData.record, uploadData.insData.assets);
     AssetOperationUtils::UpdateAssetsFlag(uploadData.updData.record, uploadData.updData.assets);
     AssetOperationUtils::UpdateAssetsFlag(uploadData.delData.record, uploadData.delData.assets);
 }
 
-void CloudSyncUtils::InsertOrReplaceChangedDataByType(ChangeType type, std::vector<Type> &pkVal,
-    ChangedData &changedData)
+void CloudSyncUtils::InsertOrReplaceChangedDataByType(
+    ChangeType type, std::vector<Type>& pkVal, ChangedData& changedData)
 {
     // erase old changedData if exist
-    for (auto &changePkValList : changedData.primaryData) {
+    for (auto& changePkValList : changedData.primaryData) {
         changePkValList.erase(std::remove_if(changePkValList.begin(), changePkValList.end(),
-            [&pkVal](const std::vector<Type> &existPkVal) {
-            return existPkVal == pkVal;
-            }), changePkValList.end());
+                                  [&pkVal](const std::vector<Type>& existPkVal) { return existPkVal == pkVal; }),
+            changePkValList.end());
     }
     // insert new changeData
     changedData.primaryData[type].emplace_back(std::move(pkVal));
 }
 
-OpType CloudSyncUtils::CalOpType(ICloudSyncer::SyncParam &param, size_t dataIndex)
+OpType CloudSyncUtils::CalOpType(ICloudSyncer::SyncParam& param, size_t dataIndex)
 {
     OpType opType = param.downloadData.opType[dataIndex];
     if (opType != OpType::INSERT && opType != OpType::UPDATE) {
@@ -586,16 +581,15 @@ OpType CloudSyncUtils::CalOpType(ICloudSyncer::SyncParam &param, size_t dataInde
 
     std::vector<Type> cloudPkVal;
     // use dataIndex as dataKey avoid get same pk with no pk schema
-    int errCode = CloudSyncUtils::GetCloudPkVals(param.downloadData.data[dataIndex], param.changedData.field, dataIndex,
-        cloudPkVal);
+    int errCode = CloudSyncUtils::GetCloudPkVals(
+        param.downloadData.data[dataIndex], param.changedData.field, dataIndex, cloudPkVal);
     if (errCode != E_OK) {
         LOGW("[CloudSyncUtils] Get pk from download data failed %d", errCode);
         // use origin opType
         return opType;
     }
-    auto iter = std::find_if(param.insertPk.begin(), param.insertPk.end(), [&cloudPkVal](const auto &item) {
-        return item == cloudPkVal;
-    });
+    auto iter = std::find_if(
+        param.insertPk.begin(), param.insertPk.end(), [&cloudPkVal](const auto& item) { return item == cloudPkVal; });
     if (opType == OpType::INSERT) {
         // record all insert pk in one batch
         if (iter == param.insertPk.end()) {
@@ -618,8 +612,8 @@ CloudSyncer::CloudTaskInfo CloudSyncUtils::InitCompensatedSyncTaskInfo()
     return taskInfo;
 }
 
-CloudSyncer::CloudTaskInfo CloudSyncUtils::InitCompensatedSyncTaskInfo(const CloudSyncOption &option,
-    const SyncProcessCallback &onProcess)
+CloudSyncer::CloudTaskInfo CloudSyncUtils::InitCompensatedSyncTaskInfo(
+    const CloudSyncOption& option, const SyncProcessCallback& onProcess)
 {
     CloudSyncer::CloudTaskInfo taskInfo = InitCompensatedSyncTaskInfo();
     taskInfo.callback = onProcess;
@@ -632,7 +626,7 @@ CloudSyncer::CloudTaskInfo CloudSyncUtils::InitCompensatedSyncTaskInfo(const Clo
     return taskInfo;
 }
 
-CloudSyncer::CloudTaskInfo CloudSyncUtils::InitCompensatedSyncTaskInfo(const CloudSyncer::CloudTaskInfo &oriTaskInfo)
+CloudSyncer::CloudTaskInfo CloudSyncUtils::InitCompensatedSyncTaskInfo(const CloudSyncer::CloudTaskInfo& oriTaskInfo)
 {
     CloudSyncer::CloudTaskInfo taskInfo = InitCompensatedSyncTaskInfo();
     taskInfo.lockAction = oriTaskInfo.lockAction;
@@ -641,4 +635,4 @@ CloudSyncer::CloudTaskInfo CloudSyncUtils::InitCompensatedSyncTaskInfo(const Clo
     taskInfo.storeId = oriTaskInfo.storeId;
     return taskInfo;
 }
-}
+} // namespace DistributedDB

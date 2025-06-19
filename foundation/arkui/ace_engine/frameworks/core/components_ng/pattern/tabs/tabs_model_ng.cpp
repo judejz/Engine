@@ -69,7 +69,7 @@ TabsModel* TabsModel::GetInstance()
 }
 
 } // namespace OHOS::Ace
-  
+
 namespace OHOS::Ace::NG {
 namespace {
 constexpr uint8_t PIXEL_ROUND = static_cast<uint8_t>(PixelRoundPolicy::FORCE_FLOOR_START) |
@@ -120,8 +120,8 @@ void TabsModelNG::Create(BarPosition barPosition, int32_t index, const RefPtr<Ta
     }
 }
 
-RefPtr<SwiperController> TabsModelNG::GetSwiperController(const RefPtr<FrameNode>& swiperNode,
-    const RefPtr<SwiperController>& swiperController)
+RefPtr<SwiperController> TabsModelNG::GetSwiperController(
+    const RefPtr<FrameNode>& swiperNode, const RefPtr<SwiperController>& swiperController)
 {
     auto swiperPaintProperty = swiperNode->GetPaintProperty<SwiperPaintProperty>();
     swiperPaintProperty->UpdateEdgeEffect(EdgeEffect::SPRING);

@@ -30,8 +30,8 @@ public:
     PlayerImpl();
     ~PlayerImpl();
 
-    int32_t SetSource(const std::string &url) override;
-    int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) override;
+    int32_t SetSource(const std::string& url) override;
+    int32_t SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc) override;
     int32_t Prepare() override;
     int32_t SetSource(int32_t fd, int64_t offset, int64_t size) override;
     int32_t Pause() override;
@@ -41,42 +41,42 @@ public:
     int32_t SetPlayRange(int64_t start, int64_t end) override;
     int32_t SetPlayRangeWithMode(int64_t start, int64_t end, PlayerSeekMode mode = SEEK_PREVIOUS_SYNC) override;
     int32_t PrepareAsync() override;
-    int32_t AddSubSource(const std::string &url) override;
+    int32_t AddSubSource(const std::string& url) override;
     int32_t AddSubSource(int32_t fd, int64_t offset, int64_t size) override;
     int32_t Stop() override;
     int32_t Release() override;
     int32_t ReleaseSync() override;
     int32_t SetVolume(float leftVolume, float rightVolume) override;
-    int32_t GetCurrentTime(int32_t &currentTime) override;
+    int32_t GetCurrentTime(int32_t& currentTime) override;
     int32_t Seek(int32_t mSeconds, PlayerSeekMode mode) override;
-    int32_t GetAudioTrackInfo(std::vector<Format> &audioTrack) override;
-    int32_t GetVideoTrackInfo(std::vector<Format> &videoTrack) override;
-    int32_t GetPlaybackInfo(Format &playbackInfo) override;
+    int32_t GetAudioTrackInfo(std::vector<Format>& audioTrack) override;
+    int32_t GetVideoTrackInfo(std::vector<Format>& videoTrack) override;
+    int32_t GetPlaybackInfo(Format& playbackInfo) override;
     int32_t GetVideoWidth() override;
-    int32_t GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack) override;
+    int32_t GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack) override;
     int32_t GetVideoHeight() override;
     int32_t SetPlaybackSpeed(PlaybackRateMode mode) override;
-    int32_t GetDuration(int32_t &duration) override;
-    int32_t GetPlaybackSpeed(PlaybackRateMode &mode) override;
+    int32_t GetDuration(int32_t& duration) override;
+    int32_t GetPlaybackSpeed(PlaybackRateMode& mode) override;
     int32_t SetLooping(bool loop) override;
 #ifdef SUPPORT_VIDEO
     int32_t SetVideoSurface(sptr<Surface> surface) override;
 #endif
     bool IsPlaying() override;
-    int32_t SetParameter(const Format &param) override;
+    int32_t SetParameter(const Format& param) override;
     bool IsLooping() override;
-    int32_t SetPlayerCallback(const std::shared_ptr<PlayerCallback> &callback) override;
+    int32_t SetPlayerCallback(const std::shared_ptr<PlayerCallback>& callback) override;
     int32_t SelectBitRate(uint32_t bitRate) override;
     int32_t SelectTrack(int32_t index, PlayerSwitchMode mode) override;
     int32_t DeselectTrack(int32_t index) override;
-    int32_t GetCurrentTrack(int32_t trackType, int32_t &index) override;
-    int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy,
-        bool svp) override;
-    int32_t SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy) override;
+    int32_t GetCurrentTrack(int32_t trackType, int32_t& index) override;
+    int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp) override;
+    int32_t SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy) override;
     int32_t Init();
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody);
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody);
     int32_t SetPlaybackStrategy(AVPlayStrategy playbackStrategy) override;
     int32_t SetMediaMuted(OHOS::Media::MediaType mediaType, bool isMuted) override;
+
 private:
     void ResetSeekVariables();
     void HandleSeekDoneInfo(PlayerOnInfoType type, int32_t extra);
@@ -85,7 +85,7 @@ private:
     PlayerSeekMode mCurrentSeekMode = PlayerSeekMode::SEEK_PREVIOUS_SYNC;
     int32_t mSeekPosition = INT32_MIN;
     PlayerSeekMode mSeekMode = PlayerSeekMode::SEEK_PREVIOUS_SYNC;
-    std::atomic<bool> isSeeking_{false};
+    std::atomic<bool> isSeeking_ { false };
     std::shared_ptr<PlayerCallback> callback_;
 
     std::shared_ptr<IPlayerService> playerService_ = nullptr;
@@ -99,8 +99,9 @@ public:
     PlayerImplCallback(const std::shared_ptr<PlayerCallback> playerCb, std::shared_ptr<PlayerImpl> player);
     ~PlayerImplCallback() = default;
 
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody);
-    void OnError(int32_t errorCode, const std::string &errorMsg);
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody);
+    void OnError(int32_t errorCode, const std::string& errorMsg);
+
 private:
     std::shared_ptr<PlayerCallback> playerCb_;
     std::weak_ptr<PlayerImpl> player_;

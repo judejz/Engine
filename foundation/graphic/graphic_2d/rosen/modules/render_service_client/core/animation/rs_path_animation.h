@@ -34,8 +34,7 @@ class RSC_EXPORT RSPathAnimation : public RSPropertyAnimation {
 public:
     RSPathAnimation(std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPath>& animationPath);
     RSPathAnimation(std::shared_ptr<RSPropertyBase> property, const std::string& path,
-        const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue);
+        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue);
 
     virtual ~RSPathAnimation() = default;
 
@@ -59,7 +58,10 @@ public:
 
     bool GetPathNeedAddOrigin() const;
 
-    bool IsSupportInteractiveAnimator() override { return false; }
+    bool IsSupportInteractiveAnimator() override
+    {
+        return false;
+    }
 
 protected:
     void OnStart() override;
@@ -81,21 +83,20 @@ protected:
 private:
     void ReplaceSubString(std::string& sourceStr, const std::string& subStr, const std::string& newStr) const;
 
-    const std::shared_ptr<RSPath> ProcessPath(const std::string& path, const float startX, const float startY,
-        const float endX, const float endY) const;
+    const std::shared_ptr<RSPath> ProcessPath(
+        const std::string& path, const float startX, const float startY, const float endX, const float endY) const;
 
     const std::shared_ptr<RSPath> PreProcessPath(const std::string& path,
-        const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue) const;
+        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue) const;
 
-    void InitNeedPath(const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue);
+    void InitNeedPath(
+        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue);
 
-    bool InitInterpolationVector2f(const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue);
+    bool InitInterpolationVector2f(
+        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue);
 
-    bool InitInterpolationVector4f(const std::shared_ptr<RSPropertyBase>& startValue,
-        const std::shared_ptr<RSPropertyBase>& endValue);
+    bool InitInterpolationVector4f(
+        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue);
 
     void UpdateVector2fValueAddOrigin(Vector2f& startValue, Vector2f& endValue, Vector2f& deltaValue);
 

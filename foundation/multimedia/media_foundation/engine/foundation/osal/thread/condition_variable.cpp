@@ -27,9 +27,9 @@ inline long long TmToNs(struct timespec tm)
 
 inline struct timespec NsToTm(long long ns)
 {
-    return {ns / std::giga::num, static_cast<long>(ns % std::giga::num)};
+    return { ns / std::giga::num, static_cast<long>(ns % std::giga::num) };
 }
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -90,15 +90,14 @@ bool ConditionVariable::WaitFor(ScopedLock& lock, int timeoutMs)
         MEDIA_LOG_E("ConditionVariable WaitUntil invalid timeoutMs: " PUBLIC_LOG_D32, timeoutMs);
         return false;
     }
-    struct timespec timeout = {0, 0};
+    struct timespec timeout = { 0, 0 };
 #ifdef USING_CLOCK_REALTIME
     clock_gettime(CLOCK_REALTIME, &timeout);
 #else
     clock_gettime(CLOCK_MONOTONIC, &timeout);
 #endif
     timeout = NsToTm(TmToNs(timeout) + timeoutMs * std::mega::num);
-    return pthread_cond_timedwait(&cond_, &(lock.mutex_->nativeHandle_),
-        &timeout) == 0;
+    return pthread_cond_timedwait(&cond_, &(lock.mutex_->nativeHandle_), &timeout) == 0;
 }
 } // namespace OSAL
 } // namespace Media

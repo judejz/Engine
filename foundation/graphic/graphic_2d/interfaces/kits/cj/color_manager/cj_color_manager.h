@@ -35,15 +35,19 @@ public:
     {
         return colorSpaceToken_;
     }
-    
+
     uint32_t GetColorSpaceName(int32_t* errCode);
     std::array<float, DIMES_2> GetWhitePoint(int32_t* errCode);
     float GetGamma(int32_t* errCode);
-    OHOS::FFI::RuntimeType *GetRuntimeType() override { return GetClassType(); }
+    OHOS::FFI::RuntimeType* GetRuntimeType() override
+    {
+        return GetClassType();
+    }
+
 private:
     friend class OHOS::FFI::RuntimeType;
     friend class OHOS::FFI::TypeBase;
-    static OHOS::FFI::RuntimeType *GetClassType()
+    static OHOS::FFI::RuntimeType* GetClassType()
     {
         static OHOS::FFI::RuntimeType runtimeType =
             OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("CjColorManager");

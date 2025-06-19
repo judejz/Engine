@@ -26,8 +26,7 @@ bool AudioUsageStrategyParser::LoadConfiguration()
     doc_ = xmlReadFile(DEVICE_CONFIG_FILE, nullptr, 0);
     if (doc_ == nullptr) {
         std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-            Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR,
-            Media::MediaMonitor::FAULT_EVENT);
+            Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR, Media::MediaMonitor::FAULT_EVENT);
         bean->Add("CATEGORY", Media::MediaMonitor::AUDIO_USAGE_STRATEGY);
         Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
     }
@@ -38,7 +37,7 @@ bool AudioUsageStrategyParser::LoadConfiguration()
 
 bool AudioUsageStrategyParser::Parse()
 {
-    xmlNode *root = xmlDocGetRootElement(doc_);
+    xmlNode* root = xmlDocGetRootElement(doc_);
     CHECK_AND_RETURN_RET_LOG(root != nullptr, false, "xmlDocGetRootElement Failed");
 
     if (!ParseInternal(root)) {
@@ -54,37 +53,37 @@ void AudioUsageStrategyParser::Destroy()
     }
 }
 
-bool AudioUsageStrategyParser::ParseInternal(xmlNode *node)
+bool AudioUsageStrategyParser::ParseInternal(xmlNode* node)
 {
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
     for (; currNode; currNode = currNode->next) {
         if (XML_ELEMENT_NODE == currNode->type &&
             (!xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar*>("adapter")))) {
-                char *pValue = reinterpret_cast<char*>(xmlGetProp(currNode,
-                    reinterpret_cast<xmlChar*>(const_cast<char*>("name"))));
-                if (strcmp(pValue, "streamUsage") == 0) {
-                    ParserStreamUsageList(currNode->xmlChildrenNode);
-                } else if (strcmp(pValue, "sourceType") == 0) {
-                    ParserSourceTypeList(currNode->xmlChildrenNode);
-                }
-            } else {
-                ParseInternal((currNode->xmlChildrenNode));
+            char* pValue =
+                reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("name"))));
+            if (strcmp(pValue, "streamUsage") == 0) {
+                ParserStreamUsageList(currNode->xmlChildrenNode);
+            } else if (strcmp(pValue, "sourceType") == 0) {
+                ParserSourceTypeList(currNode->xmlChildrenNode);
             }
+        } else {
+            ParseInternal((currNode->xmlChildrenNode));
+        }
     }
     return true;
 }
 
-void AudioUsageStrategyParser::ParserStreamUsageList(xmlNode *node)
+void AudioUsageStrategyParser::ParserStreamUsageList(xmlNode* node)
 {
-    xmlNode *strategyNode = node;
+    xmlNode* strategyNode = node;
     while (strategyNode != nullptr) {
         if (strategyNode->type == XML_ELEMENT_NODE &&
             (!xmlStrcmp(strategyNode->name, reinterpret_cast<const xmlChar*>("strategy")))) {
-            char *strategyName = reinterpret_cast<char*>(xmlGetProp(strategyNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("name"))));
+            char* strategyName = reinterpret_cast<char*>(
+                xmlGetProp(strategyNode, reinterpret_cast<xmlChar*>(const_cast<char*>("name"))));
 
-            char *streamUsages = reinterpret_cast<char*>(xmlGetProp(strategyNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("streamUsage"))));
+            char* streamUsages = reinterpret_cast<char*>(
+                xmlGetProp(strategyNode, reinterpret_cast<xmlChar*>(const_cast<char*>("streamUsage"))));
             ParserStreamUsageInfo(strategyName, streamUsages);
             xmlFree(strategyName);
             xmlFree(streamUsages);
@@ -93,16 +92,16 @@ void AudioUsageStrategyParser::ParserStreamUsageList(xmlNode *node)
     }
 }
 
-void AudioUsageStrategyParser::ParserSourceTypeList(xmlNode *node)
+void AudioUsageStrategyParser::ParserSourceTypeList(xmlNode* node)
 {
-    xmlNode *strategyNode = node;
+    xmlNode* strategyNode = node;
     while (strategyNode != nullptr) {
         if (strategyNode->type == XML_ELEMENT_NODE &&
             (!xmlStrcmp(strategyNode->name, reinterpret_cast<const xmlChar*>("strategy")))) {
-            char *strategyName = reinterpret_cast<char*>(xmlGetProp(strategyNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("name"))));
-            char *sourceTypes = reinterpret_cast<char*>(xmlGetProp(strategyNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("sourceType"))));
+            char* strategyName = reinterpret_cast<char*>(
+                xmlGetProp(strategyNode, reinterpret_cast<xmlChar*>(const_cast<char*>("name"))));
+            char* sourceTypes = reinterpret_cast<char*>(
+                xmlGetProp(strategyNode, reinterpret_cast<xmlChar*>(const_cast<char*>("sourceType"))));
             ParserSourceTypeInfo(strategyName, sourceTypes);
             xmlFree(strategyName);
             xmlFree(sourceTypes);
@@ -111,7 +110,7 @@ void AudioUsageStrategyParser::ParserSourceTypeList(xmlNode *node)
     }
 }
 
-std::vector<std::string> AudioUsageStrategyParser::split(const std::string &line, const std::string &sep)
+std::vector<std::string> AudioUsageStrategyParser::split(const std::string& line, const std::string& sep)
 {
     std::vector<std::string> buf;
     size_t temp = 0;
@@ -121,18 +120,17 @@ std::vector<std::string> AudioUsageStrategyParser::split(const std::string &line
         if (pos == std::string::npos) {
             break;
         }
-        buf.push_back(line.substr(temp, pos-temp));
+        buf.push_back(line.substr(temp, pos - temp));
         temp = pos + sep.length();
     }
     buf.push_back(line.substr(temp, line.length()));
     return buf;
 }
 
-void AudioUsageStrategyParser::ParserStreamUsage(const std::vector<std::string> &buf,
-    const std::string &routerName)
+void AudioUsageStrategyParser::ParserStreamUsage(const std::vector<std::string>& buf, const std::string& routerName)
 {
     StreamUsage usage;
-    for (auto &name : buf) {
+    for (auto& name : buf) {
         auto pos = streamUsageMap.find(name);
         if (pos != streamUsageMap.end()) {
             usage = pos->second;
@@ -141,8 +139,7 @@ void AudioUsageStrategyParser::ParserStreamUsage(const std::vector<std::string> 
     }
 }
 
-void AudioUsageStrategyParser::ParserStreamUsageInfo(const std::string &strategyName,
-    const std::string &streamUsage)
+void AudioUsageStrategyParser::ParserStreamUsageInfo(const std::string& strategyName, const std::string& streamUsage)
 {
     std::vector<std::string> buf = split(streamUsage, ",");
     if (strategyName == "MEDIA_RENDER") {
@@ -156,11 +153,10 @@ void AudioUsageStrategyParser::ParserStreamUsageInfo(const std::string &strategy
     }
 }
 
-void AudioUsageStrategyParser::ParserSourceTypes(const std::vector<std::string> &buf,
-    const std::string &sourceTypes)
+void AudioUsageStrategyParser::ParserSourceTypes(const std::vector<std::string>& buf, const std::string& sourceTypes)
 {
     SourceType sourceType;
-    for (auto &name : buf) {
+    for (auto& name : buf) {
         auto pos = sourceTypeMap.find(name);
         if (pos != sourceTypeMap.end()) {
             sourceType = pos->second;
@@ -169,7 +165,7 @@ void AudioUsageStrategyParser::ParserSourceTypes(const std::vector<std::string> 
     }
 }
 
-void AudioUsageStrategyParser::ParserSourceTypeInfo(const std::string &strategyName, const std::string &sourceTypes)
+void AudioUsageStrategyParser::ParserSourceTypeInfo(const std::string& strategyName, const std::string& sourceTypes)
 {
     std::vector<std::string> buf = split(sourceTypes, ",");
     if (strategyName == "RECORD_CAPTURE") {

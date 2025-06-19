@@ -1469,7 +1469,6 @@ HWTEST_F(PanRecognizerTestNg, PanRecognizerHandleTouchDownEventTest003, TestSize
     EXPECT_EQ(panRecognizerPtr->globalPoint_.GetX(), 0);
 }
 
-
 /**
  * @tc.name: PanRecognizerHandleTouchCancelEventTest003
  * @tc.desc: Test PanRecognizer function: HandleTouchCancelEvent

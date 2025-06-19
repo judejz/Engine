@@ -46,21 +46,16 @@ namespace Ffmpeg {
 namespace {
 std::map<std::string, std::shared_ptr<AVInputFormat>> g_pluginInputFormat;
 
-std::map<AVMediaType, MediaType> g_MediaTypeMap = {
-    {AVMEDIA_TYPE_AUDIO, MediaType::AUDIO},
-    {AVMEDIA_TYPE_VIDEO, MediaType::VIDEO},
-    {AVMEDIA_TYPE_DATA, MediaType::DATA},
-    {AVMEDIA_TYPE_ATTACHMENT, MediaType::ATTACHMENT},
-    {AVMEDIA_TYPE_UNKNOWN, MediaType::UNKNOWN},
-    {AVMEDIA_TYPE_SUBTITLE, MediaType::SUBTITLE}
-};
+std::map<AVMediaType, MediaType> g_MediaTypeMap = { { AVMEDIA_TYPE_AUDIO, MediaType::AUDIO },
+    { AVMEDIA_TYPE_VIDEO, MediaType::VIDEO }, { AVMEDIA_TYPE_DATA, MediaType::DATA },
+    { AVMEDIA_TYPE_ATTACHMENT, MediaType::ATTACHMENT }, { AVMEDIA_TYPE_UNKNOWN, MediaType::UNKNOWN },
+    { AVMEDIA_TYPE_SUBTITLE, MediaType::SUBTITLE } };
 
-static const std::map<SeekMode, int32_t> seekModeToFfmpegSeekFlags = {
-    { SeekMode::SEEK_PREVIOUS_SYNC, AVSEEK_FLAG_FRAME | AVSEEK_FLAG_BACKWARD },
+static const std::map<SeekMode, int32_t> seekModeToFfmpegSeekFlags = { { SeekMode::SEEK_PREVIOUS_SYNC,
+                                                                           AVSEEK_FLAG_FRAME | AVSEEK_FLAG_BACKWARD },
     { SeekMode::SEEK_NEXT_SYNC, AVSEEK_FLAG_FRAME },
     { SeekMode::SEEK_CLOSEST_SYNC, AVSEEK_FLAG_FRAME | AVSEEK_FLAG_ANY },
-    { SeekMode::SEEK_CLOSEST, AVSEEK_FLAG_FRAME | AVSEEK_FLAG_ANY }
-};
+    { SeekMode::SEEK_CLOSEST, AVSEEK_FLAG_FRAME | AVSEEK_FLAG_ANY } };
 int Sniff(const std::string& pluginName, std::shared_ptr<DataSource> dataSource);
 
 Status RegisterPlugins(const std::shared_ptr<Register>& reg);
@@ -84,14 +79,8 @@ void FFmpegDemuxerPlugin::DemuxerPluginAllocator::Free(void* ptr) // NOLINT: voi
 }
 
 FFmpegDemuxerPlugin::FFmpegDemuxerPlugin(std::string name)
-    : DemuxerPlugin(std::move(name)),
-      ioContext_(),
-      callback_(nullptr),
-      pluginImpl_(nullptr),
-      formatContext_(nullptr),
-      allocator_(std::make_shared<DemuxerPluginAllocator>()),
-      mediaInfo_(nullptr),
-      selectedTrackIds_()
+    : DemuxerPlugin(std::move(name)), ioContext_(), callback_(nullptr), pluginImpl_(nullptr), formatContext_(nullptr),
+      allocator_(std::make_shared<DemuxerPluginAllocator>()), mediaInfo_(nullptr), selectedTrackIds_()
 {
     MEDIA_LOG_I("ctor called, plugin name: " PUBLIC_LOG_S, pluginName_.c_str());
 }
@@ -115,7 +104,7 @@ Status FFmpegDemuxerPlugin::Init()
 Status FFmpegDemuxerPlugin::Deinit()
 {
     avbsfContext_.reset();
-    vdBitStreamFormat_ = VideoBitStreamFormat{VideoBitStreamFormat::UNKNOWN};
+    vdBitStreamFormat_ = VideoBitStreamFormat { VideoBitStreamFormat::UNKNOWN };
     return Status::OK;
 }
 
@@ -136,7 +125,7 @@ Status FFmpegDemuxerPlugin::Reset()
     ioContext_.eos = false;
     selectedTrackIds_.clear();
     avbsfContext_.reset();
-    vdBitStreamFormat_ = VideoBitStreamFormat{VideoBitStreamFormat::UNKNOWN};
+    vdBitStreamFormat_ = VideoBitStreamFormat { VideoBitStreamFormat::UNKNOWN };
     return Status::OK;
 }
 
@@ -218,13 +207,13 @@ Status FFmpegDemuxerPlugin::SelectTrack(int32_t trackId)
         return Status::ERROR_WRONG_STATE;
     }
     if (trackId < 0 || trackId >= static_cast<int32_t>(mediaInfo_->tracks.size())) {
-        MEDIA_LOG_E("SelectTrack called with invalid trackId: " PUBLIC_LOG_D32 ", number of tracks: " PUBLIC_LOG
-                    "d", trackId, static_cast<int>(mediaInfo_->tracks.size()));
+        MEDIA_LOG_E("SelectTrack called with invalid trackId: " PUBLIC_LOG_D32 ", number of tracks: " PUBLIC_LOG "d",
+            trackId, static_cast<int>(mediaInfo_->tracks.size()));
         return Status::ERROR_INVALID_PARAMETER;
     }
     OSAL::ScopedLock lock(mutex_);
     auto it = std::find_if(selectedTrackIds_.begin(), selectedTrackIds_.end(),
-                           [trackId](int32_t streamId) { return trackId == streamId; });
+        [trackId](int32_t streamId) { return trackId == streamId; });
     if (it == selectedTrackIds_.end()) {
         selectedTrackIds_.push_back(trackId);
     }
@@ -235,7 +224,7 @@ Status FFmpegDemuxerPlugin::UnselectTrack(int32_t trackId)
 {
     OSAL::ScopedLock lock(mutex_);
     auto it = std::find_if(selectedTrackIds_.begin(), selectedTrackIds_.end(),
-                           [trackId](int32_t streamId) { return trackId == streamId; });
+        [trackId](int32_t streamId) { return trackId == streamId; });
     if (it != selectedTrackIds_.end()) {
         selectedTrackIds_.erase(it);
     }
@@ -290,8 +279,8 @@ bool FFmpegDemuxerPlugin::ConvertAVPacketToFrameInfo(const AVStream& avStream, A
 
 void FFmpegDemuxerPlugin::InitConvertContext(const AVStream& avStream)
 {
-    const AVBitStreamFilter* avBitStreamFilter {nullptr};
-    char codeTag[AV_FOURCC_MAX_STRING_SIZE] {0};
+    const AVBitStreamFilter* avBitStreamFilter { nullptr };
+    char codeTag[AV_FOURCC_MAX_STRING_SIZE] { 0 };
     av_fourcc_make_string(codeTag, avStream.codecpar->codec_tag);
     if (strncmp(codeTag, "avc1", strlen("avc1")) == 0) {
         avBitStreamFilter = av_bsf_get_by_name("h264_mp4toannexb");
@@ -299,7 +288,7 @@ void FFmpegDemuxerPlugin::InitConvertContext(const AVStream& avStream)
         avBitStreamFilter = av_bsf_get_by_name("hevc_mp4toannexb");
     }
     if (avBitStreamFilter && !avbsfContext_) {
-        AVBSFContext* avbsfContext {nullptr};
+        AVBSFContext* avbsfContext { nullptr };
         (void)av_bsf_alloc(avBitStreamFilter, &avbsfContext);
         (void)avcodec_parameters_copy(avbsfContext->par_in, avStream.codecpar);
         av_bsf_init(avbsfContext);
@@ -309,8 +298,8 @@ void FFmpegDemuxerPlugin::InitConvertContext(const AVStream& avStream)
             }
         });
     }
-    FALSE_LOG_MSG(avbsfContext_ != nullptr, "the av bit stream convert can't support, codec_tag: " PUBLIC_LOG_S,
-        codeTag);
+    FALSE_LOG_MSG(
+        avbsfContext_ != nullptr, "the av bit stream convert can't support, codec_tag: " PUBLIC_LOG_S, codeTag);
 }
 
 void FFmpegDemuxerPlugin::ConvertAvcOrHevcToAnnexb(AVPacket& pkt)
@@ -353,11 +342,11 @@ Status FFmpegDemuxerPlugin::SeekTo(int32_t trackId, int64_t seekTime, SeekMode m
     }
     if (trackId < 0 || trackId >= static_cast<int32_t>(formatContext_->nb_streams)) {
         MEDIA_LOG_E("SeekTo called with invalid trackid = " PUBLIC_LOG_D32 ", nb_streams = " PUBLIC_LOG_D32 ".",
-                    trackId, formatContext_->nb_streams);
+            trackId, formatContext_->nb_streams);
         return Status::ERROR_INVALID_PARAMETER;
     }
     FALSE_RETURN_V_MSG_E(seekModeToFfmpegSeekFlags.count(mode), Status::ERROR_INVALID_PARAMETER,
-                         "Unsupported seek mode: " PUBLIC_LOG_U32, static_cast<uint32_t>(mode));
+        "Unsupported seek mode: " PUBLIC_LOG_U32, static_cast<uint32_t>(mode));
     int flags = seekModeToFfmpegSeekFlags.at(mode);
     auto avStream = formatContext_->streams[trackId];
     int64_t ffTime = ConvertTimeToFFmpeg(seekTime, avStream->time_base);
@@ -367,11 +356,11 @@ Status FFmpegDemuxerPlugin::SeekTo(int32_t trackId, int64_t seekTime, SeekMode m
             flags = seekModeToFfmpegSeekFlags.at(SeekMode::SEEK_PREVIOUS_SYNC);
         }
         int keyFrameIdx = av_index_search_timestamp(avStream, ffTime, flags);
-        MEDIA_LOG_I("SeekTo " PUBLIC_LOG_D64 "ns, ffTime: " PUBLIC_LOG_D64 ", key frame index: "
-                    PUBLIC_LOG_D32, realSeekTime, ffTime, keyFrameIdx);
+        MEDIA_LOG_I("SeekTo " PUBLIC_LOG_D64 "ns, ffTime: " PUBLIC_LOG_D64 ", key frame index: " PUBLIC_LOG_D32,
+            realSeekTime, ffTime, keyFrameIdx);
         if (keyFrameIdx < 0) {
-            keyFrameIdx = av_index_search_timestamp(avStream, ffTime,
-                                                    seekModeToFfmpegSeekFlags.at(SeekMode::SEEK_PREVIOUS_SYNC));
+            keyFrameIdx =
+                av_index_search_timestamp(avStream, ffTime, seekModeToFfmpegSeekFlags.at(SeekMode::SEEK_PREVIOUS_SYNC));
         }
         if (keyFrameIdx >= 0) {
 #if LIBAVFORMAT_VERSION_INT >= AV_VERSION_INT(58, 78, 0)
@@ -418,7 +407,7 @@ void FFmpegDemuxerPlugin::InitAVFormatContext()
         });
     } else {
         MEDIA_LOG_E("avformat_open_input using plugin " PUBLIC_LOG_S " failed with return = " PUBLIC_LOG_S,
-                    pluginImpl_->name, AVStrError(ret).c_str());
+            pluginImpl_->name, AVStrError(ret).c_str());
     }
 }
 
@@ -451,8 +440,8 @@ AVIOContext* FFmpegDemuxerPlugin::AllocAVIOContext(int flags)
         MEDIA_LOG_E("AllocAVIOContext failed to av_malloc...");
         return nullptr;
     }
-    AVIOContext* avioContext = avio_alloc_context(buffer, bufferSize, flags, static_cast<void*>(&ioContext_),
-                                                  AVReadPacket, AVWritePacket, AVSeek);
+    AVIOContext* avioContext = avio_alloc_context(
+        buffer, bufferSize, flags, static_cast<void*>(&ioContext_), AVReadPacket, AVWritePacket, AVSeek);
     if (avioContext == nullptr) {
         MEDIA_LOG_E("AllocAVIOContext failed to avio_alloc_context...");
         av_free(buffer);
@@ -469,8 +458,8 @@ AVIOContext* FFmpegDemuxerPlugin::AllocAVIOContext(int flags)
 
 bool FFmpegDemuxerPlugin::IsSelectedTrack(int32_t trackId)
 {
-    return std::any_of(selectedTrackIds_.begin(), selectedTrackIds_.end(),
-                       [trackId](int32_t id) { return id == trackId; });
+    return std::any_of(
+        selectedTrackIds_.begin(), selectedTrackIds_.end(), [trackId](int32_t id) { return id == trackId; });
 }
 
 void FFmpegDemuxerPlugin::SaveFileInfoToMetaInfo(Meta& meta)
@@ -503,17 +492,17 @@ bool FFmpegDemuxerPlugin::ParseMediaData()
             continue;
         }
         Meta track;
-        if (avStream.codecpar->codec_type == AVMEDIA_TYPE_VIDEO
-            && avStream.codecpar->codec_id != AV_CODEC_ID_RAWVIDEO) {
-            if (!codecContext->width ||!codecContext->height) {
+        if (avStream.codecpar->codec_type == AVMEDIA_TYPE_VIDEO &&
+            avStream.codecpar->codec_id != AV_CODEC_ID_RAWVIDEO) {
+            if (!codecContext->width || !codecContext->height) {
                 continue;
             }
             if (avStream.codecpar->codec_id == AV_CODEC_ID_H264) {
                 track.Set<Tag::VIDEO_BIT_STREAM_FORMAT>(
-                    std::vector<VideoBitStreamFormat>{VideoBitStreamFormat::AVC1, VideoBitStreamFormat::ANNEXB});
+                    std::vector<VideoBitStreamFormat> { VideoBitStreamFormat::AVC1, VideoBitStreamFormat::ANNEXB });
             } else if (avStream.codecpar->codec_id == AV_CODEC_ID_H265) {
                 track.Set<Tag::VIDEO_BIT_STREAM_FORMAT>(
-                    std::vector<VideoBitStreamFormat>{VideoBitStreamFormat::HEVC, VideoBitStreamFormat::ANNEXB});
+                    std::vector<VideoBitStreamFormat> { VideoBitStreamFormat::HEVC, VideoBitStreamFormat::ANNEXB });
             }
         }
         ConvertAVStreamToMetaInfo(avStream, formatContext_, codecContext, track);
@@ -576,21 +565,20 @@ int64_t FFmpegDemuxerPlugin::AVSeek(void* opaque, int64_t offset, int whence) //
         case SEEK_SET:
             newPos = static_cast<uint64_t>(offset);
             ioContext->offset = newPos;
-            MEDIA_LOG_DD("AVSeek whence: " PUBLIC_LOG_D32 ", pos = " PUBLIC_LOG_D64 ", newPos = " PUBLIC_LOG
-                         PRIu64, whence, offset, newPos);
+            MEDIA_LOG_DD("AVSeek whence: " PUBLIC_LOG_D32 ", pos = " PUBLIC_LOG_D64 ", newPos = " PUBLIC_LOG PRIu64,
+                whence, offset, newPos);
             break;
         case SEEK_CUR:
             newPos = ioContext->offset + offset;
-            MEDIA_LOG_DD("AVSeek whence: " PUBLIC_LOG_D32 ", pos = " PUBLIC_LOG_D64 ", newPos = " PUBLIC_LOG
-                         PRIu64, whence, offset, newPos);
+            MEDIA_LOG_DD("AVSeek whence: " PUBLIC_LOG_D32 ", pos = " PUBLIC_LOG_D64 ", newPos = " PUBLIC_LOG PRIu64,
+                whence, offset, newPos);
             break;
         case SEEK_END:
         case AVSEEK_SIZE: {
             uint64_t mediaDataSize = 0;
             if (ioContext->dataSource->GetSize(mediaDataSize) == Status::OK) {
                 newPos = mediaDataSize + offset;
-                MEDIA_LOG_I("AVSeek seek end whence: " PUBLIC_LOG_D32 ", pos = " PUBLIC_LOG_D64,
-                            whence, offset);
+                MEDIA_LOG_I("AVSeek seek end whence: " PUBLIC_LOG_D32 ", pos = " PUBLIC_LOG_D64, whence, offset);
             }
             break;
         }
@@ -601,8 +589,7 @@ int64_t FFmpegDemuxerPlugin::AVSeek(void* opaque, int64_t offset, int whence) //
     if (whence != AVSEEK_SIZE) {
         ioContext->offset = newPos;
     }
-    MEDIA_LOG_DD("current offset: " PUBLIC_LOG_D64 ", new pos: " PUBLIC_LOG_U64,
-                 ioContext->offset, newPos);
+    MEDIA_LOG_DD("current offset: " PUBLIC_LOG_D64 ", new pos: " PUBLIC_LOG_U64, ioContext->offset, newPos);
     return newPos;
 }
 
@@ -633,12 +620,12 @@ int Sniff(const std::string& pluginName, std::shared_ptr<DataSource> dataSource)
             MEDIA_LOG_E("Sniff failed due to bufferInfo GetMemory nullptr");
             return 0;
         }
-        AVProbeData probeData{"", buff.data(), static_cast<int>(bufferInfoMem->GetSize()), ""};
+        AVProbeData probeData { "", buff.data(), static_cast<int>(bufferInfoMem->GetSize()), "" };
         confidence = plugin->read_probe(&probeData);
     }
     if (confidence > 0) {
         MEDIA_LOG_I("Sniff: plugin pluginName = " PUBLIC_LOG_S ", probability = " PUBLIC_LOG_D32 " / 100 ...",
-                    plugin->name, confidence);
+            plugin->name, confidence);
     }
     return confidence;
 }
@@ -674,8 +661,8 @@ Status RegisterPlugins(const std::shared_ptr<Register>& reg)
     const AVInputFormat* plugin = nullptr;
     void* i = nullptr;
     while ((plugin = av_demuxer_iterate(&i))) {
-        MEDIA_LOG_DD("Attempting to handle libav demuxer plugin " PUBLIC_LOG_S " [" PUBLIC_LOG_S "]",
-                     plugin->name, plugin->long_name);
+        MEDIA_LOG_DD("Attempting to handle libav demuxer plugin " PUBLIC_LOG_S " [" PUBLIC_LOG_S "]", plugin->name,
+            plugin->long_name);
         /* no emulators */
         if (plugin->long_name != nullptr) {
             if (!strncmp(plugin->long_name, "pcm ", 4)) { // 4
@@ -734,7 +721,7 @@ void FfmpegLogPrint(void* avcl, int level, const char* fmt, va_list vl)
 void FfmpegLogPrint(void* avcl, int level, const char* fmt, va_list vl)
 {
     (void)avcl;
-    char buf[500] = {0};  // 500
+    char buf[500] = { 0 }; // 500
     (void)vsnprintf_s(buf, sizeof(buf), fmt, vl);
     switch (level) {
         case AV_LOG_WARNING:

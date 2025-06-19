@@ -28,8 +28,7 @@ namespace Rosen {
 namespace SPText {
 class ParagraphImpl : public Paragraph {
 public:
-    ParagraphImpl(std::unique_ptr<skia::textlayout::Paragraph> paragraph,
-        std::vector<PaintRecord>&& paints);
+    ParagraphImpl(std::unique_ptr<skia::textlayout::Paragraph> paragraph, std::vector<PaintRecord>&& paints);
 
     virtual ~ParagraphImpl() = default;
 
@@ -79,8 +78,8 @@ public:
 
     void Paint(Drawing::Canvas* canvas, Drawing::Path* path, double hOffset, double vOffset) override;
 
-    std::vector<TextBox> GetRectsForRange(size_t start, size_t end,
-        RectHeightStyle rectHeightStyle, RectWidthStyle rectWidthStyle) override;
+    std::vector<TextBox> GetRectsForRange(
+        size_t start, size_t end, RectHeightStyle rectHeightStyle, RectWidthStyle rectWidthStyle) override;
 
     std::vector<TextBox> GetRectsForPlaceholders() override;
 
@@ -95,8 +94,7 @@ public:
     bool GetLineMetricsAt(int lineNumber, skia::textlayout::LineMetrics* lineMetrics) const override;
 
     void SetAnimation(
-        std::function<bool(const std::shared_ptr<TextEngine::SymbolAnimationConfig>&)>& animationFunc
-    ) override
+        std::function<bool(const std::shared_ptr<TextEngine::SymbolAnimationConfig>&)>& animationFunc) override
     {
         if (animationFunc != nullptr) {
             animationFunc_ = animationFunc;
@@ -112,8 +110,8 @@ public:
 
     Drawing::FontMetrics GetFontMetricsResult(const SPText::TextStyle& textStyle) override;
 
-    bool GetLineFontMetrics(const size_t lineNumber, size_t& charNumber,
-        std::vector<Drawing::FontMetrics>& fontMetrics) override;
+    bool GetLineFontMetrics(
+        const size_t lineNumber, size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics) override;
     std::vector<std::unique_ptr<SPText::TextLineBase>> GetTextLines() const override;
     std::unique_ptr<Paragraph> CloneSelf() override;
     TextStyle SkStyleToTextStyle(const skia::textlayout::TextStyle& skStyle) override;
@@ -126,8 +124,8 @@ private:
     std::vector<PaintRecord> paints_;
     std::optional<std::vector<LineMetrics>> lineMetrics_;
     std::vector<TextStyle> lineMetricsStyles_;
-    std::function<bool(
-        const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ = nullptr;
+    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
+        nullptr;
     uint32_t id_ = 0;
     mutable pthread_t threadId_;
 };

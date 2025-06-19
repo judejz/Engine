@@ -25,8 +25,7 @@ using namespace NetManagerStandard;
 
 PhysicalNetwork::PhysicalNetwork(uint16_t netId, NetworkPermission permission)
     : NetsysNetwork(netId), permission_(permission)
-{
-}
+{}
 
 void PhysicalNetwork::AddDefault()
 {
@@ -48,7 +47,7 @@ void PhysicalNetwork::RemoveDefault()
     isDefault_ = false;
 }
 
-int32_t PhysicalNetwork::AddInterface(std::string &interfaceName)
+int32_t PhysicalNetwork::AddInterface(std::string& interfaceName)
 {
     NETNATIVE_LOGI("AddInterface %{public}s", interfaceName.c_str());
     if (ExistInterface(interfaceName)) {
@@ -69,7 +68,7 @@ int32_t PhysicalNetwork::AddInterface(std::string &interfaceName)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t PhysicalNetwork::RemoveInterface(std::string &interfaceName)
+int32_t PhysicalNetwork::RemoveInterface(std::string& interfaceName)
 {
     NETNATIVE_LOGI("RemoveInterface %{public}s", interfaceName.c_str());
     if (!ExistInterface(interfaceName)) {

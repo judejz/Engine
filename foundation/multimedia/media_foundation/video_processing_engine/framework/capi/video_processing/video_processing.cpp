@@ -35,8 +35,8 @@ const char* VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL = "QualityLevel";
 namespace {
 std::atomic<bool> g_isInit = false;
 
-bool CallVideoProcessingSupport(std::function<bool(void)>&& operation,
-    std::function<bool(VideoProcessingNdkLoader&)>&& operationLoader)
+bool CallVideoProcessingSupport(
+    std::function<bool(void)>&& operation, std::function<bool(VideoProcessingNdkLoader&)>&& operationLoader)
 {
     if (VideoProcessingNdkLoader::Get().IsValid()) {
         return operationLoader(VideoProcessingNdkLoader::Get());
@@ -82,8 +82,7 @@ VideoProcessing_ErrorCode CallVideoProcessingCallback(VideoProcessing_Callback* 
     return operation(obj);
 }
 
-VideoProcessing_ErrorCode CallVideoProcessingWithLoad(
-    std::function<VideoProcessing_ErrorCode(void)>&& operation,
+VideoProcessing_ErrorCode CallVideoProcessingWithLoad(std::function<VideoProcessing_ErrorCode(void)>&& operation,
     std::function<VideoProcessing_ErrorCode(VideoProcessingNdkLoader&)>&& operationLoader)
 {
     if (VideoProcessingNdkLoader::Get().LoadLibrary()) {
@@ -92,8 +91,7 @@ VideoProcessing_ErrorCode CallVideoProcessingWithLoad(
     return operation();
 }
 
-VideoProcessing_ErrorCode CallVideoProcessingWithUnload(
-    std::function<VideoProcessing_ErrorCode(void)>&& operation,
+VideoProcessing_ErrorCode CallVideoProcessingWithUnload(std::function<VideoProcessing_ErrorCode(void)>&& operation,
     std::function<VideoProcessing_ErrorCode(VideoProcessingNdkLoader&)>&& operationLoader)
 {
     if (VideoProcessingNdkLoader::Get().IsValid()) {
@@ -105,7 +103,7 @@ VideoProcessing_ErrorCode CallVideoProcessingWithUnload(
     }
     return operation();
 }
-}
+} // namespace
 
 VideoProcessing_ErrorCode OH_VideoProcessing_InitializeEnvironment(void)
 {
@@ -130,31 +128,31 @@ VideoProcessing_ErrorCode OH_VideoProcessing_DeinitializeEnvironment(void)
         [](VideoProcessingNdkLoader& loader) { return loader.DeinitializeEnvironment(); });
 }
 
-bool OH_VideoProcessing_IsColorSpaceConversionSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo,
-    const VideoProcessing_ColorSpaceInfo* destinationVideoInfo)
+bool OH_VideoProcessing_IsColorSpaceConversionSupported(
+    const VideoProcessing_ColorSpaceInfo* sourceVideoInfo, const VideoProcessing_ColorSpaceInfo* destinationVideoInfo)
 {
-    return CallVideoProcessingSupport([sourceVideoInfo, destinationVideoInfo]() {
-        return VideoProcessingCapability::IsColorSpaceConversionSupported(sourceVideoInfo, destinationVideoInfo);
-        }, [sourceVideoInfo, destinationVideoInfo](VideoProcessingNdkLoader& loader) {
-        return loader.IsColorSpaceConversionSupported(sourceVideoInfo, destinationVideoInfo);
-    });
+    return CallVideoProcessingSupport(
+        [sourceVideoInfo, destinationVideoInfo]() {
+            return VideoProcessingCapability::IsColorSpaceConversionSupported(sourceVideoInfo, destinationVideoInfo);
+        },
+        [sourceVideoInfo, destinationVideoInfo](VideoProcessingNdkLoader& loader) {
+            return loader.IsColorSpaceConversionSupported(sourceVideoInfo, destinationVideoInfo);
+        });
 }
 
 bool OH_VideoProcessing_IsMetadataGenerationSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo)
 {
-    return CallVideoProcessingSupport([sourceVideoInfo]() {
-        return VideoProcessingCapability::IsMetadataGenerationSupported(sourceVideoInfo);
-        }, [sourceVideoInfo](VideoProcessingNdkLoader& loader) {
-        return loader.IsMetadataGenerationSupported(sourceVideoInfo);
-    });
+    return CallVideoProcessingSupport(
+        [sourceVideoInfo]() { return VideoProcessingCapability::IsMetadataGenerationSupported(sourceVideoInfo); },
+        [sourceVideoInfo](
+            VideoProcessingNdkLoader& loader) { return loader.IsMetadataGenerationSupported(sourceVideoInfo); });
 }
 
 VideoProcessing_ErrorCode OH_VideoProcessing_Create(OH_VideoProcessing** videoProcessor, int type)
 {
     return CallVideoProcessingWithLoad(
         [videoProcessor, type]() { return OH_VideoProcessing::Create(videoProcessor, type); },
-        [videoProcessor, type](VideoProcessingNdkLoader& loader) { return loader.Create(videoProcessor, type); }
-    );
+        [videoProcessor, type](VideoProcessingNdkLoader& loader) { return loader.Create(videoProcessor, type); });
 }
 
 VideoProcessing_ErrorCode OH_VideoProcessing_Destroy(OH_VideoProcessing* videoProcessor)
@@ -163,87 +161,73 @@ VideoProcessing_ErrorCode OH_VideoProcessing_Destroy(OH_VideoProcessing* videoPr
         [videoProcessor](VideoProcessingNdkLoader& loader) { return loader.Destroy(videoProcessor); });
 }
 
-VideoProcessing_ErrorCode OH_VideoProcessing_RegisterCallback(OH_VideoProcessing* videoProcessor,
-    const VideoProcessing_Callback* callback, void* userData)
+VideoProcessing_ErrorCode OH_VideoProcessing_RegisterCallback(
+    OH_VideoProcessing* videoProcessor, const VideoProcessing_Callback* callback, void* userData)
 {
-    return CallVideoProcessing(videoProcessor,
-        [callback, userData](std::shared_ptr<VideoProcessingNative>& obj) {
-        return obj->RegisterCallback(callback, userData);
-    }, [videoProcessor, callback, userData](VideoProcessingNdkLoader& loader) {
-        return loader.RegisterCallback(videoProcessor, callback, userData);
-    });
+    return CallVideoProcessing(
+        videoProcessor,
+        [callback, userData](
+            std::shared_ptr<VideoProcessingNative>& obj) { return obj->RegisterCallback(callback, userData); },
+        [videoProcessor, callback, userData](
+            VideoProcessingNdkLoader& loader) { return loader.RegisterCallback(videoProcessor, callback, userData); });
 }
 
-VideoProcessing_ErrorCode OH_VideoProcessing_SetSurface(OH_VideoProcessing* videoProcessor,
-    const OHNativeWindow* window)
+VideoProcessing_ErrorCode OH_VideoProcessing_SetSurface(
+    OH_VideoProcessing* videoProcessor, const OHNativeWindow* window)
 {
-    return CallVideoProcessing(videoProcessor,
-        [window](std::shared_ptr<VideoProcessingNative>& obj) {
-        return obj->SetSurface(window);
-    }, [videoProcessor, window](VideoProcessingNdkLoader& loader) {
-        return loader.SetSurface(videoProcessor, window);
-    });
+    return CallVideoProcessing(
+        videoProcessor, [window](std::shared_ptr<VideoProcessingNative>& obj) { return obj->SetSurface(window); },
+        [videoProcessor, window](
+            VideoProcessingNdkLoader& loader) { return loader.SetSurface(videoProcessor, window); });
 }
 
 VideoProcessing_ErrorCode OH_VideoProcessing_GetSurface(OH_VideoProcessing* videoProcessor, OHNativeWindow** window)
 {
-    return CallVideoProcessing(videoProcessor,
-        [window](std::shared_ptr<VideoProcessingNative>& obj) {
-        return obj->GetSurface(window);
-    }, [videoProcessor, window](VideoProcessingNdkLoader& loader) {
-        return loader.GetSurface(videoProcessor, window);
-    });
+    return CallVideoProcessing(
+        videoProcessor, [window](std::shared_ptr<VideoProcessingNative>& obj) { return obj->GetSurface(window); },
+        [videoProcessor, window](
+            VideoProcessingNdkLoader& loader) { return loader.GetSurface(videoProcessor, window); });
 }
 
-VideoProcessing_ErrorCode OH_VideoProcessing_SetParameter(OH_VideoProcessing* videoProcessor,
-    const OH_AVFormat* parameter)
+VideoProcessing_ErrorCode OH_VideoProcessing_SetParameter(
+    OH_VideoProcessing* videoProcessor, const OH_AVFormat* parameter)
 {
-    return CallVideoProcessing(videoProcessor,
-        [parameter](std::shared_ptr<VideoProcessingNative>& obj) {
-        return obj->SetParameter(parameter);
-    }, [videoProcessor, parameter](VideoProcessingNdkLoader& loader) {
-        return loader.SetParameter(videoProcessor, parameter);
-    });
+    return CallVideoProcessing(
+        videoProcessor,
+        [parameter](std::shared_ptr<VideoProcessingNative>& obj) { return obj->SetParameter(parameter); },
+        [videoProcessor, parameter](
+            VideoProcessingNdkLoader& loader) { return loader.SetParameter(videoProcessor, parameter); });
 }
 
 VideoProcessing_ErrorCode OH_VideoProcessing_GetParameter(OH_VideoProcessing* videoProcessor, OH_AVFormat* parameter)
 {
-    return CallVideoProcessing(videoProcessor,
-        [parameter](std::shared_ptr<VideoProcessingNative>& obj) {
-        return obj->GetParameter(parameter);
-    }, [videoProcessor, parameter](VideoProcessingNdkLoader& loader) {
-        return loader.GetParameter(videoProcessor, parameter);
-    });
+    return CallVideoProcessing(
+        videoProcessor,
+        [parameter](std::shared_ptr<VideoProcessingNative>& obj) { return obj->GetParameter(parameter); },
+        [videoProcessor, parameter](
+            VideoProcessingNdkLoader& loader) { return loader.GetParameter(videoProcessor, parameter); });
 }
 
 VideoProcessing_ErrorCode OH_VideoProcessing_Start(OH_VideoProcessing* videoProcessor)
 {
-    return CallVideoProcessing(videoProcessor,
-        [](std::shared_ptr<VideoProcessingNative>& obj) {
-        return obj->Start();
-    }, [videoProcessor](VideoProcessingNdkLoader& loader) {
-        return loader.Start(videoProcessor);
-    });
+    return CallVideoProcessing(
+        videoProcessor, [](std::shared_ptr<VideoProcessingNative>& obj) { return obj->Start(); },
+        [videoProcessor](VideoProcessingNdkLoader& loader) { return loader.Start(videoProcessor); });
 }
 
 VideoProcessing_ErrorCode OH_VideoProcessing_Stop(OH_VideoProcessing* videoProcessor)
 {
-    return CallVideoProcessing(videoProcessor,
-        [](std::shared_ptr<VideoProcessingNative>& obj) {
-            return obj->Stop();
-        }, [videoProcessor](VideoProcessingNdkLoader& loader) {
-            return loader.Stop(videoProcessor);
-        });
+    return CallVideoProcessing(
+        videoProcessor, [](std::shared_ptr<VideoProcessingNative>& obj) { return obj->Stop(); },
+        [videoProcessor](VideoProcessingNdkLoader& loader) { return loader.Stop(videoProcessor); });
 }
 
 VideoProcessing_ErrorCode OH_VideoProcessing_RenderOutputBuffer(OH_VideoProcessing* videoProcessor, uint32_t index)
 {
-    return CallVideoProcessing(videoProcessor,
-        [index](std::shared_ptr<VideoProcessingNative>& obj) {
-            return obj->RenderOutputBuffer(index);
-        }, [videoProcessor, index](VideoProcessingNdkLoader& loader) {
-            return loader.RenderOutputBuffer(videoProcessor, index);
-        });
+    return CallVideoProcessing(
+        videoProcessor, [index](std::shared_ptr<VideoProcessingNative>& obj) { return obj->RenderOutputBuffer(index); },
+        [videoProcessor, index](
+            VideoProcessingNdkLoader& loader) { return loader.RenderOutputBuffer(videoProcessor, index); });
 }
 
 VideoProcessing_ErrorCode OH_VideoProcessingCallback_Create(VideoProcessing_Callback** callback)
@@ -258,35 +242,30 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_Destroy(VideoProcessing_Cal
         [callback](VideoProcessingNdkLoader& loader) { return loader.Destroy(callback); });
 }
 
-VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(VideoProcessing_Callback* callback,
-    OH_VideoProcessingCallback_OnError onError)
+VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(
+    VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnError onError)
 {
-    return CallVideoProcessingCallback(callback,
-        [onError](std::shared_ptr<VideoProcessingCallbackNative>& obj) {
-            return obj->BindOnError(onError);
-        }, [callback, onError](VideoProcessingNdkLoader& loader) {
-            return loader.BindOnError(callback, onError);
-        });
+    return CallVideoProcessingCallback(
+        callback, [onError](std::shared_ptr<VideoProcessingCallbackNative>& obj) { return obj->BindOnError(onError); },
+        [callback, onError](VideoProcessingNdkLoader& loader) { return loader.BindOnError(callback, onError); });
 }
 
-VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(VideoProcessing_Callback* callback,
-    OH_VideoProcessingCallback_OnState onState)
+VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(
+    VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnState onState)
 {
-    return CallVideoProcessingCallback(callback,
-        [onState](std::shared_ptr<VideoProcessingCallbackNative>& obj) {
-            return obj->BindOnState(onState);
-        }, [callback, onState](VideoProcessingNdkLoader& loader) {
-            return loader.BindOnState(callback, onState);
-        });
+    return CallVideoProcessingCallback(
+        callback, [onState](std::shared_ptr<VideoProcessingCallbackNative>& obj) { return obj->BindOnState(onState); },
+        [callback, onState](VideoProcessingNdkLoader& loader) { return loader.BindOnState(callback, onState); });
 }
 
-VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnNewOutputBuffer(VideoProcessing_Callback* callback,
-    OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer)
+VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnNewOutputBuffer(
+    VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer)
 {
-    return CallVideoProcessingCallback(callback,
+    return CallVideoProcessingCallback(
+        callback,
         [onNewOutputBuffer](std::shared_ptr<VideoProcessingCallbackNative>& obj) {
             return obj->BindOnNewOutputBuffer(onNewOutputBuffer);
-        }, [callback, onNewOutputBuffer](VideoProcessingNdkLoader& loader) {
-            return loader.BindOnNewOutputBuffer(callback, onNewOutputBuffer);
-        });
+        },
+        [callback, onNewOutputBuffer](
+            VideoProcessingNdkLoader& loader) { return loader.BindOnNewOutputBuffer(callback, onNewOutputBuffer); });
 }

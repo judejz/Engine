@@ -35,14 +35,10 @@ public:
     void SetUp();
     void TearDown();
 };
-void UIMgrServiceTest::SetUpTestCase(void)
-{}
-void UIMgrServiceTest::TearDownTestCase(void)
-{}
-void UIMgrServiceTest::SetUp()
-{}
-void UIMgrServiceTest::TearDown()
-{}
+void UIMgrServiceTest::SetUpTestCase(void) {}
+void UIMgrServiceTest::TearDownTestCase(void) {}
+void UIMgrServiceTest::SetUp() {}
+void UIMgrServiceTest::TearDown() {}
 
 /**
  * @tc.name: UIMgrServiceTest_QueryServiceState_0100
@@ -212,5 +208,5 @@ HWTEST_F(UIMgrServiceTest, UIMgrServiceTest_OnStop_0100, TestSize.Level1)
 
     GTEST_LOG_(INFO) << "UIMgrServiceTest_OnStop_0100 end";
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

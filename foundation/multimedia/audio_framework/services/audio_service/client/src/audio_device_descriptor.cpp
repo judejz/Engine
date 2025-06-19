@@ -22,10 +22,10 @@ namespace AudioStandard {
  * @brief The AudioDeviceDescriptor provides
  *         different sets of audio devices and their roles
  */
-AudioDeviceDescriptor::AudioDeviceDescriptor(DeviceType type, DeviceRole role, int32_t interruptGroupId,
-    int32_t volumeGroupId, std::string networkId)
+AudioDeviceDescriptor::AudioDeviceDescriptor(
+    DeviceType type, DeviceRole role, int32_t interruptGroupId, int32_t volumeGroupId, std::string networkId)
     : deviceType_(type), deviceRole_(role), interruptGroupId_(interruptGroupId), volumeGroupId_(volumeGroupId),
-    networkId_(networkId)
+      networkId_(networkId)
 {
     deviceId_ = 0;
     audioStreamInfo_ = {};
@@ -69,7 +69,7 @@ AudioDeviceDescriptor::AudioDeviceDescriptor()
     : AudioDeviceDescriptor(DeviceType::DEVICE_TYPE_NONE, DeviceRole::DEVICE_ROLE_NONE)
 {}
 
-AudioDeviceDescriptor::AudioDeviceDescriptor(const AudioDeviceDescriptor &deviceDescriptor)
+AudioDeviceDescriptor::AudioDeviceDescriptor(const AudioDeviceDescriptor& deviceDescriptor)
 {
     deviceId_ = deviceDescriptor.deviceId_;
     deviceName_ = deviceDescriptor.deviceName_;
@@ -95,7 +95,7 @@ AudioDeviceDescriptor::AudioDeviceDescriptor(const AudioDeviceDescriptor &device
     exceptionFlag_ = deviceDescriptor.exceptionFlag_;
 }
 
-AudioDeviceDescriptor::AudioDeviceDescriptor(const sptr<AudioDeviceDescriptor> &deviceDescriptor)
+AudioDeviceDescriptor::AudioDeviceDescriptor(const sptr<AudioDeviceDescriptor>& deviceDescriptor)
 {
     CHECK_AND_RETURN_LOG(deviceDescriptor != nullptr, "Error input parameter");
     deviceId_ = deviceDescriptor->deviceId_;
@@ -137,7 +137,7 @@ DeviceRole AudioDeviceDescriptor::getRole() const
     return deviceRole_;
 }
 
-bool AudioDeviceDescriptor::Marshalling(Parcel &parcel) const
+bool AudioDeviceDescriptor::Marshalling(Parcel& parcel) const
 {
     parcel.WriteInt32(deviceType_);
     parcel.WriteInt32(deviceRole_);
@@ -160,9 +160,9 @@ bool AudioDeviceDescriptor::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<AudioDeviceDescriptor> AudioDeviceDescriptor::Unmarshalling(Parcel &in)
+sptr<AudioDeviceDescriptor> AudioDeviceDescriptor::Unmarshalling(Parcel& in)
 {
-    sptr<AudioDeviceDescriptor> audioDeviceDescriptor = new(std::nothrow) AudioDeviceDescriptor();
+    sptr<AudioDeviceDescriptor> audioDeviceDescriptor = new (std::nothrow) AudioDeviceDescriptor();
     if (audioDeviceDescriptor == nullptr) {
         return nullptr;
     }
@@ -195,8 +195,8 @@ void AudioDeviceDescriptor::SetDeviceInfo(std::string deviceName, std::string ma
     macAddress_ = macAddress;
 }
 
-void AudioDeviceDescriptor::SetDeviceCapability(const DeviceStreamInfo &audioStreamInfo, int32_t channelMask,
-    int32_t channelIndexMasks)
+void AudioDeviceDescriptor::SetDeviceCapability(
+    const DeviceStreamInfo& audioStreamInfo, int32_t channelMask, int32_t channelIndexMasks)
 {
     audioStreamInfo_.channels = audioStreamInfo.channels;
     audioStreamInfo_.encoding = audioStreamInfo.encoding;
@@ -206,32 +206,27 @@ void AudioDeviceDescriptor::SetDeviceCapability(const DeviceStreamInfo &audioStr
     channelIndexMasks_ = channelIndexMasks;
 }
 
-bool AudioDeviceDescriptor::isSameDevice(const DeviceInfo &deviceInfo)
+bool AudioDeviceDescriptor::isSameDevice(const DeviceInfo& deviceInfo)
 {
-    return deviceInfo.deviceType == deviceType_ &&
-        deviceInfo.macAddress == macAddress_ &&
-        deviceInfo.networkId == networkId_;
+    return deviceInfo.deviceType == deviceType_ && deviceInfo.macAddress == macAddress_ &&
+           deviceInfo.networkId == networkId_;
 }
 
-AudioRendererFilter::AudioRendererFilter()
-{}
+AudioRendererFilter::AudioRendererFilter() {}
 
-AudioRendererFilter::~AudioRendererFilter()
-{}
+AudioRendererFilter::~AudioRendererFilter() {}
 
-bool AudioRendererFilter::Marshalling(Parcel &parcel) const
+bool AudioRendererFilter::Marshalling(Parcel& parcel) const
 {
-    return parcel.WriteInt32(uid)
-        && parcel.WriteInt32(static_cast<int32_t>(rendererInfo.contentType))
-        && parcel.WriteInt32(static_cast<int32_t>(rendererInfo.streamUsage))
-        && parcel.WriteInt32(static_cast<int32_t>(streamType))
-        && parcel.WriteInt32(rendererInfo.rendererFlags)
-        && parcel.WriteInt32(streamId);
+    return parcel.WriteInt32(uid) && parcel.WriteInt32(static_cast<int32_t>(rendererInfo.contentType)) &&
+           parcel.WriteInt32(static_cast<int32_t>(rendererInfo.streamUsage)) &&
+           parcel.WriteInt32(static_cast<int32_t>(streamType)) && parcel.WriteInt32(rendererInfo.rendererFlags) &&
+           parcel.WriteInt32(streamId);
 }
 
-sptr<AudioRendererFilter> AudioRendererFilter::Unmarshalling(Parcel &in)
+sptr<AudioRendererFilter> AudioRendererFilter::Unmarshalling(Parcel& in)
 {
-    sptr<AudioRendererFilter> audioRendererFilter = new(std::nothrow) AudioRendererFilter();
+    sptr<AudioRendererFilter> audioRendererFilter = new (std::nothrow) AudioRendererFilter();
     if (audioRendererFilter == nullptr) {
         return nullptr;
     }
@@ -246,22 +241,19 @@ sptr<AudioRendererFilter> AudioRendererFilter::Unmarshalling(Parcel &in)
     return audioRendererFilter;
 }
 
-AudioCapturerFilter::AudioCapturerFilter()
-{}
+AudioCapturerFilter::AudioCapturerFilter() {}
 
-AudioCapturerFilter::~AudioCapturerFilter()
-{}
+AudioCapturerFilter::~AudioCapturerFilter() {}
 
-bool AudioCapturerFilter::Marshalling(Parcel &parcel) const
+bool AudioCapturerFilter::Marshalling(Parcel& parcel) const
 {
-    return parcel.WriteInt32(uid)
-        && parcel.WriteInt32(static_cast<int32_t>(capturerInfo.sourceType))
-        && parcel.WriteInt32(capturerInfo.capturerFlags);
+    return parcel.WriteInt32(uid) && parcel.WriteInt32(static_cast<int32_t>(capturerInfo.sourceType)) &&
+           parcel.WriteInt32(capturerInfo.capturerFlags);
 }
 
-sptr<AudioCapturerFilter> AudioCapturerFilter::Unmarshalling(Parcel &in)
+sptr<AudioCapturerFilter> AudioCapturerFilter::Unmarshalling(Parcel& in)
 {
-    sptr<AudioCapturerFilter> audioCapturerFilter = new(std::nothrow) AudioCapturerFilter();
+    sptr<AudioCapturerFilter> audioCapturerFilter = new (std::nothrow) AudioCapturerFilter();
     CHECK_AND_RETURN_RET(audioCapturerFilter != nullptr, nullptr);
 
     audioCapturerFilter->uid = in.ReadInt32();

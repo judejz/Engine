@@ -35,7 +35,7 @@ namespace Media {
 using namespace std;
 using namespace ImagePlugin;
 
-BufferSourceStream::BufferSourceStream(uint8_t *data, uint32_t size, uint32_t offset)
+BufferSourceStream::BufferSourceStream(uint8_t* data, uint32_t size, uint32_t offset)
     : inputBuffer_(data), dataSize_(size), dataOffset_(offset)
 {}
 
@@ -47,13 +47,13 @@ BufferSourceStream::~BufferSourceStream()
     }
 }
 
-std::unique_ptr<BufferSourceStream> BufferSourceStream::CreateSourceStream(const uint8_t *data, uint32_t size)
+std::unique_ptr<BufferSourceStream> BufferSourceStream::CreateSourceStream(const uint8_t* data, uint32_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         IMAGE_LOGE("[BufferSourceStream]input the parameter exception.");
         return nullptr;
     }
-    uint8_t *dataCopy = static_cast<uint8_t *>(malloc(size));
+    uint8_t* dataCopy = static_cast<uint8_t*>(malloc(size));
     if (dataCopy == nullptr) {
         IMAGE_LOGE("[BufferSourceStream]malloc the input data buffer fail.");
         return nullptr;
@@ -68,7 +68,7 @@ std::unique_ptr<BufferSourceStream> BufferSourceStream::CreateSourceStream(const
     return make_unique<BufferSourceStream>(dataCopy, size, 0);
 }
 
-bool BufferSourceStream::Read(uint32_t desiredSize, DataStreamBuffer &outData)
+bool BufferSourceStream::Read(uint32_t desiredSize, DataStreamBuffer& outData)
 {
     if (!Peek(desiredSize, outData)) {
         IMAGE_LOGE("[BufferSourceStream]read fail.");
@@ -78,15 +78,15 @@ bool BufferSourceStream::Read(uint32_t desiredSize, DataStreamBuffer &outData)
     return true;
 }
 
-bool BufferSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer &outData)
+bool BufferSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer& outData)
 {
     if (desiredSize == 0) {
         IMAGE_LOGE("[BufferSourceStream]input the parameter exception.");
         return false;
     }
     if (dataSize_ == dataOffset_) {
-        IMAGE_LOGE("[BufferSourceStream]buffer read finish, offset:%{public}zu ,dataSize%{public}zu.",
-            dataOffset_, dataSize_);
+        IMAGE_LOGE(
+            "[BufferSourceStream]buffer read finish, offset:%{public}zu ,dataSize%{public}zu.", dataOffset_, dataSize_);
         return false;
     }
     outData.bufferSize = dataSize_ - dataOffset_;
@@ -96,11 +96,12 @@ bool BufferSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer &outData)
     outData.dataSize = desiredSize;
     outData.inputStreamBuffer = inputBuffer_ + dataOffset_;
     IMAGE_LOGD("[BufferSourceStream]Peek end. desiredSize:%{public}d, offset:%{public}zu,"
-        "dataSize%{public}zu.", desiredSize, dataOffset_, dataSize_);
+               "dataSize%{public}zu.",
+        desiredSize, dataOffset_, dataSize_);
     return true;
 }
 
-bool BufferSourceStream::Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize)
+bool BufferSourceStream::Read(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize)
 {
     if (!Peek(desiredSize, outBuffer, bufferSize, readSize)) {
         IMAGE_LOGE("[BufferSourceStream]read fail.");
@@ -110,16 +111,17 @@ bool BufferSourceStream::Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t
     return true;
 }
 
-bool BufferSourceStream::Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize)
+bool BufferSourceStream::Peek(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize)
 {
     if (desiredSize == 0 || outBuffer == nullptr || desiredSize > bufferSize) {
         IMAGE_LOGE("[BufferSourceStream]input the parameter exception, desiredSize:%{public}u,"
-            "bufferSize:%{public}u.", desiredSize, bufferSize);
+                   "bufferSize:%{public}u.",
+            desiredSize, bufferSize);
         return false;
     }
     if (dataSize_ == dataOffset_) {
-        IMAGE_LOGE("[BufferSourceStream]buffer read finish, offset:%{public}zu ,dataSize%{public}zu.",
-            dataOffset_, dataSize_);
+        IMAGE_LOGE(
+            "[BufferSourceStream]buffer read finish, offset:%{public}zu ,dataSize%{public}zu.", dataOffset_, dataSize_);
         return false;
     }
     if (desiredSize > dataSize_ - dataOffset_) {
@@ -128,7 +130,8 @@ bool BufferSourceStream::Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t
     errno_t ret = memcpy_s(outBuffer, bufferSize, inputBuffer_ + dataOffset_, desiredSize);
     if (ret != EOK) {
         IMAGE_LOGE("[BufferSourceStream]copy data fail, ret:%{public}d, bufferSize:%{public}u,"
-            "offset:%{public}zu, desiredSize:%{public}u.", ret, bufferSize, dataOffset_, desiredSize);
+                   "offset:%{public}zu, desiredSize:%{public}u.",
+            ret, bufferSize, dataOffset_, desiredSize);
         return false;
     }
     readSize = desiredSize;
@@ -143,8 +146,7 @@ uint32_t BufferSourceStream::Tell()
 bool BufferSourceStream::Seek(uint32_t position)
 {
     if (position > dataSize_) {
-        IMAGE_LOGE("[BufferSourceStream]Seek the position greater than the Data Size,position:%{public}u.",
-            position);
+        IMAGE_LOGE("[BufferSourceStream]Seek the position greater than the Data Size,position:%{public}u.", position);
         return false;
     }
     dataOffset_ = position;
@@ -156,7 +158,7 @@ size_t BufferSourceStream::GetStreamSize()
     return dataSize_;
 }
 
-uint8_t *BufferSourceStream::GetDataPtr()
+uint8_t* BufferSourceStream::GetDataPtr()
 {
     return inputBuffer_;
 }
@@ -170,5 +172,5 @@ OutputDataStream* BufferSourceStream::ToOutputDataStream()
 {
     return new (std::nothrow) BufferPackerStream(inputBuffer_, dataSize_);
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

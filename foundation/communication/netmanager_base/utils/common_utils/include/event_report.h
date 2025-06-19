@@ -83,12 +83,12 @@ struct EventInfo {
 
 class EventReport {
 public:
-    static void SendSupplierFaultEvent(const EventInfo &eventInfo);
-    static void SendSupplierBehaviorEvent(const EventInfo &eventInfo);
-    static void SendRequestFaultEvent(const EventInfo &eventInfo);
-    static void SendRequestBehaviorEvent(const EventInfo &eventInfo);
-    static void SendMonitorFaultEvent(const EventInfo &eventInfo);
-    static void SendMonitorBehaviorEvent(const EventInfo &eventInfo);
+    static void SendSupplierFaultEvent(const EventInfo& eventInfo);
+    static void SendSupplierBehaviorEvent(const EventInfo& eventInfo);
+    static void SendRequestFaultEvent(const EventInfo& eventInfo);
+    static void SendRequestBehaviorEvent(const EventInfo& eventInfo);
+    static void SendMonitorFaultEvent(const EventInfo& eventInfo);
+    static void SendMonitorBehaviorEvent(const EventInfo& eventInfo);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

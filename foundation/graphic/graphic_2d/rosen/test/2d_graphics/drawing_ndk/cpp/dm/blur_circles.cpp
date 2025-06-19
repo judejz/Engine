@@ -39,7 +39,7 @@ float BlurCircles::ConvertRadiusToSigma(float radius)
     return r;
 }
 
-void BlurCircles::OnTestFunction(OH_Drawing_Canvas *canvas)
+void BlurCircles::OnTestFunction(OH_Drawing_Canvas* canvas)
 {
     const float blurRadii[4] = { 1.f, 5.f, 10.f, 20.f };
     const float circleRadii[4] = { 5.f, 10.f, 25.f, 50.f };
@@ -50,9 +50,9 @@ void BlurCircles::OnTestFunction(OH_Drawing_Canvas *canvas)
     OH_Drawing_CanvasTranslate(canvas, 50.f, 50.f); // 50.f距离
     for (int i = 0; i < loops; ++i) {
         // 创建一个模板滤波器
-        OH_Drawing_MaskFilter *mask = OH_Drawing_MaskFilterCreateBlur(NORMAL, ConvertRadiusToSigma(blurRadii[i]), true);
+        OH_Drawing_MaskFilter* mask = OH_Drawing_MaskFilterCreateBlur(NORMAL, ConvertRadiusToSigma(blurRadii[i]), true);
         // 创建一个滤波器对象
-        OH_Drawing_Filter *filter = OH_Drawing_FilterCreate();
+        OH_Drawing_Filter* filter = OH_Drawing_FilterCreate();
         // 为滤波器设置模板
         OH_Drawing_FilterSetMaskFilter(filter, mask);
         fSaveCount = OH_Drawing_CanvasGetSaveCount(canvas);
@@ -60,12 +60,12 @@ void BlurCircles::OnTestFunction(OH_Drawing_Canvas *canvas)
         OH_Drawing_CanvasTranslate(canvas, 0, 150.f * i); // 150.f * i距离
 
         for (int j = 0; j < loops; ++j) {
-            OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
+            OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
             OH_Drawing_BrushSetColor(brush, 0xFF000000);
             // 设置画笔滤波器
             OH_Drawing_BrushSetFilter(brush, filter);
             OH_Drawing_CanvasAttachBrush(canvas, brush);
-            OH_Drawing_Point *point = OH_Drawing_PointCreate(50.f, 50.f);
+            OH_Drawing_Point* point = OH_Drawing_PointCreate(50.f, 50.f);
             OH_Drawing_CanvasSave(canvas);
             // 旋转画布
             OH_Drawing_CanvasRotate(canvas, j * 22.f, 50.f, 50.f);

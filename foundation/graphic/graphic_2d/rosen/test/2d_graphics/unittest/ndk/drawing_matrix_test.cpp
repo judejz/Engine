@@ -53,11 +53,7 @@ void NativeDrawingMatrixTest::TearDown() {}
 HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_SetMatrix001, TestSize.Level1)
 {
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_MatrixSetMatrix(
-        matrix,
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
+    OH_Drawing_MatrixSetMatrix(matrix, 1, 0, 0, 0, -1, 0, 0, 0, 1);
     OH_Drawing_MatrixDestroy(matrix);
     OH_Drawing_MatrixDestroy(nullptr);
 }
@@ -70,29 +66,29 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_SetMatrix001, TestSize
  */
 HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_SetRectToRect002, TestSize.Level1)
 {
-    OH_Drawing_Rect *rectSrcOne = OH_Drawing_RectCreate(0, 0, 0, 0);
-    OH_Drawing_Rect *rectDstOne = OH_Drawing_RectCreate(0, 0, 0, 0);
-    OH_Drawing_Matrix *matrixOne = OH_Drawing_MatrixCreate();
-    bool isSuccess = OH_Drawing_MatrixSetRectToRect(matrixOne,
-        rectSrcOne, rectDstOne, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
+    OH_Drawing_Rect* rectSrcOne = OH_Drawing_RectCreate(0, 0, 0, 0);
+    OH_Drawing_Rect* rectDstOne = OH_Drawing_RectCreate(0, 0, 0, 0);
+    OH_Drawing_Matrix* matrixOne = OH_Drawing_MatrixCreate();
+    bool isSuccess =
+        OH_Drawing_MatrixSetRectToRect(matrixOne, rectSrcOne, rectDstOne, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
     EXPECT_EQ(isSuccess, false);
-    isSuccess = OH_Drawing_MatrixSetRectToRect(nullptr,
-        rectSrcOne, rectDstOne, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
+    isSuccess =
+        OH_Drawing_MatrixSetRectToRect(nullptr, rectSrcOne, rectDstOne, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
     EXPECT_EQ(isSuccess, false);
-    isSuccess = OH_Drawing_MatrixSetRectToRect(matrixOne,
-        nullptr, rectDstOne, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
+    isSuccess =
+        OH_Drawing_MatrixSetRectToRect(matrixOne, nullptr, rectDstOne, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
     EXPECT_EQ(isSuccess, false);
-    isSuccess = OH_Drawing_MatrixSetRectToRect(matrixOne,
-        rectSrcOne, nullptr, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
+    isSuccess =
+        OH_Drawing_MatrixSetRectToRect(matrixOne, rectSrcOne, nullptr, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
     EXPECT_EQ(isSuccess, false);
     isSuccess = OH_Drawing_MatrixSetRectToRect(nullptr, nullptr, nullptr, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
     EXPECT_EQ(isSuccess, false);
 
-    OH_Drawing_Rect *rectSrcTwo = OH_Drawing_RectCreate(1, 2, 3, 4);
-    OH_Drawing_Rect *rectDstTwo = OH_Drawing_RectCreate(5, 6, 8, 9);
-    OH_Drawing_Matrix *matrixTwo = OH_Drawing_MatrixCreate();
-    bool isSuccessTwo = OH_Drawing_MatrixSetRectToRect(matrixTwo,
-        rectSrcTwo, rectDstTwo, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
+    OH_Drawing_Rect* rectSrcTwo = OH_Drawing_RectCreate(1, 2, 3, 4);
+    OH_Drawing_Rect* rectDstTwo = OH_Drawing_RectCreate(5, 6, 8, 9);
+    OH_Drawing_Matrix* matrixTwo = OH_Drawing_MatrixCreate();
+    bool isSuccessTwo =
+        OH_Drawing_MatrixSetRectToRect(matrixTwo, rectSrcTwo, rectDstTwo, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
     EXPECT_EQ(isSuccessTwo, true);
     float value;
     value = OH_Drawing_MatrixGetValue(matrixTwo, 0);
@@ -132,7 +128,7 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_SetRectToRect002, Test
  */
 HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_Reset003, TestSize.Level1)
 {
-    OH_Drawing_Matrix *matrix = OH_Drawing_MatrixCreate();
+    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     OH_Drawing_MatrixSetMatrix(nullptr, 2, 0, 0, 0, 1, 2, 0, 0, 1);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_MatrixSetMatrix(matrix, 2, 0, 0, 0, 1, 2, 0, 0, 1);
@@ -276,16 +272,8 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_Concat007, TestSize.Le
     EXPECT_TRUE(!ret);
     ret = OH_Drawing_MatrixIsEqual(matrixA, matrixB);
     EXPECT_TRUE(ret);
-    OH_Drawing_MatrixSetMatrix(
-        matrixA,
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
-    OH_Drawing_MatrixSetMatrix(
-        matrixB,
-        1, 0, 100,
-        0, -1, 200,
-        0, 0, 1);
+    OH_Drawing_MatrixSetMatrix(matrixA, 1, 0, 0, 0, -1, 0, 0, 0, 1);
+    OH_Drawing_MatrixSetMatrix(matrixB, 1, 0, 100, 0, -1, 200, 0, 0, 1);
     ret = OH_Drawing_MatrixIsEqual(matrixA, matrixB);
     EXPECT_TRUE(!ret);
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
@@ -355,7 +343,7 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_Rotate008, TestSize.Le
     value = OH_Drawing_MatrixGetValue(matrix, 8);
     EXPECT_TRUE(IsScalarAlmostEqual(value, 1));
 
-    //GetValue exception
+    // GetValue exception
     value = OH_Drawing_MatrixGetValue(nullptr, 8);
     EXPECT_TRUE(IsScalarAlmostEqual(value, 0));
     value = OH_Drawing_MatrixGetValue(matrix, -1);
@@ -374,7 +362,7 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_Rotate008, TestSize.Le
  */
 HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_PreRotate009, TestSize.Level1)
 {
-    OH_Drawing_Matrix *matrix = OH_Drawing_MatrixCreate();
+    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     OH_Drawing_MatrixSetMatrix(matrix, 2, 0, 0, 0, 1, 2, 0, 0, 1);
     OH_Drawing_MatrixPreRotate(matrix, 5, 10, 20);
     OH_Drawing_MatrixPreRotate(nullptr, 5, 10, 20);
@@ -399,7 +387,7 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_PreRotate009, TestSize
  */
 HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_PostRotate010, TestSize.Level1)
 {
-    OH_Drawing_Matrix *matrix = OH_Drawing_MatrixCreate();
+    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     OH_Drawing_MatrixSetMatrix(matrix, 2, 0, 0, 0, 1, 2, 0, 0, 1);
     OH_Drawing_MatrixPostRotate(matrix, 5, 10, 20);
     OH_Drawing_MatrixPostRotate(nullptr, 5, 10, 20);
@@ -635,11 +623,7 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_Invert017, TestSize.Le
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     ret = OH_Drawing_MatrixInvert(matrixA, matrixB);
     EXPECT_TRUE(ret);
-    OH_Drawing_MatrixSetMatrix(
-        matrixA,
-        1, 0, 0,
-        0, -0.5, 0,
-        0, 0, 1);
+    OH_Drawing_MatrixSetMatrix(matrixA, 1, 0, 0, 0, -0.5, 0, 0, 0, 1);
     ret = OH_Drawing_MatrixInvert(matrixA, matrixB);
     EXPECT_TRUE(ret);
 
@@ -679,13 +663,9 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_SetPolyToPoly018, Test
 {
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     ASSERT_TRUE(matrix != nullptr);
-    OH_Drawing_MatrixSetMatrix(
-        matrix,
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
-    OH_Drawing_Point2D src[] = {{0, 0}, {100, 0}, {100, 100}, {0, 100}, {0, 100}};
-    OH_Drawing_Point2D dst[] = {{0, 0}, {100, 30}, {100, 70}, {0, 100}, {0, 100}};
+    OH_Drawing_MatrixSetMatrix(matrix, 1, 0, 0, 0, -1, 0, 0, 0, 1);
+    OH_Drawing_Point2D src[] = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 }, { 0, 100 } };
+    OH_Drawing_Point2D dst[] = { { 0, 0 }, { 100, 30 }, { 100, 70 }, { 0, 100 }, { 0, 100 } };
     EXPECT_TRUE(OH_Drawing_MatrixSetPolyToPoly(matrix, src, dst, 0));
     OH_Drawing_MatrixSetPolyToPoly(nullptr, src, dst, 0);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
@@ -706,13 +686,9 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_SetPolyToPoly019, Test
 {
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     ASSERT_TRUE(matrix != nullptr);
-    OH_Drawing_MatrixSetMatrix(
-        matrix,
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
-    OH_Drawing_Point2D src[] = {{0, 0}, {100, 0}, {100, 100}, {0, 100}};
-    OH_Drawing_Point2D dst[] = {{0, 0}, {100, 30}, {100, 70}, {0, 100}};
+    OH_Drawing_MatrixSetMatrix(matrix, 1, 0, 0, 0, -1, 0, 0, 0, 1);
+    OH_Drawing_Point2D src[] = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 } };
+    OH_Drawing_Point2D dst[] = { { 0, 0 }, { 100, 30 }, { 100, 70 }, { 0, 100 } };
     EXPECT_TRUE(OH_Drawing_MatrixSetPolyToPoly(matrix, src, dst, 1));
     OH_Drawing_MatrixDestroy(matrix);
 }
@@ -727,13 +703,9 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_SetPolyToPoly020, Test
 {
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     ASSERT_TRUE(matrix != nullptr);
-    OH_Drawing_MatrixSetMatrix(
-        matrix,
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
-    OH_Drawing_Point2D src[] = {{0, 0}, {100, 0}, {100, 100}, {0, 100}, {0, 100}};
-    OH_Drawing_Point2D dst[] = {{0, 0}, {100, 30}, {100, 70}, {0, 100}, {0, 100}};
+    OH_Drawing_MatrixSetMatrix(matrix, 1, 0, 0, 0, -1, 0, 0, 0, 1);
+    OH_Drawing_Point2D src[] = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 }, { 0, 100 } };
+    OH_Drawing_Point2D dst[] = { { 0, 0 }, { 100, 30 }, { 100, 70 }, { 0, 100 }, { 0, 100 } };
     EXPECT_TRUE(OH_Drawing_MatrixSetPolyToPoly(matrix, src, dst, 4));
     OH_Drawing_MatrixDestroy(matrix);
 }
@@ -748,13 +720,9 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_SetPolyToPoly021, Test
 {
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     ASSERT_TRUE(matrix != nullptr);
-    OH_Drawing_MatrixSetMatrix(
-        matrix,
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
-    OH_Drawing_Point2D src[] = {{0, 0}, {100, 0}, {100, 100}, {0, 100}, {0, 100}};
-    OH_Drawing_Point2D dst[] = {{0, 0}, {100, 30}, {100, 70}, {0, 100}, {0, 100}};
+    OH_Drawing_MatrixSetMatrix(matrix, 1, 0, 0, 0, -1, 0, 0, 0, 1);
+    OH_Drawing_Point2D src[] = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 }, { 0, 100 } };
+    OH_Drawing_Point2D dst[] = { { 0, 0 }, { 100, 30 }, { 100, 70 }, { 0, 100 }, { 0, 100 } };
     EXPECT_FALSE(OH_Drawing_MatrixSetPolyToPoly(matrix, src, dst, 5));
     OH_Drawing_MatrixDestroy(matrix);
 }
@@ -770,7 +738,7 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_GetAll022, TestSize.Le
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     ASSERT_TRUE(matrix != nullptr);
     float buffer[9];
-    float emptyBuffer[9] = {1, 2, 3, 3, 2, 1, 4, 5, 6};
+    float emptyBuffer[9] = { 1, 2, 3, 3, 2, 1, 4, 5, 6 };
     OH_Drawing_MatrixSetMatrix(matrix, 1, 2, 3, 3, 2, 1, 4, 5, 6);
     EXPECT_EQ(OH_Drawing_MatrixGetAll(matrix, buffer), OH_DRAWING_SUCCESS);
     for (int i = 0; i < 9; ++i) {
@@ -815,9 +783,9 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_IsEqualAndConcat023, T
  */
 HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_SetRectToRect024, TestSize.Level1)
 {
-    OH_Drawing_Rect *rectSrcOne = OH_Drawing_RectCreate(0, 0, 0, 0);
-    OH_Drawing_Rect *rectDstOne = OH_Drawing_RectCreate(0, 0, 0, 0);
-    OH_Drawing_Matrix *matrixOne = OH_Drawing_MatrixCreate();
+    OH_Drawing_Rect* rectSrcOne = OH_Drawing_RectCreate(0, 0, 0, 0);
+    OH_Drawing_Rect* rectDstOne = OH_Drawing_RectCreate(0, 0, 0, 0);
+    OH_Drawing_Matrix* matrixOne = OH_Drawing_MatrixCreate();
     OH_Drawing_MatrixSetRectToRect(nullptr, rectSrcOne, rectDstOne, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_MatrixSetRectToRect(matrixOne, nullptr, rectDstOne, OH_Drawing_ScaleToFit::SCALE_TO_FIT_FILL);
@@ -840,7 +808,7 @@ HWTEST_F(NativeDrawingMatrixTest, NativeDrawingMatrixTest_MapPoints025, TestSize
 {
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     ASSERT_TRUE(matrix != nullptr);
-    OH_Drawing_Point2D src[] = {{0, 0}, {100, 0}, {100, 100}, {0, 100}, {0, 100}};
+    OH_Drawing_Point2D src[] = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 }, { 0, 100 } };
     OH_Drawing_Point2D dst[MAPPOINTS_SIZE];
 
     OH_Drawing_MatrixMapPoints(nullptr, src, dst, MAPPOINTS_COUNT);

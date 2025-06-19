@@ -23,12 +23,12 @@ namespace Media {
 class DataSinkFd : public Plugins::DataSink {
 public:
     explicit DataSinkFd(int32_t fd);
-    DataSinkFd(const DataSinkFd &other) = delete;
+    DataSinkFd(const DataSinkFd& other) = delete;
     DataSinkFd& operator=(const DataSinkFd&) = delete;
     virtual ~DataSinkFd();
 
-    int32_t Read(uint8_t *buf, int32_t bufSize) override;
-    int32_t Write(const uint8_t *buf, int32_t bufSize) override;
+    int32_t Read(uint8_t* buf, int32_t bufSize) override;
+    int32_t Write(const uint8_t* buf, int32_t bufSize) override;
     int64_t Seek(int64_t offset, int whence) override;
     int64_t GetCurrentPosition() const override;
     bool CanRead() override;

@@ -28,21 +28,13 @@ public:
     void SetUp();
     void TearDown();
 };
-void RawDataParserTest::SetUpTestCase(void)
-{
-}
+void RawDataParserTest::SetUpTestCase(void) {}
 
-void RawDataParserTest::TearDownTestCase(void)
-{
-}
+void RawDataParserTest::TearDownTestCase(void) {}
 
-void RawDataParserTest::SetUp(void)
-{
-}
+void RawDataParserTest::SetUp(void) {}
 
-void RawDataParserTest::TearDown(void)
-{
-}
+void RawDataParserTest::TearDown(void) {}
 
 /**
  * @tc.name: BigInt_Parser

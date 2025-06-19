@@ -38,21 +38,13 @@ public:
     void TearDown();
 };
 
-void ValuesBucketTest::SetUpTestCase(void)
-{
-}
+void ValuesBucketTest::SetUpTestCase(void) {}
 
-void ValuesBucketTest::TearDownTestCase(void)
-{
-}
+void ValuesBucketTest::TearDownTestCase(void) {}
 
-void ValuesBucketTest::SetUp(void)
-{
-}
+void ValuesBucketTest::SetUp(void) {}
 
-void ValuesBucketTest::TearDown(void)
-{
-}
+void ValuesBucketTest::TearDown(void) {}
 
 /**
  * @tc.name: Values_Bucket_001
@@ -67,7 +59,7 @@ HWTEST_F(ValuesBucketTest, Values_Bucket_001, TestSize.Level1)
     values.PutLong("No.", 9223372036854775807L);
     values.PutDouble("salary", 100.5);
     values.PutBool("graduated", true);
-    values.PutBlob("codes", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("codes", std::vector<uint8_t> { 1, 2, 3 });
     values.PutNull("mark");
 
     OHOS::MessageParcel data;
@@ -132,7 +124,7 @@ HWTEST_F(ValuesBucketTest, Values_Bucket_002, TestSize.Level1)
     values.PutLong("No.", 9223372036854775807L);
     values.PutDouble("salary", 100.5);
     values.PutBool("graduated", true);
-    values.PutBlob("codes", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("codes", std::vector<uint8_t> { 1, 2, 3 });
     values.PutNull("mark");
 
     EXPECT_EQ(true, values.HasColumn("id"));
@@ -173,7 +165,7 @@ HWTEST_F(ValuesBucketTest, Values_Bucket_003, TestSize.Level1)
     values.PutLong("No.", 9223372036854775807L);
     values.PutDouble("salary", 100.5);
     values.PutBool("graduated", true);
-    values.PutBlob("codes", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("codes", std::vector<uint8_t> { 1, 2, 3 });
     values.PutNull("mark");
 
     EXPECT_EQ(7, values.Size());
@@ -195,7 +187,7 @@ HWTEST_F(ValuesBucketTest, Values_Bucket_004, TestSize.Level1)
     values.PutLong("No.", 9223372036854775807L);
     values.PutDouble("salary", 100.5);
     values.PutBool("graduated", true);
-    values.PutBlob("codes", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("codes", std::vector<uint8_t> { 1, 2, 3 });
     values.PutNull("mark");
 
     EXPECT_EQ(true, ITypesUtil::Marshal(parcel, values));
@@ -309,25 +301,25 @@ HWTEST_F(ValuesBucketTest, Convert_From_Subset, TestSize.Level1)
     using Type = std::variant<std::monostate, int64_t, double, std::string, bool, std::vector<uint8_t>>;
     Type input;
     RawDataParser::Convert(input, output);
-    auto *nil = std::get_if<std::monostate>(&output);
+    auto* nil = std::get_if<std::monostate>(&output);
     EXPECT_TRUE(nil != nullptr);
     input = int64_t(54);
     RawDataParser::Convert(input, output);
-    auto *number = std::get_if<int64_t>(&output);
+    auto* number = std::get_if<int64_t>(&output);
     EXPECT_TRUE(number != nullptr);
     EXPECT_TRUE(*number == 54);
     input = double(1.1);
     RawDataParser::Convert(input, output);
-    auto *real = std::get_if<double>(&output);
+    auto* real = std::get_if<double>(&output);
     EXPECT_TRUE(real != nullptr);
     input = std::string("my test");
     RawDataParser::Convert(input, output);
-    auto *text = std::get_if<std::string>(&output);
+    auto* text = std::get_if<std::string>(&output);
     EXPECT_TRUE(text != nullptr);
     EXPECT_TRUE(*text == "my test");
     input = std::vector<uint8_t>(10, 'm');
     RawDataParser::Convert(input, output);
-    auto *blob = std::get_if<std::vector<uint8_t>>(&output);
+    auto* blob = std::get_if<std::vector<uint8_t>>(&output);
     EXPECT_TRUE(blob != nullptr);
     EXPECT_TRUE(*blob == std::vector<uint8_t>(10, 'm'));
 }
@@ -343,28 +335,28 @@ HWTEST_F(ValuesBucketTest, Convert_To_Subset, TestSize.Level1)
     Type output;
     ValueObject::Type input;
     RawDataParser::Convert(input, output);
-    auto *nil = std::get_if<std::monostate>(&output);
+    auto* nil = std::get_if<std::monostate>(&output);
     EXPECT_TRUE(nil != nullptr);
     input = int64_t(54);
     RawDataParser::Convert(input, output);
-    auto *number = std::get_if<int64_t>(&output);
+    auto* number = std::get_if<int64_t>(&output);
     EXPECT_TRUE(number != nullptr);
     EXPECT_TRUE(*number == 54);
     input = double(1.1);
     RawDataParser::Convert(input, output);
-    auto *real = std::get_if<double>(&output);
+    auto* real = std::get_if<double>(&output);
     EXPECT_TRUE(real != nullptr);
     input = std::string("my test");
     RawDataParser::Convert(input, output);
-    auto *text = std::get_if<std::string>(&output);
+    auto* text = std::get_if<std::string>(&output);
     EXPECT_TRUE(text != nullptr);
     EXPECT_TRUE(*text == "my test");
     input = std::vector<uint8_t>(10, 'm');
     RawDataParser::Convert(input, output);
-    auto *blob = std::get_if<std::vector<uint8_t>>(&output);
+    auto* blob = std::get_if<std::vector<uint8_t>>(&output);
     EXPECT_TRUE(blob != nullptr);
     EXPECT_TRUE(*blob == std::vector<uint8_t>(10, 'm'));
-    AssetValue value{ .version = 0, .name = "123", .uri = "my test path", .createTime = "12", .modifyTime = "12" };
+    AssetValue value { .version = 0, .name = "123", .uri = "my test path", .createTime = "12", .modifyTime = "12" };
     input = value;
     output = {};
     RawDataParser::Convert(input, output);
@@ -390,7 +382,7 @@ HWTEST_F(ValuesBucketTest, Explicit_Conversion, TestSize.Level1)
     auto transformedBlob = ValueObject::Blob(valueObject);
     ASSERT_EQ(transformedBlob.size(), 10);
 
-    AssetValue asset{ .version = 0, .name = "123", .uri = "my test path", .createTime = "12", .modifyTime = "12" };
+    AssetValue asset { .version = 0, .name = "123", .uri = "my test path", .createTime = "12", .modifyTime = "12" };
     valueObject = ValueObject(asset);
     auto transformedAsset = ValueObject::Asset(valueObject);
     ASSERT_EQ(transformedAsset.version, asset.version);

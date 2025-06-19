@@ -76,13 +76,12 @@ int QosController::ResetThreadQosForOtherThread(int tid)
     return ret;
 }
 
-int QosController::GetThreadQosForOtherThread(enum QosLevel &level, int tid)
+int QosController::GetThreadQosForOtherThread(enum QosLevel& level, int tid)
 {
     int qos = -1;
     int ret = QosGetForOther(tid, qos);
     if (ret == 0) {
-        if (qos < static_cast<int>(QosLevel::QOS_BACKGROUND) ||
-                    qos >= static_cast<int>(QosLevel::QOS_MAX)) {
+        if (qos < static_cast<int>(QosLevel::QOS_BACKGROUND) || qos >= static_cast<int>(QosLevel::QOS_MAX)) {
             CONCUR_LOGE("[Qos] not set qoslevel for tid %{public}d", tid);
             return ERROR_NUM;
         }
@@ -117,12 +116,12 @@ int ResetQosForOtherThread(int tid)
     return QosController::GetInstance().ResetThreadQosForOtherThread(tid);
 }
 
-int GetThreadQos(enum QosLevel &level)
+int GetThreadQos(enum QosLevel& level)
 {
     return QosController::GetInstance().GetThreadQosForOtherThread(level, gettid());
 }
 
-int GetQosForOtherThread(enum QosLevel &level, int tid)
+int GetQosForOtherThread(enum QosLevel& level, int tid)
 {
     return QosController::GetInstance().GetThreadQosForOtherThread(level, tid);
 }

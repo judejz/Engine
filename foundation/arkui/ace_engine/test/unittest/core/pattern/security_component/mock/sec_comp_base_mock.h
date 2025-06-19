@@ -28,13 +28,7 @@ struct PaddingSize {
     double left;
 };
 
-enum SecCompType {
-    UNKNOWN_SC_TYPE = 0,
-    LOCATION_COMPONENT,
-    PASTE_COMPONENT,
-    SAVE_COMPONENT,
-    MAX_SC_TYPE
-};
+enum SecCompType { UNKNOWN_SC_TYPE = 0, LOCATION_COMPONENT, PASTE_COMPONENT, SAVE_COMPONENT, MAX_SC_TYPE };
 
 union SecCompColor {
     struct {
@@ -53,14 +47,7 @@ struct SecCompRect {
     double height_;
 };
 
-enum class SecCompBackground {
-    UNKNOWN_BG = -2,
-    NO_BG_TYPE = -1,
-    CAPSULE = 0,
-    CIRCLE = 1,
-    NORMAL = 2,
-    MAX_BG_TYPE
-};
+enum class SecCompBackground { UNKNOWN_BG = -2, NO_BG_TYPE = -1, CAPSULE = 0, CIRCLE = 1, NORMAL = 2, MAX_BG_TYPE };
 
 class SecCompBase {
 public:
@@ -100,7 +87,7 @@ public:
     int32_t windowId_;
     int32_t nodeId_;
 };
-}  // namespace SecurityComponent
-}  // namespace Security
-}  // namespace OHOS
-#endif  // ACE_MOCK_SECURITY_COMPONENT_BASE_H
+} // namespace SecurityComponent
+} // namespace Security
+} // namespace OHOS
+#endif // ACE_MOCK_SECURITY_COMPONENT_BASE_H

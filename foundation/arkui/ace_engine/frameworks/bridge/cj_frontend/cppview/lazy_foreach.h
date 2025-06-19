@@ -55,8 +55,9 @@ public:
     void NotifyDataChanged(size_t index, const RefPtr<NG::UINode>& lazyForEachNode, bool isRebuild = true) override {};
     void NotifyDataDeleted(const RefPtr<NG::UINode>& lazyForEachNode, size_t index, bool removeIds) override {};
     void NotifyDataAdded(size_t index) override {};
-    void KeepRemovedItemInCache(NG::LazyForEachChild node,
-        std::unordered_map<std::string, NG::LazyForEachCacheChild>& cachedItems) override {}
+    void KeepRemovedItemInCache(
+        NG::LazyForEachChild node, std::unordered_map<std::string, NG::LazyForEachCacheChild>& cachedItems) override
+    {}
 
 private:
     sptr<LazyForEachFuncs> cjBuilder_;

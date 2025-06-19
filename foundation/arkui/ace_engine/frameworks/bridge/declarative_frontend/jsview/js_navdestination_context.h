@@ -33,7 +33,8 @@ public:
     JSNavPathInfo() = default;
     JSNavPathInfo(const std::string& name, JSRef<JSVal> param) : NG::NavPathInfo(name), param_(param) {}
     JSNavPathInfo(const std::string& name, JSRef<JSVal> param, JSRef<JSVal> onPop, bool isEntry = false)
-        : NG::NavPathInfo(name, isEntry), param_(param), onPop_(onPop) {}
+        : NG::NavPathInfo(name, isEntry), param_(param), onPop_(onPop)
+    {}
     ~JSNavPathInfo() = default;
 
     void SetParam(const JSRef<JSVal>& param)
@@ -65,7 +66,6 @@ private:
 
 class JSNavDestinationContext : public Referenced {
 public:
-
     static void JSBind(BindingTarget target);
     JSNavDestinationContext() = default;
     ~JSNavDestinationContext() = default;
@@ -90,7 +90,7 @@ public:
     }
 
 private:
-    static void Constructor(const JSCallbackInfo &info);
+    static void Constructor(const JSCallbackInfo& info);
     static void Destructor(JSNavDestinationContext* context);
     RefPtr<NG::NavDestinationContext> context_;
 };

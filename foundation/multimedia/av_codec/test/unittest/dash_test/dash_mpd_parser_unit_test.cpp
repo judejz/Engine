@@ -28,7 +28,8 @@ namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
 namespace {
-static const std::string BASE_MPD = "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n"
+static const std::string BASE_MPD =
+    "<?xml version=\"1.0\" encoding=\"utf-8\" ?>\n"
     "<MPD xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" "
     "xmlns=\"urn:mpeg:DASH:schema:MPD:2011\" schemaLocation=\"urn:mpeg:DASH:schema:MPD:2011 "
     "http://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-DASH_schema_files/DASH-MPD.xsd\""
@@ -83,7 +84,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParseSegmentBaseMpd_001, TestSize.Level1)
     std::string mpd = BASE_MPD;
     std::shared_ptr<DashMpdParser> mpdParser = std::make_shared<DashMpdParser>();
     mpdParser->ParseMPD(mpd.c_str(), mpd.length());
-    DashMpdInfo *mpdInfo{nullptr};
+    DashMpdInfo* mpdInfo { nullptr };
     mpdParser->GetMPD(mpdInfo);
     if (mpdInfo != nullptr) {
         std::shared_ptr<DashMpdManager> mpdManager = std::make_shared<DashMpdManager>(mpdInfo, "http://1.0.0.1/1.mpd");
@@ -94,9 +95,9 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParseSegmentBaseMpd_001, TestSize.Level1)
         std::string mpdUrlBase;
         std::string urlSchem;
         mpdManager->MakeBaseUrl(mpdUrlBase, urlSchem);
-        DashPeriodInfo *first = mpdManager->GetFirstPeriod();
+        DashPeriodInfo* first = mpdManager->GetFirstPeriod();
         if (first != nullptr) {
-            DashPeriodInfo *next = mpdManager->GetNextPeriod(first);
+            DashPeriodInfo* next = mpdManager->GetNextPeriod(first);
             EXPECT_EQ(next, nullptr);
             std::shared_ptr<DashPeriodManager> periodMr = std::make_shared<DashPeriodManager>(first);
             DashList<DashAdptSetInfo*> adptSetList = first->adptSetList_;
@@ -119,7 +120,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParseSegmentBaseMpd_002, TestSize.Level1)
     std::string mpd = BASE_MPD;
     std::shared_ptr<DashMpdParser> mpdParser = std::make_shared<DashMpdParser>();
     mpdParser->ParseMPD(mpd.c_str(), mpd.length());
-    DashMpdInfo *mpdInfo{nullptr};
+    DashMpdInfo* mpdInfo { nullptr };
     mpdParser->GetMPD(mpdInfo);
     if (mpdInfo != nullptr) {
         std::shared_ptr<DashMpdManager> mpdManager = std::make_shared<DashMpdManager>(mpdInfo, "http://1.0.0.1/1.mpd");
@@ -127,7 +128,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParseSegmentBaseMpd_002, TestSize.Level1)
         mpdManager->GetPeriods();
         std::list<std::string> baseUrlList;
         mpdManager->GetBaseUrlList(baseUrlList);
-        DashPeriodInfo *first = mpdManager->GetFirstPeriod();
+        DashPeriodInfo* first = mpdManager->GetFirstPeriod();
         if (first != nullptr) {
             DashList<DashAdptSetInfo*> adptSetList = first->adptSetList_;
             std::shared_ptr<DashAdptSetManager> adpSetMr = std::make_shared<DashAdptSetManager>(adptSetList.front());
@@ -139,11 +140,11 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParseSegmentBaseMpd_002, TestSize.Level1)
             std::vector<uint32_t> bandwidths;
             adpSetMr->GetBandwidths(bandwidths);
             EXPECT_NE(bandwidths.empty(), true);
-            DashRepresentationInfo *reInfo = adpSetMr->GetRepresentationByBandwidth(7342976);
+            DashRepresentationInfo* reInfo = adpSetMr->GetRepresentationByBandwidth(7342976);
             EXPECT_NE(reInfo, nullptr);
-            DashRepresentationInfo *highReInfo = adpSetMr->GetHighRepresentation();
+            DashRepresentationInfo* highReInfo = adpSetMr->GetHighRepresentation();
             EXPECT_NE(highReInfo, nullptr);
-            DashRepresentationInfo *lowReInfo = adpSetMr->GetLowRepresentation();
+            DashRepresentationInfo* lowReInfo = adpSetMr->GetLowRepresentation();
             EXPECT_NE(lowReInfo, nullptr);
             std::string mimeType = adpSetMr->GetMime();
             EXPECT_NE(mimeType.empty(), true);
@@ -199,7 +200,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParseSegmentListMpd_001, TestSize.Level1)
                       "</MPD>";
     std::shared_ptr<DashMpdParser> mpdParser = std::make_shared<DashMpdParser>();
     mpdParser->ParseMPD(mpd.c_str(), mpd.length());
-    DashMpdInfo *mpdInfo{nullptr};
+    DashMpdInfo* mpdInfo { nullptr };
     mpdParser->GetMPD(mpdInfo);
     EXPECT_NE(nullptr, mpdInfo);
 }
@@ -246,14 +247,14 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParseSegmentTemplateMpd_001, TestSize.Level
                       "</MPD>";
     std::shared_ptr<DashMpdParser> mpdParser = std::make_shared<DashMpdParser>();
     mpdParser->ParseMPD(mpd.c_str(), mpd.length());
-    DashMpdInfo *mpdInfo{nullptr};
+    DashMpdInfo* mpdInfo { nullptr };
     mpdParser->GetMPD(mpdInfo);
     EXPECT_NE(nullptr, mpdInfo);
 }
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_001, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("MPD");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("MPD");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("id", uiAttrVal);
@@ -276,7 +277,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_001, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_002, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("Period");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("Period");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("id", uiAttrVal);
@@ -299,7 +300,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_002, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_003, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("AdaptationSet");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("AdaptationSet");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("id", uiAttrVal);
@@ -322,7 +323,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_003, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_004, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("ContentComponent");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("ContentComponent");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("id", uiAttrVal);
@@ -345,7 +346,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_004, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_005, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("Representation");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("Representation");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("id", uiAttrVal);
@@ -368,7 +369,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_005, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_006, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("SegmentBase");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("SegmentBase");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("timescale", uiAttrVal);
@@ -391,7 +392,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_006, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_007, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("MultipleSegmentBase");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("MultipleSegmentBase");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("duration", uiAttrVal);
@@ -414,7 +415,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_007, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_008, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("SegmentList");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("SegmentList");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("media", uiAttrVal);
@@ -437,7 +438,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_008, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_009, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("SegmentTemplate");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("SegmentTemplate");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("media", uiAttrVal);
@@ -460,7 +461,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_009, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_010, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("Initialization");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("Initialization");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("sourceURL", uiAttrVal);
@@ -483,7 +484,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_010, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_011, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("SegmentTimeline");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("SegmentTimeline");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("t", uiAttrVal);
@@ -506,7 +507,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_011, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_012, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("ContentProtection");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("ContentProtection");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("schemeIdUri", uiAttrVal);
@@ -529,7 +530,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_012, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_ParserNode_013, TestSize.Level1)
 {
-    IDashMpdNode *node = IDashMpdNode::CreateNode("SegmentURL");
+    IDashMpdNode* node = IDashMpdNode::CreateNode("SegmentURL");
     if (node != nullptr) {
         uint32_t uiAttrVal;
         node->GetAttr("media", uiAttrVal);
@@ -554,17 +555,17 @@ HWTEST_F(DashMpdParserUnitTest, Test_Base64, TestSize.Level1)
 {
     uint8_t src[2048];
     uint32_t srcSize = 0;
-    uint8_t dest[2048]; // 2048: pssh len
+    uint8_t dest[2048];       // 2048: pssh len
     uint32_t destSize = 2048; // 2048: pssh len
     bool ret = Base64Utils::Base64Decode(src, srcSize, dest, &destSize);
     EXPECT_FALSE(ret);
-    uint8_t *src1 = nullptr; // 2048: pssh len
+    uint8_t* src1 = nullptr; // 2048: pssh len
     ret = Base64Utils::Base64Decode(src1, srcSize, dest, &destSize);
     EXPECT_FALSE(ret);
-    uint8_t *dest1 = nullptr;
+    uint8_t* dest1 = nullptr;
     ret = Base64Utils::Base64Decode(src, srcSize, dest1, &destSize);
     EXPECT_FALSE(ret);
-    uint32_t *destSize1 = nullptr;
+    uint32_t* destSize1 = nullptr;
     ret = Base64Utils::Base64Decode(src, srcSize, dest, destSize1);
     EXPECT_FALSE(ret);
     srcSize = 2049;
@@ -574,8 +575,8 @@ HWTEST_F(DashMpdParserUnitTest, Test_Base64, TestSize.Level1)
 
 HWTEST_F(DashMpdParserUnitTest, Test_Base64_001, TestSize.Level1)
 {
-    uint8_t src[5] = {0}; // 5: srcSize
-    uint8_t dest[20]; // 20:destSize
+    uint8_t src[5] = { 0 }; // 5: srcSize
+    uint8_t dest[20];       // 20:destSize
     uint32_t destSize = sizeof(dest);
     bool ret = Base64Utils::Base64Decode(src, 5, dest, &destSize); // 5: srcSize
     EXPECT_FALSE(ret);
@@ -590,7 +591,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_Base64_002, TestSize.Level1)
     bool ret = Base64Utils::Base64Decode(src, sizeof(src) - 1, dest, &destSize);
     ASSERT_TRUE(ret);
     ASSERT_EQ(destSize, 11u); // 11:"test string" 的长度
-    ASSERT_EQ(std::string(reinterpret_cast<char *>(dest), destSize), "test string");
+    ASSERT_EQ(std::string(reinterpret_cast<char*>(dest), destSize), "test string");
 }
 
 HWTEST_F(DashMpdParserUnitTest, Test_Base64_003, TestSize.Level1)
@@ -602,7 +603,7 @@ HWTEST_F(DashMpdParserUnitTest, Test_Base64_003, TestSize.Level1)
     bool ret = Base64Utils::Base64Decode(src, sizeof(src) - 1, dest, &destSize);
     EXPECT_FALSE(ret);
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

@@ -180,9 +180,7 @@ void RSProfiler::Init(RSRenderService* renderService)
     g_context = g_mainThread ? g_mainThread->context_.get() : nullptr;
 
     if (!IsBetaRecordEnabled()) {
-        static auto const networkRunLambda = []() {
-            Network::Run();
-        };
+        static auto const networkRunLambda = []() { Network::Run(); };
         static std::thread const thread(networkRunLambda);
     }
 }
@@ -358,7 +356,7 @@ void RSProfiler::OnRenderEnd()
     if (!IsEnabled()) {
         return;
     }
-    
+
     g_renderServiceCpuId = Utils::GetCpuId();
 }
 
@@ -554,7 +552,7 @@ bool RSProfiler::IsPlaying()
     return IsEnabled() && g_playbackFile.IsOpen();
 }
 
-void RSProfiler::ScheduleTask(std::function<void()> && task)
+void RSProfiler::ScheduleTask(std::function<void()>&& task)
 {
     if (g_mainThread) {
         g_mainThread->PostTask(std::move(task));
@@ -614,7 +612,6 @@ void RSProfiler::AwakeRenderServiceThreadResetCaches()
         RSMainThread::Instance()->RequestNextVSync();
     });
 }
-
 
 void RSProfiler::ResetAnimationStamp()
 {

@@ -28,7 +28,7 @@ static sptr<ICodecComponentManager> g_compMgrForHeif;
 
 class CodecHeifDeathRecipient : public IRemoteObject::DeathRecipient {
 public:
-    void OnRemoteDied(const wptr<IRemoteObject> &object) override
+    void OnRemoteDied(const wptr<IRemoteObject>& object) override
     {
         LOGW("codec_component_manager_service died");
         std::lock_guard<std::mutex> lk(g_heifCodecMtx);
@@ -56,7 +56,7 @@ sptr<ICodecComponentManager> GetManager()
         return g_compMgrForHeif;
     }
     bool isDeathRecipientAdded = false;
-    const sptr<OHOS::IRemoteObject> &remote = OHOS::HDI::hdi_objcast<ICodecComponentManager>(g_compMgrForHeif);
+    const sptr<OHOS::IRemoteObject>& remote = OHOS::HDI::hdi_objcast<ICodecComponentManager>(g_compMgrForHeif);
     if (remote) {
         sptr<CodecHeifDeathRecipient> deathCallBack(new CodecHeifDeathRecipient());
         isDeathRecipientAdded = remote->AddDeathRecipient(deathCallBack);

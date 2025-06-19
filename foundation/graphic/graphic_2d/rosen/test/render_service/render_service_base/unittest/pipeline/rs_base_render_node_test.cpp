@@ -1518,7 +1518,6 @@ HWTEST_F(RSBaseRenderNodeTest, OpincQuickMarkStableNode03, TestSize.Level1)
     ASSERT_EQ(node->nodeCacheState_, NodeCacheState::STATE_INIT);
 }
 
-
 /**
  * @tc.name: OpincUpdateRootFlag
  * @tc.desc: test OpincUpdateRootFlag

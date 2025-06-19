@@ -27,11 +27,11 @@
 namespace OHOS {
 namespace nmd {
 namespace {
-    enum class SocketDestroyType {
-        DESTROY_DEFAULT_CELLULAR,
-        DESTROY_SPECIAL_CELLULAR,
-        DESTROY_DEFAULT,
-    };
+enum class SocketDestroyType {
+    DESTROY_DEFAULT_CELLULAR,
+    DESTROY_SPECIAL_CELLULAR,
+    DESTROY_DEFAULT,
+};
 }
 class NetLinkSocketDiag final {
 public:
@@ -44,7 +44,7 @@ public:
      * @param ipAddr Network IP address
      * @param excludeLoopback “true” to exclude loopback.
      */
-    void DestroyLiveSockets(const char *ipAddr, bool excludeLoopback);
+    void DestroyLiveSockets(const char* ipAddr, bool excludeLoopback);
 
     /**
      * This method set the socketDestroyType_, which used to choose the correct socket.
@@ -52,20 +52,20 @@ public:
      * @param netCapabilities Net capabilities in string format.
      * @return The result of the method is returned.
      */
-    int32_t SetSocketDestroyType(const std::string &netCapabilities);
+    int32_t SetSocketDestroyType(const std::string& netCapabilities);
 
 private:
     static bool InLookBack(uint32_t a);
 
     bool CreateNetlinkSocket();
     void CloseNetlinkSocket();
-    int32_t ExecuteDestroySocket(uint8_t proto, const inet_diag_msg *msg);
+    int32_t ExecuteDestroySocket(uint8_t proto, const inet_diag_msg* msg);
     int32_t GetErrorFromKernel(int32_t fd);
-    bool IsLoopbackSocket(const inet_diag_msg *msg);
-    bool IsMatchNetwork(const inet_diag_msg *msg, const std::string &ipAddr);
-    int32_t ProcessSockDiagDumpResponse(uint8_t proto, const std::string &ipAddr, bool excludeLoopback);
+    bool IsLoopbackSocket(const inet_diag_msg* msg);
+    bool IsMatchNetwork(const inet_diag_msg* msg, const std::string& ipAddr);
+    int32_t ProcessSockDiagDumpResponse(uint8_t proto, const std::string& ipAddr, bool excludeLoopback);
     int32_t SendSockDiagDumpRequest(uint8_t proto, uint8_t family, uint32_t states);
-    void SockDiagDumpCallback(uint8_t proto, const inet_diag_msg *msg, const std::string &ipAddr, bool excludeLoopback);
+    void SockDiagDumpCallback(uint8_t proto, const inet_diag_msg* msg, const std::string& ipAddr, bool excludeLoopback);
 
 private:
     struct SockDiagRequest {

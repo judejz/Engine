@@ -25,7 +25,7 @@ const int ONE_HUNDERED = 100;
 const char DEFAULT_CHAR = 'D';
 const std::string DEFAULT_TEXT = "This is a text";
 
-void DataValueDefaultNullCheck(DataValue &dataValue)
+void DataValueDefaultNullCheck(DataValue& dataValue)
 {
     /**
      * @tc.steps: step1. create a dataValue
@@ -35,7 +35,7 @@ void DataValueDefaultNullCheck(DataValue &dataValue)
     EXPECT_EQ(dataValue.GetType(), StorageType::STORAGE_TYPE_NULL);
 }
 
-void DataValueDoubleCheck(DataValue &dataValue)
+void DataValueDoubleCheck(DataValue& dataValue)
 {
     /**
      * @tc.steps: step1. create a dataValue and set true
@@ -53,7 +53,7 @@ void DataValueDoubleCheck(DataValue &dataValue)
     EXPECT_EQ(val, targetDoubleVal);
 }
 
-void DataValueInt64Check(DataValue &dataValue)
+void DataValueInt64Check(DataValue& dataValue)
 {
     /**
      * @tc.steps: step1. create a dataValue and set INTE64_MAX
@@ -71,7 +71,7 @@ void DataValueInt64Check(DataValue &dataValue)
     EXPECT_EQ(val, targetInt64Val);
 }
 
-void DataValueStringCheck(DataValue &dataValue)
+void DataValueStringCheck(DataValue& dataValue)
 {
     /**
      * @tc.steps: step1. set a string
@@ -88,7 +88,7 @@ void DataValueStringCheck(DataValue &dataValue)
     EXPECT_EQ(val, DEFAULT_TEXT);
 }
 
-void DataValueBlobCheck(DataValue &dataValue)
+void DataValueBlobCheck(DataValue& dataValue)
 {
     /**
      * @tc.steps: step1. set a blob
@@ -96,7 +96,7 @@ void DataValueBlobCheck(DataValue &dataValue)
      */
     Blob targetVal;
     std::vector<char> vector(ONE_HUNDERED, DEFAULT_CHAR);
-    targetVal.WriteBlob(reinterpret_cast<const uint8_t *>(vector.data()), vector.size());
+    targetVal.WriteBlob(reinterpret_cast<const uint8_t*>(vector.data()), vector.size());
     dataValue.SetBlob(targetVal);
     EXPECT_EQ(dataValue.GetType(), StorageType::STORAGE_TYPE_BLOB);
     /**
@@ -110,10 +110,8 @@ void DataValueBlobCheck(DataValue &dataValue)
     }
 }
 
-const std::vector<void (*)(DataValue&)> g_checkFuncList = {
-    &DataValueDefaultNullCheck, &DataValueInt64Check,
-    &DataValueDoubleCheck, &DataValueStringCheck, &DataValueBlobCheck
-};
+const std::vector<void (*)(DataValue&)> g_checkFuncList = { &DataValueDefaultNullCheck, &DataValueInt64Check,
+    &DataValueDoubleCheck, &DataValueStringCheck, &DataValueBlobCheck };
 
 class DistributedDBInterfacesDataValueTest : public testing::Test {
 public:
@@ -123,21 +121,13 @@ public:
     void TearDown();
 };
 
-void DistributedDBInterfacesDataValueTest::SetUpTestCase(void)
-{
-}
+void DistributedDBInterfacesDataValueTest::SetUpTestCase(void) {}
 
-void DistributedDBInterfacesDataValueTest::TearDownTestCase(void)
-{
-}
+void DistributedDBInterfacesDataValueTest::TearDownTestCase(void) {}
 
-void DistributedDBInterfacesDataValueTest::SetUp(void)
-{
-}
+void DistributedDBInterfacesDataValueTest::SetUp(void) {}
 
-void DistributedDBInterfacesDataValueTest::TearDown(void)
-{
-}
+void DistributedDBInterfacesDataValueTest::TearDown(void) {}
 
 /**
  * @tc.name: DataValueCheck001
@@ -148,7 +138,7 @@ void DistributedDBInterfacesDataValueTest::TearDown(void)
  */
 HWTEST_F(DistributedDBInterfacesDataValueTest, DataValueCheck001, TestSize.Level1)
 {
-    for (const auto &func : g_checkFuncList) {
+    for (const auto& func : g_checkFuncList) {
         DataValue dataValue;
         func(dataValue);
     }
@@ -166,10 +156,10 @@ HWTEST_F(DistributedDBInterfacesDataValueTest, DataValueCheck002, TestSize.Level
     for (uint32_t lastWriteIndex = 0; lastWriteIndex < g_checkFuncList.size(); lastWriteIndex++) {
         DataValue dataValue;
         for (uint32_t i = 0; i < g_checkFuncList.size(); i++) {
-            uint32_t index = static_cast<uint32_t>((lastWriteIndex + i + 1) %
-                static_cast<uint32_t>(g_checkFuncList.size()));
+            uint32_t index =
+                static_cast<uint32_t>((lastWriteIndex + i + 1) % static_cast<uint32_t>(g_checkFuncList.size()));
             g_checkFuncList[index](dataValue);
         }
     }
 }
-}
+} // namespace

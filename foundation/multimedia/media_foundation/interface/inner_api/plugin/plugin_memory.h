@@ -26,11 +26,11 @@ namespace Plugins {
 constexpr size_t MEM_INVALID_POSITION = -1;
 
 /**
-* @brief Memory allocator, which is provided by the plugin implementer.
-*
-* @since 1.0
-* @version 1.0
-*/
+ * @brief Memory allocator, which is provided by the plugin implementer.
+ *
+ * @since 1.0
+ * @version 1.0
+ */
 struct Allocator {
     explicit Allocator(MemoryType type = MemoryType::VIRTUAL_MEMORY) : memoryType(type) {}
     virtual ~Allocator() = default;
@@ -60,25 +60,25 @@ private:
 };
 
 /**
-* @brief Memory description. Only manager the basic memory information.
-*
-*  here is the memory layout.
-*            |            capacity                      |
-*            |------------------------------------------|
-*            |       buffer size       |
-*            |-------------------------|
-*  addr   offset                      buffer end
-*  +---------+-------------------------+----------------+
-*  |*********|        used buffer      |  unused buffer |
-*  +---------+-------------------------+----------------+
-*
-*  operate position:
-*                         position
-*            +----------------+
-*
-* @since 1.0
-* @version 1.0
-*/
+ * @brief Memory description. Only manager the basic memory information.
+ *
+ *  here is the memory layout.
+ *            |            capacity                      |
+ *            |------------------------------------------|
+ *            |       buffer size       |
+ *            |-------------------------|
+ *  addr   offset                      buffer end
+ *  +---------+-------------------------+----------------+
+ *  |*********|        used buffer      |  unused buffer |
+ *  +---------+-------------------------+----------------+
+ *
+ *  operate position:
+ *                         position
+ *            +----------------+
+ *
+ * @since 1.0
+ * @version 1.0
+ */
 class Memory {
 public:
     /// Destructor
@@ -112,8 +112,8 @@ protected:
      * @param allocator External allocator.
      * @param align The alignment of the memory.
      */
-    explicit Memory(size_t capacity, std::shared_ptr<Allocator> allocator = nullptr,
-                    size_t align = 1, MemoryType type = MemoryType::VIRTUAL_MEMORY, bool allocMem = true);
+    explicit Memory(size_t capacity, std::shared_ptr<Allocator> allocator = nullptr, size_t align = 1,
+        MemoryType type = MemoryType::VIRTUAL_MEMORY, bool allocMem = true);
 
     /**
      * Get real memory address, it is addr + offset, the offset is calculated according to alignment.
@@ -133,7 +133,7 @@ protected:
     size_t alignment;
 
     /// Offset of the buffer address to make sure access according to alignment.
-    size_t offset {0};
+    size_t offset { 0 };
 
     /// Valid data size
     size_t size;
@@ -150,8 +150,8 @@ private:
      * @param bufData External memory.
      * @param align The alignment of the memory.
      */
-    Memory(size_t capacity, std::shared_ptr<uint8_t> bufData,
-           size_t align = 1, MemoryType type = MemoryType::VIRTUAL_MEMORY);
+    Memory(size_t capacity, std::shared_ptr<uint8_t> bufData, size_t align = 1,
+        MemoryType type = MemoryType::VIRTUAL_MEMORY);
 
     /// Allocated virtual memory address.
     std::shared_ptr<uint8_t> addr;

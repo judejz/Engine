@@ -179,6 +179,7 @@ struct CustomSpanPlaceholderInfo {
 
 struct SpanItem : public AceType {
     DECLARE_ACE_TYPE(SpanItem, AceType);
+
 public:
     SpanItem() = default;
     virtual ~SpanItem()
@@ -638,15 +639,13 @@ class ACE_EXPORT CustomSpanNode : public FrameNode {
 public:
     static RefPtr<CustomSpanNode> CreateFrameNode(int32_t nodeId)
     {
-        auto customSpanNode = AceType::MakeRefPtr<CustomSpanNode>(
-            V2::CUSTOM_SPAN_NODE_ETS_TAG, nodeId);
+        auto customSpanNode = AceType::MakeRefPtr<CustomSpanNode>(V2::CUSTOM_SPAN_NODE_ETS_TAG, nodeId);
         customSpanNode->InitializePatternAndContext();
         ElementRegister::GetInstance()->AddUINode(customSpanNode);
         return customSpanNode;
     }
 
-    static RefPtr<CustomSpanNode> GetOrCreateSpanNode(
-        const std::string& tag, int32_t nodeId)
+    static RefPtr<CustomSpanNode> GetOrCreateSpanNode(const std::string& tag, int32_t nodeId)
     {
         auto frameNode = GetFrameNode(tag, nodeId);
         CHECK_NULL_RETURN(!frameNode, AceType::DynamicCast<CustomSpanNode>(frameNode));
@@ -656,8 +655,7 @@ public:
         return customSpanNode;
     }
 
-    CustomSpanNode(const std::string& tag, int32_t nodeId) :
-        FrameNode(tag, nodeId, AceType::MakeRefPtr<Pattern>()) {}
+    CustomSpanNode(const std::string& tag, int32_t nodeId) : FrameNode(tag, nodeId, AceType::MakeRefPtr<Pattern>()) {}
     ~CustomSpanNode() override = default;
 
     const RefPtr<CustomSpanItem>& GetSpanItem() const

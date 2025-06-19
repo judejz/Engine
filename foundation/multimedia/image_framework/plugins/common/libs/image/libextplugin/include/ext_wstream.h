@@ -28,7 +28,7 @@ namespace ImagePlugin {
 class ExtWStream : public SkWStream, NoCopyable {
 public:
     ExtWStream() = default;
-    explicit ExtWStream(OutputDataStream *stream);
+    explicit ExtWStream(OutputDataStream* stream);
     virtual ~ExtWStream() override
     {
         stream_ = nullptr;
@@ -36,24 +36,29 @@ public:
     bool write(const void* buffer, size_t size) override;
     void flush() override;
     size_t bytesWritten() const override;
+
 private:
-    ImagePlugin::OutputDataStream *stream_;
+    ImagePlugin::OutputDataStream* stream_;
 };
 
 class MetadataWStream : public SkWStream, NoCopyable {
 public:
-    MetadataWStream() {stream_ = new Media::BufferMetadataStream();};
+    MetadataWStream()
+    {
+        stream_ = new Media::BufferMetadataStream();
+    };
     virtual ~MetadataWStream() override
     {
         delete stream_;
         stream_ = nullptr;
     }
     bool write(const void* buffer, size_t size) override;
-    void flush() override{};
+    void flush() override {};
     size_t bytesWritten() const override;
     uint8_t* GetAddr();
+
 private:
-    Media::BufferMetadataStream *stream_;
+    Media::BufferMetadataStream* stream_;
 };
 
 } // namespace ImagePlugin

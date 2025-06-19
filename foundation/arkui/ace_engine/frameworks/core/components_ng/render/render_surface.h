@@ -33,19 +33,15 @@ class ACE_FORCE_EXPORT RenderSurface : public virtual AceType {
 public:
     RenderSurface() = default;
     ~RenderSurface() override = default;
- 
+
 // under the condition of supporting cross platform and texture rendering,
 // it is necessary to dynamically set the rendering type of the surface node.
 // the defalut type is RenderSurfaceType::TEXTURE.
 #ifdef RENDER_EXTRACT_SUPPORTED
-    enum class RenderSurfaceType {
-        UNKNOWN = -1,
-        SURFACE = 0,
-        TEXTURE
-    };
+    enum class RenderSurfaceType { UNKNOWN = -1, SURFACE = 0, TEXTURE };
     static RefPtr<RenderSurface> Create(const RenderSurfaceType& type = RenderSurfaceType::TEXTURE);
 #else
-// under the condition of supporting ohos platform
+    // under the condition of supporting ohos platform
     static RefPtr<RenderSurface> Create();
 #endif
 

@@ -16,7 +16,6 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LIST_LIST_POSITION_MAP_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LIST_LIST_POSITION_MAP_H
 
-
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -34,7 +33,6 @@
 #include "core/components_ng/pattern/list/list_item_group_pattern.h"
 #include "core/components_ng/property/measure_property.h"
 
-
 namespace OHOS::Ace::NG {
 class ListItemGroupPattern;
 namespace {
@@ -49,7 +47,7 @@ enum class ListPosMapUpdate {
     UPDATE_ALL_SIZE,
     RE_CALCULATE,
 };
-}
+} // namespace
 
 class ListPositionMap : public virtual AceType {
     DECLARE_ACE_TYPE(ListPositionMap, AceType)
@@ -112,8 +110,8 @@ public:
         return flag;
     }
 
-    void UpdatePosMapStart(float delta, float& listCurrentPos, float space,
-        int32_t startIndex, float startPos, bool groupAtStart)
+    void UpdatePosMapStart(
+        float delta, float& listCurrentPos, float space, int32_t startIndex, float startPos, bool groupAtStart)
     {
         listCurrentPos += delta;
         auto it = posMap_.find(startIndex);
@@ -172,7 +170,7 @@ public:
                 auto frameNode = AceType::DynamicCast<FrameNode>(child);
                 CalculateFrameNode(frameNode);
             } else if (AceType::InstanceOf<LazyForEachNode>(child) ||
-                AceType::InstanceOf<RepeatVirtualScrollNode>(child)) {
+                       AceType::InstanceOf<RepeatVirtualScrollNode>(child)) {
                 // Rules: only one type node(ListItem or ListItemGroup) can exist in LazyForEach.
                 CalculateLazyForEachNode(child);
             } else {
@@ -319,8 +317,8 @@ public:
         }
     }
 
-    void UpdatePosMap(LayoutWrapper* layoutWrapper, int32_t lanes, float space,
-        RefPtr<ListChildrenMainSize>& childrenSize)
+    void UpdatePosMap(
+        LayoutWrapper* layoutWrapper, int32_t lanes, float space, RefPtr<ListChildrenMainSize>& childrenSize)
     {
         childrenSize_ = childrenSize;
         if (totalItemCount_ != layoutWrapper->GetTotalChildCount()) {
@@ -348,8 +346,8 @@ public:
         ClearDirty();
     }
 
-    void UpdateGroupPosMap(int32_t totalCount, int32_t lanes, float space,
-        RefPtr<ListChildrenMainSize>& childrenSize, float headerSize, float footerSize)
+    void UpdateGroupPosMap(int32_t totalCount, int32_t lanes, float space, RefPtr<ListChildrenMainSize>& childrenSize,
+        float headerSize, float footerSize)
     {
         childrenSize_ = childrenSize;
         prevTotalHeight_ = totalHeight_;
@@ -443,7 +441,7 @@ public:
             float criticalPos = offset;
             std::pair<int32_t, float> rowInfo = GetRowEndIndexAndHeight(beginIndex);
             while (!NearEqual(posMap_[beginIndex].mainPos + rowInfo.second, totalHeight_) &&
-                LessNotEqual(beginPos + rowInfo.second + chainOffset, criticalPos)) {
+                   LessNotEqual(beginPos + rowInfo.second + chainOffset, criticalPos)) {
                 beginIndex = rowInfo.first + 1;
                 beginPos += (rowInfo.second + space_);
                 rowInfo = GetRowEndIndexAndHeight(beginIndex);
@@ -453,7 +451,7 @@ public:
             float criticalPos = offset + contentSize;
             std::pair<int32_t, float> rowInfo = GetRowEndIndexAndHeight(beginIndex);
             while (Positive(posMap_[beginIndex].mainPos) &&
-                GreatNotEqual(beginPos - rowInfo.second + chainOffset, criticalPos)) {
+                   GreatNotEqual(beginPos - rowInfo.second + chainOffset, criticalPos)) {
                 beginIndex = GetRowStartIndex(beginIndex) - 1;
                 beginPos -= (rowInfo.second + space_);
                 rowInfo = GetRowEndIndexAndHeight(beginIndex);
@@ -492,17 +490,18 @@ public:
     {
         int32_t endIndex = input;
         float rowHeight = 0.0f;
-        while (endIndex < (totalItemCount_ - 1) &&
-            NearEqual(posMap_[endIndex].mainPos, posMap_[endIndex + 1].mainPos)) {
+        while (
+            endIndex < (totalItemCount_ - 1) && NearEqual(posMap_[endIndex].mainPos, posMap_[endIndex + 1].mainPos)) {
             endIndex++;
         }
         if (endIndex == totalItemCount_ - 1) {
             rowHeight = totalHeight_ - posMap_[endIndex].mainPos - footerSize_;
         } else {
-            rowHeight = posMap_[endIndex + 1].mainPos  - posMap_[endIndex].mainPos - space_;
+            rowHeight = posMap_[endIndex + 1].mainPos - posMap_[endIndex].mainPos - space_;
         }
         return { endIndex, rowHeight };
     }
+
 private:
     std::map<int32_t, PositionInfo> posMap_;
     RefPtr<ListChildrenMainSize> childrenSize_;

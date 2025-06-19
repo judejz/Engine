@@ -47,22 +47,14 @@ bool SvgEllipseDeclaration::SetSpecializedStyle(const std::pair<std::string, std
 bool SvgEllipseDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgEllipseDeclaration&)> attrs[] = {
-        { DOM_SVG_CX,
-            [](const std::string& val, SvgEllipseDeclaration& declaration) {
-                declaration.SetCx(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_CY,
-            [](const std::string& val, SvgEllipseDeclaration& declaration) {
-                declaration.SetCy(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_RX,
-            [](const std::string& val, SvgEllipseDeclaration& declaration) {
-                declaration.SetRx(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_RY,
-            [](const std::string& val, SvgEllipseDeclaration& declaration) {
-                declaration.SetRy(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_CX, [](const std::string& val,
+                          SvgEllipseDeclaration& declaration) { declaration.SetCx(declaration.ParseDimension(val)); } },
+        { DOM_SVG_CY, [](const std::string& val,
+                          SvgEllipseDeclaration& declaration) { declaration.SetCy(declaration.ParseDimension(val)); } },
+        { DOM_SVG_RX, [](const std::string& val,
+                          SvgEllipseDeclaration& declaration) { declaration.SetRx(declaration.ParseDimension(val)); } },
+        { DOM_SVG_RY, [](const std::string& val,
+                          SvgEllipseDeclaration& declaration) { declaration.SetRy(declaration.ParseDimension(val)); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
     if (attrIter != -1) {

@@ -37,8 +37,8 @@ NetInterfaceStateCallbackStub::NetInterfaceStateCallbackStub()
         &NetInterfaceStateCallbackStub::CmdInterfaceLinkStateChanged;
 }
 
-int32_t NetInterfaceStateCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                                       MessageOption &option)
+int32_t NetInterfaceStateCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETMGR_LOG_D("Stub call start, code:[%{public}d]", code);
     std::u16string myDescriptor = NetInterfaceStateCallbackStub::GetDescriptor();
@@ -60,7 +60,7 @@ int32_t NetInterfaceStateCallbackStub::OnRemoteRequest(uint32_t code, MessagePar
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetInterfaceStateCallbackStub::CmdInterfaceAddressUpdated(MessageParcel &data, MessageParcel &reply)
+int32_t NetInterfaceStateCallbackStub::CmdInterfaceAddressUpdated(MessageParcel& data, MessageParcel& reply)
 {
     std::string addr;
     if (!data.ReadString(addr)) {
@@ -89,7 +89,7 @@ int32_t NetInterfaceStateCallbackStub::CmdInterfaceAddressUpdated(MessageParcel 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetInterfaceStateCallbackStub::CmdInterfaceAddressRemoved(MessageParcel &data, MessageParcel &reply)
+int32_t NetInterfaceStateCallbackStub::CmdInterfaceAddressRemoved(MessageParcel& data, MessageParcel& reply)
 {
     std::string addr;
     if (!data.ReadString(addr)) {
@@ -118,7 +118,7 @@ int32_t NetInterfaceStateCallbackStub::CmdInterfaceAddressRemoved(MessageParcel 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetInterfaceStateCallbackStub::CmdInterfaceAdded(MessageParcel &data, MessageParcel &reply)
+int32_t NetInterfaceStateCallbackStub::CmdInterfaceAdded(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName;
     if (!data.ReadString(ifName)) {
@@ -132,7 +132,7 @@ int32_t NetInterfaceStateCallbackStub::CmdInterfaceAdded(MessageParcel &data, Me
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetInterfaceStateCallbackStub::CmdInterfaceRemoved(MessageParcel &data, MessageParcel &reply)
+int32_t NetInterfaceStateCallbackStub::CmdInterfaceRemoved(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName;
     if (!data.ReadString(ifName)) {
@@ -146,7 +146,7 @@ int32_t NetInterfaceStateCallbackStub::CmdInterfaceRemoved(MessageParcel &data, 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetInterfaceStateCallbackStub::CmdInterfaceChanged(MessageParcel &data, MessageParcel &reply)
+int32_t NetInterfaceStateCallbackStub::CmdInterfaceChanged(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName;
     if (!data.ReadString(ifName)) {
@@ -165,7 +165,7 @@ int32_t NetInterfaceStateCallbackStub::CmdInterfaceChanged(MessageParcel &data, 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetInterfaceStateCallbackStub::CmdInterfaceLinkStateChanged(MessageParcel &data, MessageParcel &reply)
+int32_t NetInterfaceStateCallbackStub::CmdInterfaceLinkStateChanged(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName;
     if (!data.ReadString(ifName)) {
@@ -184,39 +184,39 @@ int32_t NetInterfaceStateCallbackStub::CmdInterfaceLinkStateChanged(MessageParce
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetInterfaceStateCallbackStub::OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName,
-                                                                 int32_t flags, int32_t scope)
+int32_t NetInterfaceStateCallbackStub::OnInterfaceAddressUpdated(
+    const std::string& addr, const std::string& ifName, int32_t flags, int32_t scope)
 {
     NETMGR_LOG_D("OnInterfaceAddressUpdated, addr, iface:[%{public}s], scope:[%{public}d]", ifName.c_str(), scope);
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetInterfaceStateCallbackStub::OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName,
-                                                                 int32_t flags, int32_t scope)
+int32_t NetInterfaceStateCallbackStub::OnInterfaceAddressRemoved(
+    const std::string& addr, const std::string& ifName, int32_t flags, int32_t scope)
 {
     NETMGR_LOG_D("OnInterfaceAddressRemoved, addr, iface:[%{public}s], scope:[%{public}d]", ifName.c_str(), scope);
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetInterfaceStateCallbackStub::OnInterfaceAdded(const std::string &ifName)
+int32_t NetInterfaceStateCallbackStub::OnInterfaceAdded(const std::string& ifName)
 {
     NETMGR_LOG_D("OnInterfaceAdded, iface:[%{public}s]", ifName.c_str());
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetInterfaceStateCallbackStub::OnInterfaceRemoved(const std::string &ifName)
+int32_t NetInterfaceStateCallbackStub::OnInterfaceRemoved(const std::string& ifName)
 {
     NETMGR_LOG_D("OnInterfaceRemoved, iface:[%{public}s]", ifName.c_str());
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetInterfaceStateCallbackStub::OnInterfaceChanged(const std::string &ifName, bool up)
+int32_t NetInterfaceStateCallbackStub::OnInterfaceChanged(const std::string& ifName, bool up)
 {
     NETMGR_LOG_D("OnInterfaceChanged, iface:[%{public}s] -> Up:[%{public}d]", ifName.c_str(), up);
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetInterfaceStateCallbackStub::OnInterfaceLinkStateChanged(const std::string &ifName, bool up)
+int32_t NetInterfaceStateCallbackStub::OnInterfaceLinkStateChanged(const std::string& ifName, bool up)
 {
     NETMGR_LOG_D("OnInterfaceLinkStateChanged, iface:[%{public}s] -> Up:[%{public}d]", ifName.c_str(), up);
     return NETMANAGER_SUCCESS;

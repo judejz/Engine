@@ -143,24 +143,24 @@ void DOMTextFieldUtil::SetChildAttr(const RefPtr<TextFieldComponent>& component,
         { DOM_AUTO_FOCUS, [](const RefPtr<TextFieldComponent>& component,
                               const std::string& value) { component->SetAutoFocus(StringToBool(value)); } },
         { DOM_DISABLED, [](const RefPtr<TextFieldComponent>& component,
-                        const std::string& value) { component->SetEnabled(!StringToBool(value)); } },
+                            const std::string& value) { component->SetEnabled(!StringToBool(value)); } },
         { DOM_INPUT_ENTERKEYTYPE,
             [](const RefPtr<TextFieldComponent>& component, const std::string& value) {
                 component->SetAction(ConvertStrToTextInputAction(value));
             } },
         { DOM_ICON_SRC, [](const RefPtr<TextFieldComponent>& component,
-                        const std::string& value) { component->SetIconImage(value); } },
+                            const std::string& value) { component->SetIconImage(value); } },
         { DOM_HIDE_ICON_SRC, [](const RefPtr<TextFieldComponent>& component,
-                             const std::string& value) { component->SetHideIconImage(value); } },
+                                 const std::string& value) { component->SetHideIconImage(value); } },
         { DOM_INPUT_MAXLENGTH,
             [](const RefPtr<TextFieldComponent>& component, const std::string& value) {
                 int32_t tmp = StringUtils::StringToInt(value);
                 component->SetMaxLength(tmp >= 0 ? (uint32_t)(tmp) : std::numeric_limits<uint32_t>::max());
             } },
         { DOM_INPUT_OBSCURE, [](const RefPtr<TextFieldComponent>& component,
-                             const std::string& value) { component->SetObscure(StringToBool(value)); } },
+                                 const std::string& value) { component->SetObscure(StringToBool(value)); } },
         { DOM_INPUT_PLACEHOLDER, [](const RefPtr<TextFieldComponent>& component,
-                                 const std::string& value) { component->SetPlaceholder(value); } },
+                                     const std::string& value) { component->SetPlaceholder(value); } },
         { DOM_INPUT_SELECTED_END, [](const RefPtr<TextFieldComponent>& component,
                                       const std::string& value) { component->SetSelectedEnd(StringToInt(value)); } },
         { DOM_INPUT_SELECTED_START,
@@ -168,9 +168,9 @@ void DOMTextFieldUtil::SetChildAttr(const RefPtr<TextFieldComponent>& component,
                 component->SetSelectedStart(StringToInt(value));
             } },
         { DOM_INPUT_SHOW_COUNTER, [](const RefPtr<TextFieldComponent>& component,
-                                  const std::string& value) { component->SetShowCounter(StringToBool(value)); } },
+                                      const std::string& value) { component->SetShowCounter(StringToBool(value)); } },
         { DOM_SHOW_ICON_SRC, [](const RefPtr<TextFieldComponent>& component,
-                             const std::string& value) { component->SetShowIconImage(value); } },
+                                 const std::string& value) { component->SetShowIconImage(value); } },
         { DOM_INPUT_SHOW_PASSWORD_ICON,
             [](const RefPtr<TextFieldComponent>& component, const std::string& value) {
                 component->SetShowPasswordIcon(StringToBool(value));
@@ -381,7 +381,7 @@ void DOMTextFieldUtil::AddChildEvent(const RefPtr<TextFieldComponent>& component
                 component->SetOnTap(eventMarker);
             } },
         { DOM_CHANGE, [](const RefPtr<TextFieldComponent>& component,
-                      const EventMarker& event) { component->SetOnTextChange(event); } },
+                          const EventMarker& event) { component->SetOnTextChange(event); } },
         { DOM_CLICK,
             [](const RefPtr<TextFieldComponent>& component, const EventMarker& event) {
                 EventMarker eventMarker(event);
@@ -389,19 +389,19 @@ void DOMTextFieldUtil::AddChildEvent(const RefPtr<TextFieldComponent>& component
                 component->SetOnTap(eventMarker);
             } },
         { DOM_INPUT_EVENT_ENTERKEYCLICK, [](const RefPtr<TextFieldComponent>& component,
-                                         const EventMarker& event) { component->SetOnFinishInput(event); } },
+                                             const EventMarker& event) { component->SetOnFinishInput(event); } },
         { DOM_LONG_PRESS, [](const RefPtr<TextFieldComponent>& component,
-                          const EventMarker& event) { component->SetOnLongPress(event); } },
+                              const EventMarker& event) { component->SetOnLongPress(event); } },
         { DOM_INPUT_EVENT_OPTION_SELECT, [](const RefPtr<TextFieldComponent>& component,
-                                         const EventMarker& event) { component->SetOnOptionsClick(event); } },
+                                             const EventMarker& event) { component->SetOnOptionsClick(event); } },
         { DOM_INPUT_EVENT_SEARCH, [](const RefPtr<TextFieldComponent>& component,
-                                        const EventMarker& event) { component->SetOnSearch(event); } },
+                                      const EventMarker& event) { component->SetOnSearch(event); } },
         { DOM_INPUT_EVENT_SELECT_CHANGE, [](const RefPtr<TextFieldComponent>& component,
                                              const EventMarker& event) { component->SetOnSelectChange(event); } },
         { DOM_INPUT_EVENT_SHARE, [](const RefPtr<TextFieldComponent>& component,
-                                 const EventMarker& event) { component->SetOnShare(event); } },
+                                     const EventMarker& event) { component->SetOnShare(event); } },
         { DOM_INPUT_EVENT_TRANSLATE, [](const RefPtr<TextFieldComponent>& component,
-                                const EventMarker& event) { component->SetOnTranslate(event); } },
+                                         const EventMarker& event) { component->SetOnTranslate(event); } },
     };
     for (const auto& event : events) {
         auto operatorIter = BinarySearchFindIndex(eventOperators, ArraySize(eventOperators), event.c_str());

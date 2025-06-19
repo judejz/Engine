@@ -100,24 +100,22 @@ void JSDynamicComponent::Create(const JSCallbackInfo& info)
     CHECK_NULL_VOID(frameNode);
     auto instanceId = Container::CurrentId();
 
-    worker->RegisterCallbackForWorkerEnv([instanceId, weak = AceType::WeakClaim(frameNode), hapPath,
-                                             abcPath, entryPoint](napi_env env) {
-        ContainerScope scope(instanceId);
-        auto container = Container::Current();
-        container->GetTaskExecutor()->PostTask(
-            [weak, hapPath, abcPath, entryPoint, env]() {
-                auto frameNode = weak.Upgrade();
-                CHECK_NULL_VOID(frameNode);
-                UIExtensionModel::GetInstance()->InitializeDynamicComponent(
-                    frameNode, hapPath, abcPath, entryPoint, env);
-            },
-            TaskExecutor::TaskType::UI, "ArkUIDynamicComponentInitialize");
-    });
+    worker->RegisterCallbackForWorkerEnv(
+        [instanceId, weak = AceType::WeakClaim(frameNode), hapPath, abcPath, entryPoint](napi_env env) {
+            ContainerScope scope(instanceId);
+            auto container = Container::Current();
+            container->GetTaskExecutor()->PostTask(
+                [weak, hapPath, abcPath, entryPoint, env]() {
+                    auto frameNode = weak.Upgrade();
+                    CHECK_NULL_VOID(frameNode);
+                    UIExtensionModel::GetInstance()->InitializeDynamicComponent(
+                        frameNode, hapPath, abcPath, entryPoint, env);
+                },
+                TaskExecutor::TaskType::UI, "ArkUIDynamicComponentInitialize");
+        });
 }
 
-void JSDynamicComponent::SetOnSizeChanged(const JSCallbackInfo& info)
-{
-}
+void JSDynamicComponent::SetOnSizeChanged(const JSCallbackInfo& info) {}
 
 void JSDynamicComponent::Width(const JSCallbackInfo& info)
 {

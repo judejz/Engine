@@ -27,10 +27,10 @@ class WbmpFormatAgent : public AbsImageFormatAgent, public OHOS::MultimediaPlugi
 public:
     std::string GetFormatType() override;
     uint32_t GetHeaderSize() override;
-    bool CheckFormat(const void *headerData, uint32_t dataSize) override;
-    bool read_byte(uint8_t *stream, uint8_t &value, uint32_t &offset, uint32_t dataSize);
-    bool read_mbf(uint8_t *stream, uint64_t &value, uint32_t &offset, uint32_t dataSize);
-    bool read_header(const void *stream, uint32_t dataSize);
+    bool CheckFormat(const void* headerData, uint32_t dataSize) override;
+    bool read_byte(uint8_t* stream, uint8_t& value, uint32_t& offset, uint32_t dataSize);
+    bool read_mbf(uint8_t* stream, uint64_t& value, uint32_t& offset, uint32_t dataSize);
+    bool read_header(const void* stream, uint32_t dataSize);
 };
 } // namespace ImagePlugin
 } // namespace OHOS

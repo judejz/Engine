@@ -288,8 +288,8 @@ public:
             theme->focusedTextDisableColor_ =
                 pattern->GetAttr<Color>("select_option_focused_disable_text_color", Color(0x66000000));
             theme->optionTextStyle_.SetFontSize(pattern->GetAttr<Dimension>("text_font_size", 16.0_fp));
-            theme->optionTextStyle_.SetFontFamilies({ pattern->GetAttr<std::string>("text_font_family_regular",
-                "sans-serif") });
+            theme->optionTextStyle_.SetFontFamilies(
+                { pattern->GetAttr<std::string>("text_font_family_regular", "sans-serif") });
             theme->optionTextStyle_.SetFontWeight(FontWeight::NORMAL);
             theme->optionTextStyle_.SetTextColor(pattern->GetAttr<Color>("select_font_color", Color(0xe5000000)));
             theme->optionTextStyle_.SetTextDecoration(TextDecoration::NONE);
@@ -301,7 +301,7 @@ public:
                 pattern->GetAttr<Dimension>("menu_item_group_title_text_font_size", 18.0_vp);
             theme->menuDefaultRadius_ = pattern->GetAttr<Dimension>("menu_border_radius_new", 20.0_vp);
             theme->menuDefaultInnerRadius_ = pattern->GetAttr<Dimension>("inner_border_radius_new", 16.0_vp);
-            theme->menuTextColor_= pattern->GetAttr<Color>("menu_text_color", Color(0xe5000000));
+            theme->menuTextColor_ = pattern->GetAttr<Color>("menu_text_color", Color(0xe5000000));
         }
     };
 
@@ -1035,7 +1035,7 @@ public:
     {
         return contentMargin_;
     }
-    
+
     const Color& GetSelectDefaultBgColor() const
     {
         return selectDefaultBgColor_;
@@ -1219,7 +1219,7 @@ private:
     bool expandDisplay_ = false;
     Dimension maxPaddingStart_;
     Dimension maxPaddingEnd_;
-    
+
     Color selectDefaultBgColor_;
     Dimension selectDefaultBorderRadius_;
     std::unordered_map<ControlSize, Dimension> selectMinWidthMap_;

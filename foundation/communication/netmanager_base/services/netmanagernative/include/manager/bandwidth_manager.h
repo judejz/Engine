@@ -55,7 +55,7 @@ public:
      *
      * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
      */
-    int32_t SetIfaceQuota(const std::string &ifName, int64_t bytes);
+    int32_t SetIfaceQuota(const std::string& ifName, int64_t bytes);
 
     /**
      * Remove iface quota
@@ -65,7 +65,7 @@ public:
      *
      * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
      */
-    int32_t RemoveIfaceQuota(const std::string &ifName);
+    int32_t RemoveIfaceQuota(const std::string& ifName);
 
     /**
      * Add denied list
@@ -110,13 +110,13 @@ private:
     int32_t InitDefaultAlertChainRules();
     int32_t InitDefaultRules();
     int32_t IptablesNewChain(NetManagerStandard::ChainType chain);
-    int32_t IptablesNewChain(const std::string &chainName);
+    int32_t IptablesNewChain(const std::string& chainName);
     int32_t IptablesDeleteChain(NetManagerStandard::ChainType chain);
-    int32_t IptablesDeleteChain(const std::string &chainName);
+    int32_t IptablesDeleteChain(const std::string& chainName);
     int32_t SetGlobalAlert(Operate operate, int64_t bytes);
-    int32_t SetCostlyAlert(Operate operate, const std::string &iface, int64_t bytes);
+    int32_t SetCostlyAlert(Operate operate, const std::string& iface, int64_t bytes);
     inline void CheckChainInitialization();
-    int32_t SetIfaceQuotaDetail(const std::string &ifName, int64_t bytes);
+    int32_t SetIfaceQuotaDetail(const std::string& ifName, int64_t bytes);
 
 private:
     bool chainInitFlag_ = false;

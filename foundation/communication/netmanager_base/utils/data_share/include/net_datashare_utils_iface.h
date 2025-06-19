@@ -23,28 +23,28 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-constexpr const char *SHARING_WIFI_URI =
+constexpr const char* SHARING_WIFI_URI =
     "datashare:///com.ohos.settingsdata/entry/settingsdata/SETTINGSDATA?Proxy=true&key=sharing_wifi";
-constexpr const char *SHARING_USB_URI =
+constexpr const char* SHARING_USB_URI =
     "datashare:///com.ohos.settingsdata/entry/settingsdata/SETTINGSDATA?Proxy=true&key=sharing_usb";
-constexpr const char *SHARING_BLUETOOTH_URI =
+constexpr const char* SHARING_BLUETOOTH_URI =
     "datashare:///com.ohos.settingsdata/entry/settingsdata/SETTINGSDATA?Proxy=true&key=sharing_bluetooth";
 
-constexpr const char *KEY_SHARING_WIFI = "settings.netmanager.sharing_wifi";
-constexpr const char *KEY_SHARING_USB = "settings.netmanager.sharing_usb";
-constexpr const char *KEY_SHARING_BLUETOOTH = "settings.netmanager.sharing_bluetooth";
+constexpr const char* KEY_SHARING_WIFI = "settings.netmanager.sharing_wifi";
+constexpr const char* KEY_SHARING_USB = "settings.netmanager.sharing_usb";
+constexpr const char* KEY_SHARING_BLUETOOTH = "settings.netmanager.sharing_bluetooth";
 } // namespace
 
 class NetDataShareHelperUtils;
 
 class NetDataShareHelperUtilsIface final {
 public:
-    static int32_t Query(const std::string &strUri, const std::string &key, std::string &value);
-    static int32_t Insert(const std::string &strUri, const std::string &key, const std::string &value);
-    static int32_t Update(const std::string &strUri, const std::string &key, const std::string &value);
-    static int32_t Delete(const std::string &strUri, const std::string &key);
-    static int32_t RegisterObserver(const std::string &strUri, const std::function<void()> &onChange);
-    static int32_t UnregisterObserver(const std::string &strUri, int32_t callbackId);
+    static int32_t Query(const std::string& strUri, const std::string& key, std::string& value);
+    static int32_t Insert(const std::string& strUri, const std::string& key, const std::string& value);
+    static int32_t Update(const std::string& strUri, const std::string& key, const std::string& value);
+    static int32_t Delete(const std::string& strUri, const std::string& key);
+    static int32_t RegisterObserver(const std::string& strUri, const std::function<void()>& onChange);
+    static int32_t UnregisterObserver(const std::string& strUri, int32_t callbackId);
     static std::unique_ptr<NetDataShareHelperUtils> dataShareHelperUtils_;
 };
 } // namespace NetManagerStandard

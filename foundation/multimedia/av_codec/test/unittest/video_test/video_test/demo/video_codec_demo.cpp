@@ -21,7 +21,7 @@
 
 using namespace OHOS::MediaAVCodec::Sample;
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     auto info = ParseDemoArg(argc, argv);
     if (!SampleInfoChecker(info)) {

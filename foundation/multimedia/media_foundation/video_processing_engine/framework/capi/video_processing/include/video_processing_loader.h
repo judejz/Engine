@@ -39,8 +39,8 @@ public:
     bool IsMetadataGenerationSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo);
     VideoProcessing_ErrorCode Create(OH_VideoProcessing** videoProcessor, int type);
     VideoProcessing_ErrorCode Destroy(OH_VideoProcessing* videoProcessor);
-    VideoProcessing_ErrorCode RegisterCallback(OH_VideoProcessing* videoProcessor,
-        const VideoProcessing_Callback* callback, void* userData);
+    VideoProcessing_ErrorCode RegisterCallback(
+        OH_VideoProcessing* videoProcessor, const VideoProcessing_Callback* callback, void* userData);
     VideoProcessing_ErrorCode SetSurface(OH_VideoProcessing* videoProcessor, const OHNativeWindow* window);
     VideoProcessing_ErrorCode GetSurface(OH_VideoProcessing* videoProcessor, OHNativeWindow** window);
     VideoProcessing_ErrorCode SetParameter(OH_VideoProcessing* videoProcessor, const OH_AVFormat* parameter);
@@ -52,12 +52,12 @@ public:
     // Callback
     VideoProcessing_ErrorCode Create(VideoProcessing_Callback** callback);
     VideoProcessing_ErrorCode Destroy(VideoProcessing_Callback* callback);
-    VideoProcessing_ErrorCode BindOnError(VideoProcessing_Callback* callback,
-        OH_VideoProcessingCallback_OnError onError);
-    VideoProcessing_ErrorCode BindOnState(VideoProcessing_Callback* callback,
-        OH_VideoProcessingCallback_OnState onState);
-    VideoProcessing_ErrorCode BindOnNewOutputBuffer(VideoProcessing_Callback* callback,
-        OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer);
+    VideoProcessing_ErrorCode BindOnError(
+        VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnError onError);
+    VideoProcessing_ErrorCode BindOnState(
+        VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnState onState);
+    VideoProcessing_ErrorCode BindOnNewOutputBuffer(
+        VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer);
 
 private:
     using createNdkFunc = IVideoProcessingNdk* (*)();
@@ -79,13 +79,13 @@ private:
     bool CallSupportNdk(std::function<bool(IVideoProcessingNdk*)>&& operation);
     VideoProcessing_ErrorCode CallNdk(std::function<VideoProcessing_ErrorCode(IVideoProcessingNdk*)>&& operation);
 
-    mutable std::mutex lock_{};
+    mutable std::mutex lock_ {};
     // Guarded by lock_ begin
-    std::atomic<bool> isValid_{};
-    uint32_t refCount_{0};
-    IVideoProcessingNdk* videoProcessing_{};
-    destroyNdkFunc destroyVideoProcessingFunc_{};
-    void* libHandle_{};
+    std::atomic<bool> isValid_ {};
+    uint32_t refCount_ { 0 };
+    IVideoProcessingNdk* videoProcessing_ {};
+    destroyNdkFunc destroyVideoProcessingFunc_ {};
+    void* libHandle_ {};
     // Guarded by lock_ end
 };
 

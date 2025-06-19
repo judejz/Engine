@@ -31,13 +31,9 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace FileSource {
-void OHOS::Media::Plugins::FileSource::FileSourceUnitTest::SetUpTestCase(void)
-{
-}
+void OHOS::Media::Plugins::FileSource::FileSourceUnitTest::SetUpTestCase(void) {}
 
-void FileSourceUnitTest::TearDownTestCase(void)
-{
-}
+void FileSourceUnitTest::TearDownTestCase(void) {}
 
 void FileSourceUnitTest::SetUp(void)
 {

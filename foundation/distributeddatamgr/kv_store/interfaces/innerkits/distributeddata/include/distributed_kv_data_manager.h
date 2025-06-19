@@ -58,9 +58,9 @@ public:
      *         if appId has no permission, PERMISSION_DENIED and nullptr,
      *         otherwise, SUCCESS and the unipue_ptr of kvstore,
      *         which client can use to operate kvstore, will be returned.
-    */
-    API_EXPORT Status GetSingleKvStore(const Options &options, const AppId &appId, const StoreId &storeId,
-                                       std::shared_ptr<SingleKvStore> &singleKvStore);
+     */
+    API_EXPORT Status GetSingleKvStore(const Options& options, const AppId& appId, const StoreId& storeId,
+        std::shared_ptr<SingleKvStore>& singleKvStore);
 
     /**
      * @brief Get all existed kvstore names.
@@ -69,8 +69,8 @@ public:
      * @return Will return:
      *         if appId is invalid, PERMISSION_DENIED and empty vector,
      *         otherwise, SUCCESS and the vector of kvstore names, will be returned.
-    */
-    API_EXPORT Status GetAllKvStoreId(const AppId &appId, std::vector<StoreId> &storeIds);
+     */
+    API_EXPORT Status GetAllKvStoreId(const AppId& appId, std::vector<StoreId>& storeIds);
 
     /**
      * @brief Disconnect kvstore instance from kvstoreimpl with the given storeId.
@@ -85,8 +85,8 @@ public:
      * @param appId   The name of the application.
      * @param storeId The name of the kvstore.
      * @return Return SUCCESS for success, others for failure.
-    */
-    API_EXPORT Status CloseKvStore(const AppId &appId, const StoreId &storeId);
+     */
+    API_EXPORT Status CloseKvStore(const AppId& appId, const StoreId& storeId);
 
     /**
      * @brief Disconnect kvstore instance from kvstoreimpl.
@@ -101,16 +101,16 @@ public:
      * @param appId      The name of the application.
      * @param kvStorePtr The pointer of the kvstore.
      * @return Return SUCCESS for success, others for failure.
-    */
-    API_EXPORT Status CloseKvStore(const AppId &appId, std::shared_ptr<SingleKvStore> &kvStore);
+     */
+    API_EXPORT Status CloseKvStore(const AppId& appId, std::shared_ptr<SingleKvStore>& kvStore);
 
     /**
      * @brief Close all opened kvstores for this appId.
      * @warning Try to close a KvStore while other thread(s) still using it may cause process crash.
      * @param appId  The name of the application.
      * @return Return SUCCESS for success, others for failure.
-    */
-    API_EXPORT Status CloseAllKvStore(const AppId &appId);
+     */
+    API_EXPORT Status CloseAllKvStore(const AppId& appId);
 
     /**
      * @brief Delete kvstore file with the given storeId.
@@ -124,8 +124,8 @@ public:
      * @param storeId The name of the kvstore.
      * @param path    The base directory of the kvstore, it must be available.
      * @return Return SUCCESS for success, others for failure.
-    */
-    API_EXPORT Status DeleteKvStore(const AppId &appId, const StoreId &storeId, const std::string &path = "");
+     */
+    API_EXPORT Status DeleteKvStore(const AppId& appId, const StoreId& storeId, const std::string& path = "");
 
     /**
      * @brief Delete all kvstore for this appId.
@@ -135,25 +135,25 @@ public:
      * @param appId The name of the application.
      * @param path  The base directory of the application, it must be available.
      * @return Return SUCCESS for success, others for failure.
-    */
-    API_EXPORT Status DeleteAllKvStore(const AppId &appId, const std::string &path = "");
+     */
+    API_EXPORT Status DeleteAllKvStore(const AppId& appId, const std::string& path = "");
 
     /**
      * @brief Observer the kvstore service death.
      * @param deathRecipient The pointer of the observer.
-    */
+     */
     API_EXPORT void RegisterKvStoreServiceDeathRecipient(std::shared_ptr<KvStoreDeathRecipient> deathRecipient);
 
     /**
      * @brief Stop observer the kvstore service death.
      * @param deathRecipient The pointer of the observer.
-    */
+     */
     API_EXPORT void UnRegisterKvStoreServiceDeathRecipient(std::shared_ptr<KvStoreDeathRecipient> deathRecipient);
 
     /**
      * @brief Set executors to kv client.
      * @param executors The executors.
-    */
+     */
     API_EXPORT void SetExecutors(std::shared_ptr<ExecutorPool> executors);
 
     /**
@@ -170,7 +170,7 @@ public:
      * @param SwitchData The value of switch data.
      * @return Return SUCCESS for success, others for failure.
      */
-    API_EXPORT Status PutSwitch(const AppId &appId, const SwitchData &data);
+    API_EXPORT Status PutSwitch(const AppId& appId, const SwitchData& data);
 
     /**
      * @brief Get switch data by networkId.
@@ -179,7 +179,7 @@ public:
      * @param networkId The networkId of device.
      * @return Return Status and SwitchData, Status is SUCCESS for success, others for failure.
      */
-    API_EXPORT std::pair<Status, SwitchData> GetSwitch(const AppId &appId, const std::string &networkId);
+    API_EXPORT std::pair<Status, SwitchData> GetSwitch(const AppId& appId, const std::string& networkId);
 
     /**
      * @brief Subscribe swicth data to watch data change in the store.
@@ -192,7 +192,7 @@ public:
      * @param observer Callback client provided, observer function will called, when data changed in store.
      * @return Return SUCCESS for success, others for failure.
      */
-    API_EXPORT Status SubscribeSwitchData(const AppId &appId, std::shared_ptr<KvStoreObserver> observer);
+    API_EXPORT Status SubscribeSwitchData(const AppId& appId, std::shared_ptr<KvStoreObserver> observer);
 
     /**
      * @brief Unsubscribe swicth data to un-watch data change in the store.
@@ -204,12 +204,13 @@ public:
      * @param appId The name of the application.
      * @param observer Callback client provided, observer function will called, when data changed in store.
      * @return Return SUCCESS for success, others for failure.
-    */
-    API_EXPORT Status UnsubscribeSwitchData(const AppId &appId, std::shared_ptr<KvStoreObserver> observer);
+     */
+    API_EXPORT Status UnsubscribeSwitchData(const AppId& appId, std::shared_ptr<KvStoreObserver> observer);
+
 private:
     static bool isAlreadySet_;
     std::mutex mutex_;
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // DISTRIBUTED_KV_DATA_MANAGER_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // DISTRIBUTED_KV_DATA_MANAGER_H

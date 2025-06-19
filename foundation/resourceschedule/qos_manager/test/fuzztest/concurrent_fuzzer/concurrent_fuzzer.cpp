@@ -35,40 +35,37 @@ using namespace OHOS::ConcurrentTask;
 using namespace OHOS::QOS;
 
 namespace OHOS {
-const uint8_t *g_baseFuzzData = nullptr;
+const uint8_t* g_baseFuzzData = nullptr;
 size_t g_baseFuzzSize = 0;
 size_t g_baseFuzzPos;
-#define  QUADRUPLE  4
-#define  LEN 4
+#define QUADRUPLE 4
+#define LEN 4
 
 class ConcurrentTaskServiceStubFuzer : public ConcurrentTaskServiceStub {
 public:
     ConcurrentTaskServiceStubFuzer() = default;
     virtual ~ConcurrentTaskServiceStubFuzer() = default;
-    void ReportData(uint32_t resType, int64_t value, const Json::Value& payload) override
-    {}
-    void QueryInterval(int queryItem, IntervalReply& queryRs) override
-    {}
-    void QueryDeadline(int queryItem, DeadlineReply& ddlReply, const Json::Value& payload) override
-    {}
-    void RequestAuth(const Json::Value& payload) override
-    {}
+    void ReportData(uint32_t resType, int64_t value, const Json::Value& payload) override {}
+    void QueryInterval(int queryItem, IntervalReply& queryRs) override {}
+    void QueryDeadline(int queryItem, DeadlineReply& ddlReply, const Json::Value& payload) override {}
+    void RequestAuth(const Json::Value& payload) override {}
 };
 
 namespace {
-    constexpr int TEST_DATA_FIRST = 1;
-    constexpr int TEST_DATA_SECOND = 2;
-    constexpr int TEST_DATA_THIRD = 3;
-    constexpr int TEST_DATA_FOURTH = 4;
-    constexpr int TEST_DATA_FIFTH = 5;
-    constexpr int TEST_DATA_SIXTH = 6;
-    constexpr int TEST_DATA_SEVENTH = 7;
-    constexpr int TEST_DATA_EIGHTH = 8;
-    constexpr int TEST_DATA_TENTH = 10;
-}
-template <class T> T GetData()
+constexpr int TEST_DATA_FIRST = 1;
+constexpr int TEST_DATA_SECOND = 2;
+constexpr int TEST_DATA_THIRD = 3;
+constexpr int TEST_DATA_FOURTH = 4;
+constexpr int TEST_DATA_FIFTH = 5;
+constexpr int TEST_DATA_SIXTH = 6;
+constexpr int TEST_DATA_SEVENTH = 7;
+constexpr int TEST_DATA_EIGHTH = 8;
+constexpr int TEST_DATA_TENTH = 10;
+} // namespace
+template<class T>
+T GetData()
 {
-    T object{};
+    T object {};
     size_t objectSize = sizeof(object);
     if (g_baseFuzzData == nullptr || objectSize > g_baseFuzzSize - g_baseFuzzPos) {
         return object;
@@ -102,7 +99,7 @@ bool FuzzConcurrentTaskServiceReportData(const uint8_t* data, size_t size)
         Parcel parcel;
         sptr<IRemoteObject> iremoteobject = IRemoteObject::Unmarshalling(parcel);
         int intdata = GetData<int>();
-        void *voiddata = &intdata;
+        void* voiddata = &intdata;
         size_t size1 = sizeof(int);
         data1.WriteRemoteObject(iremoteobject);
         data1.WriteRawData(voiddata, size1);
@@ -126,7 +123,7 @@ bool FuzzConcurrentTaskServiceQueryInterval(const uint8_t* data, size_t size)
         Parcel parcel;
         sptr<IRemoteObject> iremoteobject = IRemoteObject::Unmarshalling(parcel);
         int intdata = GetData<int>();
-        void *voiddata = &intdata;
+        void* voiddata = &intdata;
         size_t size1 = sizeof(int);
         data1.WriteRemoteObject(iremoteobject);
         data1.WriteRawData(voiddata, size1);
@@ -150,7 +147,7 @@ bool FuzzConcurrentTaskServiceQueryDeadline(const uint8_t* data, size_t size)
         Parcel parcel;
         sptr<IRemoteObject> iremoteobject = IRemoteObject::Unmarshalling(parcel);
         int intdata = GetData<int>();
-        void *voiddata = &intdata;
+        void* voiddata = &intdata;
         size_t size1 = sizeof(int);
         data1.WriteRemoteObject(iremoteobject);
         data1.WriteRawData(voiddata, size1);
@@ -174,7 +171,7 @@ bool FuzzConcurrentTaskServiceRequestAuth(const uint8_t* data, size_t size)
         Parcel parcel;
         sptr<IRemoteObject> iremoteobject = IRemoteObject::Unmarshalling(parcel);
         int intdata = GetData<int>();
-        void *voiddata = &intdata;
+        void* voiddata = &intdata;
         size_t size1 = sizeof(int);
         data1.WriteRemoteObject(iremoteobject);
         data1.WriteRawData(voiddata, size1);
@@ -506,7 +503,7 @@ bool FuzzConcurrentTaskServiceStubQueryDeadlineInner(const uint8_t* data, size_t
     int32_t intData;
     data4.WriteInterfaceToken(ConcurrentTaskServiceStub::GetDescriptor());
     if (size >= sizeof(int32_t)) {
-        const char *str2;
+        const char* str2;
         intData = GetData<int32_t>();
         str2 = reinterpret_cast<const char*>(data + g_baseFuzzPos);
         size_t size1 = (size - g_baseFuzzPos) > LEN ? LEN : (size - g_baseFuzzPos);
@@ -533,7 +530,7 @@ bool FuzzConcurrentTaskServiceStubRequestAuthInner(const uint8_t* data, size_t s
     MessageParcel data3;
     data3.WriteInterfaceToken(ConcurrentTaskServiceStub::GetDescriptor());
     if (size >= sizeof(int)) {
-        const char *data1 = reinterpret_cast<const char*>(data);
+        const char* data1 = reinterpret_cast<const char*>(data);
         size_t size1 = size > LEN ? LEN : size;
         std::string str1(data1, size1);
         data3.WriteString(str1);
@@ -550,7 +547,7 @@ bool FuzzConcurrentTaskServiceStubRequestAuthInner(const uint8_t* data, size_t s
 
 bool FuzzConcurrentTaskServiceStringToJson(const uint8_t* data, size_t size)
 {
-    const char *data1 = reinterpret_cast<const char*>(data);
+    const char* data1 = reinterpret_cast<const char*>(data);
     size_t size1 = size > LEN ? LEN : size;
     std::string str(data1, size1);
     ConcurrentTaskServiceStubFuzer s = ConcurrentTaskServiceStubFuzer();
@@ -633,7 +630,7 @@ bool FuzzConcurrentTaskServiceProxyReportData(const uint8_t* data, size_t size)
         Json::Value payload;
         payload["2123"] = std::to_string(GetData<int32_t>());
         sptr<ISystemAbilityManager> systemAbilityManager =
-        SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+            SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
         sptr<IRemoteObject> remoteObject = systemAbilityManager->GetSystemAbility(CONCURRENT_TASK_SERVICE_ID);
         ConcurrentTaskServiceProxy s = ConcurrentTaskServiceProxy(remoteObject);
         s.ReportData(intdata1, intdata2, payload);
@@ -679,7 +676,7 @@ bool FuzzConcurrentTaskServiceProxyQueryDeadline(const uint8_t* data, size_t siz
         Json::Value payload;
         payload["2147"] = std::to_string(GetData<int>());
         sptr<ISystemAbilityManager> systemAbilityManager =
-        SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+            SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
         sptr<IRemoteObject> remoteObject = systemAbilityManager->GetSystemAbility(CONCURRENT_TASK_SERVICE_ID);
         ConcurrentTaskServiceProxy s = ConcurrentTaskServiceProxy(remoteObject);
         s.QueryDeadline(queryItem, ddlReply, payload);
@@ -696,7 +693,7 @@ bool FuzzConcurrentTaskServiceProxyRequestAuth(const uint8_t* data, size_t size)
         Json::Value payload;
         payload["2147"] = std::to_string(GetData<int>());
         sptr<ISystemAbilityManager> systemAbilityManager =
-        SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+            SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
         sptr<IRemoteObject> remoteObject = systemAbilityManager->GetSystemAbility(CONCURRENT_TASK_SERVICE_ID);
         ConcurrentTaskServiceProxy s = ConcurrentTaskServiceProxy(remoteObject);
         s.RequestAuth(payload);
@@ -958,7 +955,7 @@ bool FuzzTaskControllerCheckJsonValid(const uint8_t* data, size_t size)
 }
 } // namespace OHOS
 
-static void TaskControllerFuzzTestSuit(const uint8_t *data, size_t size)
+static void TaskControllerFuzzTestSuit(const uint8_t* data, size_t size)
 {
     OHOS::FuzzTaskControllerQueryRenderService(data, size);
     OHOS::FuzzTaskControllerQueryExecutorStart(data, size);
@@ -980,7 +977,7 @@ static void TaskControllerFuzzTestSuit(const uint8_t *data, size_t size)
 }
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzConcurrentTaskTryConnect(data, size);

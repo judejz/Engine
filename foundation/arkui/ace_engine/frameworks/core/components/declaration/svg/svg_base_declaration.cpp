@@ -218,8 +218,8 @@ bool SvgBaseDeclaration::SetPresentationAttr(const std::pair<std::string, std::s
                 auto& attrs = declaration.MaybeResetAttribute<SvgBaseAttribute>(AttributeTag::SPECIALIZED_ATTR);
                 auto value = StringUtils::TrimStr(val);
                 if (value.find("url(") == 0) {
-                    auto src = std::regex_replace(value,
-                        std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
+                    auto src =
+                        std::regex_replace(value, std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
                     attrs.clipState.SetHref(src);
                 }
             } },
@@ -233,8 +233,8 @@ bool SvgBaseDeclaration::SetPresentationAttr(const std::pair<std::string, std::s
                 auto& attrs = declaration.MaybeResetAttribute<SvgBaseAttribute>(AttributeTag::SPECIALIZED_ATTR);
                 auto value = StringUtils::TrimStr(val);
                 if (value.find("url(") == 0) {
-                    auto src = std::regex_replace(value,
-                        std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
+                    auto src =
+                        std::regex_replace(value, std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
                     attrs.clipState.SetHref(src);
                 }
             } },
@@ -248,8 +248,8 @@ bool SvgBaseDeclaration::SetPresentationAttr(const std::pair<std::string, std::s
                 auto& attrs = declaration.MaybeResetAttribute<SvgBaseAttribute>(AttributeTag::SPECIALIZED_ATTR);
                 auto value = StringUtils::TrimStr(val);
                 if (value.find("url(") == 0) {
-                    auto src = std::regex_replace(value,
-                        std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
+                    auto src =
+                        std::regex_replace(value, std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
                     attrs.fillState.SetHref(src);
                 } else {
                     Color fill = (val == VALUE_NONE ? Color::TRANSPARENT : declaration.GetColor(val));
@@ -313,8 +313,8 @@ bool SvgBaseDeclaration::SetPresentationAttr(const std::pair<std::string, std::s
                 auto& attrs = declaration.MaybeResetAttribute<SvgBaseAttribute>(AttributeTag::SPECIALIZED_ATTR);
                 auto value = StringUtils::TrimStr(val);
                 if (value.find("url(") == 0) {
-                    auto src = std::regex_replace(value,
-                        std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
+                    auto src =
+                        std::regex_replace(value, std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
                     attrs.strokeState.SetHref(src);
                 } else {
                     Color stroke = (val == VALUE_NONE ? Color::TRANSPARENT : declaration.GetColor(val));

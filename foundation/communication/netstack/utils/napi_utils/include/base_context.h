@@ -29,20 +29,20 @@
 #include "node_api_types.h"
 
 namespace OHOS::NetStack {
-typedef void (*AsyncWorkExecutor)(napi_env env, void *data);
-typedef void (*AsyncWorkCallback)(napi_env env, napi_status status, void *data);
+typedef void (*AsyncWorkExecutor)(napi_env env, void* data);
+typedef void (*AsyncWorkCallback)(napi_env env, napi_status status, void* data);
 static constexpr size_t PERMISSION_DENIED_CODE = 201;
-static constexpr const char *PERMISSION_DENIED_MSG = "Permission denied";
+static constexpr const char* PERMISSION_DENIED_MSG = "Permission denied";
 static constexpr size_t PARSE_ERROR_CODE = 401;
-static constexpr const char *PARSE_ERROR_MSG = "Parameter error";
+static constexpr const char* PARSE_ERROR_MSG = "Parameter error";
 
 class BaseContext {
 public:
     BaseContext() = delete;
 
-    BaseContext(napi_env env, EventManager *manager);
+    BaseContext(napi_env env, EventManager* manager);
 
-    BaseContext(napi_env env, const std::shared_ptr<EventManager> &sharedManager);
+    BaseContext(napi_env env, const std::shared_ptr<EventManager>& sharedManager);
 
     virtual ~BaseContext();
 
@@ -52,13 +52,13 @@ public:
 
     void SetErrorCode(int32_t errorCode);
 
-    void SetError(int32_t errorCode, const std::string &errorMessage);
+    void SetError(int32_t errorCode, const std::string& errorMessage);
 
     napi_status SetCallback(napi_value callback);
 
     void DeleteCallback();
 
-    void CreateAsyncWork(const std::string &name, AsyncWorkExecutor executor, AsyncWorkCallback callback);
+    void CreateAsyncWork(const std::string& name, AsyncWorkExecutor executor, AsyncWorkCallback callback);
 
     void DeleteAsyncWork();
 
@@ -80,11 +80,11 @@ public:
 
     [[nodiscard]] napi_deferred GetDeferred() const;
 
-    [[nodiscard]] const std::string &GetAsyncWorkName() const;
+    [[nodiscard]] const std::string& GetAsyncWorkName() const;
 
-    void Emit(const std::string &type, const std::pair<napi_value, napi_value> &argv);
+    void Emit(const std::string& type, const std::pair<napi_value, napi_value>& argv);
 
-    void EmitSharedManager(const std::string &type, const std::pair<napi_value, napi_value> &argv);
+    void EmitSharedManager(const std::string& type, const std::pair<napi_value, napi_value>& argv);
 
     void SetNeedPromise(bool needPromise);
 
@@ -102,11 +102,11 @@ public:
 
     [[nodiscard]] bool IsNoAllowedHost() const;
 
-    [[nodiscard]] EventManager *GetManager() const;
+    [[nodiscard]] EventManager* GetManager() const;
 
     [[nodiscard]] std::shared_ptr<EventManager> GetSharedManager() const;
 
-    void SetSharedManager(const std::shared_ptr<EventManager> &sharedManager);
+    void SetSharedManager(const std::shared_ptr<EventManager>& sharedManager);
 
     void CreateReference(napi_value value);
 
@@ -114,7 +114,7 @@ public:
 
     napi_async_work GetAsyncWork();
 
-    virtual void ParseParams(napi_value *params, size_t paramsCount);
+    virtual void ParseParams(napi_value* params, size_t paramsCount);
 
     napi_deferred deferredBack1_ = nullptr;
     napi_deferred deferredBack2_ = nullptr;
@@ -126,7 +126,7 @@ public:
     napi_async_work asyncWorkBack4_ = nullptr;
 
 protected:
-    EventManager *manager_ = nullptr;
+    EventManager* manager_ = nullptr;
 
 private:
     napi_env env_ = nullptr;

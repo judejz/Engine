@@ -27,7 +27,7 @@
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
-void MockCertChainOneWayNetAddress(Socket::NetAddress &address)
+void MockCertChainOneWayNetAddress(Socket::NetAddress& address)
 {
     address.SetAddress(TlsUtilsTest::GetIp(TlsUtilsTest::ChangeToFile(IP_ADDRESS)));
     address.SetPort(std::atoi(TlsUtilsTest::ChangeToFile(PORT).c_str()));
@@ -35,7 +35,7 @@ void MockCertChainOneWayNetAddress(Socket::NetAddress &address)
 }
 
 void MockCertChainOneWayParamOptions(
-    Socket::NetAddress &address, TLSSecureOptions &secureOption, TLSConnectOptions &options)
+    Socket::NetAddress& address, TLSSecureOptions& secureOption, TLSConnectOptions& options)
 {
     secureOption.SetKey(SecureData(TlsUtilsTest::ChangeToFile(PRIVATE_KEY_PEM_CHAIN)));
     secureOption.SetCert(TlsUtilsTest::ChangeToFile(CLIENT_CRT_CHAIN));
@@ -45,7 +45,7 @@ void MockCertChainOneWayParamOptions(
     options.SetNetAddress(address);
 }
 
-void SetCertChainOneWayHwTestShortParam(TLSSocket &server)
+void SetCertChainOneWayHwTestShortParam(TLSSocket& server)
 {
     TLSConnectOptions options;
     TLSSecureOptions secureOption;
@@ -59,7 +59,7 @@ void SetCertChainOneWayHwTestShortParam(TLSSocket &server)
     server.Connect(options, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 }
 
-void SetCertChainOneWayHwTestLongParam(TLSSocket &server)
+void SetCertChainOneWayHwTestLongParam(TLSSocket& server)
 {
     TLSConnectOptions options;
     TLSSecureOptions secureOption;
@@ -163,14 +163,13 @@ HWTEST_F(TlsSocketTest, getRemoteAddressInterface, testing::ext::TestSize.Level2
     certChainOneWayService.Connect(options, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 
     Socket::NetAddress netAddress;
-    certChainOneWayService.GetRemoteAddress([&netAddress](int32_t errCode, const Socket::NetAddress &address) {
+    certChainOneWayService.GetRemoteAddress([&netAddress](int32_t errCode, const Socket::NetAddress& address) {
         EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS);
         netAddress.SetPort(address.GetPort());
         netAddress.SetAddress(address.GetAddress());
         netAddress.SetFamilyBySaFamily(address.GetSaFamily());
     });
-    EXPECT_STREQ(netAddress.GetAddress().c_str(),
-        TlsUtilsTest::GetIp(TlsUtilsTest::ChangeToFile(IP_ADDRESS)).c_str());
+    EXPECT_STREQ(netAddress.GetAddress().c_str(), TlsUtilsTest::GetIp(TlsUtilsTest::ChangeToFile(IP_ADDRESS)).c_str());
     EXPECT_EQ(address.GetPort(), std::atoi(TlsUtilsTest::ChangeToFile(PORT).c_str()));
     EXPECT_EQ(netAddress.GetSaFamily(), AF_INET);
 
@@ -193,7 +192,7 @@ HWTEST_F(TlsSocketTest, getStateInterface, testing::ext::TestSize.Level2)
     SetCertChainOneWayHwTestShortParam(certChainOneWayService);
 
     Socket::SocketStateBase TlsSocketstate;
-    certChainOneWayService.GetState([&TlsSocketstate](int32_t errCode, const Socket::SocketStateBase &state) {
+    certChainOneWayService.GetState([&TlsSocketstate](int32_t errCode, const Socket::SocketStateBase& state) {
         EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS);
         TlsSocketstate = state;
     });
@@ -226,7 +225,7 @@ HWTEST_F(TlsSocketTest, getRemoteCertificateInterface, testing::ext::TestSize.Le
     certChainOneWayService.Send(tcpSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 
     certChainOneWayService.GetRemoteCertificate(
-        [](int32_t errCode, const X509CertRawData &cert) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
+        [](int32_t errCode, const X509CertRawData& cert) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 
     sleep(2);
     (void)certChainOneWayService.Close([](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
@@ -246,7 +245,7 @@ HWTEST_F(TlsSocketTest, protocolInterface, testing::ext::TestSize.Level2)
 
     certChainOneWayService.Send(tcpSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
     std::string getProtocolResult;
-    certChainOneWayService.GetProtocol([&getProtocolResult](int32_t errCode, const std::string &protocol) {
+    certChainOneWayService.GetProtocol([&getProtocolResult](int32_t errCode, const std::string& protocol) {
         EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS);
         getProtocolResult = protocol;
     });
@@ -271,12 +270,12 @@ HWTEST_F(TlsSocketTest, getCipherSuiteInterface, testing::ext::TestSize.Level2)
     certChainOneWayService.Send(tcpSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 
     std::vector<std::string> oneWayTestSuite;
-    certChainOneWayService.GetCipherSuite([&oneWayTestSuite](int32_t errCode, const std::vector<std::string> &suite) {
+    certChainOneWayService.GetCipherSuite([&oneWayTestSuite](int32_t errCode, const std::vector<std::string>& suite) {
         EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS);
         oneWayTestSuite = suite;
     });
 
-    for (auto const &iter : oneWayTestSuite) {
+    for (auto const& iter : oneWayTestSuite) {
         if (iter == "AES256-SHA256") {
             oneWayTestFlag = true;
         }
@@ -297,7 +296,7 @@ HWTEST_F(TlsSocketTest, onMessageDataInterface, testing::ext::TestSize.Level2)
     TLSSocket certChainOneWayService;
     SetCertChainOneWayHwTestLongParam(certChainOneWayService);
 
-    certChainOneWayService.OnMessage([&getData](const std::string &data, const Socket::SocketRemoteInfo &remoteInfo) {
+    certChainOneWayService.OnMessage([&getData](const std::string& data, const Socket::SocketRemoteInfo& remoteInfo) {
         if (data == getData) {
             EXPECT_TRUE(true);
         } else {

@@ -49,7 +49,6 @@ bool MergeCapabilityKeys(const Capability& originCap, const Capability& otherCap
  */
 bool MergeCapability(const Capability& originCap, const Capability& otherCap, Capability& resCap);
 
-
 /**
  * change meta info capability
  *
@@ -74,7 +73,7 @@ std::shared_ptr<Capability> MetaToCapability(const Plugin::Meta& meta);
 bool MergeMetaWithCapability(const Plugin::Meta& meta, const Capability& cap, Plugin::Meta& resMeta);
 
 bool ApplyCapabilitySet(const Capability& originCap, const CapabilitySet& capabilitySet, Capability& resCap);
-}
-}
-}
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PIPELINE_CORE_COMPATIBLE_CHECK_H

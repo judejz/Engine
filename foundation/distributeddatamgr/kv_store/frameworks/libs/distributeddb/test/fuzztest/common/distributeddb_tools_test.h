@@ -44,15 +44,15 @@ public:
     DistributedDBToolsTest() {}
     ~DistributedDBToolsTest() {}
 
-    static void TestDirInit(std::string &dir);
+    static void TestDirInit(std::string& dir);
     // remove the test db files in the test directory of dir.
-    static int RemoveTestDbFiles(const std::string &dir);
+    static int RemoveTestDbFiles(const std::string& dir);
     static int GetCurrentDir(std::string& dir);
-    static void GetRandomKeyValue(std::vector<uint8_t> &value, uint32_t defaultSize = 0);
+    static void GetRandomKeyValue(std::vector<uint8_t>& value, uint32_t defaultSize = 0);
     static DBStatus SyncTestWithQuery(KvStoreNbDelegate* delegate, const std::vector<std::string>& devices,
-        SyncMode mode, std::map<std::string, DBStatus>& statuses, const Query &query);
+        SyncMode mode, std::map<std::string, DBStatus>& statuses, const Query& query);
     static DBStatus SyncTest(KvStoreNbDelegate* delegate, const std::vector<std::string>& devices, SyncMode mode,
-            std::map<std::string, DBStatus>& statuses);
+        std::map<std::string, DBStatus>& statuses);
 };
 
 class KvStoreObserverTest : public DistributedDB::KvStoreObserver {
@@ -73,9 +73,9 @@ private:
 
 class RdbTestUtils {
 public:
-    static sqlite3 *CreateDataBase(const std::string &dbUri);
-    static int ExecSql(sqlite3 *db, const std::string &sql);
-    static int CreateDeviceTable(sqlite3 *db, const std::string &table, const std::string &device);
+    static sqlite3* CreateDataBase(const std::string& dbUri);
+    static int ExecSql(sqlite3* db, const std::string& sql);
+    static int CreateDeviceTable(sqlite3* db, const std::string& table, const std::string& device);
 };
 } // namespace DistributedDBTest
 #endif // DISTRIBUTEDDB_TOOLS_TEST_H

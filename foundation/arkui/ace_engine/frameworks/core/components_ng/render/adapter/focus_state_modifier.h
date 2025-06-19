@@ -113,9 +113,9 @@ public:
         }
         AttachProperty(rect_);
 
-        overlayRect_ = std::make_shared<Rosen::RectF>(
-            rect.GetRect().Left() - borderWidth / 2, rect.GetRect().Top() - borderWidth / 2,
-            rect.GetRect().Width() + borderWidth, rect.GetRect().Height() + borderWidth);
+        overlayRect_ = std::make_shared<Rosen::RectF>(rect.GetRect().Left() - borderWidth / 2,
+            rect.GetRect().Top() - borderWidth / 2, rect.GetRect().Width() + borderWidth,
+            rect.GetRect().Height() + borderWidth);
     }
 
     void SetPaintTask(const std::function<void(const RSRoundRect&, RSCanvas&)>& paintTask)

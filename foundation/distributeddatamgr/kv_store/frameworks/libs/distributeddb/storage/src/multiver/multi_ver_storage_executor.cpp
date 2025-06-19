@@ -27,15 +27,10 @@
 #include "value_hash_calc.h"
 
 namespace DistributedDB {
-MultiVerStorageExecutor::MultiVerStorageExecutor(IKvDB *kvDB, IKvDBMultiVerDataStorage *dataStorage,
-    IKvDBCommitStorage *commitStorage, MultiVerKvDataStorage *kvDataStorage, bool writable)
-    : StorageExecutor(writable),
-      kvDB_(kvDB),
-      dataStorage_(dataStorage),
-      commitStorage_(commitStorage),
-      kvDataStorage_(kvDataStorage),
-      transaction_(nullptr),
-      sliceTransaction_(nullptr)
+MultiVerStorageExecutor::MultiVerStorageExecutor(IKvDB* kvDB, IKvDBMultiVerDataStorage* dataStorage,
+    IKvDBCommitStorage* commitStorage, MultiVerKvDataStorage* kvDataStorage, bool writable)
+    : StorageExecutor(writable), kvDB_(kvDB), dataStorage_(dataStorage), commitStorage_(commitStorage),
+      kvDataStorage_(kvDataStorage), transaction_(nullptr), sliceTransaction_(nullptr)
 {}
 
 MultiVerStorageExecutor::~MultiVerStorageExecutor()
@@ -52,7 +47,7 @@ int MultiVerStorageExecutor::Reset()
     return E_OK;
 }
 
-int MultiVerStorageExecutor::PutMetaData(const Key &key, const Value &value)
+int MultiVerStorageExecutor::PutMetaData(const Key& key, const Value& value)
 {
     if (kvDataStorage_ == nullptr) {
         return -E_INVALID_DB;
@@ -62,7 +57,7 @@ int MultiVerStorageExecutor::PutMetaData(const Key &key, const Value &value)
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::GetMetaData(const Key &key, Value &value) const
+int MultiVerStorageExecutor::GetMetaData(const Key& key, Value& value) const
 {
     if (kvDataStorage_ == nullptr) {
         return -E_INVALID_DB;
@@ -72,29 +67,29 @@ int MultiVerStorageExecutor::GetMetaData(const Key &key, Value &value) const
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode> &commitMap) const
+int MultiVerStorageExecutor::GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode>& commitMap) const
 {
     if (commitStorage_ == nullptr) {
         LOGE("The commit history module is null.");
         return -E_INVALID_DB;
     }
-    std::map<DeviceID, IKvDBCommit *> latestCommits;
+    std::map<DeviceID, IKvDBCommit*> latestCommits;
     int errCode = commitStorage_->GetLatestCommits(latestCommits);
     if (errCode != E_OK) {
         LOGE("Get latest commits failed:%d", errCode);
         return CheckCorruptedStatus(errCode);
     }
-    for (auto &latestCommit : latestCommits) {
-        uint64_t localFlag = (latestCommit.second->GetLocalFlag() ?
-            MultiVerCommitNode::LOCAL_FLAG : MultiVerCommitNode::NON_LOCAL_FLAG);
+    for (auto& latestCommit : latestCommits) {
+        uint64_t localFlag =
+            (latestCommit.second->GetLocalFlag() ? MultiVerCommitNode::LOCAL_FLAG : MultiVerCommitNode::NON_LOCAL_FLAG);
         MultiVerCommitNode commit = {
-            latestCommit.second->GetCommitId(), // commitId
-            latestCommit.second->GetLeftParentId(), // leftParent
+            latestCommit.second->GetCommitId(),      // commitId
+            latestCommit.second->GetLeftParentId(),  // leftParent
             latestCommit.second->GetRightParentId(), // rightParent
-            latestCommit.second->GetTimestamp(), // timestamp
+            latestCommit.second->GetTimestamp(),     // timestamp
             latestCommit.second->GetCommitVersion(), // version
-            localFlag, // isLocal
-            latestCommit.second->GetDeviceInfo() // deviceInfo
+            localFlag,                               // isLocal
+            latestCommit.second->GetDeviceInfo()     // deviceInfo
         };
 
         commitStorage_->ReleaseCommit(latestCommit.second);
@@ -105,38 +100,38 @@ int MultiVerStorageExecutor::GetDeviceLatestCommit(std::map<std::string, MultiVe
     return E_OK;
 }
 
-int MultiVerStorageExecutor::GetCommitTree(const std::map<std::string, MultiVerCommitNode> &commitMap,
-    std::vector<MultiVerCommitNode> &commits) const
+int MultiVerStorageExecutor::GetCommitTree(
+    const std::map<std::string, MultiVerCommitNode>& commitMap, std::vector<MultiVerCommitNode>& commits) const
 {
     if (commitStorage_ == nullptr) {
         LOGE("The commit history module is null.");
         return -E_INVALID_DB;
     }
     std::map<DeviceID, CommitID> latestCommits;
-    for (auto &latestCommit : commitMap) {
+    for (auto& latestCommit : commitMap) {
         latestCommits.insert(std::make_pair(latestCommit.first, latestCommit.second.commitId));
     }
-    std::list<IKvDBCommit *> commitTree;
+    std::list<IKvDBCommit*> commitTree;
     int errCode = commitStorage_->GetCommitTree(latestCommits, commitTree);
     if (errCode != E_OK) {
         LOGE("Get commit tree failed:%d", errCode);
         return CheckCorruptedStatus(errCode);
     }
     LOGD("Get commit tree size:%zu", commitTree.size());
-    for (auto &commitNode : commitTree) {
+    for (auto& commitNode : commitTree) {
         if (commitNode == nullptr) {
             continue;
         }
-        uint64_t localFlag = (commitNode->GetLocalFlag() ?
-            MultiVerCommitNode::LOCAL_FLAG : MultiVerCommitNode::NON_LOCAL_FLAG);
+        uint64_t localFlag =
+            (commitNode->GetLocalFlag() ? MultiVerCommitNode::LOCAL_FLAG : MultiVerCommitNode::NON_LOCAL_FLAG);
         MultiVerCommitNode commit = {
-            commitNode->GetCommitId(), // commitId
-            commitNode->GetLeftParentId(), // leftParent
+            commitNode->GetCommitId(),      // commitId
+            commitNode->GetLeftParentId(),  // leftParent
             commitNode->GetRightParentId(), // rightParent
-            commitNode->GetTimestamp(), // timestamp
+            commitNode->GetTimestamp(),     // timestamp
             commitNode->GetCommitVersion(), // version
-            localFlag, // isLocal
-            commitNode->GetDeviceInfo() // deviceInfo
+            localFlag,                      // isLocal
+            commitNode->GetDeviceInfo()     // deviceInfo
         };
 
         commitStorage_->ReleaseCommit(commitNode);
@@ -147,8 +142,8 @@ int MultiVerStorageExecutor::GetCommitTree(const std::map<std::string, MultiVerC
     return E_OK;
 }
 
-int MultiVerStorageExecutor::GetCommitData(const MultiVerCommitNode &commit,
-    std::vector<MultiVerKvEntry *> &entries) const
+int MultiVerStorageExecutor::GetCommitData(
+    const MultiVerCommitNode& commit, std::vector<MultiVerKvEntry*>& entries) const
 {
     if ((commitStorage_ == nullptr) || (dataStorage_ == nullptr)) {
         return -E_INVALID_DB;
@@ -157,7 +152,7 @@ int MultiVerStorageExecutor::GetCommitData(const MultiVerCommitNode &commit,
     CommitID commitId = commit.commitId;
     int errCode = E_OK;
     Version version;
-    IKvDBCommit *commitNode = commitStorage_->GetCommit(commitId, errCode);
+    IKvDBCommit* commitNode = commitStorage_->GetCommit(commitId, errCode);
     if (commitNode == nullptr) {
         LOGE("Failed to get the commit:%d", errCode);
         return CheckCorruptedStatus(errCode);
@@ -175,7 +170,7 @@ int MultiVerStorageExecutor::GetCommitData(const MultiVerCommitNode &commit,
         return E_OK;
     }
 
-    IKvDBMultiVerTransaction *transaction = dataStorage_->StartRead(KvDataType::KV_DATA_SYNC_P2P, version, errCode);
+    IKvDBMultiVerTransaction* transaction = dataStorage_->StartRead(KvDataType::KV_DATA_SYNC_P2P, version, errCode);
     if (transaction == nullptr) {
         LOGE("Failed to get the transaction:%d", errCode);
         goto END;
@@ -193,7 +188,7 @@ END:
     return CheckCorruptedStatus(errCode);
 }
 
-bool MultiVerStorageExecutor::IsCommitExisted(const MultiVerCommitNode &commit, int &errCode) const
+bool MultiVerStorageExecutor::IsCommitExisted(const MultiVerCommitNode& commit, int& errCode) const
 {
     if ((commitStorage_ == nullptr) || (dataStorage_ == nullptr)) {
         LOGE("The commit history module or data storage is null.");
@@ -206,7 +201,7 @@ bool MultiVerStorageExecutor::IsCommitExisted(const MultiVerCommitNode &commit, 
     commitStorage_->ReleaseCommit(readCommit);
 
     bool result = false;
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     auto transaction = dataStorage_->StartRead(KvDataType::KV_DATA_SYNC_P2P, commit.version, errCode);
     if (transaction == nullptr) {
         LOGE("Failed to get the transaction:%d", errCode);
@@ -234,7 +229,7 @@ END:
     return result;
 }
 
-bool MultiVerStorageExecutor::IsValueSliceExisted(const ValueSliceHash &value, int &errCode) const
+bool MultiVerStorageExecutor::IsValueSliceExisted(const ValueSliceHash& value, int& errCode) const
 {
     if (kvDataStorage_ == nullptr) {
         errCode = -E_INVALID_DB;
@@ -255,19 +250,19 @@ bool MultiVerStorageExecutor::IsValueSliceExisted(const ValueSliceHash &value, i
     return false;
 }
 
-int MultiVerStorageExecutor::GetValueSlice(const ValueSliceHash &hashValue, ValueSlice &sliceValue) const
+int MultiVerStorageExecutor::GetValueSlice(const ValueSliceHash& hashValue, ValueSlice& sliceValue) const
 {
     return GetValueSliceInner(nullptr, hashValue, sliceValue);
 }
 
-int MultiVerStorageExecutor::PutValueSlice(const ValueSliceHash &hashValue, const ValueSlice &sliceValue,
-    bool isAddCount)
+int MultiVerStorageExecutor::PutValueSlice(
+    const ValueSliceHash& hashValue, const ValueSlice& sliceValue, bool isAddCount)
 {
     return PutValueSliceInner(nullptr, hashValue, sliceValue, isAddCount);
 }
 
-int MultiVerStorageExecutor::GetValueSliceInner(const SliceTransaction *sliceTransaction,
-    const ValueSliceHash &hashValue, ValueSlice &sliceValue) const
+int MultiVerStorageExecutor::GetValueSliceInner(
+    const SliceTransaction* sliceTransaction, const ValueSliceHash& hashValue, ValueSlice& sliceValue) const
 {
     int errCode;
     if (sliceTransaction != nullptr) {
@@ -288,8 +283,8 @@ int MultiVerStorageExecutor::GetValueSliceInner(const SliceTransaction *sliceTra
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::PutValueSliceInner(SliceTransaction *sliceTransaction, const ValueSliceHash &hashValue,
-    const ValueSlice &sliceValue, bool isAddCount)
+int MultiVerStorageExecutor::PutValueSliceInner(
+    SliceTransaction* sliceTransaction, const ValueSliceHash& hashValue, const ValueSlice& sliceValue, bool isAddCount)
 {
     int errCode;
     if (sliceTransaction != nullptr) {
@@ -311,8 +306,7 @@ int MultiVerStorageExecutor::PutValueSliceInner(SliceTransaction *sliceTransacti
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::DeleteValueSliceInner(SliceTransaction *sliceTransaction,
-    const ValueSliceHash &hashValue)
+int MultiVerStorageExecutor::DeleteValueSliceInner(SliceTransaction* sliceTransaction, const ValueSliceHash& hashValue)
 {
     int errCode;
     if (sliceTransaction != nullptr) {
@@ -388,7 +382,7 @@ int MultiVerStorageExecutor::RollbackSliceTransaction()
     return errCode;
 }
 
-int MultiVerStorageExecutor::ReInitTransactionVersion(const MultiVerCommitNode &commit)
+int MultiVerStorageExecutor::ReInitTransactionVersion(const MultiVerCommitNode& commit)
 {
     if (commitStorage_ == nullptr) {
         LOGE("The commit history module is null when reinit transaction version.");
@@ -420,9 +414,9 @@ int MultiVerStorageExecutor::ReInitTransactionVersion(const MultiVerCommitNode &
     return errCode;
 }
 
-int MultiVerStorageExecutor::AddSliceDataCount(const std::vector<Value> &values)
+int MultiVerStorageExecutor::AddSliceDataCount(const std::vector<Value>& values)
 {
-    for (const auto &item : values) {
+    for (const auto& item : values) {
         MultiVerValueObject valueObject;
         int errCode = valueObject.DeSerialData(item);
         if (errCode != E_OK) {
@@ -433,7 +427,7 @@ int MultiVerStorageExecutor::AddSliceDataCount(const std::vector<Value> &values)
         }
         std::vector<ValueSliceHash> valueHashList;
         valueObject.GetValueHash(valueHashList);
-        for (const auto &iter : valueHashList) {
+        for (const auto& iter : valueHashList) {
             Value filledData;
             errCode = PutValueSliceInner(sliceTransaction_, iter, filledData, true);
             if (errCode != E_OK) {
@@ -444,8 +438,8 @@ int MultiVerStorageExecutor::AddSliceDataCount(const std::vector<Value> &values)
     }
     return E_OK;
 }
-int MultiVerStorageExecutor::PutCommitData(const MultiVerCommitNode &commit,
-    const std::vector<MultiVerKvEntry *> &entries, const std::string &deviceName)
+int MultiVerStorageExecutor::PutCommitData(
+    const MultiVerCommitNode& commit, const std::vector<MultiVerKvEntry*>& entries, const std::string& deviceName)
 {
     // Update the version while the commit has been put.
     int errCode = ReInitTransactionVersion(commit);
@@ -487,15 +481,15 @@ END:
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::MergeSyncCommit(const MultiVerCommitNode &commit,
-    const std::vector<MultiVerCommitNode> &commits)
+int MultiVerStorageExecutor::MergeSyncCommit(
+    const MultiVerCommitNode& commit, const std::vector<MultiVerCommitNode>& commits)
 {
     if (commits.empty()) {
         return E_OK;
     }
     // if all the nodes have two parents, no need to merge.
     bool isAllMerged = true;
-    for (const auto &item : commits) {
+    for (const auto& item : commits) {
         if (item.rightParent.empty()) {
             isAllMerged = false;
         }
@@ -510,9 +504,9 @@ int MultiVerStorageExecutor::MergeSyncCommit(const MultiVerCommitNode &commit,
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::MergeOneCommit(const MultiVerCommitNode &commit)
+int MultiVerStorageExecutor::MergeOneCommit(const MultiVerCommitNode& commit)
 {
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     int errCode = GetResolvedConflictEntries(commit, entries);
     if (errCode != E_OK) {
         return errCode;
@@ -534,9 +528,9 @@ END:
     return errCode;
 }
 
-int MultiVerStorageExecutor::MergeCommits(const std::vector<MultiVerCommitNode> &commits)
+int MultiVerStorageExecutor::MergeCommits(const std::vector<MultiVerCommitNode>& commits)
 {
-    const MultiVerCommitNode &rootCommitNode = commits.back();
+    const MultiVerCommitNode& rootCommitNode = commits.back();
     std::string rootNodeDeviceInfo = rootCommitNode.deviceInfo;
     if (rootNodeDeviceInfo.size() != SHA256_DIGEST_LENGTH + MULTI_VER_TAG_SIZE) {
         return -E_UNEXPECTED_DATA;
@@ -550,7 +544,7 @@ int MultiVerStorageExecutor::MergeCommits(const std::vector<MultiVerCommitNode> 
         RollBackTransaction();
         return errCode;
     }
-    for (const auto &item : commits) {
+    for (const auto& item : commits) {
         // only need to merge the node data which is from the same device
         if (item.deviceInfo.size() != SHA256_DIGEST_LENGTH + MULTI_VER_TAG_SIZE &&
             item.deviceInfo.size() != MULTI_VER_TAG_SIZE) {
@@ -583,7 +577,7 @@ int MultiVerStorageExecutor::MergeCommits(const std::vector<MultiVerCommitNode> 
     return errCode;
 }
 
-int MultiVerStorageExecutor::GetDiffEntries(const CommitID &begin, const CommitID &end, MultiVerDiffData &data) const
+int MultiVerStorageExecutor::GetDiffEntries(const CommitID& begin, const CommitID& end, MultiVerDiffData& data) const
 {
     if ((commitStorage_ == nullptr) || (dataStorage_ == nullptr)) {
         return -E_INVALID_DB;
@@ -594,7 +588,7 @@ int MultiVerStorageExecutor::GetDiffEntries(const CommitID &begin, const CommitI
     if (begin.empty()) {
         verBegin = 0;
     } else {
-        IKvDBCommit *commitBegin = commitStorage_->GetCommit(begin, errCode);
+        IKvDBCommit* commitBegin = commitStorage_->GetCommit(begin, errCode);
         if (commitBegin == nullptr) {
             verBegin = 0;
         } else {
@@ -604,7 +598,7 @@ int MultiVerStorageExecutor::GetDiffEntries(const CommitID &begin, const CommitI
         commitBegin = nullptr;
     }
 
-    IKvDBCommit *commitEnd = commitStorage_->GetCommit(end, errCode);
+    IKvDBCommit* commitEnd = commitStorage_->GetCommit(end, errCode);
     if (commitEnd == nullptr) {
         return CheckCorruptedStatus(errCode);
     }
@@ -613,8 +607,7 @@ int MultiVerStorageExecutor::GetDiffEntries(const CommitID &begin, const CommitI
     commitStorage_->ReleaseCommit(commitEnd);
     commitEnd = nullptr;
 
-    IKvDBMultiVerTransaction *transaction =
-        dataStorage_->StartRead(KvDataType::KV_DATA_SYNC_P2P, verBegin, errCode);
+    IKvDBMultiVerTransaction* transaction = dataStorage_->StartRead(KvDataType::KV_DATA_SYNC_P2P, verBegin, errCode);
     if (transaction == nullptr) {
         LOGE("Get diff data start read failed:%d", errCode);
         return CheckCorruptedStatus(errCode);
@@ -632,7 +625,7 @@ END:
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::Get(const Key &key, Value &value) const
+int MultiVerStorageExecutor::Get(const Key& key, Value& value) const
 {
     if (dataStorage_ == nullptr) {
         return -E_INVALID_DB;
@@ -655,7 +648,7 @@ int MultiVerStorageExecutor::Get(const Key &key, Value &value) const
     return TransferToUserValue(rawValue, value);
 }
 
-int MultiVerStorageExecutor::GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const
+int MultiVerStorageExecutor::GetEntries(const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     if (dataStorage_ == nullptr) {
         return -E_INVALID_DB;
@@ -674,7 +667,7 @@ int MultiVerStorageExecutor::GetEntries(const Key &keyPrefix, std::vector<Entry>
         return CheckCorruptedStatus(errCode);
     }
 
-    for (auto &item : entries) {
+    for (auto& item : entries) {
         Value userValue;
         errCode = TransferToUserValue(item.value, userValue);
         if (errCode != E_OK) {
@@ -688,7 +681,7 @@ int MultiVerStorageExecutor::GetEntries(const Key &keyPrefix, std::vector<Entry>
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::Put(const Key &key, const Value &value)
+int MultiVerStorageExecutor::Put(const Key& key, const Value& value)
 {
     if (transaction_ == nullptr) {
         return -E_INVALID_DB;
@@ -702,7 +695,7 @@ int MultiVerStorageExecutor::Put(const Key &key, const Value &value)
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::Delete(const Key &key)
+int MultiVerStorageExecutor::Delete(const Key& key)
 {
     if (transaction_ == nullptr) {
         return -E_INVALID_DB;
@@ -728,7 +721,7 @@ int MultiVerStorageExecutor::StartAllDbTransaction()
         return -E_INVALID_DB;
     }
 
-    IKvDBMultiVerTransaction *transaction = nullptr;
+    IKvDBMultiVerTransaction* transaction = nullptr;
     int errCode = dataStorage_->StartWrite(KvDataType::KV_DATA_SYNC_P2P, transaction);
     if (transaction == nullptr) {
         LOGE("start write transaction failed:%d", errCode);
@@ -736,7 +729,7 @@ int MultiVerStorageExecutor::StartAllDbTransaction()
     }
 
     // start data storage transaction
-    Version maxVersion = static_cast<MultiVerNaturalStore *>(kvDB_)->GetMaxCommitVersion();
+    Version maxVersion = static_cast<MultiVerNaturalStore*>(kvDB_)->GetMaxCommitVersion();
     transaction->SetVersion(maxVersion);
 
     errCode = transaction->StartTransaction();
@@ -782,7 +775,7 @@ int MultiVerStorageExecutor::StartTransaction(MultiTransactionType type)
     if (dataStorage_ == nullptr) {
         return -E_INVALID_DB;
     }
-    IKvDBMultiVerTransaction *transaction = nullptr;
+    IKvDBMultiVerTransaction* transaction = nullptr;
     int errCode = dataStorage_->StartWrite(KvDataType::KV_DATA_SYNC_P2P, transaction);
     if (transaction == nullptr) {
         LOGE("start write transaction failed:%d", errCode);
@@ -790,7 +783,7 @@ int MultiVerStorageExecutor::StartTransaction(MultiTransactionType type)
     }
 
     // Get the current max version, and the current version is max version + 1.
-    Version maxVersion = static_cast<MultiVerNaturalStore *>(kvDB_)->GetMaxCommitVersion();
+    Version maxVersion = static_cast<MultiVerNaturalStore*>(kvDB_)->GetMaxCommitVersion();
     transaction->SetVersion(++maxVersion);
     errCode = transaction->StartTransaction();
     if (errCode != E_OK) {
@@ -848,7 +841,7 @@ int MultiVerStorageExecutor::CommitTransaction(MultiTransactionType type)
     if ((dataStorage_ == nullptr) || (transaction_ == nullptr)) {
         return -E_INVALID_DB;
     }
-    UpdateVerTimestamp multiVerTimestamp = {static_cast<MultiVerNaturalStore *>(kvDB_)->GetCurrentTimestamp(), true};
+    UpdateVerTimestamp multiVerTimestamp = { static_cast<MultiVerNaturalStore*>(kvDB_)->GetCurrentTimestamp(), true };
     Version commitVersion;
     CommitID commitId;
     int errCode = E_OK;
@@ -872,9 +865,9 @@ int MultiVerStorageExecutor::CommitTransaction(MultiTransactionType type)
         goto END;
     }
     LOGD("local commit version:%" PRIu64, commitVersion);
-    static_cast<MultiVerNaturalStore *>(kvDB_)->SetMaxTimestamp(multiVerTimestamp.timestamp);
+    static_cast<MultiVerNaturalStore*>(kvDB_)->SetMaxTimestamp(multiVerTimestamp.timestamp);
     dataStorage_->CommitWritePhaseTwo(transaction_);
-    static_cast<MultiVerNaturalStore *>(kvDB_)->SetMaxCommitVersion(commitVersion);
+    static_cast<MultiVerNaturalStore*>(kvDB_)->SetMaxCommitVersion(commitVersion);
 END:
     dataStorage_->ReleaseTransaction(transaction_);
     transaction_ = nullptr;
@@ -935,9 +928,9 @@ int MultiVerStorageExecutor::RollBackTransaction(MultiTransactionType type)
 
 void MultiVerStorageExecutor::Close()
 {
-    MultiVerStorageExecutor *handle = this;
+    MultiVerStorageExecutor* handle = this;
 
-    MultiVerNaturalStore *multiVerNatureStore = static_cast<MultiVerNaturalStore *>(kvDB_);
+    MultiVerNaturalStore* multiVerNatureStore = static_cast<MultiVerNaturalStore*>(kvDB_);
     if (multiVerNatureStore == nullptr) {
         return;
     }
@@ -963,7 +956,7 @@ int MultiVerStorageExecutor::InitCurrentReadVersion()
     Version version = 0;
     // if no head, just use the initial version.
     if (!commitId.empty()) {
-        IKvDBCommit *commit = commitStorage_->GetCommit(commitId, errCode);
+        IKvDBCommit* commit = commitStorage_->GetCommit(commitId, errCode);
         if (commit == nullptr) {
             LOGE("get the header commit failed:%d", errCode);
             return CheckCorruptedStatus(errCode);
@@ -977,11 +970,11 @@ int MultiVerStorageExecutor::InitCurrentReadVersion()
     return E_OK;
 }
 
-int MultiVerStorageExecutor::TransferDiffEntries(MultiVerDiffData &data) const
+int MultiVerStorageExecutor::TransferDiffEntries(MultiVerDiffData& data) const
 {
     int errCode;
     Value valueTmp;
-    for (auto &insertedItem : data.inserted) {
+    for (auto& insertedItem : data.inserted) {
         errCode = TransferToUserValue(insertedItem.value, valueTmp);
         if (errCode != E_OK) {
             return errCode;
@@ -989,7 +982,7 @@ int MultiVerStorageExecutor::TransferDiffEntries(MultiVerDiffData &data) const
         std::swap(insertedItem.value, valueTmp);
     }
 
-    for (auto &updatedItem : data.updated) {
+    for (auto& updatedItem : data.updated) {
         errCode = TransferToUserValue(updatedItem.value, valueTmp);
         if (errCode != E_OK) {
             return errCode;
@@ -997,7 +990,7 @@ int MultiVerStorageExecutor::TransferDiffEntries(MultiVerDiffData &data) const
         std::swap(updatedItem.value, valueTmp);
     }
 
-    for (auto &deletedItem : data.deleted) {
+    for (auto& deletedItem : data.deleted) {
         errCode = TransferToUserValue(deletedItem.value, valueTmp);
         if (errCode != E_OK) {
             return errCode;
@@ -1008,7 +1001,7 @@ int MultiVerStorageExecutor::TransferDiffEntries(MultiVerDiffData &data) const
     return E_OK;
 }
 
-int MultiVerStorageExecutor::TransferToUserValue(const Value &savedValue, Value &value) const
+int MultiVerStorageExecutor::TransferToUserValue(const Value& savedValue, Value& value) const
 {
     MultiVerValueObject valueObject;
     int errCode = valueObject.DeSerialData(savedValue);
@@ -1027,7 +1020,7 @@ int MultiVerStorageExecutor::TransferToUserValue(const Value &savedValue, Value 
     }
     value.clear();
     value.shrink_to_fit();
-    for (const auto &item : sliceHashVect) {
+    for (const auto& item : sliceHashVect) {
         Value itemValue;
         errCode = GetValueSlice(item, itemValue);
         if (errCode != E_OK) {
@@ -1040,7 +1033,7 @@ int MultiVerStorageExecutor::TransferToUserValue(const Value &savedValue, Value 
     return errCode;
 }
 
-int MultiVerStorageExecutor::TransferToValueObject(const Value &value, MultiVerValueObject &valueObject)
+int MultiVerStorageExecutor::TransferToValueObject(const Value& value, MultiVerValueObject& valueObject)
 {
     MultiVerNaturalStoreTransferData splitData;
     std::vector<Value> partValues;
@@ -1053,7 +1046,7 @@ int MultiVerStorageExecutor::TransferToValueObject(const Value &value, MultiVerV
         // Tansfer blocks data to hash value list
         std::vector<ValueSliceHash> hashValues;
         ValueSliceHash hashValue;
-        for (const auto &partValue : partValues) {
+        for (const auto& partValue : partValues) {
             if (DBCommon::CalcValueHash(partValue, hashValue) != E_OK) {
                 return -E_INTERNAL_ERROR;
             }
@@ -1074,7 +1067,7 @@ int MultiVerStorageExecutor::TransferToValueObject(const Value &value, MultiVerV
     return E_OK;
 }
 
-int MultiVerStorageExecutor::TransferToSavedValue(const Value &value, Value &savedValue)
+int MultiVerStorageExecutor::TransferToSavedValue(const Value& value, Value& savedValue)
 {
     MultiVerValueObject valueObject;
     int errCode = TransferToValueObject(value, valueObject);
@@ -1092,8 +1085,8 @@ int MultiVerStorageExecutor::TransferToSavedValue(const Value &value, Value &sav
     return E_OK;
 }
 
-int MultiVerStorageExecutor::GetResolvedConflictEntries(const MultiVerCommitNode &commitItem,
-    std::vector<MultiVerKvEntry *> &entries) const
+int MultiVerStorageExecutor::GetResolvedConflictEntries(
+    const MultiVerCommitNode& commitItem, std::vector<MultiVerKvEntry*>& entries) const
 {
     if (commitStorage_ == nullptr) {
         return -E_INVALID_DB;
@@ -1118,7 +1111,7 @@ int MultiVerStorageExecutor::GetResolvedConflictEntries(const MultiVerCommitNode
     return errCode;
 }
 
-void MultiVerStorageExecutor::CommitNotifiedData(const CommitID &commitId)
+void MultiVerStorageExecutor::CommitNotifiedData(const CommitID& commitId)
 {
     CommitID startId;
     Version currentVersion = 0;
@@ -1127,12 +1120,11 @@ void MultiVerStorageExecutor::CommitNotifiedData(const CommitID &commitId)
         LOGE("Notify: get the parent commit failed:%d", errCode);
         return;
     }
-    MultiVerNaturalStoreCommitNotifyData *committedData =
-        new (std::nothrow) MultiVerNaturalStoreCommitNotifyData(
-        static_cast<MultiVerNaturalStore *>(kvDB_), startId, commitId, currentVersion - 1);
+    MultiVerNaturalStoreCommitNotifyData* committedData = new (std::nothrow) MultiVerNaturalStoreCommitNotifyData(
+        static_cast<MultiVerNaturalStore*>(kvDB_), startId, commitId, currentVersion - 1);
     if (committedData != nullptr) {
-        static_cast<MultiVerNaturalStore *>(kvDB_)->AddVersionConstraintToList(currentVersion - 1);
-        static_cast<MultiVerNaturalStore *>(kvDB_)->CommitNotify(NATURAL_STORE_COMMIT_EVENT, committedData);
+        static_cast<MultiVerNaturalStore*>(kvDB_)->AddVersionConstraintToList(currentVersion - 1);
+        static_cast<MultiVerNaturalStore*>(kvDB_)->CommitNotify(NATURAL_STORE_COMMIT_EVENT, committedData);
         committedData->DecObjRef(committedData);
         committedData = nullptr;
     } else {
@@ -1140,13 +1132,13 @@ void MultiVerStorageExecutor::CommitNotifiedData(const CommitID &commitId)
     }
 }
 
-int MultiVerStorageExecutor::GetParentCommitId(const CommitID &commitId, CommitID &parentId, Version &curVersion) const
+int MultiVerStorageExecutor::GetParentCommitId(const CommitID& commitId, CommitID& parentId, Version& curVersion) const
 {
     if (commitStorage_ == nullptr) {
         return -E_INVALID_DB;
     }
     int errCode = E_OK;
-    IKvDBCommit *commit = commitStorage_->GetCommit(commitId, errCode);
+    IKvDBCommit* commit = commitStorage_->GetCommit(commitId, errCode);
     if (commit == nullptr) {
         LOGE("Get commit failed while getting the parent id:%d", errCode);
         return CheckCorruptedStatus(errCode);
@@ -1159,7 +1151,7 @@ int MultiVerStorageExecutor::GetParentCommitId(const CommitID &commitId, CommitI
     return E_OK;
 }
 
-int MultiVerStorageExecutor::AllocNewCommitId(CommitID &commitId) const
+int MultiVerStorageExecutor::AllocNewCommitId(CommitID& commitId) const
 {
     // Only for allocate for temporary.
     commitId.resize(COMMIT_ID_LENGTH);
@@ -1167,15 +1159,15 @@ int MultiVerStorageExecutor::AllocNewCommitId(CommitID &commitId) const
     return E_OK;
 }
 
-int MultiVerStorageExecutor::FillAndCommitLogEntry(const Version &versionInfo, CommitID &commitId,
-    uint64_t timestamp) const
+int MultiVerStorageExecutor::FillAndCommitLogEntry(
+    const Version& versionInfo, CommitID& commitId, uint64_t timestamp) const
 {
     if (kvDB_ == nullptr || commitStorage_ == nullptr) {
         return -E_INVALID_DB;
     }
     // Get the commit id.
     int errCode = E_OK;
-    IKvDBCommit *commit = commitStorage_->AllocCommit(errCode);
+    IKvDBCommit* commit = commitStorage_->AllocCommit(errCode);
     if (commit == nullptr) {
         LOGE("Failed to alloc the commit locally:%d", errCode);
         return errCode;
@@ -1183,7 +1175,7 @@ int MultiVerStorageExecutor::FillAndCommitLogEntry(const Version &versionInfo, C
 
     (void)(AllocNewCommitId(commitId));
     std::vector<uint8_t> vectTag;
-    static_cast<MultiVerNaturalStore *>(kvDB_)->GetCurrentTag(vectTag);
+    static_cast<MultiVerNaturalStore*>(kvDB_)->GetCurrentTag(vectTag);
     std::string strTag(vectTag.begin(), vectTag.end());
 
     // Get the commit struct.
@@ -1213,8 +1205,8 @@ END:
     return errCode;
 }
 
-int MultiVerStorageExecutor::FillCommitByForeign(IKvDBCommit *commit,
-    const MultiVerCommitNode &multiVerCommit, const Version &versionInfo, const CommitID &commitId, bool isMerge) const
+int MultiVerStorageExecutor::FillCommitByForeign(IKvDBCommit* commit, const MultiVerCommitNode& multiVerCommit,
+    const Version& versionInfo, const CommitID& commitId, bool isMerge) const
 {
     if (isMerge) {
         if (commitStorage_ == nullptr || kvDB_ == nullptr) {
@@ -1227,14 +1219,14 @@ int MultiVerStorageExecutor::FillCommitByForeign(IKvDBCommit *commit,
             return errCode;
         }
         std::vector<uint8_t> vectTag;
-        static_cast<MultiVerNaturalStore *>(kvDB_)->GetCurrentTag(vectTag);
+        static_cast<MultiVerNaturalStore*>(kvDB_)->GetCurrentTag(vectTag);
         std::string strTag(vectTag.begin(), vectTag.end());
 
         commit->SetCommitId(commitId);
         commit->SetLeftParentId(header);
         commit->SetRightParentId(multiVerCommit.commitId);
         commit->SetLocalFlag(true);
-        Timestamp timestamp = static_cast<MultiVerNaturalStore *>(kvDB_)->GetCurrentTimestamp();
+        Timestamp timestamp = static_cast<MultiVerNaturalStore*>(kvDB_)->GetCurrentTimestamp();
         commit->SetTimestamp(timestamp);
         commit->SetDeviceInfo(strTag);
     } else {
@@ -1250,14 +1242,14 @@ int MultiVerStorageExecutor::FillCommitByForeign(IKvDBCommit *commit,
     return E_OK;
 }
 
-int MultiVerStorageExecutor::FillAndCommitLogEntry(const Version &versionInfo,
-    const MultiVerCommitNode &multiVerCommit, CommitID &commitId, bool isMerge, Timestamp &timestamp) const
+int MultiVerStorageExecutor::FillAndCommitLogEntry(const Version& versionInfo, const MultiVerCommitNode& multiVerCommit,
+    CommitID& commitId, bool isMerge, Timestamp& timestamp) const
 {
     if (commitStorage_ == nullptr) {
         return -E_INVALID_DB;
     }
     int errCode = E_OK;
-    IKvDBCommit *commit = commitStorage_->AllocCommit(errCode);
+    IKvDBCommit* commit = commitStorage_->AllocCommit(errCode);
     if (commit == nullptr) {
         return errCode;
     }
@@ -1272,7 +1264,7 @@ int MultiVerStorageExecutor::FillAndCommitLogEntry(const Version &versionInfo,
         goto END;
     }
 
-    timestamp = isMerge ? static_cast<MultiVerNaturalStore *>(kvDB_)->GetCurrentTimestamp() : multiVerCommit.timestamp;
+    timestamp = isMerge ? static_cast<MultiVerNaturalStore*>(kvDB_)->GetCurrentTimestamp() : multiVerCommit.timestamp;
     commit->SetTimestamp(timestamp);
 
     // write the commit history.
@@ -1289,7 +1281,7 @@ END:
     return errCode;
 }
 
-int MultiVerStorageExecutor::CommitTransaction(const MultiVerCommitNode &multiVerCommit, bool isMerge)
+int MultiVerStorageExecutor::CommitTransaction(const MultiVerCommitNode& multiVerCommit, bool isMerge)
 {
     if ((transaction_ == nullptr) || (dataStorage_ == nullptr)) {
         LOGE("invalid transaction for commit");
@@ -1298,7 +1290,7 @@ int MultiVerStorageExecutor::CommitTransaction(const MultiVerCommitNode &multiVe
 
     Version commitVersion;
     CommitID commitId;
-    UpdateVerTimestamp multiVerTimestamp = {0ull, false};
+    UpdateVerTimestamp multiVerTimestamp = { 0ull, false };
     bool isDataChanged = transaction_->IsDataChanged();
 
     int errCode = dataStorage_->CommitWritePhaseOne(transaction_, multiVerTimestamp);
@@ -1316,8 +1308,8 @@ int MultiVerStorageExecutor::CommitTransaction(const MultiVerCommitNode &multiVe
     }
 
     dataStorage_->CommitWritePhaseTwo(transaction_);
-    static_cast<MultiVerNaturalStore *>(kvDB_)->SetMaxTimestamp(multiVerTimestamp.timestamp);
-    static_cast<MultiVerNaturalStore *>(kvDB_)->SetMaxCommitVersion(commitVersion);
+    static_cast<MultiVerNaturalStore*>(kvDB_)->SetMaxTimestamp(multiVerTimestamp.timestamp);
+    static_cast<MultiVerNaturalStore*>(kvDB_)->SetMaxCommitVersion(commitVersion);
     LOGD("sync commit version:%" PRIu64, commitVersion);
 END:
     dataStorage_->ReleaseTransaction(transaction_);
@@ -1330,9 +1322,9 @@ END:
     return CheckCorruptedStatus(errCode);
 }
 
-void MultiVerStorageExecutor::ReleaseMultiVerKvEntries(std::vector<MultiVerKvEntry *> &entries)
+void MultiVerStorageExecutor::ReleaseMultiVerKvEntries(std::vector<MultiVerKvEntry*>& entries)
 {
-    for (auto &item : entries) {
+    for (auto& item : entries) {
         if (item != nullptr) {
             delete item;
             item = nullptr;
@@ -1347,7 +1339,7 @@ Version MultiVerStorageExecutor::GetCurrentReadVersion() const
     return readVersion_;
 }
 
-int MultiVerStorageExecutor::GetAllCommitsInTree(std::list<MultiVerCommitNode> &commits) const
+int MultiVerStorageExecutor::GetAllCommitsInTree(std::list<MultiVerCommitNode>& commits) const
 {
     if (commitStorage_ == nullptr) {
         return -E_INVALID_DB;
@@ -1356,14 +1348,14 @@ int MultiVerStorageExecutor::GetAllCommitsInTree(std::list<MultiVerCommitNode> &
     return commitStorage_->GetAllCommitsInTree(commits);
 }
 
-int MultiVerStorageExecutor::GetEntriesByVersion(Version version, std::list<MultiVerTrimedVersionData> &data) const
+int MultiVerStorageExecutor::GetEntriesByVersion(Version version, std::list<MultiVerTrimedVersionData>& data) const
 {
     if (dataStorage_ == nullptr) {
         return -E_INVALID_DB;
     }
 
     int errCode = E_OK;
-    IKvDBMultiVerTransaction *transaction = nullptr;
+    IKvDBMultiVerTransaction* transaction = nullptr;
     if (transaction_ == nullptr) {
         transaction = dataStorage_->StartRead(KvDataType::KV_DATA_SYNC_P2P, version, errCode);
         if (transaction == nullptr) {
@@ -1384,15 +1376,15 @@ END:
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::GetOverwrittenClearTypeEntries(Version clearVersion,
-    std::list<MultiVerTrimedVersionData> &data) const
+int MultiVerStorageExecutor::GetOverwrittenClearTypeEntries(
+    Version clearVersion, std::list<MultiVerTrimedVersionData>& data) const
 {
     if (dataStorage_ == nullptr) {
         return -E_INVALID_DB;
     }
 
     int errCode = E_OK;
-    IKvDBMultiVerTransaction *transaction = nullptr;
+    IKvDBMultiVerTransaction* transaction = nullptr;
     if (transaction_ == nullptr) {
         transaction = dataStorage_->StartRead(KvDataType::KV_DATA_SYNC_P2P, clearVersion, errCode);
         if (transaction == nullptr) {
@@ -1413,15 +1405,15 @@ END:
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::GetOverwrittenNonClearTypeEntries(Version version, const Key &hashKey,
-    std::list<MultiVerTrimedVersionData> &data) const
+int MultiVerStorageExecutor::GetOverwrittenNonClearTypeEntries(
+    Version version, const Key& hashKey, std::list<MultiVerTrimedVersionData>& data) const
 {
     if (dataStorage_ == nullptr) {
         return -E_INVALID_DB;
     }
 
     int errCode = E_OK;
-    IKvDBMultiVerTransaction *transaction = nullptr;
+    IKvDBMultiVerTransaction* transaction = nullptr;
     if (transaction_ == nullptr) {
         transaction = dataStorage_->StartRead(KvDataType::KV_DATA_SYNC_P2P, version, errCode);
         if (transaction == nullptr) {
@@ -1442,7 +1434,7 @@ END:
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::DeleteEntriesByHashKey(Version version, const Key &hashKey)
+int MultiVerStorageExecutor::DeleteEntriesByHashKey(Version version, const Key& hashKey)
 {
     if (transaction_ == nullptr) {
         LOGI("You need start transaction before this operation!");
@@ -1476,7 +1468,7 @@ int MultiVerStorageExecutor::DeleteEntriesByHashKey(Version version, const Key &
         return errCode;
     }
 
-    for (const auto &item : sliceHashVect) {
+    for (const auto& item : sliceHashVect) {
         errCode = DeleteValueSliceInner(sliceTransaction_, item);
         if (errCode != E_OK) {
             LOGI("Value slice delete fail!");
@@ -1487,14 +1479,14 @@ int MultiVerStorageExecutor::DeleteEntriesByHashKey(Version version, const Key &
     return CheckCorruptedStatus(errCode);
 }
 
-int MultiVerStorageExecutor::UpdateTrimedFlag(Version version, const Key &hashKey)
+int MultiVerStorageExecutor::UpdateTrimedFlag(Version version, const Key& hashKey)
 {
     (void)version;
     (void)hashKey;
     return E_OK;
 }
 
-int MultiVerStorageExecutor::UpdateTrimedFlag(const CommitID &commit)
+int MultiVerStorageExecutor::UpdateTrimedFlag(const CommitID& commit)
 {
     (void)commit;
     return E_OK;

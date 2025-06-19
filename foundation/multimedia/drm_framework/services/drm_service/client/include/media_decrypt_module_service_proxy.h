@@ -25,19 +25,19 @@ namespace OHOS {
 namespace DrmStandard {
 class MediaDecryptModuleServiceProxy : public IRemoteProxy<IMediaDecryptModuleService> {
 public:
-    explicit MediaDecryptModuleServiceProxy(const sptr<IRemoteObject> &impl);
+    explicit MediaDecryptModuleServiceProxy(const sptr<IRemoteObject>& impl);
     virtual ~MediaDecryptModuleServiceProxy() = default;
     int32_t Release() override;
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
-    int32_t DecryptMediaData(bool secureDecodrtState, IMediaDecryptModuleService::CryptInfo &cryptInfo,
-        IMediaDecryptModuleService::DrmBuffer &srcBuffer, IMediaDecryptModuleService::DrmBuffer &dstBuffer) override;
+    int32_t SetListenerObject(const sptr<IRemoteObject>& object) override;
+    int32_t DecryptMediaData(bool secureDecodrtState, IMediaDecryptModuleService::CryptInfo& cryptInfo,
+        IMediaDecryptModuleService::DrmBuffer& srcBuffer, IMediaDecryptModuleService::DrmBuffer& dstBuffer) override;
 
 private:
     static inline BrokerDelegator<MediaDecryptModuleServiceProxy> delegator_;
-    int32_t ProcessDrmBuffer(MessageParcel &data, IMediaDecryptModuleService::DrmBuffer &srcBuffer,
-        IMediaDecryptModuleService::DrmBuffer &dstBuffer);
+    int32_t ProcessDrmBuffer(MessageParcel& data, IMediaDecryptModuleService::DrmBuffer& srcBuffer,
+        IMediaDecryptModuleService::DrmBuffer& dstBuffer);
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // OHOS_DRM_MEDIA_KEY_SYSTEM_SERVICE_PROXY_H

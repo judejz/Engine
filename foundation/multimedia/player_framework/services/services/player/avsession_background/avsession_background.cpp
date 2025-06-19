@@ -21,7 +21,7 @@
 #include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "AVSessionBackGround"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "AVSessionBackGround" };
 }
 
 namespace OHOS {
@@ -29,11 +29,9 @@ namespace Media {
 std::shared_ptr<AVsessionBackground> AVsessionBackground::instance_;
 std::once_flag AVsessionBackground::onceFlag_;
 
-AVsessionBackground &AVsessionBackground::Instance()
+AVsessionBackground& AVsessionBackground::Instance()
 {
-    std::call_once(onceFlag_, [] {
-        instance_ = std::make_shared<AVsessionBackground>();
-    });
+    std::call_once(onceFlag_, [] { instance_ = std::make_shared<AVsessionBackground>(); });
     return *instance_;
 }
 
@@ -63,9 +61,9 @@ void AVsessionBackground::AddListener(std::weak_ptr<IPlayerService> player, int3
     std::lock_guard<std::mutex> lock(mutex_);
     // clean map/list from listener list/map
     for (auto it1 = playerMap_.begin(); it1 != playerMap_.end();) {
-        std::list<std::weak_ptr<IPlayerService>> &playerList = it1->second;
+        std::list<std::weak_ptr<IPlayerService>>& playerList = it1->second;
         for (auto it2 = playerList.begin(); it2 != playerList.end();) {
-            std::weak_ptr<IPlayerService> &temp = *it2;
+            std::weak_ptr<IPlayerService>& temp = *it2;
             if (temp.lock() == nullptr) {
                 it2 = playerList.erase(it2);
             } else {
@@ -83,7 +81,7 @@ void AVsessionBackground::AddListener(std::weak_ptr<IPlayerService> player, int3
     // add player to listener list/map
     auto it = playerMap_.find(uid);
     if (it != playerMap_.end()) {
-        std::list<std::weak_ptr<IPlayerService>> &playerList = it->second;
+        std::list<std::weak_ptr<IPlayerService>>& playerList = it->second;
         playerList.push_back(player);
         MEDIA_LOGI("AddListener uid %{public}d, player num %{public}zu", uid, playerList.size());
     } else {
@@ -106,7 +104,7 @@ void AVsessionBackground::OnAudioSessionChecked(const int32_t uid)
     }
 
     MEDIA_LOGW("The application uid %{public}d has not registered avsession", uid);
-    for (auto &it2 : playerList) {
+    for (auto& it2 : playerList) {
         auto player = it2.lock();
         if (player != nullptr && player->IsPlaying()) {
             MediaTrace trace("AVsessionBackground::Pause");

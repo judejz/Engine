@@ -75,14 +75,14 @@ private:
 
 class TestConsumerListener : public IBufferConsumerListener {
 public:
-    TestConsumerListener(Surface *cs, std::string_view name, bool needCheckSHA = false);
+    TestConsumerListener(Surface* cs, std::string_view name, bool needCheckSHA = false);
     ~TestConsumerListener();
     void OnBufferAvailable() override;
 
 private:
     int64_t timestamp_ = 0;
     Rect damage_ = {};
-    Surface *cs_ = nullptr;
+    Surface* cs_ = nullptr;
     bool needCheckSHA_ = false;
     std::unique_ptr<std::ofstream> outFile_ = nullptr;
 };
@@ -91,8 +91,8 @@ class VideoDecSample : public NoCopyable {
 public:
     explicit VideoDecSample(std::shared_ptr<VDecSignal> signal);
     virtual ~VideoDecSample();
-    bool CreateVideoDecMockByMime(const std::string &mime);
-    bool CreateVideoDecMockByName(const std::string &name);
+    bool CreateVideoDecMockByMime(const std::string& mime);
+    bool CreateVideoDecMockByName(const std::string& name);
 
     int32_t SetCallback(std::shared_ptr<AVCodecCallbackMock> cb);
     int32_t SetCallback(std::shared_ptr<MediaCodecCallbackMock> cb);
@@ -106,7 +106,7 @@ public:
     int32_t Release();
     std::shared_ptr<FormatMock> GetOutputDescription();
     int32_t SetParameter(std::shared_ptr<FormatMock> format);
-    int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr &attr);
+    int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr& attr);
     int32_t RenderOutputData(uint32_t index);
     int32_t FreeOutputData(uint32_t index);
     int32_t PushInputBuffer(uint32_t index);
@@ -116,8 +116,8 @@ public:
     bool IsValid();
     int32_t SetVideoDecryptionConfig();
 
-    void SetOutPath(const std::string &path);
-    void SetSource(const std::string &path);
+    void SetOutPath(const std::string& path);
+    void SetSource(const std::string& path);
     void SetSourceType(bool isH264Stream);
     bool needCheckSHA_ = false;
     bool isAVBufferMode_ = false;
@@ -133,8 +133,8 @@ private:
     void RunInner();
     void OutputLoopFunc();
     void InputLoopFunc();
-    bool IsCodecData(const uint8_t *const bufferAddr);
-    int32_t ReadOneFrame(uint8_t *bufferAddr, uint32_t &flags);
+    bool IsCodecData(const uint8_t* const bufferAddr);
+    int32_t ReadOneFrame(uint8_t* bufferAddr, uint32_t& flags);
     int32_t OutputLoopInner();
     int32_t InputLoopInner();
 

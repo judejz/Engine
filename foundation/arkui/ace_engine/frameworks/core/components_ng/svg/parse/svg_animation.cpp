@@ -76,9 +76,7 @@ void SvgAnimation::SetAttr(const std::string& name, const std::string& value)
 {
     static const SvgAnimateMap svgMap = {
         { DOM_SVG_ANIMATION_BEGIN,
-            [](const std::string& val, SvgAnimateAttribute& attr) {
-                attr.begin = ConvertTimeStr(val);
-            } },
+            [](const std::string& val, SvgAnimateAttribute& attr) { attr.begin = ConvertTimeStr(val); } },
         { DOM_SVG_ANIMATION_DUR,
             [](const std::string& val, SvgAnimateAttribute& attr) {
                 if (val == "indefinite") {
@@ -88,9 +86,7 @@ void SvgAnimation::SetAttr(const std::string& name, const std::string& value)
                 }
             } },
         { DOM_SVG_ANIMATION_END,
-            [](const std::string& val, SvgAnimateAttribute& attr) {
-                attr.end = ConvertTimeStr(val);
-            } },
+            [](const std::string& val, SvgAnimateAttribute& attr) { attr.end = ConvertTimeStr(val); } },
         { DOM_SVG_ANIMATION_REPEAT_COUNT,
             [](const std::string& val, SvgAnimateAttribute& attr) {
                 if (val == "indefinite") {
@@ -99,18 +95,10 @@ void SvgAnimation::SetAttr(const std::string& name, const std::string& value)
                     attr.repeatCount = StringUtils::StringToInt(val);
                 }
             } },
-        { DOM_SVG_ANIMATION_FILL,
-            [](const std::string& val, SvgAnimateAttribute& attr) {
-                attr.fillMode = val;
-            } },
-        { DOM_SVG_ANIMATION_CALC_MODE,
-            [](const std::string& val, SvgAnimateAttribute& attr) {
-                attr.calcMode = val;
-            } },
+        { DOM_SVG_ANIMATION_FILL, [](const std::string& val, SvgAnimateAttribute& attr) { attr.fillMode = val; } },
+        { DOM_SVG_ANIMATION_CALC_MODE, [](const std::string& val, SvgAnimateAttribute& attr) { attr.calcMode = val; } },
         { DOM_SVG_ANIMATION_VALUES,
-            [](const std::string& val, SvgAnimateAttribute& attr) {
-                StringUtils::SplitStr(val, ";", attr.values);
-            } },
+            [](const std::string& val, SvgAnimateAttribute& attr) { StringUtils::SplitStr(val, ";", attr.values); } },
         { DOM_SVG_ANIMATION_KEY_TIMES,
             [](const std::string& val, SvgAnimateAttribute& attr) {
                 if (val.empty()) {
@@ -125,18 +113,10 @@ void SvgAnimation::SetAttr(const std::string& name, const std::string& value)
                 }
                 StringUtils::SplitStr(val, ";", attr.keySplines);
             } },
-        { DOM_SVG_ANIMATION_FROM,
-            [](const std::string& val, SvgAnimateAttribute& attr) {
-                attr.from = val;
-            } },
-        { DOM_SVG_ANIMATION_TO,
-            [](const std::string& val, SvgAnimateAttribute& attr) {
-                attr.to = val;
-            } },
+        { DOM_SVG_ANIMATION_FROM, [](const std::string& val, SvgAnimateAttribute& attr) { attr.from = val; } },
+        { DOM_SVG_ANIMATION_TO, [](const std::string& val, SvgAnimateAttribute& attr) { attr.to = val; } },
         { DOM_SVG_ANIMATION_ATTRIBUTE_NAME,
-            [](const std::string& val, SvgAnimateAttribute& attr) {
-                attr.attributeName = val;
-            } },
+            [](const std::string& val, SvgAnimateAttribute& attr) { attr.attributeName = val; } },
         { DOM_SVG_ANIMATION_KEY_POINTS,
             [](const std::string& val, SvgAnimateAttribute& attr) {
                 if (val.empty()) {
@@ -144,18 +124,9 @@ void SvgAnimation::SetAttr(const std::string& name, const std::string& value)
                 }
                 StringUtils::StringSplitter(val, ';', attr.keyPoints);
             } },
-        { DOM_SVG_ANIMATION_PATH,
-            [](const std::string& val, SvgAnimateAttribute& attr) {
-                attr.path = val;
-            } },
-        { DOM_SVG_ANIMATION_ROTATE,
-            [](const std::string& val, SvgAnimateAttribute& attr) {
-                attr.rotate = val;
-            } },
-        { DOM_SVG_ANIMATION_TYPE,
-            [](const std::string& val, SvgAnimateAttribute& attr) {
-                attr.transformType = val;
-            } },
+        { DOM_SVG_ANIMATION_PATH, [](const std::string& val, SvgAnimateAttribute& attr) { attr.path = val; } },
+        { DOM_SVG_ANIMATION_ROTATE, [](const std::string& val, SvgAnimateAttribute& attr) { attr.rotate = val; } },
+        { DOM_SVG_ANIMATION_TYPE, [](const std::string& val, SvgAnimateAttribute& attr) { attr.transformType = val; } },
     };
     std::string key = name;
     // convert key to lower case to match dom_type strings

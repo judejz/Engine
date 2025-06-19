@@ -21,12 +21,10 @@
 
 namespace OHOS {
 namespace AudioStandard {
-AudioPolicyClientProxy::AudioPolicyClientProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IAudioPolicyClient>(impl)
+AudioPolicyClientProxy::AudioPolicyClientProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IAudioPolicyClient>(impl)
 {}
 
-AudioPolicyClientProxy::~AudioPolicyClientProxy()
-{}
+AudioPolicyClientProxy::~AudioPolicyClientProxy() {}
 
 void AudioPolicyClientProxy::OnVolumeKeyEvent(VolumeEvent volumeEvent)
 {
@@ -51,7 +49,7 @@ void AudioPolicyClientProxy::OnVolumeKeyEvent(VolumeEvent volumeEvent)
 }
 
 void AudioPolicyClientProxy::OnAudioFocusInfoChange(
-    const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList)
+    const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -74,7 +72,7 @@ void AudioPolicyClientProxy::OnAudioFocusInfoChange(
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnAudioFocusRequested(const AudioInterrupt &requestFocus)
+void AudioPolicyClientProxy::OnAudioFocusRequested(const AudioInterrupt& requestFocus)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -92,7 +90,7 @@ void AudioPolicyClientProxy::OnAudioFocusRequested(const AudioInterrupt &request
     }
 }
 
-void AudioPolicyClientProxy::OnAudioFocusAbandoned(const AudioInterrupt &abandonFocus)
+void AudioPolicyClientProxy::OnAudioFocusAbandoned(const AudioInterrupt& abandonFocus)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -110,7 +108,7 @@ void AudioPolicyClientProxy::OnAudioFocusAbandoned(const AudioInterrupt &abandon
     }
 }
 
-void AudioPolicyClientProxy::OnDeviceChange(const DeviceChangeAction &deviceChangeAction)
+void AudioPolicyClientProxy::OnDeviceChange(const DeviceChangeAction& deviceChangeAction)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -136,7 +134,7 @@ void AudioPolicyClientProxy::OnDeviceChange(const DeviceChangeAction &deviceChan
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnRingerModeUpdated(const AudioRingerMode &ringerMode)
+void AudioPolicyClientProxy::OnRingerModeUpdated(const AudioRingerMode& ringerMode)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -155,7 +153,7 @@ void AudioPolicyClientProxy::OnRingerModeUpdated(const AudioRingerMode &ringerMo
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent)
+void AudioPolicyClientProxy::OnMicStateUpdated(const MicStateChangeEvent& micStateChangeEvent)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -174,7 +172,7 @@ void AudioPolicyClientProxy::OnMicStateUpdated(const MicStateChangeEvent &micSta
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc)
+void AudioPolicyClientProxy::OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -198,7 +196,7 @@ void AudioPolicyClientProxy::OnPreferredOutputDeviceUpdated(const std::vector<sp
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc)
+void AudioPolicyClientProxy::OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -223,7 +221,7 @@ void AudioPolicyClientProxy::OnPreferredInputDeviceUpdated(const std::vector<spt
 }
 
 void AudioPolicyClientProxy::OnRendererStateChange(
-    std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos)
+    std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -236,7 +234,7 @@ void AudioPolicyClientProxy::OnRendererStateChange(
     size_t size = audioRendererChangeInfos.size();
     data.WriteInt32(static_cast<int32_t>(AudioPolicyClientCode::ON_RENDERERSTATE_CHANGE));
     data.WriteInt32(size);
-    for (const std::unique_ptr<AudioRendererChangeInfo> &rendererChangeInfo: audioRendererChangeInfos) {
+    for (const std::unique_ptr<AudioRendererChangeInfo>& rendererChangeInfo : audioRendererChangeInfos) {
         if (!rendererChangeInfo) {
             AUDIO_ERR_LOG("Renderer change info null, something wrong!!");
             continue;
@@ -251,7 +249,7 @@ void AudioPolicyClientProxy::OnRendererStateChange(
 }
 
 void AudioPolicyClientProxy::OnCapturerStateChange(
-    std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos)
+    std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -264,7 +262,7 @@ void AudioPolicyClientProxy::OnCapturerStateChange(
     size_t size = audioCapturerChangeInfos.size();
     data.WriteInt32(static_cast<int32_t>(AudioPolicyClientCode::ON_CAPTURERSTATE_CHANGE));
     data.WriteInt32(size);
-    for (const std::unique_ptr<AudioCapturerChangeInfo> &capturerChangeInfo: audioCapturerChangeInfos) {
+    for (const std::unique_ptr<AudioCapturerChangeInfo>& capturerChangeInfo : audioCapturerChangeInfos) {
         if (!capturerChangeInfo) {
             AUDIO_ERR_LOG("Capturer change info null, something wrong!!");
             continue;
@@ -279,8 +277,8 @@ void AudioPolicyClientProxy::OnCapturerStateChange(
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnRendererDeviceChange(const uint32_t sessionId,
-    const DeviceInfo &deviceInfo, const AudioStreamDeviceChangeReasonExt reason)
+void AudioPolicyClientProxy::OnRendererDeviceChange(
+    const uint32_t sessionId, const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReasonExt reason)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -302,8 +300,8 @@ void AudioPolicyClientProxy::OnRendererDeviceChange(const uint32_t sessionId,
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnRecreateRendererStreamEvent(const uint32_t sessionId, const int32_t streamFlag,
-    const AudioStreamDeviceChangeReasonExt reason)
+void AudioPolicyClientProxy::OnRecreateRendererStreamEvent(
+    const uint32_t sessionId, const int32_t streamFlag, const AudioStreamDeviceChangeReasonExt reason)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -325,8 +323,8 @@ void AudioPolicyClientProxy::OnRecreateRendererStreamEvent(const uint32_t sessio
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnRecreateCapturerStreamEvent(const uint32_t sessionId, const int32_t streamFlag,
-    const AudioStreamDeviceChangeReasonExt reason)
+void AudioPolicyClientProxy::OnRecreateCapturerStreamEvent(
+    const uint32_t sessionId, const int32_t streamFlag, const AudioStreamDeviceChangeReasonExt reason)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -348,7 +346,7 @@ void AudioPolicyClientProxy::OnRecreateCapturerStreamEvent(const uint32_t sessio
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnHeadTrackingDeviceChange(const std::unordered_map<std::string, bool> &changeInfo)
+void AudioPolicyClientProxy::OnHeadTrackingDeviceChange(const std::unordered_map<std::string, bool>& changeInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -363,7 +361,7 @@ void AudioPolicyClientProxy::OnHeadTrackingDeviceChange(const std::unordered_map
     int32_t size = static_cast<int32_t>(changeInfo.size());
     data.WriteInt32(size);
 
-    for (const auto &pair : changeInfo) {
+    for (const auto& pair : changeInfo) {
         data.WriteString(pair.first);
         data.WriteBool(pair.second);
     }
@@ -375,7 +373,7 @@ void AudioPolicyClientProxy::OnHeadTrackingDeviceChange(const std::unordered_map
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnSpatializationEnabledChange(const bool &enabled)
+void AudioPolicyClientProxy::OnSpatializationEnabledChange(const bool& enabled)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -400,8 +398,8 @@ void AudioPolicyClientProxy::OnSpatializationEnabledChange(const bool &enabled)
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnSpatializationEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor>
-    &deviceDescriptor, const bool &enabled)
+void AudioPolicyClientProxy::OnSpatializationEnabledChangeForAnyDevice(
+    const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -427,7 +425,7 @@ void AudioPolicyClientProxy::OnSpatializationEnabledChangeForAnyDevice(const spt
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnHeadTrackingEnabledChange(const bool &enabled)
+void AudioPolicyClientProxy::OnHeadTrackingEnabledChange(const bool& enabled)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -452,8 +450,8 @@ void AudioPolicyClientProxy::OnHeadTrackingEnabledChange(const bool &enabled)
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnHeadTrackingEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor>
-    &deviceDescriptor, const bool &enabled)
+void AudioPolicyClientProxy::OnHeadTrackingEnabledChangeForAnyDevice(
+    const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -462,7 +460,7 @@ void AudioPolicyClientProxy::OnHeadTrackingEnabledChangeForAnyDevice(const sptr<
         AUDIO_ERR_LOG("WriteInterfaceToken failed");
         return;
     }
-    
+
     data.WriteInt32(static_cast<int32_t>(AudioPolicyClientCode::ON_HEAD_TRACKING_ENABLED_CHANGE_FOR_ANY_DEVICE));
 
     if (hasSystemPermission_) {
@@ -479,7 +477,7 @@ void AudioPolicyClientProxy::OnHeadTrackingEnabledChangeForAnyDevice(const sptr<
     reply.ReadInt32();
 }
 
-void AudioPolicyClientProxy::OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent)
+void AudioPolicyClientProxy::OnAudioSessionDeactive(const AudioSessionDeactiveEvent& deactiveEvent)
 {
     MessageParcel data;
     MessageParcel reply;

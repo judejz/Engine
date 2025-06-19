@@ -77,7 +77,7 @@ double FrictionMotion::GetPosition(float offsetTime) const
 
 double FrictionMotion::GetVelocityByFinalPosition(double final, double threshold) const
 {
-    return  valueThreshold_ * threshold * signum_ - (final - initPosition_) * friction_;
+    return valueThreshold_ * threshold * signum_ - (final - initPosition_) * friction_;
 }
 
 double FrictionMotion::GetVelocity(float offsetTime) const
@@ -97,8 +97,7 @@ double FrictionMotion::GetCurrentVelocity()
 
 bool FrictionMotion::IsCompleted()
 {
-    return NearZero(GetCurrentVelocity(), velocityThreshold_) ||
-        NearEqual(finalPosition_, GetCurrentPosition(), 1.0);
+    return NearZero(GetCurrentVelocity(), velocityThreshold_) || NearEqual(finalPosition_, GetCurrentPosition(), 1.0);
 }
 
 double FrictionMotion::GetFinalPosition() const

@@ -51,11 +51,11 @@ public:
 #endif // OHOS_BUILD_ENABLE_SWITCH
     int32_t SubscribeSwitchEvent(SessionPtr sess, int32_t subscribeId);
     int32_t UnsubscribeSwitchEvent(SessionPtr sess, int32_t subscribeId);
-    void Dump(int32_t fd, const std::vector<std::string> &args);
+    void Dump(int32_t fd, const std::vector<std::string>& args);
+
 private:
     struct Subscriber {
-        Subscriber(int32_t id, SessionPtr sess)
-            : id_(id), sess_(sess), timerId_(-1) {}
+        Subscriber(int32_t id, SessionPtr sess) : id_(id), sess_(sess), timerId_(-1) {}
         int32_t id_ { -1 };
         SessionPtr sess_ { nullptr };
         int32_t timerId_ { -1 };
@@ -65,8 +65,7 @@ private:
 
 private:
     bool OnSubscribeSwitchEvent(std::shared_ptr<SwitchEvent> keyEvent);
-    void NotifySubscriber(std::shared_ptr<SwitchEvent> keyEvent,
-        const std::shared_ptr<Subscriber> &subscriber);
+    void NotifySubscriber(std::shared_ptr<SwitchEvent> keyEvent, const std::shared_ptr<Subscriber>& subscriber);
     void OnSessionDelete(SessionPtr sess);
     bool InitSessionDeleteCallback();
 

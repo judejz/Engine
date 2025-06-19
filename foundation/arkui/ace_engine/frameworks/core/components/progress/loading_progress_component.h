@@ -105,7 +105,7 @@ public:
 private:
     Dimension diameter_;
     double cometTailLen_ = COMET_TAIL_LEN; // Degrees.
-    double moveRatio_ = MOVE_RATIO; // The Ratio to the Ring diameter.
+    double moveRatio_ = MOVE_RATIO;        // The Ratio to the Ring diameter.
     Dimension ringRadius_ = RING_RADIUS;
     Dimension orbitRadius_ = ORBIT_RADIUS;
     Color progressColor_ = PROGRESS_COLOR;

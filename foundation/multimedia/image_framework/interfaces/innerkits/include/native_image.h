@@ -43,10 +43,10 @@ public:
     NativeImage(sptr<SurfaceBuffer> buffer, std::shared_ptr<IBufferProcessor> releaser);
     NativeImage(sptr<SurfaceBuffer> buffer, std::shared_ptr<IBufferProcessor> releaser, int64_t timestamp);
     ~NativeImage() = default;
-    int32_t GetSize(int32_t &width, int32_t &height);
-    int32_t GetDataSize(uint64_t &size);
-    int32_t GetFormat(int32_t &format);
-    int32_t GetTimestamp(int64_t &timestamp);
+    int32_t GetSize(int32_t& width, int32_t& height);
+    int32_t GetDataSize(uint64_t& size);
+    int32_t GetFormat(int32_t& format);
+    int32_t GetTimestamp(int64_t& timestamp);
     NativeComponent* GetComponent(int32_t type);
     std::map<int32_t, std::unique_ptr<NativeComponent>>& GetComponents()
     {
@@ -66,6 +66,7 @@ public:
     {
         return id_;
     }
+
 private:
     NativeComponent* CreateComponent(int32_t type, size_t size, int32_t row, int32_t pixel, uint8_t* vir);
     NativeComponent* CreateCombineComponent(int32_t type);

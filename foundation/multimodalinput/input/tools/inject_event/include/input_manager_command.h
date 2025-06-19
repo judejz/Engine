@@ -26,12 +26,13 @@ class InputManagerCommand {
 public:
     InputManagerCommand() = default;
     DISALLOW_COPY_AND_MOVE(InputManagerCommand);
-    int32_t ParseCommand(int32_t argc, char *argv[]);
+    int32_t ParseCommand(int32_t argc, char* argv[]);
     int32_t ConnectService();
     void ShowUsage();
+
 private:
     void InitializeMouseDeathStub();
-    void SleepAndUpdateTime(int64_t &currentTimeMs);
+    void SleepAndUpdateTime(int64_t& currentTimeMs);
     void PrintMouseUsage();
     void PrintKeyboardUsage();
     void PrintTouchUsage();
@@ -39,9 +40,9 @@ private:
     bool IsCoordinateInvalid(int32_t firstDownX, int32_t firstDownY, int32_t secondDownX, int32_t secondDownY);
     int32_t SingleKnuckleClickEvent(int32_t downX, int32_t downY);
     int32_t DoubleKnuckleClickEvent(int32_t downX, int32_t downY);
-    int32_t KnuckleGestureInputProcess(int32_t argc, char *argv[], int32_t c, int32_t optionIndex);
-    int32_t SingleKnuckleGestureProcesser(int32_t argc, char *argv[]);
-    int32_t DoubleKnuckleGestureProcesser(int32_t argc, char *argv[]);
+    int32_t KnuckleGestureInputProcess(int32_t argc, char* argv[], int32_t c, int32_t optionIndex);
+    int32_t SingleKnuckleGestureProcesser(int32_t argc, char* argv[]);
+    int32_t DoubleKnuckleGestureProcesser(int32_t argc, char* argv[]);
     int32_t NextPos(int64_t begTimeMs, int64_t curtTimeMs, int32_t totalTimeMs, int32_t begPos, int32_t endPos);
 };
 } // namespace MMI

@@ -54,15 +54,10 @@ public:
         if (filter.IsFastFilter()) {
             return;
         }
-        std::unordered_map<Axis, std::string> directionMap = {
-            { Axis::VERTICAL, "ScrollBarDirection.Vertical" },
-            { Axis::HORIZONTAL, "ScrollBarDirection.Horizontal" }
-            };
-        std::unordered_map<DisplayMode, std::string> stateMap = {
-            { DisplayMode::OFF, "BarState.Off" },
-            { DisplayMode::AUTO, "BarState.Auto" },
-            { DisplayMode::ON, "BarState.On" }
-            };
+        std::unordered_map<Axis, std::string> directionMap = { { Axis::VERTICAL, "ScrollBarDirection.Vertical" },
+            { Axis::HORIZONTAL, "ScrollBarDirection.Horizontal" } };
+        std::unordered_map<DisplayMode, std::string> stateMap = { { DisplayMode::OFF, "BarState.Off" },
+            { DisplayMode::AUTO, "BarState.Auto" }, { DisplayMode::ON, "BarState.On" } };
         json->PutExtAttr("direction", directionMap[GetAxisValue(Axis::VERTICAL)].c_str(), filter);
         json->PutExtAttr("state", stateMap[GetDisplayModeValue(DisplayMode::AUTO)].c_str(), filter);
     }

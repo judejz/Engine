@@ -33,15 +33,15 @@ const uint32_t MILLISECOND = 1000;
 const uint32_t DEFAULT_FRAMELENGTH = 20;
 const uint32_t DEFAULT_SAMPLE_RATE = 48000;
 const uint32_t DEFAULT_DATAFORMAT = 16;
-const uint32_t DEFAULT_REF_NUM = 0;  // if sceneType is voip, refNum is 8
+const uint32_t DEFAULT_REF_NUM = 0; // if sceneType is voip, refNum is 8
 const uint32_t DEFAULT_MIC_NUM = 4;
 const uint32_t DEFAULT_OUT_NUM = 4;
 
-AudioEnhanceChain::AudioEnhanceChain(const std::string &scene, const std::string &mode)
+AudioEnhanceChain::AudioEnhanceChain(const std::string& scene, const std::string& mode)
 {
     sceneType_ = scene;
     enhanceMode_ = mode;
-    
+
     InitAudioEnhanceChain();
 }
 
@@ -51,14 +51,14 @@ void AudioEnhanceChain::InitAudioEnhanceChain()
     enhanceLibHandles_.clear();
     standByEnhanceHandles_.clear();
 
-    algoSupportedConfig_ = {DEFAULT_FRAMELENGTH, DEFAULT_SAMPLE_RATE, DEFAULT_DATAFORMAT, DEFAULT_MIC_NUM,
-        DEFAULT_REF_NUM, DEFAULT_OUT_NUM};
+    algoSupportedConfig_ = { DEFAULT_FRAMELENGTH, DEFAULT_SAMPLE_RATE, DEFAULT_DATAFORMAT, DEFAULT_MIC_NUM,
+        DEFAULT_REF_NUM, DEFAULT_OUT_NUM };
 
     uint32_t batchLen = algoSupportedConfig_.refNum + algoSupportedConfig_.micNum;
     uint32_t bitDepth = algoSupportedConfig_.dataFormat / BITLENGTH;
-    uint32_t byteLenPerFrame = algoSupportedConfig_.frameLength * (algoSupportedConfig_.sampleRate / MILLISECOND)
-        * bitDepth;
-    algoAttr_ = {bitDepth, batchLen, byteLenPerFrame};
+    uint32_t byteLenPerFrame =
+        algoSupportedConfig_.frameLength * (algoSupportedConfig_.sampleRate / MILLISECOND) * bitDepth;
+    algoAttr_ = { bitDepth, batchLen, byteLenPerFrame };
 }
 
 AudioEnhanceChain::~AudioEnhanceChain()
@@ -84,14 +84,14 @@ void AudioEnhanceChain::ReleaseEnhanceChain()
     enhanceLibHandles_.clear();
 }
 
-void AudioEnhanceChain::AddEnhanceHandle(AudioEffectHandle handle, AudioEffectLibrary *libHandle)
+void AudioEnhanceChain::AddEnhanceHandle(AudioEffectHandle handle, AudioEffectLibrary* libHandle)
 {
     std::lock_guard<std::mutex> lock(chainMutex_);
     int32_t ret = 0;
     AudioEffectTransInfo cmdInfo = {};
     AudioEffectTransInfo replyInfo = {};
 
-    cmdInfo.data = static_cast<void *>(&algoSupportedConfig_);
+    cmdInfo.data = static_cast<void*>(&algoSupportedConfig_);
     cmdInfo.size = sizeof(algoSupportedConfig_);
 
     ret = (*handle)->command(handle, EFFECT_CMD_INIT, &cmdInfo, &replyInfo);
@@ -109,7 +109,7 @@ bool AudioEnhanceChain::IsEmptyEnhanceHandles()
     return standByEnhanceHandles_.size() == 0;
 }
 
-void AudioEnhanceChain::GetAlgoConfig(AudioBufferConfig &algoConfig)
+void AudioEnhanceChain::GetAlgoConfig(AudioBufferConfig& algoConfig)
 {
     algoConfig.samplingRate = algoSupportedConfig_.sampleRate;
     algoConfig.channels = algoSupportedConfig_.micNum;

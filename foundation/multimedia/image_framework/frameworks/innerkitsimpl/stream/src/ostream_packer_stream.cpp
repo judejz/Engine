@@ -27,15 +27,15 @@
 namespace OHOS {
 namespace Media {
 
-OstreamPackerStream::OstreamPackerStream(std::ostream &outputStream) : outputStream_(&outputStream) {}
+OstreamPackerStream::OstreamPackerStream(std::ostream& outputStream) : outputStream_(&outputStream) {}
 
-bool OstreamPackerStream::Write(const uint8_t *buffer, uint32_t size)
+bool OstreamPackerStream::Write(const uint8_t* buffer, uint32_t size)
 {
     if ((buffer == nullptr) || (size == 0)) {
         IMAGE_LOGE("input parameter invalid.");
         return false;
     }
-    outputStream_->write(reinterpret_cast<const char *>(buffer), size);
+    outputStream_->write(reinterpret_cast<const char*>(buffer), size);
     return true;
 }
 

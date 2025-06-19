@@ -30,22 +30,22 @@ public:
     ~DashSegListNode() override;
 
     void ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement) override;
-    void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
-    void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
-    void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
-    void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
-    void GetAttr(const std::string &attrName, double &dAttrVal) override;
+    void GetAttr(const std::string& attrName, std::string& sAttrVal) override;
+    void GetAttr(const std::string& attrName, uint32_t& uiAttrVal) override;
+    void GetAttr(const std::string& attrName, int32_t& iAttrVal) override;
+    void GetAttr(const std::string& attrName, uint64_t& ullAttrVal) override;
+    void GetAttr(const std::string& attrName, double& dAttrVal) override;
 
 private:
     static constexpr int32_t DASH_SEG_LIST_ATTR_NUM = 4;
-    static constexpr const char *segListAttrs_[DASH_SEG_LIST_ATTR_NUM] = {"media", "mediaRange", "index",
-                                                                          "indexRange"};
+    static constexpr const char* segListAttrs_[DASH_SEG_LIST_ATTR_NUM] = { "media", "mediaRange", "index",
+        "indexRange" };
 
     NodeAttr segListAttr_[DASH_SEG_LIST_ATTR_NUM];
-    IDashMpdNode *multySegBaseNode_{nullptr};
+    IDashMpdNode* multySegBaseNode_ { nullptr };
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_SEG_LIST_NODE_H

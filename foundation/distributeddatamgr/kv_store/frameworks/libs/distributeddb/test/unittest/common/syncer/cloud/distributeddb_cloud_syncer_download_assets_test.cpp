@@ -57,25 +57,26 @@ const string COL_ASSETS = "assets";
 const string COL_AGE = "age";
 const int64_t SYNC_WAIT_TIME = 600;
 const int64_t COMPENSATED_SYNC_WAIT_TIME = 5;
-const std::vector<Field> CLOUD_FIELDS = {{COL_ID, TYPE_INDEX<int64_t>, true}, {COL_NAME, TYPE_INDEX<std::string>},
-    {COL_HEIGHT, TYPE_INDEX<double>}, {COL_ASSET, TYPE_INDEX<Asset>}, {COL_ASSETS, TYPE_INDEX<Assets>},
-    {COL_AGE, TYPE_INDEX<int64_t>}};
-const std::vector<Field> NO_PRIMARY_FIELDS = {{COL_ID, TYPE_INDEX<int64_t>}, {COL_NAME, TYPE_INDEX<std::string>},
-    {COL_HEIGHT, TYPE_INDEX<double>}, {COL_ASSET, TYPE_INDEX<Asset>}, {COL_ASSETS, TYPE_INDEX<Assets>},
-    {COL_AGE, TYPE_INDEX<int64_t>}};
-const std::vector<Field> COMPOUND_PRIMARY_FIELDS = {{COL_ID, TYPE_INDEX<int64_t>, true},
-    {COL_NAME, TYPE_INDEX<std::string>}, {COL_HEIGHT, TYPE_INDEX<double>}, {COL_ASSET, TYPE_INDEX<Asset>},
-    {COL_ASSETS, TYPE_INDEX<Assets>}, {COL_AGE, TYPE_INDEX<int64_t>, true}};
+const std::vector<Field> CLOUD_FIELDS = { { COL_ID, TYPE_INDEX<int64_t>, true }, { COL_NAME, TYPE_INDEX<std::string> },
+    { COL_HEIGHT, TYPE_INDEX<double> }, { COL_ASSET, TYPE_INDEX<Asset> }, { COL_ASSETS, TYPE_INDEX<Assets> },
+    { COL_AGE, TYPE_INDEX<int64_t> } };
+const std::vector<Field> NO_PRIMARY_FIELDS = { { COL_ID, TYPE_INDEX<int64_t> }, { COL_NAME, TYPE_INDEX<std::string> },
+    { COL_HEIGHT, TYPE_INDEX<double> }, { COL_ASSET, TYPE_INDEX<Asset> }, { COL_ASSETS, TYPE_INDEX<Assets> },
+    { COL_AGE, TYPE_INDEX<int64_t> } };
+const std::vector<Field> COMPOUND_PRIMARY_FIELDS = { { COL_ID, TYPE_INDEX<int64_t>, true },
+    { COL_NAME, TYPE_INDEX<std::string> }, { COL_HEIGHT, TYPE_INDEX<double> }, { COL_ASSET, TYPE_INDEX<Asset> },
+    { COL_ASSETS, TYPE_INDEX<Assets> }, { COL_AGE, TYPE_INDEX<int64_t>, true } };
 const string CREATE_SINGLE_PRIMARY_KEY_TABLE = "CREATE TABLE IF NOT EXISTS " + ASSETS_TABLE_NAME + "(" + COL_ID +
-    " INTEGER PRIMARY KEY," + COL_NAME + " TEXT ," + COL_HEIGHT + " REAL ," + COL_ASSET + " ASSET," +
-    COL_ASSETS + " ASSETS," + COL_AGE + " INT);";
+                                               " INTEGER PRIMARY KEY," + COL_NAME + " TEXT ," + COL_HEIGHT + " REAL ," +
+                                               COL_ASSET + " ASSET," + COL_ASSETS + " ASSETS," + COL_AGE + " INT);";
 const string CREATE_NO_PRIMARY_KEY_TABLE = "CREATE TABLE IF NOT EXISTS " + NO_PRIMARY_TABLE + "(" + COL_ID +
-    " INTEGER," + COL_NAME + " TEXT ," + COL_HEIGHT + " REAL ," + COL_ASSET + " ASSET," + COL_ASSETS +
-    " ASSETS," + COL_AGE + " INT);";
+                                           " INTEGER," + COL_NAME + " TEXT ," + COL_HEIGHT + " REAL ," + COL_ASSET +
+                                           " ASSET," + COL_ASSETS + " ASSETS," + COL_AGE + " INT);";
 const string CREATE_COMPOUND_PRIMARY_KEY_TABLE = "CREATE TABLE IF NOT EXISTS " + COMPOUND_PRIMARY_TABLE + "(" + COL_ID +
-    " INTEGER," + COL_NAME + " TEXT ," + COL_HEIGHT + " REAL ," + COL_ASSET + " ASSET," + COL_ASSETS + " ASSETS," +
-    COL_AGE + " INT, PRIMARY KEY (id, age));";
-const Asset ASSET_COPY = {.version = 1,
+                                                 " INTEGER," + COL_NAME + " TEXT ," + COL_HEIGHT + " REAL ," +
+                                                 COL_ASSET + " ASSET," + COL_ASSETS + " ASSETS," + COL_AGE +
+                                                 " INT, PRIMARY KEY (id, age));";
+const Asset ASSET_COPY = { .version = 1,
     .name = "Phone",
     .assetId = "0",
     .subpath = "/local/sync",
@@ -83,8 +84,8 @@ const Asset ASSET_COPY = {.version = 1,
     .modifyTime = "123456",
     .createTime = "",
     .size = "256",
-    .hash = "ASE"};
-const Asset ASSET_COPY2 = {.version = 1,
+    .hash = "ASE" };
+const Asset ASSET_COPY2 = { .version = 1,
     .name = "Phone_copy_2",
     .assetId = "0",
     .subpath = "/local/sync",
@@ -92,29 +93,29 @@ const Asset ASSET_COPY2 = {.version = 1,
     .modifyTime = "123456",
     .createTime = "",
     .size = "256",
-    .hash = "ASE"};
+    .hash = "ASE" };
 const Assets ASSETS_COPY1 = { ASSET_COPY, ASSET_COPY2 };
-const std::string QUERY_CONSISTENT_SQL = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
-    " where flag&0x20=0;";
-const std::string QUERY_COMPENSATED_SQL = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
-    " where flag&0x10!=0;";
+const std::string QUERY_CONSISTENT_SQL =
+    "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " where flag&0x20=0;";
+const std::string QUERY_COMPENSATED_SQL =
+    "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " where flag&0x10!=0;";
 
 string g_storePath;
 string g_testDir;
-RelationalStoreObserverUnitTest *g_observer = nullptr;
+RelationalStoreObserverUnitTest* g_observer = nullptr;
 DistributedDB::RelationalStoreManager g_mgr(APP_ID, USER_ID);
-RelationalStoreDelegate *g_delegate = nullptr;
+RelationalStoreDelegate* g_delegate = nullptr;
 std::shared_ptr<VirtualCloudDb> g_virtualCloudDb;
 std::shared_ptr<VirtualAssetLoader> g_virtualAssetLoader;
 std::shared_ptr<VirtualCloudDataTranslate> g_virtualCloudDataTranslate;
 SyncProcess g_syncProcess;
 std::condition_variable g_processCondition;
 std::mutex g_processMutex;
-IRelationalStore *g_store = nullptr;
-ICloudSyncStorageHook *g_cloudStoreHook = nullptr;
-using CloudSyncStatusCallback = std::function<void(const std::map<std::string, SyncProcess> &onProcess)>;
+IRelationalStore* g_store = nullptr;
+ICloudSyncStorageHook* g_cloudStoreHook = nullptr;
+using CloudSyncStatusCallback = std::function<void(const std::map<std::string, SyncProcess>& onProcess)>;
 
-void InitDatabase(sqlite3 *&db)
+void InitDatabase(sqlite3*& db)
 {
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, CREATE_SINGLE_PRIMARY_KEY_TABLE), SQLITE_OK);
@@ -122,21 +123,24 @@ void InitDatabase(sqlite3 *&db)
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, CREATE_COMPOUND_PRIMARY_KEY_TABLE), SQLITE_OK);
 }
 
-void GetCloudDbSchema(DataBaseSchema &dataBaseSchema)
+void GetCloudDbSchema(DataBaseSchema& dataBaseSchema)
 {
-    TableSchema assetsTableSchema = {.name = ASSETS_TABLE_NAME, .sharedTableName = ASSETS_TABLE_NAME_SHARED,
-                                     .fields = CLOUD_FIELDS};
+    TableSchema assetsTableSchema = {
+        .name = ASSETS_TABLE_NAME, .sharedTableName = ASSETS_TABLE_NAME_SHARED, .fields = CLOUD_FIELDS
+    };
     dataBaseSchema.tables.push_back(assetsTableSchema);
-    assetsTableSchema = {.name = NO_PRIMARY_TABLE, .sharedTableName = NO_PRIMARY_TABLE_SHARED,
-                         .fields = NO_PRIMARY_FIELDS};
+    assetsTableSchema = {
+        .name = NO_PRIMARY_TABLE, .sharedTableName = NO_PRIMARY_TABLE_SHARED, .fields = NO_PRIMARY_FIELDS
+    };
     dataBaseSchema.tables.push_back(assetsTableSchema);
-    assetsTableSchema = {.name = COMPOUND_PRIMARY_TABLE, .sharedTableName = COMPOUND_PRIMARY_TABLE_SHARED,
-                         .fields = COMPOUND_PRIMARY_FIELDS};
+    assetsTableSchema = { .name = COMPOUND_PRIMARY_TABLE,
+        .sharedTableName = COMPOUND_PRIMARY_TABLE_SHARED,
+        .fields = COMPOUND_PRIMARY_FIELDS };
     dataBaseSchema.tables.push_back(assetsTableSchema);
 }
 
 void GenerateDataRecords(
-    int64_t begin, int64_t count, int64_t gidStart, std::vector<VBucket> &record, std::vector<VBucket> &extend)
+    int64_t begin, int64_t count, int64_t gidStart, std::vector<VBucket>& record, std::vector<VBucket>& extend)
 {
     for (int64_t i = begin; i < begin + count; i++) {
         Assets assets;
@@ -163,7 +167,7 @@ void GenerateDataRecords(
     }
 }
 
-void InsertLocalData(sqlite3 *&db, int64_t begin, int64_t count, const std::string &tableName, bool isAssetNull = true)
+void InsertLocalData(sqlite3*& db, int64_t begin, int64_t count, const std::string& tableName, bool isAssetNull = true)
 {
     int errCode;
     std::vector<VBucket> record;
@@ -171,33 +175,33 @@ void InsertLocalData(sqlite3 *&db, int64_t begin, int64_t count, const std::stri
     GenerateDataRecords(begin, count, 0, record, extend);
     const string sql = "insert or replace into " + tableName + " values (?,?,?,?,?,?);";
     for (VBucket vBucket : record) {
-        sqlite3_stmt *stmt = nullptr;
+        sqlite3_stmt* stmt = nullptr;
         ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
         ASSERT_EQ(SQLiteUtils::BindInt64ToStatement(stmt, 1, std::get<int64_t>(vBucket[COL_ID])), E_OK); // 1 is id
         ASSERT_EQ(SQLiteUtils::BindTextToStatement(stmt, 2, std::get<string>(vBucket[COL_NAME])), E_OK); // 2 is name
-        ASSERT_EQ(SQLiteUtils::MapSQLiteErrno(
-            sqlite3_bind_double(stmt, 3, std::get<double>(vBucket[COL_HEIGHT]))), E_OK); // 3 is height
+        ASSERT_EQ(SQLiteUtils::MapSQLiteErrno(sqlite3_bind_double(stmt, 3, std::get<double>(vBucket[COL_HEIGHT]))),
+            E_OK); // 3 is height
         if (isAssetNull) {
             ASSERT_EQ(sqlite3_bind_null(stmt, 4), SQLITE_OK); // 4 is asset
         } else {
             std::vector<uint8_t> assetBlob = g_virtualCloudDataTranslate->AssetToBlob(ASSET_COPY);
             ASSERT_EQ(SQLiteUtils::BindBlobToStatement(stmt, 4, assetBlob, false), E_OK); // 4 is asset
         }
-        std::vector<uint8_t> assetsBlob = g_virtualCloudDataTranslate->AssetsToBlob(
-            std::get<Assets>(vBucket[COL_ASSETS]));
-        ASSERT_EQ(SQLiteUtils::BindBlobToStatement(stmt, 5, assetsBlob, false), E_OK); // 5 is assets
+        std::vector<uint8_t> assetsBlob =
+            g_virtualCloudDataTranslate->AssetsToBlob(std::get<Assets>(vBucket[COL_ASSETS]));
+        ASSERT_EQ(SQLiteUtils::BindBlobToStatement(stmt, 5, assetsBlob, false), E_OK);                    // 5 is assets
         ASSERT_EQ(SQLiteUtils::BindInt64ToStatement(stmt, 6, std::get<int64_t>(vBucket[COL_AGE])), E_OK); // 6 is age
         EXPECT_EQ(SQLiteUtils::StepWithRetry(stmt), SQLiteUtils::MapSQLiteErrno(SQLITE_DONE));
         SQLiteUtils::ResetStatement(stmt, true, errCode);
     }
 }
 
-void UpdateLocalData(sqlite3 *&db, const std::string &tableName, const Assets &assets)
+void UpdateLocalData(sqlite3*& db, const std::string& tableName, const Assets& assets)
 {
     int errCode;
     std::vector<uint8_t> assetBlob;
     const string sql = "update " + tableName + " set assets=?;";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     assetBlob = g_virtualCloudDataTranslate->AssetsToBlob(assets);
     ASSERT_EQ(SQLiteUtils::BindBlobToStatement(stmt, 1, assetBlob, false), E_OK);
@@ -205,7 +209,7 @@ void UpdateLocalData(sqlite3 *&db, const std::string &tableName, const Assets &a
     SQLiteUtils::ResetStatement(stmt, true, errCode);
 }
 
-void DeleteLocalRecord(sqlite3 *&db, int64_t begin, int64_t count, const std::string &tableName)
+void DeleteLocalRecord(sqlite3*& db, int64_t begin, int64_t count, const std::string& tableName)
 {
     ASSERT_NE(db, nullptr);
     for (int64_t i = begin; i < begin + count; i++) {
@@ -214,7 +218,7 @@ void DeleteLocalRecord(sqlite3 *&db, int64_t begin, int64_t count, const std::st
     }
 }
 
-void DeleteCloudDBData(int64_t begin, int64_t count, const std::string &tableName)
+void DeleteCloudDBData(int64_t begin, int64_t count, const std::string& tableName)
 {
     for (int64_t i = begin; i < begin + count; i++) {
         VBucket idMap;
@@ -223,23 +227,23 @@ void DeleteCloudDBData(int64_t begin, int64_t count, const std::string &tableNam
     }
 }
 
-void UpdateCloudDBData(int64_t begin, int64_t count, int64_t gidStart, int64_t versionStart,
-    const std::string &tableName)
+void UpdateCloudDBData(
+    int64_t begin, int64_t count, int64_t gidStart, int64_t versionStart, const std::string& tableName)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
     std::vector<VBucket> record;
     std::vector<VBucket> extend;
     GenerateDataRecords(begin, count, gidStart, record, extend);
-    for (auto &entry: extend) {
+    for (auto& entry : extend) {
         entry[CloudDbConstant::VERSION_FIELD] = std::to_string(versionStart++);
     }
     ASSERT_EQ(g_virtualCloudDb->BatchUpdate(tableName, std::move(record), extend), DBStatus::OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
 }
 
-int QueryStatusCallback(void *data, int count, char **colValue, char **colName)
+int QueryStatusCallback(void* data, int count, char** colValue, char** colName)
 {
-    auto status = static_cast<std::vector<int64_t> *>(data);
+    auto status = static_cast<std::vector<int64_t>*>(data);
     for (int i = 0; i < count; i++) {
         const int decimal = 10;
         status->push_back(strtol(colValue[0], nullptr, decimal));
@@ -247,15 +251,14 @@ int QueryStatusCallback(void *data, int count, char **colValue, char **colName)
     return 0;
 }
 
-void CheckLockStatus(sqlite3 *db, int startId, int endId, LockStatus lockStatus)
+void CheckLockStatus(sqlite3* db, int startId, int endId, LockStatus lockStatus)
 {
     std::string logName = DBCommon::GetLogTableName(ASSETS_TABLE_NAME);
     std::string sql = "select status from " + logName + " where data_key >=" + std::to_string(startId) +
-        " and data_key <=" +  std::to_string(endId) + ";";
+                      " and data_key <=" + std::to_string(endId) + ";";
     std::vector<int64_t> status;
-    char *str = NULL;
-    EXPECT_EQ(sqlite3_exec(db, sql.c_str(), QueryStatusCallback, static_cast<void *>(&status), &str),
-        SQLITE_OK);
+    char* str = NULL;
+    EXPECT_EQ(sqlite3_exec(db, sql.c_str(), QueryStatusCallback, static_cast<void*>(&status), &str), SQLITE_OK);
     ASSERT_EQ(static_cast<size_t>(endId - startId + 1), status.size());
 
     for (auto stat : status) {
@@ -263,20 +266,20 @@ void CheckLockStatus(sqlite3 *db, int startId, int endId, LockStatus lockStatus)
     }
 }
 
-void InsertCloudDBData(int64_t begin, int64_t count, int64_t gidStart, const std::string &tableName)
+void InsertCloudDBData(int64_t begin, int64_t count, int64_t gidStart, const std::string& tableName)
 {
     std::vector<VBucket> record;
     std::vector<VBucket> extend;
     GenerateDataRecords(begin, count, gidStart, record, extend);
     if (tableName == ASSETS_TABLE_NAME_SHARED) {
-        for (auto &vBucket: record) {
+        for (auto& vBucket : record) {
             vBucket.insert_or_assign(CloudDbConstant::CLOUD_OWNER, std::string("cloudA"));
         }
     }
     ASSERT_EQ(g_virtualCloudDb->BatchInsertWithGid(tableName, std::move(record), extend), DBStatus::OK);
 }
 
-void WaitForSyncFinish(SyncProcess &syncProcess, const int64_t &waitTime)
+void WaitForSyncFinish(SyncProcess& syncProcess, const int64_t& waitTime)
 {
     std::unique_lock<std::mutex> lock(g_processMutex);
     bool result = g_processCondition.wait_for(
@@ -285,12 +288,12 @@ void WaitForSyncFinish(SyncProcess &syncProcess, const int64_t &waitTime)
     LOGD("-------------------sync end--------------");
 }
 
-void CallSync(const std::vector<std::string> &tableNames, SyncMode mode, DBStatus dbStatus, DBStatus errCode = OK)
+void CallSync(const std::vector<std::string>& tableNames, SyncMode mode, DBStatus dbStatus, DBStatus errCode = OK)
 {
     g_syncProcess = {};
     Query query = Query::Select().FromTable(tableNames);
     std::vector<SyncProcess> expectProcess;
-    CloudSyncStatusCallback callback = [&errCode](const std::map<std::string, SyncProcess> &process) {
+    CloudSyncStatusCallback callback = [&errCode](const std::map<std::string, SyncProcess>& process) {
         ASSERT_EQ(process.begin()->first, DEVICE_CLOUD);
         g_syncProcess = std::move(process.begin()->second);
         if (g_syncProcess.process == FINISHED) {
@@ -299,7 +302,7 @@ void CallSync(const std::vector<std::string> &tableNames, SyncMode mode, DBStatu
         }
     };
     CloudSyncOption option;
-    option.devices = {DEVICE_CLOUD};
+    option.devices = { DEVICE_CLOUD };
     option.mode = mode;
     option.query = query;
     option.waitTime = SYNC_WAIT_TIME;
@@ -311,10 +314,10 @@ void CallSync(const std::vector<std::string> &tableNames, SyncMode mode, DBStatu
     }
 }
 
-void CheckDownloadForTest001(int index, map<std::string, Assets> &assets)
+void CheckDownloadForTest001(int index, map<std::string, Assets>& assets)
 {
-    for (auto &item : assets) {
-        for (auto &asset : item.second) {
+    for (auto& item : assets) {
+        for (auto& asset : item.second) {
             EXPECT_EQ(AssetOperationUtils::EraseBitMask(asset.status), static_cast<uint32_t>(AssetStatus::DOWNLOADING));
             if (index < 4) { // 1-4 is inserted
                 EXPECT_EQ(asset.flag, static_cast<uint32_t>(AssetOpType::INSERT));
@@ -325,10 +328,10 @@ void CheckDownloadForTest001(int index, map<std::string, Assets> &assets)
     }
 }
 
-void CheckDownloadFailedForTest002(sqlite3 *&db)
+void CheckDownloadFailedForTest002(sqlite3*& db)
 {
     std::string sql = "SELECT assets from " + ASSETS_TABLE_NAME;
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
         ASSERT_EQ(sqlite3_column_type(stmt, 0), SQLITE_BLOB);
@@ -348,7 +351,7 @@ void CheckDownloadFailedForTest002(sqlite3 *&db)
     SQLiteUtils::ResetStatement(stmt, true, errCode);
 }
 
-void UpdateAssetsForLocal(sqlite3 *&db, int id, uint32_t status)
+void UpdateAssetsForLocal(sqlite3*& db, int id, uint32_t status)
 {
     Assets assets;
     Asset asset = ASSET_COPY;
@@ -360,7 +363,7 @@ void UpdateAssetsForLocal(sqlite3 *&db, int id, uint32_t status)
     int errCode;
     std::vector<uint8_t> assetBlob;
     const string sql = "update " + ASSETS_TABLE_NAME + " set assets=? where id = " + std::to_string(id);
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     assetBlob = g_virtualCloudDataTranslate->AssetsToBlob(assets);
     ASSERT_EQ(SQLiteUtils::BindBlobToStatement(stmt, 1, assetBlob, false), E_OK);
@@ -368,20 +371,20 @@ void UpdateAssetsForLocal(sqlite3 *&db, int id, uint32_t status)
     SQLiteUtils::ResetStatement(stmt, true, errCode);
 }
 
-void CheckConsistentCount(sqlite3 *db, int64_t expectCount)
+void CheckConsistentCount(sqlite3* db, int64_t expectCount)
 {
-    std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
-    " where flag&0x20=0;";
+    std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " where flag&0x20=0;";
     EXPECT_EQ(sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(expectCount), nullptr), SQLITE_OK);
+                  reinterpret_cast<void*>(expectCount), nullptr),
+        SQLITE_OK);
 }
 
-void CheckCompensatedCount(sqlite3 *db, int64_t expectCount)
+void CheckCompensatedCount(sqlite3* db, int64_t expectCount)
 {
-    std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
-    " where flag&0x10!=0;";
+    std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " where flag&0x10!=0;";
     EXPECT_EQ(sqlite3_exec(db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(expectCount), nullptr), SQLITE_OK);
+                  reinterpret_cast<void*>(expectCount), nullptr),
+        SQLITE_OK);
 }
 
 void CloseDb()
@@ -402,12 +405,12 @@ public:
     void TearDown();
 
 protected:
-    void CheckLocaLAssets(const std::string &tableName, const std::string &expectAssetId,
-        const std::set<int> &failIndex);
-    void CheckLocalAssetIsEmpty(const std::string &tableName);
-    void CheckCursorData(const std::string &tableName, int begin);
-    void WaitForSync(int &syncCount);
-    const RelationalSyncAbleStorage *GetRelationalStore();
+    void CheckLocaLAssets(
+        const std::string& tableName, const std::string& expectAssetId, const std::set<int>& failIndex);
+    void CheckLocalAssetIsEmpty(const std::string& tableName);
+    void CheckCursorData(const std::string& tableName, int begin);
+    void WaitForSync(int& syncCount);
+    const RelationalSyncAbleStorage* GetRelationalStore();
     void InitDataStatusTest(bool needDownload);
     void DataStatusTest001(bool needDownload);
     void DataStatusTest003();
@@ -415,7 +418,7 @@ protected:
     void DataStatusTest005();
     void DataStatusTest006();
     void DataStatusTest007();
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
 };
 
 void DistributedDBCloudSyncerDownloadAssetsTest::SetUpTestCase(void)
@@ -442,7 +445,7 @@ void DistributedDBCloudSyncerDownloadAssetsTest::SetUp(void)
     g_observer = new (std::nothrow) RelationalStoreObserverUnitTest();
     ASSERT_NE(g_observer, nullptr);
     ASSERT_EQ(
-        g_mgr.OpenStore(g_storePath, STORE_ID, RelationalStoreDelegate::Option{.observer = g_observer}, g_delegate),
+        g_mgr.OpenStore(g_storePath, STORE_ID, RelationalStoreDelegate::Option { .observer = g_observer }, g_delegate),
         DBStatus::OK);
     ASSERT_NE(g_delegate, nullptr);
     ASSERT_EQ(g_delegate->CreateDistributedTable(ASSETS_TABLE_NAME, CLOUD_COOPERATION), DBStatus::OK);
@@ -456,7 +459,7 @@ void DistributedDBCloudSyncerDownloadAssetsTest::SetUp(void)
     DataBaseSchema dataBaseSchema;
     GetCloudDbSchema(dataBaseSchema);
     ASSERT_EQ(g_delegate->SetCloudDbSchema(dataBaseSchema), DBStatus::OK);
-    g_cloudStoreHook = (ICloudSyncStorageHook *) GetRelationalStore();
+    g_cloudStoreHook = (ICloudSyncStorageHook*)GetRelationalStore();
     ASSERT_NE(g_cloudStoreHook, nullptr);
 }
 
@@ -471,11 +474,11 @@ void DistributedDBCloudSyncerDownloadAssetsTest::TearDown(void)
     }
 }
 
-void DistributedDBCloudSyncerDownloadAssetsTest::CheckLocaLAssets(const std::string &tableName,
-    const std::string &expectAssetId, const std::set<int> &failIndex)
+void DistributedDBCloudSyncerDownloadAssetsTest::CheckLocaLAssets(
+    const std::string& tableName, const std::string& expectAssetId, const std::set<int>& failIndex)
 {
     std::string sql = "SELECT assets FROM " + tableName + ";";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     int index = 0;
     while (SQLiteUtils::StepWithRetry(stmt) != SQLiteUtils::MapSQLiteErrno(SQLITE_DONE)) {
@@ -483,7 +486,7 @@ void DistributedDBCloudSyncerDownloadAssetsTest::CheckLocaLAssets(const std::str
         Type cloudValue;
         ASSERT_EQ(SQLiteRelationalUtils::GetCloudValueByType(stmt, TYPE_INDEX<Assets>, 0, cloudValue), E_OK);
         Assets assets = g_virtualCloudDataTranslate->BlobToAssets(std::get<Bytes>(cloudValue));
-        for (const auto &asset : assets) {
+        for (const auto& asset : assets) {
             index++;
             if (failIndex.find(index) != failIndex.end()) {
                 EXPECT_EQ(asset.assetId, "0");
@@ -496,10 +499,10 @@ void DistributedDBCloudSyncerDownloadAssetsTest::CheckLocaLAssets(const std::str
     SQLiteUtils::ResetStatement(stmt, true, errCode);
 }
 
-void DistributedDBCloudSyncerDownloadAssetsTest::CheckLocalAssetIsEmpty(const std::string &tableName)
+void DistributedDBCloudSyncerDownloadAssetsTest::CheckLocalAssetIsEmpty(const std::string& tableName)
 {
     std::string sql = "SELECT asset FROM " + tableName + ";";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     while (SQLiteUtils::StepWithRetry(stmt) != SQLiteUtils::MapSQLiteErrno(SQLITE_DONE)) {
         ASSERT_EQ(sqlite3_column_type(stmt, 0), SQLITE_NULL);
@@ -508,11 +511,11 @@ void DistributedDBCloudSyncerDownloadAssetsTest::CheckLocalAssetIsEmpty(const st
     SQLiteUtils::ResetStatement(stmt, true, errCode);
 }
 
-void DistributedDBCloudSyncerDownloadAssetsTest::CheckCursorData(const std::string &tableName, int begin)
+void DistributedDBCloudSyncerDownloadAssetsTest::CheckCursorData(const std::string& tableName, int begin)
 {
     std::string logTableName = DBCommon::GetLogTableName(tableName);
     std::string sql = "SELECT cursor FROM " + logTableName + ";";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     while (SQLiteUtils::StepWithRetry(stmt) != SQLiteUtils::MapSQLiteErrno(SQLITE_DONE)) {
         ASSERT_EQ(sqlite3_column_type(stmt, 0), SQLITE_INTEGER);
@@ -525,7 +528,7 @@ void DistributedDBCloudSyncerDownloadAssetsTest::CheckCursorData(const std::stri
     SQLiteUtils::ResetStatement(stmt, true, errCode);
 }
 
-void DistributedDBCloudSyncerDownloadAssetsTest::WaitForSync(int &syncCount)
+void DistributedDBCloudSyncerDownloadAssetsTest::WaitForSync(int& syncCount)
 {
     std::unique_lock<std::mutex> lock(g_processMutex);
     bool result = g_processCondition.wait_for(lock, std::chrono::seconds(COMPENSATED_SYNC_WAIT_TIME),
@@ -542,7 +545,7 @@ const RelationalSyncAbleStorage* DistributedDBCloudSyncerDownloadAssetsTest::Get
     if (g_store == nullptr) {
         return nullptr;
     }
-    return static_cast<SQLiteRelationalStore *>(g_store)->GetStorageEngine();
+    return static_cast<SQLiteRelationalStore*>(g_store)->GetStorageEngine();
 }
 
 void DistributedDBCloudSyncerDownloadAssetsTest::InitDataStatusTest(bool needDownload)
@@ -576,19 +579,22 @@ void DistributedDBCloudSyncerDownloadAssetsTest::DataStatusTest001(bool needDown
     g_cloudStoreHook->SetSyncFinishHook([&count, cloudCount, this]() {
         count++;
         if (count == 1) {
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
+            std::string sql =
+                "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                " WHERE "
                 " (status = 3 and data_key in (2,3,12,13)) or (status = 1 and data_key in (11, 4)) or (status = 0)";
             CloudDBSyncUtilsTest::CheckCount(db, sql, cloudCount);
         }
         if (count == 2) { // 2 is compensated sync
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
-                " (status = 3 and data_key in (2,3,12,13)) or (status = 0)";
+            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                              " WHERE "
+                              " (status = 3 and data_key in (2,3,12,13)) or (status = 0)";
             CloudDBSyncUtilsTest::CheckCount(db, sql, cloudCount);
             g_processCondition.notify_one();
         }
     });
     InitDataStatusTest(needDownload);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     WaitForSync(count);
 }
 
@@ -598,19 +604,21 @@ void DistributedDBCloudSyncerDownloadAssetsTest::DataStatusTest003()
     g_cloudStoreHook->SetSyncFinishHook([&count, this]() {
         count++;
         if (count == 1) {
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
-                " (status = 3 and data_key in (0,2,3,12,13)) or (status = 0 and data_key = 11)";
+            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                              " WHERE "
+                              " (status = 3 and data_key in (0,2,3,12,13)) or (status = 0 and data_key = 11)";
             CloudDBSyncUtilsTest::CheckCount(db, sql, 6); // 6 is match count
         }
         if (count == 2) { // 2 is compensated sync
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
-                " (status = 3 and data_key in (0,2,3,12,13) or (status = 0))";
+            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                              " WHERE "
+                              " (status = 3 and data_key in (0,2,3,12,13) or (status = 0))";
             CloudDBSyncUtilsTest::CheckCount(db, sql, 20); // 20 is match count
             g_processCondition.notify_one();
         }
     });
     int downLoadCount = 0;
-    g_virtualAssetLoader->ForkDownload([this, &downLoadCount](std::map<std::string, Assets> &assets) {
+    g_virtualAssetLoader->ForkDownload([this, &downLoadCount](std::map<std::string, Assets>& assets) {
         downLoadCount++;
         if (downLoadCount == 1) {
             std::vector<std::vector<uint8_t>> hashKey;
@@ -619,7 +627,7 @@ void DistributedDBCloudSyncerDownloadAssetsTest::DataStatusTest003()
         }
     });
     InitDataStatusTest(true);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     WaitForSync(count);
 }
 
@@ -629,19 +637,21 @@ void DistributedDBCloudSyncerDownloadAssetsTest::DataStatusTest004()
     g_cloudStoreHook->SetSyncFinishHook([&count, this]() {
         count++;
         if (count == 1) {
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
-                " (status = 3 and data_key in (2,3,12,13)) or (status = 1 and data_key in (-1,11))";
+            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                              " WHERE "
+                              " (status = 3 and data_key in (2,3,12,13)) or (status = 1 and data_key in (-1,11))";
             CloudDBSyncUtilsTest::CheckCount(db, sql, 5); // 5 is match count
         }
         if (count == 2) { // 2 is compensated sync
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
-                " (status = 3 and data_key in (2,3,12,13)) or (status = 0)";
+            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                              " WHERE "
+                              " (status = 3 and data_key in (2,3,12,13)) or (status = 0)";
             CloudDBSyncUtilsTest::CheckCount(db, sql, 19); // 19 is match count
             g_processCondition.notify_one();
         }
     });
     int downLoadCount = 0;
-    g_virtualAssetLoader->ForkDownload([this, &downLoadCount](std::map<std::string, Assets> &assets) {
+    g_virtualAssetLoader->ForkDownload([this, &downLoadCount](std::map<std::string, Assets>& assets) {
         downLoadCount++;
         if (downLoadCount == 1) {
             std::vector<std::vector<uint8_t>> hashKey;
@@ -652,16 +662,16 @@ void DistributedDBCloudSyncerDownloadAssetsTest::DataStatusTest004()
         }
     });
     int queryIdx = 0;
-    g_virtualCloudDb->ForkQuery([this, &queryIdx](const std::string &, VBucket &) {
+    g_virtualCloudDb->ForkQuery([this, &queryIdx](const std::string&, VBucket&) {
         LOGD("query index:%d", ++queryIdx);
         if (queryIdx == 4) { // 4 is compensated sync
-            std::string sql = "update " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
-                " SET status = 1 where data_key=15;";
+            std::string sql =
+                "update " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " SET status = 1 where data_key=15;";
             EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
         }
     });
     InitDataStatusTest(true);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     WaitForSync(count);
 }
 
@@ -671,19 +681,21 @@ void DistributedDBCloudSyncerDownloadAssetsTest::DataStatusTest005()
     g_cloudStoreHook->SetSyncFinishHook([&count, this]() {
         count++;
         if (count == 1) {
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
-                " (status = 3 and data_key in (0,2,3,12,13)) or (status = 0 and data_key in (11))";
+            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                              " WHERE "
+                              " (status = 3 and data_key in (0,2,3,12,13)) or (status = 0 and data_key in (11))";
             CloudDBSyncUtilsTest::CheckCount(db, sql, 6); // 6 is match count
         }
         if (count == 2) { // 2 is compensated sync
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
-                " (status = 3 and data_key in (0,2,3,12,13)) or (status = 0)";
+            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                              " WHERE "
+                              " (status = 3 and data_key in (0,2,3,12,13)) or (status = 0)";
             CloudDBSyncUtilsTest::CheckCount(db, sql, 20); // 20 is match count
             g_processCondition.notify_one();
         }
     });
     int downLoadCount = 0;
-    g_virtualAssetLoader->ForkDownload([this, &downLoadCount](std::map<std::string, Assets> &assets) {
+    g_virtualAssetLoader->ForkDownload([this, &downLoadCount](std::map<std::string, Assets>& assets) {
         downLoadCount++;
         if (downLoadCount == 1) {
             std::vector<std::vector<uint8_t>> hashKey;
@@ -694,7 +706,7 @@ void DistributedDBCloudSyncerDownloadAssetsTest::DataStatusTest005()
         }
     });
     InitDataStatusTest(true);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     WaitForSync(count);
 }
 
@@ -704,20 +716,22 @@ void DistributedDBCloudSyncerDownloadAssetsTest::DataStatusTest006()
     g_cloudStoreHook->SetSyncFinishHook([&count, this]() {
         count++;
         if (count == 1) {
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
-                " (status = 3 and data_key in (2,3,12,13)) or (status = 1 and data_key in (0)) or "
-                "(status = 0 and data_key in (11))";
+            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                              " WHERE "
+                              " (status = 3 and data_key in (2,3,12,13)) or (status = 1 and data_key in (0)) or "
+                              "(status = 0 and data_key in (11))";
             CloudDBSyncUtilsTest::CheckCount(db, sql, 6); // 6 is match count
         }
         if (count == 2) { // 2 is compensated sync
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
-                " (status = 3 and data_key in (2,3,12,13)) or (status = 0)";
+            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                              " WHERE "
+                              " (status = 3 and data_key in (2,3,12,13)) or (status = 0)";
             CloudDBSyncUtilsTest::CheckCount(db, sql, 20); // 20 is match count
             g_processCondition.notify_one();
         }
     });
     int downLoadCount = 0;
-    g_virtualAssetLoader->ForkDownload([this, &downLoadCount](std::map<std::string, Assets> &assets) {
+    g_virtualAssetLoader->ForkDownload([this, &downLoadCount](std::map<std::string, Assets>& assets) {
         downLoadCount++;
         if (downLoadCount == 1) {
             std::vector<std::vector<uint8_t>> hashKey;
@@ -729,7 +743,7 @@ void DistributedDBCloudSyncerDownloadAssetsTest::DataStatusTest006()
         }
     });
     InitDataStatusTest(true);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     WaitForSync(count);
 }
 
@@ -739,13 +753,15 @@ void DistributedDBCloudSyncerDownloadAssetsTest::DataStatusTest007()
     g_cloudStoreHook->SetSyncFinishHook([&count, this]() {
         count++;
         if (count == 1) {
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
-                " (status = 3 and data_key in (2,3,13)) or (status = 1 and data_key in (1,11))";
+            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                              " WHERE "
+                              " (status = 3 and data_key in (2,3,13)) or (status = 1 and data_key in (1,11))";
             CloudDBSyncUtilsTest::CheckCount(db, sql, 5); // 5 is match count
         }
         if (count == 2) { // 2 is compensated sync
-            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " WHERE "
-                " (status = 3 and data_key in (2,3,13)) or (status = 1 and data_key in (1,11))";
+            std::string sql = "select count(*) from " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) +
+                              " WHERE "
+                              " (status = 3 and data_key in (2,3,13)) or (status = 1 and data_key in (1,11))";
             CloudDBSyncUtilsTest::CheckCount(db, sql, 5); // 5 is match count
             g_processCondition.notify_one();
         }
@@ -753,12 +769,10 @@ void DistributedDBCloudSyncerDownloadAssetsTest::DataStatusTest007()
     std::shared_ptr<MockAssetLoader> assetLoader = make_shared<MockAssetLoader>();
     ASSERT_EQ(g_delegate->SetIAssetLoader(assetLoader), DBStatus::OK);
     EXPECT_CALL(*assetLoader, Download(testing::_, testing::_, testing::_, testing::_))
-        .WillRepeatedly([](const std::string &, const std::string &gid, const Type &,
-            std::map<std::string, Assets> &assets) {
-            return CLOUD_ERROR;
-        });
+        .WillRepeatedly([](const std::string&, const std::string& gid, const Type&,
+                            std::map<std::string, Assets>& assets) { return CLOUD_ERROR; });
     InitDataStatusTest(true);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
     WaitForSync(count);
 }
 
@@ -781,7 +795,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetForDupDataTest
     EXPECT_CALL(*assetLoader, Download(testing::_, testing::_, testing::_, testing::_))
         .Times(2)
         .WillRepeatedly(
-            [&index](const std::string &, const std::string &gid, const Type &, std::map<std::string, Assets> &assets) {
+            [&index](const std::string&, const std::string& gid, const Type&, std::map<std::string, Assets>& assets) {
                 LOGD("Download GID:%s", gid.c_str());
                 CheckDownloadForTest001(index, assets);
                 index++;
@@ -793,7 +807,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetForDupDataTest
      * @tc.expected: step2. sync success.
      */
     InsertLocalData(db, 0, 10, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
 
     /**
      * @tc.steps:step3. delete cloud data [1, 2], then insert cloud data [1,2] with new gid. Finally sync data.
@@ -801,7 +815,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetForDupDataTest
      */
     DeleteCloudDBData(1, 2, ASSETS_TABLE_NAME);
     InsertCloudDBData(1, 2, 10, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
 }
 
 /**
@@ -819,7 +833,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId001, TestSize.Le
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 
     /**
@@ -827,7 +841,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId001, TestSize.Le
      * @tc.expected: step2. sync success.
      */
     UpdateLocalData(db, ASSETS_TABLE_NAME, ASSETS_COPY1);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocalAssetIsEmpty(ASSETS_TABLE_NAME);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 }
@@ -847,7 +861,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId002, TestSize.Le
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, NO_PRIMARY_TABLE);
-    CallSync({NO_PRIMARY_TABLE}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ NO_PRIMARY_TABLE }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(NO_PRIMARY_TABLE, "10", {});
 
     /**
@@ -855,7 +869,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId002, TestSize.Le
      * @tc.expected: step2. sync success.
      */
     UpdateLocalData(db, NO_PRIMARY_TABLE, ASSETS_COPY1);
-    CallSync({NO_PRIMARY_TABLE}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ NO_PRIMARY_TABLE }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(NO_PRIMARY_TABLE, "10", {});
 }
 
@@ -874,7 +888,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId003, TestSize.Le
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, COMPOUND_PRIMARY_TABLE);
-    CallSync({COMPOUND_PRIMARY_TABLE}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ COMPOUND_PRIMARY_TABLE }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(COMPOUND_PRIMARY_TABLE, "10", {});
 
     /**
@@ -882,7 +896,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId003, TestSize.Le
      * @tc.expected: step2. sync success.
      */
     UpdateLocalData(db, COMPOUND_PRIMARY_TABLE, ASSETS_COPY1);
-    CallSync({COMPOUND_PRIMARY_TABLE}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ COMPOUND_PRIMARY_TABLE }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(COMPOUND_PRIMARY_TABLE, "10", {});
 }
 
@@ -901,7 +915,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId004, TestSize.Le
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 
     /**
@@ -909,7 +923,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId004, TestSize.Le
      * @tc.expected: step2. sync success.
      */
     UpdateLocalData(db, ASSETS_TABLE_NAME, ASSETS_COPY1);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 }
 
@@ -928,7 +942,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId005, TestSize.Le
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, NO_PRIMARY_TABLE);
-    CallSync({NO_PRIMARY_TABLE}, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
+    CallSync({ NO_PRIMARY_TABLE }, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
     CheckLocaLAssets(NO_PRIMARY_TABLE, "10", {});
 
     /**
@@ -936,7 +950,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId005, TestSize.Le
      * @tc.expected: step2. sync success.
      */
     UpdateLocalData(db, NO_PRIMARY_TABLE, ASSETS_COPY1);
-    CallSync({NO_PRIMARY_TABLE}, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
+    CallSync({ NO_PRIMARY_TABLE }, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
     CheckLocaLAssets(NO_PRIMARY_TABLE, "10", {});
 }
 
@@ -955,7 +969,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId006, TestSize.Le
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, COMPOUND_PRIMARY_TABLE);
-    CallSync({COMPOUND_PRIMARY_TABLE}, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
+    CallSync({ COMPOUND_PRIMARY_TABLE }, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
     CheckLocaLAssets(COMPOUND_PRIMARY_TABLE, "10", {});
 
     /**
@@ -963,7 +977,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId006, TestSize.Le
      * @tc.expected: step2. sync success.
      */
     UpdateLocalData(db, COMPOUND_PRIMARY_TABLE, ASSETS_COPY1);
-    CallSync({COMPOUND_PRIMARY_TABLE}, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
+    CallSync({ COMPOUND_PRIMARY_TABLE }, SYNC_MODE_CLOUD_FORCE_PUSH, DBStatus::OK);
     CheckLocaLAssets(COMPOUND_PRIMARY_TABLE, "10", {});
 }
 
@@ -985,10 +999,8 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId007, TestSize.Le
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
-    g_virtualCloudDb->ForkUpload([](const std::string &tableName, VBucket &extend) {
-        extend.erase("assets");
-    });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
+    g_virtualCloudDb->ForkUpload([](const std::string& tableName, VBucket& extend) { extend.erase("assets"); });
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "0", {});
 
     /**
@@ -997,14 +1009,14 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId007, TestSize.Le
      */
     int addLocalCount = 10;
     InsertLocalData(db, localCount, addLocalCount, ASSETS_TABLE_NAME);
-    g_virtualCloudDb->ForkUpload([](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([](const std::string& tableName, VBucket& extend) {
         if (extend.find("assets") != extend.end()) {
-            for (auto &asset : std::get<Assets>(extend["assets"])) {
+            for (auto& asset : std::get<Assets>(extend["assets"])) {
                 asset.name = "pad";
             }
         }
     });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
     int beginFailFillNum = 101;
     int endFailFillNum = 120;
     std::set<int> index;
@@ -1018,7 +1030,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId007, TestSize.Le
      * @tc.expected: step2. sync success.
      */
     g_virtualCloudDb->ForkUpload(nullptr);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 }
 
@@ -1037,14 +1049,14 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId008, TestSize.Le
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
-    g_virtualCloudDb->ForkUpload([](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([](const std::string& tableName, VBucket& extend) {
         if (extend.find("assets") != extend.end()) {
-            for (auto &asset : std::get<Assets>(extend["assets"])) {
+            for (auto& asset : std::get<Assets>(extend["assets"])) {
                 asset.assetId = "";
             }
         }
     });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "0", {});
 
     /**
@@ -1052,7 +1064,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId008, TestSize.Le
      * @tc.expected: step2. sync success.
      */
     g_virtualCloudDb->ForkUpload(nullptr);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 }
 
@@ -1071,14 +1083,14 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId009, TestSize.Le
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
-    g_virtualCloudDb->ForkUpload([](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([](const std::string& tableName, VBucket& extend) {
         if (extend.find("assets") != extend.end()) {
             Asset asset = ASSET_COPY2;
-            Assets &assets = std::get<Assets>(extend["assets"]);
+            Assets& assets = std::get<Assets>(extend["assets"]);
             assets.push_back(asset);
         }
     });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 }
 
@@ -1099,13 +1111,13 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId010, TestSize.Le
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
     g_virtualCloudDb->SetInsertFailed(1);
     std::atomic<int> count = 0;
-    g_virtualCloudDb->ForkUpload([&count](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([&count](const std::string& tableName, VBucket& extend) {
         if (extend.find("assets") != extend.end() && count == 0) {
             extend["#_error"] = static_cast<int64_t>(DBStatus::CLOUD_NETWORK_ERROR);
             count++;
         }
     });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", { 1, 2 }); // 1st, 2nd asset do not fill
 }
 
@@ -1124,12 +1136,12 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId011, TestSize.Le
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 
     g_delegate->RemoveDeviceData("", FLAG_ONLY);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "", {});
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 }
 
@@ -1150,7 +1162,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId012, TestSize.Le
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
     std::atomic<int> count = 1;
     g_virtualCloudDb->SetClearExtend(count);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "0", {});
 
     /**
@@ -1158,7 +1170,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId012, TestSize.Le
      * @tc.expected: step2. return OK.
      */
     g_virtualCloudDb->SetClearExtend(0);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 
     /**
@@ -1168,7 +1180,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId012, TestSize.Le
     count = -1; // -1 means extend push a empty vBucket
     g_virtualCloudDb->SetClearExtend(count);
     UpdateLocalData(db, ASSETS_TABLE_NAME, ASSETS_COPY1);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
 }
 
 /**
@@ -1186,12 +1198,12 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId013, TestSize.Le
      */
     int localCount = 20;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     int deleteLocalCount = 10;
     DeleteLocalRecord(db, 0, deleteLocalCount, ASSETS_TABLE_NAME);
     int addLocalCount = 30;
     InsertLocalData(db, localCount, addLocalCount, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
 
     /**
      * @tc.steps:step2. RemoveDeviceData.
@@ -1216,7 +1228,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId014, TestSize.Le
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 
     /**
@@ -1224,11 +1236,9 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId014, TestSize.Le
      * @tc.expected: step2. return OK.
      */
     Assets assets;
-    std::vector<AssetStatus> statusVec = {
-        AssetStatus::INSERT, AssetStatus::UPDATE, AssetStatus::DELETE, AssetStatus::NORMAL,
-        AssetStatus::ABNORMAL, AssetStatus::DOWNLOADING, AssetStatus::DOWNLOAD_WITH_NULL
-    };
-    for (auto &status : statusVec) {
+    std::vector<AssetStatus> statusVec = { AssetStatus::INSERT, AssetStatus::UPDATE, AssetStatus::DELETE,
+        AssetStatus::NORMAL, AssetStatus::ABNORMAL, AssetStatus::DOWNLOADING, AssetStatus::DOWNLOAD_WITH_NULL };
+    for (auto& status : statusVec) {
         Asset temp = ASSET_COPY;
         temp.name += std::to_string(status);
         temp.status = status | AssetStatus::UPLOADING;
@@ -1243,7 +1253,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId014, TestSize.Le
      * @tc.expected: step3. return OK.
      */
     std::string sql = "SELECT assets FROM " + ASSETS_TABLE_NAME + ";";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     int index = 0;
     while (SQLiteUtils::StepWithRetry(stmt) != SQLiteUtils::MapSQLiteErrno(SQLITE_DONE)) {
@@ -1251,7 +1261,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId014, TestSize.Le
         Type cloudValue;
         ASSERT_EQ(SQLiteRelationalUtils::GetCloudValueByType(stmt, TYPE_INDEX<Assets>, 0, cloudValue), E_OK);
         Assets newAssets = g_virtualCloudDataTranslate->BlobToAssets(std::get<Bytes>(cloudValue));
-        for (const auto &ast : newAssets) {
+        for (const auto& ast : newAssets) {
             EXPECT_EQ(ast.status, statusVec[index++ % statusVec.size()]);
         }
     }
@@ -1276,17 +1286,17 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId015, TestSize.Le
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
     g_virtualCloudDb->SetCloudNetworkError(true);
     std::atomic<int> count = 0;
-    g_virtualCloudDb->ForkUpload([&count](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([&count](const std::string& tableName, VBucket& extend) {
         if (extend.find("assets") != extend.end() && count == 0) {
             extend["#_error"] = static_cast<int64_t>(DBStatus::CLOUD_NETWORK_ERROR);
             count++;
         }
     });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_NETWORK_ERROR);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_NETWORK_ERROR);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", { 1, 2 }); // 1st, 2nd asset do not fill
     g_virtualCloudDb->SetCloudNetworkError(false);
     g_virtualCloudDb->ForkUpload(nullptr);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 
     /**
@@ -1296,17 +1306,17 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId015, TestSize.Le
     int addLocalCount = 10;
     InsertLocalData(db, localCount, addLocalCount, ASSETS_TABLE_NAME);
     std::atomic<int> num = 0;
-    g_virtualCloudDb->ForkUpload([&num](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([&num](const std::string& tableName, VBucket& extend) {
         if (extend.find("assets") != extend.end() && num == 0) {
-            for (auto &asset : std::get<Assets>(extend["assets"])) {
+            for (auto& asset : std::get<Assets>(extend["assets"])) {
                 asset.name = "pad";
                 break;
             }
             num++;
         }
     });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
-    CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {41}); // // 41th asset do not fill
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
+    CheckLocaLAssets(ASSETS_TABLE_NAME, "10", { 41 }); // // 41th asset do not fill
 }
 
 /**
@@ -1324,10 +1334,10 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId016, TestSize.Le
      */
     int localCount = 20;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     int deletLocalCount = 10;
     DeleteLocalRecord(db, deletLocalCount, deletLocalCount, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
 
     /**
      * @tc.steps:step2. RemoveDeviceData.
@@ -1352,14 +1362,14 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId017, TestSize.Le
      */
     int localCount = 20;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME, false);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckCursorData(ASSETS_TABLE_NAME, 1);
 
     /**
      * @tc.steps:step2. sync again and optype is not change, check cursor.
      * @tc.expected: step2. return OK.
      */
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckCursorData(ASSETS_TABLE_NAME, localCount + 1);
 }
 
@@ -1379,13 +1389,13 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId018, TestSize.Le
     int localCount = 30;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
     std::atomic<int> count = 0;
-    g_virtualCloudDb->ForkUpload([&count](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([&count](const std::string& tableName, VBucket& extend) {
         if (extend.find("assets") != extend.end() && count == 0) {
             extend["#_error"] = std::string("test");
             count++;
         }
     });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 }
 
@@ -1407,7 +1417,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetForDupDataTest
     int index = 0;
     EXPECT_CALL(*assetLoader, Download(testing::_, testing::_, testing::_, testing::_))
         .WillRepeatedly(
-            [&](const std::string &, const std::string &gid, const Type &, std::map<std::string, Assets> &assets) {
+            [&](const std::string&, const std::string& gid, const Type&, std::map<std::string, Assets>& assets) {
                 LOGD("Download GID:%s, index:%d", gid.c_str(), ++index);
                 return DBStatus::CLOUD_ERROR;
             });
@@ -1417,7 +1427,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetForDupDataTest
      * @tc.expected: step2. sync success.
      */
     InsertCloudDBData(0, 10, 0, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
 
     /**
      * @tc.steps:step3. check if the hash of assets in db is empty
@@ -1444,10 +1454,10 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetForDupDataTest
     int index = 0;
     EXPECT_CALL(*assetLoader, Download(testing::_, testing::_, testing::_, testing::_))
         .WillRepeatedly(
-            [&](const std::string &, const std::string &gid, const Type &, std::map<std::string, Assets> &assets) {
+            [&](const std::string&, const std::string& gid, const Type&, std::map<std::string, Assets>& assets) {
                 LOGD("Download GID:%s, index:%d", gid.c_str(), ++index);
-                for (auto &item : assets) {
-                    for (auto &asset : item.second) {
+                for (auto& item : assets) {
+                    for (auto& asset : item.second) {
                         asset.flag = static_cast<uint32_t>(AssetOpType::NO_CHANGE);
                     }
                 }
@@ -1459,7 +1469,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetForDupDataTest
      * @tc.expected: step2. sync success.
      */
     InsertCloudDBData(0, 10, 0, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
 
     /**
      * @tc.steps:step3. check if the hash of assets in db is empty
@@ -1486,7 +1496,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetForDupDataTest
     int index = 0;
     EXPECT_CALL(*assetLoader, Download(testing::_, testing::_, testing::_, testing::_))
         .WillRepeatedly(
-            [&](const std::string &, const std::string &gid, const Type &, std::map<std::string, Assets> &assets) {
+            [&](const std::string&, const std::string& gid, const Type&, std::map<std::string, Assets>& assets) {
                 LOGD("Download GID:%s, index:%d", gid.c_str(), ++index);
                 return DBStatus::OK;
             });
@@ -1495,16 +1505,16 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetForDupDataTest
      * @tc.steps:step2. insert local data, update assets status to delete, then insert cloud data
      * @tc.expected: step2. return OK
      */
-    InsertLocalData(db, 0, 10, ASSETS_TABLE_NAME); // 10 is num
-    UpdateAssetsForLocal(db, 1, AssetStatus::DELETE); // 1 is id
+    InsertLocalData(db, 0, 10, ASSETS_TABLE_NAME);                             // 10 is num
+    UpdateAssetsForLocal(db, 1, AssetStatus::DELETE);                          // 1 is id
     UpdateAssetsForLocal(db, 2, AssetStatus::DELETE | AssetStatus::UPLOADING); // 2 is id
-    InsertCloudDBData(0, 10, 0, ASSETS_TABLE_NAME); // 10 is num
+    InsertCloudDBData(0, 10, 0, ASSETS_TABLE_NAME);                            // 10 is num
 
     /**
      * @tc.steps:step3. sync, check download num
      * @tc.expected: step3. return OK
      */
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     EXPECT_GE(index, 2); // 2 is download num
 }
 
@@ -1522,16 +1532,16 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetForDupDataTest
      * @tc.expected: step1. return OK
      */
     InsertLocalData(db, 0, 10, ASSETS_TABLE_NAME); // 10 is num
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
-    UpdateAssetsForLocal(db, 6,  AssetStatus::DOWNLOADING); // 6 is id
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    UpdateAssetsForLocal(db, 6, AssetStatus::DOWNLOADING); // 6 is id
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
 
     /**
      * @tc.steps:step2. check asset status
      * @tc.expected: step2. return OK
      */
     std::string sql = "SELECT assets from " + ASSETS_TABLE_NAME + " where id = 6;";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
         ASSERT_EQ(sqlite3_column_type(stmt, 0), SQLITE_BLOB);
@@ -1566,14 +1576,14 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId019, TestSize.Le
      */
     int localCount = 20;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME, false);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
 
     /**
      * @tc.steps:step2. construct multiple abnormal data_key, then RemoveDeviceData.
      * @tc.expected: step2. return OK.
      */
-    std::string sql = "update " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME)
-        + " set data_key='999' where data_key>'10';";
+    std::string sql =
+        "update " + DBCommon::GetLogTableName(ASSETS_TABLE_NAME) + " set data_key='999' where data_key>'10';";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), SQLITE_OK);
     EXPECT_EQ(g_delegate->RemoveDeviceData("", FLAG_ONLY), OK);
 }
@@ -1590,33 +1600,31 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId020, TestSize.Le
     CloudSyncConfig config;
     config.maxUploadCount = 200; // max upload 200
     g_delegate->SetCloudSyncConfig(config);
- 
+
     /**
      * @tc.steps:step1. local insert assets and erase assets extends
      * @tc.expected: step1. return OK.
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
-    g_virtualCloudDb->ForkUpload([](const std::string &tableName, VBucket &extend) {
-        extend.erase("assets");
-    });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
+    g_virtualCloudDb->ForkUpload([](const std::string& tableName, VBucket& extend) { extend.erase("assets"); });
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "0", {});
- 
+
     /**
      * @tc.steps:step2. local insert assets and modify assetId to empty
      * @tc.expected: step2. return OK.
      */
     int addLocalCount = 10;
     InsertLocalData(db, localCount, addLocalCount, ASSETS_TABLE_NAME);
-    g_virtualCloudDb->ForkUpload([](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([](const std::string& tableName, VBucket& extend) {
         if (extend.find("assets") != extend.end()) {
-            for (auto &asset : std::get<Assets>(extend["assets"])) {
+            for (auto& asset : std::get<Assets>(extend["assets"])) {
                 asset.assetId = "";
             }
         }
     });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
     int beginFailFillNum = 101;
     int endFailFillNum = 120;
     std::set<int> index;
@@ -1624,20 +1632,20 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId020, TestSize.Le
         index.insert(i);
     }
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", index);
- 
+
     /**
      * @tc.steps:step3. local insert assets and modify assetId info such as asset.name
      * @tc.expected: step3. return OK.
      */
     InsertLocalData(db, localCount + addLocalCount, addLocalCount, ASSETS_TABLE_NAME);
-    g_virtualCloudDb->ForkUpload([](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([](const std::string& tableName, VBucket& extend) {
         if (extend.find("assets") != extend.end()) {
-            for (auto &asset : std::get<Assets>(extend["assets"])) {
+            for (auto& asset : std::get<Assets>(extend["assets"])) {
                 asset.name = "mod_pat";
             }
         }
     });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
     beginFailFillNum = 121;
     endFailFillNum = 140;
     std::set<int> newIndex;
@@ -1645,13 +1653,13 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId020, TestSize.Le
         newIndex.insert(i);
     }
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", newIndex);
- 
+
     /**
      * @tc.steps:step4. local update assets and sync, check the local assetId.
      * @tc.expected: step4. sync success.
      */
     g_virtualCloudDb->ForkUpload(nullptr);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 }
 
@@ -1667,21 +1675,21 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId021, TestSize.Le
     CloudSyncConfig config;
     config.maxUploadCount = 200; // max upload 200
     g_delegate->SetCloudSyncConfig(config);
- 
+
     /**
      * @tc.steps:step1. local insert assets and erase assets extends
      * @tc.expected: step1. return OK.
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
- 
+
     /**
      * @tc.steps:step2. ForkInsertConflict, make one record assets missing during batch insert
      * @tc.expected: step2. SyncProgress return OK. One record's assets missing will not block other progress.
      */
     int uploadFailId = 0;
-    g_virtualCloudDb->ForkInsertConflict([&uploadFailId](const std::string &tableName, VBucket &extend, VBucket &record,
-        std::vector<VirtualCloudDb::CloudData> &cloudDataVec) {
+    g_virtualCloudDb->ForkInsertConflict([&uploadFailId](const std::string& tableName, VBucket& extend, VBucket& record,
+                                             std::vector<VirtualCloudDb::CloudData>& cloudDataVec) {
         uploadFailId++;
         if (uploadFailId == 25) { // 25 is the middle record
             extend[CloudDbConstant::ERROR_FIELD] = static_cast<int64_t>(DBStatus::LOCAL_ASSET_NOT_FOUND);
@@ -1689,8 +1697,8 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId021, TestSize.Le
         }
         return OK;
     });
- 
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
+
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
     int beginFailFillNum = 49;
     int endFailFillNum = 50;
     std::set<int> index;
@@ -1718,7 +1726,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId023, TestSize.Le
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
     std::atomic<int> count = 1;
     g_virtualCloudDb->SetClearExtend(count);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "0", {});
 
     /**
@@ -1728,8 +1736,8 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId023, TestSize.Le
     g_virtualCloudDb->SetClearExtend(0);
 
     int uploadFailId = 0;
-    g_virtualCloudDb->ForkInsertConflict([&uploadFailId](const std::string &tableName, VBucket &extend, VBucket &record,
-        std::vector<VirtualCloudDb::CloudData> &cloudDataVec) {
+    g_virtualCloudDb->ForkInsertConflict([&uploadFailId](const std::string& tableName, VBucket& extend, VBucket& record,
+                                             std::vector<VirtualCloudDb::CloudData>& cloudDataVec) {
         uploadFailId++;
         if (uploadFailId == 25) { // 25 is the middle record
             extend[CloudDbConstant::ERROR_FIELD] = static_cast<int64_t>(DBStatus::LOCAL_ASSET_NOT_FOUND);
@@ -1737,7 +1745,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId023, TestSize.Le
         }
         return OK;
     });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 }
 
@@ -1758,7 +1766,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId024, TestSize.Le
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
     std::atomic<int> count = 1;
     g_virtualCloudDb->SetClearExtend(count);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "0", {});
 
     /**
@@ -1768,8 +1776,8 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId024, TestSize.Le
     g_virtualCloudDb->SetClearExtend(0);
 
     int uploadFailId = 0;
-    g_virtualCloudDb->ForkInsertConflict([&uploadFailId](const std::string &tableName, VBucket &extend, VBucket &record,
-        std::vector<VirtualCloudDb::CloudData> &cloudDataVec) {
+    g_virtualCloudDb->ForkInsertConflict([&uploadFailId](const std::string& tableName, VBucket& extend, VBucket& record,
+                                             std::vector<VirtualCloudDb::CloudData>& cloudDataVec) {
         uploadFailId++;
         if (uploadFailId >= 25 && uploadFailId <= 27) { // 25-27 is the middle record
             extend[CloudDbConstant::ERROR_FIELD] = static_cast<int64_t>(DBStatus::LOCAL_ASSET_NOT_FOUND);
@@ -1777,10 +1785,10 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId024, TestSize.Le
         }
         return OK;
     });
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckLocaLAssets(ASSETS_TABLE_NAME, "10", {});
 }
- 
+
 /**
  * @tc.name: FillAssetId022
  * @tc.desc: Test if local assets missing, many records's assets missing will not mark the whole sync progress failure
@@ -1793,21 +1801,21 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId022, TestSize.Le
     CloudSyncConfig config;
     config.maxUploadCount = 200; // max upload 200
     g_delegate->SetCloudSyncConfig(config);
- 
+
     /**
      * @tc.steps:step1. local insert assets and erase assets extends
      * @tc.expected: step1. return OK.
      */
     int localCount = 50;
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME);
- 
+
     /**
      * @tc.steps:step2. ForkInsertConflict, make one record assets missing during batch insert
      * @tc.expected: step2. SyncProgress return OK. One record's assets missing will not block other progress.
      */
     int uploadFailId = 0;
-    g_virtualCloudDb->ForkInsertConflict([&uploadFailId](const std::string &tableName, VBucket &extend, VBucket &record,
-        std::vector<VirtualCloudDb::CloudData> &cloudDataVec) {
+    g_virtualCloudDb->ForkInsertConflict([&uploadFailId](const std::string& tableName, VBucket& extend, VBucket& record,
+                                             std::vector<VirtualCloudDb::CloudData>& cloudDataVec) {
         uploadFailId++;
         if (uploadFailId >= 25 && uploadFailId <= 27) { // 25-27 is the middle record
             extend[CloudDbConstant::ERROR_FIELD] = static_cast<int64_t>(DBStatus::LOCAL_ASSET_NOT_FOUND);
@@ -1815,8 +1823,8 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, FillAssetId022, TestSize.Le
         }
         return OK;
     });
- 
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
+
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::OK);
     int beginFailFillNum = 49;
     int endFailFillNum = 54;
     std::set<int> index;
@@ -1845,7 +1853,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest001, Test
     InsertLocalData(db, 0, localCount, ASSETS_TABLE_NAME, false);
     UpdateLocalData(db, ASSETS_TABLE_NAME, ASSETS_COPY1);
     InsertCloudDBData(0, cloudCount, 0, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckConsistentCount(db, cloudCount);
 
     /**
@@ -1855,7 +1863,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest001, Test
     UpdateLocalData(db, ASSETS_TABLE_NAME, ASSETS_COPY1);
     DeleteCloudDBData(1, 1, ASSETS_TABLE_NAME);
     CheckConsistentCount(db, 0L);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckConsistentCount(db, cloudCount);
 }
 
@@ -1875,7 +1883,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest002, Test
     int cloudCount = 20; // 20 is num of cloud
     InsertLocalData(db, 0, cloudCount, ASSETS_TABLE_NAME, true);
     InsertCloudDBData(0, cloudCount, 0, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckConsistentCount(db, cloudCount);
 
     /**
@@ -1886,7 +1894,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest002, Test
     DeleteLocalRecord(db, 0, deleteLocalCount, ASSETS_TABLE_NAME);
     CheckConsistentCount(db, cloudCount - deleteLocalCount);
     UpdateLocalData(db, ASSETS_TABLE_NAME, ASSETS_COPY1);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckConsistentCount(db, cloudCount);
 }
 
@@ -1918,7 +1926,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest003, Test
     int index = 0;
     EXPECT_CALL(*assetLoader, Download(testing::_, testing::_, testing::_, testing::_))
         .WillRepeatedly(
-            [&index](const std::string &, const std::string &gid, const Type &, std::map<std::string, Assets> &assets) {
+            [&index](const std::string&, const std::string& gid, const Type&, std::map<std::string, Assets>& assets) {
                 LOGD("download gid:%s, index:%d", gid.c_str(), ++index);
                 if (index == 1) { // 1 is first download
                     return DBStatus::CLOUD_RECORD_EXIST_CONFLICT;
@@ -1931,7 +1939,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest003, Test
      * @tc.expected: step3. return OK.
      */
     int upIdx = 0;
-    g_virtualCloudDb->ForkUpload([this, localCount, cloudCount, &upIdx](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([this, localCount, cloudCount, &upIdx](const std::string& tableName, VBucket& extend) {
         LOGD("upload index:%d", ++upIdx);
         if (upIdx == 1) { // 1 is first upload
             CheckConsistentCount(db, localCount - cloudCount - 1);
@@ -1943,7 +1951,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest003, Test
      * @tc.expected: step4. return OK.
      */
     int queryIdx = 0;
-    g_virtualCloudDb->ForkQuery([this, localCount, &queryIdx](const std::string &, VBucket &) {
+    g_virtualCloudDb->ForkQuery([this, localCount, &queryIdx](const std::string&, VBucket&) {
         LOGD("query index:%d", ++queryIdx);
         if (queryIdx == 3) { // 3 is the last query
             CheckConsistentCount(db, localCount - 1);
@@ -1960,7 +1968,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest003, Test
      * @tc.steps:step5. sync, check consistent count
      * @tc.expected: step5. return OK.
      */
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     WaitForSync(count);
     CheckConsistentCount(db, localCount);
 }
@@ -1989,7 +1997,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest004, Test
      * @tc.expected: step2. return OK.
      */
     int upIdx = 0;
-    g_virtualCloudDb->ForkUpload([&upIdx](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([&upIdx](const std::string& tableName, VBucket& extend) {
         LOGD("upload index:%d", ++upIdx);
         if (upIdx == 1) {
             extend.insert_or_assign(CloudDbConstant::ERROR_FIELD, static_cast<int64_t>(DBStatus::CLOUD_NETWORK_ERROR));
@@ -2000,7 +2008,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest004, Test
      * @tc.steps:step3. sync, check consistent count
      * @tc.expected: step3. return OK.
      */
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckConsistentCount(db, localCount - 1);
 
     /**
@@ -2009,7 +2017,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest004, Test
      */
     UpdateLocalData(db, ASSETS_TABLE_NAME, ASSETS_COPY1);
     upIdx = 0;
-    g_virtualCloudDb->ForkUpload([&upIdx](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([&upIdx](const std::string& tableName, VBucket& extend) {
         LOGD("upload index:%d", ++upIdx);
         if (upIdx == 1) {
             int64_t err = DBStatus::CLOUD_RECORD_EXIST_CONFLICT;
@@ -2025,7 +2033,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest004, Test
      * @tc.steps:step5. sync, check consistent count
      * @tc.expected: step5. return OK.
      */
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckConsistentCount(db, localCount - 2);
 }
 
@@ -2056,23 +2064,22 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest005, Test
     ASSERT_EQ(g_delegate->SetIAssetLoader(assetLoader), DBStatus::OK);
     int index = 0;
     EXPECT_CALL(*assetLoader, Download(testing::_, testing::_, testing::_, testing::_))
-        .WillRepeatedly(
-            [this, &index](const std::string &, const std::string &gid, const Type &,
-                std::map<std::string, Assets> &assets) {
-                LOGD("download gid:%s, index:%d", gid.c_str(), ++index);
-                if (index == 1) { // 1 is first download
-                    std::string sql = "UPDATE " + ASSETS_TABLE_NAME + " SET assets=NULL where id=2;";
-                    EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), SQLITE_OK);
-                }
-                return DBStatus::OK;
-            });
+        .WillRepeatedly([this, &index](const std::string&, const std::string& gid, const Type&,
+                            std::map<std::string, Assets>& assets) {
+            LOGD("download gid:%s, index:%d", gid.c_str(), ++index);
+            if (index == 1) { // 1 is first download
+                std::string sql = "UPDATE " + ASSETS_TABLE_NAME + " SET assets=NULL where id=2;";
+                EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), SQLITE_OK);
+            }
+            return DBStatus::OK;
+        });
 
     /**
      * @tc.steps:step3. fork upload, check consistent count
      * @tc.expected: step3. return OK.
      */
     int upIdx = 0;
-    g_virtualCloudDb->ForkUpload([this, localCount, cloudCount, &upIdx](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([this, localCount, cloudCount, &upIdx](const std::string& tableName, VBucket& extend) {
         LOGD("upload index:%d", ++upIdx);
         if (upIdx == 1) { // 1 is first upload
             CheckConsistentCount(db, localCount - cloudCount - 1);
@@ -2083,7 +2090,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest005, Test
      * @tc.steps:step4. sync, check consistent count
      * @tc.expected: step4. return OK.
      */
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckConsistentCount(db, localCount);
 }
 
@@ -2102,7 +2109,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest006, Test
      */
     int cloudCount = 10; // 10 is num of cloud
     InsertCloudDBData(0, cloudCount, 0, ASSETS_TABLE_NAME);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
 
     /**
      * @tc.steps:step2. fork download, update local assets where id=2
@@ -2117,8 +2124,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest006, Test
     int index = 0;
     EXPECT_CALL(*assetLoader, Download(testing::_, testing::_, testing::_, testing::_))
         .WillRepeatedly(
-            [&index](const std::string &, const std::string &gid, const Type &,
-                std::map<std::string, Assets> &assets) {
+            [&index](const std::string&, const std::string& gid, const Type&, std::map<std::string, Assets>& assets) {
                 LOGD("download gid:%s, index:%d", gid.c_str(), ++index);
                 if (index == 1) { // 1 is first download
                     return DBStatus::CLOUD_RECORD_EXIST_CONFLICT;
@@ -2131,7 +2137,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest006, Test
      * @tc.expected: step3. return OK.
      */
     int upIdx = 0;
-    g_virtualCloudDb->ForkUpload([this, delCount, &upIdx](const std::string &tableName, VBucket &extend) {
+    g_virtualCloudDb->ForkUpload([this, delCount, &upIdx](const std::string& tableName, VBucket& extend) {
         LOGD("upload index:%d", ++upIdx);
         if (upIdx == 1) { // 1 is first upload
             CheckConsistentCount(db, delCount);
@@ -2143,7 +2149,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, ConsistentFlagTest006, Test
      * @tc.steps:step4. sync, check consistent count
      * @tc.expected: step4. return OK.
      */
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
     CheckConsistentCount(db, cloudCount);
 }
 
@@ -2264,10 +2270,10 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, SyncDataStatusTest008, Test
     CloudSyncConfig config;
     config.maxUploadCount = 100; // max upload 100
     g_delegate->SetCloudSyncConfig(config);
-    CloudSyncStatusCallback callback = [&index, &expectProcess](const std::map<std::string, SyncProcess> &process) {
+    CloudSyncStatusCallback callback = [&index, &expectProcess](const std::map<std::string, SyncProcess>& process) {
         g_syncProcess = std::move(process.begin()->second);
         ASSERT_LT(index, 2);
-        for (const auto &[tableName, info]: g_syncProcess.tableProcess) {
+        for (const auto& [tableName, info] : g_syncProcess.tableProcess) {
             EXPECT_EQ(info.process, expectProcess[index].process);
             EXPECT_EQ(info.upLoadInfo.batchIndex, expectProcess[index].upLoadInfo.batchIndex);
             EXPECT_EQ(info.upLoadInfo.total, expectProcess[index].upLoadInfo.total);
@@ -2280,7 +2286,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, SyncDataStatusTest008, Test
             ASSERT_EQ(g_syncProcess.errCode, DBStatus::OK);
         }
     };
-    ASSERT_EQ(g_delegate->Sync({DEVICE_CLOUD}, SYNC_MODE_CLOUD_MERGE, query, callback, SYNC_WAIT_TIME), OK);
+    ASSERT_EQ(g_delegate->Sync({ DEVICE_CLOUD }, SYNC_MODE_CLOUD_MERGE, query, callback, SYNC_WAIT_TIME), OK);
     WaitForSyncFinish(g_syncProcess, SYNC_WAIT_TIME);
 }
 
@@ -2299,7 +2305,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetTest001, TestS
      */
     int cloudCount = 10; // 10 is num of cloud
     InsertCloudDBData(0, cloudCount, 0, ASSETS_TABLE_NAME_SHARED);
-    CallSync({ASSETS_TABLE_NAME_SHARED}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME_SHARED }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
 
     /**
      * @tc.steps:step2. check asset status
@@ -2310,10 +2316,10 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetTest001, TestS
     condition.readOnly = true;
     std::vector<VBucket> records;
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records), OK);
-    for (const auto &data: records) {
+    for (const auto& data : records) {
         Assets assets;
         CloudStorageUtils::GetValueFromVBucket(COL_ASSETS, data, assets);
-        for (const auto &asset: assets) {
+        for (const auto& asset : assets) {
             EXPECT_EQ(asset.status, AssetStatus::NORMAL);
         }
     }
@@ -2340,28 +2346,28 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, DownloadAssetTest002, TestS
      * @tc.expected: step2. sync successful but download assets fail.
      */
     g_virtualAssetLoader->SetDownloadStatus(DBStatus::CLOUD_ERROR);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
 
     /**
      * @tc.steps:step3. Set asset download status OK and sync
      * @tc.expected: step3. return OK.
      */
     g_virtualAssetLoader->SetDownloadStatus(DBStatus::OK);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK);
 
     /**
      * @tc.steps:step4. Check assets status
      * @tc.expected: step4. status is NORMAL.
      */
     std::string sql = "SELECT assets FROM " + ASSETS_TABLE_NAME + ";";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     while (SQLiteUtils::StepWithRetry(stmt) != SQLiteUtils::MapSQLiteErrno(SQLITE_DONE)) {
         ASSERT_EQ(sqlite3_column_type(stmt, 0), SQLITE_BLOB);
         Type cloudValue;
         ASSERT_EQ(SQLiteRelationalUtils::GetCloudValueByType(stmt, TYPE_INDEX<Assets>, 0, cloudValue), E_OK);
         Assets assets = g_virtualCloudDataTranslate->BlobToAssets(std::get<Bytes>(cloudValue));
-        for (const auto &asset : assets) {
+        for (const auto& asset : assets) {
             EXPECT_EQ(asset.status, AssetStatus::NORMAL);
         }
     }
@@ -2404,7 +2410,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, RecordLockFuncTest001, Test
     int index = 0;
     EXPECT_CALL(*assetLoader, Download(testing::_, testing::_, testing::_, testing::_))
         .WillRepeatedly(
-            [&index](const std::string &, const std::string &gid, const Type &, std::map<std::string, Assets> &assets) {
+            [&index](const std::string&, const std::string& gid, const Type&, std::map<std::string, Assets>& assets) {
                 LOGD("Download GID:%s  %d", gid.c_str(), index);
                 index++;
                 if (index <= 30) {
@@ -2412,13 +2418,12 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, RecordLockFuncTest001, Test
                 } else {
                     return DBStatus::OK;
                 }
-
             });
 
     std::mutex mtx;
     std::condition_variable cv;
     int queryIdx = 0;
-    g_virtualCloudDb->ForkQuery([&](const std::string &, VBucket &) {
+    g_virtualCloudDb->ForkQuery([&](const std::string&, VBucket&) {
         LOGD("query index:%d", ++queryIdx);
         if (queryIdx == 2) { // 2 is compensated sync
             mtx.lock();
@@ -2428,7 +2433,7 @@ HWTEST_F(DistributedDBCloudSyncerDownloadAssetsTest, RecordLockFuncTest001, Test
         }
     });
     g_virtualAssetLoader->SetDownloadStatus(DBStatus::CLOUD_ERROR);
-    CallSync({ASSETS_TABLE_NAME}, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
+    CallSync({ ASSETS_TABLE_NAME }, SYNC_MODE_CLOUD_MERGE, DBStatus::OK, DBStatus::CLOUD_ERROR);
 
     {
         std::unique_lock<std::mutex> lock(mtx);

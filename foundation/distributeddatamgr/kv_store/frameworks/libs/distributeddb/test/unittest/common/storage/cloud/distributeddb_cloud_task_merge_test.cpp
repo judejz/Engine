@@ -36,39 +36,35 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-constexpr const char *DB_SUFFIX = ".db";
-constexpr const char *STORE_ID = "Relational_Store_ID";
-constexpr const char *CREATE_TABLE_A_SQL =
-    "CREATE TABLE IF NOT EXISTS worker_a(" \
-    "id TEXT PRIMARY KEY," \
-    "name TEXT," \
-    "height REAL ," \
-    "photo BLOB," \
-    "age INT);";
-constexpr const char *CREATE_TABLE_B_SQL =
-    "CREATE TABLE IF NOT EXISTS worker_b(" \
-    "id TEXT PRIMARY KEY," \
-    "name TEXT," \
-    "height REAL ," \
-    "photo BLOB," \
-    "age INT);";
-constexpr const char *CREATE_TABLE_C_SQL =
-    "CREATE TABLE IF NOT EXISTS worker_c(" \
-    "id TEXT PRIMARY KEY," \
-    "name TEXT," \
-    "height REAL ," \
-    "photo BLOB," \
-    "age INT);";
-constexpr const char *CREATE_TABLE_D_SQL =
-    "CREATE TABLE IF NOT EXISTS worker_d(" \
-    "id TEXT PRIMARY KEY," \
-    "name TEXT," \
-    "height REAL ," \
-    "photo BLOB," \
-    "age INT);";
+constexpr const char* DB_SUFFIX = ".db";
+constexpr const char* STORE_ID = "Relational_Store_ID";
+constexpr const char* CREATE_TABLE_A_SQL = "CREATE TABLE IF NOT EXISTS worker_a("
+                                           "id TEXT PRIMARY KEY,"
+                                           "name TEXT,"
+                                           "height REAL ,"
+                                           "photo BLOB,"
+                                           "age INT);";
+constexpr const char* CREATE_TABLE_B_SQL = "CREATE TABLE IF NOT EXISTS worker_b("
+                                           "id TEXT PRIMARY KEY,"
+                                           "name TEXT,"
+                                           "height REAL ,"
+                                           "photo BLOB,"
+                                           "age INT);";
+constexpr const char* CREATE_TABLE_C_SQL = "CREATE TABLE IF NOT EXISTS worker_c("
+                                           "id TEXT PRIMARY KEY,"
+                                           "name TEXT,"
+                                           "height REAL ,"
+                                           "photo BLOB,"
+                                           "age INT);";
+constexpr const char* CREATE_TABLE_D_SQL = "CREATE TABLE IF NOT EXISTS worker_d("
+                                           "id TEXT PRIMARY KEY,"
+                                           "name TEXT,"
+                                           "height REAL ,"
+                                           "photo BLOB,"
+                                           "age INT);";
 const int64_t SYNC_WAIT_TIME = 60;
 
-void CreateUserDBAndTable(sqlite3 *&db)
+void CreateUserDBAndTable(sqlite3*& db)
 {
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, CREATE_TABLE_A_SQL), SQLITE_OK);
@@ -77,7 +73,7 @@ void CreateUserDBAndTable(sqlite3 *&db)
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, CREATE_TABLE_D_SQL), SQLITE_OK);
 }
 
-void PrepareOption(CloudSyncOption &option, const Query &query, bool merge = false)
+void PrepareOption(CloudSyncOption& option, const Query& query, bool merge = false)
 {
     option.devices = { "CLOUD" };
     option.mode = SYNC_MODE_CLOUD_MERGE;
@@ -94,17 +90,18 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
+
 protected:
     void InitTestDir();
     DataBaseSchema GetSchema();
     void CloseDb();
-    void InsertUserTableRecord(const std::string &tableName, int64_t recordCounts, int64_t begin = 0);
-    void CheckCloudTableCount(const std::vector<std::string> &tableName, int64_t expectCount);
-    void SetForkQueryForCloudMergeSyncTest001(std::atomic<int> &count);
+    void InsertUserTableRecord(const std::string& tableName, int64_t recordCounts, int64_t begin = 0);
+    void CheckCloudTableCount(const std::vector<std::string>& tableName, int64_t expectCount);
+    void SetForkQueryForCloudMergeSyncTest001(std::atomic<int>& count);
     std::string testDir_;
     std::string storePath_;
-    sqlite3 *db_ = nullptr;
-    RelationalStoreDelegate *delegate_ = nullptr;
+    sqlite3* db_ = nullptr;
+    RelationalStoreDelegate* delegate_ = nullptr;
     std::shared_ptr<VirtualCloudDb> virtualCloudDb_ = nullptr;
     std::shared_ptr<VirtualAssetLoader> virtualAssetLoader_ = nullptr;
     std::shared_ptr<RelationalStoreManager> mgr_ = nullptr;
@@ -115,13 +112,9 @@ protected:
     std::vector<std::string> tables_ = { tableNameA_, tableNameB_, tableNameC_, tableNameD_ };
 };
 
-void DistributedDBCloudTaskMergeTest::SetUpTestCase()
-{
-}
+void DistributedDBCloudTaskMergeTest::SetUpTestCase() {}
 
-void DistributedDBCloudTaskMergeTest::TearDownTestCase()
-{
-}
+void DistributedDBCloudTaskMergeTest::TearDownTestCase() {}
 
 void DistributedDBCloudTaskMergeTest::SetUp()
 {
@@ -139,7 +132,7 @@ void DistributedDBCloudTaskMergeTest::SetUp()
     RelationalStoreDelegate::Option option;
     ASSERT_EQ(mgr_->OpenStore(storePath_, STORE_ID_1, option, delegate_), DBStatus::OK);
     ASSERT_NE(delegate_, nullptr);
-    for (const auto &table : tables_) {
+    for (const auto& table : tables_) {
         ASSERT_EQ(delegate_->CreateDistributedTable(table, CLOUD_COOPERATION), DBStatus::OK);
     }
     virtualCloudDb_ = std::make_shared<VirtualCloudDb>();
@@ -174,13 +167,11 @@ void DistributedDBCloudTaskMergeTest::InitTestDir()
 DataBaseSchema DistributedDBCloudTaskMergeTest::GetSchema()
 {
     DataBaseSchema schema;
-    for (const auto &table : tables_) {
+    for (const auto& table : tables_) {
         TableSchema tableSchema;
         tableSchema.name = table;
-        tableSchema.fields = {
-            {"id", TYPE_INDEX<std::string>, true}, {"name", TYPE_INDEX<std::string>}, {"height", TYPE_INDEX<double>},
-            {"photo", TYPE_INDEX<Bytes>}, {"age", TYPE_INDEX<int64_t>}
-        };
+        tableSchema.fields = { { "id", TYPE_INDEX<std::string>, true }, { "name", TYPE_INDEX<std::string> },
+            { "height", TYPE_INDEX<double> }, { "photo", TYPE_INDEX<Bytes> }, { "age", TYPE_INDEX<int64_t> } };
         schema.tables.push_back(tableSchema);
     }
     return schema;
@@ -196,22 +187,21 @@ void DistributedDBCloudTaskMergeTest::CloseDb()
     }
 }
 
-void DistributedDBCloudTaskMergeTest::InsertUserTableRecord(const std::string &tableName,
-    int64_t recordCounts, int64_t begin)
+void DistributedDBCloudTaskMergeTest::InsertUserTableRecord(
+    const std::string& tableName, int64_t recordCounts, int64_t begin)
 {
     ASSERT_NE(db_, nullptr);
     for (int64_t i = begin; i < begin + recordCounts; ++i) {
-        string sql = "INSERT OR REPLACE INTO " + tableName +
-            " (id, name, height, photo, age) VALUES ('" + std::to_string(i) + "', 'Local" +
-            std::to_string(i) + "', '155.10',  'text', '21');";
+        string sql = "INSERT OR REPLACE INTO " + tableName + " (id, name, height, photo, age) VALUES ('" +
+                     std::to_string(i) + "', 'Local" + std::to_string(i) + "', '155.10',  'text', '21');";
         ASSERT_EQ(SQLiteUtils::ExecuteRawSQL(db_, sql), E_OK);
     }
 }
 
-void DistributedDBCloudTaskMergeTest::CheckCloudTableCount(const std::vector<std::string> &tableNames,
-    int64_t expectCount)
+void DistributedDBCloudTaskMergeTest::CheckCloudTableCount(
+    const std::vector<std::string>& tableNames, int64_t expectCount)
 {
-    for (const auto &tableName : tableNames) {
+    for (const auto& tableName : tableNames) {
         VBucket extend;
         extend[CloudDbConstant::CURSOR_FIELD] = std::to_string(0);
         int64_t realCount = 0;
@@ -229,9 +219,9 @@ void DistributedDBCloudTaskMergeTest::CheckCloudTableCount(const std::vector<std
     }
 }
 
-void DistributedDBCloudTaskMergeTest::SetForkQueryForCloudMergeSyncTest001(std::atomic<int> &count)
+void DistributedDBCloudTaskMergeTest::SetForkQueryForCloudMergeSyncTest001(std::atomic<int>& count)
 {
-    virtualCloudDb_->ForkQuery([&count](const std::string &, VBucket &) {
+    virtualCloudDb_->ForkQuery([&count](const std::string&, VBucket&) {
         count++;
         if (count == 1) { // taskid1
             std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -270,8 +260,8 @@ HWTEST_F(DistributedDBCloudTaskMergeTest, CloudSyncMergeTaskTest001, TestSize.Le
     std::mutex callbackMutex;
     std::condition_variable callbackCv;
     size_t finishCount = 0u;
-    auto callback1 = [&callbackCv, &callbackMutex, &finishCount](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback1 = [&callbackCv, &callbackMutex, &finishCount](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             if (item.second.process == DistributedDB::FINISHED) {
                 {
                     std::lock_guard<std::mutex> callbackAutoLock(callbackMutex);
@@ -298,9 +288,7 @@ HWTEST_F(DistributedDBCloudTaskMergeTest, CloudSyncMergeTaskTest001, TestSize.Le
     PrepareOption(option, normalQuery4, true);
     ASSERT_EQ(delegate_->Sync(option, nullptr), OK);
     std::unique_lock<std::mutex> callbackLock(callbackMutex);
-    callbackCv.wait(callbackLock, [&finishCount]() {
-        return (finishCount >= 1u);
-    });
+    callbackCv.wait(callbackLock, [&finishCount]() { return (finishCount >= 1u); });
     CheckCloudTableCount({ tableNameB_, tableNameC_, tableNameD_ }, actualCount);
 }
 
@@ -327,35 +315,29 @@ HWTEST_F(DistributedDBCloudTaskMergeTest, CloudSyncMergeTaskTest002, TestSize.Le
      * @tc.expected: step2. ok.
      */
     virtualCloudDb_->SetBlockTime(2000); // block 1st sync task 2s.
-    std::thread syncThread1([&]() {
-        ASSERT_EQ(delegate_->Sync(option, nullptr), OK);
-    });
+    std::thread syncThread1([&]() { ASSERT_EQ(delegate_->Sync(option, nullptr), OK); });
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // sleep 100ms
-    std::thread syncThread2([&]() {
-        ASSERT_EQ(delegate_->Sync(option, nullptr), OK);
-    });
+    std::thread syncThread2([&]() { ASSERT_EQ(delegate_->Sync(option, nullptr), OK); });
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // sleep 100ms
 
     /**
      * @tc.steps:step3. start sync task 3rd.
      * @tc.expected: task CLOUD_SYNC_TASK_MERGED because it was merged into Task 2.
      */
-    auto callback3 = [](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback3 = [](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             ASSERT_EQ(item.second.errCode, CLOUD_SYNC_TASK_MERGED);
         }
     };
-    std::thread syncThread3([&]() {
-        ASSERT_EQ(delegate_->Sync(option, callback3), OK);
-    });
+    std::thread syncThread3([&]() { ASSERT_EQ(delegate_->Sync(option, callback3), OK); });
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // sleep 100ms
 
     /**
      * @tc.steps:step4. start sync task 4th.
      * @tc.expected: task was not merged because the mode is not SYNC_MODE_CLOUD_MERGE.
      */
-    auto callback4 = [](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback4 = [](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             ASSERT_EQ(item.second.errCode, OK);
         }
     };
@@ -369,8 +351,8 @@ HWTEST_F(DistributedDBCloudTaskMergeTest, CloudSyncMergeTaskTest002, TestSize.Le
      * @tc.steps:step5. start sync task 5th.
      * @tc.expected: task CLOUD_SYNC_TASK_MERGED because it was merged into Task 2.
      */
-    auto callback5 = [](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback5 = [](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             ASSERT_EQ(item.second.errCode, CLOUD_SYNC_TASK_MERGED);
         }
     };
@@ -409,37 +391,31 @@ HWTEST_F(DistributedDBCloudTaskMergeTest, CloudSyncMergeTaskTest003, TestSize.Le
      * @tc.expected: step2. ok.
      */
     virtualCloudDb_->SetBlockTime(2000); // block 1st sync task 2s.
-    std::thread syncThread1([&]() {
-        ASSERT_EQ(delegate_->Sync(option, nullptr), OK);
-    });
+    std::thread syncThread1([&]() { ASSERT_EQ(delegate_->Sync(option, nullptr), OK); });
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // sleep 100ms
-    std::thread syncThread2([&]() {
-        ASSERT_EQ(delegate_->Sync(option, nullptr), OK);
-    });
+    std::thread syncThread2([&]() { ASSERT_EQ(delegate_->Sync(option, nullptr), OK); });
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // sleep 100ms
     /**
      * @tc.steps:step3. start sync task 3rd.
      * @tc.expected: task CLOUD_SYNC_TASK_MERGED because it was merged into Task 2.
      */
-    auto callback3 = [](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback3 = [](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             ASSERT_EQ(item.second.errCode, CLOUD_SYNC_TASK_MERGED);
             EXPECT_EQ(item.second.tableProcess.size(), 1u);
-            for (const auto &table : item.second.tableProcess) {
+            for (const auto& table : item.second.tableProcess) {
                 EXPECT_EQ(table.second.process, ProcessStatus::FINISHED);
             }
         }
     };
-    std::thread syncThread3([&]() {
-        ASSERT_EQ(delegate_->Sync(option, callback3), OK);
-    });
+    std::thread syncThread3([&]() { ASSERT_EQ(delegate_->Sync(option, callback3), OK); });
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // sleep 100ms
     /**
      * @tc.steps:step4. start sync task 4th.
      * @tc.expected: task OK because it cannot be merged.
      */
-    auto callback4 = [](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback4 = [](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             ASSERT_EQ(item.second.errCode, OK);
         }
     };
@@ -453,5 +429,5 @@ HWTEST_F(DistributedDBCloudTaskMergeTest, CloudSyncMergeTaskTest003, TestSize.Le
     syncThread3.join();
     syncThread4.join();
 }
-}
+} // namespace
 #endif

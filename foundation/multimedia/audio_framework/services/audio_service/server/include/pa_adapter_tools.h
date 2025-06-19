@@ -24,7 +24,7 @@ namespace AudioStandard {
 // PaLockGuard is used to auto-call unlock.
 class PaLockGuard {
 public:
-    PaLockGuard(pa_threaded_mainloop *mainloop) : mainloop_(mainloop)
+    PaLockGuard(pa_threaded_mainloop* mainloop) : mainloop_(mainloop)
     {
         pa_threaded_mainloop_lock(mainloop_);
     }
@@ -41,9 +41,10 @@ public:
             isUnlocked_ = true;
         }
     }
+
 private:
     bool isUnlocked_ = false;
-    pa_threaded_mainloop *mainloop_ = nullptr;
+    pa_threaded_mainloop* mainloop_ = nullptr;
 };
 } // namespace AudioStandard
 } // namespace OHOS

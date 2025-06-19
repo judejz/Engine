@@ -29,8 +29,8 @@ namespace Plugin {
 namespace CodecAdapter {
 class CodecBuffer {
 public:
-    CodecBuffer(std::shared_ptr<Buffer>& buffer, CompVerInfo& verInfo,
-        bool isInput, uint32_t bufferSize, MemoryType bufMemType);
+    CodecBuffer(std::shared_ptr<Buffer>& buffer, CompVerInfo& verInfo, bool isInput, uint32_t bufferSize,
+        MemoryType bufMemType);
 
     ~CodecBuffer() = default;
 

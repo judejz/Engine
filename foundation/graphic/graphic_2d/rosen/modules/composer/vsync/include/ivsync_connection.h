@@ -26,7 +26,7 @@ public:
     virtual VsyncError RequestNextVSync() = 0;
     virtual VsyncError RequestNextVSync(const std::string& fromWhom, int64_t lastVSyncTS) = 0;
 
-    virtual VsyncError GetReceiveFd(int32_t &fd) = 0;
+    virtual VsyncError GetReceiveFd(int32_t& fd) = 0;
 
     // We assume that the vsync frequency is FREQ:
     // if rate <= 0, we just return error
@@ -49,7 +49,7 @@ protected:
         IVSYNC_CONNECTION_SET_UI_DVSYNC_CONFIG,
     };
 };
-} // namespace Vsync
+} // namespace Rosen
 } // namespace OHOS
 
 #endif // VSYNC_IVSYNC_CONNECTION_H

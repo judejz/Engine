@@ -26,14 +26,14 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
+string g_testDir;
 
-    const string STORE_ID1 = "store1";
-    const string STORE_ID2 = "store2";
+const string STORE_ID1 = "store1";
+const string STORE_ID2 = "store2";
 
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
-}
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
+} // namespace
 
 class DistributedDBInterfacesEncryptDatabaseTest : public testing::Test {
 public:
@@ -65,25 +65,23 @@ void DistributedDBInterfacesEncryptDatabaseTest::SetUp(void)
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBInterfacesEncryptDatabaseTest::TearDown(void)
-{
-}
+void DistributedDBInterfacesEncryptDatabaseTest::TearDown(void) {}
 
 #ifndef OMIT_MULTI_VER
 void DistributedDBInterfacesEncryptDatabaseTest::CheckRekeyWithMultiKvStore(bool isLocal)
 {
     DBStatus status;
-    KvStoreDelegate *kvStore1 = nullptr;
+    KvStoreDelegate* kvStore1 = nullptr;
     auto delegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
         placeholders::_2, std::ref(status), std::ref(kvStore1));
     /**
      * @tc.steps:step1. Get the delegate.
      */
-    KvStoreDelegate::Option option = {true, isLocal, false};
+    KvStoreDelegate::Option option = { true, isLocal, false };
     g_mgr.GetKvStore(STORE_ID1, option, delegateCallback);
     ASSERT_TRUE(kvStore1 != nullptr);
 
-    KvStoreDelegate *kvStore2 = nullptr;
+    KvStoreDelegate* kvStore2 = nullptr;
     auto delegateCallback2 = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
         placeholders::_2, std::ref(status), std::ref(kvStore2));
     /**
@@ -97,8 +95,8 @@ void DistributedDBInterfacesEncryptDatabaseTest::CheckRekeyWithMultiKvStore(bool
      * @tc.steps:step3. Execute the rekey operation.
      * @tc.expected: step3. return BUSY.
      */
-    CipherPassword passwd; // random password
-    vector<uint8_t> passwdBuffer(10, 45);  // 10 and 45 as random password.
+    CipherPassword passwd;                // random password
+    vector<uint8_t> passwdBuffer(10, 45); // 10 and 45 as random password.
     int errCode = passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
     EXPECT_EQ(kvStore1->Rekey(passwd), BUSY);
@@ -118,19 +116,19 @@ void DistributedDBInterfacesEncryptDatabaseTest::CheckRekeyWithMultiKvStore(bool
 void DistributedDBInterfacesEncryptDatabaseTest::CheckRekeyWithExistedSnapshot(bool isLocal)
 {
     DBStatus status;
-    KvStoreDelegate *kvStore = nullptr;
+    KvStoreDelegate* kvStore = nullptr;
     auto delegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
         placeholders::_2, std::ref(status), std::ref(kvStore));
     /**
      * @tc.steps:step1. Get the delegate.
      */
-    KvStoreDelegate::Option option = {true, isLocal, false};
+    KvStoreDelegate::Option option = { true, isLocal, false };
     g_mgr.GetKvStore(STORE_ID1, option, delegateCallback);
     ASSERT_TRUE(kvStore != nullptr);
 
-    KvStoreSnapshotDelegate *snapshot = nullptr;
-    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshot));
+    KvStoreSnapshotDelegate* snapshot = nullptr;
+    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshot));
     /**
      * @tc.steps:step2. Get the snapshot through the delegate.
      */
@@ -140,8 +138,8 @@ void DistributedDBInterfacesEncryptDatabaseTest::CheckRekeyWithExistedSnapshot(b
      * @tc.steps:step3. Execute the rekey operation.
      * @tc.expected: step3. return BUSY.
      */
-    CipherPassword passwd; // random password
-    vector<uint8_t> passwdBuffer(10, 45);  // 10 and 45 as random password.
+    CipherPassword passwd;                // random password
+    vector<uint8_t> passwdBuffer(10, 45); // 10 and 45 as random password.
     int errCode = passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
     EXPECT_EQ(kvStore->Rekey(passwd), BUSY);
@@ -161,13 +159,13 @@ void DistributedDBInterfacesEncryptDatabaseTest::CheckRekeyWithExistedSnapshot(b
 void DistributedDBInterfacesEncryptDatabaseTest::CheckRekeyWithExistedObserver(bool isLocal)
 {
     DBStatus status;
-    KvStoreDelegate *kvStore = nullptr;
+    KvStoreDelegate* kvStore = nullptr;
     auto delegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
         placeholders::_2, std::ref(status), std::ref(kvStore));
     /**
      * @tc.steps:step1. Get the delegate.
      */
-    KvStoreDelegate::Option option = {true, isLocal, false};
+    KvStoreDelegate::Option option = { true, isLocal, false };
     g_mgr.GetKvStore(STORE_ID1, option, delegateCallback);
     ASSERT_TRUE(kvStore != nullptr);
     /**
@@ -180,8 +178,8 @@ void DistributedDBInterfacesEncryptDatabaseTest::CheckRekeyWithExistedObserver(b
      * @tc.steps:step3. Execute the rekey operation.
      * @tc.expected: step3. return BUSY.
      */
-    CipherPassword passwd; // random password
-    vector<uint8_t> passwdBuffer(10, 45);  // 10 and 45 as random password.
+    CipherPassword passwd;                // random password
+    vector<uint8_t> passwdBuffer(10, 45); // 10 and 45 as random password.
     int errCode = passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
     EXPECT_EQ(kvStore->Rekey(passwd), BUSY);
@@ -201,12 +199,12 @@ void DistributedDBInterfacesEncryptDatabaseTest::CheckRekeyWithExistedObserver(b
 }
 
 /**
-  * @tc.name: LocalDatabaseRekeyCheck001
-  * @tc.desc: Attempt to rekey while another delegate is existed.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: LocalDatabaseRekeyCheck001
+ * @tc.desc: Attempt to rekey while another delegate is existed.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, LocalDatabaseRekeyCheck001, TestSize.Level1)
 {
     /**
@@ -230,12 +228,12 @@ HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, LocalDatabaseRekeyCheck001,
 }
 
 /**
-  * @tc.name: LocalDatabaseRekeyCheck002
-  * @tc.desc: Attempt to rekey while the snapshot is existed.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: LocalDatabaseRekeyCheck002
+ * @tc.desc: Attempt to rekey while the snapshot is existed.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, LocalDatabaseRekeyCheck002, TestSize.Level1)
 {
     /**
@@ -259,12 +257,12 @@ HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, LocalDatabaseRekeyCheck002,
 }
 
 /**
-  * @tc.name: MultiVerRekeyCheck001
-  * @tc.desc: Attempt to rekey while another delegate is existed.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: MultiVerRekeyCheck001
+ * @tc.desc: Attempt to rekey while another delegate is existed.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, MultiVerRekeyCheck001, TestSize.Level1)
 {
     /**
@@ -288,12 +286,12 @@ HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, MultiVerRekeyCheck001, Test
 }
 
 /**
-  * @tc.name: MultiVerRekeyCheck002
-  * @tc.desc: Attempt to rekey while the snapshot is existed.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: MultiVerRekeyCheck002
+ * @tc.desc: Attempt to rekey while the snapshot is existed.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, MultiVerRekeyCheck002, TestSize.Level1)
 {
     /**
@@ -317,12 +315,12 @@ HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, MultiVerRekeyCheck002, Test
 }
 
 /**
-  * @tc.name: MultiVerRekeyCheck003
-  * @tc.desc: Attempt to rekey while the observer is existed.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: MultiVerRekeyCheck003
+ * @tc.desc: Attempt to rekey while the observer is existed.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, MultiVerRekeyCheck003, TestSize.Level1)
 {
     /**
@@ -346,25 +344,25 @@ HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, MultiVerRekeyCheck003, Test
 }
 
 /**
-  * @tc.name: ExportAndImportCheck001
-  * @tc.desc: Test the EXPORT interface
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExportAndImportCheck001
+ * @tc.desc: Test the EXPORT interface
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, ExportAndImportCheck001, TestSize.Level1)
 {
     DBStatus status;
-    KvStoreDelegate *kvStore = nullptr;
+    KvStoreDelegate* kvStore = nullptr;
     auto delegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
-                                 placeholders::_2, std::ref(status), std::ref(kvStore));
-    KvStoreDelegate::Option option = {true, true, false};
+        placeholders::_2, std::ref(status), std::ref(kvStore));
+    KvStoreDelegate::Option option = { true, true, false };
     g_mgr.GetKvStore(STORE_ID1, option, delegateCallback);
     ASSERT_TRUE(kvStore != nullptr);
 
     string path = g_testDir + "/export.back";
     CipherPassword passwd;
-    vector<uint8_t> passwdBuffer(10, 45);  // 10 and 45 as random password.
+    vector<uint8_t> passwdBuffer(10, 45); // 10 and 45 as random password.
     passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
     ASSERT_EQ(kvStore->Export(path, passwd), OK);
     EXPECT_EQ(g_mgr.CloseKvStore(kvStore), OK);
@@ -373,26 +371,26 @@ HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, ExportAndImportCheck001, Te
 #endif // OMIT_MULTI_VER
 
 /**
-  * @tc.name: SingleVerRekeyCheck001
-  * @tc.desc: Attempt to rekey while another delegate is existed.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerRekeyCheck001
+ * @tc.desc: Attempt to rekey while another delegate is existed.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, SingleVerRekeyCheck001, TestSize.Level1)
 {
     DBStatus status;
-    KvStoreNbDelegate *kvStore1 = nullptr;
+    KvStoreNbDelegate* kvStore1 = nullptr;
     auto delegateCallback1 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
         placeholders::_2, std::ref(status), std::ref(kvStore1));
     /**
      * @tc.steps:step1. Get the single version delegate.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(STORE_ID2, option, delegateCallback1);
     ASSERT_TRUE(kvStore1 != nullptr);
 
-    KvStoreNbDelegate *kvStore2 = nullptr;
+    KvStoreNbDelegate* kvStore2 = nullptr;
     auto delegateCallback2 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
         placeholders::_2, std::ref(status), std::ref(kvStore2));
     /**
@@ -425,26 +423,26 @@ HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, SingleVerRekeyCheck001, Tes
 }
 
 /**
-  * @tc.name: SingleVerRekeyCheck002
-  * @tc.desc: Attempt to rekey when the observer exists.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerRekeyCheck002
+ * @tc.desc: Attempt to rekey when the observer exists.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, SingleVerRekeyCheck002, TestSize.Level1)
 {
     DBStatus status;
-    KvStoreNbDelegate *kvStore = nullptr;
+    KvStoreNbDelegate* kvStore = nullptr;
     auto delegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
         placeholders::_2, std::ref(status), std::ref(kvStore));
     /**
      * @tc.steps:step1. Get the single version delegate.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(STORE_ID2, option, delegateCallback);
     ASSERT_TRUE(kvStore != nullptr);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the empty key.
@@ -476,26 +474,24 @@ HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, SingleVerRekeyCheck002, Tes
     EXPECT_EQ(g_mgr.DeleteKvStore(STORE_ID2), OK);
 }
 
-static void NotifierCallback(const KvStoreNbConflictData &data)
-{
-}
+static void NotifierCallback(const KvStoreNbConflictData& data) {}
 /**
-  * @tc.name: SingleVerRekeyCheck003
-  * @tc.desc: Attempt to rekey while the conflict notifier is set.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerRekeyCheck003
+ * @tc.desc: Attempt to rekey while the conflict notifier is set.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, SingleVerRekeyCheck003, TestSize.Level1)
 {
     DBStatus status;
-    KvStoreNbDelegate *kvStore = nullptr;
+    KvStoreNbDelegate* kvStore = nullptr;
     auto delegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
         placeholders::_2, std::ref(status), std::ref(kvStore));
     /**
      * @tc.steps:step1. Get the single version delegate.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(STORE_ID2, option, delegateCallback);
     ASSERT_TRUE(kvStore != nullptr);
     /**
@@ -526,23 +522,23 @@ HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, SingleVerRekeyCheck003, Tes
 }
 
 /**
-  * @tc.name: SingleVerRekeyCheck004
-  * @tc.desc: Test rekey and removeDeviceData
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: SingleVerRekeyCheck004
+ * @tc.desc: Test rekey and removeDeviceData
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDatabaseTest, SingleVerRekeyCheck004, TestSize.Level3)
 {
     DBStatus status;
-    KvStoreNbDelegate *kvStore = nullptr;
-    auto communicator = new(std::nothrow) VirtualCommunicatorAggregator();
+    KvStoreNbDelegate* kvStore = nullptr;
+    auto communicator = new (std::nothrow) VirtualCommunicatorAggregator();
     RuntimeContext::GetInstance()->SetCommunicatorAggregator(communicator);
     /**
      * @tc.steps:step1. Get the single version delegate.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
-    g_mgr.GetKvStore(STORE_ID2, option, [&status, &kvStore](DBStatus dbStatus, KvStoreNbDelegate *delegate) {
+    KvStoreNbDelegate::Option option = { true, false, false };
+    g_mgr.GetKvStore(STORE_ID2, option, [&status, &kvStore](DBStatus dbStatus, KvStoreNbDelegate* delegate) {
         status = dbStatus;
         kvStore = delegate;
     });

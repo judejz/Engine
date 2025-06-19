@@ -39,12 +39,11 @@ class SurfaceDecoderFilterLinkCallback : public FilterLinkCallback {
 public:
     explicit SurfaceDecoderFilterLinkCallback(std::shared_ptr<SurfaceDecoderFilter> surfaceDecoderFilter)
         : surfaceDecoderFilter_(std::move(surfaceDecoderFilter))
-    {
-    }
+    {}
 
     ~SurfaceDecoderFilterLinkCallback() = default;
 
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta) override
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta) override
     {
         if (auto surfaceDecoderFilter = surfaceDecoderFilter_.lock()) {
             surfaceDecoderFilter->OnLinkedResult(queue, meta);
@@ -53,7 +52,7 @@ public:
         }
     }
 
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta) override
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto surfaceDecoderFilter = surfaceDecoderFilter_.lock()) {
             surfaceDecoderFilter->OnUnlinkedResult(meta);
@@ -62,7 +61,7 @@ public:
         }
     }
 
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta) override
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto surfaceDecoderFilter = surfaceDecoderFilter_.lock()) {
             surfaceDecoderFilter->OnUpdatedResult(meta);
@@ -70,6 +69,7 @@ public:
             MEDIA_LOG_I("invalid surfaceDecoderFilter");
         }
     }
+
 private:
     std::weak_ptr<SurfaceDecoderFilter> surfaceDecoderFilter_;
 };
@@ -78,16 +78,11 @@ class SurfaceDecoderAdapterCallback : public DecoderAdapterCallback {
 public:
     explicit SurfaceDecoderAdapterCallback(std::shared_ptr<SurfaceDecoderFilter> surfaceDecoderFilter)
         : surfaceDecoderFilter_(std::move(surfaceDecoderFilter))
-    {
-    }
+    {}
 
-    void OnError(MediaAVCodec::AVCodecErrorType type, int32_t errorCode) override
-    {
-    }
+    void OnError(MediaAVCodec::AVCodecErrorType type, int32_t errorCode) override {}
 
-    void OnOutputFormatChanged(const std::shared_ptr<Meta> &format) override
-    {
-    }
+    void OnOutputFormatChanged(const std::shared_ptr<Meta>& format) override {}
 
     void OnBufferEos(int64_t pts) override
     {
@@ -97,11 +92,12 @@ public:
             MEDIA_LOG_I("invalid surfaceDecoderFilter");
         }
     }
+
 private:
     std::weak_ptr<SurfaceDecoderFilter> surfaceDecoderFilter_;
 };
 
-SurfaceDecoderFilter::SurfaceDecoderFilter(const std::string& name, FilterType type): Filter(name, type)
+SurfaceDecoderFilter::SurfaceDecoderFilter(const std::string& name, FilterType type) : Filter(name, type)
 {
     MEDIA_LOG_I("surface decoder filter create");
 }
@@ -111,15 +107,15 @@ SurfaceDecoderFilter::~SurfaceDecoderFilter()
     MEDIA_LOG_I("surface decoder filter destroy");
 }
 
-void SurfaceDecoderFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void SurfaceDecoderFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MEDIA_LOG_I("Init");
     eventReceiver_ = receiver;
     filterCallback_ = callback;
 }
 
-Status SurfaceDecoderFilter::Configure(const std::shared_ptr<Meta> &parameter)
+Status SurfaceDecoderFilter::Configure(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("Configure");
     if (mediaCodec_ == nullptr) {
@@ -144,7 +140,7 @@ Status SurfaceDecoderFilter::Configure(const std::shared_ptr<Meta> &parameter)
     if (ret != Status::OK) {
         MEDIA_LOG_E("mediaCodec Configure fail");
         if (eventReceiver_ != nullptr) {
-            eventReceiver_->OnEvent({"surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
     }
     return ret;
@@ -162,7 +158,7 @@ Status SurfaceDecoderFilter::SetOutputSurface(sptr<Surface> surface)
     if (ret != Status::OK) {
         MEDIA_LOG_E("mediaCodec SetOutputSurface fail");
         if (eventReceiver_ != nullptr) {
-            eventReceiver_->OnEvent({"surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
     }
     return ret;
@@ -190,8 +186,8 @@ Status SurfaceDecoderFilter::DoPrepare()
         MEDIA_LOG_E("filterCallback is null");
         return Status::ERROR_UNKNOWN;
     }
-    filterCallback_->OnCallback(shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED,
-        StreamType::STREAMTYPE_RAW_VIDEO);
+    filterCallback_->OnCallback(
+        shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED, StreamType::STREAMTYPE_RAW_VIDEO);
     return Status::OK;
 }
 
@@ -206,7 +202,7 @@ Status SurfaceDecoderFilter::DoStart()
     if (ret != Status::OK) {
         MEDIA_LOG_E("mediaCodec Start fail");
         if (eventReceiver_ != nullptr) {
-            eventReceiver_->OnEvent({"surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
     }
     return ret;
@@ -223,7 +219,7 @@ Status SurfaceDecoderFilter::DoPause()
     if (ret != Status::OK) {
         MEDIA_LOG_E("mediaCodec Pause fail");
         if (eventReceiver_ != nullptr) {
-            eventReceiver_->OnEvent({"surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
     }
     return ret;
@@ -240,7 +236,7 @@ Status SurfaceDecoderFilter::DoResume()
     if (ret != Status::OK) {
         MEDIA_LOG_E("mediaCodec Resume fail");
         if (eventReceiver_ != nullptr) {
-            eventReceiver_->OnEvent({"surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
     }
     return ret;
@@ -256,7 +252,7 @@ Status SurfaceDecoderFilter::DoStop()
     if (ret != Status::OK) {
         MEDIA_LOG_E("mediaCodec Stop fail");
         if (eventReceiver_ != nullptr) {
-            eventReceiver_->OnEvent({"surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
         return ret;
     }
@@ -276,7 +272,7 @@ Status SurfaceDecoderFilter::DoRelease()
     return Status::OK;
 }
 
-void SurfaceDecoderFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
+void SurfaceDecoderFilter::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("SetParameter");
     if (mediaCodec_ == nullptr) {
@@ -288,17 +284,17 @@ void SurfaceDecoderFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
     if (ret != Status::OK) {
         MEDIA_LOG_E("mediaCodec SetParameter fail");
         if (eventReceiver_ != nullptr) {
-            eventReceiver_->OnEvent({"surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "surface_decoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
     }
 }
 
-void SurfaceDecoderFilter::GetParameter(std::shared_ptr<Meta> &parameter)
+void SurfaceDecoderFilter::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("GetParameter");
 }
 
-Status SurfaceDecoderFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status SurfaceDecoderFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("LinkNext");
     nextFilter_ = nextFilter;
@@ -309,13 +305,13 @@ Status SurfaceDecoderFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter,
     return Status::OK;
 }
 
-Status SurfaceDecoderFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status SurfaceDecoderFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UpdateNext");
     return Status::OK;
 }
 
-Status SurfaceDecoderFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status SurfaceDecoderFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UnLinkNext");
     return Status::OK;
@@ -326,12 +322,12 @@ FilterType SurfaceDecoderFilter::GetFilterType()
     return filterType_;
 }
 
-Status SurfaceDecoderFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status SurfaceDecoderFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnLinked");
-    FALSE_RETURN_V_MSG(meta->GetData(Tag::MIME_TYPE, codecMimeType_),
-        Status::ERROR_INVALID_PARAMETER, "get mime failed.");
+    FALSE_RETURN_V_MSG(
+        meta->GetData(Tag::MIME_TYPE, codecMimeType_), Status::ERROR_INVALID_PARAMETER, "get mime failed.");
     MEDIA_LOG_I("OnLinked enter the codecMimeType_ is %{public}s", codecMimeType_.c_str());
     mediaCodec_ = std::make_shared<SurfaceDecoderAdapter>();
     Status ret = mediaCodec_->Init(codecMimeType_);
@@ -342,7 +338,7 @@ Status SurfaceDecoderFilter::OnLinked(StreamType inType, const std::shared_ptr<M
     } else {
         MEDIA_LOG_E("Init mediaCodec fail");
         if (eventReceiver_ != nullptr) {
-            eventReceiver_->OnEvent({"surface_encoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN});
+            eventReceiver_->OnEvent({ "surface_encoder_filter", EventType::EVENT_ERROR, MSERR_UNKNOWN });
         }
     }
     meta_ = meta;
@@ -354,8 +350,8 @@ Status SurfaceDecoderFilter::OnLinked(StreamType inType, const std::shared_ptr<M
     return Status::OK;
 }
 
-Status SurfaceDecoderFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status SurfaceDecoderFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnUpdated");
     return Status::OK;
@@ -367,26 +363,26 @@ Status SurfaceDecoderFilter::OnUnLinked(StreamType inType, const std::shared_ptr
     return Status::OK;
 }
 
-void SurfaceDecoderFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue,
-    std::shared_ptr<Meta> &meta)
+void SurfaceDecoderFilter::OnLinkedResult(
+    const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnLinkedResult");
-    (void) meta;
+    (void)meta;
     if (onLinkedResultCallback_) {
         onLinkedResultCallback_->OnLinkedResult(mediaCodec_->GetInputBufferQueue(), meta_);
     }
 }
 
-void SurfaceDecoderFilter::OnUpdatedResult(std::shared_ptr<Meta> &meta)
+void SurfaceDecoderFilter::OnUpdatedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUpdatedResult");
 }
 
-void SurfaceDecoderFilter::OnUnlinkedResult(std::shared_ptr<Meta> &meta)
+void SurfaceDecoderFilter::OnUnlinkedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUnlinkedResult");
-    (void) meta;
+    (void)meta;
 }
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

@@ -31,7 +31,7 @@ public:
         return 0;
     }
 
-    int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override
+    int SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override
     {
         return 0;
     }
@@ -46,17 +46,17 @@ public:
         return true;
     }
 
-    bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) override
+    bool AddDeathRecipient(const sptr<DeathRecipient>& recipient) override
     {
         return true;
     }
 
-    bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) override
+    bool RemoveDeathRecipient(const sptr<DeathRecipient>& recipient) override
     {
         return true;
     }
 
-    bool Marshalling(Parcel &parcel) const override
+    bool Marshalling(Parcel& parcel) const override
     {
         return true;
     }
@@ -66,7 +66,7 @@ public:
         return nullptr;
     }
 
-    int Dump(int fd, const std::vector<std::u16string> &args) override
+    int Dump(int fd, const std::vector<std::u16string>& args) override
     {
         return 0;
     }

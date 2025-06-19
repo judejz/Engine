@@ -92,6 +92,7 @@ public:
         std::string localId = processEof(id);
         return holder_.count(localId);
     }
+
 private:
     std::map<std::string, std::weak_ptr<ContentType>> holder_;
     std::mutex idMutex_;

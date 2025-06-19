@@ -86,14 +86,14 @@ public:
 
     std::vector<SourceOutput> GetAllSourceOutputs();
 
-    AudioIOHandle OpenAudioPort(const AudioModuleInfo &audioModuleInfo);
+    AudioIOHandle OpenAudioPort(const AudioModuleInfo& audioModuleInfo);
 
     int32_t CloseAudioPort(AudioIOHandle ioHandle);
 
     int32_t SelectDevice(DeviceRole deviceRole, InternalDeviceType deviceType, std::string name);
 
-    int32_t SetDeviceActive(InternalDeviceType deviceType, std::string name, bool active,
-        DeviceFlag flag = ALL_DEVICES_FLAG);
+    int32_t SetDeviceActive(
+        InternalDeviceType deviceType, std::string name, bool active, DeviceFlag flag = ALL_DEVICES_FLAG);
 
     void SetVolumeForSwitchDevice(InternalDeviceType deviceType);
 
@@ -105,17 +105,17 @@ public:
 
     AudioRingerMode GetRingerMode(void) const;
 
-    int32_t SetAudioStreamRemovedCallback(AudioStreamRemovedCallback *callback);
+    int32_t SetAudioStreamRemovedCallback(AudioStreamRemovedCallback* callback);
 
-    int32_t SuspendAudioDevice(std::string &name, bool isSuspend);
+    int32_t SuspendAudioDevice(std::string& name, bool isSuspend);
 
-    bool SetSinkMute(const std::string &sinkName, bool isMute, bool isSync = false);
+    bool SetSinkMute(const std::string& sinkName, bool isMute, bool isSync = false);
 
     float CalculateVolumeDb(int32_t volumeLevel);
 
-    int32_t SetSystemSoundUri(const std::string &key, const std::string &uri);
+    int32_t SetSystemSoundUri(const std::string& key, const std::string& uri);
 
-    std::string GetSystemSoundUri(const std::string &key);
+    std::string GetSystemSoundUri(const std::string& key);
 
     float GetMinStreamVolume(void) const;
 
@@ -127,7 +127,7 @@ public:
 
     float CalculateVolumeDbNonlinear(AudioStreamType streamType, DeviceType deviceType, int32_t volumeLevel);
 
-    void GetStreamVolumeInfoMap(StreamVolumeInfoMap &streamVolumeInfos);
+    void GetStreamVolumeInfoMap(StreamVolumeInfoMap& streamVolumeInfos);
 
     DeviceVolumeType GetDeviceCategory(DeviceType deviceType);
 
@@ -137,7 +137,10 @@ public:
 
     float GetSystemVolumeInDb(AudioVolumeType volumeType, int32_t volumeLevel, DeviceType deviceType);
 
-    bool IsUseNonlinearAlgo() { return useNonlinearAlgo_; }
+    bool IsUseNonlinearAlgo()
+    {
+        return useNonlinearAlgo_;
+    }
 
     void SetAbsVolumeScene(bool isAbsVolumeScene);
 
@@ -147,15 +150,15 @@ public:
 
     bool IsAbsVolumeMute() const;
 
-    std::string GetModuleArgs(const AudioModuleInfo &audioModuleInfo) const;
+    std::string GetModuleArgs(const AudioModuleInfo& audioModuleInfo) const;
 
     void ResetRemoteCastDeviceVolume();
 
     int32_t GetStreamVolume(AudioStreamType streamType);
 
-    void NotifyAccountsChanged(const int &id);
+    void NotifyAccountsChanged(const int& id);
 
-    void SafeVolumeDump(std::string &dumpString);
+    void SafeVolumeDump(std::string& dumpString);
 
     int32_t DoRestoreData();
     SafeStatus GetCurrentDeviceSafeStatus(DeviceType deviceType);
@@ -176,13 +179,14 @@ public:
 
     int32_t SetPersistMicMuteState(const bool isMute);
 
-    int32_t GetPersistMicMuteState(bool &isMute) const;
+    int32_t GetPersistMicMuteState(bool& isMute) const;
 
     void HandleSaveVolume(DeviceType deviceType, AudioStreamType streamType, int32_t volumeLevel);
 
     void HandleStreamMuteStatus(AudioStreamType streamType, bool mute, StreamUsage streamUsage = STREAM_USAGE_UNKNOWN);
 
     void HandleRingerMode(AudioRingerMode ringerMode);
+
 private:
     friend class PolicyCallbackImpl;
 
@@ -196,7 +200,7 @@ private:
     static constexpr float MAX_STREAM_VOLUME = 1.0f;
 
     struct UserData {
-        AudioAdapterManager *thiz;
+        AudioAdapterManager* thiz;
         AudioStreamType streamType;
         float volume;
         bool mute;
@@ -205,8 +209,7 @@ private:
     };
 
     AudioAdapterManager()
-        : ringerMode_(RINGER_MODE_NORMAL),
-          audioPolicyKvStore_(nullptr),
+        : ringerMode_(RINGER_MODE_NORMAL), audioPolicyKvStore_(nullptr),
           audioPolicyServerHandler_(DelayedSingleton<AudioPolicyServerHandler>::GetInstance()),
           volumeDataMaintainer_(VolumeDataMaintainer::GetVolumeDataMaintainer())
     {
@@ -227,12 +230,12 @@ private:
     void InitSystemSoundUriMap();
     void InitVolumeMapIndex();
     void UpdateVolumeMapIndex();
-    void GetVolumePoints(AudioVolumeType streamType, DeviceVolumeType deviceType,
-        std::vector<VolumePoint> &volumePoints);
-    uint32_t GetPositionInVolumePoints(std::vector<VolumePoint> &volumePoints, int32_t idx);
+    void GetVolumePoints(
+        AudioVolumeType streamType, DeviceVolumeType deviceType, std::vector<VolumePoint>& volumePoints);
+    uint32_t GetPositionInVolumePoints(std::vector<VolumePoint>& volumePoints, int32_t idx);
     void SaveRingtoneVolumeToLocal(AudioVolumeType volumeType, int32_t volumeLevel);
     int32_t SetVolumeDb(AudioStreamType streamType);
-    int32_t SetVolumeDbForVolumeTypeGroup(const std::vector<AudioStreamType> &volumeTypeGroup, float volumeDb);
+    int32_t SetVolumeDbForVolumeTypeGroup(const std::vector<AudioStreamType>& volumeTypeGroup, float volumeDb);
     bool GetStreamMuteInternal(AudioStreamType streamType);
     int32_t SetRingerModeInternal(AudioRingerMode ringerMode);
     int32_t SetStreamMuteInternal(AudioStreamType streamType, bool mute, StreamUsage streamUsage);
@@ -246,24 +249,24 @@ private:
     void InitSafeTime(bool isFirstBoot);
     void ConvertSafeTime(void);
     void UpdateSafeVolume();
-    void CheckAndDealMuteStatus(const DeviceType &deviceType, const AudioStreamType &streamType);
+    void CheckAndDealMuteStatus(const DeviceType& deviceType, const AudioStreamType& streamType);
     void SetVolumeCallbackAfterClone();
     template<typename T>
-    std::vector<uint8_t> TransferTypeToByteArray(const T &t)
+    std::vector<uint8_t> TransferTypeToByteArray(const T& t)
     {
-        return std::vector<uint8_t>(reinterpret_cast<uint8_t *>(const_cast<T *>(&t)),
-            reinterpret_cast<uint8_t *>(const_cast<T *>(&t)) + sizeof(T));
+        return std::vector<uint8_t>(
+            reinterpret_cast<uint8_t*>(const_cast<T*>(&t)), reinterpret_cast<uint8_t*>(const_cast<T*>(&t)) + sizeof(T));
     }
 
     template<typename T>
-    T TransferByteArrayToType(const std::vector<uint8_t> &data)
+    T TransferByteArrayToType(const std::vector<uint8_t>& data)
     {
         if (data.size() != sizeof(T) || data.size() == 0) {
             constexpr int tSize = sizeof(T);
             uint8_t tContent[tSize] = { 0 };
-            return *reinterpret_cast<T *>(tContent);
+            return *reinterpret_cast<T*>(tContent);
         }
-        return *reinterpret_cast<T *>(const_cast<uint8_t *>(&data[0]));
+        return *reinterpret_cast<T*>(const_cast<uint8_t*>(&data[0]));
     }
 
     std::unique_ptr<AudioServiceAdapter> audioServiceAdapter_;
@@ -287,10 +290,10 @@ private:
 
     std::shared_ptr<SingleKvStore> audioPolicyKvStore_;
     std::shared_ptr<AudioPolicyServerHandler> audioPolicyServerHandler_;
-    AudioStreamRemovedCallback *sessionCallback_ = nullptr;
-    VolumeDataMaintainer &volumeDataMaintainer_;
+    AudioStreamRemovedCallback* sessionCallback_ = nullptr;
+    VolumeDataMaintainer& volumeDataMaintainer_;
     bool isVolumeUnadjustable_ = false;
-    bool testModeOn_ {false};
+    bool testModeOn_ { false };
     float getSystemVolumeInDb_ = 0.0f;
     bool useNonlinearAlgo_ = false;
     bool isAbsVolumeScene_ = false;
@@ -306,7 +309,7 @@ private:
 
 class PolicyCallbackImpl : public AudioServiceAdapterCallback {
 public:
-    explicit PolicyCallbackImpl(AudioAdapterManager *audioAdapterManager)
+    explicit PolicyCallbackImpl(AudioAdapterManager* audioAdapterManager)
     {
         audioAdapterManager_ = audioAdapterManager;
     }
@@ -325,37 +328,37 @@ public:
         DeviceType activeDevice = audioAdapterManager_->GetActiveDevice();
         if (streamForVolumeMap == STREAM_MUSIC && activeDevice == DEVICE_TYPE_BLUETOOTH_A2DP && isAbsVolumeScene) {
             int32_t vol = audioAdapterManager_->IsAbsVolumeMute() ? 0.0f : 1.0f;
-            return {vol, volumeLevel};
+            return { vol, volumeLevel };
         }
 
         bool muteStatus = audioAdapterManager_->GetStreamMute(streamForVolumeMap);
         if (muteStatus) {
-            return {0.0f, 0};
+            return { 0.0f, 0 };
         }
 
         float volumeDb = 1.0f;
         if (audioAdapterManager_->IsUseNonlinearAlgo()) {
-            volumeDb = audioAdapterManager_->CalculateVolumeDbNonlinear(streamForVolumeMap,
-                audioAdapterManager_->GetActiveDevice(), volumeLevel);
+            volumeDb = audioAdapterManager_->CalculateVolumeDbNonlinear(
+                streamForVolumeMap, audioAdapterManager_->GetActiveDevice(), volumeLevel);
         } else {
             volumeDb = audioAdapterManager_->CalculateVolumeDb(volumeLevel);
         }
-        return {volumeDb, volumeLevel};
+        return { volumeDb, volumeLevel };
     }
 
     void OnAudioStreamRemoved(const uint64_t sessionID)
     {
-        AUDIO_DEBUG_LOG("PolicyCallbackImpl OnAudioStreamRemoved: Session ID %{public}" PRIu64"", sessionID);
+        AUDIO_DEBUG_LOG("PolicyCallbackImpl OnAudioStreamRemoved: Session ID %{public}" PRIu64 "", sessionID);
         if (audioAdapterManager_->sessionCallback_ == nullptr) {
             AUDIO_DEBUG_LOG("PolicyCallbackImpl audioAdapterManager_->sessionCallback_ == nullptr"
-                "not firing OnAudioStreamRemoved");
+                            "not firing OnAudioStreamRemoved");
         } else {
             audioAdapterManager_->sessionCallback_->OnAudioStreamRemoved(sessionID);
         }
     }
 
 private:
-    AudioAdapterManager *audioAdapterManager_;
+    AudioAdapterManager* audioAdapterManager_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

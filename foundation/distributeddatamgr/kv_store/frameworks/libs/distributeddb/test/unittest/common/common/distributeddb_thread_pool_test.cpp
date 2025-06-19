@@ -64,10 +64,9 @@ public:
         void SafeExit()
         {
             std::unique_lock<std::mutex> uniqueLock(countLock_);
-            countCv_.wait(uniqueLock, [this]() {
-                return count_ <= 0;
-            });
+            countCv_.wait(uniqueLock, [this]() { return count_ <= 0; });
         }
+
     private:
         std::mutex countLock_;
         int count_ = 0;
@@ -75,13 +74,9 @@ public:
     };
 };
 
-void DistributedDBThreadPoolTest::SetUpTestCase()
-{
-}
+void DistributedDBThreadPoolTest::SetUpTestCase() {}
 
-void DistributedDBThreadPoolTest::TearDownTestCase()
-{
-}
+void DistributedDBThreadPoolTest::TearDownTestCase() {}
 
 void DistributedDBThreadPoolTest::SetUp()
 {
@@ -100,18 +95,15 @@ void DistributedDBThreadPoolTest::TearDown()
 
 void CallScheduleTaskOnce()
 {
-    int errCode = RuntimeContext::GetInstance()->ScheduleTask([]() {
-        LOGI("Task running");
-    });
+    int errCode = RuntimeContext::GetInstance()->ScheduleTask([]() { LOGI("Task running"); });
     EXPECT_EQ(errCode, E_OK);
 }
 
-void MockSchedule(const std::shared_ptr<MockThreadPool> &threadPoolPtr,
-    const std::shared_ptr<DistributedDBThreadPoolTest::TimerWatcher> &watcher, std::atomic<TaskId> &taskId)
+void MockSchedule(const std::shared_ptr<MockThreadPool>& threadPoolPtr,
+    const std::shared_ptr<DistributedDBThreadPoolTest::TimerWatcher>& watcher, std::atomic<TaskId>& taskId)
 {
     ASSERT_NE(watcher, nullptr);
-    EXPECT_CALL(*threadPoolPtr, Execute(_, _)).
-        WillRepeatedly([watcher, &taskId](const Task &task, Duration time) {
+    EXPECT_CALL(*threadPoolPtr, Execute(_, _)).WillRepeatedly([watcher, &taskId](const Task& task, Duration time) {
         watcher->AddCount();
         std::thread workingThread = std::thread([task, time, watcher]() {
             std::this_thread::sleep_for(time);
@@ -124,41 +116,48 @@ void MockSchedule(const std::shared_ptr<MockThreadPool> &threadPoolPtr,
     });
 }
 
-void MockRemove(const std::shared_ptr<MockThreadPool> &threadPoolPtr, bool removeRes, int &removeCount)
+void MockRemove(const std::shared_ptr<MockThreadPool>& threadPoolPtr, bool removeRes, int& removeCount)
 {
-    EXPECT_CALL(*threadPoolPtr, Remove).WillRepeatedly([removeRes, &removeCount](const TaskId &taskId, bool) {
+    EXPECT_CALL(*threadPoolPtr, Remove).WillRepeatedly([removeRes, &removeCount](const TaskId& taskId, bool) {
         LOGI("Call remove task %" PRIu64, taskId);
         removeCount++;
         return removeRes;
     });
 }
 
-void SetTimer(int &timerCount, TimerId &timer, int &finalizeCount, int timeOut = ONE_HUNDRED_MILLISECONDS)
+void SetTimer(int& timerCount, TimerId& timer, int& finalizeCount, int timeOut = ONE_HUNDRED_MILLISECONDS)
 {
-    int errCode = RuntimeContext::GetInstance()->SetTimer(timeOut, [&timerCount](TimerId timerId) {
-        LOGI("Timer %" PRIu64 " running", timerId);
-        timerCount++;
-        if (timerCount < MAX_TIMER_COUNT) { // max timer count is 5
-            return E_OK;
-        }
-        return -E_END_TIMER;
-    }, [&finalizeCount, timer]() {
-        finalizeCount++;
-        LOGI("Timer %" PRIu64" finalize", timer + 1);
-    }, timer);
+    int errCode = RuntimeContext::GetInstance()->SetTimer(
+        timeOut,
+        [&timerCount](TimerId timerId) {
+            LOGI("Timer %" PRIu64 " running", timerId);
+            timerCount++;
+            if (timerCount < MAX_TIMER_COUNT) { // max timer count is 5
+                return E_OK;
+            }
+            return -E_END_TIMER;
+        },
+        [&finalizeCount, timer]() {
+            finalizeCount++;
+            LOGI("Timer %" PRIu64 " finalize", timer + 1);
+        },
+        timer);
     EXPECT_EQ(errCode, E_OK);
 }
 
-void SetTimer(int &timerCount, TimerId &timer)
+void SetTimer(int& timerCount, TimerId& timer)
 {
-    int errCode = RuntimeContext::GetInstance()->SetTimer(ONE_HUNDRED_MILLISECONDS, [&timerCount](TimerId timerId) {
-        LOGI("Timer %" PRIu64 " running", timerId);
-        timerCount++;
-        if (timerCount < MAX_TIMER_COUNT) { // max timer count is 5
-            return E_OK;
-        }
-        return -E_END_TIMER;
-    }, nullptr, timer);
+    int errCode = RuntimeContext::GetInstance()->SetTimer(
+        ONE_HUNDRED_MILLISECONDS,
+        [&timerCount](TimerId timerId) {
+            LOGI("Timer %" PRIu64 " running", timerId);
+            timerCount++;
+            if (timerCount < MAX_TIMER_COUNT) { // max timer count is 5
+                return E_OK;
+            }
+            return -E_END_TIMER;
+        },
+        nullptr, timer);
     EXPECT_EQ(errCode, E_OK);
 }
 
@@ -178,11 +177,9 @@ HWTEST_F(DistributedDBThreadPoolTest, ScheduleTask001, TestSize.Level1)
     ASSERT_NE(threadPoolPtr_, nullptr);
     int callCount = 0;
     std::thread workingThread;
-    EXPECT_CALL(*threadPoolPtr_, Execute(_)).WillRepeatedly([&callCount, &workingThread](const Task &task) {
+    EXPECT_CALL(*threadPoolPtr_, Execute(_)).WillRepeatedly([&callCount, &workingThread](const Task& task) {
         callCount++;
-        workingThread = std::thread([task]() {
-            task();
-        });
+        workingThread = std::thread([task]() { task(); });
         return 1u; // task id is 1
     });
     ASSERT_NO_FATAL_FAILURE(CallScheduleTaskOnce());
@@ -229,7 +226,7 @@ HWTEST_F(DistributedDBThreadPoolTest, SetTimer001, TestSize.Level1)
      * @tc.expected: step2. can call modify timer when timer is runnning.
      */
     std::this_thread::sleep_for(std::chrono::milliseconds(150)); // sleep 150ms
-    EXPECT_CALL(*threadPoolPtr_, Reset).WillOnce([&currentId](const TaskId &id, Duration modifyTime) {
+    EXPECT_CALL(*threadPoolPtr_, Reset).WillOnce([&currentId](const TaskId& id, Duration modifyTime) {
         LOGI("call modify timer task is %" PRIu64, id);
         EXPECT_EQ(id, currentId - 1);
         Duration duration = std::chrono::duration_cast<std::chrono::steady_clock::duration>(
@@ -376,7 +373,7 @@ HWTEST_F(DistributedDBThreadPoolTest, SetTimer005, TestSize.Level1)
      */
     int sleepTime = MAX_TIMER_COUNT * ONE_SECOND - 2 * ONE_HUNDRED_MILLISECONDS;
     std::this_thread::sleep_for(std::chrono::milliseconds(sleepTime));
-    for (const auto &timerId : timerIdArray) {
+    for (const auto& timerId : timerIdArray) {
         RuntimeContext::GetInstance()->RemoveTimer(timerId, true);
     }
     /**
@@ -412,20 +409,23 @@ HWTEST_F(DistributedDBThreadPoolTest, SetTimer006, TestSize.Level1)
     std::set<TimerId> timerSet;
     for (int i = 0; i < 10; ++i) { // 10 timer
         TimerId id;
-        int errCode = RuntimeContext::GetInstance()->SetTimer(1, [&dataMutex, &removeSet, &checkSet](TimerId timerId) {
-            LOGI("Timer %" PRIu64 " running", timerId);
-            std::lock_guard<std::mutex> autoLock(dataMutex);
-            if (removeSet.find(timerId) != removeSet.end()) {
-                EXPECT_TRUE(checkSet.find(timerId) == checkSet.end());
-                checkSet.insert(timerId);
-                return -E_END_TIMER;
-            }
-            return E_OK;
-        }, nullptr, id);
+        int errCode = RuntimeContext::GetInstance()->SetTimer(
+            1,
+            [&dataMutex, &removeSet, &checkSet](TimerId timerId) {
+                LOGI("Timer %" PRIu64 " running", timerId);
+                std::lock_guard<std::mutex> autoLock(dataMutex);
+                if (removeSet.find(timerId) != removeSet.end()) {
+                    EXPECT_TRUE(checkSet.find(timerId) == checkSet.end());
+                    checkSet.insert(timerId);
+                    return -E_END_TIMER;
+                }
+                return E_OK;
+            },
+            nullptr, id);
         EXPECT_EQ(errCode, E_OK);
         timerSet.insert(id);
     }
-    for (const auto &timer: timerSet) {
+    for (const auto& timer : timerSet) {
         RuntimeContext::GetInstance()->RemoveTimer(timer);
         LOGI("Timer %" PRIu64 " remove", timer);
         std::lock_guard<std::mutex> autoLock(dataMutex);
@@ -459,26 +459,24 @@ HWTEST_F(DistributedDBThreadPoolTest, TaskPool001, TestSize.Level1)
     EXPECT_EQ(errCode, E_OK);
     constexpr int execTaskCount = 2;
     for (int i = 0; i < execTaskCount; ++i) {
-        errCode = RuntimeContext::GetInstance()->ScheduleQueuedTask("TaskPool",
-            [i, &finishedTaskCount, &dataMutex, &cv]() {
-            LOGD("exec task %d", i);
-            {
-                std::lock_guard<std::mutex> autoLock(dataMutex);
-                finishedTaskCount++;
-            }
-            cv.notify_one();
-        });
+        errCode =
+            RuntimeContext::GetInstance()->ScheduleQueuedTask("TaskPool", [i, &finishedTaskCount, &dataMutex, &cv]() {
+                LOGD("exec task %d", i);
+                {
+                    std::lock_guard<std::mutex> autoLock(dataMutex);
+                    finishedTaskCount++;
+                }
+                cv.notify_one();
+            });
         EXPECT_EQ(errCode, E_OK);
         std::this_thread::sleep_for(std::chrono::seconds(1)); // sleep 1s
     }
     {
         std::unique_lock<std::mutex> uniqueLock(dataMutex);
         LOGD("begin wait all task finished");
-        cv.wait(uniqueLock, [&finishedTaskCount]() {
-            return finishedTaskCount == execTaskCount + 1;
-        });
+        cv.wait(uniqueLock, [&finishedTaskCount]() { return finishedTaskCount == execTaskCount + 1; });
         LOGD("end wait all task finished");
     }
     RuntimeContext::GetInstance()->StopTaskPool();
 }
-}
+} // namespace

@@ -20,26 +20,12 @@ namespace {
 constexpr float HALF = 0.5f;
 constexpr double SCALE_BASE = 1.0;
 constexpr int32_t DEFAULT_FIT_INDEX = static_cast<int32_t>(ImageFit::COVER);
-}
-const std::vector<void (*)(RSCanvas& canvas,
-    const Size& layoutSize, const Size& svgSize)> SvgFitConvertor::FIT_OPERATIONS = {
-    ApplyFill,
-    ApplyContain,
-    ApplyCover,
-    ApplyWidth,
-    ApplyHeight,
-    ApplyNone,
-    ApplyScaleDown,
-    ApplyAlignmentTopLeft,
-    ApplyAlignmentTop,
-    ApplyAlignmentTopRight,
-    ApplyAlignmentCenterLeft,
-    ApplyAlignmentCenter,
-    ApplyAlignmentCenterRight,
-    ApplyAlignmentBottomLeft,
-    ApplyAlignmentBottom,
-    ApplyAlignmentBottomRight
-};
+} // namespace
+const std::vector<void (*)(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)>
+    SvgFitConvertor::FIT_OPERATIONS = { ApplyFill, ApplyContain, ApplyCover, ApplyWidth, ApplyHeight, ApplyNone,
+        ApplyScaleDown, ApplyAlignmentTopLeft, ApplyAlignmentTop, ApplyAlignmentTopRight, ApplyAlignmentCenterLeft,
+        ApplyAlignmentCenter, ApplyAlignmentCenterRight, ApplyAlignmentBottomLeft, ApplyAlignmentBottom,
+        ApplyAlignmentBottomRight };
 void SvgFitConvertor::ApplyFit(ImageFit imageFit, RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)
 {
     if (NearZero(svgSize.Width()) || NearZero(svgSize.Height())) {
@@ -140,8 +126,8 @@ void SvgFitConvertor::ApplyAlignmentBottomRight(RSCanvas& canvas, const Size& la
         AceApplicationInfo::GetInstance().IsRightToLeft() ? Alignment::BOTTOM_LEFT : Alignment::BOTTOM_RIGHT);
 }
 
-void SvgFitConvertor::AdjustContentFit(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize,
-    float svgScale, Alignment alignMent)
+void SvgFitConvertor::AdjustContentFit(
+    RSCanvas& canvas, const Size& layoutSize, const Size& svgSize, float svgScale, Alignment alignMent)
 {
     auto translateX = (1.0 + alignMent.GetHorizontal()) * (layoutSize.Width() - svgSize.Width() * svgScale) * HALF;
     auto translateY = (1.0 + alignMent.GetVertical()) * (layoutSize.Height() - svgSize.Height() * svgScale) * HALF;
@@ -154,4 +140,4 @@ void SvgFitConvertor::DrawNothing(RSCanvas& canvas)
     RSRect clipRect(0.0f, 0.0f, 0.0f, 0.0f);
     canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
 }
-}
+} // namespace OHOS::Ace::NG

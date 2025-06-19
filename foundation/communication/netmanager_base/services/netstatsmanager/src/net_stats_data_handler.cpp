@@ -26,20 +26,20 @@ namespace OHOS {
 namespace NetManagerStandard {
 using namespace NetStatsDatabaseDefines;
 
-int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo> &infos, uint64_t start, uint64_t end)
+int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo>& infos, uint64_t start, uint64_t end)
 {
     auto helper = std::make_unique<NetStatsDatabaseHelper>(NET_STATS_DATABASE_PATH);
     return helper->SelectData(infos, UID_TABLE, start, end);
 }
 
-int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo> &infos, uint64_t uid, uint64_t start, uint64_t end)
+int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo>& infos, uint64_t uid, uint64_t start, uint64_t end)
 {
     auto helper = std::make_unique<NetStatsDatabaseHelper>(NET_STATS_DATABASE_PATH);
     return helper->SelectData(uid, start, end, infos);
 }
 
-int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo> &infos, const std::string &iface, uint64_t start,
-                                           uint64_t end)
+int32_t NetStatsDataHandler::ReadStatsData(
+    std::vector<NetStatsInfo>& infos, const std::string& iface, uint64_t start, uint64_t end)
 {
     if (iface.empty()) {
         NETMGR_LOG_E("Param is invalid");
@@ -49,8 +49,8 @@ int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo> &infos, con
     return helper->SelectData(iface, start, end, infos);
 }
 
-int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo> &infos, const std::string &iface,
-                                           const uint32_t uid, uint64_t start, uint64_t end)
+int32_t NetStatsDataHandler::ReadStatsData(
+    std::vector<NetStatsInfo>& infos, const std::string& iface, const uint32_t uid, uint64_t start, uint64_t end)
 {
     if (iface.empty()) {
         NETMGR_LOG_E("Param is invalid");
@@ -60,8 +60,8 @@ int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo> &infos, con
     return helper->SelectData(iface, uid, start, end, infos);
 }
 
-int32_t NetStatsDataHandler::ReadStatsDataByIdent(std::vector<NetStatsInfo> &infos, const std::string &ident,
-                                                  uint64_t start, uint64_t end)
+int32_t NetStatsDataHandler::ReadStatsDataByIdent(
+    std::vector<NetStatsInfo>& infos, const std::string& ident, uint64_t start, uint64_t end)
 {
     auto helper = std::make_unique<NetStatsDatabaseHelper>(NET_STATS_DATABASE_PATH);
     int32_t ret1;
@@ -69,7 +69,7 @@ int32_t NetStatsDataHandler::ReadStatsDataByIdent(std::vector<NetStatsInfo> &inf
     std::vector<NetStatsInfo> uidSimTableInfos;
     ret1 = helper->QueryData(UID_TABLE, ident, start, end, infos);
     ret2 = helper->QueryData(UID_SIM_TABLE, ident, start, end, uidSimTableInfos);
-    std::for_each(uidSimTableInfos.begin(), uidSimTableInfos.end(), [](NetStatsInfo &info) { info.uid_ = Sim_UID; });
+    std::for_each(uidSimTableInfos.begin(), uidSimTableInfos.end(), [](NetStatsInfo& info) { info.uid_ = Sim_UID; });
     if (ret1 != NETMANAGER_SUCCESS || ret2 != NETMANAGER_SUCCESS) {
         NETMGR_LOG_E("QueryData wrong, ret1=%{public}d, ret2=%{public}d", ret1, ret2);
         return NETMANAGER_ERROR;
@@ -78,8 +78,8 @@ int32_t NetStatsDataHandler::ReadStatsDataByIdent(std::vector<NetStatsInfo> &inf
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo> &infos, uint32_t uid, const std::string &ident,
-                                           uint64_t start, uint64_t end)
+int32_t NetStatsDataHandler::ReadStatsData(
+    std::vector<NetStatsInfo>& infos, uint32_t uid, const std::string& ident, uint64_t start, uint64_t end)
 {
     auto helper = std::make_unique<NetStatsDatabaseHelper>(NET_STATS_DATABASE_PATH);
     int32_t ret1;
@@ -88,9 +88,8 @@ int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo> &infos, uin
     ret1 = helper->QueryData(UID_TABLE, uid, ident, start, end, infos);
     if (uid == Sim_UID) {
         ret2 = helper->QueryData(UID_SIM_TABLE, ident, start, end, uidSimTableInfos);
-        std::for_each(uidSimTableInfos.begin(), uidSimTableInfos.end(), [](NetStatsInfo &info) {
-            info.uid_ = Sim_UID;
-        });
+        std::for_each(
+            uidSimTableInfos.begin(), uidSimTableInfos.end(), [](NetStatsInfo& info) { info.uid_ = Sim_UID; });
     } else {
         ret2 = helper->QueryData(UID_SIM_TABLE, uid, ident, start, end, uidSimTableInfos);
     }
@@ -102,7 +101,7 @@ int32_t NetStatsDataHandler::ReadStatsData(std::vector<NetStatsInfo> &infos, uin
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsDataHandler::WriteStatsData(const std::vector<NetStatsInfo> &infos, const std::string &tableName)
+int32_t NetStatsDataHandler::WriteStatsData(const std::vector<NetStatsInfo>& infos, const std::string& tableName)
 {
     NETMGR_LOG_I("WriteStatsData enter tableName:%{public}s", tableName.c_str());
     if (infos.empty() || tableName.empty()) {
@@ -112,18 +111,17 @@ int32_t NetStatsDataHandler::WriteStatsData(const std::vector<NetStatsInfo> &inf
     auto helper = std::make_unique<NetStatsDatabaseHelper>(NET_STATS_DATABASE_PATH);
     if (tableName == UID_TABLE) {
         std::for_each(infos.begin(), infos.end(),
-                      [&helper](const auto &info) { helper->InsertData(UID_TABLE, UID_TABLE_PARAM_LIST, info); });
+            [&helper](const auto& info) { helper->InsertData(UID_TABLE, UID_TABLE_PARAM_LIST, info); });
         return NETMANAGER_SUCCESS;
     }
     if (tableName == IFACE_TABLE) {
         std::for_each(infos.begin(), infos.end(),
-                      [&helper](const auto &info) { helper->InsertData(IFACE_TABLE, IFACE_TABLE_PARAM_LIST, info); });
+            [&helper](const auto& info) { helper->InsertData(IFACE_TABLE, IFACE_TABLE_PARAM_LIST, info); });
         return NETMANAGER_SUCCESS;
     }
     if (tableName == UID_SIM_TABLE) {
-        std::for_each(infos.begin(), infos.end(), [&helper](const auto &info) {
-            helper->InsertData(UID_SIM_TABLE, UID_SIM_TABLE_PARAM_LIST, info);
-        });
+        std::for_each(infos.begin(), infos.end(),
+            [&helper](const auto& info) { helper->InsertData(UID_SIM_TABLE, UID_SIM_TABLE_PARAM_LIST, info); });
         return NETMANAGER_SUCCESS;
     }
     return NETMANAGER_ERR_PARAMETER_ERROR;
@@ -141,7 +139,7 @@ int32_t NetStatsDataHandler::DeleteSimStatsByUid(uint64_t uid)
     return helper->DeleteData(UID_SIM_TABLE, uid);
 }
 
-int32_t NetStatsDataHandler::DeleteByDate(const std::string &tableName, uint64_t start, uint64_t end)
+int32_t NetStatsDataHandler::DeleteByDate(const std::string& tableName, uint64_t start, uint64_t end)
 {
     auto helper = std::make_unique<NetStatsDatabaseHelper>(NET_STATS_DATABASE_PATH);
     return helper->DeleteData(tableName, start, end);

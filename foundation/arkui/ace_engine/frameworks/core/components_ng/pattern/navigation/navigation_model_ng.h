@@ -30,8 +30,8 @@ public:
         std::function<void(RefPtr<NG::NavigationStack>)> updater) override;
     void SetNavigationStackProvided(bool provided) override;
     void SetNavigationPathInfo(const std::string& moduleName, const std::string& pagePath) override;
-    bool ParseCommonTitle(bool hasSubTitle, bool hasMainTitle, const std::string& subtitle,
-        const std::string& title, bool ignoreMainTitle = false) override;
+    bool ParseCommonTitle(bool hasSubTitle, bool hasMainTitle, const std::string& subtitle, const std::string& title,
+        bool ignoreMainTitle = false) override;
     void SetTitle(const std::string& title, bool hasSubTitle = false) override;
     void SetTitlebarOptions(NavigationTitlebarOptions&& opt) override;
     void SetCustomTitle(const RefPtr<AceType>& customNode) override;
@@ -84,7 +84,7 @@ public:
     static void SetSubtitle(FrameNode* frameNode, const std::string& subtitle);
     static void SetHideBackButton(FrameNode* frameNode, bool hideBackButton);
     static void SetTitleMode(FrameNode* frameNode, NG::NavigationTitleMode mode);
-    
+
     void SetIgnoreLayoutSafeArea(const NG::SafeAreaExpandOpts& opts) override;
     static void SetIgnoreLayoutSafeArea(FrameNode* frameNode, const NG::SafeAreaExpandOpts& opts);
     void SetSystemBarStyle(const RefPtr<SystemBarStyle>& style) override;

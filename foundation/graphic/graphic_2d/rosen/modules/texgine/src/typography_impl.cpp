@@ -41,7 +41,7 @@ namespace TextEngine {
 #define SUCCESSED 0
 #define FAILED 1
 
-void LineMetrics::AddSpanAndUpdateMetrics(const VariantSpan &span)
+void LineMetrics::AddSpanAndUpdateMetrics(const VariantSpan& span)
 {
     lineSpans.push_back(span);
     width += span.GetWidth();
@@ -53,11 +53,10 @@ Boundary::Boundary(size_t left, size_t right)
     rightIndex = right;
 }
 
-TypographyImpl::TypographyImpl(TypographyStyle &ys, std::vector<VariantSpan> &spans,
-    std::shared_ptr<FontProviders> providers
-    ): typographyStyle_(std::move(ys)), spans_(std::move(spans)), fontProviders_(providers)
-{
-}
+TypographyImpl::TypographyImpl(
+    TypographyStyle& ys, std::vector<VariantSpan>& spans, std::shared_ptr<FontProviders> providers)
+    : typographyStyle_(std::move(ys)), spans_(std::move(spans)), fontProviders_(providers)
+{}
 
 double TypographyImpl::GetAlphabeticBaseline() const
 {
@@ -112,7 +111,7 @@ int TypographyImpl::GetLineCount() const
     return lineMetrics_.size();
 }
 
-void TypographyImpl::SetIndents(const std::vector<float> &indents)
+void TypographyImpl::SetIndents(const std::vector<float>& indents)
 {
     indents_ = indents;
 }
@@ -129,12 +128,11 @@ size_t TypographyImpl::FindGlyphTargetLine(double y) const
     return targetLine;
 }
 
-size_t TypographyImpl::FindGlyphTargetIndex(size_t line,
-    double x, double &offsetX, std::vector<double> &widths) const
+size_t TypographyImpl::FindGlyphTargetIndex(size_t line, double x, double& offsetX, std::vector<double>& widths) const
 {
     // gather widths
     widths = { lineMetrics_[line].indent };
-    for (const auto &vs : lineMetrics_[line].lineSpans) {
+    for (const auto& vs : lineMetrics_[line].lineSpans) {
         if (vs == nullptr) {
             continue;
         }
@@ -148,7 +146,7 @@ size_t TypographyImpl::FindGlyphTargetIndex(size_t line,
 
     offsetX = 0;
     size_t targetIndex = 0;
-    for (const auto &width : widths) {
+    for (const auto& width : widths) {
         if (x < offsetX + fabs(width) * typographyStyle_.textSplitRatio) {
             break;
         }
@@ -169,7 +167,7 @@ IndexAndAffinity TypographyImpl::GetGlyphIndexByCoordinate(double x, double y) c
 
     // process y < 0
     if (fabs(height_) < DBL_EPSILON) {
-        return {0, Affinity::NEXT};
+        return { 0, Affinity::NEXT };
     }
 
     // find targetLine
@@ -182,7 +180,7 @@ IndexAndAffinity TypographyImpl::GetGlyphIndexByCoordinate(double x, double y) c
     // count glyph before targetLine
     size_t count = 0;
     for (auto i = 0; i < targetLine; i++) {
-        for (const auto &span : lineMetrics_[i].lineSpans) {
+        for (const auto& span : lineMetrics_[i].lineSpans) {
             count += span.GetNumberOfChar();
         }
     }
@@ -195,13 +193,13 @@ IndexAndAffinity TypographyImpl::GetGlyphIndexByCoordinate(double x, double y) c
 
     // process first line left part
     if (targetIndex == 0 && targetLine == 0) {
-        return {0, Affinity::NEXT};
+        return { 0, Affinity::NEXT };
     }
 
     auto affinity = Affinity::PREV;
     if (targetIndex == widths.size()) {
         // process right part, (count - 1) is the index of last chargroup
-        return {count - 1 >= 0 ? count - 1 : 0, affinity};
+        return { count - 1 >= 0 ? count - 1 : 0, affinity };
     }
 
     // calc affinity
@@ -215,7 +213,7 @@ IndexAndAffinity TypographyImpl::GetGlyphIndexByCoordinate(double x, double y) c
         }
     }
 
-    return {count, affinity};
+    return { count, affinity };
 }
 
 void TypographyImpl::ComputeWordBoundary() const
@@ -224,14 +222,14 @@ void TypographyImpl::ComputeWordBoundary() const
         return;
     }
 
-    for (const auto &span : spans_) {
+    for (const auto& span : spans_) {
         auto offset = boundariesCache_.empty() ? 0 : boundariesCache_.back().rightIndex;
         if (span.TryToAnySpan()) {
             boundariesCache_.emplace_back(offset, offset + 1);
             continue;
         }
 
-        if (const auto &ts = span.TryToTextSpan(); ts != nullptr) {
+        if (const auto& ts = span.TryToTextSpan(); ts != nullptr) {
             WordBreaker wb;
             wb.SetLocale(icu::Locale::createFromName(span.GetTextStyle().locale.c_str()));
             wb.SetRange(0, ts->u16vect_.size());
@@ -239,7 +237,7 @@ void TypographyImpl::ComputeWordBoundary() const
             if (boundaries.empty()) {
                 continue;
             }
-            for (const auto &[left, right] : boundaries) {
+            for (const auto& [left, right] : boundaries) {
                 boundariesCache_.emplace_back(left + offset, right + offset);
             }
         }
@@ -250,22 +248,22 @@ Boundary TypographyImpl::GetWordBoundaryByIndex(size_t index) const
 {
     ComputeWordBoundary();
     if (boundariesCache_.empty()) {
-        return {0, 0};
+        return { 0, 0 };
     }
 
-    for (const auto &boundary : boundariesCache_) {
+    for (const auto& boundary : boundariesCache_) {
         if (boundary.leftIndex <= index && index < boundary.rightIndex) {
             return boundary;
         }
     }
 
     auto right = boundariesCache_.back().rightIndex;
-    return {right, right};
+    return { right, right };
 }
 
 Boundary TypographyImpl::GetActualTextRange(int lineNumber, bool includeSpaces) const
 {
-    return {0, 0};
+    return { 0, 0 };
 }
 
 double TypographyImpl::GetLineHeight(int lineNumber)
@@ -299,7 +297,7 @@ void TypographyImpl::Layout(double maxWidth)
         auto isEmptySpans = spans_.empty();
         if (isEmptySpans) {
             LOGEX_FUNC_LINE(ERROR) << "Empty spans";
-            std::vector<uint16_t> text{u'\n'};
+            std::vector<uint16_t> text { u'\n' };
             VariantSpan vs = TextSpan::MakeFromText(text);
             vs.SetTextStyle(typographyStyle_.ConvertToTextStyle());
             spans_.push_back(vs);
@@ -334,7 +332,7 @@ void TypographyImpl::Layout(double maxWidth)
 
         DoLayout();
         ApplyAlignment();
-    } catch (struct TexgineException &e) {
+    } catch (struct TexgineException& e) {
         LOGEX_FUNC_LINE(ERROR) << "catch exception: " << e.message;
     }
 }
@@ -357,7 +355,7 @@ int TypographyImpl::UpdateMetrics()
         lineMaxCoveredAscent_.push_back(strut_.ascent + strut_.halfLeading);
         lineMaxCoveredDescent_.push_back(strut_.descent + strut_.halfLeading);
 
-        for (auto &span : lineMetrics_[i].lineSpans) {
+        for (auto& span : lineMetrics_[i].lineSpans) {
             if (span == nullptr) {
                 LOGEX_FUNC_LINE(ERROR) << "span is nullptr";
                 return FAILED;
@@ -380,9 +378,9 @@ int TypographyImpl::UpdateMetrics()
         yOffset += ceil(lineMaxCoveredAscent_.back() + prevMaxDescent);
         yOffsets_.push_back(yOffset);
         prevMaxDescent = lineMaxCoveredDescent_.back();
-        LOGEX_FUNC_LINE_DEBUG() << "[" << i << "] ascent: " << lineMaxAscent_.back() <<
-            ", coveredAscent: " << lineMaxCoveredAscent_.back() <<
-            ", coveredDescent: " << lineMaxCoveredDescent_.back();
+        LOGEX_FUNC_LINE_DEBUG() << "[" << i << "] ascent: " << lineMaxAscent_.back()
+                                << ", coveredAscent: " << lineMaxCoveredAscent_.back()
+                                << ", coveredDescent: " << lineMaxCoveredDescent_.back();
     }
 
     return SUCCESSED;
@@ -395,7 +393,7 @@ void TypographyImpl::DoLayout()
     int size = static_cast<int>(lineMetrics_.size());
     if (size > 1) {
         needMerge = !lineMetrics_[size - 2].lineSpans.back().IsHardBreak() &&
-            lineMetrics_[size - 1].lineSpans.front().IsHardBreak();
+                    lineMetrics_[size - 1].lineSpans.front().IsHardBreak();
     }
 
     if (needMerge) {
@@ -408,7 +406,7 @@ void TypographyImpl::DoLayout()
         double offsetX = 0;
         int index = 0;
         int preIndex = -1; // Init preIndex to -1
-        for (auto &vs : lineMetrics_[i].lineSpans) {
+        for (auto& vs : lineMetrics_[i].lineSpans) {
             vs.AdjustOffsetY(yOffsets_[i]);
             vs.AdjustOffsetX(offsetX + HALF(vs.GetTextStyle().letterSpacing));
             offsetX += vs.GetWidth();
@@ -419,8 +417,8 @@ void TypographyImpl::DoLayout()
     }
 }
 
-void TypographyImpl::ComputeRoundRect(VariantSpan& span, int& index, int& preIndex, LineMetrics& metric,
-    std::vector<VariantSpan>& groupSpans)
+void TypographyImpl::ComputeRoundRect(
+    VariantSpan& span, int& index, int& preIndex, LineMetrics& metric, std::vector<VariantSpan>& groupSpans)
 {
     bool leftRound = false;
     bool rightRound = false;
@@ -434,8 +432,8 @@ void TypographyImpl::ComputeRoundRect(VariantSpan& span, int& index, int& preInd
         // index - preIndex > 1 means the left span has no background rect
         leftRound = (preIndex < 0 || index - preIndex > 1 || preStyleId != styleId);
         // lineSpanCount - 1 is the last span index, index + 1 is next span index
-        rightRound = (index == lineSpanCount - 1 || !metric.lineSpans[index + 1].HasBackgroundRect() ||
-            nextStyleId != styleId);
+        rightRound =
+            (index == lineSpanCount - 1 || !metric.lineSpans[index + 1].HasBackgroundRect() || nextStyleId != styleId);
         preIndex = index;
         groupSpans.push_back(span);
     } else if (!groupSpans.empty()) {
@@ -456,12 +454,12 @@ void TypographyImpl::ComputeRoundRect(VariantSpan& span, int& index, int& preInd
         double maxRoundRectRadius = MAX_INT_VALUE;
         double minTop = MAX_INT_VALUE;
         double maxBottom = 0;
-        for (const auto &gSpan : groupSpans) {
+        for (const auto& gSpan : groupSpans) {
             maxRoundRectRadius = std::fmin(std::fmin(gSpan.GetWidth(), gSpan.GetHeight()), maxRoundRectRadius);
             minTop = std::fmin(minTop, gSpan.GetTop());
             maxBottom = std::fmax(maxBottom, gSpan.GetBottom());
         }
-        for (auto &gSpan : groupSpans) {
+        for (auto& gSpan : groupSpans) {
             gSpan.SetMaxRoundRectRadius(maxRoundRectRadius);
             gSpan.SetTopInGroup(minTop - gSpan.GetOffsetY());
             gSpan.SetBottomInGroup(maxBottom - gSpan.GetOffsetY());
@@ -479,8 +477,7 @@ int TypographyImpl::ComputeStrut()
         return SUCCESSED;
     }
 
-    auto fontCollection = fontProviders_->GenerateFontCollection(
-        typographyStyle_.lineStyle.fontFamilies);
+    auto fontCollection = fontProviders_->GenerateFontCollection(typographyStyle_.lineStyle.fontFamilies);
     if (fontCollection == nullptr) {
         LOGEX_FUNC_LINE(ERROR) << "fontCollection is null";
         return FAILED;
@@ -520,7 +517,7 @@ int TypographyImpl::ComputeStrut()
     return SUCCESSED;
 }
 
-int TypographyImpl::UpdateSpanMetrics(VariantSpan &span, double &coveredAscent)
+int TypographyImpl::UpdateSpanMetrics(VariantSpan& span, double& coveredAscent)
 {
     auto style = span.GetTextStyle();
     std::shared_ptr<TexgineFontMetrics> metrics = nullptr;
@@ -565,8 +562,8 @@ int TypographyImpl::UpdateSpanMetrics(VariantSpan &span, double &coveredAscent)
     return SUCCESSED;
 }
 
-int TypographyImpl::DoUpdateSpanMetrics(const VariantSpan &span, const std::shared_ptr<TexgineFontMetrics> metrics,
-    const TextStyle &style, double &coveredAscent)
+int TypographyImpl::DoUpdateSpanMetrics(const VariantSpan& span, const std::shared_ptr<TexgineFontMetrics> metrics,
+    const TextStyle& style, double& coveredAscent)
 {
     bool onlyUseStrut = typographyStyle_.useLineStyle;
     onlyUseStrut = onlyUseStrut && (typographyStyle_.lineStyle.fontSize >= 0);
@@ -607,8 +604,8 @@ int TypographyImpl::DoUpdateSpanMetrics(const VariantSpan &span, const std::shar
     return SUCCESSED;
 }
 
-void TypographyImpl::UpadateAnySpanMetrics(std::shared_ptr<AnySpan> &span, double &coveredAscent,
-    double &coveredDescent)
+void TypographyImpl::UpadateAnySpanMetrics(
+    std::shared_ptr<AnySpan>& span, double& coveredAscent, double& coveredDescent)
 {
     if (span == nullptr) {
         throw TEXGINE_EXCEPTION(INVALID_ARGUMENT);
@@ -622,23 +619,23 @@ void TypographyImpl::UpadateAnySpanMetrics(std::shared_ptr<AnySpan> &span, doubl
 
     using CalcAscentFunc = std::function<double()>;
     std::map<AnySpanAlignment, CalcAscentFunc> calcMap = {
-        {AnySpanAlignment::OFFSET_AT_BASELINE, [&] { return aj + lo; }},
-        {AnySpanAlignment::ABOVE_BASELINE, [&] { return aj + he; }},
-        {AnySpanAlignment::BELOW_BASELINE, [&] { return -aj; }},
-        {AnySpanAlignment::TOP_OF_ROW_BOX, [&] { return as; }},
-        {AnySpanAlignment::BOTTOM_OF_ROW_BOX, [&] { return he - de; }},
-        {AnySpanAlignment::CENTER_OF_ROW_BOX, [&] { return HALF(as - de + he); }},
+        { AnySpanAlignment::OFFSET_AT_BASELINE, [&] { return aj + lo; } },
+        { AnySpanAlignment::ABOVE_BASELINE, [&] { return aj + he; } },
+        { AnySpanAlignment::BELOW_BASELINE, [&] { return -aj; } },
+        { AnySpanAlignment::TOP_OF_ROW_BOX, [&] { return as; } },
+        { AnySpanAlignment::BOTTOM_OF_ROW_BOX, [&] { return he - de; } },
+        { AnySpanAlignment::CENTER_OF_ROW_BOX, [&] { return HALF(as - de + he); } },
     };
 
     coveredAscent = calcMap[span->GetAlignment()]();
     coveredDescent = he - coveredAscent;
 }
 
-void TypographyImpl::Paint(TexgineCanvas &canvas, double offsetX, double offsetY)
+void TypographyImpl::Paint(TexgineCanvas& canvas, double offsetX, double offsetY)
 {
     uint64_t symbolId = 0;
-    for (auto &metric : lineMetrics_) {
-        for (auto &span : metric.lineSpans) {
+    for (auto& metric : lineMetrics_) {
+        for (auto& span : metric.lineSpans) {
             if (animationFunc_) {
                 symbolId++;
                 span.SetSymbolId(symbolId);
@@ -649,8 +646,8 @@ void TypographyImpl::Paint(TexgineCanvas &canvas, double offsetX, double offsetY
     }
 }
 
-std::vector<TextRect> TypographyImpl::GetTextRectsByBoundary(Boundary boundary, TextRectHeightStyle heightStyle,
-    TextRectWidthStyle widthStyle) const
+std::vector<TextRect> TypographyImpl::GetTextRectsByBoundary(
+    Boundary boundary, TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle) const
 {
     if (boundary.leftIndex > boundary.rightIndex || boundary.leftIndex < 0 || boundary.rightIndex < 0) {
         LOGEX_FUNC_LINE_DEBUG() << "the box range is error";
@@ -677,20 +674,33 @@ std::vector<TextRect> TypographyImpl::GetTextRectsByBoundary(Boundary boundary, 
         constexpr auto cbm = TextRectHeightStyle::COVER_BOTTOM;
 
         std::map<TextRectHeightStyle, std::function<struct CalcResult()>> calcMap = {
-            {tgh, [&] { return CalcResult{false}; }},
-            {ctb, [&] { return CalcResult{true, as, cd}; }},
-            {chf, [&] { return CalcResult{true, as + HALF(fl * hl), cd + HALF(ll * hl)}; }},
-            {ctp, [&] { return CalcResult{true, as + fl * hl, cd}; }},
-            {cbm, [&] { return CalcResult{true, as, cd + ll * hl}; }},
-            {TextRectHeightStyle::FOLLOW_BY_LINE_STYLE, [&] {
-                if (typographyStyle_.useLineStyle && typographyStyle_.lineStyle.fontSize >= 0) {
-                    return CalcResult{true, strut_.ascent, strut_.descent};
-                }
-                return CalcResult{false};
-            }},
+            { tgh, [&] { return CalcResult { false }; } },
+            { ctb,
+                [&] {
+                    return CalcResult { true, as, cd };
+                } },
+            { chf,
+                [&] {
+                    return CalcResult { true, as + HALF(fl * hl), cd + HALF(ll * hl) };
+                } },
+            { ctp,
+                [&] {
+                    return CalcResult { true, as + fl * hl, cd };
+                } },
+            { cbm,
+                [&] {
+                    return CalcResult { true, as, cd + ll * hl };
+                } },
+            { TextRectHeightStyle::FOLLOW_BY_LINE_STYLE,
+                [&] {
+                    if (typographyStyle_.useLineStyle && typographyStyle_.lineStyle.fontSize >= 0) {
+                        return CalcResult { true, strut_.ascent, strut_.descent };
+                    }
+                    return CalcResult { false };
+                } },
         };
 
-        const auto &result = calcMap[heightStyle]();
+        const auto& result = calcMap[heightStyle]();
         ComputeSpans(i, baseline, result, lineBoxes);
         if (widthStyle == TextRectWidthStyle::MAX_WIDTH) {
             if (lineBoxes.empty()) {
@@ -704,10 +714,10 @@ std::vector<TextRect> TypographyImpl::GetTextRectsByBoundary(Boundary boundary, 
     return MergeRects(totalBoxes, boundary);
 }
 
-void TypographyImpl::ComputeSpans(int lineIndex, double baseline, const CalcResult &calcResult,
-    std::vector<TextRect> &lineBoxes) const
+void TypographyImpl::ComputeSpans(
+    int lineIndex, double baseline, const CalcResult& calcResult, std::vector<TextRect>& lineBoxes) const
 {
-    for (const auto &span : lineMetrics_[lineIndex].lineSpans) {
+    for (const auto& span : lineMetrics_[lineIndex].lineSpans) {
         if (span == nullptr) {
             continue;
         }
@@ -718,17 +728,17 @@ void TypographyImpl::ComputeSpans(int lineIndex, double baseline, const CalcResu
 
         if (auto as = span.TryToAnySpan(); as != nullptr) {
             auto rect = TexgineRect::MakeXYWH(offsetX, offsetY, span.GetWidth(), span.GetHeight());
-            spanBoxes.push_back({.rect = rect, .direction = TextDirection::LTR});
+            spanBoxes.push_back({ .rect = rect, .direction = TextDirection::LTR });
         }
 
         bool isJustify = typographyStyle_.GetEquivalentAlign() == TextAlign::JUSTIFY &&
-            lineIndex != static_cast<int>(lineMetrics_.size()) - 1 &&
-            !lineMetrics_[lineIndex].lineSpans.back().IsHardBreak() &&
-            lineMetrics_[lineIndex].lineSpans.size() > 1;
+                         lineIndex != static_cast<int>(lineMetrics_.size()) - 1 &&
+                         !lineMetrics_[lineIndex].lineSpans.back().IsHardBreak() &&
+                         lineMetrics_[lineIndex].lineSpans.size() > 1;
         double spanGapWidth = 0.0;
         if (isJustify) {
             spanGapWidth = (maxWidth_ - lineMetrics_[lineIndex].width) /
-                (static_cast<int>(lineMetrics_[lineIndex].lineSpans.size()) - 1);
+                           (static_cast<int>(lineMetrics_[lineIndex].lineSpans.size()) - 1);
         }
         if (auto ts = span.TryToTextSpan(); ts != nullptr) {
             std::vector<TextRect> boxes = GenTextRects(ts, offsetX, offsetY, spanGapWidth);
@@ -736,7 +746,7 @@ void TypographyImpl::ComputeSpans(int lineIndex, double baseline, const CalcResu
         }
 
         if (calcResult.need) {
-            for (const auto &box : spanBoxes) {
+            for (const auto& box : spanBoxes) {
                 *(box.rect.fTop_) = baseline - calcResult.ascent;
                 *(box.rect.fBottom_) = baseline + calcResult.descent;
             }
@@ -746,8 +756,8 @@ void TypographyImpl::ComputeSpans(int lineIndex, double baseline, const CalcResu
     }
 }
 
-std::vector<TextRect> TypographyImpl::GenTextRects(std::shared_ptr<TextSpan> &ts, double offsetX, double offsetY,
-    double spanGapWidth) const
+std::vector<TextRect> TypographyImpl::GenTextRects(
+    std::shared_ptr<TextSpan>& ts, double offsetX, double offsetY, double spanGapWidth) const
 {
     double top = *(ts->tmetrics_->fAscent_);
     double height = *(ts->tmetrics_->fDescent_) - *(ts->tmetrics_->fAscent_);
@@ -764,7 +774,7 @@ std::vector<TextRect> TypographyImpl::GenTextRects(std::shared_ptr<TextSpan> &ts
         }
         for (int j = 0; j < charsSize; j++) {
             auto rect = TexgineRect::MakeXYWH(offsetX + width, offsetY + top, spanWidth, height);
-            boxes.push_back({.rect = rect, .direction = TextDirection::LTR});
+            boxes.push_back({ .rect = rect, .direction = TextDirection::LTR });
             width += ts->glyphWidths_[i] / charsSize;
         }
     }
@@ -772,7 +782,7 @@ std::vector<TextRect> TypographyImpl::GenTextRects(std::shared_ptr<TextSpan> &ts
     return boxes;
 }
 
-std::vector<TextRect> TypographyImpl::MergeRects(const std::vector<TextRect> &boxes, Boundary boundary) const
+std::vector<TextRect> TypographyImpl::MergeRects(const std::vector<TextRect>& boxes, Boundary boundary) const
 {
     if (boxes.size() == 0) {
         return {};
@@ -787,7 +797,7 @@ std::vector<TextRect> TypographyImpl::MergeRects(const std::vector<TextRect> &bo
     std::optional<TextRect> pre = std::nullopt;
     std::vector<TextRect> rects;
     for (auto it = boxes.cbegin() + boundary.leftIndex; it < boxes.cbegin() + boundary.rightIndex; it++) {
-        const auto &rect = *it;
+        const auto& rect = *it;
         if (!pre.has_value()) {
             pre = rect;
             continue;
@@ -820,15 +830,15 @@ std::vector<TextRect> TypographyImpl::MergeRects(const std::vector<TextRect> &bo
 std::vector<TextRect> TypographyImpl::GetTextRectsOfPlaceholders() const
 {
     std::vector<TextRect> rects;
-    for (const auto &line : lineMetrics_) {
-        for (const auto &span : line.lineSpans) {
+    for (const auto& line : lineMetrics_) {
+        for (const auto& span : line.lineSpans) {
             if (span == nullptr || span.TryToTextSpan() != nullptr) {
                 continue;
             }
 
             auto as = span.TryToAnySpan();
             auto rect = TexgineRect::MakeXYWH(span.GetOffsetX(), span.GetOffsetY(), span.GetWidth(), span.GetHeight());
-            rects.push_back({.rect = rect, .direction = TextDirection::LTR});
+            rects.push_back({ .rect = rect, .direction = TextDirection::LTR });
         }
     }
 
@@ -839,12 +849,12 @@ void TypographyImpl::ApplyAlignment()
 {
     TextAlign align_ = typographyStyle_.GetEquivalentAlign();
     size_t lineIndex = 0;
-    for (auto &line : lineMetrics_) {
+    for (auto& line : lineMetrics_) {
         bool isJustify = false;
         double spanGapWidth = 0.0;
         double typographyOffsetX = line.indent;
-        if (TextAlign::RIGHT == align_ || (TextAlign::JUSTIFY == align_ &&
-            TextDirection::RTL == typographyStyle_.direction)) {
+        if (TextAlign::RIGHT == align_ ||
+            (TextAlign::JUSTIFY == align_ && TextDirection::RTL == typographyStyle_.direction)) {
             typographyOffsetX = maxWidth_ - line.width - line.indent;
         } else if (TextAlign::CENTER == align_) {
             if (typographyStyle_.direction == TextDirection::LTR) {
@@ -855,8 +865,8 @@ void TypographyImpl::ApplyAlignment()
         } else {
             // lineMetrics_.size() - 1 is last line index
             isJustify = align_ == TextAlign::JUSTIFY &&
-                lineIndex != (lineMetrics_.size() - 1 >= 0 ? lineMetrics_.size() - 1 : 0) &&
-                !line.lineSpans.back().IsHardBreak() && line.lineSpans.size() > 1;
+                        lineIndex != (lineMetrics_.size() - 1 >= 0 ? lineMetrics_.size() - 1 : 0) &&
+                        !line.lineSpans.back().IsHardBreak() && line.lineSpans.size() > 1;
             if (isJustify) {
                 // line.lineSpans.size() - 1 is gap count
                 spanGapWidth = (maxWidth_ - line.width) / (static_cast<int>(line.lineSpans.size()) - 1);
@@ -864,7 +874,7 @@ void TypographyImpl::ApplyAlignment()
         }
 
         size_t spanIndex = 0;
-        for (auto &span : line.lineSpans) {
+        for (auto& span : line.lineSpans) {
             span.AdjustOffsetX(typographyOffsetX + spanGapWidth * spanIndex);
             span.SetJustifyGap(spanIndex > 0 && isJustify ? spanGapWidth : 0.0);
             spanIndex++;

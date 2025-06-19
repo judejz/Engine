@@ -125,11 +125,11 @@ constexpr int PLACEMENT_RIGHT_TOP_Y = 20;
 constexpr int PLACEMENT_RIGHT_BOTTOM_X = 120;
 constexpr int PLACEMENT_RIGHT_BOTTOM_Y = 38;
 const SizeF FULL_SCREEN_SIZE(FULL_SCREEN_WIDTH, FULL_SCREEN_HEIGHT);
-const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
-const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" },
-    { "", "icon3" }, { "", "" } };
-const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" },
-    { "", "" }, { "", "icon4_new" } };
+const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
+const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" }, { "", "icon3" },
+    { "", "" } };
+const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" }, { "", "" },
+    { "", "icon4_new" } };
 } // namespace
 class MenuLayout1TestNg : public testing::Test {
 public:
@@ -1556,8 +1556,7 @@ HWTEST_F(MenuLayout1TestNg, MenuLayoutAlgorithmTestNg038, TestSize.Level1)
     parentLayoutConstraint.percentReference = FULL_SCREEN_SIZE;
     layoutProp->UpdateLayoutConstraint(parentLayoutConstraint);
     auto menuGeometryNode = AceType::MakeRefPtr<GeometryNode>();
-    LayoutWrapperNode* layoutWrapper =
-        new LayoutWrapperNode(frameNode, menuGeometryNode, layoutProp);
+    LayoutWrapperNode* layoutWrapper = new LayoutWrapperNode(frameNode, menuGeometryNode, layoutProp);
     ASSERT_NE(layoutWrapper, nullptr);
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     ASSERT_NE(geometryNode, nullptr);
@@ -1729,7 +1728,7 @@ HWTEST_F(MenuLayout1TestNg, MenuLayoutAlgorithmTestNg041, TestSize.Level1)
         EXPECT_EQ(menuAlgorithm->propArrowOffset_, Dimension(0.5, DimensionUnit::PX));
         auto arrowOffsetValue = (menuAlgorithm->propArrowOffset_).ConvertToPx();
         EXPECT_EQ(menuAlgorithm->arrowOffset_, arrowOffsetValue);
-        arrowOffsetValue  = arrowMinLimit + arrowOffsetValue;
+        arrowOffsetValue = arrowMinLimit + arrowOffsetValue;
         if (positionCondition1.find(placementValue) != positionCondition1.end()) {
             EXPECT_EQ(result, OffsetF(arrowOffsetValue, menuSize.Height() + ARROW_HIGHT.ConvertToPx()));
         }

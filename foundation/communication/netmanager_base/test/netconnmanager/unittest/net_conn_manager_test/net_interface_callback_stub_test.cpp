@@ -28,8 +28,8 @@ namespace NetManagerStandard {
 using namespace testing::ext;
 namespace {
 constexpr uint64_t OUT_OF_RANGE_CODE = 100;
-constexpr const char *TEST_IPV4_ADDR = "127.0.0.1";
-constexpr const char *TEST_IFACE = "eth0";
+constexpr const char* TEST_IPV4_ADDR = "127.0.0.1";
+constexpr const char* TEST_IFACE = "eth0";
 
 class NetInterfaceCallbackStubTest : public testing::Test {
 public:
@@ -118,8 +118,8 @@ HWTEST_F(NetInterfaceCallbackStubTest, OnInterfaceAddressUpdatedTest001, TestSiz
 
     MessageParcel reply;
     MessageOption option;
-    ret = instance_->OnRemoteRequest(static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDR_UPDATED),
-                                     data, reply, option);
+    ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDR_UPDATED), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 

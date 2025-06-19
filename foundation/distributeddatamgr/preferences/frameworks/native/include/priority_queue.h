@@ -33,13 +33,13 @@ public:
         PQMatrix(_Tsk task, _Tid id) : task_(task), id_(id) {}
     };
     using TskIndex = typename std::map<_Tme, PQMatrix>::iterator;
-    using TskUpdater = typename std::function<std::pair<bool, _Tme>(_Tsk &element)>;
+    using TskUpdater = typename std::function<std::pair<bool, _Tme>(_Tsk& element)>;
 
-    PriorityQueue(const _Tsk &task, TskUpdater updater = nullptr)
+    PriorityQueue(const _Tsk& task, TskUpdater updater = nullptr)
         : INVALID_TSK(std::move(task)), updater_(std::move(updater))
     {
         if (!updater_) {
-            updater_ = [](_Tsk &) { return std::pair{false, _Tme()};};
+            updater_ = [](_Tsk&) { return std::pair { false, _Tme() }; };
         }
     }
     _Tsk Pop()
@@ -117,9 +117,7 @@ public:
     bool Remove(_Tid id, bool wait)
     {
         std::unique_lock<decltype(pqMtx_)> lock(pqMtx_);
-        removeCv_.wait(lock, [this, id, wait] {
-            return !wait || running_.find(id) == running_.end();
-        });
+        removeCv_.wait(lock, [this, id, wait] { return !wait || running_.find(id) == running_.end(); });
         auto index = indexes_.find(id);
         if (index == indexes_.end()) {
             return false;
@@ -163,6 +161,6 @@ private:
     std::map<_Tid, TskIndex> indexes_;
     TskUpdater updater_;
 };
-} //namespace NativePreferences
+} // namespace NativePreferences
 } // namespace OHOS
-#endif //PREFERENCES_PRIORITY_QUEUE_H
+#endif // PREFERENCES_PRIORITY_QUEUE_H

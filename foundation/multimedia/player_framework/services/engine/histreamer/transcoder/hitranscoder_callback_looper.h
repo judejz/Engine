@@ -48,10 +48,9 @@ private:
     void DoReportError(const Any& error);
 
     struct Event {
-        Event(int32_t inWhat, int64_t inWhenMs, Any inAny): what(inWhat), whenMs(inWhenMs),
-            detail(std::move(inAny)) {}
-        int32_t what {0};
-        int64_t whenMs {INT64_MAX};
+        Event(int32_t inWhat, int64_t inWhenMs, Any inAny) : what(inWhat), whenMs(inWhenMs), detail(std::move(inAny)) {}
+        int32_t what { 0 };
+        int64_t whenMs { INT64_MAX };
         Any detail;
     };
     class EventQueue {
@@ -60,11 +59,12 @@ private:
         std::shared_ptr<Event> Next();
         void RemoveMediaProgressEvent();
         void Quit();
+
     private:
         OHOS::Media::Mutex queueMutex_ {};
         OHOS::Media::ConditionVariable queueHeadUpdatedCond_ {};
         std::list<std::shared_ptr<Event>> queue_ {};
-        bool quit_ {false};
+        bool quit_ { false };
     };
 
     void LoopOnce(const std::shared_ptr<HiTransCoderCallbackLooper::Event>& item);
@@ -72,13 +72,13 @@ private:
 
     std::unique_ptr<OHOS::Media::Task> task_;
     OHOS::Media::Mutex loopMutex_ {};
-    bool taskStarted_ {false};
+    bool taskStarted_ { false };
     ITransCoderEngine* transCoderEngine_ {};
     std::weak_ptr<ITransCoderEngineObs> obs_ {};
-    bool reportMediaProgress_ {false};
-    bool isDropMediaProgress_ {false};
-    int64_t reportProgressIntervalMs_ {100}; // default interval is 100 ms
+    bool reportMediaProgress_ { false };
+    bool isDropMediaProgress_ { false };
+    int64_t reportProgressIntervalMs_ { 100 }; // default interval is 100 ms
 };
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // HITRANSCODER_CALLBACKER_LOOPER_H

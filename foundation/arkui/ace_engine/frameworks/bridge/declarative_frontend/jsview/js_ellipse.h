@@ -23,6 +23,7 @@ namespace OHOS::Ace::Framework {
 
 class JSEllipse : public JSShapeAbstract {
     DECLARE_ACE_TYPE(JSEllipse, JSShapeAbstract);
+
 public:
     static void JSBind(BindingTarget globalObj);
     static void Create(const JSCallbackInfo& info);

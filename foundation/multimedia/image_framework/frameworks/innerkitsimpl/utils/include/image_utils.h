@@ -22,7 +22,11 @@
 #include "image_type.h"
 #include "iosfwd"
 
-namespace OHOS { namespace MultimediaPlugin { class PluginServer; } }
+namespace OHOS {
+namespace MultimediaPlugin {
+class PluginServer;
+}
+} // namespace OHOS
 namespace OHOS {
 namespace Media {
 const std::string IMAGE_ENCODE_FORMAT = "encodeFormat";
@@ -31,15 +35,15 @@ class PixelMap;
 
 class ImageUtils {
 public:
-    static bool GetFileSize(const std::string &pathName, size_t &size);
-    static bool GetFileSize(const int fd, size_t &size);
-    static bool GetInputStreamSize(std::istream &inputStream, size_t &size);
-    static int32_t GetPixelBytes(const PixelFormat &pixelFormat);
-    static bool PathToRealPath(const std::string &path, std::string &realPath);
+    static bool GetFileSize(const std::string& pathName, size_t& size);
+    static bool GetFileSize(const int fd, size_t& size);
+    static bool GetInputStreamSize(std::istream& inputStream, size_t& size);
+    static int32_t GetPixelBytes(const PixelFormat& pixelFormat);
+    static bool PathToRealPath(const std::string& path, std::string& realPath);
     static bool FloatCompareZero(float src);
-    static AlphaType GetValidAlphaTypeByFormat(const AlphaType &dstType, const PixelFormat &format);
-    static AllocatorType GetPixelMapAllocatorType(const Size &size, const PixelFormat &format, bool useDMA);
-    static bool IsValidImageInfo(const ImageInfo &info);
+    static AlphaType GetValidAlphaTypeByFormat(const AlphaType& dstType, const PixelFormat& format);
+    static AllocatorType GetPixelMapAllocatorType(const Size& size, const PixelFormat& format, bool useDMA);
+    static bool IsValidImageInfo(const ImageInfo& info);
     static MultimediaPlugin::PluginServer& GetPluginServer();
     static bool CheckMulOverflow(int32_t width, int32_t bytesPerPixel);
     static bool CheckMulOverflow(int32_t width, int32_t height, int32_t bytesPerPixel);
@@ -50,8 +54,8 @@ public:
     static void DumpPixelMap(PixelMap* pixelMap, std::string customFileName, uint64_t imageId = 0);
     static void DumpPixelMapIfDumpEnabled(std::unique_ptr<PixelMap>& pixelMap, uint64_t imageId = 0);
     static void DumpPixelMapBeforeEncode(PixelMap& pixelMap);
-    static void DumpDataIfDumpEnabled(const char* data, const size_t& totalSize, const std::string& fileSuffix = "dat",
-        uint64_t imageId = 0);
+    static void DumpDataIfDumpEnabled(
+        const char* data, const size_t& totalSize, const std::string& fileSuffix = "dat", uint64_t imageId = 0);
     static uint64_t GetNowTimeMilliSeconds();
     static uint64_t GetNowTimeMicroSeconds();
     static std::string GetCurrentProcessName();
@@ -67,6 +71,7 @@ public:
     static void ArrayToBytes(const uint8_t* data, uint32_t length, std::vector<uint8_t>& bytes, uint32_t& offset);
     static void FlushSurfaceBuffer(PixelMap* pixelMap);
     static size_t GetAstcBytesCount(const ImageInfo& imageInfo);
+
 private:
     static uint32_t RegisterPluginServer();
     static uint32_t SaveDataToFile(const std::string& fileName, const char* data, const size_t& totalSize);

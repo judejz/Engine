@@ -91,13 +91,13 @@ enum class RSPropertyDrawableSlot : uint8_t {
 
     // Annotations: Please remember to update this when new slots are added.
     // NOTE: MAX and *_END enums are using the one-past-the-end style.
-    BG_PROPERTIES_BEGIN      = BACKGROUND_COLOR,
-    BG_PROPERTIES_END        = ENV_FOREGROUND_COLOR_STRATEGY + 1,
+    BG_PROPERTIES_BEGIN = BACKGROUND_COLOR,
+    BG_PROPERTIES_END = ENV_FOREGROUND_COLOR_STRATEGY + 1,
     CONTENT_PROPERTIES_BEGIN = FRAME_OFFSET,
-    CONTENT_PROPERTIES_END   = FOREGROUND_STYLE + 1,
-    FG_PROPERTIES_BEGIN      = BINARIZATION,
-    FG_PROPERTIES_END        = FOREGROUND_COLOR + 1,
-    MAX                      = RESTORE_ALL + 1,
+    CONTENT_PROPERTIES_END = FOREGROUND_STYLE + 1,
+    FG_PROPERTIES_BEGIN = BINARIZATION,
+    FG_PROPERTIES_END = FOREGROUND_COLOR + 1,
+    MAX = RESTORE_ALL + 1,
 };
 
 // Pure virtual base class
@@ -114,7 +114,10 @@ public:
 
     virtual void Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const = 0;
     // return true if this drawable can be updated, default is false
-    virtual bool Update(const RSRenderContent& content) { return false; };
+    virtual bool Update(const RSRenderContent& content)
+    {
+        return false;
+    };
 
     // Aliases
     using DrawablePtr = std::unique_ptr<RSPropertyDrawable>;
@@ -127,8 +130,7 @@ public:
         const RSProperties& properties, const ModifierDirtyTypes& dirtyTypes);
     static bool UpdateDrawableVec(const RSRenderContent& content, DrawableVec& drawableVec,
         std::unordered_set<RSPropertyDrawableSlot>& dirtySlots);
-    static void UpdateSaveRestore(
-        RSRenderContent& content, DrawableVec& drawableVec, uint8_t& drawableVecStatus);
+    static void UpdateSaveRestore(RSRenderContent& content, DrawableVec& drawableVec, uint8_t& drawableVecStatus);
 };
 } // namespace OHOS::Rosen
 #endif // RENDER_SERVICE_BASE_PROPERTY_RS_PROPERTY_DRAWABLE_H

@@ -95,17 +95,17 @@ void GridColModelNG::SetOrder(const RefPtr<V2::GridContainerSize>& order)
     ACE_UPDATE_LAYOUT_PROPERTY(GridColLayoutProperty, Order, *order);
 }
 
-void GridColModelNG::SetSpan(FrameNode *frameNode, const RefPtr<V2::GridContainerSize> &span)
+void GridColModelNG::SetSpan(FrameNode* frameNode, const RefPtr<V2::GridContainerSize>& span)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridColLayoutProperty, Span, *span, frameNode);
 }
 
-void GridColModelNG::SetOffset(FrameNode *frameNode, const RefPtr<V2::GridContainerSize> &offset)
+void GridColModelNG::SetOffset(FrameNode* frameNode, const RefPtr<V2::GridContainerSize>& offset)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridColLayoutProperty, Offset, *offset, frameNode);
 }
 
-void GridColModelNG::SetOrder(FrameNode *frameNode, const RefPtr<V2::GridContainerSize> &order)
+void GridColModelNG::SetOrder(FrameNode* frameNode, const RefPtr<V2::GridContainerSize>& order)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridColLayoutProperty, Order, *order, frameNode);
 }

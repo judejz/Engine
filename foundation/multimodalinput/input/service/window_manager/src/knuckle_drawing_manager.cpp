@@ -83,8 +83,7 @@ bool KnuckleDrawingManager::IsSingleKnuckle(std::shared_ptr<PointerEvent> touchE
     auto id = touchEvent->GetPointerId();
     PointerEvent::PointerItem item;
     touchEvent->GetPointerItem(id, item);
-    if (item.GetToolType() != PointerEvent::TOOL_TYPE_KNUCKLE ||
-        touchEvent->GetPointerIds().size() != 1) {
+    if (item.GetToolType() != PointerEvent::TOOL_TYPE_KNUCKLE || touchEvent->GetPointerIds().size() != 1) {
         if (canvasNode_ != nullptr) {
             path_.Reset();
             pointerInfos_.clear();
@@ -218,11 +217,11 @@ int32_t KnuckleDrawingManager::DrawGraphic(std::shared_ptr<PointerEvent> touchEv
         return RET_ERR;
     }
 #ifndef USE_ROSEN_DRAWING
-    auto canvas = static_cast<Rosen::RSRecordingCanvas *>(canvasNode_->
-        BeginRecording(displayInfo_.width, displayInfo_.height));
+    auto canvas =
+        static_cast<Rosen::RSRecordingCanvas*>(canvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
 #else
-    auto canvas = static_cast<Rosen::Drawing::RecordingCanvas *>(canvasNode_->
-        BeginRecording(displayInfo_.width, displayInfo_.height));
+    auto canvas = static_cast<Rosen::Drawing::RecordingCanvas*>(
+        canvasNode_->BeginRecording(displayInfo_.width, displayInfo_.height));
 #endif // USE_ROSEN_DRAWING
     CHKPR(canvas, RET_ERR);
     if (!isActionUp_) {
@@ -232,9 +231,8 @@ int32_t KnuckleDrawingManager::DrawGraphic(std::shared_ptr<PointerEvent> touchEv
         }
         paint_.SetWidth(PAINT_STROKE_WIDTH);
         path_.MoveTo(pointerInfos_[POINT_INDEX0].x, pointerInfos_[POINT_INDEX0].y);
-        path_.CubicTo(pointerInfos_[POINT_INDEX1].x, pointerInfos_[POINT_INDEX1].y,
-            pointerInfos_[POINT_INDEX2].x, pointerInfos_[POINT_INDEX2].y,
-            pointerInfos_[POINT_INDEX3].x, pointerInfos_[POINT_INDEX3].y);
+        path_.CubicTo(pointerInfos_[POINT_INDEX1].x, pointerInfos_[POINT_INDEX1].y, pointerInfos_[POINT_INDEX2].x,
+            pointerInfos_[POINT_INDEX2].y, pointerInfos_[POINT_INDEX3].x, pointerInfos_[POINT_INDEX3].y);
         canvas->AttachPaint(paint_);
         canvas->DrawPath(path_);
         canvas->DetachPaint();

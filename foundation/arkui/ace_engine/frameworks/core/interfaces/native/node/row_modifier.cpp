@@ -25,28 +25,28 @@ const int32_t ERROR_INT_CODE = -1;
 
 void SetRowJustifyContent(ArkUINodeHandle node, int32_t flexAlign)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RowModelNG::SetJustifyContent(frameNode, static_cast<FlexAlign>(flexAlign));
 }
 
 void ResetRowJustifyContent(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RowModelNG::SetJustifyContent(frameNode, DEFAULT_ROW_JUSTIFY_CONTENT);
 }
 
 void SetRowAlignItems(ArkUINodeHandle node, int32_t verticalAlign)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RowModelNG::SetAlignItems(frameNode, static_cast<FlexAlign>(verticalAlign));
 }
 
 void ResetRowAlignItems(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RowModelNG::SetAlignItems(frameNode, DEFAULT_ROW_ALIGN_ITEMS);
 }
@@ -99,9 +99,14 @@ namespace NodeModifier {
 const ArkUIRowModifier* GetRowModifier()
 {
     static const ArkUIRowModifier modifier = {
-        SetRowJustifyContent, ResetRowJustifyContent, SetRowAlignItems,
-        ResetRowAlignItems, GetRowJustifyContent, GetRowAlignItems,
-        SetRowSpace, ResetRowSpace,
+        SetRowJustifyContent,
+        ResetRowJustifyContent,
+        SetRowAlignItems,
+        ResetRowAlignItems,
+        GetRowJustifyContent,
+        GetRowAlignItems,
+        SetRowSpace,
+        ResetRowSpace,
         SetRowReverse,
         ResetRowReverse,
     };
@@ -111,11 +116,16 @@ const ArkUIRowModifier* GetRowModifier()
 const CJUIRowModifier* GetCJUIRowModifier()
 {
     static const CJUIRowModifier modifier = {
-        SetRowJustifyContent, ResetRowJustifyContent, SetRowAlignItems,
-        ResetRowAlignItems, GetRowJustifyContent, GetRowAlignItems,
-        SetRowSpace, ResetRowSpace,
+        SetRowJustifyContent,
+        ResetRowJustifyContent,
+        SetRowAlignItems,
+        ResetRowAlignItems,
+        GetRowJustifyContent,
+        GetRowAlignItems,
+        SetRowSpace,
+        ResetRowSpace,
     };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

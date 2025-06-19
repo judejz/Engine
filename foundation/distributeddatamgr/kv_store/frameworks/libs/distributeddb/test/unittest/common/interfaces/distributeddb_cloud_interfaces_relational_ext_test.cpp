@@ -32,15 +32,15 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-constexpr const char *DB_SUFFIX = ".db";
-constexpr const char *STORE_ID = "Relational_Store_ID";
+constexpr const char* DB_SUFFIX = ".db";
+constexpr const char* STORE_ID = "Relational_Store_ID";
 std::string g_dbDir;
 std::string g_testDir;
 DistributedDB::RelationalStoreManager g_mgr(APP_ID, USER_ID);
 
 constexpr int E_OK = 0;
 constexpr int E_ERROR = 1;
-const int WAIT_TIME = 1000; // 1000ms
+const int WAIT_TIME = 1000;               // 1000ms
 constexpr static uint64_t TO_100_NS = 10; // 1us to 100ns
 const uint64_t MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS = 1000000;
 std::mutex g_mutex;
@@ -53,11 +53,11 @@ public:
     static void TearDownTestCase(void);
     void SetUp() override;
     void TearDown() override;
-    void CheckTriggerObserverTest002(const std::string &tableName, std::atomic<int> &count);
+    void CheckTriggerObserverTest002(const std::string& tableName, std::atomic<int>& count);
 
-    void ClientObserverFunc(ClientChangedData &clientChangedData)
+    void ClientObserverFunc(ClientChangedData& clientChangedData)
     {
-        for (const auto &tableEntry : clientChangedData.tableData) {
+        for (const auto& tableEntry : clientChangedData.tableData) {
             LOGD("client observer fired, table: %s", tableEntry.first.c_str());
             triggerTableData_.insert_or_assign(tableEntry.first, tableEntry.second);
         }
@@ -69,7 +69,7 @@ public:
         g_cv.notify_one();
     }
 
-    void ClientObserverFunc2(ClientChangedData &clientChangedData)
+    void ClientObserverFunc2(ClientChangedData& clientChangedData)
     {
         triggeredCount2_++;
         {
@@ -79,8 +79,8 @@ public:
         g_cv.notify_one();
     }
 
-    void CheckTriggerTableData(size_t dataSize, const std::string &tableName, ChangeProperties &properties,
-        int triggerCount)
+    void CheckTriggerTableData(
+        size_t dataSize, const std::string& tableName, ChangeProperties& properties, int triggerCount)
     {
         ASSERT_EQ(triggerTableData_.size(), dataSize);
         EXPECT_EQ(triggerTableData_.begin()->first, tableName);
@@ -94,11 +94,9 @@ public:
         WaitAndResetNotifyWithLock(lock);
     }
 
-    void WaitAndResetNotifyWithLock(std::unique_lock<std::mutex> &lock)
+    void WaitAndResetNotifyWithLock(std::unique_lock<std::mutex>& lock)
     {
-        g_cv.wait(lock, []() {
-            return g_alreadyNotify;
-        });
+        g_cv.wait(lock, []() { return g_alreadyNotify; });
         g_alreadyNotify = false;
     }
 
@@ -116,13 +114,9 @@ void DistributedDBCloudInterfacesRelationalExtTest::SetUpTestCase(void)
     DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir);
 }
 
-void DistributedDBCloudInterfacesRelationalExtTest::TearDownTestCase(void)
-{
-}
+void DistributedDBCloudInterfacesRelationalExtTest::TearDownTestCase(void) {}
 
-void DistributedDBCloudInterfacesRelationalExtTest::SetUp()
-{
-}
+void DistributedDBCloudInterfacesRelationalExtTest::SetUp() {}
 
 void DistributedDBCloudInterfacesRelationalExtTest::TearDown()
 {
@@ -130,8 +124,8 @@ void DistributedDBCloudInterfacesRelationalExtTest::TearDown()
     DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir);
 }
 
-void DistributedDBCloudInterfacesRelationalExtTest::CheckTriggerObserverTest002(const std::string &tableName,
-    std::atomic<int> &count)
+void DistributedDBCloudInterfacesRelationalExtTest::CheckTriggerObserverTest002(
+    const std::string& tableName, std::atomic<int>& count)
 {
     count++;
     ASSERT_EQ(triggerTableData_.size(), 1u);
@@ -140,7 +134,7 @@ void DistributedDBCloudInterfacesRelationalExtTest::CheckTriggerObserverTest002(
     EXPECT_EQ(triggeredCount_, count);
 }
 
-static int GetCurrentSysTimeIn100Ns(uint64_t &outTime)
+static int GetCurrentSysTimeIn100Ns(uint64_t& outTime)
 {
     struct timeval rawTime;
     int errCode = gettimeofday(&rawTime, nullptr);
@@ -148,18 +142,18 @@ static int GetCurrentSysTimeIn100Ns(uint64_t &outTime)
         return -E_ERROR;
     }
     outTime = static_cast<uint64_t>(rawTime.tv_sec) * MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS +
-        static_cast<uint64_t>(rawTime.tv_usec);
+              static_cast<uint64_t>(rawTime.tv_usec);
     outTime *= TO_100_NS;
     return E_OK;
 }
 
-static void SetTracerSchemaTest001(const std::string &tableName)
+static void SetTracerSchemaTest001(const std::string& tableName)
 {
     TrackerSchema schema;
     schema.tableName = tableName;
     schema.extendColName = "id";
-    schema.trackerColNames = {"name"};
-    RelationalStoreDelegate *delegate = nullptr;
+    schema.trackerColNames = { "name" };
+    RelationalStoreDelegate* delegate = nullptr;
     DBStatus status = g_mgr.OpenStore(g_dbDir + STORE_ID + DB_SUFFIX, STORE_ID, {}, delegate);
     EXPECT_EQ(status, OK);
     ASSERT_NE(delegate, nullptr);
@@ -167,12 +161,10 @@ static void SetTracerSchemaTest001(const std::string &tableName)
     EXPECT_EQ(g_mgr.CloseStore(delegate), OK);
 }
 
-static void ExecSqlAndWaitForObserver(sqlite3 *db, const std::string &sql, std::unique_lock<std::mutex> &lock)
+static void ExecSqlAndWaitForObserver(sqlite3* db, const std::string& sql, std::unique_lock<std::mutex>& lock)
 {
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
-    g_cv.wait(lock, []() {
-        return g_alreadyNotify;
-    });
+    g_cv.wait(lock, []() { return g_alreadyNotify; });
     g_alreadyNotify = false;
 }
 
@@ -186,12 +178,12 @@ static void ExecSqlAndWaitForObserver(sqlite3 *db, const std::string &sql, std::
 HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, GetRawSysTimeTest001, TestSize.Level0)
 {
     const std::string sql = "select get_raw_sys_time();";
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     uint64_t curTime = 0;
     int errCode = GetCurrentSysTimeIn100Ns(curTime);
     EXPECT_EQ(errCode, E_OK);
-    errCode = RelationalTestUtils::ExecSql(db, sql, nullptr, [curTime] (sqlite3_stmt *stmt) {
+    errCode = RelationalTestUtils::ExecSql(db, sql, nullptr, [curTime](sqlite3_stmt* stmt) {
         EXPECT_GT(static_cast<uint64_t>(sqlite3_column_int64(stmt, 0)), curTime);
         return OK;
     });
@@ -199,18 +191,18 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, GetRawSysTimeTest001, Te
     EXPECT_EQ(sqlite3_close_v2(db), E_OK);
 }
 
-void PrepareData(const std::vector<std::string> &tableNames, bool primaryKeyIsRowId,
+void PrepareData(const std::vector<std::string>& tableNames, bool primaryKeyIsRowId,
     DistributedDB::TableSyncType tableSyncType, bool userDefineRowid = true, bool createDistributeTable = true)
 {
     /**
      * @tc.steps:step1. create db, create table.
      * @tc.expected: step1. return ok.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
     std::string sql;
-    for (const auto &tableName : tableNames) {
+    for (const auto& tableName : tableNames) {
         if (primaryKeyIsRowId) {
             sql = "create table " + tableName + "(rowid INTEGER primary key, id int, name TEXT);";
         } else {
@@ -228,12 +220,12 @@ void PrepareData(const std::vector<std::string> &tableNames, bool primaryKeyIsRo
      * @tc.steps:step2. create distributed table.
      * @tc.expected: step2. return ok.
      */
-    RelationalStoreDelegate *delegate = nullptr;
+    RelationalStoreDelegate* delegate = nullptr;
     DBStatus status = g_mgr.OpenStore(g_dbDir + STORE_ID + DB_SUFFIX, STORE_ID, {}, delegate);
     EXPECT_EQ(status, OK);
     ASSERT_NE(delegate, nullptr);
     if (createDistributeTable) {
-        for (const auto &tableName : tableNames) {
+        for (const auto& tableName : tableNames) {
             EXPECT_EQ(delegate->CreateDistributedTable(tableName, tableSyncType), OK);
         }
     }
@@ -248,13 +240,13 @@ void InsertTriggerTest(DistributedDB::TableSyncType tableSyncType)
      * @tc.expected: step1. return ok.
      */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, false, tableSyncType);
+    PrepareData({ tableName }, false, tableSyncType);
 
     /**
      * @tc.steps:step2. insert data into sync_data.
      * @tc.expected: step2. return ok.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     std::string sql = "insert into " + tableName + " VALUES(2, 1, 'zhangsan');";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
@@ -269,29 +261,29 @@ void InsertTriggerTest(DistributedDB::TableSyncType tableSyncType)
     EXPECT_EQ(errCode, E_OK);
 
     int resultCount = 0;
-    errCode = RelationalTestUtils::ExecSql(db, sql, nullptr,
-        [tableSyncType, curTime, &resultCount] (sqlite3_stmt *stmt) {
-        EXPECT_EQ(sqlite3_column_int64(stmt, 0), 1); // 1 is row id
-        std::string device = "";
-        EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 1, device), E_OK);
-        EXPECT_EQ(device, "");
-        std::string oriDevice = "";
-        EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 2, oriDevice), E_OK); // 2 is column index
-        EXPECT_EQ(oriDevice, "");
+    errCode =
+        RelationalTestUtils::ExecSql(db, sql, nullptr, [tableSyncType, curTime, &resultCount](sqlite3_stmt* stmt) {
+            EXPECT_EQ(sqlite3_column_int64(stmt, 0), 1); // 1 is row id
+            std::string device = "";
+            EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 1, device), E_OK);
+            EXPECT_EQ(device, "");
+            std::string oriDevice = "";
+            EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 2, oriDevice), E_OK); // 2 is column index
+            EXPECT_EQ(oriDevice, "");
 
-        int64_t timestamp = sqlite3_column_int64(stmt, 3); // 3 is column index
-        int64_t wtimestamp = sqlite3_column_int64(stmt, 4); // 4 is column index
-        int64_t diff = MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS * TO_100_NS;
-        EXPECT_TRUE(wtimestamp - timestamp < diff);
-        EXPECT_TRUE(static_cast<int64_t>(curTime - timestamp) < diff);
-        if (tableSyncType == DistributedDB::CLOUD_COOPERATION) {
-            EXPECT_EQ(sqlite3_column_int(stmt, 5), 0x02|0x20); // 5 is column index flag == 0x02|0x20
-        } else {
-            EXPECT_EQ(sqlite3_column_int(stmt, 5), 2); // 5 is column index flag == 2
-        }
-        resultCount++;
-        return OK;
-    });
+            int64_t timestamp = sqlite3_column_int64(stmt, 3);  // 3 is column index
+            int64_t wtimestamp = sqlite3_column_int64(stmt, 4); // 4 is column index
+            int64_t diff = MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS * TO_100_NS;
+            EXPECT_TRUE(wtimestamp - timestamp < diff);
+            EXPECT_TRUE(static_cast<int64_t>(curTime - timestamp) < diff);
+            if (tableSyncType == DistributedDB::CLOUD_COOPERATION) {
+                EXPECT_EQ(sqlite3_column_int(stmt, 5), 0x02 | 0x20); // 5 is column index flag == 0x02|0x20
+            } else {
+                EXPECT_EQ(sqlite3_column_int(stmt, 5), 2); // 5 is column index flag == 2
+            }
+            resultCount++;
+            return OK;
+        });
     EXPECT_EQ(errCode, SQLITE_OK);
     EXPECT_EQ(resultCount, 1);
     EXPECT_EQ(sqlite3_close_v2(db), E_OK);
@@ -331,17 +323,17 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, InsertTriggerTest002, Te
 HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, InsertTriggerTest003, TestSize.Level1)
 {
     /**
-    * @tc.steps:step1. prepare data.
-    * @tc.expected: step1. return ok.
-    */
+     * @tc.steps:step1. prepare data.
+     * @tc.expected: step1. return ok.
+     */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, false, DistributedDB::CLOUD_COOPERATION);
+    PrepareData({ tableName }, false, DistributedDB::CLOUD_COOPERATION);
 
     /**
      * @tc.steps:step2. insert data into sync_data.
      * @tc.expected: step2. return ok.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     std::string sql = "insert into " + tableName + " VALUES(2, 1, 'zhangsan1');";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
@@ -360,7 +352,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, InsertTriggerTest003, Te
      */
     sql = "select data_key, device, ori_device, flag, cloud_gid from " + DBCommon::GetLogTableName(tableName);
     int resultCount = 0;
-    int errCode = RelationalTestUtils::ExecSql(db, sql, nullptr, [&resultCount, gid] (sqlite3_stmt *stmt) {
+    int errCode = RelationalTestUtils::ExecSql(db, sql, nullptr, [&resultCount, gid](sqlite3_stmt* stmt) {
         EXPECT_EQ(sqlite3_column_int64(stmt, 0), 2); // 2 is row id
         std::string device = "";
         EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 1, device), E_OK);
@@ -369,7 +361,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, InsertTriggerTest003, Te
         EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 2, oriDevice), E_OK); // 2 is column index
         EXPECT_EQ(oriDevice, "");
 
-        EXPECT_EQ(sqlite3_column_int(stmt, 3), 0x02|0x20); // 3 is column index flag == 0x02|0x20
+        EXPECT_EQ(sqlite3_column_int(stmt, 3), 0x02 | 0x20); // 3 is column index flag == 0x02|0x20
         std::string gidStr;
         EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 4, gidStr), E_OK); // 4 is column index
         EXPECT_EQ(gid, gidStr);
@@ -388,13 +380,13 @@ void UpdateTriggerTest(bool primaryKeyIsRowId)
      * @tc.expected: step1. return ok.
      */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, primaryKeyIsRowId, DistributedDB::CLOUD_COOPERATION);
+    PrepareData({ tableName }, primaryKeyIsRowId, DistributedDB::CLOUD_COOPERATION);
 
     /**
      * @tc.steps:step2. insert data into sync_data_tmp.
      * @tc.expected: step2. return ok.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     std::string sql = "insert into " + tableName + " VALUES(2, 1, 'zhangsan');";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
@@ -417,32 +409,32 @@ void UpdateTriggerTest(bool primaryKeyIsRowId)
     EXPECT_EQ(errCode, E_OK);
 
     int resultCount = 0;
-    errCode = RelationalTestUtils::ExecSql(db, sql, nullptr, [curTime, &resultCount, primaryKeyIsRowId] (
-        sqlite3_stmt *stmt) {
-        if (primaryKeyIsRowId) {
-            EXPECT_EQ(sqlite3_column_int64(stmt, 0), 2); // 2 is row id
-        } else {
-            EXPECT_EQ(sqlite3_column_int64(stmt, 0), 1); // 1 is row id
-        }
+    errCode =
+        RelationalTestUtils::ExecSql(db, sql, nullptr, [curTime, &resultCount, primaryKeyIsRowId](sqlite3_stmt* stmt) {
+            if (primaryKeyIsRowId) {
+                EXPECT_EQ(sqlite3_column_int64(stmt, 0), 2); // 2 is row id
+            } else {
+                EXPECT_EQ(sqlite3_column_int64(stmt, 0), 1); // 1 is row id
+            }
 
-        EXPECT_EQ(sqlite3_column_int(stmt, 5), 0x02|0x20); // 5 is column index, flag == 0x02|0x20
+            EXPECT_EQ(sqlite3_column_int(stmt, 5), 0x02 | 0x20); // 5 is column index, flag == 0x02|0x20
 
-        std::string device = "";
-        EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 1, device), E_OK);
-        EXPECT_EQ(device, "");
-        std::string oriDevice = "";
-        EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 2, oriDevice), E_OK); // 2 is column index
-        EXPECT_EQ(oriDevice, "");
+            std::string device = "";
+            EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 1, device), E_OK);
+            EXPECT_EQ(device, "");
+            std::string oriDevice = "";
+            EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 2, oriDevice), E_OK); // 2 is column index
+            EXPECT_EQ(oriDevice, "");
 
-        int64_t timestamp = sqlite3_column_int64(stmt, 3); // 3 is column index
-        int64_t wtimestamp = sqlite3_column_int64(stmt, 4); // 4 is column index
-        int64_t diff = MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS * TO_100_NS;
-        EXPECT_TRUE(timestamp - wtimestamp > diff);
-        EXPECT_TRUE(static_cast<int64_t>(curTime - timestamp) < diff);
+            int64_t timestamp = sqlite3_column_int64(stmt, 3);  // 3 is column index
+            int64_t wtimestamp = sqlite3_column_int64(stmt, 4); // 4 is column index
+            int64_t diff = MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS * TO_100_NS;
+            EXPECT_TRUE(timestamp - wtimestamp > diff);
+            EXPECT_TRUE(static_cast<int64_t>(curTime - timestamp) < diff);
 
-        resultCount++;
-        return OK;
-    });
+            resultCount++;
+            return OK;
+        });
     EXPECT_EQ(errCode, SQLITE_OK);
     EXPECT_EQ(resultCount, 1);
     EXPECT_EQ(sqlite3_close_v2(db), E_OK);
@@ -486,13 +478,13 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, DeleteTriggerTest001, Te
      * @tc.expected: step1. return ok.
      */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, true, DistributedDB::CLOUD_COOPERATION);
+    PrepareData({ tableName }, true, DistributedDB::CLOUD_COOPERATION);
 
     /**
      * @tc.steps:step2. insert data into sync_data.
      * @tc.expected: step2. return ok.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     std::string sql = "insert into " + tableName + " VALUES(2, 1, 'zhangsan');";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
@@ -515,7 +507,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, DeleteTriggerTest001, Te
     EXPECT_EQ(errCode, E_OK);
 
     int resultCount = 0;
-    errCode = RelationalTestUtils::ExecSql(db, sql, nullptr, [curTime, &resultCount] (sqlite3_stmt *stmt) {
+    errCode = RelationalTestUtils::ExecSql(db, sql, nullptr, [curTime, &resultCount](sqlite3_stmt* stmt) {
         EXPECT_EQ(sqlite3_column_int64(stmt, 0), -1);
         EXPECT_EQ(sqlite3_column_int(stmt, 5), 3); // 5 is column index, flag == 3
 
@@ -526,7 +518,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, DeleteTriggerTest001, Te
         EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 2, oriDevice), E_OK); // 2 is column index
         EXPECT_EQ(oriDevice, "");
 
-        int64_t timestamp = sqlite3_column_int64(stmt, 3); // 3 is column index
+        int64_t timestamp = sqlite3_column_int64(stmt, 3);  // 3 is column index
         int64_t wtimestamp = sqlite3_column_int64(stmt, 4); // 4 is column index
         int64_t diff = MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS * TO_100_NS;
         EXPECT_TRUE(timestamp - wtimestamp > diff);
@@ -553,8 +545,8 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest001, 
      * @tc.steps:step1. call RegisterClientObserver and UnRegisterClientObserver with db = nullptr.
      * @tc.expected: step1. return INVALID_ARGS.
      */
-    ClientObserver clientObserver = std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc,
-        this, std::placeholders::_1);
+    ClientObserver clientObserver =
+        std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc, this, std::placeholders::_1);
     EXPECT_EQ(RegisterClientObserver(nullptr, clientObserver), INVALID_ARGS);
     EXPECT_EQ(UnRegisterClientObserver(nullptr), INVALID_ARGS);
 
@@ -562,7 +554,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest001, 
      * @tc.steps:step2. call RegisterClientObserver with nullptr clientObserver.
      * @tc.expected: step2. return INVALID_ARGS.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     EXPECT_EQ(RegisterClientObserver(db, nullptr), INVALID_ARGS);
 
@@ -589,16 +581,16 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest002, 
      * @tc.expected: step1. return ok.
      */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, false, DistributedDB::CLOUD_COOPERATION, false);
+    PrepareData({ tableName }, false, DistributedDB::CLOUD_COOPERATION, false);
 
     /**
-    * @tc.steps:step2. register client observer.
-    * @tc.expected: step2. return ok.
-    */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+     * @tc.steps:step2. register client observer.
+     * @tc.expected: step2. return ok.
+     */
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
-    ClientObserver clientObserver = std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc,
-        this, std::placeholders::_1);
+    ClientObserver clientObserver =
+        std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc, this, std::placeholders::_1);
     EXPECT_EQ(RegisterClientObserver(db, clientObserver), OK);
 
     /**
@@ -634,8 +626,8 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest002, 
      * @tc.expected: step5. check observer ok.
      */
     triggeredCount_ = 0;
-    ClientObserver clientObserver2 = std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc2,
-        this, std::placeholders::_1);
+    ClientObserver clientObserver2 =
+        std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc2, this, std::placeholders::_1);
     EXPECT_EQ(RegisterClientObserver(db, clientObserver2), OK);
     sql = "update " + tableName + " set name = 'lisi2' where id = 2;";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
@@ -665,8 +657,8 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest002, 
 HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest003, TestSize.Level1)
 {
     for (int i = 0; i < 1000; i++) { // 1000 is loop times
-        std::thread t1 ([this]() {
-            sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+        std::thread t1([this]() {
+            sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
             EXPECT_NE(db, nullptr);
             ClientObserver clientObserver = std::bind(
                 &DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc, this, std::placeholders::_1);
@@ -675,8 +667,8 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest003, 
             EXPECT_EQ(sqlite3_close_v2(db), E_OK);
         });
 
-        std::thread t2 ([this]() {
-            sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+        std::thread t2([this]() {
+            sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
             EXPECT_NE(db, nullptr);
             ClientObserver clientObserver = std::bind(
                 &DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc2, this, std::placeholders::_1);
@@ -704,16 +696,16 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest004, 
      * @tc.expected: step1. return ok.
      */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, false, DistributedDB::CLOUD_COOPERATION, false);
+    PrepareData({ tableName }, false, DistributedDB::CLOUD_COOPERATION, false);
 
     /**
-    * @tc.steps:step2. register client observer.
-    * @tc.expected: step2. return ok.
-    */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+     * @tc.steps:step2. register client observer.
+     * @tc.expected: step2. return ok.
+     */
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
-    ClientObserver clientObserver = std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc,
-        this, std::placeholders::_1);
+    ClientObserver clientObserver =
+        std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc, this, std::placeholders::_1);
     EXPECT_EQ(RegisterClientObserver(db, clientObserver), OK);
 
     /**
@@ -767,16 +759,16 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest005, 
      * @tc.expected: step1. return ok.
      */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, false, DistributedDB::CLOUD_COOPERATION, false);
+    PrepareData({ tableName }, false, DistributedDB::CLOUD_COOPERATION, false);
 
     /**
-    * @tc.steps:step2. register client observer.
-    * @tc.expected: step2. return ok.
-    */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+     * @tc.steps:step2. register client observer.
+     * @tc.expected: step2. return ok.
+     */
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
-    ClientObserver clientObserver = std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc,
-        this, std::placeholders::_1);
+    ClientObserver clientObserver =
+        std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc, this, std::placeholders::_1);
     EXPECT_EQ(RegisterClientObserver(db, clientObserver), OK);
 
     /**
@@ -842,16 +834,16 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest006, 
      */
     const std::string tableName1 = "sync_data1";
     const std::string tableName2 = "sync_data2";
-    PrepareData({tableName1, tableName2}, false, DistributedDB::CLOUD_COOPERATION, false);
+    PrepareData({ tableName1, tableName2 }, false, DistributedDB::CLOUD_COOPERATION, false);
 
     /**
-    * @tc.steps:step2. register client observer.
-    * @tc.expected: step2. return ok.
-    */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+     * @tc.steps:step2. register client observer.
+     * @tc.expected: step2. return ok.
+     */
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
-    ClientObserver clientObserver = std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc,
-        this, std::placeholders::_1);
+    ClientObserver clientObserver =
+        std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc, this, std::placeholders::_1);
     EXPECT_EQ(RegisterClientObserver(db, clientObserver), OK);
 
     /**
@@ -906,17 +898,17 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest007, 
      * @tc.expected: step1. return ok.
      */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, false, DistributedDB::CLOUD_COOPERATION, false, false);
+    PrepareData({ tableName }, false, DistributedDB::CLOUD_COOPERATION, false, false);
     SetTracerSchemaTest001(tableName);
 
     /**
-    * @tc.steps:step2. register client observer.
-    * @tc.expected: step2. return ok.
-    */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+     * @tc.steps:step2. register client observer.
+     * @tc.expected: step2. return ok.
+     */
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
-    ClientObserver clientObserver = std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc,
-        this, std::placeholders::_1);
+    ClientObserver clientObserver =
+        std::bind(&DistributedDBCloudInterfacesRelationalExtTest::ClientObserverFunc, this, std::placeholders::_1);
     EXPECT_EQ(RegisterClientObserver(db, clientObserver), OK);
 
     /**
@@ -976,7 +968,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, TriggerObserverTest007, 
     EXPECT_EQ(sqlite3_close_v2(db), E_OK);
 }
 
-void InitLogicDeleteData(sqlite3 *&db, const std::string &tableName, uint64_t num)
+void InitLogicDeleteData(sqlite3*& db, const std::string& tableName, uint64_t num)
 {
     for (size_t i = 0; i < num; ++i) {
         std::string sql = "insert or replace into " + tableName + " VALUES('" + std::to_string(i) + "', 'zhangsan');";
@@ -986,11 +978,12 @@ void InitLogicDeleteData(sqlite3 *&db, const std::string &tableName, uint64_t nu
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
 }
 
-void CheckLogicDeleteData(sqlite3 *&db, const std::string &tableName, uint64_t expectNum)
+void CheckLogicDeleteData(sqlite3*& db, const std::string& tableName, uint64_t expectNum)
 {
-    std::string sql = "select count(*) from " + DBConstant::RELATIONAL_PREFIX + tableName + "_log"
-        " where flag&0x08=0x08 and flag&0x01=0";
-    sqlite3_stmt *stmt = nullptr;
+    std::string sql = "select count(*) from " + DBConstant::RELATIONAL_PREFIX + tableName +
+                      "_log"
+                      " where flag&0x08=0x08 and flag&0x01=0";
+    sqlite3_stmt* stmt = nullptr;
     EXPECT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
         uint64_t count = static_cast<uint64_t>(sqlite3_column_int64(stmt, 0));
@@ -1021,8 +1014,8 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, DropDeleteData001, TestS
      * @tc.expected: step1. return ok.
      */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, false, DistributedDB::CLOUD_COOPERATION, false);
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    PrepareData({ tableName }, false, DistributedDB::CLOUD_COOPERATION, false);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     uint64_t num = 10;
     InitLogicDeleteData(db, tableName, num);
@@ -1080,41 +1073,47 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, FfrtTest001, TestSize.Le
      * @tc.steps:step1. submit insert map task
      * @tc.expected: step1. return ok.
      */
-    TaskHandle h1 = ConcurrentAdapter::ScheduleTaskH([this, &ans, &mutex, num]() {
-        for (size_t j = 0; j < num; j++) {
-            ADAPTER_AUTO_LOCK(lock, mutex);
-            for (size_t i = 0; i < num; i++) {
-                ans.insert_or_assign(i, i);
+    TaskHandle h1 = ConcurrentAdapter::ScheduleTaskH(
+        [this, &ans, &mutex, num]() {
+            for (size_t j = 0; j < num; j++) {
+                ADAPTER_AUTO_LOCK(lock, mutex);
+                for (size_t i = 0; i < num; i++) {
+                    ans.insert_or_assign(i, i);
+                }
             }
-        }
-    }, nullptr, &ans);
+        },
+        nullptr, &ans);
 
     /**
      * @tc.steps:step2. submit erase map task
      * @tc.expected: step2. return ok.
      */
-    TaskHandle h2 = ConcurrentAdapter::ScheduleTaskH([this, &ans, &mutex, num]() {
-        for (size_t i = 0; i < num; i++) {
-            ADAPTER_AUTO_LOCK(lock, mutex);
-            for (auto it = ans.begin(); it != ans.end();) {
-                it = ans.erase(it);
+    TaskHandle h2 = ConcurrentAdapter::ScheduleTaskH(
+        [this, &ans, &mutex, num]() {
+            for (size_t i = 0; i < num; i++) {
+                ADAPTER_AUTO_LOCK(lock, mutex);
+                for (auto it = ans.begin(); it != ans.end();) {
+                    it = ans.erase(it);
+                }
             }
-        }
-    }, nullptr, &ans);
+        },
+        nullptr, &ans);
 
     /**
      * @tc.steps:step3. submit get from map task
      * @tc.expected: step3. return ok.
      */
-    TaskHandle h3 = ConcurrentAdapter::ScheduleTaskH([this, &ans, &mutex, num]() {
-        for (size_t i = 0; i < num; i++) {
-            ADAPTER_AUTO_LOCK(lock, mutex);
-            for (auto it = ans.begin(); it != ans.end(); it++) {
-                int j = it->first;
-                EXPECT_GE(j, 0);
+    TaskHandle h3 = ConcurrentAdapter::ScheduleTaskH(
+        [this, &ans, &mutex, num]() {
+            for (size_t i = 0; i < num; i++) {
+                ADAPTER_AUTO_LOCK(lock, mutex);
+                for (auto it = ans.begin(); it != ans.end(); it++) {
+                    int j = it->first;
+                    EXPECT_GE(j, 0);
+                }
             }
-        }
-    }, &ans, nullptr);
+        },
+        &ans, nullptr);
     ADAPTER_WAIT(h1);
     ADAPTER_WAIT(h2);
     ADAPTER_WAIT(h3);
@@ -1139,14 +1138,16 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, FfrtTest002, TestSize.Le
      * @tc.expected: step1. return ok.
      */
     TaskHandle h1 = ConcurrentAdapter::ScheduleTaskH([this, &ans, &mutex, num]() {
-        TaskHandle hh1 = ConcurrentAdapter::ScheduleTaskH([this, &ans, &mutex, num]() {
-            for (size_t j = 0; j < num; j++) {
-                ADAPTER_AUTO_LOCK(lock, mutex);
-                for (size_t i = 0; i < num; i++) {
-                    ans.insert_or_assign(i, i);
+        TaskHandle hh1 = ConcurrentAdapter::ScheduleTaskH(
+            [this, &ans, &mutex, num]() {
+                for (size_t j = 0; j < num; j++) {
+                    ADAPTER_AUTO_LOCK(lock, mutex);
+                    for (size_t i = 0; i < num; i++) {
+                        ans.insert_or_assign(i, i);
+                    }
                 }
-            }
-        }, nullptr, &ans);
+            },
+            nullptr, &ans);
         ADAPTER_WAIT(hh1);
     });
 
@@ -1155,14 +1156,16 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, FfrtTest002, TestSize.Le
      * @tc.expected: step2. return ok.
      */
     TaskHandle h2 = ConcurrentAdapter::ScheduleTaskH([this, &ans, &mutex, num]() {
-        TaskHandle hh2 = ConcurrentAdapter::ScheduleTaskH([this, &ans, &mutex, num]() {
-            for (size_t i = 0; i < num; i++) {
-                ADAPTER_AUTO_LOCK(lock, mutex);
-                for (auto it = ans.begin(); it != ans.end();) {
-                    it = ans.erase(it);
+        TaskHandle hh2 = ConcurrentAdapter::ScheduleTaskH(
+            [this, &ans, &mutex, num]() {
+                for (size_t i = 0; i < num; i++) {
+                    ADAPTER_AUTO_LOCK(lock, mutex);
+                    for (auto it = ans.begin(); it != ans.end();) {
+                        it = ans.erase(it);
+                    }
                 }
-            }
-        }, nullptr, &ans);
+            },
+            nullptr, &ans);
         ADAPTER_WAIT(hh2);
     });
 
@@ -1171,15 +1174,17 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, FfrtTest002, TestSize.Le
      * @tc.expected: step3. return ok.
      */
     TaskHandle h3 = ConcurrentAdapter::ScheduleTaskH([this, &ans, &mutex, num]() {
-        TaskHandle hh3 = ConcurrentAdapter::ScheduleTaskH([this, &ans, &mutex, num]() {
-            for (size_t i = 0; i < num; i++) {
-                ADAPTER_AUTO_LOCK(lock, mutex);
-                for (auto it = ans.begin(); it != ans.end(); it++) {
-                    int j = it->first;
-                    EXPECT_GE(j, 0);
+        TaskHandle hh3 = ConcurrentAdapter::ScheduleTaskH(
+            [this, &ans, &mutex, num]() {
+                for (size_t i = 0; i < num; i++) {
+                    ADAPTER_AUTO_LOCK(lock, mutex);
+                    for (auto it = ans.begin(); it != ans.end(); it++) {
+                        int j = it->first;
+                        EXPECT_GE(j, 0);
+                    }
                 }
-            }
-        }, &ans, nullptr);
+            },
+            &ans, nullptr);
         ADAPTER_WAIT(hh3);
     });
     ADAPTER_WAIT(h1);
@@ -1205,14 +1210,16 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, FfrtTest003, TestSize.Le
      * @tc.expected: step1. return ok.
      */
     for (size_t j = 0; j < num; j++) {
-        TaskHandle h1 = ConcurrentAdapter::ScheduleTaskH([this, &count, num]() {
-            for (size_t i = 0; i < num; i++) {
-                count++;
-            }
-        }, nullptr, nullptr);
+        TaskHandle h1 = ConcurrentAdapter::ScheduleTaskH(
+            [this, &count, num]() {
+                for (size_t i = 0; i < num; i++) {
+                    count++;
+                }
+            },
+            nullptr, nullptr);
         waitVec.push_back(h1);
     }
-    for (const auto &item : waitVec) {
+    for (const auto& item : waitVec) {
         ADAPTER_WAIT(item);
     }
 
@@ -1240,11 +1247,11 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, AbnormalDelegateTest001,
      * @tc.steps:step1. create db and open store
      * @tc.expected: step1. return ok.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     ASSERT_NE(db, nullptr);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
     EXPECT_EQ(sqlite3_close_v2(db), E_OK);
-    RelationalStoreDelegate *delegate = nullptr;
+    RelationalStoreDelegate* delegate = nullptr;
     DBStatus status = g_mgr.OpenStore(g_dbDir + STORE_ID + DB_SUFFIX, STORE_ID, {}, delegate);
     EXPECT_EQ(status, OK);
     ASSERT_NE(delegate, nullptr);
@@ -1253,7 +1260,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, AbnormalDelegateTest001,
      * @tc.steps:step2. close delegate
      * @tc.expected: step2. return ok.
      */
-    auto delegateImpl = static_cast<RelationalStoreDelegateImpl *>(delegate);
+    auto delegateImpl = static_cast<RelationalStoreDelegateImpl*>(delegate);
     status = delegateImpl->Close();
     EXPECT_EQ(status, OK);
 
@@ -1288,25 +1295,26 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, AbnormalDelegateTest001,
     delegate = nullptr;
 }
 
-void InitDataStatus(const std::string &tableName, int count, sqlite3 *db)
+void InitDataStatus(const std::string& tableName, int count, sqlite3* db)
 {
     int type = 4; // the num of different status
     for (int i = 1; i <= type * count; i++) {
-        std::string sql = "insert into " + tableName + " VALUES(" + std::to_string(i) + ", 'zhangsan" +
-            std::to_string(i) + "');";
+        std::string sql =
+            "insert into " + tableName + " VALUES(" + std::to_string(i) + ", 'zhangsan" + std::to_string(i) + "');";
         EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
     }
     std::string countStr = std::to_string(count);
-    std::string sql = "update " + DBCommon::GetLogTableName(tableName) + " SET status=(case when data_key<=" +
-        countStr + " then 0 when data_key>" + countStr + " and data_key<=2*" + countStr + " then 1 when data_key>2*" +
-        countStr + " and data_key<=3*" + countStr + " then 2 else 3 end)";
+    std::string sql = "update " + DBCommon::GetLogTableName(tableName) +
+                      " SET status=(case when data_key<=" + countStr + " then 0 when data_key>" + countStr +
+                      " and data_key<=2*" + countStr + " then 1 when data_key>2*" + countStr + " and data_key<=3*" +
+                      countStr + " then 2 else 3 end)";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
 }
 
-void CheckDataStatus(const std::string &tableName, const std::string &condition, sqlite3 *db, int64_t expect)
+void CheckDataStatus(const std::string& tableName, const std::string& condition, sqlite3* db, int64_t expect)
 {
     std::string sql = "select count(1) from " + DBCommon::GetLogTableName(tableName) + " where " + condition;
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     EXPECT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
         int64_t count = static_cast<int64_t>(sqlite3_column_int64(stmt, 0));
@@ -1330,13 +1338,13 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, LockDataTest001, TestSiz
      * @tc.expected: step1. return NOT_FOUND.
      */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, false, DistributedDB::CLOUD_COOPERATION, false);
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    PrepareData({ tableName }, false, DistributedDB::CLOUD_COOPERATION, false);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     int count = 10;
     InitDataStatus(tableName, count, db);
     std::vector<std::vector<uint8_t>> hashKey;
-    hashKey.push_back({'1'});
+    hashKey.push_back({ '1' });
     EXPECT_EQ(Lock(tableName, hashKey, db), NOT_FOUND);
 
     /**
@@ -1372,8 +1380,8 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, LockDataTest002, TestSiz
      * @tc.expected: step1. return WAIT_COMPENSATED_SYNC.
      */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, false, DistributedDB::CLOUD_COOPERATION, false);
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    PrepareData({ tableName }, false, DistributedDB::CLOUD_COOPERATION, false);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     int count = 10;
     InitDataStatus(tableName, count, db);
@@ -1409,7 +1417,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, LockDataTest002, TestSiz
      * @tc.expected: step5. return NOT_FOUND.
      */
     hashKey.clear();
-    hashKey.push_back({'1'});
+    hashKey.push_back({ '1' });
     EXPECT_EQ(UnLock(tableName, hashKey, db), NOT_FOUND);
     EXPECT_EQ(sqlite3_close_v2(db), SQLITE_OK);
 }
@@ -1428,8 +1436,8 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, LockDataTest003, TestSiz
      * @tc.expected: step1. return E_OK.
      */
     const std::string tableName = "sync_data";
-    PrepareData({tableName}, false, DistributedDB::CLOUD_COOPERATION, false);
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    PrepareData({ tableName }, false, DistributedDB::CLOUD_COOPERATION, false);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     int count = 10;
     InitDataStatus(tableName, count, db);
@@ -1451,7 +1459,7 @@ DistributedDB::StoreObserver::StoreChangedInfo g_changedData;
 class MockStoreObserver : public StoreObserver {
 public:
     virtual ~MockStoreObserver() {};
-    void OnChange(StoreChangedInfo &&data) override
+    void OnChange(StoreChangedInfo&& data) override
     {
         g_changedData = data;
         std::unique_lock<std::mutex> lock(g_mutex);
@@ -1460,7 +1468,7 @@ public:
     };
 };
 
-void CreateTableForStoreObserver(sqlite3 *db, const std::string tableName)
+void CreateTableForStoreObserver(sqlite3* db, const std::string tableName)
 {
     std::string sql = "create table " + tableName + "(id INTEGER primary key, name TEXT);";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
@@ -1471,16 +1479,16 @@ void CreateTableForStoreObserver(sqlite3 *db, const std::string tableName)
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
 }
 
-void PrepareDataForStoreObserver(sqlite3 *db, const std::string &tableName, int begin, int dataCounts)
+void PrepareDataForStoreObserver(sqlite3* db, const std::string& tableName, int begin, int dataCounts)
 {
     std::string sql = "begin;";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
     for (int i = begin; i < begin + dataCounts; i++) {
-        sql = "insert into " + tableName + " VALUES(" + std::to_string(i + 1) + ", 'zhangsan" +
-            std::to_string(i + 1) + "');";
+        sql = "insert into " + tableName + " VALUES(" + std::to_string(i + 1) + ", 'zhangsan" + std::to_string(i + 1) +
+              "');";
         EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
-        sql = "insert into no_" + tableName +" VALUES(" + std::to_string(i + 1) + ", 'zhangsan" +
-            std::to_string(i + 1) + "');";
+        sql = "insert into no_" + tableName + " VALUES(" + std::to_string(i + 1) + ", 'zhangsan" +
+              std::to_string(i + 1) + "');";
         EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), E_OK);
         sql = "insert into mult_" + tableName + " VALUES(" + std::to_string(i + 1) + ", 'zhangsan";
         sql += std::to_string(i + 1) + "', 18);";
@@ -1548,16 +1556,16 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, RegisterStoreObserverTes
      * @tc.steps:step1. prepare db and create table.
      * @tc.expected: step1. return ok.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
     std::string tableName = "primary_test";
     CreateTableForStoreObserver(db, tableName);
 
     /**
-    * @tc.steps:step2. register store observer and check onchange.
-    * @tc.expected: step2. return ok.
-    */
+     * @tc.steps:step2. register store observer and check onchange.
+     * @tc.expected: step2. return ok.
+     */
     auto storeObserver = std::make_shared<MockStoreObserver>();
     EXPECT_EQ(RegisterStoreObserver(db, storeObserver), OK);
     EXPECT_TRUE(g_changedData.empty());
@@ -1566,9 +1574,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, RegisterStoreObserverTes
     PrepareDataForStoreObserver(db, tableName, begin, dataCounts);
     {
         std::unique_lock<std::mutex> lock(g_mutex);
-        g_cv.wait(lock, []() {
-            return g_alreadyNotify;
-        });
+        g_cv.wait(lock, []() { return g_alreadyNotify; });
         g_alreadyNotify = false;
     }
     EXPECT_EQ(g_changedData[0].tableName, "primary_test");
@@ -1576,13 +1582,13 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, RegisterStoreObserverTes
     EXPECT_EQ(g_changedData[1].tableName, "no_primary_test");
     CheckChangedData(1);
     EXPECT_EQ(g_changedData[2].tableName, "mult_primary_test"); // 2 is mult primary table
-    CheckChangedData(2); // 2 is mult primary table
+    CheckChangedData(2);                                        // 2 is mult primary table
     g_changedData.clear();
 
     /**
-    * @tc.steps:step3. unregister store observer and update data check onchange.
-    * @tc.expected: step3. return ok.
-    */
+     * @tc.steps:step3. unregister store observer and update data check onchange.
+     * @tc.expected: step3. return ok.
+     */
     EXPECT_EQ(UnregisterStoreObserver(db), OK);
     begin = 10; // 10 is begin id
     PrepareDataForStoreObserver(db, tableName, begin, dataCounts);
@@ -1603,7 +1609,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, RegisterStoreObserverTes
      * @tc.steps:step1. prepare db and register store observer then create table.
      * @tc.expected: step1. return ok.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     auto storeObserver = std::make_shared<MockStoreObserver>();
     EXPECT_EQ(RegisterStoreObserver(db, storeObserver), OK);
@@ -1612,9 +1618,9 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, RegisterStoreObserverTes
     CreateTableForStoreObserver(db, tableName);
 
     /**
-    * @tc.steps:step2. update data and check onchange.
-    * @tc.expected: step2. return ok.
-    */
+     * @tc.steps:step2. update data and check onchange.
+     * @tc.expected: step2. return ok.
+     */
     EXPECT_TRUE(g_changedData.empty());
     int dataCounts = 10; // 10 is count of insert options.
     int begin = 0;
@@ -1625,13 +1631,13 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, RegisterStoreObserverTes
     EXPECT_EQ(g_changedData[1].tableName, "no_primary_test");
     CheckChangedData(1);
     EXPECT_EQ(g_changedData[2].tableName, "mult_primary_test"); // 2 is mult primary table
-    CheckChangedData(2); // 2 is mult primary table
+    CheckChangedData(2);                                        // 2 is mult primary table
     g_changedData.clear();
 
     /**
-    * @tc.steps:step3. unregister store observer and update data check onchange.
-    * @tc.expected: step3. return ok.
-    */
+     * @tc.steps:step3. unregister store observer and update data check onchange.
+     * @tc.expected: step3. return ok.
+     */
     EXPECT_EQ(UnregisterStoreObserver(db), OK);
     begin = 10; // 11 is begin id
     PrepareDataForStoreObserver(db, tableName, begin, dataCounts);
@@ -1652,7 +1658,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, RegisterStoreObserverTes
      * @tc.steps:step1. prepare db and register store observer then create table.
      * @tc.expected: step1. return ok.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     auto storeObserver1 = std::make_shared<MockStoreObserver>();
     auto storeObserver2 = std::make_shared<MockStoreObserver>();
@@ -1663,9 +1669,9 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, RegisterStoreObserverTes
     CreateTableForStoreObserver(db, tableName);
 
     /**
-    * @tc.steps:step2. update data and check onchange.
-    * @tc.expected: step2. return ok.
-    */
+     * @tc.steps:step2. update data and check onchange.
+     * @tc.expected: step2. return ok.
+     */
     EXPECT_TRUE(g_changedData.empty());
     int dataCounts = 10; // 10 is count of insert options.
     int begin = 0;
@@ -1676,13 +1682,13 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, RegisterStoreObserverTes
     EXPECT_EQ(g_changedData[1].tableName, "no_primary_test");
     CheckChangedData(1);
     EXPECT_EQ(g_changedData[2].tableName, "mult_primary_test"); // 2 is mult primary table
-    CheckChangedData(2); // 2 is mult primary table
+    CheckChangedData(2);                                        // 2 is mult primary table
     g_changedData.clear();
 
     /**
-    * @tc.steps:step3. unregister store observer and update data check onchange.
-    * @tc.expected: step3. return ok.
-    */
+     * @tc.steps:step3. unregister store observer and update data check onchange.
+     * @tc.expected: step3. return ok.
+     */
     EXPECT_EQ(UnregisterStoreObserver(db, storeObserver1), OK);
     begin = 10; // 11 is begin id
     PrepareDataForStoreObserver(db, tableName, begin, dataCounts);
@@ -1691,7 +1697,7 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, RegisterStoreObserverTes
     EXPECT_EQ(g_changedData[1].tableName, "no_primary_test");
     CheckChangedData(1, 1, dataCounts);
     EXPECT_EQ(g_changedData[2].tableName, "mult_primary_test"); // 2 is mult primary table
-    CheckChangedData(2, 1, dataCounts); // 2 is mult primary table
+    CheckChangedData(2, 1, dataCounts);                         // 2 is mult primary table
     g_changedData.clear();
 
     EXPECT_EQ(UnregisterStoreObserver(db, storeObserver2), OK);
@@ -1714,10 +1720,10 @@ HWTEST_F(DistributedDBCloudInterfacesRelationalExtTest, RegisterStoreObserverTes
      * @tc.steps:step1. prepare db and register store observer then create table.
      * @tc.expected: step1. return ok.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     auto storeObserver = std::make_shared<MockStoreObserver>();
     EXPECT_EQ(RegisterStoreObserver(db, storeObserver), OK);
     EXPECT_EQ(RegisterStoreObserver(db, storeObserver), INVALID_ARGS);
 }
-}
+} // namespace

@@ -169,8 +169,7 @@ public:
         return scrollEffect_;
     }
     bool HandleEdgeEffect(float offset, int32_t source, const SizeF& size);
-    void HandleFadeEffect(float offset, int32_t source, const SizeF& size,
-        bool isNotPositiveScrollableDistance);
+    void HandleFadeEffect(float offset, int32_t source, const SizeF& size, bool isNotPositiveScrollableDistance);
     virtual void SetEdgeEffectCallback(const RefPtr<ScrollEdgeEffect>& scrollEffect) {}
     bool IsRestrictBoundary()
     {
@@ -335,8 +334,8 @@ public:
     {
         scrollAbort_ = abort;
     }
-    void PlaySpringAnimation(float position, float velocity, float mass, float stiffness, float damping,
-                            bool useTotalOffset = true);
+    void PlaySpringAnimation(
+        float position, float velocity, float mass, float stiffness, float damping, bool useTotalOffset = true);
     void PlayCurveAnimation(float position, float duration, const RefPtr<Curve>& curve, bool canOverScroll);
     virtual float GetTotalOffset() const
     {
@@ -349,13 +348,12 @@ public:
     }
     virtual void OnAnimateStop() {}
     virtual void ScrollTo(float position);
-    virtual void AnimateTo(
-        float position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll = false,
-        bool useTotalOffset = true);
+    virtual void AnimateTo(float position, float duration, const RefPtr<Curve>& curve, bool smooth,
+        bool canOverScroll = false, bool useTotalOffset = true);
     virtual bool CanOverScroll(int32_t source)
     {
         auto canOverScroll = (IsScrollableSpringEffect() && source != SCROLL_FROM_AXIS && source != SCROLL_FROM_BAR &&
-            IsScrollable() && (!ScrollableIdle() || animateOverScroll_ || animateCanOverScroll_));
+                              IsScrollable() && (!ScrollableIdle() || animateOverScroll_ || animateCanOverScroll_));
         if (canOverScroll != lastCanOverScroll_) {
             lastCanOverScroll_ = canOverScroll;
             AddScrollableFrameInfo(source);
@@ -580,7 +578,7 @@ public:
     void GetAxisDumpInfo();
 
     void GetPanDirectionDumpInfo();
-    
+
     void GetPaintPropertyDumpInfo();
 
     void GetEventDumpInfo();
@@ -729,7 +727,7 @@ private:
     void OnAnimateFinish();
     void StopAnimation(std::shared_ptr<AnimationUtils::Animation> animation);
     void PauseAnimation(std::shared_ptr<AnimationUtils::Animation> animation);
-    void InitOption(AnimationOption &option, float duration, const RefPtr<Curve>& curve);
+    void InitOption(AnimationOption& option, float duration, const RefPtr<Curve>& curve);
     float GetScrollDelta(float offset, bool& stopAnimation);
 
     void OnAttachToFrameNode() override;

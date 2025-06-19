@@ -57,12 +57,12 @@ private:
 
 class AudioCodecConsumerListener : public OHOS::Media::IConsumerListener {
 public:
-    explicit AudioCodecConsumerListener(AudioDecInnerAvBufferLbvcDemo *demo);
+    explicit AudioCodecConsumerListener(AudioDecInnerAvBufferLbvcDemo* demo);
 
     void OnBufferAvailable() override;
 
 private:
-    AudioDecInnerAvBufferLbvcDemo *demo_;
+    AudioDecInnerAvBufferLbvcDemo* demo_;
 };
 
 } // namespace InnerAudioDecoderLbvcDemo

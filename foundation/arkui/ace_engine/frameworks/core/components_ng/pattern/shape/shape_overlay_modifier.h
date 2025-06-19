@@ -37,7 +37,6 @@ public:
     void onDraw(DrawingContext& drawingContext) override;
 
 private:
-
     ACE_DISALLOW_COPY_AND_MOVE(ShapeOverlayModifier);
 };
 } // namespace OHOS::Ace::NG

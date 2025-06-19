@@ -47,8 +47,8 @@ public:
 
     virtual int32_t Request(const AAFwk::Want& want, const std::string& name, const std::string& data) = 0;
 
-    virtual int32_t ReturnRequest(const AAFwk::Want& want, const std::string& source,  const std::string& data,
-        const std::string& extraData) = 0;
+    virtual int32_t ReturnRequest(
+        const AAFwk::Want& want, const std::string& source, const std::string& data, const std::string& extraData) = 0;
 
     enum {
         // ipc id 1-1000 for kit
@@ -61,6 +61,6 @@ public:
         RETURN_REQUEST,
     };
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_MANAGER_INTERFACE_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_MANAGER_INTERFACE_H

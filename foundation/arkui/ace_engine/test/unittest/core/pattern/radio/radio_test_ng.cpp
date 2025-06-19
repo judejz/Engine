@@ -1611,7 +1611,7 @@ HWTEST_F(RadioTestNg, RadioPatternTest032, TestSize.Level1)
      * @tc.steps: step3. Get paint property
      * @tc.expected: Check the Radio property value
      */
-   
+
     auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
     ASSERT_NE(radioPaintProperty, nullptr);
     bool isChecked = false;
@@ -1647,7 +1647,7 @@ HWTEST_F(RadioTestNg, RadioPatternTest033, TestSize.Level1)
      * @tc.steps: step3. Get paint property
      * @tc.expected: Check the Radio property value
      */
-   
+
     auto radioPaintProperty = frameNode->GetPaintProperty<RadioPaintProperty>();
     ASSERT_NE(radioPaintProperty, nullptr);
     bool isChecked = false;
@@ -1680,11 +1680,11 @@ HWTEST_F(RadioTestNg, RadioPatternTest034, TestSize.Level1)
     CHECK_NULL_VOID(eventHub);
     eventHub->SetValue(VALUE);
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(true, config.checked_);
-                return nullptr;
-            };
-    
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(true, config.checked_);
+        return nullptr;
+    };
+
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
      */
@@ -1714,11 +1714,11 @@ HWTEST_F(RadioTestNg, RadioPatternTest035, TestSize.Level1)
     eventHub->SetValue(VALUE);
 
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(false, config.checked_);
-                return nullptr;
-            };
-    
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(false, config.checked_);
+        return nullptr;
+    };
+
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
      */
@@ -1745,11 +1745,11 @@ HWTEST_F(RadioTestNg, RadioPatternTest036, TestSize.Level1)
     pattern->SetRadioChecked(false);
 
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ("", config.value_);
-                EXPECT_EQ(false, config.checked_);
-                return nullptr;
-            };
-    
+        EXPECT_EQ("", config.value_);
+        EXPECT_EQ(false, config.checked_);
+        return nullptr;
+    };
+
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
      */
@@ -1778,11 +1778,11 @@ HWTEST_F(RadioTestNg, RadioPatternTest037, TestSize.Level1)
     CHECK_NULL_VOID(eventHub);
     eventHub->SetValue(VALUE);
     auto node = [](RadioConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(VALUE, config.value_);
-                EXPECT_EQ(false, config.checked_);
-                return nullptr;
-            };
-    
+        EXPECT_EQ(VALUE, config.value_);
+        EXPECT_EQ(false, config.checked_);
+        return nullptr;
+    };
+
     /**
      * @tc.steps: step2. Set parameters to pattern builderFunc
      */

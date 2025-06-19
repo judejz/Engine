@@ -24,29 +24,29 @@
 namespace DistributedDB {
 class KvStoreSnapshotDelegateImpl final : public KvStoreSnapshotDelegate {
 public:
-    KvStoreSnapshotDelegateImpl(IKvDBSnapshot *snapshot, KvStoreObserver *observer);
+    KvStoreSnapshotDelegateImpl(IKvDBSnapshot* snapshot, KvStoreObserver* observer);
     ~KvStoreSnapshotDelegateImpl() override {};
 
     DISABLE_COPY_ASSIGN_MOVE(KvStoreSnapshotDelegateImpl);
 
     // Get a value from the snapshot with the given key.
     // The return value is DBStatus and Value, these values will be passed to the callback.
-    void Get(const Key &key, const std::function<void(DBStatus, const Value &)> &callback) const override;
+    void Get(const Key& key, const std::function<void(DBStatus, const Value&)>& callback) const override;
 
     // Get entries from the snapshot which keys start with keyPrefix.
     // The return value is DBStatus and Entries, these values will be passed to the callback.
-    void GetEntries(const Key &keyPrefix,
-        const std::function<void(DBStatus, const std::vector<Entry> &)> &callback) const override;
+    void GetEntries(
+        const Key& keyPrefix, const std::function<void(DBStatus, const std::vector<Entry>&)>& callback) const override;
 
     // Get the snapshot
-    void GetSnapshot(IKvDBSnapshot *&snapshot) const;
+    void GetSnapshot(IKvDBSnapshot*& snapshot) const;
 
     // Get the observer
-    void GetObserver(KvStoreObserver *&observer) const;
+    void GetObserver(KvStoreObserver*& observer) const;
 
 private:
-    IKvDBSnapshot * const snapShot_;
-    KvStoreObserver * const observer_;
+    IKvDBSnapshot* const snapShot_;
+    KvStoreObserver* const observer_;
 };
 } // namespace DistributedDB
 

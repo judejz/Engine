@@ -31,6 +31,7 @@ public:
     void SetUp(void);
     // TearDown: Called after each test cases
     void TearDown(void);
+
 protected:
     std::shared_ptr<TranscoderMock> transcoder_ = nullptr;
 };

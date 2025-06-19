@@ -35,26 +35,26 @@ namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
 
-constexpr const char *TEST_IPV4_ADDR = "127.0.0.1";
-constexpr const char *TEST_IPV6_ADDR = "240C:1:1:1::1";
-constexpr const char *TEST_DOMAIN1 = ".com";
-constexpr const char *TEST_DOMAIN2 = "test.com";
-constexpr const char *TEST_DOMAIN3 = "testcom";
-constexpr const char *TEST_DOMAIN4 = "com.test";
-constexpr const char *TEST_DOMAIN5 = "test.co.uk";
-constexpr const char *TEST_DOMAIN6 = "test.com.com";
-constexpr const char *TEST_DOMAIN7 = "test1.test2.test3.test4.test5.com";
-constexpr const char *TEST_DOMAIN8 = "http://www.example.com";
-constexpr const char *TEST_DOMAIN9 = "https://www.example.com";
-constexpr const char *TEST_DOMAIN10 = "httpd://www.example.com";
-constexpr const char *TEST_LONG_HOST =
+constexpr const char* TEST_IPV4_ADDR = "127.0.0.1";
+constexpr const char* TEST_IPV6_ADDR = "240C:1:1:1::1";
+constexpr const char* TEST_DOMAIN1 = ".com";
+constexpr const char* TEST_DOMAIN2 = "test.com";
+constexpr const char* TEST_DOMAIN3 = "testcom";
+constexpr const char* TEST_DOMAIN4 = "com.test";
+constexpr const char* TEST_DOMAIN5 = "test.co.uk";
+constexpr const char* TEST_DOMAIN6 = "test.com.com";
+constexpr const char* TEST_DOMAIN7 = "test1.test2.test3.test4.test5.com";
+constexpr const char* TEST_DOMAIN8 = "http://www.example.com";
+constexpr const char* TEST_DOMAIN9 = "https://www.example.com";
+constexpr const char* TEST_DOMAIN10 = "httpd://www.example.com";
+constexpr const char* TEST_LONG_HOST =
     "0123456789qwertyuiopasdfghjklzxcvbnm[]:;<>?!@#$%^&*()qwdqwrtfasfj4897qwe465791qwr87tq4fq7t8qt4654qwr";
-constexpr const char *TEST_LONG_EXCLUSION_LIST =
+constexpr const char* TEST_LONG_EXCLUSION_LIST =
     "www.test0.com,www.test1.com,www.test2.com,www.test3.com,www.test4.com,www.test5.com,www.test6.com,www.test7.com,"
     "www.test8.com,www.test9.com,www.test10.com,www.test11.com,www.test12.com,www.test12.com,www.test12.com,www.test13."
     "com,www.test14.com,www.test15.com,www.test16.com,www.test17.com,www.test18.com,www.test19.com,www.test20.com";
-constexpr const char *TEST_IFACE = "eth0";
-constexpr const char *PROXY_NAME = "123456789";
+constexpr const char* TEST_IFACE = "eth0";
+constexpr const char* PROXY_NAME = "123456789";
 constexpr const int32_t PROXY_NAME_SIZE = 9;
 constexpr const int32_t INVALID_VALUE = 100;
 } // namespace
@@ -266,7 +266,7 @@ HWTEST_F(NetConnClientTest, IsDefaultNetMeteredTest002, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest001, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {"testHttpProxy", 0, {}};
+    HttpProxy httpProxy = { "testHttpProxy", 0, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
@@ -279,7 +279,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest001, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest002, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_DOMAIN1, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN1, 8080, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
@@ -292,7 +292,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest002, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest003, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_DOMAIN2, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN2, 8080, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 }
@@ -305,7 +305,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest003, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest004, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_DOMAIN3, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN3, 8080, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 }
@@ -318,7 +318,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest004, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest005, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_DOMAIN4, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN4, 8080, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 }
@@ -331,7 +331,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest005, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest006, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_DOMAIN5, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN5, 8080, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 }
@@ -344,7 +344,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest006, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest007, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_DOMAIN6, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN6, 8080, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 }
@@ -357,7 +357,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest007, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest008, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_DOMAIN7, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN7, 8080, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 }
@@ -370,7 +370,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest008, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest09, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_DOMAIN8, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN8, 8080, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 }
@@ -383,7 +383,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest09, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest10, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_DOMAIN9, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN9, 8080, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 }
@@ -396,7 +396,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest10, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest11, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_DOMAIN10, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN10, 8080, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 }
@@ -409,7 +409,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest11, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest012, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_IPV4_ADDR, 8080, {}};
+    HttpProxy httpProxy = { TEST_IPV4_ADDR, 8080, {} };
     SecureData name;
     name.append(PROXY_NAME, PROXY_NAME_SIZE);
     SecureData pwd;
@@ -428,7 +428,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest012, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest013, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_IPV6_ADDR, 8080, {}};
+    HttpProxy httpProxy = { TEST_IPV6_ADDR, 8080, {} };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 }
@@ -441,7 +441,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest013, TestSize.Level1)
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest14, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_LONG_HOST, 8080, {TEST_LONG_EXCLUSION_LIST}};
+    HttpProxy httpProxy = { TEST_LONG_HOST, 8080, { TEST_LONG_EXCLUSION_LIST } };
     auto ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
@@ -466,7 +466,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest015, TestSize.Level1)
  */
 HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest016, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_IPV4_ADDR, 8080, {}};
+    HttpProxy httpProxy = { TEST_IPV4_ADDR, 8080, {} };
     SecureData name;
     SecureData pwd;
     name.append(PROXY_NAME, PROXY_NAME_SIZE);
@@ -485,7 +485,7 @@ HWTEST_F(NetConnClientTest, SetGlobalHttpProxyTest016, TestSize.Level1)
 HWTEST_F(NetConnClientTest, GetGlobalHttpProxyTest001, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_IPV4_ADDR, 8080, {}};
+    HttpProxy httpProxy = { TEST_IPV4_ADDR, 8080, {} };
     int32_t ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 
@@ -503,7 +503,7 @@ HWTEST_F(NetConnClientTest, GetGlobalHttpProxyTest001, TestSize.Level1)
 HWTEST_F(NetConnClientTest, GetGlobalHttpProxyTest002, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_IPV6_ADDR, 8080, {}};
+    HttpProxy httpProxy = { TEST_IPV6_ADDR, 8080, {} };
     int32_t ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 
@@ -521,7 +521,7 @@ HWTEST_F(NetConnClientTest, GetGlobalHttpProxyTest002, TestSize.Level1)
 HWTEST_F(NetConnClientTest, GetGlobalHttpProxyTest003, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy httpProxy = {TEST_DOMAIN2, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN2, 8080, {} };
     int32_t ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 
@@ -539,7 +539,7 @@ HWTEST_F(NetConnClientTest, GetGlobalHttpProxyTest003, TestSize.Level1)
 HWTEST_F(NetConnClientTest, GetGlobalHttpProxyTest004, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy validHttpProxy = {TEST_IPV4_ADDR, 8080, {}};
+    HttpProxy validHttpProxy = { TEST_IPV4_ADDR, 8080, {} };
     int32_t ret = NetConnClient::GetInstance().SetGlobalHttpProxy(validHttpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 
@@ -575,7 +575,7 @@ HWTEST_F(NetConnClientTest, GetGlobalHttpProxyTest005, TestSize.Level1)
 HWTEST_F(NetConnClientTest, GetDefaultHttpProxyTest001, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    HttpProxy validHttpProxy = {TEST_IPV4_ADDR, 8080, {}};
+    HttpProxy validHttpProxy = { TEST_IPV4_ADDR, 8080, {} };
     int32_t ret = NetConnClient::GetInstance().SetGlobalHttpProxy(validHttpProxy);
     ASSERT_TRUE(ret == NET_CONN_SUCCESS);
 
@@ -634,7 +634,7 @@ HWTEST_F(NetConnClientTest, RegisterNetSupplier001, TestSize.Level1)
     uint32_t supplierId = 100;
     NetBearType netBearType = BEARER_WIFI;
     const std::string ident = "";
-    std::set<NetCap> netCaps = {NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps = { NET_CAPABILITY_INTERNET };
     auto ret = NetConnClient::GetInstance().RegisterNetSupplier(netBearType, ident, netCaps, supplierId);
     EXPECT_EQ(ret, NETMANAGER_ERR_PERMISSION_DENIED);
 }
@@ -650,7 +650,7 @@ HWTEST_F(NetConnClientTest, RegisterNetSupplier002, TestSize.Level1)
     uint32_t supplierId = 100;
     NetBearType netBearType = BEARER_WIFI;
     const std::string ident = "";
-    std::set<NetCap> netCaps = {NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps = { NET_CAPABILITY_INTERNET };
     auto ret = NetConnClient::GetInstance().RegisterNetSupplier(netBearType, ident, netCaps, supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
@@ -718,7 +718,7 @@ HWTEST_F(NetConnClientTest, RegisterNetSupplierCallbackTest003, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET };
     std::string ident = "ident";
     uint32_t supplierId = 0;
     int32_t result = NetConnClient::GetInstance().RegisterNetSupplier(bearerType, ident, netCaps, supplierId);
@@ -928,7 +928,7 @@ HWTEST_F(NetConnClientTest, RequestNetConnection004, TestSize.Level1)
  */
 HWTEST_F(NetConnClientTest, UpdateNetSupplierInfo001, TestSize.Level1)
 {
-    auto &client = NetConnClient::GetInstance();
+    auto& client = NetConnClient::GetInstance();
     uint32_t supplierId = 1;
     sptr<NetSupplierInfo> netSupplierInfo = new (std::nothrow) NetSupplierInfo;
     int32_t ret = client.UpdateNetSupplierInfo(supplierId, netSupplierInfo);
@@ -944,7 +944,7 @@ HWTEST_F(NetConnClientTest, UpdateNetSupplierInfo001, TestSize.Level1)
 HWTEST_F(NetConnClientTest, UpdateNetSupplierInfo002, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    auto &client = NetConnClient::GetInstance();
+    auto& client = NetConnClient::GetInstance();
     uint32_t supplierId = 1;
     sptr<NetSupplierInfo> netSupplierInfo = new NetSupplierInfo;
     netSupplierInfo->isAvailable_ = true;
@@ -1097,8 +1097,8 @@ HWTEST_F(NetConnClientTest, GetIfaceNameIdentMapsTest001, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
     SafeMap<std::string, std::string> data;
-    int32_t ret = DelayedSingleton<NetConnClient>::GetInstance()->GetIfaceNameIdentMaps(NetBearType::BEARER_CELLULAR,
-                                                                                        data);
+    int32_t ret =
+        DelayedSingleton<NetConnClient>::GetInstance()->GetIfaceNameIdentMaps(NetBearType::BEARER_CELLULAR, data);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -1250,7 +1250,7 @@ HWTEST_F(NetConnClientTest, RegisterSlotTypeTest002, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
     NetBearType netBearType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET };
     std::string ident = "ident";
     uint32_t supplierId = 0;
     auto ret = NetConnClient::GetInstance().RegisterNetSupplier(netBearType, ident, netCaps, supplierId);
@@ -1322,7 +1322,7 @@ HWTEST_F(NetConnClientTest, RegisterNetFactoryResetCallbackTest002, TestSize.Lev
 
 HWTEST_F(NetConnClientTest, RegisterAppHttpProxyCallback001, TestSize.Level1)
 {
-    std::function<void(const HttpProxy &httpProxy)> callback;
+    std::function<void(const HttpProxy& httpProxy)> callback;
     uint32_t callbackid = 0;
     NetConnClient::GetInstance().RegisterAppHttpProxyCallback(callback, callbackid);
     EXPECT_EQ(callbackid, 0);

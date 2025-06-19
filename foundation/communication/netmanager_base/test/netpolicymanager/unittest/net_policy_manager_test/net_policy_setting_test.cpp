@@ -37,13 +37,9 @@ public:
     sptr<NetPolicyCallbackTest> GetINetPolicyCallbackSample() const;
 };
 
-void NetPolicySettingTest::SetUpTestCase()
-{
-}
+void NetPolicySettingTest::SetUpTestCase() {}
 
-void NetPolicySettingTest::TearDownTestCase()
-{
-}
+void NetPolicySettingTest::TearDownTestCase() {}
 void NetPolicySettingTest::SetUp() {}
 
 void NetPolicySettingTest::TearDown() {}

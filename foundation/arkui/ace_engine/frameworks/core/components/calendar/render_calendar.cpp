@@ -383,8 +383,8 @@ int32_t RenderCalendar::JudgeArea(const Offset& offset)
     int32_t y =
         height < (dayHeight_ + rowSpace / 2) ? 0 : (height - dayHeight_ - rowSpace / 2) / (dayHeight_ + rowSpace) + 1;
     int32_t x = offset.GetX() < (dayWidth_ + colSpace_ / 2)
-                ? 0
-                : (offset.GetX() - dayWidth_ - colSpace_ / 2 - boundaryRowOffset) / (dayWidth_ + colSpace_) + 1;
+                    ? 0
+                    : (offset.GetX() - dayWidth_ - colSpace_ / 2 - boundaryRowOffset) / (dayWidth_ + colSpace_) + 1;
     if (AceApplicationInfo::GetInstance().IsRightToLeft()) {
         x = DAYS_PER_WEEK - x - 1;
     }
@@ -409,7 +409,7 @@ void RenderCalendar::UpdateCardCalendarAttr(CardCalendarAttr&& attr)
     isV2Component_ = attr.isV2Component;
     if (attr.calendarTheme) {
         calendarTheme_ =
-              context->IsJsCard() ? attr.calendarTheme->GetCardCalendarTheme() : attr.calendarTheme->GetCalendarTheme();
+            context->IsJsCard() ? attr.calendarTheme->GetCardCalendarTheme() : attr.calendarTheme->GetCalendarTheme();
     }
 
     type_ = attr.type;

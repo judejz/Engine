@@ -25,18 +25,18 @@ struct ErrorCodePair {
     int serviceErrCode;
 };
 const ErrorCodePair g_errorCodePair[] = {
-    {ErrorCode::SUCCESS, MSERR_OK},
-    {ErrorCode::ERROR_UNKNOWN, MSERR_UNKNOWN},
-    {ErrorCode::ERROR_AGAIN, MSERR_UNKNOWN},
-    {ErrorCode::ERROR_UNIMPLEMENTED, MSERR_UNSUPPORT},
-    {ErrorCode::ERROR_INVALID_PARAMETER_VALUE, MSERR_INVALID_VAL},
-    {ErrorCode::ERROR_INVALID_PARAMETER_TYPE, MSERR_INVALID_VAL},
-    {ErrorCode::ERROR_INVALID_OPERATION, MSERR_INVALID_OPERATION},
-    {ErrorCode::ERROR_UNSUPPORTED_FORMAT, MSERR_UNSUPPORT_CONTAINER_TYPE},
-    {ErrorCode::ERROR_NOT_EXISTED, MSERR_OPEN_FILE_FAILED},
-    {ErrorCode::ERROR_TIMED_OUT, MSERR_EXT_TIMEOUT},
-    {ErrorCode::ERROR_NO_MEMORY, MSERR_EXT_NO_MEMORY},
-    {ErrorCode::ERROR_INVALID_STATE, MSERR_INVALID_STATE},
+    { ErrorCode::SUCCESS, MSERR_OK },
+    { ErrorCode::ERROR_UNKNOWN, MSERR_UNKNOWN },
+    { ErrorCode::ERROR_AGAIN, MSERR_UNKNOWN },
+    { ErrorCode::ERROR_UNIMPLEMENTED, MSERR_UNSUPPORT },
+    { ErrorCode::ERROR_INVALID_PARAMETER_VALUE, MSERR_INVALID_VAL },
+    { ErrorCode::ERROR_INVALID_PARAMETER_TYPE, MSERR_INVALID_VAL },
+    { ErrorCode::ERROR_INVALID_OPERATION, MSERR_INVALID_OPERATION },
+    { ErrorCode::ERROR_UNSUPPORTED_FORMAT, MSERR_UNSUPPORT_CONTAINER_TYPE },
+    { ErrorCode::ERROR_NOT_EXISTED, MSERR_OPEN_FILE_FAILED },
+    { ErrorCode::ERROR_TIMED_OUT, MSERR_EXT_TIMEOUT },
+    { ErrorCode::ERROR_NO_MEMORY, MSERR_EXT_NO_MEMORY },
+    { ErrorCode::ERROR_INVALID_STATE, MSERR_INVALID_STATE },
 };
 const std::array<std::pair<PlaybackRateMode, float>, 5> PLAY_RATE_REFS = {
     std::make_pair(PlaybackRateMode::SPEED_FORWARD_0_75_X, 0.75),
@@ -45,7 +45,7 @@ const std::array<std::pair<PlaybackRateMode, float>, 5> PLAY_RATE_REFS = {
     std::make_pair(PlaybackRateMode::SPEED_FORWARD_1_75_X, 1.75),
     std::make_pair(PlaybackRateMode::SPEED_FORWARD_2_00_X, 2.00),
 };
-}  // namespace
+} // namespace
 
 int TransErrorCode(ErrorCode errorCode)
 {
@@ -108,7 +108,8 @@ Plugin::SeekMode Transform2SeekMode(PlayerSeekMode mode)
 const std::string& StringnessPlayerState(PlayerStates state)
 {
     using StateString = std::pair<PlayerStates, std::string>;
-    const static std::array<StateString, 9> maps = { // array size
+    const static std::array<StateString, 9> maps = {
+        // array size
         std::make_pair(PlayerStates::PLAYER_STATE_ERROR, "state error"),
         std::make_pair(PlayerStates::PLAYER_IDLE, "idle"),
         std::make_pair(PlayerStates::PLAYER_INITIALIZED, "init"),
@@ -120,9 +121,8 @@ const std::string& StringnessPlayerState(PlayerStates state)
         std::make_pair(PlayerStates::PLAYER_PLAYBACK_COMPLETE, "completed"),
     };
     const static std::string UNKNOWN = "unknown";
-    auto ite = std::find_if(maps.begin(), maps.end(), [&] (const StateString& item) -> bool {
-        return item.first == state;
-    });
+    auto ite =
+        std::find_if(maps.begin(), maps.end(), [&](const StateString& item) -> bool { return item.first == state; });
     if (ite == maps.end()) {
         return UNKNOWN;
     }
@@ -130,9 +130,8 @@ const std::string& StringnessPlayerState(PlayerStates state)
 }
 float TransformPlayRate2Float(PlaybackRateMode rateMode)
 {
-    auto ite = std::find_if(PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(), [&](const auto& pair) ->bool {
-        return pair.first == rateMode;
-    });
+    auto ite = std::find_if(
+        PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(), [&](const auto& pair) -> bool { return pair.first == rateMode; });
     if (ite == PLAY_RATE_REFS.end()) {
         return 1.0f;
     }
@@ -140,13 +139,12 @@ float TransformPlayRate2Float(PlaybackRateMode rateMode)
 }
 PlaybackRateMode TransformFloat2PlayRate(float rate)
 {
-    auto ite = std::find_if(PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(), [&](const auto& pair) ->bool {
-        return std::fabs(rate - pair.second) < 1e-3;
-    });
+    auto ite = std::find_if(PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(),
+        [&](const auto& pair) -> bool { return std::fabs(rate - pair.second) < 1e-3; });
     if (ite == PLAY_RATE_REFS.end()) {
         return PlaybackRateMode::SPEED_FORWARD_1_00_X;
     }
     return ite->first;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

@@ -19,79 +19,69 @@
 #endif
 namespace OHOS {
 namespace NativeRdb {
-ValuesBucket::ValuesBucket()
-{
-}
+ValuesBucket::ValuesBucket() {}
 
-ValuesBucket::ValuesBucket(std::map<std::string, ValueObject> values) : values_(std::move(values))
-{
-}
+ValuesBucket::ValuesBucket(std::map<std::string, ValueObject> values) : values_(std::move(values)) {}
 
-ValuesBucket::ValuesBucket(const ValuesBucket &values) : values_(values.values_)
-{
-}
+ValuesBucket::ValuesBucket(const ValuesBucket& values) : values_(values.values_) {}
 
-ValuesBucket &ValuesBucket::operator=(const ValuesBucket &values)
+ValuesBucket& ValuesBucket::operator=(const ValuesBucket& values)
 {
     values_ = values.values_;
     return *this;
 }
 
-ValuesBucket::ValuesBucket(ValuesBucket &&values) noexcept : values_(std::move(values.values_))
-{
-}
+ValuesBucket::ValuesBucket(ValuesBucket&& values) noexcept : values_(std::move(values.values_)) {}
 
-ValuesBucket &ValuesBucket::operator=(ValuesBucket &&values) noexcept
+ValuesBucket& ValuesBucket::operator=(ValuesBucket&& values) noexcept
 {
     values_ = std::move(values.values_);
     return *this;
 }
 
-ValuesBucket::~ValuesBucket()
-{
-}
+ValuesBucket::~ValuesBucket() {}
 
-void ValuesBucket::PutString(const std::string &columnName, const std::string &value)
+void ValuesBucket::PutString(const std::string& columnName, const std::string& value)
 {
     values_.insert(std::make_pair(columnName, ValueObject(value)));
 }
 
-void ValuesBucket::PutInt(const std::string &columnName, int value)
+void ValuesBucket::PutInt(const std::string& columnName, int value)
 {
     values_.insert(std::make_pair(columnName, ValueObject(value)));
 }
 
-void ValuesBucket::PutLong(const std::string &columnName, int64_t value)
+void ValuesBucket::PutLong(const std::string& columnName, int64_t value)
 {
     values_.insert(std::make_pair(columnName, ValueObject(value)));
 }
 
-void ValuesBucket::PutDouble(const std::string &columnName, double value)
+void ValuesBucket::PutDouble(const std::string& columnName, double value)
 {
     values_.insert(std::make_pair(columnName, ValueObject(value)));
 }
 
-void ValuesBucket::PutBool(const std::string &columnName, bool value)
+void ValuesBucket::PutBool(const std::string& columnName, bool value)
 {
     values_.insert(std::make_pair(columnName, ValueObject(value)));
 }
 
-void ValuesBucket::PutBlob(const std::string &columnName, const std::vector<uint8_t> &value)
+void ValuesBucket::PutBlob(const std::string& columnName, const std::vector<uint8_t>& value)
 {
     values_.insert(std::make_pair(columnName, ValueObject(value)));
 }
 
-void ValuesBucket::PutNull(const std::string &columnName)
+void ValuesBucket::PutNull(const std::string& columnName)
 {
     values_.insert(std::make_pair(columnName, ValueObject()));
 }
 
-void ValuesBucket::Put(const std::string &columnName,  const ValueObject &value)
+void ValuesBucket::Put(const std::string& columnName, const ValueObject& value)
 {
     values_.insert_or_assign(columnName, value);
 }
 
-void ValuesBucket::Delete(const std::string &columnName)
+void ValuesBucket::Delete(const std::string& columnName)
 {
     values_.erase(columnName);
 }
@@ -111,7 +101,7 @@ bool ValuesBucket::IsEmpty() const
     return values_.empty();
 }
 
-bool ValuesBucket::HasColumn(const std::string &columnName) const
+bool ValuesBucket::HasColumn(const std::string& columnName) const
 {
     auto iter = values_.find(columnName);
     if (iter == values_.end()) {
@@ -120,7 +110,7 @@ bool ValuesBucket::HasColumn(const std::string &columnName) const
     return true;
 }
 
-bool ValuesBucket::GetObject(const std::string &columnName, ValueObject &value) const
+bool ValuesBucket::GetObject(const std::string& columnName, ValueObject& value) const
 {
     auto iter = values_.find(columnName);
     if (iter == values_.end()) {
@@ -135,23 +125,23 @@ std::map<std::string, ValueObject> ValuesBucket::GetAll() const
     return values_;
 }
 
-void ValuesBucket::GetAll(std::map<std::string, ValueObject> &output) const
+void ValuesBucket::GetAll(std::map<std::string, ValueObject>& output) const
 {
     output = values_;
 }
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
-bool ValuesBucket::Marshalling(Parcel &parcel) const
+bool ValuesBucket::Marshalling(Parcel& parcel) const
 {
-    MessageParcel *data = static_cast<MessageParcel *>(&parcel);
+    MessageParcel* data = static_cast<MessageParcel*>(&parcel);
     if (data == nullptr) {
         return false;
     }
     return ITypesUtil::Marshal(*data, values_);
 }
 
-ValuesBucket ValuesBucket::Unmarshalling(Parcel &parcel)
+ValuesBucket ValuesBucket::Unmarshalling(Parcel& parcel)
 {
-    MessageParcel *data = static_cast<MessageParcel *>(&parcel);
+    MessageParcel* data = static_cast<MessageParcel*>(&parcel);
     if (data == nullptr) {
         return {};
     }

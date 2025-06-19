@@ -50,23 +50,24 @@ public:
 
 protected:
     void SetVideoBufferMeta(std::shared_ptr<BufferMeta>& bufferMeta);
+
 private:
     OSAL::Mutex mutex_ {};
     OSAL::ConditionVariable readCond_;
-    std::atomic<bool> isStop_ {false};
-    uint32_t width_ {0};
-    uint32_t height_ {0};
-    double captureRate_ {0.0};
+    std::atomic<bool> isStop_ { false };
+    uint32_t width_ { 0 };
+    uint32_t height_ { 0 };
+    double captureRate_ { 0.0 };
     VideoPixelFormat pixelFormat_;
-    uint64_t curTimestampNs_ {0};
-    uint64_t stopTimestampNs_ {0};
-    uint64_t totalPauseTimeNs_ {0};
-    uint8_t* cacheFrame_ {nullptr};
-    bool isFirstFrame_ {true};
+    uint64_t curTimestampNs_ { 0 };
+    uint64_t stopTimestampNs_ { 0 };
+    uint64_t totalPauseTimeNs_ { 0 };
+    uint8_t* cacheFrame_ { nullptr };
+    bool isFirstFrame_ { true };
 
-    int64_t timestamp_ {0};
-    std::FILE* fp_ {nullptr};
-    int32_t bufferSize_ {0};
+    int64_t timestamp_ { 0 };
+    std::FILE* fp_ { nullptr };
+    int32_t bufferSize_ { 0 };
 };
 } // namespace VideoCapture
 } // namespace Plugin

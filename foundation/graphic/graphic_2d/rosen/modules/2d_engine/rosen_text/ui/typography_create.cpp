@@ -19,14 +19,12 @@
 
 namespace rosen {
 std::unique_ptr<TypographyCreate> TypographyCreate::CreateRosenBuilder(
-    const TypographyStyle& style,
-    std::shared_ptr<FontCollection> font_collection)
+    const TypographyStyle& style, std::shared_ptr<FontCollection> font_collection)
 {
     return std::make_unique<TypographyCreate>(style, font_collection);
 }
 
-TypographyCreate::TypographyCreate(const TypographyStyle& style,
-    std::shared_ptr<FontCollection> font_collection)
+TypographyCreate::TypographyCreate(const TypographyStyle& style, std::shared_ptr<FontCollection> font_collection)
 {
     TypographyCreateBase_ = std::make_shared<TypographyCreateTxt>(style, font_collection);
 }

@@ -22,8 +22,8 @@
 namespace OHOS {
 namespace MMI {
 using namespace OHOS::HDI::Consumerir::V1_0;
-InfraredEmitterController *InfraredEmitterController::instance_ = new (std::nothrow) InfraredEmitterController();
-InfraredEmitterController *InfraredEmitterController::GetInstance()
+InfraredEmitterController* InfraredEmitterController::instance_ = new (std::nothrow) InfraredEmitterController();
+InfraredEmitterController* InfraredEmitterController::GetInstance()
 {
     return instance_;
 }
@@ -75,7 +75,7 @@ bool InfraredEmitterController::Transmit(int64_t carrierFreq, std::vector<int64_
     return true;
 }
 
-bool InfraredEmitterController::GetFrequencies(std::vector<InfraredFrequencyInfo> &frequencyInfo)
+bool InfraredEmitterController::GetFrequencies(std::vector<InfraredFrequencyInfo>& frequencyInfo)
 {
     CALL_DEBUG_ENTER;
     InitInfraredEmitter();
@@ -100,7 +100,7 @@ bool InfraredEmitterController::GetFrequencies(std::vector<InfraredFrequencyInfo
     for (size_t i = 0; i < outRange.size(); i++) {
         InfraredFrequencyInfo item;
         context = context + "index:" + std::to_string(i) + ": per.max:" + std::to_string(outRange[i].max) +
-         ": per.min:" + std::to_string(outRange[i].min) + ";;";
+                  ": per.min:" + std::to_string(outRange[i].min) + ";;";
         item.max_ = outRange[i].max;
         item.min_ = outRange[i].min;
         frequencyInfo.push_back(item);
@@ -110,4 +110,3 @@ bool InfraredEmitterController::GetFrequencies(std::vector<InfraredFrequencyInfo
 }
 } // namespace MMI
 } // namespace OHOS
-

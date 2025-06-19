@@ -46,7 +46,7 @@ void MotionBlurFilterTest::TearDown() {}
  */
 HWTEST_F(MotionBlurFilterTest, testInterface, TestSize.Level1)
 {
-    Vector2f anchor = {0.f, 0.f};
+    Vector2f anchor = { 0.f, 0.f };
     std::shared_ptr<MotionBlurParam> para = std::make_shared<MotionBlurParam>(10.f, anchor);
     auto filter = std::make_shared<RSMotionBlurFilter>(para);
     EXPECT_TRUE(filter != nullptr);
@@ -66,7 +66,7 @@ HWTEST_F(MotionBlurFilterTest, testInterface, TestSize.Level1)
  */
 HWTEST_F(MotionBlurFilterTest, ComposeTest, TestSize.Level1)
 {
-    Vector2f anchor = {0.f, 0.f};
+    Vector2f anchor = { 0.f, 0.f };
     std::shared_ptr<MotionBlurParam> para = std::make_shared<MotionBlurParam>(10.f, anchor); // 10.f radius
     auto filter = std::make_shared<RSMotionBlurFilter>(para);
     auto filter_ = std::make_shared<RSMotionBlurFilter>(para);
@@ -81,7 +81,7 @@ HWTEST_F(MotionBlurFilterTest, ComposeTest, TestSize.Level1)
  */
 HWTEST_F(MotionBlurFilterTest, SetGeometryTest, TestSize.Level1)
 {
-    Vector2f anchor = {0.f, 0.f};
+    Vector2f anchor = { 0.f, 0.f };
     std::shared_ptr<MotionBlurParam> para = std::make_shared<MotionBlurParam>(10.f, anchor); // 10.f radius
     auto filter = std::make_shared<RSMotionBlurFilter>(para);
 

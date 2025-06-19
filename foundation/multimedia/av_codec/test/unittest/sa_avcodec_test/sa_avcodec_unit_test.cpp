@@ -47,7 +47,7 @@ public:
     void SetUp(void);
     void TearDown(void);
 
-    void CreateCodecServiceStub(std::shared_ptr<AVCodecServer> &server);
+    void CreateCodecServiceStub(std::shared_ptr<AVCodecServer>& server);
 
     std::shared_ptr<SystemAbilityMock> saMock_;
     std::shared_ptr<MemMgrClientMock> memMgrMock_;
@@ -79,8 +79,8 @@ void SaAVCodecUnitTest::SetUp(void)
 
 void SaAVCodecUnitTest::TearDown(void)
 {
-    AVCodecServerManager &manager = AVCodecServerManager::GetInstance();
-    for (auto &val : stubList_) {
+    AVCodecServerManager& manager = AVCodecServerManager::GetInstance();
+    for (auto& val : stubList_) {
         manager.DestroyStubObject(val.first, val.second);
     }
     stubList_.clear();
@@ -89,7 +89,7 @@ void SaAVCodecUnitTest::TearDown(void)
     codeclistStubMock_ = nullptr;
 }
 
-void SaAVCodecUnitTest::CreateCodecServiceStub(std::shared_ptr<AVCodecServer> &server)
+void SaAVCodecUnitTest::CreateCodecServiceStub(std::shared_ptr<AVCodecServer>& server)
 {
     sptr<IRemoteObject> listener = sptr<IRemoteObject>(new AVCodecListenerStub());
     EXPECT_CALL(*saMock_, SystemAbilityCtor(AV_CODEC_SERVICE_ID, true)).Times(1);
@@ -239,7 +239,7 @@ HWTEST_F(SaAVCodecUnitTest, AVCodec_Server_OnAddSystemAbility_001, TestSize.Leve
  */
 HWTEST_F(SaAVCodecUnitTest, AVCodec_Server_GetSubSystemAbility_001, TestSize.Level1)
 {
-    AVCodecServerManager &manager = AVCodecServerManager::GetInstance();
+    AVCodecServerManager& manager = AVCodecServerManager::GetInstance();
     IStandardAVCodecService::AVCodecSystemAbility subSystemId;
     sptr<IRemoteObject> listener = sptr<IRemoteObject>(new AVCodecListenerStub());
 
@@ -374,10 +374,10 @@ HWTEST_F(SaAVCodecUnitTest, AVCodec_Server_GetSubSystemAbility_004, TestSize.Lev
  */
 HWTEST_F(SaAVCodecUnitTest, AVCodec_Server_GetSubSystemAbility_005, TestSize.Level1)
 {
-    AVCodecServerManager &manager = AVCodecServerManager::GetInstance();
+    AVCodecServerManager& manager = AVCodecServerManager::GetInstance();
     sptr<IRemoteObject> codecStub = nullptr;
-    EXPECT_NE(manager.CreateStubObject(static_cast<AVCodecServerManager::StubType>(INVALID_NUM), codecStub),
-              AVCS_ERR_OK);
+    EXPECT_NE(
+        manager.CreateStubObject(static_cast<AVCodecServerManager::StubType>(INVALID_NUM), codecStub), AVCS_ERR_OK);
     EXPECT_EQ(codecStub, nullptr);
 }
 
@@ -398,7 +398,7 @@ void PrintAndCloseFd(int32_t fd)
 HWTEST_F(SaAVCodecUnitTest, AVCodec_Server_Dump_001, TestSize.Level1)
 {
     std::shared_ptr<AVCodecServer> server = nullptr;
-    std::vector<std::u16string> args = {u"All"};
+    std::vector<std::u16string> args = { u"All" };
     int32_t fileFd = open(DUMP_FILE_PATH.c_str(), O_RDWR | O_CREAT, S_IRUSR | S_IWUSR | S_IRGRP);
     EXPECT_CALL(*codecStubMock_, Dump).Times(AtLeast(1)).WillRepeatedly(Return(OHOS::NO_ERROR));
 

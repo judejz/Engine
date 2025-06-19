@@ -79,19 +79,17 @@ public:
 #else
     std::shared_ptr<RSSurface> CreateNodeAndSurface(const RSSurfaceRenderNodeConfig& config);
 #endif
-    std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(
-        const std::string& name,
-        const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper = nullptr,
-        uint64_t id = 0,
+    std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(const std::string& name,
+        const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper = nullptr, uint64_t id = 0,
         NodeId windowNodeId = 0);
 
-    std::shared_ptr<Media::PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceid, const Rect &srcRect);
+    std::shared_ptr<Media::PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceid, const Rect& srcRect);
 
 #ifndef ROSEN_CROSS_PLATFORM
 #if defined(NEW_RENDER_CONTEXT)
-    std::shared_ptr<RSRenderSurface> CreateRSSurface(const sptr<Surface> &surface);
+    std::shared_ptr<RSRenderSurface> CreateRSSurface(const sptr<Surface>& surface);
 #else
-    std::shared_ptr<RSSurface> CreateRSSurface(const sptr<Surface> &surface);
+    std::shared_ptr<RSSurface> CreateRSSurface(const sptr<Surface>& surface);
 #endif
     ScreenId CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height, sptr<Surface> surface,
         ScreenId mirrorId, int32_t flags, std::vector<NodeId> whiteList = {});
@@ -130,7 +128,7 @@ public:
 
     std::vector<MemoryGraphic> GetMemoryGraphics();
 #endif // !ROSEN_KEELS
- 
+
 #ifdef TP_FEATURE_ENABLE
     void SetTpFeatureConfig(int32_t feature, const char* config);
 #endif

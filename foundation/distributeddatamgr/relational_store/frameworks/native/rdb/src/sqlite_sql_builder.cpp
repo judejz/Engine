@@ -27,17 +27,16 @@
 namespace OHOS {
 namespace NativeRdb {
 using namespace OHOS::Rdb;
-std::vector<std::string> g_onConflictClause = {
-    "", " OR ROLLBACK", " OR ABORT", " OR FAIL", " OR IGNORE", " OR REPLACE"
-};
+std::vector<std::string> g_onConflictClause = { "", " OR ROLLBACK", " OR ABORT", " OR FAIL", " OR IGNORE",
+    " OR REPLACE" };
 SqliteSqlBuilder::SqliteSqlBuilder() {}
 SqliteSqlBuilder::~SqliteSqlBuilder() {}
 
 /**
  * Build a delete SQL string using the given condition for SQLite.
  */
-std::string SqliteSqlBuilder::BuildDeleteString(const std::string &tableName, const std::string &index,
-    const std::string &whereClause, const std::string &group, const std::string &order, int limit, int offset)
+std::string SqliteSqlBuilder::BuildDeleteString(const std::string& tableName, const std::string& index,
+    const std::string& whereClause, const std::string& group, const std::string& order, int limit, int offset)
 {
     std::string sql;
     sql.append("Delete ").append("FROM ").append(tableName).append(
@@ -48,9 +47,9 @@ std::string SqliteSqlBuilder::BuildDeleteString(const std::string &tableName, co
 /**
  * Build a count SQL string using the given condition for SQLite.
  */
-std::string SqliteSqlBuilder::BuildUpdateString(const ValuesBucket &values, const std::string &tableName,
-    const std::vector<std::string> &whereArgs, const std::string &index, const std::string &whereClause,
-    const std::string &group, const std::string &order, int limit, int offset, std::vector<ValueObject> &bindArgs,
+std::string SqliteSqlBuilder::BuildUpdateString(const ValuesBucket& values, const std::string& tableName,
+    const std::vector<std::string>& whereArgs, const std::string& index, const std::string& whereClause,
+    const std::string& group, const std::string& order, int limit, int offset, std::vector<ValueObject>& bindArgs,
     ConflictResolution conflictResolution)
 {
     std::string sql;
@@ -60,8 +59,8 @@ std::string SqliteSqlBuilder::BuildUpdateString(const ValuesBucket &values, cons
         .append(" ")
         .append(tableName)
         .append(" SET ");
-    const char *split = "";
-    for (auto &[key, val] : values.values_) {
+    const char* split = "";
+    for (auto& [key, val] : values.values_) {
         sql.append(split);
         sql.append(key).append("=?");
         bindArgs.push_back(val);
@@ -80,9 +79,9 @@ std::string SqliteSqlBuilder::BuildUpdateString(const ValuesBucket &values, cons
 /**
  * Build a query SQL string using the given condition for SQLite.
  */
-int SqliteSqlBuilder::BuildQueryString(bool distinct, const std::string &table, const std::string &joinClause,
-    const std::vector<std::string> &columns, const std::string &whereClause, const std::string &groupBy,
-    const std::string &indexName, const std::string &orderBy, const int &limit, const int &offset, std::string &outSql)
+int SqliteSqlBuilder::BuildQueryString(bool distinct, const std::string& table, const std::string& joinClause,
+    const std::vector<std::string>& columns, const std::string& whereClause, const std::string& groupBy,
+    const std::string& indexName, const std::string& orderBy, const int& limit, const int& offset, std::string& outSql)
 {
     if (table.empty()) {
         return E_EMPTY_TABLE_NAME;
@@ -108,8 +107,8 @@ int SqliteSqlBuilder::BuildQueryString(bool distinct, const std::string &table, 
 /**
  * Build a count SQL string using the given condition for SQLite.
  */
-std::string SqliteSqlBuilder::BuildCountString(const std::string &tableName, const std::string &index,
-    const std::string &whereClause, const std::string &group, const std::string &order, int limit, int offset)
+std::string SqliteSqlBuilder::BuildCountString(const std::string& tableName, const std::string& index,
+    const std::string& whereClause, const std::string& group, const std::string& order, int limit, int offset)
 {
     std::string sql;
     sql.append("SELECT COUNT(*) FROM ")
@@ -118,8 +117,8 @@ std::string SqliteSqlBuilder::BuildCountString(const std::string &tableName, con
     return sql;
 }
 
-std::string SqliteSqlBuilder::BuildSqlStringFromPredicates(const std::string &index, const std::string &joinClause,
-    const std::string &whereClause, const std::string &group, const std::string &order, int limit, int offset)
+std::string SqliteSqlBuilder::BuildSqlStringFromPredicates(const std::string& index, const std::string& joinClause,
+    const std::string& whereClause, const std::string& group, const std::string& order, int limit, int offset)
 {
     std::string sqlString;
 
@@ -137,7 +136,7 @@ std::string SqliteSqlBuilder::BuildSqlStringFromPredicates(const std::string &in
     return sqlString;
 }
 
-std::string SqliteSqlBuilder::BuildSqlStringFromPredicates(const AbsPredicates &predicates)
+std::string SqliteSqlBuilder::BuildSqlStringFromPredicates(const AbsPredicates& predicates)
 {
     std::string limitStr =
         (predicates.GetLimit() == AbsPredicates::INIT_LIMIT_VALUE) ? "" : std::to_string(predicates.GetLimit());
@@ -155,8 +154,8 @@ std::string SqliteSqlBuilder::BuildSqlStringFromPredicates(const AbsPredicates &
     return sqlString;
 }
 
-std::string SqliteSqlBuilder::BuildSqlStringFromPredicatesNoWhere(const std::string &index,
-    const std::string &whereClause, const std::string &group, const std::string &order, int limit, int offset)
+std::string SqliteSqlBuilder::BuildSqlStringFromPredicatesNoWhere(const std::string& index,
+    const std::string& whereClause, const std::string& group, const std::string& order, int limit, int offset)
 {
     std::string limitStr = (limit == AbsPredicates::INIT_LIMIT_VALUE) ? "" : std::to_string(limit);
     std::string offsetStr = (offset == AbsPredicates::INIT_OFFSET_VALUE) ? "" : std::to_string(offset);
@@ -172,8 +171,8 @@ std::string SqliteSqlBuilder::BuildSqlStringFromPredicatesNoWhere(const std::str
     return sqlString;
 }
 
-void SqliteSqlBuilder::AppendClause(std::string &builder, const std::string &name,
-    const std::string &clause, const std::string &table)
+void SqliteSqlBuilder::AppendClause(
+    std::string& builder, const std::string& name, const std::string& clause, const std::string& table)
 {
     if (clause.empty()) {
         return;
@@ -189,10 +188,10 @@ void SqliteSqlBuilder::AppendClause(std::string &builder, const std::string &nam
  * Add the names that are non-null in columns to s, separating them with commas.
  */
 void SqliteSqlBuilder::AppendColumns(
-    std::string &builder, const std::vector<std::string> &columns, const std::string &table)
+    std::string& builder, const std::vector<std::string>& columns, const std::string& table)
 {
     for (size_t i = 0; i < columns.size(); i++) {
-        const auto &col = columns[i];
+        const auto& col = columns[i];
         if (col.empty()) {
             continue;
         }
@@ -210,7 +209,7 @@ void SqliteSqlBuilder::AppendColumns(
 }
 
 std::string SqliteSqlBuilder::BuildQueryString(
-    const AbsRdbPredicates &predicates, const std::vector<std::string> &columns)
+    const AbsRdbPredicates& predicates, const std::vector<std::string>& columns)
 {
     bool distinct = predicates.IsDistinct();
     std::string tableName = predicates.GetTableName();
@@ -222,19 +221,19 @@ std::string SqliteSqlBuilder::BuildQueryString(
     int limit = predicates.GetLimit();
     int offset = predicates.GetOffset();
     std::string sqlStr;
-    BuildQueryString(distinct, tableName, joinClauseStr, columns, whereClauseStr,
-        groupStr, indexStr, orderStr, limit, offset, sqlStr);
+    BuildQueryString(distinct, tableName, joinClauseStr, columns, whereClauseStr, groupStr, indexStr, orderStr, limit,
+        offset, sqlStr);
     return sqlStr;
 }
 
-std::string SqliteSqlBuilder::BuildCountString(const AbsRdbPredicates &predicates)
+std::string SqliteSqlBuilder::BuildCountString(const AbsRdbPredicates& predicates)
 {
     std::string tableName = predicates.GetTableName();
     return "SELECT COUNT(*) FROM " + tableName + BuildSqlStringFromPredicates(predicates);
 }
 
-std::string SqliteSqlBuilder::BuildCursorQueryString(const AbsRdbPredicates &predicates,
-    const std::vector<std::string> &columns, const std::string &logTable,  const std::pair<bool, bool> &queryStatus)
+std::string SqliteSqlBuilder::BuildCursorQueryString(const AbsRdbPredicates& predicates,
+    const std::vector<std::string>& columns, const std::string& logTable, const std::pair<bool, bool>& queryStatus)
 {
     std::string sql;
     std::string table = predicates.GetTableName();
@@ -258,16 +257,26 @@ std::string SqliteSqlBuilder::BuildCursorQueryString(const AbsRdbPredicates &pre
     }
     if (queryStatus.second) {
         sql.append(", " + logTable + ".cursor");
-        sql.append(", CASE WHEN ").append(logTable).append(".")
+        sql.append(", CASE WHEN ")
+            .append(logTable)
+            .append(".")
             .append("flag & 0x8 = 0x8 THEN true ELSE false END AS deleted_flag");
         sql.append(", CASE WHEN ").append(logTable).append(".");
-        sql.append("flag & 0x808 = 0x808 THEN 3 WHEN ").append(logTable).append(".flag & 0x800 = 0x800 THEN 1 WHEN ")
-            .append(logTable).append(".flag & 0x8 = 0x8 THEN 2 ELSE 0 END AS data_status");
+        sql.append("flag & 0x808 = 0x808 THEN 3 WHEN ")
+            .append(logTable)
+            .append(".flag & 0x800 = 0x800 THEN 1 WHEN ")
+            .append(logTable)
+            .append(".flag & 0x8 = 0x8 THEN 2 ELSE 0 END AS data_status");
     }
     sql.append(" FROM ").append(table);
     AppendClause(sql, " INDEXED BY ", predicates.GetIndex());
-    sql.append(" INNER JOIN ").append(logTable).append(" ON ").append(table)
-        .append(".ROWID = ").append(logTable).append(".data_key");
+    sql.append(" INNER JOIN ")
+        .append(logTable)
+        .append(" ON ")
+        .append(table)
+        .append(".ROWID = ")
+        .append(logTable)
+        .append(".data_key");
     auto whereClause = predicates.GetWhereClause();
     SqliteUtils::Replace(whereClause, SqliteUtils::REP, logTable + ".");
     AppendClause(sql, " WHERE ", whereClause);
@@ -285,7 +294,7 @@ std::string SqliteSqlBuilder::BuildCursorQueryString(const AbsRdbPredicates &pre
 }
 
 std::string SqliteSqlBuilder::BuildLockRowQueryString(
-    const AbsRdbPredicates &predicates, const std::vector<std::string> &columns, const std::string &logTable)
+    const AbsRdbPredicates& predicates, const std::vector<std::string>& columns, const std::string& logTable)
 {
     std::string sql;
     std::string table = predicates.GetTableName();
@@ -335,7 +344,7 @@ std::string SqliteSqlBuilder::GetSqlArgs(size_t size)
 }
 
 SqliteSqlBuilder::ExecuteSqls SqliteSqlBuilder::MakeExecuteSqls(
-    const std::string &sql, std::vector<ValueObject> &&args, int fieldSize, int limit)
+    const std::string& sql, std::vector<ValueObject>&& args, int fieldSize, int limit)
 {
     if (fieldSize == 0) {
         return ExecuteSqls();
@@ -348,10 +357,10 @@ SqliteSqlBuilder::ExecuteSqls SqliteSqlBuilder::MakeExecuteSqls(
     size_t executeTimes = rowNumbers / maxRowNumbersOneTimes;
     size_t remainingRows = rowNumbers % maxRowNumbersOneTimes;
     LOG_DEBUG("rowNumbers %{public}zu, maxRowNumbersOneTimes %{public}zu, executeTimes %{public}zu,"
-        "remainingRows %{public}zu, fieldSize %{public}d, limit %{public}d",
+              "remainingRows %{public}zu, fieldSize %{public}d, limit %{public}d",
         rowNumbers, maxRowNumbersOneTimes, executeTimes, remainingRows, fieldSize, limit);
     std::string singleRowSqlArgs = "(" + SqliteSqlBuilder::GetSqlArgs(fieldSize) + ")";
-    auto appendAgsSql = [&singleRowSqlArgs, &sql] (size_t rowNumber) {
+    auto appendAgsSql = [&singleRowSqlArgs, &sql](size_t rowNumber) {
         std::string sqlStr = sql;
         for (size_t i = 0; i < rowNumber; ++i) {
             sqlStr.append(singleRowSqlArgs).append(",");

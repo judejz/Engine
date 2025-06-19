@@ -94,7 +94,7 @@ HWTEST_F(FormManagerTest, StartAbility001, TestSize.Level1)
      */
     formManager.SetFormUtils(nullptr);
     EXPECT_EQ(formManager.GetFormUtils(), nullptr);
-    
+
     auto formUtils = std::make_shared<MockFormUtils>();
     formManager.SetFormUtils(formUtils);
     EXPECT_EQ(formManager.formUtils_, formUtils);

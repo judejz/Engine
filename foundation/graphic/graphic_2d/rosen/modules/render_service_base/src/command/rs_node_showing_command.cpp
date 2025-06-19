@@ -30,8 +30,7 @@ bool RSNodeGetShowingPropertyAndCancelAnimation::Marshalling(Parcel& parcel) con
            RSMarshallingHelper::Marshalling(parcel, commandSubType) &&
            RSMarshallingHelper::Marshalling(parcel, targetId_) &&
            RSMarshallingHelper::Marshalling(parcel, timeoutNS_) &&
-           RSMarshallingHelper::Marshalling(parcel, isTimeout_) &&
-           RSMarshallingHelper::Marshalling(parcel, success_) &&
+           RSMarshallingHelper::Marshalling(parcel, isTimeout_) && RSMarshallingHelper::Marshalling(parcel, success_) &&
            (property_ == nullptr || RSRenderPropertyBase::Marshalling(parcel, property_));
 }
 
@@ -96,10 +95,10 @@ void RSNodeGetShowingPropertyAndCancelAnimation::Process(RSContext& context)
 bool RSNodeGetShowingPropertiesAndCancelAnimation::Marshalling(Parcel& parcel) const
 {
     bool result = RSMarshallingHelper::Marshalling(parcel, commandType) &&
-           RSMarshallingHelper::Marshalling(parcel, commandSubType) &&
-           RSMarshallingHelper::Marshalling(parcel, timeoutNS_) &&
-           RSMarshallingHelper::Marshalling(parcel, success_) &&
-           RSMarshallingHelper::Marshalling(parcel, propertiesMap_);
+                  RSMarshallingHelper::Marshalling(parcel, commandSubType) &&
+                  RSMarshallingHelper::Marshalling(parcel, timeoutNS_) &&
+                  RSMarshallingHelper::Marshalling(parcel, success_) &&
+                  RSMarshallingHelper::Marshalling(parcel, propertiesMap_);
     return result;
 }
 
@@ -168,12 +167,11 @@ void RSNodeGetShowingPropertiesAndCancelAnimation::Process(RSContext& context)
 
 bool RSNodeGetAnimationsValueFraction::Marshalling(Parcel& parcel) const
 {
-    bool result = RSMarshallingHelper::Marshalling(parcel, commandType) &&
-           RSMarshallingHelper::Marshalling(parcel, commandSubType) &&
-           RSMarshallingHelper::Marshalling(parcel, timeoutNS_) &&
-           RSMarshallingHelper::Marshalling(parcel, success_) &&
-           RSMarshallingHelper::Marshalling(parcel, nodeId_) &&
-           RSMarshallingHelper::Marshalling(parcel, animationId_);
+    bool result =
+        RSMarshallingHelper::Marshalling(parcel, commandType) &&
+        RSMarshallingHelper::Marshalling(parcel, commandSubType) &&
+        RSMarshallingHelper::Marshalling(parcel, timeoutNS_) && RSMarshallingHelper::Marshalling(parcel, success_) &&
+        RSMarshallingHelper::Marshalling(parcel, nodeId_) && RSMarshallingHelper::Marshalling(parcel, animationId_);
     return result;
 }
 

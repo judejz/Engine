@@ -41,12 +41,12 @@ class WebpDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::Plugi
 public:
     WebpDecoder();
     ~WebpDecoder() override;
-    void SetSource(InputDataStream &sourceStream) override;
+    void SetSource(InputDataStream& sourceStream) override;
     void Reset() override;
-    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info) override;
-    uint32_t Decode(uint32_t index, DecodeContext &context) override;
-    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context) override;
-    uint32_t GetImageSize(uint32_t index, Size &size) override;
+    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info) override;
+    uint32_t Decode(uint32_t index, DecodeContext& context) override;
+    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context) override;
+    uint32_t GetImageSize(uint32_t index, Size& size) override;
 #ifdef IMAGE_COLORSPACE_FLAG
     bool IsSupportICCProfile() override
     {
@@ -57,23 +57,23 @@ public:
 private:
     // private function
     DISALLOW_COPY_AND_MOVE(WebpDecoder);
-    WEBP_CSP_MODE GetWebpDecodeMode(const PixelFormat &pixelFormat, bool premul);
+    WEBP_CSP_MODE GetWebpDecodeMode(const PixelFormat& pixelFormat, bool premul);
     uint32_t ReadIncrementalHead();
     uint32_t DecodeHeader();
-    bool AllocOutputBuffer(DecodeContext &context, bool isIncremental);
-    void InitWebpOutput(const DecodeContext &context, WebPDecBuffer &output);
-    bool PreDecodeProc(DecodeContext &context, WebPDecoderConfig &config, bool isIncremental);
-    uint32_t DoCommonDecode(DecodeContext &context);
-    uint32_t DoIncrementalDecode(ProgDecodeContext &context);
+    bool AllocOutputBuffer(DecodeContext& context, bool isIncremental);
+    void InitWebpOutput(const DecodeContext& context, WebPDecBuffer& output);
+    bool PreDecodeProc(DecodeContext& context, WebPDecoderConfig& config, bool isIncremental);
+    uint32_t DoCommonDecode(DecodeContext& context);
+    uint32_t DoIncrementalDecode(ProgDecodeContext& context);
     void FinishOldDecompress();
     bool IsDataEnough();
     // private members
-    InputDataStream *stream_ = nullptr;
+    InputDataStream* stream_ = nullptr;
     DataStreamBuffer dataBuffer_;
     Size webpSize_;
-    size_t incrementSize_ = 0;   // current incremental data size
-    size_t lastDecodeSize_ = 0;  // last decoded data size
-    int32_t bytesPerPixel_ = 4;  // default four bytes for each pixel
+    size_t incrementSize_ = 0;  // current incremental data size
+    size_t lastDecodeSize_ = 0; // last decoded data size
+    int32_t bytesPerPixel_ = 4; // default four bytes for each pixel
     WEBP_CSP_MODE webpMode_ = MODE_RGBA;
     WebpDecodingState state_ = WebpDecodingState::UNDECIDED;
     PixelDecodeOptions opts_;

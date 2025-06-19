@@ -28,27 +28,27 @@ class TLSContext {
 public:
     TLSContext() = default;
     ~TLSContext() = default;
-    static std::unique_ptr<TLSContext> CreateConfiguration(const TLSConfiguration &configuration);
-    SSL *CreateSsl();
+    static std::unique_ptr<TLSContext> CreateConfiguration(const TLSConfiguration& configuration);
+    SSL* CreateSsl();
     void CloseCtx();
 
 private:
-    static bool InitTlsContext(TLSContext *sslContext, const TLSConfiguration &configuration);
-    static bool SetCipherList(TLSContext *tlsContext, const TLSConfiguration &configuration);
-    static bool SetSignatureAlgorithms(TLSContext *tlsContext, const TLSConfiguration &configuration);
-    static void GetCiphers(TLSContext *tlsContext);
-    static void UseRemoteCipher(TLSContext *tlsContext);
-    static void SetMinAndMaxProtocol(TLSContext *tlsContext);
-    static bool SetDefaultCa(TLSContext *tlsContext, const TLSConfiguration &configuration);
-    static bool SetCaAndVerify(TLSContext *tlsContext, const TLSConfiguration &configuration);
-    static bool SetLocalCertificate(TLSContext *tlsContext, const TLSConfiguration &configuration);
-    static bool SetKeyAndCheck(TLSContext *tlsContext, const TLSConfiguration &configuration);
-    static void SetVerify(TLSContext *tlsContext);
+    static bool InitTlsContext(TLSContext* sslContext, const TLSConfiguration& configuration);
+    static bool SetCipherList(TLSContext* tlsContext, const TLSConfiguration& configuration);
+    static bool SetSignatureAlgorithms(TLSContext* tlsContext, const TLSConfiguration& configuration);
+    static void GetCiphers(TLSContext* tlsContext);
+    static void UseRemoteCipher(TLSContext* tlsContext);
+    static void SetMinAndMaxProtocol(TLSContext* tlsContext);
+    static bool SetDefaultCa(TLSContext* tlsContext, const TLSConfiguration& configuration);
+    static bool SetCaAndVerify(TLSContext* tlsContext, const TLSConfiguration& configuration);
+    static bool SetLocalCertificate(TLSContext* tlsContext, const TLSConfiguration& configuration);
+    static bool SetKeyAndCheck(TLSContext* tlsContext, const TLSConfiguration& configuration);
+    static void SetVerify(TLSContext* tlsContext);
 
 private:
-    SSL_CTX *ctx_ = nullptr;
-    EVP_PKEY *pkey_ = nullptr;
-    SSL *ctxSsl_ = nullptr;
+    SSL_CTX* ctx_ = nullptr;
+    EVP_PKEY* pkey_ = nullptr;
+    SSL* ctxSsl_ = nullptr;
     TLSConfiguration tlsConfiguration_;
     static VerifyMode verifyMode_;
 };

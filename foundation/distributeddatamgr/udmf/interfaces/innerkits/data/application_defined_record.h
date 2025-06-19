@@ -24,16 +24,17 @@ class API_EXPORT ApplicationDefinedRecord : public UnifiedRecord {
 public:
     ApplicationDefinedRecord();
     explicit ApplicationDefinedRecord(std::string type);
-    explicit ApplicationDefinedRecord(std::string type, std::vector<uint8_t> &data);
+    explicit ApplicationDefinedRecord(std::string type, std::vector<uint8_t>& data);
     ApplicationDefinedRecord(UDType type, ValueType value);
 
     int64_t GetSize() override;
 
     std::string GetApplicationDefinedType() const;
-    void SetApplicationDefinedType(const std::string &type);
+    void SetApplicationDefinedType(const std::string& type);
 
     std::vector<uint8_t> GetRawData() const;
-    void SetRawData(const std::vector<uint8_t> &rawData);
+    void SetRawData(const std::vector<uint8_t>& rawData);
+
 protected:
     std::string applicationDefinedType;
     std::vector<uint8_t> rawData_;

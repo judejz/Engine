@@ -20,12 +20,12 @@ namespace Media {
 namespace Plugin {
 bool UtSourceTest1::available = true;
 
-static std::shared_ptr<SourcePlugin> PluginCreator(const std::string &name)
+static std::shared_ptr<SourcePlugin> PluginCreator(const std::string& name)
 {
     return std::make_shared<UtSourceTest1>(name);
 }
 
-static Status SourceRegister(const std::shared_ptr<Register> &reg)
+static Status SourceRegister(const std::shared_ptr<Register>& reg)
 {
     if (UtSourceTest1::available) {
         SourcePluginDef definition;
@@ -47,12 +47,12 @@ Status OHOS::Media::Plugin::UtSourceTest1::SetSource(std::shared_ptr<MediaSource
     return Status::OK;
 }
 
-Status UtSourceTest1::Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen)
+Status UtSourceTest1::Read(std::shared_ptr<Buffer>& buffer, size_t expectedLen)
 {
     return Status::OK;
 }
 
-Status UtSourceTest1::GetSize(uint64_t &size)
+Status UtSourceTest1::GetSize(uint64_t& size)
 {
     return Status::OK;
 }
@@ -82,6 +82,6 @@ Status UtSourceTest1::SetCallback(Callback* cb)
 {
     return Status::OK;
 }
-}
-}
-}
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

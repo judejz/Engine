@@ -46,6 +46,7 @@ public:
     {
         return DialogElement::TypeId();
     }
+
 private:
     RefPtr<RenderDialog> GetRenderDialog() const;
 };

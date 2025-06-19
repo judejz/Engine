@@ -63,7 +63,7 @@ Boundary::Boundary(size_t left, size_t right)
 #endif
 }
 
-bool Boundary::operator ==(const Boundary& rhs) const
+bool Boundary::operator==(const Boundary& rhs) const
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     return leftIndex_ == rhs.leftIndex_ && rightIndex_ == rhs.rightIndex_;
@@ -134,19 +134,17 @@ void Typography::Layout(double width)
     return typography_->Layout(width);
 }
 
-void Typography::Paint(SkCanvas *canvas, double x, double y)
-{
-}
+void Typography::Paint(SkCanvas* canvas, double x, double y) {}
 
-void Typography::Paint(Drawing::Canvas *drawCanvas, double x, double y)
+void Typography::Paint(Drawing::Canvas* drawCanvas, double x, double y)
 {
     auto texgineCanvas = std::make_shared<TextEngine::TexgineCanvas>();
     texgineCanvas->SetCanvas(drawCanvas);
     return typography_->Paint(*texgineCanvas, x, y);
 }
 
-std::vector<TextRect> Typography::GetTextRectsByBoundary(size_t left, size_t right,
-    TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle)
+std::vector<TextRect> Typography::GetTextRectsByBoundary(
+    size_t left, size_t right, TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle)
 {
     auto txtRectHeightStyle = Convert(heightStyle);
     auto txtRectWidthStyle = Convert(widthStyle);
@@ -154,7 +152,7 @@ std::vector<TextRect> Typography::GetTextRectsByBoundary(size_t left, size_t rig
     auto rects = typography_->GetTextRectsByBoundary(boundary, txtRectHeightStyle, txtRectWidthStyle);
 
     std::vector<TextRect> boxes;
-    for (const auto &rect : rects) {
+    for (const auto& rect : rects) {
         boxes.push_back(Convert(rect));
     }
     return boxes;
@@ -165,7 +163,7 @@ std::vector<TextRect> Typography::GetTextRectsOfPlaceholders()
     auto rects = typography_->GetTextRectsOfPlaceholders();
 
     std::vector<TextRect> boxes;
-    for (const auto &rect : rects) {
+    for (const auto& rect : rects) {
         boxes.push_back(Convert(rect));
     }
     return boxes;

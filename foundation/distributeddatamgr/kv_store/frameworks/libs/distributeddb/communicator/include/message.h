@@ -57,13 +57,13 @@ public:
     // For user convenience, inObj can be a stack object, provided that it supports copy construct
     // Set Object again will delete object that set before if successfully, otherwise impact no change
     template<typename T>
-    int SetCopiedObject(const T &inObj)
+    int SetCopiedObject(const T& inObj)
     {
-        T *copiedObject = new (std::nothrow) T(inObj);
+        T* copiedObject = new (std::nothrow) T(inObj);
         if (copiedObject == nullptr) {
             return -E_OUT_OF_MEMORY;
         }
-        ObjectHolder *tmpHolderPtr = new (std::nothrow) ObjectHolderTyped<T>(copiedObject);
+        ObjectHolder* tmpHolderPtr = new (std::nothrow) ObjectHolderTyped<T>(copiedObject);
         if (tmpHolderPtr == nullptr) {
             delete copiedObject;
             return -E_OUT_OF_MEMORY;
@@ -80,12 +80,12 @@ public:
     // If calling this method unsuccessfully, The ownership of inObj is not changed
     // Set Object again will delete object that set before if successfully, otherwise impact no change
     template<typename T>
-    int SetExternalObject(T *&inObj)
+    int SetExternalObject(T*& inObj)
     {
         if (inObj == nullptr) {
             return -E_INVALID_ARGS;
         }
-        ObjectHolder *tmpHolderPtr = new (std::nothrow) ObjectHolderTyped<T>(inObj);
+        ObjectHolder* tmpHolderPtr = new (std::nothrow) ObjectHolderTyped<T>(inObj);
         if (tmpHolderPtr == nullptr) {
             return -E_OUT_OF_MEMORY;
         }
@@ -99,12 +99,12 @@ public:
 
     // Calling this method in form of GetObject<T>() to specify return type based on the MessageId
     template<typename T>
-    const T *GetObject() const
+    const T* GetObject() const
     {
         if (holderPtr_ == nullptr) {
             return nullptr;
         }
-        ObjectHolderTyped<T> *realHolderPtr = static_cast<ObjectHolderTyped<T> *>(holderPtr_);
+        ObjectHolderTyped<T>* realHolderPtr = static_cast<ObjectHolderTyped<T>*>(holderPtr_);
         return realHolderPtr->GetObject();
     }
 
@@ -137,7 +137,7 @@ public:
         errorNo_ = inErrorNo;
     }
 
-    void SetTarget(const std::string &inTarget)
+    void SetTarget(const std::string& inTarget)
     {
         target_ = inTarget;
     }
@@ -205,10 +205,10 @@ private:
     uint16_t version_ = MSG_VERSION_BASE;
     uint16_t messageType_ = TYPE_INVALID;
     uint32_t messageId_ = INVALID_MESSAGE_ID;
-    uint32_t sessionId_ = 0;    // Distinguish different conversation
-    uint32_t sequenceId_ = 0;   // Distinguish different message even in same session with same content in retry case
+    uint32_t sessionId_ = 0;  // Distinguish different conversation
+    uint32_t sequenceId_ = 0; // Distinguish different message even in same session with same content in retry case
     uint32_t errorNo_ = NO_ERROR;
-    ObjectHolder *holderPtr_ = nullptr;
+    ObjectHolder* holderPtr_ = nullptr;
 
     // Field carry supplemental info
     std::string target_;

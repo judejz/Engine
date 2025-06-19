@@ -12,10 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_CONTENT_EVENT_HUB_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_CONTENT_EVENT_HUB_H
-
 
 #include "base/memory/ace_type.h"
 #include "core/components_ng/event/event_hub.h"
@@ -55,6 +54,6 @@ private:
     std::function<void()> onWillShowEvent_;
     std::function<void()> onWillHideEvent_;
 };
-} // namespace OHOS::ACE::NG
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_CONTENT_EVENT_HUB_H

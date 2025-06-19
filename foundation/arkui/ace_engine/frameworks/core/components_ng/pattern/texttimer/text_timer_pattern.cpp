@@ -214,7 +214,7 @@ void TextTimerPattern::RegisterVisibleAreaChangeCallback()
         CHECK_NULL_VOID(pattern);
         pattern->OnVisibleAreaChange(visible);
     };
-    std::vector<double> ratioList = {0.0};
+    std::vector<double> ratioList = { 0.0 };
     pipeline->AddVisibleAreaChangeNode(host, ratioList, callback, false);
 }
 
@@ -390,8 +390,8 @@ void TextTimerPattern::DumpInfo()
     auto textTimerLayoutProperty = GetLayoutProperty<TextTimerLayoutProperty>();
     CHECK_NULL_VOID(textTimerLayoutProperty);
     auto isCountDown = textTimerLayoutProperty->GetIsCountDown().value_or(false);
-    isCountDown ? DumpLog::GetInstance().AddDesc("isCountDown: true") :
-        DumpLog::GetInstance().AddDesc("isCountDown: false");
+    isCountDown ? DumpLog::GetInstance().AddDesc("isCountDown: true")
+                : DumpLog::GetInstance().AddDesc("isCountDown: false");
     auto format = textTimerLayoutProperty->GetFormat().value_or(DEFAULT_FORMAT);
     DumpLog::GetInstance().AddDesc("format: ", format);
     auto elapsedTime = GetFormatDuration(elapsedTime_);

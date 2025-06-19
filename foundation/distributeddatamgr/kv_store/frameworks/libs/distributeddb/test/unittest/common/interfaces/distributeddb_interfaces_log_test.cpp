@@ -30,32 +30,25 @@ public:
     static void TearDownTestCase(void);
     void SetUp() override;
     void TearDown() override;
+
 protected:
 };
 
-void DistributedDBInterfacesLogTest::SetUpTestCase(void)
-{
-}
+void DistributedDBInterfacesLogTest::SetUpTestCase(void) {}
 
-void DistributedDBInterfacesLogTest::TearDownTestCase(void)
-{
-}
+void DistributedDBInterfacesLogTest::TearDownTestCase(void) {}
 
-void DistributedDBInterfacesLogTest::SetUp()
-{
-}
+void DistributedDBInterfacesLogTest::SetUp() {}
 
-void DistributedDBInterfacesLogTest::TearDown()
-{
-}
+void DistributedDBInterfacesLogTest::TearDown() {}
 
 /**
-  * @tc.name: DBFactoryTest001
-  * @tc.desc: check table manager with mode
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: DBFactoryTest001
+ * @tc.desc: check table manager with mode
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesLogTest, DBFactoryTest001, TestSize.Level1)
 {
     DistributedTableMode mode = DistributedTableMode::COLLABORATION;
@@ -65,12 +58,12 @@ HWTEST_F(DistributedDBInterfacesLogTest, DBFactoryTest001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DeviceLogTest001
-  * @tc.desc: Calc primary key hash
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: DeviceLogTest001
+ * @tc.desc: Calc primary key hash
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesLogTest, DeviceLogTest001, TestSize.Level1)
 {
     string key1 = "NEW.";

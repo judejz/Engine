@@ -37,7 +37,7 @@ static __always_inline __u32 get_user_id(__u32 sock_uid)
     }
 
     current_user_id_key key = CURRENT_USER_ID_KEY;
-    uid_key *current_user_id = bpf_map_lookup_elem(&CURRENT_UID_MAP, &key);
+    uid_key* current_user_id = bpf_map_lookup_elem(&CURRENT_UID_MAP, &key);
     if (!current_user_id) {
         return DEFAULT_USER_ID;
     }
@@ -50,7 +50,7 @@ static __always_inline __u32 get_user_id(__u32 sock_uid)
  *
  * @param tuple struct match_tuple
  */
-static __always_inline void swap_tuple_ports(struct match_tuple *tuple)
+static __always_inline void swap_tuple_ports(struct match_tuple* tuple)
 {
     __be16 tmp = tuple->sport;
     tuple->sport = tuple->dport;
@@ -62,7 +62,7 @@ static __always_inline void swap_tuple_ports(struct match_tuple *tuple)
  *
  * @param tuple struct match_tuple
  */
-static __always_inline void swap_tuple_addrs(struct match_tuple *tuple)
+static __always_inline void swap_tuple_addrs(struct match_tuple* tuple)
 {
     if (tuple->family == AF_INET) {
         __be32 tmp = tuple->ipv4.saddr;
@@ -83,7 +83,7 @@ static __always_inline void swap_tuple_addrs(struct match_tuple *tuple)
  * @param dir enum stream_dir
  * @return true if success or false if an error occurred
  */
-static __always_inline bool get_match_tuple(struct __sk_buff *skb, struct match_tuple *tuple, enum stream_dir dir)
+static __always_inline bool get_match_tuple(struct __sk_buff* skb, struct match_tuple* tuple, enum stream_dir dir)
 {
     if (!skb || !tuple) {
         return false;
@@ -128,9 +128,9 @@ static __always_inline bool get_match_tuple(struct __sk_buff *skb, struct match_
  * @param other_key when key not found, then lookup other_key
  * @return value with type struct bitmap of the key or other_key
  */
-static __always_inline struct bitmap *lookup_map(void *map, void *key, void *other_key)
+static __always_inline struct bitmap* lookup_map(void* map, void* key, void* other_key)
 {
-    struct bitmap *result = bpf_map_lookup_elem(map, key);
+    struct bitmap* result = bpf_map_lookup_elem(map, key);
     if (!result) {
         result = bpf_map_lookup_elem(map, other_key);
     }
@@ -144,13 +144,13 @@ static __always_inline struct bitmap *lookup_map(void *map, void *key, void *oth
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_addrs(struct match_tuple *tuple, struct bitmap *key)
+static __always_inline bool match_addrs(struct match_tuple* tuple, struct bitmap* key)
 {
     if (!tuple || !key) {
         return false;
     }
 
-    struct bitmap *result = NULL;
+    struct bitmap* result = NULL;
     bool ingress = tuple->dir == INGRESS;
 
     if (tuple->family == AF_INET) {
@@ -208,7 +208,7 @@ static __always_inline bool match_addrs(struct match_tuple *tuple, struct bitmap
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_ports(struct match_tuple *tuple, struct bitmap *key)
+static __always_inline bool match_ports(struct match_tuple* tuple, struct bitmap* key)
 {
     if (!tuple || !key) {
         return false;
@@ -216,7 +216,7 @@ static __always_inline bool match_ports(struct match_tuple *tuple, struct bitmap
     __u8 protocol = tuple->protocol;
     port_key other_port_key = OTHER_PORT_KEY;
     bool ingress = tuple->dir == INGRESS;
-    struct bitmap *result = NULL;
+    struct bitmap* result = NULL;
 
     result = lookup_map(GET_MAP(ingress, sport), &(tuple->sport), &other_port_key);
     if (result) {
@@ -239,7 +239,7 @@ static __always_inline bool match_ports(struct match_tuple *tuple, struct bitmap
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_protocol(struct match_tuple *tuple, struct bitmap *key)
+static __always_inline bool match_protocol(struct match_tuple* tuple, struct bitmap* key)
 {
     if (!tuple || !key) {
         return false;
@@ -247,7 +247,7 @@ static __always_inline bool match_protocol(struct match_tuple *tuple, struct bit
 
     proto_key other_proto_key = OTHER_PROTO_KEY;
     bool ingress = tuple->dir == INGRESS;
-    struct bitmap *result = NULL;
+    struct bitmap* result = NULL;
 
     result = lookup_map(GET_MAP(ingress, proto), &(tuple->protocol), &other_proto_key);
     if (result) {
@@ -265,7 +265,7 @@ static __always_inline bool match_protocol(struct match_tuple *tuple, struct bit
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_appuid(struct match_tuple *tuple, struct bitmap *key)
+static __always_inline bool match_appuid(struct match_tuple* tuple, struct bitmap* key)
 {
     if (!tuple || !key) {
         return false;
@@ -273,7 +273,7 @@ static __always_inline bool match_appuid(struct match_tuple *tuple, struct bitma
 
     appuid_key other_appuid_key = OTHER_APPUID_KEY;
     bool ingress = tuple->dir == INGRESS;
-    struct bitmap *result = NULL;
+    struct bitmap* result = NULL;
 
     result = lookup_map(GET_MAP(ingress, appuid), &(tuple->appuid), &other_appuid_key);
     if (result) {
@@ -291,7 +291,7 @@ static __always_inline bool match_appuid(struct match_tuple *tuple, struct bitma
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_uid(struct match_tuple *tuple, struct bitmap *key)
+static __always_inline bool match_uid(struct match_tuple* tuple, struct bitmap* key)
 {
     if (!tuple || !key) {
         return false;
@@ -299,7 +299,7 @@ static __always_inline bool match_uid(struct match_tuple *tuple, struct bitmap *
 
     uid_key other_uid_key = OTHER_UID_KEY;
     bool ingress = tuple->dir == INGRESS;
-    struct bitmap *result = NULL;
+    struct bitmap* result = NULL;
 
     result = lookup_map(GET_MAP(ingress, uid), &(tuple->uid), &other_uid_key);
     if (result) {
@@ -317,7 +317,7 @@ static __always_inline bool match_uid(struct match_tuple *tuple, struct bitmap *
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline bool match_action_key(struct match_tuple *tuple, struct bitmap *key)
+static __always_inline bool match_action_key(struct match_tuple* tuple, struct bitmap* key)
 {
     if (!tuple || !key) {
         return false;
@@ -356,17 +356,17 @@ static __always_inline bool match_action_key(struct match_tuple *tuple, struct b
  * @param key out param for lookup result
  * @return true if success or false if an error occurred
  */
-static __always_inline enum sk_action match_action(struct match_tuple *tuple, struct bitmap *key)
+static __always_inline enum sk_action match_action(struct match_tuple* tuple, struct bitmap* key)
 {
     if (!tuple || !key) {
         return SK_PASS;
     }
     bool ingress = tuple->dir == INGRESS;
     default_action_key default_key = ingress ? DEFAULT_ACT_IN_KEY : DEFAULT_ACT_OUT_KEY;
-    enum sk_action *default_action = bpf_map_lookup_elem(&DEFAULT_ACTION_MAP, &default_key);
+    enum sk_action* default_action = bpf_map_lookup_elem(&DEFAULT_ACTION_MAP, &default_key);
     enum sk_action sk_act = !default_action ? *default_action : SK_PASS;
     action_key akey = 1;
-    struct bitmap *action_bitmap = bpf_map_lookup_elem(GET_MAP(ingress, action), &akey);
+    struct bitmap* action_bitmap = bpf_map_lookup_elem(GET_MAP(ingress, action), &akey);
     /*
      * Conflict & Repetition Algorithm
      * eg: matched 0110, action 1100 : 1:drop 0:pass

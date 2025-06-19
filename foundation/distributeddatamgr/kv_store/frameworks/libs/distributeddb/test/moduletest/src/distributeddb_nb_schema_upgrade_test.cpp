@@ -25,12 +25,13 @@ using namespace DistributedDB;
 using namespace DistributedDBDataGenerator;
 
 namespace DistributeddbNbSchemaUpgradeDb {
-KvStoreNbDelegate *g_nbSchemaUpgradeDelegate = nullptr;
-KvStoreDelegateManager *g_manager = nullptr;
+KvStoreNbDelegate* g_nbSchemaUpgradeDelegate = nullptr;
+KvStoreDelegateManager* g_manager = nullptr;
 class DistributeddbNbSchemaUpgradeTest : public testing::Test {
 public:
     void SetUp();
     void TearDown();
+
 private:
 };
 
@@ -38,9 +39,9 @@ void DistributeddbNbSchemaUpgradeTest::SetUp(void)
 {
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -77,7 +78,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, SchemaNotNullDefault001, TestSize.Lev
      * @tc.expected: step2. insert succeed.
      */
     string stringValue = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                         "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value(stringValue.begin(), stringValue.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_1, value), OK);
 
@@ -87,21 +88,21 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, SchemaNotNullDefault001, TestSize.Lev
      */
     Query query = Query::Select().EqualTo("$.field1", "schema");
     vector<Entry> entriesGot;
-    vector<Entry> entries = {{KEY_1, value}};
+    vector<Entry> entries = { { KEY_1, value } };
     EXPECT_EQ(g_nbSchemaUpgradeDelegate->GetEntries(query, entriesGot), OK);
     EXPECT_TRUE(CompareEntriesVector(entriesGot, entries));
 
     EXPECT_TRUE(EndCaseDeleteDB(g_manager, g_nbSchemaUpgradeDelegate, STORE_ID_1, option.isMemoryDb));
 }
 
-void InsertFieldWithNullValue(KvStoreNbDelegate *&delegate, DBStatus expectStatus)
+void InsertFieldWithNullValue(KvStoreNbDelegate*& delegate, DBStatus expectStatus)
 {
     /**
      * @tc.steps: step2. insert invalid value1 which with null field1 to DB.
      * @tc.expected: step2. insert failed.
      */
     string stringValue1 = "{\"field1\":null,\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value1(stringValue1.begin(), stringValue1.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_1, value1), expectStatus);
     /**
@@ -109,7 +110,7 @@ void InsertFieldWithNullValue(KvStoreNbDelegate *&delegate, DBStatus expectStatu
      * @tc.expected: step3. insert failed.
      */
     string stringValue2 = "{\"field1\":\"schema\",\"field2\":{\"field3\":null,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value2(stringValue2.begin(), stringValue2.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_2, value2), expectStatus);
     /**
@@ -117,7 +118,7 @@ void InsertFieldWithNullValue(KvStoreNbDelegate *&delegate, DBStatus expectStatu
      * @tc.expected: step4. insert failed.
      */
     string stringValue3 = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":null,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value3(stringValue3.begin(), stringValue3.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_3, value3), expectStatus);
     /**
@@ -125,7 +126,7 @@ void InsertFieldWithNullValue(KvStoreNbDelegate *&delegate, DBStatus expectStatu
      * @tc.expected: step5. insert failed.
      */
     string stringValue4 = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":null,\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field5\":null,\"field2\":{\"field6\":-123.456}}}}";
     Value value4(stringValue4.begin(), stringValue4.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_4, value4), expectStatus);
     /**
@@ -133,7 +134,7 @@ void InsertFieldWithNullValue(KvStoreNbDelegate *&delegate, DBStatus expectStatu
      * @tc.expected: step6. insert failed.
      */
     string stringValue5 = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":null}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":null}}}}";
     Value value5(stringValue5.begin(), stringValue5.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_5, value5), expectStatus);
     /**
@@ -141,7 +142,7 @@ void InsertFieldWithNullValue(KvStoreNbDelegate *&delegate, DBStatus expectStatu
      * @tc.expected: step7. insert failed.
      */
     string stringValue6 = "{\"field1\":null,\"field2\":{\"field3\":null,\"field4\":null,"
-        "\"field1\":{\"field5\":null,\"field2\":{\"field6\":null}}}}";
+                          "\"field1\":{\"field5\":null,\"field2\":{\"field6\":null}}}}";
     Value value6(stringValue6.begin(), stringValue6.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_6, value6), expectStatus);
 }
@@ -178,14 +179,14 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, SchemaNotNullDefault002, TestSize.Lev
     EXPECT_TRUE(EndCaseDeleteDB(g_manager, g_nbSchemaUpgradeDelegate, STORE_ID_1, option.isMemoryDb));
 }
 
-void InsertVoidFieldSteps(KvStoreNbDelegate *&delegate, DBStatus expectStatus)
+void InsertVoidFieldSteps(KvStoreNbDelegate*& delegate, DBStatus expectStatus)
 {
     /**
      * @tc.steps: step2. insert valid value1 field1 of which hasn't value to DB.
      * @tc.expected: step2. result as expectStatus.
      */
     string stringValue1 = "{\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value1(stringValue1.begin(), stringValue1.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_1, value1), expectStatus);
     /**
@@ -193,7 +194,7 @@ void InsertVoidFieldSteps(KvStoreNbDelegate *&delegate, DBStatus expectStatus)
      * @tc.expected: step3. result as expectStatus.
      */
     string stringValue2 = "{\"field1\":\"schema\",\"field2\":{\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value2(stringValue2.begin(), stringValue2.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_2, value2), expectStatus);
     /**
@@ -201,7 +202,7 @@ void InsertVoidFieldSteps(KvStoreNbDelegate *&delegate, DBStatus expectStatus)
      * @tc.expected: step4. result as expectStatus.
      */
     string stringValue3 = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value3(stringValue3.begin(), stringValue3.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_3, value3), expectStatus);
     /**
@@ -209,7 +210,7 @@ void InsertVoidFieldSteps(KvStoreNbDelegate *&delegate, DBStatus expectStatus)
      * @tc.expected: step5. result as expectStatus.
      */
     string stringValue4 = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field2\":{\"field6\":-123.456}}}}";
     Value value4(stringValue4.begin(), stringValue4.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_4, value4), expectStatus);
     /**
@@ -217,7 +218,7 @@ void InsertVoidFieldSteps(KvStoreNbDelegate *&delegate, DBStatus expectStatus)
      * @tc.expected: step6. result as expectStatus.
      */
     string stringValue5 = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{}}}}";
     Value value5(stringValue5.begin(), stringValue5.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_5, value5), expectStatus);
     /**
@@ -320,7 +321,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, SchemaNotNullDefault004, TestSize.Lev
      * @tc.expected: step2. insert succeed.
      */
     string stringValue = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                         "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value(stringValue.begin(), stringValue.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_1, value), OK);
 
@@ -330,7 +331,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, SchemaNotNullDefault004, TestSize.Lev
      */
     Query query = Query::Select().EqualTo("$.field2.field3", 123); // 123 is the value of field3
     vector<Entry> entriesGot;
-    vector<Entry> entries = {{KEY_1, value}};
+    vector<Entry> entries = { { KEY_1, value } };
     EXPECT_EQ(g_nbSchemaUpgradeDelegate->GetEntries(query, entriesGot), OK);
     EXPECT_TRUE(CompareEntriesVector(entriesGot, entries));
 
@@ -426,7 +427,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, SchemaNotNullDefault007, TestSize.Lev
      * @tc.expected: step2. insert succeed.
      */
     string stringValue = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                         "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value(stringValue.begin(), stringValue.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_1, value), OK);
 
@@ -436,14 +437,14 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, SchemaNotNullDefault007, TestSize.Lev
      */
     Query query = Query::Select().EqualTo("$.field2.field4", false);
     vector<Entry> entriesGot;
-    vector<Entry> entries = {{KEY_1, value}};
+    vector<Entry> entries = { { KEY_1, value } };
     EXPECT_EQ(g_nbSchemaUpgradeDelegate->GetEntries(query, entriesGot), OK);
     EXPECT_TRUE(CompareEntriesVector(entriesGot, entries));
 
     EXPECT_TRUE(EndCaseDeleteDB(g_manager, g_nbSchemaUpgradeDelegate, STORE_ID_1, option.isMemoryDb));
 }
 
-void CheckNullFieldSucceed(KvStoreNbDelegate *&delegate)
+void CheckNullFieldSucceed(KvStoreNbDelegate*& delegate)
 {
     InsertFieldWithNullValue(g_nbSchemaUpgradeDelegate, OK);
     /**
@@ -553,7 +554,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, SchemaNotNullDefault010, TestSize.Lev
      * @tc.expected: step2. insert succeed.
      */
     string stringValue = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                         "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value(stringValue.begin(), stringValue.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_1, value), OK);
 
@@ -563,7 +564,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, SchemaNotNullDefault010, TestSize.Lev
      */
     Query query = Query::Select().EqualTo("$.field2.field1.field5", 123567); // 123567 is the value of field5
     vector<Entry> entriesGot;
-    vector<Entry> entries = {{KEY_1, value}};
+    vector<Entry> entries = { { KEY_1, value } };
     EXPECT_EQ(g_nbSchemaUpgradeDelegate->GetEntries(query, entriesGot), OK);
     EXPECT_TRUE(CompareEntriesVector(entriesGot, entries));
 
@@ -670,7 +671,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv001, TestSize.Level0)
     ASSERT_TRUE(g_manager != nullptr && g_nbSchemaUpgradeDelegate != nullptr);
 
     string schemaString1 = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                           "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value1(schemaString1.begin(), schemaString1.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_1, value1), OK);
     string schemaString2 = "{\"field2\":{\"field1\":{\"field2\":{}}}}";
@@ -730,7 +731,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv002, TestSize.Level0)
     ASSERT_TRUE(g_manager != nullptr && g_nbSchemaUpgradeDelegate != nullptr);
 
     string schemaString = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value(schemaString.begin(), schemaString.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_1, value), OK);
     /**
@@ -781,11 +782,11 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv003, TestSize.Level0)
     ASSERT_TRUE(g_manager != nullptr && g_nbSchemaUpgradeDelegate != nullptr);
 
     string schemaString1 = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                           "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value1(schemaString1.begin(), schemaString1.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_1, value1), OK);
     string schemaString2 = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":null}}}}";
+                           "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":null}}}}";
     Value value2(schemaString2.begin(), schemaString2.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_2, value2), OK);
     string schemaString3 = "{\"field2\":{\"field1\":{\"field2\":{}}}}";
@@ -826,7 +827,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv003, TestSize.Level0)
      */
     EXPECT_EQ(DistributedDBNbTestTools::Delete(*g_nbSchemaUpgradeDelegate, KEY_2), OK);
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_3, value2), OK);
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     Query query2 = Query::Select().IsNotNull("field1");
     EXPECT_EQ(g_nbSchemaUpgradeDelegate->GetEntries(query2, resultSet), OK);
     EXPECT_EQ(resultSet->GetCount(), 2); // 2 records
@@ -865,11 +866,11 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv004, TestSize.Level0)
     ASSERT_TRUE(g_manager != nullptr && g_nbSchemaUpgradeDelegate != nullptr);
 
     string schemaString1 = "{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                           "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value1(schemaString1.begin(), schemaString1.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_1, value1), OK);
     string schemaString2 = "{\"field1\":null,\"field2\":{\"field3\":null,\"field4\":null,"
-        "\"field1\":{\"field5\":null,\"field2\":{\"field6\":null}}}}";
+                           "\"field1\":{\"field5\":null,\"field2\":{\"field6\":null}}}}";
     Value value2(schemaString2.begin(), schemaString2.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_2, value2), OK);
     string schemaString3 = "{\"field2\":{\"field1\":{\"field2\":{}}}}";
@@ -906,7 +907,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv004, TestSize.Level0)
      */
     EXPECT_EQ(DistributedDBNbTestTools::Delete(*g_nbSchemaUpgradeDelegate, KEY_3), OK);
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_3, value1), OK);
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_EQ(g_nbSchemaUpgradeDelegate->GetEntries(KEY_EMPTY, resultSet), OK);
     Entry entry;
     EXPECT_EQ(resultSet->MoveToNext(), true);
@@ -937,14 +938,14 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv005, TestSize.Level0)
      * @tc.steps: step1. create old version db and insert one record which has all valid field value
      * @tc.expected: step1. create and insert successfully.
      */
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option1 = g_option;
     option1.isMemoryDb = false;
-    KvStoreNbDelegate *delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, option1);
+    KvStoreNbDelegate* delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, option1);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
 
     string schemaString1 = "{\"field1\":null,\"field2\":{\"field3\":null,\"field4\":null,"
-        "\"field1\":{\"field5\":null,\"field2\":{\"field6\":null}}}}";
+                           "\"field1\":{\"field5\":null,\"field2\":{\"field6\":null}}}}";
     Value value1(schemaString1.begin(), schemaString1.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_1, value1), OK);
     /**
@@ -961,8 +962,8 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv005, TestSize.Level0)
     option2.createIfNecessary = false;
     option2.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, SCHEMA_DEFINE_NNULL_DEFAULT);
     DBStatus status;
-    g_nbSchemaUpgradeDelegate = DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1,
-        option2);
+    g_nbSchemaUpgradeDelegate =
+        DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1, option2);
     ASSERT_TRUE(g_manager == nullptr && g_nbSchemaUpgradeDelegate == nullptr);
     EXPECT_EQ(status, SCHEMA_VIOLATE_VALUE);
 
@@ -977,7 +978,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv005, TestSize.Level0)
 
     EXPECT_EQ(DistributedDBNbTestTools::Delete(*delegate, KEY_1), OK);
     string schemaString2 = "{\"field1\":null,\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                           "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value2(schemaString2.begin(), schemaString2.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_2, value2), OK);
 
@@ -991,8 +992,8 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv005, TestSize.Level0)
      * @tc.expected: step6. reopen failed.
      */
     option2.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, SCHEMA_DEFINE_NNULL);
-    g_nbSchemaUpgradeDelegate = DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1,
-        option2);
+    g_nbSchemaUpgradeDelegate =
+        DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1, option2);
     ASSERT_TRUE(g_manager == nullptr && g_nbSchemaUpgradeDelegate == nullptr);
     EXPECT_EQ(status, SCHEMA_VIOLATE_VALUE);
 
@@ -1019,8 +1020,8 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv005, TestSize.Level0)
      * @tc.steps: step6. reopen the db again using the SCHEMA_DEFINE_NNULL as option.schema.
      * @tc.expected: step6. reopen failed.
      */
-    g_nbSchemaUpgradeDelegate = DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1,
-        option2);
+    g_nbSchemaUpgradeDelegate =
+        DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1, option2);
     ASSERT_TRUE(g_manager == nullptr && g_nbSchemaUpgradeDelegate == nullptr);
     EXPECT_EQ(status, SCHEMA_VIOLATE_VALUE);
 
@@ -1029,13 +1030,13 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeKv005, TestSize.Level0)
     manager = nullptr;
 }
 
-void CheckAddNewFieldSucceed(KvStoreNbDelegate *&delegate)
+void CheckAddNewFieldSucceed(KvStoreNbDelegate*& delegate)
 {
     /**
      * @tc.steps: step8. check the data in the new version db again.
      * @tc.expected: step8. can find value1, value2 and value3 in db also.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     Query query = Query::Select().GreaterThanOrEqualTo("field2.field3", 0).OrderBy("$.field1", true);
     EXPECT_EQ(delegate->GetEntries(query, resultSet), OK);
     EXPECT_EQ(resultSet->GetCount(), 3); // 3 records
@@ -1088,8 +1089,8 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeField001, TestSize.Level0)
      */
     Option option = g_option;
     option.isMemoryDb = false;
-    option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, SCHEMA_DEFINE_NNULL_DEFAULT,
-        SCHMEA_INDEX_WITH_ONE_JOIN_INDEX, "1");
+    option.schema = SpliceToSchema(
+        VALID_VERSION_1, VALID_MODE_2, SCHEMA_DEFINE_NNULL_DEFAULT, SCHMEA_INDEX_WITH_ONE_JOIN_INDEX, "1");
     g_nbSchemaUpgradeDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_manager, g_dbParameter1, option);
     ASSERT_TRUE(g_manager != nullptr && g_nbSchemaUpgradeDelegate != nullptr);
 
@@ -1098,7 +1099,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeField001, TestSize.Level0)
      * @tc.expected: step2. insert succeed.
      */
     string stringValue1 = "a{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value1(stringValue1.begin(), stringValue1.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_1, value1), OK);
 
@@ -1134,8 +1135,8 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeField001, TestSize.Level0)
      *    and the upgrade schema_index
      * @tc.expected: step6. reopen succeed.
      */
-    option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, COMPATIBLE_SCHEMA_DEFINE,
-        SCHEMA_INDEX_WITH_MULTI_JOIN_INDEXS, "1");
+    option.schema = SpliceToSchema(
+        VALID_VERSION_1, VALID_MODE_2, COMPATIBLE_SCHEMA_DEFINE, SCHEMA_INDEX_WITH_MULTI_JOIN_INDEXS, "1");
     g_nbSchemaUpgradeDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_manager, g_dbParameter1, option);
     ASSERT_TRUE(g_manager != nullptr && g_nbSchemaUpgradeDelegate != nullptr);
 
@@ -1144,7 +1145,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeField001, TestSize.Level0)
      * @tc.expected: step7. insert succeed.
      */
     string stringValue3 = "c{\"field2\":{\"field3\":123,\"field4\":false,\"field1\":{\"field5\":123567,"
-        "\"field2\":{\"field_add1\":\"new field1\"}}},\"field_add4\":[\"field1\",\"field2.field3\"]}";
+                          "\"field2\":{\"field_add1\":\"new field1\"}}},\"field_add4\":[\"field1\",\"field2.field3\"]}";
     Value value3(stringValue3.begin(), stringValue3.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*g_nbSchemaUpgradeDelegate, KEY_3, value3), OK);
 
@@ -1167,12 +1168,12 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeField002, TestSize.Level0)
      *    schema_index and schema_skipsize 1.
      * @tc.expected: step1. create successfully.
      */
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
-    option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, SCHEMA_DEFINE_NON_ATTRI,
-        SCHMEA_INDEX_WITH_ONE_JOIN_INDEX, "1");
-    KvStoreNbDelegate *delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, option);
+    option.schema =
+        SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, SCHEMA_DEFINE_NON_ATTRI, SCHMEA_INDEX_WITH_ONE_JOIN_INDEX, "1");
+    KvStoreNbDelegate* delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, option);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
 
     /**
@@ -1180,7 +1181,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeField002, TestSize.Level0)
      * @tc.expected: step2. insert succeed.
      */
     string stringValue1 = "a{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value1(stringValue1.begin(), stringValue1.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_1, value1), OK);
 
@@ -1197,7 +1198,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeField002, TestSize.Level0)
      * @tc.expected: step4. insert succeed.
      */
     string stringValue3 = "c{\"field1\":null,\"field2\":{\"field3\":null,\"field4\":null,"
-        "\"field1\":{\"field5\":null,\"field2\":{\"field6\":null}}}}";
+                          "\"field1\":{\"field5\":null,\"field2\":{\"field6\":null}}}}";
     Value value3(stringValue3.begin(), stringValue3.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_3, value3), OK);
 
@@ -1226,13 +1227,14 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeField002, TestSize.Level0)
      * @tc.steps: step6. reopen the db with a new schema-define that include new field field_add1.
      * @tc.expected: step6. reopen failed.
      */
-    std::string schemaDefineUpdate = "{\"field1\":\"STRING\",\"field2\":{\"field3\":\"INTEGER\",\"field4\":\"BOOL\","
+    std::string schemaDefineUpdate =
+        "{\"field1\":\"STRING\",\"field2\":{\"field3\":\"INTEGER\",\"field4\":\"BOOL\","
         "\"field1\":{\"field5\":\"LONG\",\"field2\":{\"field6\":\"DOUBLE\"}}},\"field_add1\":\"STRING\"}";
-    option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, schemaDefineUpdate,
-        SCHMEA_INDEX_WITH_ONE_JOIN_INDEX, "1");
+    option.schema =
+        SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, schemaDefineUpdate, SCHMEA_INDEX_WITH_ONE_JOIN_INDEX, "1");
     DBStatus status;
-    g_nbSchemaUpgradeDelegate = DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1,
-        option);
+    g_nbSchemaUpgradeDelegate =
+        DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1, option);
     ASSERT_TRUE(g_manager == nullptr && g_nbSchemaUpgradeDelegate == nullptr);
     EXPECT_EQ(status, SCHEMA_MISMATCH);
 
@@ -1241,22 +1243,23 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeField002, TestSize.Level0)
     manager = nullptr;
 }
 
-void UpgradeDbWithInvalidSchemaDefine(Option &option)
+void UpgradeDbWithInvalidSchemaDefine(Option& option)
 {
     /**
      * @tc.steps: step6. reopen the db with a new schema-define that will add field_add1, field_add2, field_add3,
      *    field_add4 but will delete the original field field6.
      * @tc.expected: step6. reopen failed.
      */
-    std::string schemaDefineUpdate1 = "{\"field1\":\"STRING,NOT NULL,DEFAULT \'json\'\",\"field2\":{\"field3\":"
+    std::string schemaDefineUpdate1 =
+        "{\"field1\":\"STRING,NOT NULL,DEFAULT \'json\'\",\"field2\":{\"field3\":"
         "\"INTEGER,NOT NULL,DEFAULT 0\",\"field4\":\"BOOL,NOT NULL,DEFAULT true\",\"field1\":{\"field5\":"
         "\"LONG,NOT NULL,DEFAULT 2021456\",\"field2\":{\"field_add1\":\"STRING\"},\"field_add2\":"
         "\"INTEGER,DEFAULT 100\"},\"field_add3\":\"BOOL,NOT NULL,DEFAULT false\"},\"field_add4\":[]}";
-    option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, schemaDefineUpdate1,
-        SCHEMA_INDEX_WITH_MULTI_JOIN_INDEXS, "1");
+    option.schema =
+        SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, schemaDefineUpdate1, SCHEMA_INDEX_WITH_MULTI_JOIN_INDEXS, "1");
     DBStatus status;
-    g_nbSchemaUpgradeDelegate = DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1,
-        option);
+    g_nbSchemaUpgradeDelegate =
+        DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1, option);
     EXPECT_TRUE(g_manager == nullptr && g_nbSchemaUpgradeDelegate == nullptr);
     EXPECT_EQ(status, SCHEMA_MISMATCH);
 
@@ -1265,15 +1268,16 @@ void UpgradeDbWithInvalidSchemaDefine(Option &option)
      *    and at the same time add field_add1, field_add2, field_add3, field_add4. And change the schema index.
      * @tc.expected: step7. reopen failed.
      */
-    std::string schemaDefineUpdate2 = "{\"field1\":\"STRING,NOT NULL,DEFAULT \'json\'\",\"field2\":{\"field3\":"
+    std::string schemaDefineUpdate2 =
+        "{\"field1\":\"STRING,NOT NULL,DEFAULT \'json\'\",\"field2\":{\"field3\":"
         "\"INTEGER,NOT NULL,DEFAULT 100\",\"field4\":\"BOOL,NOT NULL,DEFAULT true\",\"field1\":{\"field5\":"
         "\"LONG,NOT NULL,DEFAULT 2021456\",\"field2\":{\"field6\":\"DOUBLE,NOT NULL,DEFAULT 2021.2\","
         "\"field_add1\":\"STRING\"},\"field_add2\":\"INTEGER,DEFAULT 100\"},\"field_add3\":"
         "\"BOOL,NOT NULL,DEFAULT false\"},\"field_add4\":[]}";
-    option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, schemaDefineUpdate2,
-        SCHEMA_INDEX_WITH_MULTI_JOIN_INDEXS, "1");
-    g_nbSchemaUpgradeDelegate = DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1,
-        option);
+    option.schema =
+        SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, schemaDefineUpdate2, SCHEMA_INDEX_WITH_MULTI_JOIN_INDEXS, "1");
+    g_nbSchemaUpgradeDelegate =
+        DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1, option);
     EXPECT_TRUE(g_manager == nullptr && g_nbSchemaUpgradeDelegate == nullptr);
     EXPECT_EQ(status, SCHEMA_MISMATCH);
 
@@ -1282,15 +1286,16 @@ void UpgradeDbWithInvalidSchemaDefine(Option &option)
      *    field, and at the same time add field_add1, field_add2, field_add3, field_add4 and change the schema index.
      * @tc.expected: step8. reopen failed.
      */
-    std::string schemaDefineUpdate3 = "{\"field1\":\"STRING,NOT NULL,DEFAULT \'json\'\",\"field2\":{\"field3\":"
+    std::string schemaDefineUpdate3 =
+        "{\"field1\":\"STRING,NOT NULL,DEFAULT \'json\'\",\"field2\":{\"field3\":"
         "\"INTEGER,NOT NULL,DEFAULT 0\",\"field4\":\"BOOL,DEFAULT true\",\"field1\":{\"field5\":"
         "\"LONG,NOT NULL,DEFAULT 2021456\",\"field2\":{\"field6\":\"DOUBLE,NOT NULL,DEFAULT 2021.2\","
         "\"field_add1\":\"STRING\"},\"field_add2\":\"INTEGER,DEFAULT 100\"},\"field_add3\":"
         "\"BOOL,NOT NULL,DEFAULT false\"},\"field_add4\":[]}";
-    option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, schemaDefineUpdate3,
-        SCHEMA_INDEX_WITH_MULTI_JOIN_INDEXS, "1");
-    g_nbSchemaUpgradeDelegate = DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1,
-        option);
+    option.schema =
+        SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, schemaDefineUpdate3, SCHEMA_INDEX_WITH_MULTI_JOIN_INDEXS, "1");
+    g_nbSchemaUpgradeDelegate =
+        DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1, option);
     EXPECT_TRUE(g_manager == nullptr && g_nbSchemaUpgradeDelegate == nullptr);
     EXPECT_EQ(status, SCHEMA_MISMATCH);
 
@@ -1299,15 +1304,16 @@ void UpgradeDbWithInvalidSchemaDefine(Option &option)
      *    field_add5 which has not-null attribute but hasn't default value, and change the schema index.
      * @tc.expected: step9. reopen failed.
      */
-    std::string schemaDefineUpdate4 = "{\"field1\":\"STRING,NOT NULL,DEFAULT \'json\'\",\"field2\":{\"field3\":"
+    std::string schemaDefineUpdate4 =
+        "{\"field1\":\"STRING,NOT NULL,DEFAULT \'json\'\",\"field2\":{\"field3\":"
         "\"INTEGER,NOT NULL,DEFAULT 0\",\"field4\":\"BOOL,DEFAULT true\",\"field1\":{\"field5\":"
         "\"LONG,NOT NULL,DEFAULT 2021456\",\"field2\":{\"field6\":\"DOUBLE,NOT NULL,DEFAULT 2021.2\","
         "\"field_add1\":\"STRING\"},\"field_add2\":\"INTEGER,DEFAULT 100\"},\"field_add3\":"
         "\"BOOL,NOT NULL,DEFAULT false\"},\"field_add4\":[],\"field_add5\":\"STRING,NOT NULL\"}";
-    option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, schemaDefineUpdate4,
-        SCHEMA_INDEX_WITH_MULTI_JOIN_INDEXS, "1");
-    g_nbSchemaUpgradeDelegate = DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1,
-        option);
+    option.schema =
+        SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, schemaDefineUpdate4, SCHEMA_INDEX_WITH_MULTI_JOIN_INDEXS, "1");
+    g_nbSchemaUpgradeDelegate =
+        DistributedDBNbTestTools::GetNbDelegateStatus(g_manager, status, g_dbParameter1, option);
     EXPECT_TRUE(g_manager == nullptr && g_nbSchemaUpgradeDelegate == nullptr);
     EXPECT_EQ(status, SCHEMA_MISMATCH);
 }
@@ -1327,12 +1333,12 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeField003, TestSize.Level0)
      *    schema_index and schema_skipsize 1.
      * @tc.expected: step1. create successfully.
      */
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
-    option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, SCHEMA_DEFINE_NNULL_DEFAULT,
-        SCHMEA_INDEX_WITH_ONE_JOIN_INDEX, "1");
-    KvStoreNbDelegate *delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, option);
+    option.schema = SpliceToSchema(
+        VALID_VERSION_1, VALID_MODE_2, SCHEMA_DEFINE_NNULL_DEFAULT, SCHMEA_INDEX_WITH_ONE_JOIN_INDEX, "1");
+    KvStoreNbDelegate* delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, option);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
 
     /**
@@ -1340,7 +1346,7 @@ HWTEST_F(DistributeddbNbSchemaUpgradeTest, UpgradeField003, TestSize.Level0)
      * @tc.expected: step2. insert succeed.
      */
     string stringValue1 = "a{\"field1\":\"schema\",\"field2\":{\"field3\":123,\"field4\":false,"
-        "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
+                          "\"field1\":{\"field5\":123567,\"field2\":{\"field6\":-123.456}}}}";
     Value value1(stringValue1.begin(), stringValue1.end());
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_1, value1), OK);
 

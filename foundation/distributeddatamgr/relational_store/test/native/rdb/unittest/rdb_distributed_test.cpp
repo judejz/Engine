@@ -35,12 +35,10 @@ public:
     static void SetUpTestCase();
     static void TearDownTestCase();
     void SetUp();
-    void TearDown()
-    {
-    }
+    void TearDown() {}
 
-    void InsertValue(std::shared_ptr<RdbStore> &store);
-    void CheckResultSet(std::shared_ptr<RdbStore> &store);
+    void InsertValue(std::shared_ptr<RdbStore>& store);
+    void CheckResultSet(std::shared_ptr<RdbStore>& store);
 
     static constexpr int ddmsGroupId_ = 1000;
     static const std::string DRDB_NAME;
@@ -52,7 +50,7 @@ const std::string RdbStoreDistributedTest::DRDB_PATH = "/data/test/";
 
 class TestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override
+    int OnCreate(RdbStore& store) override
     {
         std::string sql = "CREATE TABLE IF NOT EXISTS employee ("
                           "id INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -64,12 +62,12 @@ public:
         return 0;
     }
 
-    int OnOpen(RdbStore &store) override
+    int OnOpen(RdbStore& store) override
     {
         return 0;
     }
 
-    int OnUpgrade(RdbStore &store, int currentVersion, int targetVersion) override
+    int OnUpgrade(RdbStore& store, int currentVersion, int targetVersion) override
     {
         return 0;
     }
@@ -108,7 +106,7 @@ void RdbStoreDistributedTest::SetUp()
     rdbStore->ExecuteSql("DELETE FROM test");
 }
 
-void RdbStoreDistributedTest::InsertValue(std::shared_ptr<RdbStore> &store)
+void RdbStoreDistributedTest::InsertValue(std::shared_ptr<RdbStore>& store)
 {
     int64_t id;
     ValuesBucket values;
@@ -117,15 +115,15 @@ void RdbStoreDistributedTest::InsertValue(std::shared_ptr<RdbStore> &store)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);          // 18 age
     values.PutDouble("salary", 100.5); // 100.5
-    values.PutBlob("data", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("data", std::vector<uint8_t> { 1, 2, 3 });
     EXPECT_EQ(E_OK, store->Insert(id, "employee", values));
     EXPECT_EQ(1, id);
 }
 
-void RdbStoreDistributedTest::CheckResultSet(std::shared_ptr<RdbStore> &store)
+void RdbStoreDistributedTest::CheckResultSet(std::shared_ptr<RdbStore>& store)
 {
     std::shared_ptr<ResultSet> resultSet =
-        store->QuerySql("SELECT * FROM employee WHERE name = ?", std::vector<std::string>{ "zhangsan" });
+        store->QuerySql("SELECT * FROM employee WHERE name = ?", std::vector<std::string> { "zhangsan" });
     EXPECT_NE(nullptr, resultSet);
 
     int columnIndex;

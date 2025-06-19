@@ -37,14 +37,14 @@ class AudioManagerCallbackImpl : public AudioManagerCallback {
 public:
     AudioManagerCallbackImpl() {}
     ~AudioManagerCallbackImpl() {}
-    void OnInterrupt(const InterruptAction &interruptAction) override {}
+    void OnInterrupt(const InterruptAction& interruptAction) override {}
 };
 
 class AudioRingerModeCallbackTest : public AudioRingerModeCallback {
 public:
     AudioRingerModeCallbackTest() {}
     ~AudioRingerModeCallbackTest() {}
-    void OnRingerModeUpdated(const AudioRingerMode &ringerMode) override {};
+    void OnRingerModeUpdated(const AudioRingerMode& ringerMode) override {};
 };
 } // namespace AudioStandard
 } // namespace OHOS

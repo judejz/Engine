@@ -53,9 +53,7 @@ enum ExtraInfo {
 };
 
 struct Message {
-    enum Type {
-        UnLoadOEMCertifaicateService
-    };
+    enum Type { UnLoadOEMCertifaicateService };
     Type type;
     std::string name;
     ExtraInfo extraInfo;
@@ -65,9 +63,9 @@ struct Message {
 #define OEM_CERTIFICATE_PATH "/system/lib64/oem_certificate_service/"
 #define PLUGIN_LAZYLOAD_CONFIG_PATH "/etc/drm/drm_plugin_lazyloding.cfg"
 
-typedef void (*MediaKeySystemCallBack)(std::string &, ExtraInfo);
-typedef int32_t (*QueryMediaKeySystemNameFuncType)(std::string &);
-typedef int32_t (*SetMediaKeySystemFuncType)(sptr<OHOS::HDI::Drm::V1_0::IMediaKeySystem> &);
+typedef void (*MediaKeySystemCallBack)(std::string&, ExtraInfo);
+typedef int32_t (*QueryMediaKeySystemNameFuncType)(std::string&);
+typedef int32_t (*SetMediaKeySystemFuncType)(sptr<OHOS::HDI::Drm::V1_0::IMediaKeySystem>&);
 typedef bool (*IsProvisionRequiredFuncType)();
 typedef int32_t (*ThreadExitNotifyFuncType)(MediaKeySystemCallBack);
 typedef int32_t (*StartThreadFuncType)();
@@ -78,68 +76,69 @@ public:
     class StatusCallback {
     public:
         virtual ~StatusCallback() = default;
-        virtual void OnDrmPluginDied(std::string &name) = 0;
+        virtual void OnDrmPluginDied(std::string& name) = 0;
     };
     class DrmHostDeathRecipient : public IRemoteObject::DeathRecipient {
     public:
-        explicit DrmHostDeathRecipient(const sptr<DrmHostManager>& drmHostManager,
-            std::string &name);
+        explicit DrmHostDeathRecipient(const sptr<DrmHostManager>& drmHostManager, std::string& name);
         virtual ~DrmHostDeathRecipient();
-        void OnRemoteDied(const wptr<IRemoteObject> &remote) override;
+        void OnRemoteDied(const wptr<IRemoteObject>& remote) override;
+
     private:
         wptr<DrmHostManager> drmHostManager_;
         std::string name_;
     };
 
-    explicit DrmHostManager(StatusCallback *statusCallback);
+    explicit DrmHostManager(StatusCallback* statusCallback);
     ~DrmHostManager() override;
 
     int32_t Init(void);
     void DeInit(void);
-    void OnReceive(const HDI::ServiceManager::V1_0::ServiceStatus &status) override;
-    int32_t IsMediaKeySystemSupported(std::string &name, bool *isSurpported);
-    int32_t IsMediaKeySystemSupported(std::string &name, std::string &mimeType, bool *isSurpported);
-    int32_t IsMediaKeySystemSupported(std::string &name, std::string &mimeType, int32_t securityLevel,
-        bool *isSurpported);
-    int32_t CreateMediaKeySystem(std::string &name, sptr<IMediaKeySystem> &hdiMediaKeySystem);
-    int32_t GetMediaKeySystems(std::map<std::string, std::string> &mediaKeySystemDescription);
-    int32_t GetMediaKeySystemUuid(std::string &name, std::string &uuid);
-    void ReleaseMediaKeySystem(sptr<IMediaKeySystem> &hdiMediaKeySystem);
-    void ClearDeathService(std::string &name);
-    void OnDrmPluginDied(std::string &name);
+    void OnReceive(const HDI::ServiceManager::V1_0::ServiceStatus& status) override;
+    int32_t IsMediaKeySystemSupported(std::string& name, bool* isSurpported);
+    int32_t IsMediaKeySystemSupported(std::string& name, std::string& mimeType, bool* isSurpported);
+    int32_t IsMediaKeySystemSupported(
+        std::string& name, std::string& mimeType, int32_t securityLevel, bool* isSurpported);
+    int32_t CreateMediaKeySystem(std::string& name, sptr<IMediaKeySystem>& hdiMediaKeySystem);
+    int32_t GetMediaKeySystems(std::map<std::string, std::string>& mediaKeySystemDescription);
+    int32_t GetMediaKeySystemUuid(std::string& name, std::string& uuid);
+    void ReleaseMediaKeySystem(sptr<IMediaKeySystem>& hdiMediaKeySystem);
+    void ClearDeathService(std::string& name);
+    void OnDrmPluginDied(std::string& name);
+
 private:
-    static void UnLoadOEMCertifaicateService(std::string &name, ExtraInfo info);
+    static void UnLoadOEMCertifaicateService(std::string& name, ExtraInfo info);
     int32_t InitGetMediaKeySystems();
     void StopServiceThread();
     void DelayedLazyUnLoad();
     void ProcessMessage();
     void ServiceThreadMain();
-    void GetOemLibraryPath(std::vector<std::string> &libsToLoad);
+    void GetOemLibraryPath(std::vector<std::string>& libsToLoad);
     void OemCertificateManager();
-    int32_t ProcessLazyLoadInfomation(std::string &name, sptr<IMediaKeySystemFactory> &drmHostServieProxy);
-    int32_t ProcessLazyLoadPlugin(std::string &name, std::vector<std::string> &serviceName,
-        sptr<IDeviceManager> &deviceMgr, sptr<IServiceManager> &servmgr);
-    int32_t GetServices(std::string &name, bool *isSurpported, sptr<IMediaKeySystemFactory> &drmHostServieProxys);
-    void ReleaseHandleAndKeySystemMap(void *handle);
+    int32_t ProcessLazyLoadInfomation(std::string& name, sptr<IMediaKeySystemFactory>& drmHostServieProxy);
+    int32_t ProcessLazyLoadPlugin(std::string& name, std::vector<std::string>& serviceName,
+        sptr<IDeviceManager>& deviceMgr, sptr<IServiceManager>& servmgr);
+    int32_t GetServices(std::string& name, bool* isSurpported, sptr<IMediaKeySystemFactory>& drmHostServieProxys);
+    void ReleaseHandleAndKeySystemMap(void* handle);
     std::string StringTrim(const std::string& str);
-    int32_t LazyLoadPlugin(std::string &name, std::vector<std::string> &serviceName,
-    sptr<IDeviceManager> &deviceMgr, sptr<IServiceManager> &servmgr);
+    int32_t LazyLoadPlugin(std::string& name, std::vector<std::string>& serviceName, sptr<IDeviceManager>& deviceMgr,
+        sptr<IServiceManager>& servmgr);
     void parseLazyLoadService(std::ifstream& file, std::map<std::string, std::string>& lazyLoadPluginInfoMap);
     int32_t LoadPluginInfo(const std::string& filePath);
     void ReleaseSevices(sptr<IMediaKeySystemFactory> drmHostServieProxy);
     void UnloadAllServices();
 
-    StatusCallback *statusCallback_;
-    std::map<void *, sptr<IMediaKeySystem>> handleAndKeySystemMap;
+    StatusCallback* statusCallback_;
+    std::map<void*, sptr<IMediaKeySystem>> handleAndKeySystemMap;
     std::thread serviceThread;
     std::thread messageQueueThread;
     bool serviceThreadRunning = false;
-    std::vector<void *> loadedLibs;
+    std::vector<void*> loadedLibs;
     std::recursive_mutex drmHostMapMutex;
     static std::mutex queueMutex;
     static std::queue<Message> messageQueue;
     static std::condition_variable cv;
-    std::map<std::string, void *> pluginNameAndHandleMap;
+    std::map<std::string, void*> pluginNameAndHandleMap;
     std::map<std::string, std::string> lazyLoadPluginInfoMap;
     std::map<std::string, int32_t> lazyLoadPluginCountMap;
     std::map<std::string, int32_t> lazyLoadPluginTimeoutMap;
@@ -148,7 +147,7 @@ private:
     std::map<sptr<IMediaKeySystemFactory>, std::string> hdiMediaKeySystemFactoryAndPluginNameMap;
     std::map<sptr<IMediaKeySystemFactory>, sptr<DrmHostDeathRecipient>> drmHostDeathRecipientMap;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // OHOS_DRM_DRM_HOST_MANAGER_H

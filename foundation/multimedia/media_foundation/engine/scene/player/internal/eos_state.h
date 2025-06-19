@@ -31,30 +31,30 @@ public:
         MEDIA_LOG_I("play in eos state.");
         auto ret = executor_.DoSeek(0, Plugin::SeekMode::SEEK_PREVIOUS_SYNC, false);
         if (ret == ErrorCode::SUCCESS) {
-            return {ErrorCode::SUCCESS, Action::TRANS_TO_PLAYING};
+            return { ErrorCode::SUCCESS, Action::TRANS_TO_PLAYING };
         } else {
             MEDIA_LOG_W("seek error in eos state when asked to play");
-            return {ret, Action::ACTION_BUTT};
+            return { ret, Action::ACTION_BUTT };
         }
     }
 
     std::tuple<ErrorCode, Action> Seek(const Plugin::Any& param) override
     {
         MEDIA_LOG_I("seek in eos is useless");
-        return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+        return { ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT };
     }
 
     std::tuple<ErrorCode, Action> Enter(Intent intent) override
     {
         MEDIA_LOG_I("eos state entered");
         auto ret = executor_.DoPause();
-        return {ret, Action::ACTION_BUTT};
+        return { ret, Action::ACTION_BUTT };
     }
 
     std::tuple<ErrorCode, Action> Stop() override
     {
         MEDIA_LOG_I("stop eos state");
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_STOPPED};
+        return { ErrorCode::SUCCESS, Action::TRANS_TO_STOPPED };
     }
 };
 } // namespace Media

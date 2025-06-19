@@ -61,7 +61,7 @@ void TextPickerPattern::OnAttachToFrameNode()
 void TextPickerPattern::SetLayoutDirection(TextDirection textDirection)
 {
     auto textPickerNode = GetHost();
-    std::function<void (decltype(textPickerNode))> updateDirectionFunc = [&](decltype(textPickerNode) node) {
+    std::function<void(decltype(textPickerNode))> updateDirectionFunc = [&](decltype(textPickerNode) node) {
         CHECK_NULL_VOID(node);
         auto updateProperty = node->GetLayoutProperty();
         updateProperty->UpdateLayoutDirection(textDirection);
@@ -205,9 +205,8 @@ void TextPickerPattern::SetButtonIdeaSize()
         if (resizeFlag_) {
             buttonHeight = resizePickerItemHeight_ - PRESS_INTERVAL.ConvertToPx() * RATE;
         }
-        buttonLayoutProperty->
-            UpdateUserDefinedIdealSize(CalcSize(CalcLength(width - PRESS_INTERVAL.ConvertToPx() * RATE),
-                CalcLength(buttonHeight)));
+        buttonLayoutProperty->UpdateUserDefinedIdealSize(
+            CalcSize(CalcLength(width - PRESS_INTERVAL.ConvertToPx() * RATE), CalcLength(buttonHeight)));
         auto buttonConfirmRenderContext = buttonNode->GetRenderContext();
         CHECK_NULL_VOID(buttonConfirmRenderContext);
         auto blendNode = DynamicCast<FrameNode>(stackNode->GetLastChild());
@@ -243,8 +242,8 @@ void TextPickerPattern::OnModifyDone()
     FlushOptions();
     CalculateHeight();
     if (cascadeOptions_.size() > 0) {
-        SetChangeCallback([weak = WeakClaim(this)](const RefPtr<FrameNode>& tag,
-            bool add, uint32_t index, bool notify) {
+        SetChangeCallback(
+            [weak = WeakClaim(this)](const RefPtr<FrameNode>& tag, bool add, uint32_t index, bool notify) {
                 auto refPtr = weak.Upgrade();
                 CHECK_NULL_VOID(refPtr);
                 refPtr->HandleColumnChange(tag, add, index, notify);
@@ -362,7 +361,8 @@ void TextPickerPattern::OnColumnsBuildingCascade()
         CHECK_NULL_VOID(textPickerColumnPattern);
         if (cascadeOptions_.size() > index) {
             selectedIndex_ = selecteds_.size() <= index || cascadeOptions_[index].rangeResult.empty()
-                                 ? 0 : selecteds_[index] % cascadeOptions_[index].rangeResult.size();
+                                 ? 0
+                                 : selecteds_[index] % cascadeOptions_[index].rangeResult.size();
             textPickerColumnPattern->SetCurrentIndex(
                 isNeedUpdateSelectedIndex_ ? selectedIndex_ : textPickerColumnPattern->GetCurrentIndex());
             std::vector<NG::RangeContent> rangeContents;
@@ -388,7 +388,8 @@ void TextPickerPattern::OnColumnsBuildingUnCascade()
         CHECK_NULL_VOID(textPickerColumnPattern);
         if (cascadeOptions_.size() > it.first) {
             selectedIndex_ = selecteds_.size() <= it.first || cascadeOptions_[it.first].rangeResult.empty()
-                                 ? 0 : selecteds_[it.first] % cascadeOptions_[it.first].rangeResult.size();
+                                 ? 0
+                                 : selecteds_[it.first] % cascadeOptions_[it.first].rangeResult.size();
             textPickerColumnPattern->SetCurrentIndex(
                 isNeedUpdateSelectedIndex_ ? selectedIndex_ : textPickerColumnPattern->GetCurrentIndex());
             std::vector<NG::RangeContent> rangeContents;
@@ -549,8 +550,8 @@ void TextPickerPattern::SetFocusCornerRadius(RoundRect& paintRect)
         static_cast<RSScalar>(PRESS_RADIUS.ConvertToPx()));
 }
 
-RectF TextPickerPattern::CalculatePaintRect(int32_t currentFocusIndex,
-    float centerX, float centerY, float piantRectWidth, float piantRectHeight, float columnWidth)
+RectF TextPickerPattern::CalculatePaintRect(int32_t currentFocusIndex, float centerX, float centerY,
+    float piantRectWidth, float piantRectHeight, float columnWidth)
 {
     if (!GetIsShowInDialog()) {
         piantRectHeight = piantRectHeight - OFFSET_LENGTH.ConvertToPx();
@@ -610,8 +611,8 @@ void TextPickerPattern::GetInnerFocusPaintRect(RoundRect& paintRect)
     auto centerY = (frameSize.Height() - dividerSpacing) / RATE + PRESS_INTERVAL.ConvertToPx();
     float piantRectWidth = (dividerSpacing - PRESS_INTERVAL.ConvertToPx()) * RATE;
     float piantRectHeight = dividerSpacing - PRESS_INTERVAL.ConvertToPx() * RATE;
-    auto focusPaintRect = CalculatePaintRect(currentFocusIndex,
-        centerX, centerY, piantRectWidth, piantRectHeight, columnWidth);
+    auto focusPaintRect =
+        CalculatePaintRect(currentFocusIndex, centerX, centerY, piantRectWidth, piantRectHeight, columnWidth);
     paintRect.SetRect(focusPaintRect);
     SetFocusCornerRadius(paintRect);
 }
@@ -680,8 +681,8 @@ size_t TextPickerPattern::ProcessCascadeOptionDepth(const NG::TextCascadePickerO
     return depth;
 }
 
-bool TextPickerPattern::ChangeCurrentOptionValue(NG::TextCascadePickerOptions& option,
-    uint32_t value, uint32_t curColumn, uint32_t replaceColumn)
+bool TextPickerPattern::ChangeCurrentOptionValue(
+    NG::TextCascadePickerOptions& option, uint32_t value, uint32_t curColumn, uint32_t replaceColumn)
 {
     if (curColumn >= replaceColumn) {
         selecteds_[curColumn] = value;
@@ -702,8 +703,7 @@ bool TextPickerPattern::ChangeCurrentOptionValue(NG::TextCascadePickerOptions& o
     return false;
 }
 
-void TextPickerPattern::ProcessCascadeOptionsValues(const std::vector<std::string>& rangeResultValue,
-    uint32_t index)
+void TextPickerPattern::ProcessCascadeOptionsValues(const std::vector<std::string>& rangeResultValue, uint32_t index)
 {
     auto valueIterator = std::find(rangeResultValue.begin(), rangeResultValue.end(), values_[index]);
     if (valueIterator != rangeResultValue.end()) {
@@ -733,8 +733,7 @@ void TextPickerPattern::ProcessCascadeOptions(const std::vector<NG::TextCascadeP
     }
     option.rangeResult = rangeResultValue;
     for (size_t i = 0; i < options.size(); i++) {
-        if (index < selecteds_.size() &&
-            ((selecteds_[index] != 0 && !isHasSelectAttr_) || isHasSelectAttr_)) {
+        if (index < selecteds_.size() && ((selecteds_[index] != 0 && !isHasSelectAttr_) || isHasSelectAttr_)) {
             if (selecteds_[index] < 0 && selecteds_[index] > options.size()) {
                 selecteds_[index] = 0;
             }
@@ -766,8 +765,7 @@ void TextPickerPattern::SupplementOption(const std::vector<NG::TextCascadePicker
     }
 }
 
-void TextPickerPattern::HandleColumnChange(const RefPtr<FrameNode>& tag, bool isAdd,
-    uint32_t index, bool needNotify)
+void TextPickerPattern::HandleColumnChange(const RefPtr<FrameNode>& tag, bool isAdd, uint32_t index, bool needNotify)
 {
     if (isCascade_) {
         auto frameNodes = GetColumnNodes();
@@ -792,8 +790,9 @@ void TextPickerPattern::HandleColumnChange(const RefPtr<FrameNode>& tag, bool is
             auto textPickerColumnPattern = patternNode->GetPattern<TextPickerColumnPattern>();
             CHECK_NULL_VOID(textPickerColumnPattern);
             if (patterIndex < reOptions.size()) {
-                auto currentSelectedIndex = reOptions[patterIndex].rangeResult.empty() ? 0 :
-                             selecteds_[patterIndex] % reOptions[patterIndex].rangeResult.size();
+                auto currentSelectedIndex = reOptions[patterIndex].rangeResult.empty()
+                                                ? 0
+                                                : selecteds_[patterIndex] % reOptions[patterIndex].rangeResult.size();
                 std::vector<NG::RangeContent> rangeContents;
                 SupplementOption(reOptions, rangeContents, patterIndex);
                 textPickerColumnPattern->SetCurrentIndex(currentSelectedIndex);
@@ -878,8 +877,8 @@ bool TextPickerPattern::HandleDirectionKey(KeyCode code)
     return ParseDirectionKey(textPickerColumnPattern, code, static_cast<int32_t>(childSize));
 }
 
-std::string TextPickerPattern::GetSelectedObjectMulti(const std::vector<std::string>& values,
-    const std::vector<uint32_t>& indexs, int32_t status) const
+std::string TextPickerPattern::GetSelectedObjectMulti(
+    const std::vector<std::string>& values, const std::vector<uint32_t>& indexs, int32_t status) const
 {
     std::string result = "";
     result = std::string("{\"value\":") + "[";
@@ -941,9 +940,8 @@ std::string TextPickerPattern::GetSelectedObject(bool isColumnChange, int32_t st
             return GetSelectedObjectMulti(values, indexs, status);
         }
     } else {
-        return std::string("{\"newValue\":") + "\"" +
-                values[0] + "\"" + ",\"newSelected\":" + std::to_string(indexs[0]) +
-               ",\"status\":" + std::to_string(status) + "}";
+        return std::string("{\"newValue\":") + "\"" + values[0] + "\"" +
+               ",\"newSelected\":" + std::to_string(indexs[0]) + ",\"status\":" + std::to_string(status) + "}";
     }
 }
 
@@ -987,8 +985,7 @@ std::string TextPickerPattern::GetRangeStr() const
     return "";
 }
 
-std::string TextPickerPattern::GetOptionsCascadeStr(
-    const std::vector<NG::TextCascadePickerOptions>& options) const
+std::string TextPickerPattern::GetOptionsCascadeStr(const std::vector<NG::TextCascadePickerOptions>& options) const
 {
     std::string result = "[";
     for (uint32_t i = 0; i < options.size(); i++) {

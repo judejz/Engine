@@ -44,7 +44,7 @@ void AVBufferInnerUnitTest::SetUp(void)
 {
     std::cout << "[SetUp]: SetUp!!!";
     meta_ = std::make_shared<Meta>();
-    const ::testing::TestInfo *testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
+    const ::testing::TestInfo* testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
     std::string testName = testInfo_->name();
     std::cout << testName << std::endl;
     parcel_ = nullptr;
@@ -64,7 +64,7 @@ void AVBufferInnerUnitTest::TearDown(void)
     buffer_ = nullptr;
     meta_ = nullptr;
     parcel_ = nullptr;
-    for (auto &buffer : dmaBufferLst_) {
+    for (auto& buffer : dmaBufferLst_) {
         DmabufHeapBufferFree(&buffer);
     }
     std::vector<DmabufHeapBuffer> tmp;
@@ -75,7 +75,7 @@ void AVBufferInnerUnitTest::TearDown(void)
 void AVBufferInnerUnitTest::CreateLocalHardwareMem()
 {
     // create loacal
-    DmabufHeapBuffer dmaBuffer = {.size = capacity_, .heapFlags = 0};
+    DmabufHeapBuffer dmaBuffer = { .size = capacity_, .heapFlags = 0 };
     int32_t dmaHeapFd = HardwareHeapFactory::GetInstance().GetHardwareHeapFd();
     DmabufHeapBufferAlloc(dmaHeapFd, &dmaBuffer);
     dmaBufferLst_.push_back(dmaBuffer);
@@ -90,7 +90,7 @@ void AVBufferInnerUnitTest::CreateLocalHardwareMem()
 void AVBufferInnerUnitTest::CreateLocalHardwareMemSecure()
 {
     // create loacal
-    DmabufHeapBuffer dmaBuffer = {.size = capacity_, .heapFlags = 0};
+    DmabufHeapBuffer dmaBuffer = { .size = capacity_, .heapFlags = 0 };
     int32_t dmaHeapFd = HardwareHeapFactory::GetInstance().GetHardwareHeapFd();
     DmabufHeapBufferAlloc(dmaHeapFd, &dmaBuffer);
     dmaBufferLst_.push_back(dmaBuffer);
@@ -105,7 +105,7 @@ void AVBufferInnerUnitTest::CreateLocalHardwareMemSecure()
 void AVBufferInnerUnitTest::CreateLocalHardwareMemByConfig()
 {
     // create loacal
-    DmabufHeapBuffer dmaBuffer = {.size = capacity_, .heapFlags = 0};
+    DmabufHeapBuffer dmaBuffer = { .size = capacity_, .heapFlags = 0 };
     int32_t dmaHeapFd = HardwareHeapFactory::GetInstance().GetHardwareHeapFd();
     DmabufHeapBufferAlloc(dmaHeapFd, &dmaBuffer);
     dmaBufferLst_.push_back(dmaBuffer);
@@ -388,12 +388,12 @@ void AVBufferInnerUnitTest::CheckMemTrans()
     remoteBuffer_->memory_->SetSize(pos);
     EXPECT_EQ(remoteBuffer_->memory_->Write(inputBuffer_.data() + pos, length, -1), length);
     EXPECT_EQ(remoteBuffer_->memory_->Read(outputBuffer_.data(), capacity_, 0), capacity_);
-    uint8_t *addr = remoteBuffer_->memory_->GetAddr();
+    uint8_t* addr = remoteBuffer_->memory_->GetAddr();
     ASSERT_NE(addr, nullptr);
     EXPECT_EQ(remoteBuffer_->memory_->GetSize(), capacity_);
     EXPECT_EQ(memcmp(inputBuffer_.data(), outputBuffer_.data(), capacity_), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr), inputBuffer_.data(), capacity_), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr), outputBuffer_.data(), capacity_), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr), inputBuffer_.data(), capacity_), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr), outputBuffer_.data(), capacity_), 0);
     if (parcel_ != nullptr) {
         GetRemoteBuffer();
         ASSERT_EQ(remoteBuffer_->GetUniqueId(), buffer_->GetUniqueId());
@@ -403,8 +403,8 @@ void AVBufferInnerUnitTest::CheckMemTrans()
     addr = buffer_->memory_->GetAddr();
     EXPECT_EQ(buffer_->memory_->Read(outputBuffer_.data(), capacity_, 0), capacity_);
     EXPECT_EQ(memcmp(inputBuffer_.data(), outputBuffer_.data(), capacity_), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr), inputBuffer_.data(), capacity_), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr), outputBuffer_.data(), capacity_), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr), inputBuffer_.data(), capacity_), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr), outputBuffer_.data(), capacity_), 0);
 }
 
 void AVBufferInnerUnitTest::CheckMemTransPos(int32_t pos)
@@ -414,12 +414,12 @@ void AVBufferInnerUnitTest::CheckMemTransPos(int32_t pos)
     int32_t length = capacity_ - pos;
     EXPECT_EQ(remoteBuffer_->memory_->Write(inputBuffer_.data() + pos, length, pos), length);
     EXPECT_EQ(remoteBuffer_->memory_->Read(outputBuffer_.data() + pos, length, pos), length);
-    uint8_t *addr = remoteBuffer_->memory_->GetAddr();
+    uint8_t* addr = remoteBuffer_->memory_->GetAddr();
     ASSERT_NE(addr, nullptr);
     EXPECT_EQ(remoteBuffer_->memory_->GetSize(), capacity_);
     EXPECT_EQ(memcmp(inputBuffer_.data() + pos, outputBuffer_.data() + pos, length), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr + pos), inputBuffer_.data() + pos, length), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr + pos), outputBuffer_.data() + pos, length), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr + pos), inputBuffer_.data() + pos, length), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr + pos), outputBuffer_.data() + pos, length), 0);
     if (parcel_ != nullptr) {
         GetRemoteBuffer();
         ASSERT_EQ(remoteBuffer_->GetUniqueId(), buffer_->GetUniqueId());
@@ -429,8 +429,8 @@ void AVBufferInnerUnitTest::CheckMemTransPos(int32_t pos)
     addr = buffer_->memory_->GetAddr();
     EXPECT_EQ(buffer_->memory_->Read(outputBuffer_.data() + pos, length, pos), length);
     EXPECT_EQ(memcmp(inputBuffer_.data() + pos, outputBuffer_.data() + pos, length), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr + pos), inputBuffer_.data() + pos, length), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr + pos), outputBuffer_.data() + pos, length), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr + pos), inputBuffer_.data() + pos, length), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr + pos), outputBuffer_.data() + pos, length), 0);
 }
 
 void AVBufferInnerUnitTest::CheckMemTransOutOfRange(int32_t pos)
@@ -440,12 +440,12 @@ void AVBufferInnerUnitTest::CheckMemTransOutOfRange(int32_t pos)
     int32_t length = capacity_ - pos;
     EXPECT_EQ(remoteBuffer_->memory_->Write(inputBuffer_.data() + pos, length + 1, pos), length);
     EXPECT_EQ(remoteBuffer_->memory_->Read(outputBuffer_.data() + pos, length + 1, pos), length);
-    uint8_t *addr = remoteBuffer_->memory_->GetAddr();
+    uint8_t* addr = remoteBuffer_->memory_->GetAddr();
     ASSERT_NE(addr, nullptr);
     EXPECT_EQ(remoteBuffer_->memory_->GetSize(), capacity_);
     EXPECT_EQ(memcmp(inputBuffer_.data() + pos, outputBuffer_.data() + pos, length), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr + pos), inputBuffer_.data() + pos, length), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr + pos), outputBuffer_.data() + pos, length), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr + pos), inputBuffer_.data() + pos, length), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr + pos), outputBuffer_.data() + pos, length), 0);
     if (parcel_ != nullptr) {
         GetRemoteBuffer();
         ASSERT_EQ(remoteBuffer_->GetUniqueId(), buffer_->GetUniqueId());
@@ -455,8 +455,8 @@ void AVBufferInnerUnitTest::CheckMemTransOutOfRange(int32_t pos)
     addr = buffer_->memory_->GetAddr();
     EXPECT_EQ(buffer_->memory_->Read(outputBuffer_.data() + pos, length + 1, pos), length);
     EXPECT_EQ(memcmp(inputBuffer_.data() + pos, outputBuffer_.data() + pos, length), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr + pos), inputBuffer_.data() + pos, length), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr + pos), outputBuffer_.data() + pos, length), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr + pos), inputBuffer_.data() + pos, length), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr + pos), outputBuffer_.data() + pos, length), 0);
 }
 
 void AVBufferInnerUnitTest::CheckDataSize()
@@ -485,11 +485,11 @@ void AVBufferInnerUnitTest::CheckDataSize()
 HardwareHeapFactory::HardwareHeapFactory()
 {
     std::string rootDir = "/dev/dma_heap/";
-    DIR *dir = opendir(rootDir.c_str());
+    DIR* dir = opendir(rootDir.c_str());
     if (dir == nullptr) {
         return;
     }
-    struct dirent *ptr;
+    struct dirent* ptr;
     std::string heapName = "";
     while ((ptr = readdir(dir)) != nullptr) {
         std::string fileName = ptr->d_name;
@@ -508,7 +508,7 @@ HardwareHeapFactory::~HardwareHeapFactory()
     DmabufHeapClose(dmaHeapFd_);
 }
 
-HardwareHeapFactory &HardwareHeapFactory::GetInstance()
+HardwareHeapFactory& HardwareHeapFactory::GetInstance()
 {
     static HardwareHeapFactory hwHeapInstance;
     return hwHeapInstance;
@@ -526,7 +526,7 @@ void AVBufferFrameworkUnitTest::TearDownTestCase(void) {}
 void AVBufferFrameworkUnitTest::SetUp(void)
 {
     std::cout << "[SetUp]: SetUp!!!" << std::endl;
-    const ::testing::TestInfo *testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
+    const ::testing::TestInfo* testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
     std::string testName = testInfo_->name();
     std::cout << testName << std::endl;
 

@@ -80,4 +80,4 @@ enum MediaMonitorErr : int32_t {
 } // namespace MediaMonitor
 } // namespace Media
 } // namespace OHOS
-#endif  // MONITOR_ERRORS_H
+#endif // MONITOR_ERRORS_H

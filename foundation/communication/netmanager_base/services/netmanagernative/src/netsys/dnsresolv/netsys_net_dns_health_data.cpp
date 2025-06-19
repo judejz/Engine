@@ -19,7 +19,7 @@
 namespace OHOS {
 namespace NetsysNative {
 
-bool NetDnsHealthReport::Marshalling(Parcel &parcel) const
+bool NetDnsHealthReport::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint32(netid_)) {
         return false;
@@ -42,8 +42,7 @@ bool NetDnsHealthReport::Marshalling(Parcel &parcel) const
     return true;
 }
 
-
-bool NetDnsHealthReport::Unmarshalling(Parcel &parcel, NetDnsHealthReport &healthReport)
+bool NetDnsHealthReport::Unmarshalling(Parcel& parcel, NetDnsHealthReport& healthReport)
 {
     if (!parcel.ReadUint32(healthReport.netid_) || !parcel.ReadUint32(healthReport.uid_) ||
         !parcel.ReadUint32(healthReport.appid_)) {

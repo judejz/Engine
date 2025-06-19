@@ -273,9 +273,7 @@ void ContainerModalPattern::InitContainerEvent()
                     floatingContext->OnTransformTranslateUpdate(
                         { 0.0f, static_cast<float>(-titlePopupDistance), 0.0f });
                 },
-                [floatingLayoutProperty]() {
-                    floatingLayoutProperty->UpdateVisibility(VisibleType::GONE);
-                });
+                [floatingLayoutProperty]() { floatingLayoutProperty->UpdateVisibility(VisibleType::GONE); });
         }
     });
 }
@@ -383,13 +381,11 @@ void ContainerModalPattern::ChangeControlButtons(bool isFocus)
     // update minimize button
     auto minimizeButton =
         AceType::DynamicCast<FrameNode>(GetTitleItemByIndex(controlButtonsNode, MINIMIZE_BUTTON_INDEX));
-    ChangeTitleButtonIcon(minimizeButton,
-        InternalResource::ResourceId::IC_WINDOW_MIN, isFocus, false);
+    ChangeTitleButtonIcon(minimizeButton, InternalResource::ResourceId::IC_WINDOW_MIN, isFocus, false);
 
     // update close button
     auto closeButton = AceType::DynamicCast<FrameNode>(GetTitleItemByIndex(controlButtonsNode, CLOSE_BUTTON_INDEX));
-    ChangeTitleButtonIcon(closeButton,
-        InternalResource::ResourceId::IC_WINDOW_CLOSE, isFocus, true);
+    ChangeTitleButtonIcon(closeButton, InternalResource::ResourceId::IC_WINDOW_CLOSE, isFocus, true);
 }
 
 void ContainerModalPattern::ChangeFloatingTitle(bool isFocus)
@@ -415,7 +411,7 @@ void ContainerModalPattern::ChangeTitleButtonIcon(
     ImageSourceInfo imageSourceInfo;
     imageSourceInfo.SetResourceId(icon);
     colorType = isFocus ? ControlBtnColorType::NORMAL_FILL : ControlBtnColorType::UNFOCUS_FILL;
-    color = theme->GetControlBtnColor(isCloseBtn,  colorType);
+    color = theme->GetControlBtnColor(isCloseBtn, colorType);
     imageSourceInfo.SetFillColor(color);
     auto imageLayoutProperty = buttonIcon->GetLayoutProperty<ImageLayoutProperty>();
     imageLayoutProperty->UpdateImageSourceInfo(imageSourceInfo);
@@ -483,8 +479,8 @@ void ContainerModalPattern::SetTitleButtonHide(
     maximizeButton->GetLayoutProperty()->UpdateVisibility(hideMaximize ? VisibleType::GONE : VisibleType::VISIBLE);
     maximizeButton->MarkDirtyNode();
 
-    auto minimizeButton = AceType::DynamicCast<FrameNode>(
-        GetTitleItemByIndex(controlButtonsNode, MINIMIZE_BUTTON_INDEX));
+    auto minimizeButton =
+        AceType::DynamicCast<FrameNode>(GetTitleItemByIndex(controlButtonsNode, MINIMIZE_BUTTON_INDEX));
     CHECK_NULL_VOID(minimizeButton);
     minimizeButton->GetLayoutProperty()->UpdateVisibility(hideMinimize ? VisibleType::GONE : VisibleType::VISIBLE);
     minimizeButton->MarkDirtyNode();
@@ -742,7 +738,7 @@ void ContainerModalPattern::InitTitleRowLayoutProperty(RefPtr<FrameNode> titleRo
     titleRowProperty->UpdateCrossAxisAlign(FlexAlign::CENTER);
     auto isRtl = AceApplicationInfo::GetInstance().IsRightToLeft();
     PaddingProperty padding;
-    auto sidePadding = isRtl ? &padding.left : & padding.right;
+    auto sidePadding = isRtl ? &padding.left : &padding.right;
     *sidePadding = GetControlButtonRowWidth();
     titleRowProperty->UpdatePadding(padding);
 }

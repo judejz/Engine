@@ -56,32 +56,32 @@ enum class AudioPolicyClientCode {
 class IAudioPolicyClient : public IRemoteBroker {
 public:
     virtual void OnVolumeKeyEvent(VolumeEvent volumeEvent) = 0;
-    virtual void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList) = 0;
-    virtual void OnAudioFocusRequested(const AudioInterrupt &requestFocus) = 0;
-    virtual void OnAudioFocusAbandoned(const AudioInterrupt &abandonFocus) = 0;
-    virtual void OnDeviceChange(const DeviceChangeAction &deviceChangeAction) =0;
-    virtual void OnRingerModeUpdated(const AudioRingerMode &ringerMode) = 0;
-    virtual void OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent) = 0;
-    virtual void OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) = 0;
-    virtual void OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) = 0;
+    virtual void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList) = 0;
+    virtual void OnAudioFocusRequested(const AudioInterrupt& requestFocus) = 0;
+    virtual void OnAudioFocusAbandoned(const AudioInterrupt& abandonFocus) = 0;
+    virtual void OnDeviceChange(const DeviceChangeAction& deviceChangeAction) = 0;
+    virtual void OnRingerModeUpdated(const AudioRingerMode& ringerMode) = 0;
+    virtual void OnMicStateUpdated(const MicStateChangeEvent& micStateChangeEvent) = 0;
+    virtual void OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc) = 0;
+    virtual void OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc) = 0;
     virtual void OnRendererStateChange(
-        std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) = 0;
+        std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos) = 0;
     virtual void OnCapturerStateChange(
-        std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) = 0;
-    virtual void OnRendererDeviceChange(const uint32_t sessionId,
-        const DeviceInfo &deviceInfo, const AudioStreamDeviceChangeReasonExt reason) = 0;
-    virtual void OnRecreateRendererStreamEvent(const uint32_t sessionId, const int32_t streamFlag,
-        const AudioStreamDeviceChangeReasonExt reason) = 0;
-    virtual void OnRecreateCapturerStreamEvent(const uint32_t sessionId, const int32_t streamFlag,
-        const AudioStreamDeviceChangeReasonExt reason) = 0;
-    virtual void OnHeadTrackingDeviceChange(const std::unordered_map<std::string, bool> &changeInfo) = 0;
-    virtual void OnSpatializationEnabledChange(const bool &enabled) = 0;
-    virtual void OnSpatializationEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor,
-        const bool &enabled) = 0;
-    virtual void OnHeadTrackingEnabledChange(const bool &enabled) = 0;
-    virtual void OnHeadTrackingEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor,
-        const bool &enabled) = 0;
-    virtual void OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent) = 0;
+        std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos) = 0;
+    virtual void OnRendererDeviceChange(
+        const uint32_t sessionId, const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReasonExt reason) = 0;
+    virtual void OnRecreateRendererStreamEvent(
+        const uint32_t sessionId, const int32_t streamFlag, const AudioStreamDeviceChangeReasonExt reason) = 0;
+    virtual void OnRecreateCapturerStreamEvent(
+        const uint32_t sessionId, const int32_t streamFlag, const AudioStreamDeviceChangeReasonExt reason) = 0;
+    virtual void OnHeadTrackingDeviceChange(const std::unordered_map<std::string, bool>& changeInfo) = 0;
+    virtual void OnSpatializationEnabledChange(const bool& enabled) = 0;
+    virtual void OnSpatializationEnabledChangeForAnyDevice(
+        const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled) = 0;
+    virtual void OnHeadTrackingEnabledChange(const bool& enabled) = 0;
+    virtual void OnHeadTrackingEnabledChangeForAnyDevice(
+        const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled) = 0;
+    virtual void OnAudioSessionDeactive(const AudioSessionDeactiveEvent& deactiveEvent) = 0;
 
     bool hasBTPermission_ = true;
     bool hasSystemPermission_ = true;

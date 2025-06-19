@@ -28,12 +28,12 @@ class JSCanvasRenderer;
 
 #define DELETE_RETURN_NULL(var) \
     do {                        \
-        if ((var)) {             \
+        if ((var)) {            \
             delete var;         \
             var = nullptr;      \
         }                       \
         return nullptr;         \
-    } while (0)                 \
+    } while (0)
 
 void BindNativeFunction(napi_env env, napi_value object, const char* name, napi_callback func);
 void* GetNapiCallbackInfoAndThis(napi_env env, napi_callback_info info);
@@ -145,6 +145,7 @@ public:
     }
 
     ACE_DISALLOW_COPY_AND_MOVE(JSRenderImage);
+
 private:
     napi_value OnClose();
     napi_value OnGetWidth(napi_env env);
@@ -160,9 +161,9 @@ private:
     void OnImageLoadSuccess();
     static bool NotFormSupport(const std::string& textString);
     static std::string GetSrcString(napi_env env, napi_value value, size_t textLen);
-    #ifdef PIXEL_MAP_SUPPORTED
+#ifdef PIXEL_MAP_SUPPORTED
     static RefPtr<PixelMap> GetPixelMap(napi_env env, napi_value value);
-    #endif
+#endif
 
     RefPtr<NG::CanvasImage> image_;
     RefPtr<NG::ImageObject> imageObj_;

@@ -39,7 +39,7 @@ public:
     static constexpr Dimension STROKE_WIDTH_DEFAULT = 1.0_vp;
     static constexpr bool ANTIALIAS_DEFAULT = true;
     static constexpr int SQUARE_CAP = 2;
-    static constexpr int DEFAULT_LINE_JOIN=0;
+    static constexpr int DEFAULT_LINE_JOIN = 0;
 
     ShapePaintProperty() = default;
     ~ShapePaintProperty() override = default;
@@ -86,10 +86,9 @@ public:
         }
         json->PutExtAttr("stroke", propStroke_.value_or(Color::BLACK).ColorToString().c_str(), filter);
         json->PutExtAttr("strokeWidth", propStrokeWidth_.value_or(Dimension()).ConvertToPx(), filter);
-        json->PutExtAttr("strokeOpacity",
-            std::to_string(propStrokeOpacity_.value_or(STROKE_OPACITY_DEFAULT)).c_str(), filter);
-        json->PutExtAttr("strokeDashOffset",
-            propStrokeDashOffset_.value_or(Dimension()).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "strokeOpacity", std::to_string(propStrokeOpacity_.value_or(STROKE_OPACITY_DEFAULT)).c_str(), filter);
+        json->PutExtAttr("strokeDashOffset", propStrokeDashOffset_.value_or(Dimension()).ToString().c_str(), filter);
 
         auto jsonDashArray = JsonUtil::CreateArray(true);
         std::vector<Dimension> array = propStrokeDashArray_.value_or(std::vector<Dimension>());
@@ -107,8 +106,8 @@ public:
         json->PutExtAttr("strokeMiterLimit",
             std::to_string(propStrokeMiterLimit_.value_or(STROKE_MITERLIMIT_DEFAULT)).c_str(), filter);
         json->PutExtAttr("fill", propFill_.value_or(Color::BLACK).ColorToString().c_str(), filter);
-        json->PutExtAttr("fillOpacity",
-            std::to_string(propFillOpacity_.value_or(FILL_OPACITY_DEFAULT)).c_str(), filter);
+        json->PutExtAttr(
+            "fillOpacity", std::to_string(propFillOpacity_.value_or(FILL_OPACITY_DEFAULT)).c_str(), filter);
         json->PutExtAttr("antiAlias", propAntiAlias_.value_or(ANTIALIAS_DEFAULT) ? "true" : "false", filter);
     }
 

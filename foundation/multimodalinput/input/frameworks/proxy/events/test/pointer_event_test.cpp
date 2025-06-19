@@ -600,10 +600,10 @@ HWTEST_F(PointerEventTest, PointerEventTest_SetEnhanceData_001, TestSize.Level1)
     for (uint32_t i = 0; i < enHanceDataLen; i++) {
         enhanceData.push_back(enhanceDataBuf[i]);
     }
-    #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
+#ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
     ASSERT_NO_FATAL_FAILURE(pointerEvent->SetEnhanceData(enhanceData));
     ASSERT_EQ(pointerEvent->GetEnhanceData(), enhanceData);
-    #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
+#endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 }
 
 /**

@@ -135,4 +135,4 @@ HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest003, Level3)
     rsAnimationGroup.RemoveAnimation(animation);
     ASSERT_EQ(res, true);
 }
-}
+} // namespace OHOS::Rosen

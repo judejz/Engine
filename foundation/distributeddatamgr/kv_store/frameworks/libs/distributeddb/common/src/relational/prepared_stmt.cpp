@@ -17,9 +17,9 @@
 #include "db_constant.h"
 
 namespace DistributedDB {
-PreparedStmt::PreparedStmt(ExecutorOperation opCode, const std::string &sql, const std::vector<std::string> &bindArgs)
-    : opCode_(opCode), sql_(sql), bindArgs_(bindArgs) {}
-
+PreparedStmt::PreparedStmt(ExecutorOperation opCode, const std::string& sql, const std::vector<std::string>& bindArgs)
+    : opCode_(opCode), sql_(sql), bindArgs_(bindArgs)
+{}
 
 void PreparedStmt::SetOpCode(ExecutorOperation opCode)
 {
@@ -41,12 +41,12 @@ PreparedStmt::ExecutorOperation PreparedStmt::GetOpCode() const
     return opCode_;
 }
 
-const std::string &PreparedStmt::GetSql() const
+const std::string& PreparedStmt::GetSql() const
 {
     return sql_;
 }
 
-const std::vector<std::string> &PreparedStmt::GetBindArgs() const
+const std::vector<std::string>& PreparedStmt::GetBindArgs() const
 {
     return bindArgs_;
 }
@@ -58,12 +58,12 @@ bool PreparedStmt::IsValid() const
 
 uint32_t PreparedStmt::CalcLength() const
 {
-    uint32_t length = Parcel::GetIntLen() +         // current version
-                      Parcel::GetIntLen() +         // opcode_
-                      Parcel::GetStringLen(sql_) +  // sql_
-                      Parcel::GetIntLen();          // bindArgs_.size()
-    for (const auto &bindArg : bindArgs_) {
-        length += Parcel::GetStringLen(bindArg);    // bindArgs_
+    uint32_t length = Parcel::GetIntLen() +        // current version
+                      Parcel::GetIntLen() +        // opcode_
+                      Parcel::GetStringLen(sql_) + // sql_
+                      Parcel::GetIntLen();         // bindArgs_.size()
+    for (const auto& bindArg : bindArgs_) {
+        length += Parcel::GetStringLen(bindArg); // bindArgs_
         if (length > INT32_MAX) {
             return 0u;
         }
@@ -72,7 +72,7 @@ uint32_t PreparedStmt::CalcLength() const
 }
 
 // Before call this func. You should check if the object is valid.
-int PreparedStmt::Serialize(Parcel &parcel) const
+int PreparedStmt::Serialize(Parcel& parcel) const
 {
     // version
     (void)parcel.WriteInt(CURRENT_VERSION);
@@ -85,7 +85,7 @@ int PreparedStmt::Serialize(Parcel &parcel) const
 
     // bindArgs
     (void)parcel.WriteInt(static_cast<int>(bindArgs_.size()));
-    for (const auto &bindArg : bindArgs_) {
+    for (const auto& bindArg : bindArgs_) {
         (void)parcel.WriteString(bindArg);
         if (parcel.IsError()) {
             return -E_PARSE_FAIL;
@@ -99,7 +99,7 @@ int PreparedStmt::Serialize(Parcel &parcel) const
     return E_OK;
 }
 
-int PreparedStmt::DeSerialize(Parcel &parcel)
+int PreparedStmt::DeSerialize(Parcel& parcel)
 {
     // clear the object
     bindArgs_.clear();
@@ -146,5 +146,5 @@ int PreparedStmt::DeSerialize(Parcel &parcel)
     }
     return E_OK;
 }
-}
+} // namespace DistributedDB
 #endif

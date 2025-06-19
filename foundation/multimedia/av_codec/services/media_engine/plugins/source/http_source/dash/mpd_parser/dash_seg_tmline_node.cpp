@@ -41,7 +41,7 @@ void DashSegTmlineNode::ParseNode(std::shared_ptr<XmlParser> xmlParser, std::sha
     }
 }
 
-void DashSegTmlineNode::GetAttr(const std::string &attrName, std::string &sAttrVal)
+void DashSegTmlineNode::GetAttr(const std::string& attrName, std::string& sAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segTmlineAttrs_, DASH_SEG_TIMELINE_ATTR_NUM);
     if (index < DASH_SEG_TIMELINE_ATTR_NUM) {
@@ -53,7 +53,7 @@ void DashSegTmlineNode::GetAttr(const std::string &attrName, std::string &sAttrV
     }
 }
 
-void DashSegTmlineNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
+void DashSegTmlineNode::GetAttr(const std::string& attrName, uint32_t& uiAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segTmlineAttrs_, DASH_SEG_TIMELINE_ATTR_NUM);
     if (index < DASH_SEG_TIMELINE_ATTR_NUM) {
@@ -65,7 +65,7 @@ void DashSegTmlineNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal
     }
 }
 
-void DashSegTmlineNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
+void DashSegTmlineNode::GetAttr(const std::string& attrName, int32_t& iAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segTmlineAttrs_, DASH_SEG_TIMELINE_ATTR_NUM);
     if (index < DASH_SEG_TIMELINE_ATTR_NUM) {
@@ -77,7 +77,7 @@ void DashSegTmlineNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
     }
 }
 
-void DashSegTmlineNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
+void DashSegTmlineNode::GetAttr(const std::string& attrName, uint64_t& ullAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segTmlineAttrs_, DASH_SEG_TIMELINE_ATTR_NUM);
     if (index < DASH_SEG_TIMELINE_ATTR_NUM) {
@@ -89,7 +89,7 @@ void DashSegTmlineNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVa
     }
 }
 
-void DashSegTmlineNode::GetAttr(const std::string &attrName, double &dAttrVal)
+void DashSegTmlineNode::GetAttr(const std::string& attrName, double& dAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segTmlineAttrs_, DASH_SEG_TIMELINE_ATTR_NUM);
     if (index < DASH_SEG_TIMELINE_ATTR_NUM) {
@@ -100,7 +100,7 @@ void DashSegTmlineNode::GetAttr(const std::string &attrName, double &dAttrVal)
         }
     }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

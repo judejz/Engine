@@ -40,12 +40,7 @@ struct ListItemGroupPaintInfo {
     int32_t totalItemCount = 0;
 };
 
-enum ListItemGroupArea {
-    NONE_AREA,
-    IN_LIST_ITEM_AREA,
-    IN_HEADER_AREA,
-    IN_FOOTER_AREA
-};
+enum ListItemGroupArea { NONE_AREA, IN_LIST_ITEM_AREA, IN_HEADER_AREA, IN_FOOTER_AREA };
 
 struct VisibleContentInfo {
     int32_t area = -1;

@@ -19,8 +19,9 @@
 #include "store_result_set.h"
 #include "store_util.h"
 namespace OHOS::DistributedKv {
-SingleStoreImpl::SingleStoreImpl(std::shared_ptr<DBStore> dbStore, const AppId &appId, const Options &options,
-    const Convertor &cvt) : convertor_(cvt), dbStore_(std::move(dbStore))
+SingleStoreImpl::SingleStoreImpl(
+    std::shared_ptr<DBStore> dbStore, const AppId& appId, const Options& options, const Convertor& cvt)
+    : convertor_(cvt), dbStore_(std::move(dbStore))
 {
     appId_ = appId.appId;
     storeId_ = dbStore_->GetStoreId();
@@ -32,7 +33,7 @@ StoreId SingleStoreImpl::GetStoreId() const
     return { storeId_ };
 }
 
-Status SingleStoreImpl::Put(const Key &key, const Value &value)
+Status SingleStoreImpl::Put(const Key& key, const Value& value)
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -42,8 +43,8 @@ Status SingleStoreImpl::Put(const Key &key, const Value &value)
 
     DBKey dbKey = convertor_.ToLocalDBKey(key);
     if (dbKey.empty() || value.Size() > MAX_VALUE_LENGTH) {
-        ZLOGE("invalid key:%{public}s size:[k:%{public}zu v:%{public}zu]",
-            StoreUtil::Anonymous(key.ToString()).c_str(), key.Size(), value.Size());
+        ZLOGE("invalid key:%{public}s size:[k:%{public}zu v:%{public}zu]", StoreUtil::Anonymous(key.ToString()).c_str(),
+            key.Size(), value.Size());
         return INVALID_ARGUMENT;
     }
 
@@ -56,7 +57,7 @@ Status SingleStoreImpl::Put(const Key &key, const Value &value)
     return status;
 }
 
-Status SingleStoreImpl::PutBatch(const std::vector<Entry> &entries)
+Status SingleStoreImpl::PutBatch(const std::vector<Entry>& entries)
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -65,7 +66,7 @@ Status SingleStoreImpl::PutBatch(const std::vector<Entry> &entries)
     }
 
     std::vector<DBEntry> dbEntries;
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         DBEntry dbEntry;
         dbEntry.key = convertor_.ToLocalDBKey(entry.key);
         if (dbEntry.key.empty() || entry.value.Size() > MAX_VALUE_LENGTH) {
@@ -84,7 +85,7 @@ Status SingleStoreImpl::PutBatch(const std::vector<Entry> &entries)
     return status;
 }
 
-Status SingleStoreImpl::Delete(const Key &key)
+Status SingleStoreImpl::Delete(const Key& key)
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -106,7 +107,7 @@ Status SingleStoreImpl::Delete(const Key &key)
     return status;
 }
 
-Status SingleStoreImpl::DeleteBatch(const std::vector<Key> &keys)
+Status SingleStoreImpl::DeleteBatch(const std::vector<Key>& keys)
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -115,7 +116,7 @@ Status SingleStoreImpl::DeleteBatch(const std::vector<Key> &keys)
     }
 
     std::vector<DBKey> dbKeys;
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         DBKey dbKey = convertor_.ToLocalDBKey(key);
         if (dbKey.empty()) {
             ZLOGE("invalid key:%{public}s size:%{public}zu", StoreUtil::Anonymous(key.ToString()).c_str(), key.Size());
@@ -190,7 +191,7 @@ Status SingleStoreImpl::UnSubscribeKvStore(SubscribeType type, std::shared_ptr<O
     return SERVER_UNAVAILABLE;
 }
 
-Status SingleStoreImpl::Get(const Key &key, Value &value)
+Status SingleStoreImpl::Get(const Key& key, Value& value)
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -215,22 +216,22 @@ Status SingleStoreImpl::Get(const Key &key, Value &value)
 }
 
 void SingleStoreImpl::Get(
-    const Key &key, const std::string &networkId, const std::function<void(Status, Value &&)> &onResult)
+    const Key& key, const std::string& networkId, const std::function<void(Status, Value&&)>& onResult)
 {
     Value value;
     auto status = Get(key, value);
     onResult(status, std::move(value));
 }
 
-void SingleStoreImpl::GetEntries(const Key &prefix, const std::string &networkId,
-    const std::function<void(Status, std::vector<Entry> &&)> &onResult)
+void SingleStoreImpl::GetEntries(
+    const Key& prefix, const std::string& networkId, const std::function<void(Status, std::vector<Entry>&&)>& onResult)
 {
     std::vector<Entry> entries;
     auto status = GetEntries(prefix, entries);
     onResult(status, std::move(entries));
 }
 
-Status SingleStoreImpl::GetEntries(const Key &prefix, std::vector<Entry> &entries) const
+Status SingleStoreImpl::GetEntries(const Key& prefix, std::vector<Entry>& entries) const
 {
     DBKey dbPrefix = convertor_.GetPrefix(prefix);
     if (dbPrefix.empty() && !prefix.Empty()) {
@@ -248,7 +249,7 @@ Status SingleStoreImpl::GetEntries(const Key &prefix, std::vector<Entry> &entrie
     return status;
 }
 
-Status SingleStoreImpl::GetEntries(const DataQuery &query, std::vector<Entry> &entries) const
+Status SingleStoreImpl::GetEntries(const DataQuery& query, std::vector<Entry>& entries) const
 {
     DBQuery dbQuery = convertor_.GetDBQuery(query);
     auto status = GetEntries(dbQuery, entries);
@@ -258,7 +259,7 @@ Status SingleStoreImpl::GetEntries(const DataQuery &query, std::vector<Entry> &e
     return status;
 }
 
-Status SingleStoreImpl::GetResultSet(const Key &prefix, std::shared_ptr<ResultSet> &resultSet) const
+Status SingleStoreImpl::GetResultSet(const Key& prefix, std::shared_ptr<ResultSet>& resultSet) const
 {
     DBKey dbPrefix = convertor_.GetPrefix(prefix);
     if (dbPrefix.empty() && !prefix.Empty()) {
@@ -276,7 +277,7 @@ Status SingleStoreImpl::GetResultSet(const Key &prefix, std::shared_ptr<ResultSe
     return status;
 }
 
-Status SingleStoreImpl::GetResultSet(const DataQuery &query, std::shared_ptr<ResultSet> &resultSet) const
+Status SingleStoreImpl::GetResultSet(const DataQuery& query, std::shared_ptr<ResultSet>& resultSet) const
 {
     DBQuery dbQuery = convertor_.GetDBQuery(query);
     auto status = GetResultSet(dbQuery, resultSet);
@@ -286,7 +287,7 @@ Status SingleStoreImpl::GetResultSet(const DataQuery &query, std::shared_ptr<Res
     return status;
 }
 
-Status SingleStoreImpl::CloseResultSet(std::shared_ptr<ResultSet> &resultSet)
+Status SingleStoreImpl::CloseResultSet(std::shared_ptr<ResultSet>& resultSet)
 {
     if (resultSet == nullptr) {
         ZLOGE("input is nullptr");
@@ -301,7 +302,7 @@ Status SingleStoreImpl::CloseResultSet(std::shared_ptr<ResultSet> &resultSet)
     return status;
 }
 
-Status SingleStoreImpl::GetCount(const DataQuery &query, int &result) const
+Status SingleStoreImpl::GetCount(const DataQuery& query, int& result) const
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -318,7 +319,7 @@ Status SingleStoreImpl::GetCount(const DataQuery &query, int &result) const
     return status;
 }
 
-Status SingleStoreImpl::GetSecurityLevel(SecurityLevel &secLevel) const
+Status SingleStoreImpl::GetSecurityLevel(SecurityLevel& secLevel) const
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -336,7 +337,7 @@ Status SingleStoreImpl::GetSecurityLevel(SecurityLevel &secLevel) const
     return status;
 }
 
-Status SingleStoreImpl::RemoveDeviceData(const std::string &device)
+Status SingleStoreImpl::RemoveDeviceData(const std::string& device)
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -351,7 +352,6 @@ Status SingleStoreImpl::RemoveDeviceData(const std::string &device)
     }
     return status;
 }
-
 
 int32_t SingleStoreImpl::AddRef()
 {
@@ -374,23 +374,23 @@ int32_t SingleStoreImpl::Close(bool isForce)
     return ref_;
 }
 
-Status SingleStoreImpl::Backup(const std::string &file, const std::string &baseDir)
+Status SingleStoreImpl::Backup(const std::string& file, const std::string& baseDir)
 {
     return SERVER_UNAVAILABLE;
 }
 
-Status SingleStoreImpl::Restore(const std::string &file, const std::string &baseDir)
+Status SingleStoreImpl::Restore(const std::string& file, const std::string& baseDir)
 {
     return SERVER_UNAVAILABLE;
 }
 
-Status SingleStoreImpl::DeleteBackup(const std::vector<std::string> &files, const std::string &baseDir,
-    std::map<std::string, DistributedKv::Status> &results)
+Status SingleStoreImpl::DeleteBackup(const std::vector<std::string>& files, const std::string& baseDir,
+    std::map<std::string, DistributedKv::Status>& results)
 {
     return SERVER_UNAVAILABLE;
 }
 
-Status SingleStoreImpl::GetResultSet(const DBQuery &query, std::shared_ptr<ResultSet> &resultSet) const
+Status SingleStoreImpl::GetResultSet(const DBQuery& query, std::shared_ptr<ResultSet>& resultSet) const
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -398,7 +398,7 @@ Status SingleStoreImpl::GetResultSet(const DBQuery &query, std::shared_ptr<Resul
         return ALREADY_CLOSED;
     }
 
-    DistributedDB::KvStoreResultSet *dbResultSet = nullptr;
+    DistributedDB::KvStoreResultSet* dbResultSet = nullptr;
     auto status = dbStore_->GetEntries(query, dbResultSet);
     if (dbResultSet == nullptr) {
         return StoreUtil::ConvertStatus(status);
@@ -407,7 +407,7 @@ Status SingleStoreImpl::GetResultSet(const DBQuery &query, std::shared_ptr<Resul
     return SUCCESS;
 }
 
-Status SingleStoreImpl::GetEntries(const DBQuery &query, std::vector<Entry> &entries) const
+Status SingleStoreImpl::GetEntries(const DBQuery& query, std::vector<Entry>& entries) const
 {
     std::shared_lock<decltype(rwMutex_)> lock(rwMutex_);
     if (dbStore_ == nullptr) {
@@ -420,8 +420,8 @@ Status SingleStoreImpl::GetEntries(const DBQuery &query, std::vector<Entry> &ent
     auto dbStatus = dbStore_->GetEntries(query, dbEntries);
     entries.resize(dbEntries.size());
     auto it = entries.begin();
-    for (auto &dbEntry : dbEntries) {
-        auto &entry = *it;
+    for (auto& dbEntry : dbEntries) {
+        auto& entry = *it;
         entry.key = convertor_.ToKey(std::move(dbEntry.key), deviceId);
         entry.value = std::move(dbEntry.value);
         ++it;
@@ -433,17 +433,17 @@ Status SingleStoreImpl::GetEntries(const DBQuery &query, std::vector<Entry> &ent
     }
     return status;
 }
-Status SingleStoreImpl::Sync(const std::vector<std::string> &devices, SyncMode mode, uint32_t delay)
+Status SingleStoreImpl::Sync(const std::vector<std::string>& devices, SyncMode mode, uint32_t delay)
 {
     return SERVER_UNAVAILABLE;
 }
-Status SingleStoreImpl::Sync(const std::vector<std::string> &devices, SyncMode mode, const DataQuery &query,
-                             std::shared_ptr<SyncCallback> syncCallback, uint32_t delay)
+Status SingleStoreImpl::Sync(const std::vector<std::string>& devices, SyncMode mode, const DataQuery& query,
+    std::shared_ptr<SyncCallback> syncCallback, uint32_t delay)
 {
     return SERVER_UNAVAILABLE;
 }
 
-Status SingleStoreImpl::GetDeviceEntries(const std::string &device, std::vector<Entry> &entries) const
+Status SingleStoreImpl::GetDeviceEntries(const std::string& device, std::vector<Entry>& entries) const
 {
     return SUCCESS;
 }
@@ -456,11 +456,11 @@ Status SingleStoreImpl::UnRegisterSyncCallback()
 {
     return SERVER_UNAVAILABLE;
 }
-Status SingleStoreImpl::SetSyncParam(const KvSyncParam &syncParam)
+Status SingleStoreImpl::SetSyncParam(const KvSyncParam& syncParam)
 {
     return SERVER_UNAVAILABLE;
 }
-Status SingleStoreImpl::GetSyncParam(KvSyncParam &syncParam)
+Status SingleStoreImpl::GetSyncParam(KvSyncParam& syncParam)
 {
     return SERVER_UNAVAILABLE;
 }
@@ -468,21 +468,21 @@ Status SingleStoreImpl::SetCapabilityEnabled(bool enabled) const
 {
     return SERVER_UNAVAILABLE;
 }
-Status SingleStoreImpl::SetCapabilityRange(const std::vector<std::string> &local,
-                                           const std::vector<std::string> &remote) const
+Status SingleStoreImpl::SetCapabilityRange(
+    const std::vector<std::string>& local, const std::vector<std::string>& remote) const
 {
     return SERVER_UNAVAILABLE;
 }
-Status SingleStoreImpl::SubscribeWithQuery(const std::vector<std::string> &devices, const DataQuery &query)
+Status SingleStoreImpl::SubscribeWithQuery(const std::vector<std::string>& devices, const DataQuery& query)
 {
     return SERVER_UNAVAILABLE;
 }
-Status SingleStoreImpl::UnsubscribeWithQuery(const std::vector<std::string> &devices, const DataQuery &query)
+Status SingleStoreImpl::UnsubscribeWithQuery(const std::vector<std::string>& devices, const DataQuery& query)
 {
     return SERVER_UNAVAILABLE;
 }
-Status SingleStoreImpl::SetIdentifier(const std::string &accountId, const std::string &appId,
-    const std::string &storeId, const std::vector<std::string> &tagretDev)
+Status SingleStoreImpl::SetIdentifier(const std::string& accountId, const std::string& appId,
+    const std::string& storeId, const std::vector<std::string>& tagretDev)
 {
     return SERVER_UNAVAILABLE;
 }

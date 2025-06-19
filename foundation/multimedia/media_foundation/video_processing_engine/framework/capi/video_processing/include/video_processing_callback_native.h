@@ -51,13 +51,13 @@ public:
 protected:
     VideoProcessing_ErrorCode BindFunction(std::function<void()>&& functionBinder);
 
-    mutable std::mutex lock_{};
+    mutable std::mutex lock_ {};
     // Guarded by lock_ begin
-    std::atomic<bool> isValid_{false};
-    std::atomic<bool> isModifiable_{true};
-    OH_VideoProcessingCallback_OnError onError_{};
-    OH_VideoProcessingCallback_OnState onState_{};
-    OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer_{};
+    std::atomic<bool> isValid_ { false };
+    std::atomic<bool> isModifiable_ { true };
+    OH_VideoProcessingCallback_OnError onError_ {};
+    OH_VideoProcessingCallback_OnState onState_ {};
+    OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer_ {};
     // Guarded by lock_ end
 };
 } // namespace VideoProcessingEngine

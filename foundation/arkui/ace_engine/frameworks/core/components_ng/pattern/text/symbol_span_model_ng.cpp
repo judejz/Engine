@@ -22,7 +22,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-   
+
 #define ACE_UPDATE_SYMBOL_SPAN_PROPERTY(name, value, flag)                                                       \
     do {                                                                                                         \
         auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode()); \
@@ -31,12 +31,12 @@
         spanNode->AddPropertyInfo(flag);                                                                         \
     } while (false)
 
-#define ACE_UPDATE_NODE_SYMBOL_SPAN_PROPERTY(name, value, flag, frameNode)                                       \
-    do {                                                                                                         \
-        auto spanNode = AceType::DynamicCast<SpanNode>(frameNode);                                               \
-        CHECK_NULL_VOID(spanNode);                                                                               \
-        spanNode->Update##name(value);                                                                           \
-        spanNode->AddPropertyInfo(flag);                                                                         \
+#define ACE_UPDATE_NODE_SYMBOL_SPAN_PROPERTY(name, value, flag, frameNode) \
+    do {                                                                   \
+        auto spanNode = AceType::DynamicCast<SpanNode>(frameNode);         \
+        CHECK_NULL_VOID(spanNode);                                         \
+        spanNode->Update##name(value);                                     \
+        spanNode->AddPropertyInfo(flag);                                   \
     } while (false)
 
 namespace OHOS::Ace::NG {
@@ -44,7 +44,7 @@ void SymbolSpanModelNG::Create(const uint32_t& unicode)
 {
     auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
-   
+
     auto spanNode = SpanNode::GetOrCreateSpanNode(V2::SYMBOL_SPAN_ETS_TAG, nodeId);
     stack->Push(spanNode);
 
@@ -71,8 +71,8 @@ void SymbolSpanModelNG::SetFontColor(std::vector<Color>& symbolColor)
 
 void SymbolSpanModelNG::SetSymbolRenderingStrategy(const uint32_t renderingStrategy)
 {
-    ACE_UPDATE_SYMBOL_SPAN_PROPERTY(SymbolRenderingStrategy, renderingStrategy,
-        PropertyInfo::SYMBOL_RENDERING_STRATEGY);
+    ACE_UPDATE_SYMBOL_SPAN_PROPERTY(
+        SymbolRenderingStrategy, renderingStrategy, PropertyInfo::SYMBOL_RENDERING_STRATEGY);
 }
 
 void SymbolSpanModelNG::SetSymbolEffect(const uint32_t effectStrategy)
@@ -100,22 +100,21 @@ void SymbolSpanModelNG::SetFontWeight(FrameNode* frameNode, FontWeight value)
 void SymbolSpanModelNG::SetFontColor(FrameNode* frameNode, std::vector<Color>& symbolColor)
 {
     CHECK_NULL_VOID(frameNode);
-    ACE_UPDATE_NODE_SYMBOL_SPAN_PROPERTY(SymbolColorList, symbolColor,
-        PropertyInfo::SYMBOL_COLOR, frameNode);
+    ACE_UPDATE_NODE_SYMBOL_SPAN_PROPERTY(SymbolColorList, symbolColor, PropertyInfo::SYMBOL_COLOR, frameNode);
 }
 
 void SymbolSpanModelNG::SetSymbolRenderingStrategy(FrameNode* frameNode, const uint32_t renderingStrategy)
 {
     CHECK_NULL_VOID(frameNode);
-    ACE_UPDATE_NODE_SYMBOL_SPAN_PROPERTY(SymbolRenderingStrategy, renderingStrategy,
-        PropertyInfo::SYMBOL_RENDERING_STRATEGY, frameNode);
+    ACE_UPDATE_NODE_SYMBOL_SPAN_PROPERTY(
+        SymbolRenderingStrategy, renderingStrategy, PropertyInfo::SYMBOL_RENDERING_STRATEGY, frameNode);
 }
 
 void SymbolSpanModelNG::SetSymbolEffect(FrameNode* frameNode, const uint32_t effectStrategy)
 {
     CHECK_NULL_VOID(frameNode);
-    ACE_UPDATE_NODE_SYMBOL_SPAN_PROPERTY(SymbolEffectStrategy, effectStrategy,
-        PropertyInfo::SYMBOL_EFFECT_STRATEGY, frameNode);
+    ACE_UPDATE_NODE_SYMBOL_SPAN_PROPERTY(
+        SymbolEffectStrategy, effectStrategy, PropertyInfo::SYMBOL_EFFECT_STRATEGY, frameNode);
 }
 
 void SymbolSpanModelNG::InitialSymbol(FrameNode* frameNode, const std::uint32_t& unicode)

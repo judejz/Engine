@@ -23,15 +23,11 @@
 #include "sqlite_utils.h"
 namespace OHOS {
 namespace NativeRdb {
-ValueObject::ValueObject()
-{
-}
+ValueObject::ValueObject() {}
 
-ValueObject::ValueObject(Type val) noexcept : value(std::move(val))
-{
-}
+ValueObject::ValueObject(Type val) noexcept : value(std::move(val)) {}
 
-ValueObject::ValueObject(ValueObject &&val) noexcept
+ValueObject::ValueObject(ValueObject&& val) noexcept
 {
     if (this == &val) {
         return;
@@ -39,7 +35,7 @@ ValueObject::ValueObject(ValueObject &&val) noexcept
     value = std::move(val.value);
 }
 
-ValueObject::ValueObject(const ValueObject &val)
+ValueObject::ValueObject(const ValueObject& val)
 {
     if (this == &val) {
         return;
@@ -47,55 +43,31 @@ ValueObject::ValueObject(const ValueObject &val)
     value = val.value;
 }
 
-ValueObject::~ValueObject()
-{
-}
+ValueObject::~ValueObject() {}
 
-ValueObject::ValueObject(int val) : value(static_cast<int64_t>(val))
-{
-}
+ValueObject::ValueObject(int val) : value(static_cast<int64_t>(val)) {}
 
-ValueObject::ValueObject(int64_t val) : value(val)
-{
-}
+ValueObject::ValueObject(int64_t val) : value(val) {}
 
-ValueObject::ValueObject(double val) : value(val)
-{
-}
+ValueObject::ValueObject(double val) : value(val) {}
 
-ValueObject::ValueObject(bool val) : value(val)
-{
-}
+ValueObject::ValueObject(bool val) : value(val) {}
 
-ValueObject::ValueObject(std::string val) : value(std::move(val))
-{
-}
+ValueObject::ValueObject(std::string val) : value(std::move(val)) {}
 
-ValueObject::ValueObject(const char *val) : ValueObject(std::string(val))
-{
-}
+ValueObject::ValueObject(const char* val) : ValueObject(std::string(val)) {}
 
-ValueObject::ValueObject(const std::vector<uint8_t> &val) : value(val)
-{
-}
+ValueObject::ValueObject(const std::vector<uint8_t>& val) : value(val) {}
 
-ValueObject::ValueObject(ValueObject::Asset val) : value(std::move(val))
-{
-}
+ValueObject::ValueObject(ValueObject::Asset val) : value(std::move(val)) {}
 
-ValueObject::ValueObject(ValueObject::Assets val) : value(std::move(val))
-{
-}
+ValueObject::ValueObject(ValueObject::Assets val) : value(std::move(val)) {}
 
-ValueObject::ValueObject(ValueObject::BigInt val) : value(std::move(val))
-{
-}
+ValueObject::ValueObject(ValueObject::BigInt val) : value(std::move(val)) {}
 
-ValueObject::ValueObject(ValueObject::FloatVector val) : value(std::move(val))
-{
-}
+ValueObject::ValueObject(ValueObject::FloatVector val) : value(std::move(val)) {}
 
-ValueObject &ValueObject::operator=(ValueObject &&val) noexcept
+ValueObject& ValueObject::operator=(ValueObject&& val) noexcept
 {
     if (this == &val) {
         return *this;
@@ -104,7 +76,7 @@ ValueObject &ValueObject::operator=(ValueObject &&val) noexcept
     return *this;
 }
 
-ValueObject &ValueObject::operator=(const ValueObject &val)
+ValueObject& ValueObject::operator=(const ValueObject& val)
 {
     if (this == &val) {
         return *this;
@@ -118,7 +90,7 @@ ValueObjectType ValueObject::GetType() const
     return ValueObjectType(value.index());
 }
 
-int ValueObject::GetInt(int &val) const
+int ValueObject::GetInt(int& val) const
 {
     int64_t value = 0;
     auto ret = Get(value);
@@ -126,22 +98,22 @@ int ValueObject::GetInt(int &val) const
     return ret;
 }
 
-int ValueObject::GetLong(int64_t &val) const
+int ValueObject::GetLong(int64_t& val) const
 {
     return Get(val);
 }
 
-int ValueObject::GetDouble(double &val) const
+int ValueObject::GetDouble(double& val) const
 {
     return Get(val);
 }
 
-int ValueObject::GetBool(bool &val) const
+int ValueObject::GetBool(bool& val) const
 {
     return Get(val);
 }
 
-int ValueObject::GetString(std::string &val) const
+int ValueObject::GetString(std::string& val) const
 {
     if (Get(val) == E_OK) {
         return E_OK;
@@ -167,17 +139,17 @@ int ValueObject::GetString(std::string &val) const
     return E_INVALID_OBJECT_TYPE;
 }
 
-int ValueObject::GetBlob(std::vector<uint8_t> &val) const
+int ValueObject::GetBlob(std::vector<uint8_t>& val) const
 {
     return Get(val);
 }
 
-int ValueObject::GetAsset(Asset &val) const
+int ValueObject::GetAsset(Asset& val) const
 {
     return Get(val);
 }
 
-int ValueObject::GetAssets(Assets &val) const
+int ValueObject::GetAssets(Assets& val) const
 {
     return Get(val);
 }
@@ -326,15 +298,15 @@ ValueObject::operator BigInt() const
     return *val;
 }
 
-int ValueObject::GetVecs(FloatVector &val) const
+int ValueObject::GetVecs(FloatVector& val) const
 {
     return Get(val);
 }
 
 template<class T>
-int ValueObject::Get(T &output) const
+int ValueObject::Get(T& output) const
 {
-    const T *v = std::get_if<T>(&value);
+    const T* v = std::get_if<T>(&value);
     if (v == nullptr) {
         return E_INVALID_OBJECT_TYPE;
     }

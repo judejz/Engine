@@ -22,8 +22,8 @@
 namespace OHOS {
 namespace NetManagerStandard {
 struct NetsysNotifyCallback {
-    std::function<void(const std::string &iface)> NetsysResponseInterfaceAdd;
-    std::function<void(const std::string &iface)> NetsysResponseInterfaceRemoved;
+    std::function<void(const std::string& iface)> NetsysResponseInterfaceAdd;
+    std::function<void(const std::string& iface)> NetsysResponseInterfaceRemoved;
 };
 
 enum NetsysContrlResultCode {

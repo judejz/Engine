@@ -23,10 +23,10 @@
 namespace {
 constexpr int32_t FILE_MAX = 100;
 constexpr int32_t FILE_LINE_MAX = 50000;
-}
+} // namespace
 namespace OHOS {
 namespace Media {
-DfxLogDump &DfxLogDump::GetInstance()
+DfxLogDump& DfxLogDump::GetInstance()
 {
     static DfxLogDump dfxLogDump;
     return dfxLogDump;
@@ -34,7 +34,7 @@ DfxLogDump &DfxLogDump::GetInstance()
 
 DfxLogDump::DfxLogDump()
 {
-    thread_ = std::make_unique<std::thread>([this] () -> void { this->TaskProcessor(); });
+    thread_ = std::make_unique<std::thread>([this]() -> void { this->TaskProcessor(); });
 }
 
 DfxLogDump::~DfxLogDump()
@@ -49,7 +49,7 @@ DfxLogDump::~DfxLogDump()
     }
 }
 
-static void AddNewLog(const char *level, const OHOS::HiviewDFX::HiLogLabel &label, std::string &logStr)
+static void AddNewLog(const char* level, const OHOS::HiviewDFX::HiLogLabel& label, std::string& logStr)
 {
     struct timeval time = {};
     (void)gettimeofday(&time, nullptr);
@@ -77,7 +77,7 @@ static void AddNewLog(const char *level, const OHOS::HiviewDFX::HiLogLabel &labe
     logStr += ":";
 }
 
-void DfxLogDump::SaveLog(const char *level, const OHOS::HiviewDFX::HiLogLabel &label, const char *fmt, ...)
+void DfxLogDump::SaveLog(const char* level, const OHOS::HiviewDFX::HiLogLabel& label, const char* fmt, ...)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     if (!isEnable_) {
@@ -141,10 +141,9 @@ void DfxLogDump::TaskProcessor()
                 return;
             }
             static constexpr int32_t timeout = 60; // every 1 minute have a log
-            cond_.wait_for(lock, std::chrono::seconds(timeout),
-                [this] {
-                    UpdateCheckEnable();
-                    return isExit_ || isDump_ || lineCount_ >= FILE_LINE_MAX || !logString_.empty();
+            cond_.wait_for(lock, std::chrono::seconds(timeout), [this] {
+                UpdateCheckEnable();
+                return isExit_ || isDump_ || lineCount_ >= FILE_LINE_MAX || !logString_.empty();
             });
             isDump_ = false;
             lineCount = lineCount_;

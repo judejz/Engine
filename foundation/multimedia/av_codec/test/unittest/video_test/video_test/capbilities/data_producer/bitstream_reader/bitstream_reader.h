@@ -22,23 +22,23 @@ namespace MediaAVCodec {
 namespace Sample {
 class BitstreamReader : public DataProducerBase {
 private:
-    int32_t FillBuffer(CodecBufferInfo &bufferInfo) override;
-    int32_t ReadAvccSample(uint8_t *bufferAddr, int32_t &bufferSize);
-    int32_t ReadAnnexbSample(uint8_t *bufferAddr, int32_t &bufferSize);
+    int32_t FillBuffer(CodecBufferInfo& bufferInfo) override;
+    int32_t ReadAvccSample(uint8_t* bufferAddr, int32_t& bufferSize);
+    int32_t ReadAnnexbSample(uint8_t* bufferAddr, int32_t& bufferSize);
     void PrereadFile();
-    int32_t ToAnnexb(uint8_t *bufferAddr);
+    int32_t ToAnnexb(uint8_t* bufferAddr);
     uint8_t GetNaluType(uint8_t value);
-    uint8_t GetNaluType(const uint8_t *const bufferAddr);
+    uint8_t GetNaluType(const uint8_t* const bufferAddr);
     bool IsXPS(uint8_t naluType);
     bool IsIDR(uint8_t naluType);
     bool IsVCL(uint8_t nalType);
     bool IsEOS() override;
 
-    std::unique_ptr<uint8_t []> prereadBuffer_ = nullptr;
+    std::unique_ptr<uint8_t[]> prereadBuffer_ = nullptr;
     uint32_t prereadBufferSize_ = 0;
     uint32_t pPrereadBuffer_ = 0;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_DATA_PRODUCER_BITSTREAM_READER_H

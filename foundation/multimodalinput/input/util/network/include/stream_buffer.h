@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef STREAM_BUFFER_H
 #define STREAM_BUFFER_H
 
@@ -38,21 +38,21 @@ public:
     StreamBuffer() = default;
     DISALLOW_MOVE(StreamBuffer);
     virtual ~StreamBuffer() = default;
-    explicit StreamBuffer(const StreamBuffer &buf);
-    virtual StreamBuffer &operator=(const StreamBuffer &other);
-    
+    explicit StreamBuffer(const StreamBuffer& buf);
+    virtual StreamBuffer& operator=(const StreamBuffer& other);
+
     void Reset();
     void Clean();
     bool SeekReadPos(int32_t n);
 
-    bool Read(std::string &buf);
-    bool Write(const std::string &buf);
+    bool Read(std::string& buf);
+    bool Write(const std::string& buf);
 
-    bool Read(StreamBuffer &buf);
-    bool Write(const StreamBuffer &buf);
+    bool Read(StreamBuffer& buf);
+    bool Write(const StreamBuffer& buf);
 
-    bool Read(char *buf, size_t size);
-    virtual bool Write(const char *buf, size_t size);
+    bool Read(char* buf, size_t size);
+    virtual bool Write(const char* buf, size_t size);
 
     bool IsEmpty() const;
     size_t Size() const;
@@ -60,28 +60,28 @@ public:
     int32_t GetAvailableBufSize() const;
 
     bool ChkRWError() const;
-    const std::string &GetErrorStatusRemark() const;
-    const char *Data() const;
+    const std::string& GetErrorStatusRemark() const;
+    const char* Data() const;
 
     template<typename T>
-    bool Read(T &data);
+    bool Read(T& data);
     template<typename T>
-    bool Write(const T &data);
+    bool Write(const T& data);
     template<typename T>
-    bool Read(std::vector<T> &data);
+    bool Read(std::vector<T>& data);
     template<typename T>
-    bool Write(const std::vector<T> &data);
+    bool Write(const std::vector<T>& data);
 
-    const char *ReadBuf() const;
-    const char *WriteBuf() const;
+    const char* ReadBuf() const;
+    const char* WriteBuf() const;
 
     template<typename T>
-    StreamBuffer &operator >> (T &data);
+    StreamBuffer& operator>>(T& data);
     template<typename T>
-    StreamBuffer &operator << (const T &data);
+    StreamBuffer& operator<<(const T& data);
 
 protected:
-    bool Clone(const StreamBuffer &buf);
+    bool Clone(const StreamBuffer& buf);
 
 protected:
     enum class ErrorStatus {
@@ -95,33 +95,33 @@ protected:
 
     int32_t rPos_ { 0 };
     int32_t wPos_ { 0 };
-    char szBuff_[MAX_STREAM_BUF_SIZE+1] = {};
+    char szBuff_[MAX_STREAM_BUF_SIZE + 1] = {};
 };
 
 template<typename T>
-bool StreamBuffer::Read(T &data)
+bool StreamBuffer::Read(T& data)
 {
-    if (!Read(reinterpret_cast<char *>(&data), sizeof(data))) {
-        MMI_HILOGE("[%{public}s] size:%{public}zu count:%{public}d,errCode:%{public}d",
-            GetErrorStatusRemark().c_str(), sizeof(data), rCount_ + 1, STREAM_BUF_READ_FAIL);
+    if (!Read(reinterpret_cast<char*>(&data), sizeof(data))) {
+        MMI_HILOGE("[%{public}s] size:%{public}zu count:%{public}d,errCode:%{public}d", GetErrorStatusRemark().c_str(),
+            sizeof(data), rCount_ + 1, STREAM_BUF_READ_FAIL);
         return false;
     }
     return true;
 }
 
 template<typename T>
-bool StreamBuffer::Write(const T &data)
+bool StreamBuffer::Write(const T& data)
 {
-    if (!Write(reinterpret_cast<const char *>(&data), sizeof(data))) {
-        MMI_HILOGE("[%{public}s] size:%{public}zu,count:%{public}d,errCode:%{public}d",
-            GetErrorStatusRemark().c_str(), sizeof(data), wCount_ + 1, STREAM_BUF_WRITE_FAIL);
+    if (!Write(reinterpret_cast<const char*>(&data), sizeof(data))) {
+        MMI_HILOGE("[%{public}s] size:%{public}zu,count:%{public}d,errCode:%{public}d", GetErrorStatusRemark().c_str(),
+            sizeof(data), wCount_ + 1, STREAM_BUF_WRITE_FAIL);
         return false;
     }
     return true;
 }
 
 template<typename T>
-bool StreamBuffer::Read(std::vector<T> &data)
+bool StreamBuffer::Read(std::vector<T>& data)
 {
     int32_t size = 0;
     if (!Read(size)) {
@@ -144,7 +144,7 @@ bool StreamBuffer::Read(std::vector<T> &data)
 }
 
 template<typename T>
-bool StreamBuffer::Write(const std::vector<T> &data)
+bool StreamBuffer::Write(const std::vector<T>& data)
 {
     if (data.size() > INT32_MAX) {
         MMI_HILOGE("Vector exceeds the max range");
@@ -155,7 +155,7 @@ bool StreamBuffer::Write(const std::vector<T> &data)
         MMI_HILOGE("Write vector size error");
         return false;
     }
-    for (const auto &item : data) {
+    for (const auto& item : data) {
         if (!Write(item)) {
             MMI_HILOGE("Write vector data error");
             return false;
@@ -165,7 +165,7 @@ bool StreamBuffer::Write(const std::vector<T> &data)
 }
 
 template<typename T>
-StreamBuffer &StreamBuffer::operator>>(T &data)
+StreamBuffer& StreamBuffer::operator>>(T& data)
 {
     if (!Read(data)) {
         MMI_HILOGW("Read data failed");
@@ -174,7 +174,7 @@ StreamBuffer &StreamBuffer::operator>>(T &data)
 }
 
 template<typename T>
-StreamBuffer &StreamBuffer::operator<<(const T &data)
+StreamBuffer& StreamBuffer::operator<<(const T& data)
 {
     if (!Write(data)) {
         MMI_HILOGW("Write data failed");

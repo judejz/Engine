@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
- /**
+/**
  * @file ashmem.h
  *
  * @brief Provide class Ashmem implemented in c_utils to operate the
@@ -36,7 +36,7 @@ namespace OHOS {
  * @param size Size of the ashmem region.
  * @return File descriptor of the ashmem.
  */
-int AshmemCreate(const char *name, size_t size);
+int AshmemCreate(const char* name, size_t size);
 
 /**
  * @brief Set protection flag of specified ashmem region in kernel.
@@ -78,7 +78,7 @@ public:
      * @note Memory has not been mapped, use `MapAshmem()` before
      * writing/reading.
      */
-    static sptr<Ashmem> CreateAshmem(const char *name, int32_t size);
+    static sptr<Ashmem> CreateAshmem(const char* name, int32_t size);
 
     /**
      * @brief Close the ashmem(i.e. close it via file descriptor).
@@ -158,7 +158,7 @@ public:
      * @note Require write authority of both ashmem in kernel and the mapped
      * one in user space.
      */
-    bool WriteToAshmem(const void *data, int32_t size, int32_t offset);
+    bool WriteToAshmem(const void* data, int32_t size, int32_t offset);
 
     /**
      * @brief Read data from the `offset` position of ashmem region.
@@ -172,7 +172,7 @@ public:
      * @note Require read authority of both ashmem in kernel and the mapped one
      * in user space.
      */
-    const void *ReadFromAshmem(int32_t size, int32_t offset);
+    const void* ReadFromAshmem(int32_t size, int32_t offset);
 
     /**
      * @brief Construct a new Ashmem object.
@@ -193,12 +193,12 @@ public:
     {
         return memoryFd_;
     };
-    
+
 private:
-    int memoryFd_; // corresponding file descriptor of ashmem.
+    int memoryFd_;       // corresponding file descriptor of ashmem.
     int32_t memorySize_; // size of ashmem.
-    int flag_; // protection flag of ashmem in user space.
-    void *startAddr_; // start address of ashmem region.
+    int flag_;           // protection flag of ashmem in user space.
+    void* startAddr_;    // start address of ashmem region.
     bool CheckValid(int32_t size, int32_t offset, int cmd);
 };
 } // namespace OHOS

@@ -41,91 +41,91 @@ using CloudConfig = OHOS::DistributedKv::CloudConfig;
 using StoreConfig = OHOS::DistributedKv::StoreConfig;
 using AuthType = OHOS::DistributedKv::AuthType;
 template<>
-API_EXPORT bool Marshalling(const Blob &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const Blob& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(Blob &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(Blob& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const AppId &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const AppId& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(AppId &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(AppId& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const StoreId &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const StoreId& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(StoreId &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(StoreId& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const Entry &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const Entry& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(Entry &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(Entry& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const DeviceInfo &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const DeviceInfo& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(DeviceInfo &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(DeviceInfo& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const ChangeNotification &notification, MessageParcel &parcel);
+API_EXPORT bool Marshalling(const ChangeNotification& notification, MessageParcel& parcel);
 template<>
-API_EXPORT bool Unmarshalling(ChangeNotification &output, MessageParcel &parcel);
+API_EXPORT bool Unmarshalling(ChangeNotification& output, MessageParcel& parcel);
 
 template<>
-API_EXPORT bool Marshalling(const Options &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const Options& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(Options &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(Options& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const SyncPolicy &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const SyncPolicy& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(SyncPolicy &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(SyncPolicy& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const SwitchData &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const SwitchData& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(SwitchData &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(SwitchData& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const Status &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const Status& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(Status &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(Status& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const Notification &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const Notification& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(Notification &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(Notification& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const ProgressDetail &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const ProgressDetail& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(ProgressDetail &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(ProgressDetail& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const TableDetail &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const TableDetail& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(TableDetail &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(TableDetail& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const Statistic &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const Statistic& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(Statistic &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(Statistic& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const CloudConfig &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const CloudConfig& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(CloudConfig &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(CloudConfig& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const StoreConfig &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const StoreConfig& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(StoreConfig &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(StoreConfig& output, MessageParcel& data);
 
 template<>
-API_EXPORT bool Marshalling(const AuthType &input, MessageParcel &data);
+API_EXPORT bool Marshalling(const AuthType& input, MessageParcel& data);
 template<>
-API_EXPORT bool Unmarshalling(AuthType &output, MessageParcel &data);
+API_EXPORT bool Unmarshalling(AuthType& output, MessageParcel& data);
 
-int64_t GetTotalSize(const std::vector<Entry> &entries);
-int64_t GetTotalSize(const std::vector<Key> &entries);
+int64_t GetTotalSize(const std::vector<Entry>& entries);
+int64_t GetTotalSize(const std::vector<Key>& entries);
 } // namespace OHOS::ITypesUtil
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_KV_TYPES_UTIL_H

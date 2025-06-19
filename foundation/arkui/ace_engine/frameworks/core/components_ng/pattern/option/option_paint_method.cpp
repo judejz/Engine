@@ -37,8 +37,8 @@ CanvasDrawFunction OptionPaintMethod::GetOverlayDrawFunction(PaintWrapper* paint
     };
 }
 
-void PaintCustomDivider(SizeF optionSize, float horInterval, float iconHorInterval,
-    PaintWrapper* paintWrapper, RSPath& path)
+void PaintCustomDivider(
+    SizeF optionSize, float horInterval, float iconHorInterval, PaintWrapper* paintWrapper, RSPath& path)
 {
     CHECK_NULL_VOID(paintWrapper);
     auto props = AceType::DynamicCast<OptionPaintProperty>(paintWrapper->GetPaintProperty());

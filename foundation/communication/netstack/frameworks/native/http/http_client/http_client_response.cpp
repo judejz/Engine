@@ -36,12 +36,12 @@ ResponseCode HttpClientResponse::GetResponseCode() const
     return responseCode_;
 }
 
-void HttpClientResponse::AppendHeader(const char *data, size_t length)
+void HttpClientResponse::AppendHeader(const char* data, size_t length)
 {
-    rawHeader_.append(static_cast<const char *>(data), length);
+    rawHeader_.append(static_cast<const char*>(data), length);
 }
 
-const std::string &HttpClientResponse::GetHeader() const
+const std::string& HttpClientResponse::GetHeader() const
 {
     return rawHeader_;
 }
@@ -49,7 +49,7 @@ const std::string &HttpClientResponse::GetHeader() const
 void HttpClientResponse::ParseHeaders()
 {
     std::vector<std::string> vec = CommonUtils::Split(rawHeader_, HttpConstant::HTTP_LINE_SEPARATOR);
-    for (const auto &header : vec) {
+    for (const auto& header : vec) {
         if (CommonUtils::Strip(header).empty()) {
             continue;
         }
@@ -64,67 +64,67 @@ void HttpClientResponse::ParseHeaders()
     }
 }
 
-const std::map<std::string, std::string> &HttpClientResponse::GetHeaders() const
+const std::map<std::string, std::string>& HttpClientResponse::GetHeaders() const
 {
     return headers_;
 }
 
-void HttpClientResponse::AppendCookies(const char *data, size_t length)
+void HttpClientResponse::AppendCookies(const char* data, size_t length)
 {
-    cookies_.append(static_cast<const char *>(data), length);
+    cookies_.append(static_cast<const char*>(data), length);
 }
 
-const std::string &HttpClientResponse::GetCookies() const
+const std::string& HttpClientResponse::GetCookies() const
 {
     return cookies_;
 }
 
-void HttpClientResponse::SetRequestTime(const std::string &time)
+void HttpClientResponse::SetRequestTime(const std::string& time)
 {
     requestTime_ = time;
 }
 
-const std::string &HttpClientResponse::GetRequestTime() const
+const std::string& HttpClientResponse::GetRequestTime() const
 {
     return requestTime_;
 }
 
-void HttpClientResponse::SetResponseTime(const std::string &time)
+void HttpClientResponse::SetResponseTime(const std::string& time)
 {
     responseTime_ = time;
 }
 
-const std::string &HttpClientResponse::GetResponseTime() const
+const std::string& HttpClientResponse::GetResponseTime() const
 {
     return responseTime_;
 }
 
-void HttpClientResponse::SetWarning(const std::string &val)
+void HttpClientResponse::SetWarning(const std::string& val)
 {
     headers_[WARNING] = val;
 }
 
-void HttpClientResponse::SetRawHeader(const std::string &header)
+void HttpClientResponse::SetRawHeader(const std::string& header)
 {
     rawHeader_ = header;
 }
 
-void HttpClientResponse::SetCookies(const std::string &cookies)
+void HttpClientResponse::SetCookies(const std::string& cookies)
 {
     cookies_ = cookies;
 }
 
-void HttpClientResponse::AppendResult(const void *data, size_t length)
+void HttpClientResponse::AppendResult(const void* data, size_t length)
 {
-    result_.append(static_cast<const char *>(data), length);
+    result_.append(static_cast<const char*>(data), length);
 }
 
-void HttpClientResponse::SetResult(const std::string &res)
+void HttpClientResponse::SetResult(const std::string& res)
 {
     result_ = res;
 }
 
-const std::string &HttpClientResponse::GetResult() const
+const std::string& HttpClientResponse::GetResult() const
 {
     return result_;
 }

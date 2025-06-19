@@ -47,14 +47,14 @@ enum evdev_device_udev_tags {
     EVDEV_UDEV_TAG_SWITCH = 1 << 11,
 };
 
-std::string DeviceConfigManagement::CombDeviceFileName(struct libinput_device *device) const
+std::string DeviceConfigManagement::CombDeviceFileName(struct libinput_device* device) const
 {
     CALL_DEBUG_ENTER;
     CHKPS(device);
     uint32_t vendor = libinput_device_get_id_vendor(device);
     uint32_t product = libinput_device_get_id_product(device);
     uint32_t version = libinput_device_get_id_version(device);
-    const char *name = libinput_device_get_name(device);
+    const char* name = libinput_device_get_name(device);
     CHKPS(name);
     std::string fileName =
         std::to_string(vendor) + "_" + std::to_string(product) + "_" + std::to_string(version) + "_" + name;
@@ -62,7 +62,7 @@ std::string DeviceConfigManagement::CombDeviceFileName(struct libinput_device *d
     return fileName;
 }
 
-ConfigFileItem DeviceConfigManagement::ConfigItemName2Id(const std::string &name) const
+ConfigFileItem DeviceConfigManagement::ConfigItemName2Id(const std::string& name) const
 {
     static const std::map<const std::string, ConfigFileItem> configList = {
         { "speed", ConfigFileItem::POINTER_SPEED },
@@ -76,7 +76,7 @@ ConfigFileItem DeviceConfigManagement::ConfigItemName2Id(const std::string &name
     return configList.at(name);
 }
 
-std::map<ConfigFileItem, int32_t> DeviceConfigManagement::ReadConfigFile(const std::string &filePath) const
+std::map<ConfigFileItem, int32_t> DeviceConfigManagement::ReadConfigFile(const std::string& filePath) const
 {
     std::map<ConfigFileItem, int32_t> configList;
     std::ifstream cfgFile(filePath);
@@ -112,7 +112,7 @@ std::map<ConfigFileItem, int32_t> DeviceConfigManagement::ReadConfigFile(const s
     return configList;
 }
 
-VendorConfig DeviceConfigManagement::GetVendorConfig(struct libinput_device *device) const
+VendorConfig DeviceConfigManagement::GetVendorConfig(struct libinput_device* device) const
 {
     CALL_DEBUG_ENTER;
     CHKPO(device);

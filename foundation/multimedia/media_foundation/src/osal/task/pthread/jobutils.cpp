@@ -40,7 +40,6 @@ void SubmitJobOnce(std::function<void()> job)
     job();
 }
 
-
 JobHandle SubmitJobOnceAsync(std::function<void()> job)
 {
     // pthread async submit has not been implemented

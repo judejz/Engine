@@ -33,32 +33,40 @@ namespace OHOS {
 using namespace DistributedDB;
 using namespace DistributedDBTest;
 
-static const char *g_deviceCloud = "cloud_dev";
-static const char *g_storeId = "STORE_ID";
-static const char *g_dbSuffix = ".db";
-static const char *g_table = "worker1";
+static const char* g_deviceCloud = "cloud_dev";
+static const char* g_storeId = "STORE_ID";
+static const char* g_dbSuffix = ".db";
+static const char* g_table = "worker1";
 KvStoreDelegateManager g_mgr(DistributedDBUnitTest::APP_ID, DistributedDBUnitTest::USER_ID);
-static const char *g_createLocalTableSql =
-    "CREATE TABLE IF NOT EXISTS worker1(" \
-    "name TEXT PRIMARY KEY," \
-    "height REAL DEFAULT 123.4," \
-    "married BOOLEAN DEFAULT false," \
-    "photo BLOB NOT NULL," \
-    "assert BLOB DEFAULT NULL," \
-    "asserts BLOB DEFAULT NULL," \
-    "age INT DEFAULT 1);";
-static const char *g_insertLocalDataSql =
-    "INSERT OR REPLACE INTO worker1(name, photo) VALUES(?, ?);";
-static const char *g_insertLocalAssetSql =
+static const char* g_createLocalTableSql = "CREATE TABLE IF NOT EXISTS worker1("
+                                           "name TEXT PRIMARY KEY,"
+                                           "height REAL DEFAULT 123.4,"
+                                           "married BOOLEAN DEFAULT false,"
+                                           "photo BLOB NOT NULL,"
+                                           "assert BLOB DEFAULT NULL,"
+                                           "asserts BLOB DEFAULT NULL,"
+                                           "age INT DEFAULT 1);";
+static const char* g_insertLocalDataSql = "INSERT OR REPLACE INTO worker1(name, photo) VALUES(?, ?);";
+static const char* g_insertLocalAssetSql =
     "INSERT OR REPLACE INTO worker1(name, photo, assert, asserts) VALUES(?, ?, ?, ?);";
-static const Asset g_localAsset = {
-    .version = 1, .name = "Phone", .assetId = "0", .subpath = "/local/sync", .uri = "/local/sync",
-    .modifyTime = "123456", .createTime = "", .size = "256", .hash = "ASE"
-};
-static const Asset g_cloudAsset = {
-    .version = 2, .name = "Phone", .assetId = "0", .subpath = "/local/sync", .uri = "/cloud/sync",
-    .modifyTime = "123456", .createTime = "0", .size = "1024", .hash = "DEC"
-};
+static const Asset g_localAsset = { .version = 1,
+    .name = "Phone",
+    .assetId = "0",
+    .subpath = "/local/sync",
+    .uri = "/local/sync",
+    .modifyTime = "123456",
+    .createTime = "",
+    .size = "256",
+    .hash = "ASE" };
+static const Asset g_cloudAsset = { .version = 2,
+    .name = "Phone",
+    .assetId = "0",
+    .subpath = "/local/sync",
+    .uri = "/cloud/sync",
+    .modifyTime = "123456",
+    .createTime = "0",
+    .size = "1024",
+    .hash = "DEC" };
 static constexpr const int MOD = 1000; // 1000 is mod
 class CloudSyncContext {
 public:
@@ -75,11 +83,10 @@ public:
     {
         std::unique_lock<std::mutex> uniqueLock(mutex_);
         LOGI("begin wait");
-        cv_.wait_for(uniqueLock, std::chrono::milliseconds(DBConstant::MAX_TIMEOUT), [this]() {
-            return finished_;
-        });
+        cv_.wait_for(uniqueLock, std::chrono::milliseconds(DBConstant::MAX_TIMEOUT), [this]() { return finished_; });
         LOGI("end wait");
     }
+
 private:
     std::condition_variable cv_;
     std::mutex mutex_;
@@ -87,7 +94,7 @@ private:
 };
 class CloudSyncTest {
 public:
-    static void ExecSql(sqlite3 *db, const std::string &sql)
+    static void ExecSql(sqlite3* db, const std::string& sql)
     {
         if (db == nullptr || sql.empty()) {
             return;
@@ -98,32 +105,28 @@ public:
         }
     }
 
-    static void CreateTable(sqlite3 *&db)
+    static void CreateTable(sqlite3*& db)
     {
         ExecSql(db, "PRAGMA journal_mode=WAL;");
         ExecSql(db, g_createLocalTableSql);
     }
 
-    static void SetCloudDbSchema(RelationalStoreDelegate *delegate)
+    static void SetCloudDbSchema(RelationalStoreDelegate* delegate)
     {
         DataBaseSchema dataBaseSchema;
-        const std::vector<Field> cloudFiled = {
-            {"name", TYPE_INDEX<std::string>, true}, {"height", TYPE_INDEX<double>},
-            {"married", TYPE_INDEX<bool>}, {"photo", TYPE_INDEX<Bytes>, false, false},
-            {"assert", TYPE_INDEX<Asset>},  {"asserts", TYPE_INDEX<Assets>}, {"age", TYPE_INDEX<int64_t>}
-        };
-        TableSchema tableSchema = {
-            .name = g_table,
-            .fields = cloudFiled
-        };
+        const std::vector<Field> cloudFiled = { { "name", TYPE_INDEX<std::string>, true },
+            { "height", TYPE_INDEX<double> }, { "married", TYPE_INDEX<bool> },
+            { "photo", TYPE_INDEX<Bytes>, false, false }, { "assert", TYPE_INDEX<Asset> },
+            { "asserts", TYPE_INDEX<Assets> }, { "age", TYPE_INDEX<int64_t> } };
+        TableSchema tableSchema = { .name = g_table, .fields = cloudFiled };
         dataBaseSchema.tables.push_back(tableSchema);
         delegate->SetCloudDbSchema(dataBaseSchema);
         delegate->CreateDistributedTable(g_table, CLOUD_COOPERATION);
     }
 
-    static void InitDbData(sqlite3 *&db, const uint8_t *data, size_t size)
+    static void InitDbData(sqlite3*& db, const uint8_t* data, size_t size)
     {
-        sqlite3_stmt *stmt = nullptr;
+        sqlite3_stmt* stmt = nullptr;
         int errCode = SQLiteUtils::GetStatement(db, g_insertLocalDataSql, stmt);
         if (errCode != E_OK) {
             return;
@@ -150,7 +153,7 @@ public:
         SQLiteUtils::ResetStatement(stmt, true, errCode);
     }
 
-    static Asset GenAsset(const std::string &name, const std::string &hash)
+    static Asset GenAsset(const std::string& name, const std::string& hash)
     {
         Asset asset;
         asset.name = name;
@@ -163,7 +166,7 @@ public:
         if (data == nullptr || size == 0) {
             return;
         }
-        sqlite3_stmt *stmt = nullptr;
+        sqlite3_stmt* stmt = nullptr;
         int errCode = SQLiteUtils::GetStatement(db_, g_insertLocalAssetSql, stmt);
         if (errCode != E_OK) {
             return;
@@ -209,7 +212,7 @@ public:
         std::vector<VBucket> record1;
         std::vector<VBucket> extend1;
         double randomHeight = 166.0; // 166.0 is random double value
-        int64_t randomAge = 13L; // 13 is random int64_t value
+        int64_t randomAge = 13L;     // 13 is random int64_t value
         Timestamp now = TimeHelper::GetSysCurrentTime();
         for (int64_t i = begin; i < begin + count; ++i) {
             VBucket data;
@@ -223,10 +226,10 @@ public:
             assetIsNull ? data.insert_or_assign("assert", Nil()) : data.insert_or_assign("assert", asset);
             record1.push_back(data);
             VBucket log;
-            log.insert_or_assign(CloudDbConstant::CREATE_FIELD,
-                static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
-            log.insert_or_assign(CloudDbConstant::MODIFY_FIELD,
-                static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
+            log.insert_or_assign(
+                CloudDbConstant::CREATE_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
+            log.insert_or_assign(
+                CloudDbConstant::MODIFY_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
             log.insert_or_assign(CloudDbConstant::DELETE_FIELD, false);
             extend1.push_back(log);
         }
@@ -282,7 +285,7 @@ public:
         }
     }
 
-    void KvBlockSync(KvStoreNbDelegate *delegate, DBStatus expectDBStatus,
+    void KvBlockSync(KvStoreNbDelegate* delegate, DBStatus expectDBStatus,
         SyncMode mode = SyncMode::SYNC_MODE_CLOUD_MERGE, int expectSyncResult = OK)
     {
         if (delegate == nullptr) {
@@ -293,8 +296,8 @@ public:
         bool finish = false;
         SyncProcess last;
         auto callback = [expectDBStatus, &last, &cv, &dataMutex, &finish](
-            const std::map<std::string, SyncProcess> &process) {
-            for (const auto &item: process) {
+                            const std::map<std::string, SyncProcess>& process) {
+            for (const auto& item : process) {
                 if (item.second.process == DistributedDB::FINISHED) {
                     {
                         std::lock_guard<std::mutex> autoLock(dataMutex);
@@ -312,9 +315,7 @@ public:
         delegate->Sync(option, callback);
         if (expectSyncResult == OK) {
             std::unique_lock<std::mutex> uniqueLock(dataMutex);
-            cv.wait(uniqueLock, [&finish]() {
-                return finish;
-            });
+            cv.wait(uniqueLock, [&finish]() { return finish; });
         }
         lastProcess_ = last;
     }
@@ -343,12 +344,12 @@ public:
         return schema;
     }
 
-    void GetKvStore(KvStoreNbDelegate *&delegate, const std::string &storeId, int securityLabel = NOT_SET)
+    void GetKvStore(KvStoreNbDelegate*& delegate, const std::string& storeId, int securityLabel = NOT_SET)
     {
         KvStoreNbDelegate::Option option;
         DBStatus openRet = OK;
         option.secOption.securityLabel = securityLabel;
-        g_mgr.GetKvStore(storeId, option, [&openRet, &delegate](DBStatus status, KvStoreNbDelegate *openDelegate) {
+        g_mgr.GetKvStore(storeId, option, [&openRet, &delegate](DBStatus status, KvStoreNbDelegate* openDelegate) {
             openRet = status;
             delegate = openDelegate;
         });
@@ -363,7 +364,7 @@ public:
         delegate->SetCloudDbSchema(schemas);
     }
 
-    static void CloseKvStore(KvStoreNbDelegate *&delegate, const std::string &storeId)
+    static void CloseKvStore(KvStoreNbDelegate*& delegate, const std::string& storeId)
     {
         if (delegate != nullptr) {
             g_mgr.CloseKvStore(delegate);
@@ -377,14 +378,14 @@ public:
     {
         Query query = Query::Select().FromTable({ g_table });
         auto context = std::make_shared<CloudSyncContext>();
-        auto callback = [context](const std::map<std::string, SyncProcess> &onProcess) {
-            for (const auto &item : onProcess) {
+        auto callback = [context](const std::map<std::string, SyncProcess>& onProcess) {
+            for (const auto& item : onProcess) {
                 if (item.second.process == ProcessStatus::FINISHED) {
                     context->FinishAndNotify();
                 }
             }
         };
-        DBStatus status = delegate_->Sync({g_deviceCloud}, mode, query, callback, DBConstant::MAX_TIMEOUT);
+        DBStatus status = delegate_->Sync({ g_deviceCloud }, mode, query, callback, DBConstant::MAX_TIMEOUT);
         if (status != OK) {
             return;
         }
@@ -400,8 +401,8 @@ public:
 
     void KvNormalSync()
     {
-        Key key = {'k'};
-        Value expectValue = {'v'};
+        Key key = { 'k' };
+        Value expectValue = { 'v' };
         kvDelegatePtrS1_->Put(key, expectValue);
         KvBlockSync(kvDelegatePtrS1_, OK);
         KvBlockSync(kvDelegatePtrS2_, OK);
@@ -469,11 +470,12 @@ public:
         std::string device = "";
         delegate_->RemoveDeviceData(device, mode);
     }
+
 private:
     std::string testDir_;
     std::string storePath_;
-    sqlite3 *db_ = nullptr;
-    RelationalStoreDelegate *delegate_ = nullptr;
+    sqlite3* db_ = nullptr;
+    RelationalStoreDelegate* delegate_ = nullptr;
     KvStoreNbDelegate* kvDelegatePtrS1_ = nullptr;
     KvStoreNbDelegate* kvDelegatePtrS2_ = nullptr;
     std::shared_ptr<VirtualCloudDb> virtualCloudDb_;
@@ -484,12 +486,12 @@ private:
     SyncProcess lastProcess_;
     Assets localAssets_;
 };
-CloudSyncTest *g_cloudSyncTest = nullptr;
+CloudSyncTest* g_cloudSyncTest = nullptr;
 
 void Setup()
 {
     LOGI("Set up");
-    g_cloudSyncTest = new(std::nothrow) CloudSyncTest();
+    g_cloudSyncTest = new (std::nothrow) CloudSyncTest();
     if (g_cloudSyncTest == nullptr) {
         return;
     }
@@ -518,7 +520,7 @@ void CombineTest(const uint8_t* data, size_t size)
     g_cloudSyncTest->AssetChangeSync(data, size);
     g_cloudSyncTest->RandomModeRemoveDeviceData(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

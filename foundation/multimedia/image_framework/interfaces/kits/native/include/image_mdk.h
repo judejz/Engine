@@ -195,8 +195,8 @@ int32_t OH_Image_Format(const ImageNative* native, int32_t* format);
  * @since 10
  * @version 2.0
  */
-int32_t OH_Image_GetComponent(const ImageNative* native,
-    int32_t componentType, struct OhosImageComponent* componentNative);
+int32_t OH_Image_GetComponent(
+    const ImageNative* native, int32_t componentType, struct OhosImageComponent* componentNative);
 
 /**
  * @brief Releases an {@link ImageNative} object at the native layer.

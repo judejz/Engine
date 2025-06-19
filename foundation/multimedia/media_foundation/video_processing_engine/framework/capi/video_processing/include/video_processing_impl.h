@@ -31,7 +31,7 @@ private:
     OH_VideoProcessing(int type);
     ~OH_VideoProcessing();
 
-    std::shared_ptr<OHOS::Media::VideoProcessingEngine::VideoProcessingNative> videoProcessing_{};
+    std::shared_ptr<OHOS::Media::VideoProcessingEngine::VideoProcessingNative> videoProcessing_ {};
 };
 
 #endif // VIDEO_PROCESSING_IMPL_H

@@ -34,9 +34,7 @@ AbsPredicates::AbsPredicates()
     Initial();
 }
 
-AbsPredicates::~AbsPredicates()
-{
-}
+AbsPredicates::~AbsPredicates() {}
 
 void AbsPredicates::Clear()
 {
@@ -51,7 +49,7 @@ bool AbsPredicates::IsNeedAnd() const
 /**
  * Restricts the value of the field to be greater than the specified value.
  */
-AbsPredicates *AbsPredicates::EqualTo(const std::string &field, const ValueObject &value)
+AbsPredicates* AbsPredicates::EqualTo(const std::string& field, const ValueObject& value)
 {
     if (!CheckParameter("equalTo", field, {})) {
         return this;
@@ -87,7 +85,7 @@ AbsPredicates *AbsPredicates::EqualTo(const std::string &field, const ValueObjec
 /**
  * Restricts the value of the field to be unequal to the specified value.
  */
-AbsPredicates *AbsPredicates::NotEqualTo(const std::string &field, const ValueObject &value)
+AbsPredicates* AbsPredicates::NotEqualTo(const std::string& field, const ValueObject& value)
 {
     if (!CheckParameter("notEqualTo", field, {})) {
         return this;
@@ -99,7 +97,7 @@ AbsPredicates *AbsPredicates::NotEqualTo(const std::string &field, const ValueOb
     return this;
 }
 
-AbsPredicates *AbsPredicates::BeginWrap()
+AbsPredicates* AbsPredicates::BeginWrap()
 {
     if (isNeedAnd) {
         whereClause += "AND ";
@@ -109,7 +107,7 @@ AbsPredicates *AbsPredicates::BeginWrap()
     return this;
 }
 
-AbsPredicates *AbsPredicates::EndWrap()
+AbsPredicates* AbsPredicates::EndWrap()
 {
     if (!isNeedAnd) {
         LOG_WARN("Fail to add EndWrap.");
@@ -119,7 +117,7 @@ AbsPredicates *AbsPredicates::EndWrap()
     return this;
 }
 
-AbsPredicates *AbsPredicates::Or()
+AbsPredicates* AbsPredicates::Or()
 {
     if (!isNeedAnd) {
         LOG_WARN("Fail to add Or.");
@@ -130,7 +128,7 @@ AbsPredicates *AbsPredicates::Or()
     return this;
 }
 
-AbsPredicates *AbsPredicates::And()
+AbsPredicates* AbsPredicates::And()
 {
     return this;
 }
@@ -138,7 +136,7 @@ AbsPredicates *AbsPredicates::And()
 /**
  * Restricts the value of the field to contain the specified string.
  */
-AbsPredicates *AbsPredicates::Contains(const std::string &field, const std::string &value)
+AbsPredicates* AbsPredicates::Contains(const std::string& field, const std::string& value)
 {
     if (!CheckParameter("contains", field, { value })) {
         return this;
@@ -152,7 +150,7 @@ AbsPredicates *AbsPredicates::Contains(const std::string &field, const std::stri
 /**
  * Restricts the value of the field to not contain the specified string.
  */
-AbsPredicates *AbsPredicates::NotContains(const std::string &field, const std::string &value)
+AbsPredicates* AbsPredicates::NotContains(const std::string& field, const std::string& value)
 {
     if (!CheckParameter("notContains", field, { value })) {
         return this;
@@ -166,7 +164,7 @@ AbsPredicates *AbsPredicates::NotContains(const std::string &field, const std::s
 /**
  * Restricts the field to start with the specified string.
  */
-AbsPredicates *AbsPredicates::BeginsWith(const std::string &field, const std::string &value)
+AbsPredicates* AbsPredicates::BeginsWith(const std::string& field, const std::string& value)
 {
     if (!CheckParameter("beginsWith", field, { value })) {
         return this;
@@ -180,7 +178,7 @@ AbsPredicates *AbsPredicates::BeginsWith(const std::string &field, const std::st
 /**
  * Restricts the field to end with the specified string.
  */
-AbsPredicates *AbsPredicates::EndsWith(const std::string &field, const std::string &value)
+AbsPredicates* AbsPredicates::EndsWith(const std::string& field, const std::string& value)
 {
     if (!CheckParameter("endsWith", field, { value })) {
         return this;
@@ -194,7 +192,7 @@ AbsPredicates *AbsPredicates::EndsWith(const std::string &field, const std::stri
 /**
  * Restricts the value of the field to be null.
  */
-AbsPredicates *AbsPredicates::IsNull(const std::string &field)
+AbsPredicates* AbsPredicates::IsNull(const std::string& field)
 {
     if (!CheckParameter("isNull", field, {})) {
         return this;
@@ -207,7 +205,7 @@ AbsPredicates *AbsPredicates::IsNull(const std::string &field)
 /**
  * estricts the value of the field not to be null.
  */
-AbsPredicates *AbsPredicates::IsNotNull(const std::string &field)
+AbsPredicates* AbsPredicates::IsNotNull(const std::string& field)
 {
     if (!CheckParameter("isNotNull", field, {})) {
         return this;
@@ -220,7 +218,7 @@ AbsPredicates *AbsPredicates::IsNotNull(const std::string &field)
 /**
  * Restricts the value of the field to have a pattern like field.
  */
-AbsPredicates *AbsPredicates::Like(const std::string &field, const std::string &value)
+AbsPredicates* AbsPredicates::Like(const std::string& field, const std::string& value)
 {
     if (!CheckParameter("like", field, { value })) {
         return this;
@@ -234,7 +232,7 @@ AbsPredicates *AbsPredicates::Like(const std::string &field, const std::string &
 /**
  * Restricts the value of the field to have a pattern like field.
  */
-AbsPredicates *AbsPredicates::NotLike(const std::string &field, const std::string &value)
+AbsPredicates* AbsPredicates::NotLike(const std::string& field, const std::string& value)
 {
     if (!CheckParameter("notLike", field, { value })) {
         return this;
@@ -248,7 +246,7 @@ AbsPredicates *AbsPredicates::NotLike(const std::string &field, const std::strin
 /**
  * Configures to match the specified field whose data type is String and the value contains a wildcard.
  */
-AbsPredicates *AbsPredicates::Glob(const std::string &field, const std::string &value)
+AbsPredicates* AbsPredicates::Glob(const std::string& field, const std::string& value)
 {
     if (!CheckParameter("glob", field, { value })) {
         return this;
@@ -262,7 +260,7 @@ AbsPredicates *AbsPredicates::Glob(const std::string &field, const std::string &
 /**
  * Restricts the value of the field to be unequal to the specified value.
  */
-AbsPredicates *AbsPredicates::Between(const std::string &field, const ValueObject &low, const ValueObject &high)
+AbsPredicates* AbsPredicates::Between(const std::string& field, const ValueObject& low, const ValueObject& high)
 {
     if (!CheckParameter("between", field, { low, high })) {
         return this;
@@ -278,7 +276,7 @@ AbsPredicates *AbsPredicates::Between(const std::string &field, const ValueObjec
 /**
  * Configures to match the specified field whose data type is String and value is out of a given range.
  */
-AbsPredicates *AbsPredicates::NotBetween(const std::string &field, const ValueObject &low, const ValueObject &high)
+AbsPredicates* AbsPredicates::NotBetween(const std::string& field, const ValueObject& low, const ValueObject& high)
 {
     if (!CheckParameter("notBetween", field, { low, high })) {
         return this;
@@ -294,7 +292,7 @@ AbsPredicates *AbsPredicates::NotBetween(const std::string &field, const ValueOb
 /**
  * Restricts the value of the field to be greater than the specified value.
  */
-AbsPredicates *AbsPredicates::GreaterThan(const std::string &field, const ValueObject &value)
+AbsPredicates* AbsPredicates::GreaterThan(const std::string& field, const ValueObject& value)
 {
     if (!CheckParameter("greaterThan", field, { value })) {
         return this;
@@ -309,7 +307,7 @@ AbsPredicates *AbsPredicates::GreaterThan(const std::string &field, const ValueO
 /**
  * Restricts the value of the field to be smaller than the specified value.
  */
-AbsPredicates *AbsPredicates::LessThan(const std::string &field, const ValueObject &value)
+AbsPredicates* AbsPredicates::LessThan(const std::string& field, const ValueObject& value)
 {
     if (!CheckParameter("lessThan", field, { value })) {
         return this;
@@ -324,7 +322,7 @@ AbsPredicates *AbsPredicates::LessThan(const std::string &field, const ValueObje
 /**
  * Restricts the value of the field to be greater than or equal to the specified value.
  */
-AbsPredicates *AbsPredicates::GreaterThanOrEqualTo(const std::string &field, const ValueObject &value)
+AbsPredicates* AbsPredicates::GreaterThanOrEqualTo(const std::string& field, const ValueObject& value)
 {
     if (!CheckParameter("greaterThanOrEqualTo", field, { value })) {
         return this;
@@ -339,7 +337,7 @@ AbsPredicates *AbsPredicates::GreaterThanOrEqualTo(const std::string &field, con
 /**
  * Restricts the value of the field to be smaller than or equal to the specified value.
  */
-AbsPredicates *AbsPredicates::LessThanOrEqualTo(const std::string &field, const ValueObject &value)
+AbsPredicates* AbsPredicates::LessThanOrEqualTo(const std::string& field, const ValueObject& value)
 {
     if (!CheckParameter("greaterThanOrEqualTo", field, { value })) {
         return this;
@@ -355,7 +353,7 @@ AbsPredicates *AbsPredicates::LessThanOrEqualTo(const std::string &field, const 
  * Restricts the ascending order of the return list. When there are several orders,
  * the one close to the head has the highest priority.
  */
-AbsPredicates *AbsPredicates::OrderByAsc(const std::string &field)
+AbsPredicates* AbsPredicates::OrderByAsc(const std::string& field)
 {
     if (!CheckParameter("orderByAsc", field, {})) {
         return this;
@@ -373,7 +371,7 @@ AbsPredicates *AbsPredicates::OrderByAsc(const std::string &field)
  * Restricts the descending order of the return list. When there are several orders,
  * the one close to the head has the highest priority.
  */
-AbsPredicates *AbsPredicates::OrderByDesc(const std::string &field)
+AbsPredicates* AbsPredicates::OrderByDesc(const std::string& field)
 {
     if (!CheckParameter("orderByDesc", field, {})) {
         return this;
@@ -387,7 +385,7 @@ AbsPredicates *AbsPredicates::OrderByDesc(const std::string &field)
     return this;
 }
 
-AbsPredicates *AbsPredicates::Distinct()
+AbsPredicates* AbsPredicates::Distinct()
 {
     distinct = true;
     return this;
@@ -396,7 +394,7 @@ AbsPredicates *AbsPredicates::Distinct()
 /**
  * Restricts the max number of return records.
  */
-AbsPredicates *AbsPredicates::Limit(const int limit)
+AbsPredicates* AbsPredicates::Limit(const int limit)
 {
     this->limit = (limit <= 0) ? -1 : limit;
     return this;
@@ -405,7 +403,7 @@ AbsPredicates *AbsPredicates::Limit(const int limit)
 /**
  * Restricts the max number of return records.
  */
-AbsPredicates *AbsPredicates::Limit(const int offset, const int limit)
+AbsPredicates* AbsPredicates::Limit(const int offset, const int limit)
 {
     return this->Limit(limit)->Offset(offset);
 }
@@ -413,7 +411,7 @@ AbsPredicates *AbsPredicates::Limit(const int offset, const int limit)
 /**
  * Configures to specify the start position of the returned result.
  */
-AbsPredicates *AbsPredicates::Offset(const int offset)
+AbsPredicates* AbsPredicates::Offset(const int offset)
 {
     this->offset = (offset < 0) ? -1 : offset;
     return this;
@@ -422,13 +420,13 @@ AbsPredicates *AbsPredicates::Offset(const int offset)
 /**
  * Configures {@code AbsPredicates} to group query results by specified columns.
  */
-AbsPredicates *AbsPredicates::GroupBy(const std::vector<std::string> &fields)
+AbsPredicates* AbsPredicates::GroupBy(const std::vector<std::string>& fields)
 {
     if (fields.empty()) {
         LOG_WARN("groupBy() fails because fields can't be null.");
         return this;
     }
-    for (auto &field : fields) {
+    for (auto& field : fields) {
         if (!CheckParameter("GroupBy", field, {})) {
             return this;
         }
@@ -444,7 +442,7 @@ AbsPredicates *AbsPredicates::GroupBy(const std::vector<std::string> &fields)
 /**
  * Configures {@code AbsPredicates} to specify the index column.
  */
-AbsPredicates *AbsPredicates::IndexedBy(const std::string &indexName)
+AbsPredicates* AbsPredicates::IndexedBy(const std::string& indexName)
 {
     if (!CheckParameter("indexedBy", indexName, {})) {
         return this;
@@ -453,17 +451,17 @@ AbsPredicates *AbsPredicates::IndexedBy(const std::string &indexName)
     return this;
 }
 
-AbsPredicates *AbsPredicates::In(const std::string &field, const std::vector<std::string> &values)
+AbsPredicates* AbsPredicates::In(const std::string& field, const std::vector<std::string>& values)
 {
     std::vector<ValueObject> bindArgs;
-    std::for_each(values.begin(), values.end(), [&bindArgs](const auto &it) { bindArgs.push_back(ValueObject(it)); });
+    std::for_each(values.begin(), values.end(), [&bindArgs](const auto& it) { bindArgs.push_back(ValueObject(it)); });
     return In(field, bindArgs);
 }
 
 /**
  * Configures to match the specified field whose data type is String array and values are within a given range.
  */
-AbsPredicates *AbsPredicates::In(const std::string &field, const std::vector<ValueObject> &values)
+AbsPredicates* AbsPredicates::In(const std::string& field, const std::vector<ValueObject>& values)
 {
     bool chekParaFlag = CheckParameter("in", field, {});
     if (!chekParaFlag) {
@@ -478,17 +476,17 @@ AbsPredicates *AbsPredicates::In(const std::string &field, const std::vector<Val
     return this;
 }
 
-AbsPredicates *AbsPredicates::NotIn(const std::string &field, const std::vector<std::string> &values)
+AbsPredicates* AbsPredicates::NotIn(const std::string& field, const std::vector<std::string>& values)
 {
     std::vector<ValueObject> bindArgs;
-    std::for_each(values.begin(), values.end(), [&bindArgs](const auto &it) { bindArgs.push_back(ValueObject(it)); });
+    std::for_each(values.begin(), values.end(), [&bindArgs](const auto& it) { bindArgs.push_back(ValueObject(it)); });
     return NotIn(field, bindArgs);
 }
 
 /**
  * Configures to match the specified field whose data type is String array and values are out of a given range.
  */
-AbsPredicates *AbsPredicates::NotIn(const std::string &field, const std::vector<ValueObject> &values)
+AbsPredicates* AbsPredicates::NotIn(const std::string& field, const std::vector<ValueObject>& values)
 {
     bool chekParaFlag = CheckParameter("notIn", field, {});
     if (!chekParaFlag) {
@@ -519,13 +517,13 @@ void AbsPredicates::Initial()
  * Check the parameter validity.
  */
 bool AbsPredicates::CheckParameter(
-    const std::string &methodName, const std::string &field, const std::initializer_list<ValueObject> &args) const
+    const std::string& methodName, const std::string& field, const std::initializer_list<ValueObject>& args) const
 {
     if (field.empty()) {
         LOG_WARN("%{public}s: string 'field' is empty.", methodName.c_str());
         return false;
     }
-    for (auto &arg : args) {
+    for (auto& arg : args) {
         if (auto pval = std::get_if<std::string>(&arg.value)) {
             if ((*pval).empty()) {
                 LOG_WARN("%{public}s: value is empty.", methodName.c_str());
@@ -536,7 +534,7 @@ bool AbsPredicates::CheckParameter(
     return true;
 }
 
-std::string AbsPredicates::RemoveQuotes(const std::string &source) const
+std::string AbsPredicates::RemoveQuotes(const std::string& source) const
 {
     std::string src = source;
     if (source.empty()) {
@@ -558,12 +556,12 @@ void AbsPredicates::CheckIsNeedAnd()
 }
 
 void AbsPredicates::AppendWhereClauseWithInOrNotIn(
-    const std::string &methodName, const std::string &field, const std::vector<std::string> &replaceValues)
+    const std::string& methodName, const std::string& field, const std::vector<std::string>& replaceValues)
 {
     whereClause += field + StringUtils::SurroundWithFunction(methodName, ",", replaceValues);
 }
 
-std::string AbsPredicates::GetStatement()  const
+std::string AbsPredicates::GetStatement() const
 {
     return SqliteSqlBuilder::BuildSqlStringFromPredicates(*this);
 }
@@ -573,7 +571,7 @@ std::string AbsPredicates::GetWhereClause() const
     return whereClause;
 }
 
-void AbsPredicates::SetWhereClause(const std::string &whereClause)
+void AbsPredicates::SetWhereClause(const std::string& whereClause)
 {
     if (whereClause.empty()) {
         return;
@@ -584,7 +582,7 @@ void AbsPredicates::SetWhereClause(const std::string &whereClause)
 std::vector<std::string> AbsPredicates::GetWhereArgs() const
 {
     std::vector<std::string> whereArgs;
-    for (auto &arg : this->bindArgs) {
+    for (auto& arg : this->bindArgs) {
         std::string temp;
         if (!arg.GetString(temp)) {
             LOG_DEBUG("No matching type, empty string instead.");
@@ -594,10 +592,10 @@ std::vector<std::string> AbsPredicates::GetWhereArgs() const
     return whereArgs;
 }
 
-void AbsPredicates::SetWhereArgs(const std::vector<std::string> &whereArgs)
+void AbsPredicates::SetWhereArgs(const std::vector<std::string>& whereArgs)
 {
     this->bindArgs.clear();
-    std::for_each(whereArgs.begin(), whereArgs.end(), [this](const auto &it) { bindArgs.push_back(ValueObject(it)); });
+    std::for_each(whereArgs.begin(), whereArgs.end(), [this](const auto& it) { bindArgs.push_back(ValueObject(it)); });
 }
 
 std::vector<ValueObject> AbsPredicates::GetBindArgs() const
@@ -605,7 +603,7 @@ std::vector<ValueObject> AbsPredicates::GetBindArgs() const
     return bindArgs;
 }
 
-void AbsPredicates::SetBindArgs(const std::vector<ValueObject> &bindArgs)
+void AbsPredicates::SetBindArgs(const std::vector<ValueObject>& bindArgs)
 {
     this->bindArgs = bindArgs;
 }
@@ -615,7 +613,7 @@ std::string AbsPredicates::GetOrder() const
     return order;
 }
 
-void AbsPredicates::SetOrder(const std::string &order)
+void AbsPredicates::SetOrder(const std::string& order)
 {
     if (order.empty()) {
         return;

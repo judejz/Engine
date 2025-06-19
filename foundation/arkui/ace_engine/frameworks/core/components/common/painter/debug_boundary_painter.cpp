@@ -38,27 +38,26 @@ constexpr double BOUNDARY_CORNER_LENGTH = 8.0;
 constexpr uint32_t BOUNDARY_COLOR = 0xFFFA2A2D;
 constexpr uint32_t BOUNDARY_CORNER_COLOR = 0xFF007DFF;
 constexpr uint32_t BOUNDARY_MARGIN_COLOR = 0x3FFF00AA;
-}
+} // namespace
 
 #ifndef USE_ROSEN_DRAWING
 void DebugBoundaryPainter::PaintDebugBoundary(SkCanvas* canvas, const Offset& offset, const Size& layoutSize)
 {
     SkPaint skpaint;
-    auto layoutRect = SkRect::MakeXYWH(offset.GetX(), offset.GetY(),
-        layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET, layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET);
+    auto layoutRect = SkRect::MakeXYWH(offset.GetX(), offset.GetY(), layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET,
+        layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET);
     skpaint.setColor(BOUNDARY_COLOR);
     skpaint.setStyle(SkPaint::Style::kStroke_Style);
     skpaint.setStrokeWidth(BOUNDARY_STROKE_WIDTH);
     canvas->drawRect(layoutRect, skpaint);
 }
 #else
-void DebugBoundaryPainter::PaintDebugBoundary(RSCanvas* canvas, const Offset& offset,
-    const Size& layoutSize)
+void DebugBoundaryPainter::PaintDebugBoundary(RSCanvas* canvas, const Offset& offset, const Size& layoutSize)
 {
     RSPen pen;
-    auto layoutRect = RSRect(offset.GetX(), offset.GetY(),
-        layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET + offset.GetX(),
-        layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET + offset.GetY());
+    auto layoutRect =
+        RSRect(offset.GetX(), offset.GetY(), layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET + offset.GetX(),
+            layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET + offset.GetY());
     pen.SetColor(BOUNDARY_COLOR);
     pen.SetWidth(BOUNDARY_STROKE_WIDTH);
     canvas->AttachPen(pen);
@@ -68,8 +67,8 @@ void DebugBoundaryPainter::PaintDebugBoundary(RSCanvas* canvas, const Offset& of
 #endif
 
 #ifndef USE_ROSEN_DRAWING
-void DebugBoundaryPainter::PaintDebugMargin(SkCanvas* canvas, const Offset& offset,
-    const Size& layoutSize, const EdgePx& margin)
+void DebugBoundaryPainter::PaintDebugMargin(
+    SkCanvas* canvas, const Offset& offset, const Size& layoutSize, const EdgePx& margin)
 {
     SkPaint skpaint;
     auto startPointX = offset.GetX();
@@ -78,16 +77,14 @@ void DebugBoundaryPainter::PaintDebugMargin(SkCanvas* canvas, const Offset& offs
     skpaint.setColor(BOUNDARY_MARGIN_COLOR);
     skpaint.setStyle(SkPaint::Style::kFill_Style);
 
-    auto layoutRect = SkRect::MakeXYWH(startPointX, startPointY,
-        layoutSize.Width(), margin.TopPx());
+    auto layoutRect = SkRect::MakeXYWH(startPointX, startPointY, layoutSize.Width(), margin.TopPx());
     canvas->drawRect(layoutRect, skpaint);
 
-    layoutRect = SkRect::MakeXYWH(startPointX, startPointY + layoutSize.Height() - margin.BottomPx(),
-        layoutSize.Width(), margin.BottomPx());
+    layoutRect = SkRect::MakeXYWH(
+        startPointX, startPointY + layoutSize.Height() - margin.BottomPx(), layoutSize.Width(), margin.BottomPx());
     canvas->drawRect(layoutRect, skpaint);
 
-    layoutRect = SkRect::MakeXYWH(startPointX, startPointY + margin.TopPx(),
-        margin.LeftPx(), verticalRectHeight);
+    layoutRect = SkRect::MakeXYWH(startPointX, startPointY + margin.TopPx(), margin.LeftPx(), verticalRectHeight);
     canvas->drawRect(layoutRect, skpaint);
 
     layoutRect = SkRect::MakeXYWH(startPointX + layoutSize.Width() - margin.RightPx(), startPointY + margin.TopPx(),
@@ -95,8 +92,8 @@ void DebugBoundaryPainter::PaintDebugMargin(SkCanvas* canvas, const Offset& offs
     canvas->drawRect(layoutRect, skpaint);
 }
 #else
-void DebugBoundaryPainter::PaintDebugMargin(RSCanvas* canvas, const Offset& offset,
-    const Size& layoutSize, const EdgePx& margin)
+void DebugBoundaryPainter::PaintDebugMargin(
+    RSCanvas* canvas, const Offset& offset, const Size& layoutSize, const EdgePx& margin)
 {
     RSBrush brush;
     auto startPointX = offset.GetX();
@@ -104,8 +101,7 @@ void DebugBoundaryPainter::PaintDebugMargin(RSCanvas* canvas, const Offset& offs
     auto verticalRectHeight = layoutSize.Height() - margin.TopPx() - margin.BottomPx();
     brush.SetColor(BOUNDARY_MARGIN_COLOR);
 
-    auto layoutRect = RSRect(startPointX, startPointY,
-        layoutSize.Width() + startPointX, margin.TopPx() + startPointY);
+    auto layoutRect = RSRect(startPointX, startPointY, layoutSize.Width() + startPointX, margin.TopPx() + startPointY);
     canvas->AttachBrush(brush);
     canvas->DrawRect(layoutRect);
 
@@ -113,13 +109,12 @@ void DebugBoundaryPainter::PaintDebugMargin(RSCanvas* canvas, const Offset& offs
         layoutSize.Width() + startPointX, startPointY + layoutSize.Height());
     canvas->DrawRect(layoutRect);
 
-    layoutRect = RSRect(startPointX, startPointY + margin.TopPx(),
-        margin.LeftPx() + startPointX, verticalRectHeight + startPointY + margin.TopPx());
+    layoutRect = RSRect(startPointX, startPointY + margin.TopPx(), margin.LeftPx() + startPointX,
+        verticalRectHeight + startPointY + margin.TopPx());
     canvas->DrawRect(layoutRect);
 
-    layoutRect = RSRect(startPointX + layoutSize.Width() - margin.RightPx(),
-        startPointY + margin.TopPx(), startPointX + layoutSize.Width(),
-        verticalRectHeight + startPointY + margin.TopPx());
+    layoutRect = RSRect(startPointX + layoutSize.Width() - margin.RightPx(), startPointY + margin.TopPx(),
+        startPointX + layoutSize.Width(), verticalRectHeight + startPointY + margin.TopPx());
     canvas->DrawRect(layoutRect);
     canvas->DetachBrush();
 }
@@ -134,20 +129,15 @@ void DebugBoundaryPainter::PaintDebugCorner(SkCanvas* canvas, const Offset& offs
     skpaint.setColor(BOUNDARY_CORNER_COLOR);
     skpaint.setStyle(SkPaint::Style::kStroke_Style);
     skpaint.setStrokeWidth(BOUNDARY_STROKE_WIDTH);
-    canvas->drawLine(startPointX, startPointY,
-        startPointX + BOUNDARY_CORNER_LENGTH, startPointY, skpaint);
-    canvas->drawLine(startPointX, startPointY,
-        startPointX, startPointY + BOUNDARY_CORNER_LENGTH, skpaint);
+    canvas->drawLine(startPointX, startPointY, startPointX + BOUNDARY_CORNER_LENGTH, startPointY, skpaint);
+    canvas->drawLine(startPointX, startPointY, startPointX, startPointY + BOUNDARY_CORNER_LENGTH, skpaint);
     canvas->drawLine(startPointX + layoutSize.Width() - BOUNDARY_CORNER_LENGTH, startPointY,
         startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET, startPointY, skpaint);
     canvas->drawLine(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET, startPointY,
-        startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET,
-        startPointY + BOUNDARY_CORNER_LENGTH, skpaint);
+        startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET, startPointY + BOUNDARY_CORNER_LENGTH, skpaint);
     canvas->drawLine(startPointX, startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET,
-        startPointX + BOUNDARY_CORNER_LENGTH,
-        startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET, skpaint);
-    canvas->drawLine(startPointX,
-        startPointY + layoutSize.Height() - BOUNDARY_CORNER_LENGTH - HALF_STROKE_WIDTH_OFFSET,
+        startPointX + BOUNDARY_CORNER_LENGTH, startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET, skpaint);
+    canvas->drawLine(startPointX, startPointY + layoutSize.Height() - BOUNDARY_CORNER_LENGTH - HALF_STROKE_WIDTH_OFFSET,
         startPointX, startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET, skpaint);
     canvas->drawLine(startPointX + layoutSize.Width() - BOUNDARY_CORNER_LENGTH - HALF_STROKE_WIDTH_OFFSET,
         startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET,
@@ -155,12 +145,10 @@ void DebugBoundaryPainter::PaintDebugCorner(SkCanvas* canvas, const Offset& offs
         startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET, skpaint);
     canvas->drawLine(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET,
         startPointY + layoutSize.Height() - BOUNDARY_CORNER_LENGTH,
-        startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET,
-        startPointY + layoutSize.Height(), skpaint);
+        startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET, startPointY + layoutSize.Height(), skpaint);
 }
 #else
-void DebugBoundaryPainter::PaintDebugCorner(RSCanvas* canvas, const Offset& offset,
-    const Size& layoutSize)
+void DebugBoundaryPainter::PaintDebugCorner(RSCanvas* canvas, const Offset& offset, const Size& layoutSize)
 {
     RSPen pen;
     auto startPointX = offset.GetX();
@@ -168,38 +156,25 @@ void DebugBoundaryPainter::PaintDebugCorner(RSCanvas* canvas, const Offset& offs
     pen.SetColor(BOUNDARY_CORNER_COLOR);
     pen.SetWidth(BOUNDARY_STROKE_WIDTH);
     canvas->AttachPen(pen);
-    canvas->DrawLine(RSPoint(startPointX, startPointY),
-        RSPoint(startPointX + BOUNDARY_CORNER_LENGTH, startPointY));
-    canvas->DrawLine(
-        RSPoint(startPointX, startPointY),
-        RSPoint(startPointX, startPointY + BOUNDARY_CORNER_LENGTH));
-    canvas->DrawLine(
-        RSPoint(startPointX + layoutSize.Width() - BOUNDARY_CORNER_LENGTH, startPointY),
+    canvas->DrawLine(RSPoint(startPointX, startPointY), RSPoint(startPointX + BOUNDARY_CORNER_LENGTH, startPointY));
+    canvas->DrawLine(RSPoint(startPointX, startPointY), RSPoint(startPointX, startPointY + BOUNDARY_CORNER_LENGTH));
+    canvas->DrawLine(RSPoint(startPointX + layoutSize.Width() - BOUNDARY_CORNER_LENGTH, startPointY),
         RSPoint(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET, startPointY));
+    canvas->DrawLine(RSPoint(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET, startPointY),
+        RSPoint(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET, startPointY + BOUNDARY_CORNER_LENGTH));
+    canvas->DrawLine(RSPoint(startPointX, startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET),
+        RSPoint(startPointX + BOUNDARY_CORNER_LENGTH, startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET));
     canvas->DrawLine(
-        RSPoint(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET, startPointY),
-        RSPoint(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET,
-            startPointY + BOUNDARY_CORNER_LENGTH));
-    canvas->DrawLine(
-        RSPoint(startPointX, startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET),
-        RSPoint(startPointX + BOUNDARY_CORNER_LENGTH,
-            startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET));
-    canvas->DrawLine(
-        RSPoint(startPointX,
-            startPointY + layoutSize.Height() - BOUNDARY_CORNER_LENGTH - HALF_STROKE_WIDTH_OFFSET),
-        RSPoint(startPointX,
-            startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET));
-    canvas->DrawLine(
-        RSPoint(startPointX + layoutSize.Width() - BOUNDARY_CORNER_LENGTH - HALF_STROKE_WIDTH_OFFSET,
-            startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET),
+        RSPoint(startPointX, startPointY + layoutSize.Height() - BOUNDARY_CORNER_LENGTH - HALF_STROKE_WIDTH_OFFSET),
+        RSPoint(startPointX, startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET));
+    canvas->DrawLine(RSPoint(startPointX + layoutSize.Width() - BOUNDARY_CORNER_LENGTH - HALF_STROKE_WIDTH_OFFSET,
+                         startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET),
         RSPoint(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET,
             startPointY + layoutSize.Height() - HALF_STROKE_WIDTH_OFFSET));
-    canvas->DrawLine(
-        RSPoint(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET,
-            startPointY + layoutSize.Height() - BOUNDARY_CORNER_LENGTH),
-        RSPoint(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET,
-            startPointY + layoutSize.Height()));
+    canvas->DrawLine(RSPoint(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET,
+                         startPointY + layoutSize.Height() - BOUNDARY_CORNER_LENGTH),
+        RSPoint(startPointX + layoutSize.Width() - HALF_STROKE_WIDTH_OFFSET, startPointY + layoutSize.Height()));
     canvas->DetachPen();
 }
 #endif
-}
+} // namespace OHOS::Ace

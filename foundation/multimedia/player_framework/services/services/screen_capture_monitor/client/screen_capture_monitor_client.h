@@ -25,8 +25,8 @@ namespace Media {
 class ScreenCaptureMonitorClient : public IScreenCaptureMonitorService, public NoCopyable {
 public:
     static std::shared_ptr<ScreenCaptureMonitorClient> Create(
-        const sptr<IStandardScreenCaptureMonitorService> &ipcProxy);
-    explicit ScreenCaptureMonitorClient(const sptr<IStandardScreenCaptureMonitorService> &ipcProxy);
+        const sptr<IStandardScreenCaptureMonitorService>& ipcProxy);
+    explicit ScreenCaptureMonitorClient(const sptr<IStandardScreenCaptureMonitorService>& ipcProxy);
     ~ScreenCaptureMonitorClient();
 
     int32_t IsScreenCaptureWorking() override;

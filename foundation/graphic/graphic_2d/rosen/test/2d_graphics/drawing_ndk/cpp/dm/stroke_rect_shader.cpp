@@ -74,7 +74,7 @@ void StrokeRectShader::OnTestFunction(OH_Drawing_Canvas* canvas)
     OH_Drawing_Point* startPts = OH_Drawing_PointCreate(Rect.left, Rect.top);
     OH_Drawing_Point* endPts = OH_Drawing_PointCreate(Rect.right, Rect.bottom);
     const uint32_t kColors[] = {
-        DRAW_COLORRED, // 0xFFFF0000
+        DRAW_COLORRED,  // 0xFFFF0000
         DRAW_COLORBLUE, // 0xFF0000FF
     };
 

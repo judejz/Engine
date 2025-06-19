@@ -144,13 +144,13 @@ public:
     static RefPtr<PixelMap> CreatePixelMap(void* sptrAddr);
     static RefPtr<PixelMap> CopyPixelMap(const RefPtr<PixelMap>& pixelMap);
     static RefPtr<PixelMap> DecodeTlv(std::vector<uint8_t>& buff);
-    
+
     /**
      * @param ptr: drawable pointer of type Napi::DrawableDescriptor&
      */
     static RefPtr<PixelMap> GetFromDrawable(void* ptr);
-    static bool GetPxielMapListFromAnimatedDrawable(void* ptr, std::vector<RefPtr<PixelMap>>& pixelMaps,
-        int32_t& duration, int32_t& iterations);
+    static bool GetPxielMapListFromAnimatedDrawable(
+        void* ptr, std::vector<RefPtr<PixelMap>>& pixelMaps, int32_t& duration, int32_t& iterations);
     static RefPtr<PixelMap> CreatePixelMapFromDataAbility(void* uniquePtr);
     static RefPtr<PixelMap> ConvertSkImageToPixmap(
         const uint32_t* colors, uint32_t colorLength, int32_t width, int32_t height);
@@ -170,7 +170,7 @@ public:
     virtual std::shared_ptr<Media::PixelMap> GetPixelMapSharedPtr() = 0;
     virtual void* GetWritablePixels() const = 0;
     virtual void Scale(float xAxis, float yAxis) = 0;
-    virtual void Scale(float xAxis, float yAxis, const AceAntiAliasingOption &option) = 0;
+    virtual void Scale(float xAxis, float yAxis, const AceAntiAliasingOption& option) = 0;
 
     static void* GetReleaseContext(const RefPtr<PixelMap>& pixelMap);
     // passed to SkImage to release PixelMap shared_ptr

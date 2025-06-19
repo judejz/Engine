@@ -42,8 +42,8 @@ private:
 
     VsyncCallback vsyncCallback_ = nullptr;
     std::unique_ptr<std::thread> vsyncThread_ = nullptr;
-    std::atomic<bool> running_ {false};
-    std::atomic<bool> having_ {false};
+    std::atomic<bool> running_ { false };
+    std::atomic<bool> having_ { false };
     ALooper* looper_ = nullptr;
     AChoreographer* grapher_ = nullptr;
     std::mutex mutex_;

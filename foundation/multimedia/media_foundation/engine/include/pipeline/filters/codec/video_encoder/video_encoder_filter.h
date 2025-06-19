@@ -42,14 +42,11 @@ public:
 
     void FlushEnd() override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+    bool Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+        Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+        Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     /**
      *
@@ -99,22 +96,22 @@ private:
 
     uint32_t CalculateBufferSize(const std::shared_ptr<const Plugin::Meta>& meta) override;
 
-    bool isFlushing_ {false};
-    bool isStop_ {false};
+    bool isFlushing_ { false };
+    bool isStop_ { false };
     Capability capNegWithDownstream_;
     Capability capNegWithUpstream_;
     VideoEncoderFormat vencFormat_;
-    std::shared_ptr<Plugin::Meta> codecMeta_ {nullptr};
-    DataCallbackImpl* dataCallback_ {nullptr};
+    std::shared_ptr<Plugin::Meta> codecMeta_ { nullptr };
+    DataCallbackImpl* dataCallback_ { nullptr };
 
-    std::shared_ptr<OHOS::Media::OSAL::Task> handleFrameTask_ {nullptr};
-    std::shared_ptr<OHOS::Media::OSAL::Task> pushTask_ {nullptr};
-    std::shared_ptr<BufferPool<AVBuffer>> outBufPool_ {nullptr};
-    std::shared_ptr<OHOS::Media::BlockingQueue<AVBufferPtr>> inBufQue_ {nullptr};
-    std::shared_ptr<OHOS::Media::BlockingQueue<AVBufferPtr>> outBufQue_ {nullptr};
+    std::shared_ptr<OHOS::Media::OSAL::Task> handleFrameTask_ { nullptr };
+    std::shared_ptr<OHOS::Media::OSAL::Task> pushTask_ { nullptr };
+    std::shared_ptr<BufferPool<AVBuffer>> outBufPool_ { nullptr };
+    std::shared_ptr<OHOS::Media::BlockingQueue<AVBufferPtr>> inBufQue_ { nullptr };
+    std::shared_ptr<OHOS::Media::BlockingQueue<AVBufferPtr>> outBufQue_ { nullptr };
 };
-}
-}
-}
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // HISTREAMER_PIPELINE_VIDEO_ENCODER_FILTER_H

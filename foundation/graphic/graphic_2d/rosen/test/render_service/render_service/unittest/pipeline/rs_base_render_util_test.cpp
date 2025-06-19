@@ -23,9 +23,9 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Rosen {
-constexpr Rect RECT_ONE = {0, 0, 100, 100};
-constexpr Rect RECT_TWO = {100, 100, 100, 100};
-constexpr Rect RECT_RESULT = {0, 0, 200, 200};
+constexpr Rect RECT_ONE = { 0, 0, 100, 100 };
+constexpr Rect RECT_TWO = { 100, 100, 100, 100 };
+constexpr Rect RECT_RESULT = { 0, 0, 200, 200 };
 class RSBaseRenderUtilTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -47,50 +47,22 @@ private:
     static inline BufferFlushConfig flushConfig = {
         .damage = { .w = 0x100, .h = 0x100, },
     };
-    static inline Drawing::Matrix matrix  = Drawing::Matrix();
+    static inline Drawing::Matrix matrix = Drawing::Matrix();
     static const uint32_t MATRIX_SIZE = 20;
-    static inline float InvertColorMat[MATRIX_SIZE] = {
-        0.402,  -1.174, -0.228, 1.0, 0.0,
-        -0.598, -0.174, -0.228, 1.0, 0.0,
-        -0.599, -1.175, 0.772,  1.0, 0.0,
-        0.0,    0.0,    0.0,    1.0, 0.0
-    };
-    static inline float ProtanomalyMat[MATRIX_SIZE] = {
-        0.622,  0.377,  0.0, 0.0, 0.0,
-        0.264,  0.736,  0.0, 0.0, 0.0,
-        0.217,  -0.217, 1.0, 0.0, 0.0,
-        0.0,    0.0,    0.0, 1.0, 0.0
-    };
-    static inline float DeuteranomalyMat[MATRIX_SIZE] = {
-        0.288,  0.712, 0.0, 0.0, 0.0,
-        0.053,  0.947, 0.0, 0.0, 0.0,
-        -0.258, 0.258, 1.0, 0.0, 0.0,
-        0.0,    0.0,   0.0, 1.0, 0.0
-    };
-    static inline float TritanomalyMat[MATRIX_SIZE] = {
-        1.0, -0.806, 0.806, 0.0, 0.0,
-        0.0, 0.379,  0.621, 0.0, 0.0,
-        0.0, 0.105,  0.895, 0.0, 0.0,
-        0.0, 0.0,    0.0,   1.0, 0.0
-    };
-    static inline float InvertProtanomalyMat[MATRIX_SIZE] = {
-        -0.109, -0.663, -0.228, 1.0, 0.0,
-        -0.468, -0.304, -0.228, 1.0, 0.0,
-        -0.516, -1.258, 0.772,  1.0, 0.0,
-        0.0,    0.0,    0.0,    1.0, 0.0
-    };
-    static inline float InvertDeuteranomalyMat[MATRIX_SIZE] = {
-        0.113,  -0.885, -0.228, 1.0, 0.0,
-        -0.123, -0.649, -0.228, 1.0, 0.0,
-        -0.434, -1.341, 0.772,  1.0, 0.0,
-        0.0,    0.0,    0.0,    1.0, 0.0
-    };
-    static inline float InvertTritanomalyMat[MATRIX_SIZE] = {
-        0.402,  -0.792, -0.609, 1.0, 0.0,
-        -0.598, 0.392,  -0.794, 1.0, 0.0,
-        -0.598, 0.118,  -0.521, 1.0, 0.0,
-        0.0,    0.0,    0.0,    1.0, 0.0
-    };
+    static inline float InvertColorMat[MATRIX_SIZE] = { 0.402, -1.174, -0.228, 1.0, 0.0, -0.598, -0.174, -0.228, 1.0,
+        0.0, -0.599, -1.175, 0.772, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 };
+    static inline float ProtanomalyMat[MATRIX_SIZE] = { 0.622, 0.377, 0.0, 0.0, 0.0, 0.264, 0.736, 0.0, 0.0, 0.0, 0.217,
+        -0.217, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 };
+    static inline float DeuteranomalyMat[MATRIX_SIZE] = { 0.288, 0.712, 0.0, 0.0, 0.0, 0.053, 0.947, 0.0, 0.0, 0.0,
+        -0.258, 0.258, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 };
+    static inline float TritanomalyMat[MATRIX_SIZE] = { 1.0, -0.806, 0.806, 0.0, 0.0, 0.0, 0.379, 0.621, 0.0, 0.0, 0.0,
+        0.105, 0.895, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 };
+    static inline float InvertProtanomalyMat[MATRIX_SIZE] = { -0.109, -0.663, -0.228, 1.0, 0.0, -0.468, -0.304, -0.228,
+        1.0, 0.0, -0.516, -1.258, 0.772, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 };
+    static inline float InvertDeuteranomalyMat[MATRIX_SIZE] = { 0.113, -0.885, -0.228, 1.0, 0.0, -0.123, -0.649, -0.228,
+        1.0, 0.0, -0.434, -1.341, 0.772, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 };
+    static inline float InvertTritanomalyMat[MATRIX_SIZE] = { 0.402, -0.792, -0.609, 1.0, 0.0, -0.598, 0.392, -0.794,
+        1.0, 0.0, -0.598, 0.118, -0.521, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0 };
 };
 std::shared_ptr<RSSurfaceRenderNode> node_ = nullptr;
 
@@ -166,8 +138,8 @@ HWTEST_F(RSBaseRenderUtilTest, GetFrameBufferRequestConfig_001, TestSize.Level2)
     screenInfo.width = 480;
     GraphicColorGamut colorGamut = GRAPHIC_COLOR_GAMUT_DISPLAY_P3;
     GraphicPixelFormat pixelFormat = GRAPHIC_PIXEL_FMT_RGBA_1010102;
-    BufferRequestConfig config = RSBaseRenderUtil::GetFrameBufferRequestConfig(screenInfo, true,
-        false, colorGamut, pixelFormat);
+    BufferRequestConfig config =
+        RSBaseRenderUtil::GetFrameBufferRequestConfig(screenInfo, true, false, colorGamut, pixelFormat);
     ASSERT_EQ(static_cast<int32_t>(screenInfo.width), config.width);
     ASSERT_EQ(colorGamut, config.colorGamut);
     ASSERT_EQ(pixelFormat, config.format);
@@ -199,7 +171,7 @@ HWTEST_F(RSBaseRenderUtilTest, MergeBufferDamages_001, TestSize.Level2)
     damages.push_back(RECT_TWO);
     Rect damageAfterMerge = RSBaseRenderUtil::MergeBufferDamages(damages);
     bool compareResult = (damageAfterMerge.x == RECT_RESULT.x) && (damageAfterMerge.y == RECT_RESULT.y) &&
-        (damageAfterMerge.w == RECT_RESULT.w) && (damageAfterMerge.h == RECT_RESULT.h);
+                         (damageAfterMerge.w == RECT_RESULT.w) && (damageAfterMerge.h == RECT_RESULT.h);
     ASSERT_EQ(true, compareResult);
 }
 
@@ -398,7 +370,6 @@ HWTEST_F(RSBaseRenderUtilTest, SetColorFilterModeToPaint_001, TestSize.Level2)
     RSBaseRenderUtil::SetColorFilterModeToPaint(colorFilterMode, paint);
     filter = paint.GetFilter();
     ASSERT_EQ(filter.GetColorFilter(), nullptr);
-
 }
 
 /*
@@ -617,8 +588,8 @@ HWTEST_F(RSBaseRenderUtilTest, DealWithSurfaceRotationAndGravity_001, TestSize.L
 
     sptr<IConsumerSurface> csurf = IConsumerSurface::Create(config.name);
     rsNode->GetRSSurfaceHandler()->SetConsumer(csurf);
-    RSBaseRenderUtil::DealWithSurfaceRotationAndGravity(csurf->GetTransform(),
-        rsNode->GetRenderProperties().GetFrameGravity(), localBounds, params);
+    RSBaseRenderUtil::DealWithSurfaceRotationAndGravity(
+        csurf->GetTransform(), rsNode->GetRenderProperties().GetFrameGravity(), localBounds, params);
 }
 
 /*
@@ -698,7 +669,7 @@ HWTEST_F(RSBaseRenderUtilTest, SetPropertiesForCanvas_004, TestSize.Level2)
  * @tc.desc: default value
  * @tc.type: FUNC
  * @tc.require: issueI5VTW0
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_001, Function | SmallTest | Level2)
 {
     ComposeInfo info;
@@ -711,7 +682,7 @@ HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_001, Function | SmallTest | Level2)
  * @tc.desc: need client composition when SetCornerRadius
  * @tc.type: FUNC
  * @tc.require: issueI5VTW0
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_002, Function | SmallTest | Level2)
 {
     ComposeInfo info;
@@ -726,7 +697,7 @@ HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_002, Function | SmallTest | Level2)
  * @tc.desc: need client composition when Shadow is vaild
  * @tc.type: FUNC
  * @tc.require: issueI5VTW0
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_003, Function | SmallTest | Level2)
 {
     ComposeInfo info;
@@ -740,7 +711,7 @@ HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_003, Function | SmallTest | Level2)
  * @tc.desc: need client composition when SetRotation
  * @tc.type: FUNC
  * @tc.require: issueI5VTW0
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_004, Function | SmallTest | Level2)
 {
     ComposeInfo info;
@@ -754,7 +725,7 @@ HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_004, Function | SmallTest | Level2)
  * @tc.desc: need client composition when SetRotationX
  * @tc.type: FUNC
  * @tc.require: issueI5VTW0
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_005, Function | SmallTest | Level2)
 {
     ComposeInfo info;
@@ -768,7 +739,7 @@ HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_005, Function | SmallTest | Level2)
  * @tc.desc: need client composition when SetRotationY
  * @tc.type: FUNC
  * @tc.require: issueI5VTW0
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_006, Function | SmallTest | Level2)
 {
     ComposeInfo info;
@@ -782,7 +753,7 @@ HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_006, Function | SmallTest | Level2)
  * @tc.desc: need client composition when SetQuaternion
  * @tc.type: FUNC
  * @tc.require: issueI5VTW0
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_007, Function | SmallTest | Level2)
 {
     ComposeInfo info;
@@ -798,12 +769,12 @@ HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_007, Function | SmallTest | Level2)
  *           BackgroundColor != Alpha && (srcRect.w != dstRect.w || srcRect.h != dstRect.h)
  * @tc.type: FUNC
  * @tc.require: issueI5VTW0
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_008, Function | SmallTest | Level2)
 {
     ComposeInfo info;
-    info.srcRect = GraphicIRect {0, 0, 100, 100};
-    info.dstRect = GraphicIRect {0, 0, 200, 200};
+    info.srcRect = GraphicIRect { 0, 0, 100, 100 };
+    info.dstRect = GraphicIRect { 0, 0, 200, 200 };
     node_->GetMutableRenderProperties().SetBackgroundColor(RgbPalette::White());
     node_->GetMutableRenderProperties().SetFrameGravity(Gravity::TOP_LEFT);
     bool needClient = RSBaseRenderUtil::IsNeedClient(*node_, info);
@@ -815,7 +786,7 @@ HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_008, Function | SmallTest | Level2)
  * @tc.desc: need client composition when SetBackgroundFilter
  * @tc.type: FUNC
  * @tc.require: issueI5VTW0
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_009, Function | SmallTest | Level2)
 {
     ComposeInfo info;
@@ -830,7 +801,7 @@ HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_009, Function | SmallTest | Level2)
  * @tc.desc: need client composition when SetFilter
  * @tc.type: FUNC
  * @tc.require: issueI5VTW0
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_010, Function | SmallTest | Level2)
 {
     ComposeInfo info;
@@ -845,7 +816,7 @@ HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_010, Function | SmallTest | Level2)
  * @tc.desc: need client composition when SetNeedClient is True
  * @tc.type: FUNC
  * @tc.require: issueI5VTW0
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_011, Function | SmallTest | Level2)
 {
     ComposeInfo info;
@@ -859,7 +830,7 @@ HWTEST_F(RSBaseRenderUtilTest, IsNeedClient_011, Function | SmallTest | Level2)
  * @tc.desc: Test FlipMatrix By Setting GRAPHIC_FLIP_H
  * @tc.type: FUNC
  * @tc.require: issueI6AOQZ
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, FlipMatrix_001, Function | SmallTest | Level2)
 {
     BufferDrawParam params;
@@ -884,7 +855,7 @@ HWTEST_F(RSBaseRenderUtilTest, FlipMatrix_001, Function | SmallTest | Level2)
  * @tc.desc: Test FlipMatrix By Setting GRAPHIC_FLIP_V
  * @tc.type: FUNC
  * @tc.require: issueI6AOQZ
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, FlipMatrix_002, Function | SmallTest | Level2)
 {
     BufferDrawParam params;
@@ -910,7 +881,7 @@ HWTEST_F(RSBaseRenderUtilTest, FlipMatrix_002, Function | SmallTest | Level2)
  * @tc.desc: Test GetRotateTransform Default
  * @tc.type: FUNC
  * @tc.require: issueI6AOQZ
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, GetRotateTransform_001, Function | SmallTest | Level2)
 {
     RSSurfaceRenderNodeConfig config;
@@ -925,7 +896,7 @@ HWTEST_F(RSBaseRenderUtilTest, GetRotateTransform_001, Function | SmallTest | Le
  * @tc.desc: Test GetRotateTransform GRAPHIC_FLIP_H_ROT90
  * @tc.type: FUNC
  * @tc.require: issueI6AOQZ
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, GetRotateTransform_002, Function | SmallTest | Level2)
 {
     RSSurfaceRenderNodeConfig config;
@@ -941,7 +912,7 @@ HWTEST_F(RSBaseRenderUtilTest, GetRotateTransform_002, Function | SmallTest | Le
  * @tc.desc: Test GetRotateTransform GRAPHIC_FLIP_V_ROT180
  * @tc.type: FUNC
  * @tc.require: issueI6AOQZ
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, GetRotateTransform_003, Function | SmallTest | Level2)
 {
     RSSurfaceRenderNodeConfig config;
@@ -957,7 +928,7 @@ HWTEST_F(RSBaseRenderUtilTest, GetRotateTransform_003, Function | SmallTest | Le
  * @tc.desc: Test GetFlipTransform Default
  * @tc.type: FUNC
  * @tc.require: issueI6AOQZ
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_001, Function | SmallTest | Level2)
 {
     RSSurfaceRenderNodeConfig config;
@@ -972,7 +943,7 @@ HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_001, Function | SmallTest | Leve
  * @tc.desc: Test GetFlipTransform GRAPHIC_FLIP_H_ROT90
  * @tc.type: FUNC
  * @tc.require: issueI6AOQZ
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_002, Function | SmallTest | Level2)
 {
     RSSurfaceRenderNodeConfig config;
@@ -988,7 +959,7 @@ HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_002, Function | SmallTest | Leve
  * @tc.desc: Test GetFlipTransform GRAPHIC_FLIP_H_ROT180
  * @tc.type: FUNC
  * @tc.require: I6HE0M
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_003, Function | SmallTest | Level2)
 {
     auto transform = RSBaseRenderUtil::GetFlipTransform(GraphicTransformType::GRAPHIC_FLIP_H_ROT180);
@@ -1000,7 +971,7 @@ HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_003, Function | SmallTest | Leve
  * @tc.desc: Test GetFlipTransform GRAPHIC_FLIP_H_ROT270
  * @tc.type: FUNC
  * @tc.require: I6HE0M
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_004, Function | SmallTest | Level2)
 {
     auto transform = RSBaseRenderUtil::GetFlipTransform(GraphicTransformType::GRAPHIC_FLIP_H_ROT270);
@@ -1012,7 +983,7 @@ HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_004, Function | SmallTest | Leve
  * @tc.desc: Test GetFlipTransform GRAPHIC_FLIP_V_ROT180
  * @tc.type: FUNC
  * @tc.require: I6HE0M
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_005, Function | SmallTest | Level2)
 {
     auto transform = RSBaseRenderUtil::GetFlipTransform(GraphicTransformType::GRAPHIC_FLIP_V_ROT180);
@@ -1024,7 +995,7 @@ HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_005, Function | SmallTest | Leve
  * @tc.desc: Test GetFlipTransform GRAPHIC_FLIP_V_ROT270
  * @tc.type: FUNC
  * @tc.require: I6HE0M
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_006, Function | SmallTest | Level2)
 {
     auto transform = RSBaseRenderUtil::GetFlipTransform(GraphicTransformType::GRAPHIC_FLIP_V_ROT270);
@@ -1036,7 +1007,7 @@ HWTEST_F(RSBaseRenderUtilTest, GetFlipTransform_006, Function | SmallTest | Leve
  * @tc.desc: Test ClockwiseToAntiClockwiseTransform GRAPHIC_ROTATE_90
  * @tc.type: FUNC
  * @tc.require: I6HE0M
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, ClockwiseToAntiClockwiseTransform_001, Function | SmallTest | Level2)
 {
     auto transform = RSBaseRenderUtil::ClockwiseToAntiClockwiseTransform(GraphicTransformType::GRAPHIC_ROTATE_90);
@@ -1048,7 +1019,7 @@ HWTEST_F(RSBaseRenderUtilTest, ClockwiseToAntiClockwiseTransform_001, Function |
  * @tc.desc: Test ClockwiseToAntiClockwiseTransform GRAPHIC_ROTATE_270
  * @tc.type: FUNC
  * @tc.require: I6HE0M
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, ClockwiseToAntiClockwiseTransform_002, Function | SmallTest | Level2)
 {
     auto transform = RSBaseRenderUtil::ClockwiseToAntiClockwiseTransform(GraphicTransformType::GRAPHIC_ROTATE_270);
@@ -1060,7 +1031,7 @@ HWTEST_F(RSBaseRenderUtilTest, ClockwiseToAntiClockwiseTransform_002, Function |
  * @tc.desc: Test ClockwiseToAntiClockwiseTransform GRAPHIC_FLIP_H_ROT90
  * @tc.type: FUNC
  * @tc.require: I6HE0M
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, ClockwiseToAntiClockwiseTransform_003, Function | SmallTest | Level2)
 {
     auto transform = RSBaseRenderUtil::ClockwiseToAntiClockwiseTransform(GraphicTransformType::GRAPHIC_FLIP_H_ROT90);
@@ -1072,7 +1043,7 @@ HWTEST_F(RSBaseRenderUtilTest, ClockwiseToAntiClockwiseTransform_003, Function |
  * @tc.desc: Test ClockwiseToAntiClockwiseTransform GRAPHIC_FLIP_H_ROT270
  * @tc.type: FUNC
  * @tc.require: I6HE0M
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, ClockwiseToAntiClockwiseTransform_004, Function | SmallTest | Level2)
 {
     auto transform = RSBaseRenderUtil::ClockwiseToAntiClockwiseTransform(GraphicTransformType::GRAPHIC_FLIP_H_ROT270);
@@ -1084,7 +1055,7 @@ HWTEST_F(RSBaseRenderUtilTest, ClockwiseToAntiClockwiseTransform_004, Function |
  * @tc.desc: Test ClockwiseToAntiClockwiseTransform GRAPHIC_FLIP_V_ROT90
  * @tc.type: FUNC
  * @tc.require: I6HE0M
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, ClockwiseToAntiClockwiseTransform_005, Function | SmallTest | Level2)
 {
     auto transform = RSBaseRenderUtil::ClockwiseToAntiClockwiseTransform(GraphicTransformType::GRAPHIC_FLIP_V_ROT90);
@@ -1096,7 +1067,7 @@ HWTEST_F(RSBaseRenderUtilTest, ClockwiseToAntiClockwiseTransform_005, Function |
  * @tc.desc: Test ClockwiseToAntiClockwiseTransform GRAPHIC_FLIP_V_ROT270
  * @tc.type: FUNC
  * @tc.require: I6HE0M
-*/
+ */
 HWTEST_F(RSBaseRenderUtilTest, ClockwiseToAntiClockwiseTransform_006, Function | SmallTest | Level2)
 {
     auto transform = RSBaseRenderUtil::ClockwiseToAntiClockwiseTransform(GraphicTransformType::GRAPHIC_FLIP_V_ROT270);

@@ -234,7 +234,7 @@ typedef struct OH_VideoCaptureInfo {
     /* Display id, should be set while captureMode = CAPTURE_SPECIFIED_SCREEN */
     uint64_t displayId;
     /* The  ids of mission, should be set while captureMode = CAPTURE_SPECIFIED_WINDOW */
-    int32_t *missionIDs;
+    int32_t* missionIDs;
     /* Mission ids length, should be set while captureMode = CAPTURE_SPECIFIED_WINDOW */
     int32_t missionIDsLen;
     /* Video frame width of avscreeencapture */
@@ -284,7 +284,7 @@ typedef struct OH_VideoInfo {
  */
 typedef struct OH_RecorderInfo {
     /* Recorder file url */
-    char *url;
+    char* url;
     /* Recorder file url length */
     uint32_t urlLen;
     /* Recorder file format */
@@ -318,7 +318,7 @@ typedef struct OH_AVScreenCaptureConfig {
  * @deprecated since 12
  * @useinstead {@link OH_AVScreenCapture_OnError}
  */
-typedef void (*OH_AVScreenCaptureOnError)(OH_AVScreenCapture *capture, int32_t errorCode);
+typedef void (*OH_AVScreenCaptureOnError)(OH_AVScreenCapture* capture, int32_t errorCode);
 
 /**
  * @brief When audio buffer is available during the operation of OH_AVScreenCapture, the function pointer will
@@ -333,8 +333,8 @@ typedef void (*OH_AVScreenCaptureOnError)(OH_AVScreenCapture *capture, int32_t e
  * @deprecated since 12
  * @useinstead {@link OH_AVScreenCapture_OnBufferAvailable}
  */
-typedef void (*OH_AVScreenCaptureOnAudioBufferAvailable)(OH_AVScreenCapture *capture, bool isReady,
-    OH_AudioCaptureSourceType type);
+typedef void (*OH_AVScreenCaptureOnAudioBufferAvailable)(
+    OH_AVScreenCapture* capture, bool isReady, OH_AudioCaptureSourceType type);
 
 /**
  * @brief When video buffer is available during the operation of OH_AVScreenCapture, the function pointer will
@@ -348,7 +348,7 @@ typedef void (*OH_AVScreenCaptureOnAudioBufferAvailable)(OH_AVScreenCapture *cap
  * @deprecated since 12
  * @useinstead {@link OH_AVScreenCapture_OnBufferAvailable}
  */
-typedef void (*OH_AVScreenCaptureOnVideoBufferAvailable)(OH_AVScreenCapture *capture, bool isReady);
+typedef void (*OH_AVScreenCaptureOnVideoBufferAvailable)(OH_AVScreenCapture* capture, bool isReady);
 
 /**
  * @brief A collection of all callback function pointers in OH_AVScreenCapture. Register an instance of this
@@ -400,7 +400,6 @@ typedef struct OH_Rect {
     int32_t height;
 } OH_Rect;
 
-
 /**
  * @brief Audiobuffer struct info
  * @syscap SystemCapability.Multimedia.Media.AVScreenCapture
@@ -410,7 +409,7 @@ typedef struct OH_Rect {
  */
 typedef struct OH_AudioBuffer {
     /* Audio buffer memory block  */
-    uint8_t *buf;
+    uint8_t* buf;
     /* Audio buffer memory block size */
     int32_t size;
     /* Audio buffer timestamp info */
@@ -491,8 +490,8 @@ typedef enum OH_AVScreenCaptureFilterableAudioContent {
  * @since 12
  * @version 1.0
  */
-typedef void (*OH_AVScreenCapture_OnStateChange)(struct OH_AVScreenCapture *capture,
-    OH_AVScreenCaptureStateCode stateCode, void *userData);
+typedef void (*OH_AVScreenCapture_OnStateChange)(
+    struct OH_AVScreenCapture* capture, OH_AVScreenCaptureStateCode stateCode, void* userData);
 
 /**
  * @brief When an error occurs in the running of the OH_AVScreenCapture instance, the function pointer will be called
@@ -504,7 +503,7 @@ typedef void (*OH_AVScreenCapture_OnStateChange)(struct OH_AVScreenCapture *capt
  * @since 12
  * @version 1.0
  */
-typedef void (*OH_AVScreenCapture_OnError)(OH_AVScreenCapture *capture, int32_t errorCode, void *userData);
+typedef void (*OH_AVScreenCapture_OnError)(OH_AVScreenCapture* capture, int32_t errorCode, void* userData);
 
 /**
  * @brief When data is ready from the OH_AVScreenCapture instance, the function pointer will be called
@@ -518,8 +517,8 @@ typedef void (*OH_AVScreenCapture_OnError)(OH_AVScreenCapture *capture, int32_t 
  * @since 12
  * @version 1.0
  */
-typedef void (*OH_AVScreenCapture_OnBufferAvailable)(OH_AVScreenCapture *capture, OH_AVBuffer *buffer,
-    OH_AVScreenCaptureBufferType bufferType, int64_t timestamp, void *userData);
+typedef void (*OH_AVScreenCapture_OnBufferAvailable)(OH_AVScreenCapture* capture, OH_AVBuffer* buffer,
+    OH_AVScreenCaptureBufferType bufferType, int64_t timestamp, void* userData);
 
 #ifdef __cplusplus
 }

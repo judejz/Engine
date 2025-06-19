@@ -26,13 +26,13 @@
 #include "core/components_ng/property/particle_property.h"
 namespace OHOS::Ace {
 
-enum class ParticleDisturbanceShapeType :uint32_t { RECT, CIRCLE, ELLIPSE };
+enum class ParticleDisturbanceShapeType : uint32_t { RECT, CIRCLE, ELLIPSE };
 
 struct ParticleDisturbance {
     float strength = 0.0f;
     ParticleDisturbanceShapeType shape = ParticleDisturbanceShapeType::RECT;
-    int  size[2] = {0, 0};
-    int  position[2] = {0, 0};
+    int size[2] = { 0, 0 };
+    int position[2] = { 0, 0 };
     int feather = 0;
     float noiseScale = 1.0f;
     float noiseFrequency = 1.0f;

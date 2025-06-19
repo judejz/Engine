@@ -59,8 +59,7 @@ extern "C" {
  * @since 11
  * @version 1.0
  */
-typedef  Drm_ErrCode (*MediaKeySystem_Callback)(DRM_EventType eventType, uint8_t *info,
-    int32_t infoLen, char *extra);
+typedef Drm_ErrCode (*MediaKeySystem_Callback)(DRM_EventType eventType, uint8_t* info, int32_t infoLen, char* extra);
 
 /**
  * @brief Call back will be invoked when event triggers.
@@ -73,8 +72,8 @@ typedef  Drm_ErrCode (*MediaKeySystem_Callback)(DRM_EventType eventType, uint8_t
  * @since 12
  * @version 1.0
  */
-typedef Drm_ErrCode (*OH_MediaKeySystem_Callback)(MediaKeySystem *mediaKeySystem, DRM_EventType eventType,
-    uint8_t *info, int32_t infoLen, char *extra);
+typedef Drm_ErrCode (*OH_MediaKeySystem_Callback)(
+    MediaKeySystem* mediaKeySystem, DRM_EventType eventType, uint8_t* info, int32_t infoLen, char* extra);
 
 /**
  * @brief Set media key system event callback.
@@ -86,7 +85,7 @@ typedef Drm_ErrCode (*OH_MediaKeySystem_Callback)(MediaKeySystem *mediaKeySystem
  * @since 12
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_SetCallback(MediaKeySystem *mediaKeySystem, OH_MediaKeySystem_Callback callback);
+Drm_ErrCode OH_MediaKeySystem_SetCallback(MediaKeySystem* mediaKeySystem, OH_MediaKeySystem_Callback callback);
 
 /**
  * @brief Acquire supported media key systems' name and uuid.
@@ -100,7 +99,7 @@ Drm_ErrCode OH_MediaKeySystem_SetCallback(MediaKeySystem *mediaKeySystem, OH_Med
  * @since 12
  * @version 1.0
  */
-Drm_ErrCode  OH_MediaKeySystem_GetMediaKeySystems(DRM_MediaKeySystemDescription *descs, uint32_t *count);
+Drm_ErrCode OH_MediaKeySystem_GetMediaKeySystems(DRM_MediaKeySystemDescription* descs, uint32_t* count);
 
 /**
  * @brief Query if media key system is supported.
@@ -109,7 +108,7 @@ Drm_ErrCode  OH_MediaKeySystem_GetMediaKeySystems(DRM_MediaKeySystemDescription 
  * @since 11
  * @version 1.0
  */
-bool OH_MediaKeySystem_IsSupported(const char *name);
+bool OH_MediaKeySystem_IsSupported(const char* name);
 /**
  * @brief Query if media key system is supported.
  * @param name Used to point a Digital Right Management solution.
@@ -118,7 +117,7 @@ bool OH_MediaKeySystem_IsSupported(const char *name);
  * @since 11
  * @version 1.0
  */
-bool OH_MediaKeySystem_IsSupported2(const char *name, const char *mimeType);
+bool OH_MediaKeySystem_IsSupported2(const char* name, const char* mimeType);
 /**
  * @brief Query if media key system is supported.
  * @param name Used to point a Digital Right Management solution.
@@ -128,8 +127,8 @@ bool OH_MediaKeySystem_IsSupported2(const char *name, const char *mimeType);
  * @since 11
  * @version 1.0
  */
-bool OH_MediaKeySystem_IsSupported3(const char *name, const char *mimeType,
-    DRM_ContentProtectionLevel contentProtectionLevel);
+bool OH_MediaKeySystem_IsSupported3(
+    const char* name, const char* mimeType, DRM_ContentProtectionLevel contentProtectionLevel);
 
 /**
  * @brief Creates a media key system instance from the name.
@@ -145,7 +144,7 @@ bool OH_MediaKeySystem_IsSupported3(const char *name, const char *mimeType,
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_Create(const char *name, MediaKeySystem **mediaKeySystem);
+Drm_ErrCode OH_MediaKeySystem_Create(const char* name, MediaKeySystem** mediaKeySystem);
 /**
  * @brief Set media key system configuration value by name.
  * @param mediaKeySystem Media key system instance.
@@ -157,8 +156,8 @@ Drm_ErrCode OH_MediaKeySystem_Create(const char *name, MediaKeySystem **mediaKey
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_SetConfigurationString(MediaKeySystem *mediaKeySystem,
-    const char *configName, const char *value);
+Drm_ErrCode OH_MediaKeySystem_SetConfigurationString(
+    MediaKeySystem* mediaKeySystem, const char* configName, const char* value);
 /**
  * @brief Get media key system configuration value by name.
  * @param mediaKeySystem Media key system instance.
@@ -172,8 +171,8 @@ Drm_ErrCode OH_MediaKeySystem_SetConfigurationString(MediaKeySystem *mediaKeySys
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetConfigurationString(MediaKeySystem *mediaKeySystem,
-    const char *configName, char *value, int32_t valueLen);
+Drm_ErrCode OH_MediaKeySystem_GetConfigurationString(
+    MediaKeySystem* mediaKeySystem, const char* configName, char* value, int32_t valueLen);
 /**
  * @brief Set media key system configuration value by name.
  * @param mediaKeySystem Media key system instance.
@@ -187,8 +186,8 @@ Drm_ErrCode OH_MediaKeySystem_GetConfigurationString(MediaKeySystem *mediaKeySys
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_SetConfigurationByteArray(MediaKeySystem *mediaKeySystem,
-    const char *configName, uint8_t *value, int32_t valueLen);
+Drm_ErrCode OH_MediaKeySystem_SetConfigurationByteArray(
+    MediaKeySystem* mediaKeySystem, const char* configName, uint8_t* value, int32_t valueLen);
 /**
  * @brief Get media key system configuration value by name.
  * @param mediaKeySystem Media key system instance.
@@ -202,8 +201,8 @@ Drm_ErrCode OH_MediaKeySystem_SetConfigurationByteArray(MediaKeySystem *mediaKey
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetConfigurationByteArray(MediaKeySystem *mediaKeySystem,
-    const char *configName, uint8_t *value, int32_t *valueLen);
+Drm_ErrCode OH_MediaKeySystem_GetConfigurationByteArray(
+    MediaKeySystem* mediaKeySystem, const char* configName, uint8_t* value, int32_t* valueLen);
 /**
  * @brief Get media key system statistics info.
  * @param mediaKeySystem Media key system instance.
@@ -215,7 +214,7 @@ Drm_ErrCode OH_MediaKeySystem_GetConfigurationByteArray(MediaKeySystem *mediaKey
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetStatistics(MediaKeySystem *mediaKeySystem, DRM_Statistics *statistics);
+Drm_ErrCode OH_MediaKeySystem_GetStatistics(MediaKeySystem* mediaKeySystem, DRM_Statistics* statistics);
 /**
  * @brief Get the max content protection level media key system supported.
  * @param mediaKeySystem Media key system instance.
@@ -226,8 +225,8 @@ Drm_ErrCode OH_MediaKeySystem_GetStatistics(MediaKeySystem *mediaKeySystem, DRM_
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetMaxContentProtectionLevel(MediaKeySystem *mediaKeySystem,
-    DRM_ContentProtectionLevel *contentProtectionLevel);
+Drm_ErrCode OH_MediaKeySystem_GetMaxContentProtectionLevel(
+    MediaKeySystem* mediaKeySystem, DRM_ContentProtectionLevel* contentProtectionLevel);
 /**
  * @brief Set media key system event callback.
  * @param mediaKeySystem Media key system instance.
@@ -237,8 +236,8 @@ Drm_ErrCode OH_MediaKeySystem_GetMaxContentProtectionLevel(MediaKeySystem *media
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_SetMediaKeySystemCallback(MediaKeySystem *mediaKeySystem,
-    MediaKeySystem_Callback callback);
+Drm_ErrCode OH_MediaKeySystem_SetMediaKeySystemCallback(
+    MediaKeySystem* mediaKeySystem, MediaKeySystem_Callback callback);
 
 /**
  * @brief Create a media key session instance.
@@ -256,8 +255,8 @@ Drm_ErrCode OH_MediaKeySystem_SetMediaKeySystemCallback(MediaKeySystem *mediaKey
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_CreateMediaKeySession(MediaKeySystem *mediaKeySystem,
-    DRM_ContentProtectionLevel *level, MediaKeySession **mediaKeySession);
+Drm_ErrCode OH_MediaKeySystem_CreateMediaKeySession(
+    MediaKeySystem* mediaKeySystem, DRM_ContentProtectionLevel* level, MediaKeySession** mediaKeySession);
 
 /**
  * @brief Generate a media key system provision request.
@@ -273,8 +272,8 @@ Drm_ErrCode OH_MediaKeySystem_CreateMediaKeySession(MediaKeySystem *mediaKeySyst
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GenerateKeySystemRequest(MediaKeySystem *mediaKeySystem, uint8_t *request,
-    int32_t *requestLen, char *defaultUrl, int32_t defaultUrlLen);
+Drm_ErrCode OH_MediaKeySystem_GenerateKeySystemRequest(
+    MediaKeySystem* mediaKeySystem, uint8_t* request, int32_t* requestLen, char* defaultUrl, int32_t defaultUrlLen);
 
 /**
  * @brief Process a media key system provision response.
@@ -287,8 +286,8 @@ Drm_ErrCode OH_MediaKeySystem_GenerateKeySystemRequest(MediaKeySystem *mediaKeyS
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_ProcessKeySystemResponse(MediaKeySystem *mediaKeySystem,
-    uint8_t *response, int32_t responseLen);
+Drm_ErrCode OH_MediaKeySystem_ProcessKeySystemResponse(
+    MediaKeySystem* mediaKeySystem, uint8_t* response, int32_t responseLen);
 
 /**
  * @brief Get offline media key ids .
@@ -301,8 +300,8 @@ Drm_ErrCode OH_MediaKeySystem_ProcessKeySystemResponse(MediaKeySystem *mediaKeyS
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyIds(MediaKeySystem *mediaKeySystem,
-    DRM_OfflineMediakeyIdArray *offlineMediaKeyIds);
+Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyIds(
+    MediaKeySystem* mediaKeySystem, DRM_OfflineMediakeyIdArray* offlineMediaKeyIds);
 
 /**
  * @brief Get offline media key status.
@@ -316,8 +315,8 @@ Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyIds(MediaKeySystem *mediaKeySyst
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyStatus(MediaKeySystem *mediaKeySystem,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen, DRM_OfflineMediaKeyStatus *status);
+Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyStatus(MediaKeySystem* mediaKeySystem, uint8_t* offlineMediaKeyId,
+    int32_t offlineMediaKeyIdLen, DRM_OfflineMediaKeyStatus* status);
 
 /**
  * @brief Clear an offline media key by id.
@@ -330,8 +329,8 @@ Drm_ErrCode OH_MediaKeySystem_GetOfflineMediaKeyStatus(MediaKeySystem *mediaKeyS
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_ClearOfflineMediaKeys(MediaKeySystem *mediaKeySystem,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen);
+Drm_ErrCode OH_MediaKeySystem_ClearOfflineMediaKeys(
+    MediaKeySystem* mediaKeySystem, uint8_t* offlineMediaKeyId, int32_t offlineMediaKeyIdLen);
 
 /**
  * @brief Get certificate status of media key system.
@@ -343,8 +342,7 @@ Drm_ErrCode OH_MediaKeySystem_ClearOfflineMediaKeys(MediaKeySystem *mediaKeySyst
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_GetCertificateStatus(MediaKeySystem *mediaKeySystem,
-    DRM_CertificateStatus *certStatus);
+Drm_ErrCode OH_MediaKeySystem_GetCertificateStatus(MediaKeySystem* mediaKeySystem, DRM_CertificateStatus* certStatus);
 
 /**
  * @brief Destroy a media key system instance.
@@ -355,7 +353,7 @@ Drm_ErrCode OH_MediaKeySystem_GetCertificateStatus(MediaKeySystem *mediaKeySyste
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySystem_Destroy(MediaKeySystem *mediaKeySystem);
+Drm_ErrCode OH_MediaKeySystem_Destroy(MediaKeySystem* mediaKeySystem);
 
 #ifdef __cplusplus
 }

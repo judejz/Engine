@@ -38,8 +38,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-PlatformPattern::PlatformPattern(AceLogTag tag, int32_t platformId)
-    : tag_(tag), platformId_(platformId)
+PlatformPattern::PlatformPattern(AceLogTag tag, int32_t platformId) : tag_(tag), platformId_(platformId)
 {
     PLATFORM_LOGI("The PlatformPattern is created");
 }
@@ -178,11 +177,9 @@ bool PlatformPattern::HandleKeyEvent(const KeyEvent& event)
     return false;
 }
 
-void PlatformPattern::HandleFocusEvent()
-{}
+void PlatformPattern::HandleFocusEvent() {}
 
-void PlatformPattern::HandleBlurEvent()
-{}
+void PlatformPattern::HandleBlurEvent() {}
 
 void PlatformPattern::HandleTouchEvent(const TouchEventInfo& info)
 {
@@ -277,11 +274,10 @@ void PlatformPattern::SetOnErrorCallback(
     }
 }
 
-void PlatformPattern::FireOnErrorCallback(
-    int32_t code, const std::string& name, const std::string& message)
+void PlatformPattern::FireOnErrorCallback(int32_t code, const std::string& name, const std::string& message)
 {
-    PLATFORM_LOGI("FireOnError code: %{public}d, name: %{public}s, message: %{public}s",
-        code, name.c_str(), message.c_str());
+    PLATFORM_LOGI(
+        "FireOnError code: %{public}d, name: %{public}s, message: %{public}s", code, name.c_str(), message.c_str());
     if (onErrorCallback_) {
         ContainerScope scope(instanceId_);
         onErrorCallback_(code, name, message);

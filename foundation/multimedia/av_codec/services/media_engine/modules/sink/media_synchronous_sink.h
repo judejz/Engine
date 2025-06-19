@@ -46,14 +46,14 @@ protected:
     void ResetPrerollReported();
     void UpdateMediaTimeRange(const std::shared_ptr<Meta>& meta);
 
-    int8_t syncerPriority_ {IMediaSynchronizer::NONE};
-    bool hasReportedPreroll_ {false};
-    std::atomic<bool> waitForPrerolled_ {false};
+    int8_t syncerPriority_ { IMediaSynchronizer::NONE };
+    bool hasReportedPreroll_ { false };
+    std::atomic<bool> waitForPrerolled_ { false };
     OHOS::Media::Mutex prerollMutex_ {};
     OHOS::Media::ConditionVariable prerollCond_ {};
     std::weak_ptr<IMediaSyncCenter> syncCenter_;
 
-    int64_t waitPrerolledTimeout_ {0};
+    int64_t waitPrerolledTimeout_ { 0 };
 };
 } // namespace Pipeline
 } // namespace Media

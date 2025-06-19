@@ -48,8 +48,8 @@ public:
 
     bool GetHasDns() const;
 
-    int32_t AddUids(const std::vector<UidRange> &uidRanges);
-    int32_t RemoveUids(const std::vector<UidRange> &uidRanges);
+    int32_t AddUids(const std::vector<UidRange>& uidRanges);
+    int32_t RemoveUids(const std::vector<UidRange>& uidRanges);
 
 private:
     std::string GetNetworkType() const override
@@ -57,8 +57,8 @@ private:
         return "VIRTUAL";
     };
 
-    int32_t AddInterface(std::string &interfaceName) override;
-    int32_t RemoveInterface(std::string &interfaceName) override;
+    int32_t AddInterface(std::string& interfaceName) override;
+    int32_t RemoveInterface(std::string& interfaceName) override;
 
 private:
     const bool hasDns_ = false;

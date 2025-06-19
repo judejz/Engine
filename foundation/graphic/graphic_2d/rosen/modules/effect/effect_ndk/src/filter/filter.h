@@ -28,7 +28,7 @@ namespace OHOS {
 namespace Rosen {
 class Filter {
 public:
-    Filter(){};
+    Filter() {};
     explicit Filter(std::shared_ptr<OHOS::Media::PixelMap> pixelMap);
 
     std::shared_ptr<OHOS::Media::PixelMap> GetPixelMap();
@@ -37,13 +37,14 @@ public:
     bool Grayscale();
     bool Invert();
     bool SetColorMatrix(const PixelColorMatrix& matrix);
-    private:
+
+private:
     void AddNextFilter(sk_sp<SkImageFilter> filter);
     void Render(bool forceCPU);
-    std::vector<sk_sp<SkImageFilter> > skFilters_;
+    std::vector<sk_sp<SkImageFilter>> skFilters_;
     std::shared_ptr<OHOS::Media::PixelMap> srcPixelMap_ = nullptr;
     std::shared_ptr<OHOS::Media::PixelMap> dstPixelMap_ = nullptr;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // EFFECT_NATIVE_FILTER_H

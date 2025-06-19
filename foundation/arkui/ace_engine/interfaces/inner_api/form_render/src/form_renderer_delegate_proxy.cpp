@@ -269,7 +269,7 @@ int32_t FormRendererDelegateProxy::OnFormLinkInfoUpdate(const std::vector<std::s
     return reply.ReadInt32();
 }
 
-int32_t FormRendererDelegateProxy::OnGetRectRelativeToWindow(int32_t &top, int32_t &left)
+int32_t FormRendererDelegateProxy::OnGetRectRelativeToWindow(int32_t& top, int32_t& left)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {

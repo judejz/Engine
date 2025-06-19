@@ -33,8 +33,8 @@ namespace FFCodecMap {
 bool CodecId2Cap(AVCodecID codecId, bool encoder, Capability& cap);
 bool FormatName2Cap(const std::string& fmtName, CapabilitySet& outCaps);
 bool Mime2CodecId(const std::string& mime, AVCodecID& codecId);
-} // FFCodecMap
-} // Plugin
-} // Media
-} // OHOS
+} // namespace FFCodecMap
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_FFMPEG_CODEC_MAP_H

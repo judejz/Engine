@@ -26,17 +26,16 @@ public:
     MediaTelephonyListener();
     ~MediaTelephonyListener() override;
 
-    void OnCallStateUpdated(int32_t slotId, int32_t callState, const std::u16string &phoneNumber) override;
+    void OnCallStateUpdated(int32_t slotId, int32_t callState, const std::u16string& phoneNumber) override;
 
-    void OnSignalInfoUpdated(int32_t slotId,
-                             const std::vector<sptr<OHOS::Telephony::SignalInformation>> &vec) override;
+    void OnSignalInfoUpdated(int32_t slotId, const std::vector<sptr<OHOS::Telephony::SignalInformation>>& vec) override;
 
-    void OnNetworkStateUpdated(int32_t slotId, const sptr<OHOS::Telephony::NetworkState> &networkState) override;
+    void OnNetworkStateUpdated(int32_t slotId, const sptr<OHOS::Telephony::NetworkState>& networkState) override;
 
-    void OnCellInfoUpdated(int32_t slotId, const std::vector<sptr<OHOS::Telephony::CellInformation>> &vec) override;
+    void OnCellInfoUpdated(int32_t slotId, const std::vector<sptr<OHOS::Telephony::CellInformation>>& vec) override;
 
     void OnSimStateUpdated(int32_t slotId, OHOS::Telephony::CardType type, OHOS::Telephony::SimState state,
-                           OHOS::Telephony::LockReason reason) override;
+        OHOS::Telephony::LockReason reason) override;
 
     void OnCellularDataConnectStateUpdated(int32_t slotId, int32_t dataState, int32_t networkType) override;
 
@@ -48,6 +47,6 @@ public:
 
     void OnIccAccountUpdated() override;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // MEDIA_TELEPHONY_LISTENER_H

@@ -59,8 +59,8 @@ void NetStatsListenerTest::TearDown() {}
 
 HWTEST_F(NetStatsListenerTest, OnReceiveEvent001, TestSize.Level1)
 {
-    instance_->RegisterStatsCallback(EventFwk::CommonEventSupport::COMMON_EVENT_SHUTDOWN,
-                                     [this](const EventFwk::Want &want) { return 0; });
+    instance_->RegisterStatsCallback(
+        EventFwk::CommonEventSupport::COMMON_EVENT_SHUTDOWN, [this](const EventFwk::Want& want) { return 0; });
     EventFwk::Want wantErr;
     wantErr.SetAction(EventFwk::CommonEventSupport::COMMON_EVENT_POWER_SAVE_MODE_CHANGED);
     EventFwk::CommonEventData eventData;
@@ -100,7 +100,7 @@ HWTEST_F(NetStatsListenerTest, OnReceiveEvent003, TestSize.Level1)
 HWTEST_F(NetStatsListenerTest, OnReceiveEvent004, TestSize.Level1)
 {
     const std::string testAction = "net stats test action";
-    NetStatsListener::StatsCallback testCallback = [](const EventFwk::Want &want) { return -1; };
+    NetStatsListener::StatsCallback testCallback = [](const EventFwk::Want& want) { return -1; };
     instance_->RegisterStatsCallback(testAction, testCallback);
     EventFwk::Want want;
     want.SetAction(testAction);

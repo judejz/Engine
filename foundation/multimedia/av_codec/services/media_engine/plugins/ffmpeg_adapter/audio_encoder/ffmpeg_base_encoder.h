@@ -45,22 +45,22 @@ class FFmpegBaseEncoder : NoCopyable {
 public:
     FFmpegBaseEncoder();
     ~FFmpegBaseEncoder();
-    Status ProcessSendData(const std::shared_ptr<AVBuffer> &inputBuffer);
-    Status ProcessReceiveData(std::shared_ptr<AVBuffer> &outputBuffer);
+    Status ProcessSendData(const std::shared_ptr<AVBuffer>& inputBuffer);
+    Status ProcessReceiveData(std::shared_ptr<AVBuffer>& outputBuffer);
     Status Stop();
     Status Reset();
     Status Release();
     Status Flush();
 
-    Status AllocateContext(const std::string &name);
-    Status InitContext(const std::shared_ptr<Meta> &format);
+    Status AllocateContext(const std::string& name);
+    Status InitContext(const std::shared_ptr<Meta>& format);
     Status OpenContext();
     Status InitFrame();
 
     std::shared_ptr<AVCodecContext> GetCodecContext() const;
     Status CloseCtxLocked();
     int32_t GetMaxInputSize() const noexcept;
-    void SetCallback(DataCallback *callback);
+    void SetCallback(DataCallback* callback);
 
 private:
     int32_t maxInputSize_;
@@ -71,21 +71,21 @@ private:
     mutable std::mutex avMutext_;
     std::mutex parameterMutex_;
     std::shared_ptr<Meta> format_;
-    std::shared_ptr<Meta> bufferMeta_ {nullptr};
+    std::shared_ptr<Meta> bufferMeta_ { nullptr };
     int64_t prevPts_;
-    DataCallback *dataCallback_{nullptr};
-    std::shared_ptr<AVBuffer> outBuffer_ {nullptr};
+    DataCallback* dataCallback_ { nullptr };
+    std::shared_ptr<AVBuffer> outBuffer_ { nullptr };
 
 private:
-    Status SendBuffer(const std::shared_ptr<AVBuffer> &inputBuffer);
-    Status ReceiveBuffer(std::shared_ptr<AVBuffer> &outputBuffer);
-    Status ReceivePacketSucc(std::shared_ptr<AVBuffer> &outputBuffer);
+    Status SendBuffer(const std::shared_ptr<AVBuffer>& inputBuffer);
+    Status ReceiveBuffer(std::shared_ptr<AVBuffer>& outputBuffer);
+    Status ReceivePacketSucc(std::shared_ptr<AVBuffer>& outputBuffer);
     Status SendOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer);
-    Status PcmFillFrame(const std::shared_ptr<AVBuffer> &inputBuffer);
+    Status PcmFillFrame(const std::shared_ptr<AVBuffer>& inputBuffer);
     Status ReAllocateContext();
     bool codecContextValid_;
     mutable std::mutex bufferMetaMutex_ {};
-    int32_t channelsBytesPerSample_ {1};
+    int32_t channelsBytesPerSample_ { 1 };
 };
 } // namespace Ffmpeg
 } // namespace Plugins

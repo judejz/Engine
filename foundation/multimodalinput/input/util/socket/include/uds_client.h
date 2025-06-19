@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef UDS_CLIENT_H
 #define UDS_CLIENT_H
 
@@ -38,8 +38,8 @@ public:
     virtual void Stop();
 
     int32_t ConnectTo();
-    bool SendMsg(const char *buf, size_t size) const;
-    bool SendMsg(const NetPacket &pkt) const;
+    bool SendMsg(const char* buf, size_t size) const;
+    bool SendMsg(const NetPacket& pkt) const;
 
     bool GetConnectedStatus() const
     {

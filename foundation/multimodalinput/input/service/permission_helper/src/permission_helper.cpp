@@ -35,8 +35,8 @@ bool PermissionHelper::VerifySystemApp()
     auto callerToken = IPCSkeleton::GetCallingTokenID();
     auto tokenType = OHOS::Security::AccessToken::AccessTokenKit::GetTokenTypeFlag(callerToken);
     MMI_HILOGD("token type is %{public}d", static_cast<int32_t>(tokenType));
-    if (tokenType == OHOS::Security::AccessToken::ATokenTypeEnum::TOKEN_NATIVE
-        || tokenType == OHOS::Security::AccessToken::ATokenTypeEnum::TOKEN_SHELL) {
+    if (tokenType == OHOS::Security::AccessToken::ATokenTypeEnum::TOKEN_NATIVE ||
+        tokenType == OHOS::Security::AccessToken::ATokenTypeEnum::TOKEN_SHELL) {
         MMI_HILOGD("called tokenType is native, verify success");
         return true;
     }
@@ -117,7 +117,6 @@ bool PermissionHelper::CheckHapPermission(uint32_t tokenId, uint32_t required)
     return true;
 }
 
-
 bool PermissionHelper::CheckInfraredEmmit()
 {
     std::string infraredEmmitPermissionCode = "ohos.permission.MANAGE_INPUT_INFRARED_EMITTER";
@@ -147,8 +146,8 @@ bool PermissionHelper::CheckHapPermission(uint32_t tokenId, const std::string pe
     std::string context = "For CheckPerm. PermiCode" + permissionCode + ";appId:" + std::to_string(tokenId);
     int32_t ret = OHOS::Security::AccessToken::AccessTokenKit::VerifyAccessToken(tokenId, permissionCode);
     if (ret != OHOS::Security::AccessToken::PERMISSION_GRANTED) {
-        MMI_HILOGE("Check Permi: %{public}s fail for appId:%{public}d, and ret:%{public}d",
-                   permissionCode.c_str(), tokenId, ret);
+        MMI_HILOGE("Check Permi: %{public}s fail for appId:%{public}d, and ret:%{public}d", permissionCode.c_str(),
+            tokenId, ret);
         return false;
     }
     MMI_HILOGD("Check permission( %{public}s) permission success", permissionCode.c_str());
@@ -217,7 +216,7 @@ int32_t PermissionHelper::GetTokenType()
         return TokenType::TOKEN_HAP;
     } else if (tokenType == OHOS::Security::AccessToken::TOKEN_NATIVE) {
         return TokenType::TOKEN_NATIVE;
-    }  else if (tokenType == OHOS::Security::AccessToken::TOKEN_SHELL) {
+    } else if (tokenType == OHOS::Security::AccessToken::TOKEN_SHELL) {
         return TokenType::TOKEN_SHELL;
     } else {
         MMI_HILOGW("Unsupported token type:%{public}d", tokenType);

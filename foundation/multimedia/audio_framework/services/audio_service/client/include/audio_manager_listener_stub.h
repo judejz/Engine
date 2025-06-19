@@ -29,8 +29,7 @@ public:
     virtual ~AudioManagerListenerStub();
 
     // IStandardAudioManagerListener override
-    int OnRemoteRequest(uint32_t code, MessageParcel& data,
-    MessageParcel& reply, MessageOption& option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
     void OnAudioParameterChange(const std::string networkId, const AudioParamKey key, const std::string& condition,
         const std::string& value) override;
     void OnCapturerState(bool isActive) override;
@@ -39,6 +38,7 @@ public:
     // AudioManagerListenerStub
     void SetParameterCallback(const std::weak_ptr<AudioParameterCallback>& callback);
     void SetWakeupSourceCallback(const std::weak_ptr<WakeUpSourceCallback>& callback);
+
 private:
     std::weak_ptr<AudioParameterCallback> callback_;
     std::weak_ptr<WakeUpSourceCallback> wakeUpCallback_;

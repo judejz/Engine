@@ -26,7 +26,7 @@ class ProAudioStreamManager : public IStreamManager {
 public:
     explicit ProAudioStreamManager(ManagerType type);
     ~ProAudioStreamManager();
-    int32_t CreateRender(AudioProcessConfig processConfig, std::shared_ptr<IRendererStream> &stream) override;
+    int32_t CreateRender(AudioProcessConfig processConfig, std::shared_ptr<IRendererStream>& stream) override;
     int32_t StartRender(uint32_t streamIndex) override;
     int32_t StopRender(uint32_t streamIndex) override;
     int32_t ReleaseRender(uint32_t streamIndex) override;
@@ -34,12 +34,12 @@ public:
     int32_t GetStreamCount() const noexcept override;
     int32_t TriggerStartIfNecessary() override;
 
-    int32_t CreateCapturer(AudioProcessConfig processConfig, std::shared_ptr<ICapturerStream> &stream) override;
+    int32_t CreateCapturer(AudioProcessConfig processConfig, std::shared_ptr<ICapturerStream>& stream) override;
     int32_t ReleaseCapturer(uint32_t streamIndex) override;
 
 private:
     std::shared_ptr<IRendererStream> CreateRendererStream(AudioProcessConfig processConfig);
-    int32_t CreatePlayBackEngine(const std::shared_ptr<IRendererStream> &stream);
+    int32_t CreatePlayBackEngine(const std::shared_ptr<IRendererStream>& stream);
 
 private:
     std::mutex streamMapMutex_;

@@ -38,7 +38,7 @@ inline void ReplaceAll(std::string& str, const std::string& what, const std::str
 
 inline void PrintLog(const OHOS::HiviewDFX::HiLogLabel& label, const char* type, const char* fmt, ...)
 {
-    std::string fmts{fmt};
+    std::string fmts { fmt };
     ReplaceAll(fmts, "{public}", "");
     ReplaceAll(fmts, "{private}", "");
     fmts.append("\n");

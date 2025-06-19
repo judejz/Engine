@@ -22,7 +22,7 @@ using namespace std;
 using namespace HdiCodecNamespace;
 
 /**************************** BaseState Start ****************************/
-void ImageCodec::BaseState::OnMsgReceived(const MsgInfo &info)
+void ImageCodec::BaseState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::CODEC_EVENT: {
@@ -77,16 +77,15 @@ void ImageCodec::BaseState::ReplyErrorCode(MsgId id, int32_t err)
     codec_->PostReply(id, reply);
 }
 
-void ImageCodec::BaseState::OnCodecEvent(const MsgInfo &info)
+void ImageCodec::BaseState::OnCodecEvent(const MsgInfo& info)
 {
-    CodecEventType event{};
+    CodecEventType event {};
     uint32_t data1;
     uint32_t data2;
     (void)info.param->GetValue("event", event);
     (void)info.param->GetValue("data1", data1);
     (void)info.param->GetValue("data2", data2);
-    if (event == CODEC_EVENT_CMD_COMPLETE &&
-        data1 == static_cast<uint32_t>(CODEC_COMMAND_FLUSH) &&
+    if (event == CODEC_EVENT_CMD_COMPLETE && data1 == static_cast<uint32_t>(CODEC_COMMAND_FLUSH) &&
         data2 == static_cast<uint32_t>(OMX_ALL)) {
         SLOGD("ignore flush all complete event");
     } else {
@@ -104,10 +103,9 @@ void ImageCodec::BaseState::OnCodecEvent(CodecEventType event, uint32_t data1, u
     }
 }
 
-void ImageCodec::BaseState::OnGetFormat(const MsgInfo &info)
+void ImageCodec::BaseState::OnGetFormat(const MsgInfo& info)
 {
-    shared_ptr<Format> fmt = (info.type == MsgWhat::GET_INPUT_FORMAT) ?
-        codec_->inputFormat_ : codec_->outputFormat_;
+    shared_ptr<Format> fmt = (info.type == MsgWhat::GET_INPUT_FORMAT) ? codec_->inputFormat_ : codec_->outputFormat_;
     ParamSP reply = make_shared<ParamBundle>();
     if (fmt) {
         reply->SetValue<int32_t>("err", IC_ERR_OK);
@@ -118,7 +116,7 @@ void ImageCodec::BaseState::OnGetFormat(const MsgInfo &info)
     }
 }
 
-void ImageCodec::BaseState::OnCheckIfStuck(const MsgInfo &info)
+void ImageCodec::BaseState::OnCheckIfStuck(const MsgInfo& info)
 {
     int32_t generation;
     (void)info.param->GetValue("generation", generation);
@@ -129,7 +127,7 @@ void ImageCodec::BaseState::OnCheckIfStuck(const MsgInfo &info)
     }
 }
 
-void ImageCodec::BaseState::OnForceShutDown(const MsgInfo &info)
+void ImageCodec::BaseState::OnForceShutDown(const MsgInfo& info)
 {
     int32_t generation;
     (void)info.param->GetValue("generation", generation);
@@ -143,7 +141,7 @@ void ImageCodec::UninitializedState::OnStateEntered()
     codec_->ReleaseComponent();
 }
 
-void ImageCodec::UninitializedState::OnMsgReceived(const MsgInfo &info)
+void ImageCodec::UninitializedState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::INIT: {
@@ -162,7 +160,7 @@ void ImageCodec::UninitializedState::OnMsgReceived(const MsgInfo &info)
     }
 }
 
-int32_t ImageCodec::UninitializedState::OnAllocateComponent(const std::string &name)
+int32_t ImageCodec::UninitializedState::OnAllocateComponent(const std::string& name)
 {
     codec_->compMgr_ = GetManager();
     if (codec_->compMgr_ == nullptr) {
@@ -170,8 +168,7 @@ int32_t ImageCodec::UninitializedState::OnAllocateComponent(const std::string &n
         return IC_ERR_UNKNOWN;
     }
     codec_->compCb_ = new HdiCallback(codec_);
-    int32_t ret = codec_->compMgr_->CreateComponent(codec_->compNode_, codec_->componentId_, name,
-                                                    0, codec_->compCb_);
+    int32_t ret = codec_->compMgr_->CreateComponent(codec_->compNode_, codec_->componentId_, name, 0, codec_->compCb_);
     if (ret != HDF_SUCCESS || codec_->compNode_ == nullptr) {
         codec_->compCb_ = nullptr;
         codec_->compMgr_ = nullptr;
@@ -184,7 +181,7 @@ int32_t ImageCodec::UninitializedState::OnAllocateComponent(const std::string &n
     return IC_ERR_OK;
 }
 
-void ImageCodec::UninitializedState::OnShutDown(const MsgInfo &info)
+void ImageCodec::UninitializedState::OnShutDown(const MsgInfo& info)
 {
     ReplyErrorCode(info.id, IC_ERR_OK);
 }
@@ -221,7 +218,7 @@ void ImageCodec::InitializedState::ProcessShutDownFromRunning()
     codec_->isShutDownFromRunning_ = false;
 }
 
-void ImageCodec::InitializedState::OnMsgReceived(const MsgInfo &info)
+void ImageCodec::InitializedState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::SET_CALLBACK: {
@@ -250,7 +247,7 @@ void ImageCodec::InitializedState::OnMsgReceived(const MsgInfo &info)
     }
 }
 
-void ImageCodec::InitializedState::OnSetCallBack(const MsgInfo &info)
+void ImageCodec::InitializedState::OnSetCallBack(const MsgInfo& info)
 {
     int32_t err;
     shared_ptr<ImageCodecCallback> cb;
@@ -265,14 +262,14 @@ void ImageCodec::InitializedState::OnSetCallBack(const MsgInfo &info)
     ReplyErrorCode(info.id, err);
 }
 
-void ImageCodec::InitializedState::OnConfigure(const MsgInfo &info)
+void ImageCodec::InitializedState::OnConfigure(const MsgInfo& info)
 {
     Format fmt;
     (void)info.param->GetValue("format", fmt);
     ReplyErrorCode(info.id, codec_->OnConfigure(fmt));
 }
 
-void ImageCodec::InitializedState::OnGetOutputBufferUsage(const MsgInfo &info)
+void ImageCodec::InitializedState::OnGetOutputBufferUsage(const MsgInfo& info)
 {
     ParamSP reply = make_shared<ParamBundle>();
     reply->SetValue<int32_t>("err", IC_ERR_OK);
@@ -280,14 +277,14 @@ void ImageCodec::InitializedState::OnGetOutputBufferUsage(const MsgInfo &info)
     codec_->PostReply(info.id, reply);
 }
 
-void ImageCodec::InitializedState::OnSetOutputBuffer(const MsgInfo &info)
+void ImageCodec::InitializedState::OnSetOutputBuffer(const MsgInfo& info)
 {
     sptr<SurfaceBuffer> output;
     (void)info.param->GetValue("output", output);
     ReplyErrorCode(info.id, codec_->OnSetOutputBuffer(output));
 }
 
-void ImageCodec::InitializedState::OnStart(const MsgInfo &info)
+void ImageCodec::InitializedState::OnStart(const MsgInfo& info)
 {
     if (!codec_->ReadyToStart()) {
         ReplyErrorCode(info.id, IC_ERR_INVALID_OPERATION);
@@ -304,7 +301,7 @@ void ImageCodec::InitializedState::OnStart(const MsgInfo &info)
     }
 }
 
-void ImageCodec::InitializedState::OnShutDown(const MsgInfo &info)
+void ImageCodec::InitializedState::OnShutDown(const MsgInfo& info)
 {
     SLOGI("receive RELEASE");
     codec_->ChangeStateTo(codec_->uninitializedState_);
@@ -344,7 +341,7 @@ int32_t ImageCodec::StartingState::AllocateBuffers()
     return IC_ERR_OK;
 }
 
-void ImageCodec::StartingState::OnMsgReceived(const MsgInfo &info)
+void ImageCodec::StartingState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::GET_INPUT_FORMAT:
@@ -358,8 +355,7 @@ void ImageCodec::StartingState::OnMsgReceived(const MsgInfo &info)
         }
         case MsgWhat::CHECK_IF_STUCK: {
             int32_t generation;
-            if (info.param->GetValue("generation", generation) &&
-                generation == codec_->stateGeneration_) {
+            if (info.param->GetValue("generation", generation) && generation == codec_->stateGeneration_) {
                 SLOGE("stucked, force state transition");
                 hasError_ = true;
                 ReplyStartMsg(IC_ERR_UNKNOWN);
@@ -399,14 +395,14 @@ void ImageCodec::StartingState::OnCodecEvent(CodecEventType event, uint32_t data
     }
 }
 
-void ImageCodec::StartingState::OnShutDown(const MsgInfo &info)
+void ImageCodec::StartingState::OnShutDown(const MsgInfo& info)
 {
     codec_->DeferMessage(info);
 }
 
 void ImageCodec::StartingState::ReplyStartMsg(int32_t errCode)
 {
-    MsgInfo msg {MsgWhat::START, 0, nullptr};
+    MsgInfo msg { MsgWhat::START, 0, nullptr };
     if (codec_->GetFirstSyncMsgToReply(msg)) {
         SLOGI("start %{public}s", (errCode == 0) ? "succ" : "failed");
         ReplyErrorCode(msg.id, errCode);
@@ -435,7 +431,7 @@ void ImageCodec::RunningState::OnStateEntered()
     codec_->ProcessDeferredMessages();
 }
 
-void ImageCodec::RunningState::OnMsgReceived(const MsgInfo &info)
+void ImageCodec::RunningState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::START:
@@ -464,8 +460,7 @@ void ImageCodec::RunningState::OnCodecEvent(CodecEventType event, uint32_t data1
             if (data2 == 0 || data2 == OMX_IndexParamPortDefinition) {
                 SLOGI("output port settings changed, begin to ask omx to disable out port");
                 codec_->UpdateOutPortFormat();
-                int32_t ret = codec_->compNode_->SendCommand(
-                    CODEC_COMMAND_PORT_DISABLE, OMX_DirOutput, {});
+                int32_t ret = codec_->compNode_->SendCommand(CODEC_COMMAND_PORT_DISABLE, OMX_DirOutput, {});
                 if (ret == HDF_SUCCESS) {
                     codec_->EraseOutBuffersOwnedByUs();
                     codec_->ChangeStateTo(codec_->outputPortChangedState_);
@@ -486,7 +481,7 @@ void ImageCodec::RunningState::OnCodecEvent(CodecEventType event, uint32_t data1
     }
 }
 
-void ImageCodec::RunningState::OnShutDown(const MsgInfo &info)
+void ImageCodec::RunningState::OnShutDown(const MsgInfo& info)
 {
     codec_->isShutDownFromRunning_ = true;
     codec_->notifyCallerAfterShutdownComplete_ = true;
@@ -504,7 +499,6 @@ void ImageCodec::RunningState::OnShutDown(const MsgInfo &info)
 }
 /**************************** RunningState End ********************************/
 
-
 /**************************** OutputPortChangedState Start ********************************/
 void ImageCodec::OutputPortChangedState::OnStateEntered()
 {
@@ -513,7 +507,7 @@ void ImageCodec::OutputPortChangedState::OnStateEntered()
     codec_->SendAsyncMsg(MsgWhat::CHECK_IF_STUCK, msg, THREE_SECONDS_IN_US);
 }
 
-void ImageCodec::OutputPortChangedState::OnMsgReceived(const MsgInfo &info)
+void ImageCodec::OutputPortChangedState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::START:
@@ -544,7 +538,7 @@ void ImageCodec::OutputPortChangedState::OnMsgReceived(const MsgInfo &info)
     }
 }
 
-void ImageCodec::OutputPortChangedState::OnShutDown(const MsgInfo &info)
+void ImageCodec::OutputPortChangedState::OnShutDown(const MsgInfo& info)
 {
     if (codec_->hasFatalError_) {
         ParamSP stopMsg = make_shared<ParamBundle>();
@@ -631,7 +625,7 @@ void ImageCodec::StoppingState::OnStateEntered()
     codec_->SendAsyncMsg(MsgWhat::CHECK_IF_STUCK, msg, THREE_SECONDS_IN_US);
 }
 
-void ImageCodec::StoppingState::OnMsgReceived(const MsgInfo &info)
+void ImageCodec::StoppingState::OnMsgReceived(const MsgInfo& info)
 {
     switch (info.type) {
         case MsgWhat::CHECK_IF_STUCK: {
@@ -705,7 +699,7 @@ void ImageCodec::StoppingState::ChangeOmxNodeToLoadedState(bool forceToFreeBuffe
     codec_->SignalError(IC_ERR_UNKNOWN);
 }
 
-void ImageCodec::StoppingState::OnShutDown(const MsgInfo &info)
+void ImageCodec::StoppingState::OnShutDown(const MsgInfo& info)
 {
     codec_->DeferMessage(info);
 }

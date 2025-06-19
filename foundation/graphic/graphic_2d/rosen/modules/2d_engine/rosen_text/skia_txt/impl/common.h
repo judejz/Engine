@@ -23,9 +23,9 @@
 
 namespace OHOS {
 #ifdef TXT_TRACE_DISABLE
-#define DRAWING_TRACE_NAME_FMT_LEVEL(Level, fmt, ...)                       \
-    do {                                                                    \
-        (void)Level;                                                        \
+#define DRAWING_TRACE_NAME_FMT_LEVEL(Level, fmt, ...) \
+    do {                                              \
+        (void)Level;                                  \
     } while (0)
 #else
 #define DRAWING_TRACE_NAME_FMT_LEVEL(Level, fmt, ...)                       \

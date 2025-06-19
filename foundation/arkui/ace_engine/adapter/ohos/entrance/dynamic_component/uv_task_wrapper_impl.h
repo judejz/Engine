@@ -36,9 +36,7 @@ private:
 
 class UVWorkWrapper : public uv_work_t {
 public:
-    explicit UVWorkWrapper(const TaskExecutor::Task& task) : uv_work_t(), task_(task)
-    {
-    }
+    explicit UVWorkWrapper(const TaskExecutor::Task& task) : uv_work_t(), task_(task) {}
 
     void operator()() const
     {

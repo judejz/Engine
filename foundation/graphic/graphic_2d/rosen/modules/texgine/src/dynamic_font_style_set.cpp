@@ -21,17 +21,15 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-DynamicFontStyleSet::DynamicFontStyleSet(std::unique_ptr<Typeface> typeface): typeface_(std::move(typeface))
-{
-}
+DynamicFontStyleSet::DynamicFontStyleSet(std::unique_ptr<Typeface> typeface) : typeface_(std::move(typeface)) {}
 
 int DynamicFontStyleSet::Count() const
 {
     return typeface_ != nullptr ? 1 : 0;
 }
 
-void DynamicFontStyleSet::GetStyle(int index, std::shared_ptr<TexgineFontStyle> style,
-    std::shared_ptr<TexgineString> name) const
+void DynamicFontStyleSet::GetStyle(
+    int index, std::shared_ptr<TexgineFontStyle> style, std::shared_ptr<TexgineString> name) const
 {
     if (style == nullptr || style->GetFontStyle() == nullptr) {
         LOGEX_FUNC_LINE(ERROR) << "style is nullptr";

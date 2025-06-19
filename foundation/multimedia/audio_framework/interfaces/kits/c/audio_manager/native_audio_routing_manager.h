@@ -70,10 +70,8 @@ typedef struct OH_AudioRoutingManager OH_AudioRoutingManager;
  * when it is no use anymore.
  * @since 12
  */
-typedef int32_t (*OH_AudioRoutingManager_OnDeviceChangedCallback) (
-    OH_AudioDevice_ChangeType type,
-    OH_AudioDeviceDescriptorArray *audioDeviceDescriptorArray
-);
+typedef int32_t (*OH_AudioRoutingManager_OnDeviceChangedCallback)(
+    OH_AudioDevice_ChangeType type, OH_AudioDeviceDescriptorArray* audioDeviceDescriptorArray);
 
 /**
  * @brief Query the audio routing manager handle.
@@ -85,7 +83,7 @@ typedef int32_t (*OH_AudioRoutingManager_OnDeviceChangedCallback) (
  *         {@link AUDIOCOMMON_RESULT_SUCCESS} If the execution is successful.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioManager_GetAudioRoutingManager(OH_AudioRoutingManager **audioRoutingManager);
+OH_AudioCommon_Result OH_AudioManager_GetAudioRoutingManager(OH_AudioRoutingManager** audioRoutingManager);
 
 /**
  * @brief Query the available devices according to the input deviceFlag.
@@ -108,10 +106,8 @@ OH_AudioCommon_Result OH_AudioManager_GetAudioRoutingManager(OH_AudioRoutingMana
  *         {@link AUDIOCOMMON_RESULT_ERROR_NO_MEMORY} The param of audioDeviceDescriptorArray is nullptr.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioRoutingManager_GetDevices(
-    OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioDevice_Flag deviceFlag,
-    OH_AudioDeviceDescriptorArray **audioDeviceDescriptorArray);
+OH_AudioCommon_Result OH_AudioRoutingManager_GetDevices(OH_AudioRoutingManager* audioRoutingManager,
+    OH_AudioDevice_Flag deviceFlag, OH_AudioDeviceDescriptorArray** audioDeviceDescriptorArray);
 
 /**
  * @brief Get available devices by device usage.
@@ -133,9 +129,8 @@ OH_AudioCommon_Result OH_AudioRoutingManager_GetDevices(
  *         {@link AUDIOCOMMON_RESULT_ERROR_NO_MEMORY} No memory error.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioRoutingManager_GetAvailableDevices(
-    OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioDevice_Usage deviceUsage, OH_AudioDeviceDescriptorArray **audioDeviceDescriptorArray);
+OH_AudioCommon_Result OH_AudioRoutingManager_GetAvailableDevices(OH_AudioRoutingManager* audioRoutingManager,
+    OH_AudioDevice_Usage deviceUsage, OH_AudioDeviceDescriptorArray** audioDeviceDescriptorArray);
 
 /**
  * @brief Get preferred ouput devices by audio usage.
@@ -157,9 +152,8 @@ OH_AudioCommon_Result OH_AudioRoutingManager_GetAvailableDevices(
  *         {@link AUDIOCOMMON_RESULT_ERROR_NO_MEMORY} No memory error.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredOutputDevice(
-    OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioStream_Usage streamUsage, OH_AudioDeviceDescriptorArray **audioDeviceDescriptorArray);
+OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredOutputDevice(OH_AudioRoutingManager* audioRoutingManager,
+    OH_AudioStream_Usage streamUsage, OH_AudioDeviceDescriptorArray** audioDeviceDescriptorArray);
 
 /**
  * @brief Get preferred input devices by audio source type.
@@ -180,8 +174,8 @@ OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredOutputDevice(
  *         {@link AUDIOCOMMON_RESULT_ERROR_NO_MEMORY} No memory error.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredInputDevice(OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioStream_SourceType sourceType, OH_AudioDeviceDescriptorArray **audioDeviceDescriptorArray);
+OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredInputDevice(OH_AudioRoutingManager* audioRoutingManager,
+    OH_AudioStream_SourceType sourceType, OH_AudioDeviceDescriptorArray** audioDeviceDescriptorArray);
 /**
  * @brief Register the device change callback of the audio routing manager.
  *
@@ -198,9 +192,8 @@ OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredInputDevice(OH_AudioRou
  *                                                        3.The param of callback is nullptr.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioRoutingManager_RegisterDeviceChangeCallback(
-    OH_AudioRoutingManager *audioRoutingManager, OH_AudioDevice_Flag deviceFlag,
-    OH_AudioRoutingManager_OnDeviceChangedCallback callback);
+OH_AudioCommon_Result OH_AudioRoutingManager_RegisterDeviceChangeCallback(OH_AudioRoutingManager* audioRoutingManager,
+    OH_AudioDevice_Flag deviceFlag, OH_AudioRoutingManager_OnDeviceChangedCallback callback);
 
 /**
  * @brief Unregister the device change callback of the audio routing manager.
@@ -217,8 +210,7 @@ OH_AudioCommon_Result OH_AudioRoutingManager_RegisterDeviceChangeCallback(
  * @since 12
  */
 OH_AudioCommon_Result OH_AudioRoutingManager_UnregisterDeviceChangeCallback(
-    OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioRoutingManager_OnDeviceChangedCallback callback);
+    OH_AudioRoutingManager* audioRoutingManager, OH_AudioRoutingManager_OnDeviceChangedCallback callback);
 
 /**
  * @brief Release the audio device descriptor array object.
@@ -235,8 +227,7 @@ OH_AudioCommon_Result OH_AudioRoutingManager_UnregisterDeviceChangeCallback(
  * @since 12
  */
 OH_AudioCommon_Result OH_AudioRoutingManager_ReleaseDevices(
-    OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioDeviceDescriptorArray *audioDeviceDescriptorArray);
+    OH_AudioRoutingManager* audioRoutingManager, OH_AudioDeviceDescriptorArray* audioDeviceDescriptorArray);
 #ifdef __cplusplus
 }
 #endif

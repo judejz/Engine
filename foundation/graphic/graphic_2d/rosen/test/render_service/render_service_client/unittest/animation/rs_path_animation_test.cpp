@@ -279,4 +279,4 @@ HWTEST_F(RSPathAnimationTest, InitInterpolationVector4fTest, Level1)
     ASSERT_NE(animationPath, nullptr);
     ASSERT_EQ(res, true);
 }
-}
+} // namespace OHOS::Rosen

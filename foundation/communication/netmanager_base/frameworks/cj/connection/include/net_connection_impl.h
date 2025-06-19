@@ -50,9 +50,9 @@ public:
 public:
     [[nodiscard]] sptr<OHOS::NetManagerStandard::ConnectionCallbackObserver> GetObserver() const;
 
-    static NetConnectionImpl *MakeNetConnection();
+    static NetConnectionImpl* MakeNetConnection();
 
-    static void DeleteNetConnection(OHOS::NetManagerStandard::NetConnectionImpl *netConnection);
+    static void DeleteNetConnection(OHOS::NetManagerStandard::NetConnectionImpl* netConnection);
 
 private:
     sptr<ConnectionCallbackObserver> observer_;
@@ -64,6 +64,7 @@ private:
 
 class NetConnectionProxy : public OHOS::FFI::FFIData {
     DECL_TYPE(NetConnectionProxy, OHOS::FFI::FFIData);
+
 public:
     NetConnectionProxy(CNetSpecifier specifier, uint32_t timeout);
 
@@ -86,10 +87,10 @@ public:
     void Release();
 
 private:
-    NetConnectionImpl *netConn_;
+    NetConnectionImpl* netConn_;
 };
 
-extern std::map<OHOS::NetManagerStandard::ConnectionCallbackObserver *, OHOS::NetManagerStandard::NetConnectionImpl *>
+extern std::map<OHOS::NetManagerStandard::ConnectionCallbackObserver*, OHOS::NetManagerStandard::NetConnectionImpl*>
     NET_CONNECTIONS;
 extern std::mutex g_netConnectionsMutex;
 } // namespace OHOS::NetManagerStandard

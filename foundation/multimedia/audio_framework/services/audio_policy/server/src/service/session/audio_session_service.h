@@ -36,7 +36,7 @@ public:
     ~AudioSessionService() override;
 
     // Audio session manager interfaces
-    int32_t ActivateAudioSession(const int32_t callerPid, const AudioSessionStrategy &strategy);
+    int32_t ActivateAudioSession(const int32_t callerPid, const AudioSessionStrategy& strategy);
     int32_t DeactivateAudioSession(const int32_t callerPid);
     bool IsAudioSessionActivated(const int32_t callerPid);
 
@@ -45,7 +45,7 @@ public:
 
     // other public interfaces
     void Init();
-    int32_t SetSessionTimeOutCallback(const std::shared_ptr<SessionTimeOutCallback> &timeOutCallback);
+    int32_t SetSessionTimeOutCallback(const std::shared_ptr<SessionTimeOutCallback>& timeOutCallback);
     std::shared_ptr<AudioSession> GetAudioSessionByPid(const int32_t callerPid);
 
     static bool IsSameTypeForAudioSession(const AudioStreamType incomingType, const AudioStreamType existedType);

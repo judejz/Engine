@@ -48,10 +48,10 @@ int32_t HspSilentInstall::SilentInstall(const std::string& moduleName, const std
 {
     auto pipeline = OHOS::Ace::NG::PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_RETURN(pipeline, -1);
-    
+
     auto runtimeContext = OHOS::Ace::Platform::AceContainer::GetRuntimeContext(pipeline->GetInstanceId());
     CHECK_NULL_RETURN(runtimeContext, -1);
-    
+
     auto bundleName = runtimeContext->GetBundleName();
     if (bundleName.empty()) {
         return -1;
@@ -77,7 +77,7 @@ int32_t HspSilentInstall::SilentInstall(const std::string& moduleName, const std
     return -1;
 }
 
-bool HspSilentInstall::IsHspExist(const std::string &moduleName, const std::string &pathName)
+bool HspSilentInstall::IsHspExist(const std::string& moduleName, const std::string& pathName)
 {
     auto pipeline = OHOS::Ace::NG::PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_RETURN(pipeline, false);
@@ -97,9 +97,8 @@ bool HspSilentInstall::IsHspExist(const std::string &moduleName, const std::stri
         return false;
     }
     std::vector<OHOS::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
-    auto res = std::any_of(moduleList.begin(), moduleList.end(), [moduleName](const auto &module) {
-        return module.moduleName == moduleName;
-    });
+    auto res = std::any_of(moduleList.begin(), moduleList.end(),
+        [moduleName](const auto& module) { return module.moduleName == moduleName; });
     if (res) {
         return true;
     }

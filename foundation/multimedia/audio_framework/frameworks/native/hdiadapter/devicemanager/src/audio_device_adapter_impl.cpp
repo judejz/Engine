@@ -36,27 +36,27 @@ public:
     AudioParamCallbackImpl() {}
     ~AudioParamCallbackImpl() override {}
 
-    int32_t RenderCallback(AudioCallbackType type, int8_t &reserved, int8_t &cookie) override;
-    int32_t ParamCallback(AudioExtParamKey key, const std::string &condition, const std::string &value,
-        int8_t &reserved, int8_t cookie) override;
+    int32_t RenderCallback(AudioCallbackType type, int8_t& reserved, int8_t& cookie) override;
+    int32_t ParamCallback(AudioExtParamKey key, const std::string& condition, const std::string& value,
+        int8_t& reserved, int8_t cookie) override;
 };
 
-int32_t AudioParamCallbackImpl::RenderCallback(AudioCallbackType type, int8_t &reserved, int8_t &cookie)
+int32_t AudioParamCallbackImpl::RenderCallback(AudioCallbackType type, int8_t& reserved, int8_t& cookie)
 {
-    (void) type;
-    (void) reserved;
-    (void) cookie;
+    (void)type;
+    (void)reserved;
+    (void)cookie;
     return SUCCESS;
 }
 
-int32_t AudioParamCallbackImpl::ParamCallback(AudioExtParamKey key, const std::string &condition,
-    const std::string &value, int8_t &reserved, int8_t cookie)
+int32_t AudioParamCallbackImpl::ParamCallback(
+    AudioExtParamKey key, const std::string& condition, const std::string& value, int8_t& reserved, int8_t cookie)
 {
-    (void) cookie;
+    (void)cookie;
     AUDIO_INFO_LOG("key %{public}d, condition %{public}s, value %{public}s", key, condition.c_str(), value.c_str());
     std::shared_ptr<AudioDeviceAdapterImpl> cookies = AudioDeviceAdapterImpl::GetParamCallback();
-    AudioDeviceAdapterImpl::ParamEventCallback(static_cast<::AudioExtParamKey>(key), condition.c_str(),
-        value.c_str(), static_cast<void *>(&reserved), cookies);
+    AudioDeviceAdapterImpl::ParamEventCallback(
+        static_cast<::AudioExtParamKey>(key), condition.c_str(), value.c_str(), static_cast<void*>(&reserved), cookies);
     return SUCCESS;
 }
 
@@ -64,8 +64,7 @@ int32_t AudioDeviceAdapterImpl::Init()
 {
     AUDIO_INFO_LOG("Init start.");
 
-    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE,
-        "Init: audio adapter is null.");
+    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE, "Init: audio adapter is null.");
     int32_t ret = audioAdapter_->InitAllPorts();
     CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_DEVICE_INIT, "InitAllPorts fail, ret %{public}d.", ret);
 
@@ -88,12 +87,12 @@ size_t AudioDeviceAdapterImpl::GetCapturePortsNum()
 }
 
 int32_t AudioDeviceAdapterImpl::HandleRenderParamEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter,
-    const AudioParamKey audioKey, const char *condition, const char *value)
+    const AudioParamKey audioKey, const char* condition, const char* value)
 {
-    CHECK_AND_RETURN_RET_LOG(devAdapter != nullptr && condition != nullptr && value != nullptr,
-        ERR_INVALID_HANDLE, "some params are null.");
+    CHECK_AND_RETURN_RET_LOG(
+        devAdapter != nullptr && condition != nullptr && value != nullptr, ERR_INVALID_HANDLE, "some params are null.");
 
-    IAudioDeviceAdapterCallback *sink = nullptr;
+    IAudioDeviceAdapterCallback* sink = nullptr;
     {
         std::lock_guard<std::mutex> lock(devAdapter->renderPortsMtx_);
         if (devAdapter->renderPorts_.size() != 1) {
@@ -110,19 +109,19 @@ int32_t AudioDeviceAdapterImpl::HandleRenderParamEvent(std::shared_ptr<AudioDevi
         }
     }
 
-    CHECK_AND_RETURN_RET_LOG(sink != nullptr, ERR_INVALID_HANDLE,
-        "Not find daudio sink port in adapter, condition %{public}s.", condition);
+    CHECK_AND_RETURN_RET_LOG(
+        sink != nullptr, ERR_INVALID_HANDLE, "Not find daudio sink port in adapter, condition %{public}s.", condition);
     sink->OnAudioParamChange(devAdapter->adapterName_, audioKey, std::string(condition), std::string(value));
     return SUCCESS;
 }
 
 int32_t AudioDeviceAdapterImpl::HandleCaptureParamEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter,
-    const AudioParamKey audioKey, const char *condition, const char *value)
+    const AudioParamKey audioKey, const char* condition, const char* value)
 {
-    CHECK_AND_RETURN_RET_LOG(devAdapter != nullptr && condition != nullptr && value != nullptr,
-        ERR_INVALID_HANDLE, "some params are null.");
+    CHECK_AND_RETURN_RET_LOG(
+        devAdapter != nullptr && condition != nullptr && value != nullptr, ERR_INVALID_HANDLE, "some params are null.");
 
-    IAudioDeviceAdapterCallback *source = nullptr;
+    IAudioDeviceAdapterCallback* source = nullptr;
     {
         std::lock_guard<std::mutex> lock(devAdapter->capturePortsMtx_);
         if (devAdapter->capturePorts_.size() != 1) {
@@ -146,24 +145,24 @@ int32_t AudioDeviceAdapterImpl::HandleCaptureParamEvent(std::shared_ptr<AudioDev
 }
 
 int32_t AudioDeviceAdapterImpl::HandleStateChangeEvent(std::shared_ptr<AudioDeviceAdapterImpl> devAdapter,
-    const AudioParamKey audioKey, const char *condition, const char *value)
+    const AudioParamKey audioKey, const char* condition, const char* value)
 {
-    CHECK_AND_RETURN_RET_LOG(devAdapter != nullptr && condition != nullptr && value == nullptr,
-        ERR_INVALID_HANDLE, "some params are null.");
+    CHECK_AND_RETURN_RET_LOG(
+        devAdapter != nullptr && condition != nullptr && value == nullptr, ERR_INVALID_HANDLE, "some params are null.");
 
     char eventDes[EVENT_DES_SIZE];
     char contentDes[ADAPTER_STATE_CONTENT_DES_SIZE];
+    CHECK_AND_RETURN_RET_LOG(sscanf_s(condition, "%[^;];%s", eventDes, EVENT_DES_SIZE, contentDes,
+                                 ADAPTER_STATE_CONTENT_DES_SIZE) == PARAMS_STATE_NUM,
+        ERR_INVALID_PARAM, "ParamEventCallback: Failed parse condition");
     CHECK_AND_RETURN_RET_LOG(
-        sscanf_s(condition, "%[^;];%s", eventDes, EVENT_DES_SIZE, contentDes, ADAPTER_STATE_CONTENT_DES_SIZE)
-        == PARAMS_STATE_NUM, ERR_INVALID_PARAM, "ParamEventCallback: Failed parse condition");
-    CHECK_AND_RETURN_RET_LOG(strcmp(eventDes, "ERR_EVENT") == 0, ERR_NOT_SUPPORTED,
-        "Event %{public}s is not supported.", eventDes);
+        strcmp(eventDes, "ERR_EVENT") == 0, ERR_NOT_SUPPORTED, "Event %{public}s is not supported.", eventDes);
 
     AUDIO_INFO_LOG("render state invalid, destroy audioRender");
 
     std::string devTypeKey = "DEVICE_TYPE=";
     std::string contentDesStr = std::string(contentDes);
-    size_t devTypeKeyPos =  contentDesStr.find(devTypeKey);
+    size_t devTypeKeyPos = contentDesStr.find(devTypeKey);
     CHECK_AND_RETURN_RET_LOG(devTypeKeyPos != std::string::npos, ERR_INVALID_PARAM,
         "Not find daudio device type info, contentDes %{public}s.", contentDesStr.c_str());
     size_t devTypeValPos = devTypeKeyPos + devTypeKey.length();
@@ -178,21 +177,19 @@ int32_t AudioDeviceAdapterImpl::HandleStateChangeEvent(std::shared_ptr<AudioDevi
         AUDIO_INFO_LOG("ERR_EVENT of DAUDIO_DEV_TYPE_MIC.");
         ret = HandleCaptureParamEvent(devAdapter, audioKey, condition, value);
     } else {
-        AUDIO_ERR_LOG("Device type is not supported, contentDes %{public}s.",
-            contentDesStr.c_str());
+        AUDIO_ERR_LOG("Device type is not supported, contentDes %{public}s.", contentDesStr.c_str());
         return ERR_NOT_SUPPORTED;
     }
 
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret,
-        "Handle state error change event %{public}s fail.", contentDesStr.c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        ret == SUCCESS, ret, "Handle state error change event %{public}s fail.", contentDesStr.c_str());
     return SUCCESS;
 }
 
-int32_t AudioDeviceAdapterImpl::ParamEventCallback(AudioExtParamKey key, const char *condition, const char *value,
-    void *reserved, std::shared_ptr<AudioDeviceAdapterImpl> cookie)
+int32_t AudioDeviceAdapterImpl::ParamEventCallback(AudioExtParamKey key, const char* condition, const char* value,
+    void* reserved, std::shared_ptr<AudioDeviceAdapterImpl> cookie)
 {
-    AUDIO_INFO_LOG("key %{public}d, condition %{public}s, value %{public}s",
-        key, condition, value);
+    AUDIO_INFO_LOG("key %{public}d, condition %{public}s, value %{public}s", key, condition, value);
     AudioParamKey audioKey = AudioParamKey(key);
     int32_t ret = SUCCESS;
     switch (audioKey) {
@@ -207,8 +204,8 @@ int32_t AudioDeviceAdapterImpl::ParamEventCallback(AudioExtParamKey key, const c
             AUDIO_ERR_LOG("Audio param key %{public}d is not supported.", audioKey);
             return ERR_NOT_SUPPORTED;
     }
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret,
-        "Handle audio param key %{public}d fail, ret %{public}d.", audioKey, ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret == SUCCESS, ret, "Handle audio param key %{public}d fail, ret %{public}d.", audioKey, ret);
     return SUCCESS;
 }
 
@@ -233,12 +230,10 @@ int32_t AudioDeviceAdapterImpl::RegExtraParamObserver()
     }
 
     callbackStub_ = new AudioParamCallbackImpl();
-    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE,
-        "audio adapter is null.");
+    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE, "audio adapter is null.");
 
     int32_t ret = audioAdapter_->RegExtraParamObserver(callbackStub_, 0);
-    CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_OPERATION_FAILED,
-        "Register extra param observer fail, ret %{public}d", ret);
+    CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_OPERATION_FAILED, "Register extra param observer fail, ret %{public}d", ret);
 
     isParamCbReg_.store(true);
     AUDIO_INFO_LOG("Register extra param observer for daudio OK.");
@@ -246,12 +241,11 @@ int32_t AudioDeviceAdapterImpl::RegExtraParamObserver()
     return SUCCESS;
 }
 
-int32_t AudioDeviceAdapterImpl::CreateRender(const AudioDeviceDescriptor &devDesc, const AudioSampleAttributes &attr,
-    sptr<IAudioRender> &audioRender, IAudioDeviceAdapterCallback *renderCb, uint32_t &renderId)
+int32_t AudioDeviceAdapterImpl::CreateRender(const AudioDeviceDescriptor& devDesc, const AudioSampleAttributes& attr,
+    sptr<IAudioRender>& audioRender, IAudioDeviceAdapterCallback* renderCb, uint32_t& renderId)
 {
     AUDIO_INFO_LOG("Create render start.");
-    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE,
-        "audio adapter is null.");
+    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE, "audio adapter is null.");
     int32_t ret = audioAdapter_->CreateRender(devDesc, attr, audioRender, renderId);
     CHECK_AND_RETURN_RET_LOG(ret == 0 && audioRender != nullptr, ERR_NOT_STARTED, "AudioDeviceCreateRender failed");
 
@@ -268,7 +262,7 @@ int32_t AudioDeviceAdapterImpl::CreateRender(const AudioDeviceDescriptor &devDes
     return SUCCESS;
 }
 
-void AudioDeviceAdapterImpl::DestroyRender(sptr<IAudioRender> audioRender, uint32_t &renderId)
+void AudioDeviceAdapterImpl::DestroyRender(sptr<IAudioRender> audioRender, uint32_t& renderId)
 {
     CHECK_AND_RETURN_LOG(audioRender != nullptr, "DestroyRender: Audio render is null.");
     {
@@ -289,14 +283,13 @@ void AudioDeviceAdapterImpl::DestroyRender(sptr<IAudioRender> audioRender, uint3
     }
 }
 
-int32_t AudioDeviceAdapterImpl::CreateCapture(const AudioDeviceDescriptor &devDesc, const AudioSampleAttributes &attr,
-    sptr<IAudioCapture> &audioCapture, IAudioDeviceAdapterCallback *captureCb, uint32_t &captureId)
+int32_t AudioDeviceAdapterImpl::CreateCapture(const AudioDeviceDescriptor& devDesc, const AudioSampleAttributes& attr,
+    sptr<IAudioCapture>& audioCapture, IAudioDeviceAdapterCallback* captureCb, uint32_t& captureId)
 {
-    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE,
-        "audio adapter is null.");
+    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE, "audio adapter is null.");
     int32_t ret = audioAdapter_->CreateCapture(devDesc, attr, audioCapture, captureId);
-    CHECK_AND_RETURN_RET_LOG(ret == 0 && audioCapture != nullptr,
-        ERR_NOT_STARTED, "Create capture failed, error code %{public}d.", ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret == 0 && audioCapture != nullptr, ERR_NOT_STARTED, "Create capture failed, error code %{public}d.", ret);
 
     std::lock_guard<std::mutex> lock(capturePortsMtx_);
     if (capturePorts_.find(audioCapture) != capturePorts_.end()) {
@@ -311,7 +304,7 @@ int32_t AudioDeviceAdapterImpl::CreateCapture(const AudioDeviceDescriptor &devDe
     return SUCCESS;
 }
 
-void AudioDeviceAdapterImpl::DestroyCapture(sptr<IAudioCapture> audioCapture, uint32_t &captureId)
+void AudioDeviceAdapterImpl::DestroyCapture(sptr<IAudioCapture> audioCapture, uint32_t& captureId)
 {
     CHECK_AND_RETURN_LOG(audioCapture != nullptr, "Audio capture is null.");
     {
@@ -332,12 +325,11 @@ void AudioDeviceAdapterImpl::DestroyCapture(sptr<IAudioCapture> audioCapture, ui
     }
 }
 
-void AudioDeviceAdapterImpl::SetAudioParameter(const AudioParamKey key, const std::string &condition,
-    const std::string &value)
+void AudioDeviceAdapterImpl::SetAudioParameter(
+    const AudioParamKey key, const std::string& condition, const std::string& value)
 {
 #ifdef FEATURE_DISTRIBUTE_AUDIO
-    AUDIO_INFO_LOG("key %{public}d, condition: %{public}s, value: %{public}s.",
-        key, condition.c_str(), value.c_str());
+    AUDIO_INFO_LOG("key %{public}d, condition: %{public}s, value: %{public}s.", key, condition.c_str(), value.c_str());
     CHECK_AND_RETURN_LOG(audioAdapter_ != nullptr, "Audio adapter is null.");
 
     enum AudioExtParamKey hdiKey = AudioExtParamKey(key);
@@ -348,11 +340,10 @@ void AudioDeviceAdapterImpl::SetAudioParameter(const AudioParamKey key, const st
 #endif
 }
 
-std::string AudioDeviceAdapterImpl::GetAudioParameter(const AudioParamKey key, const std::string &condition)
+std::string AudioDeviceAdapterImpl::GetAudioParameter(const AudioParamKey key, const std::string& condition)
 {
 #ifdef FEATURE_DISTRIBUTE_AUDIO
-    AUDIO_INFO_LOG("GetParameter: key %{public}d, condition: %{public}s", key,
-        condition.c_str());
+    AUDIO_INFO_LOG("GetParameter: key %{public}d, condition: %{public}s", key, condition.c_str());
     CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, "", "Audio adapter is null.");
     enum AudioExtParamKey hdiKey = AudioExtParamKey(key);
     std::string value;
@@ -365,11 +356,10 @@ std::string AudioDeviceAdapterImpl::GetAudioParameter(const AudioParamKey key, c
 #endif
 }
 
-int32_t AudioDeviceAdapterImpl::UpdateAudioRoute(const AudioRoute &route)
+int32_t AudioDeviceAdapterImpl::UpdateAudioRoute(const AudioRoute& route)
 {
     AUDIO_INFO_LOG("UpdateAudioRoute enter.");
-    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE,
-        "UpdateAudioRoute: Audio adapter is null.");
+    CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE, "UpdateAudioRoute: Audio adapter is null.");
     int32_t ret = audioAdapter_->UpdateAudioRoute(route, routeHandle_);
     CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_OPERATION_FAILED, "Update audio route fail, ret %{public}d", ret);
     return SUCCESS;
@@ -386,8 +376,7 @@ int32_t AudioDeviceAdapterImpl::Release()
     size_t capturePortsNum = GetCapturePortsNum();
     size_t renderPortsNum = GetRenderPortsNum();
     CHECK_AND_RETURN_RET_LOG(capturePortsNum + renderPortsNum == 0, ERR_ILLEGAL_STATE,
-        "Audio adapter has some ports busy, capturePortsNum %zu, renderPortsNum %zu.",
-        capturePortsNum, renderPortsNum);
+        "Audio adapter has some ports busy, capturePortsNum %zu, renderPortsNum %zu.", capturePortsNum, renderPortsNum);
     if (routeHandle_ != INVALID_ROUT_HANDLE) {
         audioAdapter_->ReleaseAudioRoute(routeHandle_);
     }
@@ -396,5 +385,5 @@ int32_t AudioDeviceAdapterImpl::Release()
     AUDIO_DEBUG_LOG("Release end.");
     return SUCCESS;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

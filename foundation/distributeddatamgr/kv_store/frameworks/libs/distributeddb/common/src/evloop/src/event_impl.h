@@ -26,10 +26,10 @@ class EventLoopImpl;
 class EventImpl : public IEvent {
 public:
     explicit EventImpl(EventTime timeout);
-    EventImpl(const EventFd &fd, EventsMask events, EventTime timeout);
+    EventImpl(const EventFd& fd, EventsMask events, EventTime timeout);
     ~EventImpl() override;
 
-    int SetAction(const EventAction &action, const EventFinalizer &finalizer) override;
+    int SetAction(const EventAction& action, const EventFinalizer& finalizer) override;
     int AddEvents(EventsMask events) override;
     int RemoveEvents(EventsMask events) override;
     int SetTimeout(EventTime timeout) override;
@@ -41,14 +41,14 @@ public:
     bool IsValidFd() const;
     EventFd GetEventFd() const;
     EventsMask GetEvents() const;
-    bool SetLoop(EventLoopImpl *loop);
+    bool SetLoop(EventLoopImpl* loop);
     void Wait();
-    bool Attached(const EventLoopImpl *loop, bool &isLoopConfused) const;
+    bool Attached(const EventLoopImpl* loop, bool& isLoopConfused) const;
     void SetEvents(bool isAdd, EventsMask events);
     void SetRevents(EventsMask events);
     void SetTimeoutPeriod(EventTime timeout);
     void SetStartTime(EventTime startTime);
-    bool GetTimeoutPoint(EventTime &timePoint) const;
+    bool GetTimeoutPoint(EventTime& timePoint) const;
     void UpdateElapsedTime(EventTime now);
     int Dispatch();
     bool IsValidArg(EventsMask events) const;
@@ -65,12 +65,12 @@ private:
     EventsMask revents_;
     EventTime timeout_; // should not < 0
     EventTime start_;
-    EventLoopImpl *loop_;
+    EventLoopImpl* loop_;
     EventAction action_;
     EventFinalizer finalizer_;
     bool ignoreFinalizer_;
     std::condition_variable detached_;
 };
-}
+} // namespace DistributedDB
 
 #endif // EVENT_IMPL_H

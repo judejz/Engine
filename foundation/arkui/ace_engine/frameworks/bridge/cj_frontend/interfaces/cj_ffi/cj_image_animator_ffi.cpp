@@ -57,7 +57,7 @@ void FfiOHOSAceFrameworkImageAnimatorSetImages(VectorFfiImageHandle vecContent)
 {
     auto imagesVec = *reinterpret_cast<std::vector<FfiImage>*>(vecContent);
     std::vector<ImageProperties> images;
-    for (size_t i = 0; i< imagesVec.size(); ++i) {
+    for (size_t i = 0; i < imagesVec.size(); ++i) {
         ImageProperties imageProperties;
         ParseImages(imagesVec[i], imageProperties);
         images.push_back(imageProperties);

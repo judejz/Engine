@@ -26,76 +26,76 @@
 
 namespace DistributedDB {
 const std::string KvDBManager::PROCESS_LABEL_CONNECTOR = "-";
-std::atomic<KvDBManager *> KvDBManager::instance_{nullptr};
+std::atomic<KvDBManager*> KvDBManager::instance_ { nullptr };
 std::mutex KvDBManager::kvDBLock_;
 std::mutex KvDBManager::instanceLock_;
-std::map<std::string, OS::FileHandle *> KvDBManager::locks_;
+std::map<std::string, OS::FileHandle*> KvDBManager::locks_;
 std::mutex KvDBManager::fileHandleMutex_;
 
 namespace {
-    DefaultFactory g_defaultFactory;
+DefaultFactory g_defaultFactory;
 
-    static const KvDBType g_dbTypeArr[] = {
+static const KvDBType g_dbTypeArr[] = {
 #ifndef OMIT_MULTI_VER
-        LOCAL_KVDB_SQLITE,
+    LOCAL_KVDB_SQLITE,
 #endif // OMIT_MULTI_VER
-        SINGER_VER_KVDB_SQLITE,
+    SINGER_VER_KVDB_SQLITE,
 #ifndef OMIT_MULTI_VER
-        MULTI_VER_KVDB_SQLITE,
+    MULTI_VER_KVDB_SQLITE,
 #endif // OMIT_MULTI_VER
-        SINGLE_VER_KVDB_RD
-    };
+    SINGLE_VER_KVDB_RD
+};
 
-    int CreateDataBaseInstance(const KvDBProperties &property, IKvDB *&kvDB)
-    {
-        IKvDBFactory *factory = IKvDBFactory::GetCurrent();
-        if (factory == nullptr) {
-            return -E_OUT_OF_MEMORY;
-        }
-        int errCode = E_OK;
-        int databaseType = property.GetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::LOCAL_TYPE_SQLITE);
-        if (databaseType == KvDBProperties::LOCAL_TYPE_SQLITE) {
-#ifndef OMIT_MULTI_VER
-            kvDB = factory->CreateKvDb(LOCAL_KVDB_SQLITE, errCode);
-            if (kvDB != nullptr) {
-                kvDB->EnableAutonomicUpgrade();
-            }
-#else
-            return -E_NOT_SUPPORT;
-#endif // OMIT_MULTI_VER
-        } else if (databaseType == KvDBProperties::SINGLE_VER_TYPE_SQLITE) {
-            kvDB = factory->CreateKvDb(SINGER_VER_KVDB_SQLITE, errCode);
-        } else if (databaseType == KvDBProperties::SINGLE_VER_TYPE_RD_KERNAL) {
-            kvDB = factory->CreateKvDb(SINGLE_VER_KVDB_RD, errCode);
-        } else {
-#ifndef OMIT_MULTI_VER
-            kvDB = factory->CreateKvDb(MULTI_VER_KVDB_SQLITE, errCode);
-#else
-            return -E_NOT_SUPPORT;
-#endif // OMIT_MULTI_VER
-        }
-        return errCode;
+int CreateDataBaseInstance(const KvDBProperties& property, IKvDB*& kvDB)
+{
+    IKvDBFactory* factory = IKvDBFactory::GetCurrent();
+    if (factory == nullptr) {
+        return -E_OUT_OF_MEMORY;
     }
-
-    int CreateRemoveStateFlagFile(const KvDBProperties &properties)
-    {
-        std::string dataDir = properties.GetStringProp(KvDBProperties::DATA_DIR, "");
-        std::string identifier = properties.GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
-        std::string identifierName = DBCommon::TransferStringToHex(identifier);
-        std::string storeDir = dataDir + "/" + identifierName + DBConstant::DELETE_KVSTORE_REMOVING;
-        if (OS::CheckPathExistence(storeDir)) {
-            return E_OK;
+    int errCode = E_OK;
+    int databaseType = property.GetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::LOCAL_TYPE_SQLITE);
+    if (databaseType == KvDBProperties::LOCAL_TYPE_SQLITE) {
+#ifndef OMIT_MULTI_VER
+        kvDB = factory->CreateKvDb(LOCAL_KVDB_SQLITE, errCode);
+        if (kvDB != nullptr) {
+            kvDB->EnableAutonomicUpgrade();
         }
-        // create the pre flag file.
-        int errCode = OS::CreateFileByFileName(storeDir);
-        if (errCode != E_OK) {
-            LOGE("Create remove state flag file failed:%d.", errCode);
-        }
-        return errCode;
+#else
+        return -E_NOT_SUPPORT;
+#endif // OMIT_MULTI_VER
+    } else if (databaseType == KvDBProperties::SINGLE_VER_TYPE_SQLITE) {
+        kvDB = factory->CreateKvDb(SINGER_VER_KVDB_SQLITE, errCode);
+    } else if (databaseType == KvDBProperties::SINGLE_VER_TYPE_RD_KERNAL) {
+        kvDB = factory->CreateKvDb(SINGLE_VER_KVDB_RD, errCode);
+    } else {
+#ifndef OMIT_MULTI_VER
+        kvDB = factory->CreateKvDb(MULTI_VER_KVDB_SQLITE, errCode);
+#else
+        return -E_NOT_SUPPORT;
+#endif // OMIT_MULTI_VER
     }
+    return errCode;
 }
 
-int KvDBManager::CheckRemoveStateAndRetry(const KvDBProperties &property)
+int CreateRemoveStateFlagFile(const KvDBProperties& properties)
+{
+    std::string dataDir = properties.GetStringProp(KvDBProperties::DATA_DIR, "");
+    std::string identifier = properties.GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
+    std::string identifierName = DBCommon::TransferStringToHex(identifier);
+    std::string storeDir = dataDir + "/" + identifierName + DBConstant::DELETE_KVSTORE_REMOVING;
+    if (OS::CheckPathExistence(storeDir)) {
+        return E_OK;
+    }
+    // create the pre flag file.
+    int errCode = OS::CreateFileByFileName(storeDir);
+    if (errCode != E_OK) {
+        LOGE("Create remove state flag file failed:%d.", errCode);
+    }
+    return errCode;
+}
+} // namespace
+
+int KvDBManager::CheckRemoveStateAndRetry(const KvDBProperties& property)
 {
     std::string dataDir = property.GetStringProp(KvDBProperties::DATA_DIR, "");
     std::string identifier = property.GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
@@ -113,13 +113,13 @@ int KvDBManager::CheckRemoveStateAndRetry(const KvDBProperties &property)
     return E_OK;
 }
 
-int KvDBManager::ExecuteRemoveDatabase(const KvDBProperties &properties)
+int KvDBManager::ExecuteRemoveDatabase(const KvDBProperties& properties)
 {
     int errCode = CheckDatabaseFileStatus(properties);
     if (errCode != E_OK) {
         return errCode;
     }
-    IKvDBFactory *factory = IKvDBFactory::GetCurrent();
+    IKvDBFactory* factory = IKvDBFactory::GetCurrent();
     if (factory == nullptr) {
         return -E_INVALID_DB;
     }
@@ -133,7 +133,7 @@ int KvDBManager::ExecuteRemoveDatabase(const KvDBProperties &properties)
     errCode = -E_NOT_FOUND;
     for (KvDBType kvDbType : g_dbTypeArr) {
         int innerErrCode = E_OK;
-        IKvDB *kvdb = factory->CreateKvDb(kvDbType, innerErrCode);
+        IKvDB* kvdb = factory->CreateKvDb(kvDbType, innerErrCode);
         if (innerErrCode != E_OK) {
             return innerErrCode;
         }
@@ -155,7 +155,7 @@ int KvDBManager::ExecuteRemoveDatabase(const KvDBProperties &properties)
     return errCode;
 }
 
-void KvDBManager::RemoveDBDirectory(const KvDBProperties &properties)
+void KvDBManager::RemoveDBDirectory(const KvDBProperties& properties)
 {
     std::string dataDir = properties.GetStringProp(KvDBProperties::DATA_DIR, "");
     std::string identifier = properties.GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
@@ -174,9 +174,9 @@ void KvDBManager::RemoveDBDirectory(const KvDBProperties &properties)
 }
 
 // Used to open a kvdb with the given property
-IKvDB *KvDBManager::OpenDatabase(const KvDBProperties &property, int &errCode)
+IKvDB* KvDBManager::OpenDatabase(const KvDBProperties& property, int& errCode)
 {
-    KvDBManager *manager = GetInstance();
+    KvDBManager* manager = GetInstance();
     if (manager == nullptr) {
         errCode = -E_OUT_OF_MEMORY;
         return nullptr;
@@ -184,16 +184,14 @@ IKvDB *KvDBManager::OpenDatabase(const KvDBProperties &property, int &errCode)
     return manager->GetDataBase(property, errCode, true);
 }
 
-void KvDBManager::EnterDBOpenCloseProcess(const std::string &identifier)
+void KvDBManager::EnterDBOpenCloseProcess(const std::string& identifier)
 {
     std::unique_lock<std::mutex> lock(kvDBOpenMutex_);
-    kvDBOpenCondition_.wait(lock, [this, &identifier]() {
-        return this->kvDBOpenSet_.count(identifier) == 0;
-    });
+    kvDBOpenCondition_.wait(lock, [this, &identifier]() { return this->kvDBOpenSet_.count(identifier) == 0; });
     (void)kvDBOpenSet_.insert(identifier);
 }
 
-void KvDBManager::ExitDBOpenCloseProcess(const std::string &identifier)
+void KvDBManager::ExitDBOpenCloseProcess(const std::string& identifier)
 {
     std::unique_lock<std::mutex> lock(kvDBOpenMutex_);
     (void)kvDBOpenSet_.erase(identifier);
@@ -203,7 +201,7 @@ void KvDBManager::ExitDBOpenCloseProcess(const std::string &identifier)
 // one time 100ms
 // In order to prevent long-term blocking of the process, a retry method is used
 // The dimensions of the lock by appid-userid-storeid
-int KvDBManager::TryLockDB(const KvDBProperties &kvDBProp, int retryTimes)
+int KvDBManager::TryLockDB(const KvDBProperties& kvDBProp, int retryTimes)
 {
     std::string dataDir = kvDBProp.GetStringProp(KvDBProperties::DATA_DIR, "");
     bool isMemoryDb = kvDBProp.GetBoolProp(KvDBProperties::MEMORY_MODE, false);
@@ -226,7 +224,7 @@ int KvDBManager::TryLockDB(const KvDBProperties &kvDBProp, int retryTimes)
     }
 
     std::string hexHashId = DBCommon::TransferStringToHex((id));
-    OS::FileHandle *handle = nullptr;
+    OS::FileHandle* handle = nullptr;
     int errCode = OS::OpenFile(dataDir + hexHashId + DBConstant::DB_LOCK_POSTFIX, handle);
     if (errCode != E_OK) {
         LOGE("Open lock file fail errCode = [%d], errno:%d", errCode, errno);
@@ -254,14 +252,14 @@ int KvDBManager::TryLockDB(const KvDBProperties &kvDBProp, int retryTimes)
     return -E_BUSY;
 }
 
-int KvDBManager::UnlockDB(const KvDBProperties &kvDBProp)
+int KvDBManager::UnlockDB(const KvDBProperties& kvDBProp)
 {
     bool isMemoryDb = kvDBProp.GetBoolProp(KvDBProperties::MEMORY_MODE, false);
     if (isMemoryDb) {
         return E_OK;
     }
     std::string identifierDir = KvDBManager::GenerateKvDBIdentifier(kvDBProp);
-    OS::FileHandle *handle = nullptr;
+    OS::FileHandle* handle = nullptr;
     {
         std::lock_guard<std::mutex> autoLock(fileHandleMutex_);
         if (locks_.count(identifierDir) == 0) {
@@ -284,7 +282,7 @@ int KvDBManager::UnlockDB(const KvDBProperties &kvDBProp)
     return E_OK;
 }
 
-bool KvDBManager::CheckOpenDBOptionWithCached(const KvDBProperties &properties, IKvDB *kvDB)
+bool KvDBManager::CheckOpenDBOptionWithCached(const KvDBProperties& properties, IKvDB* kvDB)
 {
     bool isMemoryDb = properties.GetBoolProp(KvDBProperties::MEMORY_MODE, false);
     std::string canonicalDir = properties.GetStringProp(KvDBProperties::DATA_DIR, "");
@@ -313,24 +311,23 @@ bool KvDBManager::CheckOpenDBOptionWithCached(const KvDBProperties &properties, 
 }
 
 // Used to open a kvdb with the given property
-IKvDBConnection *KvDBManager::GetDatabaseConnection(const KvDBProperties &properties, int &errCode,
-    bool isNeedIfOpened)
+IKvDBConnection* KvDBManager::GetDatabaseConnection(const KvDBProperties& properties, int& errCode, bool isNeedIfOpened)
 {
     auto manager = GetInstance();
     if (manager == nullptr) {
         errCode = -E_OUT_OF_MEMORY;
         return nullptr;
     }
-    IKvDBConnection *connection = nullptr;
+    IKvDBConnection* connection = nullptr;
     std::string identifier = properties.GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
     LOGD("Begin to get [%s] database connection.", STR_MASK(DBCommon::TransferStringToHex(identifier)));
     manager->EnterDBOpenCloseProcess(identifier);
 
-    IKvDB *kvDB = manager->GetDataBase(properties, errCode, isNeedIfOpened);
+    IKvDB* kvDB = manager->GetDataBase(properties, errCode, isNeedIfOpened);
     if (kvDB == nullptr) {
         if (isNeedIfOpened) {
             DBDfxAdapter::ReportBehavior(
-                {__func__, Scene::OPEN_CONN, State::END, Stage::GET_DB, StageResult::FAIL, errCode});
+                { __func__, Scene::OPEN_CONN, State::END, Stage::GET_DB, StageResult::FAIL, errCode });
             LOGE("Failed to open the db:%d", errCode);
         }
     } else {
@@ -338,12 +335,12 @@ IKvDBConnection *KvDBManager::GetDatabaseConnection(const KvDBProperties &proper
             LOGE("Failed to check open db option");
             errCode = -E_INVALID_ARGS;
             DBDfxAdapter::ReportBehavior(
-                {__func__, Scene::OPEN_CONN, State::END, Stage::CHECK_OPT, StageResult::FAIL, errCode});
+                { __func__, Scene::OPEN_CONN, State::END, Stage::CHECK_OPT, StageResult::FAIL, errCode });
         } else {
             connection = kvDB->GetDBConnection(errCode);
             if (connection == nullptr) { // not kill kvdb, Other operations like import may be used concurrently
                 DBDfxAdapter::ReportBehavior(
-                    {__func__, Scene::OPEN_CONN, State::END, Stage::GET_DB_CONN, StageResult::FAIL, errCode});
+                    { __func__, Scene::OPEN_CONN, State::END, Stage::GET_DB_CONN, StageResult::FAIL, errCode });
                 LOGE("Failed to get the db connect for delegate:%d", errCode);
             }
         }
@@ -364,7 +361,7 @@ IKvDBConnection *KvDBManager::GetDatabaseConnection(const KvDBProperties &proper
     return connection;
 }
 
-int KvDBManager::ReleaseDatabaseConnection(IKvDBConnection *connection)
+int KvDBManager::ReleaseDatabaseConnection(IKvDBConnection* connection)
 {
     if (connection == nullptr) {
         return -E_INVALID_DB;
@@ -386,15 +383,15 @@ int KvDBManager::ReleaseDatabaseConnection(IKvDBConnection *connection)
     return errCode;
 }
 
-IKvDB *KvDBManager::CreateDataBase(const KvDBProperties &property, int &errCode)
+IKvDB* KvDBManager::CreateDataBase(const KvDBProperties& property, int& errCode)
 {
-    IKvDB *kvDB = OpenNewDatabase(property, errCode);
+    IKvDB* kvDB = OpenNewDatabase(property, errCode);
     int databaseType = property.GetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::LOCAL_TYPE_SQLITE);
     if (kvDB == nullptr) {
         LOGE("Failed to open the new database.");
         bool isReadOnly = property.GetBoolProp(KvDBProperties::READ_ONLY_MODE, false);
-        if (errCode == -E_INVALID_PASSWD_OR_CORRUPTED_DB &&
-            databaseType == KvDBProperties::SINGLE_VER_TYPE_RD_KERNAL && isReadOnly) {
+        if (errCode == -E_INVALID_PASSWD_OR_CORRUPTED_DB && databaseType == KvDBProperties::SINGLE_VER_TYPE_RD_KERNAL &&
+            isReadOnly) {
             LOGI("readOnly process can not remove database");
             return kvDB;
         }
@@ -424,11 +421,11 @@ IKvDB *KvDBManager::CreateDataBase(const KvDBProperties &property, int &errCode)
     return kvDB;
 }
 
-IKvDB *KvDBManager::GetDataBase(const KvDBProperties &property, int &errCode, bool isNeedIfOpened)
+IKvDB* KvDBManager::GetDataBase(const KvDBProperties& property, int& errCode, bool isNeedIfOpened)
 {
     bool isMemoryDb = property.GetBoolProp(KvDBProperties::MEMORY_MODE, false);
     bool isCreateNecessary = property.GetBoolProp(KvDBProperties::CREATE_IF_NECESSARY, true);
-    IKvDB *kvDB = FindAndGetKvDBFromCache(property, errCode);
+    IKvDB* kvDB = FindAndGetKvDBFromCache(property, errCode);
     if (kvDB != nullptr) {
         if (!isNeedIfOpened) {
             LOGI("[KvDBManager] Database has already been opened.");
@@ -452,7 +449,7 @@ IKvDB *KvDBManager::GetDataBase(const KvDBProperties &property, int &errCode, bo
     int databaseType = property.GetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::LOCAL_TYPE_SQLITE);
     if (isNeedIntegrityCheck || databaseType == KvDBProperties::SINGLE_VER_TYPE_RD_KERNAL) {
         LOGI("db need lock, need check integrity is [%d]", isNeedIntegrityCheck);
-        errCode = KvDBManager::TryLockDB(property, 10);  // default 10 times retry
+        errCode = KvDBManager::TryLockDB(property, 10); // default 10 times retry
         if (errCode != E_OK) {
             return nullptr;
         }
@@ -475,12 +472,12 @@ IKvDB *KvDBManager::GetDataBase(const KvDBProperties &property, int &errCode, bo
     return kvDB;
 }
 
-bool KvDBManager::IsOpenMemoryDb(const KvDBProperties &properties, const std::map<std::string, IKvDB *> &cache) const
+bool KvDBManager::IsOpenMemoryDb(const KvDBProperties& properties, const std::map<std::string, IKvDB*>& cache) const
 {
     std::string identifier = GenerateKvDBIdentifier(properties);
     auto iter = cache.find(identifier);
     if (iter != cache.end()) {
-        IKvDB *kvDB = iter->second;
+        IKvDB* kvDB = iter->second;
         if (kvDB != nullptr && kvDB->GetMyProperties().GetBoolProp(KvDBProperties::MEMORY_MODE, false)) {
             return true;
         }
@@ -489,9 +486,9 @@ bool KvDBManager::IsOpenMemoryDb(const KvDBProperties &properties, const std::ma
 }
 
 // used to get kvdb size with the given property.
-int KvDBManager::CalculateKvStoreSize(const KvDBProperties &properties, uint64_t &size)
+int KvDBManager::CalculateKvStoreSize(const KvDBProperties& properties, uint64_t& size)
 {
-    KvDBManager *manager = GetInstance();
+    KvDBManager* manager = GetInstance();
     if (manager == nullptr) {
         LOGE("Failed to get KvDBManager instance!");
         return -E_OUT_OF_MEMORY;
@@ -503,7 +500,7 @@ int KvDBManager::CalculateKvStoreSize(const KvDBProperties &properties, uint64_t
         return E_OK;
     }
 
-    IKvDBFactory *factory = IKvDBFactory::GetCurrent();
+    IKvDBFactory* factory = IKvDBFactory::GetCurrent();
     if (factory == nullptr) {
         return -E_INVALID_DB;
     }
@@ -514,7 +511,7 @@ int KvDBManager::CalculateKvStoreSize(const KvDBProperties &properties, uint64_t
             continue;
         }
         int innerErrCode = E_OK;
-        IKvDB *kvDB = factory->CreateKvDb(kvDbType, innerErrCode);
+        IKvDB* kvDB = factory->CreateKvDb(kvDbType, innerErrCode);
         if (innerErrCode != E_OK) {
             return innerErrCode;
         }
@@ -535,12 +532,12 @@ int KvDBManager::CalculateKvStoreSize(const KvDBProperties &properties, uint64_t
     return -E_NOT_FOUND;
 }
 
-IKvDB *KvDBManager::GetKvDBFromCacheByIdentify(const std::string &identifier,
-    const std::map<std::string, IKvDB *> &cache) const
+IKvDB* KvDBManager::GetKvDBFromCacheByIdentify(
+    const std::string& identifier, const std::map<std::string, IKvDB*>& cache) const
 {
     auto iter = cache.find(identifier);
     if (iter != cache.end()) {
-        IKvDB *kvDB = iter->second;
+        IKvDB* kvDB = iter->second;
         if (kvDB == nullptr) {
             LOGE("Kvstore cache is nullptr, there may be a logic error");
             return nullptr;
@@ -550,9 +547,9 @@ IKvDB *KvDBManager::GetKvDBFromCacheByIdentify(const std::string &identifier,
     return nullptr;
 }
 
-int KvDBManager::CheckDatabaseFileStatus(const KvDBProperties &properties)
+int KvDBManager::CheckDatabaseFileStatus(const KvDBProperties& properties)
 {
-    KvDBManager *manager = GetInstance();
+    KvDBManager* manager = GetInstance();
     if (manager == nullptr) {
         LOGE("Failed to get KvDBManager instance!");
         return -E_OUT_OF_MEMORY;
@@ -560,7 +557,7 @@ int KvDBManager::CheckDatabaseFileStatus(const KvDBProperties &properties)
 
     std::string identifier = GenerateKvDBIdentifier(properties);
     std::lock_guard<std::mutex> lockGuard(kvDBLock_);
-    IKvDB *kvDB = manager->GetKvDBFromCacheByIdentify(identifier, manager->localKvDBs_);
+    IKvDB* kvDB = manager->GetKvDBFromCacheByIdentify(identifier, manager->localKvDBs_);
     if (kvDB != nullptr) {
         LOGE("The local KvDB is busy!");
         return -E_BUSY;
@@ -580,7 +577,7 @@ int KvDBManager::CheckDatabaseFileStatus(const KvDBProperties &properties)
     return E_OK;
 }
 
-IKvDB *KvDBManager::OpenNewDatabase(const KvDBProperties &property, int &errCode)
+IKvDB* KvDBManager::OpenNewDatabase(const KvDBProperties& property, int& errCode)
 {
     errCode = CheckRemoveStateAndRetry(property);
     if (errCode != E_OK) {
@@ -588,7 +585,7 @@ IKvDB *KvDBManager::OpenNewDatabase(const KvDBProperties &property, int &errCode
         return nullptr;
     }
 
-    IKvDB *kvDB = nullptr;
+    IKvDB* kvDB = nullptr;
     errCode = CreateDataBaseInstance(property, kvDB);
     if (errCode != E_OK) {
         LOGE("Failed to get IKvDB! err:%d", errCode);
@@ -606,11 +603,9 @@ IKvDB *KvDBManager::OpenNewDatabase(const KvDBProperties &property, int &errCode
     auto dbDir = property.GetStringProp(KvDBProperties::IDENTIFIER_DIR, "");
     LOGI("Database identifier:%.6s, dir:%.6s", identifier.c_str(), dbDir.c_str());
     // Register the callback function when the database is closed, triggered when kvdb free
-    kvDB->OnClose([kvDB, this]() {
-        this->RemoveKvDBFromCache(kvDB);
-    });
+    kvDB->OnClose([kvDB, this]() { this->RemoveKvDBFromCache(kvDB); });
 
-    IKvDB *kvDBTmp = SaveKvDBToCache(kvDB);
+    IKvDB* kvDBTmp = SaveKvDBToCache(kvDB);
     if (kvDBTmp != kvDB) {
         RefObject::KillAndDecObjRef(kvDB);
         kvDB = nullptr;
@@ -621,9 +616,9 @@ IKvDB *KvDBManager::OpenNewDatabase(const KvDBProperties &property, int &errCode
 
 // used to delete a kvdb with the given property.
 // return BUSY if in use
-int KvDBManager::RemoveDatabase(const KvDBProperties &properties)
+int KvDBManager::RemoveDatabase(const KvDBProperties& properties)
 {
-    KvDBManager *manager = GetInstance();
+    KvDBManager* manager = GetInstance();
     if (manager == nullptr) {
         LOGE("Failed to get kvdb manager while removing the db!");
         return -E_OUT_OF_MEMORY;
@@ -633,7 +628,7 @@ int KvDBManager::RemoveDatabase(const KvDBProperties &properties)
 
     LOGI("KvDBManager::RemoveDatabase begin try lock the database!");
     std::string lockFile = properties.GetStringProp(KvDBProperties::DATA_DIR, "") + "/" +
-        DBCommon::TransferStringToHex(identifier) + DBConstant::DB_LOCK_POSTFIX;
+                           DBCommon::TransferStringToHex(identifier) + DBConstant::DB_LOCK_POSTFIX;
     int errCode = E_OK;
     if (OS::CheckPathExistence(lockFile)) {
         errCode = KvDBManager::TryLockDB(properties, 10); // default 10 times retry
@@ -657,12 +652,12 @@ int KvDBManager::RemoveDatabase(const KvDBProperties &properties)
     return errCode;
 }
 
-std::string KvDBManager::GenerateKvDBIdentifier(const KvDBProperties &property)
+std::string KvDBManager::GenerateKvDBIdentifier(const KvDBProperties& property)
 {
     return property.GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
 }
 
-KvDBManager *KvDBManager::GetInstance()
+KvDBManager* KvDBManager::GetInstance()
 {
     // For Double-Checked Locking, we need check instance_ twice
     if (instance_ == nullptr) {
@@ -682,7 +677,7 @@ KvDBManager *KvDBManager::GetInstance()
 }
 
 // Save to IKvDB to the global map
-IKvDB *KvDBManager::SaveKvDBToCache(IKvDB *kvDB)
+IKvDB* KvDBManager::SaveKvDBToCache(IKvDB* kvDB)
 {
     if (kvDB == nullptr) {
         return nullptr;
@@ -695,28 +690,28 @@ IKvDB *KvDBManager::SaveKvDBToCache(IKvDB *kvDB)
         std::lock_guard<std::mutex> lockGuard(kvDBLock_);
         int errCode = E_OK;
         if (databaseType == KvDBProperties::LOCAL_TYPE_SQLITE) {
-            IKvDB *kvDBTmp = FindKvDBFromCache(properties, localKvDBs_, true, errCode);
+            IKvDB* kvDBTmp = FindKvDBFromCache(properties, localKvDBs_, true, errCode);
             if (kvDBTmp != nullptr) {
                 kvDBTmp->IncObjRef(kvDBTmp);
                 return kvDBTmp;
             }
-            localKvDBs_.insert(std::pair<std::string, IKvDB *>(identifier, kvDB));
+            localKvDBs_.insert(std::pair<std::string, IKvDB*>(identifier, kvDB));
         } else if (databaseType == KvDBProperties::MULTI_VER_TYPE_SQLITE) {
-            IKvDB *kvDBTmp = FindKvDBFromCache(properties, multiVerNaturalStores_, true, errCode);
+            IKvDB* kvDBTmp = FindKvDBFromCache(properties, multiVerNaturalStores_, true, errCode);
             if (kvDBTmp != nullptr) {
                 kvDBTmp->IncObjRef(kvDBTmp);
                 return kvDBTmp;
             }
             kvDB->WakeUpSyncer();
-            multiVerNaturalStores_.insert(std::pair<std::string, IKvDB *>(identifier, kvDB));
+            multiVerNaturalStores_.insert(std::pair<std::string, IKvDB*>(identifier, kvDB));
         } else {
-            IKvDB *kvDBTmp = FindKvDBFromCache(properties, singleVerNaturalStores_, true, errCode);
+            IKvDB* kvDBTmp = FindKvDBFromCache(properties, singleVerNaturalStores_, true, errCode);
             if (kvDBTmp != nullptr) {
                 kvDBTmp->IncObjRef(kvDBTmp);
                 return kvDBTmp;
             }
             kvDB->WakeUpSyncer();
-            singleVerNaturalStores_.insert(std::pair<std::string, IKvDB *>(identifier, kvDB));
+            singleVerNaturalStores_.insert(std::pair<std::string, IKvDB*>(identifier, kvDB));
         }
     }
     kvDB->SetCorruptHandler([kvDB, this]() {
@@ -729,9 +724,9 @@ IKvDB *KvDBManager::SaveKvDBToCache(IKvDB *kvDB)
 }
 
 // Save to IKvDB to the global map
-void KvDBManager::RemoveKvDBFromCache(const IKvDB *kvDB)
+void KvDBManager::RemoveKvDBFromCache(const IKvDB* kvDB)
 {
-    const KvDBProperties &properties = kvDB->GetMyProperties();
+    const KvDBProperties& properties = kvDB->GetMyProperties();
     std::string identifier = GenerateKvDBIdentifier(properties);
     int databaseType = properties.GetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::LOCAL_TYPE_SQLITE);
     std::lock_guard<std::mutex> lockGuard(kvDBLock_);
@@ -745,11 +740,11 @@ void KvDBManager::RemoveKvDBFromCache(const IKvDB *kvDB)
 }
 
 // Get IKvDB from the global map
-IKvDB *KvDBManager::FindAndGetKvDBFromCache(const KvDBProperties &properties, int &errCode) const
+IKvDB* KvDBManager::FindAndGetKvDBFromCache(const KvDBProperties& properties, int& errCode) const
 {
     std::lock_guard<std::mutex> lockGuard(kvDBLock_);
 
-    IKvDB *kvDB = FindKvDBFromCache(properties, localKvDBs_, true, errCode);
+    IKvDB* kvDB = FindKvDBFromCache(properties, localKvDBs_, true, errCode);
     if (kvDB != nullptr) {
         kvDB->IncObjRef(kvDB);
         return kvDB;
@@ -775,22 +770,22 @@ IKvDB *KvDBManager::FindAndGetKvDBFromCache(const KvDBProperties &properties, in
     return nullptr;
 }
 
-IKvDB *KvDBManager::FindKvDBFromCache(const KvDBProperties &properties, const std::map<std::string, IKvDB *> &cache,
-    bool isNeedCheckPasswd, int &errCode) const
+IKvDB* KvDBManager::FindKvDBFromCache(const KvDBProperties& properties, const std::map<std::string, IKvDB*>& cache,
+    bool isNeedCheckPasswd, int& errCode) const
 {
     errCode = E_OK;
     std::string identifier = GenerateKvDBIdentifier(properties);
     auto iter = cache.find(identifier);
     if (iter != cache.end()) {
-        IKvDB *kvDB = iter->second;
+        IKvDB* kvDB = iter->second;
         if (kvDB == nullptr) {
             LOGE("KVSTORE cache is nullptr, there may be a logic error");
             errCode = -E_INTERNAL_ERROR;
             return nullptr;
         }
         int newType = properties.GetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::LOCAL_TYPE_SQLITE);
-        int oldType = kvDB->GetMyProperties().GetIntProp(KvDBProperties::DATABASE_TYPE,
-            KvDBProperties::LOCAL_TYPE_SQLITE);
+        int oldType =
+            kvDB->GetMyProperties().GetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::LOCAL_TYPE_SQLITE);
         if (oldType == newType) {
             errCode = CheckKvDBProperties(kvDB, properties, isNeedCheckPasswd);
             if (errCode != E_OK) {
@@ -809,7 +804,7 @@ IKvDB *KvDBManager::FindKvDBFromCache(const KvDBProperties &properties, const st
     return nullptr;
 }
 
-int KvDBManager::SetProcessLabel(const std::string &appId, const std::string &userId)
+int KvDBManager::SetProcessLabel(const std::string& appId, const std::string& userId)
 {
     std::string label = appId + PROCESS_LABEL_CONNECTOR + userId;
     RuntimeContext::GetInstance()->SetProcessLabel(label);
@@ -818,7 +813,7 @@ int KvDBManager::SetProcessLabel(const std::string &appId, const std::string &us
 
 void KvDBManager::RestoreSyncableKvStore()
 {
-    KvDBManager *manager = GetInstance();
+    KvDBManager* manager = GetInstance();
     if (manager == nullptr) {
         return;
     }
@@ -826,9 +821,9 @@ void KvDBManager::RestoreSyncableKvStore()
     manager->RestoreSyncerOfAllKvStore();
 }
 
-void KvDBManager::SetDatabaseCorruptionHandler(const KvStoreCorruptionHandler &handler)
+void KvDBManager::SetDatabaseCorruptionHandler(const KvStoreCorruptionHandler& handler)
 {
-    KvDBManager *manager = GetInstance();
+    KvDBManager* manager = GetInstance();
     if (manager == nullptr) {
         return;
     }
@@ -836,7 +831,7 @@ void KvDBManager::SetDatabaseCorruptionHandler(const KvStoreCorruptionHandler &h
     manager->SetAllDatabaseCorruptionHander(handler);
 }
 
-void KvDBManager::SetAllDatabaseCorruptionHander(const KvStoreCorruptionHandler &handler)
+void KvDBManager::SetAllDatabaseCorruptionHander(const KvStoreCorruptionHandler& handler)
 {
     {
         std::lock_guard<std::mutex> lock(corruptMutex_);
@@ -848,7 +843,7 @@ void KvDBManager::SetAllDatabaseCorruptionHander(const KvStoreCorruptionHandler 
     SetCorruptHandlerForDatabases(multiVerNaturalStores_);
 }
 
-void KvDBManager::DataBaseCorruptNotify(const std::string &appId, const std::string &userId, const std::string &storeId)
+void KvDBManager::DataBaseCorruptNotify(const std::string& appId, const std::string& userId, const std::string& storeId)
 {
     KvStoreCorruptionHandler corruptHandler = nullptr;
     {
@@ -861,8 +856,8 @@ void KvDBManager::DataBaseCorruptNotify(const std::string &appId, const std::str
     }
 }
 
-void KvDBManager::DataBaseCorruptNotifyAsync(const std::string &appId, const std::string &userId,
-    const std::string &storeId)
+void KvDBManager::DataBaseCorruptNotifyAsync(
+    const std::string& appId, const std::string& userId, const std::string& storeId)
 {
     int errCode = RuntimeContext::GetInstance()->ScheduleTask(
         [this, appId, userId, storeId] { DataBaseCorruptNotify(appId, userId, storeId); });
@@ -872,9 +867,9 @@ void KvDBManager::DataBaseCorruptNotifyAsync(const std::string &appId, const std
     }
 }
 
-void KvDBManager::SetCorruptHandlerForDatabases(const std::map<std::string, IKvDB *> &dbMaps)
+void KvDBManager::SetCorruptHandlerForDatabases(const std::map<std::string, IKvDB*>& dbMaps)
 {
-    for (const auto &item : dbMaps) {
+    for (const auto& item : dbMaps) {
         if (item.second == nullptr) {
             continue;
         }
@@ -891,20 +886,20 @@ void KvDBManager::SetCorruptHandlerForDatabases(const std::map<std::string, IKvD
 void KvDBManager::RestoreSyncerOfAllKvStore()
 {
     std::lock_guard<std::mutex> lockGuard(kvDBLock_);
-    for (auto &item : singleVerNaturalStores_) {
+    for (auto& item : singleVerNaturalStores_) {
         if (item.second != nullptr) {
             item.second->WakeUpSyncer();
         }
     }
 
-    for (auto &item : multiVerNaturalStores_) {
+    for (auto& item : multiVerNaturalStores_) {
         if (item.second != nullptr) {
             item.second->WakeUpSyncer();
         }
     }
 }
 
-bool KvDBManager::CompareSchemaObject(const SchemaObject &newSchema, const SchemaObject &oldSchema)
+bool KvDBManager::CompareSchemaObject(const SchemaObject& newSchema, const SchemaObject& oldSchema)
 {
     if (!newSchema.IsSchemaValid() && !oldSchema.IsSchemaValid()) {
         return true;
@@ -915,7 +910,7 @@ bool KvDBManager::CompareSchemaObject(const SchemaObject &newSchema, const Schem
     return (oldSchema.CompareAgainstSchemaObject(newSchema) == -E_SCHEMA_EQUAL_EXACTLY);
 }
 
-int KvDBManager::CheckSchema(const IKvDB *kvDB, const KvDBProperties &properties)
+int KvDBManager::CheckSchema(const IKvDB* kvDB, const KvDBProperties& properties)
 {
     if (kvDB == nullptr) {
         LOGE("input kvdb is nullptr");
@@ -923,8 +918,7 @@ int KvDBManager::CheckSchema(const IKvDB *kvDB, const KvDBProperties &properties
     }
     SchemaObject inputSchema = properties.GetSchema();
     SchemaObject cacheSchema = kvDB->GetMyProperties().GetSchema();
-    bool isFirstOpenReadOnly =
-        kvDB->GetMyProperties().GetBoolProp(KvDBProperties::FIRST_OPEN_IS_READ_ONLY, false);
+    bool isFirstOpenReadOnly = kvDB->GetMyProperties().GetBoolProp(KvDBProperties::FIRST_OPEN_IS_READ_ONLY, false);
     if (isFirstOpenReadOnly) {
         if (inputSchema.IsSchemaValid()) {
             LOGE("schema not matched");
@@ -941,32 +935,31 @@ int KvDBManager::CheckSchema(const IKvDB *kvDB, const KvDBProperties &properties
 }
 
 namespace {
-    bool CheckSecOptions(const KvDBProperties &input, const KvDBProperties &existed)
-    {
-        // If any has NO_SET, skip the check and using the existed option.
-        if (input.GetIntProp(KvDBProperties::SECURITY_LABEL, 0) != 0 &&
-            existed.GetIntProp(KvDBProperties::SECURITY_LABEL, 0) != 0) {
-            if (existed.GetIntProp(KvDBProperties::SECURITY_LABEL, 0) !=
-                input.GetIntProp(KvDBProperties::SECURITY_LABEL, 0)) {
-                LOGE("Security label mismatch: existed[%d] vs input[%d]",
-                    existed.GetIntProp(KvDBProperties::SECURITY_LABEL, 0),
-                    input.GetIntProp(KvDBProperties::SECURITY_LABEL, 0));
-                return false;
-            }
-            if (existed.GetIntProp(KvDBProperties::SECURITY_FLAG, 0) !=
-                input.GetIntProp(KvDBProperties::SECURITY_FLAG, 0)) {
-                LOGE("Security flag mismatch: existed[%d] vs input[%d]",
-                    existed.GetIntProp(KvDBProperties::SECURITY_FLAG, 0),
-                    input.GetIntProp(KvDBProperties::SECURITY_FLAG, 0));
-                return false;
-            }
+bool CheckSecOptions(const KvDBProperties& input, const KvDBProperties& existed)
+{
+    // If any has NO_SET, skip the check and using the existed option.
+    if (input.GetIntProp(KvDBProperties::SECURITY_LABEL, 0) != 0 &&
+        existed.GetIntProp(KvDBProperties::SECURITY_LABEL, 0) != 0) {
+        if (existed.GetIntProp(KvDBProperties::SECURITY_LABEL, 0) !=
+            input.GetIntProp(KvDBProperties::SECURITY_LABEL, 0)) {
+            LOGE("Security label mismatch: existed[%d] vs input[%d]",
+                existed.GetIntProp(KvDBProperties::SECURITY_LABEL, 0),
+                input.GetIntProp(KvDBProperties::SECURITY_LABEL, 0));
+            return false;
         }
-        return true;
+        if (existed.GetIntProp(KvDBProperties::SECURITY_FLAG, 0) !=
+            input.GetIntProp(KvDBProperties::SECURITY_FLAG, 0)) {
+            LOGE("Security flag mismatch: existed[%d] vs input[%d]",
+                existed.GetIntProp(KvDBProperties::SECURITY_FLAG, 0),
+                input.GetIntProp(KvDBProperties::SECURITY_FLAG, 0));
+            return false;
+        }
     }
+    return true;
 }
+} // namespace
 
-int KvDBManager::CheckKvDBProperties(const IKvDB *kvDB, const KvDBProperties &properties,
-    bool isNeedCheckPasswd) const
+int KvDBManager::CheckKvDBProperties(const IKvDB* kvDB, const KvDBProperties& properties, bool isNeedCheckPasswd) const
 {
     // if get from cache is not memoryDb, do not support open or create memory DB
     bool isMemoryDb = properties.GetBoolProp(KvDBProperties::MEMORY_MODE, false);
@@ -989,8 +982,8 @@ int KvDBManager::CheckKvDBProperties(const IKvDB *kvDB, const KvDBProperties &pr
 
     if (kvDB->GetMyProperties().GetBoolProp(KvDBProperties::SYNC_DUAL_TUPLE_MODE, false) !=
         properties.GetBoolProp(KvDBProperties::SYNC_DUAL_TUPLE_MODE, false)) {
-            LOGE("Different dual tuple sync mode");
-            return -E_MODE_MISMATCH;
+        LOGE("Different dual tuple sync mode");
+        return -E_MODE_MISMATCH;
     }
 
     if (kvDB->GetMyProperties().GetBoolProp(KvDBProperties::LOCAL_ONLY, false) !=
@@ -1018,7 +1011,7 @@ int KvDBManager::CheckKvDBProperties(const IKvDB *kvDB, const KvDBProperties &pr
 }
 
 // Attention. After call FindKvDB and kvdb is not null, you need to call DecObjRef.
-IKvDB* KvDBManager::FindKvDB(const std::string &identifier) const
+IKvDB* KvDBManager::FindKvDB(const std::string& identifier) const
 {
     std::lock_guard<std::mutex> lockGuard(kvDBLock_);
     auto kvdb = singleVerNaturalStores_.find(identifier);
@@ -1033,7 +1026,7 @@ IKvDB* KvDBManager::FindKvDB(const std::string &identifier) const
 void KvDBManager::Dump(int fd)
 {
     std::lock_guard<std::mutex> lockGuard(kvDBLock_);
-    for (const auto &entry : singleVerNaturalStores_) {
+    for (const auto& entry : singleVerNaturalStores_) {
         RefObject::IncObjRef(entry.second);
         entry.second->Dump(fd);
         RefObject::DecObjRef(entry.second);

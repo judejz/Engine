@@ -48,25 +48,25 @@ public:
      * @return Returns the pointer to the <b>InputManager</b> instance.
      * @since 9
      */
-    static InputManager *GetInstance();
+    static InputManager* GetInstance();
     virtual ~InputManager() = default;
 
-    int32_t GetDisplayBindInfo(DisplayBindInfos &infos);
-    int32_t SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg);
+    int32_t GetDisplayBindInfo(DisplayBindInfos& infos);
+    int32_t SetDisplayBind(int32_t deviceId, int32_t displayId, std::string& msg);
 
     /**
      * @brief Updates the screen and window information.
      * @param displayGroupInfo Indicates the logical screen information.
      * @since 9
      */
-    int32_t UpdateDisplayInfo(const DisplayGroupInfo &displayGroupInfo);
+    int32_t UpdateDisplayInfo(const DisplayGroupInfo& displayGroupInfo);
 
     /**
      * @brief Updates the windows information.
      * @param windowGroupInfo Indicates the window group information.
      * @since 9
      */
-    int32_t UpdateWindowInfo(const WindowGroupInfo &windowGroupInfo);
+    int32_t UpdateWindowInfo(const WindowGroupInfo& windowGroupInfo);
 
     int32_t AddInputEventFilter(std::shared_ptr<IInputEventFilter> filter, int32_t priority, uint32_t deviceTags);
     int32_t RemoveInputEventFilter(int32_t filterId);
@@ -103,7 +103,7 @@ public:
      * @return Returns <b>0</b> if success; returns a non-0 value otherwise.
      * @since 10
      */
-    int32_t GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t> &datas);
+    int32_t GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t>& datas);
 
     /**
      * @brief Sets a consumer for the window input event of the current process.
@@ -132,8 +132,8 @@ public:
      * the subscription is successful. Otherwise, the subscription fails.
      * @since 9
      */
-    int32_t SubscribeKeyEvent(std::shared_ptr<KeyOption> keyOption,
-        std::function<void(std::shared_ptr<KeyEvent>)> callback);
+    int32_t SubscribeKeyEvent(
+        std::shared_ptr<KeyOption> keyOption, std::function<void(std::shared_ptr<KeyEvent>)> callback);
 
     /**
      * @brief Unsubscribes from a key input event.
@@ -320,8 +320,8 @@ public:
      * @return Returns <b>0</b> if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t SupportKeys(int32_t deviceId, std::vector<int32_t> keyCodes,
-        std::function<void(std::vector<bool>&)> callback);
+    int32_t SupportKeys(
+        int32_t deviceId, std::vector<int32_t> keyCodes, std::function<void(std::vector<bool>&)> callback);
 
     /**
      * @brief Sets the number of the mouse scrolling rows.
@@ -367,7 +367,7 @@ public:
      * @return Returns <b>0</b> if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetMouseScrollRows(int32_t &rows);
+    int32_t GetMouseScrollRows(int32_t& rows);
 
     /**
      * @brief Sets pointer size.
@@ -383,7 +383,7 @@ public:
      * @return Returns <b>0</b> if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetPointerSize(int32_t &size);
+    int32_t GetPointerSize(int32_t& size);
 
     /**
      * @brief Enable combine key
@@ -410,7 +410,7 @@ public:
      * @return Returns <b>0</b> if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetMousePrimaryButton(int32_t &primaryButton);
+    int32_t GetMousePrimaryButton(int32_t& primaryButton);
 
     /**
      * @brief Sets whether the mouse hover scroll is enabled in inactive window.
@@ -428,7 +428,7 @@ public:
      * @return Returns <b>0</b> if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetHoverScrollState(bool &state);
+    int32_t GetHoverScrollState(bool& state);
 
     /**
      * @brief Sets whether the pointer icon is visible.
@@ -462,7 +462,7 @@ public:
      * @return Returns <b>0</b> if the operation is successful; returns an error code otherwise.
      * @since 9
      */
-    int32_t GetPointerStyle(int32_t windowId, PointerStyle &pointerStyle, bool isUiExtension = false);
+    int32_t GetPointerStyle(int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension = false);
 
     /**
      * @brief Sets pointer color.
@@ -478,7 +478,7 @@ public:
      * @return Returns <b>0</b> if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetPointerColor(int32_t &color);
+    int32_t GetPointerColor(int32_t& color);
 
     /**
      * @brief Sets the mouse pointer speed, which ranges from 1 to 11.
@@ -494,7 +494,7 @@ public:
      * @return Returns the mouse pointer speed if the operation is successful; returns <b>RET_ERR</b> otherwise.
      * @since 9
      */
-    int32_t GetPointerSpeed(int32_t &speed);
+    int32_t GetPointerSpeed(int32_t& speed);
 
     /**
      * @brief Queries the keyboard type.
@@ -578,14 +578,14 @@ public:
      */
     int32_t EnableInputDevice(bool enable);
 
-     /**
+    /**
      * @brief 自定义设置快捷键拉起ability延迟时间
      * @param businessId 应用在ability_launch_config.json中注册的唯一标识符.
      * @param delay 延迟时间 0-4000ms
      * @return 设置快捷键拉起ability延迟时间成功或失败
      * @since 10
      */
-    int32_t SetKeyDownDuration(const std::string &businessId, int32_t delay);
+    int32_t SetKeyDownDuration(const std::string& businessId, int32_t delay);
 
     /**
      * @brief Sets the keyboard repeat delay, which ranges from 300 to 1000.
@@ -633,7 +633,7 @@ public:
      * @return if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetTouchpadScrollSwitch(bool &switchFlag);
+    int32_t GetTouchpadScrollSwitch(bool& switchFlag);
 
     /**
      * @brief Set the switch of touchpad scroll direction.
@@ -649,7 +649,7 @@ public:
      * @return if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetTouchpadScrollDirection(bool &state);
+    int32_t GetTouchpadScrollDirection(bool& state);
 
     /**
      * @brief Set the switch of touchpad tap.
@@ -665,7 +665,7 @@ public:
      * @return if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetTouchpadTapSwitch(bool &switchFlag);
+    int32_t GetTouchpadTapSwitch(bool& switchFlag);
 
     /**
      * @brief Set the touchpad poniter speed.
@@ -681,7 +681,7 @@ public:
      * @return if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetTouchpadPointerSpeed(int32_t &speed);
+    int32_t GetTouchpadPointerSpeed(int32_t& speed);
 
     /**
      * @brief Set the switch of touchpad pinch.
@@ -697,7 +697,7 @@ public:
      * @return if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetTouchpadPinchSwitch(bool &switchFlag);
+    int32_t GetTouchpadPinchSwitch(bool& switchFlag);
 
     /**
      * @brief Set the switch of touchpad swipe.
@@ -713,7 +713,7 @@ public:
      * @return if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetTouchpadSwipeSwitch(bool &switchFlag);
+    int32_t GetTouchpadSwipeSwitch(bool& switchFlag);
 
     /**
      * @brief Set the touchpad right click type.
@@ -729,8 +729,8 @@ public:
      * @return if success; returns a non-0 value otherwise.
      * @since 9
      */
-    int32_t GetTouchpadRightClickType(int32_t &type);
-     /**
+    int32_t GetTouchpadRightClickType(int32_t& type);
+    /**
      * @brief SetWindowPointerStyle.
      * @param area Indicates area.
      * @param pid Indicates pid.
@@ -768,18 +768,18 @@ public:
     int32_t SetShieldStatus(int32_t shieldMode, bool isShield);
 
     /**
-    * Gets shield event interception status corresponding to shield mode
-    *
-    * @param shieldMode - Accroding the shield mode select shield status.
-    * @param isShield - shield status of shield mode param.
-    * @return Returns <b>0</b> if success; returns a non-0 value otherwise.
-    * @since 9
-    */
-    int32_t GetShieldStatus(int32_t shieldMode, bool &isShield);
+     * Gets shield event interception status corresponding to shield mode
+     *
+     * @param shieldMode - Accroding the shield mode select shield status.
+     * @param isShield - shield status of shield mode param.
+     * @return Returns <b>0</b> if success; returns a non-0 value otherwise.
+     * @since 9
+     */
+    int32_t GetShieldStatus(int32_t shieldMode, bool& isShield);
 
     int32_t MarkProcessed(int32_t eventId, int64_t actionTime, bool enable = true);
 
-    int32_t GetKeyState(std::vector<int32_t> &pressedKeys, std::map<int32_t, int32_t> &specialKeysState);
+    int32_t GetKeyState(std::vector<int32_t>& pressedKeys, std::map<int32_t, int32_t>& specialKeysState);
 
     void Authorize(bool isAuthorize);
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
@@ -790,7 +790,7 @@ public:
      * @return void.
      * @since 9
      */
-    void SetEnhanceConfig(uint8_t *cfg, uint32_t cfgLen);
+    void SetEnhanceConfig(uint8_t* cfg, uint32_t cfgLen);
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 
 #ifdef OHOS_BUILD_ENABLE_ANCO
@@ -815,7 +815,7 @@ public:
      * @return 0 if success; returns a non-0 value otherwise.
      * @since 11
      */
-    int32_t GetTouchpadRotateSwitch(bool &rotateSwitch);
+    int32_t GetTouchpadRotateSwitch(bool& rotateSwitch);
 
     /**
      * @brief Get whether System has IrEmitter.
@@ -823,7 +823,7 @@ public:
      * @return 0 if success; returns a non-0 value otherwise.
      * @since 12
      */
-    int32_t HasIrEmitter(bool &hasIrEmitter);
+    int32_t HasIrEmitter(bool& hasIrEmitter);
 
     /**
      * @brief Get InfraredFrequency of the IrEmitter in device.
@@ -847,7 +847,7 @@ public:
 private:
     InputManager() = default;
     DISALLOW_COPY_AND_MOVE(InputManager);
-    static InputManager *instance_;
+    static InputManager* instance_;
 };
 } // namespace MMI
 } // namespace OHOS

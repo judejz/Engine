@@ -31,7 +31,7 @@ private:
     VideoProcessing_Callback();
     ~VideoProcessing_Callback();
 
-    std::shared_ptr<OHOS::Media::VideoProcessingEngine::VideoProcessingCallbackNative> videoProcessingCallback_{};
+    std::shared_ptr<OHOS::Media::VideoProcessingEngine::VideoProcessingCallbackNative> videoProcessingCallback_ {};
 };
 
 #endif // VIDEO_PROCESSING_CALLBACK_IMPL_H

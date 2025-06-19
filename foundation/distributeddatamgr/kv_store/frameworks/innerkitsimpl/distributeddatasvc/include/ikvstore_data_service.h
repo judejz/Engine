@@ -28,12 +28,12 @@ class IKvStoreDataService : public IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.DistributedKv.IKvStoreDataService");
 
-    virtual sptr<IRemoteObject> GetFeatureInterface(const std::string &name) = 0;
+    virtual sptr<IRemoteObject> GetFeatureInterface(const std::string& name) = 0;
 
-    virtual Status RegisterClientDeathObserver(const AppId &appId, sptr<IRemoteObject> observer) = 0;
+    virtual Status RegisterClientDeathObserver(const AppId& appId, sptr<IRemoteObject> observer) = 0;
 
-    virtual int32_t ClearAppStorage(const std::string &bundleName, int32_t userId, int32_t appIndex,
-        int32_t tokenId) = 0;
+    virtual int32_t ClearAppStorage(
+        const std::string& bundleName, int32_t userId, int32_t appIndex, int32_t tokenId) = 0;
 
 protected:
     static constexpr size_t MAX_IPC_CAPACITY = 800 * 1024;
@@ -41,4 +41,4 @@ protected:
 
 } // namespace OHOS::DistributedKv
 
-#endif  // I_KV_STORE_DATA_SERVICE_H
+#endif // I_KV_STORE_DATA_SERVICE_H

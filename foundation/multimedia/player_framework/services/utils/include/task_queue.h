@@ -65,10 +65,10 @@ namespace Media {
  */
 
 class TaskQueue;
-template <typename T>
+template<typename T>
 class TaskHandler;
 
-template <typename T>
+template<typename T>
 struct TaskResult {
     bool HasResult()
     {
@@ -78,17 +78,19 @@ struct TaskResult {
     {
         return val.value();
     }
+
 private:
     friend class TaskHandler<T>;
     std::optional<T> val;
 };
 
-template <>
+template<>
 struct TaskResult<void> {
     bool HasResult()
     {
         return executed;
     }
+
 private:
     friend class TaskHandler<void>;
     bool executed = false;
@@ -112,7 +114,7 @@ private:
     friend class TaskQueue;
 };
 
-template <typename T>
+template<typename T>
 class TaskHandler : public ITaskHandler, public NoCopyable {
 public:
     TaskHandler(std::function<T(void)> task, ITaskHandler::Attribute attr = {}) : task_(task), attribute_(attr) {}
@@ -229,7 +231,7 @@ private:
 
 class __attribute__((visibility("default"))) TaskQueue : public NoCopyable {
 public:
-    explicit TaskQueue(const std::string &name) : name_(name) {}
+    explicit TaskQueue(const std::string& name) : name_(name) {}
     ~TaskQueue();
 
     int32_t Start();
@@ -239,8 +241,8 @@ public:
     bool IsTaskExecuting();
 
     // delayUs cannot be gt 10000000ULL.
-    __attribute__((no_sanitize("cfi"))) int32_t EnqueueTask(const std::shared_ptr<ITaskHandler> &task,
-        bool cancelNotExecuted = false, uint64_t delayUs = 0ULL);
+    __attribute__((no_sanitize("cfi"))) int32_t EnqueueTask(
+        const std::shared_ptr<ITaskHandler>& task, bool cancelNotExecuted = false, uint64_t delayUs = 0ULL);
 
 private:
     struct TaskHandlerItem {

@@ -35,14 +35,14 @@ class AudioFfmpegEncoderPlugin : NoCopyable {
 public:
     AudioFfmpegEncoderPlugin();
     ~AudioFfmpegEncoderPlugin();
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer);
+    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer);
+    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer);
     int32_t Reset();
     int32_t Release();
     int32_t Flush();
 
-    int32_t AllocateContext(const std::string &name);
-    int32_t InitContext(const Format &format);
+    int32_t AllocateContext(const std::string& name);
+    int32_t InitContext(const Format& format);
     int32_t OpenContext();
     int32_t InitFrame();
 
@@ -61,13 +61,13 @@ private:
     int64_t prevPts_;
 
 private:
-    int32_t SendBuffer(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
-    int32_t ReceiveBuffer(std::shared_ptr<AudioBufferInfo> &outBuffer);
-    int32_t ReceivePacketSucc(std::shared_ptr<AudioBufferInfo> &outBuffer);
-    int32_t PcmFillFrame(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
+    int32_t SendBuffer(const std::shared_ptr<AudioBufferInfo>& inputBuffer);
+    int32_t ReceiveBuffer(std::shared_ptr<AudioBufferInfo>& outBuffer);
+    int32_t ReceivePacketSucc(std::shared_ptr<AudioBufferInfo>& outBuffer);
+    int32_t PcmFillFrame(const std::shared_ptr<AudioBufferInfo>& inputBuffer);
     int32_t ReAllocateContext();
     bool codecContextValid_;
-    uint32_t channelsBytesPerSample_ {1};
+    uint32_t channelsBytesPerSample_ { 1 };
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

@@ -47,7 +47,10 @@ public:
 
     int32_t GetStreamID() override;
 
-    bool IsDash() override { return false; }
+    bool IsDash() override
+    {
+        return false;
+    }
 
 private:
     std::string SniffMediaType();

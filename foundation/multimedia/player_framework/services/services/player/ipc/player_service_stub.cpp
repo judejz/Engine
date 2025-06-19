@@ -33,15 +33,15 @@
 #endif
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServiceStub"};
-    constexpr uint32_t MAX_MAP_SIZE = 100;
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServiceStub" };
+constexpr uint32_t MAX_MAP_SIZE = 100;
+} // namespace
 
 namespace OHOS {
 namespace Media {
 sptr<PlayerServiceStub> PlayerServiceStub::Create()
 {
-    sptr<PlayerServiceStub> playerStub = new(std::nothrow) PlayerServiceStub();
+    sptr<PlayerServiceStub> playerStub = new (std::nothrow) PlayerServiceStub();
     CHECK_AND_RETURN_RET_LOG(playerStub != nullptr, nullptr, "failed to new PlayerServiceStub");
 
     int32_t ret = playerStub->Init();
@@ -50,8 +50,7 @@ sptr<PlayerServiceStub> PlayerServiceStub::Create()
     return playerStub;
 }
 
-PlayerServiceStub::PlayerServiceStub()
-    : taskQue_("PlayerRequest")
+PlayerServiceStub::PlayerServiceStub() : taskQue_("PlayerRequest")
 {
     (void)taskQue_.Start();
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -82,97 +81,92 @@ void PlayerServiceStub::SetPlayerFuncs()
 void PlayerServiceStub::FillPlayerFuncPart1()
 {
     playerFuncs_[SET_LISTENER_OBJ] = { "SetListenerObject",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetListenerObject(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetListenerObject(data, reply); } };
     playerFuncs_[SET_SOURCE] = { "SetSource",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetSource(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetSource(data, reply); } };
     playerFuncs_[SET_MEDIA_DATA_SRC_OBJ] = { "SetMediaDataSource",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetMediaDataSource(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetMediaDataSource(data, reply); } };
     playerFuncs_[SET_FD_SOURCE] = { "SetFdSource",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetFdSource(data, reply); } };
-    playerFuncs_[PLAY] = { "Play",
-        [this](MessageParcel &data, MessageParcel &reply) { return Play(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetFdSource(data, reply); } };
+    playerFuncs_[PLAY] = { "Play", [this](MessageParcel& data, MessageParcel& reply) { return Play(data, reply); } };
     playerFuncs_[PREPARE] = { "Prepare",
-        [this](MessageParcel &data, MessageParcel &reply) { return Prepare(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return Prepare(data, reply); } };
     playerFuncs_[SET_RENDER_FIRST_FRAME] = { "SetRenderFirstFrame",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetRenderFirstFrame(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetRenderFirstFrame(data, reply); } };
     playerFuncs_[PREPAREASYNC] = { "PrepareAsync",
-        [this](MessageParcel &data, MessageParcel &reply) { return PrepareAsync(data, reply); } };
-    playerFuncs_[PAUSE] = { "Pause",
-        [this](MessageParcel &data, MessageParcel &reply) { return Pause(data, reply); } };
-    playerFuncs_[STOP] = { "Stop",
-        [this](MessageParcel &data, MessageParcel &reply) { return Stop(data, reply); } };
-    playerFuncs_[RESET] = { "Reset",
-        [this](MessageParcel &data, MessageParcel &reply) { return Reset(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return PrepareAsync(data, reply); } };
+    playerFuncs_[PAUSE] = { "Pause", [this](MessageParcel& data, MessageParcel& reply) { return Pause(data, reply); } };
+    playerFuncs_[STOP] = { "Stop", [this](MessageParcel& data, MessageParcel& reply) { return Stop(data, reply); } };
+    playerFuncs_[RESET] = { "Reset", [this](MessageParcel& data, MessageParcel& reply) { return Reset(data, reply); } };
     playerFuncs_[RELEASE] = { "Release",
-        [this](MessageParcel &data, MessageParcel &reply) { return Release(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return Release(data, reply); } };
     playerFuncs_[SET_VOLUME] = { "SetVolume",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetVolume(data, reply); } };
-    playerFuncs_[SEEK] = { "Seek",
-        [this](MessageParcel &data, MessageParcel &reply) { return Seek(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetVolume(data, reply); } };
+    playerFuncs_[SEEK] = { "Seek", [this](MessageParcel& data, MessageParcel& reply) { return Seek(data, reply); } };
     playerFuncs_[GET_CURRENT_TIME] = { "GetCurrentTime",
-        [this](MessageParcel &data, MessageParcel &reply) { return GetCurrentTime(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return GetCurrentTime(data, reply); } };
     playerFuncs_[GET_DURATION] = { "GetDuration",
-        [this](MessageParcel &data, MessageParcel &reply) { return GetDuration(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return GetDuration(data, reply); } };
     playerFuncs_[SET_PLAYERBACK_SPEED] = { "SetPlaybackSpeed",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetPlaybackSpeed(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetPlaybackSpeed(data, reply); } };
     playerFuncs_[GET_PLAYERBACK_SPEED] = { "GetPlaybackSpeed",
-        [this](MessageParcel &data, MessageParcel &reply) { return GetPlaybackSpeed(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return GetPlaybackSpeed(data, reply); } };
     playerFuncs_[SET_MEDIA_SOURCE] = { "SetMediaSource",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetMediaSource(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetMediaSource(data, reply); } };
 #ifdef SUPPORT_VIDEO
     playerFuncs_[SET_VIDEO_SURFACE] = { "SetVideoSurface",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetVideoSurface(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetVideoSurface(data, reply); } };
 #endif
     playerFuncs_[IS_PLAYING] = { "IsPlaying",
-        [this](MessageParcel &data, MessageParcel &reply) { return IsPlaying(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return IsPlaying(data, reply); } };
     playerFuncs_[IS_LOOPING] = { "IsLooping",
-        [this](MessageParcel &data, MessageParcel &reply) { return IsLooping(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return IsLooping(data, reply); } };
     playerFuncs_[SET_LOOPING] = { "SetLooping",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetLooping(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetLooping(data, reply); } };
 }
 
 void PlayerServiceStub::FillPlayerFuncPart2()
 {
     playerFuncs_[ADD_SUB_SOURCE] = { "AddSubSource",
-        [this](MessageParcel &data, MessageParcel &reply) { return AddSubSource(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return AddSubSource(data, reply); } };
     playerFuncs_[ADD_SUB_FD_SOURCE] = { "AddSubFdSource",
-        [this](MessageParcel &data, MessageParcel &reply) { return AddSubFdSource(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return AddSubFdSource(data, reply); } };
     playerFuncs_[SET_RENDERER_DESC] = { "SetParameter",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetParameter(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetParameter(data, reply); } };
     playerFuncs_[DESTROY] = { "DestroyStub",
-        [this](MessageParcel &data, MessageParcel &reply) { return DestroyStub(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return DestroyStub(data, reply); } };
     playerFuncs_[SET_CALLBACK] = { "SetPlayerCallback",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetPlayerCallback(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetPlayerCallback(data, reply); } };
     playerFuncs_[GET_VIDEO_TRACK_INFO] = { "GetVideoTrackInfo",
-        [this](MessageParcel &data, MessageParcel &reply) { return GetVideoTrackInfo(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return GetVideoTrackInfo(data, reply); } };
     playerFuncs_[GET_PLAYBACK_INFO] = { "GetPlaybackInfo",
-        [this](MessageParcel &data, MessageParcel &reply) { return GetPlaybackInfo(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return GetPlaybackInfo(data, reply); } };
     playerFuncs_[GET_AUDIO_TRACK_INFO] = { "GetAudioTrackInfo",
-        [this](MessageParcel &data, MessageParcel &reply) { return GetAudioTrackInfo(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return GetAudioTrackInfo(data, reply); } };
     playerFuncs_[GET_SUBTITLE_TRACK_INFO] = { "GetSubtitleTrackInfo",
-        [this](MessageParcel &data, MessageParcel &reply) { return GetSubtitleTrackInfo(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return GetSubtitleTrackInfo(data, reply); } };
     playerFuncs_[GET_VIDEO_WIDTH] = { "GetVideoWidth",
-        [this](MessageParcel &data, MessageParcel &reply) { return GetVideoWidth(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return GetVideoWidth(data, reply); } };
     playerFuncs_[GET_VIDEO_HEIGHT] = { "GetVideoHeight",
-        [this](MessageParcel &data, MessageParcel &reply) { return GetVideoHeight(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return GetVideoHeight(data, reply); } };
     playerFuncs_[SELECT_BIT_RATE] = { "SelectBitRate",
-        [this](MessageParcel &data, MessageParcel &reply) { return SelectBitRate(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SelectBitRate(data, reply); } };
     playerFuncs_[SELECT_TRACK] = { "SelectTrack",
-        [this](MessageParcel &data, MessageParcel &reply) { return SelectTrack(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SelectTrack(data, reply); } };
     playerFuncs_[DESELECT_TRACK] = { "DeselectTrack",
-        [this](MessageParcel &data, MessageParcel &reply) { return DeselectTrack(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return DeselectTrack(data, reply); } };
     playerFuncs_[GET_CURRENT_TRACK] = { "GetCurrentTrack",
-        [this](MessageParcel &data, MessageParcel &reply) { return GetCurrentTrack(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return GetCurrentTrack(data, reply); } };
     playerFuncs_[SET_DECRYPT_CONFIG] = { "SetDecryptConfig",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetDecryptConfig(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetDecryptConfig(data, reply); } };
     playerFuncs_[SET_PLAY_RANGE] = { "SetPlayRange",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetPlayRange(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetPlayRange(data, reply); } };
     playerFuncs_[SET_PLAY_RANGE_WITH_MODE] = { "SetPlayRangeWithMode",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetPlayRangeWithMode(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetPlayRangeWithMode(data, reply); } };
     playerFuncs_[SET_PLAYBACK_STRATEGY] = { "SetPlaybackStrategy",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetPlaybackStrategy(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetPlaybackStrategy(data, reply); } };
     playerFuncs_[SET_MEDIA_MUTED] = { "SetMediaMuted",
-        [this](MessageParcel &data, MessageParcel &reply) { return SetMediaMuted(data, reply); } };
+        [this](MessageParcel& data, MessageParcel& reply) { return SetMediaMuted(data, reply); } };
 }
 
 int32_t PlayerServiceStub::Init()
@@ -201,13 +195,12 @@ int32_t PlayerServiceStub::DestroyStub()
     return MSERR_OK;
 }
 
-int PlayerServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int PlayerServiceStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     MediaTrace trace("PlayerServiceStub::OnRemoteRequest");
     auto remoteDescriptor = data.ReadInterfaceToken();
-    CHECK_AND_RETURN_RET_LOG(PlayerServiceStub::GetDescriptor() == remoteDescriptor,
-        MSERR_INVALID_OPERATION, "Invalid descriptor");
+    CHECK_AND_RETURN_RET_LOG(
+        PlayerServiceStub::GetDescriptor() == remoteDescriptor, MSERR_INVALID_OPERATION, "Invalid descriptor");
 
     auto itFunc = playerFuncs_.find(code);
     if (itFunc != playerFuncs_.end()) {
@@ -227,8 +220,8 @@ int PlayerServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Messa
             });
             (void)taskQue_.EnqueueTask(task);
             auto result = task->GetResult();
-            CHECK_AND_RETURN_RET_LOG(result.HasResult(), MSERR_INVALID_OPERATION,
-                "failed to OnRemoteRequest code: %{public}u", code);
+            CHECK_AND_RETURN_RET_LOG(
+                result.HasResult(), MSERR_INVALID_OPERATION, "failed to OnRemoteRequest code: %{public}u", code);
             return result.Value();
         }
     }
@@ -236,7 +229,7 @@ int PlayerServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Messa
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t PlayerServiceStub::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t PlayerServiceStub::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     MediaTrace trace("PlayerServiceStub::SetListenerObject");
     CHECK_AND_RETURN_RET_LOG(object != nullptr, MSERR_NO_MEMORY, "set listener object is nullptr");
@@ -251,14 +244,14 @@ int32_t PlayerServiceStub::SetListenerObject(const sptr<IRemoteObject> &object)
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetSource(const std::string &url)
+int32_t PlayerServiceStub::SetSource(const std::string& url)
 {
     MediaTrace trace("PlayerServiceStub::SetSource(url)");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
     return playerServer_->SetSource(url);
 }
 
-int32_t PlayerServiceStub::SetSource(const sptr<IRemoteObject> &object)
+int32_t PlayerServiceStub::SetSource(const sptr<IRemoteObject>& object)
 {
     MediaTrace trace("PlayerServiceStub::SetSource(datasource)");
     CHECK_AND_RETURN_RET_LOG(object != nullptr, MSERR_NO_MEMORY, "set mediadatasrc object is nullptr");
@@ -280,7 +273,7 @@ int32_t PlayerServiceStub::SetSource(int32_t fd, int64_t offset, int64_t size)
     return playerServer_->SetSource(fd, offset, size);
 }
 
-int32_t PlayerServiceStub::AddSubSource(const std::string &url)
+int32_t PlayerServiceStub::AddSubSource(const std::string& url)
 {
     MediaTrace trace("PlayerServiceStub::AddSubSource(url)");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
@@ -381,35 +374,35 @@ int32_t PlayerServiceStub::Seek(int32_t mSeconds, PlayerSeekMode mode)
     return playerServer_->Seek(mSeconds, mode);
 }
 
-int32_t PlayerServiceStub::GetCurrentTime(int32_t &currentTime)
+int32_t PlayerServiceStub::GetCurrentTime(int32_t& currentTime)
 {
     MediaTrace trace("PlayerServiceStub::GetCurrentTime");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
     return playerServer_->GetCurrentTime(currentTime);
 }
 
-int32_t PlayerServiceStub::GetVideoTrackInfo(std::vector<Format> &videoTrack)
+int32_t PlayerServiceStub::GetVideoTrackInfo(std::vector<Format>& videoTrack)
 {
     MediaTrace trace("PlayerServiceStub::GetVideoTrackInfo");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
     return playerServer_->GetVideoTrackInfo(videoTrack);
 }
 
-int32_t PlayerServiceStub::GetPlaybackInfo(Format &playbackInfo)
+int32_t PlayerServiceStub::GetPlaybackInfo(Format& playbackInfo)
 {
     MediaTrace trace("PlayerServiceStub::GetPlaybackInfo");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
     return playerServer_->GetPlaybackInfo(playbackInfo);
 }
 
-int32_t PlayerServiceStub::GetAudioTrackInfo(std::vector<Format> &audioTrack)
+int32_t PlayerServiceStub::GetAudioTrackInfo(std::vector<Format>& audioTrack)
 {
     MediaTrace trace("PlayerServiceStub::GetAudioTrackInfo");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
     return playerServer_->GetAudioTrackInfo(audioTrack);
 }
 
-int32_t PlayerServiceStub::GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack)
+int32_t PlayerServiceStub::GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack)
 {
     MediaTrace trace("PlayerServiceStub::GetSubtitleTrackInfo");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
@@ -430,7 +423,7 @@ int32_t PlayerServiceStub::GetVideoHeight()
     return playerServer_->GetVideoHeight();
 }
 
-int32_t PlayerServiceStub::GetDuration(int32_t &duration)
+int32_t PlayerServiceStub::GetDuration(int32_t& duration)
 {
     MediaTrace trace("PlayerServiceStub::GetDuration");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
@@ -444,14 +437,14 @@ int32_t PlayerServiceStub::SetPlaybackSpeed(PlaybackRateMode mode)
     return playerServer_->SetPlaybackSpeed(mode);
 }
 
-int32_t PlayerServiceStub::SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy)
+int32_t PlayerServiceStub::SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy)
 {
     CHECK_AND_RETURN_RET_LOG(mediaSource != nullptr, MSERR_INVALID_VAL, "mediaSource is nullptr");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
     return playerServer_->SetMediaSource(mediaSource, strategy);
 }
 
-int32_t PlayerServiceStub::GetPlaybackSpeed(PlaybackRateMode &mode)
+int32_t PlayerServiceStub::GetPlaybackSpeed(PlaybackRateMode& mode)
 {
     MediaTrace trace("PlayerServiceStub::GetPlaybackSpeed");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
@@ -475,8 +468,7 @@ int32_t PlayerServiceStub::SetVideoSurface(sptr<Surface> surface)
 }
 #endif
 
-int32_t PlayerServiceStub::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy,
-    bool svp)
+int32_t PlayerServiceStub::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp)
 {
 #ifdef SUPPORT_DRM
     MediaTrace trace("PlayerServiceStub::SetDecryptConfig");
@@ -511,7 +503,7 @@ int32_t PlayerServiceStub::SetLooping(bool loop)
     return playerServer_->SetLooping(loop);
 }
 
-int32_t PlayerServiceStub::SetParameter(const Format &param)
+int32_t PlayerServiceStub::SetParameter(const Format& param)
 {
     MediaTrace trace("PlayerServiceStub::SetParameter");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
@@ -537,8 +529,8 @@ int32_t PlayerServiceStub::DoIpcAbnormality()
     MEDIA_LOGI("Enter DoIpcAbnormality.");
     auto task = std::make_shared<TaskHandler<int>>([&, this] {
         MEDIA_LOGI("DoIpcAbnormality.");
-        CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, static_cast<int>(MSERR_NO_MEMORY),
-            "player server is nullptr");
+        CHECK_AND_RETURN_RET_LOG(
+            playerServer_ != nullptr, static_cast<int>(MSERR_NO_MEMORY), "player server is nullptr");
         CHECK_AND_RETURN_RET_LOG(IsPlaying(), static_cast<int>(MSERR_INVALID_OPERATION), "Not in playback state");
         auto playerServer = std::static_pointer_cast<PlayerServer>(playerServer_);
         int32_t ret = playerServer->BackGroundChangeState(PlayerStates::PLAYER_PAUSED, false);
@@ -589,35 +581,35 @@ int32_t PlayerServiceStub::DeselectTrack(int32_t index)
     return playerServer_->DeselectTrack(index);
 }
 
-int32_t PlayerServiceStub::GetCurrentTrack(int32_t trackType, int32_t &index)
+int32_t PlayerServiceStub::GetCurrentTrack(int32_t trackType, int32_t& index)
 {
     MediaTrace trace("PlayerServiceStub::GetCurrentTrack");
     CHECK_AND_RETURN_RET_LOG(playerServer_ != nullptr, MSERR_NO_MEMORY, "player server is nullptr");
     return playerServer_->GetCurrentTrack(trackType, index);
 }
 
-int32_t PlayerServiceStub::SetListenerObject(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetListenerObject(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     reply.WriteInt32(SetListenerObject(object));
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetSource(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetSource(MessageParcel& data, MessageParcel& reply)
 {
     std::string url = data.ReadString();
     reply.WriteInt32(SetSource(url));
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetMediaDataSource(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetMediaDataSource(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     reply.WriteInt32(SetSource(object));
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetFdSource(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetFdSource(MessageParcel& data, MessageParcel& reply)
 {
     int32_t fd = data.ReadFileDescriptor();
     int64_t offset = data.ReadInt64();
@@ -627,14 +619,14 @@ int32_t PlayerServiceStub::SetFdSource(MessageParcel &data, MessageParcel &reply
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::AddSubSource(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::AddSubSource(MessageParcel& data, MessageParcel& reply)
 {
     std::string url = data.ReadString();
     reply.WriteInt32(AddSubSource(url));
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::AddSubFdSource(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::AddSubFdSource(MessageParcel& data, MessageParcel& reply)
 {
     int32_t fd = data.ReadFileDescriptor();
     int64_t offset = data.ReadInt64();
@@ -644,28 +636,28 @@ int32_t PlayerServiceStub::AddSubFdSource(MessageParcel &data, MessageParcel &re
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::Play(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::Play(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Play());
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::Prepare(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::Prepare(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Prepare());
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetRenderFirstFrame(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetRenderFirstFrame(MessageParcel& data, MessageParcel& reply)
 {
     bool display = data.ReadBool();
     reply.WriteInt32(SetRenderFirstFrame(display));
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetPlayRange(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetPlayRange(MessageParcel& data, MessageParcel& reply)
 {
     int64_t start = data.ReadInt64();
     int64_t end = data.ReadInt64();
@@ -673,7 +665,7 @@ int32_t PlayerServiceStub::SetPlayRange(MessageParcel &data, MessageParcel &repl
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetPlayRangeWithMode(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetPlayRangeWithMode(MessageParcel& data, MessageParcel& reply)
 {
     int64_t start = data.ReadInt64();
     int64_t end = data.ReadInt64();
@@ -682,42 +674,42 @@ int32_t PlayerServiceStub::SetPlayRangeWithMode(MessageParcel &data, MessageParc
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::PrepareAsync(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::PrepareAsync(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(PrepareAsync());
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::Pause(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::Pause(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Pause());
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::Stop(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::Stop(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Stop());
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::Reset(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::Reset(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Reset());
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::Release(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::Release(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Release());
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetVolume(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetVolume(MessageParcel& data, MessageParcel& reply)
 {
     float leftVolume = data.ReadFloat();
     float rightVolume = data.ReadFloat();
@@ -725,7 +717,7 @@ int32_t PlayerServiceStub::SetVolume(MessageParcel &data, MessageParcel &reply)
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::Seek(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::Seek(MessageParcel& data, MessageParcel& reply)
 {
     int32_t mSeconds = data.ReadInt32();
     int32_t mode = data.ReadInt32();
@@ -733,7 +725,7 @@ int32_t PlayerServiceStub::Seek(MessageParcel &data, MessageParcel &reply)
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::GetCurrentTime(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::GetCurrentTime(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     int32_t currentTime = -1;
@@ -743,7 +735,7 @@ int32_t PlayerServiceStub::GetCurrentTime(MessageParcel &data, MessageParcel &re
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::GetVideoTrackInfo(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::GetVideoTrackInfo(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     std::vector<Format> videoTrack;
@@ -757,7 +749,7 @@ int32_t PlayerServiceStub::GetVideoTrackInfo(MessageParcel &data, MessageParcel 
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::GetPlaybackInfo(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::GetPlaybackInfo(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     Format playbackInfo;
@@ -768,7 +760,7 @@ int32_t PlayerServiceStub::GetPlaybackInfo(MessageParcel &data, MessageParcel &r
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::GetAudioTrackInfo(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::GetAudioTrackInfo(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     std::vector<Format> audioTrack;
@@ -782,7 +774,7 @@ int32_t PlayerServiceStub::GetAudioTrackInfo(MessageParcel &data, MessageParcel 
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::GetSubtitleTrackInfo(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::GetSubtitleTrackInfo(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     std::vector<Format> subtitleTrack;
@@ -796,7 +788,7 @@ int32_t PlayerServiceStub::GetSubtitleTrackInfo(MessageParcel &data, MessageParc
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::GetVideoWidth(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::GetVideoWidth(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     int32_t witdh = GetVideoWidth();
@@ -805,7 +797,7 @@ int32_t PlayerServiceStub::GetVideoWidth(MessageParcel &data, MessageParcel &rep
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::GetVideoHeight(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::GetVideoHeight(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     int32_t height = GetVideoHeight();
@@ -814,7 +806,7 @@ int32_t PlayerServiceStub::GetVideoHeight(MessageParcel &data, MessageParcel &re
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::GetDuration(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::GetDuration(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     int32_t duration = -1;
@@ -824,14 +816,14 @@ int32_t PlayerServiceStub::GetDuration(MessageParcel &data, MessageParcel &reply
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetPlaybackSpeed(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetPlaybackSpeed(MessageParcel& data, MessageParcel& reply)
 {
     int32_t mode = data.ReadInt32();
     reply.WriteInt32(SetPlaybackSpeed(static_cast<PlaybackRateMode>(mode)));
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetMediaSource(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetMediaSource(MessageParcel& data, MessageParcel& reply)
 {
     std::string url = data.ReadString();
     auto mapSize = data.ReadUint32();
@@ -858,8 +850,7 @@ int32_t PlayerServiceStub::SetMediaSource(MessageParcel &data, MessageParcel &re
     std::string uri = mediaSource->url;
     size_t fdHeadPos = uri.find("fd://");
     size_t fdTailPos = uri.find("?");
-    if (mimeType == AVMimeType::APPLICATION_M3U8 && fdHeadPos != std::string::npos &&
-        fdTailPos != std::string::npos) {
+    if (mimeType == AVMimeType::APPLICATION_M3U8 && fdHeadPos != std::string::npos && fdTailPos != std::string::npos) {
         std::string temp = uri.substr(fdTailPos);
         std::string newUrl = "fd://" + std::to_string(fd) + temp;
         mediaSource->url = newUrl;
@@ -877,7 +868,7 @@ int32_t PlayerServiceStub::SetMediaSource(MessageParcel &data, MessageParcel &re
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::GetPlaybackSpeed(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::GetPlaybackSpeed(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     PlaybackRateMode mode = SPEED_FORWARD_1_00_X;
@@ -887,7 +878,7 @@ int32_t PlayerServiceStub::GetPlaybackSpeed(MessageParcel &data, MessageParcel &
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SelectBitRate(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SelectBitRate(MessageParcel& data, MessageParcel& reply)
 {
     int32_t bitrate = data.ReadInt32();
     reply.WriteInt32(SelectBitRate(static_cast<uint32_t>(bitrate)));
@@ -895,7 +886,7 @@ int32_t PlayerServiceStub::SelectBitRate(MessageParcel &data, MessageParcel &rep
 }
 
 #ifdef SUPPORT_VIDEO
-int32_t PlayerServiceStub::SetVideoSurface(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetVideoSurface(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, MSERR_NO_MEMORY, "object is nullptr");
@@ -914,7 +905,7 @@ int32_t PlayerServiceStub::SetVideoSurface(MessageParcel &data, MessageParcel &r
 }
 #endif
 
-int32_t PlayerServiceStub::SetDecryptConfig(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetDecryptConfig(MessageParcel& data, MessageParcel& reply)
 {
     MEDIA_LOGI("PlayerServiceStub SetDecryptConfig");
 #ifdef SUPPORT_DRM
@@ -938,28 +929,28 @@ int32_t PlayerServiceStub::SetDecryptConfig(MessageParcel &data, MessageParcel &
 #endif
 }
 
-int32_t PlayerServiceStub::IsPlaying(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::IsPlaying(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteBool(IsPlaying());
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::IsLooping(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::IsLooping(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteBool(IsLooping());
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetLooping(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetLooping(MessageParcel& data, MessageParcel& reply)
 {
     bool loop = data.ReadBool();
     reply.WriteInt32(SetLooping(loop));
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetParameter(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetParameter(MessageParcel& data, MessageParcel& reply)
 {
     Format param;
     (void)MediaParcel::Unmarshalling(data, param);
@@ -969,21 +960,21 @@ int32_t PlayerServiceStub::SetParameter(MessageParcel &data, MessageParcel &repl
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::DestroyStub(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::DestroyStub(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(DestroyStub());
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetPlayerCallback(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetPlayerCallback(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(SetPlayerCallback());
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SelectTrack(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SelectTrack(MessageParcel& data, MessageParcel& reply)
 {
     int32_t index = data.ReadInt32();
     int32_t mode = data.ReadInt32();
@@ -991,14 +982,14 @@ int32_t PlayerServiceStub::SelectTrack(MessageParcel &data, MessageParcel &reply
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::DeselectTrack(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::DeselectTrack(MessageParcel& data, MessageParcel& reply)
 {
     int32_t index = data.ReadInt32();
     reply.WriteInt32(DeselectTrack(index));
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::GetCurrentTrack(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::GetCurrentTrack(MessageParcel& data, MessageParcel& reply)
 {
     int32_t trackType = data.ReadInt32();
     int32_t index = -1;
@@ -1008,7 +999,7 @@ int32_t PlayerServiceStub::GetCurrentTrack(MessageParcel &data, MessageParcel &r
     return MSERR_OK;
 }
 
-int32_t PlayerServiceStub::SetMediaMuted(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetMediaMuted(MessageParcel& data, MessageParcel& reply)
 {
     int32_t mediaType = data.ReadInt32();
     bool isMuted = data.ReadBool();
@@ -1024,15 +1015,13 @@ int32_t PlayerServiceStub::SetMediaMuted(MediaType mediaType, bool isMuted)
     return playerServer_->SetMediaMuted(mediaType, isMuted);
 }
 
-int32_t PlayerServiceStub::SetPlaybackStrategy(MessageParcel &data, MessageParcel &reply)
+int32_t PlayerServiceStub::SetPlaybackStrategy(MessageParcel& data, MessageParcel& reply)
 {
-    struct AVPlayStrategy avPlaybackStrategy = {
-        .preferredWidth = data.ReadUint32(),
+    struct AVPlayStrategy avPlaybackStrategy = { .preferredWidth = data.ReadUint32(),
         .preferredHeight = data.ReadUint32(),
         .preferredBufferDuration = data.ReadUint32(),
         .preferredHdr = data.ReadBool(),
-        .mutedMediaType = static_cast<OHOS::Media::MediaType>(data.ReadInt32())
-    };
+        .mutedMediaType = static_cast<OHOS::Media::MediaType>(data.ReadInt32()) };
     reply.WriteInt32(SetPlaybackStrategy(avPlaybackStrategy));
     return MSERR_OK;
 }

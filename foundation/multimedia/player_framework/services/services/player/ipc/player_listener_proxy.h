@@ -25,11 +25,11 @@ namespace OHOS {
 namespace Media {
 class PlayerListenerCallback : public PlayerCallback, public NoCopyable {
 public:
-    explicit PlayerListenerCallback(const sptr<IStandardPlayerListener> &listener);
+    explicit PlayerListenerCallback(const sptr<IStandardPlayerListener>& listener);
     virtual ~PlayerListenerCallback();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody = {}) override;
 
 private:
     sptr<IStandardPlayerListener> listener_ = nullptr;
@@ -37,14 +37,14 @@ private:
 
 class PlayerListenerProxy : public IRemoteProxy<IStandardPlayerListener>, public NoCopyable {
 public:
-    explicit PlayerListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit PlayerListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~PlayerListenerProxy();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody = {}) override;
 
 private:
-    int32_t SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
+    int32_t SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
     static inline BrokerDelegator<PlayerListenerProxy> delegator_;
 };
 } // namespace Media

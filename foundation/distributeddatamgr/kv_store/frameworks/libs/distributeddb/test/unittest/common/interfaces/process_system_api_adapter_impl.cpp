@@ -27,27 +27,22 @@ using namespace DistributedDBUnitTest;
 
 namespace DistributedDB {
 namespace {
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    // define the g_kvDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        std::placeholders::_1, std::placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
-}
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+// define the g_kvDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, std::placeholders::_1,
+    std::placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+} // namespace
 
-ProcessSystemApiAdapterImpl::ProcessSystemApiAdapterImpl()
-    : callback_(nullptr),
-      isLocked_(false),
-      createDb_(false)
-{
-}
+ProcessSystemApiAdapterImpl::ProcessSystemApiAdapterImpl() : callback_(nullptr), isLocked_(false), createDb_(false) {}
 
 ProcessSystemApiAdapterImpl::~ProcessSystemApiAdapterImpl()
 {
     callback_ = nullptr;
 }
 
-DBStatus ProcessSystemApiAdapterImpl::RegOnAccessControlledEvent(const OnAccessControlledEvent &callback)
+DBStatus ProcessSystemApiAdapterImpl::RegOnAccessControlledEvent(const OnAccessControlledEvent& callback)
 {
     callback_ = callback;
     return OK;
@@ -58,7 +53,7 @@ bool ProcessSystemApiAdapterImpl::IsAccessControlled() const
     return isLocked_;
 }
 
-DBStatus ProcessSystemApiAdapterImpl::SetSecurityOption(const std::string &filePath, const SecurityOption &option)
+DBStatus ProcessSystemApiAdapterImpl::SetSecurityOption(const std::string& filePath, const SecurityOption& option)
 {
     bool isExisted = OS::CheckPathExistence(filePath);
     if (!isExisted) {
@@ -67,8 +62,8 @@ DBStatus ProcessSystemApiAdapterImpl::SetSecurityOption(const std::string &fileP
     }
 
     std::string dirName;
-    struct dirent *direntPtr = nullptr;
-    DIR *dirPtr = opendir(filePath.c_str());
+    struct dirent* direntPtr = nullptr;
+    DIR* dirPtr = opendir(filePath.c_str());
     if (dirPtr == nullptr) {
         LOGD("set path secOpt![%s] [%d] [%d]", filePath.c_str(), option.securityFlag, option.securityLabel);
         pathSecOptDic_[filePath] = option;
@@ -105,7 +100,7 @@ DBStatus ProcessSystemApiAdapterImpl::SetSecurityOption(const std::string &fileP
     return OK;
 }
 
-DBStatus ProcessSystemApiAdapterImpl::GetSecurityOption(const std::string &filePath, SecurityOption &option) const
+DBStatus ProcessSystemApiAdapterImpl::GetSecurityOption(const std::string& filePath, SecurityOption& option) const
 {
     if (getSecurityOptionCallBack_) {
         return getSecurityOptionCallBack_(filePath, option);
@@ -122,8 +117,8 @@ DBStatus ProcessSystemApiAdapterImpl::GetSecurityOption(const std::string &fileP
     return OK;
 }
 
-bool ProcessSystemApiAdapterImpl::CheckDeviceSecurityAbility(const std::string &devId,
-    const SecurityOption &option) const
+bool ProcessSystemApiAdapterImpl::CheckDeviceSecurityAbility(
+    const std::string& devId, const SecurityOption& option) const
 {
     LOGI("CheckDeviceSecurityAbility!!");
     if (checkDeviceCallBack_) {
@@ -135,7 +130,7 @@ bool ProcessSystemApiAdapterImpl::CheckDeviceSecurityAbility(const std::string &
 
         g_mgr.SetKvStoreConfig(config);
 
-        KvStoreNbDelegate::Option dbOption = {true, false, false};
+        KvStoreNbDelegate::Option dbOption = { true, false, false };
         g_mgr.GetKvStore("CheckDeviceSecurityAbilityMeta", dbOption, g_kvNbDelegateCallback);
         g_mgr.CloseKvStore(g_kvNbDelegatePtr);
     }
@@ -170,14 +165,14 @@ void ProcessSystemApiAdapterImpl::ResetAdapter()
 }
 
 void ProcessSystemApiAdapterImpl::ForkGetSecurityOption(
-    std::function<DBStatus (const std::string &, SecurityOption &)> callBack)
+    std::function<DBStatus(const std::string&, SecurityOption&)> callBack)
 {
     getSecurityOptionCallBack_ = callBack;
 }
 
 void ProcessSystemApiAdapterImpl::ForkCheckDeviceSecurityAbility(
-    std::function<bool (const std::string &, const SecurityOption &)> callBack)
+    std::function<bool(const std::string&, const SecurityOption&)> callBack)
 {
     checkDeviceCallBack_ = callBack;
 }
-};
+}; // namespace DistributedDB

@@ -28,7 +28,7 @@ struct MenuOptionsParam {
 
     // Used for the display of the first options extra-long.
     bool isFirstOption = false;
-    
+
     std::string ToString() const
     {
         std::string result;

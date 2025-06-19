@@ -48,7 +48,7 @@ HWTEST_F(FormatAgentPluginSrcTest, CheckFormat001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "FormatAgentPluginSrcTest: HeifFormatAgent::CheckFormat start";
     HeifFormatAgent heifFormatAgent;
-    const void *headerData = nullptr;
+    const void* headerData = nullptr;
     uint32_t dataSize = 0;
     bool res = heifFormatAgent.CheckFormat(headerData, dataSize);
     ASSERT_EQ(res, false);
@@ -82,7 +82,7 @@ HWTEST_F(FormatAgentPluginSrcTest, CheckFormat003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "FormatAgentPluginSrcTest: HeifFormatAgent::CheckFormat003 start";
     HeifFormatAgent heifFormatAgent;
-    const void *headerData = nullptr;
+    const void* headerData = nullptr;
     uint32_t dataSize = LEAST_SIZE;
     bool res = heifFormatAgent.CheckFormat(headerData, dataSize);
     ASSERT_EQ(res, false);
@@ -98,7 +98,7 @@ HWTEST_F(FormatAgentPluginSrcTest, IsHeif64001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "FormatAgentPluginSrcTest: HeifFormatAgent::IsHeif64001 start";
     HeifFormatAgent heifFormatAgent;
-    void *buffer = malloc(4);
+    void* buffer = malloc(4);
     size_t bytesRead = 1;
     int64_t offset = 1;
     uint64_t chunkSize = 1;
@@ -118,7 +118,7 @@ HWTEST_F(FormatAgentPluginSrcTest, IsHeif64002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "FormatAgentPluginSrcTest: HeifFormatAgent::IsHeif64002 start";
     HeifFormatAgent heifFormatAgent;
-    void *buffer = malloc(4);
+    void* buffer = malloc(4);
     size_t bytesRead = 1;
     int64_t offset = 1;
     uint64_t chunkSize = 2;
@@ -141,7 +141,7 @@ HWTEST_F(FormatAgentPluginSrcTest, CheckFormat004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "FormatAgentPluginSrcTest: HeifFormatAgent::CheckFormat004 start";
     HeifFormatAgent heifFormatAgent;
-    void *headerData = malloc(4);
+    void* headerData = malloc(4);
     uint32_t dataSize = 9;
     bool res = heifFormatAgent.CheckFormat(headerData, dataSize);
     ASSERT_EQ(res, false);
@@ -178,13 +178,13 @@ HWTEST_F(FormatAgentPluginSrcTest, IsHeif64Test003, TestSize.Level3)
     GTEST_LOG_(INFO) << "FormatAgentPluginSrcTest: HeifFormatAgent::IsHeif64Test003 start";
     HeifFormatAgent heifFormatAgent;
     uint64_t data = 0;
-    void *buffer = &data;
+    void* buffer = &data;
     size_t bytesRead = 20;
     int64_t offset = 0;
     uint64_t chunkSize = 1;
-    auto *ptr = static_cast<const uint64_t *>(buffer);
+    auto* ptr = static_cast<const uint64_t*>(buffer);
     ASSERT_EQ(*ptr, 0);
-    auto *chunkSizePtr = static_cast<const uint64_t *>(buffer) + (offset / sizeof(uint64_t));
+    auto* chunkSizePtr = static_cast<const uint64_t*>(buffer) + (offset / sizeof(uint64_t));
     ASSERT_EQ(*chunkSizePtr, 0);
     bool res = heifFormatAgent.IsHeif64(buffer, bytesRead, offset, chunkSize);
     ASSERT_EQ(res, false);
@@ -202,12 +202,12 @@ HWTEST_F(FormatAgentPluginSrcTest, CheckFormatTest005, TestSize.Level3)
     HeifFormatAgent heifFormatAgent;
     uint32_t dataSize = 10;
     uint32_t data[10] = { 1 };
-    void *headerData = &data;
+    void* headerData = &data;
     ASSERT_NE(headerData, nullptr);
     bool res = heifFormatAgent.CheckFormat(headerData, dataSize);
     res = heifFormatAgent.CheckFormat(headerData, dataSize);
     ASSERT_EQ(res, false);
     GTEST_LOG_(INFO) << "FormatAgentPluginSrcTest: HeifFormatAgent::CheckFormatTest005 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

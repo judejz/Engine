@@ -38,14 +38,10 @@
 #endif
 
 #define LOG_FMT "[%{public}s][%{public}s %{public}d] "
-#define JPEG_HW_LOGE(x, ...) \
-    IMAGE_LOGE(LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define JPEG_HW_LOGW(x, ...) \
-    IMAGE_LOGW(LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define JPEG_HW_LOGI(x, ...) \
-    IMAGE_LOGI(LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
-#define JPEG_HW_LOGD(x, ...) \
-    IMAGE_LOGD(LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define JPEG_HW_LOGE(x, ...) IMAGE_LOGE(LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define JPEG_HW_LOGW(x, ...) IMAGE_LOGW(LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define JPEG_HW_LOGI(x, ...) IMAGE_LOGI(LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define JPEG_HW_LOGD(x, ...) IMAGE_LOGD(LOG_FMT x, FILENAME, __FUNCTION__, __LINE__, ##__VA_ARGS__)
 
 namespace OHOS {
 namespace ImagePlugin {
@@ -55,19 +51,23 @@ public:
     ~JpegHardwareDecoder();
 
     bool IsHardwareDecodeSupported(const std::string& srcImgFormat, OHOS::Media::Size srcImgSize);
-    uint32_t Decode(SkCodec *codec, ImagePlugin::InputDataStream *srcStream, OHOS::Media::Size srcImgSize, uint32_t sampleSize,
-                    OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer);
+    uint32_t Decode(SkCodec* codec, ImagePlugin::InputDataStream* srcStream, OHOS::Media::Size srcImgSize,
+        uint32_t sampleSize, OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBuffer);
+
 private:
     class LifeSpanTimer {
     public:
         explicit LifeSpanTimer(std::string desc);
         ~LifeSpanTimer();
+
     private:
         int64_t GetCurrentTimeInUs();
+
     private:
         int64_t startTimeInUs_;
         std::string desc_;
     };
+
 private:
     inline uint16_t CombineTwoBytes(const uint8_t* data, unsigned int pos)
     {
@@ -81,15 +81,16 @@ private:
     void AssembleHuffmanTable(jpeg_decompress_struct* jpegCompressInfo);
     void AssembleQuantizationTable(jpeg_decompress_struct* jpegCompressInfo);
     bool AssembleJpegImgHeader(jpeg_decompress_struct* jpegCompressInfo);
-    bool CopySrcImgToDecodeInputBuffer(ImagePlugin::InputDataStream *srcStream);
+    bool CopySrcImgToDecodeInputBuffer(ImagePlugin::InputDataStream* srcStream);
     bool IsStandAloneJpegMarker(uint16_t marker);
     bool JumpOverCurrentJpegMarker(const uint8_t* data, unsigned int& curPos, unsigned int totalLen, uint16_t marker);
     bool GetCompressedDataStart();
-    bool PrepareInputData(SkCodec *codec, ImagePlugin::InputDataStream *srcStream);
+    bool PrepareInputData(SkCodec* codec, ImagePlugin::InputDataStream* srcStream);
     bool DoDecode(OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer& outputBufferHandle);
     void RecycleAllocatedResource();
     static OHOS::HDI::Display::Buffer::V1_0::IDisplayBuffer* GetBufferMgr();
-    bool CheckInputColorFmt(SkCodec *codec);
+    bool CheckInputColorFmt(SkCodec* codec);
+
 private:
     static constexpr char JPEG_FORMAT_DESC[] = "image/jpeg";
     OHOS::sptr<OHOS::HDI::Codec::Image::V2_0::ICodecImage> hwDecoder_;

@@ -27,12 +27,12 @@ namespace OHOS {
 namespace AudioStandard {
 class RemoteAudioCapturerSource : public IAudioCapturerSource {
 public:
-    static RemoteAudioCapturerSource *GetInstance(const std::string &deviceNetworkId);
-    static void GetAllInstance(std::vector<IAudioCapturerSource *> &allInstance);
+    static RemoteAudioCapturerSource* GetInstance(const std::string& deviceNetworkId);
+    static void GetAllInstance(std::vector<IAudioCapturerSource*>& allInstance);
 
     RemoteAudioCapturerSource() = default;
     ~RemoteAudioCapturerSource() = default;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
-#endif  // AUDIO_CAPTURER_SOURCE_H
+} // namespace AudioStandard
+} // namespace OHOS
+#endif // AUDIO_CAPTURER_SOURCE_H

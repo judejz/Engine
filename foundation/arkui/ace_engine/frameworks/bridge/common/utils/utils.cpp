@@ -96,12 +96,12 @@ RefPtr<Curve> SpringMotionCreator(const std::vector<std::string>& params)
         return nullptr;
     }
     size_t paramSize = params.size();
-    float response = paramSize > 0 ? StringUtils::StringToFloat(params[0])
-                        : ResponsiveSpringMotion::DEFAULT_SPRING_MOTION_RESPONSE;
+    float response =
+        paramSize > 0 ? StringUtils::StringToFloat(params[0]) : ResponsiveSpringMotion::DEFAULT_SPRING_MOTION_RESPONSE;
     float dampingRatio = paramSize > 1 ? StringUtils::StringToFloat(params[1])
-                            : ResponsiveSpringMotion::DEFAULT_SPRING_MOTION_DAMPING_RATIO;
+                                       : ResponsiveSpringMotion::DEFAULT_SPRING_MOTION_DAMPING_RATIO;
     float blendDuration = paramSize > 2 ? StringUtils::StringToFloat(params[2])
-                            : ResponsiveSpringMotion::DEFAULT_SPRING_MOTION_BLEND_DURATION;
+                                        : ResponsiveSpringMotion::DEFAULT_SPRING_MOTION_BLEND_DURATION;
     return AceType::MakeRefPtr<ResponsiveSpringMotion>(response, dampingRatio, blendDuration);
 }
 
@@ -112,11 +112,11 @@ RefPtr<Curve> ResponsiveSpringMotionCreator(const std::vector<std::string>& para
     }
     size_t paramSize = params.size();
     float response = paramSize > 0 ? StringUtils::StringToFloat(params[0])
-                        : ResponsiveSpringMotion::DEFAULT_RESPONSIVE_SPRING_MOTION_RESPONSE;
+                                   : ResponsiveSpringMotion::DEFAULT_RESPONSIVE_SPRING_MOTION_RESPONSE;
     float dampingRatio = paramSize > 1 ? StringUtils::StringToFloat(params[1])
-                            : ResponsiveSpringMotion::DEFAULT_RESPONSIVE_SPRING_MOTION_DAMPING_RATIO;
+                                       : ResponsiveSpringMotion::DEFAULT_RESPONSIVE_SPRING_MOTION_DAMPING_RATIO;
     float blendDuration = paramSize > 2 ? StringUtils::StringToFloat(params[2])
-                            : ResponsiveSpringMotion::DEFAULT_RESPONSIVE_SPRING_MOTION_BLEND_DURATION;
+                                        : ResponsiveSpringMotion::DEFAULT_RESPONSIVE_SPRING_MOTION_BLEND_DURATION;
     return AceType::MakeRefPtr<ResponsiveSpringMotion>(response, dampingRatio, blendDuration);
 }
 } // namespace
@@ -149,23 +149,22 @@ std::string CurveIntToString(int curve)
         { ArkUI_AnimationCurve::ARKUI_CURVE_EASE, DOM_ANIMATION_TIMING_FUNCTION_EASE },
         { ArkUI_AnimationCurve::ARKUI_CURVE_EASE_IN, DOM_ANIMATION_TIMING_FUNCTION_EASE_IN },
         { ArkUI_AnimationCurve::ARKUI_CURVE_EASE_IN_OUT, DOM_ANIMATION_TIMING_FUNCTION_EASE_IN_OUT },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_EASE_OUT, DOM_ANIMATION_TIMING_FUNCTION_EASE_OUT},
+        { ArkUI_AnimationCurve::ARKUI_CURVE_EASE_OUT, DOM_ANIMATION_TIMING_FUNCTION_EASE_OUT },
         { ArkUI_AnimationCurve::ARKUI_CURVE_EXTREME_DECELERATION, DOM_ANIMATION_TIMING_FUNCTION_EXTREME_DECELERATION },
         { ArkUI_AnimationCurve::ARKUI_CURVE_FAST_OUT_LINEAR_IN, DOM_ANIMATION_TIMING_FUNCTION_FAST_OUT_LINEAR_IN },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_FAST_OUT_SLOW_IN, DOM_ANIMATION_TIMING_FUNCTION_FAST_OUT_SLOW_IN},
+        { ArkUI_AnimationCurve::ARKUI_CURVE_FAST_OUT_SLOW_IN, DOM_ANIMATION_TIMING_FUNCTION_FAST_OUT_SLOW_IN },
         { ArkUI_AnimationCurve::ARKUI_CURVE_FRICTION, DOM_ANIMATION_TIMING_FUNCTION_FRICTION },
-        { ArkUI_AnimationCurve::ARKUI_CURVE_LINEAR, DOM_ANIMATION_TIMING_FUNCTION_LINEAR},
-        { ArkUI_AnimationCurve::ARKUI_CURVE_LINEAR_OUT_SLOW_IN, DOM_ANIMATION_TIMING_FUNCTION_LINEAR_OUT_SLOW_IN},
-        { ArkUI_AnimationCurve::ARKUI_CURVE_RHYTHM, DOM_ANIMATION_TIMING_FUNCTION_RHYTHM},
-        { ArkUI_AnimationCurve::ARKUI_CURVE_SHARP, DOM_ANIMATION_TIMING_FUNCTION_SHARP},
-        { ArkUI_AnimationCurve::ARKUI_CURVE_SMOOTH, DOM_ANIMATION_TIMING_FUNCTION_SMOOTH},
+        { ArkUI_AnimationCurve::ARKUI_CURVE_LINEAR, DOM_ANIMATION_TIMING_FUNCTION_LINEAR },
+        { ArkUI_AnimationCurve::ARKUI_CURVE_LINEAR_OUT_SLOW_IN, DOM_ANIMATION_TIMING_FUNCTION_LINEAR_OUT_SLOW_IN },
+        { ArkUI_AnimationCurve::ARKUI_CURVE_RHYTHM, DOM_ANIMATION_TIMING_FUNCTION_RHYTHM },
+        { ArkUI_AnimationCurve::ARKUI_CURVE_SHARP, DOM_ANIMATION_TIMING_FUNCTION_SHARP },
+        { ArkUI_AnimationCurve::ARKUI_CURVE_SMOOTH, DOM_ANIMATION_TIMING_FUNCTION_SMOOTH },
     };
     auto index = BinarySearchFindIndex(curveMap, ArraySize(curveMap), static_cast<ArkUI_AnimationCurve>(curve));
     return index < 0 ? DOM_ANIMATION_TIMING_FUNCTION_LINEAR : curveMap[index].value;
 }
 
-bool ParseCurveParam(
-    const std::string& aniTimFunc, std::string& curveName, std::vector<std::string>& paramsVector)
+bool ParseCurveParam(const std::string& aniTimFunc, std::string& curveName, std::vector<std::string>& paramsVector)
 {
     if (aniTimFunc.back() != ')') {
         return false;
@@ -220,7 +219,7 @@ RefPtr<Curve> CreateCurve(const std::string& aniTimFunc, bool useDefault)
     if (curve) {
         return curve;
     }
-    return useDefault? Curves::EASE_IN_OUT : nullptr;
+    return useDefault ? Curves::EASE_IN_OUT : nullptr;
 }
 
 } // namespace OHOS::Ace::Framework

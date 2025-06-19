@@ -166,7 +166,6 @@ std::string ResourceAdapterMock::GetString(uint32_t resId)
     return findIter->second.GetValue<std::string>("").second;
 }
 
-
 std::vector<std::string> ResourceAdapterMock::GetStringArray(uint32_t resId) const
 {
     return {};
@@ -298,9 +297,9 @@ bool PipelineContext::GetIsDeclarative() const
 void PipelineContext::AddGeometryChangedNode(const RefPtr<RenderNode>& renderNode) {}
 
 void PipelineBase::PostAsyncEvent(
-    const std::function<void()>& task, const std::string& name, TaskExecutor::TaskType type) {}
+    const std::function<void()>& task, const std::string& name, TaskExecutor::TaskType type)
+{}
 
-void PipelineBase::PostAsyncEvent(
-    std::function<void()>&& task, const std::string& name, TaskExecutor::TaskType type) {}
+void PipelineBase::PostAsyncEvent(std::function<void()>&& task, const std::string& name, TaskExecutor::TaskType type) {}
 
 } // namespace OHOS::Ace

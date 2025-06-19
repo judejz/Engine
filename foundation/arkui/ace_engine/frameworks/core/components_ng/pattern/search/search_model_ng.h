@@ -68,7 +68,7 @@ public:
     void SetOnPasteWithEvent(std::function<void(const std::string&, NG::TextCommonEvent&)>&& func) override;
     void SetOnChangeEvent(std::function<void(const std::string&)>&& onChangeEvent) override;
     void SetSelectionMenuHidden(bool selectionMenuHidden) override;
-    void SetCustomKeyboard(const std::function<void ()> &&buildFunc, bool supportAvoidance = false) override;
+    void SetCustomKeyboard(const std::function<void()>&& buildFunc, bool supportAvoidance = false) override;
     void SetSearchEnterKeyType(TextInputAction value) override;
     void SetInputFilter(const std::string& value, const std::function<void(const std::string&)>& onError) override;
     void SetOnEditChanged(std::function<void(bool)>&& func) override;
@@ -134,8 +134,8 @@ public:
     static void SetOnChange(FrameNode* frameNode, std::function<void(const std::string&, PreviewText&)>&& onChange);
     static void SetOnCopy(FrameNode* frameNode, std::function<void(const std::string&)>&& func);
     static void SetOnCut(FrameNode* frameNode, std::function<void(const std::string&)>&& func);
-    static void SetOnPasteWithEvent(FrameNode* frameNode,
-                                    std::function<void(const std::string&, NG::TextCommonEvent&)>&& func);
+    static void SetOnPasteWithEvent(
+        FrameNode* frameNode, std::function<void(const std::string&, NG::TextCommonEvent&)>&& func);
     static void SetMaxLength(FrameNode* frameNode, uint32_t value);
     static void ResetMaxLength(FrameNode* frameNode);
     static void SetType(FrameNode* frameNode, TextInputType value);
@@ -156,8 +156,8 @@ public:
         FrameNode* frameNode, const NG::OnMenuItemClickCallback&& onMenuItemClick);
 
 private:
-    static void CreateTextField(const RefPtr<SearchNode>& parentNode,
-        const std::optional<std::string>& placeholder, const std::optional<std::string>& value, bool hasTextFieldNode);
+    static void CreateTextField(const RefPtr<SearchNode>& parentNode, const std::optional<std::string>& placeholder,
+        const std::optional<std::string>& value, bool hasTextFieldNode);
     static RefPtr<SearchNode> CreateSearchNode(int32_t nodeId, const std::optional<std::string>& value,
         const std::optional<std::string>& placeholder, const std::optional<std::string>& icon);
     static void CreateButton(const RefPtr<SearchNode>& parentNode, bool hasButtonNode);

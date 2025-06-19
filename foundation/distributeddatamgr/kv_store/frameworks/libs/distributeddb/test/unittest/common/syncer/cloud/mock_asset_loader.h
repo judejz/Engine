@@ -21,9 +21,9 @@
 namespace DistributedDB {
 class MockAssetLoader : public IAssetLoader {
 public:
-    MOCK_METHOD4(Download, DBStatus(const std::string &, const std::string &, const Type &,
-        std::map<std::string, Assets> &));
-    MOCK_METHOD1(RemoveLocalAssets, DBStatus(const std::vector<Asset> &));
+    MOCK_METHOD4(
+        Download, DBStatus(const std::string&, const std::string&, const Type&, std::map<std::string, Assets>&));
+    MOCK_METHOD1(RemoveLocalAssets, DBStatus(const std::vector<Asset>&));
 };
-}
+} // namespace DistributedDB
 #endif // MOCK_ASSET_LOADER_H

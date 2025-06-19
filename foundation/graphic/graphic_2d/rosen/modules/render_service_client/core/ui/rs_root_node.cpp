@@ -30,18 +30,18 @@ bool RegisterTypefaceCallback()
 {
     static std::once_flag flag;
     std::call_once(flag, []() {
-        std::function<bool (std::shared_ptr<Drawing::Typeface>)> registerTypefaceFunc =
-            [] (std::shared_ptr<Drawing::Typeface> typeface) -> bool {
-                static Rosen::RSInterfaces& interface = Rosen::RSInterfaces::GetInstance();
-                return interface.RegisterTypeface(typeface);
-            };
+        std::function<bool(std::shared_ptr<Drawing::Typeface>)> registerTypefaceFunc =
+            [](std::shared_ptr<Drawing::Typeface> typeface) -> bool {
+            static Rosen::RSInterfaces& interface = Rosen::RSInterfaces::GetInstance();
+            return interface.RegisterTypeface(typeface);
+        };
         Drawing::Typeface::RegisterCallBackFunc(registerTypefaceFunc);
 
-        std::function<bool (std::shared_ptr<Drawing::Typeface>)> unregisterTypefaceFunc =
-            [] (std::shared_ptr<Drawing::Typeface> typeface) -> bool {
-                static Rosen::RSInterfaces& interface = Rosen::RSInterfaces::GetInstance();
-                return interface.UnRegisterTypeface(typeface);
-            };
+        std::function<bool(std::shared_ptr<Drawing::Typeface>)> unregisterTypefaceFunc =
+            [](std::shared_ptr<Drawing::Typeface> typeface) -> bool {
+            static Rosen::RSInterfaces& interface = Rosen::RSInterfaces::GetInstance();
+            return interface.UnRegisterTypeface(typeface);
+        };
         Drawing::Typeface::UnRegisterCallBackFunc(unregisterTypefaceFunc);
     });
     return true;
@@ -51,7 +51,7 @@ bool RegisterTypefaceCallback()
 // Prohibiting resigter the callback function in advance when keels use custom's font
 bool g_typefaceAutoRegister = RegisterTypefaceCallback();
 #endif
-}
+} // namespace
 
 std::shared_ptr<RSNode> RSRootNode::Create(bool isRenderServiceNode, bool isTextureExportNode)
 {
@@ -70,7 +70,8 @@ std::shared_ptr<RSNode> RSRootNode::Create(bool isRenderServiceNode, bool isText
 }
 
 RSRootNode::RSRootNode(bool isRenderServiceNode, bool isSamelayerRender)
-    : RSCanvasNode(isRenderServiceNode, isSamelayerRender) {}
+    : RSCanvasNode(isRenderServiceNode, isSamelayerRender)
+{}
 
 void RSRootNode::AttachRSSurfaceNode(std::shared_ptr<RSSurfaceNode> surfaceNode) const
 {
@@ -79,8 +80,8 @@ void RSRootNode::AttachRSSurfaceNode(std::shared_ptr<RSSurfaceNode> surfaceNode)
         return;
     }
     if (!IsUniRenderEnabled() || isTextureExportNode_) {
-        std::unique_ptr<RSCommand> command = std::make_unique<RSRootNodeAttachRSSurfaceNode>(GetId(),
-            surfaceNode->GetId());
+        std::unique_ptr<RSCommand> command =
+            std::make_unique<RSRootNodeAttachRSSurfaceNode>(GetId(), surfaceNode->GetId());
         transactionProxy->AddCommand(command, false);
     }
 }

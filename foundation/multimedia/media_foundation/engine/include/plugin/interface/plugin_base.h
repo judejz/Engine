@@ -49,7 +49,7 @@ struct Callback {
      *
      * @param event Event ID.
      */
-    virtual void OnEvent(const PluginEvent &event) = 0;
+    virtual void OnEvent(const PluginEvent& event) = 0;
 };
 
 /**
@@ -65,7 +65,7 @@ struct Callback {
  */
 struct PluginBase {
     /// Constructor
-    explicit PluginBase(std::string name): pluginName_(std::move(name)) {}
+    explicit PluginBase(std::string name) : pluginName_(std::move(name)) {}
 
     /// Destructor
     virtual ~PluginBase() = default;
@@ -179,7 +179,7 @@ struct PluginBase {
      *  @retval OK: Plugin GetParameter succeeded.
      *  @retval ERROR_INVALID_PARAMETER: The plugin does not support this parameter.
      */
-    virtual Status GetParameter(Tag tag, ValueType &value)
+    virtual Status GetParameter(Tag tag, ValueType& value)
     {
         return Status::ERROR_UNIMPLEMENTED;
     }
@@ -197,7 +197,7 @@ struct PluginBase {
      *  @retval ERROR_INVALID_DATA: The value is not in the valid range.
      *  @retval ERROR_MISMATCHED_TYPE: The data type is mismatched.
      */
-    virtual Status SetParameter(Tag tag, const ValueType &value)
+    virtual Status SetParameter(Tag tag, const ValueType& value)
     {
         return Status::ERROR_UNIMPLEMENTED;
     }

@@ -41,9 +41,7 @@ public:
 HWTEST_F(EventFilterDeathRecipientTest, EventFilterDeathRecipientTest_Interface_001, TestSize.Level1)
 {
     bool flag = false;
-    EventFilterDeathRecipient item {[&](const wptr<IRemoteObject> &object) {
-        flag = true;
-    }};
+    EventFilterDeathRecipient item { [&](const wptr<IRemoteObject>& object) { flag = true; } };
     item.OnRemoteDied(nullptr);
     EXPECT_EQ(flag, true);
 }

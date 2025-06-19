@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include <string>
 #include <refbase.h>
 #include <securec.h>
@@ -50,27 +49,23 @@ void MediaKeySystemFactoryNdkFuzzer::IsWisePlay()
     }
 }
 
-bool MediaKeySystemFactoryNdkFuzzer::FuzzTestSystemFactoryNdk(uint8_t *rawData, size_t size)
+bool MediaKeySystemFactoryNdkFuzzer::FuzzTestSystemFactoryNdk(uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < sizeof(int32_t)) {
         return false;
     }
-    uuid.assign(reinterpret_cast<const char *>(rawData), size);
+    uuid.assign(reinterpret_cast<const char*>(rawData), size);
     OH_MediaKeySystem_IsSupported(uuid.c_str());
-    mimeType.assign(reinterpret_cast<const char *>(rawData), size);
+    mimeType.assign(reinterpret_cast<const char*>(rawData), size);
     OH_MediaKeySystem_IsSupported2(uuid.c_str(), mimeType.c_str());
     const int32_t number = 5;
-    DRM_ContentProtectionLevel randomSet[number] = {
-        CONTENT_PROTECTION_LEVEL_UNKNOWN,
-        CONTENT_PROTECTION_LEVEL_SW_CRYPTO,
-        CONTENT_PROTECTION_LEVEL_HW_CRYPTO,
-        CONTENT_PROTECTION_LEVEL_ENHANCED_HW_CRYPTO,
-        CONTENT_PROTECTION_LEVEL_MAX
-    };
+    DRM_ContentProtectionLevel randomSet[number] = { CONTENT_PROTECTION_LEVEL_UNKNOWN,
+        CONTENT_PROTECTION_LEVEL_SW_CRYPTO, CONTENT_PROTECTION_LEVEL_HW_CRYPTO,
+        CONTENT_PROTECTION_LEVEL_ENHANCED_HW_CRYPTO, CONTENT_PROTECTION_LEVEL_MAX };
     int32_t randomNumber = (static_cast<int32_t>(*rawData)) % number;
     OH_MediaKeySystem_IsSupported3(uuid.c_str(), mimeType.c_str(), randomSet[randomNumber]);
     OH_MediaKeySystem_IsSupported3(uuid.c_str(), mimeType.c_str(), CONTENT_PROTECTION_LEVEL_SW_CRYPTO);
-    mediaKeySystem = reinterpret_cast<MediaKeySystem *>(rawData);
+    mediaKeySystem = reinterpret_cast<MediaKeySystem*>(rawData);
     Drm_ErrCode ret = OH_MediaKeySystem_Create(uuid.c_str(), &mediaKeySystem);
     if (ret == DRM_ERR_OK) {
         OH_MediaKeySystem_Destroy(mediaKeySystem);
@@ -79,7 +74,7 @@ bool MediaKeySystemFactoryNdkFuzzer::FuzzTestSystemFactoryNdk(uint8_t *rawData, 
 }
 } // namespace DrmStandard
 
-bool FuzzSystemFactoryNdk(uint8_t *data, size_t size)
+bool FuzzSystemFactoryNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -87,10 +82,10 @@ bool FuzzSystemFactoryNdk(uint8_t *data, size_t size)
     MediaKeySystemFactoryNdkFuzzer testMediaSystemFactory;
     return testMediaSystemFactory.FuzzTestSystemFactoryNdk(data, size);
 }
-} // namesapce OHOS
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzSystemFactoryNdk(data, size);

@@ -19,9 +19,7 @@
 
 namespace OHOS {
 namespace Rosen {
-RSRenderFrameRateLinkerMap::RSRenderFrameRateLinkerMap()
-{
-}
+RSRenderFrameRateLinkerMap::RSRenderFrameRateLinkerMap() {}
 
 bool RSRenderFrameRateLinkerMap::RegisterFrameRateLinker(const std::shared_ptr<RSRenderFrameRateLinker>& linkerPtr)
 {
@@ -43,9 +41,7 @@ void RSRenderFrameRateLinkerMap::FilterFrameRateLinkerByPid(pid_t pid)
     ROSEN_LOGD("RSRenderFrameRateLinkerMap::FilterFrameRateLinkerByPid removing all linker belong to pid %{public}llu",
         (unsigned long long)pid);
     // remove all nodes belong to given pid (by matching higher 32 bits of node id)
-    EraseIf(frameRateLinkerMap_, [pid](const auto& pair) -> bool {
-        return ExtractPid(pair.first) == pid;
-    });
+    EraseIf(frameRateLinkerMap_, [pid](const auto& pair) -> bool { return ExtractPid(pair.first) == pid; });
 }
 
 std::shared_ptr<RSRenderFrameRateLinker> RSRenderFrameRateLinkerMap::GetFrameRateLinker(FrameRateLinkerId id)

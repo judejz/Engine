@@ -56,7 +56,7 @@ public:
     void ResetSyncInfo() override;
     Status SetSpeed(float speed);
     Status SetAudioEffectMode(int32_t effectMode);
-    Status GetAudioEffectMode(int32_t &effectMode);
+    Status GetAudioEffectMode(int32_t& effectMode);
     int32_t SetVolumeWithRamp(float targetVolume, int32_t duration);
     void SetThreadGroupId(const std::string& groupId);
     Status SetIsTransitent(bool isTransitent);
@@ -79,6 +79,7 @@ public:
 
 protected:
     std::atomic<OHOS::Media::Pipeline::FilterState> state_;
+
 private:
     Status PrepareInputBufferQueue();
     std::shared_ptr<Plugins::AudioSinkPlugin> CreatePlugin();
@@ -91,29 +92,29 @@ private:
     void HandleEosInner(bool drain);
     std::shared_ptr<Plugins::AudioSinkPlugin> plugin_ {};
     std::shared_ptr<Pipeline::EventReceiver> playerEventReceiver_;
-    int32_t appUid_{0};
-    int32_t appPid_{0};
-    int64_t numFramesWritten_ {0};
-    int64_t firstAudioAnchorTimeMediaUs_ {HST_TIME_NONE};
-    int64_t nextAudioClockUpdateTimeUs_ {HST_TIME_NONE};
-    int64_t lastAnchorClockTime_  {HST_TIME_NONE};
-    int64_t latestBufferPts_ {HST_TIME_NONE};
-    int64_t latestBufferDuration_ {0};
-    int64_t bufferDurationSinceLastAnchor_ {0};
-    std::atomic<bool> forceUpdateTimeAnchorNextTime_ {true};
+    int32_t appUid_ { 0 };
+    int32_t appPid_ { 0 };
+    int64_t numFramesWritten_ { 0 };
+    int64_t firstAudioAnchorTimeMediaUs_ { HST_TIME_NONE };
+    int64_t nextAudioClockUpdateTimeUs_ { HST_TIME_NONE };
+    int64_t lastAnchorClockTime_ { HST_TIME_NONE };
+    int64_t latestBufferPts_ { HST_TIME_NONE };
+    int64_t latestBufferDuration_ { 0 };
+    int64_t bufferDurationSinceLastAnchor_ { 0 };
+    std::atomic<bool> forceUpdateTimeAnchorNextTime_ { true };
     const std::string INPUT_BUFFER_QUEUE_NAME = "AudioSinkInputBufferQueue";
     std::shared_ptr<AVBufferQueue> inputBufferQueue_;
     sptr<AVBufferQueueProducer> inputBufferQueueProducer_;
     sptr<AVBufferQueueConsumer> inputBufferQueueConsumer_;
-    int64_t firstPts_ {HST_TIME_NONE};
-    int32_t sampleRate_ {0};
-    int32_t samplePerFrame_ {0};
-    int64_t fixDelay_ {0};
-    bool isTransitent_ {false};
-    bool isEos_ {false};
+    int64_t firstPts_ { HST_TIME_NONE };
+    int32_t sampleRate_ { 0 };
+    int32_t samplePerFrame_ { 0 };
+    int64_t fixDelay_ { 0 };
+    bool isTransitent_ { false };
+    bool isEos_ { false };
     std::mutex pluginMutex_;
-    float volume_ {-1.0f};
-    std::unique_ptr<Task> eosTask_ {nullptr};
+    float volume_ { -1.0f };
+    std::unique_ptr<Task> eosTask_ { nullptr };
     enum class EosInterruptState : int {
         NONE,
         INITIAL,
@@ -122,20 +123,20 @@ private:
         STOP,
     };
     Mutex eosMutex_ {};
-    std::atomic<bool> eosDraining_ {false};
-    std::atomic<EosInterruptState> eosInterruptType_ {EosInterruptState::NONE};
-    float speed_ {1.0f};
-    int32_t effectMode_ {-1};
-    bool isApe_ {false};
+    std::atomic<bool> eosDraining_ { false };
+    std::atomic<EosInterruptState> eosInterruptType_ { EosInterruptState::NONE };
+    float speed_ { 1.0f };
+    int32_t effectMode_ { -1 };
+    bool isApe_ { false };
     int64_t playRangeStartTime_ = -1;
     int64_t playRangeEndTime_ = -1;
     // vars for audio progress optimization
-    int64_t playingBufferDurationUs_ {0};
-    int64_t lastBufferWriteTime_ {0};
-    bool lastBufferWriteSuccess_ {true};
+    int64_t playingBufferDurationUs_ { 0 };
+    int64_t lastBufferWriteTime_ { 0 };
+    bool lastBufferWriteSuccess_ { true };
     bool isMuted_ = false;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif // HISTREAMER_AUDIO_SINK_H

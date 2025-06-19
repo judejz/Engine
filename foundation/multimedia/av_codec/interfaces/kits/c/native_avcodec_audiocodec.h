@@ -39,7 +39,7 @@ typedef struct MediaKeySession MediaKeySession;
  * @return Returns a Pointer to an OH_AVCodec instance
  * @since 11
  */
-OH_AVCodec *OH_AudioCodec_CreateByMime(const char *mime, bool isEncoder);
+OH_AVCodec* OH_AudioCodec_CreateByMime(const char* mime, bool isEncoder);
 
 /**
  * @brief Create an audio codec instance through the audio codec name.
@@ -49,7 +49,7 @@ OH_AVCodec *OH_AudioCodec_CreateByMime(const char *mime, bool isEncoder);
  * @return Returns a Pointer to an OH_AVCodec instance
  * @since 11
  */
-OH_AVCodec *OH_AudioCodec_CreateByName(const char *name);
+OH_AVCodec* OH_AudioCodec_CreateByName(const char* name);
 
 /**
  * @brief Clear the internal resources of the codec and destroy the codec instance
@@ -63,7 +63,7 @@ OH_AVCodec *OH_AudioCodec_CreateByName(const char *name);
  * {@link AV_ERR_UNKNOWN}, internal error occurred, it is recommended to check the logs.
  * @since 11
  */
-OH_AVErrCode OH_AudioCodec_Destroy(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioCodec_Destroy(OH_AVCodec* codec);
 
 /**
  * @brief Set the asynchronous callback function so that your application
@@ -78,7 +78,7 @@ OH_AVErrCode OH_AudioCodec_Destroy(OH_AVCodec *codec);
  * {@link AV_ERR_INVALID_STATE}, the interface was called in an invalid state.
  * @since 11
  */
-OH_AVErrCode OH_AudioCodec_RegisterCallback(OH_AVCodec *codec, OH_AVCodecCallback callback, void *userData);
+OH_AVErrCode OH_AudioCodec_RegisterCallback(OH_AVCodec* codec, OH_AVCodecCallback callback, void* userData);
 
 /**
  * @brief To configure the audio codec, typically, you need to configure the description information of the
@@ -95,7 +95,7 @@ OH_AVErrCode OH_AudioCodec_RegisterCallback(OH_AVCodec *codec, OH_AVCodecCallbac
  * {@link AV_ERR_UNKNOWN}, internal error occurred, it is recommended to check the logs.
  * @since 11
  */
-OH_AVErrCode OH_AudioCodec_Configure(OH_AVCodec *codec, const OH_AVFormat *format);
+OH_AVErrCode OH_AudioCodec_Configure(OH_AVCodec* codec, const OH_AVFormat* format);
 
 /**
  * @brief To prepare the internal resources of the codec, the Configure interface must be called
@@ -111,7 +111,7 @@ OH_AVErrCode OH_AudioCodec_Configure(OH_AVCodec *codec, const OH_AVFormat *forma
  * {@link AV_ERR_UNKNOWN}, internal error occurred, it is recommended to check the logs.
  * @since 11
  */
-OH_AVErrCode OH_AudioCodec_Prepare(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioCodec_Prepare(OH_AVCodec* codec);
 
 /**
  * @brief Start the codec, this interface must be called after the Prepare is successful.
@@ -127,7 +127,7 @@ OH_AVErrCode OH_AudioCodec_Prepare(OH_AVCodec *codec);
  * {@link AV_ERR_UNKNOWN}, internal error occurred, it is recommended to check the logs.
  * @since 11
  */
-OH_AVErrCode OH_AudioCodec_Start(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioCodec_Start(OH_AVCodec* codec);
 
 /**
  * @brief Stop the codec. After stopping, you can re-enter the Started state through Start,
@@ -144,7 +144,7 @@ OH_AVErrCode OH_AudioCodec_Start(OH_AVCodec *codec);
  * {@link AV_ERR_UNKNOWN}, internal error occurred, it is recommended to check the logs.
  * @since 11
  */
-OH_AVErrCode OH_AudioCodec_Stop(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioCodec_Stop(OH_AVCodec* codec);
 
 /**
  * @brief Clear the input and output data buffered in the codec. After this interface is called, all the Buffer
@@ -161,7 +161,7 @@ OH_AVErrCode OH_AudioCodec_Stop(OH_AVCodec *codec);
  * {@link AV_ERR_UNKNOWN}, internal error occurred, it is recommended to check the logs.
  * @since 11
  */
-OH_AVErrCode OH_AudioCodec_Flush(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioCodec_Flush(OH_AVCodec* codec);
 
 /**
  * @brief Reset the codec. To continue encoding or decoding, you need to call the Configure interface again to
@@ -175,7 +175,7 @@ OH_AVErrCode OH_AudioCodec_Flush(OH_AVCodec *codec);
  * @since 11
  */
 
-OH_AVErrCode OH_AudioCodec_Reset(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioCodec_Reset(OH_AVCodec* codec);
 
 /**
  * @brief Get the description information of the output data of the codec, refer to {@link OH_AVFormat} for details.
@@ -187,7 +187,7 @@ OH_AVErrCode OH_AudioCodec_Reset(OH_AVCodec *codec);
  * or destroyed with OH_AVCodec;
  * @since 11
  */
-OH_AVFormat *OH_AudioCodec_GetOutputDescription(OH_AVCodec *codec);
+OH_AVFormat* OH_AudioCodec_GetOutputDescription(OH_AVCodec* codec);
 
 /**
  * @brief Set dynamic parameters to the codec. Note: This interface can only be called after the codec is started.
@@ -204,7 +204,7 @@ OH_AVFormat *OH_AudioCodec_GetOutputDescription(OH_AVCodec *codec);
  * {@link AV_ERR_UNKNOWN}, internal error occurred, it is recommended to check the logs.
  * @since 11
  */
-OH_AVErrCode OH_AudioCodec_SetParameter(OH_AVCodec *codec, const OH_AVFormat *format);
+OH_AVErrCode OH_AudioCodec_SetParameter(OH_AVCodec* codec, const OH_AVFormat* format);
 
 /**
  * @brief Submit the input buffer filled with data to the audio codec. The {@link OH_AVCodecOnNeedInputBuffer} callback
@@ -226,7 +226,7 @@ OH_AVErrCode OH_AudioCodec_SetParameter(OH_AVCodec *codec, const OH_AVFormat *fo
  * {@link AV_ERR_UNKNOWN}, internal error occurred, it is recommended to check the logs.
  * @since 11
  */
-OH_AVErrCode OH_AudioCodec_PushInputBuffer(OH_AVCodec *codec, uint32_t index);
+OH_AVErrCode OH_AudioCodec_PushInputBuffer(OH_AVCodec* codec, uint32_t index);
 
 /**
  * @brief Return the processed output Buffer to the codec.
@@ -243,7 +243,7 @@ OH_AVErrCode OH_AudioCodec_PushInputBuffer(OH_AVCodec *codec, uint32_t index);
  * {@link AV_ERR_UNKNOWN}, internal error occurred, it is recommended to check the logs.
  * @since 11
  */
-OH_AVErrCode OH_AudioCodec_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index);
+OH_AVErrCode OH_AudioCodec_FreeOutputBuffer(OH_AVCodec* codec, uint32_t index);
 
 /**
  * @brief Check whether the current codec instance is valid. It can be used fault recovery or app
@@ -257,7 +257,7 @@ OH_AVErrCode OH_AudioCodec_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index);
  * {@link AV_ERR_INVALID_VAL}, input parameter is empty or invalid.
  * @since 11
  */
-OH_AVErrCode OH_AudioCodec_IsValid(OH_AVCodec *codec, bool *isValid);
+OH_AVErrCode OH_AudioCodec_IsValid(OH_AVCodec* codec, bool* isValid);
 
 /**
  * @brief Set decryption info.
@@ -271,9 +271,8 @@ OH_AVErrCode OH_AudioCodec_IsValid(OH_AVCodec *codec, bool *isValid);
  *         {@link AV_ERR_INVALID_STATE} 8 - If the codec service is invalid.
  * @since 12
  * @version 1.0
-*/
-OH_AVErrCode OH_AudioCodec_SetDecryptionConfig(OH_AVCodec *codec, MediaKeySession *mediaKeySession,
-    bool secureAudio);
+ */
+OH_AVErrCode OH_AudioCodec_SetDecryptionConfig(OH_AVCodec* codec, MediaKeySession* mediaKeySession, bool secureAudio);
 #ifdef __cplusplus
 }
 #endif

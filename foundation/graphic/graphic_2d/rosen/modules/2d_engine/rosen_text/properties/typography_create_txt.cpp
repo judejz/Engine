@@ -22,20 +22,17 @@
 #include "txt/text_style.h"
 
 namespace rosen {
-TypographyCreateTxt::TypographyCreateTxt(const TypographyStyle& style,
-    std::shared_ptr<FontCollection> font_collection)
+TypographyCreateTxt::TypographyCreateTxt(const TypographyStyle& style, std::shared_ptr<FontCollection> font_collection)
 {
     txt::ParagraphStyle txtParagraphStyle;
     RosenConvertTypographyStyle(style, txtParagraphStyle);
-    const FontCollectionTxt* fontCollectionTxt = static_cast<const FontCollectionTxt*>(
-        font_collection->GetFontCollection().get());
-    paragraphBuilderTxt_ = std::make_shared<txt::ParagraphBuilderTxt>(
-        txtParagraphStyle, fontCollectionTxt->GetFontCollection());
+    const FontCollectionTxt* fontCollectionTxt =
+        static_cast<const FontCollectionTxt*>(font_collection->GetFontCollection().get());
+    paragraphBuilderTxt_ =
+        std::make_shared<txt::ParagraphBuilderTxt>(txtParagraphStyle, fontCollectionTxt->GetFontCollection());
 }
 
-TypographyCreateTxt::~TypographyCreateTxt()
-{
-}
+TypographyCreateTxt::~TypographyCreateTxt() {}
 
 void TypographyCreateTxt::PushStyle(const TextStyle& style)
 {

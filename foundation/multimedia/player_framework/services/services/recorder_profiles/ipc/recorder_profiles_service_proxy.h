@@ -25,10 +25,10 @@ namespace OHOS {
 namespace Media {
 class RecorderProfilesServiceProxy : public IRemoteProxy<IStandardRecorderProfilesService>, public NoCopyable {
 public:
-    explicit RecorderProfilesServiceProxy(const sptr<IRemoteObject> &impl);
+    explicit RecorderProfilesServiceProxy(const sptr<IRemoteObject>& impl);
     virtual ~RecorderProfilesServiceProxy();
 
-    bool IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) override;
+    bool IsAudioRecorderConfigSupported(const RecorderProfilesData& profile) override;
     bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) override;
     std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() override;
     std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() override;
@@ -38,6 +38,6 @@ public:
 private:
     static inline BrokerDelegator<RecorderProfilesServiceProxy> delegator_;
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILES_SERVICE_PROXY_H
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILES_SERVICE_PROXY_H

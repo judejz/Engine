@@ -33,12 +33,12 @@ uint32_t UidRange::Size() const
     return static_cast<uint32_t>(end_ - begin_ + 1);
 }
 
-bool UidRange::Marshalling(Parcel &parcel) const
+bool UidRange::Marshalling(Parcel& parcel) const
 {
     return parcel.WriteInt32(begin_) && parcel.WriteInt32(end_);
 }
 
-sptr<UidRange> UidRange::Unmarshalling(Parcel &parcel)
+sptr<UidRange> UidRange::Unmarshalling(Parcel& parcel)
 {
     sptr<UidRange> ptr = new (std::nothrow) UidRange();
     if (ptr == nullptr) {

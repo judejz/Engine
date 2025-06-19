@@ -29,17 +29,18 @@ namespace NativePreferences {
 class PreferencesLockManager {
 public:
     static std::shared_ptr<std::mutex> Get(const std::string fileName);
+
 private:
     static std::map<std::string, std::shared_ptr<std::mutex>> inProcessMutexs_;
     static std::mutex mapMutex_;
 };
 class PreferencesFileLock final {
 public:
-    PreferencesFileLock(const std::string &path, const std::string &dataGroupId);
+    PreferencesFileLock(const std::string& path, const std::string& dataGroupId);
     ~PreferencesFileLock();
 
 private:
-    int fd_{ -1 };
+    int fd_ { -1 };
     std::shared_ptr<std::mutex> inProcessMutex_;
 };
 } // namespace NativePreferences

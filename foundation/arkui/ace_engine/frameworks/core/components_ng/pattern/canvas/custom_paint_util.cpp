@@ -33,10 +33,10 @@ double GetQuality(const std::string& type, const double quality)
     // type example: "image/jpeg", quality example: 0.8
     double qua = quality;
     if (type != IMAGE_JPEG && type != IMAGE_WEBP) {
-        qua =  DEFAULT_QUALITY;
+        qua = DEFAULT_QUALITY;
     }
     if (quality < 0.0 || quality > 1.0) {
-        qua =  DEFAULT_QUALITY;
+        qua = DEFAULT_QUALITY;
     }
     return qua * QUALITY_COEFFICIENT;
 }

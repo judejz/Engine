@@ -33,6 +33,7 @@ public:
 
     void GetSystemFontList(std::vector<std::string>& fontList);
     bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo);
+
 private:
     void GetSystemFontNameFamilyMap();
     bool GetSystemFontDetailByName(const std::string& fontName, FontInfo& fontInfo);

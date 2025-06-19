@@ -21,15 +21,15 @@
 #include "sqlite_single_ver_storage_executor_sql.h"
 
 namespace DistributedDB {
-RdSingleVerResultSet::RdSingleVerResultSet(RdSingleVerNaturalStore *kvDB, const Key &key)
-    : key_(key), kvDB_(kvDB)
+RdSingleVerResultSet::RdSingleVerResultSet(RdSingleVerNaturalStore* kvDB, const Key& key) : key_(key), kvDB_(kvDB)
 {
     kvScanMode_ = KV_SCAN_PREFIX;
 }
 
-RdSingleVerResultSet::RdSingleVerResultSet(RdSingleVerNaturalStore *kvDB, const Key &beginKey,
-    const Key &endKey, GRD_KvScanModeE kvScanMode)
-    : beginKey_(beginKey), endKey_(endKey), kvScanMode_(kvScanMode), kvDB_(kvDB) {}
+RdSingleVerResultSet::RdSingleVerResultSet(
+    RdSingleVerNaturalStore* kvDB, const Key& beginKey, const Key& endKey, GRD_KvScanModeE kvScanMode)
+    : beginKey_(beginKey), endKey_(endKey), kvScanMode_(kvScanMode), kvDB_(kvDB)
+{}
 
 RdSingleVerResultSet::~RdSingleVerResultSet()
 {
@@ -368,7 +368,7 @@ bool RdSingleVerResultSet::IsAfterLast() const
     return false;
 }
 
-int RdSingleVerResultSet::GetEntry(Entry &entry) const
+int RdSingleVerResultSet::GetEntry(Entry& entry) const
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     int errCode = PreCheckResultSet();

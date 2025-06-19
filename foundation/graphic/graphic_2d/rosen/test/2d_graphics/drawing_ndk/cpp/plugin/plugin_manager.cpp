@@ -20,7 +20,7 @@
 #include "common/log_common.h"
 #include "plugin_manager.h"
 
-PluginManager *PluginManager::GetInstance()
+PluginManager* PluginManager::GetInstance()
 {
     static PluginManager pluginManager;
     return &pluginManager;
@@ -59,13 +59,13 @@ void PluginManager::Export(napi_env env, napi_value exports)
         return;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         DRAWING_LOGE("Export: napi_unwrap fail");
         return;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("Export: OH_NativeXComponent_GetXComponentId fail");
@@ -86,7 +86,7 @@ void PluginManager::Export(napi_env env, napi_value exports)
     }
 }
 
-void PluginManager::SetNativeXComponent(std::string &id, OH_NativeXComponent *nativeXComponent)
+void PluginManager::SetNativeXComponent(std::string& id, OH_NativeXComponent* nativeXComponent)
 {
     DRAWING_LOGI("set native xComponent, ID = %{public}s.", id.c_str());
     if (nativeXComponent == nullptr) {
@@ -100,17 +100,17 @@ void PluginManager::SetNativeXComponent(std::string &id, OH_NativeXComponent *na
     }
 }
 
-MyXComponent *PluginManager::GetRender(std::string &id)
+MyXComponent* PluginManager::GetRender(std::string& id)
 {
     if (pluginRenderMap_.find(id) == pluginRenderMap_.end()) {
-        MyXComponent *instance = MyXComponent::GetOrCreateInstance(id);
+        MyXComponent* instance = MyXComponent::GetOrCreateInstance(id);
         pluginRenderMap_[id] = instance;
         return instance;
     }
     return pluginRenderMap_[id];
 }
 
-void PluginManager::ReleaseRender(std::string &id)
+void PluginManager::ReleaseRender(std::string& id)
 {
     auto map = pluginRenderMap_.find(id);
     if (map == pluginRenderMap_.end()) {

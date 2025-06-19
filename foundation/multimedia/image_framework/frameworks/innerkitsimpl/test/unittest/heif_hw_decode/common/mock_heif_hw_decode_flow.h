@@ -26,6 +26,7 @@ public:
     HeifHwDecoderFlow() = default;
     ~HeifHwDecoderFlow();
     bool Run(const CommandOpt& opt);
+
 private:
     class InputParser {
     public:
@@ -33,6 +34,7 @@ private:
         ~InputParser() = default;
         bool ParseGridInfo(GridInfo& gridInfo);
         bool ReadInput(std::vector<std::vector<uint8_t>>& inputs);
+
     private:
         void FindXpsAndIFrameFile();
         static void SplitString(const std::string& src, char sep, std::vector<std::string>& vec);
@@ -48,31 +50,25 @@ private:
         static constexpr char NO_GRID_INDICATOR[] = "nogrid";
         static constexpr char XPS_INDICATOR[] = "_hevc_xps";
         static constexpr char I_FRAME_INDICATOR[] = "_hevc_I";
-        enum MainSeg {
-            DISPLAY_SIZE = 0,
-            GRID_FLAG,
-            TILE_SIZE,
-            GRID_SIZE
-        };
-        enum SubSeg {
-            HORIZONTAL = 0,
-            VERTICAL
-        };
+        enum MainSeg { DISPLAY_SIZE = 0, GRID_FLAG, TILE_SIZE, GRID_SIZE };
+        enum SubSeg { HORIZONTAL = 0, VERTICAL };
 
         std::string source_;
         std::string xpsFile_;
         std::vector<std::string> iFrameFile_;
     };
+
 private:
     bool PrepareInput(const std::string& inputPath);
     bool AllocOutput(UserPixelFormat userPixelFormat);
     bool DoDecode();
+
 private:
     GridInfo gridInfo_;
     std::vector<std::vector<uint8_t>> input_;
     sptr<SurfaceBuffer> output_;
     HeifHardwareDecoder hwDecoder_;
 };
-} // OHOS::ImagePlugin
+} // namespace OHOS::ImagePlugin
 
 #endif // HEIF_HW_DECODER_DEMO_H

@@ -24,7 +24,7 @@ namespace OHOS {
 namespace AudioStandard {
 class PaRendererStreamImpl : public std::enable_shared_from_this<PaRendererStreamImpl>, public IRendererStream {
 public:
-    PaRendererStreamImpl(pa_stream *paStream, AudioProcessConfig processConfig, pa_threaded_mainloop *mainloop);
+    PaRendererStreamImpl(pa_stream* paStream, AudioProcessConfig processConfig, pa_threaded_mainloop* mainloop);
     ~PaRendererStreamImpl();
     int32_t InitParams();
     int32_t Start() override;
@@ -33,56 +33,56 @@ public:
     int32_t Drain() override;
     int32_t Stop() override;
     int32_t Release() override;
-    int32_t GetStreamFramesWritten(uint64_t &framesWritten) override;
-    int32_t GetCurrentTimeStamp(uint64_t &timestamp) override;
-    int32_t GetCurrentPosition(uint64_t &framePosition, uint64_t &timestamp) override;
-    int32_t GetLatency(uint64_t &latency) override;
+    int32_t GetStreamFramesWritten(uint64_t& framesWritten) override;
+    int32_t GetCurrentTimeStamp(uint64_t& timestamp) override;
+    int32_t GetCurrentPosition(uint64_t& framePosition, uint64_t& timestamp) override;
+    int32_t GetLatency(uint64_t& latency) override;
     int32_t SetRate(int32_t rate) override;
     int32_t SetLowPowerVolume(float volume) override;
-    int32_t GetLowPowerVolume(float &powerVolume) override;
+    int32_t GetLowPowerVolume(float& powerVolume) override;
     int32_t SetAudioEffectMode(int32_t effectMode) override;
-    int32_t GetAudioEffectMode(int32_t &effectMode) override;
+    int32_t GetAudioEffectMode(int32_t& effectMode) override;
     int32_t SetPrivacyType(int32_t privacyType) override;
-    int32_t GetPrivacyType(int32_t &privacyType) override;
+    int32_t GetPrivacyType(int32_t& privacyType) override;
 
-    void RegisterStatusCallback(const std::weak_ptr<IStatusCallback> &callback) override;
-    void RegisterWriteCallback(const std::weak_ptr<IWriteCallback> &callback) override;
+    void RegisterStatusCallback(const std::weak_ptr<IStatusCallback>& callback) override;
+    void RegisterWriteCallback(const std::weak_ptr<IWriteCallback>& callback) override;
     BufferDesc DequeueBuffer(size_t length) override;
-    int32_t EnqueueBuffer(const BufferDesc &bufferDesc) override;
-    int32_t GetMinimumBufferSize(size_t &minBufferSize) const override;
-    void GetByteSizePerFrame(size_t &byteSizePerFrame) const override;
-    void GetSpanSizePerFrame(size_t &spanSizeInFrame) const override;
+    int32_t EnqueueBuffer(const BufferDesc& bufferDesc) override;
+    int32_t GetMinimumBufferSize(size_t& minBufferSize) const override;
+    void GetByteSizePerFrame(size_t& byteSizePerFrame) const override;
+    void GetSpanSizePerFrame(size_t& spanSizeInFrame) const override;
     void SetStreamIndex(uint32_t index) override;
     uint32_t GetStreamIndex() override;
     // offload
     int32_t SetOffloadMode(int32_t state, bool isAppBack) override;
     int32_t UnsetOffloadMode() override;
-    int32_t GetOffloadApproximatelyCacheTime(uint64_t &timestamp, uint64_t &paWriteIndex,
-        uint64_t &cacheTimeDsp, uint64_t &cacheTimePa) override;
+    int32_t GetOffloadApproximatelyCacheTime(
+        uint64_t& timestamp, uint64_t& paWriteIndex, uint64_t& cacheTimeDsp, uint64_t& cacheTimePa) override;
     int32_t OffloadSetVolume(float volume) override;
     size_t GetWritableSize() override;
     int32_t UpdateMaxLength(uint32_t maxLength) override;
     // offload end
 
     int32_t UpdateSpatializationState(bool spatializationEnabled, bool headTrackingEnabled) override;
-    int32_t Peek(std::vector<char> *audioBuffer, int32_t &index) override;
+    int32_t Peek(std::vector<char>* audioBuffer, int32_t& index) override;
     int32_t ReturnIndex(int32_t index) override;
     AudioProcessConfig GetAudioProcessConfig() const noexcept override;
     int32_t SetClientVolume(float clientVolume) override;
 
 private:
-    static void PAStreamWriteCb(pa_stream *stream, size_t length, void *userdata);
-    static void PAStreamMovedCb(pa_stream *stream, void *userdata);
-    static void PAStreamUnderFlowCb(pa_stream *stream, void *userdata);
-    static void PAStreamSetStartedCb(pa_stream *stream, void *userdata);
-    static void PAStreamStartSuccessCb(pa_stream *stream, int32_t success, void *userdata);
-    static void PAStreamPauseSuccessCb(pa_stream *stream, int32_t success, void *userdata);
-    static void PAStreamFlushSuccessCb(pa_stream *stream, int32_t success, void *userdata);
-    static void PAStreamDrainSuccessCb(pa_stream *stream, int32_t success, void *userdata);
-    static void PAStreamDrainInStopCb(pa_stream *stream, int32_t success, void *userdata);
-    static void PAStreamAsyncStopSuccessCb(pa_stream *stream, int32_t success, void *userdata);
-    static void PAStreamUnderFlowCountAddCb(pa_stream *stream, void *userdata);
-    static void PAStreamUpdateTimingInfoSuccessCb(pa_stream *stream, int32_t success, void *userdata);
+    static void PAStreamWriteCb(pa_stream* stream, size_t length, void* userdata);
+    static void PAStreamMovedCb(pa_stream* stream, void* userdata);
+    static void PAStreamUnderFlowCb(pa_stream* stream, void* userdata);
+    static void PAStreamSetStartedCb(pa_stream* stream, void* userdata);
+    static void PAStreamStartSuccessCb(pa_stream* stream, int32_t success, void* userdata);
+    static void PAStreamPauseSuccessCb(pa_stream* stream, int32_t success, void* userdata);
+    static void PAStreamFlushSuccessCb(pa_stream* stream, int32_t success, void* userdata);
+    static void PAStreamDrainSuccessCb(pa_stream* stream, int32_t success, void* userdata);
+    static void PAStreamDrainInStopCb(pa_stream* stream, int32_t success, void* userdata);
+    static void PAStreamAsyncStopSuccessCb(pa_stream* stream, int32_t success, void* userdata);
+    static void PAStreamUnderFlowCountAddCb(pa_stream* stream, void* userdata);
+    static void PAStreamUpdateTimingInfoSuccessCb(pa_stream* stream, int32_t success, void* userdata);
 
     const std::string GetEffectModeName(int32_t effectMode);
     // offload
@@ -98,7 +98,7 @@ private:
 
     uint32_t streamIndex_ = static_cast<uint32_t>(-1); // invalid index
 
-    pa_stream *paStream_ = nullptr;
+    pa_stream* paStream_ = nullptr;
     uint32_t sinkInputIndex_ = 0;
     AudioProcessConfig processConfig_;
     std::weak_ptr<IStatusCallback> statusCallback_;
@@ -109,7 +109,7 @@ private:
     State state_ = INVALID;
     uint32_t underFlowCount_ = 0;
     bool isDrain_ = false;
-    pa_threaded_mainloop *mainloop_;
+    pa_threaded_mainloop* mainloop_;
 
     size_t byteSizePerFrame_ = 0;
     size_t spanSizeInFrame_ = 0;

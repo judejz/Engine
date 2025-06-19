@@ -40,7 +40,7 @@ public:
 };
 
 template<class T>
-size_t GetObject(T &object, const uint8_t *data, size_t size)
+size_t GetObject(T& object, const uint8_t* data, size_t size)
 {
     size_t bodySize = sizeof(object);
     if (bodySize > size) {
@@ -73,14 +73,12 @@ void SubscribeKeyEventFuzzTest(const uint8_t* data, size_t size)
     int32_t finalKey;
     startPos += GetObject<int32_t>(finalKey, data + startPos, size - startPos);
     keyOption->SetFinalKey(finalKey);
-    auto fun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Subscribe keyevent success");
-    };
+    auto fun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Subscribe keyevent success"); };
     int32_t subscribeId = InputManager::GetInstance()->SubscribeKeyEvent(keyOption, fun);
     InputManager::GetInstance()->UnsubscribeKeyEvent(subscribeId);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -89,4 +87,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::MMI::SubscribeKeyEventFuzzTest(data, size);
     return 0;
 }
-

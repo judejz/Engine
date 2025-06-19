@@ -24,324 +24,324 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    const string STORE_ID = STORE_ID_LOCAL;
+string g_testDir;
+const string STORE_ID = STORE_ID_LOCAL;
 
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    // define the g_kvDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatusForQuery = INVALID_ARGS;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
+// define the g_kvDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatusForQuery = INVALID_ARGS;
 
 #ifndef OMIT_MULTI_VER
-    const bool LOCAL_ONLY = true;
-    KvStoreDelegate *g_kvDelegatePtrForQuery = nullptr;
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallbackForQuery = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatusForQuery), std::ref(g_kvDelegatePtrForQuery));
+const bool LOCAL_ONLY = true;
+KvStoreDelegate* g_kvDelegatePtrForQuery = nullptr;
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallbackForQuery = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatusForQuery), std::ref(g_kvDelegatePtrForQuery));
 
-    // define the g_kvDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreDelegate *g_kvDelegatePtr = nullptr;
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+// define the g_kvDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreDelegate* g_kvDelegatePtr = nullptr;
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
 
-    // define the g_snapshotDelegateCallback, used to get some information when open a kv snapshot.
-    DBStatus g_snapshotDelegateStatus = INVALID_ARGS;
-    KvStoreSnapshotDelegate *g_snapshotDelegatePtr = nullptr;
-    // the type of g_snapshotDelegateCallback is function<void(DBStatus, KvStoreSnapshotDelegate*)>
-    auto g_snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_snapshotDelegateStatus), std::ref(g_snapshotDelegatePtr));
+// define the g_snapshotDelegateCallback, used to get some information when open a kv snapshot.
+DBStatus g_snapshotDelegateStatus = INVALID_ARGS;
+KvStoreSnapshotDelegate* g_snapshotDelegatePtr = nullptr;
+// the type of g_snapshotDelegateCallback is function<void(DBStatus, KvStoreSnapshotDelegate*)>
+auto g_snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_snapshotDelegateStatus), std::ref(g_snapshotDelegatePtr));
 #endif // OMIT_MULTI_VER
 
-    KvStoreNbDelegate *g_kvNbDelegatePtrForQuery = nullptr;
-    auto g_kvNbDelegateCallbackForQuery = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatusForQuery), std::ref(g_kvNbDelegatePtrForQuery));
+KvStoreNbDelegate* g_kvNbDelegatePtrForQuery = nullptr;
+auto g_kvNbDelegateCallbackForQuery = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatusForQuery), std::ref(g_kvNbDelegatePtrForQuery));
 
-    // define the g_valueCallback, used to query a value object data from the kvdb.
-    DBStatus g_valueStatus = INVALID_ARGS;
-    Value g_value;
-    // the type of g_valueCallback is function<void(DBStatus, Value)>
-    auto g_valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_valueStatus), std::ref(g_value));
+// define the g_valueCallback, used to query a value object data from the kvdb.
+DBStatus g_valueStatus = INVALID_ARGS;
+Value g_value;
+// the type of g_valueCallback is function<void(DBStatus, Value)>
+auto g_valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+    std::ref(g_valueStatus), std::ref(g_value));
 
-    // define the g_entryVectorCallback, used to query a vector<Entry> object data from the kvdb.
-    DBStatus g_entryVectorStatus = INVALID_ARGS;
-    unsigned long g_matchSize = 0;
-    std::vector<Entry> g_entriesVector;
-    // the type of g_entryVectorCallback is function<void(DBStatus, vector<Entry>)>
-    auto g_entryVectorCallback = bind(&DistributedDBToolsUnitTest::EntryVectorCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_entryVectorStatus), std::ref(g_matchSize), std::ref(g_entriesVector));
+// define the g_entryVectorCallback, used to query a vector<Entry> object data from the kvdb.
+DBStatus g_entryVectorStatus = INVALID_ARGS;
+unsigned long g_matchSize = 0;
+std::vector<Entry> g_entriesVector;
+// the type of g_entryVectorCallback is function<void(DBStatus, vector<Entry>)>
+auto g_entryVectorCallback = bind(&DistributedDBToolsUnitTest::EntryVectorCallback, placeholders::_1, placeholders::_2,
+    std::ref(g_entryVectorStatus), std::ref(g_matchSize), std::ref(g_entriesVector));
 
-    const string SCHEMA_STRING = "{\"SCHEMA_VERSION\":\"1.0\","
-                                    "\"SCHEMA_MODE\":\"STRICT\","
-                                    "\"SCHEMA_DEFINE\":{"
-                                        "\"field_name1\":\"BOOL\","
-                                        "\"field_name2\":\"BOOL\","
-                                        "\"field_name3\":\"INTEGER, NOT NULL\","
-                                        "\"field_name4\":\"LONG, DEFAULT 100\","
-                                        "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
-                                        "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
-                                        "\"field_name7\":\"LONG, DEFAULT 100\","
-                                        "\"field_name8\":\"LONG, DEFAULT 100\","
-                                        "\"field_name9\":\"LONG, DEFAULT 100\","
-                                        "\"field_name10\":\"LONG, DEFAULT 100\""
-                                    "},"
-                                    "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
+const string SCHEMA_STRING = "{\"SCHEMA_VERSION\":\"1.0\","
+                             "\"SCHEMA_MODE\":\"STRICT\","
+                             "\"SCHEMA_DEFINE\":{"
+                             "\"field_name1\":\"BOOL\","
+                             "\"field_name2\":\"BOOL\","
+                             "\"field_name3\":\"INTEGER, NOT NULL\","
+                             "\"field_name4\":\"LONG, DEFAULT 100\","
+                             "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
+                             "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
+                             "\"field_name7\":\"LONG, DEFAULT 100\","
+                             "\"field_name8\":\"LONG, DEFAULT 100\","
+                             "\"field_name9\":\"LONG, DEFAULT 100\","
+                             "\"field_name10\":\"LONG, DEFAULT 100\""
+                             "},"
+                             "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
 #ifndef OMIT_MULTI_VER
-    void GetSnapshotUnitTest()
-    {
-        g_kvDelegatePtr->GetKvStoreSnapshot(nullptr, g_snapshotDelegateCallback);
-        EXPECT_TRUE(g_snapshotDelegateStatus == OK);
-        ASSERT_TRUE(g_snapshotDelegatePtr != nullptr);
-    }
+void GetSnapshotUnitTest()
+{
+    g_kvDelegatePtr->GetKvStoreSnapshot(nullptr, g_snapshotDelegateCallback);
+    EXPECT_TRUE(g_snapshotDelegateStatus == OK);
+    ASSERT_TRUE(g_snapshotDelegatePtr != nullptr);
+}
 
-    void TestSnapshotCreateAndRelease()
-    {
-        DBStatus status;
-        KvStoreSnapshotDelegate *snapshot = nullptr;
-        KvStoreObserver *observer = nullptr;
-        auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-            placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshot));
+void TestSnapshotCreateAndRelease()
+{
+    DBStatus status;
+    KvStoreSnapshotDelegate* snapshot = nullptr;
+    KvStoreObserver* observer = nullptr;
+    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshot));
 
-        /**
-        * @tc.steps: step1. Obtain the snapshot object snapshot through
-        *  the GetKvStoreSnapshot interface of the delegate.
-        * @tc.expected: step1. Returns a non-empty snapshot.
-        */
-        g_kvDelegatePtr->GetKvStoreSnapshot(observer, snapshotDelegateCallback);
+    /**
+     * @tc.steps: step1. Obtain the snapshot object snapshot through
+     *  the GetKvStoreSnapshot interface of the delegate.
+     * @tc.expected: step1. Returns a non-empty snapshot.
+     */
+    g_kvDelegatePtr->GetKvStoreSnapshot(observer, snapshotDelegateCallback);
 
-        EXPECT_TRUE(status == OK);
-        EXPECT_NE(snapshot, nullptr);
+    EXPECT_TRUE(status == OK);
+    EXPECT_NE(snapshot, nullptr);
 
-        /**
-        * @tc.steps: step2. Release the obtained snapshot through
-        *  the ReleaseKvStoreSnapshot interface of the delegate.
-        * @tc.expected: step2. Release successfully.
-        */
-        EXPECT_EQ(g_kvDelegatePtr->ReleaseKvStoreSnapshot(snapshot), OK);
-    }
+    /**
+     * @tc.steps: step2. Release the obtained snapshot through
+     *  the ReleaseKvStoreSnapshot interface of the delegate.
+     * @tc.expected: step2. Release successfully.
+     */
+    EXPECT_EQ(g_kvDelegatePtr->ReleaseKvStoreSnapshot(snapshot), OK);
+}
 #endif // OMIT_MULTI_VER
 #ifndef OMIT_JSON
-    const int CIRCLE_COUNT = 3;
-    void PutValidEntries1()
-    {
-        std::string validData = "{\"field_name1\":true,";
-        validData += "\"field_name2\":true,";
-        validData += "\"field_name3\":10,";
-        validData += "\"field_name4\":20,";
-        validData += "\"field_name5\":3.14,";
-        validData += "\"field_name6\":\"3.1415\",";
-        validData += "\"field_name7\":100,";
-        validData += "\"field_name8\":100,";
-        validData += "\"field_name9\":100,";
-        validData += "\"field_name10\":100}";
+const int CIRCLE_COUNT = 3;
+void PutValidEntries1()
+{
+    std::string validData = "{\"field_name1\":true,";
+    validData += "\"field_name2\":true,";
+    validData += "\"field_name3\":10,";
+    validData += "\"field_name4\":20,";
+    validData += "\"field_name5\":3.14,";
+    validData += "\"field_name6\":\"3.1415\",";
+    validData += "\"field_name7\":100,";
+    validData += "\"field_name8\":100,";
+    validData += "\"field_name9\":100,";
+    validData += "\"field_name10\":100}";
 
-        Value value(validData.begin(), validData.end());
-        Key key;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
-    }
-    void PutValidEntries2()
-    {
-        std::string validData = "{\"field_name1\":true,"
-                                "\"field_name2\":false,"
-                                "\"field_name3\":10,"
-                                "\"field_name4\":20,"
-                                "\"field_name5\":3.14,"
-                                "\"field_name6\":\"3.1415\","
-                                "\"field_name7\":100,"
-                                "\"field_name8\":100,"
-                                "\"field_name9\":100,"
-                                "\"field_name10\":100}";
-        Value value(validData.begin(), validData.end());
-        Key key;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
-    }
-    void PutValidEntries3()
-    {
-        std::string validData = "{\"field_name1\":true,"
-                                "\"field_name2\":true,"
-                                "\"field_name3\":20,"
-                                "\"field_name4\":20,"
-                                "\"field_name5\":3.14,"
-                                "\"field_name6\":\"3.1415\","
-                                "\"field_name7\":100,"
-                                "\"field_name8\":100,"
-                                "\"field_name9\":100,"
-                                "\"field_name10\":100}";
-        Value value(validData.begin(), validData.end());
-        Key key;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
-    }
-    void PutValidEntries4()
-    {
-        std::string validData = "{\"field_name1\":true,"
-                                "\"field_name2\":true,"
-                                "\"field_name3\":20,"
-                                "\"field_name4\":2,"
-                                "\"field_name5\":3.14,"
-                                "\"field_name6\":\"3.1415\","
-                                "\"field_name7\":100,"
-                                "\"field_name8\":100,"
-                                "\"field_name9\":100,"
-                                "\"field_name10\":100}";
-        Value value(validData.begin(), validData.end());
-        Key key;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
-    }
-    void PutValidEntries5()
-    {
-        std::string validData = "{\"field_name1\":true,"
-                                "\"field_name2\":true,"
-                                "\"field_name3\":20,"
-                                "\"field_name4\":2,"
-                                "\"field_name5\":3.15,"
-                                "\"field_name6\":\"3.1415\","
-                                "\"field_name7\":1001,"
-                                "\"field_name8\":100,"
-                                "\"field_name9\":100,"
-                                "\"field_name10\":100}";
-        Value value(validData.begin(), validData.end());
-        Key key;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
-    }
-    void PutValidEntries6()
-    {
-        std::string validData = "{\"field_name1\":true,"
-                                "\"field_name2\":true,"
-                                "\"field_name3\":20,"
-                                "\"field_name4\":2,"
-                                "\"field_name5\":3.15,"
-                                "\"field_name6\":\"4.141\","
-                                "\"field_name7\":1002,"
-                                "\"field_name8\":100,"
-                                "\"field_name9\":100,"
-                                "\"field_name10\":100}";
-        Value value(validData.begin(), validData.end());
-        Key key;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
-    }
-    void PutValidEntries7()
-    {
-        std::string validData = "{\"field_name1\":true,"
-                                "\"field_name2\":true,"
-                                "\"field_name3\":20,"
-                                "\"field_name4\":2,"
-                                "\"field_name5\":3.15,"
-                                "\"field_name6\":\"4.141\","
-                                "\"field_name7\":100,"
-                                "\"field_name8\":200,"
-                                "\"field_name9\":100,"
-                                "\"field_name10\":100}";
-        Value value(validData.begin(), validData.end());
-        Key key;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
-    }
-    void PutValidEntries8()
-    {
-        std::string validData = "{\"field_name1\":true,"
-                                "\"field_name2\":true,"
-                                "\"field_name3\":20,"
-                                "\"field_name4\":2,"
-                                "\"field_name5\":3.15,"
-                                "\"field_name6\":\"4.141\","
-                                "\"field_name7\":1009,"
-                                "\"field_name8\":200,"
-                                "\"field_name9\":100,"
-                                "\"field_name10\":500}";
-        Value value(validData.begin(), validData.end());
-        Key key;
-        DistributedDBToolsUnitTest::GetRandomKeyValue(key);
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
-    }
-
-    void PutValidEntries()
-    {
-        for (int i = 0; i < CIRCLE_COUNT; i++) {
-            PutValidEntries1();
-            PutValidEntries2();
-            PutValidEntries3();
-            PutValidEntries4();
-            PutValidEntries5();
-            PutValidEntries6();
-            PutValidEntries7();
-            PutValidEntries8();
-        }
-    }
-
-    const std::string SCHEMA_DEFINE2 = "{\"SCHEMA_VERSION\":\"1.0\","
-                                "\"SCHEMA_MODE\":\"STRICT\","
-                                "\"SCHEMA_DEFINE\":{"
-                                    "\"field_name1\":\"INTEGER\","
-                                    "\"field_name2\":\"DOUBLE\""
-                                "},"
-                                "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
-
-    void PresetDataForPreifxAndOrderBy001()
-    {
-        std::string validData = "{\"field_name1\":1, \"field_name2\":1}";
-        Value value(validData.begin(), validData.end());
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_1, value), OK);
-        validData = "{\"field_name1\":1, \"field_name2\":2}";
-        Value value2(validData.begin(), validData.end());
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_2, value2), OK);
-        validData = "{\"field_name1\":2, \"field_name2\":3}";
-        Value value3(validData.begin(), validData.end());
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_3, value3), OK);
-        validData = "{\"field_name1\":2, \"field_name2\":4}";
-        Value value4(validData.begin(), validData.end());
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_4, value4), OK);
-        validData = "{\"field_name1\":3, \"field_name2\":5}";
-        Value value5(validData.begin(), validData.end());
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_5, value5), OK);
-    }
-
-    vector<Entry> PreDataForQueryByPreFixKey()
-    {
-        vector<Entry> res;
-        for (int i = 0; i < 5; i++) { // rand num 5 for test
-            Key key = DistributedDBToolsUnitTest::GetRandPrefixKey({'a', 'b'}, 1024); // rand num 1024 for test
-            std::string validData = "{\"field_name1\":null, \"field_name2\":" + std::to_string(rand()) + "}";
-            Value value(validData.begin(), validData.end());
-            res.push_back({key, value});
-        }
-
-        for (int i = 0; i < 5; i++) { // rand num 5 for test
-            Key key = DistributedDBToolsUnitTest::GetRandPrefixKey({'a', 'c'}, 1024); // rand num 1024 for test
-            std::string validData = "{\"field_name1\":null, \"field_name2\":" + std::to_string(rand()) + "}";
-            Value value(validData.begin(), validData.end());
-            res.push_back({key, value});
-        }
-        return res;
-    }
-
-    static void PreDataForGroupTest()
-    {
-        std::string validData = "{\"field_name1\":1, \"field_name2\":1}";
-        Value value(validData.begin(), validData.end());
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_1, value), OK);
-        validData = "{\"field_name1\":2, \"field_name2\":2}";
-        Value value2(validData.begin(), validData.end());
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_2, value2), OK);
-        validData = "{\"field_name1\":3, \"field_name2\":3}";
-        Value value3(validData.begin(), validData.end());
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_3, value3), OK);
-        validData = "{\"field_name1\":4, \"field_name2\":4}";
-        Value value4(validData.begin(), validData.end());
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_4, value4), OK);
-        validData = "{\"field_name1\":5, \"field_name2\":5}";
-        Value value5(validData.begin(), validData.end());
-        EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_5, value5), OK);
-    }
-#endif
+    Value value(validData.begin(), validData.end());
+    Key key;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
 }
+void PutValidEntries2()
+{
+    std::string validData = "{\"field_name1\":true,"
+                            "\"field_name2\":false,"
+                            "\"field_name3\":10,"
+                            "\"field_name4\":20,"
+                            "\"field_name5\":3.14,"
+                            "\"field_name6\":\"3.1415\","
+                            "\"field_name7\":100,"
+                            "\"field_name8\":100,"
+                            "\"field_name9\":100,"
+                            "\"field_name10\":100}";
+    Value value(validData.begin(), validData.end());
+    Key key;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
+}
+void PutValidEntries3()
+{
+    std::string validData = "{\"field_name1\":true,"
+                            "\"field_name2\":true,"
+                            "\"field_name3\":20,"
+                            "\"field_name4\":20,"
+                            "\"field_name5\":3.14,"
+                            "\"field_name6\":\"3.1415\","
+                            "\"field_name7\":100,"
+                            "\"field_name8\":100,"
+                            "\"field_name9\":100,"
+                            "\"field_name10\":100}";
+    Value value(validData.begin(), validData.end());
+    Key key;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
+}
+void PutValidEntries4()
+{
+    std::string validData = "{\"field_name1\":true,"
+                            "\"field_name2\":true,"
+                            "\"field_name3\":20,"
+                            "\"field_name4\":2,"
+                            "\"field_name5\":3.14,"
+                            "\"field_name6\":\"3.1415\","
+                            "\"field_name7\":100,"
+                            "\"field_name8\":100,"
+                            "\"field_name9\":100,"
+                            "\"field_name10\":100}";
+    Value value(validData.begin(), validData.end());
+    Key key;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
+}
+void PutValidEntries5()
+{
+    std::string validData = "{\"field_name1\":true,"
+                            "\"field_name2\":true,"
+                            "\"field_name3\":20,"
+                            "\"field_name4\":2,"
+                            "\"field_name5\":3.15,"
+                            "\"field_name6\":\"3.1415\","
+                            "\"field_name7\":1001,"
+                            "\"field_name8\":100,"
+                            "\"field_name9\":100,"
+                            "\"field_name10\":100}";
+    Value value(validData.begin(), validData.end());
+    Key key;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
+}
+void PutValidEntries6()
+{
+    std::string validData = "{\"field_name1\":true,"
+                            "\"field_name2\":true,"
+                            "\"field_name3\":20,"
+                            "\"field_name4\":2,"
+                            "\"field_name5\":3.15,"
+                            "\"field_name6\":\"4.141\","
+                            "\"field_name7\":1002,"
+                            "\"field_name8\":100,"
+                            "\"field_name9\":100,"
+                            "\"field_name10\":100}";
+    Value value(validData.begin(), validData.end());
+    Key key;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
+}
+void PutValidEntries7()
+{
+    std::string validData = "{\"field_name1\":true,"
+                            "\"field_name2\":true,"
+                            "\"field_name3\":20,"
+                            "\"field_name4\":2,"
+                            "\"field_name5\":3.15,"
+                            "\"field_name6\":\"4.141\","
+                            "\"field_name7\":100,"
+                            "\"field_name8\":200,"
+                            "\"field_name9\":100,"
+                            "\"field_name10\":100}";
+    Value value(validData.begin(), validData.end());
+    Key key;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
+}
+void PutValidEntries8()
+{
+    std::string validData = "{\"field_name1\":true,"
+                            "\"field_name2\":true,"
+                            "\"field_name3\":20,"
+                            "\"field_name4\":2,"
+                            "\"field_name5\":3.15,"
+                            "\"field_name6\":\"4.141\","
+                            "\"field_name7\":1009,"
+                            "\"field_name8\":200,"
+                            "\"field_name9\":100,"
+                            "\"field_name10\":500}";
+    Value value(validData.begin(), validData.end());
+    Key key;
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key);
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(key, value), OK);
+}
+
+void PutValidEntries()
+{
+    for (int i = 0; i < CIRCLE_COUNT; i++) {
+        PutValidEntries1();
+        PutValidEntries2();
+        PutValidEntries3();
+        PutValidEntries4();
+        PutValidEntries5();
+        PutValidEntries6();
+        PutValidEntries7();
+        PutValidEntries8();
+    }
+}
+
+const std::string SCHEMA_DEFINE2 = "{\"SCHEMA_VERSION\":\"1.0\","
+                                   "\"SCHEMA_MODE\":\"STRICT\","
+                                   "\"SCHEMA_DEFINE\":{"
+                                   "\"field_name1\":\"INTEGER\","
+                                   "\"field_name2\":\"DOUBLE\""
+                                   "},"
+                                   "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
+
+void PresetDataForPreifxAndOrderBy001()
+{
+    std::string validData = "{\"field_name1\":1, \"field_name2\":1}";
+    Value value(validData.begin(), validData.end());
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_1, value), OK);
+    validData = "{\"field_name1\":1, \"field_name2\":2}";
+    Value value2(validData.begin(), validData.end());
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_2, value2), OK);
+    validData = "{\"field_name1\":2, \"field_name2\":3}";
+    Value value3(validData.begin(), validData.end());
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_3, value3), OK);
+    validData = "{\"field_name1\":2, \"field_name2\":4}";
+    Value value4(validData.begin(), validData.end());
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_4, value4), OK);
+    validData = "{\"field_name1\":3, \"field_name2\":5}";
+    Value value5(validData.begin(), validData.end());
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_5, value5), OK);
+}
+
+vector<Entry> PreDataForQueryByPreFixKey()
+{
+    vector<Entry> res;
+    for (int i = 0; i < 5; i++) {                                                   // rand num 5 for test
+        Key key = DistributedDBToolsUnitTest::GetRandPrefixKey({ 'a', 'b' }, 1024); // rand num 1024 for test
+        std::string validData = "{\"field_name1\":null, \"field_name2\":" + std::to_string(rand()) + "}";
+        Value value(validData.begin(), validData.end());
+        res.push_back({ key, value });
+    }
+
+    for (int i = 0; i < 5; i++) {                                                   // rand num 5 for test
+        Key key = DistributedDBToolsUnitTest::GetRandPrefixKey({ 'a', 'c' }, 1024); // rand num 1024 for test
+        std::string validData = "{\"field_name1\":null, \"field_name2\":" + std::to_string(rand()) + "}";
+        Value value(validData.begin(), validData.end());
+        res.push_back({ key, value });
+    }
+    return res;
+}
+
+static void PreDataForGroupTest()
+{
+    std::string validData = "{\"field_name1\":1, \"field_name2\":1}";
+    Value value(validData.begin(), validData.end());
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_1, value), OK);
+    validData = "{\"field_name1\":2, \"field_name2\":2}";
+    Value value2(validData.begin(), validData.end());
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_2, value2), OK);
+    validData = "{\"field_name1\":3, \"field_name2\":3}";
+    Value value3(validData.begin(), validData.end());
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_3, value3), OK);
+    validData = "{\"field_name1\":4, \"field_name2\":4}";
+    Value value4(validData.begin(), validData.end());
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_4, value4), OK);
+    validData = "{\"field_name1\":5, \"field_name2\":5}";
+    Value value5(validData.begin(), validData.end());
+    EXPECT_EQ(g_kvNbDelegatePtrForQuery->Put(KEY_5, value5), OK);
+}
+#endif
+} // namespace
 
 class DistributedDBInterfacesDataOperationTest : public testing::Test {
 public:
@@ -380,7 +380,7 @@ void DistributedDBInterfacesDataOperationTest::SetUp(void)
      */
 #ifndef OMIT_MULTI_VER
     CipherPassword passwd;
-    KvStoreDelegate::Option option = {true, LOCAL_ONLY, false, CipherType::DEFAULT, passwd};
+    KvStoreDelegate::Option option = { true, LOCAL_ONLY, false, CipherType::DEFAULT, passwd };
     g_mgr.GetKvStore(STORE_ID, option, g_kvDelegateCallback);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
@@ -404,12 +404,12 @@ void DistributedDBInterfacesDataOperationTest::TearDown(void)
 
 #ifndef OMIT_MULTI_VER
 /**
-  * @tc.name: Put001
-  * @tc.desc: Put a data(non-empty key, non-empty value) into an exist distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTM AR000CQS3Q
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Put001
+ * @tc.desc: Put a data(non-empty key, non-empty value) into an exist distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTM AR000CQS3Q
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, Put001, TestSize.Level1)
 {
     /**
@@ -432,12 +432,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, Put001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: Put002
-  * @tc.desc: Put a data(empty key) into an exist distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Put002
+ * @tc.desc: Put a data(empty key) into an exist distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, Put002, TestSize.Level1)
 {
     /**
@@ -451,12 +451,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, Put002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: Put003
-  * @tc.desc: Put a data(non-empty key, empty value) into an exist distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTM AR000CQS3Q
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Put003
+ * @tc.desc: Put a data(non-empty key, empty value) into an exist distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTM AR000CQS3Q
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, Put003, TestSize.Level1)
 {
     /**
@@ -471,12 +471,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, Put003, TestSize.Level1)
 }
 
 /**
-  * @tc.name: Put004
-  * @tc.desc: Put data into the local database
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDVD AR000CQS3Q
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Put004
+ * @tc.desc: Put data into the local database
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDVD AR000CQS3Q
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, Put004, TestSize.Level1)
 {
     /**
@@ -534,12 +534,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, Put004, TestSize.Level1)
 }
 
 /**
-  * @tc.name: Clear001
-  * @tc.desc: Clear the data from an exist distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Clear001
+ * @tc.desc: Clear the data from an exist distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, Clear001, TestSize.Level1)
 {
     /**
@@ -567,12 +567,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, Clear001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: PutBatch001
-  * @tc.desc: Putbatch data into the local database
-  * @tc.type: FUNC
-  * @tc.require: AR000BVDFE AR000CQDVC
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: PutBatch001
+ * @tc.desc: Putbatch data into the local database
+ * @tc.type: FUNC
+ * @tc.require: AR000BVDFE AR000CQDVC
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, PutBatch001, TestSize.Level1)
 {
     /**
@@ -610,12 +610,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, PutBatch001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: PutBatch002
-  * @tc.desc: PutBatch modified data into the local database
-  * @tc.type: FUNC
-  * @tc.require: AR000BVDFE AR000CQDVC
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: PutBatch002
+ * @tc.desc: PutBatch modified data into the local database
+ * @tc.type: FUNC
+ * @tc.require: AR000BVDFE AR000CQDVC
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, PutBatch002, TestSize.Level1)
 {
     /**
@@ -652,12 +652,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, PutBatch002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: Delete001
-  * @tc.desc: Delete existed data from the local database
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Delete001
+ * @tc.desc: Delete existed data from the local database
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, Delete001, TestSize.Level1)
 {
     /**
@@ -683,12 +683,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, Delete001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: Delete002
-  * @tc.desc: Delete non-existed data from the local database
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Delete002
+ * @tc.desc: Delete non-existed data from the local database
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, Delete002, TestSize.Level1)
 {
     /**
@@ -706,12 +706,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, Delete002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DeleteBatch001
-  * @tc.desc: Delete the existed batch data from the local database
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: DeleteBatch001
+ * @tc.desc: Delete the existed batch data from the local database
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, DeleteBatch001, TestSize.Level1)
 {
     /**
@@ -749,12 +749,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, DeleteBatch001, TestSize.Leve
 }
 
 /**
-  * @tc.name: DeleteBatch002
-  * @tc.desc: Delete the non-existed batch data from the local database
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: DeleteBatch002
+ * @tc.desc: Delete the non-existed batch data from the local database
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, DeleteBatch002, TestSize.Level1)
 {
     /**
@@ -775,12 +775,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, DeleteBatch002, TestSize.Leve
 }
 
 /**
-  * @tc.name: GetEntries001
-  * @tc.desc: Get the batch data from the non-empty database by the prefix key.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TUQ AR000CQDV3
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: GetEntries001
+ * @tc.desc: Get the batch data from the non-empty database by the prefix key.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TUQ AR000CQDV3
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntries001, TestSize.Level1)
 {
     /**
@@ -814,12 +814,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntries001, TestSize.Level
 }
 
 /**
-  * @tc.name: GetEntries002
-  * @tc.desc: Get all the data(empty prefixkey) from the empty database.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TUQ AR000CQDV3
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: GetEntries002
+ * @tc.desc: Get all the data(empty prefixkey) from the empty database.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TUQ AR000CQDV3
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntries002, TestSize.Level1)
 {
     /**
@@ -839,12 +839,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntries002, TestSize.Level
 }
 
 /**
-  * @tc.name: GetEntries003
-  * @tc.desc: Get all the data(empty prefixkey) from the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TUQ AR000CQDV3
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: GetEntries003
+ * @tc.desc: Get all the data(empty prefixkey) from the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TUQ AR000CQDV3
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntries003, TestSize.Level1)
 {
     /**
@@ -875,12 +875,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntries003, TestSize.Level
 }
 
 /**
-  * @tc.name: GetSnapshot001
-  * @tc.desc: Get observer is empty, whether you get the snapshot.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNF AR000CQDTI
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSnapshot001
+ * @tc.desc: Get observer is empty, whether you get the snapshot.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNF AR000CQDTI
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, GetSnapshot001, TestSize.Level1)
 {
     /**
@@ -892,12 +892,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetSnapshot001, TestSize.Leve
 }
 
 /**
-  * @tc.name: GetSnapshot002
-  * @tc.desc: Get observer is not empty, whether you get the snapshot.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNF AR000CQDTI
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSnapshot002
+ * @tc.desc: Get observer is not empty, whether you get the snapshot.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNF AR000CQDTI
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, GetSnapshot002, TestSize.Level1)
 {
     /**
@@ -906,11 +906,11 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetSnapshot002, TestSize.Leve
      * @tc.expected: step1. The obtained snapshot is not empty.
      */
     DBStatus status;
-    KvStoreSnapshotDelegate *snapshot = nullptr;
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreSnapshotDelegate* snapshot = nullptr;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_NE(observer, nullptr);
-    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(snapshot));
+    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(snapshot));
     g_kvDelegatePtr->GetKvStoreSnapshot(observer, snapshotDelegateCallback);
 
     EXPECT_TRUE(status == OK);
@@ -926,12 +926,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetSnapshot002, TestSize.Leve
 }
 
 /**
-  * @tc.name: ReleaseSnapshot001
-  * @tc.desc: To test the function of releasing an empty snapshot.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNF AR000CQDTI
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: ReleaseSnapshot001
+ * @tc.desc: To test the function of releasing an empty snapshot.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNF AR000CQDTI
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, ReleaseSnapshot001, TestSize.Level1)
 {
     /**
@@ -939,29 +939,29 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, ReleaseSnapshot001, TestSize.
      *  the ReleaseKvStoreSnapshot interface of the delegate.
      * @tc.expected: step1. Return ERROR.
      */
-    KvStoreSnapshotDelegate *snapshot = nullptr;
+    KvStoreSnapshotDelegate* snapshot = nullptr;
     EXPECT_EQ(g_kvDelegatePtr->ReleaseKvStoreSnapshot(snapshot), DB_ERROR);
 }
 
 /**
-  * @tc.name: ReleaseSnapshot002
-  * @tc.desc: Release the obtained snapshot object that is not empty.
-  * @tc.type: FUNC
-  * @tc.require: AR000BVRNF AR000CQDTI
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: ReleaseSnapshot002
+ * @tc.desc: Release the obtained snapshot object that is not empty.
+ * @tc.type: FUNC
+ * @tc.require: AR000BVRNF AR000CQDTI
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, ReleaseSnapshot002, TestSize.Level1)
 {
     TestSnapshotCreateAndRelease();
 }
 
 /**
-  * @tc.name: SetConflictResolutionPolicySuccessTest001
-  * @tc.desc: Verify SetConflictResolutionPolicy() return OK with valid input.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQE12
-  * @tc.author: wumin
-  */
+ * @tc.name: SetConflictResolutionPolicySuccessTest001
+ * @tc.desc: Verify SetConflictResolutionPolicy() return OK with valid input.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQE12
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, SetConflictResolutionPolicySuccessTest001, TestSize.Level1)
 {
     /**
@@ -978,12 +978,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, SetConflictResolutionPolicySu
 }
 
 /**
-  * @tc.name: SetConflictResolutionPolicyFailedTest001
-  * @tc.desc: Verify SetConflictResolutionPolicy() return INVALID_ARGS with invalid input.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQE12
-  * @tc.author: wumin
-  */
+ * @tc.name: SetConflictResolutionPolicyFailedTest001
+ * @tc.desc: Verify SetConflictResolutionPolicy() return INVALID_ARGS with invalid input.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQE12
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, SetConflictResolutionPolicyFailedTest001, TestSize.Level1)
 {
     /**
@@ -1001,19 +1001,19 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, SetConflictResolutionPolicyFa
 #endif // OMIT_MULTI_VER
 #ifndef OMIT_JSON
 /**
-  * @tc.name: GetEntriesWithQuery001
-  * @tc.desc: check query_format.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K7
-  * @tc.author: weifeng
-  */
+ * @tc.name: GetEntriesWithQuery001
+ * @tc.desc: check query_format.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K7
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. get a non-schema store, Getentries with query
      * @tc.expected: step1. get store ok, Getentries return OK
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("GetEntriesWithQuery001_001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
     EXPECT_TRUE(g_kvDelegateStatusForQuery == OK);
@@ -1093,15 +1093,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery001, TestS
 }
 
 /**
-  * @tc.name: GetEntriesWithQuery002
-  * @tc.desc: GetEntries(const Query &query, std::vector<Entry> &entries) interface test.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K7
-  * @tc.author: weifeng
-  */
+ * @tc.name: GetEntriesWithQuery002
+ * @tc.desc: GetEntries(const Query &query, std::vector<Entry> &entries) interface test.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K7
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery002, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_STRING;
     g_mgr.GetKvStore("GetEntriesWithQuery002_002", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1120,10 +1120,21 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery002, TestS
      * @tc.steps: step2. Getentries by query, query is full-set;
      * @tc.expected: step2. Getentries return OK, ;
      */
-    std::vector<int> inCondition = {1, 10, 100, 200};
-    Query fullQuery = Query::Select().EqualTo("$.field_name1", true).And().NotEqualTo("$.field_name2", false).
-        And().GreaterThanOrEqualTo("$.field_name3", 10).And().LessThan("$.field_name4", 10).And().
-        Like("$.field_name6", "4%").And().In("$.field_name7", inCondition).OrderBy("$.field_name9").Limit(20);
+    std::vector<int> inCondition = { 1, 10, 100, 200 };
+    Query fullQuery = Query::Select()
+                          .EqualTo("$.field_name1", true)
+                          .And()
+                          .NotEqualTo("$.field_name2", false)
+                          .And()
+                          .GreaterThanOrEqualTo("$.field_name3", 10)
+                          .And()
+                          .LessThan("$.field_name4", 10)
+                          .And()
+                          .Like("$.field_name6", "4%")
+                          .And()
+                          .In("$.field_name7", inCondition)
+                          .OrderBy("$.field_name9")
+                          .Limit(20);
     ret = g_kvNbDelegatePtrForQuery->GetEntries(fullQuery, entries);
     EXPECT_EQ(ret, OK);
     EXPECT_EQ(entries.size(), 3ul);
@@ -1139,15 +1150,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery002, TestS
 }
 
 /**
-  * @tc.name: GetEntriesWithQuery003
-  * @tc.desc: GetEntries(const Query &query, std::vector<Entry> &entries) interface test.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K7
-  * @tc.author: weifeng
-  */
+ * @tc.name: GetEntriesWithQuery003
+ * @tc.desc: GetEntries(const Query &query, std::vector<Entry> &entries) interface test.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K7
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery003, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_STRING;
     g_mgr.GetKvStore("GetEntriesWithQuery003", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1166,10 +1177,19 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery003, TestS
      * @tc.steps: step2. Getentries by query, query is full-set;
      * @tc.expected: step2. Getentries return OK, ;
      */
-    std::vector<int> inCondition = {1, 10, 100, 200};
-    Query fullQuery = Query::Select().EqualTo("$.field_name1", true).And().NotEqualTo("$.field_name2", false).
-        And().GreaterThan("$.field_name3", 10).And().LessThan("$.field_name4", 10).And().Like("$.field_name6", "4%").
-        And().In("$.field_name7", inCondition);
+    std::vector<int> inCondition = { 1, 10, 100, 200 };
+    Query fullQuery = Query::Select()
+                          .EqualTo("$.field_name1", true)
+                          .And()
+                          .NotEqualTo("$.field_name2", false)
+                          .And()
+                          .GreaterThan("$.field_name3", 10)
+                          .And()
+                          .LessThan("$.field_name4", 10)
+                          .And()
+                          .Like("$.field_name6", "4%")
+                          .And()
+                          .In("$.field_name7", inCondition);
     ret = g_kvNbDelegatePtrForQuery->GetCount(fullQuery, count);
     EXPECT_TRUE(ret == OK);
     EXPECT_TRUE(count == 3);
@@ -1178,15 +1198,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery003, TestS
 }
 
 /**
-  * @tc.name: GetEntriesWithQuery004
-  * @tc.desc: GetEntries(const Query &query, std::vector<Entry> &entries) interface test.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K7
-  * @tc.author: weifeng
-  */
+ * @tc.name: GetEntriesWithQuery004
+ * @tc.desc: GetEntries(const Query &query, std::vector<Entry> &entries) interface test.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K7
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery004, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_STRING;
     g_mgr.GetKvStore("GetEntriesWithQuery004", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1197,7 +1217,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery004, TestS
      * @tc.expected: step1. Getentries return OK, entries size == totalSize;
      */
     Query query = Query::Select();
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     int ret = g_kvNbDelegatePtrForQuery->GetEntries(query, resultSet);
     ASSERT_TRUE(resultSet != nullptr);
     EXPECT_TRUE(ret == OK);
@@ -1212,10 +1232,21 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery004, TestS
      * @tc.steps: step2. Getentries by query, query is full-set;
      * @tc.expected: step2. Getentries return OK, ;
      */
-    std::vector<int> inCondition = {1, 10, 100, 200};
-    Query fullQuery = Query::Select().EqualTo("$.field_name1", true).And().NotEqualTo("$.field_name2", false).
-        And().GreaterThan("$.field_name3", 10).And().LessThan("$.field_name4", 10).And().Like("$.field_name6", "4%").
-        And().In("$.field_name7", inCondition).OrderBy("$.field_name9").Limit(20, 1);
+    std::vector<int> inCondition = { 1, 10, 100, 200 };
+    Query fullQuery = Query::Select()
+                          .EqualTo("$.field_name1", true)
+                          .And()
+                          .NotEqualTo("$.field_name2", false)
+                          .And()
+                          .GreaterThan("$.field_name3", 10)
+                          .And()
+                          .LessThan("$.field_name4", 10)
+                          .And()
+                          .Like("$.field_name6", "4%")
+                          .And()
+                          .In("$.field_name7", inCondition)
+                          .OrderBy("$.field_name9")
+                          .Limit(20, 1);
     ret = g_kvNbDelegatePtrForQuery->GetEntries(fullQuery, resultSet);
     ASSERT_TRUE(resultSet != nullptr);
     EXPECT_EQ(ret, OK);
@@ -1227,15 +1258,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, GetEntriesWithQuery004, TestS
 }
 
 /**
-  * @tc.name: QueryIsNotNull001
-  * @tc.desc: IsNotNull interface normal function
-  * @tc.type: FUNC
-  * @tc.require: AR000EPARK
-  * @tc.author: sunpeng
-  */
+ * @tc.name: QueryIsNotNull001
+ * @tc.desc: IsNotNull interface normal function
+ * @tc.type: FUNC
+ * @tc.require: AR000EPARK
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryIsNotNull001, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("QueryIsNotNull001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1271,7 +1302,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryIsNotNull001, TestSize.L
      * @tc.steps: step4. Use GetEntries to get resultSet
      * @tc.expected: step4. Getentries return OK, Get K1V1;
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     errCode = g_kvNbDelegatePtrForQuery->GetEntries(query, resultSet);
     ASSERT_TRUE(resultSet != nullptr);
     EXPECT_EQ(errCode, OK);
@@ -1283,15 +1314,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryIsNotNull001, TestSize.L
 }
 
 /**
-  * @tc.name: QueryPreFixKey001
-  * @tc.desc: Normal function of query by prefix key
-  * @tc.type: FUNC
-  * @tc.require: AR000EPARK
-  * @tc.author: sunpeng
-  */
+ * @tc.name: QueryPreFixKey001
+ * @tc.desc: Normal function of query by prefix key
+ * @tc.type: FUNC
+ * @tc.require: AR000EPARK
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey001, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("QueryPreFixKey001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1303,7 +1334,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey001, TestSize.L
     /**
      * @tc.steps: step1. Get Query object by PrefixKey ac
      */
-    Query query = Query::Select().PrefixKey({'a', 'c'});
+    Query query = Query::Select().PrefixKey({ 'a', 'c' });
 
     /**
      * @tc.steps: step2. Use GetEnties to get same key prefix ac
@@ -1328,7 +1359,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey001, TestSize.L
      * @tc.steps: step4. Use GetEnties to get same key prefix ac of resultSet
      * @tc.expected: step4. Get resultSet of key6~10
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     errCode = g_kvNbDelegatePtrForQuery->GetEntries(query, resultSet);
     ASSERT_TRUE(resultSet != nullptr);
     EXPECT_EQ(errCode, OK);
@@ -1365,15 +1396,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey001, TestSize.L
 }
 
 /**
-  * @tc.name: QueryPreFixKey003
-  * @tc.desc: For special key prefix combination condition of query
-  * @tc.type: FUNC
-  * @tc.require: AR000EPARK
-  * @tc.author: sunpeng
-  */
+ * @tc.name: QueryPreFixKey003
+ * @tc.desc: For special key prefix combination condition of query
+ * @tc.type: FUNC
+ * @tc.require: AR000EPARK
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey003, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("QueryPreFixKey003", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1385,7 +1416,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey003, TestSize.L
     /**
      * @tc.steps: step1. Get Query object by double PrefixKey
      */
-    Query query = Query::Select().PrefixKey({'a', 'c'}).PrefixKey({});
+    Query query = Query::Select().PrefixKey({ 'a', 'c' }).PrefixKey({});
     std::vector<Entry> entriesRes;
     /**
      * @tc.steps: step2. Use GetEnties for double prefixkey query object
@@ -1397,14 +1428,14 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey003, TestSize.L
      * @tc.steps: step3. Use GetEnties for double prefixkey query object to get resultSet
      * @tc.expected: step3. return INVALID_QUERY_FORMAT
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     errCode = g_kvNbDelegatePtrForQuery->GetEntries(query, resultSet);
     EXPECT_EQ(errCode, INVALID_QUERY_FORMAT);
     EXPECT_TRUE(resultSet == nullptr);
     /**
      * @tc.steps: step4. Get Query object by PrefixKey and orderBy
      */
-    Query query1 = Query::Select().PrefixKey({'a', 'b'}).OrderBy("$.field_name1");
+    Query query1 = Query::Select().PrefixKey({ 'a', 'b' }).OrderBy("$.field_name1");
     /**
      * @tc.steps: step3. Use GetEnties and GetCount for this query object
      * @tc.expected: step3. Can get content by GetEntries, but GetCount can not use for query object include orderBy
@@ -1428,15 +1459,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey003, TestSize.L
 }
 
 /**
-  * @tc.name: QueryPreFixKey004
-  * @tc.desc: Query a prefix that does not exist
-  * @tc.type: FUNC
-  * @tc.require: AR000EPARK
-  * @tc.author: sunpeng
-  */
+ * @tc.name: QueryPreFixKey004
+ * @tc.desc: Query a prefix that does not exist
+ * @tc.type: FUNC
+ * @tc.require: AR000EPARK
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey004, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("QueryPreFixKey004", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1447,7 +1478,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey004, TestSize.L
     /**
      * @tc.steps: step1. Get Query object by PrefixKey that does not exist
      */
-    Query query = Query::Select().PrefixKey({'c'});
+    Query query = Query::Select().PrefixKey({ 'c' });
     /**
      * @tc.steps: step2. Use GetEnties and GetCount to get result
      * @tc.expected: step2. Return NOT_FOUND, get result OK, number of KV is 0
@@ -1460,7 +1491,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey004, TestSize.L
     g_kvNbDelegatePtrForQuery->GetCount(query, count);
     EXPECT_EQ(count, 0);
 
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     errCode = g_kvNbDelegatePtrForQuery->GetEntries(query, resultSet);
     ASSERT_TRUE(resultSet != nullptr);
     EXPECT_EQ(errCode, OK);
@@ -1473,15 +1504,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryPreFixKey004, TestSize.L
 }
 
 /**
-  * @tc.name: QueryGroup001
-  * @tc.desc: Query group nomal ability to change operation priority
-  * @tc.type: FUNC
-  * @tc.require: AR000EPARK
-  * @tc.author: sunpeng
-  */
+ * @tc.name: QueryGroup001
+ * @tc.desc: Query group nomal ability to change operation priority
+ * @tc.type: FUNC
+ * @tc.require: AR000EPARK
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup001, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("QueryGroup001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1495,12 +1526,28 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup001, TestSize.Level
      * query1: (<4 and =4) or >1
      * query2: <4 and (=4 or >1)
      */
-    Query query = Query::Select().LessThan("$.field_name1", 4).And().EqualTo("$.field_name1", 4).
-        Or().GreaterThan("$.field_name1", 1);
-    Query query1 = Query::Select().BeginGroup().LessThan("$.field_name1", 4).And().
-        EqualTo("$.field_name1", 4).EndGroup().Or().GreaterThan("$.field_name1", 1);
-    Query query2 = Query::Select().LessThan("$.field_name1", 4).And().BeginGroup().
-        EqualTo("$.field_name1", 4).Or().GreaterThan("$.field_name1", 1).EndGroup();
+    Query query = Query::Select()
+                      .LessThan("$.field_name1", 4)
+                      .And()
+                      .EqualTo("$.field_name1", 4)
+                      .Or()
+                      .GreaterThan("$.field_name1", 1);
+    Query query1 = Query::Select()
+                       .BeginGroup()
+                       .LessThan("$.field_name1", 4)
+                       .And()
+                       .EqualTo("$.field_name1", 4)
+                       .EndGroup()
+                       .Or()
+                       .GreaterThan("$.field_name1", 1);
+    Query query2 = Query::Select()
+                       .LessThan("$.field_name1", 4)
+                       .And()
+                       .BeginGroup()
+                       .EqualTo("$.field_name1", 4)
+                       .Or()
+                       .GreaterThan("$.field_name1", 1)
+                       .EndGroup();
 
     /**
      * @tc.steps: step2. Use GetEnties to get different result
@@ -1523,7 +1570,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup001, TestSize.Level
     EXPECT_EQ(entries.size(), 2ul);
     g_kvNbDelegatePtrForQuery->GetCount(query2, count);
     EXPECT_EQ(count, 2);
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     errCode = g_kvNbDelegatePtrForQuery->GetEntries(query2, resultSet);
     ASSERT_TRUE(resultSet != nullptr);
     EXPECT_EQ(errCode, OK);
@@ -1549,15 +1596,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup001, TestSize.Level
 }
 
 /**
-  * @tc.name: QueryGroup002
-  * @tc.desc: Test for illegal Group query object
-  * @tc.type: FUNC
-  * @tc.require: AR000EPARK
-  * @tc.author: sunpeng
-  */
+ * @tc.name: QueryGroup002
+ * @tc.desc: Test for illegal Group query object
+ * @tc.type: FUNC
+ * @tc.require: AR000EPARK
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup002, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("QueryGroup002", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1573,16 +1620,46 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup002, TestSize.Level
      * query3:  )<4 and =4( or >1
      * query4:  <4 (and = 4 or >1)
      */
-    Query query = Query::Select().BeginGroup().LessThan("$.field_name1", 4).And().BeginGroup().
-        EqualTo("$.field_name1", 4).Or().EndGroup().GreaterThan("$.field_name1", 1).EndGroup();
-    Query query1 = Query::Select().BeginGroup().LessThan("$.field_name1", 4).And().
-        EqualTo("$.field_name1", 4).Or().GreaterThan("$.field_name1", 1);
-    Query query2 = Query::Select().LessThan("$.field_name1", 4).And().
-        EqualTo("$.field_name1", 4).EndGroup().Or().GreaterThan("$.field_name1", 1);
-    Query query3 = Query::Select().EndGroup().LessThan("$.field_name1", 4).And().
-        EqualTo("$.field_name1", 4).BeginGroup().Or().GreaterThan("$.field_name1", 1);
-    Query query4 = Query::Select().LessThan("$.field_name1", 4).BeginGroup().And().
-        EqualTo("$.field_name1", 4).Or().GreaterThan("$.field_name1", 1).EndGroup();
+    Query query = Query::Select()
+                      .BeginGroup()
+                      .LessThan("$.field_name1", 4)
+                      .And()
+                      .BeginGroup()
+                      .EqualTo("$.field_name1", 4)
+                      .Or()
+                      .EndGroup()
+                      .GreaterThan("$.field_name1", 1)
+                      .EndGroup();
+    Query query1 = Query::Select()
+                       .BeginGroup()
+                       .LessThan("$.field_name1", 4)
+                       .And()
+                       .EqualTo("$.field_name1", 4)
+                       .Or()
+                       .GreaterThan("$.field_name1", 1);
+    Query query2 = Query::Select()
+                       .LessThan("$.field_name1", 4)
+                       .And()
+                       .EqualTo("$.field_name1", 4)
+                       .EndGroup()
+                       .Or()
+                       .GreaterThan("$.field_name1", 1);
+    Query query3 = Query::Select()
+                       .EndGroup()
+                       .LessThan("$.field_name1", 4)
+                       .And()
+                       .EqualTo("$.field_name1", 4)
+                       .BeginGroup()
+                       .Or()
+                       .GreaterThan("$.field_name1", 1);
+    Query query4 = Query::Select()
+                       .LessThan("$.field_name1", 4)
+                       .BeginGroup()
+                       .And()
+                       .EqualTo("$.field_name1", 4)
+                       .Or()
+                       .GreaterThan("$.field_name1", 1)
+                       .EndGroup();
 
     /**
      * @tc.steps: step2. Use GetEnties and GetCount to get result
@@ -1601,7 +1678,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup002, TestSize.Level
     errCode = g_kvNbDelegatePtrForQuery->GetEntries(query4, entries);
     EXPECT_EQ(errCode, INVALID_QUERY_FORMAT);
 
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     errCode = g_kvNbDelegatePtrForQuery->GetEntries(query, resultSet);
     EXPECT_EQ(errCode, INVALID_QUERY_FORMAT);
     EXPECT_TRUE(resultSet == nullptr);
@@ -1627,15 +1704,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup002, TestSize.Level
 }
 
 /**
-  * @tc.name: QueryGroup003
-  * @tc.desc: Query expressions containing nested parentheses
-  * @tc.type: FUNC
-  * @tc.require: AR000EPARK
-  * @tc.author: sunpeng
-  */
+ * @tc.name: QueryGroup003
+ * @tc.desc: Query expressions containing nested parentheses
+ * @tc.type: FUNC
+ * @tc.require: AR000EPARK
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup003, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("QueryGroup003", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1646,9 +1723,18 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup003, TestSize.Level
     /**
      * @tc.steps: step1. Get Query object for  (<=5 and (=4 or >1) and <3)
      */
-    Query query = Query::Select().BeginGroup().LessThan("$.field_name1", 5).And().BeginGroup().
-        EqualTo("$.field_name1", 4).Or().GreaterThan("$.field_name1", 1).EndGroup().And().
-        LessThan("$.field_name1", 3).EndGroup();
+    Query query = Query::Select()
+                      .BeginGroup()
+                      .LessThan("$.field_name1", 5)
+                      .And()
+                      .BeginGroup()
+                      .EqualTo("$.field_name1", 4)
+                      .Or()
+                      .GreaterThan("$.field_name1", 1)
+                      .EndGroup()
+                      .And()
+                      .LessThan("$.field_name1", 3)
+                      .EndGroup();
 
     /**
      * @tc.steps: step2. Use GetEnties and GetCount to get result
@@ -1662,7 +1748,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup003, TestSize.Level
     g_kvNbDelegatePtrForQuery->GetCount(query, count);
     EXPECT_EQ(count, 1);
 
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     errCode = g_kvNbDelegatePtrForQuery->GetEntries(query, resultSet);
     ASSERT_TRUE(resultSet != nullptr);
     EXPECT_EQ(errCode, OK);
@@ -1675,15 +1761,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, QueryGroup003, TestSize.Level
 }
 
 /**
-  * @tc.name: multiOrderBy001
-  * @tc.desc: Test multiple orderby conditions together to query
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K7
-  * @tc.author: sunpeng
-  */
+ * @tc.name: multiOrderBy001
+ * @tc.desc: Test multiple orderby conditions together to query
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K7
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, multiOrderBy001, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("multiOrderBy001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1704,12 +1790,12 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, multiOrderBy001, TestSize.Lev
     EXPECT_EQ(errCode, INVALID_QUERY_FORMAT);
 
     Query query2 = Query::Select().PrefixKey({}).OrderBy("$.field_name1").Limit(2, 2).OrderBy("$.field_name1");
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     errCode = g_kvNbDelegatePtrForQuery->GetEntries(query2, resultSet);
     EXPECT_EQ(errCode, INVALID_QUERY_FORMAT);
 
-    Query query3 = Query::Select().PrefixKey({}).OrderBy("$.field_name1").
-        OrderBy("$.field_name1").OrderBy("$.field_name1");
+    Query query3 =
+        Query::Select().PrefixKey({}).OrderBy("$.field_name1").OrderBy("$.field_name1").OrderBy("$.field_name1");
     errCode = g_kvNbDelegatePtrForQuery->GetEntries(query3, resultSet);
     EXPECT_EQ(errCode, OK);
     EXPECT_EQ(g_kvNbDelegatePtrForQuery->CloseResultSet(resultSet), OK);
@@ -1720,15 +1806,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, multiOrderBy001, TestSize.Lev
 }
 
 /**
-  * @tc.name: multiOrderBy001
-  * @tc.desc: For multiple order query.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPARK
-  * @tc.author: sunpeng
-  */
+ * @tc.name: multiOrderBy001
+ * @tc.desc: For multiple order query.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPARK
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, PreifxAndOrderBy001, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("PreifxAndOrderBy001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1758,7 +1844,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, PreifxAndOrderBy001, TestSize
     EXPECT_EQ(entriesRes[4].key, KEY_1);
 
     Query query2 = Query::Select().PrefixKey({}).OrderBy("$.field_name1", false).OrderBy("$.field_name2", false);
-    (void) g_kvNbDelegatePtrForQuery->GetEntries(query2, entriesRes);
+    (void)g_kvNbDelegatePtrForQuery->GetEntries(query2, entriesRes);
     ASSERT_EQ(entriesRes.size(), 5ul);
     EXPECT_EQ(entriesRes[0].key, KEY_5);
     EXPECT_EQ(entriesRes[1].key, KEY_4);
@@ -1771,15 +1857,15 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, PreifxAndOrderBy001, TestSize
 }
 
 /**
-  * @tc.name: PrefixAndOther001
-  * @tc.desc: Combination of prefix query and logical filtering
-  * @tc.type: FUNC
-  * @tc.require: AR000EPARK
-  * @tc.author: sunpeng
-  */
+ * @tc.name: PrefixAndOther001
+ * @tc.desc: Combination of prefix query and logical filtering
+ * @tc.type: FUNC
+ * @tc.require: AR000EPARK
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, PrefixAndOther001, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("PrefixAndOther001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_TRUE(g_kvNbDelegatePtrForQuery != nullptr);
@@ -1808,23 +1894,23 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, PrefixAndOther001, TestSize.L
 }
 
 /**
-  * @tc.name: InKeys001
-  * @tc.desc: InKeys query base function
-  * @tc.type: FUNC
-  * @tc.require: AR000GOH06
-  * @tc.author: xushaohua
-  */
+ * @tc.name: InKeys001
+ * @tc.desc: InKeys query base function
+ * @tc.type: FUNC
+ * @tc.require: AR000GOH06
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, InKeys001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Create a database And Preset Data
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("InKeys001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_NE(g_kvNbDelegatePtrForQuery, nullptr);
     EXPECT_EQ(g_kvDelegateStatusForQuery, OK);
 
-    Key key = {'1'};
+    Key key = { '1' };
     DBStatus status = g_kvNbDelegatePtrForQuery->Put(key, VALUE_1);
     ASSERT_EQ(status, OK);
     const int dataSize = 10; // 10 data for test
@@ -1842,7 +1928,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, InKeys001, TestSize.Level1)
      * @tc.expected: step2. Returns KvStoreResultSet, the count is dataSize,
      *  all data are equals the preset data
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().InKeys(keys), resultSet);
     ASSERT_NE(resultSet, nullptr);
     ASSERT_EQ(resultSet->GetCount(), dataSize);
@@ -1861,7 +1947,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, InKeys001, TestSize.Level1)
      * @tc.steps: step3. Call GetEntries With Query, set one other key at Inkeys.
      * @tc.expected: step3. Returns KvStoreResultSet, the count is 0,
      */
-    g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().InKeys({KEY_7}), resultSet);
+    g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().InKeys({ KEY_7 }), resultSet);
     ASSERT_NE(resultSet, nullptr);
     ASSERT_EQ(resultSet->GetCount(), 0);
     g_kvNbDelegatePtrForQuery->CloseResultSet(resultSet);
@@ -1881,7 +1967,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, InKeysLimit001, TestSize.Leve
     /**
      * @tc.steps: step1. Create a database
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("InKeysLimit001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_NE(g_kvNbDelegatePtrForQuery, nullptr);
     EXPECT_EQ(g_kvDelegateStatusForQuery, OK);
@@ -1899,7 +1985,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, InKeysLimit001, TestSize.Leve
      * @tc.steps: step3. Call GetEntries With Query, set keys at Inkeys.
      * @tc.expected: step3. Returns OVER_MAX_LIMITS, the resultSet is nullptr,
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     DBStatus status = g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().InKeys(keys), resultSet);
     EXPECT_EQ(status, OVER_MAX_LIMITS);
     EXPECT_EQ(resultSet, nullptr);
@@ -1916,7 +2002,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, InKeysLimit001, TestSize.Leve
      * @tc.steps: step4. Call GetEntries With Query, set a invalid key.
      * @tc.expected: step4. Returns INVALID_ARGS, the resultSet is nullptr,
      */
-    status = g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().InKeys({{}}), resultSet);
+    status = g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().InKeys({ {} }), resultSet);
     EXPECT_EQ(status, INVALID_ARGS);
     EXPECT_EQ(resultSet, nullptr);
 
@@ -1936,7 +2022,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, InKeysAndOther001, TestSize.L
     /**
      * @tc.steps: step1. Create a database And Preset Data
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("InKeysAndOther001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_NE(g_kvNbDelegatePtrForQuery, nullptr);
@@ -1992,7 +2078,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, InKeysAndOther001, TestSize.L
  */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, InKeysAndOther002, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_DEFINE2;
     g_mgr.GetKvStore("InKeysAndOther001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_NE(g_kvNbDelegatePtrForQuery, nullptr);
@@ -2014,7 +2100,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, InKeysAndOther002, TestSize.L
         Query::Select().EqualTo("$.field_name1", 2).Or().PrefixKey({}),
     };
 
-    for (const auto &query : queries) {
+    for (const auto& query : queries) {
         std::vector<Entry> entriesRes;
         int errCode = g_kvNbDelegatePtrForQuery->GetEntries(query, entriesRes);
         EXPECT_EQ(errCode, INVALID_QUERY_FORMAT);
@@ -2025,18 +2111,18 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, InKeysAndOther002, TestSize.L
 }
 
 /**
-  * @tc.name: WriteTimeSort001
-  * @tc.desc: For prefixKey query with orderBy writeTime asc
-  * @tc.type: FUNC
-  * @tc.require: SR000H5U55
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: WriteTimeSort001
+ * @tc.desc: For prefixKey query with orderBy writeTime asc
+ * @tc.type: FUNC
+ * @tc.require: SR000H5U55
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort001, TestSize.Level0)
 {
     /**
      * @tc.steps: step1. Create a database And Preset Data
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("WriteTimeSort001", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_NE(g_kvNbDelegatePtrForQuery, nullptr);
     EXPECT_EQ(g_kvDelegateStatusForQuery, OK);
@@ -2044,16 +2130,16 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort001, TestSize.Le
      * @tc.steps: step2. put some data
      * @tc.expected: step2. Returns OK
      */
-    Key key = {'x'};
-    Key key2 = {'y'};
+    Key key = { 'x' };
+    Key key2 = { 'y' };
     const int dataSize = 100; // 100 data for test
     std::vector<Key> expectedKeys;
     std::vector<uint8_t> keySuffix;
     for (uint8_t i = 0; i < dataSize; i++) {
-        keySuffix.push_back(rand () % 100);
+        keySuffix.push_back(rand() % 100);
     }
     for (uint8_t i = 0; i < dataSize; i++) {
-        Key tmpKey = {key[0], keySuffix[i], i};
+        Key tmpKey = { key[0], keySuffix[i], i };
         ASSERT_EQ(g_kvNbDelegatePtrForQuery->Put(tmpKey, VALUE_1), OK);
         expectedKeys.push_back(tmpKey);
     }
@@ -2064,9 +2150,9 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort001, TestSize.Le
      * @tc.expected: step2. Returns KvStoreResultSet, the count is dataSize,
      *  all data are equals the preset data
      */
-    KvStoreResultSet *resultSet = nullptr;
-    EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().PrefixKey(key).OrderByWriteTime(true), resultSet),
-        OK);
+    KvStoreResultSet* resultSet = nullptr;
+    EXPECT_EQ(
+        g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().PrefixKey(key).OrderByWriteTime(true), resultSet), OK);
     ASSERT_NE(resultSet, nullptr);
     ASSERT_EQ(resultSet->GetCount(), dataSize);
     for (int i = 0; i < dataSize; i++) {
@@ -2082,9 +2168,10 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort001, TestSize.Le
      * @tc.expected: step3. Returns KvStoreResultSet, the count is dataSize,
      *  all data are equals the preset data
      */
-    KvStoreResultSet *resultSet2 = nullptr;
+    KvStoreResultSet* resultSet2 = nullptr;
     EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(
-        Query::Select().PrefixKey(key).OrderByWriteTime(true).Limit(dataSize / 2, 0), resultSet2), OK);
+                  Query::Select().PrefixKey(key).OrderByWriteTime(true).Limit(dataSize / 2, 0), resultSet2),
+        OK);
     ASSERT_NE(resultSet2, nullptr);
     ASSERT_EQ(resultSet2->GetCount(), dataSize / 2);
     for (int i = 0; i < dataSize / 2; i++) {
@@ -2100,18 +2187,18 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort001, TestSize.Le
 }
 
 /**
-  * @tc.name: WriteTimeSort002
-  * @tc.desc: For prefixKey query with orderBy writeTime asc
-  * @tc.type: FUNC
-  * @tc.require: SR000H5U55
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: WriteTimeSort002
+ * @tc.desc: For prefixKey query with orderBy writeTime asc
+ * @tc.type: FUNC
+ * @tc.require: SR000H5U55
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort002, TestSize.Level0)
 {
     /**
      * @tc.steps: step1. Create a database And Preset Data
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("WriteTimeSort002", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_NE(g_kvNbDelegatePtrForQuery, nullptr);
     EXPECT_EQ(g_kvDelegateStatusForQuery, OK);
@@ -2119,16 +2206,16 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort002, TestSize.Le
      * @tc.steps: step2. put some data
      * @tc.expected: step2. Returns OK
      */
-    Key key = {'x'};
-    Key key2 = {'y'};
+    Key key = { 'x' };
+    Key key2 = { 'y' };
     const int dataSize = 100; // 100 data for test
     std::vector<Key> expectedKeys;
     std::vector<uint8_t> keySuffix;
     for (uint8_t i = 0; i < dataSize; i++) {
-        keySuffix.push_back(rand () % 100);
+        keySuffix.push_back(rand() % 100);
     }
     for (uint8_t i = 0; i < dataSize; i++) {
-        Key tmpKey = {key[0], keySuffix[i], i};
+        Key tmpKey = { key[0], keySuffix[i], i };
         ASSERT_EQ(g_kvNbDelegatePtrForQuery->Put(tmpKey, VALUE_1), OK);
         expectedKeys.push_back(tmpKey);
     }
@@ -2140,8 +2227,8 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort002, TestSize.Le
      *  all data are equals the preset data
      */
     std::vector<Entry> entries;
-    EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().PrefixKey(key).OrderByWriteTime(true), entries),
-        OK);
+    EXPECT_EQ(
+        g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().PrefixKey(key).OrderByWriteTime(true), entries), OK);
     ASSERT_EQ(entries.size(), static_cast<long unsigned int>(dataSize));
     for (int i = 0; i < dataSize; i++) {
         EXPECT_EQ(expectedKeys[i], entries[i].key);
@@ -2154,7 +2241,8 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort002, TestSize.Le
      */
     std::vector<Entry> entries2;
     EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(
-        Query::Select().PrefixKey(key).OrderByWriteTime(true).Limit(dataSize / 2, 0), entries2), OK);
+                  Query::Select().PrefixKey(key).OrderByWriteTime(true).Limit(dataSize / 2, 0), entries2),
+        OK);
     ASSERT_EQ(entries2.size(), static_cast<long unsigned int>(dataSize / 2));
     for (int i = 0; i < dataSize / 2; i++) {
         EXPECT_EQ(expectedKeys[i], entries2[i].key);
@@ -2165,18 +2253,18 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort002, TestSize.Le
 }
 
 /**
-  * @tc.name: WriteTimeSort003
-  * @tc.desc: For prefixKey query with orderBy writeTime desc
-  * @tc.type: FUNC
-  * @tc.require: SR000H5U55
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: WriteTimeSort003
+ * @tc.desc: For prefixKey query with orderBy writeTime desc
+ * @tc.type: FUNC
+ * @tc.require: SR000H5U55
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort003, TestSize.Level0)
 {
     /**
      * @tc.steps: step1. Create a database And Preset Data
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("WriteTimeSort003", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_NE(g_kvNbDelegatePtrForQuery, nullptr);
     EXPECT_EQ(g_kvDelegateStatusForQuery, OK);
@@ -2184,16 +2272,16 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort003, TestSize.Le
      * @tc.steps: step2. put some data
      * @tc.expected: step2. Returns OK
      */
-    Key key = {'x'};
-    Key key2 = {'y'};
+    Key key = { 'x' };
+    Key key2 = { 'y' };
     const int dataSize = 100; // 100 data for test
     std::vector<Key> expectedKeys;
     std::vector<uint8_t> keySuffix;
     for (uint8_t i = 0; i < dataSize; i++) {
-        keySuffix.push_back(rand () % 100);
+        keySuffix.push_back(rand() % 100);
     }
     for (uint8_t i = 0; i < dataSize; i++) {
-        Key tmpKey = {key[0], keySuffix[i], i};
+        Key tmpKey = { key[0], keySuffix[i], i };
         ASSERT_EQ(g_kvNbDelegatePtrForQuery->Put(tmpKey, VALUE_1), OK);
         expectedKeys.push_back(tmpKey);
     }
@@ -2204,9 +2292,9 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort003, TestSize.Le
      * @tc.expected: step2. Returns KvStoreResultSet, the count is dataSize,
      *  all data are equals the preset data
      */
-    KvStoreResultSet *resultSet = nullptr;
-    EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().PrefixKey(key).OrderByWriteTime(false), resultSet),
-        OK);
+    KvStoreResultSet* resultSet = nullptr;
+    EXPECT_EQ(
+        g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().PrefixKey(key).OrderByWriteTime(false), resultSet), OK);
     ASSERT_NE(resultSet, nullptr);
     ASSERT_EQ(resultSet->GetCount(), dataSize);
     for (int i = 0; i < dataSize; i++) {
@@ -2222,9 +2310,10 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort003, TestSize.Le
      * @tc.expected: step3. Returns KvStoreResultSet, the count is dataSize,
      *  all data are equals the preset data
      */
-    KvStoreResultSet *resultSet2 = nullptr;
+    KvStoreResultSet* resultSet2 = nullptr;
     EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(
-        Query::Select().PrefixKey(key).OrderByWriteTime(false).Limit(dataSize / 2, 0), resultSet2), OK);
+                  Query::Select().PrefixKey(key).OrderByWriteTime(false).Limit(dataSize / 2, 0), resultSet2),
+        OK);
     ASSERT_NE(resultSet2, nullptr);
     ASSERT_EQ(resultSet2->GetCount(), dataSize / 2);
     for (int i = 0; i < dataSize / 2; i++) {
@@ -2240,18 +2329,18 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort003, TestSize.Le
 }
 
 /**
-  * @tc.name: WriteTimeSort004
-  * @tc.desc: For prefixKey query with orderBy writeTime asc
-  * @tc.type: FUNC
-  * @tc.require: SR000H5U55
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: WriteTimeSort004
+ * @tc.desc: For prefixKey query with orderBy writeTime asc
+ * @tc.type: FUNC
+ * @tc.require: SR000H5U55
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort004, TestSize.Level0)
 {
     /**
      * @tc.steps: step1. Create a database And Preset Data
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("WriteTimeSort004", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_NE(g_kvNbDelegatePtrForQuery, nullptr);
     EXPECT_EQ(g_kvDelegateStatusForQuery, OK);
@@ -2259,16 +2348,16 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort004, TestSize.Le
      * @tc.steps: step2. put some data
      * @tc.expected: step2. Returns OK
      */
-    Key key = {'x'};
-    Key key2 = {'y'};
+    Key key = { 'x' };
+    Key key2 = { 'y' };
     const int dataSize = 100; // 100 data for test
     std::vector<Key> expectedKeys;
     std::vector<uint8_t> keySuffix;
     for (uint8_t i = 0; i < dataSize; i++) {
-        keySuffix.push_back(rand () % 100);
+        keySuffix.push_back(rand() % 100);
     }
     for (uint8_t i = 0; i < dataSize; i++) {
-        Key tmpKey = {key[0], keySuffix[i], i};
+        Key tmpKey = { key[0], keySuffix[i], i };
         ASSERT_EQ(g_kvNbDelegatePtrForQuery->Put(tmpKey, VALUE_1), OK);
         expectedKeys.push_back(tmpKey);
     }
@@ -2280,8 +2369,8 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort004, TestSize.Le
      *  all data are equals the preset data
      */
     std::vector<Entry> entries;
-    EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().PrefixKey(key).OrderByWriteTime(false), entries),
-        OK);
+    EXPECT_EQ(
+        g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().PrefixKey(key).OrderByWriteTime(false), entries), OK);
     ASSERT_EQ(entries.size(), static_cast<long unsigned int>(dataSize));
     for (int i = 0; i < dataSize; i++) {
         EXPECT_EQ(expectedKeys[dataSize - i - 1], entries[i].key);
@@ -2294,7 +2383,8 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort004, TestSize.Le
      */
     std::vector<Entry> entries2;
     EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(
-        Query::Select().PrefixKey(key).OrderByWriteTime(false).Limit(dataSize / 2, 0), entries2), OK);
+                  Query::Select().PrefixKey(key).OrderByWriteTime(false).Limit(dataSize / 2, 0), entries2),
+        OK);
     ASSERT_EQ(entries2.size(), static_cast<long unsigned int>(dataSize / 2));
     for (int i = 0; i < dataSize / 2; i++) {
         EXPECT_EQ(expectedKeys[dataSize - i - 1], entries2[i].key);
@@ -2305,7 +2395,7 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort004, TestSize.Le
 }
 
 namespace {
-void CheckResultSize(KvStoreResultSet *resultSet, const std::vector<Key> &expectedKeys, int expectedSize)
+void CheckResultSize(KvStoreResultSet* resultSet, const std::vector<Key>& expectedKeys, int expectedSize)
 {
     for (int i = 0; i < expectedSize; i++) {
         resultSet->MoveToPosition(i);
@@ -2314,21 +2404,21 @@ void CheckResultSize(KvStoreResultSet *resultSet, const std::vector<Key> &expect
         EXPECT_EQ(expectedKeys[i], entry.key);
     }
 }
-}
+} // namespace
 
 /**
-  * @tc.name: WriteTimeSort005
-  * @tc.desc: For inkeys query with orderBy writeTime asc
-  * @tc.type: FUNC
-  * @tc.require: SR000H5U55
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: WriteTimeSort005
+ * @tc.desc: For inkeys query with orderBy writeTime asc
+ * @tc.type: FUNC
+ * @tc.require: SR000H5U55
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort005, TestSize.Level0)
 {
     /**
      * @tc.steps: step1. Create a database And Preset Data
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("WriteTimeSort005", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_NE(g_kvNbDelegatePtrForQuery, nullptr);
     EXPECT_EQ(g_kvDelegateStatusForQuery, OK);
@@ -2336,16 +2426,16 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort005, TestSize.Le
      * @tc.steps: step2. put some data
      * @tc.expected: step2. Returns OK
      */
-    Key key = {'x'};
-    Key key2 = {'y'};
+    Key key = { 'x' };
+    Key key2 = { 'y' };
     const int dataSize = 100; // 100 data for test
     std::vector<Key> expectedKeys;
     std::vector<uint8_t> keySuffix;
     for (uint8_t i = 0; i < dataSize; i++) {
-        keySuffix.push_back(rand () % 100);
+        keySuffix.push_back(rand() % 100);
     }
     for (uint8_t i = 0; i < dataSize; i++) {
-        Key tmpKey = {key[0], keySuffix[i], i};
+        Key tmpKey = { key[0], keySuffix[i], i };
         ASSERT_EQ(g_kvNbDelegatePtrForQuery->Put(tmpKey, VALUE_1), OK);
         if (rand() % 2) {
             expectedKeys.push_back(tmpKey);
@@ -2357,10 +2447,10 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort005, TestSize.Le
      * @tc.expected: step2. Returns KvStoreResultSet, the count is dataSize,
      *  all data are equals the preset data
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     std::set<Key> keys(expectedKeys.begin(), expectedKeys.end());
-    EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().InKeys(keys).OrderByWriteTime(true), resultSet),
-        OK);
+    EXPECT_EQ(
+        g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().InKeys(keys).OrderByWriteTime(true), resultSet), OK);
     ASSERT_NE(resultSet, nullptr);
     ASSERT_EQ(resultSet->GetCount(), static_cast<int>(keys.size()));
     for (uint32_t i = 0; i < keys.size(); i++) {
@@ -2376,10 +2466,11 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort005, TestSize.Le
      * @tc.expected: step3. Returns KvStoreResultSet, the count is dataSize,
      *  all data are equals the preset data
      */
-    KvStoreResultSet *resultSet2 = nullptr;
+    KvStoreResultSet* resultSet2 = nullptr;
     long unsigned int limitNum = 40;
     EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(
-        Query::Select().InKeys(keys).OrderByWriteTime(true).Limit(limitNum, 0), resultSet2), OK);
+                  Query::Select().InKeys(keys).OrderByWriteTime(true).Limit(limitNum, 0), resultSet2),
+        OK);
     ASSERT_NE(resultSet2, nullptr);
     int expectedSize = (keys.size() >= limitNum) ? static_cast<int>(limitNum) : static_cast<int>(keys.size());
     ASSERT_EQ(resultSet2->GetCount(), static_cast<int>(expectedSize));
@@ -2390,18 +2481,18 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort005, TestSize.Le
 }
 
 /**
-  * @tc.name: WriteTimeSort006
-  * @tc.desc: For inkeys query with orderBy writeTime desc
-  * @tc.type: FUNC
-  * @tc.require: SR000H5U55
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: WriteTimeSort006
+ * @tc.desc: For inkeys query with orderBy writeTime desc
+ * @tc.type: FUNC
+ * @tc.require: SR000H5U55
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort006, TestSize.Level0)
 {
     /**
      * @tc.steps: step1. Create a database And Preset Data
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("WriteTimeSort006", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_NE(g_kvNbDelegatePtrForQuery, nullptr);
     EXPECT_EQ(g_kvDelegateStatusForQuery, OK);
@@ -2409,16 +2500,16 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort006, TestSize.Le
      * @tc.steps: step2. put some data
      * @tc.expected: step2. Returns OK
      */
-    Key key = {'x'};
-    Key key2 = {'y'};
+    Key key = { 'x' };
+    Key key2 = { 'y' };
     const int dataSize = 100; // 100 data for test
     std::vector<Key> expectedKeys;
     std::vector<uint8_t> keySuffix;
     for (uint8_t i = 0; i < dataSize; i++) {
-        keySuffix.push_back(rand () % 100);
+        keySuffix.push_back(rand() % 100);
     }
     for (uint8_t i = 0; i < dataSize; i++) {
-        Key tmpKey = {key[0], keySuffix[i], i};
+        Key tmpKey = { key[0], keySuffix[i], i };
         ASSERT_EQ(g_kvNbDelegatePtrForQuery->Put(tmpKey, VALUE_1), OK);
         if (rand() % 2) {
             expectedKeys.push_back(tmpKey);
@@ -2430,10 +2521,10 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort006, TestSize.Le
      * @tc.expected: step2. Returns KvStoreResultSet, the count is dataSize,
      *  all data are equals the preset data
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     std::set<Key> keys(expectedKeys.begin(), expectedKeys.end());
-    EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().InKeys(keys).OrderByWriteTime(false), resultSet),
-        OK);
+    EXPECT_EQ(
+        g_kvNbDelegatePtrForQuery->GetEntries(Query::Select().InKeys(keys).OrderByWriteTime(false), resultSet), OK);
     ASSERT_NE(resultSet, nullptr);
     ASSERT_EQ(resultSet->GetCount(), static_cast<int>(keys.size()));
     for (uint32_t i = 0; i < keys.size(); i++) {
@@ -2452,7 +2543,8 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort006, TestSize.Le
 
     std::vector<Entry> entries2;
     EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(
-        Query::Select().InKeys(keys).OrderByWriteTime(false).Limit(keys.size() / 2, 0), entries2), OK);
+                  Query::Select().InKeys(keys).OrderByWriteTime(false).Limit(keys.size() / 2, 0), entries2),
+        OK);
     ASSERT_EQ(entries2.size(), static_cast<long unsigned int>(expectedKeys.size() / 2));
     for (uint32_t i = 0; i < keys.size() / 2; i++) {
         EXPECT_EQ(expectedKeys[keys.size() - i - 1], entries2[i].key);
@@ -2463,18 +2555,18 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort006, TestSize.Le
 }
 
 /**
-  * @tc.name: WriteTimeSort007
-  * @tc.desc: For unsupport query when getEntries
-  * @tc.type: FUNC
-  * @tc.require: SR000H5U55
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: WriteTimeSort007
+ * @tc.desc: For unsupport query when getEntries
+ * @tc.type: FUNC
+ * @tc.require: SR000H5U55
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort007, TestSize.Level0)
 {
     /**
      * @tc.steps: step1. Create a database And Preset Data
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("WriteTimeSort007", option, g_kvNbDelegateCallbackForQuery);
     ASSERT_NE(g_kvNbDelegatePtrForQuery, nullptr);
     EXPECT_EQ(g_kvDelegateStatusForQuery, OK);
@@ -2483,13 +2575,13 @@ HWTEST_F(DistributedDBInterfacesDataOperationTest, WriteTimeSort007, TestSize.Le
      * @tc.expected: step2. Returns NOT_SUPPORT
      */
     Query query = Query::Select().BeginGroup().LessThan("$.field_name1", 5).OrderByWriteTime(false);
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(query, resultSet), NOT_SUPPORT);
     std::vector<Entry> entries2;
     EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetEntries(query, entries2), NOT_SUPPORT);
     int count = 0;
     EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetCount(query, count), NOT_SUPPORT);
-    Key key = {'x'};
+    Key key = { 'x' };
     ASSERT_EQ(g_kvNbDelegatePtrForQuery->Put(key, VALUE_1), OK);
     Query query1 = Query::Select().PrefixKey(key).OrderByWriteTime(false);
     EXPECT_EQ(g_kvNbDelegatePtrForQuery->GetCount(query1, count), OK);

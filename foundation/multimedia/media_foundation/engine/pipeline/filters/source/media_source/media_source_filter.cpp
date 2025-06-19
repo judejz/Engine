@@ -29,28 +29,17 @@ namespace Media {
 namespace Pipeline {
 using namespace Plugin;
 
-static constexpr size_t DEFAULT_READ_SIZE = 4096;  // default read size for push mode
+static constexpr size_t DEFAULT_READ_SIZE = 4096; // default read size for push mode
 
 static AutoRegisterFilter<MediaSourceFilter> g_registerFilterHelper("builtin.player.mediasource");
 
-static std::map<std::string, ProtocolType> g_protocolStringToType = {
-    {"http", ProtocolType::HTTP},
-    {"https", ProtocolType::HTTPS},
-    {"file", ProtocolType::FILE},
-    {"stream", ProtocolType::STREAM},
-    {"fd", ProtocolType::FD}
-};
+static std::map<std::string, ProtocolType> g_protocolStringToType = { { "http", ProtocolType::HTTP },
+    { "https", ProtocolType::HTTPS }, { "file", ProtocolType::FILE }, { "stream", ProtocolType::STREAM },
+    { "fd", ProtocolType::FD } };
 
 MediaSourceFilter::MediaSourceFilter(const std::string& name)
-    : FilterBase(name),
-      taskPtr_(nullptr),
-      protocol_(),
-      uri_(),
-      seekable_(Seekable::INVALID),
-      position_(0),
-      bufferSize_(DEFAULT_FRAME_SIZE),
-      plugin_(nullptr),
-      pluginAllocator_(nullptr)
+    : FilterBase(name), taskPtr_(nullptr), protocol_(), uri_(), seekable_(Seekable::INVALID), position_(0),
+      bufferSize_(DEFAULT_FRAME_SIZE), plugin_(nullptr), pluginAllocator_(nullptr)
 {
     filterType_ = FilterType::MEDIA_SOURCE;
     MEDIA_LOG_D("ctor called");
@@ -122,9 +111,9 @@ std::vector<WorkMode> MediaSourceFilter::GetWorkModes()
 {
     MEDIA_LOG_DD("IN, isSeekable_: " PUBLIC_LOG_D32, static_cast<int32_t>(seekable_));
     if (seekable_ == Seekable::SEEKABLE) {
-        return {WorkMode::PUSH, WorkMode::PULL};
+        return { WorkMode::PUSH, WorkMode::PULL };
     } else {
-        return {WorkMode::PUSH};
+        return { WorkMode::PUSH };
     }
 }
 
@@ -137,14 +126,14 @@ ErrorCode MediaSourceFilter::Prepare()
     Status ret = plugin_->Prepare();
     if (ret == Status::OK) {
         MEDIA_LOG_D("media source send EVENT_READY");
-        FilterBase::OnEvent(Event{name_, EventType::EVENT_READY, {}});
+        FilterBase::OnEvent(Event { name_, EventType::EVENT_READY, {} });
     } else if (ret == Status::ERROR_DELAY_READY) {
         isPluginReady_ = true;
         if (isAboveWaterline_ && isPluginReady_) {
             MEDIA_LOG_D("media source send EVENT_READY");
-            FilterBase::OnEvent(Event{name_, EventType::EVENT_READY, {}});
-            isPluginReady_= false;
-            isAboveWaterline_= false;
+            FilterBase::OnEvent(Event { name_, EventType::EVENT_READY, {} });
+            isPluginReady_ = false;
+            isAboveWaterline_ = false;
         }
     }
     auto err = TranslatePluginStatus(ret);
@@ -159,8 +148,8 @@ ErrorCode MediaSourceFilter::Start()
 
 ErrorCode MediaSourceFilter::PullData(const std::string& outPort, uint64_t offset, size_t size, AVBufferPtr& data)
 {
-    MEDIA_LOG_DD("IN, offset: " PUBLIC_LOG_U64 ", size: " PUBLIC_LOG_ZU ", outPort: " PUBLIC_LOG_S,
-                 offset, size, outPort.c_str());
+    MEDIA_LOG_DD("IN, offset: " PUBLIC_LOG_U64 ", size: " PUBLIC_LOG_ZU ", outPort: " PUBLIC_LOG_S, offset, size,
+        outPort.c_str());
     if (!plugin_) {
         return ErrorCode::ERROR_INVALID_OPERATION;
     }
@@ -170,8 +159,7 @@ ErrorCode MediaSourceFilter::PullData(const std::string& outPort, uint64_t offse
         uint64_t totalSize = 0;
         if ((plugin_->GetSize(totalSize) == Status::OK) && (totalSize != 0)) {
             if (offset >= totalSize) {
-                MEDIA_LOG_W("Offset: " PUBLIC_LOG_U64 " is larger than totalSize: " PUBLIC_LOG_U64,
-                            offset, totalSize);
+                MEDIA_LOG_W("Offset: " PUBLIC_LOG_U64 " is larger than totalSize: " PUBLIC_LOG_U64, offset, totalSize);
                 return ErrorCode::END_OF_STREAM;
             }
             if ((offset + readSize) > totalSize) {
@@ -237,7 +225,7 @@ void MediaSourceFilter::InitPorts()
 void MediaSourceFilter::ActivateMode()
 {
     MEDIA_LOG_D("IN");
-    int32_t retry {0};
+    int32_t retry { 0 };
     do {
         if (plugin_) {
             seekable_ = plugin_->GetSeekable();
@@ -252,7 +240,7 @@ void MediaSourceFilter::ActivateMode()
     } while (seekable_ == Seekable::INVALID);
     FALSE_LOG(seekable_ != Seekable::INVALID);
     if (seekable_ == Seekable::UNSEEKABLE) {
-        FilterBase::OnEvent(Event{name_, EventType::EVENT_IS_LIVE_STREAM, {}});
+        FilterBase::OnEvent(Event { name_, EventType::EVENT_IS_LIVE_STREAM, {} });
         if (taskPtr_ == nullptr) {
             taskPtr_ = std::make_shared<OSAL::Task>("DataReader");
             taskPtr_->RegisterHandler([this] { ReadLoop(); });
@@ -267,25 +255,24 @@ Plugin::Seekable MediaSourceFilter::GetSeekable() const
 }
 
 ErrorCode MediaSourceFilter::SeekToTime(int64_t offset) const
-{   
+{
     Status ret = plugin_->SeekToTime(offset);
     MEDIA_LOG_I("plugin_->SeekTo ret = " PUBLIC_LOG_D32, static_cast<int32_t>(ret));
     return ret == Status::OK ? ErrorCode::SUCCESS : ErrorCode::ERROR_UNKNOWN;
 }
 
 ErrorCode MediaSourceFilter::GetBitRates(std::vector<uint32_t>& bitRates) const
-{   
+{
     MEDIA_LOG_I("MediaSourceFilter::GetBitRates() enter.\n");
     Status ret = plugin_->GetBitRates(bitRates);
     return ret == Status::OK ? ErrorCode::SUCCESS : ErrorCode::ERROR_UNKNOWN;
 }
 
 ErrorCode MediaSourceFilter::SelectBitRate(uint32_t bitRate) const
-{   
+{
     Status ret = plugin_->SelectBitRate(bitRate);
     return ret == Status::OK ? ErrorCode::SUCCESS : ErrorCode::ERROR_UNKNOWN;
 }
-
 
 ErrorCode MediaSourceFilter::DoNegotiate(const std::shared_ptr<MediaSource>& source)
 {
@@ -295,7 +282,7 @@ ErrorCode MediaSourceFilter::DoNegotiate(const std::shared_ptr<MediaSource>& sou
     meta->Set<Media::Plugin::Tag::MEDIA_FILE_URI>(source->GetSourceUri());
     Seekable seekable = plugin_->GetSeekable();
     FALSE_RETURN_V_MSG_E(seekable != Plugin::Seekable::INVALID, ErrorCode::ERROR_INVALID_PARAMETER_VALUE,
-                         "Media source Seekable must be SEEKABLE or UNSEEKABLE !");
+        "Media source Seekable must be SEEKABLE or UNSEEKABLE !");
     FALSE_LOG(meta->Set<Media::Plugin::Tag::MEDIA_SEEKABLE>(seekable));
     int64_t duration = 0;
     auto ret = plugin_->GetDuration(duration);
@@ -394,8 +381,8 @@ bool MediaSourceFilter::ParseProtocol(const std::shared_ptr<MediaSource>& source
     return ret;
 }
 
-ErrorCode MediaSourceFilter::CreatePlugin(const std::shared_ptr<PluginInfo>& info, const std::string& name,
-                                          PluginManager& manager)
+ErrorCode MediaSourceFilter::CreatePlugin(
+    const std::shared_ptr<PluginInfo>& info, const std::string& name, PluginManager& manager)
 {
     if ((plugin_ != nullptr) && (pluginInfo_ != nullptr)) {
         if (info->name == pluginInfo_->name && TranslatePluginStatus(plugin_->Reset()) == ErrorCode::SUCCESS) {
@@ -439,7 +426,7 @@ ErrorCode MediaSourceFilter::FindPlugin(const std::shared_ptr<MediaSource>& sour
                 if (g_protocolStringToType[protocol_] == supportProtocol &&
                     CreatePlugin(info, name, pluginManager) == ErrorCode::SUCCESS) {
                     MEDIA_LOG_I("supportProtocol:" PUBLIC_LOG_S " CreatePlugin " PUBLIC_LOG_S " success",
-                                protocol_.c_str(), name_.c_str());
+                        protocol_.c_str(), name_.c_str());
                     return ErrorCode::SUCCESS;
                 }
             }
@@ -454,12 +441,12 @@ void MediaSourceFilter::OnEvent(const Plugin::PluginEvent& event)
     if (event.type == PluginEventType::ABOVE_LOW_WATERLINE) {
         isAboveWaterline_ = true;
         if (isPluginReady_ && isAboveWaterline_) {
-            FilterBase::OnEvent(Event{name_, EventType::EVENT_READY, {}});
+            FilterBase::OnEvent(Event { name_, EventType::EVENT_READY, {} });
             isAboveWaterline_ = false;
             isPluginReady_ = false;
         }
     } else if (event.type == PluginEventType::CLIENT_ERROR || event.type == PluginEventType::SERVER_ERROR) {
-        FilterBase::OnEvent(Event{name_, EventType::EVENT_PLUGIN_ERROR, event});
+        FilterBase::OnEvent(Event { name_, EventType::EVENT_PLUGIN_ERROR, event });
     }
 }
 } // namespace Pipeline

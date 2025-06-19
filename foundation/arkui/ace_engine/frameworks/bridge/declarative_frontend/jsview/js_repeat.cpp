@@ -20,7 +20,6 @@
 #include "bridge/declarative_frontend/jsview/js_repeat.h"
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 
-
 namespace OHOS::Ace {
 RepeatModel* RepeatModel::GetInstance()
 {
@@ -28,7 +27,6 @@ RepeatModel* RepeatModel::GetInstance()
     return &instance;
 }
 } // namespace OHOS::Ace
-
 
 namespace OHOS::Ace::Framework {
 
@@ -103,11 +101,11 @@ void JSRepeat::CreateNewChildFinish(const JSCallbackInfo& info)
 void JSRepeat::OnMove(const JSCallbackInfo& info)
 {
     if (info[0]->IsFunction()) {
-        auto onMove = [execCtx = info.GetExecutionContext(), func = JSRef<JSFunc>::Cast(info[0])]
-            (int32_t from, int32_t to) {
-                auto params = ConvertToJSValues(from, to);
-                func->Call(JSRef<JSObject>(), params.size(), params.data());
-            };
+        auto onMove = [execCtx = info.GetExecutionContext(), func = JSRef<JSFunc>::Cast(info[0])](
+                          int32_t from, int32_t to) {
+            auto params = ConvertToJSValues(from, to);
+            func->Call(JSRef<JSObject>(), params.size(), params.data());
+        };
         RepeatModel::GetInstance()->OnMove(std::move(onMove));
     } else {
         RepeatModel::GetInstance()->OnMove(nullptr);

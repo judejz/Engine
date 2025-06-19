@@ -674,7 +674,7 @@ HWTEST_F(LoadingProgressTestNg, LoadingProgressModifierTest008, TestSize.Level1)
     loadingProgressModifier->cometTailLen_->Set(60.0f);
     /**
      * test context->IsFormRender() branch
-    */
+     */
     loadingProgressModifier->StartTransToRecycleAnimation();
     /**
      * @tc.step: step2. reset date_, cometOpacity_, cometSizeScale_.

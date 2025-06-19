@@ -38,7 +38,7 @@ typedef struct OH_AVCodec OH_AVCodec;
  * @since 9
  * @version 1.0
  */
-typedef void (*OH_AVCodecOnError)(OH_AVCodec *codec, int32_t errorCode, void *userData);
+typedef void (*OH_AVCodecOnError)(OH_AVCodec* codec, int32_t errorCode, void* userData);
 
 /**
  * @brief When the output stream changes, the function pointer will be called to report the new stream description
@@ -51,7 +51,7 @@ typedef void (*OH_AVCodecOnError)(OH_AVCodec *codec, int32_t errorCode, void *us
  * @since 9
  * @version 1.0
  */
-typedef void (*OH_AVCodecOnStreamChanged)(OH_AVCodec *codec, OH_AVFormat *format, void *userData);
+typedef void (*OH_AVCodecOnStreamChanged)(OH_AVCodec* codec, OH_AVFormat* format, void* userData);
 
 /**
  * @brief When OH_AVCodec needs new input data during the running process,
@@ -66,7 +66,7 @@ typedef void (*OH_AVCodecOnStreamChanged)(OH_AVCodec *codec, OH_AVFormat *format
  * @since 9
  * @version 1.0
  */
-typedef void (*OH_AVCodecOnNeedInputData)(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData);
+typedef void (*OH_AVCodecOnNeedInputData)(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData);
 
 /**
  * @brief When new output data is generated during the operation of OH_AVCodec, the function pointer will be
@@ -84,8 +84,8 @@ typedef void (*OH_AVCodecOnNeedInputData)(OH_AVCodec *codec, uint32_t index, OH_
  * @since 9
  * @version 1.0
  */
-typedef void (*OH_AVCodecOnNewOutputData)(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
-                                          OH_AVCodecBufferAttr *attr, void *userData);
+typedef void (*OH_AVCodecOnNewOutputData)(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData);
 
 /**
  * @brief When OH_AVCodec needs new input data during the running process,
@@ -97,7 +97,7 @@ typedef void (*OH_AVCodecOnNewOutputData)(OH_AVCodec *codec, uint32_t index, OH_
  * @param userData User specific data
  * @since 11
  */
-typedef void (*OH_AVCodecOnNeedInputBuffer)(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData);
+typedef void (*OH_AVCodecOnNeedInputBuffer)(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData);
 
 /**
  * @brief When new output data is generated during the operation of OH_AVCodec, the function pointer will be
@@ -109,7 +109,7 @@ typedef void (*OH_AVCodecOnNeedInputBuffer)(OH_AVCodec *codec, uint32_t index, O
  * @param userData specified data
  * @since 11
  */
-typedef void (*OH_AVCodecOnNewOutputBuffer)(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData);
+typedef void (*OH_AVCodecOnNewOutputBuffer)(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData);
 
 /**
  * @brief A collection of all asynchronous callback function pointers in OH_AVCodec. Register an instance of this
@@ -159,7 +159,7 @@ typedef struct OH_AVCodecCallback {
  * @return Actual length of data read to the buffer.
  * @since 12
  */
-typedef int32_t (*OH_AVDataSourceReadAt)(OH_AVBuffer *data, int32_t length, int64_t offset);
+typedef int32_t (*OH_AVDataSourceReadAt)(OH_AVBuffer* data, int32_t length, int64_t offset);
 
 /**
  * @brief User customized data source.
@@ -187,18 +187,18 @@ typedef struct OH_AVDataSource {
  * @since 9
  * @version 1.0
  */
-extern const char *OH_AVCODEC_MIMETYPE_VIDEO_AVC;
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AAC;
+extern const char* OH_AVCODEC_MIMETYPE_VIDEO_AVC;
+extern const char* OH_AVCODEC_MIMETYPE_AUDIO_AAC;
 
 /**
  * @brief Enumerates the MIME types of audio and video codecs
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 10
  */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_FLAC;
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_VORBIS;
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_MPEG;
-extern const char *OH_AVCODEC_MIMETYPE_VIDEO_HEVC;
+extern const char* OH_AVCODEC_MIMETYPE_AUDIO_FLAC;
+extern const char* OH_AVCODEC_MIMETYPE_AUDIO_VORBIS;
+extern const char* OH_AVCODEC_MIMETYPE_AUDIO_MPEG;
+extern const char* OH_AVCODEC_MIMETYPE_VIDEO_HEVC;
 
 /**
  * @brief Enumerates the types of audio and video muxer
@@ -206,27 +206,27 @@ extern const char *OH_AVCODEC_MIMETYPE_VIDEO_HEVC;
  * @deprecated since 11
  * @since 10
  */
-extern const char *OH_AVCODEC_MIMETYPE_VIDEO_MPEG4;
+extern const char* OH_AVCODEC_MIMETYPE_VIDEO_MPEG4;
 
 /**
  * @brief Enumerates the types of audio and video muxer
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 10
  */
-extern const char *OH_AVCODEC_MIMETYPE_IMAGE_JPG;
-extern const char *OH_AVCODEC_MIMETYPE_IMAGE_PNG;
-extern const char *OH_AVCODEC_MIMETYPE_IMAGE_BMP;
+extern const char* OH_AVCODEC_MIMETYPE_IMAGE_JPG;
+extern const char* OH_AVCODEC_MIMETYPE_IMAGE_PNG;
+extern const char* OH_AVCODEC_MIMETYPE_IMAGE_BMP;
 
 /**
  * @brief Enumerates the MIME types of audio codecs
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 11
  */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_VIVID;
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB;
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB;
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_OPUS;
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_G711MU;
+extern const char* OH_AVCODEC_MIMETYPE_AUDIO_VIVID;
+extern const char* OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB;
+extern const char* OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB;
+extern const char* OH_AVCODEC_MIMETYPE_AUDIO_OPUS;
+extern const char* OH_AVCODEC_MIMETYPE_AUDIO_G711MU;
 
 /**
  * @brief Enumerates the MIME type of audio low bitrate voice codec.
@@ -234,7 +234,7 @@ extern const char *OH_AVCODEC_MIMETYPE_AUDIO_G711MU;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_LBVC;
+extern const char* OH_AVCODEC_MIMETYPE_AUDIO_LBVC;
 
 /**
  * @brief Enumerates the MIME type of audio ape codec.
@@ -242,7 +242,7 @@ extern const char *OH_AVCODEC_MIMETYPE_AUDIO_LBVC;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_AVCODEC_MIMETYPE_AUDIO_APE;
+extern const char* OH_AVCODEC_MIMETYPE_AUDIO_APE;
 
 /**
  * @brief Enumerates the MIME type of versatile video coding.
@@ -250,7 +250,7 @@ extern const char *OH_AVCODEC_MIMETYPE_AUDIO_APE;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_AVCODEC_MIMETYPE_VIDEO_VVC;
+extern const char* OH_AVCODEC_MIMETYPE_VIDEO_VVC;
 
 /**
  * @brief Enumerates the MIME type of subtitle.
@@ -258,7 +258,7 @@ extern const char *OH_AVCODEC_MIMETYPE_VIDEO_VVC;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_AVCODEC_MIMETYPE_SUBTITLE_SRT;
+extern const char* OH_AVCODEC_MIMETYPE_SUBTITLE_SRT;
 
 /**
  * @brief Enumerates the mime type of subtitle webvtt.
@@ -266,7 +266,7 @@ extern const char *OH_AVCODEC_MIMETYPE_SUBTITLE_SRT;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_AVCODEC_MIMETYPE_SUBTITLE_WEBVTT;
+extern const char* OH_AVCODEC_MIMETYPE_SUBTITLE_WEBVTT;
 
 /**
  * @brief The extra data's key of surface Buffer
@@ -275,9 +275,9 @@ extern const char *OH_AVCODEC_MIMETYPE_SUBTITLE_WEBVTT;
  * @version 1.0
  */
 /* Key for timeStamp in surface's extraData, value type is int64 */
-extern const char *OH_ED_KEY_TIME_STAMP;
+extern const char* OH_ED_KEY_TIME_STAMP;
 /* Key for endOfStream in surface's extraData, value type is bool */
-extern const char *OH_ED_KEY_EOS;
+extern const char* OH_ED_KEY_EOS;
 
 /**
  * @brief Provides the uniform key for storing the media description.
@@ -286,33 +286,33 @@ extern const char *OH_ED_KEY_EOS;
  * @version 1.0
  */
 /* Key for track type, value type is int32_t, see @OH_MediaType. */
-extern const char *OH_MD_KEY_TRACK_TYPE;
+extern const char* OH_MD_KEY_TRACK_TYPE;
 /* Key for codec mime type, value type is string. */
-extern const char *OH_MD_KEY_CODEC_MIME;
+extern const char* OH_MD_KEY_CODEC_MIME;
 /* Key for file duration, value type is int64_t. */
-extern const char *OH_MD_KEY_DURATION;
+extern const char* OH_MD_KEY_DURATION;
 /* Key for bitrate, value type is int64_t. */
-extern const char *OH_MD_KEY_BITRATE;
+extern const char* OH_MD_KEY_BITRATE;
 /* Key for max input size, value type is int32_t */
-extern const char *OH_MD_KEY_MAX_INPUT_SIZE;
+extern const char* OH_MD_KEY_MAX_INPUT_SIZE;
 /* Key for video width, value type is int32_t */
-extern const char *OH_MD_KEY_WIDTH;
+extern const char* OH_MD_KEY_WIDTH;
 /* Key for video height, value type is int32_t */
-extern const char *OH_MD_KEY_HEIGHT;
+extern const char* OH_MD_KEY_HEIGHT;
 /* Key for video pixel format, value type is int32_t, see @OH_AVPixelFormat */
-extern const char *OH_MD_KEY_PIXEL_FORMAT;
+extern const char* OH_MD_KEY_PIXEL_FORMAT;
 /* key for audio raw format, value type is int32_t , see @OH_BitsPerSample */
-extern const char *OH_MD_KEY_AUDIO_SAMPLE_FORMAT;
+extern const char* OH_MD_KEY_AUDIO_SAMPLE_FORMAT;
 /* Key for video frame rate, value type is double. */
-extern const char *OH_MD_KEY_FRAME_RATE;
+extern const char* OH_MD_KEY_FRAME_RATE;
 /* video encode bitrate mode, the value type is int32_t, see @OH_VideoEncodeBitrateMode */
-extern const char *OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE;
+extern const char* OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE;
 /* encode profile, the value type is int32_t. see @OH_AVCProfile, OH_HEVCProfile, OH_AACProfile. */
-extern const char *OH_MD_KEY_PROFILE;
+extern const char* OH_MD_KEY_PROFILE;
 /* Key for audio channel count, value type is int32_t */
-extern const char *OH_MD_KEY_AUD_CHANNEL_COUNT;
+extern const char* OH_MD_KEY_AUD_CHANNEL_COUNT;
 /* Key for audio sample rate, value type is int32_t */
-extern const char *OH_MD_KEY_AUD_SAMPLE_RATE;
+extern const char* OH_MD_KEY_AUD_SAMPLE_RATE;
 /**
  * @brief Key for the interval of key frame. value type is int32_t, the unit is milliseconds. A negative value means no
  * key frames are requested after the first frame. A zero value means a stream containing all key frames is requested.
@@ -320,9 +320,9 @@ extern const char *OH_MD_KEY_AUD_SAMPLE_RATE;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 9
  */
-extern const char *OH_MD_KEY_I_FRAME_INTERVAL;
+extern const char* OH_MD_KEY_I_FRAME_INTERVAL;
 /* Key of the surface rotation angle. value type is int32_t: should be {0, 90, 180, 270}, default is 0. */
-extern const char *OH_MD_KEY_ROTATION;
+extern const char* OH_MD_KEY_ROTATION;
 
 /**
  * @brief Provides the uniform key for storing the media description.
@@ -330,64 +330,64 @@ extern const char *OH_MD_KEY_ROTATION;
  * @since 10
  */
 /* Key for video YUV value range flag, value type is bool, true for full range, false for limited range */
-extern const char *OH_MD_KEY_RANGE_FLAG;
+extern const char* OH_MD_KEY_RANGE_FLAG;
 /* Key for video color primaries, value type is int32_t, see @OH_ColorPrimary */
-extern const char *OH_MD_KEY_COLOR_PRIMARIES;
+extern const char* OH_MD_KEY_COLOR_PRIMARIES;
 /* Key for video transfer characteristics, value type is int32_t, see @OH_TransferCharacteristic */
-extern const char *OH_MD_KEY_TRANSFER_CHARACTERISTICS;
+extern const char* OH_MD_KEY_TRANSFER_CHARACTERISTICS;
 /* Key for video matrix coefficients, value type is int32_t, see @OH_MatrixCoefficient */
-extern const char *OH_MD_KEY_MATRIX_COEFFICIENTS;
+extern const char* OH_MD_KEY_MATRIX_COEFFICIENTS;
 /* Key for the request an I-Frame immediately, value type is bool */
-extern const char *OH_MD_KEY_REQUEST_I_FRAME;
+extern const char* OH_MD_KEY_REQUEST_I_FRAME;
 /* Key for the desired encoding quality, value type is int32_t, this key is only
  * supported for encoders that are configured in constant quality mode */
-extern const char *OH_MD_KEY_QUALITY;
+extern const char* OH_MD_KEY_QUALITY;
 /* Key of the codec specific data. value type is a uint8_t pointer */
-extern const char *OH_MD_KEY_CODEC_CONFIG;
+extern const char* OH_MD_KEY_CODEC_CONFIG;
 /* source format Key for title, value type is string */
-extern const char *OH_MD_KEY_TITLE;
+extern const char* OH_MD_KEY_TITLE;
 /* source format Key for artist, value type is string */
-extern const char *OH_MD_KEY_ARTIST;
+extern const char* OH_MD_KEY_ARTIST;
 /* source format Key for album, value type is string */
-extern const char *OH_MD_KEY_ALBUM;
+extern const char* OH_MD_KEY_ALBUM;
 /* source format Key for album artist, value type is string */
-extern const char *OH_MD_KEY_ALBUM_ARTIST;
+extern const char* OH_MD_KEY_ALBUM_ARTIST;
 /* source format Key for date, value type is string */
-extern const char *OH_MD_KEY_DATE;
+extern const char* OH_MD_KEY_DATE;
 /* source format Key for comment, value type is string */
-extern const char *OH_MD_KEY_COMMENT;
+extern const char* OH_MD_KEY_COMMENT;
 /* source format Key for genre, value type is string */
-extern const char *OH_MD_KEY_GENRE;
+extern const char* OH_MD_KEY_GENRE;
 /* source format Key for copyright, value type is string */
-extern const char *OH_MD_KEY_COPYRIGHT;
+extern const char* OH_MD_KEY_COPYRIGHT;
 /* source format Key for language, value type is string */
-extern const char *OH_MD_KEY_LANGUAGE;
+extern const char* OH_MD_KEY_LANGUAGE;
 /* source format Key for description, value type is string */
-extern const char *OH_MD_KEY_DESCRIPTION;
+extern const char* OH_MD_KEY_DESCRIPTION;
 /* source format Key for lyrics, value type is string */
-extern const char *OH_MD_KEY_LYRICS;
+extern const char* OH_MD_KEY_LYRICS;
 /* source format Key for track count, value type is int32_t */
-extern const char *OH_MD_KEY_TRACK_COUNT;
+extern const char* OH_MD_KEY_TRACK_COUNT;
 /* Key for the desired encoding channel layout, value type is int64_t, this key is only supported for encoders */
-extern const char *OH_MD_KEY_CHANNEL_LAYOUT;
+extern const char* OH_MD_KEY_CHANNEL_LAYOUT;
 /* Key for bits per coded sample, value type is int32_t, supported for flac encoder, see @OH_BitsPerSample */
-extern const char *OH_MD_KEY_BITS_PER_CODED_SAMPLE;
+extern const char* OH_MD_KEY_BITS_PER_CODED_SAMPLE;
 /* Key for the aac format, value type is int32_t, supported for aac decoder */
-extern const char *OH_MD_KEY_AAC_IS_ADTS;
+extern const char* OH_MD_KEY_AAC_IS_ADTS;
 /* Key for aac sbr mode, value type is int32_t, supported for aac encoder */
-extern const char *OH_MD_KEY_SBR;
+extern const char* OH_MD_KEY_SBR;
 /* Key for flac compliance level, value type is int32_t */
-extern const char *OH_MD_KEY_COMPLIANCE_LEVEL;
+extern const char* OH_MD_KEY_COMPLIANCE_LEVEL;
 /* Key for vorbis identification header, value type is a uint8_t pointer, supported only for vorbis decoder */
-extern const char *OH_MD_KEY_IDENTIFICATION_HEADER;
+extern const char* OH_MD_KEY_IDENTIFICATION_HEADER;
 /* Key for vorbis setup header, value type is a uint8_t pointer, supported only for vorbis decoder */
-extern const char *OH_MD_KEY_SETUP_HEADER;
+extern const char* OH_MD_KEY_SETUP_HEADER;
 /* Key for video scale type, value type is int32_t, see @OH_ScalingMode */
-extern const char *OH_MD_KEY_SCALING_MODE;
+extern const char* OH_MD_KEY_SCALING_MODE;
 /* Key for max input buffer count, value type is int32_t */
-extern const char *OH_MD_MAX_INPUT_BUFFER_COUNT;
+extern const char* OH_MD_MAX_INPUT_BUFFER_COUNT;
 /* Key for max output buffer count, value type is int32_t */
-extern const char *OH_MD_MAX_OUTPUT_BUFFER_COUNT;
+extern const char* OH_MD_MAX_OUTPUT_BUFFER_COUNT;
 
 /**
  * @brief Provides the uniform key for storing the media description.
@@ -395,13 +395,13 @@ extern const char *OH_MD_MAX_OUTPUT_BUFFER_COUNT;
  * @since 11
  */
 /* Key for audio codec compression level, value type is int32_t */
-extern const char *OH_MD_KEY_AUDIO_COMPRESSION_LEVEL;
+extern const char* OH_MD_KEY_AUDIO_COMPRESSION_LEVEL;
 /* Key of the video is hdr vivid. value type is bool */
-extern const char *OH_MD_KEY_VIDEO_IS_HDR_VIVID;
+extern const char* OH_MD_KEY_VIDEO_IS_HDR_VIVID;
 /* Key for number of audio objects. value type is int32_t */
-extern const char *OH_MD_KEY_AUDIO_OBJECT_NUMBER;
+extern const char* OH_MD_KEY_AUDIO_OBJECT_NUMBER;
 /* Key for meta data of audio vivid. value type is a uint8_t pointer */
-extern const char *OH_MD_KEY_AUDIO_VIVID_METADATA;
+extern const char* OH_MD_KEY_AUDIO_VIVID_METADATA;
 
 /**
  * @brief Key for querying the maximum long-term reference count of video encoder, value type is int32_t.
@@ -411,7 +411,7 @@ extern const char *OH_MD_KEY_AUDIO_VIVID_METADATA;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT;
+extern const char* OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT;
 /**
  * @brief Key for enable the temporal scalability mode, value type is int32_t (0 or 1): 1 is enabled, 0 otherwise.
  * The default value is 0. To query supported, you should use the interface {@link OH_AVCapability_IsFeatureSupported}
@@ -421,7 +421,7 @@ extern const char *OH_FEATURE_PROPERTY_KEY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY;
+extern const char* OH_MD_KEY_VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY;
 /**
  * @brief Key for describing the temporal group of picture size, value type is int32_t. It takes effect only when
  * temporal level scale is enable. This is an optional key that applies only to video encoder. It is used in configure.
@@ -429,7 +429,7 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_SIZE;
+extern const char* OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_SIZE;
 /**
  * @brief Key for describing the reference mode in temporal group of picture, value type is int32_t, see enum
  * {@link OH_TemporalGopReferenceMode}. It takes effect only when temporal level sacle is enabled.
@@ -438,7 +438,7 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_SIZE;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE;
+extern const char* OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE;
 /**
  * @brief Key for describing the count of used long-term reference frames, value type is int32_t, must be within the
  * supported range. To get supported range, you should query wthether the capability is supported through the interface
@@ -448,7 +448,7 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT;
+extern const char* OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT;
 /**
  * @brief Key for describing mark this frame as a long term reference frame, value type is int32_t (0 or 1): 1 is mark,
  * 0 otherwise. It takes effect only when the number of used long term reference frames is configured. This is an
@@ -457,7 +457,7 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_LTR_FRAME_COUNT;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_MARK_LTR;
+extern const char* OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_MARK_LTR;
 /**
  * @brief Key for describing the long term reference frame poc referenced by this frame, value type is int32_t. This is
  * an optional key that applies only to video encoder input loop. It takes effect immediately.
@@ -465,7 +465,7 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_MARK_LTR;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_USE_LTR;
+extern const char* OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_USE_LTR;
 /**
  * @brief Key for indicating this frame is a long-term reference frame, value type is int32_t (0 or 1): 1 is LTR,
  * 0 otherwise. This is an optional key that applies only to video encoder output loop.
@@ -474,7 +474,7 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_PER_FRAME_USE_LTR;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_PER_FRAME_IS_LTR;
+extern const char* OH_MD_KEY_VIDEO_PER_FRAME_IS_LTR;
 /**
  * @brief Key for describing the frame poc, value type is int32_t. This is an optional key that applies only to video
  * encoder output loop. It indicates the attribute of the frame.
@@ -482,7 +482,7 @@ extern const char *OH_MD_KEY_VIDEO_PER_FRAME_IS_LTR;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_PER_FRAME_POC;
+extern const char* OH_MD_KEY_VIDEO_PER_FRAME_POC;
 /**
  * @brief Key for describing the top-coordinate (y) of the crop rectangle, value type is int32_t. This is the top-most
  * row included in the crop frame, where row indices start at 0.
@@ -490,7 +490,7 @@ extern const char *OH_MD_KEY_VIDEO_PER_FRAME_POC;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_CROP_TOP;
+extern const char* OH_MD_KEY_VIDEO_CROP_TOP;
 /**
  * @brief Key for describing the bottom-coordinate (y) of the crop rectangle, value type is int32_t. This is the
  * bottom-most row included in the crop frame, where row indices start at 0.
@@ -498,7 +498,7 @@ extern const char *OH_MD_KEY_VIDEO_CROP_TOP;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_CROP_BOTTOM;
+extern const char* OH_MD_KEY_VIDEO_CROP_BOTTOM;
 /**
  * @brief Key for describing the left-coordinate (x) of the crop rectangle, value type is int32_t.
  * This is the left-most column included in the crop frame, where column indices start at 0.
@@ -506,7 +506,7 @@ extern const char *OH_MD_KEY_VIDEO_CROP_BOTTOM;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_CROP_LEFT;
+extern const char* OH_MD_KEY_VIDEO_CROP_LEFT;
 /**
  * @brief Key for describing the right-coordinate (x) of the crop rectangle, value type is int32_t. This is the
  * right-most column included in the crop frame, where column indices start at 0.
@@ -514,7 +514,7 @@ extern const char *OH_MD_KEY_VIDEO_CROP_LEFT;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_CROP_RIGHT;
+extern const char* OH_MD_KEY_VIDEO_CROP_RIGHT;
 /**
  * @brief Key for describing the stride of the video buffer layout, value type is int32_t. Stride (or row increment) is
  * the difference between the index of a pixel and that of the pixel directly underneath. For YUV 420 formats, the
@@ -524,7 +524,7 @@ extern const char *OH_MD_KEY_VIDEO_CROP_RIGHT;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_STRIDE;
+extern const char* OH_MD_KEY_VIDEO_STRIDE;
 /**
  * @brief Key for describing the plane height of a multi-planar (YUV) video buffer layout, value type is int32_t.
  * Slice height (or plane height/vertical stride) is the number of rows that must be skipped to get from
@@ -535,7 +535,7 @@ extern const char *OH_MD_KEY_VIDEO_STRIDE;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_SLICE_HEIGHT;
+extern const char* OH_MD_KEY_VIDEO_SLICE_HEIGHT;
 /**
  * @brief Key for describing the valid picture width of the video, value type is int32_t.
  * Get the value from an OH_AVFormat instance, which obtained by calling {@link OH_VideoDecoder_GetOutputDescription}
@@ -544,7 +544,7 @@ extern const char *OH_MD_KEY_VIDEO_SLICE_HEIGHT;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_PIC_WIDTH;
+extern const char* OH_MD_KEY_VIDEO_PIC_WIDTH;
 /**
  * @brief Key for describing the valid picture height of the video, value type is int32_t.
  * Get the value from an OH_AVFormat instance, which obtained by calling {@link OH_VideoDecoder_GetOutputDescription}
@@ -553,7 +553,7 @@ extern const char *OH_MD_KEY_VIDEO_PIC_WIDTH;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_PIC_HEIGHT;
+extern const char* OH_MD_KEY_VIDEO_PIC_HEIGHT;
 /**
  * @brief Key to enable the low latency mode, value type is int32_t (0 or 1):1 is enabled, 0 otherwise.
  * If enabled, the video encoder or video decoder doesn't hold input and output data more than required by
@@ -563,7 +563,7 @@ extern const char *OH_MD_KEY_VIDEO_PIC_HEIGHT;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_ENABLE_LOW_LATENCY;
+extern const char* OH_MD_KEY_VIDEO_ENABLE_LOW_LATENCY;
 /**
  * @brief Key for describing the maximum quantization parameter allowed for video encoder, value type is int32_t.
  * It is used in configure/setparameter or takes effect immediately with the frame.
@@ -571,7 +571,7 @@ extern const char *OH_MD_KEY_VIDEO_ENABLE_LOW_LATENCY;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_MAX;
+extern const char* OH_MD_KEY_VIDEO_ENCODER_QP_MAX;
 /**
  * @brief Key for describing the minimum quantization parameter allowed for video encoder, value type is int32_t.
  * It is used in configure/setparameter or takes effect immediately with the frame.
@@ -579,7 +579,7 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_MAX;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_MIN;
+extern const char* OH_MD_KEY_VIDEO_ENCODER_QP_MIN;
 /**
  * @brief Key for describing the video frame averge quantization parameter, value type is int32_t.
  * This is a part of a video encoder statistics export feature. This value is emitted from video encoder for a video
@@ -588,7 +588,7 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_MIN;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_AVERAGE;
+extern const char* OH_MD_KEY_VIDEO_ENCODER_QP_AVERAGE;
 /**
  * @brief Key for describing video frame mean squared error, value type is double.
  * This is a part of a video encoder statistics export feature. This value is emitted from video encoder for a video
@@ -597,42 +597,42 @@ extern const char *OH_MD_KEY_VIDEO_ENCODER_QP_AVERAGE;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_ENCODER_MSE;
+extern const char* OH_MD_KEY_VIDEO_ENCODER_MSE;
 /**
  * @brief Key for decoding timestamp of the buffer in microseconds, value type is int64_t.
  *
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_DECODING_TIMESTAMP;
+extern const char* OH_MD_KEY_DECODING_TIMESTAMP;
 /**
  * @brief Key for duration of the buffer in microseconds, value type is int64_t.
  *
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_BUFFER_DURATION;
+extern const char* OH_MD_KEY_BUFFER_DURATION;
 /**
  * @brief Key for sample aspect ratio, value type is double.
  *
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_SAR;
+extern const char* OH_MD_KEY_VIDEO_SAR;
 /**
  * @brief Key for start time of file, value type is int64_t.
  *
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_START_TIME;
+extern const char* OH_MD_KEY_START_TIME;
 /**
  * @brief Key for start time of track, value type is int64_t.
  *
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_TRACK_START_TIME;
+extern const char* OH_MD_KEY_TRACK_START_TIME;
 /**
  * @brief Key for setting the output color space of video decoder. The value type is int32_t.
  * The supported value is {@link OH_COLORSPACE_BT709_LIMIT}, see {@link OH_NativeBuffer_ColorSpace}. It is used in
@@ -646,7 +646,7 @@ extern const char *OH_MD_KEY_TRACK_START_TIME;
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 12
  */
-extern const char *OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE;
+extern const char* OH_MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE;
 
 /**
  * @brief Media type.

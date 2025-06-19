@@ -127,7 +127,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest001, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -193,7 +193,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest002, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -259,7 +259,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest003, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -325,7 +325,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest004, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -391,7 +391,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest005, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -457,7 +457,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest006, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -523,7 +523,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest007, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -589,7 +589,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest008, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -655,7 +655,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest009, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -787,7 +787,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest011, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -853,7 +853,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest012, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -919,7 +919,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest013, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -985,7 +985,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest014, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1051,7 +1051,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest015, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1117,7 +1117,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest016, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1183,7 +1183,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest017, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1251,7 +1251,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest018, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1317,7 +1317,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest019, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1383,7 +1383,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest020, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1449,7 +1449,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest021, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1515,7 +1515,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest022, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1582,7 +1582,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest023, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1649,7 +1649,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest024, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1715,7 +1715,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest025, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1781,7 +1781,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest026, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1847,7 +1847,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest027, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1913,7 +1913,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest028, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -1979,7 +1979,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest029, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -2045,7 +2045,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest030, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -2111,7 +2111,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest031, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -2177,7 +2177,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest032, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -2243,7 +2243,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest033, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -2309,7 +2309,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest034, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -2375,7 +2375,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest035, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.
@@ -2441,7 +2441,7 @@ HWTEST_F(DragDropReportTestNg, DragDropReportTest036, TestSize.Level1)
     ASSERT_TRUE(reportingEnabledTrue);
     preTargetNode.Reset();
     frameNode.Reset();
-    
+
     /**
      * @tc.steps: step4. ReportingSupported is set to false.
      * @tc.expected: reportingEnabledFalse is false.

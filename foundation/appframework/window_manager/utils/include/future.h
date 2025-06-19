@@ -25,7 +25,7 @@ class Future {
 public:
     T GetResult(long timeOut)
     {
-        std::unique_lock <std::mutex> lock(mutex_);
+        std::unique_lock<std::mutex> lock(mutex_);
         if (!conditionVariable_.wait_for(lock, std::chrono::milliseconds(timeOut), [this] { return IsReady(); })) {
             WLOGE("wait for %{public}ld, timeout.", timeOut);
         }
@@ -41,7 +41,7 @@ protected:
 
     void FutureCall(T t)
     {
-        std::unique_lock <std::mutex> lock(mutex_);
+        std::unique_lock<std::mutex> lock(mutex_);
         Call(t);
         conditionVariable_.notify_one();
     }
@@ -66,10 +66,11 @@ public:
     }
     void ResetLock(T defaultValue)
     {
-        std::unique_lock <std::mutex> lock(Future<T>::mutex_);
+        std::unique_lock<std::mutex> lock(Future<T>::mutex_);
         flag_ = false;
         result_ = defaultValue;
     }
+
 protected:
     void Call(T res) override
     {
@@ -86,8 +87,9 @@ protected:
     {
         return result_;
     }
+
 private:
-    bool flag_ {false};
+    bool flag_ { false };
     T result_;
 };
 } // namespace OHOS::Rosen

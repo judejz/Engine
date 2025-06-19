@@ -56,8 +56,8 @@ public:
 
 protected:
     bool SaveData(uint8_t* data, uint32_t len);
-    static void OnDownloadStatus(DownloadStatus status, std::shared_ptr<Downloader>&,
-                          std::shared_ptr<DownloadRequest>& request);
+    static void OnDownloadStatus(
+        DownloadStatus status, std::shared_ptr<Downloader>&, std::shared_ptr<DownloadRequest>& request);
     void DoOpen(const std::string& url);
 
 protected:
@@ -67,10 +67,10 @@ protected:
     DataSaveFunc dataSave_;
     StatusCallbackFunc statusCallback_;
     std::string playList_;
-    bool startedDownloadStatus_ {false};
+    bool startedDownloadStatus_ { false };
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

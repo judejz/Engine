@@ -23,15 +23,15 @@ using namespace OHOS::Ace::Framework;
 ExternalString Utils::MallocCString(const std::string& origin)
 {
     if (origin.empty()) {
-        return {nullptr, nullptr};
+        return { nullptr, nullptr };
     }
     auto len = origin.length() + 1;
     char* res = (char*)malloc(sizeof(char) * len);
     if (res == nullptr) {
-        return {nullptr, nullptr};
+        return { nullptr, nullptr };
     }
     std::char_traits<char>::copy(res, origin.c_str(), len);
-    return {res, reinterpret_cast<void(*)(const void*)>(free)};
+    return { res, reinterpret_cast<void (*)(const void*)>(free) };
 }
 
 RefPtr<Frontend> Utils::GetCurrentFrontend()
@@ -49,26 +49,12 @@ RefPtr<Frontend> Utils::GetCurrentFrontend()
 
 std::string Utils::GetFunctionKey(int32_t functionKey)
 {
-    std::map<FunctionKey, std::string> keyNameMap {
-        {FunctionKey::ESC, "ESC"},
-        {FunctionKey::F1, "F1"},
-        {FunctionKey::F2, "F2"},
-        {FunctionKey::F3, "F3"},
-        {FunctionKey::F4, "F4"},
-        {FunctionKey::F5, "F5"},
-        {FunctionKey::F6, "F6"},
-        {FunctionKey::F7, "F7"},
-        {FunctionKey::F8, "F8"},
-        {FunctionKey::F9, "F9"},
-        {FunctionKey::F10, "F10"},
-        {FunctionKey::F11, "F11"},
-        {FunctionKey::F12, "F12"},
-        {FunctionKey::TAB, "TAB"},
-        {FunctionKey::DPAD_UP, "DPAD_UP"},
-        {FunctionKey::DPAD_DOWN, "DPAD_DOWN"},
-        {FunctionKey::DPAD_LEFT, "DPAD_LEFT"},
-        {FunctionKey::DPAD_RIGHT, "DPAD_RIGHT"}
-    };
+    std::map<FunctionKey, std::string> keyNameMap { { FunctionKey::ESC, "ESC" }, { FunctionKey::F1, "F1" },
+        { FunctionKey::F2, "F2" }, { FunctionKey::F3, "F3" }, { FunctionKey::F4, "F4" }, { FunctionKey::F5, "F5" },
+        { FunctionKey::F6, "F6" }, { FunctionKey::F7, "F7" }, { FunctionKey::F8, "F8" }, { FunctionKey::F9, "F9" },
+        { FunctionKey::F10, "F10" }, { FunctionKey::F11, "F11" }, { FunctionKey::F12, "F12" },
+        { FunctionKey::TAB, "TAB" }, { FunctionKey::DPAD_UP, "DPAD_UP" }, { FunctionKey::DPAD_DOWN, "DPAD_DOWN" },
+        { FunctionKey::DPAD_LEFT, "DPAD_LEFT" }, { FunctionKey::DPAD_RIGHT, "DPAD_RIGHT" } };
     auto result = keyNameMap.find(static_cast<FunctionKey>(functionKey));
     return (result != keyNameMap.end()) ? result->second : std::string();
 }

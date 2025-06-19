@@ -35,7 +35,7 @@ const Asset ASSET_COPY = { .version = 1,
 
 class TestStorageProxy : public StorageProxy {
 public:
-    explicit TestStorageProxy(ICloudSyncStorageInterface *iCloud) : StorageProxy(iCloud)
+    explicit TestStorageProxy(ICloudSyncStorageInterface* iCloud) : StorageProxy(iCloud)
     {
         Init();
     }
@@ -44,24 +44,23 @@ public:
 class TestCloudSyncer : public CloudSyncer {
 public:
     explicit TestCloudSyncer(std::shared_ptr<DistributedDB::TestStorageProxy> storageProxy) : CloudSyncer(storageProxy)
-    {
-    }
+    {}
     ~TestCloudSyncer() override = default;
     DISABLE_COPY_ASSIGN_MOVE(TestCloudSyncer);
 
     void InitCloudSyncer(TaskId taskId, SyncMode mode)
     {
-        cloudTaskInfos_.insert(std::pair<TaskId, CloudTaskInfo>{taskId, CloudTaskInfo()});
+        cloudTaskInfos_.insert(std::pair<TaskId, CloudTaskInfo> { taskId, CloudTaskInfo() });
         cloudTaskInfos_[taskId].mode = mode;
         cloudTaskInfos_[taskId].taskId = taskId;
         currentContext_.tableName = "TestTable" + std::to_string(taskId);
         cloudTaskInfos_[taskId].table.push_back(currentContext_.tableName);
         currentContext_.currentTaskId = taskId;
         currentContext_.notifier = std::make_shared<ProcessNotifier>(this);
-        currentContext_.notifier->Init({currentContext_.tableName}, { "cloud" }, cloudTaskInfos_[taskId].users);
+        currentContext_.notifier->Init({ currentContext_.tableName }, { "cloud" }, cloudTaskInfos_[taskId].users);
         currentContext_.strategy = std::make_shared<CloudMergeStrategy>();
         closed_ = false;
-        cloudTaskInfos_[taskId].callback = [this, taskId](const std::map<std::string, SyncProcess> &process) {
+        cloudTaskInfos_[taskId].callback = [this, taskId](const std::map<std::string, SyncProcess>& process) {
             if (process.size() >= 1u) {
                 process_[taskId] = process.begin()->second;
             } else {
@@ -71,7 +70,7 @@ public:
         };
     }
 
-    void SetCurrentCloudTaskInfos(std::vector<std::string> tables, const SyncProcessCallback &onProcess)
+    void SetCurrentCloudTaskInfos(std::vector<std::string> tables, const SyncProcessCallback& onProcess)
     {
         cloudTaskInfos_[currentContext_.currentTaskId].table = tables;
         cloudTaskInfos_[currentContext_.currentTaskId].callback = onProcess;
@@ -82,8 +81,8 @@ public:
         return cloudTaskInfos_[currentContext_.currentTaskId];
     }
 
-    int CreateCloudTaskInfoAndCallTryToAddSync(SyncMode mode, const std::vector<std::string> &tables,
-        const SyncProcessCallback &onProcess, int64_t waitTime)
+    int CreateCloudTaskInfoAndCallTryToAddSync(
+        SyncMode mode, const std::vector<std::string>& tables, const SyncProcessCallback& onProcess, int64_t waitTime)
     {
         CloudTaskInfo taskInfo;
         taskInfo.mode = mode;
@@ -108,8 +107,7 @@ public:
     void InitCloudSyncerForSync()
     {
         this->closed_ = false;
-        this->cloudTaskInfos_[this->lastTaskId_].callback = [this](
-            const std::map<std::string, SyncProcess> &process) {
+        this->cloudTaskInfos_[this->lastTaskId_].callback = [this](const std::map<std::string, SyncProcess>& process) {
             if (process.size() == 1u) {
                 process_[this->lastTaskId_] = process.begin()->second;
             } else {
@@ -119,7 +117,7 @@ public:
         };
     }
 
-    int CallDoSyncInner(const CloudTaskInfo &taskInfo, const bool &needUpload)
+    int CallDoSyncInner(const CloudTaskInfo& taskInfo, const bool& needUpload)
     {
         return DoSyncInner(taskInfo, needUpload, true);
     }
@@ -172,18 +170,18 @@ public:
         return this->process_[taskId].tableProcess[this->GetCurrentContextTableName()].upLoadInfo.failCount;
     }
 
-    void SetMockICloudDB(MockICloudDB *icloudDB)
+    void SetMockICloudDB(MockICloudDB* icloudDB)
     {
         this->cloudDB_.SetCloudDB(std::shared_ptr<MockICloudDB>(icloudDB));
     }
 
-    void SetMockICloudDB(std::shared_ptr<MockICloudDB> &icloudDB)
+    void SetMockICloudDB(std::shared_ptr<MockICloudDB>& icloudDB)
     {
         this->cloudDB_.SetCloudDB(icloudDB);
     }
 
-    CloudTaskInfo SetAndGetCloudTaskInfo(SyncMode mode, std::vector<std::string> table,
-        SyncProcessCallback callback, int64_t timeout)
+    CloudTaskInfo SetAndGetCloudTaskInfo(
+        SyncMode mode, std::vector<std::string> table, SyncProcessCallback callback, int64_t timeout)
     {
         CloudTaskInfo taskInfo;
         taskInfo.mode = mode;
@@ -193,12 +191,12 @@ public:
         return taskInfo;
     }
 
-    void initFullCloudSyncData(CloudSyncData &uploadData, int size)
+    void initFullCloudSyncData(CloudSyncData& uploadData, int size)
     {
         VBucket tmp = { std::pair<std::string, int64_t>(CloudDbConstant::MODIFY_FIELD, 1),
-                        std::pair<std::string, int64_t>(CloudDbConstant::CREATE_FIELD, 1),
-                        std::pair<std::string, std::string>(CloudDbConstant::GID_FIELD, "0"),
-                        std::pair<std::string, Asset>(CloudDbConstant::ASSET, ASSET_COPY) };
+            std::pair<std::string, int64_t>(CloudDbConstant::CREATE_FIELD, 1),
+            std::pair<std::string, std::string>(CloudDbConstant::GID_FIELD, "0"),
+            std::pair<std::string, Asset>(CloudDbConstant::ASSET, ASSET_COPY) };
         VBucket asset = { std::pair<std::string, Asset>(CloudDbConstant::ASSET, ASSET_COPY) };
         uploadData.insData.record = std::vector<VBucket>(size, tmp);
         uploadData.insData.extend = std::vector<VBucket>(size, tmp);
@@ -210,7 +208,7 @@ public:
         uploadData.delData.extend = std::vector<VBucket>(size, tmp);
     }
 
-    int CallTryToAddSyncTask(CloudTaskInfo &&taskInfo)
+    int CallTryToAddSyncTask(CloudTaskInfo&& taskInfo)
     {
         return TryToAddSyncTask(std::move(taskInfo));
     }
@@ -231,25 +229,25 @@ public:
         currentContext_.notifier->NotifyProcess(info, {});
     }
 
-    void SetAssetFields(const TableName &tableName, const std::vector<Field> &assetFields)
+    void SetAssetFields(const TableName& tableName, const std::vector<Field>& assetFields)
     {
         currentContext_.tableName = tableName;
         currentContext_.assetFields[currentContext_.tableName] = assetFields;
     }
 
     std::map<std::string, Assets> TestTagAssetsInSingleRecord(
-        VBucket &coveredData, VBucket &beCoveredData, bool setNormalStatus = false)
+        VBucket& coveredData, VBucket& beCoveredData, bool setNormalStatus = false)
     {
         int ret = E_OK;
         return TagAssetsInSingleRecord(coveredData, beCoveredData, setNormalStatus, ret);
     }
 
-    bool TestIsDataContainDuplicateAsset(std::vector<Field> &assetFields, VBucket &data)
+    bool TestIsDataContainDuplicateAsset(std::vector<Field>& assetFields, VBucket& data)
     {
         return IsDataContainDuplicateAsset(assetFields, data);
     }
 
-    void SetCloudWaterMarks(const TableName &tableName, const std::string &mark)
+    void SetCloudWaterMarks(const TableName& tableName, const std::string& mark)
     {
         currentContext_.tableName = tableName;
         currentContext_.cloudWaterMarks[currentContext_.currentUserIndex][tableName] = mark;
@@ -286,19 +284,19 @@ public:
         }
     }
 
-    void SetQuerySyncObject(TaskId taskId, const QuerySyncObject &query)
+    void SetQuerySyncObject(TaskId taskId, const QuerySyncObject& query)
     {
         std::vector<QuerySyncObject> queryList;
         queryList.push_back(query);
         cloudTaskInfos_[taskId].queryList = queryList;
     }
 
-    QuerySyncObject CallGetQuerySyncObject(const std::string &tableName)
+    QuerySyncObject CallGetQuerySyncObject(const std::string& tableName)
     {
         return CloudSyncer::GetQuerySyncObject(tableName);
     }
 
-    void CallReloadWaterMarkIfNeed(TaskId taskId, WaterMark &waterMark)
+    void CallReloadWaterMarkIfNeed(TaskId taskId, WaterMark& waterMark)
     {
         CloudSyncer::ReloadWaterMarkIfNeed(taskId, waterMark);
     }
@@ -308,7 +306,7 @@ public:
         CloudSyncer::RecordWaterMark(taskId, waterMark);
     }
 
-    void SetResumeSyncParam(TaskId taskId, const SyncParam &syncParam)
+    void SetResumeSyncParam(TaskId taskId, const SyncParam& syncParam)
     {
         resumeTaskInfos_[taskId].syncParam = syncParam;
         resumeTaskInfos_[taskId].context.tableName = syncParam.tableName;
@@ -324,7 +322,7 @@ public:
         cloudTaskInfos_[taskId].resume = resume;
     }
 
-    int CallGetSyncParamForDownload(TaskId taskId, SyncParam &param)
+    int CallGetSyncParamForDownload(TaskId taskId, SyncParam& param)
     {
         return CloudSyncer::GetSyncParamForDownload(taskId, param);
     }
@@ -334,8 +332,8 @@ public:
         return resumeTaskInfos_[taskId].upload;
     }
 
-    int CallHandleTagAssets(const Key &hashKey, const DataInfo &dataInfo, size_t idx, SyncParam &param,
-        VBucket &localAssetInfo)
+    int CallHandleTagAssets(
+        const Key& hashKey, const DataInfo& dataInfo, size_t idx, SyncParam& param, VBucket& localAssetInfo)
     {
         return CloudSyncer::HandleTagAssets(hashKey, dataInfo, idx, param, localAssetInfo);
     }
@@ -356,9 +354,10 @@ public:
         return DoDownloadInNeed(taskInfo, needUpload, isFirstDownload);
     }
     CloudTaskInfo taskInfo_;
+
 private:
     std::map<TaskId, SyncProcess> process_;
 };
 
-}
+} // namespace DistributedDB
 #endif // #define CLOUDSYNCER_TEST_H

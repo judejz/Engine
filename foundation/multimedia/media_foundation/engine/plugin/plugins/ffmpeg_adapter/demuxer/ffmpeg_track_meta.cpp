@@ -29,38 +29,39 @@ namespace Plugin {
 namespace Ffmpeg {
 namespace {
 using ConvertFunc = void (*)(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-        const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta);
 
 struct StreamConvertor {
     AVCodecID codecId;
     ConvertFunc convertor;
 };
 
-StreamConvertor g_streamConvertors[] = {{AV_CODEC_ID_PCM_S16LE, ConvertRawAudioStreamToMetaInfo},
-                                        {AV_CODEC_ID_PCM_S16BE, ConvertRawAudioStreamToMetaInfo},
-                                        {AV_CODEC_ID_PCM_U16LE, ConvertRawAudioStreamToMetaInfo},
-                                        {AV_CODEC_ID_PCM_U16BE, ConvertRawAudioStreamToMetaInfo},
-                                        {AV_CODEC_ID_PCM_S24LE, ConvertRawAudioStreamToMetaInfo},
-                                        {AV_CODEC_ID_PCM_F32LE, ConvertRawAudioStreamToMetaInfo},
-                                        {AV_CODEC_ID_PCM_S8, ConvertRawAudioStreamToMetaInfo},
-                                        {AV_CODEC_ID_PCM_U8, ConvertRawAudioStreamToMetaInfo},
-                                        {AV_CODEC_ID_MP1, ConvertMP1StreamToMetaInfo},
-                                        {AV_CODEC_ID_MP2, ConvertMP2StreamToMetaInfo},
-                                        {AV_CODEC_ID_MP3, ConvertMP3StreamToMetaInfo},
-                                        {AV_CODEC_ID_AAC, ConvertAACStreamToMetaInfo},
-                                        {AV_CODEC_ID_AAC_LATM, ConvertAACLatmStreamToMetaInfo},
-                                        {AV_CODEC_ID_VORBIS, ConvertVorbisStreamToMetaInfo},
-                                        {AV_CODEC_ID_FLAC, ConvertFLACStreamToMetaInfo},
-                                        {AV_CODEC_ID_APE, ConvertAPEStreamToMetaInfo},
+StreamConvertor g_streamConvertors[] = {
+    { AV_CODEC_ID_PCM_S16LE, ConvertRawAudioStreamToMetaInfo },
+    { AV_CODEC_ID_PCM_S16BE, ConvertRawAudioStreamToMetaInfo },
+    { AV_CODEC_ID_PCM_U16LE, ConvertRawAudioStreamToMetaInfo },
+    { AV_CODEC_ID_PCM_U16BE, ConvertRawAudioStreamToMetaInfo },
+    { AV_CODEC_ID_PCM_S24LE, ConvertRawAudioStreamToMetaInfo },
+    { AV_CODEC_ID_PCM_F32LE, ConvertRawAudioStreamToMetaInfo },
+    { AV_CODEC_ID_PCM_S8, ConvertRawAudioStreamToMetaInfo },
+    { AV_CODEC_ID_PCM_U8, ConvertRawAudioStreamToMetaInfo },
+    { AV_CODEC_ID_MP1, ConvertMP1StreamToMetaInfo },
+    { AV_CODEC_ID_MP2, ConvertMP2StreamToMetaInfo },
+    { AV_CODEC_ID_MP3, ConvertMP3StreamToMetaInfo },
+    { AV_CODEC_ID_AAC, ConvertAACStreamToMetaInfo },
+    { AV_CODEC_ID_AAC_LATM, ConvertAACLatmStreamToMetaInfo },
+    { AV_CODEC_ID_VORBIS, ConvertVorbisStreamToMetaInfo },
+    { AV_CODEC_ID_FLAC, ConvertFLACStreamToMetaInfo },
+    { AV_CODEC_ID_APE, ConvertAPEStreamToMetaInfo },
 #ifdef AVS3DA_SUPPORT
-                                        {AV_CODEC_ID_AVS3DA, ConvertAVS3DAStreamToMetaInfo},
+    { AV_CODEC_ID_AVS3DA, ConvertAVS3DAStreamToMetaInfo },
 #endif
 #ifdef VIDEO_SUPPORT
-                                        {AV_CODEC_ID_H264, ConvertAVCStreamToMetaInfo},
+    { AV_CODEC_ID_H264, ConvertAVCStreamToMetaInfo },
 #endif
-                                        {AV_CODEC_ID_AMR_NB, ConvertAMRnbStreamToMetaInfo},
-                                        {AV_CODEC_ID_AMR_WB, ConvertAMRwbStreamToMetaInfo},
-                                        {AV_CODEC_ID_OPUS, ConvertOPUSStreamToMetaInfo},
+    { AV_CODEC_ID_AMR_NB, ConvertAMRnbStreamToMetaInfo },
+    { AV_CODEC_ID_AMR_WB, ConvertAMRwbStreamToMetaInfo },
+    { AV_CODEC_ID_OPUS, ConvertOPUSStreamToMetaInfo },
 };
 
 bool IsPcmStream(const AVStream& avStream)
@@ -71,15 +72,12 @@ bool IsPcmStream(const AVStream& avStream)
            codecId == AV_CODEC_ID_PCM_F32LE;
 }
 
-void ConvertCommonTrackToMetaInfo(const AVStream& avStream,
-                                  const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                  const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+void ConvertCommonTrackToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::TRACK_ID>(avStream.index);
-    meta.Set<Tag::MEDIA_DURATION>(
-            ConvertTimeFromFFmpeg(avStream.duration, avStream.time_base));
-    meta.Set<Tag::MEDIA_START_TIME>(
-            ConvertTimeFromFFmpeg(avStream.start_time, avStream.time_base));
+    meta.Set<Tag::MEDIA_DURATION>(ConvertTimeFromFFmpeg(avStream.duration, avStream.time_base));
+    meta.Set<Tag::MEDIA_START_TIME>(ConvertTimeFromFFmpeg(avStream.start_time, avStream.time_base));
     if (avCodecContext->extradata_size > 0) {
         CodecConfig codecConfig;
         codecConfig.assign(avCodecContext->extradata, avCodecContext->extradata + avCodecContext->extradata_size);
@@ -95,8 +93,8 @@ void ConvertCommonTrackToMetaInfo(const AVStream& avStream,
 
 #ifdef VIDEO_SUPPORT
 void ConvertCommonVideoTrackToMetaInfo(const AVStream& avStream,
-                                       const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                       const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVFormatContext>& avFormatContext, const std::shared_ptr<AVCodecContext>& avCodecContext,
+    Meta& meta)
 {
     ConvertCommonTrackToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
     meta.Set<Tag::VIDEO_WIDTH>(avCodecContext->width);
@@ -112,15 +110,15 @@ void ConvertCommonVideoTrackToMetaInfo(const AVStream& avStream,
 #endif
 
 void ConvertCommonAudioStreamToMetaInfo(const AVStream& avStream,
-                                        const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                        const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVFormatContext>& avFormatContext, const std::shared_ptr<AVCodecContext>& avCodecContext,
+    Meta& meta)
 {
     ConvertCommonTrackToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
     if (avCodecContext->channels != -1) {
         meta.Set<Tag::AUDIO_SAMPLE_RATE>(avCodecContext->sample_rate);
         meta.Set<Tag::AUDIO_CHANNELS>(avCodecContext->channels);
-        meta.Set<Tag::AUDIO_CHANNEL_LAYOUT>(ConvertChannelLayoutFromFFmpeg(avCodecContext->channels,
-                                                                           avCodecContext->channel_layout));
+        meta.Set<Tag::AUDIO_CHANNEL_LAYOUT>(
+            ConvertChannelLayoutFromFFmpeg(avCodecContext->channels, avCodecContext->channel_layout));
         // ffmpeg defaults to 1024 samples per frame for planar PCM in each buffer (one for each channel).
         uint32_t samplesPerFrame = 1024;
         if (!IsPcmStream(avStream) && avCodecContext->frame_size != 0) {
@@ -137,14 +135,14 @@ void ConvertCommonAudioStreamToMetaInfo(const AVStream& avStream,
 } // namespace
 
 void ConvertRawAudioStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                     const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_RAW);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
 }
 
 void ConvertMP1StreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_MPEG);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
@@ -153,7 +151,7 @@ void ConvertMP1StreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<
 }
 
 void ConvertMP2StreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_MPEG);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
@@ -162,7 +160,7 @@ void ConvertMP2StreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<
 }
 
 void ConvertMP3StreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_MPEG);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
@@ -171,49 +169,49 @@ void ConvertMP3StreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<
 }
 
 void ConvertFLACStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                 const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_FLAC);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
 }
 
 void ConvertAPEStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_APE);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
 }
 
 void ConvertAMRnbStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                  const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_AMR_NB);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
 }
 
 void ConvertAMRwbStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                  const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_AMR_WB);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
 }
 
 void ConvertOPUSStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                  const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_OPUS);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
 }
 
 void ConvertVorbisStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                   const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_VORBIS);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
 }
 
 void ConvertAACStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_AAC);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
@@ -238,7 +236,7 @@ void ConvertAACStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<
 }
 
 void ConvertAACLatmStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_AAC_LATM);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
@@ -249,7 +247,7 @@ void ConvertAACLatmStreamToMetaInfo(const AVStream& avStream, const std::shared_
 
 #ifdef AVS3DA_SUPPORT
 void ConvertAVS3DAStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                   const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_AUDIO_AVS3DA);
     ConvertCommonAudioStreamToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
@@ -258,7 +256,7 @@ void ConvertAVS3DAStreamToMetaInfo(const AVStream& avStream, const std::shared_p
 
 #ifdef VIDEO_SUPPORT
 void ConvertAVCStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                                const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Set<Tag::MIME>(MEDIA_MIME_VIDEO_H264);
     ConvertCommonVideoTrackToMetaInfo(avStream, avFormatContext, avCodecContext, meta);
@@ -278,7 +276,7 @@ void ConvertAVCStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<
 }
 #endif
 void ConvertAVStreamToMetaInfo(const AVStream& avStream, const std::shared_ptr<AVFormatContext>& avFormatContext,
-                               const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
+    const std::shared_ptr<AVCodecContext>& avCodecContext, Meta& meta)
 {
     meta.Clear();
     auto codecId = avStream.codecpar->codec_id;

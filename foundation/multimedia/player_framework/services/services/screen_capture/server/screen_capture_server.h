@@ -70,44 +70,22 @@ class NotificationSubscriber : public OHOS::Notification::NotificationLocalLiveV
 public:
     void OnConnected() override;
     void OnDisconnected() override;
-    void OnResponse(int32_t notificationId,
-        OHOS::sptr<OHOS::Notification::NotificationButtonOption> buttonOption) override;
+    void OnResponse(
+        int32_t notificationId, OHOS::sptr<OHOS::Notification::NotificationButtonOption> buttonOption) override;
     void OnDied() override;
 };
 
-enum VideoPermissionState : int32_t {
-    START_VIDEO = 0,
-    STOP_VIDEO = 1
-};
+enum VideoPermissionState : int32_t { START_VIDEO = 0, STOP_VIDEO = 1 };
 
-enum AVScreenCaptureState : int32_t {
-    CREATED = 0,
-    STARTING = 1,
-    STARTED = 2,
-    STOPPED = 3
-};
+enum AVScreenCaptureState : int32_t { CREATED = 0, STARTING = 1, STARTED = 2, STOPPED = 3 };
 
-enum AVScreenCaptureMixMode : int32_t {
-    MIX_MODE = 0,
-    MIC_MODE = 1,
-    INNER_MODE = 2,
-    INVAILD_MODE = 3
-};
+enum AVScreenCaptureMixMode : int32_t { MIX_MODE = 0, MIC_MODE = 1, INNER_MODE = 2, INVAILD_MODE = 3 };
 
-enum AVScreenCaptureAvType : int8_t {
-    INVALID_TYPE = -1,
-    AUDIO_TYPE = 0,
-    VIDEO_TYPE = 1,
-    AV_TYPE = 2
-};
+enum AVScreenCaptureAvType : int8_t { INVALID_TYPE = -1, AUDIO_TYPE = 0, VIDEO_TYPE = 1, AV_TYPE = 2 };
 
-enum AVScreenCaptureDataMode : int8_t {
-    BUFFER_MODE = 0,
-    SUFFACE_MODE = 1,
-    FILE_MODE = 2
-};
+enum AVScreenCaptureDataMode : int8_t { BUFFER_MODE = 0, SUFFACE_MODE = 1, FILE_MODE = 2 };
 
-enum StopReason: int8_t {
+enum StopReason : int8_t {
     NORMAL_STOPPED = 0,
     RECEIVE_USER_PRIVACY_AUTHORITY_FAILED = 1,
     POST_START_SCREENCAPTURE_HANDLE_FAILURE = 2,
@@ -117,13 +95,14 @@ enum StopReason: int8_t {
 
 struct SurfaceBufferEntry {
     SurfaceBufferEntry(sptr<OHOS::SurfaceBuffer> buf, int32_t fence, int64_t timeStamp, OHOS::Rect& damage)
-        : buffer(std::move(buf)), flushFence(fence), timeStamp(timeStamp), damageRect(damage) {}
+        : buffer(std::move(buf)), flushFence(fence), timeStamp(timeStamp), damageRect(damage)
+    {}
     ~SurfaceBufferEntry() noexcept = default;
 
     sptr<OHOS::SurfaceBuffer> buffer;
     int32_t flushFence;
     int64_t timeStamp = 0;
-    OHOS::Rect damageRect = {0, 0, 0, 0};
+    OHOS::Rect damageRect = { 0, 0, 0, 0 };
 };
 
 struct StatisticalEventInfo {
@@ -141,8 +120,9 @@ struct StatisticalEventInfo {
 class ScreenCapBufferConsumerListener : public IBufferConsumerListener {
 public:
     ScreenCapBufferConsumerListener(
-        sptr<Surface> consumer, const std::shared_ptr<ScreenCaptureCallBack> &screenCaptureCb)
-        : consumer_(consumer), screenCaptureCb_(screenCaptureCb) {}
+        sptr<Surface> consumer, const std::shared_ptr<ScreenCaptureCallBack>& screenCaptureCb)
+        : consumer_(consumer), screenCaptureCb_(screenCaptureCb)
+    {}
     ~ScreenCapBufferConsumerListener()
     {
         std::unique_lock<std::mutex> lock(bufferMutex_);
@@ -150,8 +130,8 @@ public:
     }
 
     void OnBufferAvailable() override;
-    int32_t AcquireVideoBuffer(sptr<OHOS::SurfaceBuffer> &surfaceBuffer, int32_t &fence, int64_t &timestamp,
-        OHOS::Rect &damage);
+    int32_t AcquireVideoBuffer(
+        sptr<OHOS::SurfaceBuffer>& surfaceBuffer, int32_t& fence, int64_t& timestamp, OHOS::Rect& damage);
     int32_t ReleaseVideoBuffer();
     int32_t Release();
 
@@ -160,8 +140,7 @@ private:
     {
         while (!availBuffers_.empty()) {
             if (consumer_ != nullptr) {
-                consumer_->ReleaseBuffer(availBuffers_.front()->buffer,
-                    availBuffers_.front()->flushFence);
+                consumer_->ReleaseBuffer(availBuffers_.front()->buffer, availBuffers_.front()->flushFence);
             }
             availBuffers_.pop();
         }
@@ -193,25 +172,24 @@ private:
 
 class AudioDataSource : public IAudioDataSource {
 public:
-    AudioDataSource(AVScreenCaptureMixMode type, ScreenCaptureServer* screenCaptureServer) : type_(type),
-        screenCaptureServer_(screenCaptureServer) {}
+    AudioDataSource(AVScreenCaptureMixMode type, ScreenCaptureServer* screenCaptureServer)
+        : type_(type), screenCaptureServer_(screenCaptureServer)
+    {}
 
     int32_t ReadAt(std::shared_ptr<AVBuffer> buffer, uint32_t length) override;
-    int32_t GetSize(int64_t &size) override;
-    int32_t RegisterAudioRendererEventListener(const int32_t clientPid,
-        const std::shared_ptr<AudioRendererStateChangeCallback> &callback);
+    int32_t GetSize(int64_t& size) override;
+    int32_t RegisterAudioRendererEventListener(
+        const int32_t clientPid, const std::shared_ptr<AudioRendererStateChangeCallback>& callback);
     int32_t UnregisterAudioRendererEventListener(const int32_t clientPid);
-    void SpeakerStateUpdate(
-        const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos);
-    bool HasSpeakerStream(
-        const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos);
+    void SpeakerStateUpdate(const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos);
+    bool HasSpeakerStream(const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos);
     void SetAppPid(int32_t appid);
     int32_t GetAppPid();
     bool GetSpeakerAliveStatus();
 
 private:
-    int32_t MixModeBufferWrite(std::shared_ptr<AudioBuffer> &innerAudioBuffer,
-        std::shared_ptr<AudioBuffer> &micAudioBuffer, std::shared_ptr<AVMemory> &bufferMem);
+    int32_t MixModeBufferWrite(std::shared_ptr<AudioBuffer>& innerAudioBuffer,
+        std::shared_ptr<AudioBuffer>& micAudioBuffer, std::shared_ptr<AVMemory>& bufferMem);
     int32_t appPid_ { 0 };
     bool speakerAliveStatus_ = true;
 
@@ -225,18 +203,20 @@ private:
 
 class ScreenRendererAudioStateChangeCallback : public AudioRendererStateChangeCallback {
 public:
-    void OnRendererStateChange(const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos);
+    void OnRendererStateChange(const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos);
     void SetAudioSource(std::shared_ptr<AudioDataSource> audioSource);
+
 private:
     std::shared_ptr<AudioDataSource> audioSource_ = nullptr;
 };
 
 class ScreenCaptureServer : public std::enable_shared_from_this<ScreenCaptureServer>,
-        public IScreenCaptureService, public NoCopyable {
+                            public IScreenCaptureService,
+                            public NoCopyable {
 public:
     static std::shared_ptr<IScreenCaptureService> Create();
-    static int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId, const std::string &choice);
-    static int32_t GetRunningScreenCaptureInstancePid(int32_t &pid);
+    static int32_t ReportAVScreenCaptureUserChoice(int32_t sessionId, const std::string& choice);
+    static int32_t GetRunningScreenCaptureInstancePid(int32_t& pid);
     ScreenCaptureServer();
     ~ScreenCaptureServer();
 
@@ -251,32 +231,32 @@ public:
     int32_t StartScreenCapture(bool isPrivacyAuthorityEnabled) override;
     int32_t StartScreenCaptureWithSurface(sptr<Surface> surface, bool isPrivacyAuthorityEnabled) override;
     int32_t StopScreenCapture() override;
-    int32_t SetScreenCaptureCallback(const std::shared_ptr<ScreenCaptureCallBack> &callback) override;
-    int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer, AudioCaptureSourceType type) override;
-    int32_t AcquireVideoBuffer(sptr<OHOS::SurfaceBuffer> &surfaceBuffer, int32_t &fence,
-        int64_t &timestamp, OHOS::Rect &damage) override;
+    int32_t SetScreenCaptureCallback(const std::shared_ptr<ScreenCaptureCallBack>& callback) override;
+    int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer>& audioBuffer, AudioCaptureSourceType type) override;
+    int32_t AcquireVideoBuffer(
+        sptr<OHOS::SurfaceBuffer>& surfaceBuffer, int32_t& fence, int64_t& timestamp, OHOS::Rect& damage) override;
     int32_t ReleaseAudioBuffer(AudioCaptureSourceType type) override;
     int32_t ReleaseVideoBuffer() override;
     int32_t SetMicrophoneEnabled(bool isMicrophone) override;
     bool GetMicWorkingState();
     int32_t SetCanvasRotation(bool canvasRotation) override;
     int32_t ResizeCanvas(int32_t width, int32_t height) override;
-    int32_t SkipPrivacyMode(std::vector<uint64_t> &windowIDsVec) override;
+    int32_t SkipPrivacyMode(std::vector<uint64_t>& windowIDsVec) override;
     void Release() override;
-    int32_t ExcludeContent(ScreenCaptureContentFilter &contentFilter) override;
+    int32_t ExcludeContent(ScreenCaptureContentFilter& contentFilter) override;
 
     void SetSessionId(int32_t sessionId);
     int32_t OnReceiveUserPrivacyAuthority(bool isAllowed);
     int32_t StopScreenCaptureByEvent(AVScreenCaptureStateCode stateCode);
     void UpdateMicrophoneEnabled();
 
-    int32_t AcquireAudioBufferMix(std::shared_ptr<AudioBuffer> &innerAudioBuffer,
-        std::shared_ptr<AudioBuffer> &micAudioBuffer, AVScreenCaptureMixMode type);
+    int32_t AcquireAudioBufferMix(std::shared_ptr<AudioBuffer>& innerAudioBuffer,
+        std::shared_ptr<AudioBuffer>& micAudioBuffer, AVScreenCaptureMixMode type);
     int32_t ReleaseAudioBufferMix(AVScreenCaptureMixMode type);
     int32_t ReleaseMicAudioBuffer();
     int32_t ReleaseInnerAudioBuffer();
-    int32_t GetInnerAudioCaptureBufferSize(size_t &size);
-    int32_t GetMicAudioCaptureBufferSize(size_t &size);
+    int32_t GetInnerAudioCaptureBufferSize(size_t& size);
+    int32_t GetMicAudioCaptureBufferSize(size_t& size);
     int32_t OnSpeakerAliveStatusChanged(bool speakerAliveStatus);
     bool IsTelInCallSkipList();
 
@@ -286,7 +266,7 @@ private:
     int32_t OnStartScreenCapture();
     void PostStartScreenCapture(bool isSuccess);
     void PostStartScreenCaptureSuccessAction();
-    int32_t InitRecorderInfo(std::shared_ptr<IRecorderService> &recorder, AudioCaptureInfo audioInfo);
+    int32_t InitRecorderInfo(std::shared_ptr<IRecorderService>& recorder, AudioCaptureInfo audioInfo);
     int32_t InitRecorder();
     int32_t StartScreenCaptureFile();
     int32_t StartScreenCaptureStream();
@@ -315,10 +295,10 @@ private:
     int32_t SetMicrophoneOn();
     int32_t SetMicrophoneOff();
 
-    VirtualScreenOption InitVirtualScreenOption(const std::string &name, sptr<OHOS::Surface> consumer);
-    int32_t GetMissionIds(std::vector<uint64_t> &missionIds);
+    VirtualScreenOption InitVirtualScreenOption(const std::string& name, sptr<OHOS::Surface> consumer);
+    int32_t GetMissionIds(std::vector<uint64_t>& missionIds);
     int32_t MakeVirtualScreenMirror();
-    int32_t CreateVirtualScreen(const std::string &name, sptr<OHOS::Surface> consumer);
+    int32_t CreateVirtualScreen(const std::string& name, sptr<OHOS::Surface> consumer);
     int32_t PrepareVirtualScreenMirror();
     void DestroyVirtualScreen();
 
@@ -338,7 +318,7 @@ private:
     void ResSchedReportData(int64_t value, std::unordered_map<std::string, std::string> payload);
     int64_t GetCurrentMillisecond();
     void SetMetaDataReport();
-    void SetErrorInfo(int32_t errCode, const std::string &errMsg, StopReason stopReason, bool userAgree);
+    void SetErrorInfo(int32_t errCode, const std::string& errMsg, StopReason stopReason, bool userAgree);
 
 private:
     std::mutex mutex_;
@@ -353,7 +333,7 @@ private:
     int32_t notificationId_ = 0;
     std::string callingLabel_;
     std::string liveViewText_;
-    std::atomic<int32_t> micCount_{0};
+    std::atomic<int32_t> micCount_ { 0 };
     int32_t density_ = 0;
     int32_t capsuleVpSize_ = 18;
     int32_t capsulePxSize_ = 0;
@@ -396,15 +376,16 @@ private:
     std::shared_ptr<ScreenRendererAudioStateChangeCallback> captureCallback_;
     std::vector<uint64_t> skipPrivacyWindowIDsVec_;
     bool isCalledBySystemApp_ = false;
+
 private:
-    static int32_t CheckAudioCapParam(const AudioCaptureInfo &audioCapInfo);
-    static int32_t CheckVideoCapParam(const VideoCaptureInfo &videoCapInfo);
-    static int32_t CheckAudioEncParam(const AudioEncInfo &audioEncInfo);
-    static int32_t CheckVideoEncParam(const VideoEncInfo &videoEncInfo);
-    static int32_t CheckAudioCapInfo(AudioCaptureInfo &audioCapInfo);
-    static int32_t CheckVideoCapInfo(VideoCaptureInfo &videoCapInfo);
-    static int32_t CheckAudioEncInfo(AudioEncInfo &audioEncInfo);
-    static int32_t CheckVideoEncInfo(VideoEncInfo &videoEncInfo);
+    static int32_t CheckAudioCapParam(const AudioCaptureInfo& audioCapInfo);
+    static int32_t CheckVideoCapParam(const VideoCaptureInfo& videoCapInfo);
+    static int32_t CheckAudioEncParam(const AudioEncInfo& audioEncInfo);
+    static int32_t CheckVideoEncParam(const VideoEncInfo& videoEncInfo);
+    static int32_t CheckAudioCapInfo(AudioCaptureInfo& audioCapInfo);
+    static int32_t CheckVideoCapInfo(VideoCaptureInfo& videoCapInfo);
+    static int32_t CheckAudioEncInfo(AudioEncInfo& audioEncInfo);
+    static int32_t CheckVideoEncInfo(VideoEncInfo& videoEncInfo);
     static int32_t CheckCaptureMode(CaptureMode captureMode);
     static int32_t CheckDataType(DataType dataType);
 

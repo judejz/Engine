@@ -38,7 +38,7 @@ void NetDetectionCallbackTest::WaitFor(int timeoutSecond)
 }
 
 int32_t NetDetectionCallbackTest::OnNetDetectionResultChanged(
-    NetDetectionResultCode detectionResult, const std::string &urlRedirect)
+    NetDetectionResultCode detectionResult, const std::string& urlRedirect)
 {
     netDetectionResult_ = static_cast<int32_t>(detectionResult);
     urlRedirect_ = urlRedirect;
@@ -55,8 +55,8 @@ int32_t NetDetectionCallbackTest::OnNetDetectionResultChanged(
         default:
             break;
     }
-    std::cout << "TestNetConnCallback::OnNetDetectionResultChanged detectionResult:" <<
-        netDetectionResult_ << " urlRedirect:" << urlRedirect_ << std::endl;
+    std::cout << "TestNetConnCallback::OnNetDetectionResultChanged detectionResult:" << netDetectionResult_
+              << " urlRedirect:" << urlRedirect_ << std::endl;
     NotifyAll();
     return 0;
 }

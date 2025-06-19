@@ -40,8 +40,6 @@ void InitSfpMockVars(MockVars vars)
     g_sfpMockvars = std::move(vars);
 }
 
-
-
 class SystemFontProviderTest : public testing::Test {
 public:
     std::shared_ptr<SystemFontProvider> systemFontProvider = SystemFontProvider::GetInstance();
@@ -66,7 +64,7 @@ HWTEST_F(SystemFontProviderTest, GetInstance, TestSize.Level1)
  */
 HWTEST_F(SystemFontProviderTest, MatchFamily1, TestSize.Level1)
 {
-    InitSfpMockVars({.fontMgr = nullptr});
+    InitSfpMockVars({ .fontMgr = nullptr });
     auto fss = systemFontProvider->MatchFamily("");
     EXPECT_NE(fss, nullptr);
 }

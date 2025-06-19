@@ -23,6 +23,6 @@ namespace OHOS {
 namespace Rosen {
 uint8_t* GetPngBuffer(size_t& bufSize);
 uint8_t* GetJpgBuffer(size_t& bufSize);
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

@@ -26,8 +26,8 @@ namespace OHOS {
 namespace nmd {
 using namespace NetManagerStandard;
 namespace {
-constexpr const char *IPATBLES_CMD_PATH = "/system/bin/iptables";
-constexpr const char *IP6TABLES_CMD_PATH = "/system/bin/ip6tables";
+constexpr const char* IPATBLES_CMD_PATH = "/system/bin/iptables";
+constexpr const char* IP6TABLES_CMD_PATH = "/system/bin/ip6tables";
 } // namespace
 
 IptablesWrapper::IptablesWrapper()
@@ -45,21 +45,21 @@ IptablesWrapper::~IptablesWrapper()
     iptablesWrapperFfrtQueue_.reset();
 }
 
-void IptablesWrapper::ExecuteCommand(const std::string &command)
+void IptablesWrapper::ExecuteCommand(const std::string& command)
 {
     if (CommonUtils::ForkExec(command) == NETMANAGER_ERROR) {
         NETNATIVE_LOGE("run exec faild, command=%{public}s", command.c_str());
     }
 }
 
-void IptablesWrapper::ExecuteCommandForRes(const std::string &command)
+void IptablesWrapper::ExecuteCommandForRes(const std::string& command)
 {
     if (CommonUtils::ForkExec(command, &result_) == NETMANAGER_ERROR) {
         NETNATIVE_LOGE("run exec faild, command=%{public}s", command.c_str());
     }
 }
 
-int32_t IptablesWrapper::RunCommand(const IpType &ipType, const std::string &command)
+int32_t IptablesWrapper::RunCommand(const IpType& ipType, const std::string& command)
 {
     NETNATIVE_LOG_D("IptablesWrapper::RunCommand, ipType:%{public}d, command:%{public}s", ipType, command.c_str());
     if (!iptablesWrapperFfrtQueue_) {
@@ -90,10 +90,10 @@ int32_t IptablesWrapper::RunCommand(const IpType &ipType, const std::string &com
     return NetManagerStandard::NETMANAGER_SUCCESS;
 }
 
-std::string IptablesWrapper::RunCommandForRes(const IpType &ipType, const std::string &command)
+std::string IptablesWrapper::RunCommandForRes(const IpType& ipType, const std::string& command)
 {
-    NETNATIVE_LOG_D("IptablesWrapper::RunCommandForRes, ipType:%{public}d, command:%{public}s", ipType,
-                    command.c_str());
+    NETNATIVE_LOG_D(
+        "IptablesWrapper::RunCommandForRes, ipType:%{public}d, command:%{public}s", ipType, command.c_str());
     if (!iptablesWrapperFfrtQueue_) {
         NETNATIVE_LOGE("FFRT Init Fail");
         return result_;
@@ -124,7 +124,7 @@ std::string IptablesWrapper::RunCommandForRes(const IpType &ipType, const std::s
     return result_;
 }
 
-int32_t IptablesWrapper::RunMutipleCommands(const IpType &ipType, const std::vector<std::string> &commands)
+int32_t IptablesWrapper::RunMutipleCommands(const IpType& ipType, const std::vector<std::string>& commands)
 {
     NETNATIVE_LOG_D("IptablesWrapper::RunMutipleCommands, ipType:%{public}d", ipType);
     if (!iptablesWrapperFfrtQueue_) {

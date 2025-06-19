@@ -20,16 +20,11 @@
 #include "parcel.h"
 
 namespace DistributedDB {
-GenericMultiVerKvEntry::GenericMultiVerKvEntry()
-    : operFlag_(0),
-      timestamp_(0),
-      oriTimestamp_(0)
-{}
+GenericMultiVerKvEntry::GenericMultiVerKvEntry() : operFlag_(0), timestamp_(0), oriTimestamp_(0) {}
 
-GenericMultiVerKvEntry::~GenericMultiVerKvEntry()
-{}
+GenericMultiVerKvEntry::~GenericMultiVerKvEntry() {}
 
-int GenericMultiVerKvEntry::GetSerialData(std::vector<uint8_t> &data) const
+int GenericMultiVerKvEntry::GetSerialData(std::vector<uint8_t>& data) const
 {
     std::vector<uint8_t> valueObjectSerial;
     int errCode = valueObject_.GetSerialData(valueObjectSerial);
@@ -37,7 +32,8 @@ int GenericMultiVerKvEntry::GetSerialData(std::vector<uint8_t> &data) const
         return errCode;
     }
 
-    size_t totalLength = Parcel::GetVectorCharLen(key_) + Parcel::GetVectorCharLen(valueObjectSerial) +
+    size_t totalLength =
+        Parcel::GetVectorCharLen(key_) + Parcel::GetVectorCharLen(valueObjectSerial) +
         Parcel::GetUInt64Len() * 3; // 3 means number of 3 uint64_t parameters: operFlag, timestamp and oriTimestamp.
 
     data.resize(totalLength);
@@ -71,14 +67,14 @@ int GenericMultiVerKvEntry::GetSerialData(std::vector<uint8_t> &data) const
     return E_OK;
 }
 
-int GenericMultiVerKvEntry::GetValueHash(std::vector<ValueSliceHash> &valueHashes) const
+int GenericMultiVerKvEntry::GetValueHash(std::vector<ValueSliceHash>& valueHashes) const
 {
     return valueObject_.GetValueHash(valueHashes);
 }
 
-int GenericMultiVerKvEntry::DeSerialData(const std::vector<uint8_t> &data)
+int GenericMultiVerKvEntry::DeSerialData(const std::vector<uint8_t>& data)
 {
-    Parcel parcel(const_cast<uint8_t *>(data.data()), data.size());
+    Parcel parcel(const_cast<uint8_t*>(data.data()), data.size());
     parcel.ReadVectorChar(key_);
     std::vector<uint8_t> objectData;
     parcel.ReadVectorChar(objectData);
@@ -91,24 +87,24 @@ int GenericMultiVerKvEntry::DeSerialData(const std::vector<uint8_t> &data)
     return valueObject_.DeSerialData(objectData);
 }
 
-int GenericMultiVerKvEntry::SetKey(const Key &key)
+int GenericMultiVerKvEntry::SetKey(const Key& key)
 {
     key_ = key;
     return E_OK;
 }
 
-int GenericMultiVerKvEntry::GetKey(Key &key) const
+int GenericMultiVerKvEntry::GetKey(Key& key) const
 {
     key = key_;
     return E_OK;
 }
 
-int GenericMultiVerKvEntry::SetValue(const Value &value)
+int GenericMultiVerKvEntry::SetValue(const Value& value)
 {
     return valueObject_.DeSerialData(value);
 }
 
-int GenericMultiVerKvEntry::GetValue(Value &value)const
+int GenericMultiVerKvEntry::GetValue(Value& value) const
 {
     return valueObject_.GetSerialData(value);
 }
@@ -118,7 +114,7 @@ void GenericMultiVerKvEntry::SetOperFlag(uint64_t flag)
     operFlag_ = flag;
 }
 
-void GenericMultiVerKvEntry::GetOperFlag(uint64_t &flag) const
+void GenericMultiVerKvEntry::GetOperFlag(uint64_t& flag) const
 {
     flag = operFlag_;
 }
@@ -138,7 +134,7 @@ void GenericMultiVerKvEntry::SetTimestamp(uint64_t timestamp)
     timestamp_ = timestamp;
 }
 
-void GenericMultiVerKvEntry::GetTimestamp(uint64_t &timestamp) const
+void GenericMultiVerKvEntry::GetTimestamp(uint64_t& timestamp) const
 {
     timestamp = timestamp_;
 }
@@ -148,7 +144,7 @@ void GenericMultiVerKvEntry::SetOriTimestamp(uint64_t oriTimestamp)
     oriTimestamp_ = oriTimestamp;
 }
 
-void GenericMultiVerKvEntry::GetOriTimestamp(uint64_t &oriTimestamp) const
+void GenericMultiVerKvEntry::GetOriTimestamp(uint64_t& oriTimestamp) const
 {
     oriTimestamp = oriTimestamp_;
 }

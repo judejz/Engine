@@ -28,18 +28,18 @@ class ProcessSystemApiAdapterImpl : public IProcessSystemApiAdapter {
 public:
     ProcessSystemApiAdapterImpl();
     ~ProcessSystemApiAdapterImpl() override;
-    DBStatus RegOnAccessControlledEvent(const OnAccessControlledEvent &callback) override;
+    DBStatus RegOnAccessControlledEvent(const OnAccessControlledEvent& callback) override;
     bool IsAccessControlled() const override;
-    DBStatus SetSecurityOption(const std::string &filePath, const SecurityOption &option) override;
-    DBStatus GetSecurityOption(const std::string &filePath, SecurityOption &option) const override;
-    bool CheckDeviceSecurityAbility(const std::string &devId, const SecurityOption &option) const override;
+    DBStatus SetSecurityOption(const std::string& filePath, const SecurityOption& option) override;
+    DBStatus GetSecurityOption(const std::string& filePath, SecurityOption& option) const override;
+    bool CheckDeviceSecurityAbility(const std::string& devId, const SecurityOption& option) const override;
     void SetLockStatus(bool isLock);
     void SetNeedCreateDb(bool isCreate);
     void ResetSecOptDic();
     void ResetAdapter();
 
-    void ForkGetSecurityOption(std::function<DBStatus (const std::string &, SecurityOption &)> callBack);
-    void ForkCheckDeviceSecurityAbility(std::function<bool (const std::string &, const SecurityOption &)> callBack);
+    void ForkGetSecurityOption(std::function<DBStatus(const std::string&, SecurityOption&)> callBack);
+    void ForkCheckDeviceSecurityAbility(std::function<bool(const std::string&, const SecurityOption&)> callBack);
 
 private:
     mutable std::mutex adapterlock_;
@@ -47,8 +47,8 @@ private:
     std::map<const std::string, SecurityOption> pathSecOptDic_;
     bool isLocked_;
     bool createDb_;
-    std::function<DBStatus (const std::string &, SecurityOption &)> getSecurityOptionCallBack_;
-    std::function<bool (const std::string &, const SecurityOption &)> checkDeviceCallBack_;
+    std::function<DBStatus(const std::string&, SecurityOption&)> getSecurityOptionCallBack_;
+    std::function<bool(const std::string&, const SecurityOption&)> checkDeviceCallBack_;
 };
 } // namespace DistributedDB
 

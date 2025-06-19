@@ -30,13 +30,13 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    constexpr int32_t SAMPLE_FORMAT_U8 = 8;
-    constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
-    constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
-    constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
-}
-void AudioInterruptTest::OnStateChange(const RendererState state,
-    const StateChangeCmdType __attribute__((unused)) cmdType)
+constexpr int32_t SAMPLE_FORMAT_U8 = 8;
+constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
+constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
+constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
+} // namespace
+void AudioInterruptTest::OnStateChange(
+    const RendererState state, const StateChangeCmdType __attribute__((unused)) cmdType)
 {
     AUDIO_DEBUG_LOG("AudioInterruptTest:: OnStateChange");
 
@@ -62,7 +62,7 @@ void AudioInterruptTest::OnStateChange(const RendererState state,
     }
 }
 
-void AudioInterruptTest::OnInterrupt(const InterruptEvent &interruptEvent)
+void AudioInterruptTest::OnInterrupt(const InterruptEvent& interruptEvent)
 {
     AUDIO_DEBUG_LOG("AudioInterruptTest:  OnInterrupt");
     AUDIO_DEBUG_LOG("AudioInterruptTest: interrupt hintType: %{public}d", interruptEvent.hintType);
@@ -87,7 +87,7 @@ void AudioInterruptTest::OnInterrupt(const InterruptEvent &interruptEvent)
                 AUDIO_ERR_LOG("AudioInterruptTest: OnInterrupt NOT A VALID force HINT");
                 break;
         }
-    } else if  (interruptEvent.forceType == INTERRUPT_SHARE) {
+    } else if (interruptEvent.forceType == INTERRUPT_SHARE) {
         switch (interruptEvent.hintType) {
             case INTERRUPT_HINT_PAUSE:
                 AUDIO_DEBUG_LOG("AudioInterruptTest: SharePause Hint received, Do pause if required");
@@ -112,7 +112,7 @@ void AudioInterruptTest::OnInterrupt(const InterruptEvent &interruptEvent)
     }
 }
 
-bool AudioInterruptTest::GetBufferLen(size_t &bufferLen) const
+bool AudioInterruptTest::GetBufferLen(size_t& bufferLen) const
 {
     if (audioRenderer_->GetBufferSize(bufferLen)) {
         return false;
@@ -142,15 +142,13 @@ void AudioInterruptTest::WriteBuffer()
     size_t bytesWritten = 0;
     size_t minBytes = 4;
     while (true) {
-        while (!feof(wavFile_) &&
-               !isRenderPaused_ && !isRenderStopped_ && !isStopInProgress_) {
+        while (!feof(wavFile_) && !isRenderPaused_ && !isRenderStopped_ && !isStopInProgress_) {
             bytesToWrite = fread(buffer.get(), 1, bufferLen, wavFile_);
             bytesWritten = 0;
             AUDIO_INFO_LOG("AudioInterruptTest: Bytes to write: %{public}zu", bytesToWrite);
 
             while ((bytesWritten < bytesToWrite) && ((bytesToWrite - bytesWritten) > minBytes)) {
-                int32_t retBytes = audioRenderer_->Write(buffer.get() + bytesWritten,
-                                                         bytesToWrite - bytesWritten);
+                int32_t retBytes = audioRenderer_->Write(buffer.get() + bytesWritten, bytesToWrite - bytesWritten);
                 AUDIO_INFO_LOG("AudioInterruptTest: Bytes written: %{public}zu", bytesWritten);
                 if (retBytes < 0) {
                     if (audioRenderer_->GetStatus() == RENDERER_PAUSED) {
@@ -297,7 +295,7 @@ void AudioInterruptTest::SaveStreamInfo(ContentType contentType, StreamUsage str
 using namespace OHOS;
 using namespace OHOS::AudioStandard;
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     AUDIO_INFO_LOG("AudioInterruptTest: Render test in");
     constexpr int32_t minNumOfArgs = 2;
@@ -318,8 +316,8 @@ int main(int argc, char *argv[])
     AUDIO_INFO_LOG("AudioInterruptTest: argv[1]=%{public}s", argv[1]);
 
     int numBase = 10;
-    char *inputPath = argv[1];
-    char path[PATH_MAX + 1] = {0x00};
+    char* inputPath = argv[1];
+    char path[PATH_MAX + 1] = { 0x00 };
     if ((strlen(inputPath) > PATH_MAX) || (realpath(inputPath, path) == nullptr)) {
         AUDIO_ERR_LOG("AudioInterruptTest: Invalid input filepath");
         return -1;

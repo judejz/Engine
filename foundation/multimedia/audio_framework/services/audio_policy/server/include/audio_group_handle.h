@@ -26,10 +26,7 @@ static const int32_t NO_REMOTE_ID = -2;
 static const std::string GROUP_NAME_NONE = "NO_GROUP";
 static const std::string GROUP_NAME_DEFAULT = "DEFULT_GROUP";
 
-enum GroupType {
-    VOLUME_TYPE = 1,
-    INTERRUPT_TYPE = 2
-};
+enum GroupType { VOLUME_TYPE = 1, INTERRUPT_TYPE = 2 };
 
 class AudioGroupHandle {
 public:

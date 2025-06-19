@@ -24,9 +24,9 @@
 extern "C" {
 #endif
 
-const BufferHandle* OH_NativeBuffer_GetBufferHandle(const OH_NativeBuffer *buffer);
+const BufferHandle* OH_NativeBuffer_GetBufferHandle(const OH_NativeBuffer* buffer);
 
-void OH_NativeBuffer_GetNativeBufferConfig(const OH_NativeBuffer *buffer, OH_NativeBuffer_Config* config);
+void OH_NativeBuffer_GetNativeBufferConfig(const OH_NativeBuffer* buffer, OH_NativeBuffer_Config* config);
 
 OH_NativeBuffer* OH_NativeBufferFromNativeWindowBuffer(OHNativeWindowBuffer* nativeWindowBuffer);
 

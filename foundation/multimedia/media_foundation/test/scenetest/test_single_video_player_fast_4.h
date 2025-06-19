@@ -34,14 +34,13 @@ using namespace OHOS::Media::Test;
 // @fixture(tags=video_play_fast)
 FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
 {
-    DATA_PROVIDER(myfdurl, 2,
-                  DATA_GROUP(std::string(RESOURCE_DIR "/MP4/H264_AAC.mp4"), 1894335),
-                  DATA_GROUP(std::string(RESOURCE_DIR "/../demo_resource/video/1h264_320x240_60.3gp"), 494522));
+    DATA_PROVIDER(myfdurl, 2, DATA_GROUP(std::string(RESOURCE_DIR "/MP4/H264_AAC.mp4"), 1894335),
+        DATA_GROUP(std::string(RESOURCE_DIR "/../demo_resource/video/1h264_320x240_60.3gp"), 494522));
     std::string FilePathToFd(std::string url, int32_t fileSize)
     {
         std::string uri = "fd://?offset=0&size=";
         uri += std::to_string(fileSize);
-        int32_t fd = open(url.c_str(), O_RDONLY|O_BINARY);
+        int32_t fd = open(url.c_str(), O_RDONLY | O_BINARY);
         std::string fdStr = std::to_string(fd);
         uri.insert(5, fdStr); // 5 ---fd:://
         return uri;
@@ -51,8 +50,8 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     // @test(data="myfdurl", tags=video_play_fast)
     PTEST((std::string url, int32_t fileSize), Test fdsource prepare, setvolume, release)
     {
-        float leftVolume {1};
-        float rightVolume {1};
+        float leftVolume { 1 };
+        float rightVolume { 1 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetVolume(leftVolume, rightVolume));
@@ -63,8 +62,8 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     // @test(data="myfdurl", tags=video_play_fast)
     PTEST((std::string url, int32_t fileSize), Test fdsource prepare, setvolume, release)
     {
-        float leftVolume {1};
-        float rightVolume {1};
+        float leftVolume { 1 };
+        float rightVolume { 1 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(uri)));
@@ -77,8 +76,8 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     // @test(data="myfdurl", tags=video_play_fast)
     PTEST((std::string url, int32_t fileSize), Test fdsource prepare, play, setvolume, release)
     {
-        float leftVolume {1};
-        float rightVolume {1};
+        float leftVolume { 1 };
+        float rightVolume { 1 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(uri)));
@@ -92,8 +91,8 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     // @test(data="myfdurl", tags=video_play_fast)
     PTEST((std::string url, int32_t fileSize), Test fdsource prepare, play, pause, setvolume, release)
     {
-        float leftVolume {1};
-        float rightVolume {1};
+        float leftVolume { 1 };
+        float rightVolume { 1 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(uri)));
@@ -108,8 +107,8 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     // @test(data="myfdurl", tags=video_play_fast)
     PTEST((std::string url, int32_t fileSize), Test fdsource prepare, play, stop, setvolume, release)
     {
-        float leftVolume {1};
-        float rightVolume {1};
+        float leftVolume { 1 };
+        float rightVolume { 1 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(uri)));
@@ -124,8 +123,8 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     // @test(data="myfdurl", tags=video_play_fast)
     PTEST((std::string url, int32_t fileSize), Test fdsource prepare, play, reset, setvolume, release)
     {
-        float leftVolume {1};
-        float rightVolume {1};
+        float leftVolume { 1 };
+        float rightVolume { 1 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(uri)));
@@ -140,9 +139,9 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     // @test(data="myfdurl", tags=video_play_fast)
     PTEST((std::string url, int32_t fileSize), Test fdsource prepare, play, seek, setvolume, release)
     {
-        float leftVolume {1};
-        float rightVolume {1};
-        int64_t seekPos {5000};
+        float leftVolume { 1 };
+        float rightVolume { 1 };
+        int64_t seekPos { 5000 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(uri)));
@@ -159,8 +158,8 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     // @test(data="myfdurl", tags=video_play_fast)
     PTEST((std::string url, int32_t fileSize), Test fdsource setsourse, setvolume, release)
     {
-        float leftVolume {1};
-        float rightVolume {1};
+        float leftVolume { 1 };
+        float rightVolume { 1 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(uri)));
@@ -172,8 +171,8 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     // @test(data="myfdurl", tags=video_play_fast)
     PTEST((std::string url, int32_t fileSize), Test fdsource prepare, setvolume, setvolume, setvolume, release)
     {
-        float leftVolume {1};
-        float rightVolume {1};
+        float leftVolume { 1 };
+        float rightVolume { 1 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(uri)));
@@ -189,8 +188,8 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     // @test(data="myfdurl", tags=video_play_fast)
     PTEST((std::string url, int32_t fileSize), Test fdsource prepare, play, setVolume, -1, release)
     {
-        float leftVolume {-1};
-        float rightVolume {-1};
+        float leftVolume { -1 };
+        float rightVolume { -1 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(uri)));
@@ -205,8 +204,8 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     // @test(data="myfdurl", tags=video_play_fast)
     PTEST((std::string url, int32_t fileSize), Test fdsource prepare, play, setVolume, 2, release)
     {
-        float leftVolume {2};
-        float rightVolume {2};
+        float leftVolume { 2 };
+        float rightVolume { 2 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(uri)));
@@ -219,10 +218,10 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
 
     //  SUB_MULTIMEDIA_MEDIA_VIDEO_PLAYER_FUNCTION_CALLBACK_LOOP
     // @test(data="myfdurl", tags=video_play_fast)
-    PTEST((std::string url, int32_t fileSize), Test fdsource prepare, setsingleloop true, play, seek, durationtime
-            3 times, setsingleloop flase, release)
+    PTEST((std::string url, int32_t fileSize), Test fdsource prepare, setsingleloop true, play, seek,
+        durationtime 3 times, setsingleloop flase, release)
     {
-        int64_t durationMs {0};
+        int64_t durationMs { 0 };
         std::string uri = FilePathToFd(url, fileSize);
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(uri)));
@@ -247,10 +246,10 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
 
     // SUB_MULTIMEDIA_MEDIA_VIDEO_PLAYER_FUNCTION_CALLBACK_BASE
     // @test(data="myfdurl", tags=video_play_fast)
-    PTEST((std::string url, int32_t fileSize), Test fdsource prepare, setsingleloop true, play, seek, set fd, seek
-            2 times, setsingleloop false, release)
+    PTEST((std::string url, int32_t fileSize), Test fdsource prepare, setsingleloop true, play, seek, set fd,
+        seek 2 times, setsingleloop false, release)
     {
-        int64_t durationMs {0};
+        int64_t durationMs { 0 };
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
         ASSERT_EQ(0, player->SetSource(TestSource(url)));
         ASSERT_EQ(0, player->Prepare());
@@ -269,7 +268,7 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
         ASSERT_TRUE(player->IsPlaying());
         std::this_thread::sleep_for(std::chrono::milliseconds(3000));
         ASSERT_EQ(0, player->GetDuration(durationMs));
-        ASSERT_EQ(0, player->Seek(durationMs/2));
+        ASSERT_EQ(0, player->Seek(durationMs / 2));
         ASSERT_EQ(0, player->Seek(0));
         std::this_thread::sleep_for(std::chrono::milliseconds(1000));
         ASSERT_EQ(0, player->GetDuration(durationMs));
@@ -280,4 +279,4 @@ FIXTURE(dataDrivenSingleVideoPlayerTestFast4)
     }
 };
 
-#endif //HISTREAMER_TEST_SINGLE_VIDEO_PLAYER_FAST_4_H
+#endif // HISTREAMER_TEST_SINGLE_VIDEO_PLAYER_FAST_4_H

@@ -22,8 +22,7 @@ using namespace testing::ext;
 
 namespace OHOS {
 namespace Rosen {
-class OH_Drawing_ConvertTest : public testing::Test {
-};
+class OH_Drawing_ConvertTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_ConvertTest001
@@ -33,8 +32,8 @@ class OH_Drawing_ConvertTest : public testing::Test {
 HWTEST_F(OH_Drawing_ConvertTest, OH_Drawing_ConvertTest001, TestSize.Level1)
 {
     std::shared_ptr<OHOS::Rosen::FontCollection> fontCollection = OHOS::Rosen::FontCollection::Create();
-    std::shared_ptr<OHOS::Rosen::AdapterTxt::FontCollection> adapterFontCollection = AdapterTxt::Convert(
-        fontCollection);
+    std::shared_ptr<OHOS::Rosen::AdapterTxt::FontCollection> adapterFontCollection =
+        AdapterTxt::Convert(fontCollection);
     EXPECT_EQ(adapterFontCollection != nullptr, true);
 }
 
@@ -46,7 +45,7 @@ HWTEST_F(OH_Drawing_ConvertTest, OH_Drawing_ConvertTest001, TestSize.Level1)
 HWTEST_F(OH_Drawing_ConvertTest, OH_Drawing_ConvertTest002, TestSize.Level1)
 {
     // 0 for unit test
-    const SPText::PositionWithAffinity positionWithAffinity = {0, SPText::Affinity::UPSTREAM};
+    const SPText::PositionWithAffinity positionWithAffinity = { 0, SPText::Affinity::UPSTREAM };
     IndexAndAffinity indexAndAffinity = AdapterTxt::Convert(positionWithAffinity);
     EXPECT_EQ(indexAndAffinity.index == 0, true);
 }
@@ -135,7 +134,7 @@ HWTEST_F(OH_Drawing_ConvertTest, OH_Drawing_ConvertTest009, TestSize.Level1)
 {
     TextStyle textStyle;
     SPText::TextStyle sptextStyle = AdapterTxt::Convert(textStyle);
-    //The default fontsize for TextStyle is 14.0
+    // The default fontsize for TextStyle is 14.0
     EXPECT_EQ(sptextStyle.fontSize == 14.0, true);
 }
 

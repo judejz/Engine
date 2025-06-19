@@ -155,13 +155,13 @@ HWTEST_F(ImageNativeTest, OH_ImageNative_GetComponentTypesTest002, TestSize.Leve
     Image_ErrorCode nRst = OH_ImageNative_GetComponentTypes(pImg, &pTypes, &nTypeSize);
     ASSERT_EQ(nRst, IMAGE_SUCCESS);
     uint32_t componentType = 128;
-    size_t* size = (size_t *)&data;
+    size_t* size = (size_t*)&data;
     nRst = OH_ImageNative_GetBufferSize(pImg, componentType, size);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    int32_t* rowStride = (int32_t *)&data;
+    int32_t* rowStride = (int32_t*)&data;
     nRst = OH_ImageNative_GetRowStride(pImg, componentType, rowStride);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
-    int32_t* pixelStride = (int32_t *)&data;
+    int32_t* pixelStride = (int32_t*)&data;
     nRst = OH_ImageNative_GetPixelStride(pImg, componentType, pixelStride);
     ASSERT_EQ(nRst, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "ImageNativeTest: OH_ImageNative_GetComponentTypesTest002 end";

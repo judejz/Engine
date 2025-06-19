@@ -32,8 +32,7 @@ public:
         POS_MAX,
     };
 
-    TestingRoundRect()
-        : radiusXY_(POS_MAX, TestingPoint(0, 0)) {};
+    TestingRoundRect() : radiusXY_(POS_MAX, TestingPoint(0, 0)) {};
     virtual ~TestingRoundRect() = default;
 
     TestingRoundRect(const TestingRoundRect& testingRoundRect) : TestingRoundRect()

@@ -66,10 +66,10 @@ struct variant_index_of {
 };
 
 template<typename... Types>
-variant_size_of<Types...> variant_size_test(const std::variant<Types...> &);
+variant_size_of<Types...> variant_size_test(const std::variant<Types...>&);
 
 template<typename T, typename... Types>
-variant_index_of<T, Types...> variant_index_test(const T &, const std::variant<Types...> &);
+variant_index_of<T, Types...> variant_index_test(const T&, const std::variant<Types...>&);
 
 // variant_index_of_v is the count of the variant V's types.
 template<typename V>
@@ -87,45 +87,45 @@ inline constexpr size_t variant_index_of_v = decltype(variant_index_test(std::de
  * 3. When the _Tp is not a type in the ..._Types and can't convert, the get_if will return nullptr.
  * */
 template<typename T, typename... Types>
-std::enable_if_t<same_in_v<T, Types...>, T *> get_if(std::variant<Types...> *input)
+std::enable_if_t<same_in_v<T, Types...>, T*> get_if(std::variant<Types...>* input)
 {
-return std::get_if<T>(input);
+    return std::get_if<T>(input);
 }
 
 template<typename T, typename... Types>
-std::enable_if_t<same_in_v<T, Types...>, const T *> get_if(const std::variant<Types...> *input)
+std::enable_if_t<same_in_v<T, Types...>, const T*> get_if(const std::variant<Types...>* input)
 {
     return std::get_if<T>(input);
 }
 
 template<typename T, typename... Types,
-size_t NP = convertible_in_v<T, Types...> ? convertible_index_of_v<T, Types...> : 0>
+    size_t NP = convertible_in_v<T, Types...> ? convertible_index_of_v<T, Types...> : 0>
 constexpr std::enable_if_t<!same_in_v<T, Types...> && convertible_in_v<T, Types...>,
-std::add_pointer_t<std::variant_alternative_t<NP, std::variant<Types...>>>>
-get_if(std::variant<Types...> *input)
+    std::add_pointer_t<std::variant_alternative_t<NP, std::variant<Types...>>>>
+get_if(std::variant<Types...>* input)
 {
-return std::get_if<NP>(input);
+    return std::get_if<NP>(input);
 }
 
 template<typename T, typename... Types,
-size_t NP = convertible_in_v<T, Types...> ? convertible_index_of_v<T, Types...> : 0>
+    size_t NP = convertible_in_v<T, Types...> ? convertible_index_of_v<T, Types...> : 0>
 constexpr std::enable_if_t<!same_in_v<T, Types...> && convertible_in_v<T, Types...>,
-std::add_pointer_t<const std::variant_alternative_t<NP, std::variant<Types...>>>>
-get_if(const std::variant<Types...> *input)
+    std::add_pointer_t<const std::variant_alternative_t<NP, std::variant<Types...>>>>
+get_if(const std::variant<Types...>* input)
 {
     return std::get_if<NP>(input);
 }
 
 template<typename T, typename... Types>
-std::enable_if_t<!same_in_v<T, Types...> && !convertible_in_v<T, Types...>, T *> get_if(std::variant<Types...> *input)
+std::enable_if_t<!same_in_v<T, Types...> && !convertible_in_v<T, Types...>, T*> get_if(std::variant<Types...>* input)
 {
-(void)input;
-return nullptr;
+    (void)input;
+    return nullptr;
 }
 
 template<typename T, typename... Types>
-std::enable_if_t<!same_in_v<T, Types...> && !convertible_in_v<T, Types...>, const T *> get_if(
-    const std::variant<Types...> *input)
+std::enable_if_t<!same_in_v<T, Types...> && !convertible_in_v<T, Types...>, const T*> get_if(
+    const std::variant<Types...>* input)
 {
     (void)input;
     return nullptr;

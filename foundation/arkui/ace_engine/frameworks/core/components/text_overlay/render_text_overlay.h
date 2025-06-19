@@ -182,14 +182,14 @@ private:
     void BuildAndStartMoreButtonAnimation();
 
     void BuildStrokeWidthAnimation(const RefPtr<KeyframeAnimation<Dimension>>& widthAnimation, const Dimension& from,
-            const Dimension& to, bool reverse);
+        const Dimension& to, bool reverse);
 
     void ProcessFrictionAnimation(double value);
     void BuildFrictionAnimation(const RefPtr<KeyframeAnimation<double>>& animation, double from, double to);
 
     void ProcessEndPointAnimation(double value);
     void BuildEndPointOffsetAnimation(
-            const RefPtr<KeyframeAnimation<double>>& offsetAnimation, double from, double to, bool reverse);
+        const RefPtr<KeyframeAnimation<double>>& offsetAnimation, double from, double to, bool reverse);
 
     Offset ComputeChildPosition(const RefPtr<RenderNode>& child);
 

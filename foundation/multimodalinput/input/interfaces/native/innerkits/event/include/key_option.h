@@ -123,7 +123,7 @@ public:
      * @return Returns <b>true</b> if the data is successfully written; returns <b>false</b> otherwise.
      * @since 9
      */
-    bool WriteToParcel(Parcel &out) const;
+    bool WriteToParcel(Parcel& out) const;
 
     /**
      * @brief Reads data from a <b>Parcel</b> object.
@@ -131,7 +131,7 @@ public:
      * @return Returns <b>true</b> if the data is successfully read; returns <b>false</b> otherwise.
      * @since 9
      */
-    bool ReadFromParcel(Parcel &in);
+    bool ReadFromParcel(Parcel& in);
 
 private:
     std::set<int32_t> preKeys_ {};

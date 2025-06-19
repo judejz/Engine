@@ -899,7 +899,7 @@ HWTEST_F(ImageTestNg, ImageColorFilterTest001, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     /**
      * 数组
-    */
+     */
     image.SetAlt(ImageSourceInfo { RESOURCE_URL });
     image.SetColorFilterMatrix(COLOR_FILTER_DEFAULT);
 
@@ -908,9 +908,9 @@ HWTEST_F(ImageTestNg, ImageColorFilterTest001, TestSize.Level1)
     EXPECT_EQ(imageRenderProperty->GetColorFilter().value(), COLOR_FILTER_DEFAULT);
     EXPECT_EQ(ImageModelNG::GetColorFilter(frameNode), COLOR_FILTER_DEFAULT);
     frameNode->MarkModifyDone();
-   /**
-    * 图形
-    */
+    /**
+     * 图形
+     */
     auto imagePattern = frameNode->GetPattern<ImagePattern>();
     ASSERT_NE(imagePattern, nullptr);
     imagePattern->image_ = AceType::MakeRefPtr<MockCanvasImage>();
@@ -1849,15 +1849,9 @@ HWTEST_F(ImageTestNg, TestImageResizable001, TestSize.Level1)
     /**
      * @tc.steps: step3. set ImageResizableSlice
      */
-    std::vector<std::vector<int>> cases = {
-        {1, 2, 3, 4},
-        {5, 6, 7, 8}
-    };
+    std::vector<std::vector<int>> cases = { { 1, 2, 3, 4 }, { 5, 6, 7, 8 } };
     ImageResizableSlice defaultImageResizableSlice = ImageResizableSlice {
-        .left = Dimension(-1),
-        .right = Dimension(-1),
-        .top = Dimension(-1),
-        .bottom = Dimension(-1)
+        .left = Dimension(-1), .right = Dimension(-1), .top = Dimension(-1), .bottom = Dimension(-1)
     };
     for (uint32_t i = 0; i < cases.size(); ++i) {
         ImageResizableSlice tmp;
@@ -1897,7 +1891,7 @@ HWTEST_F(ImageTestNg, TestMeasureAndLayoutTest001, TestSize.Level1)
     RefPtr<GeometryNode> geometryNode = AceType::MakeRefPtr<GeometryNode>();
     RefPtr<LayoutWrapperNode> layoutWrapper =
         AceType::MakeRefPtr<LayoutWrapperNode>(frameNode_, geometryNode, layoutProperty);
- 
+
     auto imageLayoutAlgorithm = pattern->CreateLayoutAlgorithm();
     ASSERT_NE(imageLayoutAlgorithm, nullptr);
     layoutWrapper->SetLayoutAlgorithm(AceType::MakeRefPtr<LayoutAlgorithmWrapper>(imageLayoutAlgorithm));
@@ -1908,7 +1902,7 @@ HWTEST_F(ImageTestNg, TestMeasureAndLayoutTest001, TestSize.Level1)
     imageLayoutAlgorithm->Measure(AccessibilityManager::RawPtr(layoutWrapper));
     imageLayoutAlgorithm->Layout(AccessibilityManager::RawPtr(layoutWrapper));
 }
- 
+
 /**
  * @tc.name: ImageModifier
  * @tc.desc: Test the dynamic effect of the Image
@@ -1922,26 +1916,25 @@ HWTEST_F(ImageTestNg, ImageModifierTest001, TestSize.Level1)
     EXPECT_CALL(rsCanvas, DetachPen()).WillRepeatedly(ReturnRef(rsCanvas));
     EXPECT_CALL(rsCanvas, AttachBrush(_)).WillRepeatedly(ReturnRef(rsCanvas));
     EXPECT_CALL(rsCanvas, DetachBrush()).WillRepeatedly(ReturnRef(rsCanvas));
- 
+
     imageModifier.Modify();
     imageModifier.SetIsAltImage(true);
     EXPECT_EQ(imageModifier.isAltImage_, true);
- 
+
     auto value = imageModifier.GetValue(10);
     EXPECT_EQ(value, static_cast<float>(10));
- 
+
     RefPtr<CanvasImage> imageCanvas = AceType::MakeRefPtr<MockCanvasImage>();
-    imageModifier.UpdateImageData(imageCanvas,
-        OffsetF(WIDTH, HEIGHT), SizeF(WIDTH, HEIGHT));
- 
+    imageModifier.UpdateImageData(imageCanvas, OffsetF(WIDTH, HEIGHT), SizeF(WIDTH, HEIGHT));
+
     DrawingContext context = { rsCanvas, 10.0f, 10.0f };
     imageModifier.onDraw(context);
     imageModifier.DrawImageWithAnimation(context);
     imageModifier.DrawImageWithoutAnimation(context);
- 
+
     imageModifier.SetImageFit(ImageFit::COVER);
     EXPECT_EQ(imageModifier.imageFit_->Get(), static_cast<float>(ImageFit::COVER));
- 
+
     imageModifier.UpdatePaintConfig(1);
     imageModifier.UpdatePaintConfig(2);
 }

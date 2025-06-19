@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_component_id_ffi.h"
 
 #include "core/common/container_scope.h"
@@ -28,7 +27,7 @@ using namespace OHOS::Ace::V2;
 extern "C" {
 ExternalString FfiOHOSAceFrameworkComponentIdGetInspectorByKey(const char* id)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     auto container = Container::Current();
     if (!container) {
         return {};
@@ -40,7 +39,7 @@ ExternalString FfiOHOSAceFrameworkComponentIdGetInspectorByKey(const char* id)
 
 ExternalString FfiOHOSAceFrameworkComponentIdGetInspectorTree()
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     auto container = Container::Current();
     if (!container) {
         return {};
@@ -51,7 +50,7 @@ ExternalString FfiOHOSAceFrameworkComponentIdGetInspectorTree()
 
 bool FfiOHOSAceFrameworkComponentIdSendEventByKey(char* id, int action, char* params)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     auto container = Container::Current();
     if (!container) {
         return false;
@@ -102,7 +101,7 @@ static MouseEvent GetMouseEventFromCJ(const CJMouseEvent& cJMouseEvent)
 
 bool FfiOHOSAceFrameworkComponentIdSendTouchEvent(CJTouchInfo cJTouchInfo)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     auto container = Container::Current();
     if (!container) {
         return false;
@@ -120,7 +119,7 @@ bool FfiOHOSAceFrameworkComponentIdSendTouchEvent(CJTouchInfo cJTouchInfo)
 
 bool FfiOHOSAceFrameworkComponentIdSendKeyEvent(CJKeyEvent cJKeyEvent)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     auto container = Container::Current();
     if (!container) {
         return false;
@@ -138,7 +137,7 @@ bool FfiOHOSAceFrameworkComponentIdSendKeyEvent(CJKeyEvent cJKeyEvent)
 
 bool FfiOHOSAceFrameworkComponentIdSendMouseEvent(CJMouseEvent cJMouseEvent)
 {
-    ContainerScope scope{Container::CurrentIdSafely()};
+    ContainerScope scope { Container::CurrentIdSafely() };
     auto container = Container::Current();
     if (!container) {
         return false;

@@ -50,7 +50,7 @@ public:
 
 private:
     StateChangeEvent changeEvent_;
-    
+
     ACE_DISALLOW_COPY_AND_MOVE(BubbleEventHub);
 };
 

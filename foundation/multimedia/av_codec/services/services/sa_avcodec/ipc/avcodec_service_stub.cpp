@@ -18,9 +18,8 @@
 #include "avcodec_server_manager.h"
 #include "avcodec_xcollie.h"
 
-
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecServiceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecServiceStub" };
 }
 
 namespace OHOS {
@@ -74,7 +73,7 @@ int32_t AVCodecServiceStub::DestroyStubForPid(pid_t pid)
     return AVCS_ERR_OK;
 }
 
-int AVCodecServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int AVCodecServiceStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     AVCODEC_LOGD("Stub: OnRemoteRequest of code: %{public}u is received", code);
 
@@ -102,7 +101,7 @@ void AVCodecServiceStub::ClientDied(pid_t pid)
     (void)DestroyStubForPid(pid);
 }
 
-int32_t AVCodecServiceStub::SetDeathListener(const sptr<IRemoteObject> &object)
+int32_t AVCodecServiceStub::SetDeathListener(const sptr<IRemoteObject>& object)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(object != nullptr, AVCS_ERR_NO_MEMORY, "set listener object is nullptr");
@@ -115,8 +114,8 @@ int32_t AVCodecServiceStub::SetDeathListener(const sptr<IRemoteObject> &object)
         }
     }
     sptr<IStandardAVCodecListener> avCodecListener = iface_cast<IStandardAVCodecListener>(object);
-    CHECK_AND_RETURN_RET_LOG(avCodecListener != nullptr, AVCS_ERR_NO_MEMORY,
-                             "failed to convert IStandardAVCodecListener");
+    CHECK_AND_RETURN_RET_LOG(
+        avCodecListener != nullptr, AVCS_ERR_NO_MEMORY, "failed to convert IStandardAVCodecListener");
 
     sptr<AVCodecDeathRecipient> deathRecipient = new (std::nothrow) AVCodecDeathRecipient(pid);
     CHECK_AND_RETURN_RET_LOG(deathRecipient != nullptr, AVCS_ERR_NO_MEMORY, "failed to new AVCodecDeathRecipient");
@@ -133,7 +132,7 @@ int32_t AVCodecServiceStub::SetDeathListener(const sptr<IRemoteObject> &object)
     return AVCS_ERR_OK;
 }
 
-int32_t AVCodecServiceStub::GetSystemAbility(MessageParcel &data, MessageParcel &reply)
+int32_t AVCodecServiceStub::GetSystemAbility(MessageParcel& data, MessageParcel& reply)
 {
     AVCodecSystemAbility id = static_cast<AVCodecSystemAbility>(data.ReadInt32());
     sptr<IRemoteObject> listenerObj = data.ReadRemoteObject();
@@ -142,7 +141,7 @@ int32_t AVCodecServiceStub::GetSystemAbility(MessageParcel &data, MessageParcel 
     int32_t ret = GetSubSystemAbility(id, listenerObj, stubObj);
     (void)reply.WriteRemoteObject(stubObj);
     (void)reply.WriteInt32(ret);
-    
+
     return AVCS_ERR_OK;
 }
 } // namespace MediaAVCodec

@@ -253,16 +253,16 @@ void SelectModelNG::SetPaddings(const std::optional<CalcDimension>& top, const s
     }
     if (left.has_value()) {
         if (left.value().Unit() == DimensionUnit::CALC) {
-            paddings.left = NG::CalcLength(
-                left.value().IsNonNegative() ? left.value().CalcValue() : CalcDimension().CalcValue());
+            paddings.left =
+                NG::CalcLength(left.value().IsNonNegative() ? left.value().CalcValue() : CalcDimension().CalcValue());
         } else {
             paddings.left = NG::CalcLength(left.value().IsNonNegative() ? left.value() : CalcDimension());
         }
     }
     if (right.has_value()) {
         if (right.value().Unit() == DimensionUnit::CALC) {
-            paddings.right = NG::CalcLength(
-                right.value().IsNonNegative() ? right.value().CalcValue() : CalcDimension().CalcValue());
+            paddings.right =
+                NG::CalcLength(right.value().IsNonNegative() ? right.value().CalcValue() : CalcDimension().CalcValue());
         } else {
             paddings.right = NG::CalcLength(right.value().IsNonNegative() ? right.value() : CalcDimension());
         }
@@ -290,8 +290,8 @@ void SelectModelNG::SetPaddingLeft(const CalcDimension& leftValue)
 
     if (!NearEqual(leftValue.Value(), 0.0)) {
         if (leftValue.Unit() == DimensionUnit::CALC) {
-            paddings.left = NG::CalcLength(
-                leftValue.IsNonNegative() ? leftValue.CalcValue() : CalcDimension().CalcValue());
+            paddings.left =
+                NG::CalcLength(leftValue.IsNonNegative() ? leftValue.CalcValue() : CalcDimension().CalcValue());
         } else {
             paddings.left = NG::CalcLength(leftValue.IsNonNegative() ? leftValue : CalcDimension());
         }
@@ -305,8 +305,8 @@ void SelectModelNG::SetPaddingTop(const CalcDimension& topValue)
     NG::PaddingProperty paddings;
     if (!NearEqual(topValue.Value(), 0.0)) {
         if (topValue.Unit() == DimensionUnit::CALC) {
-            paddings.top = NG::CalcLength(
-                topValue.IsNonNegative() ? topValue.CalcValue() : CalcDimension().CalcValue());
+            paddings.top =
+                NG::CalcLength(topValue.IsNonNegative() ? topValue.CalcValue() : CalcDimension().CalcValue());
         } else {
             paddings.top = NG::CalcLength(topValue.IsNonNegative() ? topValue : CalcDimension());
         }
@@ -325,8 +325,8 @@ void SelectModelNG::SetPaddingRight(const CalcDimension& rightValue)
     paddings.left = std::nullopt;
     if (!NearEqual(rightValue.Value(), 0.0)) {
         if (rightValue.Unit() == DimensionUnit::CALC) {
-            paddings.right = NG::CalcLength(
-                rightValue.IsNonNegative() ? rightValue.CalcValue() : CalcDimension().CalcValue());
+            paddings.right =
+                NG::CalcLength(rightValue.IsNonNegative() ? rightValue.CalcValue() : CalcDimension().CalcValue());
         } else {
             paddings.right = NG::CalcLength(rightValue.IsNonNegative() ? rightValue : CalcDimension());
         }
@@ -340,11 +340,10 @@ void SelectModelNG::SetPaddingBottom(const CalcDimension& buttomValue)
     paddings.top = std::nullopt;
     if (!NearEqual(buttomValue.Value(), 0.0)) {
         if (buttomValue.Unit() == DimensionUnit::CALC) {
-            paddings.bottom = NG::CalcLength(
-                buttomValue.IsNonNegative() ? buttomValue.CalcValue() : CalcDimension().CalcValue());
+            paddings.bottom =
+                NG::CalcLength(buttomValue.IsNonNegative() ? buttomValue.CalcValue() : CalcDimension().CalcValue());
         } else {
-            paddings.bottom = NG::CalcLength(
-                buttomValue.IsNonNegative() ? buttomValue : CalcDimension());
+            paddings.bottom = NG::CalcLength(buttomValue.IsNonNegative() ? buttomValue : CalcDimension());
         }
     }
     paddings.left = std::nullopt;
@@ -480,13 +479,13 @@ void SelectModelNG::InitSelect(FrameNode* frameNode, const std::vector<SelectPar
     auto select = AceType::Claim(frameNode);
     SetSelectDefaultSize(select);
     auto pattern = select->GetPattern<SelectPattern>();
-    
+
     CHECK_NULL_VOID(pattern);
     auto pipeline = PipelineBase::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
     if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
         pattern->SetSelectDefaultTheme();
-    
+
         NG::PaddingProperty paddings;
         paddings.top = std::nullopt;
         paddings.bottom = std::nullopt;
@@ -494,7 +493,7 @@ void SelectModelNG::InitSelect(FrameNode* frameNode, const std::vector<SelectPar
         paddings.right = NG::CalcLength(SELECT_MARGIN_VP);
         ViewAbstract::SetPadding(paddings);
     }
-    
+
     pattern->BuildChild();
     // create menu node
     if (!pattern->GetMenuNode()) {
@@ -691,7 +690,7 @@ void SelectModelNG::SetOptionWidth(FrameNode* frameNode, const Dimension& value)
     CHECK_NULL_VOID(pattern);
     pattern->SetOptionWidth(value);
 }
-    
+
 void SelectModelNG::SetOptionHeight(FrameNode* frameNode, const Dimension& value)
 {
     auto pattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<SelectPattern>(frameNode);

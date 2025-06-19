@@ -145,8 +145,8 @@ void RenderIndexerItem::OnMouseHoverExitTest()
     }
 }
 
-void RenderIndexerItem::StartHoverAnimation(RefPtr<Animator> controller,
-    RefPtr<KeyframeAnimation<Color>>& colorAnimation)
+void RenderIndexerItem::StartHoverAnimation(
+    RefPtr<Animator> controller, RefPtr<KeyframeAnimation<Color>>& colorAnimation)
 {
     if (!controller || !colorAnimation) {
         return;

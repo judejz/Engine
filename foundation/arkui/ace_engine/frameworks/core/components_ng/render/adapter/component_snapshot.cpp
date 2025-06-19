@@ -162,8 +162,7 @@ bool CheckImageSuccessfullyLoad(const RefPtr<UINode>& node, int32_t& imageCount)
         auto imageStateManger = imageLoadContext->GetStateManger();
         CHECK_NULL_RETURN(imageStateManger, false);
 
-        auto result =
-            imageStateManger->GetCurrentState() == ImageLoadingState::LOAD_SUCCESS || !imageNode->IsVisible();
+        auto result = imageStateManger->GetCurrentState() == ImageLoadingState::LOAD_SUCCESS || !imageNode->IsVisible();
         if (!result) {
             TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT,
                 "Image loading failed! ImageId=%{public}d ImageState=%{public}d ImageKey=%{public}s",
@@ -182,13 +181,15 @@ bool CheckImageSuccessfullyLoad(const RefPtr<UINode>& node, int32_t& imageCount)
     return true;
 }
 
-bool GetTaskExecutor(const RefPtr<AceType>& customNode, RefPtr<PipelineContext>& pipeline,
-    RefPtr<TaskExecutor>& executor)
+bool GetTaskExecutor(
+    const RefPtr<AceType>& customNode, RefPtr<PipelineContext>& pipeline, RefPtr<TaskExecutor>& executor)
 {
     auto uiNode = AceType::DynamicCast<UINode>(customNode);
     if (!uiNode) {
-        TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT, "Internal error! uiNode is nullptr, "
-        "because customNode is type of %{public}s", AceType::TypeName(customNode));
+        TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT,
+            "Internal error! uiNode is nullptr, "
+            "because customNode is type of %{public}s",
+            AceType::TypeName(customNode));
         return false;
     }
     pipeline = uiNode->GetContextRefPtr();
@@ -233,8 +234,8 @@ void ComponentSnapshot::Get(const std::string& componentId, JsCallback&& callbac
         if (children.empty()) {
             callback(nullptr, ERROR_CODE_INTERNAL_ERROR, nullptr);
             TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT,
-                "Children is empty from FrameNode(InspectorId=%{public}s Id=%{public}d)",
-                componentId.c_str(), node->GetId());
+                "Children is empty from FrameNode(InspectorId=%{public}s Id=%{public}d)", componentId.c_str(),
+                node->GetId());
             return;
         }
         node = children.front();
@@ -244,8 +245,7 @@ void ComponentSnapshot::Get(const std::string& componentId, JsCallback&& callbac
     if (!rsNode) {
         callback(nullptr, ERROR_CODE_INTERNAL_ERROR, nullptr);
         TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT,
-            "RsNode is null from FrameNode(InspectorId=%{public}s Id=%{public}d)",
-            componentId.c_str(), node->GetId());
+            "RsNode is null from FrameNode(InspectorId=%{public}s Id=%{public}d)", componentId.c_str(), node->GetId());
         return;
     }
     int32_t imageCount = 0;
@@ -260,9 +260,8 @@ void ComponentSnapshot::Get(const std::string& componentId, JsCallback&& callbac
         options.scale, options.scale, options.waitUntilRenderFinished);
 }
 
-void ComponentSnapshot::Create(
-    const RefPtr<AceType>& customNode, JsCallback&& callback, bool enableInspector, const SnapshotParam& param,
-    bool flag)
+void ComponentSnapshot::Create(const RefPtr<AceType>& customNode, JsCallback&& callback, bool enableInspector,
+    const SnapshotParam& param, bool flag)
 {
     if (!customNode) {
         callback(nullptr, ERROR_CODE_INTERNAL_ERROR, nullptr);
@@ -334,8 +333,8 @@ void ComponentSnapshot::BuilerTask(JsCallback&& callback, const RefPtr<FrameNode
     int32_t imageCount = 0;
     if (param.checkImageStatus && !CheckImageSuccessfullyLoad(node, imageCount)) {
         TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT,
-            "Image loading failed! rootId=%{public}d rootNode=%{public}s InspectorId=%{public}s",
-            node->GetId(), node->GetTag().c_str(), node->GetInspectorId().value_or("").c_str());
+            "Image loading failed! rootId=%{public}d rootNode=%{public}s InspectorId=%{public}s", node->GetId(),
+            node->GetTag().c_str(), node->GetInspectorId().value_or("").c_str());
         Inspector::RemoveOffscreenNode(node);
         callback(nullptr, ERROR_CODE_COMPONENT_SNAPSHOT_IMAGE_LOAD_ERROR, nullptr);
         return;
@@ -347,16 +346,15 @@ void ComponentSnapshot::BuilerTask(JsCallback&& callback, const RefPtr<FrameNode
     auto rsNode = GetRsNode(node);
     auto& rsInterface = Rosen::RSInterfaces::GetInstance();
     TAG_LOGI(AceLogTag::ACE_COMPONENT_SNAPSHOT,
-        "Begin to take surfaceCapture for ui, rootId=%{public}d param=%{public}s imageCount=%{public}d",
-        node->GetId(), param.ToString().c_str(), imageCount);
-    rsInterface.TakeSurfaceCaptureForUI(
-        rsNode,
+        "Begin to take surfaceCapture for ui, rootId=%{public}d param=%{public}s imageCount=%{public}d", node->GetId(),
+        param.ToString().c_str(), imageCount);
+    rsInterface.TakeSurfaceCaptureForUI(rsNode,
         std::make_shared<CustomizedCallback>(std::move(callback), enableInspector ? node : nullptr),
         param.options.scale, param.options.scale, param.options.waitUntilRenderFinished);
 }
 
-std::pair<int32_t, std::shared_ptr<Media::PixelMap>> ComponentSnapshot::GetSync(const std::string& componentId,
-    const SnapshotOptions& options)
+std::pair<int32_t, std::shared_ptr<Media::PixelMap>> ComponentSnapshot::GetSync(
+    const std::string& componentId, const SnapshotOptions& options)
 {
     CHECK_RUN_ON(UI);
     ACE_SCOPED_TRACE("ComponentSnapshot::GetSyncStart_%s", componentId.c_str());
@@ -376,8 +374,8 @@ std::pair<int32_t, std::shared_ptr<Media::PixelMap>> ComponentSnapshot::GetSync(
         node->GetOneDepthVisibleFrame(children);
         if (children.empty()) {
             TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT,
-                "Children is empty from FrameNode(InspectorId=%{public}s Id=%{public}d)",
-                componentId.c_str(), node->GetId());
+                "Children is empty from FrameNode(InspectorId=%{public}s Id=%{public}d)", componentId.c_str(),
+                node->GetId());
             return result;
         }
         node = children.front();
@@ -386,8 +384,7 @@ std::pair<int32_t, std::shared_ptr<Media::PixelMap>> ComponentSnapshot::GetSync(
 
     if (!rsNode) {
         TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT,
-            "RsNode is null from FrameNode(InspectorId=%{public}s Id=%{public}d)",
-            componentId.c_str(), node->GetId());
+            "RsNode is null from FrameNode(InspectorId=%{public}s Id=%{public}d)", componentId.c_str(), node->GetId());
         return result;
     }
     TAG_LOGI(AceLogTag::ACE_COMPONENT_SNAPSHOT,
@@ -400,8 +397,8 @@ std::pair<int32_t, std::shared_ptr<Media::PixelMap>> ComponentSnapshot::GetSync(
         ACE_SCOPED_TRACE("ComponentSnapshot::GetSync_TakeSurfaceCaptureForUI_%s_%d_%" PRIu64 "", componentId.c_str(),
             node->GetId(), rsNode->GetId());
     }
-    rsInterface.TakeSurfaceCaptureForUI(rsNode, syncCallback,
-        options.scale, options.scale, options.waitUntilRenderFinished);
+    rsInterface.TakeSurfaceCaptureForUI(
+        rsNode, syncCallback, options.scale, options.scale, options.waitUntilRenderFinished);
     return syncCallback->GetPixelMap(SNAPSHOT_TIMEOUT_DURATION);
 }
 
@@ -441,21 +438,20 @@ std::shared_ptr<Media::PixelMap> ComponentSnapshot::CreateSync(
     bool checkImage = CheckImageSuccessfullyLoad(node, imageCount);
     if (!checkImage) {
         TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT,
-            "Image loading failed! rootId=%{public}d rootNode=%{public}s InspectorId=%{public}s",
-            node->GetId(), node->GetTag().c_str(), node->GetInspectorId().value_or("").c_str());
+            "Image loading failed! rootId=%{public}d rootNode=%{public}s InspectorId=%{public}s", node->GetId(),
+            node->GetTag().c_str(), node->GetInspectorId().value_or("").c_str());
         return nullptr;
     }
     auto rsNode = GetRsNode(node);
     if (!rsNode) {
         TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT,
-            "Can't get RsNode! rootId=%{public}d rootNode=%{public}s InspectorId=%{public}s",
-            node->GetId(), node->GetTag().c_str(), node->GetInspectorId().value_or("").c_str());
+            "Can't get RsNode! rootId=%{public}d rootNode=%{public}s InspectorId=%{public}s", node->GetId(),
+            node->GetTag().c_str(), node->GetInspectorId().value_or("").c_str());
         return nullptr;
     }
     auto& rsInterface = Rosen::RSInterfaces::GetInstance();
     auto syncCallback = std::make_shared<SyncCustomizedCallback>();
-    rsInterface.TakeSurfaceCaptureForUI(rsNode, syncCallback,
-        1.f, 1.f, true);
+    rsInterface.TakeSurfaceCaptureForUI(rsNode, syncCallback, 1.f, 1.f, true);
     return syncCallback->GetPixelMap(CREATE_SNAPSHOT_TIMEOUT_DURATION).second;
 }
 } // namespace OHOS::Ace::NG

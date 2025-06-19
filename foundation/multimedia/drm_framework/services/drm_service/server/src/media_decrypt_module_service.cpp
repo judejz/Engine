@@ -45,8 +45,7 @@ MediaDecryptModuleService::MediaDecryptModuleService(
 }
 
 MediaDecryptModuleService::MediaDecryptModuleService(
-    sptr<OHOS::HDI::Drm::V1_0::IMediaDecryptModule> hdiMediaDecryptModule,
-    StatisticsInfo statisticsInfo)
+    sptr<OHOS::HDI::Drm::V1_0::IMediaDecryptModule> hdiMediaDecryptModule, StatisticsInfo statisticsInfo)
 {
     DRM_INFO_LOG("MediaDecryptModuleService 0x%{public}06" PRIXPTR " Instances create.", FAKE_POINTER(this));
     std::lock_guard<std::recursive_mutex> lock(moduleLock_);
@@ -80,8 +79,8 @@ int32_t MediaDecryptModuleService::Release()
 }
 
 int32_t MediaDecryptModuleService::DecryptMediaData(bool secureDecodrtState,
-    IMediaDecryptModuleService::CryptInfo &cryptInfo, IMediaDecryptModuleService::DrmBuffer &srcBuffer,
-    IMediaDecryptModuleService::DrmBuffer &dstBuffer)
+    IMediaDecryptModuleService::CryptInfo& cryptInfo, IMediaDecryptModuleService::DrmBuffer& srcBuffer,
+    IMediaDecryptModuleService::DrmBuffer& dstBuffer)
 {
     DrmTrace trace("DecryptMediaData");
     DRM_DEBUG_LOG("DecryptMediaData enter.");
@@ -102,16 +101,16 @@ int32_t MediaDecryptModuleService::DecryptMediaData(bool secureDecodrtState,
     if (ret != DRM_OK) {
         DRM_ERR_LOG("DecryptMediaData failed.");
         ReportDecryptionFaultEvent(ret, "DecryptMediaData failed",
-            std::to_string(static_cast<int32_t>(cryptInfoTmp.type)),
-            CastToHexString(cryptInfoTmp.keyId), CastToHexString(cryptInfoTmp.iv));
+            std::to_string(static_cast<int32_t>(cryptInfoTmp.type)), CastToHexString(cryptInfoTmp.keyId),
+            CastToHexString(cryptInfoTmp.iv));
     }
     (void)::close(srcBuffer.fd);
     (void)::close(dstBuffer.fd);
     return ret;
 }
 
-void MediaDecryptModuleService::SetCryptInfo(OHOS::HDI::Drm::V1_0::CryptoInfo &cryptInfoTmp,
-    IMediaDecryptModuleService::CryptInfo &cryptInfo, uint32_t &bufLen)
+void MediaDecryptModuleService::SetCryptInfo(
+    OHOS::HDI::Drm::V1_0::CryptoInfo& cryptInfoTmp, IMediaDecryptModuleService::CryptInfo& cryptInfo, uint32_t& bufLen)
 {
     cryptInfoTmp.type = (OHOS::HDI::Drm::V1_0::CryptoAlgorithmType)cryptInfo.type;
     cryptInfoTmp.keyId.assign(cryptInfo.keyId.begin(), cryptInfo.keyId.end());
@@ -128,8 +127,8 @@ void MediaDecryptModuleService::SetCryptInfo(OHOS::HDI::Drm::V1_0::CryptoInfo &c
 }
 
 void MediaDecryptModuleService::SetDrmBufferInfo(OHOS::HDI::Drm::V1_0::DrmBuffer* drmSrcBuffer,
-    OHOS::HDI::Drm::V1_0::DrmBuffer* drmDstBuffer, IMediaDecryptModuleService::DrmBuffer &srcBuffer,
-    IMediaDecryptModuleService::DrmBuffer &dstBuffer, uint32_t bufLen)
+    OHOS::HDI::Drm::V1_0::DrmBuffer* drmDstBuffer, IMediaDecryptModuleService::DrmBuffer& srcBuffer,
+    IMediaDecryptModuleService::DrmBuffer& dstBuffer, uint32_t bufLen)
 {
     DRM_DEBUG_LOG("SetDrmBufferInfo enter");
     drmSrcBuffer->bufferType = srcBuffer.bufferType;
@@ -149,8 +148,8 @@ void MediaDecryptModuleService::SetDrmBufferInfo(OHOS::HDI::Drm::V1_0::DrmBuffer
     drmDstBuffer->sharedMemType = dstBuffer.sharedMemType;
 }
 
-void MediaDecryptModuleService::UpdateDecryptionStatistics(int32_t decryptionResult,
-    uint32_t bufLen, uint32_t curDuration)
+void MediaDecryptModuleService::UpdateDecryptionStatistics(
+    int32_t decryptionResult, uint32_t bufLen, uint32_t curDuration)
 {
     std::lock_guard<std::recursive_mutex> statisticsLock(statisticsMutex_);
     decryptStatistics_.topThree.push(curDuration);
@@ -188,8 +187,7 @@ const std::string MediaDecryptModuleService::GetTopThreeDecryptionDurations()
     for (uint32_t i = 0; i < currentTopThreeSize; i++) {
         decryptStatistics_.topThree.push(topThreeDurations[i]);
     }
-    return std::to_string(topThreeDurations[TOP_ONE]) + " " +
-           std::to_string(topThreeDurations[TOP_SEC]) + " " +
+    return std::to_string(topThreeDurations[TOP_ONE]) + " " + std::to_string(topThreeDurations[TOP_SEC]) + " " +
            std::to_string(topThreeDurations[TOP_THD]) + "\n";
 }
 
@@ -197,11 +195,15 @@ std::string MediaDecryptModuleService::GetDumpInfo()
 {
     DRM_DEBUG_LOG("GetDumpInfo");
     std::lock_guard<std::recursive_mutex> statisticsLock(statisticsMutex_);
-    std::string dumpInfo = "Total Decryption Times: " + std::to_string(decryptStatistics_.decryptTimes) + "\n"
-                           "Error Decryption Times: " + std::to_string(decryptStatistics_.errorDecryptTimes) + "\n"
-                           "Top3 Decryption Duration: " + GetTopThreeDecryptionDurations();
+    std::string dumpInfo = "Total Decryption Times: " + std::to_string(decryptStatistics_.decryptTimes) +
+                           "\n"
+                           "Error Decryption Times: " +
+                           std::to_string(decryptStatistics_.errorDecryptTimes) +
+                           "\n"
+                           "Top3 Decryption Duration: " +
+                           GetTopThreeDecryptionDurations();
     return dumpInfo;
 }
 
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS

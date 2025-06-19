@@ -86,5 +86,5 @@ Format InnerSourceDemo::GetTrackFormat(uint32_t trackIndex)
     }
     return track_format_;
 }
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

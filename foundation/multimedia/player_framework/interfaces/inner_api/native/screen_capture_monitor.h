@@ -27,7 +27,7 @@ enum ScreenCaptureMonitorErrorType : int32_t {
 
 class ScreenCaptureMonitor {
 public:
-    static ScreenCaptureMonitor *GetInstance();
+    static ScreenCaptureMonitor* GetInstance();
     class ScreenCaptureMonitorListener : public virtual RefBase {
     public:
         /**

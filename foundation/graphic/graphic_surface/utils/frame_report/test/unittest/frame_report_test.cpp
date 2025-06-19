@@ -19,19 +19,19 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace {
-    static const int32_t FRT_GAME_ERROR_PID = -1;
-    static const int32_t FRT_GAME_PID = 1024;
-    static const int32_t FRT_GAME_ERROR_UNIQUEID = -1;
-    static const int32_t FRT_GAME_UNIQUEID = 1024;
-    static const int32_t FRT_GAME_ERROR_STATE = -1;
-    static const int32_t FRT_GAME_BACKGROUND = 0;
-    static const int32_t FRT_GAME_FOREGROUND = 1;
-    static const int32_t FRT_GAME_SCHED = 2;
-    static const int64_t FRT_GAME_BUFFER_TIME = 2048;
-    static const int64_t FRT_GAME_BUFFER_TIME_DEFAULT = 0;
-    static std::string FRT_SURFACE_NAME_EMPTY = "";
-    static std::string FRT_SURFACE_NAME = "SurfaceTEST";
-}
+static const int32_t FRT_GAME_ERROR_PID = -1;
+static const int32_t FRT_GAME_PID = 1024;
+static const int32_t FRT_GAME_ERROR_UNIQUEID = -1;
+static const int32_t FRT_GAME_UNIQUEID = 1024;
+static const int32_t FRT_GAME_ERROR_STATE = -1;
+static const int32_t FRT_GAME_BACKGROUND = 0;
+static const int32_t FRT_GAME_FOREGROUND = 1;
+static const int32_t FRT_GAME_SCHED = 2;
+static const int64_t FRT_GAME_BUFFER_TIME = 2048;
+static const int64_t FRT_GAME_BUFFER_TIME_DEFAULT = 0;
+static std::string FRT_SURFACE_NAME_EMPTY = "";
+static std::string FRT_SURFACE_NAME = "SurfaceTEST";
+} // namespace
 
 namespace OHOS::Rosen {
 class FrameReportTest : public testing::Test {
@@ -51,12 +51,12 @@ void FrameReportTest::SetUp() {}
 void FrameReportTest::TearDown() {}
 
 /*
-* Function: SetGameScene
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetGameScene
-*                  2. check ret
+ * Function: SetGameScene
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetGameScene
+ *                  2. check ret
  */
 HWTEST_F(FrameReportTest, SetGameScene001, Function | MediumTest | Level2)
 {
@@ -76,12 +76,12 @@ HWTEST_F(FrameReportTest, SetGameScene001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: HasGameScene
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call HasGameScene
-*                  2. check ret
+ * Function: HasGameScene
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call HasGameScene
+ *                  2. check ret
  */
 HWTEST_F(FrameReportTest, HasGameScene001, Function | MediumTest | Level2)
 {
@@ -95,12 +95,12 @@ HWTEST_F(FrameReportTest, HasGameScene001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: IsActiveGameWithPid
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call IsActiveGameWithPid
-*                  2. check ret
+ * Function: IsActiveGameWithPid
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call IsActiveGameWithPid
+ *                  2. check ret
  */
 HWTEST_F(FrameReportTest, IsActiveGameWithPid001, Function | MediumTest | Level2)
 {
@@ -112,12 +112,12 @@ HWTEST_F(FrameReportTest, IsActiveGameWithPid001, Function | MediumTest | Level2
 }
 
 /*
-* Function: IsActiveGameWithUniqueId
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call IsActiveGameWithUniqueId
-*                  2. check ret
+ * Function: IsActiveGameWithUniqueId
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call IsActiveGameWithUniqueId
+ *                  2. check ret
  */
 HWTEST_F(FrameReportTest, IsActiveGameWithUniqueId001, Function | MediumTest | Level2)
 {
@@ -129,12 +129,12 @@ HWTEST_F(FrameReportTest, IsActiveGameWithUniqueId001, Function | MediumTest | L
 }
 
 /*
-* Function: SetLastSwapBufferTime
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetLastSwapBufferTime
-*                  2. check ret
+ * Function: SetLastSwapBufferTime
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetLastSwapBufferTime
+ *                  2. check ret
  */
 HWTEST_F(FrameReportTest, SetLastSwapBufferTime001, Function | MediumTest | Level2)
 {
@@ -143,63 +143,63 @@ HWTEST_F(FrameReportTest, SetLastSwapBufferTime001, Function | MediumTest | Leve
 }
 
 /*
-* Function: SetDequeueBufferTime
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetDequeueBufferTime
-*                  2. check ret
+ * Function: SetDequeueBufferTime
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetDequeueBufferTime
+ *                  2. check ret
  */
 HWTEST_F(FrameReportTest, SetDequeueBufferTime001, Function | MediumTest | Level2)
 {
     Rosen::FrameReport::GetInstance().SetDequeueBufferTime(FRT_SURFACE_NAME_EMPTY, FRT_GAME_BUFFER_TIME);
     ASSERT_TRUE(Rosen::FrameReport::GetInstance().dequeueBufferTime_.load() == FRT_GAME_BUFFER_TIME_DEFAULT);
-    
+
     Rosen::FrameReport::GetInstance().SetDequeueBufferTime(FRT_SURFACE_NAME, FRT_GAME_BUFFER_TIME);
     ASSERT_TRUE(Rosen::FrameReport::GetInstance().dequeueBufferTime_.load() == FRT_GAME_BUFFER_TIME);
 }
 
 /*
-* Function: SetQueueBufferTime
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetQueueBufferTime
-*                  2. check ret
+ * Function: SetQueueBufferTime
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetQueueBufferTime
+ *                  2. check ret
  */
 HWTEST_F(FrameReportTest, SetQueueBufferTime001, Function | MediumTest | Level2)
 {
-    Rosen::FrameReport::GetInstance().SetQueueBufferTime(FRT_GAME_UNIQUEID, FRT_SURFACE_NAME_EMPTY,
-                                                         FRT_GAME_BUFFER_TIME);
+    Rosen::FrameReport::GetInstance().SetQueueBufferTime(
+        FRT_GAME_UNIQUEID, FRT_SURFACE_NAME_EMPTY, FRT_GAME_BUFFER_TIME);
     ASSERT_TRUE(Rosen::FrameReport::GetInstance().queueBufferTime_.load() == FRT_GAME_BUFFER_TIME_DEFAULT);
-    
+
     Rosen::FrameReport::GetInstance().SetQueueBufferTime(FRT_GAME_UNIQUEID, FRT_SURFACE_NAME, FRT_GAME_BUFFER_TIME);
     ASSERT_TRUE(Rosen::FrameReport::GetInstance().queueBufferTime_.load() == FRT_GAME_BUFFER_TIME);
 }
 
 /*
-* Function: SetPendingBufferNum
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetPendingBufferNum
-*                  2. check ret
+ * Function: SetPendingBufferNum
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetPendingBufferNum
+ *                  2. check ret
  */
 HWTEST_F(FrameReportTest, SetPendingBufferNum001, Function | MediumTest | Level2)
 {
     Rosen::FrameReport::GetInstance().SetPendingBufferNum(FRT_SURFACE_NAME_EMPTY, FRT_GAME_BUFFER_TIME);
     ASSERT_TRUE(Rosen::FrameReport::GetInstance().pendingBufferNum_.load() == FRT_GAME_BUFFER_TIME_DEFAULT);
-    
+
     Rosen::FrameReport::GetInstance().SetPendingBufferNum(FRT_SURFACE_NAME, FRT_GAME_BUFFER_TIME);
     ASSERT_TRUE(Rosen::FrameReport::GetInstance().pendingBufferNum_.load() == FRT_GAME_BUFFER_TIME);
 }
 
 /*
-* Function: Report
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Report
+ * Function: Report
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Report
  */
 HWTEST_F(FrameReportTest, Report001, Function | MediumTest | Level2)
 {
@@ -208,11 +208,11 @@ HWTEST_F(FrameReportTest, Report001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: ReportCommitTime
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ReportCommitTime
+ * Function: ReportCommitTime
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ReportCommitTime
  */
 HWTEST_F(FrameReportTest, ReportCommitTime001, Function | MediumTest | Level2)
 {
@@ -220,11 +220,11 @@ HWTEST_F(FrameReportTest, ReportCommitTime001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: CloseLibrary
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call CloseLibrary
+ * Function: CloseLibrary
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call CloseLibrary
  */
 HWTEST_F(FrameReportTest, CloseLibrary001, Function | MediumTest | Level2)
 {
@@ -232,12 +232,12 @@ HWTEST_F(FrameReportTest, CloseLibrary001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: DeletePidInfo
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call DeletePidInfo
-*                  2. check ret
+ * Function: DeletePidInfo
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call DeletePidInfo
+ *                  2. check ret
  */
 HWTEST_F(FrameReportTest, DeletePidInfo001, Function | MediumTest | Level2)
 {
@@ -246,18 +246,18 @@ HWTEST_F(FrameReportTest, DeletePidInfo001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: NotifyFrameInfo
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call NotifyFrameInfo
-*                  2. check ret
+ * Function: NotifyFrameInfo
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call NotifyFrameInfo
+ *                  2. check ret
  */
 HWTEST_F(FrameReportTest, NotifyFrameInfo001, Function | MediumTest | Level2)
 {
     Rosen::FrameReport::GetInstance().notifyFrameInfoFunc_ = nullptr;
-    Rosen::FrameReport::GetInstance().NotifyFrameInfo(FRT_GAME_PID, FRT_SURFACE_NAME, FRT_GAME_BUFFER_TIME,
-                                                      FRT_SURFACE_NAME_EMPTY);
+    Rosen::FrameReport::GetInstance().NotifyFrameInfo(
+        FRT_GAME_PID, FRT_SURFACE_NAME, FRT_GAME_BUFFER_TIME, FRT_SURFACE_NAME_EMPTY);
     ASSERT_TRUE(Rosen::FrameReport::GetInstance().notifyFrameInfoFunc_ == nullptr);
 }
 

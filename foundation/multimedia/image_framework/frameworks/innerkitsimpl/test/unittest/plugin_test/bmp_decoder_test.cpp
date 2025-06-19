@@ -632,7 +632,7 @@ HWTEST_F(BmpDecoderTest, readTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "BmpDecoderTest: readTest001 start";
     auto bmpStream = std::make_shared<BmpStream>();
-    void *buffer = nullptr;
+    void* buffer = nullptr;
     size_t size = 0;
     size_t result = bmpStream->read(buffer, size);
     ASSERT_EQ(result, 0);
@@ -648,11 +648,11 @@ HWTEST_F(BmpDecoderTest, peekTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "BmpDecoderTest: peekTest001 start";
     auto bmpStream = std::make_shared<BmpStream>();
-    void *buffer = nullptr;
+    void* buffer = nullptr;
     size_t size = 0;
     size_t result = bmpStream->peek(buffer, size);
     ASSERT_EQ(result, 0);
-    bmpStream->inputStream_ = (ImagePlugin::InputDataStream *)malloc(sizeof(ImagePlugin::InputDataStream));
+    bmpStream->inputStream_ = (ImagePlugin::InputDataStream*)malloc(sizeof(ImagePlugin::InputDataStream));
     result = bmpStream->peek(buffer, size);
     ASSERT_EQ(result, 0);
     free(bmpStream->inputStream_);
@@ -708,5 +708,5 @@ HWTEST_F(BmpDecoderTest, SetDecodeOptionsTest008, TestSize.Level3)
     ASSERT_EQ(result, SUCCESS);
     GTEST_LOG_(INFO) << "BmpDecoderTest: SetDecodeOptionsTest008 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

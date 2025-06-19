@@ -35,7 +35,7 @@ public:
     AVCodecAudioCodecImpl();
     ~AVCodecAudioCodecImpl();
 
-    int32_t Configure(const Format &format);
+    int32_t Configure(const Format& format);
     int32_t Prepare();
     int32_t Start();
     int32_t Stop();
@@ -43,13 +43,12 @@ public:
     int32_t Reset();
     int32_t Release();
     int32_t QueueInputBuffer(uint32_t index);
-    int32_t SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-        const bool svpFlag);
-    int32_t GetOutputFormat(Format &format);
+    int32_t SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag);
+    int32_t GetOutputFormat(Format& format);
     int32_t ReleaseOutputBuffer(uint32_t index);
-    int32_t SetParameter(const Format &format);
-    int32_t SetCallback(const std::shared_ptr<MediaCodecCallback> &callback);
-    int32_t Init(AVCodecType type, bool isMimeType, const std::string &name);
+    int32_t SetParameter(const Format& format);
+    int32_t SetCallback(const std::shared_ptr<MediaCodecCallback>& callback);
+    int32_t Init(AVCodecType type, bool isMimeType, const std::string& name);
     void Notify();
 
 private:
@@ -67,15 +66,15 @@ private:
 private:
     class AVCodecInnerCallback : public MediaCodecCallback {
     public:
-        explicit AVCodecInnerCallback(AVCodecAudioCodecImpl *impl);
+        explicit AVCodecInnerCallback(AVCodecAudioCodecImpl* impl);
         ~AVCodecInnerCallback() = default;
         void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-        void OnOutputFormatChanged(const Format &format) override;
+        void OnOutputFormatChanged(const Format& format) override;
         void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
         void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
 
     private:
-        AVCodecAudioCodecImpl *impl_;
+        AVCodecAudioCodecImpl* impl_;
     };
 
 private:
@@ -105,18 +104,20 @@ private:
 
 class AudioCodecConsumerListener : public Media::IConsumerListener {
 public:
-    explicit AudioCodecConsumerListener(AVCodecAudioCodecImpl *impl);
+    explicit AudioCodecConsumerListener(AVCodecAudioCodecImpl* impl);
     void OnBufferAvailable() override;
+
 private:
-    AVCodecAudioCodecImpl *impl_;
+    AVCodecAudioCodecImpl* impl_;
 };
 
 class AudioCodecProducerListener : public IRemoteStub<Media::IProducerListener> {
 public:
-    explicit AudioCodecProducerListener(AVCodecAudioCodecImpl *impl);
+    explicit AudioCodecProducerListener(AVCodecAudioCodecImpl* impl);
     void OnBufferAvailable() override;
+
 private:
-    AVCodecAudioCodecImpl *impl_;
+    AVCodecAudioCodecImpl* impl_;
     bool isCousumer_;
 };
 

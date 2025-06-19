@@ -51,18 +51,17 @@ public:
     static void AutoFillReceivePrivateCommand(
         const std::unordered_map<std::string, MiscServices::PrivateDataValue>& privateCommand,
         const WeakPtr<TextInputClient>& pattern);
-    int32_t SetPreviewText(const std::u16string &text, const MiscServices::Range &range) override;
+    int32_t SetPreviewText(const std::u16string& text, const MiscServices::Range& range) override;
     void FinishTextPreview() override;
     int32_t ReceivePrivateCommand(
-        const std::unordered_map<std::string, MiscServices::PrivateDataValue> &privateCommand) override;
-
+        const std::unordered_map<std::string, MiscServices::PrivateDataValue>& privateCommand) override;
 
 private:
     void PostTaskToUI(const std::function<void()>& task, const std::string& name);
     void PostSyncTaskToUI(const std::function<void()>& task, const std::string& name);
     void HandleKeyboardStatus(MiscServices::KeyboardStatus status);
     void HandleFunctionKey(MiscServices::FunctionKey functionKey);
-    int32_t CheckPreviewTextParams(const std::u16string &text, const MiscServices::Range &range);
+    int32_t CheckPreviewTextParams(const std::u16string& text, const MiscServices::Range& range);
 
     WeakPtr<TextInputClient> pattern_;
     int32_t patternInstanceId_ = -1;

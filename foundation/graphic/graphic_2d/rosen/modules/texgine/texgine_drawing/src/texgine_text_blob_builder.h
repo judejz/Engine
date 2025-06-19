@@ -35,7 +35,7 @@ public:
      * @param The count The number of glyphs
      * @return Writable glyph buffer and SkPoint buffer
      */
-    const RSTextBlobBuilder::RunBuffer& AllocRunPos(const TexgineFont &font, int count);
+    const RSTextBlobBuilder::RunBuffer& AllocRunPos(const TexgineFont& font, int count);
 
     /*
      * @brief Create TexgineTextBlob

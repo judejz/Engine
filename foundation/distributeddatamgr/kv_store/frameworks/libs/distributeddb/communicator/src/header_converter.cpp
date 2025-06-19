@@ -18,7 +18,7 @@
 #include "communicator_type_define.h"
 
 namespace DistributedDB {
-void HeaderConverter::ConvertHostToNet(const CommPhyHeader &headerOriginal, CommPhyHeader &headerConverted)
+void HeaderConverter::ConvertHostToNet(const CommPhyHeader& headerOriginal, CommPhyHeader& headerConverted)
 {
     headerConverted.magic = HostToNet(headerOriginal.magic);
     headerConverted.version = HostToNet(headerOriginal.version);
@@ -31,34 +31,34 @@ void HeaderConverter::ConvertHostToNet(const CommPhyHeader &headerOriginal, Comm
     headerConverted.dbIntVer = HostToNet(headerOriginal.dbIntVer);
 }
 
-void HeaderConverter::ConvertHostToNet(const CommPhyOptHeader &headerOriginal, CommPhyOptHeader &headerConverted)
+void HeaderConverter::ConvertHostToNet(const CommPhyOptHeader& headerOriginal, CommPhyOptHeader& headerConverted)
 {
     headerConverted.frameLen = HostToNet(headerOriginal.frameLen);
     headerConverted.fragCount = HostToNet(headerOriginal.fragCount);
     headerConverted.fragNo = HostToNet(headerOriginal.fragNo);
 }
 
-void HeaderConverter::ConvertHostToNet(const CommDivergeHeader &headerOriginal, CommDivergeHeader &headerConverted)
+void HeaderConverter::ConvertHostToNet(const CommDivergeHeader& headerOriginal, CommDivergeHeader& headerConverted)
 {
     ConvertNetToHost(headerOriginal, headerConverted);
 }
 
-void HeaderConverter::ConvertHostToNet(const MessageHeader &headerOriginal, MessageHeader &headerConverted)
+void HeaderConverter::ConvertHostToNet(const MessageHeader& headerOriginal, MessageHeader& headerConverted)
 {
     ConvertNetToHost(headerOriginal, headerConverted);
 }
 
-void HeaderConverter::ConvertNetToHost(const CommPhyHeader &headerOriginal, CommPhyHeader &headerConverted)
+void HeaderConverter::ConvertNetToHost(const CommPhyHeader& headerOriginal, CommPhyHeader& headerConverted)
 {
     ConvertHostToNet(headerOriginal, headerConverted);
 }
 
-void HeaderConverter::ConvertNetToHost(const CommPhyOptHeader &headerOriginal, CommPhyOptHeader &headerConverted)
+void HeaderConverter::ConvertNetToHost(const CommPhyOptHeader& headerOriginal, CommPhyOptHeader& headerConverted)
 {
     ConvertHostToNet(headerOriginal, headerConverted);
 }
 
-void HeaderConverter::ConvertNetToHost(const CommDivergeHeader &headerOriginal, CommDivergeHeader &headerConverted)
+void HeaderConverter::ConvertNetToHost(const CommDivergeHeader& headerOriginal, CommDivergeHeader& headerConverted)
 {
     headerConverted.version = NetToHost(headerOriginal.version);
     headerConverted.reserved = NetToHost(headerOriginal.reserved);
@@ -69,7 +69,7 @@ void HeaderConverter::ConvertNetToHost(const CommDivergeHeader &headerOriginal, 
     }
 }
 
-void HeaderConverter::ConvertNetToHost(const MessageHeader &headerOriginal, MessageHeader &headerConverted)
+void HeaderConverter::ConvertNetToHost(const MessageHeader& headerOriginal, MessageHeader& headerConverted)
 {
     headerConverted.version = NetToHost(headerOriginal.version);
     headerConverted.messageType = NetToHost(headerOriginal.messageType);

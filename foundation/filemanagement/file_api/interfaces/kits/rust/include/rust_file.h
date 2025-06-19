@@ -29,11 +29,7 @@ extern "C" {
  * @param       Current Sets the offset from the current position.
  * @param       End     Sets the offset from th tail of the file.
  */
-enum SeekPos {
-    START,
-    CURRENT,
-    END
-};
+enum SeekPos { START, CURRENT, END };
 
 /**
  * @ingroup     rust
@@ -41,10 +37,7 @@ enum SeekPos {
  * @param       Single   Creates a single level directory.
  * @param       Multiple Creates a multi-level directory.
  */
-enum MakeDirectionMode {
-    SINGLE,
-    MULTIPLE
-};
+enum MakeDirectionMode { SINGLE, MULTIPLE };
 
 /**
  * @ingroup     rust
@@ -160,4 +153,4 @@ void StrFree(Str* str);
 #endif
 #endif
 
-#endif //RUST_FILE_H
+#endif // RUST_FILE_H

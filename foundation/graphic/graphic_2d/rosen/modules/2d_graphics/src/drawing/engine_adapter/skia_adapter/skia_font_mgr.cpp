@@ -75,15 +75,15 @@ void SkiaFontMgr::LoadThemeFont(const std::string& themeName, std::shared_ptr<Ty
         LOGD("SkiaFontMgr::LoadThemeFont, dynamicFontMgr nullptr");
         return;
     }
-    SkiaTypeface *skiaTypeFace = typeface->GetImpl<SkiaTypeface>();
+    SkiaTypeface* skiaTypeFace = typeface->GetImpl<SkiaTypeface>();
     if (skiaTypeFace == nullptr) {
         return;
     }
     dynamicFontMgr->font_provider().RegisterTypeface(skiaTypeFace->GetTypeface(), themeName);
 }
 
-Typeface* SkiaFontMgr::LoadThemeFont(const std::string& familyName, const std::string& themeName,
-    const uint8_t* data, size_t dataLength)
+Typeface* SkiaFontMgr::LoadThemeFont(
+    const std::string& familyName, const std::string& themeName, const uint8_t* data, size_t dataLength)
 {
     auto dynamicFontMgr = static_cast<txt::DynamicFontManager*>(skFontMgr_.get());
     if (dynamicFontMgr == nullptr) {
@@ -108,9 +108,8 @@ Typeface* SkiaFontMgr::LoadThemeFont(const std::string& familyName, const std::s
 }
 #endif
 
-Typeface* SkiaFontMgr::MatchFamilyStyleCharacter(const char familyName[], const FontStyle& fontStyle,
-                                                 const char* bcp47[], int bcp47Count,
-                                                 int32_t character)
+Typeface* SkiaFontMgr::MatchFamilyStyleCharacter(
+    const char familyName[], const FontStyle& fontStyle, const char* bcp47[], int bcp47Count, int32_t character)
 {
     if (skFontMgr_ == nullptr) {
         LOGD("SkiaFontMgr::LoadThemeFont, dynamicFontMgr nullptr");
@@ -137,7 +136,7 @@ FontStyleSet* SkiaFontMgr::MatchFamily(const char familyName[]) const
     if (!skFontStyleSetPtr) {
         return nullptr;
     }
-    sk_sp<SkFontStyleSet> skFontStyleSet{skFontStyleSetPtr};
+    sk_sp<SkFontStyleSet> skFontStyleSet { skFontStyleSetPtr };
     std::shared_ptr<FontStyleSetImpl> fontStyleSetImpl = std::make_shared<SkiaFontStyleSet>(skFontStyleSet);
     return new FontStyleSet(fontStyleSetImpl);
 }
@@ -150,8 +149,7 @@ Typeface* SkiaFontMgr::MatchFamilyStyle(const char familyName[], const FontStyle
     }
     SkFontStyle skFontStyle;
     SkiaConvertUtils::DrawingFontStyleCastToSkFontStyle(fontStyle, skFontStyle);
-    SkTypeface* skTypeface =
-        skFontMgr_->matchFamilyStyle(familyName, skFontStyle);
+    SkTypeface* skTypeface = skFontMgr_->matchFamilyStyle(familyName, skFontStyle);
     if (!skTypeface) {
         return nullptr;
     }
@@ -186,7 +184,7 @@ FontStyleSet* SkiaFontMgr::CreateStyleSet(int index) const
     if (!skFontStyleSetPtr) {
         return nullptr;
     }
-    sk_sp<SkFontStyleSet> skFontStyleSet{skFontStyleSetPtr};
+    sk_sp<SkFontStyleSet> skFontStyleSet { skFontStyleSetPtr };
     std::shared_ptr<FontStyleSetImpl> fontStyleSetImpl = std::make_shared<SkiaFontStyleSet>(skFontStyleSet);
     return new FontStyleSet(fontStyleSetImpl);
 }

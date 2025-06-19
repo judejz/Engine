@@ -38,6 +38,7 @@ class RSEventTimer final {
 public:
     ~RSEventTimer() = default;
     static uint64_t GetSysTimeMs();
+
 private:
     RSEventTimer() = default;
 };
@@ -45,8 +46,8 @@ private:
 class RSBaseEventDetector {
 public:
     using EventReportCallback = std::function<void(const RSSysEventMsg&)>;
-    static std::shared_ptr<RSBaseEventDetector> CreateRSTimeOutDetector(int timeOutThresholdMs,
-    std::string detectorStringId);
+    static std::shared_ptr<RSBaseEventDetector> CreateRSTimeOutDetector(
+        int timeOutThresholdMs, std::string detectorStringId);
     virtual ~RSBaseEventDetector()
     {
         ClearParamList();
@@ -62,7 +63,7 @@ public:
     {
         return paramList_;
     }
-	
+
     void AddEventReportCallback(const EventReportCallback& callback)
     {
         eventCallback_ = callback;
@@ -70,9 +71,8 @@ public:
 
     virtual void SetParam(const std::string& key, const std::string& value) = 0;
     virtual void SetLoopStartTag() = 0;
-    virtual void SetLoopFinishTag(
-        int32_t focusAppPid, int32_t focusAppUid,
-        std::string& focusAppBundleName, std::string& focusAppAbilityName) = 0;
+    virtual void SetLoopFinishTag(int32_t focusAppPid, int32_t focusAppUid, std::string& focusAppBundleName,
+        std::string& focusAppAbilityName) = 0;
 
 protected:
     RSBaseEventDetector() = default;
@@ -80,7 +80,7 @@ protected:
     {
         stringId_ = stringId;
     }
-    
+
     void ClearParamList()
     {
         paramList_.clear();
@@ -98,22 +98,21 @@ protected:
     std::string focusAppAbilityName_ = "";
 };
 
-
 class RSTimeOutDetector : public RSBaseEventDetector {
 public:
     RSTimeOutDetector(int timeOutThresholdMs, std::string detectorStringId);
     ~RSTimeOutDetector() = default;
     void SetParam(const std::string& key, const std::string& value) override;
     void SetLoopStartTag() override;
-    void SetLoopFinishTag(
-        int32_t focusAppPid, int32_t focusAppUid,
-        std::string& focusAppBundleName, std::string& focusAppAbilityName) override;
+    void SetLoopFinishTag(int32_t focusAppPid, int32_t focusAppUid, std::string& focusAppBundleName,
+        std::string& focusAppAbilityName) override;
+
 private:
     void EventReport(uint64_t costTimeMs);
     int timeOutThresholdMs_ = INT_MAX; // default: No Detector
     std::atomic_uint64_t startTimeStampMs_ = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif // RENDER_SERVICE_BASE_COMMON_RS_DETECTOR_H

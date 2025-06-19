@@ -37,15 +37,15 @@ const int ADDRESS_STR_LEN = 17;
 const int START_POS = 6;
 const int END_POS = 13;
 const std::map<std::pair<int, int>, DeviceCategory> bluetoothDeviceCategoryMap_ = {
-    {std::make_pair(BluetoothDevice::MAJOR_AUDIO_VIDEO, BluetoothDevice::AUDIO_VIDEO_HEADPHONES), BT_HEADPHONE},
-    {std::make_pair(BluetoothDevice::MAJOR_AUDIO_VIDEO, BluetoothDevice::AUDIO_VIDEO_WEARABLE_HEADSET), BT_HEADPHONE},
-    {std::make_pair(BluetoothDevice::MAJOR_AUDIO_VIDEO, BluetoothDevice::AUDIO_VIDEO_LOUDSPEAKER), BT_SOUNDBOX},
-    {std::make_pair(BluetoothDevice::MAJOR_AUDIO_VIDEO, BluetoothDevice::AUDIO_VIDEO_HANDSFREE), BT_CAR},
-    {std::make_pair(BluetoothDevice::MAJOR_AUDIO_VIDEO, BluetoothDevice::AUDIO_VIDEO_CAR_AUDIO), BT_CAR},
-    {std::make_pair(BluetoothDevice::MAJOR_WEARABLE, BluetoothDevice::WEARABLE_GLASSES), BT_GLASSES},
-    {std::make_pair(BluetoothDevice::MAJOR_WEARABLE, BluetoothDevice::WEARABLE_WRIST_WATCH), BT_WATCH},
+    { std::make_pair(BluetoothDevice::MAJOR_AUDIO_VIDEO, BluetoothDevice::AUDIO_VIDEO_HEADPHONES), BT_HEADPHONE },
+    { std::make_pair(BluetoothDevice::MAJOR_AUDIO_VIDEO, BluetoothDevice::AUDIO_VIDEO_WEARABLE_HEADSET), BT_HEADPHONE },
+    { std::make_pair(BluetoothDevice::MAJOR_AUDIO_VIDEO, BluetoothDevice::AUDIO_VIDEO_LOUDSPEAKER), BT_SOUNDBOX },
+    { std::make_pair(BluetoothDevice::MAJOR_AUDIO_VIDEO, BluetoothDevice::AUDIO_VIDEO_HANDSFREE), BT_CAR },
+    { std::make_pair(BluetoothDevice::MAJOR_AUDIO_VIDEO, BluetoothDevice::AUDIO_VIDEO_CAR_AUDIO), BT_CAR },
+    { std::make_pair(BluetoothDevice::MAJOR_WEARABLE, BluetoothDevice::WEARABLE_GLASSES), BT_GLASSES },
+    { std::make_pair(BluetoothDevice::MAJOR_WEARABLE, BluetoothDevice::WEARABLE_WRIST_WATCH), BT_WATCH },
 };
-IDeviceStatusObserver *g_deviceObserver = nullptr;
+IDeviceStatusObserver* g_deviceObserver = nullptr;
 std::mutex g_observerLock;
 std::mutex g_a2dpDeviceLock;
 std::mutex g_a2dpDeviceMapLock;
@@ -64,10 +64,10 @@ std::vector<BluetoothRemoteDevice> HfpBluetoothDeviceManager::privacyDevices_;
 std::vector<BluetoothRemoteDevice> HfpBluetoothDeviceManager::commonDevices_;
 std::vector<BluetoothRemoteDevice> HfpBluetoothDeviceManager::negativeDevices_;
 std::mutex HfpBluetoothDeviceManager::stopVirtualCallHandleLock_;
-BluetoothStopVirtualCallHandle HfpBluetoothDeviceManager::stopVirtualCallHandle_ = { BluetoothRemoteDevice(), false};
+BluetoothStopVirtualCallHandle HfpBluetoothDeviceManager::stopVirtualCallHandle_ = { BluetoothRemoteDevice(), false };
 
 // LCOV_EXCL_START
-std::string GetEncryptAddr(const std::string &addr)
+std::string GetEncryptAddr(const std::string& addr)
 {
     if (addr.empty() || addr.length() != ADDRESS_STR_LEN) {
         return std::string("");
@@ -80,7 +80,7 @@ std::string GetEncryptAddr(const std::string &addr)
     return out;
 }
 
-int32_t RegisterDeviceObserver(IDeviceStatusObserver &observer)
+int32_t RegisterDeviceObserver(IDeviceStatusObserver& observer)
 {
     std::lock_guard<std::mutex> deviceLock(g_observerLock);
     g_deviceObserver = &observer;
@@ -93,7 +93,7 @@ void UnregisterDeviceObserver()
     g_deviceObserver = nullptr;
 }
 
-void SendUserSelectionEvent(AudioStandard::DeviceType devType, const std::string &macAddress, int32_t eventType)
+void SendUserSelectionEvent(AudioStandard::DeviceType devType, const std::string& macAddress, int32_t eventType)
 {
     AUDIO_INFO_LOG("devType is %{public}d, eventType is%{public}d.", devType, eventType);
     BluetoothRemoteDevice device;
@@ -102,21 +102,21 @@ void SendUserSelectionEvent(AudioStandard::DeviceType devType, const std::string
             AUDIO_ERR_LOG("failed for the device is not connected.");
             return;
         }
-        BluetoothAudioManager::GetInstance().SendDeviceSelection(device, eventType,
-            HFP_DEFAULT_SELECTION, USER_SELECTION);
+        BluetoothAudioManager::GetInstance().SendDeviceSelection(
+            device, eventType, HFP_DEFAULT_SELECTION, USER_SELECTION);
     } else if (devType == DEVICE_TYPE_BLUETOOTH_SCO) {
         if (HfpBluetoothDeviceManager::GetConnectedHfpBluetoothDevice(macAddress, device) != SUCCESS) {
             AUDIO_ERR_LOG("failed for the device is not connected.");
             return;
         }
-        BluetoothAudioManager::GetInstance().SendDeviceSelection(device, A2DP_DEFAULT_SELECTION,
-            eventType, USER_SELECTION);
+        BluetoothAudioManager::GetInstance().SendDeviceSelection(
+            device, A2DP_DEFAULT_SELECTION, eventType, USER_SELECTION);
     } else {
         AUDIO_ERR_LOG("failed for the devType is not Bluetooth type.");
     }
 }
 
-bool IsBTWearDetectionEnable(const BluetoothRemoteDevice &device)
+bool IsBTWearDetectionEnable(const BluetoothRemoteDevice& device)
 {
     int32_t wearEnabledAbility = 0;
     bool isWearSupported = false;
@@ -127,7 +127,7 @@ bool IsBTWearDetectionEnable(const BluetoothRemoteDevice &device)
     return (wearEnabledAbility == WEAR_ENABLED && isWearSupported);
 }
 
-DeviceCategory GetDeviceCategory(const BluetoothRemoteDevice &device)
+DeviceCategory GetDeviceCategory(const BluetoothRemoteDevice& device)
 {
     int cod = DEFAULT_COD;
     int majorClass = DEFAULT_MAJOR_CLASS;
@@ -142,7 +142,7 @@ DeviceCategory GetDeviceCategory(const BluetoothRemoteDevice &device)
     return bluetoothCategory;
 }
 
-void MediaBluetoothDeviceManager::SetMediaStack(const BluetoothRemoteDevice &device, int action)
+void MediaBluetoothDeviceManager::SetMediaStack(const BluetoothRemoteDevice& device, int action)
 {
     switch (action) {
         case BluetoothDeviceAction::CONNECT_ACTION:
@@ -178,7 +178,7 @@ void MediaBluetoothDeviceManager::SetMediaStack(const BluetoothRemoteDevice &dev
     }
 }
 
-void MediaBluetoothDeviceManager::HandleConnectDevice(const BluetoothRemoteDevice &device)
+void MediaBluetoothDeviceManager::HandleConnectDevice(const BluetoothRemoteDevice& device)
 {
     if (IsA2dpBluetoothDeviceExist(device.GetDeviceAddr())) {
         return;
@@ -215,13 +215,13 @@ void MediaBluetoothDeviceManager::HandleConnectDevice(const BluetoothRemoteDevic
     NotifyToUpdateAudioDevice(device, desc, DeviceStatus::ADD);
 }
 
-void MediaBluetoothDeviceManager::HandleDisconnectDevice(const BluetoothRemoteDevice &device)
+void MediaBluetoothDeviceManager::HandleDisconnectDevice(const BluetoothRemoteDevice& device)
 {
     if (!IsA2dpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_INFO_LOG("The device is already disconnected, ignore disconnect action.");
         return;
     }
-    
+
     RemoveDeviceInConfigVector(device, privacyDevices_);
     RemoveDeviceInConfigVector(device, commonDevices_);
     RemoveDeviceInConfigVector(device, negativeDevices_);
@@ -234,11 +234,11 @@ void MediaBluetoothDeviceManager::HandleDisconnectDevice(const BluetoothRemoteDe
     NotifyToUpdateAudioDevice(device, desc, DeviceStatus::REMOVE);
 }
 
-void MediaBluetoothDeviceManager::HandleWearDevice(const BluetoothRemoteDevice &device)
+void MediaBluetoothDeviceManager::HandleWearDevice(const BluetoothRemoteDevice& device)
 {
     bool isDeviceExist = IsA2dpBluetoothDeviceExist(device.GetDeviceAddr());
-    CHECK_AND_RETURN_LOG(isDeviceExist,
-        "HandleWearDevice failed for the device has not be reported the connected action.");
+    CHECK_AND_RETURN_LOG(
+        isDeviceExist, "HandleWearDevice failed for the device has not be reported the connected action.");
     RemoveDeviceInConfigVector(device, negativeDevices_);
     RemoveDeviceInConfigVector(device, privacyDevices_);
     AddDeviceInConfigVector(device, privacyDevices_);
@@ -256,7 +256,7 @@ void MediaBluetoothDeviceManager::HandleWearDevice(const BluetoothRemoteDevice &
     }
 }
 
-void MediaBluetoothDeviceManager::HandleUnwearDevice(const BluetoothRemoteDevice &device)
+void MediaBluetoothDeviceManager::HandleUnwearDevice(const BluetoothRemoteDevice& device)
 {
     bool isDeviceExist = IsA2dpBluetoothDeviceExist(device.GetDeviceAddr());
     CHECK_AND_RETURN_LOG(isDeviceExist, "HandleWearDevice failed for the device has not worn.");
@@ -277,7 +277,7 @@ void MediaBluetoothDeviceManager::HandleUnwearDevice(const BluetoothRemoteDevice
     }
 }
 
-void MediaBluetoothDeviceManager::HandleEnableDevice(const BluetoothRemoteDevice &device)
+void MediaBluetoothDeviceManager::HandleEnableDevice(const BluetoothRemoteDevice& device)
 {
     if (!IsA2dpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_ERR_LOG("HandleEnableDevice failed for the device has not connected.");
@@ -293,7 +293,7 @@ void MediaBluetoothDeviceManager::HandleEnableDevice(const BluetoothRemoteDevice
     }
 }
 
-void MediaBluetoothDeviceManager::HandleDisableDevice(const BluetoothRemoteDevice &device)
+void MediaBluetoothDeviceManager::HandleDisableDevice(const BluetoothRemoteDevice& device)
 {
     if (!IsA2dpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_ERR_LOG("HandleDisableDevice failed for the device has not connected.");
@@ -309,7 +309,7 @@ void MediaBluetoothDeviceManager::HandleDisableDevice(const BluetoothRemoteDevic
     }
 }
 
-void MediaBluetoothDeviceManager::HandleWearEnable(const BluetoothRemoteDevice &device)
+void MediaBluetoothDeviceManager::HandleWearEnable(const BluetoothRemoteDevice& device)
 {
     if (!IsA2dpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_ERR_LOG("HandleWearEnable failed for the device has not connected.");
@@ -322,8 +322,7 @@ void MediaBluetoothDeviceManager::HandleWearEnable(const BluetoothRemoteDevice &
     desc.deviceType_ = DEVICE_TYPE_BLUETOOTH_A2DP;
     desc.macAddress_ = device.GetDeviceAddr();
     auto wearStateIter = wearDetectionStateMap_.find(device.GetDeviceAddr());
-    if (wearStateIter != wearDetectionStateMap_.end() &&
-        wearStateIter->second == BluetoothDeviceAction::WEAR_ACTION) {
+    if (wearStateIter != wearDetectionStateMap_.end() && wearStateIter->second == BluetoothDeviceAction::WEAR_ACTION) {
         AddDeviceInConfigVector(device, privacyDevices_);
         desc.deviceCategory_ = BT_HEADPHONE;
     } else {
@@ -336,7 +335,7 @@ void MediaBluetoothDeviceManager::HandleWearEnable(const BluetoothRemoteDevice &
     }
 }
 
-void MediaBluetoothDeviceManager::HandleWearDisable(const BluetoothRemoteDevice &device)
+void MediaBluetoothDeviceManager::HandleWearDisable(const BluetoothRemoteDevice& device)
 {
     if (!IsA2dpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_ERR_LOG("HandleWearDisable failed for the device has not connected.");
@@ -355,7 +354,7 @@ void MediaBluetoothDeviceManager::HandleWearDisable(const BluetoothRemoteDevice 
     }
 }
 
-void MediaBluetoothDeviceManager::HandleUserSelection(const BluetoothRemoteDevice &device)
+void MediaBluetoothDeviceManager::HandleUserSelection(const BluetoothRemoteDevice& device)
 {
     std::lock_guard<std::mutex> observerLock(g_observerLock);
     if (g_deviceObserver != nullptr) {
@@ -363,11 +362,11 @@ void MediaBluetoothDeviceManager::HandleUserSelection(const BluetoothRemoteDevic
     }
 }
 
-void MediaBluetoothDeviceManager::AddDeviceInConfigVector(const BluetoothRemoteDevice &device,
-    std::vector<BluetoothRemoteDevice> &deviceVector)
+void MediaBluetoothDeviceManager::AddDeviceInConfigVector(
+    const BluetoothRemoteDevice& device, std::vector<BluetoothRemoteDevice>& deviceVector)
 {
     std::lock_guard<std::mutex> a2dpDeviceLock(g_a2dpDeviceLock);
-    auto isPresent = [&device] (BluetoothRemoteDevice &bluetoothRemoteDevice) {
+    auto isPresent = [&device](BluetoothRemoteDevice& bluetoothRemoteDevice) {
         return device.GetDeviceAddr() == bluetoothRemoteDevice.GetDeviceAddr();
     };
     auto deviceIter = std::find_if(deviceVector.begin(), deviceVector.end(), isPresent);
@@ -376,11 +375,11 @@ void MediaBluetoothDeviceManager::AddDeviceInConfigVector(const BluetoothRemoteD
     }
 }
 
-void MediaBluetoothDeviceManager::RemoveDeviceInConfigVector(const BluetoothRemoteDevice &device,
-    std::vector<BluetoothRemoteDevice> &deviceVector)
+void MediaBluetoothDeviceManager::RemoveDeviceInConfigVector(
+    const BluetoothRemoteDevice& device, std::vector<BluetoothRemoteDevice>& deviceVector)
 {
     std::lock_guard<std::mutex> a2dpDeviceLock(g_a2dpDeviceLock);
-    auto isPresent = [&device] (BluetoothRemoteDevice &bluetoothRemoteDevice) {
+    auto isPresent = [&device](BluetoothRemoteDevice& bluetoothRemoteDevice) {
         return device.GetDeviceAddr() == bluetoothRemoteDevice.GetDeviceAddr();
     };
     auto deviceIter = std::find_if(deviceVector.begin(), deviceVector.end(), isPresent);
@@ -389,8 +388,8 @@ void MediaBluetoothDeviceManager::RemoveDeviceInConfigVector(const BluetoothRemo
     }
 }
 
-void MediaBluetoothDeviceManager::NotifyToUpdateAudioDevice(const BluetoothRemoteDevice &device,
-    AudioDeviceDescriptor &desc, DeviceStatus deviceStatus)
+void MediaBluetoothDeviceManager::NotifyToUpdateAudioDevice(
+    const BluetoothRemoteDevice& device, AudioDeviceDescriptor& desc, DeviceStatus deviceStatus)
 {
     desc.deviceType_ = DEVICE_TYPE_BLUETOOTH_A2DP;
     desc.deviceRole_ = DeviceRole::OUTPUT_DEVICE;
@@ -398,7 +397,8 @@ void MediaBluetoothDeviceManager::NotifyToUpdateAudioDevice(const BluetoothRemot
     desc.deviceName_ = device.GetDeviceName();
     desc.connectState_ = ConnectState::CONNECTED;
     AUDIO_INFO_LOG("a2dpBluetoothDeviceMap_ operation: %{public}d new bluetooth device, device address is %{public}s,\
-        category is %{public}d", deviceStatus, GetEncryptAddr(device.GetDeviceAddr()).c_str(), desc.deviceCategory_);
+        category is %{public}d",
+        deviceStatus, GetEncryptAddr(device.GetDeviceAddr()).c_str(), desc.deviceCategory_);
     {
         std::lock_guard<std::mutex> deviceMapLock(g_a2dpDeviceMapLock);
         if (deviceStatus == DeviceStatus::ADD) {
@@ -424,8 +424,8 @@ bool MediaBluetoothDeviceManager::IsA2dpBluetoothDeviceExist(const std::string& 
     return false;
 }
 
-int32_t MediaBluetoothDeviceManager::GetConnectedA2dpBluetoothDevice(const std::string& macAddress,
-    BluetoothRemoteDevice &device)
+int32_t MediaBluetoothDeviceManager::GetConnectedA2dpBluetoothDevice(
+    const std::string& macAddress, BluetoothRemoteDevice& device)
 {
     std::lock_guard<std::mutex> deviceMapLock(g_a2dpDeviceMapLock);
     auto deviceIter = a2dpBluetoothDeviceMap_.find(macAddress);
@@ -441,19 +441,19 @@ std::vector<BluetoothRemoteDevice> MediaBluetoothDeviceManager::GetAllA2dpBlueto
     std::lock_guard<std::mutex> deviceMapLock(g_a2dpDeviceMapLock);
     std::vector<BluetoothRemoteDevice> a2dpList = {};
     a2dpList.reserve(a2dpBluetoothDeviceMap_.size());
-    for (const auto &[macaddr, device] : a2dpBluetoothDeviceMap_) {
+    for (const auto& [macaddr, device] : a2dpBluetoothDeviceMap_) {
         a2dpList.emplace_back(device);
     }
     return a2dpList;
 }
 
-void MediaBluetoothDeviceManager::UpdateA2dpDeviceConfiguration(const BluetoothRemoteDevice &device,
-    const AudioStreamInfo &streamInfo)
+void MediaBluetoothDeviceManager::UpdateA2dpDeviceConfiguration(
+    const BluetoothRemoteDevice& device, const AudioStreamInfo& streamInfo)
 {
     std::lock_guard<std::mutex> observerLock(g_observerLock);
     CHECK_AND_RETURN_LOG(g_deviceObserver != nullptr, "UpdateA2dpDeviceConfiguration, device observer is null");
-    g_deviceObserver->OnDeviceConfigurationChanged(DEVICE_TYPE_BLUETOOTH_A2DP, device.GetDeviceAddr(),
-        device.GetDeviceName(), streamInfo);
+    g_deviceObserver->OnDeviceConfigurationChanged(
+        DEVICE_TYPE_BLUETOOTH_A2DP, device.GetDeviceAddr(), device.GetDeviceName(), streamInfo);
 }
 
 void MediaBluetoothDeviceManager::ClearAllA2dpBluetoothDevice()
@@ -471,7 +471,7 @@ void MediaBluetoothDeviceManager::ClearAllA2dpBluetoothDevice()
     wearDetectionStateMap_.clear();
 }
 
-void HfpBluetoothDeviceManager::SetHfpStack(const BluetoothRemoteDevice &device, int action)
+void HfpBluetoothDeviceManager::SetHfpStack(const BluetoothRemoteDevice& device, int action)
 {
     switch (action) {
         case BluetoothDeviceAction::CONNECT_ACTION:
@@ -510,7 +510,7 @@ void HfpBluetoothDeviceManager::SetHfpStack(const BluetoothRemoteDevice &device,
     }
 }
 
-void HfpBluetoothDeviceManager::HandleConnectDevice(const BluetoothRemoteDevice &device)
+void HfpBluetoothDeviceManager::HandleConnectDevice(const BluetoothRemoteDevice& device)
 {
     if (IsHfpBluetoothDeviceExist(device.GetDeviceAddr())) {
         return;
@@ -547,7 +547,7 @@ void HfpBluetoothDeviceManager::HandleConnectDevice(const BluetoothRemoteDevice 
     NotifyToUpdateAudioDevice(device, desc, DeviceStatus::ADD);
 }
 
-void HfpBluetoothDeviceManager::HandleDisconnectDevice(const BluetoothRemoteDevice &device)
+void HfpBluetoothDeviceManager::HandleDisconnectDevice(const BluetoothRemoteDevice& device)
 {
     if (!IsHfpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_INFO_LOG("The device is already disconnected, ignore disconnect action.");
@@ -565,7 +565,7 @@ void HfpBluetoothDeviceManager::HandleDisconnectDevice(const BluetoothRemoteDevi
     NotifyToUpdateAudioDevice(device, desc, DeviceStatus::REMOVE);
 }
 
-void HfpBluetoothDeviceManager::HandleWearDevice(const BluetoothRemoteDevice &device)
+void HfpBluetoothDeviceManager::HandleWearDevice(const BluetoothRemoteDevice& device)
 {
     if (!IsHfpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_ERR_LOG("HandleWearDevice failed for the device has not be reported the connected action.");
@@ -588,7 +588,7 @@ void HfpBluetoothDeviceManager::HandleWearDevice(const BluetoothRemoteDevice &de
     }
 }
 
-void HfpBluetoothDeviceManager::HandleUnwearDevice(const BluetoothRemoteDevice &device)
+void HfpBluetoothDeviceManager::HandleUnwearDevice(const BluetoothRemoteDevice& device)
 {
     if (!IsHfpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_ERR_LOG("HandleWearDevice failed for the device has not worn.");
@@ -611,7 +611,7 @@ void HfpBluetoothDeviceManager::HandleUnwearDevice(const BluetoothRemoteDevice &
     }
 }
 
-void HfpBluetoothDeviceManager::HandleEnableDevice(const BluetoothRemoteDevice &device)
+void HfpBluetoothDeviceManager::HandleEnableDevice(const BluetoothRemoteDevice& device)
 {
     if (!IsHfpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_ERR_LOG("HandleEnableDevice failed for the device has not connected.");
@@ -627,7 +627,7 @@ void HfpBluetoothDeviceManager::HandleEnableDevice(const BluetoothRemoteDevice &
     }
 }
 
-void HfpBluetoothDeviceManager::HandleDisableDevice(const BluetoothRemoteDevice &device)
+void HfpBluetoothDeviceManager::HandleDisableDevice(const BluetoothRemoteDevice& device)
 {
     if (!IsHfpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_ERR_LOG("HandleDisableDevice failed for the device has not connected.");
@@ -643,7 +643,7 @@ void HfpBluetoothDeviceManager::HandleDisableDevice(const BluetoothRemoteDevice 
     }
 }
 
-void HfpBluetoothDeviceManager::HandleWearEnable(const BluetoothRemoteDevice &device)
+void HfpBluetoothDeviceManager::HandleWearEnable(const BluetoothRemoteDevice& device)
 {
     if (!IsHfpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_ERR_LOG("HandleWearEnable failed for the device has not connected.");
@@ -656,8 +656,7 @@ void HfpBluetoothDeviceManager::HandleWearEnable(const BluetoothRemoteDevice &de
     desc.deviceType_ = DEVICE_TYPE_BLUETOOTH_SCO;
     desc.macAddress_ = device.GetDeviceAddr();
     auto wearStateIter = wearDetectionStateMap_.find(device.GetDeviceAddr());
-    if (wearStateIter != wearDetectionStateMap_.end() &&
-        wearStateIter->second == BluetoothDeviceAction::WEAR_ACTION) {
+    if (wearStateIter != wearDetectionStateMap_.end() && wearStateIter->second == BluetoothDeviceAction::WEAR_ACTION) {
         AddDeviceInConfigVector(device, privacyDevices_);
         desc.deviceCategory_ = BT_HEADPHONE;
     } else {
@@ -670,7 +669,7 @@ void HfpBluetoothDeviceManager::HandleWearEnable(const BluetoothRemoteDevice &de
     }
 }
 
-void HfpBluetoothDeviceManager::HandleWearDisable(const BluetoothRemoteDevice &device)
+void HfpBluetoothDeviceManager::HandleWearDisable(const BluetoothRemoteDevice& device)
 {
     if (!IsHfpBluetoothDeviceExist(device.GetDeviceAddr())) {
         AUDIO_ERR_LOG("HandleWearDisable failed for the device has not connected.");
@@ -689,14 +688,14 @@ void HfpBluetoothDeviceManager::HandleWearDisable(const BluetoothRemoteDevice &d
     }
 }
 
-void HfpBluetoothDeviceManager::HandleUserSelection(const BluetoothRemoteDevice &device)
+void HfpBluetoothDeviceManager::HandleUserSelection(const BluetoothRemoteDevice& device)
 {
     std::string deviceAddr = device.GetDeviceAddr();
     DeviceCategory bluetoothCategory = GetDeviceCategory(device);
     if (bluetoothCategory == BT_WATCH) {
         std::lock_guard<std::mutex> wearStateMapLock(g_hfpWearStateMapLock);
         std::lock_guard<std::mutex> hfpDeviceLock(g_hfpDeviceLock);
-        auto isPresent = [] (BluetoothRemoteDevice &bluetoothRemoteDevice) {
+        auto isPresent = [](BluetoothRemoteDevice& bluetoothRemoteDevice) {
             return wearDetectionStateMap_[bluetoothRemoteDevice.GetDeviceAddr()] == WEAR_ACTION;
         };
         auto deviceIter = std::find_if(privacyDevices_.rbegin(), privacyDevices_.rend(), isPresent);
@@ -712,7 +711,7 @@ void HfpBluetoothDeviceManager::HandleUserSelection(const BluetoothRemoteDevice 
     }
 }
 
-void HfpBluetoothDeviceManager::HandleStopVirtualCall(const BluetoothRemoteDevice &device)
+void HfpBluetoothDeviceManager::HandleStopVirtualCall(const BluetoothRemoteDevice& device)
 {
     {
         std::lock_guard<std::mutex> handleLock(stopVirtualCallHandleLock_);
@@ -724,11 +723,11 @@ void HfpBluetoothDeviceManager::HandleStopVirtualCall(const BluetoothRemoteDevic
     disconnectScoThread.detach();
 }
 
-void HfpBluetoothDeviceManager::AddDeviceInConfigVector(const BluetoothRemoteDevice &device,
-    std::vector<BluetoothRemoteDevice> &deviceVector)
+void HfpBluetoothDeviceManager::AddDeviceInConfigVector(
+    const BluetoothRemoteDevice& device, std::vector<BluetoothRemoteDevice>& deviceVector)
 {
     std::lock_guard<std::mutex> hfpDeviceLock(g_hfpDeviceLock);
-    auto isPresent = [&device] (BluetoothRemoteDevice &bluetoothRemoteDevice) {
+    auto isPresent = [&device](BluetoothRemoteDevice& bluetoothRemoteDevice) {
         return device.GetDeviceAddr() == bluetoothRemoteDevice.GetDeviceAddr();
     };
     auto deviceIter = std::find_if(deviceVector.begin(), deviceVector.end(), isPresent);
@@ -737,11 +736,11 @@ void HfpBluetoothDeviceManager::AddDeviceInConfigVector(const BluetoothRemoteDev
     }
 }
 
-void HfpBluetoothDeviceManager::RemoveDeviceInConfigVector(const BluetoothRemoteDevice &device,
-    std::vector<BluetoothRemoteDevice> &deviceVector)
+void HfpBluetoothDeviceManager::RemoveDeviceInConfigVector(
+    const BluetoothRemoteDevice& device, std::vector<BluetoothRemoteDevice>& deviceVector)
 {
     std::lock_guard<std::mutex> hfpDeviceLock(g_hfpDeviceLock);
-    auto isPresent = [&device] (BluetoothRemoteDevice &bluetoothRemoteDevice) {
+    auto isPresent = [&device](BluetoothRemoteDevice& bluetoothRemoteDevice) {
         return device.GetDeviceAddr() == bluetoothRemoteDevice.GetDeviceAddr();
     };
     auto deviceIter = std::find_if(deviceVector.begin(), deviceVector.end(), isPresent);
@@ -750,15 +749,16 @@ void HfpBluetoothDeviceManager::RemoveDeviceInConfigVector(const BluetoothRemote
     }
 }
 
-void HfpBluetoothDeviceManager::NotifyToUpdateAudioDevice(const BluetoothRemoteDevice &device,
-    AudioDeviceDescriptor &desc, DeviceStatus deviceStatus)
+void HfpBluetoothDeviceManager::NotifyToUpdateAudioDevice(
+    const BluetoothRemoteDevice& device, AudioDeviceDescriptor& desc, DeviceStatus deviceStatus)
 {
     desc.deviceType_ = DEVICE_TYPE_BLUETOOTH_SCO;
     desc.macAddress_ = device.GetDeviceAddr();
     desc.deviceName_ = device.GetDeviceName();
     desc.connectState_ = ConnectState::DEACTIVE_CONNECTED;
     AUDIO_INFO_LOG("hfpBluetoothDeviceMap_ operation: %{public}d new bluetooth device, device address is %{public}s,\
-        category is %{public}d", deviceStatus, GetEncryptAddr(device.GetDeviceAddr()).c_str(), desc.deviceCategory_);
+        category is %{public}d",
+        deviceStatus, GetEncryptAddr(device.GetDeviceAddr()).c_str(), desc.deviceCategory_);
     {
         std::lock_guard<std::mutex> deviceMapLock(g_hfpDeviceMapLock);
         if (deviceStatus == DeviceStatus::ADD) {
@@ -787,8 +787,8 @@ bool HfpBluetoothDeviceManager::IsHfpBluetoothDeviceExist(const std::string& mac
     return false;
 }
 
-int32_t HfpBluetoothDeviceManager::GetConnectedHfpBluetoothDevice(const std::string& macAddress,
-    BluetoothRemoteDevice &device)
+int32_t HfpBluetoothDeviceManager::GetConnectedHfpBluetoothDevice(
+    const std::string& macAddress, BluetoothRemoteDevice& device)
 {
     std::lock_guard<std::mutex> deviceMapLock(g_hfpDeviceMapLock);
     auto deviceIter = hfpBluetoothDeviceMap_.find(macAddress);
@@ -804,7 +804,7 @@ std::vector<BluetoothRemoteDevice> HfpBluetoothDeviceManager::GetAllHfpBluetooth
     std::lock_guard<std::mutex> deviceMapLock(g_hfpDeviceMapLock);
     std::vector<BluetoothRemoteDevice> hfpList = {};
     hfpList.reserve(hfpBluetoothDeviceMap_.size());
-    for (const auto &[macaddr, device] : hfpBluetoothDeviceMap_) {
+    for (const auto& [macaddr, device] : hfpBluetoothDeviceMap_) {
         hfpList.emplace_back(device);
     }
     return hfpList;
@@ -825,7 +825,7 @@ void HfpBluetoothDeviceManager::ClearAllHfpBluetoothDevice()
     wearDetectionStateMap_.clear();
 }
 
-void HfpBluetoothDeviceManager::OnScoStateChanged(const BluetoothRemoteDevice &device, bool isConnected, int reason)
+void HfpBluetoothDeviceManager::OnScoStateChanged(const BluetoothRemoteDevice& device, bool isConnected, int reason)
 {
     AudioDeviceDescriptor desc;
     desc.deviceType_ = DEVICE_TYPE_BLUETOOTH_SCO;
@@ -843,8 +843,8 @@ void HfpBluetoothDeviceManager::OnScoStateChanged(const BluetoothRemoteDevice &d
                 stopVirtualCallHandle_.isWaitingForStoppingVirtualCall = false;
             }
         }
-        desc.connectState_ = reason == HFP_AG_SCO_REMOTE_USER_TERMINATED ?  ConnectState::SUSPEND_CONNECTED
-                                                                         :  ConnectState::DEACTIVE_CONNECTED;
+        desc.connectState_ = reason == HFP_AG_SCO_REMOTE_USER_TERMINATED ? ConnectState::SUSPEND_CONNECTED
+                                                                         : ConnectState::DEACTIVE_CONNECTED;
     }
     std::lock_guard<std::mutex> observerLock(g_observerLock);
     if (g_deviceObserver != nullptr) {

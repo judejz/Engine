@@ -68,23 +68,15 @@ void SkiaMatrix44::SetCol(int column, scalar x, scalar y, scalar z, scalar w)
 
 void SkiaMatrix44::SetMatrix44ColMajor(const std::array<scalar, Matrix44Impl::MATRIX44_SIZE>& buffer)
 {
-    SkScalar r[16] = {
-        buffer[0], buffer[1], buffer[2], buffer[3],
-        buffer[4], buffer[5], buffer[6], buffer[7],
-        buffer[8], buffer[9], buffer[10], buffer[11],
-        buffer[12], buffer[13], buffer[14], buffer[15]
-    };
+    SkScalar r[16] = { buffer[0], buffer[1], buffer[2], buffer[3], buffer[4], buffer[5], buffer[6], buffer[7],
+        buffer[8], buffer[9], buffer[10], buffer[11], buffer[12], buffer[13], buffer[14], buffer[15] };
     skMatrix44_ = SkM44::ColMajor(r);
 }
 
 void SkiaMatrix44::SetMatrix44RowMajor(const std::array<scalar, Matrix44Impl::MATRIX44_SIZE>& buffer)
 {
-    SkScalar r[16] = {
-        buffer[0], buffer[1], buffer[2], buffer[3],
-        buffer[4], buffer[5], buffer[6], buffer[7],
-        buffer[8], buffer[9], buffer[10], buffer[11],
-        buffer[12], buffer[13], buffer[14], buffer[15]
-    };
+    SkScalar r[16] = { buffer[0], buffer[1], buffer[2], buffer[3], buffer[4], buffer[5], buffer[6], buffer[7],
+        buffer[8], buffer[9], buffer[10], buffer[11], buffer[12], buffer[13], buffer[14], buffer[15] };
     skMatrix44_ = SkM44::RowMajor(r);
 }
 
@@ -92,9 +84,8 @@ Matrix SkiaMatrix44::ConvertToMatrix()
 {
     Matrix matrix;
     SkMatrix skMatrix = skMatrix44_.asM33();
-    matrix.SetMatrix(skMatrix[0], skMatrix[1], skMatrix[2],
-                     skMatrix[3], skMatrix[4], skMatrix[5],
-                     skMatrix[6], skMatrix[7], skMatrix[8]);
+    matrix.SetMatrix(skMatrix[0], skMatrix[1], skMatrix[2], skMatrix[3], skMatrix[4], skMatrix[5], skMatrix[6],
+        skMatrix[7], skMatrix[8]);
     return matrix;
 }
 } // namespace Drawing

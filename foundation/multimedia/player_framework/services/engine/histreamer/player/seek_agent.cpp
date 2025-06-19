@@ -27,8 +27,8 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "Se
 namespace OHOS {
 namespace Media {
 
-AudioBufferFilledListener::AudioBufferFilledListener(std::shared_ptr<SeekAgent> seekAgent,
-    sptr<AVBufferQueueProducer> producer, int32_t trackId)
+AudioBufferFilledListener::AudioBufferFilledListener(
+    std::shared_ptr<SeekAgent> seekAgent, sptr<AVBufferQueueProducer> producer, int32_t trackId)
     : seekAgent_(seekAgent), producer_(producer), trackId_(trackId)
 {
     MEDIA_LOG_I("AudioBufferFilledListener ctor called.");
@@ -43,8 +43,8 @@ void AudioBufferFilledListener::OnBufferFilled(std::shared_ptr<AVBuffer>& buffer
     }
 }
 
-VideoBufferFilledListener::VideoBufferFilledListener(std::shared_ptr<SeekAgent> seekAgent,
-    sptr<AVBufferQueueProducer> producer, int32_t trackId)
+VideoBufferFilledListener::VideoBufferFilledListener(
+    std::shared_ptr<SeekAgent> seekAgent, sptr<AVBufferQueueProducer> producer, int32_t trackId)
     : seekAgent_(seekAgent), producer_(producer), trackId_(trackId)
 {
     MEDIA_LOG_I("VideoBufferFilledListener ctor called.");
@@ -60,8 +60,7 @@ void VideoBufferFilledListener::OnBufferFilled(std::shared_ptr<AVBuffer>& buffer
 }
 
 SeekAgent::SeekAgent(std::shared_ptr<Pipeline::DemuxerFilter> demuxer)
-    : demuxer_(demuxer), isAudioTargetArrived_(true), isVideoTargetArrived_(true),
-    seekTargetPos_(-1), isSeeking_(false)
+    : demuxer_(demuxer), isAudioTargetArrived_(true), isVideoTargetArrived_(true), seekTargetPos_(-1), isSeeking_(false)
 {
     MEDIA_LOG_I("SeekAgent ctor called.");
 }
@@ -79,7 +78,7 @@ Status SeekAgent::Seek(int64_t seekPos)
     int64_t realSeekTime = seekPos;
     auto st = demuxer_->SeekTo(seekPos, Plugins::SeekMode::SEEK_CLOSEST_INNER, realSeekTime);
     FALSE_RETURN_V_MSG_E(st == Status::OK, Status::ERROR_INVALID_OPERATION, "Seekto error.");
- 
+
     isSeeking_ = true;
     st = SetBufferFilledListener();
     FALSE_RETURN_V_MSG_E(st == Status::OK, Status::ERROR_INVALID_OPERATION, "SetBufferFilledListener failed.");
@@ -90,7 +89,8 @@ Status SeekAgent::Seek(int64_t seekPos)
     {
         AutoLock lock(targetArrivedLock_);
         demuxer_->ResumeForSeek();
-        targetArrivedCond_.WaitFor(lock, WAIT_MAX_MS, [this] {return isAudioTargetArrived_ && isVideoTargetArrived_;});
+        targetArrivedCond_.WaitFor(
+            lock, WAIT_MAX_MS, [this] { return isAudioTargetArrived_ && isVideoTargetArrived_; });
         MEDIA_LOG_I("Wait end");
     }
     MEDIA_LOG_I("PauseForSeek start");
@@ -99,7 +99,7 @@ Status SeekAgent::Seek(int64_t seekPos)
     return st;
 }
 
-Status SeekAgent::GetAllTrackInfo(uint32_t &videoTrackId, std::vector<uint32_t> &audioTrackIds)
+Status SeekAgent::GetAllTrackInfo(uint32_t& videoTrackId, std::vector<uint32_t>& audioTrackIds)
 {
     auto trackInfo = demuxer_->GetStreamMetaInfo();
     for (uint32_t index = 0; index < trackInfo.size(); index++) {
@@ -135,28 +135,28 @@ Status SeekAgent::SetBufferFilledListener()
             continue;
         }
         if (std::find(audioTrackIds.begin(), audioTrackIds.end(), it->first) != audioTrackIds.end()) {
-            sptr<IBrokerListener> audioListener
-                = new AudioBufferFilledListener(shared_from_this(), it->second, it->first);
+            sptr<IBrokerListener> audioListener =
+                new AudioBufferFilledListener(shared_from_this(), it->second, it->first);
             {
                 AutoLock lock(targetArrivedLock_);
                 isAudioTargetArrived_ = false;
             }
             MEDIA_LOG_I("Add Listener audio id : %{public}d", it->first);
             it->second->SetBufferFilledListener(audioListener);
-            listenerMap_.insert({it->first, audioListener});
+            listenerMap_.insert({ it->first, audioListener });
             it++;
             continue;
         }
         if (it->first == videoTrackId) {
-            sptr<IBrokerListener> videoListener
-                = new VideoBufferFilledListener(shared_from_this(), it->second, it->first);
+            sptr<IBrokerListener> videoListener =
+                new VideoBufferFilledListener(shared_from_this(), it->second, it->first);
             {
                 AutoLock lock(targetArrivedLock_);
                 isVideoTargetArrived_ = false;
             }
             MEDIA_LOG_I("Add Listener video id : %{public}d", it->first);
             it->second->SetBufferFilledListener(videoListener);
-            listenerMap_.insert({it->first, videoListener});
+            listenerMap_.insert({ it->first, videoListener });
         }
         it++;
     }
@@ -187,8 +187,8 @@ Status SeekAgent::RemoveBufferFilledListener()
     return Status::OK;
 }
 
-Status SeekAgent::OnAudioBufferFilled(std::shared_ptr<AVBuffer>& buffer,
-    sptr<AVBufferQueueProducer> producer, int32_t trackId)
+Status SeekAgent::OnAudioBufferFilled(
+    std::shared_ptr<AVBuffer>& buffer, sptr<AVBufferQueueProducer> producer, int32_t trackId)
 {
     MEDIA_LOG_D("OnAudioBufferFilled, pts: %{public}" PRId64, buffer->pts_);
     if (buffer->pts_ >= seekTargetPos_ * MS_TO_US || (buffer->flag_ & (uint32_t)(AVBufferFlag::EOS))) {
@@ -208,8 +208,8 @@ Status SeekAgent::OnAudioBufferFilled(std::shared_ptr<AVBuffer>& buffer,
     return Status::OK;
 }
 
-Status SeekAgent::OnVideoBufferFilled(std::shared_ptr<AVBuffer>& buffer,
-    sptr<AVBufferQueueProducer> producer, int32_t trackId)
+Status SeekAgent::OnVideoBufferFilled(
+    std::shared_ptr<AVBuffer>& buffer, sptr<AVBufferQueueProducer> producer, int32_t trackId)
 {
     MEDIA_LOG_I("OnVideoBufferFilled, pts: %{public}" PRId64, buffer->pts_);
     if (buffer->pts_ >= seekTargetPos_ * MS_TO_US || (buffer->flag_ & (uint32_t)(AVBufferFlag::EOS))) {
@@ -229,5 +229,5 @@ Status SeekAgent::OnVideoBufferFilled(std::shared_ptr<AVBuffer>& buffer,
     producer->ReturnBuffer(buffer, !canDrop);
     return Status::OK;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

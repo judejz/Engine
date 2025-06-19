@@ -31,12 +31,12 @@ void usleep(__int64 usec)
     CloseHandle(timer);
 }
 
-char *realpath(const char *__restrict name, char *__restrict resolved)
+char* realpath(const char* __restrict name, char* __restrict resolved)
 {
     return _fullpath(resolved, name, PATH_MAX);
 }
 
-int access(const char *name, int type)
+int access(const char* name, int type)
 {
     return _access(name, type);
 }
@@ -58,7 +58,7 @@ bool ConvertFullPath(const std::string& partialPath, std::string& fullPath)
     if (partialPath.empty() || partialPath.length() >= PATH_MAX) {
         return false;
     }
-    char tmpPath[PATH_MAX] = {0};
+    char tmpPath[PATH_MAX] = { 0 };
     if (realpath(partialPath.c_str(), tmpPath) == nullptr) {
         return false;
     }

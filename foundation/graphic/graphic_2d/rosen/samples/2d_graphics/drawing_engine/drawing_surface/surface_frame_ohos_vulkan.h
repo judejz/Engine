@@ -38,6 +38,7 @@ public:
     GraphicColorGamut GetColorSpace() const override;
     Drawing::Canvas* GetCanvas();
     Drawing::Surface* GetSurface();
+
 private:
     std::shared_ptr<Drawing::Surface> surface_;
     GraphicColorGamut colorSpace_;

@@ -26,8 +26,8 @@ constexpr int32_t DEFAULT_ABSY_VALUE { 8192 };
 constexpr int32_t DEFAULT_ABSZ_VALUE { 125 };
 } // namespace
 
-int32_t ProcessingJoystickDevice::TransformJsonDataToInputData(const DeviceItem& originalEvent,
-    InputEventArray& inputEventArray)
+int32_t ProcessingJoystickDevice::TransformJsonDataToInputData(
+    const DeviceItem& originalEvent, InputEventArray& inputEventArray)
 {
     CALL_DEBUG_ENTER;
     if (originalEvent.events.empty()) {
@@ -43,10 +43,10 @@ int32_t ProcessingJoystickDevice::TransformJsonDataToInputData(const DeviceItem&
     return RET_OK;
 }
 
-void ProcessingJoystickDevice::TransformPadEventToInputEvent(const std::vector<DeviceEvent>& inputData,
-                                                             InputEventArray& inputEventArray)
+void ProcessingJoystickDevice::TransformPadEventToInputEvent(
+    const std::vector<DeviceEvent>& inputData, InputEventArray& inputEventArray)
 {
-    for (const auto &item : inputData) {
+    for (const auto& item : inputData) {
         if (item.eventType.empty()) {
             MMI_HILOGW("Not find eventType");
             return;
@@ -69,24 +69,24 @@ void ProcessingJoystickDevice::TransformPadEventToInputEvent(const std::vector<D
     }
 }
 
-void ProcessingJoystickDevice::TransformKeyPressEvent(const DeviceEvent& joystickEvent,
-                                                      InputEventArray& inputEventArray)
+void ProcessingJoystickDevice::TransformKeyPressEvent(
+    const DeviceEvent& joystickEvent, InputEventArray& inputEventArray)
 {
     uint16_t keyValue = static_cast<uint16_t>(joystickEvent.keyValue);
     SetKeyPressEvent(inputEventArray, joystickEvent.blockTime, keyValue);
     SetSynReport(inputEventArray);
 }
 
-void ProcessingJoystickDevice::TransformKeyReleaseEvent(const DeviceEvent& joystickEvent,
-                                                        InputEventArray& inputEventArray)
+void ProcessingJoystickDevice::TransformKeyReleaseEvent(
+    const DeviceEvent& joystickEvent, InputEventArray& inputEventArray)
 {
     uint16_t keyValue = static_cast<uint16_t>(joystickEvent.keyValue);
     SetKeyReleaseEvent(inputEventArray, joystickEvent.blockTime, keyValue);
     SetSynReport(inputEventArray);
 }
 
-void ProcessingJoystickDevice::TransformKeyClickEvent(const DeviceEvent& joystickEvent,
-                                                      InputEventArray& inputEventArray)
+void ProcessingJoystickDevice::TransformKeyClickEvent(
+    const DeviceEvent& joystickEvent, InputEventArray& inputEventArray)
 {
     uint16_t keyValue = static_cast<uint16_t>(joystickEvent.keyValue);
     SetKeyPressEvent(inputEventArray, joystickEvent.blockTime, keyValue);
@@ -95,8 +95,7 @@ void ProcessingJoystickDevice::TransformKeyClickEvent(const DeviceEvent& joystic
     SetSynReport(inputEventArray);
 }
 
-void ProcessingJoystickDevice::TransformRocker1Event(const DeviceEvent& joystickEvent,
-                                                     InputEventArray& inputEventArray)
+void ProcessingJoystickDevice::TransformRocker1Event(const DeviceEvent& joystickEvent, InputEventArray& inputEventArray)
 {
     if (joystickEvent.direction.empty()) {
         MMI_HILOGW("Not find direction");
@@ -107,8 +106,8 @@ void ProcessingJoystickDevice::TransformRocker1Event(const DeviceEvent& joystick
         return;
     }
     std::string direction = joystickEvent.direction;
-    for (const auto &item : joystickEvent.event) {
-        if ((direction == "left")||(direction == "right")) {
+    for (const auto& item : joystickEvent.event) {
+        if ((direction == "left") || (direction == "right")) {
             SetEvAbsX(inputEventArray, 0, item);
         } else if ((direction == "up") || (direction == "down")) {
             SetEvAbsY(inputEventArray, 0, item);
@@ -132,9 +131,8 @@ void ProcessingJoystickDevice::TransformRocker1Event(const DeviceEvent& joystick
     SetSynReport(inputEventArray);
 }
 
-
-void ProcessingJoystickDevice::TransformDirectionKeyEvent(const DeviceEvent& joystickEvent,
-                                                          InputEventArray& inputEventArray)
+void ProcessingJoystickDevice::TransformDirectionKeyEvent(
+    const DeviceEvent& joystickEvent, InputEventArray& inputEventArray)
 {
     if (joystickEvent.direction.empty()) {
         MMI_HILOGW("Not find direction");
@@ -161,13 +159,13 @@ void ProcessingJoystickDevice::TransformDirectionKeyEvent(const DeviceEvent& joy
         SetSynReport(inputEventArray);
         SetEvAbsHat0Y(inputEventArray, 0, 0);
         SetSynReport(inputEventArray);
-    }  else {
+    } else {
         MMI_HILOGW("Unknown direction type");
     }
 }
 
-void ProcessingJoystickDevice::TransformThrottle1Event(const DeviceEvent& joystickEvent,
-                                                       InputEventArray& inputEventArray)
+void ProcessingJoystickDevice::TransformThrottle1Event(
+    const DeviceEvent& joystickEvent, InputEventArray& inputEventArray)
 {
     SetThrottle(inputEventArray, joystickEvent.blockTime, joystickEvent.keyValue);
     SetSynReport(inputEventArray);

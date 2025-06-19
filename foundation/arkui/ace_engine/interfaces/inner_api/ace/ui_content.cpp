@@ -102,8 +102,7 @@ std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Context* cont
     return content;
 }
 
-std::unique_ptr<UIContent> UIContent::Create(
-    OHOS::AbilityRuntime::Context* context, bool isFormRender)
+std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Context* context, bool isFormRender)
 {
     std::unique_ptr<UIContent> content;
     content.reset(CreateUIContent(reinterpret_cast<void*>(context), isFormRender));

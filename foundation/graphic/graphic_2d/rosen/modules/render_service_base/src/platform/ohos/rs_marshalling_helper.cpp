@@ -71,12 +71,11 @@ namespace OHOS {
 namespace Rosen {
 
 namespace {
-    bool g_useSharedMem = true;
-    std::thread::id g_tid = std::thread::id();
-    constexpr size_t PIXELMAP_UNMARSHALLING_DEBUG_OFFSET = 12;
-}
+bool g_useSharedMem = true;
+std::thread::id g_tid = std::thread::id();
+constexpr size_t PIXELMAP_UNMARSHALLING_DEBUG_OFFSET = 12;
+} // namespace
 
- 
 #define MARSHALLING_AND_UNMARSHALLING(TYPE, TYPENAME)                      \
     bool RSMarshallingHelper::Marshalling(Parcel& parcel, const TYPE& val) \
     {                                                                      \
@@ -154,7 +153,6 @@ bool UnmarshallingExtendObjectToDrawCmdList(Parcel& parcel, std::shared_ptr<Draw
     return val->SetupExtendObject(objectVec);
 }
 } // namespace
-
 
 // Drawing::Data
 bool RSMarshallingHelper::Marshalling(Parcel& parcel, std::shared_ptr<Drawing::Data> val)
@@ -238,7 +236,6 @@ bool RSMarshallingHelper::UnmarshallingWithCopy(Parcel& parcel, std::shared_ptr<
     return success;
 }
 
-
 bool RSMarshallingHelper::Marshalling(Parcel& parcel, const Drawing::Bitmap& val)
 {
     Drawing::BitmapFormat bitmapFormat = val.GetFormat();
@@ -268,7 +265,7 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, Drawing::Bitmap& val)
         ROSEN_LOGE("failed RSMarshallingHelper::Unmarshalling Drawing::Bitmap");
         return false;
     }
-    
+
     if (!val.Deserialize(data)) {
         ROSEN_LOGE("failed RSMarshallingHelper::Unmarshalling Drawing::Bitmap Deserialize");
         return false;
@@ -401,8 +398,8 @@ bool RSMarshallingHelper::ReadColorSpaceFromParcel(Parcel& parcel, std::shared_p
     return true;
 }
 
-bool RSMarshallingHelper::UnmarshallingNoLazyGeneratedImage(Parcel& parcel,
-    std::shared_ptr<Drawing::Image>& val, void*& imagepixelAddr)
+bool RSMarshallingHelper::UnmarshallingNoLazyGeneratedImage(
+    Parcel& parcel, std::shared_ptr<Drawing::Image>& val, void*& imagepixelAddr)
 {
     size_t pixmapSize = parcel.ReadUint32();
     bool isMalloc = false;
@@ -436,7 +433,7 @@ bool RSMarshallingHelper::UnmarshallingNoLazyGeneratedImage(Parcel& parcel,
     val = Drawing::Image::MakeRasterData(imageInfo, skData, rb);
     // add to MemoryTrack for memoryManager
     if (isMalloc) {
-        MemoryInfo info = {pixmapSize, 0, 0, MEMORY_TYPE::MEM_SKIMAGE};
+        MemoryInfo info = { pixmapSize, 0, 0, MEMORY_TYPE::MEM_SKIMAGE };
         MemoryTrack::Instance().AddPictureRecord(addr, info);
         imagepixelAddr = const_cast<void*>(addr);
     }
@@ -501,7 +498,6 @@ bool RSMarshallingHelper::SkipImage(Parcel& parcel)
     }
 }
 
-
 // RSShader
 bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<RSShader>& val)
 {
@@ -531,8 +527,8 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<RSShader
         ROSEN_LOGE("unirender: RSMarshallingHelper::Unmarshalling RSShader, data is nullptr");
         return false;
     }
-    auto shaderEffect = std::make_shared<Drawing::ShaderEffect>
-        (static_cast<Drawing::ShaderEffect::ShaderEffectType>(type));
+    auto shaderEffect =
+        std::make_shared<Drawing::ShaderEffect>(static_cast<Drawing::ShaderEffect::ShaderEffectType>(type));
     if (!shaderEffect->Deserialize(data)) {
         ROSEN_LOGE("unirender: RSMarshallingHelper::Unmarshalling RSShader, Deserialize failed");
         return false;
@@ -673,7 +669,7 @@ bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<RSMa
     success = success && Marshalling(parcel, val->shadowOffsetY_);
     success = success && Marshalling(parcel, val->shadowSize_);
     success = success && Marshalling(parcel, val->shadowStrength_);
- 
+
     success = success && Marshalling(parcel, val->gradientMaskColor1_);
     success = success && Marshalling(parcel, val->gradientMaskColor2_);
     success = success && Marshalling(parcel, val->outerContourColor1_);
@@ -681,7 +677,7 @@ bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<RSMa
 
     return success;
 }
- 
+
 bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<RSMagnifierParams>& val)
 {
     float factor = 0.f;
@@ -701,40 +697,72 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<RSMagnif
     uint32_t outerContourColor2 = 0x00000000;
 
     val = std::make_shared<RSMagnifierParams>();
-    if (val == nullptr) { return false; }
+    if (val == nullptr) {
+        return false;
+    }
 
     bool success = Unmarshalling(parcel, factor);
-    if (success) { val->factor_ = factor; }
+    if (success) {
+        val->factor_ = factor;
+    }
     success = success && Unmarshalling(parcel, width);
-    if (success) { val->width_ = width; }
+    if (success) {
+        val->width_ = width;
+    }
     success = success && Unmarshalling(parcel, height);
-    if (success) { val->height_ = height; }
+    if (success) {
+        val->height_ = height;
+    }
     success = success && Unmarshalling(parcel, cornerRadius);
-    if (success) { val->cornerRadius_ = cornerRadius; }
+    if (success) {
+        val->cornerRadius_ = cornerRadius;
+    }
     success = success && Unmarshalling(parcel, borderWidth);
-    if (success) { val->borderWidth_ = borderWidth; }
+    if (success) {
+        val->borderWidth_ = borderWidth;
+    }
     success = success && Unmarshalling(parcel, offsetX);
-    if (success) { val->offsetX_ = offsetX; }
+    if (success) {
+        val->offsetX_ = offsetX;
+    }
     success = success && Unmarshalling(parcel, offsetY);
-    if (success) { val->offsetY_ = offsetY; }
+    if (success) {
+        val->offsetY_ = offsetY;
+    }
 
     success = success && Unmarshalling(parcel, shadowOffsetX);
-    if (success) { val->shadowOffsetX_ = shadowOffsetX; }
+    if (success) {
+        val->shadowOffsetX_ = shadowOffsetX;
+    }
     success = success && Unmarshalling(parcel, shadowOffsetY);
-    if (success) { val->shadowOffsetY_ = shadowOffsetY; }
+    if (success) {
+        val->shadowOffsetY_ = shadowOffsetY;
+    }
     success = success && Unmarshalling(parcel, shadowSize);
-    if (success) { val->shadowSize_ = shadowSize; }
+    if (success) {
+        val->shadowSize_ = shadowSize;
+    }
     success = success && Unmarshalling(parcel, shadowStrength);
-    if (success) { val->shadowStrength_ = shadowStrength; }
+    if (success) {
+        val->shadowStrength_ = shadowStrength;
+    }
 
     success = success && Unmarshalling(parcel, gradientMaskColor1);
-    if (success) { val->gradientMaskColor1_ = gradientMaskColor1; }
+    if (success) {
+        val->gradientMaskColor1_ = gradientMaskColor1;
+    }
     success = success && Unmarshalling(parcel, gradientMaskColor2);
-    if (success) { val->gradientMaskColor2_ = gradientMaskColor2; }
+    if (success) {
+        val->gradientMaskColor2_ = gradientMaskColor2;
+    }
     success = success && Unmarshalling(parcel, outerContourColor1);
-    if (success) { val->outerContourColor1_ = outerContourColor1; }
+    if (success) {
+        val->outerContourColor1_ = outerContourColor1;
+    }
     success = success && Unmarshalling(parcel, outerContourColor2);
-    if (success) { val->outerContourColor2_ = outerContourColor2; }
+    if (success) {
+        val->outerContourColor2_ = outerContourColor2;
+    }
 
     return success;
 }
@@ -748,7 +776,7 @@ bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<Emit
     }
     bool success = parcel.WriteInt32(1) && Marshalling(parcel, val->emitterIndex_);
     success = success && Marshalling(parcel, val->position_);
-    success = success && Marshalling(parcel, val->emitSize_) ;
+    success = success && Marshalling(parcel, val->emitSize_);
     success = success && Marshalling(parcel, val->emitRate_);
     return success;
 }
@@ -812,8 +840,8 @@ bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<Part
     success = success && Marshalling(parcel, val->fieldShape_);
     success = success && Marshalling(parcel, val->fieldSize_.x_) && Marshalling(parcel, val->fieldSize_.y_);
     success = success && Marshalling(parcel, val->fieldCenter_.x_) && Marshalling(parcel, val->fieldCenter_.y_);
-    success = success && Marshalling(parcel, val->fieldFeather_) &&  Marshalling(parcel, val->noiseScale_);
-    success = success && Marshalling(parcel, val->noiseFrequency_) &&  Marshalling(parcel, val->noiseAmplitude_);
+    success = success && Marshalling(parcel, val->fieldFeather_) && Marshalling(parcel, val->noiseScale_);
+    success = success && Marshalling(parcel, val->noiseFrequency_) && Marshalling(parcel, val->noiseAmplitude_);
     return success;
 }
 
@@ -962,7 +990,7 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, ParticleVelocity& val)
     float angleStart = 0.f;
     float angleEnd = 0.f;
     bool success = Unmarshalling(parcel, valueStart) && Unmarshalling(parcel, valueEnd) &&
-        Unmarshalling(parcel, angleStart) && Unmarshalling(parcel, angleEnd);
+                   Unmarshalling(parcel, angleStart) && Unmarshalling(parcel, angleEnd);
     if (success) {
         Range<float> velocityValue(valueStart, valueEnd);
         Range<float> velocityAngle(angleStart, angleEnd);
@@ -973,8 +1001,8 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, ParticleVelocity& val)
 
 bool RSMarshallingHelper::Marshalling(Parcel& parcel, const RenderParticleParaType<float>& val)
 {
-    bool success = Marshalling(parcel, val.val_.start_) && Marshalling(parcel, val.val_.end_) &&
-                   Marshalling(parcel, val.updator_);
+    bool success =
+        Marshalling(parcel, val.val_.start_) && Marshalling(parcel, val.val_.end_) && Marshalling(parcel, val.updator_);
     if (val.updator_ == ParticleUpdator::RANDOM) {
         success = success && Marshalling(parcel, val.random_.start_) && Marshalling(parcel, val.random_.end_);
     } else if (val.updator_ == ParticleUpdator::CURVE) {
@@ -1021,8 +1049,8 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, RenderParticleParaType<f
             success = success && Unmarshalling(parcel, startMillis);
             success = success && Unmarshalling(parcel, endMillis);
             std::shared_ptr<RSInterpolator> interpolator(RSInterpolator::Unmarshalling(parcel));
-            auto change = std::make_shared<ChangeInOverLife<float>>(
-                fromValue, toValue, startMillis, endMillis, interpolator);
+            auto change =
+                std::make_shared<ChangeInOverLife<float>>(fromValue, toValue, startMillis, endMillis, interpolator);
             valChangeOverLife.push_back(change);
         }
     }
@@ -1040,12 +1068,9 @@ bool RSMarshallingHelper::Marshalling(Parcel& parcel, const RenderParticleColorP
                    Marshalling(parcel, val.distribution_) && Marshalling(parcel, val.updator_);
     if (val.updator_ == ParticleUpdator::RANDOM) {
         success = success && Marshalling(parcel, val.redRandom_.start_) && Marshalling(parcel, val.redRandom_.end_);
-        success =
-            success && Marshalling(parcel, val.greenRandom_.start_) && Marshalling(parcel, val.greenRandom_.end_);
-        success =
-            success && Marshalling(parcel, val.blueRandom_.start_) && Marshalling(parcel, val.blueRandom_.end_);
-        success =
-            success && Marshalling(parcel, val.alphaRandom_.start_) && Marshalling(parcel, val.alphaRandom_.end_);
+        success = success && Marshalling(parcel, val.greenRandom_.start_) && Marshalling(parcel, val.greenRandom_.end_);
+        success = success && Marshalling(parcel, val.blueRandom_.start_) && Marshalling(parcel, val.blueRandom_.end_);
+        success = success && Marshalling(parcel, val.alphaRandom_.start_) && Marshalling(parcel, val.alphaRandom_.end_);
     } else if (val.updator_ == ParticleUpdator::CURVE) {
         success = success && parcel.WriteUint32(static_cast<uint32_t>(val.valChangeOverLife_.size()));
         for (size_t i = 0; i < val.valChangeOverLife_.size(); i++) {
@@ -1197,7 +1222,7 @@ bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<RSPa
         ROSEN_LOGD("unirender: RSMarshallingHelper::Marshalling RSPath is nullptr");
         return parcel.WriteInt32(-1);
     }
-    
+
     std::shared_ptr<Drawing::Data> data = val->GetDrawingPath().Serialize();
     if (!data) {
         ROSEN_LOGD("unirender: RSMarshallingHelper::Marshalling Path is nullptr");
@@ -1451,7 +1476,6 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, RRectT<float>& val)
            Unmarshalling(parcel, val.radius_[3]);
 }
 
-
 // Drawing::DrawCmdList
 bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<Drawing::DrawCmdList>& val)
 {
@@ -1557,9 +1581,8 @@ bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<Draw
                 ROSEN_LOGE("RSMarshallingHelper::Marshalling DrawCmdList surfaceBufferVec has null object");
                 return false;
             }
-            MessageParcel* parcelSurfaceBuffer =  static_cast<MessageParcel*>(&parcel);
-            WriteSurfaceBufferImpl(
-                *parcelSurfaceBuffer, object->GetSeqNum(), object);
+            MessageParcel* parcelSurfaceBuffer = static_cast<MessageParcel*>(&parcel);
+            WriteSurfaceBufferImpl(*parcelSurfaceBuffer, object->GetSeqNum(), object);
         }
     }
 #endif
@@ -1585,7 +1608,7 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<Drawing:
     bool cachedHighContrast = parcel.ReadBool();
 
     uint32_t replacedOpListSize = parcel.ReadUint32();
-    uint32_t readableSize = parcel.GetReadableBytes() / (sizeof(uint32_t) * 2);    // 增加IPC异常保护，读取2个uint_32_t
+    uint32_t readableSize = parcel.GetReadableBytes() / (sizeof(uint32_t) * 2); // 增加IPC异常保护，读取2个uint_32_t
     if (replacedOpListSize > readableSize) {
         ROSEN_LOGE("RSMarshallingHelper::Unmarshalling Drawing readableSize %{public}d less than size %{public}d",
             readableSize, replacedOpListSize);
@@ -1709,7 +1732,9 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<Drawing:
             uint32_t sequence = 0U;
             GSError retCode = ReadSurfaceBufferImpl(*parcelSurfaceBuffer, sequence, surfaceBuffer);
             if (retCode != GSERROR_OK) {
-                ROSEN_LOGE("RSMarshallingHelper::Unmarshalling DrawCmdList failed read surfaceBuffer: %{public}d %{public}d", i, retCode);
+                ROSEN_LOGE(
+                    "RSMarshallingHelper::Unmarshalling DrawCmdList failed read surfaceBuffer: %{public}d %{public}d",
+                    i, retCode);
                 return false;
             }
             surfaceBufferVec.emplace_back(surfaceBuffer);
@@ -2073,7 +2098,7 @@ const void* RSMarshallingHelper::ReadFromParcel(Parcel& parcel, size_t size, boo
         ROSEN_LOGE("RSMarshallingHelper::ReadFromParcel size mismatch");
         return nullptr;
     }
-    if (static_cast<unsigned int>(bufferSize) < MIN_DATA_SIZE  ||
+    if (static_cast<unsigned int>(bufferSize) < MIN_DATA_SIZE ||
         (!g_useSharedMem && g_tid == std::this_thread::get_id())) {
         isMalloc = false;
         return parcel.ReadUnpadBuffer(size);

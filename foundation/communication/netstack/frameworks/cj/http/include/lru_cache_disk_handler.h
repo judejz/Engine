@@ -24,7 +24,7 @@
 
 namespace OHOS::NetStack::Http {
 
-constexpr const char *LRU_INDEX = "LRUIndex";
+constexpr const char* LRU_INDEX = "LRUIndex";
 constexpr const int DECIMAL_BASE = 10;
 constexpr const int MAX_SIZE = 1024 * 1024;
 constexpr const size_t INVALID_SIZE = SIZE_MAX;
@@ -37,11 +37,11 @@ public:
 
     explicit LRUCache(size_t capacity);
 
-    std::unordered_map<std::string, std::string> Get(const std::string &key);
+    std::unordered_map<std::string, std::string> Get(const std::string& key);
 
-    void Put(const std::string &key, const std::unordered_map<std::string, std::string> &value);
+    void Put(const std::string& key, const std::unordered_map<std::string, std::string>& value);
 
-    void MergeOtherCache(const LRUCache &other);
+    void MergeOtherCache(const LRUCache& other);
 
     cJSON* WriteCacheToJsonValue();
 
@@ -59,9 +59,9 @@ private:
         Node(std::string key, std::unordered_map<std::string, std::string> value);
     };
 
-    void AddNode(const Node &node);
+    void AddNode(const Node& node);
 
-    void MoveNodeToHead(const std::list<Node>::iterator &it);
+    void MoveNodeToHead(const std::list<Node>::iterator& it);
 
     void EraseTailNode();
 
@@ -78,7 +78,7 @@ public:
 
     explicit DiskHandler(std::string fileName);
 
-    void Write(const std::string &str);
+    void Write(const std::string& str);
 
     void Delete();
 
@@ -104,9 +104,9 @@ public:
 
     void SetCapacity(size_t capacity);
 
-    std::unordered_map<std::string, std::string> Get(const std::string &key);
+    std::unordered_map<std::string, std::string> Get(const std::string& key);
 
-    void Put(const std::string &key, const std::unordered_map<std::string, std::string> &value);
+    void Put(const std::string& key, const std::unordered_map<std::string, std::string>& value);
 
 private:
     LRUCache cache_;
@@ -115,7 +115,7 @@ private:
 
     cJSON* ReadJsonValueFromFile();
 
-    void WriteJsonValueToFile(const cJSON *root);
+    void WriteJsonValueToFile(const cJSON* root);
 };
 
 } // namespace OHOS::NetStack::Http

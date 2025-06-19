@@ -76,7 +76,6 @@ public:
 
 private:
     RefPtr<SpringProperty> springProp_;
-
 };
 
 class JSMotion : public AceType {
@@ -101,7 +100,6 @@ public:
 
 private:
     RefPtr<Motion> motion_;
-
 };
 
 } // namespace OHOS::Ace::Framework

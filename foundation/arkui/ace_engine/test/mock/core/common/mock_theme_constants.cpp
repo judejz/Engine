@@ -23,9 +23,7 @@ constexpr double DIMENSION_DEFALUT = 10.0;
 constexpr int32_t INT_DEFALUT = 5;
 const ResValueWrapper ERROR_VALUE = { .type = ThemeConstantsType::ERROR };
 } // namespace
-void ThemeConstants::InitDeviceType()
-{
-}
+void ThemeConstants::InitDeviceType() {}
 
 const ResValueWrapper* ThemeConstants::GetPlatformConstants(uint32_t key)
 {
@@ -172,29 +170,17 @@ double ThemeConstants::GetBlendAlpha(const BlendAlpha& blendAlpha) const
     return BLEND_ALPHA_MAX;
 }
 
-void ThemeConstants::LoadTheme(int32_t themeId)
-{
-}
+void ThemeConstants::LoadTheme(int32_t themeId) {}
 
-void ThemeConstants::ParseTheme()
-{
-}
+void ThemeConstants::ParseTheme() {}
 
-void ThemeConstants::LoadCustomStyle(const RefPtr<AssetManager>& assetManager)
-{
-}
+void ThemeConstants::LoadCustomStyle(const RefPtr<AssetManager>& assetManager) {}
 
-void ThemeConstants::ParseCustomStyle(const std::string& content)
-{
-}
+void ThemeConstants::ParseCustomStyle(const std::string& content) {}
 
-void ThemeConstants::LoadFile(const RefPtr<Asset>& asset)
-{
-}
+void ThemeConstants::LoadFile(const RefPtr<Asset>& asset) {}
 
-void ThemeConstants::SetColorScheme(ColorScheme colorScheme)
-{
-}
+void ThemeConstants::SetColorScheme(ColorScheme colorScheme) {}
 
 std::shared_ptr<Media::PixelMap> ThemeConstants::GetPixelMap(uint32_t key) const
 {

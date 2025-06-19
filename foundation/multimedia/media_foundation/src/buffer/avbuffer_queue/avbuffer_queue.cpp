@@ -29,8 +29,8 @@ namespace Media {
 std::shared_ptr<AVBufferQueue> AVBufferQueue::Create(
     uint32_t size, MemoryType type, const std::string& name, bool disableAlloc)
 {
-    MEDIA_LOG_D("AVBufferQueue::Create size = %u, type = %u, name = %s",
-                size, static_cast<uint32_t>(type), name.c_str());
+    MEDIA_LOG_D(
+        "AVBufferQueue::Create size = %u, type = %u, name = %s", size, static_cast<uint32_t>(type), name.c_str());
     return std::make_shared<AVBufferQueueImpl>(size, type, name, disableAlloc);
 }
 
@@ -89,10 +89,11 @@ sptr<AVBufferQueueConsumer> AVBufferQueueImpl::GetConsumer()
     return consumer_.promote();
 }
 
-AVBufferQueueImpl::AVBufferQueueImpl(const std::string &name)
-    : AVBufferQueue(), name_(name), size_(0), memoryType_(MemoryType::UNKNOWN_MEMORY), disableAlloc_(false) {}
+AVBufferQueueImpl::AVBufferQueueImpl(const std::string& name)
+    : AVBufferQueue(), name_(name), size_(0), memoryType_(MemoryType::UNKNOWN_MEMORY), disableAlloc_(false)
+{}
 
-AVBufferQueueImpl::AVBufferQueueImpl(uint32_t size, MemoryType type, const std::string &name, bool disableAlloc)
+AVBufferQueueImpl::AVBufferQueueImpl(uint32_t size, MemoryType type, const std::string& name, bool disableAlloc)
     : AVBufferQueue(), name_(name), size_(size), memoryType_(type), disableAlloc_(disableAlloc)
 {
     if (size_ > AVBUFFER_QUEUE_MAX_QUEUE_SIZE) {
@@ -107,8 +108,8 @@ uint32_t AVBufferQueueImpl::GetQueueSize()
 
 Status AVBufferQueueImpl::SetQueueSize(uint32_t size)
 {
-    FALSE_RETURN_V(size >= 0 && size <= AVBUFFER_QUEUE_MAX_QUEUE_SIZE && size != size_,
-                   Status::ERROR_INVALID_BUFFER_SIZE);
+    FALSE_RETURN_V(
+        size >= 0 && size <= AVBUFFER_QUEUE_MAX_QUEUE_SIZE && size != size_, Status::ERROR_INVALID_BUFFER_SIZE);
 
     if (size > size_) {
         size_ = size;
@@ -266,10 +267,8 @@ bool AVBufferQueueImpl::wait_for(std::unique_lock<std::mutex>& lock, int32_t tim
 {
     MEDIA_LOG_D("wait for free buffer, timeout = %d", timeoutMs);
     if (timeoutMs > 0) {
-        return requestCondition.wait_for(
-            lock, std::chrono::milliseconds(timeoutMs), [this]() {
-                return !freeBufferList_.empty() || (GetCachedBufferCount() < GetQueueSize());
-            });
+        return requestCondition.wait_for(lock, std::chrono::milliseconds(timeoutMs),
+            [this]() { return !freeBufferList_.empty() || (GetCachedBufferCount() < GetQueueSize()); });
     } else if (timeoutMs < 0) {
         requestCondition.wait(lock);
     }
@@ -282,15 +281,15 @@ Status AVBufferQueueImpl::RequestBuffer(
     auto configCopy = config;
     if (config.memoryType == MemoryType::UNKNOWN_MEMORY) {
         MEDIA_LOG_D("AVBufferQueueImpl::RequestBuffer config.memoryType unknown, "
-                    "memoryType_ = %u", static_cast<uint32_t>(memoryType_));
+                    "memoryType_ = %u",
+            static_cast<uint32_t>(memoryType_));
         configCopy.memoryType = memoryType_;
     }
 
     // check param
     std::unique_lock<std::mutex> lock(queueMutex_);
     auto res = CheckConfig(configCopy);
-    FALSE_RETURN_V_MSG(res == Status::OK,
-        res, "CheckConfig not OK, code %{public}d", static_cast<int32_t>(res));
+    FALSE_RETURN_V_MSG(res == Status::OK, res, "CheckConfig not OK, code %{public}d", static_cast<int32_t>(res));
     // dequeue from free list
     auto ret = PopFromFreeBufferList(buffer, configCopy);
     if (ret == Status::OK) {
@@ -323,7 +322,7 @@ void AVBufferQueueImpl::InsertFreeBufferInOrder(uint64_t uniqueId)
 {
     for (auto it = freeBufferList_.begin(); it != freeBufferList_.end(); it++) {
         if ((*it != uniqueId) &&
-                (cachedBufferMap_[*it].config.capacity >= cachedBufferMap_[uniqueId].config.capacity)) {
+            (cachedBufferMap_[*it].config.capacity >= cachedBufferMap_[uniqueId].config.capacity)) {
             freeBufferList_.insert(it, uniqueId);
             return;
         }
@@ -336,8 +335,8 @@ Status AVBufferQueueImpl::CancelBuffer(uint64_t uniqueId)
     FALSE_RETURN_V(cachedBufferMap_.find(uniqueId) != cachedBufferMap_.end(), Status::ERROR_INVALID_BUFFER_ID);
 
     FALSE_RETURN_V(cachedBufferMap_[uniqueId].state == AVBUFFER_STATE_REQUESTED ||
-                   cachedBufferMap_[uniqueId].state == AVBUFFER_STATE_PUSHED,
-                   Status::ERROR_INVALID_BUFFER_STATE);
+                       cachedBufferMap_[uniqueId].state == AVBUFFER_STATE_PUSHED,
+        Status::ERROR_INVALID_BUFFER_STATE);
 
     InsertFreeBufferInOrder(uniqueId);
 
@@ -355,8 +354,7 @@ Status AVBufferQueueImpl::PushBuffer(uint64_t uniqueId, bool available)
     std::shared_ptr<AVBuffer> buffer = nullptr;
     {
         std::lock_guard<std::mutex> lockGuard(queueMutex_);
-        FALSE_RETURN_V(cachedBufferMap_.find(uniqueId) != cachedBufferMap_.end(),
-                       Status::ERROR_INVALID_BUFFER_ID);
+        FALSE_RETURN_V(cachedBufferMap_.find(uniqueId) != cachedBufferMap_.end(), Status::ERROR_INVALID_BUFFER_ID);
 
         auto& ele = cachedBufferMap_[uniqueId];
         if (ele.isDeleting) {
@@ -370,7 +368,7 @@ Status AVBufferQueueImpl::PushBuffer(uint64_t uniqueId, bool available)
         }
 
         FALSE_RETURN_V(ele.state == AVBUFFER_STATE_REQUESTED || ele.state == AVBUFFER_STATE_ATTACHED,
-                       Status::ERROR_INVALID_BUFFER_STATE);
+            Status::ERROR_INVALID_BUFFER_STATE);
 
         ele.state = AVBUFFER_STATE_PUSHED;
         buffer = cachedBufferMap_[uniqueId].buffer;
@@ -398,8 +396,7 @@ Status __attribute__((no_sanitize("cfi"))) AVBufferQueueImpl::ReturnBuffer(uint6
 {
     {
         std::lock_guard<std::mutex> lockGuard(queueMutex_);
-        FALSE_RETURN_V(cachedBufferMap_.find(uniqueId) != cachedBufferMap_.end(),
-                       Status::ERROR_INVALID_BUFFER_ID);
+        FALSE_RETURN_V(cachedBufferMap_.find(uniqueId) != cachedBufferMap_.end(), Status::ERROR_INVALID_BUFFER_ID);
 
         if (cachedBufferMap_[uniqueId].isDeleting) {
             DeleteCachedBufferById(uniqueId);
@@ -407,8 +404,7 @@ Status __attribute__((no_sanitize("cfi"))) AVBufferQueueImpl::ReturnBuffer(uint6
             return Status::OK;
         }
 
-        FALSE_RETURN_V(cachedBufferMap_[uniqueId].state == AVBUFFER_STATE_PUSHED,
-                       Status::ERROR_INVALID_BUFFER_STATE);
+        FALSE_RETURN_V(cachedBufferMap_[uniqueId].state == AVBUFFER_STATE_PUSHED, Status::ERROR_INVALID_BUFFER_STATE);
 
         if (!available) {
             NOK_RETURN(CancelBuffer(uniqueId));
@@ -454,16 +450,12 @@ Status AVBufferQueueImpl::AttachBuffer(std::shared_ptr<AVBuffer>& buffer, bool i
     auto uniqueId = buffer->GetUniqueId();
     {
         std::lock_guard<std::mutex> lockGuard(queueMutex_);
-        FALSE_RETURN_V(cachedBufferMap_.find(uniqueId) == cachedBufferMap_.end(),
-                       Status::ERROR_INVALID_BUFFER_ID);
+        FALSE_RETURN_V(cachedBufferMap_.find(uniqueId) == cachedBufferMap_.end(), Status::ERROR_INVALID_BUFFER_ID);
 
         NOK_RETURN(CheckConfig(config));
 
         AVBufferElement ele = {
-            .config = config,
-            .state = AVBUFFER_STATE_ATTACHED,
-            .isDeleting = false,
-            .buffer = buffer
+            .config = config, .state = AVBUFFER_STATE_ATTACHED, .isDeleting = false, .buffer = buffer
         };
 
         auto cachedCount = GetCachedBufferCount();
@@ -556,7 +548,8 @@ Status AVBufferQueueImpl::ReleaseBuffer(uint64_t uniqueId)
         FALSE_RETURN_V(cachedBufferMap_.find(uniqueId) != cachedBufferMap_.end(), Status::ERROR_INVALID_BUFFER_ID);
 
         FALSE_RETURN_V(cachedBufferMap_[uniqueId].state == AVBUFFER_STATE_ACQUIRED ||
-            cachedBufferMap_[uniqueId].state == AVBUFFER_STATE_ATTACHED, Status::ERROR_INVALID_BUFFER_STATE);
+                           cachedBufferMap_[uniqueId].state == AVBUFFER_STATE_ATTACHED,
+            Status::ERROR_INVALID_BUFFER_STATE);
 
         cachedBufferMap_[uniqueId].state = AVBUFFER_STATE_RELEASED;
         if (cachedBufferMap_[uniqueId].isDeleting) {

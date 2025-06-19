@@ -44,24 +44,21 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
-KvStoreDelegate *g_kvBackupDelegate = nullptr; // the delegate used in this suit.
-KvStoreDelegateManager *g_manager = nullptr;
-void DistributeddbKvRealdelTest::SetUpTestCase(void)
-{
-}
+KvStoreDelegate* g_kvBackupDelegate = nullptr; // the delegate used in this suit.
+KvStoreDelegateManager* g_manager = nullptr;
+void DistributeddbKvRealdelTest::SetUpTestCase(void) {}
 
-void DistributeddbKvRealdelTest::TearDownTestCase(void)
-{
-}
+void DistributeddbKvRealdelTest::TearDownTestCase(void) {}
 
 void DistributeddbKvRealdelTest::SetUp(void)
 {
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -109,10 +106,12 @@ HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll001, TestSize.Level1)
     std::vector<DistributedDB::Key> keyS1, keyS2;
     keyS1.push_back(KEY_1);
     int count = 0;
-    EXPECT_TRUE(DistributedTestTools::RepeatCheckAsyncResult([&kvDbName, &count, &keyS1]()->bool {
-        DistributedTestTools::GetRecordCntByKey(kvDbName.c_str(), QUERY_SQL, keyS1, g_kvOption, count);
-        return count == ONE_RECORD;
-    }, 5, 500)); // query 5 times every 500 ms.
+    EXPECT_TRUE(DistributedTestTools::RepeatCheckAsyncResult(
+        [&kvDbName, &count, &keyS1]() -> bool {
+            DistributedTestTools::GetRecordCntByKey(kvDbName.c_str(), QUERY_SQL, keyS1, g_kvOption, count);
+            return count == ONE_RECORD;
+        },
+        5, 500)); // query 5 times every 500 ms.
     /**
      * @tc.steps: step3. delete k1 and then check data of k1 and k2;
      * @tc.expected: step3. can't find k1, but can find the value of k2 is v2.
@@ -127,10 +126,12 @@ HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll001, TestSize.Level1)
      * @tc.steps: step4. wait for some seconds and check the data of k1;
      * @tc.expected: step4. can't find k1.
      */
-    EXPECT_TRUE(DistributedTestTools::RepeatCheckAsyncResult([&kvDbName, &count, &keyS1]()->bool {
-        DistributedTestTools::GetRecordCntByKey(kvDbName.c_str(), QUERY_SQL, keyS1, g_kvOption, count);
-        return count == 0;
-    }, 5, 500)); // query 5 times every 500 ms.
+    EXPECT_TRUE(DistributedTestTools::RepeatCheckAsyncResult(
+        [&kvDbName, &count, &keyS1]() -> bool {
+            DistributedTestTools::GetRecordCntByKey(kvDbName.c_str(), QUERY_SQL, keyS1, g_kvOption, count);
+            return count == 0;
+        },
+        5, 500)); // query 5 times every 500 ms.
 }
 
 /*
@@ -172,10 +173,12 @@ HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll002, TestSize.Level1)
     std::string hashIdentifierRes = TransferStringToHashHexString(identifier);
     const std::string kvDbName = DIRECTOR + hashIdentifierRes + KVMULTIDB;
     int count = 0;
-    EXPECT_TRUE(DistributedTestTools::RepeatCheckAsyncResult([&kvDbName, &count, &keyS]()->bool {
-        DistributedTestTools::GetRecordCntByKey(kvDbName.c_str(), MULTI_KEY_QUERY_SQL, keyS, g_kvOption, count);
-        return count == 0;
-    }, 5, 500)); // query 5 times every 500 ms.
+    EXPECT_TRUE(DistributedTestTools::RepeatCheckAsyncResult(
+        [&kvDbName, &count, &keyS]() -> bool {
+            DistributedTestTools::GetRecordCntByKey(kvDbName.c_str(), MULTI_KEY_QUERY_SQL, keyS, g_kvOption, count);
+            return count == 0;
+        },
+        5, 500)); // query 5 times every 500 ms.
 }
 
 /*
@@ -216,16 +219,20 @@ HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll003, TestSize.Level1)
     keyS.push_back(KEY_1);
     keyS.push_back(KEY_2);
     int count = 0;
-    EXPECT_TRUE(DistributedTestTools::RepeatCheckAsyncResult([&kvDbName, &count, &keyS]()->bool {
-        DistributedTestTools::GetRecordCntByKey(kvDbName.c_str(), MULTI_KEY_QUERY_SQL, keyS, g_kvOption, count);
-        return count == 0;
-    }, 5, 500)); // query 5 times every 500 ms.
+    EXPECT_TRUE(DistributedTestTools::RepeatCheckAsyncResult(
+        [&kvDbName, &count, &keyS]() -> bool {
+            DistributedTestTools::GetRecordCntByKey(kvDbName.c_str(), MULTI_KEY_QUERY_SQL, keyS, g_kvOption, count);
+            return count == 0;
+        },
+        5, 500)); // query 5 times every 500 ms.
 
-    EncrypteAttribute attribute = {g_kvOption.isEncryptedDb, g_kvOption.passwd};
-    EXPECT_TRUE(DistributedTestTools::RepeatCheckAsyncResult([&kvDbName, &attribute, &count]()->bool {
-        DistributedTestTools::QuerySpecifiedData(kvDbName, SYNC_MULTI_VER_QUERY_SQL, attribute, count);
-        return count == ONE_RECORD;
-    }, 5, 500)); // query 5 times every 500 ms.
+    EncrypteAttribute attribute = { g_kvOption.isEncryptedDb, g_kvOption.passwd };
+    EXPECT_TRUE(DistributedTestTools::RepeatCheckAsyncResult(
+        [&kvDbName, &attribute, &count]() -> bool {
+            DistributedTestTools::QuerySpecifiedData(kvDbName, SYNC_MULTI_VER_QUERY_SQL, attribute, count);
+            return count == ONE_RECORD;
+        },
+        5, 500)); // query 5 times every 500 ms.
 }
 
 /*
@@ -244,7 +251,7 @@ HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll004, TestSize.Level2)
     EXPECT_EQ(g_kvBackupDelegate->Put(KEY_1, VALUE_1), OK);
     EXPECT_EQ(g_kvBackupDelegate->Put(KEY_1, VALUE_2), OK);
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapShot = DistributedTestTools::RegisterSnapObserver(g_kvBackupDelegate, &observer);
+    KvStoreSnapshotDelegate* snapShot = DistributedTestTools::RegisterSnapObserver(g_kvBackupDelegate, &observer);
     EXPECT_NE(snapShot, nullptr);
     /**
      * @tc.steps: step2. delete k1 and then check data of k1;
@@ -281,8 +288,8 @@ HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll004, TestSize.Level2)
  */
 HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll006, TestSize.Level2)
 {
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
     delegate2 = DistributedTestTools::GetDelegateSuccess(manager2, g_kvdbParameter2, g_kvOption);
     ASSERT_TRUE(manager2 != nullptr && delegate2 != nullptr);
     /**
@@ -301,12 +308,11 @@ HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll006, TestSize.Level2)
      */
     EXPECT_EQ(delegate2->Clear(), OK);
     std::this_thread::sleep_for(std::chrono::seconds(UNIQUE_SECOND));
-    std::string identifier = g_kvdbParameter2.userId + "-" + g_kvdbParameter2.appId +
-        "-" + g_kvdbParameter2.storeId;
+    std::string identifier = g_kvdbParameter2.userId + "-" + g_kvdbParameter2.appId + "-" + g_kvdbParameter2.storeId;
     std::string hashIdentifierRes = TransferStringToHashHexString(identifier);
     const std::string dbName = DIRECTOR + hashIdentifierRes + MULTIDB;
     int count = 0;
-    EncrypteAttribute attribute = {g_kvOption.isEncryptedDb, g_kvOption.passwd};
+    EncrypteAttribute attribute = { g_kvOption.isEncryptedDb, g_kvOption.passwd };
     EXPECT_TRUE(DistributedTestTools::QuerySpecifiedData(dbName, SYNC_VALUE_SLICE_QUERY_SQL, attribute, count));
     EXPECT_EQ(count, 0); // there are no ValueSlices in db.
 
@@ -326,8 +332,8 @@ HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll006, TestSize.Level2)
  */
 HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll007, TestSize.Level2)
 {
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
     delegate2 = DistributedTestTools::GetDelegateSuccess(manager2, g_kvdbParameter2, g_kvOption);
     ASSERT_TRUE(manager2 != nullptr && delegate2 != nullptr);
     /**
@@ -345,14 +351,13 @@ HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll007, TestSize.Level2)
      * @tc.steps: step2. delete k1 and verify the records of ValueSlice by sqlite interface.
      * @tc.expected: step1. count is not equal to 0.
      */
-    std::string identifier = g_kvdbParameter2.userId + "-" + g_kvdbParameter2.appId +
-        "-" + g_kvdbParameter2.storeId;
+    std::string identifier = g_kvdbParameter2.userId + "-" + g_kvdbParameter2.appId + "-" + g_kvdbParameter2.storeId;
     std::string hashIdentifierRes = TransferStringToHashHexString(identifier);
     const std::string dbName = DIRECTOR + hashIdentifierRes + MULTIDB;
     EXPECT_EQ(delegate2->Delete(entries[INDEX_ZEROTH].key), OK);
     std::this_thread::sleep_for(std::chrono::seconds(UNIQUE_SECOND));
     int count = 0;
-    EncrypteAttribute attribute = {g_kvOption.isEncryptedDb, g_kvOption.passwd};
+    EncrypteAttribute attribute = { g_kvOption.isEncryptedDb, g_kvOption.passwd };
     EXPECT_TRUE(DistributedTestTools::QuerySpecifiedData(dbName, SYNC_VALUE_SLICE_QUERY_SQL, attribute, count));
     EXPECT_EQ(count, 0); // there are some ValueSlices in db.
     /**
@@ -372,5 +377,5 @@ HWTEST_F(DistributeddbKvRealdelTest, KvDeleteAll007, TestSize.Level2)
     manager2 = nullptr;
 }
 #endif
-}
+} // namespace DistributeddbKvRealdel
 #endif // OMIT_MULTI_VER

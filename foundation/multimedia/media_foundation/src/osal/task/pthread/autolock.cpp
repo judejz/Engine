@@ -40,7 +40,6 @@ AutoLock::AutoLock(AutoLock&& other) noexcept
     *this = std::move(other);
 }
 
-
 AutoLock& AutoLock::operator=(AutoLock&& other) noexcept
 {
     if (this != &other) {

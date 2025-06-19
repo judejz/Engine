@@ -25,19 +25,13 @@ public:
     ~KvStoreObserver() override {}
 
     // Data change callback
-    virtual void OnChange(const KvStoreChangedData &data) = 0;
+    virtual void OnChange(const KvStoreChangedData& data) = 0;
 
-    void OnChange(const StoreChangedData &data) override
-    {
-    }
+    void OnChange(const StoreChangedData& data) override {}
 
-    void OnChange(Origin origin, const std::string &originalId, ChangedData &&data) override
-    {
-    }
+    void OnChange(Origin origin, const std::string& originalId, ChangedData&& data) override {}
 
-    void OnChange(StoreChangedInfo &&data) override
-    {
-    }
+    void OnChange(StoreChangedInfo&& data) override {}
 };
 } // namespace DistributedDB
 

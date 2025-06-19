@@ -24,13 +24,13 @@ using namespace OHOS::Media;
 using namespace OHOS::Media::Plugins;
 using namespace Ffmpeg;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegAmrnbDecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegAmrnbDecoderPlugin" };
 constexpr int32_t MIN_CHANNELS = 1;
 constexpr int32_t MAX_CHANNELS = 1;
 constexpr int32_t SUPPORT_SAMPLE_RATE = 1;
 constexpr int32_t MIN_OUTBUF_SIZE = 1280;
 constexpr int32_t INPUT_BUFFER_SIZE_DEFAULT = 150;
-constexpr int32_t SAMPLE_RATE_PICK[SUPPORT_SAMPLE_RATE] = {8000};
+constexpr int32_t SAMPLE_RATE_PICK[SUPPORT_SAMPLE_RATE] = { 8000 };
 } // namespace
 
 namespace OHOS {
@@ -39,8 +39,7 @@ namespace Plugins {
 namespace Ffmpeg {
 FFmpegAmrnbDecoderPlugin::FFmpegAmrnbDecoderPlugin(const std::string& name)
     : CodecPlugin(name), channels(0), sampleRate(0), basePlugin(std::make_unique<FfmpegBaseDecoder>())
-{
-}
+{}
 
 FFmpegAmrnbDecoderPlugin::~FFmpegAmrnbDecoderPlugin()
 {
@@ -75,7 +74,7 @@ Status FFmpegAmrnbDecoderPlugin::Stop()
     return Status::OK;
 }
 
-Status FFmpegAmrnbDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &parameter)
+Status FFmpegAmrnbDecoderPlugin::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     Status ret = basePlugin->AllocateContext("amrnb");
     Status checkresult = CheckInit(parameter);
@@ -97,7 +96,7 @@ Status FFmpegAmrnbDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &param
     return basePlugin->OpenContext();
 }
 
-Status FFmpegAmrnbDecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
+Status FFmpegAmrnbDecoderPlugin::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     auto format = basePlugin->GetFormat();
     format->SetData(Tag::MIME_TYPE, MediaAVCodec::AVCodecMimeType::MEDIA_MIMETYPE_AUDIO_AMRNB);
@@ -105,22 +104,22 @@ Status FFmpegAmrnbDecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
     return Status::OK;
 }
 
-Status FFmpegAmrnbDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status FFmpegAmrnbDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-Status FFmpegAmrnbDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer)
+Status FFmpegAmrnbDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     return basePlugin->ProcessReceiveData(outputBuffer);
 }
 
-Status FFmpegAmrnbDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers)
+Status FFmpegAmrnbDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers)
 {
     return Status::OK;
 }
 
-Status FFmpegAmrnbDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers)
+Status FFmpegAmrnbDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers)
 {
     return Status::OK;
 }
@@ -135,7 +134,7 @@ Status FFmpegAmrnbDecoderPlugin::Release()
     return basePlugin->Release();
 }
 
-Status FFmpegAmrnbDecoderPlugin::CheckInit(const std::shared_ptr<Meta> &format)
+Status FFmpegAmrnbDecoderPlugin::CheckInit(const std::shared_ptr<Meta>& format)
 {
     format->GetData(Tag::AUDIO_CHANNEL_COUNT, channels);
     format->GetData(Tag::AUDIO_SAMPLE_RATE, sampleRate);

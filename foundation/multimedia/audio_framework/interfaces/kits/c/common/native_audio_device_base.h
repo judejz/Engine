@@ -246,7 +246,7 @@ typedef struct OH_AudioDeviceDescriptorArray {
     /**
      * @brief Audio device descriptor array.
      */
-    OH_AudioDeviceDescriptor **descriptors;
+    OH_AudioDeviceDescriptor** descriptors;
 } OH_AudioDeviceDescriptorArray;
 
 /**
@@ -258,8 +258,8 @@ typedef struct OH_AudioDeviceDescriptorArray {
  * @return {@link #AUDIOCOMMON_RESULT_SUCCESS} or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceRole(OH_AudioDeviceDescriptor *audioDeviceDescriptor,
-    OH_AudioDevice_Role *deviceRole);
+OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceRole(
+    OH_AudioDeviceDescriptor* audioDeviceDescriptor, OH_AudioDevice_Role* deviceRole);
 
 /**
  * @brief Query the device type of the target audio device descriptor.
@@ -271,8 +271,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceRole(OH_AudioDeviceDescr
  * @return {@link #AUDIOCOMMON_RESULT_SUCCESS} or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceType(OH_AudioDeviceDescriptor *audioDeviceDescriptor,
-    OH_AudioDevice_Type *deviceType);
+OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceType(
+    OH_AudioDeviceDescriptor* audioDeviceDescriptor, OH_AudioDevice_Type* deviceType);
 
 /**
  * @brief Query the device id of the target audio device descriptor.
@@ -283,8 +283,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceType(OH_AudioDeviceDescr
  * @return {@link #AUDIODEVICE_SUCCESS} or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceId(OH_AudioDeviceDescriptor *audioDeviceDescriptor,
-    uint32_t *id);
+OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceId(
+    OH_AudioDeviceDescriptor* audioDeviceDescriptor, uint32_t* id);
 
 /**
  * @brief Query the device name of the target audio device descriptor.
@@ -298,8 +298,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceId(OH_AudioDeviceDescrip
  * @return {@link #AUDIOCOMMON_RESULT_SUCCESS} or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceName(OH_AudioDeviceDescriptor *audioDeviceDescriptor,
-    char **name);
+OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceName(
+    OH_AudioDeviceDescriptor* audioDeviceDescriptor, char** name);
 
 /**
  * @brief Query the device address of the target audio device descriptor.
@@ -313,8 +313,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceName(OH_AudioDeviceDescr
  * @return {@link #AUDIOCOMMON_RESULT_SUCCESS} or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceAddress(OH_AudioDeviceDescriptor *audioDeviceDescriptor,
-    char **address);
+OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceAddress(
+    OH_AudioDeviceDescriptor* audioDeviceDescriptor, char** address);
 
 /**
  * @brief Query the sample rate array of the target audio device descriptor.
@@ -329,8 +329,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceAddress(OH_AudioDeviceDe
  * @return {@link #AUDIOCOMMON_RESULT_SUCCESS} or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceSampleRates(OH_AudioDeviceDescriptor *audioDeviceDescriptor,
-    uint32_t **sampleRates, uint32_t *size);
+OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceSampleRates(
+    OH_AudioDeviceDescriptor* audioDeviceDescriptor, uint32_t** sampleRates, uint32_t* size);
 
 /**
  * @brief Query the device channel count array of the target audio device descriptor.
@@ -345,8 +345,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceSampleRates(OH_AudioDevi
  * @return {@link #AUDIOCOMMON_RESULT_SUCCESS} or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceChannelCounts(OH_AudioDeviceDescriptor *audioDeviceDescriptor,
-    uint32_t **channelCounts, uint32_t *size);
+OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceChannelCounts(
+    OH_AudioDeviceDescriptor* audioDeviceDescriptor, uint32_t** channelCounts, uint32_t* size);
 
 /**
  * @brief Query the display name of the target audio device descriptor.
@@ -360,8 +360,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceChannelCounts(OH_AudioDe
  * @return {@link #AUDIOCOMMON_RESULT_SUCCESS} or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceDisplayName(OH_AudioDeviceDescriptor *audioDeviceDescriptor,
-    char **displayName);
+OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceDisplayName(
+    OH_AudioDeviceDescriptor* audioDeviceDescriptor, char** displayName);
 
 /**
  * @brief Query the encoding type array of the target audio device descriptor.
@@ -376,8 +376,8 @@ OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceDisplayName(OH_AudioDevi
  * @return {@link #AUDIOCOMMON_RESULT_SUCCESS} or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM}.
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceEncodingTypes(OH_AudioDeviceDescriptor *audioDeviceDescriptor,
-    OH_AudioStream_EncodingType **encodingTypes, uint32_t *size);
+OH_AudioCommon_Result OH_AudioDeviceDescriptor_GetDeviceEncodingTypes(
+    OH_AudioDeviceDescriptor* audioDeviceDescriptor, OH_AudioStream_EncodingType** encodingTypes, uint32_t* size);
 #ifdef __cplusplus
 }
 #endif

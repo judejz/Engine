@@ -45,15 +45,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_mix_01, TestSize.Level2
     SetRecorderInfo("screen_capture_save_file_mix_01.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
@@ -78,15 +74,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_mix_02, TestSize.Level2
     SetRecorderInfo("screen_capture_save_file_mix_02.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
@@ -111,15 +103,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_mix_03, TestSize.Level2
     SetRecorderInfo("screen_capture_save_file_mix_03.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 48000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 48000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
@@ -144,15 +132,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_mix_04, TestSize.Level2
     SetRecorderInfo("screen_capture_save_file_mix_04.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 48000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 48000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
@@ -165,11 +149,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_mix_04, TestSize.Level2
 }
 
 /**
-* @tc.name: screen_capture_report_user_choice_01
-* @tc.desc: do screencapture
-* @tc.type: FUNC
-* @tc.require:
-*/
+ * @tc.name: screen_capture_report_user_choice_01
+ * @tc.desc: do screencapture
+ * @tc.type: FUNC
+ * @tc.require:
+ */
 HWTEST_F(ScreenCaptureUnitTest, screen_capture_report_user_choice_01, TestSize.Level2)
 {
     MEDIA_LOGI("ScreenCaptureUnitTest screen_capture_report_user_choice_01 before");
@@ -194,9 +178,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_specified_window_file_01, TestSiz
     SetRecorderInfo("screen_capture_specified_window_file_01.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.captureMode = CaptureMode::CAPTURE_SPECIFIED_WINDOW;
@@ -236,9 +218,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_specified_window_file_02, TestSiz
     SetRecorderInfo("screen_capture_specified_window_file_02.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.captureMode = CaptureMode::CAPTURE_SPECIFIED_WINDOW;
@@ -252,7 +232,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_specified_window_file_02, TestSiz
         MEDIA_LOGI("screen_capture_specified_window_file_02 missionId : %{public}d", info.id);
     }
     if (missionInfos.size() > 0) {
-        config_.videoInfo.videoCapInfo.taskIDs.push_back(missionInfos[(missionInfos.size()-1)/2].id);
+        config_.videoInfo.videoCapInfo.taskIDs.push_back(missionInfos[(missionInfos.size() - 1) / 2].id);
     } else {
         MEDIA_LOGE("screen_capture_specified_window_file_02 GetMissionInfos failed");
     }
@@ -278,9 +258,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_specified_window_file_03, TestSiz
     SetRecorderInfo("screen_capture_specified_window_file_03.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.captureMode = CaptureMode::CAPTURE_SPECIFIED_WINDOW;
@@ -294,7 +272,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_specified_window_file_03, TestSiz
         MEDIA_LOGI("screen_capture_specified_window_file_03 missionId : %{public}d", info.id);
     }
     if (missionInfos.size() > 0) {
-        config_.videoInfo.videoCapInfo.taskIDs.push_back(missionInfos[missionInfos.size()-1].id);
+        config_.videoInfo.videoCapInfo.taskIDs.push_back(missionInfos[missionInfos.size() - 1].id);
     } else {
         MEDIA_LOGE("screen_capture_specified_window_file_03 GetMissionInfos failed");
     }
@@ -320,9 +298,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_specified_window_file_04, TestSiz
     SetRecorderInfo("screen_capture_specified_window_file_04.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.captureMode = CaptureMode::CAPTURE_SPECIFIED_WINDOW;
@@ -451,9 +427,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_01, TestSize.Level2)
     SetRecorderInfo("screen_capture_get_screen_capture_01.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
@@ -478,23 +452,17 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_02, TestSize.Level2)
     SetRecorderInfo("screen_capture_get_screen_capture_02.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     AudioCaptureInfo micCapInfoInvalidChannels = {
-        .audioSampleRate = 16000,
-        .audioChannels = 0,
-        .audioSource = AudioCaptureSourceType::MIC
+        .audioSampleRate = 16000, .audioChannels = 0, .audioSource = AudioCaptureSourceType::MIC
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.audioInfo.micCapInfo = micCapInfoInvalidChannels;
     EXPECT_NE(MSERR_OK, screenCapture_->Init(config_));
 
     AudioCaptureInfo micCapInfoInvalidSampleRate = {
-        .audioSampleRate = 0,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::MIC
+        .audioSampleRate = 0, .audioChannels = 2, .audioSource = AudioCaptureSourceType::MIC
     };
     SetRecorderInfo("screen_capture_get_screen_capture_02.mp4", recorderInfo);
     config_.recorderInfo = recorderInfo;
@@ -502,9 +470,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_02, TestSize.Level2)
     EXPECT_NE(MSERR_OK, screenCapture_->Init(config_));
 
     AudioCaptureInfo micCapInfoIgnored = {
-        .audioSampleRate = 0,
-        .audioChannels = 0,
-        .audioSource = AudioCaptureSourceType::MIC
+        .audioSampleRate = 0, .audioChannels = 0, .audioSource = AudioCaptureSourceType::MIC
     };
     SetRecorderInfo("screen_capture_get_screen_capture_02.mp4", recorderInfo);
     config_.recorderInfo = recorderInfo;
@@ -530,15 +496,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_03, TestSize.Level2)
     SetRecorderInfo("screen_capture_get_screen_capture_03.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::MIC
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::MIC
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
@@ -563,9 +525,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_04, TestSize.Level2)
     SetRecorderInfo("screen_capture_get_screen_capture_04.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
@@ -650,9 +610,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_Rotation_01, TestSize.L
     SetRecorderInfo("screen_capture_get_screen_capture_Rotation_01.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-            .audioSampleRate = 16000,
-            .audioChannels = 2,
-            .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.videoInfo.videoCapInfo.videoFrameWidth = 2720;
@@ -688,9 +646,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_Rotation_02, TestSize.L
     SetRecorderInfo("screen_capture_get_screen_capture_Rotation_02.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-            .audioSampleRate = 16000,
-            .audioChannels = 2,
-            .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.videoInfo.videoCapInfo.videoFrameWidth = 2720;
@@ -720,9 +676,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_Rotation_03, TestSize.L
     SetRecorderInfo("screen_capture_get_screen_capture_Rotation_03.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-            .audioSampleRate = 16000,
-            .audioChannels = 2,
-            .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.videoInfo.videoCapInfo.videoFrameWidth = 2720;
@@ -752,9 +706,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_specified_screen_file_01, TestSiz
     SetRecorderInfo("screen_capture_specified_screen_file_01.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.captureMode = CaptureMode::CAPTURE_SPECIFIED_SCREEN;
@@ -794,9 +746,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_specified_screen_file_02, TestSiz
     SetRecorderInfo("screen_capture_specified_screen_file_02.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 48000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.captureMode = CaptureMode::CAPTURE_SPECIFIED_SCREEN;
@@ -838,15 +788,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_specified_screen_file_03, TestSiz
     SetRecorderInfo("screen_capture_specified_screen_file_03.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::MIC
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::MIC
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.captureMode = CaptureMode::CAPTURE_SPECIFIED_SCREEN;
@@ -928,9 +874,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_check_param_01, TestSize.Level2)
     SetRecorderInfo("screen_capture_check_param_01.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfoRateSmall = {
-        .audioSampleRate = 0,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::MIC
+        .audioSampleRate = 0, .audioChannels = 2, .audioSource = AudioCaptureSourceType::MIC
     };
     config_.audioInfo.micCapInfo = micCapInfoRateSmall;
     EXPECT_NE(MSERR_OK, screenCapture_->Init(config_));
@@ -978,15 +922,10 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_check_param_02, TestSize.Level2)
     SetRecorderInfo("screen_capture_check_param_02.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::MIC
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::MIC
     };
     config_.audioInfo.micCapInfo = micCapInfo;
-    AudioEncInfo audioEncInfoBitSmall = {
-        .audioBitrate = 0,
-        .audioCodecformat = AudioCodecFormat::AAC_LC
-    };
+    AudioEncInfo audioEncInfoBitSmall = { .audioBitrate = 0, .audioCodecformat = AudioCodecFormat::AAC_LC };
     config_.audioInfo.audioEncInfo = audioEncInfoBitSmall;
     EXPECT_NE(MSERR_OK, screenCapture_->Init(config_));
 
@@ -1017,15 +956,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_check_param_03, TestSize.Level2)
     SetRecorderInfo("screen_capture_check_param_03.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::MIC
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::MIC
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     VideoCaptureInfo videoCapInfoWidthSmall = {
-        .videoFrameWidth = 0,
-        .videoFrameHeight = 1080,
-        .videoSource = VideoSourceType::VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 0, .videoFrameHeight = 1080, .videoSource = VideoSourceType::VIDEO_SOURCE_SURFACE_RGBA
     };
     config_.videoInfo.videoCapInfo = videoCapInfoWidthSmall;
     EXPECT_NE(MSERR_OK, screenCapture_->Init(config_));
@@ -1058,15 +993,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_check_param_04, TestSize.Level2)
     SetRecorderInfo("screen_capture_check_param_04.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::MIC
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::MIC
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     VideoEncInfo videoEncInfoBitSmall = {
-        .videoCodec = VideoCodecFormat::MPEG4,
-        .videoBitrate = 0,
-        .videoFrameRate = 30
+        .videoCodec = VideoCodecFormat::MPEG4, .videoBitrate = 0, .videoFrameRate = 30
     };
     config_.videoInfo.videoEncInfo = videoEncInfoBitSmall;
     EXPECT_NE(MSERR_OK, screenCapture_->Init(config_));
@@ -1109,9 +1040,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_check_param_05, TestSize.Level2)
     SetRecorderInfo("screen_capture_check_param_05.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.dataType = DataType::ENCODED_STREAM;
@@ -1145,9 +1074,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_check_param_06, TestSize.Level2)
     recorderInfo.fileFormat = "avi"; // native default m4a, capi avi
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     screenCapture_->Init(config_); // not check
@@ -1169,14 +1096,10 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_check_param_07, TestSize.Level2)
     SetRecorderInfo("screen_capture_check_param_07.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::MIC
+        .audioSampleRate = 48000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::MIC
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.audioInfo.micCapInfo = micCapInfo;
@@ -1624,8 +1547,8 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_from_display, TestSize.Level0)
     sptr<Display> display = DisplayManager::GetInstance().GetDefaultDisplaySync();
     ASSERT_NE(display, nullptr);
     cout << "get displayinfo: " << endl;
-    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight() << "; density: " <<
-        display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
+    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight()
+         << "; density: " << display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
 
     config_.videoInfo.videoCapInfo.videoFrameWidth = display->GetWidth();
     config_.videoInfo.videoCapInfo.videoFrameHeight = display->GetHeight();
@@ -1669,8 +1592,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_buffertest_0001, TestSize.Level2)
         sptr<OHOS::SurfaceBuffer> surfacebuffer = screenCapture_->AcquireVideoBuffer(fence, timestamp, damage);
         if (surfacebuffer != nullptr) {
             int32_t length = surfacebuffer->GetSize();
-            cout << "index video:" << index_video_frame++ << "; AcquireVideoBuffer, videoBufferLen:" <<
-                surfacebuffer->GetSize() << ", timestamp:" << timestamp << ", size:"<< length << endl;
+            cout << "index video:" << index_video_frame++
+                 << "; AcquireVideoBuffer, videoBufferLen:" << surfacebuffer->GetSize() << ", timestamp:" << timestamp
+                 << ", size:" << length << endl;
         } else {
             cout << "AcquireVideoBuffer failed" << endl;
         }
@@ -1710,8 +1634,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_buffertest_0002, TestSize.Level2)
         sptr<OHOS::SurfaceBuffer> surfacebuffer = screenCapture_->AcquireVideoBuffer(fence, timestamp, damage);
         if (surfacebuffer != nullptr) {
             int32_t length = surfacebuffer->GetSize();
-            cout << "index video:" << index_video_frame++ << "; AcquireVideoBuffer, videoBufferLen:" <<
-                surfacebuffer->GetSize() << ", timestamp:" << timestamp << ", size:"<< length << endl;
+            cout << "index video:" << index_video_frame++
+                 << "; AcquireVideoBuffer, videoBufferLen:" << surfacebuffer->GetSize() << ", timestamp:" << timestamp
+                 << ", size:" << length << endl;
             screenCapture_->ReleaseVideoBuffer();
         } else {
             cout << "AcquireVideoBuffer failed" << endl;
@@ -2127,9 +2052,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_resize, TestSize.Level2
     SetRecorderInfo("screen_capture_save_file_resize.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     bool isMicrophone = false;
@@ -2161,12 +2084,10 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_skip_privacy, TestSize.
     SetRecorderInfo("screen_capture_save_file_skip_privacy.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo innerCapInfo = {
-            .audioSampleRate = 16000,
-            .audioChannels = 2,
-            .audioSource = AudioCaptureSourceType::APP_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::APP_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
-    vector<int> windowIds = {-1, 2, 5};
+    vector<int> windowIds = { -1, 2, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->SkipPrivacyMode(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
     EXPECT_EQ(MSERR_OK, screenCapture_->SkipPrivacyMode(&windowIds[0], static_cast<int32_t>(windowIds.size())));
@@ -2200,7 +2121,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_skip_privacy_01, TestSi
     vFlag = 1;
     screenCaptureCb_ = std::make_shared<ScreenCaptureUnitTestCallback>(screenCapture_, aFile, vFile, aFlag, vFlag);
     ASSERT_NE(nullptr, screenCaptureCb_);
-    vector<int> windowIds = {-1, 2, 5};
+    vector<int> windowIds = { -1, 2, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->SkipPrivacyMode(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
@@ -2212,7 +2133,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_save_file_skip_privacy_01, TestSi
 #else
     EXPECT_NE(MSERR_OK, screenCapture_->SkipPrivacyMode(&windowIds[0], static_cast<int32_t>(windowIds.size())));
 #endif
-    windowIds = {-1, 2, 7};
+    windowIds = { -1, 2, 7 };
     sleep(RECORDER_TIME);
 #ifdef SUPPORT_SCREEN_CAPTURE_WINDOW_NOTIFICATION
     EXPECT_EQ(MSERR_OK, screenCapture_->SkipPrivacyMode(&windowIds[0], static_cast<int32_t>(windowIds.size())));
@@ -2241,7 +2162,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_with_surface_skip_privacy_01, Tes
     config_.videoInfo.videoCapInfo.videoSource = VIDEO_SOURCE_SURFACE_RGBA;
     bool isMicrophone = false;
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
-    vector<int> windowIds = {-1, 2, 5};
+    vector<int> windowIds = { -1, 2, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->SkipPrivacyMode(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
     EXPECT_EQ(MSERR_OK, screenCapture_->SkipPrivacyMode(&windowIds[0], static_cast<int32_t>(windowIds.size())));
@@ -2259,7 +2180,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_with_surface_skip_privacy_01, Tes
     EXPECT_NE(MSERR_OK, screenCapture_->SkipPrivacyMode(&windowIds[0], static_cast<int32_t>(windowIds.size())));
 #endif
     sleep(RECORDER_TIME);
-    windowIds = {-1, 2, 6};
+    windowIds = { -1, 2, 6 };
 #ifdef SUPPORT_SCREEN_CAPTURE_WINDOW_NOTIFICATION
     EXPECT_EQ(MSERR_OK, screenCapture_->SkipPrivacyMode(&windowIds[0], static_cast<int32_t>(windowIds.size())));
 #else

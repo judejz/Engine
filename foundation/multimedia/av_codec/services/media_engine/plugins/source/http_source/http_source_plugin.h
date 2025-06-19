@@ -27,7 +27,7 @@ namespace Plugins {
 namespace HttpPlugin {
 class HttpSourcePlugin : public SourcePlugin {
 public:
-    explicit HttpSourcePlugin(const std::string &name) noexcept;
+    explicit HttpSourcePlugin(const std::string& name) noexcept;
     ~HttpSourcePlugin() override;
     Status Init() override;
     Status Deinit() override;
@@ -37,8 +37,8 @@ public:
     Status Stop() override;
     Status Pause() override;
     Status Resume() override;
-    Status GetParameter(std::shared_ptr<Meta> &meta) override;
-    Status SetParameter(const std::shared_ptr<Meta> &meta) override;
+    Status GetParameter(std::shared_ptr<Meta>& meta) override;
+    Status SetParameter(const std::shared_ptr<Meta>& meta) override;
     Status SetCallback(Callback* cb) override;
     Status SetSource(std::shared_ptr<MediaSource> source) override;
     Status Read(std::shared_ptr<Buffer>& buffer, uint64_t offset, size_t expectedLen) override;
@@ -67,18 +67,18 @@ private:
 
     uint32_t bufferSize_;
     uint32_t waterline_;
-    uint32_t seekErrorCount_{0};
+    uint32_t seekErrorCount_ { 0 };
     Callback* callback_ {};
     std::shared_ptr<MediaDownloader> downloader_;
     Mutex mutex_ {};
-    bool delayReady {true};
+    bool delayReady { true };
     std::string uri_ {};
     std::map<std::string, std::string> httpHeader_ {};
     std::string mimeType_ {};
-    std::atomic<bool> isInterruptNeeded_{false};
+    std::atomic<bool> isInterruptNeeded_ { false };
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif

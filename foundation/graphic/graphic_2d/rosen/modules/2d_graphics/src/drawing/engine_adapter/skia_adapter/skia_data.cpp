@@ -128,6 +128,6 @@ std::shared_ptr<Data> SkiaData::Serialize() const
     return nullptr;
 #endif
 }
-} // Drawing
-} // Rosen
-} // OHOS
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS

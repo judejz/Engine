@@ -29,23 +29,23 @@ ACE_EXPORT extern const std::u16string DEFAULT_U16STR;
 ACE_EXPORT extern const std::u32string DEFAULT_U32STR;
 ACE_EXPORT extern const std::wstring DEFAULT_WSTR;
 
-uint32_t DecodeUTF16(uint16_t const *utf16, size_t len, size_t *index);
+uint32_t DecodeUTF16(uint16_t const* utf16, size_t len, size_t* index);
 
 size_t EncodeUTF8(uint32_t codepoint, uint8_t* utf8, size_t len, size_t index);
 
-size_t Utf16ToUtf8Size(const uint16_t *utf16, uint32_t length);
+size_t Utf16ToUtf8Size(const uint16_t* utf16, uint32_t length);
 
-size_t ConvertRegionUtf16ToUtf8(const uint16_t *utf16In, uint8_t *utf8Out, size_t utf16Len,
-    size_t utf8Len, size_t start);
+size_t ConvertRegionUtf16ToUtf8(
+    const uint16_t* utf16In, uint8_t* utf8Out, size_t utf16Len, size_t utf8Len, size_t start);
 
-size_t DebuggerConvertRegionUtf16ToUtf8(const uint16_t *utf16In, uint8_t *utf8Out, size_t utf16Len, size_t utf8Len,
-    size_t start);
+size_t DebuggerConvertRegionUtf16ToUtf8(
+    const uint16_t* utf16In, uint8_t* utf8Out, size_t utf16Len, size_t utf8Len, size_t start);
 
-uint32_t HandleAndDecodeInvalidUTF16(uint16_t const *utf16, size_t len, size_t *index);
+uint32_t HandleAndDecodeInvalidUTF16(uint16_t const* utf16, size_t len, size_t* index);
 
-size_t Utf8ToUtf16Size(const uint8_t *utf8, size_t utf8Len);
+size_t Utf8ToUtf16Size(const uint8_t* utf8, size_t utf8Len);
 
-size_t ConvertRegionUtf8ToUtf16(const uint8_t *utf8In, uint16_t *utf16Out, size_t utf8Len, size_t utf16Len);
+size_t ConvertRegionUtf8ToUtf16(const uint8_t* utf8In, uint16_t* utf16Out, size_t utf8Len, size_t utf16Len);
 
 std::u16string ACE_FORCE_EXPORT Str8ToStr16(const std::string& str);
 
@@ -63,6 +63,6 @@ void HandleInvalidUTF16(uint16_t* utf16In, size_t utf16Len, size_t start);
 
 bool IsIndexInPairedSurrogates(int32_t index, const std::u16string& utf16);
 
-}  // namespace OHOS::Ace::UtfUtils
+} // namespace OHOS::Ace::UtfUtils
 
-#endif  // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_UTF_HELPER_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_UTF_HELPER_H

@@ -71,7 +71,7 @@ public:
     bool HasShadow() const;
 
     SkColor color = SK_ColorBLACK;
-    SkPoint offset{0, 0};
+    SkPoint offset { 0, 0 };
     double blurSigma = 0.0;
 };
 
@@ -82,22 +82,16 @@ struct RectStyle {
     SkScalar rightBottomRadius = 0.0f;
     SkScalar leftBottomRadius = 0.0f;
 
-    bool operator ==(const RectStyle& rhs) const
+    bool operator==(const RectStyle& rhs) const
     {
-        return color == rhs.color &&
-            leftTopRadius == rhs.leftTopRadius &&
-            rightTopRadius == rhs.rightTopRadius &&
-            rightBottomRadius == rhs.rightBottomRadius &&
-            leftBottomRadius == rhs.leftBottomRadius;
+        return color == rhs.color && leftTopRadius == rhs.leftTopRadius && rightTopRadius == rhs.rightTopRadius &&
+               rightBottomRadius == rhs.rightBottomRadius && leftBottomRadius == rhs.leftBottomRadius;
     }
 
-    bool operator !=(const RectStyle& rhs) const
+    bool operator!=(const RectStyle& rhs) const
     {
-        return color != rhs.color ||
-            leftTopRadius != rhs.leftTopRadius ||
-            rightTopRadius != rhs.rightTopRadius ||
-            rightBottomRadius != rhs.rightBottomRadius ||
-            leftBottomRadius != rhs.leftBottomRadius;
+        return color != rhs.color || leftTopRadius != rhs.leftTopRadius || rightTopRadius != rhs.rightTopRadius ||
+               rightBottomRadius != rhs.rightBottomRadius || leftBottomRadius != rhs.leftBottomRadius;
     }
 };
 
@@ -129,7 +123,7 @@ public:
     double height = 1.0;
     bool heightOverride = false;
     std::string locale;
-    RectStyle backgroundRect = {0, 0.0f, 0.0f, 0.0f, 0.0f};
+    RectStyle backgroundRect = { 0, 0.0f, 0.0f, 0.0f, 0.0f };
     int styleId = 0;
 
     std::optional<PaintRecord> background;

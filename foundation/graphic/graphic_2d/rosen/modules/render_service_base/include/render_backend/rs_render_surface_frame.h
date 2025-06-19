@@ -121,6 +121,6 @@ typedef struct RSRenderSurfaceFrame {
     std::shared_ptr<VulkanState> vulkanState;
 #endif
 } RSRenderSurfaceFrame;
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

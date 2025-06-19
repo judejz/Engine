@@ -105,8 +105,8 @@ RefPtr<FrameNode> CalendarDialogView::Show(const DialogProperties& dialogPropert
     return dialogNode;
 }
 
-void CalendarDialogView::CreateChildNode(const RefPtr<FrameNode>& contentColumn,
-    const RefPtr<FrameNode>& dialogNode, const DialogProperties& dialogProperties)
+void CalendarDialogView::CreateChildNode(const RefPtr<FrameNode>& contentColumn, const RefPtr<FrameNode>& dialogNode,
+    const DialogProperties& dialogProperties)
 {
     auto layoutProperty = contentColumn->GetLayoutProperty();
     CHECK_NULL_VOID(layoutProperty);
@@ -133,8 +133,7 @@ void CalendarDialogView::CreateChildNode(const RefPtr<FrameNode>& contentColumn,
     UpdateBackgroundStyle(renderContext, dialogProperties);
 }
 
-void CalendarDialogView::OperationsToPattern(
-    const RefPtr<FrameNode>& frameNode, const CalendarSettingData& settingData,
+void CalendarDialogView::OperationsToPattern(const RefPtr<FrameNode>& frameNode, const CalendarSettingData& settingData,
     const DialogProperties& dialogProperties, const std::vector<ButtonInfo>& buttonInfos)
 {
     auto pattern = frameNode->GetPattern<CalendarDialogPattern>();
@@ -413,8 +412,8 @@ RefPtr<FrameNode> CalendarDialogView::CreateCalendarSwiperNode()
     return swiperNode;
 }
 
-RefPtr<FrameNode> CalendarDialogView::CreateCalendarMonthNode(int32_t calendarNodeId,
-    const CalendarSettingData& settingData, const DialogEvent& changeEvent)
+RefPtr<FrameNode> CalendarDialogView::CreateCalendarMonthNode(
+    int32_t calendarNodeId, const CalendarSettingData& settingData, const DialogEvent& changeEvent)
 {
     auto monthFrameNode = FrameNode::GetOrCreateFrameNode(V2::CALENDAR_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<CalendarMonthPattern>(); });
@@ -438,8 +437,7 @@ RefPtr<FrameNode> CalendarDialogView::CreateCalendarMonthNode(int32_t calendarNo
     CHECK_NULL_RETURN(pipelineContext, nullptr);
     RefPtr<CalendarTheme> theme = pipelineContext->GetTheme<CalendarTheme>();
     CHECK_NULL_RETURN(theme, nullptr);
-    monthLayoutProperty->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(1, DimensionUnit::PERCENT),
+    monthLayoutProperty->UpdateUserDefinedIdealSize(CalcSize(CalcLength(1, DimensionUnit::PERCENT),
         CalcLength(theme->GetCalendarContainerHeight() + CALENDAR_DISTANCE_ADJUST_FOCUSED_EVENT)));
     return monthFrameNode;
 }
@@ -499,7 +497,7 @@ RefPtr<FrameNode> CalendarDialogView::CreateButtonNode(bool isConfirm, const std
     CHECK_NULL_RETURN(textLayoutProperty, nullptr);
     textLayoutProperty->UpdateContent(
         Localization::GetInstance()->GetEntryLetters(isConfirm ? "common.ok" : "common.cancel"));
-    
+
     auto fontSizeScale = pipeline->GetFontScale();
     auto fontSize = pickerTheme->GetOptionStyle(false, false).GetFontSize();
     if (fontSizeScale < calendarTheme->GetCalendarPickerLargeScale() || CheckOrientationChange()) {
@@ -559,7 +557,7 @@ void CalendarDialogView::UpdateButtonLayoutProperty(const RefPtr<FrameNode>& but
     } else {
         width = CalcLength(pickerTheme->GetButtonWidth());
     }
-    
+
     auto fontSizeScale = pipeline->GetFontScale();
     if (fontSizeScale >= calendarTheme->GetCalendarPickerLargerScale() &&
         (!(GetPreviousOrientation() == SystemProperties::GetDeviceOrientation())
@@ -720,9 +718,8 @@ RefPtr<FrameNode> CalendarDialogView::CreateDividerNode()
     return dividerNode;
 }
 
-RefPtr<FrameNode> CalendarDialogView::CreateOptionsNode(
-    const RefPtr<FrameNode>& dialogNode, const RefPtr<FrameNode>& dateNode,
-    const std::map<std::string, NG::DialogEvent>& dialogEvent,
+RefPtr<FrameNode> CalendarDialogView::CreateOptionsNode(const RefPtr<FrameNode>& dialogNode,
+    const RefPtr<FrameNode>& dateNode, const std::map<std::string, NG::DialogEvent>& dialogEvent,
     const std::map<std::string, NG::DialogGestureEvent>& dialogCancelEvent, const std::vector<ButtonInfo>& buttonInfos)
 {
     auto contentRow = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
@@ -747,7 +744,7 @@ RefPtr<FrameNode> CalendarDialogView::CreateOptionsNode(
     UpdateDefaultFocusByButtonInfo(contentRow, buttonConfirmNode, buttonCancelNode);
 
     auto event = [weakDialogNode = WeakPtr<FrameNode>(dialogNode),
-                 weakPipelineContext = WeakPtr<PipelineContext>(pipelineContext)](const GestureEvent& /* info */) {
+                     weakPipelineContext = WeakPtr<PipelineContext>(pipelineContext)](const GestureEvent& /* info */) {
         auto dialogNode = weakDialogNode.Upgrade();
         CHECK_NULL_VOID(dialogNode);
         auto pipelineContext = weakPipelineContext.Upgrade();
@@ -834,7 +831,7 @@ void CalendarDialogView::InitOnRequestDataEvent(
     const RefPtr<FrameNode>& calendarDialogNode, const RefPtr<FrameNode>& calendarNode)
 {
     auto callback = [calendarDialogNodeWeak = WeakPtr<FrameNode>(calendarDialogNode),
-                    calendarNodeWeak = WeakPtr<FrameNode>(calendarNode)](const std::string& info) {
+                        calendarNodeWeak = WeakPtr<FrameNode>(calendarNode)](const std::string& info) {
         auto calendarNode = calendarNodeWeak.Upgrade();
         CHECK_NULL_VOID(calendarNode);
         auto calendarDialogNode = calendarDialogNodeWeak.Upgrade();
@@ -896,8 +893,8 @@ void CalendarDialogView::UpdateBackgroundStyle(
     }
 }
 
-void CalendarDialogView::UpdateButtonDefaultFocus(const std::vector<ButtonInfo>& buttonInfos,
-    const RefPtr<FrameNode>& buttonNode, bool isConfirm)
+void CalendarDialogView::UpdateButtonDefaultFocus(
+    const std::vector<ButtonInfo>& buttonInfos, const RefPtr<FrameNode>& buttonNode, bool isConfirm)
 {
     bool setDefaultFocus = false;
     if (buttonInfos.size() > CANCEL_BUTTON_INDEX) {
@@ -923,8 +920,8 @@ void CalendarDialogView::UpdateButtonDefaultFocus(const std::vector<ButtonInfo>&
     }
 }
 
-void CalendarDialogView::UpdateDialogDefaultFocus(const RefPtr<FrameNode>& contentRow,
-    const RefPtr<FrameNode>& contentColumn)
+void CalendarDialogView::UpdateDialogDefaultFocus(
+    const RefPtr<FrameNode>& contentRow, const RefPtr<FrameNode>& contentColumn)
 {
     auto contentRowFocusHub = contentRow->GetOrCreateFocusHub();
     CHECK_NULL_VOID(contentRowFocusHub);
@@ -935,8 +932,8 @@ void CalendarDialogView::UpdateDialogDefaultFocus(const RefPtr<FrameNode>& conte
     }
 }
 
-void CalendarDialogView::UpdateDefaultFocusByButtonInfo(const RefPtr<FrameNode>& optionsNode,
-    const RefPtr<FrameNode>& accept, const RefPtr<FrameNode>& cancel)
+void CalendarDialogView::UpdateDefaultFocusByButtonInfo(
+    const RefPtr<FrameNode>& optionsNode, const RefPtr<FrameNode>& accept, const RefPtr<FrameNode>& cancel)
 {
     auto acceptFocusHub = accept->GetOrCreateFocusHub();
     CHECK_NULL_VOID(acceptFocusHub);

@@ -39,10 +39,11 @@ HWTEST_F(TiffParserTest, DecodeJpegExif001, TestSize.Level3)
     unsigned char* buf = nullptr;
     unsigned int len = 0;
     exif_data_save_data(exifData, &buf, &len);
-    GTEST_LOG_(INFO) << "TiffParserTest: DecodeJpegExif001" << " buffer length: " << len;
+    GTEST_LOG_(INFO) << "TiffParserTest: DecodeJpegExif001"
+                     << " buffer length: " << len;
     ASSERT_NE(len, 0);
 
-    ExifData *exifData_ = nullptr;
+    ExifData* exifData_ = nullptr;
     TiffParser::DecodeJpegExif(buf, len, &exifData_);
     ASSERT_NE(exifData_, nullptr);
 }
@@ -58,11 +59,11 @@ HWTEST_F(TiffParserTest, EncodeJpegExif001, TestSize.Level3)
     exif_data_save_data(exifData, &buf, &len);
     ASSERT_NE(len, 0);
 
-    ExifData *exifData_ = nullptr;
+    ExifData* exifData_ = nullptr;
     parser.DecodeJpegExif(buf, len, &exifData_);
     ASSERT_NE(exifData_, nullptr);
 
-    unsigned char *dataPtr = nullptr;
+    unsigned char* dataPtr = nullptr;
     uint32_t size;
     parser.EncodeJpegExif(&dataPtr, size, exifData_);
     ASSERT_NE(dataPtr, nullptr);
@@ -79,7 +80,7 @@ HWTEST_F(TiffParserTest, Decode001, TestSize.Level3)
     exif_data_save_data(exifData, &buf, &len);
     ASSERT_NE(len, 0);
 
-    ExifData *exifData_ = nullptr;
+    ExifData* exifData_ = nullptr;
     parser.Decode(buf + 6, len - 6, &exifData_);
     ASSERT_NE(exifData_, nullptr);
 }
@@ -95,11 +96,11 @@ HWTEST_F(TiffParserTest, Encode001, TestSize.Level3)
     exif_data_save_data(exifData, &buf, &len);
     ASSERT_NE(len, 0);
 
-    ExifData *exifData_ = nullptr;
+    ExifData* exifData_ = nullptr;
     parser.Decode(buf + 6, len - 6, &exifData_);
     ASSERT_NE(exifData_, nullptr);
 
-    unsigned char *dataPtr = nullptr;
+    unsigned char* dataPtr = nullptr;
     uint32_t size;
     parser.Encode(&dataPtr, size, exifData_);
     ASSERT_NE(dataPtr, nullptr);

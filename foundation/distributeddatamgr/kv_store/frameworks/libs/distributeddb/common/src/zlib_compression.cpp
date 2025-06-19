@@ -30,7 +30,7 @@ ZlibCompression::ZlibCompression()
     DataCompression::Register(CompressAlgorithm::ZLIB, this);
 }
 
-int ZlibCompression::Compress(const std::vector<uint8_t> &srcData, std::vector<uint8_t> &destData) const
+int ZlibCompression::Compress(const std::vector<uint8_t>& srcData, std::vector<uint8_t>& destData) const
 {
     auto srcLen = srcData.size();
     auto destLen = compressBound(srcLen);
@@ -54,8 +54,8 @@ int ZlibCompression::Compress(const std::vector<uint8_t> &srcData, std::vector<u
     return E_OK;
 }
 
-int ZlibCompression::Uncompress(const std::vector<uint8_t> &srcData, std::vector<uint8_t> &destData,
-    uint32_t destLen) const
+int ZlibCompression::Uncompress(
+    const std::vector<uint8_t>& srcData, std::vector<uint8_t>& destData, uint32_t destLen) const
 {
     auto srcLen = srcData.size();
     if (srcLen > DBConstant::MAX_SYNC_BLOCK_SIZE || destLen > DBConstant::MAX_SYNC_BLOCK_SIZE) {
@@ -78,5 +78,5 @@ int ZlibCompression::Uncompress(const std::vector<uint8_t> &srcData, std::vector
     destData.shrink_to_fit();
     return E_OK;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif // OMIT_ZLIB

@@ -40,7 +40,7 @@ RSCanvasRenderNode::RSCanvasRenderNode(NodeId id, const std::weak_ptr<RSContext>
     : RSRenderNode(id, context, isTextureExportNode)
 {
 #ifndef ROSEN_KEELS
-    MemoryInfo info = {sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE};
+    MemoryInfo info = { sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE };
     MemoryTrack::Instance().AddNodeRecord(id, info);
 #endif
 }
@@ -52,8 +52,8 @@ RSCanvasRenderNode::~RSCanvasRenderNode()
 #endif
 }
 
-void RSCanvasRenderNode::UpdateRecording(std::shared_ptr<Drawing::DrawCmdList> drawCmds,
-    RSModifierType type, bool isSingleFrameComposer)
+void RSCanvasRenderNode::UpdateRecording(
+    std::shared_ptr<Drawing::DrawCmdList> drawCmds, RSModifierType type, bool isSingleFrameComposer)
 {
     if (!drawCmds || drawCmds->IsEmpty()) {
         return;
@@ -105,12 +105,8 @@ void RSCanvasRenderNode::OnTreeStateChanged()
 bool RSCanvasRenderNode::OpincGetNodeSupportFlag()
 {
     const auto& property = GetRenderProperties();
-    if (GetSharedTransitionParam() ||
-        property.IsSpherizeValid() ||
-        property.NeedFilter() ||
-        property.GetUseEffect() ||
-        property.GetColorBlend().has_value() ||
-        IsSelfDrawingNode()) {
+    if (GetSharedTransitionParam() || property.IsSpherizeValid() || property.NeedFilter() || property.GetUseEffect() ||
+        property.GetColorBlend().has_value() || IsSelfDrawingNode()) {
         return false;
     }
     return true && RSRenderNode::OpincGetNodeSupportFlag();
@@ -152,8 +148,7 @@ void RSCanvasRenderNode::DrawShadow(RSModifierContext& context, RSPaintFilterCan
 void RSCanvasRenderNode::PropertyDrawableRender(RSPaintFilterCanvas& canvas, bool includeProperty)
 {
     auto parent = GetParent().lock();
-    if (parent &&
-        parent->GetRenderProperties().GetUseShadowBatching()) {
+    if (parent && parent->GetRenderProperties().GetUseShadowBatching()) {
         DrawPropertyDrawableRange(
             RSPropertyDrawableSlot::TRANSITION, RSPropertyDrawableSlot::ENV_FOREGROUND_COLOR, canvas);
         if (includeProperty) {
@@ -166,8 +161,8 @@ void RSCanvasRenderNode::PropertyDrawableRender(RSPaintFilterCanvas& canvas, boo
         }
     } else {
         if (includeProperty) {
-            DrawPropertyDrawableRange(RSPropertyDrawableSlot::TRANSITION, RSPropertyDrawableSlot::CLIP_TO_FRAME,
-                canvas);
+            DrawPropertyDrawableRange(
+                RSPropertyDrawableSlot::TRANSITION, RSPropertyDrawableSlot::CLIP_TO_FRAME, canvas);
         } else {
             DrawPropertyDrawableRange(RSPropertyDrawableSlot::TRANSITION, RSPropertyDrawableSlot::OUTLINE, canvas);
             DrawPropertyDrawableRange(
@@ -189,8 +184,7 @@ void RSCanvasRenderNode::ProcessRenderContents(RSPaintFilterCanvas& canvas)
 void RSCanvasRenderNode::ProcessRenderBeforeChildren(RSPaintFilterCanvas& canvas)
 {
     auto parent = GetParent().lock();
-    if (parent &&
-        parent->GetRenderProperties().GetUseShadowBatching()) {
+    if (parent && parent->GetRenderProperties().GetUseShadowBatching()) {
         DrawPropertyDrawableRange(
             RSPropertyDrawableSlot::SAVE_ALL, RSPropertyDrawableSlot::ENV_FOREGROUND_COLOR, canvas);
         // Just need to skip RSPropertyDrawableSlot::SHADOW
@@ -261,11 +255,11 @@ void RSCanvasRenderNode::InternalDrawContent(RSPaintFilterCanvas& canvas, bool n
     }
 
     if (needApplyMatrix) {
-        DrawPropertyDrawableRange(RSPropertyDrawableSlot::FOREGROUND_STYLE, RSPropertyDrawableSlot::RESTORE_ALL,
-            canvas);
+        DrawPropertyDrawableRange(
+            RSPropertyDrawableSlot::FOREGROUND_STYLE, RSPropertyDrawableSlot::RESTORE_ALL, canvas);
     } else {
-        DrawPropertyDrawableRange(RSPropertyDrawableSlot::FOREGROUND_STYLE, RSPropertyDrawableSlot::PIXEL_STRETCH,
-            canvas);
+        DrawPropertyDrawableRange(
+            RSPropertyDrawableSlot::FOREGROUND_STYLE, RSPropertyDrawableSlot::PIXEL_STRETCH, canvas);
     }
 }
 } // namespace Rosen

@@ -51,7 +51,7 @@ const int32_t HALF_FACTOR = 2;
 const int32_t MAX_AUDIO_ADAPTER_NUM = 5;
 const int32_t MAX_GET_POSITOIN_TRY_COUNT = 50;
 const int32_t MAX_GET_POSITION_HANDLE_TIME = 10000000; // 1000000us
-const int32_t MAX_GET_POSITION_WAIT_TIME = 2000000; // 2000000us
+const int32_t MAX_GET_POSITION_WAIT_TIME = 2000000;    // 2000000us
 const int32_t RENDER_FRAME_NUM = -4;
 const float DEFAULT_VOLUME_LEVEL = 1.0f;
 const uint32_t AUDIO_CHANNELCOUNT = 2;
@@ -60,7 +60,7 @@ const uint32_t DEEP_BUFFER_RENDER_PERIOD_SIZE = 4096;
 const uint32_t RENDER_FRAME_INTERVAL_IN_MICROSECONDS = 10000;
 const uint32_t SECOND_TO_NANOSECOND = 1000000000;
 const uint32_t SECOND_TO_MILLISECOND = 1000;
-const uint32_t  WAIT_TIME_FOR_RETRY_IN_MICROSECOND = 50000;
+const uint32_t WAIT_TIME_FOR_RETRY_IN_MICROSECOND = 50000;
 const uint32_t INT_32_MAX = 0x7fffffff;
 const uint32_t PCM_8_BIT = 8;
 const uint32_t PCM_16_BIT = 16;
@@ -73,7 +73,7 @@ constexpr int64_t STAMP_THRESHOLD_MS = 20;
 constexpr int32_t RUNNINGLOCK_LOCK_TIMEOUTMS_LASTING = -1;
 #endif
 const uint16_t GET_MAX_AMPLITUDE_FRAMES_THRESHOLD = 10;
-}
+} // namespace
 
 typedef struct {
     HDI::Audio_Bluetooth::AudioFormat format;
@@ -84,7 +84,7 @@ typedef struct {
 
 class BluetoothRendererSinkInner : public BluetoothRendererSink {
 public:
-    int32_t Init(const IAudioSinkAttr &attr) override;
+    int32_t Init(const IAudioSinkAttr& attr) override;
     bool IsInited(void) override;
     void DeInit(void) override;
     int32_t Start(void) override;
@@ -95,20 +95,20 @@ public:
     int32_t Resume(void) override;
     int32_t SuspendRenderSink(void) override;
     int32_t RestoreRenderSink(void) override;
-    int32_t RenderFrame(char &data, uint64_t len, uint64_t &writeLen) override;
+    int32_t RenderFrame(char& data, uint64_t len, uint64_t& writeLen) override;
     int32_t SetVolume(float left, float right) override;
-    int32_t GetVolume(float &left, float &right) override;
-    int32_t GetLatency(uint32_t *latency) override;
-    int32_t GetTransactionId(uint64_t *transactionId) override;
+    int32_t GetVolume(float& left, float& right) override;
+    int32_t GetLatency(uint32_t* latency) override;
+    int32_t GetTransactionId(uint64_t* transactionId) override;
     void SetAudioMonoState(bool audioMono) override;
     void SetAudioBalanceValue(float audioBalance) override;
     int32_t GetPresentationPosition(uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec) override;
 
     int32_t SetVoiceVolume(float volume) override;
-    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeDevices) override;
-    int32_t SetOutputRoutes(std::vector<DeviceType> &outputDevices) override;
-    void SetAudioParameter(const AudioParamKey key, const std::string &condition, const std::string &value) override;
-    std::string GetAudioParameter(const AudioParamKey key, const std::string &condition) override;
+    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeDevices) override;
+    int32_t SetOutputRoutes(std::vector<DeviceType>& outputDevices) override;
+    void SetAudioParameter(const AudioParamKey key, const std::string& condition, const std::string& value) override;
+    std::string GetAudioParameter(const AudioParamKey key, const std::string& condition) override;
     void RegisterParameterCallback(IAudioSinkCallback* callback) override;
     float GetMaxAmplitude() override;
 
@@ -119,14 +119,14 @@ public:
     bool GetAudioMonoState();
     float GetAudioBalanceValue();
 
-    int32_t UpdateAppsUid(const int32_t appsUid[MAX_MIX_CHANNELS],
-        const size_t size) final;
-    int32_t UpdateAppsUid(const std::vector<int32_t> &appsUid) final;
+    int32_t UpdateAppsUid(const int32_t appsUid[MAX_MIX_CHANNELS], const size_t size) final;
+    int32_t UpdateAppsUid(const std::vector<int32_t>& appsUid) final;
 
     int32_t SetSinkMuteForSwitchDevice(bool mute) final;
 
     explicit BluetoothRendererSinkInner(bool isBluetoothLowLatency = false);
     ~BluetoothRendererSinkInner();
+
 private:
     BluetoothSinkAttr attr_;
     bool rendererInited_;
@@ -135,11 +135,11 @@ private:
     bool suspend_;
     float leftVolume_;
     float rightVolume_;
-    struct HDI::Audio_Bluetooth::AudioProxyManager *audioManager_;
-    struct HDI::Audio_Bluetooth::AudioAdapter *audioAdapter_;
-    struct HDI::Audio_Bluetooth::AudioRender *audioRender_;
+    struct HDI::Audio_Bluetooth::AudioProxyManager* audioManager_;
+    struct HDI::Audio_Bluetooth::AudioAdapter* audioAdapter_;
+    struct HDI::Audio_Bluetooth::AudioRender* audioRender_;
     struct HDI::Audio_Bluetooth::AudioPort audioPort = {};
-    void *handle_;
+    void* handle_;
     bool audioMonoState_ = false;
     bool audioBalanceState_ = false;
     float leftBalanceCoef_ = 1.0f;
@@ -154,9 +154,9 @@ private:
 
     // Low latency
     int32_t PrepareMmapBuffer();
-    int32_t GetMmapBufferInfo(int &fd, uint32_t &totalSizeInframe, uint32_t &spanSizeInframe,
-        uint32_t &byteSizePerFrame) override;
-    int32_t GetMmapHandlePosition(uint64_t &frames, int64_t &timeSec, int64_t &timeNanoSec) override;
+    int32_t GetMmapBufferInfo(
+        int& fd, uint32_t& totalSizeInframe, uint32_t& spanSizeInframe, uint32_t& byteSizePerFrame) override;
+    int32_t GetMmapHandlePosition(uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec) override;
     int32_t CheckPositionTime();
 
     bool isBluetoothLowLatency_ = false;
@@ -181,25 +181,25 @@ private:
     void UpdateAppsUid();
 #endif
 
-    int32_t CreateRender(struct HDI::Audio_Bluetooth::AudioPort &renderPort);
+    int32_t CreateRender(struct HDI::Audio_Bluetooth::AudioPort& renderPort);
     int32_t InitAudioManager();
-    void AdjustStereoToMono(char *data, uint64_t len);
-    void AdjustAudioBalance(char *data, uint64_t len);
+    void AdjustStereoToMono(char* data, uint64_t len);
+    void AdjustAudioBalance(char* data, uint64_t len);
     AudioFormat ConvertToHdiFormat(HdiAdapterFormat format);
     ConvertHdiFormat ConvertToHdiAdapterFormat(AudioFormat format);
     int64_t BytesToNanoTime(size_t lens);
-    void CheckUpdateState(char *frame, uint64_t replyBytes);
+    void CheckUpdateState(char* frame, uint64_t replyBytes);
     void InitLatencyMeasurement();
     void DeinitLatencyMeasurement();
-    void CheckLatencySignal(uint8_t *data, size_t len);
-    FILE *dumpFile_ = nullptr;
+    void CheckLatencySignal(uint8_t* data, size_t len);
+    FILE* dumpFile_ = nullptr;
     std::string dumpFileName_ = "";
 };
 
 BluetoothRendererSinkInner::BluetoothRendererSinkInner(bool isBluetoothLowLatency)
     : rendererInited_(false), started_(false), paused_(false), suspend_(false), leftVolume_(DEFAULT_VOLUME_LEVEL),
-      rightVolume_(DEFAULT_VOLUME_LEVEL), audioManager_(nullptr), audioAdapter_(nullptr),
-      audioRender_(nullptr), handle_(nullptr), isBluetoothLowLatency_(isBluetoothLowLatency)
+      rightVolume_(DEFAULT_VOLUME_LEVEL), audioManager_(nullptr), audioAdapter_(nullptr), audioRender_(nullptr),
+      handle_(nullptr), isBluetoothLowLatency_(isBluetoothLowLatency)
 {
     attr_ = {};
 }
@@ -209,14 +209,14 @@ BluetoothRendererSinkInner::~BluetoothRendererSinkInner()
     BluetoothRendererSinkInner::DeInit();
 }
 
-BluetoothRendererSink *BluetoothRendererSink::GetInstance()
+BluetoothRendererSink* BluetoothRendererSink::GetInstance()
 {
     static BluetoothRendererSinkInner audioRenderer;
 
     return &audioRenderer;
 }
 
-IMmapAudioRendererSink *BluetoothRendererSink::GetMmapInstance()
+IMmapAudioRendererSink* BluetoothRendererSink::GetMmapInstance()
 {
     static BluetoothRendererSinkInner audioRenderer(true);
 
@@ -233,22 +233,21 @@ int32_t BluetoothRendererSinkInner::SetVoiceVolume(float volume)
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t BluetoothRendererSinkInner::SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeDevices)
+int32_t BluetoothRendererSinkInner::SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeDevices)
 {
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t BluetoothRendererSinkInner::SetOutputRoutes(std::vector<DeviceType> &outputDevices)
+int32_t BluetoothRendererSinkInner::SetOutputRoutes(std::vector<DeviceType>& outputDevices)
 {
     AUDIO_DEBUG_LOG("SetOutputRoutes not supported.");
     return ERR_NOT_SUPPORTED;
 }
 
-void BluetoothRendererSinkInner::SetAudioParameter(const AudioParamKey key, const std::string &condition,
-    const std::string &value)
+void BluetoothRendererSinkInner::SetAudioParameter(
+    const AudioParamKey key, const std::string& condition, const std::string& value)
 {
-    AUDIO_INFO_LOG("key %{public}d, condition: %{public}s, value: %{public}s", key,
-        condition.c_str(), value.c_str());
+    AUDIO_INFO_LOG("key %{public}d, condition: %{public}s, value: %{public}s", key, condition.c_str(), value.c_str());
     if (audioRender_ == nullptr) {
         AUDIO_ERR_LOG("SetAudioParameter for render failed, audioRender_ is null");
         return;
@@ -260,7 +259,7 @@ void BluetoothRendererSinkInner::SetAudioParameter(const AudioParamKey key, cons
     }
 }
 
-std::string BluetoothRendererSinkInner::GetAudioParameter(const AudioParamKey key, const std::string &condition)
+std::string BluetoothRendererSinkInner::GetAudioParameter(const AudioParamKey key, const std::string& condition)
 {
     AUDIO_ERR_LOG("BluetoothRendererSink GetAudioParameter not supported.");
     return "";
@@ -300,7 +299,7 @@ void BluetoothRendererSinkInner::DeInit()
     DumpFileUtil::CloseDumpFile(&dumpFile_);
 }
 
-void InitAttrs(struct AudioSampleAttributes &attrs)
+void InitAttrs(struct AudioSampleAttributes& attrs)
 {
     /* Initialization of audio parameters for playback */
     attrs.format = AUDIO_FORMAT_TYPE_PCM_16_BIT;
@@ -318,14 +317,14 @@ void InitAttrs(struct AudioSampleAttributes &attrs)
     attrs.silenceThreshold = 0;
 }
 
-static int32_t SwitchAdapter(struct AudioAdapterDescriptor *descs, string adapterNameCase,
-    enum AudioPortDirection portFlag, struct AudioPort &renderPort, int32_t size)
+static int32_t SwitchAdapter(struct AudioAdapterDescriptor* descs, string adapterNameCase,
+    enum AudioPortDirection portFlag, struct AudioPort& renderPort, int32_t size)
 {
     AUDIO_INFO_LOG("SwitchAdapter: adapterNameCase: %{public}s", adapterNameCase.c_str());
     CHECK_AND_RETURN_RET(descs != nullptr, ERROR);
 
     for (int32_t index = 0; index < size; index++) {
-        struct AudioAdapterDescriptor *desc = &descs[index];
+        struct AudioAdapterDescriptor* desc = &descs[index];
         if (desc == nullptr) {
             continue;
         }
@@ -355,13 +354,13 @@ int32_t BluetoothRendererSinkInner::InitAudioManager()
 #else
     char resolvedPath[100] = "/vendor/lib/chipsetsdk/libaudio_bluetooth_hdi_proxy_server.z.so";
 #endif
-    struct AudioProxyManager *(*getAudioManager)() = nullptr;
+    struct AudioProxyManager* (*getAudioManager)() = nullptr;
 
     handle_ = dlopen(resolvedPath, 1);
     CHECK_AND_RETURN_RET_LOG(handle_ != nullptr, ERR_INVALID_HANDLE, "Open so Fail");
     AUDIO_DEBUG_LOG("dlopen successful");
 
-    getAudioManager = (struct AudioProxyManager *(*)())(dlsym(handle_, "GetAudioProxyManagerFuncs"));
+    getAudioManager = (struct AudioProxyManager * (*)())(dlsym(handle_, "GetAudioProxyManagerFuncs"));
     CHECK_AND_RETURN_RET(getAudioManager != nullptr, ERR_INVALID_HANDLE);
     AUDIO_DEBUG_LOG("getaudiomanager done");
 
@@ -388,7 +387,7 @@ uint32_t PcmFormatToBits(AudioFormat format)
     };
 }
 
-int32_t BluetoothRendererSinkInner::CreateRender(struct AudioPort &renderPort)
+int32_t BluetoothRendererSinkInner::CreateRender(struct AudioPort& renderPort)
 {
     struct AudioSampleAttributes param;
     InitAttrs(param);
@@ -402,8 +401,8 @@ int32_t BluetoothRendererSinkInner::CreateRender(struct AudioPort &renderPort)
     deviceDesc.pins = PIN_OUT_SPEAKER;
     deviceDesc.desc = nullptr;
 
-    AUDIO_INFO_LOG("Create render rate:%{public}u channel:%{public}u format:%{public}u",
-        param.sampleRate, param.channelCount, param.format);
+    AUDIO_INFO_LOG("Create render rate:%{public}u channel:%{public}u format:%{public}u", param.sampleRate,
+        param.channelCount, param.format);
     int32_t ret = audioAdapter_->CreateRender(audioAdapter_, &deviceDesc, &param, &audioRender_);
     if (ret != 0 || audioRender_ == nullptr) {
         AUDIO_ERR_LOG("AudioDeviceCreateRender failed");
@@ -438,7 +437,7 @@ AudioFormat BluetoothRendererSinkInner::ConvertToHdiFormat(HdiAdapterFormat form
     return hdiFormat;
 }
 
-int32_t BluetoothRendererSinkInner::Init(const IAudioSinkAttr &attr)
+int32_t BluetoothRendererSinkInner::Init(const IAudioSinkAttr& attr)
 {
     AUDIO_INFO_LOG("Init: %{public}d", attr.format);
     if (rendererInited_) {
@@ -452,14 +451,13 @@ int32_t BluetoothRendererSinkInner::Init(const IAudioSinkAttr &attr)
     attr_.channel = attr.channel;
     attr_.volume = attr.volume;
 
-    string adapterNameCase = isBluetoothLowLatency_ ? "bt_a2dp_fast" : "bt_a2dp";  // Set sound card information
-    enum AudioPortDirection port = PORT_OUT; // Set port information
+    string adapterNameCase = isBluetoothLowLatency_ ? "bt_a2dp_fast" : "bt_a2dp"; // Set sound card information
+    enum AudioPortDirection port = PORT_OUT;                                      // Set port information
 
-    CHECK_AND_RETURN_RET_LOG(InitAudioManager() == 0, ERR_NOT_STARTED,
-        "Init audio manager Fail");
+    CHECK_AND_RETURN_RET_LOG(InitAudioManager() == 0, ERR_NOT_STARTED, "Init audio manager Fail");
 
     int32_t size = 0;
-    struct AudioAdapterDescriptor *descs = nullptr;
+    struct AudioAdapterDescriptor* descs = nullptr;
     int32_t ret = audioManager_->GetAllAdapters(audioManager_, &descs, &size);
     CHECK_AND_RETURN_RET_LOG(size <= MAX_AUDIO_ADAPTER_NUM && size != 0 && descs != nullptr && ret == 0,
         ERR_NOT_STARTED, "Get adapters Fail");
@@ -468,7 +466,7 @@ int32_t BluetoothRendererSinkInner::Init(const IAudioSinkAttr &attr)
     int32_t index = SwitchAdapter(descs, adapterNameCase, port, audioPort, size);
     CHECK_AND_RETURN_RET_LOG(index >= 0, ERR_NOT_STARTED, "Switch Adapter Fail");
 
-    struct AudioAdapterDescriptor *desc = &descs[index];
+    struct AudioAdapterDescriptor* desc = &descs[index];
     int32_t loadAdapter = audioManager_->LoadAdapter(audioManager_, desc, &audioAdapter_);
     CHECK_AND_RETURN_RET_LOG(loadAdapter == 0, ERR_NOT_STARTED, "Load Adapter Fail");
     CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_NOT_STARTED, "Load audio device failed");
@@ -493,28 +491,33 @@ int32_t BluetoothRendererSinkInner::Init(const IAudioSinkAttr &attr)
     return SUCCESS;
 }
 
-int32_t BluetoothRendererSinkInner::RenderFrame(char &data, uint64_t len, uint64_t &writeLen)
+int32_t BluetoothRendererSinkInner::RenderFrame(char& data, uint64_t len, uint64_t& writeLen)
 {
     int32_t ret = SUCCESS;
     CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "Bluetooth Render Handle is nullptr!");
 
-    if (audioMonoState_) { AdjustStereoToMono(&data, len); }
-    if (audioBalanceState_) { AdjustAudioBalance(&data, len); }
+    if (audioMonoState_) {
+        AdjustStereoToMono(&data, len);
+    }
+    if (audioBalanceState_) {
+        AdjustAudioBalance(&data, len);
+    }
 
     CheckLatencySignal(reinterpret_cast<uint8_t*>(&data), len);
-    DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void *>(&data), len);
+    DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void*>(&data), len);
     if (AudioDump::GetInstance().GetVersionType() == BETA_VERSION) {
-        Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteAudioBuffer(dumpFileName_,
-            static_cast<void *>(&data), len);
+        Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteAudioBuffer(
+            dumpFileName_, static_cast<void*>(&data), len);
     }
     CheckUpdateState(&data, len);
-    if (suspend_) { return ret; }
+    if (suspend_) {
+        return ret;
+    }
 
     Trace trace("BluetoothRendererSinkInner::RenderFrame");
     if (switchDeviceMute_) {
         Trace traceEmpty("BluetoothRendererSinkInner::RenderFrame::renderEmpty");
-        if (memset_s(reinterpret_cast<void*>(&data), static_cast<size_t>(len), 0,
-            static_cast<size_t>(len)) != EOK) {
+        if (memset_s(reinterpret_cast<void*>(&data), static_cast<size_t>(len), 0, static_cast<size_t>(len)) != EOK) {
             AUDIO_WARNING_LOG("call memset_s failed");
         }
     }
@@ -525,8 +528,9 @@ int32_t BluetoothRendererSinkInner::RenderFrame(char &data, uint64_t len, uint64
         ret = audioRender_->RenderFrame(audioRender_, (void*)&data, len, &writeLen);
         stamp = (ClockTime::GetCurNano() - stamp) / AUDIO_US_PER_SECOND;
         if (logMode_ || stamp >= STAMP_THRESHOLD_MS) {
-            AUDIO_WARNING_LOG("A2dp RenderFrame len[%{public}" PRIu64 "] cost[%{public}" PRId64 "]ms " \
-                "writeLen[%{public}" PRIu64 "] returns: %{public}x", len, stamp, writeLen, ret);
+            AUDIO_WARNING_LOG("A2dp RenderFrame len[%{public}" PRIu64 "] cost[%{public}" PRId64 "]ms "
+                              "writeLen[%{public}" PRIu64 "] returns: %{public}x",
+                len, stamp, writeLen, ret);
         }
         if (ret == RENDER_FRAME_NUM) {
             AUDIO_ERR_LOG("retry render frame...");
@@ -583,7 +587,7 @@ ConvertHdiFormat BluetoothRendererSinkInner::ConvertToHdiAdapterFormat(AudioForm
     return hdiFormat;
 }
 
-void BluetoothRendererSinkInner::CheckUpdateState(char *frame, uint64_t replyBytes)
+void BluetoothRendererSinkInner::CheckUpdateState(char* frame, uint64_t replyBytes)
 {
     if (startUpdate_) {
         if (renderFrameNum_ == 0) {
@@ -615,10 +619,10 @@ int32_t BluetoothRendererSinkInner::Start(void)
 #ifdef FEATURE_POWER_MANAGER
     std::shared_ptr<PowerMgr::RunningLock> keepRunningLock;
     if (runningLockManager_ == nullptr) {
-        keepRunningLock = PowerMgr::PowerMgrClient::GetInstance().CreateRunningLock("AudioBluetoothBackgroundPlay",
-            PowerMgr::RunningLockType::RUNNINGLOCK_BACKGROUND_AUDIO);
+        keepRunningLock = PowerMgr::PowerMgrClient::GetInstance().CreateRunningLock(
+            "AudioBluetoothBackgroundPlay", PowerMgr::RunningLockType::RUNNINGLOCK_BACKGROUND_AUDIO);
         if (keepRunningLock) {
-            runningLockManager_ = std::make_shared<AudioRunningLockManager<PowerMgr::RunningLock>> (keepRunningLock);
+            runningLockManager_ = std::make_shared<AudioRunningLockManager<PowerMgr::RunningLock>>(keepRunningLock);
         }
     }
 
@@ -629,8 +633,8 @@ int32_t BluetoothRendererSinkInner::Start(void)
         AUDIO_ERR_LOG("keepRunningLock is null, playback can not work well!");
     }
 #endif
-    dumpFileName_ = "bluetooth_audiosink_" + std::to_string(attr_.sampleRate) + "_"
-        + std::to_string(attr_.channel) + "_" + std::to_string(attr_.format) + ".pcm";
+    dumpFileName_ = "bluetooth_audiosink_" + std::to_string(attr_.sampleRate) + "_" + std::to_string(attr_.channel) +
+                    "_" + std::to_string(attr_.format) + ".pcm";
     DumpFileUtil::OpenDumpFile(DUMP_SERVER_PARA, dumpFileName_, &dumpFile_);
 
     InitLatencyMeasurement();
@@ -698,8 +702,7 @@ int32_t BluetoothRendererSinkInner::SetVolume(float left, float right)
 {
     float volume;
 
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "SetVolume failed audioRender_ null");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "SetVolume failed audioRender_ null");
 
     leftVolume_ = left;
     rightVolume_ = right;
@@ -719,18 +722,17 @@ int32_t BluetoothRendererSinkInner::SetVolume(float left, float right)
     return ret;
 }
 
-int32_t BluetoothRendererSinkInner::GetVolume(float &left, float &right)
+int32_t BluetoothRendererSinkInner::GetVolume(float& left, float& right)
 {
     left = leftVolume_;
     right = rightVolume_;
     return SUCCESS;
 }
 
-int32_t BluetoothRendererSinkInner::GetLatency(uint32_t *latency)
+int32_t BluetoothRendererSinkInner::GetLatency(uint32_t* latency)
 {
     Trace trace("BluetoothRendererSinkInner::GetLatency");
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "GetLatency failed audio render null");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "GetLatency failed audio render null");
 
     CHECK_AND_RETURN_RET_LOG(latency, ERR_INVALID_PARAM, "GetLatency failed latency null");
 
@@ -743,13 +745,11 @@ int32_t BluetoothRendererSinkInner::GetLatency(uint32_t *latency)
     }
 }
 
-int32_t BluetoothRendererSinkInner::GetTransactionId(uint64_t *transactionId)
+int32_t BluetoothRendererSinkInner::GetTransactionId(uint64_t* transactionId)
 {
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "GetTransactionId failed audio render null");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "GetTransactionId failed audio render null");
 
-    CHECK_AND_RETURN_RET_LOG(transactionId, ERR_INVALID_PARAM,
-        "GetTransactionId failed transactionId null");
+    CHECK_AND_RETURN_RET_LOG(transactionId, ERR_INVALID_PARAM, "GetTransactionId failed transactionId null");
 
     *transactionId = reinterpret_cast<uint64_t>(audioRender_);
     return SUCCESS;
@@ -766,8 +766,7 @@ int32_t BluetoothRendererSinkInner::Stop(void)
     UnlockRunningLock();
 #endif
 
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "Stop failed audioRender_ null");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "Stop failed audioRender_ null");
 
     if (started_) {
         Trace trace("audioRender_->control.Stop");
@@ -791,11 +790,9 @@ int32_t BluetoothRendererSinkInner::Pause(void)
 {
     AUDIO_INFO_LOG("in");
 
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "Pause failed audioRender_ null");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "Pause failed audioRender_ null");
 
-    CHECK_AND_RETURN_RET_LOG(started_, ERR_OPERATION_FAILED,
-        "Pause invalid state!");
+    CHECK_AND_RETURN_RET_LOG(started_, ERR_OPERATION_FAILED, "Pause invalid state!");
 
     if (!paused_) {
         int32_t ret = audioRender_->control.Pause(reinterpret_cast<AudioHandle>(audioRender_));
@@ -815,11 +812,9 @@ int32_t BluetoothRendererSinkInner::Resume(void)
 {
     AUDIO_INFO_LOG("in");
 
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "Resume failed audioRender_ null");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "Resume failed audioRender_ null");
 
-    CHECK_AND_RETURN_RET_LOG(started_, ERR_OPERATION_FAILED,
-        "Resume invalid state!");
+    CHECK_AND_RETURN_RET_LOG(started_, ERR_OPERATION_FAILED, "Resume invalid state!");
 
     if (paused_) {
         int32_t ret = audioRender_->control.Resume(reinterpret_cast<AudioHandle>(audioRender_));
@@ -913,7 +908,7 @@ int32_t BluetoothRendererSinkInner::GetPresentationPosition(uint64_t& frames, in
     return ERR_NOT_SUPPORTED;
 }
 
-void BluetoothRendererSinkInner::AdjustStereoToMono(char *data, uint64_t len)
+void BluetoothRendererSinkInner::AdjustStereoToMono(char* data, uint64_t len)
 {
     // only stereo is surpported now (stereo channel count is 2)
     CHECK_AND_RETURN_LOG(attr_.channel == STEREO_CHANNEL_COUNT,
@@ -922,59 +917,57 @@ void BluetoothRendererSinkInner::AdjustStereoToMono(char *data, uint64_t len)
     switch (attr_.format) {
         case AUDIO_FORMAT_TYPE_PCM_8_BIT: {
             // this function needs to be further tested for usability
-            AdjustStereoToMonoForPCM8Bit(reinterpret_cast<int8_t *>(data), len);
+            AdjustStereoToMonoForPCM8Bit(reinterpret_cast<int8_t*>(data), len);
             break;
         }
         case AUDIO_FORMAT_TYPE_PCM_16_BIT: {
-            AdjustStereoToMonoForPCM16Bit(reinterpret_cast<int16_t *>(data), len);
+            AdjustStereoToMonoForPCM16Bit(reinterpret_cast<int16_t*>(data), len);
             break;
         }
         case AUDIO_FORMAT_TYPE_PCM_24_BIT: {
             // this function needs to be further tested for usability
-            AdjustStereoToMonoForPCM24Bit(reinterpret_cast<uint8_t *>(data), len);
+            AdjustStereoToMonoForPCM24Bit(reinterpret_cast<uint8_t*>(data), len);
             break;
         }
         case AUDIO_FORMAT_TYPE_PCM_32_BIT: {
-            AdjustStereoToMonoForPCM32Bit(reinterpret_cast<int32_t *>(data), len);
+            AdjustStereoToMonoForPCM32Bit(reinterpret_cast<int32_t*>(data), len);
             break;
         }
         default: {
             // if the audio format is unsupported, the audio data will not be changed
-            AUDIO_ERR_LOG("AdjustStereoToMono: Unsupported audio format: %{public}d",
-                attr_.format);
+            AUDIO_ERR_LOG("AdjustStereoToMono: Unsupported audio format: %{public}d", attr_.format);
             break;
         }
     }
 }
 
-void BluetoothRendererSinkInner::AdjustAudioBalance(char *data, uint64_t len)
+void BluetoothRendererSinkInner::AdjustAudioBalance(char* data, uint64_t len)
 {
-    CHECK_AND_RETURN_LOG(attr_.channel == STEREO_CHANNEL_COUNT,
-        "Unsupported channel number: %{public}d", attr_.channel);
+    CHECK_AND_RETURN_LOG(
+        attr_.channel == STEREO_CHANNEL_COUNT, "Unsupported channel number: %{public}d", attr_.channel);
 
     switch (attr_.format) {
         case AUDIO_FORMAT_TYPE_PCM_8_BIT: {
             // this function needs to be further tested for usability
-            AdjustAudioBalanceForPCM8Bit(reinterpret_cast<int8_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM8Bit(reinterpret_cast<int8_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         case AUDIO_FORMAT_TYPE_PCM_16_BIT: {
-            AdjustAudioBalanceForPCM16Bit(reinterpret_cast<int16_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM16Bit(reinterpret_cast<int16_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         case AUDIO_FORMAT_TYPE_PCM_24_BIT: {
             // this function needs to be further tested for usability
-            AdjustAudioBalanceForPCM24Bit(reinterpret_cast<uint8_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM24Bit(reinterpret_cast<uint8_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         case AUDIO_FORMAT_TYPE_PCM_32_BIT: {
-            AdjustAudioBalanceForPCM32Bit(reinterpret_cast<int32_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM32Bit(reinterpret_cast<int32_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         default: {
             // if the audio format is unsupported, the audio data will not be changed
-            AUDIO_ERR_LOG("Unsupported audio format: %{public}d",
-                attr_.format);
+            AUDIO_ERR_LOG("Unsupported audio format: %{public}d", attr_.format);
             break;
         }
     }
@@ -1003,8 +996,8 @@ static uint32_t HdiFormatToByte(HDI::Audio_Bluetooth::AudioFormat format)
 
 int64_t BluetoothRendererSinkInner::BytesToNanoTime(size_t lens)
 {
-    int64_t res = static_cast<int64_t>(AUDIO_NS_PER_SECOND * lens /
-        (attr_.sampleRate * attr_.channel * HdiFormatToByte(attr_.format)));
+    int64_t res = static_cast<int64_t>(
+        AUDIO_NS_PER_SECOND * lens / (attr_.sampleRate * attr_.channel * HdiFormatToByte(attr_.format)));
     return res;
 }
 
@@ -1014,32 +1007,34 @@ int32_t BluetoothRendererSinkInner::PrepareMmapBuffer()
     frameSizeInByte_ = PcmFormatToBits(attr_.format) * attr_.channel / PCM_8_BIT;
     uint32_t reqBufferFrameSize = totalBufferInMs * (attr_.sampleRate / SECOND_TO_MILLISECOND);
 
-    struct AudioMmapBufferDescriptor desc = {0};
+    struct AudioMmapBufferDescriptor desc = { 0 };
     // reqBufferFrameSize means frames in total, for example, 40ms * 48K = 1920
     // transferFrameSize means frames in one block, for example 5ms per block, 5ms * 48K = 240
     int32_t ret = audioRender_->attr.ReqMmapBuffer(audioRender_, reqBufferFrameSize, &desc);
     CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_OPERATION_FAILED, "ReqMmapBuffer failed, ret:%{public}d", ret);
     AUDIO_INFO_LOG("AudioMmapBufferDescriptor memoryAddress[%{private}p] memoryFd[%{public}d] totalBufferFrames"
-        "[%{public}d] transferFrameSize[%{public}d] isShareable[%{public}d] offset[%{public}d]", desc.memoryAddress,
-        desc.memoryFd, desc.totalBufferFrames, desc.transferFrameSize, desc.isShareable, desc.offset);
+                   "[%{public}d] transferFrameSize[%{public}d] isShareable[%{public}d] offset[%{public}d]",
+        desc.memoryAddress, desc.memoryFd, desc.totalBufferFrames, desc.transferFrameSize, desc.isShareable,
+        desc.offset);
 
-    bufferFd_ = desc.memoryFd; // fcntl(fd, 1030,3) after dup?
+    bufferFd_ = desc.memoryFd;            // fcntl(fd, 1030,3) after dup?
     int32_t periodFrameMaxSize = 1920000; // 192khz * 10s
-    CHECK_AND_RETURN_RET_LOG(desc.totalBufferFrames >= 0 && desc.transferFrameSize >= 0 &&
-        desc.transferFrameSize <= periodFrameMaxSize, ERR_OPERATION_FAILED,
+    CHECK_AND_RETURN_RET_LOG(
+        desc.totalBufferFrames >= 0 && desc.transferFrameSize >= 0 && desc.transferFrameSize <= periodFrameMaxSize,
+        ERR_OPERATION_FAILED,
         "ReqMmapBuffer invalid values: totalBufferFrames[%{public}d] transferFrameSize[%{public}d]",
         desc.totalBufferFrames, desc.transferFrameSize);
     bufferTotalFrameSize_ = static_cast<uint32_t>(desc.totalBufferFrames); // 1440 ~ 3840
-    eachReadFrameSize_ = static_cast<uint32_t>(desc.transferFrameSize); // 240
+    eachReadFrameSize_ = static_cast<uint32_t>(desc.transferFrameSize);    // 240
 
-    CHECK_AND_RETURN_RET_LOG(frameSizeInByte_ <= ULLONG_MAX / bufferTotalFrameSize_, ERR_OPERATION_FAILED,
-        "BufferSize will overflow!");
+    CHECK_AND_RETURN_RET_LOG(
+        frameSizeInByte_ <= ULLONG_MAX / bufferTotalFrameSize_, ERR_OPERATION_FAILED, "BufferSize will overflow!");
     bufferSize_ = bufferTotalFrameSize_ * frameSizeInByte_;
     return SUCCESS;
 }
 
-int32_t BluetoothRendererSinkInner::GetMmapBufferInfo(int &fd, uint32_t &totalSizeInframe, uint32_t &spanSizeInframe,
-    uint32_t &byteSizePerFrame)
+int32_t BluetoothRendererSinkInner::GetMmapBufferInfo(
+    int& fd, uint32_t& totalSizeInframe, uint32_t& spanSizeInframe, uint32_t& byteSizePerFrame)
 {
     CHECK_AND_RETURN_RET_LOG(bufferFd_ != INVALID_FD, ERR_INVALID_HANDLE, "buffer fd has been released!");
     fd = bufferFd_;
@@ -1049,7 +1044,7 @@ int32_t BluetoothRendererSinkInner::GetMmapBufferInfo(int &fd, uint32_t &totalSi
     return SUCCESS;
 }
 
-int32_t BluetoothRendererSinkInner::GetMmapHandlePosition(uint64_t &frames, int64_t &timeSec, int64_t &timeNanoSec)
+int32_t BluetoothRendererSinkInner::GetMmapHandlePosition(uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec)
 {
     CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "Audio render is null!");
 
@@ -1059,7 +1054,8 @@ int32_t BluetoothRendererSinkInner::GetMmapHandlePosition(uint64_t &frames, int6
 
     int64_t maxSec = 9223372036; // (9223372036 + 1) * 10^9 > INT64_MAX, seconds should not bigger than it.
     CHECK_AND_RETURN_RET_LOG(timestamp.tvSec >= 0 && timestamp.tvSec <= maxSec && timestamp.tvNSec >= 0 &&
-        timestamp.tvNSec <= SECOND_TO_NANOSECOND, ERR_OPERATION_FAILED,
+                                 timestamp.tvNSec <= SECOND_TO_NANOSECOND,
+        ERR_OPERATION_FAILED,
         "Hdi GetMmapPosition get invaild second:%{public}" PRId64 " or nanosecond:%{public}" PRId64 " !",
         timestamp.tvSec, timestamp.tvNSec);
     timeSec = timestamp.tvSec;
@@ -1088,7 +1084,7 @@ void BluetoothRendererSinkInner::DeinitLatencyMeasurement()
     latencyMeasEnabled_ = false;
 }
 
-void BluetoothRendererSinkInner::CheckLatencySignal(uint8_t *data, size_t len)
+void BluetoothRendererSinkInner::CheckLatencySignal(uint8_t* data, size_t len)
 {
     if (!latencyMeasEnabled_) {
         return;
@@ -1097,14 +1093,12 @@ void BluetoothRendererSinkInner::CheckLatencySignal(uint8_t *data, size_t len)
     signalDetected_ = signalDetectAgent_->CheckAudioData(data, len);
     if (signalDetected_) {
         AUDIO_INFO_LOG("LatencyMeas BTSink signal detected");
-        LatencyMonitor::GetInstance().UpdateSinkOrSourceTime(true,
-            signalDetectAgent_->lastPeakBufferTime_);
+        LatencyMonitor::GetInstance().UpdateSinkOrSourceTime(true, signalDetectAgent_->lastPeakBufferTime_);
         LatencyMonitor::GetInstance().ShowBluetoothTimestamp();
     }
 }
 
-int32_t BluetoothRendererSinkInner::UpdateAppsUid(const int32_t appsUid[MAX_MIX_CHANNELS],
-    const size_t size)
+int32_t BluetoothRendererSinkInner::UpdateAppsUid(const int32_t appsUid[MAX_MIX_CHANNELS], const size_t size)
 {
 #ifdef FEATURE_POWER_MANAGER
     if (!runningLockManager_) {
@@ -1117,7 +1111,7 @@ int32_t BluetoothRendererSinkInner::UpdateAppsUid(const int32_t appsUid[MAX_MIX_
     return SUCCESS;
 }
 
-int32_t BluetoothRendererSinkInner::UpdateAppsUid(const std::vector<int32_t> &appsUid)
+int32_t BluetoothRendererSinkInner::UpdateAppsUid(const std::vector<int32_t>& appsUid)
 {
 #ifdef FEATURE_POWER_MANAGER
     if (!runningLockManager_) {

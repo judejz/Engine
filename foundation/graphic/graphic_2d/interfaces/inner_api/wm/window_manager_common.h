@@ -29,11 +29,7 @@ typedef enum {
 constexpr int32_t LAYER_ID_APP_TYPE_BASE = 5000;
 constexpr int32_t LAYER_ID_TYPE_OFSSET = 1000;
 
-typedef enum {
-    SHOT_WINDOW = 0,
-    SHOT_SCREEN,
-    SHOT_INVALID
-} ShotType;
+typedef enum { SHOT_WINDOW = 0, SHOT_SCREEN, SHOT_INVALID } ShotType;
 
 struct MoveReq {
     int32_t id;

@@ -44,7 +44,7 @@ int32_t UDSSocket::EpollCreate(int32_t size)
     return epollFd_;
 }
 
-int32_t UDSSocket::EpollCtl(int32_t fd, int32_t op, struct epoll_event &event, int32_t epollFd)
+int32_t UDSSocket::EpollCtl(int32_t fd, int32_t op, struct epoll_event& event, int32_t epollFd)
 {
     if (fd < 0) {
         MMI_HILOGE("Invalid fd");
@@ -66,12 +66,12 @@ int32_t UDSSocket::EpollCtl(int32_t fd, int32_t op, struct epoll_event &event, i
     if (ret < 0) {
         MMI_HILOGE("epoll_ctl return %{public}d,epollFd_:%{public}d,"
                    "op:%{public}d,fd:%{public}d,errno:%{public}d",
-                   ret, epollFd, op, fd, errno);
+            ret, epollFd, op, fd, errno);
     }
     return ret;
 }
 
-int32_t UDSSocket::EpollWait(struct epoll_event &events, int32_t maxevents, int32_t timeout, int32_t epollFd)
+int32_t UDSSocket::EpollWait(struct epoll_event& events, int32_t maxevents, int32_t timeout, int32_t epollFd)
 {
     if (epollFd < 0) {
         epollFd = epollFd_;
@@ -87,7 +87,7 @@ int32_t UDSSocket::EpollWait(struct epoll_event &events, int32_t maxevents, int3
     return ret;
 }
 
-void UDSSocket::OnReadPackets(CircleStreamBuffer &circBuf, UDSSocket::PacketCallBackFun callbackFun)
+void UDSSocket::OnReadPackets(CircleStreamBuffer& circBuf, UDSSocket::PacketCallBackFun callbackFun)
 {
     constexpr int32_t headSize = static_cast<int32_t>(sizeof(PackHead));
     for (int32_t i = 0; i < ONCE_PROCESS_NETPACKET_LIMIT; i++) {
@@ -96,13 +96,14 @@ void UDSSocket::OnReadPackets(CircleStreamBuffer &circBuf, UDSSocket::PacketCall
             break;
         }
         int32_t dataSize = unreadSize - headSize;
-        char *buf = const_cast<char *>(circBuf.ReadBuf());
+        char* buf = const_cast<char*>(circBuf.ReadBuf());
         CHKPB(buf);
-        PackHead *head = reinterpret_cast<PackHead *>(buf);
+        PackHead* head = reinterpret_cast<PackHead*>(buf);
         CHKPB(head);
         if (head->size < 0 || head->size > MAX_PACKET_BUF_SIZE) {
             MMI_HILOGF("Packet header parsing error, and this error cannot be recovered. The buffer will be reset."
-                " head->size:%{public}d, unreadSize:%{public}d", head->size, unreadSize);
+                       " head->size:%{public}d, unreadSize:%{public}d",
+                head->size, unreadSize);
             circBuf.Reset();
             break;
         }
@@ -112,12 +113,14 @@ void UDSSocket::OnReadPackets(CircleStreamBuffer &circBuf, UDSSocket::PacketCall
         NetPacket pkt(head->idMsg);
         if ((head->size > 0) && (!pkt.Write(&buf[headSize], head->size))) {
             MMI_HILOGW("Error writing data in the NetPacket. It will be retried next time. messageid:%{public}d,"
-                "size:%{public}d", head->idMsg, head->size);
+                       "size:%{public}d",
+                head->idMsg, head->size);
             break;
         }
         if (!circBuf.SeekReadPos(pkt.GetPacketLength())) {
             MMI_HILOGW("Set read position error, and this error cannot be recovered, and the buffer will be reset."
-                " packetSize:%{public}d unreadSize:%{public}d", pkt.GetPacketLength(), unreadSize);
+                       " packetSize:%{public}d unreadSize:%{public}d",
+                pkt.GetPacketLength(), unreadSize);
             circBuf.Reset();
             break;
         }

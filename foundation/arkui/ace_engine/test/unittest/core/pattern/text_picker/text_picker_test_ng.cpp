@@ -1760,7 +1760,7 @@ HWTEST_F(TextPickerTestNg, TextPickerModelTest001, TestSize.Level1)
      */
     auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
     TextPickerModelNG::GetInstance()->Create(theme, TEXT);
-    auto frameNode =ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(frameNode, nullptr);
     frameNode->MarkModifyDone();
     auto textPickerLayoutProperty = frameNode->GetLayoutProperty<TextPickerLayoutProperty>();
@@ -1830,7 +1830,6 @@ HWTEST_F(TextPickerTestNg, TextPickerModelTest002, TestSize.Level1)
     EXPECT_EQ(multiOptions.size(), 1);
 }
 
-
 /**
  * @tc.name: TextPickerModelTest003
  * @tc.desc: Test SetDivider
@@ -1886,8 +1885,8 @@ HWTEST_F(TextPickerTestNg, TextPickerModelTest004, TestSize.Level1)
     /**
      * test method SetTextPickerDialogShow.
      */
-    textPickerDialogModel.SetTextPickerDialogShow(pickerText, settingData, std::move(onCancel),
-        std::move(onAccept), std::move(onChange), textPickerDialog, textPickerDialogEvent, buttonInfos);
+    textPickerDialogModel.SetTextPickerDialogShow(pickerText, settingData, std::move(onCancel), std::move(onAccept),
+        std::move(onChange), textPickerDialog, textPickerDialogEvent, buttonInfos);
     EXPECT_EQ(textPickerDialog.alignment, DialogAlignment::CENTER);
 }
 
@@ -1958,7 +1957,6 @@ HWTEST_F(TextPickerTestNg, TextPickerModelTest006, TestSize.Level1)
     EXPECT_EQ(TextPickerModelNG::isCascade_, true);
     EXPECT_EQ(TextPickerModelNG::isSingleRange_, false);
 }
-
 
 /**
  * @tc.name: TextPickerModelTest007

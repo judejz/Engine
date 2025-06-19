@@ -38,9 +38,7 @@ HWTEST_F(SearchTestTwoNg, testOnEditChange001, TestSize.Level1)
     auto textFieldChild = AceType::DynamicCast<FrameNode>(frameNode->GetChildren().front());
     auto textFieldPattern = textFieldChild->GetPattern<TextFieldPattern>();
     auto textFieldEventHub = textFieldChild->GetEventHub<TextFieldEventHub>();
-    textFieldEventHub->SetOnEditChanged([](bool isChanged) {
-        isChanged = true;
-    });
+    textFieldEventHub->SetOnEditChanged([](bool isChanged) { isChanged = true; });
     /**
      * @tc.expected: Check if the text patterns for the input box are compliant
      */
@@ -307,8 +305,8 @@ HWTEST_F(SearchTestTwoNg, Pattern018, TestSize.Level1)
 
     textFieldPattern->UpdateEditingValue("Text", 0);
     TimeStamp timeStamp;
-    KeyEvent keyEvent(KeyCode::KEY_TAB, KeyAction::DOWN, {KeyCode::KEY_TAB}, 0, timeStamp,
-        0, 0, SourceType::KEYBOARD, {});
+    KeyEvent keyEvent(
+        KeyCode::KEY_TAB, KeyAction::DOWN, { KeyCode::KEY_TAB }, 0, timeStamp, 0, 0, SourceType::KEYBOARD, {});
 
     /**
      * @tc.step: step2. call OnKeyEvent().
@@ -327,7 +325,7 @@ HWTEST_F(SearchTestTwoNg, Pattern018, TestSize.Level1)
     pattern->OnKeyEvent(keyEvent);
     EXPECT_EQ(pattern->focusChoice_, SearchPattern::FocusChoice::SEARCH_BUTTON);
 
-    KeyEvent keyEventShiftTab(KeyCode::KEY_TAB, KeyAction::DOWN, {KeyCode::KEY_SHIFT_LEFT, KeyCode::KEY_TAB}, 0,
+    KeyEvent keyEventShiftTab(KeyCode::KEY_TAB, KeyAction::DOWN, { KeyCode::KEY_SHIFT_LEFT, KeyCode::KEY_TAB }, 0,
         timeStamp, 0, 0, SourceType::KEYBOARD, {});
 
     /**
@@ -366,9 +364,9 @@ HWTEST_F(SearchTestTwoNg, Pattern019, TestSize.Level1)
     ASSERT_NE(textFieldPattern, nullptr);
     textFieldPattern->UpdateEditingValue("", 0);
     TimeStamp timeStamp;
-    KeyEvent keyEvent(KeyCode::KEY_TAB, KeyAction::DOWN, {KeyCode::KEY_TAB}, 0, timeStamp,
-        0, 0, SourceType::KEYBOARD, {});
-    KeyEvent keyEventShiftTab(KeyCode::KEY_TAB, KeyAction::DOWN, {KeyCode::KEY_SHIFT_LEFT, KeyCode::KEY_TAB}, 0,
+    KeyEvent keyEvent(
+        KeyCode::KEY_TAB, KeyAction::DOWN, { KeyCode::KEY_TAB }, 0, timeStamp, 0, 0, SourceType::KEYBOARD, {});
+    KeyEvent keyEventShiftTab(KeyCode::KEY_TAB, KeyAction::DOWN, { KeyCode::KEY_SHIFT_LEFT, KeyCode::KEY_TAB }, 0,
         timeStamp, 0, 0, SourceType::KEYBOARD, {});
     /**
      * @tc.step: step2. call OnKeyEvent().
@@ -455,8 +453,7 @@ HWTEST_F(SearchTestTwoNg, Pattern021, TestSize.Level1)
     /**
      * @tc.cases: case1.
      */
-    eventHub->SetOnDragStart(
-        [](const RefPtr<Ace::DragEvent>&, const std::string&) -> DragDropInfo { return {}; });
+    eventHub->SetOnDragStart([](const RefPtr<Ace::DragEvent>&, const std::string&) -> DragDropInfo { return {}; });
     pattern->InitTextFieldDragEvent();
     ASSERT_NE(textFieldEventHub->onDragStart_, nullptr);
 
@@ -464,7 +461,7 @@ HWTEST_F(SearchTestTwoNg, Pattern021, TestSize.Level1)
      * @tc.cases: case2.
      */
     eventHub->SetCustomerOnDragFunc(
-        DragFuncType::DRAG_ENTER, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&){});
+        DragFuncType::DRAG_ENTER, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {});
     pattern->InitTextFieldDragEvent();
     ASSERT_NE(textFieldEventHub->customerOnDragEnter_, nullptr);
 
@@ -472,7 +469,7 @@ HWTEST_F(SearchTestTwoNg, Pattern021, TestSize.Level1)
      * @tc.cases: case3.
      */
     eventHub->SetCustomerOnDragFunc(
-        DragFuncType::DRAG_LEAVE, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&){});
+        DragFuncType::DRAG_LEAVE, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {});
     pattern->InitTextFieldDragEvent();
     ASSERT_NE(textFieldEventHub->customerOnDragLeave_, nullptr);
 
@@ -480,7 +477,7 @@ HWTEST_F(SearchTestTwoNg, Pattern021, TestSize.Level1)
      * @tc.cases: case4.
      */
     eventHub->SetCustomerOnDragFunc(
-        DragFuncType::DRAG_MOVE, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&){});
+        DragFuncType::DRAG_MOVE, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {});
     pattern->InitTextFieldDragEvent();
     ASSERT_NE(textFieldEventHub->customerOnDragMove_, nullptr);
 
@@ -488,15 +485,14 @@ HWTEST_F(SearchTestTwoNg, Pattern021, TestSize.Level1)
      * @tc.cases: case5.
      */
     eventHub->SetCustomerOnDragFunc(
-        DragFuncType::DRAG_DROP, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&){});
+        DragFuncType::DRAG_DROP, [](const RefPtr<OHOS::Ace::DragEvent>&, const std::string&) {});
     pattern->InitTextFieldDragEvent();
     ASSERT_NE(textFieldEventHub->customerOnDrop_, nullptr);
 
     /**
      * @tc.cases: case6.
      */
-    eventHub->SetCustomerOnDragFunc(
-        DragFuncType::DRAG_END, [](const RefPtr<OHOS::Ace::DragEvent>&){});
+    eventHub->SetCustomerOnDragFunc(DragFuncType::DRAG_END, [](const RefPtr<OHOS::Ace::DragEvent>&) {});
     pattern->InitTextFieldDragEvent();
     ASSERT_NE(textFieldEventHub->customerOnDragEnd_, nullptr);
 }
@@ -533,8 +529,8 @@ HWTEST_F(SearchTestTwoNg, Pattern022, TestSize.Level1)
     /**
      * @tc.cases: case2.
      */
-    KeyEvent keyEventTwo(KeyCode::KEY_TAB, KeyAction::DOWN, {KeyCode::KEY_SHIFT_LEFT, KeyCode::KEY_TAB}, 0,
-        timeStamp, 0, 0, SourceType::KEYBOARD, {});
+    KeyEvent keyEventTwo(KeyCode::KEY_TAB, KeyAction::DOWN, { KeyCode::KEY_SHIFT_LEFT, KeyCode::KEY_TAB }, 0, timeStamp,
+        0, 0, SourceType::KEYBOARD, {});
     pattern->focusChoice_ = SearchPattern::FocusChoice::SEARCH;
     pattern->isSearchButtonEnabled_ = false;
     pattern->OnKeyEvent(keyEventTwo);
@@ -543,8 +539,8 @@ HWTEST_F(SearchTestTwoNg, Pattern022, TestSize.Level1)
     /**
      * @tc.cases: case3.
      */
-    KeyEvent keyEventThree(KeyCode::KEY_TAB, KeyAction::DOWN, {KeyCode::KEY_TAB}, 0, timeStamp,
-        0, 0, SourceType::KEYBOARD, {});
+    KeyEvent keyEventThree(
+        KeyCode::KEY_TAB, KeyAction::DOWN, { KeyCode::KEY_TAB }, 0, timeStamp, 0, 0, SourceType::KEYBOARD, {});
     pattern->cancelButtonSize_ = SizeF(100.0f, 0.0f);
     textFieldPattern->UpdateEditingValue("", 0);
     pattern->OnKeyEvent(keyEventThree);
@@ -553,8 +549,8 @@ HWTEST_F(SearchTestTwoNg, Pattern022, TestSize.Level1)
     /**
      * @tc.cases: case4.
      */
-    KeyEvent keyEventFour(KeyCode::KEY_DPAD_RIGHT, KeyAction::DOWN, {KeyCode::KEY_DPAD_RIGHT}, 0, timeStamp,
-        0, 0, SourceType::KEYBOARD, {});
+    KeyEvent keyEventFour(KeyCode::KEY_DPAD_RIGHT, KeyAction::DOWN, { KeyCode::KEY_DPAD_RIGHT }, 0, timeStamp, 0, 0,
+        SourceType::KEYBOARD, {});
     textFieldPattern->UpdateEditingValue("Text", 0);
     pattern->OnKeyEvent(keyEventFour);
     EXPECT_EQ(pattern->focusChoice_, SearchPattern::FocusChoice::SEARCH);
@@ -618,7 +614,7 @@ HWTEST_F(SearchTestTwoNg, Pattern023, TestSize.Level1)
      * @tc.cases: case1.
      */
     TimeStamp timeStamp;
-    KeyEvent keyEventShiftTab(KeyCode::KEY_TAB, KeyAction::DOWN, {KeyCode::KEY_SHIFT_LEFT, KeyCode::KEY_TAB}, 0,
+    KeyEvent keyEventShiftTab(KeyCode::KEY_TAB, KeyAction::DOWN, { KeyCode::KEY_SHIFT_LEFT, KeyCode::KEY_TAB }, 0,
         timeStamp, 0, 0, SourceType::KEYBOARD, {});
     pattern->focusChoice_ = SearchPattern::FocusChoice::SEARCH;
     textFieldPattern->UpdateEditingValue("Text", 0);
@@ -638,8 +634,8 @@ HWTEST_F(SearchTestTwoNg, Pattern023, TestSize.Level1)
      */
     pattern->focusChoice_ = SearchPattern::FocusChoice::CANCEL_BUTTON;
     pattern->cancelButtonSize_ = SizeF(100.0f, 0.0f);
-    KeyEvent keyEventTab(KeyCode::KEY_TAB, KeyAction::DOWN, {KeyCode::KEY_TAB}, 0,
-        timeStamp, 0, 0, SourceType::KEYBOARD, {});
+    KeyEvent keyEventTab(
+        KeyCode::KEY_TAB, KeyAction::DOWN, { KeyCode::KEY_TAB }, 0, timeStamp, 0, 0, SourceType::KEYBOARD, {});
     pattern->OnKeyEvent(keyEventTab);
 }
 
@@ -664,12 +660,12 @@ HWTEST_F(SearchTestTwoNg, Pattern024, TestSize.Level1)
      * @tc.step: step2. create key events.
      */
     TimeStamp timeStamp;
-    KeyEvent keyEventTab(KeyCode::KEY_TAB, KeyAction::DOWN, {KeyCode::KEY_TAB}, 0,
-        timeStamp, 0, 0, SourceType::KEYBOARD, {});
-    KeyEvent keyEventDpadRight(KeyCode::KEY_DPAD_RIGHT, KeyAction::DOWN, {KeyCode::KEY_DPAD_RIGHT}, 0,
-        timeStamp, 0, 0, SourceType::KEYBOARD, {});
-    KeyEvent keyEventNumsEight(KeyCode::KEY_8, KeyAction::DOWN, {KeyCode::KEY_8}, 0,
-        timeStamp, 0, 0, SourceType::KEYBOARD, {});
+    KeyEvent keyEventTab(
+        KeyCode::KEY_TAB, KeyAction::DOWN, { KeyCode::KEY_TAB }, 0, timeStamp, 0, 0, SourceType::KEYBOARD, {});
+    KeyEvent keyEventDpadRight(KeyCode::KEY_DPAD_RIGHT, KeyAction::DOWN, { KeyCode::KEY_DPAD_RIGHT }, 0, timeStamp, 0,
+        0, SourceType::KEYBOARD, {});
+    KeyEvent keyEventNumsEight(
+        KeyCode::KEY_8, KeyAction::DOWN, { KeyCode::KEY_8 }, 0, timeStamp, 0, 0, SourceType::KEYBOARD, {});
 
     /**
      * @tc.cases: case1.
@@ -784,7 +780,7 @@ HWTEST_F(SearchTestTwoNg, Pattern026, TestSize.Level1)
 HWTEST_F(SearchTestTwoNg, UpdateChangeEvent001, TestSize.Level1)
 {
     SearchModelNG searchModelInstance;
-    auto frameNode =AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto frameNode = AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
     ASSERT_NE(frameNode, nullptr);
     auto eventHub = frameNode->GetEventHub<SearchEventHub>();
     ASSERT_NE(eventHub, nullptr);
@@ -899,34 +895,34 @@ HWTEST_F(SearchTestTwoNg, SetProperty001, TestSize.Level1)
     auto pattern = textFieldChild->GetPattern<TextFieldPattern>();
     ASSERT_NE(pattern, nullptr);
 
-    //test SetHeight
+    // test SetHeight
     searchModelInstance.SetHeight(Dimension(2.5, DimensionUnit::VP));
 
-    //test SetOnChange
+    // test SetOnChange
     searchModelInstance.SetOnChange([](const std::string str, PreviewText previewText) {});
     EXPECT_NE(eventHub->GetOnChange(), nullptr);
 
-    //test SetOnTextSelectionChange
+    // test SetOnTextSelectionChange
     searchModelInstance.SetOnTextSelectionChange([](int32_t a, int32_t b) {});
     EXPECT_NE(eventHub->onSelectionChange_, nullptr);
 
-    //test SetOnScroll
+    // test SetOnScroll
     searchModelInstance.SetOnScroll([](float a, float b) {});
     EXPECT_NE(eventHub->onScrollChangeEvent_, nullptr);
 
-    //test SetSelectionMenuHidden
+    // test SetSelectionMenuHidden
     searchModelInstance.SetSelectionMenuHidden(true);
     EXPECT_EQ(textFieldLayoutProperty->GetSelectionMenuHidden().value(), true);
 
-    //test SetOnCut
+    // test SetOnCut
     searchModelInstance.SetOnCut([](const std::string str) {});
     EXPECT_NE(eventHub->onCut_, nullptr);
 
-    //test SetCustomKeyboard
+    // test SetCustomKeyboard
     searchModelInstance.SetCustomKeyboard([]() {});
     EXPECT_NE(pattern->customKeyboardBuilder_, nullptr);
 
-    //test SetType
+    // test SetType
     searchModelInstance.SetType(TextInputType::BEGIN);
     EXPECT_EQ(textFieldLayoutProperty->GetTextInputType().value(), TextInputType::BEGIN);
     searchModelInstance.SetType(TextInputType::TEXT);
@@ -951,11 +947,11 @@ HWTEST_F(SearchTestTwoNg, SetProperty002, TestSize.Level1)
     auto pattern = textFieldChild->GetPattern<TextFieldPattern>();
     ASSERT_NE(pattern, nullptr);
 
-    //test RequestKeyboardOnFocus
+    // test RequestKeyboardOnFocus
     searchModelInstance.RequestKeyboardOnFocus(frameNode, true);
     EXPECT_EQ(pattern->needToRequestKeyboardOnFocus_, true);
 
-    //test SetPlaceholderFont
+    // test SetPlaceholderFont
     Font font;
     font.fontSize = Dimension(2);
     font.fontStyle = Ace::FontStyle::NORMAL;
@@ -965,26 +961,26 @@ HWTEST_F(SearchTestTwoNg, SetProperty002, TestSize.Level1)
     searchModelInstance.SetPlaceholderFont(frameNode, font);
     EXPECT_EQ(textFieldLayoutProperty->GetPlaceholderFontWeight(), FontWeight::W200);
 
-    //test SetSearchIconSize
+    // test SetSearchIconSize
     auto searchLayoutProperty = fNode->GetLayoutProperty<SearchLayoutProperty>();
     searchModelInstance.SetSearchIconSize(frameNode, Dimension(2.5, DimensionUnit::VP));
     EXPECT_EQ(searchLayoutProperty->GetSearchIconUDSize(), 2.5_vp);
 
-    //test SetSearchSrcPath
+    // test SetSearchSrcPath
     auto imageFrameNode = AceType::DynamicCast<FrameNode>(fNode->GetChildAtIndex(IMAGE_INDEX));
     auto imageLayoutProperty = imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
     searchModelInstance.SetSearchSrcPath(frameNode, EMPTY_VALUE);
     searchModelInstance.SetSearchSrcPath(frameNode, "/common/icon.png");
     ASSERT_STREQ(imageLayoutProperty->GetImageSourceInfo()->GetSrc().c_str(), "/common/icon.png");
 
-    //test SetSearchIconColor
+    // test SetSearchIconColor
     auto imageRenderProperty = imageFrameNode->GetPaintProperty<ImageRenderProperty>();
     ImageSourceInfo imageSourceInfo("", Dimension(-1), Dimension(-1), InternalResource::ResourceId::CORRECT_SVG);
     imageLayoutProperty->UpdateImageSourceInfo(imageSourceInfo);
     searchModelInstance.SetSearchIconColor(frameNode, Color::RED);
     EXPECT_EQ(imageRenderProperty->GetSvgFillColor(), Color::RED);
 
-    //test SetSearchButton
+    // test SetSearchButton
     auto buttonFrameNode = AceType::DynamicCast<FrameNode>(fNode->GetChildAtIndex(BUTTON_INDEX));
     CHECK_NULL_VOID(buttonFrameNode);
     auto searchButtonRenderContext = buttonFrameNode->GetRenderContext();
@@ -994,12 +990,12 @@ HWTEST_F(SearchTestTwoNg, SetProperty002, TestSize.Level1)
     searchModelInstance.SetSearchButton(frameNode, PLACEHOLDER);
     EXPECT_EQ(searchButtonRenderContext->GetOpacity(), 1.0);
 
-    //test SetSearchButtonFontSize
+    // test SetSearchButtonFontSize
     auto buttonLayoutProperty = buttonFrameNode->GetLayoutProperty<ButtonLayoutProperty>();
     searchModelInstance.SetSearchButtonFontSize(frameNode, 14.0_vp);
     EXPECT_EQ(buttonLayoutProperty->GetFontSize(), 14.0_vp);
 
-    //test SetTextColor
+    // test SetTextColor
     searchModelInstance.SetTextColor(frameNode, Color::RED);
     EXPECT_EQ(textFieldLayoutProperty->GetTextColor(), Color::RED);
 }
@@ -1018,17 +1014,17 @@ HWTEST_F(SearchTestTwoNg, SetProperty003, TestSize.Level1)
     auto textFieldChild = AceType::DynamicCast<FrameNode>(fNode->GetChildren().front());
     auto textFieldLayoutProperty = textFieldChild->GetLayoutProperty<TextFieldLayoutProperty>();
 
-    //test SetSearchButtonFontColor
+    // test SetSearchButtonFontColor
     auto buttonFNode = AceType::DynamicCast<FrameNode>(fNode->GetChildAtIndex(BUTTON_INDEX));
     auto bnLayoutProperty = buttonFNode->GetLayoutProperty<ButtonLayoutProperty>();
     searchModelInstance.SetSearchButtonFontColor(frameNode, Color::RED);
     EXPECT_EQ(bnLayoutProperty->GetFontColor(), Color::RED);
 
-    //test SetCopyOption
+    // test SetCopyOption
     searchModelInstance.SetCopyOption(frameNode, CopyOptions::Distributed);
     EXPECT_EQ(textFieldLayoutProperty->GetCopyOptions(), OHOS::Ace::CopyOptions::Distributed);
 
-    //test SetTextFont
+    // test SetTextFont
     Font font;
     font.fontSize = Dimension(2);
     font.fontStyle = Ace::FontStyle::NORMAL;
@@ -1038,24 +1034,24 @@ HWTEST_F(SearchTestTwoNg, SetProperty003, TestSize.Level1)
     searchModelInstance.SetTextFont(frameNode, font);
     EXPECT_EQ(textFieldLayoutProperty->GetFontWeight(), FontWeight::W200);
 
-    //test SetPlaceholderColor
+    // test SetPlaceholderColor
     searchModelInstance.SetPlaceholderColor(frameNode, Color::RED);
     EXPECT_EQ(textFieldLayoutProperty->GetPlaceholderTextColor(), Color::RED);
 
-    //test SetSelectionMenuHidden
+    // test SetSelectionMenuHidden
     searchModelInstance.SetSelectionMenuHidden(frameNode, true);
     EXPECT_EQ(textFieldLayoutProperty->GetSelectionMenuHidden(), true);
 
-    //test SetCaretWidth
+    // test SetCaretWidth
     auto paintProperty = textFieldChild->GetPaintProperty<TextFieldPaintProperty>();
     searchModelInstance.SetCaretWidth(frameNode, Dimension(2.5, DimensionUnit::VP));
     EXPECT_EQ(paintProperty->GetCursorWidth().value().Value(), 2.5);
 
-    //test SetCaretColor
+    // test SetCaretColor
     searchModelInstance.SetCaretColor(frameNode, Color::BLUE);
     searchModelInstance.SetTextAlign(frameNode, TextAlign::CENTER);
 
-    //test SetCancelButtonStyle
+    // test SetCancelButtonStyle
     searchModelInstance.SetCancelButtonStyle(frameNode, CancelButtonStyle::CONSTANT);
     fNode->MarkModifyDone();
     auto searchLayoutProperty = fNode->GetLayoutProperty<SearchLayoutProperty>();
@@ -1064,22 +1060,22 @@ HWTEST_F(SearchTestTwoNg, SetProperty003, TestSize.Level1)
     fNode->MarkModifyDone();
     EXPECT_EQ(searchLayoutProperty->GetCancelButtonStyle(), CancelButtonStyle::INVISIBLE);
 
-    //test SetCancelIconSize
+    // test SetCancelIconSize
     searchModelInstance.SetCancelIconSize(frameNode, 14.0_vp);
     EXPECT_EQ(searchLayoutProperty->GetCancelButtonUDSize(), 14.0_vp);
 
-    //test SetCancelIconColor
+    // test SetCancelIconColor
     auto imageFNode = AceType::DynamicCast<FrameNode>(fNode->GetChildAtIndex(CANCEL_IMAGE_INDEX));
     auto imageRProperty = imageFNode->GetPaintProperty<ImageRenderProperty>();
     searchModelInstance.SetCancelIconColor(frameNode, Color::RED);
     EXPECT_EQ(imageRProperty->GetSvgFillColor(), Color::RED);
 
-    //test SetRightIconSrcPath
+    // test SetRightIconSrcPath
     auto cancelImageLayoutProperty = imageFNode->GetLayoutProperty<ImageLayoutProperty>();
     searchModelInstance.SetRightIconSrcPath(frameNode, "");
     ASSERT_STREQ(cancelImageLayoutProperty->GetImageSourceInfo()->GetSrc().c_str(), "resource:///ohos_test_image.svg");
 
-    //test SetEnterKeyType
+    // test SetEnterKeyType
     searchModelInstance.SetSearchEnterKeyType(frameNode, TextInputAction::NEXT);
     auto textFieldPattern = textFieldChild->GetPattern<TextFieldPattern>();
     EXPECT_EQ(TextInputAction::NEXT, textFieldPattern->GetTextInputActionValue(TextInputAction::UNSPECIFIED));
@@ -1389,7 +1385,7 @@ HWTEST_F(SearchTestTwoNg, Pattern003, TestSize.Level1)
     pattern->ToJsonValue(json, filter);
     EXPECT_EQ(layoutProperty->GetCancelButtonStyle(), CancelButtonStyle::CONSTANT);
 }
-    
+
 /**
  * @tc.name: Pattern004
  * @tc.desc: UpdateChangeEvent and ToJsonValue while cancel button style is different
@@ -1423,7 +1419,7 @@ HWTEST_F(SearchTestTwoNg, PatternHandleFocusEvent001, TestSize.Level1)
     auto pattern = frameNode->GetPattern<SearchPattern>();
     bool backwardFocusMovement = true;
     bool forwardFocusMovement = true;
-    pattern -> HandleFocusEvent(forwardFocusMovement, backwardFocusMovement);
+    pattern->HandleFocusEvent(forwardFocusMovement, backwardFocusMovement);
     EXPECT_EQ(pattern->focusChoice_, SearchPattern::FocusChoice::SEARCH);
 }
 

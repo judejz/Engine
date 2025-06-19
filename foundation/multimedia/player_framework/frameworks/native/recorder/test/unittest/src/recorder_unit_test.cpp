@@ -34,49 +34,35 @@ static VideoRecorderConfig g_videoRecorderConfig;
 
 void RecorderUnitTest::SetUpTestCase(void)
 {
-    HapInfoParams info = {
-        .userID = 100, // 100 user ID
+    HapInfoParams info = { .userID = 100, // 100 user ID
         .bundleName = "com.ohos.test.recordertdd",
         .instIndex = 0, // 0 index
         .appIDDesc = "com.ohos.test.recordertdd",
-        .isSystemApp = true
-    };
+        .isSystemApp = true };
 
-    HapPolicyParams policy = {
-        .apl = APL_SYSTEM_BASIC,
+    HapPolicyParams policy = { .apl = APL_SYSTEM_BASIC,
         .domain = "test.avrecorder",
-        .permList = { },
-        .permStateList = {
-            {
-                .permissionName = "ohos.permission.MICROPHONE",
+        .permList = {},
+        .permStateList = { { .permissionName = "ohos.permission.MICROPHONE",
+                               .isGeneral = true,
+                               .resDeviceID = { "local" },
+                               .grantStatus = { PermissionState::PERMISSION_GRANTED },
+                               .grantFlags = { 1 } },
+            { .permissionName = "ohos.permission.READ_MEDIA",
                 .isGeneral = true,
                 .resDeviceID = { "local" },
                 .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            },
-            {
-                .permissionName = "ohos.permission.READ_MEDIA",
+                .grantFlags = { 1 } },
+            { .permissionName = "ohos.permission.WRITE_MEDIA",
                 .isGeneral = true,
                 .resDeviceID = { "local" },
                 .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            },
-            {
-                .permissionName = "ohos.permission.WRITE_MEDIA",
+                .grantFlags = { 1 } },
+            { .permissionName = "ohos.permission.KEEP_BACKGROUND_RUNNING",
                 .isGeneral = true,
                 .resDeviceID = { "local" },
                 .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            },
-            {
-                .permissionName = "ohos.permission.KEEP_BACKGROUND_RUNNING",
-                .isGeneral = true,
-                .resDeviceID = { "local" },
-                .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            }
-        }
-    };
+                .grantFlags = { 1 } } } };
     AccessTokenIDEx tokenIdEx = { 0 };
     tokenIdEx = AccessTokenKit::AllocHapToken(info, policy);
     int ret = SetSelfTokenID(tokenIdEx.tokenIDEx);
@@ -101,7 +87,6 @@ void RecorderUnitTest::TearDown(void)
     }
 }
 
-
 /**
  * @tc.name: recorder_GetCurrentCapturerChangeInfo_001
  * @tc.desc: recorder_GetCurrentCapturerChangeInfo_001
@@ -110,8 +95,8 @@ void RecorderUnitTest::TearDown(void)
  */
 HWTEST_F(RecorderUnitTest, recorder_GetCurrentCapturerChangeInfo_001, TestSize.Level0)
 {
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-    "recorder_GetCurrentCapturerChangeInfo_001.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd =
+        open((RECORDER_ROOT + "recorder_GetCurrentCapturerChangeInfo_001.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(PURE_AUDIO, g_videoRecorderConfig));
@@ -189,8 +174,8 @@ HWTEST_F(RecorderUnitTest, recorder_SetFileSplitDuration_001, TestSize.Level2)
 {
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = H264;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-            "recorder_video_SetFileSplitDuration_001.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd =
+        open((RECORDER_ROOT + "recorder_video_SetFileSplitDuration_001.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(AUDIO_VIDEO, g_videoRecorderConfig));
@@ -218,12 +203,12 @@ HWTEST_F(RecorderUnitTest, recorder_SetAudioEncoder_Error_001, TestSize.Level2)
 {
     g_videoRecorderConfig.audioSourceId = 0;
     g_videoRecorderConfig.audioFormat = AUDIO_DEFAULT;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-            "recorder_video_SetAudioEncoder_Error_001.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd =
+        open((RECORDER_ROOT + "recorder_video_SetAudioEncoder_Error_001.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
-    EXPECT_NE(MSERR_OK,
-              recorder_->SetAudioEncoder(g_videoRecorderConfig.audioSourceId, g_videoRecorderConfig.audioFormat));
+    EXPECT_NE(
+        MSERR_OK, recorder_->SetAudioEncoder(g_videoRecorderConfig.audioSourceId, g_videoRecorderConfig.audioFormat));
     close(g_videoRecorderConfig.outputFd);
 }
 
@@ -254,8 +239,8 @@ HWTEST_F(RecorderUnitTest, recorder_SetVideoSourceRepeat_001, TestSize.Level2)
 {
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = H264;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-            "recorder_video_SetVideoSourceRepeat_001.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd =
+        open((RECORDER_ROOT + "recorder_video_SetVideoSourceRepeat_001.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(AUDIO_VIDEO, g_videoRecorderConfig));
@@ -275,8 +260,8 @@ HWTEST_F(RecorderUnitTest, recorder_SetAudioSourceRepeat_001, TestSize.Level2)
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.aSource = AUDIO_SOURCE_DEFAULT;
     g_videoRecorderConfig.videoFormat = H264;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-            "recorder_video_SetAudioSourceRepeat_001.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd =
+        open((RECORDER_ROOT + "recorder_video_SetAudioSourceRepeat_001.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(AUDIO_VIDEO, g_videoRecorderConfig));
@@ -1139,8 +1124,8 @@ HWTEST_F(RecorderUnitTest, recorder_video_SetOrientationHint_001, TestSize.Level
 {
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = H264;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-    "recorder_video_SetOrientationHint_001.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd =
+        open((RECORDER_ROOT + "recorder_video_SetOrientationHint_001.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(PURE_VIDEO, g_videoRecorderConfig));
@@ -1168,8 +1153,8 @@ HWTEST_F(RecorderUnitTest, recorder_video_SetOrientationHint_002, TestSize.Level
 {
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = H264;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-        "recorder_video_SetOrientationHint_002.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd =
+        open((RECORDER_ROOT + "recorder_video_SetOrientationHint_002.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(PURE_VIDEO, g_videoRecorderConfig));
@@ -1197,8 +1182,8 @@ HWTEST_F(RecorderUnitTest, recorder_video_SetOrientationHint_003, TestSize.Level
 {
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = H264;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-        "recorder_video_SetOrientationHint_003.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd =
+        open((RECORDER_ROOT + "recorder_video_SetOrientationHint_003.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(PURE_VIDEO, g_videoRecorderConfig));
@@ -1227,8 +1212,8 @@ HWTEST_F(RecorderUnitTest, recorder_video_SetOrientationHint_004, TestSize.Level
 {
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = H264;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-        "recorder_video_SetOrientationHint_004.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd =
+        open((RECORDER_ROOT + "recorder_video_SetOrientationHint_004.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(PURE_VIDEO, g_videoRecorderConfig));
@@ -1258,8 +1243,7 @@ HWTEST_F(RecorderUnitTest, recorder_video_UpdateRotation_001, TestSize.Level0)
 {
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = H264;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-        "recorder_video_UpdateRotation_001.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT + "recorder_video_UpdateRotation_001.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(PURE_VIDEO, g_videoRecorderConfig));
@@ -1286,8 +1270,7 @@ HWTEST_F(RecorderUnitTest, recorder_video_UpdateRotation_002, TestSize.Level0)
 {
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = H264;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-        "recorder_video_UpdateRotation_002.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT + "recorder_video_UpdateRotation_002.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(PURE_VIDEO, g_videoRecorderConfig));
@@ -1314,8 +1297,7 @@ HWTEST_F(RecorderUnitTest, recorder_video_UpdateRotation_003, TestSize.Level0)
 {
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = H264;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-        "recorder_video_UpdateRotation_003.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT + "recorder_video_UpdateRotation_003.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(PURE_VIDEO, g_videoRecorderConfig));
@@ -1342,8 +1324,7 @@ HWTEST_F(RecorderUnitTest, recorder_video_UpdateRotation_004, TestSize.Level0)
 {
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = H264;
-    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT +
-        "recorder_video_UpdateRotation_004.mp4").c_str(), O_RDWR);
+    g_videoRecorderConfig.outputFd = open((RECORDER_ROOT + "recorder_video_UpdateRotation_004.mp4").c_str(), O_RDWR);
     ASSERT_TRUE(g_videoRecorderConfig.outputFd >= 0);
 
     EXPECT_EQ(MSERR_OK, recorder_->SetFormat(PURE_VIDEO, g_videoRecorderConfig));
@@ -1572,7 +1553,7 @@ HWTEST_F(RecorderUnitTest, recorder_video_SetCustomInfo_002, TestSize.Level0)
     EXPECT_EQ(MSERR_OK, recorder_->Release());
     close(videoRecorderConfig.outputFd);
 }
-         
+
 /**
  * @tc.name: recorder_video_GetMetaSurface
  * @tc.desc: record video with meta data

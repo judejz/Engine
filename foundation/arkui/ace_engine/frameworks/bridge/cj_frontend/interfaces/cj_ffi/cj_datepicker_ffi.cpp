@@ -62,7 +62,7 @@ FFiDatePickerResult DatePickerChangeEventToFfi(const DatePickerChangeEvent& even
 
     return result;
 }
-}
+} // namespace
 #endif
 
 extern "C" {
@@ -91,7 +91,7 @@ void FfiOHOSAceFrameworkDatePickerCreate(FfiTime startDate, FfiTime endDate, Ffi
     ConvertToNoramlDate(parseStartDate);
     ConvertToNoramlDate(parseEndDate);
     ConvertToNoramlDate(parseSelectedDate);
-    
+
     auto startDays = parseStartDate.ToDays();
     auto endDays = parseEndDate.ToDays();
     auto selectedDays = parseSelectedDate.ToDays();
@@ -130,8 +130,7 @@ void FfiOHOSAceFrameworkDatePickerUseMilitaryTime(bool isUseMilitaryTime)
 #endif
 }
 
-void FfiOHOSAceFrameworkDatePickerSetOnChange(
-    void (*callback)(int32_t year, int32_t month, int32_t day))
+void FfiOHOSAceFrameworkDatePickerSetOnChange(void (*callback)(int32_t year, int32_t month, int32_t day))
 {
 #ifdef PICKER_SUPPORTED
     auto onChange = [lambda = CJLambda::Create(callback)](const BaseEventInfo* index) -> void {
@@ -149,8 +148,7 @@ void FfiOHOSAceFrameworkDatePickerSetOnChange(
 #endif
 }
 
-void FfiOHOSAceFrameworkDatePickerSetOnDateChange(
-    void (*callback)(int32_t year, int32_t month, int32_t day))
+void FfiOHOSAceFrameworkDatePickerSetOnDateChange(void (*callback)(int32_t year, int32_t month, int32_t day))
 {
 #ifdef PICKER_SUPPORTED
     auto onDateChange = [lambda = CJLambda::Create(callback)](const BaseEventInfo* index) -> void {
@@ -201,8 +199,8 @@ void FfiOHOSAceFrameworkDatePickerSetBackgroundColor(uint32_t color)
 #endif
 }
 
-void FfiOHOSAceFrameworkDatePickerSetDisappearTextStyle(uint32_t color, double size, int32_t unit,
-    const char* weight, const char* family, uint32_t style)
+void FfiOHOSAceFrameworkDatePickerSetDisappearTextStyle(
+    uint32_t color, double size, int32_t unit, const char* weight, const char* family, uint32_t style)
 {
 #ifdef PICKER_SUPPORTED
     auto theme = GetTheme<PickerTheme>();
@@ -224,8 +222,8 @@ void FfiOHOSAceFrameworkDatePickerSetDisappearTextStyle(uint32_t color, double s
 #endif
 }
 
-void FfiOHOSAceFrameworkDatePickerSetTextStyle(uint32_t color, double size, int32_t unit,
-    const char* weight, const char* family, uint32_t style)
+void FfiOHOSAceFrameworkDatePickerSetTextStyle(
+    uint32_t color, double size, int32_t unit, const char* weight, const char* family, uint32_t style)
 {
 #ifdef PICKER_SUPPORTED
     auto theme = GetTheme<PickerTheme>();
@@ -247,8 +245,8 @@ void FfiOHOSAceFrameworkDatePickerSetTextStyle(uint32_t color, double size, int3
 #endif
 }
 
-void FfiOHOSAceFrameworkDatePickerSetSelectedTextStyle(uint32_t color, double size, int32_t unit,
-    const char* weight, const char* family, uint32_t style)
+void FfiOHOSAceFrameworkDatePickerSetSelectedTextStyle(
+    uint32_t color, double size, int32_t unit, const char* weight, const char* family, uint32_t style)
 {
 #ifdef PICKER_SUPPORTED
     auto theme = GetTheme<PickerTheme>();

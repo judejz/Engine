@@ -27,39 +27,40 @@ namespace DistributedDB {
 class RelationalStoreManager final {
 public:
     // Only calculate the table name with device hash, no guarantee for the table exists
-    DB_API static std::string GetDistributedTableName(const std::string &device, const std::string &tableName);
+    DB_API static std::string GetDistributedTableName(const std::string& device, const std::string& tableName);
 
-    DB_API static std::string GetDistributedLogTableName(const std::string &tableName);
+    DB_API static std::string GetDistributedLogTableName(const std::string& tableName);
     // key:colName value:real value
-    DB_API static std::vector<uint8_t> CalcPrimaryKeyHash(const std::map<std::string, Type> &primaryKey,
-        const std::map<std::string, CollateType> &collateTypeMap = {});
+    DB_API static std::vector<uint8_t> CalcPrimaryKeyHash(
+        const std::map<std::string, Type>& primaryKey, const std::map<std::string, CollateType>& collateTypeMap = {});
 
-    DB_API RelationalStoreManager(const std::string &appId, const std::string &userId, int32_t instanceId = 0);
-    DB_API RelationalStoreManager(const std::string &appId, const std::string &userId, const std::string &subUser,
-        int32_t instanceId = 0);
+    DB_API RelationalStoreManager(const std::string& appId, const std::string& userId, int32_t instanceId = 0);
+    DB_API RelationalStoreManager(
+        const std::string& appId, const std::string& userId, const std::string& subUser, int32_t instanceId = 0);
     DB_API ~RelationalStoreManager() = default;
 
-    RelationalStoreManager(const RelationalStoreManager &) = delete;
-    RelationalStoreManager(RelationalStoreManager &&) = delete;
-    RelationalStoreManager &operator=(const RelationalStoreManager &) = delete;
-    RelationalStoreManager &operator=(RelationalStoreManager &&) = delete;
+    RelationalStoreManager(const RelationalStoreManager&) = delete;
+    RelationalStoreManager(RelationalStoreManager&&) = delete;
+    RelationalStoreManager& operator=(const RelationalStoreManager&) = delete;
+    RelationalStoreManager& operator=(RelationalStoreManager&&) = delete;
 
-    DB_API DBStatus OpenStore(const std::string &path, const std::string &storeId,
-        const RelationalStoreDelegate::Option &option, RelationalStoreDelegate *&delegate);
+    DB_API DBStatus OpenStore(const std::string& path, const std::string& storeId,
+        const RelationalStoreDelegate::Option& option, RelationalStoreDelegate*& delegate);
 
-    DB_API DBStatus CloseStore(RelationalStoreDelegate *store);
-
-    // deprecated
-    DB_API static void SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback &callback);
+    DB_API DBStatus CloseStore(RelationalStoreDelegate* store);
 
     // deprecated
-    DB_API static std::string GetRelationalStoreIdentifier(const std::string &userId, const std::string &appId,
-        const std::string &storeId, bool syncDualTupleMode = false);
+    DB_API static void SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback& callback);
 
-    DB_API static std::vector<QueryNode> ParserQueryNodes(const Bytes &queryBytes, DBStatus &status);
+    // deprecated
+    DB_API static std::string GetRelationalStoreIdentifier(const std::string& userId, const std::string& appId,
+        const std::string& storeId, bool syncDualTupleMode = false);
+
+    DB_API static std::vector<QueryNode> ParserQueryNodes(const Bytes& queryBytes, DBStatus& status);
+
 private:
-    bool PreCheckOpenStore(const std::string &path, const std::string &storeId,
-        RelationalStoreDelegate *&delegate, std::string &canonicalDir);
+    bool PreCheckOpenStore(const std::string& path, const std::string& storeId, RelationalStoreDelegate*& delegate,
+        std::string& canonicalDir);
     std::string appId_;
     std::string userId_;
     std::string subUser_;

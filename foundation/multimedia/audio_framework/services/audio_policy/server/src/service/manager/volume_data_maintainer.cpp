@@ -42,44 +42,41 @@ static const std::vector<VolumeDataMaintainer::VolumeDataMaintainerStreamType> V
 
 static const std::vector<DeviceType> DEVICE_TYPE_LIST = {
     // The three devices represent the three volume groups(build-in, wireless, wired).
-    DEVICE_TYPE_SPEAKER,
-    DEVICE_TYPE_BLUETOOTH_A2DP,
-    DEVICE_TYPE_WIRED_HEADSET,
-    DEVICE_TYPE_REMOTE_CAST
+    DEVICE_TYPE_SPEAKER, DEVICE_TYPE_BLUETOOTH_A2DP, DEVICE_TYPE_WIRED_HEADSET, DEVICE_TYPE_REMOTE_CAST
 };
 
 static std::map<VolumeDataMaintainer::VolumeDataMaintainerStreamType, AudioStreamType> AUDIO_STREAMTYPE_MAP = {
-    {VolumeDataMaintainer::VT_STREAM_ALARM, STREAM_ALARM},
-    {VolumeDataMaintainer::VT_STREAM_DTMF, STREAM_DTMF},
-    {VolumeDataMaintainer::VT_STREAM_TTS, STREAM_VOICE_ASSISTANT},
-    {VolumeDataMaintainer::VT_STREAM_ACCESSIBILITY, STREAM_ACCESSIBILITY},
+    { VolumeDataMaintainer::VT_STREAM_ALARM, STREAM_ALARM },
+    { VolumeDataMaintainer::VT_STREAM_DTMF, STREAM_DTMF },
+    { VolumeDataMaintainer::VT_STREAM_TTS, STREAM_VOICE_ASSISTANT },
+    { VolumeDataMaintainer::VT_STREAM_ACCESSIBILITY, STREAM_ACCESSIBILITY },
 };
 
 static std::map<AudioStreamType, std::string> AUDIO_STREAMTYPE_VOLUME_MAP = {
-    {STREAM_MUSIC, "music_volume"},
-    {STREAM_RING, "ring_volume"},
-    {STREAM_SYSTEM, "system_volume"},
-    {STREAM_NOTIFICATION, "notification_volume"},
-    {STREAM_ALARM, "alarm_volume"},
-    {STREAM_DTMF, "dtmf_volume"},
-    {STREAM_VOICE_CALL, "voice_call_volume"},
-    {STREAM_VOICE_ASSISTANT, "voice_assistant_volume"},
-    {STREAM_ACCESSIBILITY, "accessibility_volume"},
-    {STREAM_ULTRASONIC, "ultrasonic_volume"},
-    {STREAM_WAKEUP,  "wakeup"},
+    { STREAM_MUSIC, "music_volume" },
+    { STREAM_RING, "ring_volume" },
+    { STREAM_SYSTEM, "system_volume" },
+    { STREAM_NOTIFICATION, "notification_volume" },
+    { STREAM_ALARM, "alarm_volume" },
+    { STREAM_DTMF, "dtmf_volume" },
+    { STREAM_VOICE_CALL, "voice_call_volume" },
+    { STREAM_VOICE_ASSISTANT, "voice_assistant_volume" },
+    { STREAM_ACCESSIBILITY, "accessibility_volume" },
+    { STREAM_ULTRASONIC, "ultrasonic_volume" },
+    { STREAM_WAKEUP, "wakeup" },
 };
 
 static std::map<AudioStreamType, std::string> AUDIO_STREAMTYPE_MUTE_STATUS_MAP = {
-    {STREAM_MUSIC, "music_mute_status"},
-    {STREAM_RING, "ring_mute_status"},
-    {STREAM_SYSTEM, "system_mute_status"},
-    {STREAM_NOTIFICATION, "notification_mute_status"},
-    {STREAM_ALARM, "alarm_mute_status"},
-    {STREAM_DTMF, "dtmf_mute_status"},
-    {STREAM_VOICE_CALL, "voice_call_mute_status"},
-    {STREAM_VOICE_ASSISTANT, "voice_assistant_mute_status"},
-    {STREAM_ACCESSIBILITY, "accessibility_mute_status"},
-    {STREAM_ULTRASONIC, "unltrasonic_mute_status"},
+    { STREAM_MUSIC, "music_mute_status" },
+    { STREAM_RING, "ring_mute_status" },
+    { STREAM_SYSTEM, "system_mute_status" },
+    { STREAM_NOTIFICATION, "notification_mute_status" },
+    { STREAM_ALARM, "alarm_mute_status" },
+    { STREAM_DTMF, "dtmf_mute_status" },
+    { STREAM_VOICE_CALL, "voice_call_mute_status" },
+    { STREAM_VOICE_ASSISTANT, "voice_assistant_mute_status" },
+    { STREAM_ACCESSIBILITY, "accessibility_mute_status" },
+    { STREAM_ULTRASONIC, "unltrasonic_mute_status" },
 };
 
 VolumeDataMaintainer::VolumeDataMaintainer()
@@ -104,7 +101,7 @@ bool VolumeDataMaintainer::SetFirstBoot(bool fristBoot)
     return true;
 }
 
-bool VolumeDataMaintainer::GetFirstBoot(bool &firstBoot)
+bool VolumeDataMaintainer::GetFirstBoot(bool& firstBoot)
 {
     AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     const std::string settingKey = "first_boot";
@@ -123,8 +120,7 @@ bool VolumeDataMaintainer::SaveVolume(DeviceType type, AudioStreamType streamTyp
     std::lock_guard<std::mutex> lock(volumeForDbMutex_);
     std::string volumeKey = GetVolumeKeyForDataShare(type, streamType);
     if (!volumeKey.compare("")) {
-        AUDIO_ERR_LOG("[device %{public}d, streamType %{public}d] is not supported for datashare",
-            type, streamType);
+        AUDIO_ERR_LOG("[device %{public}d, streamType %{public}d] is not supported for datashare", type, streamType);
         return false;
     }
 
@@ -147,8 +143,8 @@ bool VolumeDataMaintainer::GetVolumeInternal(DeviceType deviceType, AudioStreamT
 {
     std::string volumeKey = GetVolumeKeyForDataShare(deviceType, streamType);
     if (!volumeKey.compare("")) {
-        AUDIO_ERR_LOG("[device %{public}d, streamType %{public}d] is not supported for datashare",
-            deviceType, streamType);
+        AUDIO_ERR_LOG(
+            "[device %{public}d, streamType %{public}d] is not supported for datashare", deviceType, streamType);
         return false;
     }
 
@@ -196,14 +192,13 @@ std::unordered_map<AudioStreamType, int32_t> VolumeDataMaintainer::GetVolumeMap(
     return volumeLevelMap_;
 }
 
-bool VolumeDataMaintainer::SaveMuteStatus(DeviceType deviceType, AudioStreamType streamType,
-    bool muteStatus)
+bool VolumeDataMaintainer::SaveMuteStatus(DeviceType deviceType, AudioStreamType streamType, bool muteStatus)
 {
     std::lock_guard<std::mutex> lock(volumeForDbMutex_);
     if (streamType == STREAM_RING) {
         AUDIO_INFO_LOG("set ring stream mute status to all device.");
         bool saveMuteResult = false;
-        for (auto &device : DEVICE_TYPE_LIST) {
+        for (auto& device : DEVICE_TYPE_LIST) {
             // set ring stream mute status to device
             saveMuteResult = SaveMuteStatusInternal(device, streamType, muteStatus);
             if (!saveMuteResult) {
@@ -216,13 +211,13 @@ bool VolumeDataMaintainer::SaveMuteStatus(DeviceType deviceType, AudioStreamType
     return SaveMuteStatusInternal(deviceType, streamType, muteStatus);
 }
 
-bool VolumeDataMaintainer::SaveMuteStatusInternal(DeviceType deviceType, AudioStreamType streamType,
-    bool muteStatus)
+bool VolumeDataMaintainer::SaveMuteStatusInternal(DeviceType deviceType, AudioStreamType streamType, bool muteStatus)
 {
     std::string muteKey = GetMuteKeyForDataShare(deviceType, streamType);
     if (!muteKey.compare("")) {
-        AUDIO_ERR_LOG("[device %{public}d, streamType %{public}d] is not supported for "\
-            "datashare", deviceType, streamType);
+        AUDIO_ERR_LOG("[device %{public}d, streamType %{public}d] is not supported for "
+                      "datashare",
+            deviceType, streamType);
         return false;
     }
 
@@ -255,8 +250,9 @@ bool VolumeDataMaintainer::GetMuteStatusInternal(DeviceType deviceType, AudioStr
 {
     std::string muteKey = GetMuteKeyForDataShare(deviceType, streamType);
     if (!muteKey.compare("")) {
-        AUDIO_ERR_LOG("[device %{public}d, streamType %{public}d] is not supported for "\
-            "datashare", deviceType, streamType);
+        AUDIO_ERR_LOG("[device %{public}d, streamType %{public}d] is not supported for "
+                      "datashare",
+            deviceType, streamType);
         return false;
     }
 
@@ -286,7 +282,7 @@ bool VolumeDataMaintainer::GetStreamMuteInternal(AudioStreamType streamType)
     return muteStatusMap_[streamForVolumeMap];
 }
 
-bool VolumeDataMaintainer::GetMuteAffected(int32_t &affected)
+bool VolumeDataMaintainer::GetMuteAffected(int32_t& affected)
 {
     AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     const std::string settingKey = "mute_streams_affected";
@@ -301,7 +297,7 @@ bool VolumeDataMaintainer::GetMuteAffected(int32_t &affected)
     return true;
 }
 
-bool VolumeDataMaintainer::GetMuteTransferStatus(bool &status)
+bool VolumeDataMaintainer::GetMuteTransferStatus(bool& status)
 {
     AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     const std::string settingKey = "need_mute_affected_transfer";
@@ -316,9 +312,9 @@ bool VolumeDataMaintainer::GetMuteTransferStatus(bool &status)
 bool VolumeDataMaintainer::SetMuteAffectedToMuteStatusDataBase(int32_t affected)
 {
     // transfer mute_streams_affected to mutestatus
-    for (auto &streamtype : VOLUME_MUTE_STREAM_TYPE) {
+    for (auto& streamtype : VOLUME_MUTE_STREAM_TYPE) {
         if (static_cast<uint32_t>(affected) & (1 << streamtype)) {
-            for (auto &device : DEVICE_TYPE_LIST) {
+            for (auto& device : DEVICE_TYPE_LIST) {
                 // save mute status to database
                 SaveMuteStatusInternal(device, AUDIO_STREAMTYPE_MAP[streamtype], true);
             }
@@ -351,7 +347,7 @@ bool VolumeDataMaintainer::SaveRingerMode(AudioRingerMode ringerMode)
     return true;
 }
 
-bool VolumeDataMaintainer::GetRingerMode(AudioRingerMode &ringerMode)
+bool VolumeDataMaintainer::GetRingerMode(AudioRingerMode& ringerMode)
 {
     AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     const std::string settingKey = "ringer_mode";
@@ -392,7 +388,7 @@ bool VolumeDataMaintainer::SaveSafeStatus(DeviceType deviceType, SafeStatus safe
     return true;
 }
 
-bool VolumeDataMaintainer::GetSafeStatus(DeviceType deviceType, SafeStatus &safeStatus)
+bool VolumeDataMaintainer::GetSafeStatus(DeviceType deviceType, SafeStatus& safeStatus)
 {
     AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     ErrCode ret = SUCCESS;
@@ -451,7 +447,7 @@ bool VolumeDataMaintainer::SaveSafeVolumeTime(DeviceType deviceType, int64_t tim
     return true;
 }
 
-bool VolumeDataMaintainer::GetSafeVolumeTime(DeviceType deviceType, int64_t &time)
+bool VolumeDataMaintainer::GetSafeVolumeTime(DeviceType deviceType, int64_t& time)
 {
     AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     ErrCode ret = SUCCESS;
@@ -477,7 +473,7 @@ bool VolumeDataMaintainer::GetSafeVolumeTime(DeviceType deviceType, int64_t &tim
     return true;
 }
 
-bool VolumeDataMaintainer::SaveSystemSoundUrl(const std::string &key, const std::string &value)
+bool VolumeDataMaintainer::SaveSystemSoundUrl(const std::string& key, const std::string& value)
 {
     AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     ErrCode ret = settingProvider.PutStringValue(key, value);
@@ -488,7 +484,7 @@ bool VolumeDataMaintainer::SaveSystemSoundUrl(const std::string &key, const std:
     return true;
 }
 
-bool VolumeDataMaintainer::GetSystemSoundUrl(const std::string &key, std::string &value)
+bool VolumeDataMaintainer::GetSystemSoundUrl(const std::string& key, std::string& value)
 {
     AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     ErrCode ret = settingProvider.GetStringValue(key, value);
@@ -504,8 +500,7 @@ void VolumeDataMaintainer::RegisterCloned()
     AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     AudioSettingObserver::UpdateFunc updateFunc = [&](const std::string& key) {
         int32_t value = INVALIAD_SETTINGS_CLONE_STATUS;
-        ErrCode result =
-            AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID).GetIntValue(SETTINGS_CLONED, value);
+        ErrCode result = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID).GetIntValue(SETTINGS_CLONED, value);
         if (!isSettingsCloneHaveStarted_ && (value == SETTINGS_CLONING_STATUS) && (result == SUCCESS)) {
             AUDIO_INFO_LOG("clone staring");
             isSettingsCloneHaveStarted_ = true;
@@ -536,7 +531,7 @@ bool VolumeDataMaintainer::SaveMicMuteState(bool isMute)
     return true;
 }
 
-bool VolumeDataMaintainer::GetMicMuteState(bool &isMute)
+bool VolumeDataMaintainer::GetMicMuteState(bool& isMute)
 {
     AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     const std::string settingKey = "micmute_state";

@@ -153,8 +153,8 @@ void FfiOHOSAceFrameworkTextTimerSetFontFamily(const char* fontFamily)
 void FfiOHOSAceFrameworkTextTimerSetOnTimer(void (*callback)(int64_t utc, int64_t elapsedTime))
 {
 #ifdef TEXTTIMER_SUPPORTED
-    auto lambda = [lambda = CJLambda::Create(callback)](const long utc,
-                      const long elapsedTime) -> void { lambda(utc, elapsedTime); };
+    auto lambda = [lambda = CJLambda::Create(callback)](
+                      const long utc, const long elapsedTime) -> void { lambda(utc, elapsedTime); };
     TextTimerModel::GetInstance()->SetOnTimer(lambda);
 #endif
 }

@@ -32,7 +32,7 @@ using namespace OHOS;
 using namespace OHOS::AudioStandard;
 
 constexpr int32_t REQ_ARG = 2;
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     if (argc != REQ_ARG) {
         AUDIO_ERR_LOG("input parameter number error, argc: %{public}d", argc);

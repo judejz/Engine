@@ -25,49 +25,50 @@ namespace AudioStandard {
 class IpcStreamStub : public IRemoteStub<IpcStream> {
 public:
     virtual ~IpcStreamStub() = default;
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+
 private:
-    static bool CheckInterfaceToken(MessageParcel &data);
+    static bool CheckInterfaceToken(MessageParcel& data);
 
-    int32_t HandleRegisterStreamListener(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleResolveBuffer(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleUpdatePosition(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleGetAudioSessionID(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleStart(MessageParcel &data, MessageParcel &reply);
-    int32_t HandlePause(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleStop(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleRelease(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleFlush(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleDrain(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleUpdatePlaybackCaptureConfig(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleGetAudioTime(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleGetAudioPosition(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleGetLatency(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleSetRate(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleGetRate(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleSetLowPowerVolume(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleGetLowPowerVolume(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleSetAudioEffectMode(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleGetAudioEffectMode(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleSetPrivacyType(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleGetPrivacyType(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleRegisterStreamListener(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleResolveBuffer(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleUpdatePosition(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleGetAudioSessionID(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleStart(MessageParcel& data, MessageParcel& reply);
+    int32_t HandlePause(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleStop(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleRelease(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleFlush(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleDrain(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleUpdatePlaybackCaptureConfig(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleGetAudioTime(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleGetAudioPosition(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleGetLatency(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleSetRate(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleGetRate(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleSetLowPowerVolume(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleGetLowPowerVolume(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleSetAudioEffectMode(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleGetAudioEffectMode(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleSetPrivacyType(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleGetPrivacyType(MessageParcel& data, MessageParcel& reply);
 
-    int32_t HandleSetOffloadMode(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleUnsetOffloadMode(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleGetOffloadApproximatelyCacheTime(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleOffloadSetVolume(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleSetOffloadMode(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleUnsetOffloadMode(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleGetOffloadApproximatelyCacheTime(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleOffloadSetVolume(MessageParcel& data, MessageParcel& reply);
 
-    int32_t HandleUpdateSpatializationState(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleUpdateSpatializationState(MessageParcel& data, MessageParcel& reply);
 
-    int32_t HandleGetStreamManagerType(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleGetStreamManagerType(MessageParcel& data, MessageParcel& reply);
 
-    int32_t HandleSetSilentModeAndMixWithOthers(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleSetSilentModeAndMixWithOthers(MessageParcel& data, MessageParcel& reply);
 
-    int32_t HandleSetClientVolume(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleSetClientVolume(MessageParcel& data, MessageParcel& reply);
 
-    int32_t HandleRegisterThreadPriority(MessageParcel &data, MessageParcel &reply);
-    
-    using HandlerFunc = int32_t(IpcStreamStub::*)(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleRegisterThreadPriority(MessageParcel& data, MessageParcel& reply);
+
+    using HandlerFunc = int32_t (IpcStreamStub::*)(MessageParcel& data, MessageParcel& reply);
     // Using the same order in IpcStreamMsg::Code when add func!
     static inline HandlerFunc funcList_[IpcStreamMsg::IPC_STREAM_MAX_MSG] = {
         &IpcStreamStub::HandleRegisterStreamListener,

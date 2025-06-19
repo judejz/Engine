@@ -26,38 +26,38 @@
 #include "core/components_v2/tabs/tabs_element.h"
 
 namespace OHOS::Ace::V2 {
-    /*
-    Stucture of Tabs components:
+/*
+Stucture of Tabs components:
 
-    <Box>
-        <TabBar>
-            <TabBarIndicator>
-            </TabBarIndicator>
-        </TabBar>
-    </Box>
+<Box>
+    <TabBar>
+        <TabBarIndicator>
+        </TabBarIndicator>
+    </TabBar>
+</Box>
 
-    // Last child (or first if tab bar is at the end)
-    <FlexItem>
-        <TabContent>
-        </TabContent>
-    </FlexItem>
+// Last child (or first if tab bar is at the end)
+<FlexItem>
+    <TabContent>
+    </TabContent>
+</FlexItem>
 
-    TabsElement
-        FlexItemElement
-            TabContentProxyElement
-                BoxElement
-                    TabContentItemElement
+TabsElement
+    FlexItemElement
+        TabContentProxyElement
+            BoxElement
+                TabContentItemElement
 
 
-    first child BoxElement
-    last  child FlexItemElement
+first child BoxElement
+last  child FlexItemElement
 
-    if TabBar positioned at the .End, order reversed:
+if TabBar positioned at the .End, order reversed:
 
-    first child FlexItemElement
-    last child BoxElement
+first child FlexItemElement
+last child BoxElement
 
-    */
+*/
 
 const int32_t INVALID_TAB_BAR_INDEX = -1;
 
@@ -85,12 +85,12 @@ public:
         auto currentElement = child;
         while (currentElement && (parentElement = currentElement->GetElementParent().Upgrade())) {
             if (AceType::InstanceOf<T>(parentElement)) {
-                return {parentElement, currentElement};
+                return { parentElement, currentElement };
             }
             currentElement = parentElement;
             parentElement = nullptr;
         }
-        return {nullptr, nullptr};
+        return { nullptr, nullptr };
     }
 
     template<class T>
@@ -157,14 +157,14 @@ public:
             auto tabBarItemElement = std::get<1>(parent);
 
             // Update current focused index
-            AceType::DynamicCast<RenderTabBar>(tabBarElement->GetRenderNode())->
-                AboutToRemove(tabBarItemElement->GetRenderNode());
+            AceType::DynamicCast<RenderTabBar>(tabBarElement->GetRenderNode())
+                ->AboutToRemove(tabBarItemElement->GetRenderNode());
             tabBarElement->UpdateChild(tabBarItemElement, nullptr);
         }
     }
 
-    static void AddTabBarElement(const RefPtr<Element>& host,
-        const RefPtr<TabContentItemComponent>& tabContentItemComponent)
+    static void AddTabBarElement(
+        const RefPtr<Element>& host, const RefPtr<TabContentItemComponent>& tabContentItemComponent)
     {
         auto tabsElement = FindTabsElement(host);
         if (!tabsElement) {
@@ -180,12 +180,11 @@ public:
         RefPtr<TabBarItemComponent> newBarItemComponent;
 
         if (tabContentItemComponent && tabContentItemComponent->HasBarBuilder()) {
-            newBarItemComponent = AceType::MakeRefPtr<TabBarItemComponent>(
-                tabContentItemComponent->ExecuteBarBuilder());
+            newBarItemComponent =
+                AceType::MakeRefPtr<TabBarItemComponent>(tabContentItemComponent->ExecuteBarBuilder());
         } else if (tabContentItemComponent) {
-            newBarItemComponent = AceType::MakeRefPtr<TabBarItemComponent>(
-                TabBarItemComponent::BuildWithTextIcon(
-                    tabContentItemComponent->GetBarText(), tabContentItemComponent->GetBarIcon()));
+            newBarItemComponent = AceType::MakeRefPtr<TabBarItemComponent>(TabBarItemComponent::BuildWithTextIcon(
+                tabContentItemComponent->GetBarText(), tabContentItemComponent->GetBarIcon()));
         }
 
         // Link tab item and Tab bar item with id
@@ -234,13 +233,13 @@ public:
             return;
         }
 
-        auto newBarItemComponent = AceType::MakeRefPtr<TabBarItemComponent>(
-            TabBarItemComponent::BuildWithTextIcon(text, icon));
+        auto newBarItemComponent =
+            AceType::MakeRefPtr<TabBarItemComponent>(TabBarItemComponent::BuildWithTextIcon(text, icon));
         tabBar->GetTabBarComponent()->UpdateItemStyle(newBarItemComponent);
 
         if (tabContentItemComponent && tabContentItemComponent->HasBarBuilder()) {
-            newBarItemComponent = AceType::MakeRefPtr<TabBarItemComponent>(
-                tabContentItemComponent->ExecuteBarBuilder());
+            newBarItemComponent =
+                AceType::MakeRefPtr<TabBarItemComponent>(tabContentItemComponent->ExecuteBarBuilder());
         }
 
         auto tabBarItemElement = ElementRegister::GetInstance()->GetElementById(id);
@@ -252,8 +251,8 @@ public:
         tabBar->UpdateChild(tabBarItemElement, newBarItemComponent);
     }
 
-    static void SetTabBarElementIndex(const RefPtr<Element>& contentItemElement,
-        const RefPtr<Component>& contentItemComponent, int target)
+    static void SetTabBarElementIndex(
+        const RefPtr<Element>& contentItemElement, const RefPtr<Component>& contentItemComponent, int target)
     {
         ElementIdType elementId = ElementRegister::UndefinedElementId;
 
@@ -372,8 +371,8 @@ public:
         UpdateRenderTabContentCount(element, -1);
     }
 
-    static void DumpComponents(const RefPtr<Component>& component, const std::string& header = "",
-        int depth = 4, const std::string& shift = "")
+    static void DumpComponents(const RefPtr<Component>& component, const std::string& header = "", int depth = 4,
+        const std::string& shift = "")
     {
         if (depth == 0) {
             return;
@@ -386,20 +385,20 @@ public:
         auto single = AceType::DynamicCast<SingleChild>(component);
 
         if (single) {
-            DumpComponents(single->GetChild(), "", depth -1, shift + "  ");
+            DumpComponents(single->GetChild(), "", depth - 1, shift + "  ");
         } else {
             auto group = AceType::DynamicCast<ComponentGroup>(component);
             if (group) {
                 for (const auto& child : group->GetChildren()) {
-                    DumpComponents(child, "", depth -1, shift + "  ");
+                    DumpComponents(child, "", depth - 1, shift + "  ");
                 }
             }
         }
     }
 
     // Dump Elemens
-    static void DumpElements(const RefPtr<Element>& node,
-        const std::string& header = "", int depth = 4, const std::string& shift = "")
+    static void DumpElements(
+        const RefPtr<Element>& node, const std::string& header = "", int depth = 4, const std::string& shift = "")
     {
         if (depth == 0) {
             return;
@@ -409,12 +408,12 @@ public:
             return;
         }
         if (!header.empty()) {
-            LOGE("Dumping tree for  %{public}s  %{public}s id: %{public}d",
-                AceType::TypeName(node), header.c_str(), node->GetElementId());
+            LOGE("Dumping tree for  %{public}s  %{public}s id: %{public}d", AceType::TypeName(node), header.c_str(),
+                node->GetElementId());
         }
 
         for (const auto& child : node->GetChildren()) {
-            TabsHelper::DumpElements(child, "", depth -1, shift + "  ");
+            TabsHelper::DumpElements(child, "", depth - 1, shift + "  ");
         }
     }
 

@@ -106,6 +106,5 @@ HWTEST_F(EventDispatchTest, EventDispatchTest_DispatchKeyEventPid_001, TestSize.
     EXPECT_EQ(ret, -1);
 }
 
-
 } // namespace MMI
 } // namespace OHOS

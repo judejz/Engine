@@ -18,7 +18,7 @@
 #include <utility>
 #include "utils/hdf_base.h"
 #include "OMX_VideoExt.h"
-#include "media_description.h"  // foundation/multimedia/av_codec/interfaces/inner_api/native/
+#include "media_description.h" // foundation/multimedia/av_codec/interfaces/inner_api/native/
 #include "type_converter.h"
 #include "hcodec_log.h"
 #include "hcodec_dfx.h"
@@ -33,7 +33,7 @@ HEncoder::~HEncoder()
     MsgHandleLoop::Stop();
 }
 
-int32_t HEncoder::OnConfigure(const Format &format)
+int32_t HEncoder::OnConfigure(const Format& format)
 {
     configFormat_ = make_shared<Format>(format);
     int32_t ret = ConfigureBufferType();
@@ -96,7 +96,7 @@ int32_t HEncoder::ConfigureBufferType()
     return AVCS_ERR_OK;
 }
 
-void HEncoder::CheckIfEnableCb(const Format &format)
+void HEncoder::CheckIfEnableCb(const Format& format)
 {
     int32_t enableCb = 0;
     if (format.GetIntValue(OHOS::Media::Tag::VIDEO_ENCODER_ENABLE_SURFACE_INPUT_CALLBACK, enableCb)) {
@@ -105,7 +105,7 @@ void HEncoder::CheckIfEnableCb(const Format &format)
     }
 }
 
-int32_t HEncoder::SetRepeat(const Format &format)
+int32_t HEncoder::SetRepeat(const Format& format)
 {
     int repeatMs = 0;
     if (!format.GetIntValue(OHOS::Media::Tag::VIDEO_ENCODER_REPEAT_PREVIOUS_FRAME_AFTER, repeatMs)) {
@@ -129,7 +129,7 @@ int32_t HEncoder::SetRepeat(const Format &format)
     return AVCS_ERR_OK;
 }
 
-int32_t HEncoder::SetLTRParam(const Format &format)
+int32_t HEncoder::SetLTRParam(const Format& format)
 {
     int32_t ltrFrameNum = -1;
     if (!format.GetIntValue(OHOS::Media::Tag::VIDEO_ENCODER_LTR_FRAME_COUNT, ltrFrameNum)) {
@@ -154,7 +154,7 @@ int32_t HEncoder::SetLTRParam(const Format &format)
     return AVCS_ERR_OK;
 }
 
-int32_t HEncoder::EnableEncoderParamsFeedback(const Format &format)
+int32_t HEncoder::EnableEncoderParamsFeedback(const Format& format)
 {
     int32_t enableParamsFeedback {};
     if (!format.GetIntValue(OHOS::Media::Tag::VIDEO_ENCODER_ENABLE_PARAMS_FEEDBACK, enableParamsFeedback)) {
@@ -171,7 +171,7 @@ int32_t HEncoder::EnableEncoderParamsFeedback(const Format &format)
     return AVCS_ERR_OK;
 }
 
-int32_t HEncoder::SetQpRange(const Format &format, bool isCfg)
+int32_t HEncoder::SetQpRange(const Format& format, bool isCfg)
 {
     int32_t minQp;
     int32_t maxQp;
@@ -192,16 +192,16 @@ int32_t HEncoder::SetQpRange(const Format &format, bool isCfg)
     return AVCS_ERR_OK;
 }
 
-int32_t HEncoder::SetTemperalLayer(const Format &format)
+int32_t HEncoder::SetTemperalLayer(const Format& format)
 {
     int32_t enableTemporalScale = 0;
     if (!format.GetIntValue(OHOS::Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, enableTemporalScale) ||
         (enableTemporalScale == 0)) {
         return AVCS_ERR_OK;
     }
-    Media::Plugins::TemporalGopReferenceMode GopReferenceMode{};
+    Media::Plugins::TemporalGopReferenceMode GopReferenceMode {};
     if (!format.GetIntValue(OHOS::Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-        *reinterpret_cast<int *>(&GopReferenceMode)) ||
+            *reinterpret_cast<int*>(&GopReferenceMode)) ||
         static_cast<int32_t>(GopReferenceMode) != 2) { // 2: gop mode
         HLOGE("user enable temporal scalability but not set invalid temporal gop mode");
         return AVCS_ERR_INVALID_VAL;
@@ -215,17 +215,17 @@ int32_t HEncoder::SetTemperalLayer(const Format &format)
     CodecTemperalLayerParam temperalLayerParam;
     InitOMXParamExt(temperalLayerParam);
     switch (temporalGopSize) {
-        case 2: // 2: picture size of the temporal group
+        case 2:                              // 2: picture size of the temporal group
             temperalLayerParam.layerCnt = 2; // 2: layer of the temporal group
             break;
-        case 4: // 4: picture size of the temporal group
+        case 4:                              // 4: picture size of the temporal group
             temperalLayerParam.layerCnt = 3; // 3: layer of the temporal group
             break;
         default:
             HLOGE("user set invalid temporal gop size %d", temporalGopSize);
             return AVCS_ERR_INVALID_VAL;
     }
-    
+
     if (!SetParameter(OMX_IndexParamTemperalLayer, temperalLayerParam)) {
         HLOGE("set temporal layer param failed");
         return AVCS_ERR_UNKNOWN;
@@ -235,7 +235,7 @@ int32_t HEncoder::SetTemperalLayer(const Format &format)
     return AVCS_ERR_OK;
 }
 
-int32_t HEncoder::SetColorAspects(const Format &format)
+int32_t HEncoder::SetColorAspects(const Format& format)
 {
     int range = -1;
     ColorPrimary primary = COLOR_PRIMARY_UNSPECIFIED;
@@ -245,13 +245,13 @@ int32_t HEncoder::SetColorAspects(const Format &format)
     if (format.GetIntValue(MediaDescriptionKey::MD_KEY_RANGE_FLAG, range)) {
         HLOGI("user set range flag %d", range);
     }
-    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_COLOR_PRIMARIES, *(int *)&primary)) {
+    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_COLOR_PRIMARIES, *(int*)&primary)) {
         HLOGI("user set primary %d", primary);
     }
-    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_TRANSFER_CHARACTERISTICS, *(int *)&transfer)) {
+    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_TRANSFER_CHARACTERISTICS, *(int*)&transfer)) {
         HLOGI("user set transfer %d", transfer);
     }
-    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_MATRIX_COEFFICIENTS, *(int *)&matrix)) {
+    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_MATRIX_COEFFICIENTS, *(int*)&matrix)) {
         HLOGI("user set matrix %d", matrix);
     }
     if (range == -1 && primary == COLOR_PRIMARY_UNSPECIFIED && transfer == TRANSFER_CHARACTERISTIC_UNSPECIFIED &&
@@ -277,11 +277,11 @@ int32_t HEncoder::SetColorAspects(const Format &format)
     }
     HLOGI("set omx color aspects (full range:%d, primary:%d, "
           "transfer:%d, matrix:%d) succ",
-          param.aspects.range, param.aspects.primaries, param.aspects.transfer, param.aspects.matrixCoeffs);
+        param.aspects.range, param.aspects.primaries, param.aspects.transfer, param.aspects.matrixCoeffs);
     return AVCS_ERR_OK;
 }
 
-void HEncoder::CalcInputBufSize(PortInfo &info, VideoPixelFormat pixelFmt)
+void HEncoder::CalcInputBufSize(PortInfo& info, VideoPixelFormat pixelFmt)
 {
     uint32_t inSize = AlignTo(info.width, 128u) * AlignTo(info.height, 128u); // 128: block size
     if (pixelFmt == VideoPixelFormat::RGBA) {
@@ -292,7 +292,7 @@ void HEncoder::CalcInputBufSize(PortInfo &info, VideoPixelFormat pixelFmt)
     info.inputBufSize = inSize;
 }
 
-int32_t HEncoder::SetupPort(const Format &format, std::optional<double> frameRate)
+int32_t HEncoder::SetupPort(const Format& format, std::optional<double> frameRate)
 {
     constexpr int32_t MAX_ENCODE_WIDTH = 10000;
     constexpr int32_t MAX_ENCODE_HEIGHT = 10000;
@@ -316,16 +316,16 @@ int32_t HEncoder::SetupPort(const Format &format, std::optional<double> frameRat
         frameRate = 60.0; // default frame rate 60.0
     }
 
-    PortInfo inputPortInfo = {static_cast<uint32_t>(width), static_cast<uint32_t>(height),
-                              OMX_VIDEO_CodingUnused, configuredFmt_, frameRate.value()};
+    PortInfo inputPortInfo = { static_cast<uint32_t>(width), static_cast<uint32_t>(height), OMX_VIDEO_CodingUnused,
+        configuredFmt_, frameRate.value() };
     CalcInputBufSize(inputPortInfo, configuredFmt_.innerFmt);
     int32_t ret = SetVideoPortInfo(OMX_DirInput, inputPortInfo);
     if (ret != AVCS_ERR_OK) {
         return ret;
     }
 
-    PortInfo outputPortInfo = {static_cast<uint32_t>(width), static_cast<uint32_t>(height),
-                               codingType_, std::nullopt, frameRate.value()};
+    PortInfo outputPortInfo = { static_cast<uint32_t>(width), static_cast<uint32_t>(height), codingType_, std::nullopt,
+        frameRate.value() };
     ret = SetVideoPortInfo(OMX_DirOutput, outputPortInfo);
     if (ret != AVCS_ERR_OK) {
         return ret;
@@ -360,8 +360,7 @@ int32_t HEncoder::UpdateInPortFormat()
     }
     inputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_WIDTH, w);
     inputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_HEIGHT, h);
-    inputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT,
-        static_cast<int32_t>(configuredFmt_.innerFmt));
+    inputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, static_cast<int32_t>(configuredFmt_.innerFmt));
     return AVCS_ERR_OK;
 }
 
@@ -396,7 +395,7 @@ static uint32_t SetPFramesSpacing(int32_t iFramesIntervalInMs, double frameRate,
     return pFramesSpacing > 0 ? pFramesSpacing - 1 : 0;
 }
 
-std::optional<uint32_t> HEncoder::GetBitRateFromUser(const Format &format)
+std::optional<uint32_t> HEncoder::GetBitRateFromUser(const Format& format)
 {
     int64_t bitRateLong;
     if (format.GetLongValue(MediaDescriptionKey::MD_KEY_BITRATE, bitRateLong) && bitRateLong > 0 &&
@@ -412,10 +411,10 @@ std::optional<uint32_t> HEncoder::GetBitRateFromUser(const Format &format)
     return nullopt;
 }
 
-int32_t HEncoder::ConfigureOutputBitrate(const Format &format)
+int32_t HEncoder::ConfigureOutputBitrate(const Format& format)
 {
     VideoEncodeBitrateMode mode;
-    if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_VIDEO_ENCODE_BITRATE_MODE, *reinterpret_cast<int *>(&mode))) {
+    if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_VIDEO_ENCODE_BITRATE_MODE, *reinterpret_cast<int*>(&mode))) {
         return AVCS_ERR_OK;
     }
     switch (mode) {
@@ -435,10 +434,10 @@ int32_t HEncoder::ConfigureOutputBitrate(const Format &format)
                 HLOGE("failed to set OMX_IndexParamVideoBitrate");
                 return AVCS_ERR_UNKNOWN;
             }
-            outputFormat_->PutLongValue(MediaDescriptionKey::MD_KEY_BITRATE,
-                static_cast<int64_t>(bitrateType.nTargetBitrate));
-            outputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_VIDEO_ENCODE_BITRATE_MODE,
-                static_cast<int32_t>(mode));
+            outputFormat_->PutLongValue(
+                MediaDescriptionKey::MD_KEY_BITRATE, static_cast<int64_t>(bitrateType.nTargetBitrate));
+            outputFormat_->PutIntValue(
+                MediaDescriptionKey::MD_KEY_VIDEO_ENCODE_BITRATE_MODE, static_cast<int32_t>(mode));
             HLOGI("set %s mode and target bitrate %u bps succ", (mode == CBR) ? "CBR" : "VBR",
                 bitrateType.nTargetBitrate);
             return AVCS_ERR_OK;
@@ -458,8 +457,8 @@ int32_t HEncoder::ConfigureOutputBitrate(const Format &format)
                 return AVCS_ERR_UNKNOWN;
             }
             outputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_QUALITY, quality);
-            outputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_VIDEO_ENCODE_BITRATE_MODE,
-                static_cast<int32_t>(mode));
+            outputFormat_->PutIntValue(
+                MediaDescriptionKey::MD_KEY_VIDEO_ENCODE_BITRATE_MODE, static_cast<int32_t>(mode));
             HLOGI("set CQ mode and target quality %u succ", bitrateType.qualityValue);
             return AVCS_ERR_OK;
         }
@@ -468,7 +467,7 @@ int32_t HEncoder::ConfigureOutputBitrate(const Format &format)
     }
 }
 
-void HEncoder::ConfigureProtocol(const Format &format, std::optional<double> frameRate)
+void HEncoder::ConfigureProtocol(const Format& format, std::optional<double> frameRate)
 {
     int32_t ret = AVCS_ERR_OK;
     switch (static_cast<int>(codingType_)) {
@@ -486,7 +485,7 @@ void HEncoder::ConfigureProtocol(const Format &format, std::optional<double> fra
     }
 }
 
-int32_t HEncoder::SetupAVCEncoderParameters(const Format &format, std::optional<double> frameRate)
+int32_t HEncoder::SetupAVCEncoderParameters(const Format& format, std::optional<double> frameRate)
 {
     OMX_VIDEO_PARAM_AVCTYPE avcType;
     InitOMXParam(avcType);
@@ -499,7 +498,7 @@ int32_t HEncoder::SetupAVCEncoderParameters(const Format &format, std::optional<
     avcType.nBFrames = 0;
 
     AVCProfile profile;
-    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_PROFILE, *reinterpret_cast<int *>(&profile))) {
+    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_PROFILE, *reinterpret_cast<int*>(&profile))) {
         optional<OMX_VIDEO_AVCPROFILETYPE> omxAvcProfile = TypeConverter::InnerAvcProfileToOmxProfile(profile);
         if (omxAvcProfile.has_value()) {
             avcType.eProfile = omxAvcProfile.value();
@@ -528,10 +527,10 @@ int32_t HEncoder::SetupAVCEncoderParameters(const Format &format, std::optional<
     return AVCS_ERR_OK;
 }
 
-void HEncoder::SetAvcFields(OMX_VIDEO_PARAM_AVCTYPE &avcType, int32_t iFrameInterval, double frameRate)
+void HEncoder::SetAvcFields(OMX_VIDEO_PARAM_AVCTYPE& avcType, int32_t iFrameInterval, double frameRate)
 {
-    HLOGI("iFrameInterval:%d, frameRate:%.2f, eProfile:0x%x, eLevel:0x%x",
-          iFrameInterval, frameRate, avcType.eProfile, avcType.eLevel);
+    HLOGI("iFrameInterval:%d, frameRate:%.2f, eProfile:0x%x, eLevel:0x%x", iFrameInterval, frameRate, avcType.eProfile,
+        avcType.eLevel);
 
     if (avcType.eProfile == OMX_VIDEO_AVCProfileBaseline) {
         avcType.nSliceHeaderSpacing = 0;
@@ -566,7 +565,7 @@ void HEncoder::SetAvcFields(OMX_VIDEO_PARAM_AVCTYPE &avcType, int32_t iFrameInte
     }
 }
 
-int32_t HEncoder::SetupHEVCEncoderParameters(const Format &format, std::optional<double> frameRate)
+int32_t HEncoder::SetupHEVCEncoderParameters(const Format& format, std::optional<double> frameRate)
 {
     CodecVideoParamHevc hevcType;
     InitOMXParamExt(hevcType);
@@ -577,7 +576,7 @@ int32_t HEncoder::SetupHEVCEncoderParameters(const Format &format, std::optional
     }
 
     HEVCProfile profile;
-    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_PROFILE, *reinterpret_cast<int *>(&profile))) {
+    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_PROFILE, *reinterpret_cast<int*>(&profile))) {
         optional<CodecHevcProfile> omxHevcProfile = TypeConverter::InnerHevcProfileToOmxProfile(profile);
         if (omxHevcProfile.has_value()) {
             hevcType.profile = omxHevcProfile.value();
@@ -594,8 +593,8 @@ int32_t HEncoder::SetupHEVCEncoderParameters(const Format &format, std::optional
         } else {
             hevcType.keyFrameInterval = iFrameInterval * frameRate.value() / TIME_RATIO_S_TO_MS;
         }
-        HLOGI("frameRate %.2f, iFrameInterval %d, keyFrameInterval %u", frameRate.value(),
-              iFrameInterval, hevcType.keyFrameInterval);
+        HLOGI("frameRate %.2f, iFrameInterval %d, keyFrameInterval %u", frameRate.value(), iFrameInterval,
+            hevcType.keyFrameInterval);
     }
 
     if (!SetParameter(OMX_IndexParamVideoHevc, hevcType)) {
@@ -619,7 +618,7 @@ int32_t HEncoder::RequestIDRFrame()
     return AVCS_ERR_OK;
 }
 
-int32_t HEncoder::OnSetParameters(const Format &format)
+int32_t HEncoder::OnSetParameters(const Format& format)
 {
     optional<uint32_t> bitRate = GetBitRateFromUser(format);
     if (bitRate.has_value()) {
@@ -660,7 +659,7 @@ int32_t HEncoder::OnSetParameters(const Format &format)
 
 int32_t HEncoder::SubmitOutputBuffersToOmxNode()
 {
-    for (BufferInfo &info : outputBufferPool_) {
+    for (BufferInfo& info : outputBufferPool_) {
         if (info.owner == BufferOwner::OWNED_BY_US) {
             int32_t ret = NotifyOmxToFillThisOutBuffer(info);
             if (ret != AVCS_ERR_OK) {
@@ -750,7 +749,7 @@ int32_t HEncoder::SubmitAllBuffersOwnedByUs()
         inputSurface_->RegisterConsumerListener(listener);
         SendAsyncMsg(MsgWhat::GET_BUFFER_FROM_SURFACE, nullptr);
     } else {
-        for (BufferInfo &info : inputBufferPool_) {
+        for (BufferInfo& info : inputBufferPool_) {
             if (info.owner == BufferOwner::OWNED_BY_US) {
                 NotifyUserToFillThisInBuffer(info);
             }
@@ -800,7 +799,7 @@ sptr<Surface> HEncoder::OnCreateInputSurface()
     return producerSurface;
 }
 
-int32_t HEncoder::OnSetInputSurface(sptr<Surface> &inputSurface)
+int32_t HEncoder::OnSetInputSurface(sptr<Surface>& inputSurface)
 {
     if (inputSurface_) {
         HLOGW("inputSurface_ already exists");
@@ -823,8 +822,8 @@ int32_t HEncoder::OnSetInputSurface(sptr<Surface> &inputSurface)
     return AVCS_ERR_OK;
 }
 
-void HEncoder::WrapPerFrameParamIntoOmxBuffer(shared_ptr<OmxCodecBuffer> &omxBuffer,
-                                              const shared_ptr<Media::Meta> &meta)
+void HEncoder::WrapPerFrameParamIntoOmxBuffer(
+    shared_ptr<OmxCodecBuffer>& omxBuffer, const shared_ptr<Media::Meta>& meta)
 {
     omxBuffer->alongParam.clear();
     WrapLTRParamIntoOmxBuffer(omxBuffer, meta);
@@ -835,8 +834,7 @@ void HEncoder::WrapPerFrameParamIntoOmxBuffer(shared_ptr<OmxCodecBuffer> &omxBuf
     meta->Clear();
 }
 
-void HEncoder::WrapLTRParamIntoOmxBuffer(shared_ptr<OmxCodecBuffer> &omxBuffer,
-                                         const shared_ptr<Media::Meta> &meta)
+void HEncoder::WrapLTRParamIntoOmxBuffer(shared_ptr<OmxCodecBuffer>& omxBuffer, const shared_ptr<Media::Meta>& meta)
 {
     if (!enableLTR_) {
         return;
@@ -852,8 +850,8 @@ void HEncoder::WrapLTRParamIntoOmxBuffer(shared_ptr<OmxCodecBuffer> &omxBuffer,
     AppendToVector(omxBuffer->alongParam, param);
 }
 
-void HEncoder::WrapRequestIFrameParamIntoOmxBuffer(shared_ptr<CodecHDI::OmxCodecBuffer> &omxBuffer,
-                                                   const shared_ptr<Media::Meta> &meta)
+void HEncoder::WrapRequestIFrameParamIntoOmxBuffer(
+    shared_ptr<CodecHDI::OmxCodecBuffer>& omxBuffer, const shared_ptr<Media::Meta>& meta)
 {
     bool requestIFrame = false;
     meta->GetData(OHOS::Media::Tag::VIDEO_REQUEST_I_FRAME, requestIFrame);
@@ -869,8 +867,8 @@ void HEncoder::WrapRequestIFrameParamIntoOmxBuffer(shared_ptr<CodecHDI::OmxCodec
     HLOGI("pts=%" PRId64 ", requestIFrame", omxBuffer->pts);
 }
 
-void HEncoder::WrapQPRangeParamIntoOmxBuffer(shared_ptr<CodecHDI::OmxCodecBuffer> &omxBuffer,
-                                             const shared_ptr<Media::Meta> &meta)
+void HEncoder::WrapQPRangeParamIntoOmxBuffer(
+    shared_ptr<CodecHDI::OmxCodecBuffer>& omxBuffer, const shared_ptr<Media::Meta>& meta)
 {
     int32_t minQp;
     int32_t maxQp;
@@ -887,8 +885,8 @@ void HEncoder::WrapQPRangeParamIntoOmxBuffer(shared_ptr<CodecHDI::OmxCodecBuffer
     HLOGI("pts=%" PRId64 ", qp=(%d~%d)", omxBuffer->pts, minQp, maxQp);
 }
 
-void HEncoder::WrapStartQPIntoOmxBuffer(shared_ptr<CodecHDI::OmxCodecBuffer> &omxBuffer,
-                                        const shared_ptr<Media::Meta> &meta)
+void HEncoder::WrapStartQPIntoOmxBuffer(
+    shared_ptr<CodecHDI::OmxCodecBuffer>& omxBuffer, const shared_ptr<Media::Meta>& meta)
 {
     int32_t startQp {};
     if (!meta->GetData(OHOS::Media::Tag::VIDEO_ENCODER_QP_START, startQp)) {
@@ -898,8 +896,8 @@ void HEncoder::WrapStartQPIntoOmxBuffer(shared_ptr<CodecHDI::OmxCodecBuffer> &om
     AppendToVector(omxBuffer->alongParam, startQp);
 }
 
-void HEncoder::WrapIsSkipFrameIntoOmxBuffer(shared_ptr<CodecHDI::OmxCodecBuffer> &omxBuffer,
-                                            const shared_ptr<Media::Meta> &meta)
+void HEncoder::WrapIsSkipFrameIntoOmxBuffer(
+    shared_ptr<CodecHDI::OmxCodecBuffer>& omxBuffer, const shared_ptr<Media::Meta>& meta)
 {
     bool isSkip {};
     if (!meta->GetData(OHOS::Media::Tag::VIDEO_PER_FRAME_IS_SKIP, isSkip)) {
@@ -910,7 +908,7 @@ void HEncoder::WrapIsSkipFrameIntoOmxBuffer(shared_ptr<CodecHDI::OmxCodecBuffer>
 }
 
 void HEncoder::ExtractPerFrameParamFromOmxBuffer(
-    const shared_ptr<OmxCodecBuffer> &omxBuffer, shared_ptr<Media::Meta> &meta)
+    const shared_ptr<OmxCodecBuffer>& omxBuffer, shared_ptr<Media::Meta>& meta)
 {
     meta->Clear();
     BinaryReader reader(static_cast<uint8_t*>(omxBuffer->alongParam.data()), omxBuffer->alongParam.size());
@@ -918,7 +916,7 @@ void HEncoder::ExtractPerFrameParamFromOmxBuffer(
     while ((index = reader.Read<int>()) != nullptr) {
         switch (*index) {
             case OMX_IndexParamEncOutQp: {
-                auto *averageQp = reader.Read<OMX_S32>();
+                auto* averageQp = reader.Read<OMX_S32>();
                 if (averageQp == nullptr) {
                     return;
                 }
@@ -927,7 +925,7 @@ void HEncoder::ExtractPerFrameParamFromOmxBuffer(
                 break;
             }
             case OMX_IndexParamEncOutMse: {
-                auto *averageMseLcu = reader.Read<double>();
+                auto* averageMseLcu = reader.Read<double>();
                 if (averageMseLcu == nullptr) {
                     return;
                 }
@@ -936,12 +934,12 @@ void HEncoder::ExtractPerFrameParamFromOmxBuffer(
                 break;
             }
             case OMX_IndexParamEncOutLTR: {
-                auto *encOutLtrParam = reader.Read<CodecEncOutLTRParam>();
+                auto* encOutLtrParam = reader.Read<CodecEncOutLTRParam>();
                 ExtractPerFrameLTRParam(encOutLtrParam, meta);
                 break;
             }
             case OMX_IndexParamEncOutFrameLayer: {
-                auto *frameLayer = reader.Read<OMX_S32>();
+                auto* frameLayer = reader.Read<OMX_S32>();
                 if (frameLayer == nullptr) {
                     return;
                 }
@@ -957,7 +955,7 @@ void HEncoder::ExtractPerFrameParamFromOmxBuffer(
     omxBuffer->alongParam.clear();
 }
 
-void HEncoder::ExtractPerFrameLTRParam(const CodecEncOutLTRParam* ltrParam, shared_ptr<Media::Meta> &meta)
+void HEncoder::ExtractPerFrameLTRParam(const CodecEncOutLTRParam* ltrParam, shared_ptr<Media::Meta>& meta)
 {
     if (ltrParam == nullptr) {
         return;
@@ -992,17 +990,17 @@ int32_t HEncoder::AllocInBufsForDynamicSurfaceBuf()
 
 void HEncoder::EraseBufferFromPool(OMX_DIRTYPE portIndex, size_t i)
 {
-    vector<BufferInfo> &pool = (portIndex == OMX_DirInput) ? inputBufferPool_ : outputBufferPool_;
+    vector<BufferInfo>& pool = (portIndex == OMX_DirInput) ? inputBufferPool_ : outputBufferPool_;
     if (i >= pool.size()) {
         return;
     }
-    const BufferInfo &info = pool[i];
+    const BufferInfo& info = pool[i];
     FreeOmxBuffer(portIndex, info);
     ReduceOwner((portIndex == OMX_DirInput), info.owner);
     pool.erase(pool.begin() + i);
 }
 
-void HEncoder::OnQueueInputBuffer(const MsgInfo &msg, BufferOperationMode mode)
+void HEncoder::OnQueueInputBuffer(const MsgInfo& msg, BufferOperationMode mode)
 {
     if (inputSurface_ && !enableSurfaceModeInputCb_) {
         HLOGE("cannot queue input on surface mode");
@@ -1025,8 +1023,8 @@ void HEncoder::OnQueueInputBuffer(const MsgInfo &msg, BufferOperationMode mode)
     }
 
     bool discard = false;
-    if (inputSurface_ && bufferInfo->avBuffer->meta_->GetData(
-        OHOS::Media::Tag::VIDEO_ENCODER_PER_FRAME_DISCARD, discard) && discard) {
+    if (inputSurface_ &&
+        bufferInfo->avBuffer->meta_->GetData(OHOS::Media::Tag::VIDEO_ENCODER_PER_FRAME_DISCARD, discard) && discard) {
         HLOGI("inBufId = %u, discard by user, pts = %" PRId64, bufferId, bufferInfo->avBuffer->pts_);
         bufferInfo->avBuffer->meta_->Clear();
         ResetSlot(*bufferInfo);
@@ -1051,10 +1049,9 @@ void HEncoder::OnGetBufferFromSurface(const ParamSP& param)
 bool HEncoder::GetOneBufferFromSurface()
 {
     SCOPED_TRACE();
-    InSurfaceBufferEntry entry{};
+    InSurfaceBufferEntry entry {};
     entry.item = make_shared<BufferItem>();
-    GSError ret = inputSurface_->AcquireBuffer(
-        entry.item->buffer, entry.item->fence, entry.pts, entry.item->damage);
+    GSError ret = inputSurface_->AcquireBuffer(entry.item->buffer, entry.item->fence, entry.pts, entry.item->damage);
     if (ret != GSERROR_OK || entry.item->buffer == nullptr) {
         return false;
     }
@@ -1062,8 +1059,8 @@ bool HEncoder::GetOneBufferFromSurface()
     entry.item->surface = inputSurface_;
     avaliableBuffers_.push_back(entry);
     newestBuffer_ = entry;
-    HLOGD("generation = %" PRIu64 ", seq = %u, pts = %" PRId64 ", now list size = %zu",
-          entry.item->generation, entry.item->buffer->GetSeqNum(), entry.pts, avaliableBuffers_.size());
+    HLOGD("generation = %" PRIu64 ", seq = %u, pts = %" PRId64 ", now list size = %zu", entry.item->generation,
+        entry.item->buffer->GetSeqNum(), entry.pts, avaliableBuffers_.size());
     if (repeatUs_ != 0) {
         SendRepeatMsg(entry.item->generation);
     }
@@ -1087,7 +1084,7 @@ void HEncoder::RepeatIfNecessary(const ParamSP& param)
     }
     if (repeatMaxCnt_ > 0 && newestBuffer_.repeatTimes >= repeatMaxCnt_) {
         HLOGD("stop repeat generation = %" PRIu64 ", seq = %u, pts = %" PRId64 ", which has been repeated %d times",
-              generation, newestBuffer_.item->buffer->GetSeqNum(), newestBuffer_.pts, newestBuffer_.repeatTimes);
+            generation, newestBuffer_.item->buffer->GetSeqNum(), newestBuffer_.pts, newestBuffer_.repeatTimes);
         return;
     }
     if (avaliableBuffers_.size() >= MAX_LIST_SIZE) {
@@ -1095,8 +1092,8 @@ void HEncoder::RepeatIfNecessary(const ParamSP& param)
         return;
     }
     int64_t newPts = newestBuffer_.pts + static_cast<int64_t>(repeatUs_);
-    HLOGD("generation = %" PRIu64 ", seq = %u, pts %" PRId64 " -> %" PRId64,
-          generation, newestBuffer_.item->buffer->GetSeqNum(), newestBuffer_.pts, newPts);
+    HLOGD("generation = %" PRIu64 ", seq = %u, pts %" PRId64 " -> %" PRId64, generation,
+        newestBuffer_.item->buffer->GetSeqNum(), newestBuffer_.pts, newPts);
     newestBuffer_.pts = newPts;
     newestBuffer_.repeatTimes++;
     avaliableBuffers_.push_back(newestBuffer_);
@@ -1108,7 +1105,7 @@ void HEncoder::TraverseAvaliableBuffers()
 {
     while (!avaliableBuffers_.empty()) {
         auto it = find_if(inputBufferPool_.begin(), inputBufferPool_.end(),
-                          [](const BufferInfo &info) { return info.owner == BufferOwner::OWNED_BY_SURFACE; });
+            [](const BufferInfo& info) { return info.owner == BufferOwner::OWNED_BY_SURFACE; });
         if (it == inputBufferPool_.end()) {
             HLOGD("buffer cnt = %zu, but no avaliable slot", avaliableBuffers_.size());
             return;
@@ -1135,7 +1132,7 @@ void HEncoder::TraverseAvaliableSlots()
     }
 }
 
-void HEncoder::SubmitOneBuffer(InSurfaceBufferEntry& entry, BufferInfo &info)
+void HEncoder::SubmitOneBuffer(InSurfaceBufferEntry& entry, BufferInfo& info)
 {
     if (entry.item == nullptr) {
         ChangeOwner(info, BufferOwner::OWNED_BY_US);
@@ -1166,7 +1163,7 @@ void HEncoder::SubmitOneBuffer(InSurfaceBufferEntry& entry, BufferInfo &info)
 void HEncoder::OnOMXEmptyBufferDone(uint32_t bufferId, BufferOperationMode mode)
 {
     SCOPED_TRACE_WITH_ID(bufferId);
-    BufferInfo *info = FindBufferInfoByID(OMX_DirInput, bufferId);
+    BufferInfo* info = FindBufferInfoByID(OMX_DirInput, bufferId);
     if (info == nullptr) {
         HLOGE("unknown buffer id %u", bufferId);
         return;
@@ -1200,7 +1197,7 @@ void HEncoder::EncoderBuffersConsumerListener::OnBufferAvailable()
     codec_->SendAsyncMsg(MsgWhat::GET_BUFFER_FROM_SURFACE, nullptr);
 }
 
-void HEncoder::OnSignalEndOfInputStream(const MsgInfo &msg)
+void HEncoder::OnSignalEndOfInputStream(const MsgInfo& msg)
 {
     if (inputSurface_ == nullptr) {
         HLOGE("can only be called in surface mode");

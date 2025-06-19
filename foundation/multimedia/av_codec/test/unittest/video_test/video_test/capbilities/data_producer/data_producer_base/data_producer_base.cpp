@@ -23,13 +23,13 @@
 #include "rawdata_reader.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "DataProducerBase"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "DataProducerBase" };
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
-int32_t DataProducerBase::Init(const std::shared_ptr<SampleInfo> &info)
+int32_t DataProducerBase::Init(const std::shared_ptr<SampleInfo>& info)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     sampleInfo_ = info;
@@ -39,7 +39,7 @@ int32_t DataProducerBase::Init(const std::shared_ptr<SampleInfo> &info)
     return AVCODEC_SAMPLE_ERR_OK;
 }
 
-int32_t DataProducerBase::ReadSample(CodecBufferInfo &bufferInfo)
+int32_t DataProducerBase::ReadSample(CodecBufferInfo& bufferInfo)
 {
     if ((frameCount_ >= sampleInfo_->maxFrames || IsEOS()) && !Repeat()) {
         bufferInfo.attr.flags = AVCODEC_BUFFER_FLAGS_EOS;
@@ -51,8 +51,8 @@ int32_t DataProducerBase::ReadSample(CodecBufferInfo &bufferInfo)
     DumpInput(bufferInfo);
 
     if (bufferInfo.attr.pts == 0) {
-        bufferInfo.attr.pts = frameCount_ *
-            ((sampleInfo_->frameInterval <= 0) ? 1 : sampleInfo_->frameInterval) * 1000; // 1000: 1ms to us
+        bufferInfo.attr.pts = frameCount_ * ((sampleInfo_->frameInterval <= 0) ? 1 : sampleInfo_->frameInterval) *
+                              1000; // 1000: 1ms to us
     }
     frameCount_++;
     PrintProgress(sampleInfo_->sampleRepeatTimes, frameCount_);
@@ -61,8 +61,8 @@ int32_t DataProducerBase::ReadSample(CodecBufferInfo &bufferInfo)
 
 inline int32_t DataProducerBase::Seek(int64_t position)
 {
-    CHECK_AND_RETURN_RET_LOG(inputFile_ != nullptr && inputFile_->is_open(),
-        AVCODEC_SAMPLE_ERR_ERROR, "Input file is not open!");
+    CHECK_AND_RETURN_RET_LOG(
+        inputFile_ != nullptr && inputFile_->is_open(), AVCODEC_SAMPLE_ERR_ERROR, "Input file is not open!");
     inputFile_->clear();
     inputFile_->seekg(position, std::ios::beg);
     return AVCODEC_SAMPLE_ERR_OK;
@@ -82,7 +82,7 @@ bool DataProducerBase::Repeat()
     return true;
 }
 
-void DataProducerBase::DumpInput(const CodecBufferInfo &bufferInfo)
+void DataProducerBase::DumpInput(const CodecBufferInfo& bufferInfo)
 {
     CHECK_AND_RETURN(sampleInfo_->needDumpInput);
 
@@ -91,10 +91,10 @@ void DataProducerBase::DumpInput(const CodecBufferInfo &bufferInfo)
 
         auto time = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
         std::string inputFileName;
-        if (sampleInfo_->codecType & 0b10) {  // 0b10: Video encoder mask
+        if (sampleInfo_->codecType & 0b10) { // 0b10: Video encoder mask
             inputFileName = "VideoEncoderIn_"s + ToString(sampleInfo_->pixelFormat) + "_" +
-                std::to_string(sampleInfo_->videoWidth) + "_" + std::to_string(sampleInfo_->videoHeight) + "_" +
-                std::to_string(time) + ".yuv";
+                            std::to_string(sampleInfo_->videoWidth) + "_" + std::to_string(sampleInfo_->videoHeight) +
+                            "_" + std::to_string(time) + ".yuv";
         } else {
             inputFileName = "VideoDecoderIn_"s + std::to_string(time) + ".bin";
         }
@@ -107,20 +107,21 @@ void DataProducerBase::DumpInput(const CodecBufferInfo &bufferInfo)
         }
     }
 
-    uint8_t *bufferAddr = nullptr;
+    uint8_t* bufferAddr = nullptr;
     if (bufferInfo.bufferAddr != nullptr) {
         bufferAddr = bufferInfo.bufferAddr;
     } else {
-        bufferAddr = static_cast<uint8_t>(sampleInfo_->codecRunMode) & 0b10 ?    // 0b10: AVBuffer mode mask
-                        OH_AVBuffer_GetAddr(reinterpret_cast<OH_AVBuffer *>(bufferInfo.buffer)) :
-                        OH_AVMemory_GetAddr(reinterpret_cast<OH_AVMemory *>(bufferInfo.buffer));
+        bufferAddr = static_cast<uint8_t>(sampleInfo_->codecRunMode) & 0b10
+                         ? // 0b10: AVBuffer mode mask
+                         OH_AVBuffer_GetAddr(reinterpret_cast<OH_AVBuffer*>(bufferInfo.buffer))
+                         : OH_AVMemory_GetAddr(reinterpret_cast<OH_AVMemory*>(bufferInfo.buffer));
     }
 
     CHECK_AND_RETURN_LOG(bufferAddr != nullptr, "Buffer is nullptr");
-    inputDumpFile_->write(reinterpret_cast<char *>(bufferAddr), bufferInfo.attr.size);
+    inputDumpFile_->write(reinterpret_cast<char*>(bufferAddr), bufferInfo.attr.size);
 }
 
-std::shared_ptr<DataProducerBase> DataProducerFactory::CreateDataProducer(const DataProducerType &type)
+std::shared_ptr<DataProducerBase> DataProducerFactory::CreateDataProducer(const DataProducerType& type)
 {
     std::shared_ptr<DataProducerBase> dataProducer;
     switch (type) {
@@ -140,6 +141,6 @@ std::shared_ptr<DataProducerBase> DataProducerFactory::CreateDataProducer(const 
 
     return dataProducer;
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

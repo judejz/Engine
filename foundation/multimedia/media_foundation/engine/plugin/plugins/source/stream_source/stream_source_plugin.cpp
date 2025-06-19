@@ -40,9 +40,7 @@ const Status StreamSourceRegister(const std::shared_ptr<Register>& reg)
 
 PLUGIN_DEFINITION(StreamSource, LicenseType::APACHE_V2, StreamSourceRegister, [] {});
 
-
-StreamSourcePlugin::StreamSourcePlugin(std::string name)
-    : SourcePlugin(std::move(name))
+StreamSourcePlugin::StreamSourcePlugin(std::string name) : SourcePlugin(std::move(name))
 {
     MEDIA_LOG_D("ctor called");
 }
@@ -117,7 +115,7 @@ std::shared_ptr<Buffer> StreamSourcePlugin::WrapDataBuffer(const std::shared_ptr
 {
     FALSE_RETURN_V(dataBuffer != nullptr, nullptr);
     std::shared_ptr<Buffer> buffer = std::make_shared<Buffer>();
-    auto deleter = [this](uint8_t* ptr) {  FALSE_LOG(stream_->QueueEmptyBuffer(ptr));  };
+    auto deleter = [this](uint8_t* ptr) { FALSE_LOG(stream_->QueueEmptyBuffer(ptr)); };
     std::shared_ptr<uint8_t> address = std::shared_ptr<uint8_t>(dataBuffer->GetAddress(), deleter);
     buffer->WrapMemoryPtr(address, dataBuffer->GetCapacity(), dataBuffer->GetSize());
     if (dataBuffer->IsEos()) {

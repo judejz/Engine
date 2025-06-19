@@ -23,7 +23,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-bool INetAddr::operator==(const INetAddr &obj) const
+bool INetAddr::operator==(const INetAddr& obj) const
 {
     bool out = true;
     out = out && (type_ == obj.type_);
@@ -36,7 +36,7 @@ bool INetAddr::operator==(const INetAddr &obj) const
     return out;
 }
 
-bool INetAddr::Marshalling(Parcel &parcel) const
+bool INetAddr::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint8(type_)) {
         return false;
@@ -62,7 +62,7 @@ bool INetAddr::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<INetAddr> INetAddr::Unmarshalling(Parcel &parcel)
+sptr<INetAddr> INetAddr::Unmarshalling(Parcel& parcel)
 {
     sptr<INetAddr> ptr = new (std::nothrow) INetAddr();
     if (ptr == nullptr) {
@@ -93,7 +93,7 @@ sptr<INetAddr> INetAddr::Unmarshalling(Parcel &parcel)
     return ptr;
 }
 
-bool INetAddr::Marshalling(Parcel &parcel, const sptr<INetAddr> &object)
+bool INetAddr::Marshalling(Parcel& parcel, const sptr<INetAddr>& object)
 {
     if (object == nullptr) {
         NETMGR_LOG_E("INetAddr object ptr is nullptr");
@@ -129,9 +129,9 @@ bool INetAddr::Marshalling(Parcel &parcel, const sptr<INetAddr> &object)
     return true;
 }
 
-std::string INetAddr::ToString(const std::string &tab) const
+std::string INetAddr::ToString(const std::string& tab) const
 {
-    std::string str;  // print the member values of the INetAddr class
+    std::string str; // print the member values of the INetAddr class
     str.append(tab);
     str.append("[INetAddr]");
 

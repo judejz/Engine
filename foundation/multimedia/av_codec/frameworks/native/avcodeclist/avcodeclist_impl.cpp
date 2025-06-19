@@ -19,7 +19,7 @@
 #include "i_avcodec_service.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecListImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecListImpl" };
 }
 namespace OHOS {
 namespace MediaAVCodec {
@@ -85,18 +85,18 @@ AVCodecListImpl::~AVCodecListImpl()
     AVCODEC_LOGD("Destroy AVCodecList instances successful");
 }
 
-std::string AVCodecListImpl::FindDecoder(const Format &format)
+std::string AVCodecListImpl::FindDecoder(const Format& format)
 {
     return codecListService_->FindDecoder(format);
 }
 
-std::string AVCodecListImpl::FindEncoder(const Format &format)
+std::string AVCodecListImpl::FindEncoder(const Format& format)
 {
     return codecListService_->FindEncoder(format);
 }
 
-CapabilityData *AVCodecListImpl::GetCapability(const std::string &mime, const bool isEncoder,
-                                               const AVCodecCategory &category)
+CapabilityData* AVCodecListImpl::GetCapability(
+    const std::string& mime, const bool isEncoder, const AVCodecCategory& category)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     bool isVendor = (category == AVCodecCategory::AVCODEC_SOFTWARE) ? false : true;
@@ -114,7 +114,7 @@ CapabilityData *AVCodecListImpl::GetCapability(const std::string &mime, const bo
             }
         }
     } else {
-        std::vector<CapabilityData *> capsArray;
+        std::vector<CapabilityData*> capsArray;
         mimeCapsMap_.insert(std::make_pair(mime, capsArray));
     }
     CapabilityData capaDataIn;
@@ -129,20 +129,20 @@ CapabilityData *AVCodecListImpl::GetCapability(const std::string &mime, const bo
             }
         }
     }
-    CapabilityData *cap = new CapabilityData(capaDataIn);
+    CapabilityData* cap = new CapabilityData(capaDataIn);
     mimeCapsMap_.at(mime).emplace_back(cap);
     uint32_t idx = mimeCapsMap_[mime].size() - 1;
     return mimeCapsMap_[mime][idx];
 }
 
-void *AVCodecListImpl::GetBuffer(const std::string &name, uint32_t sizeOfCap)
+void* AVCodecListImpl::GetBuffer(const std::string& name, uint32_t sizeOfCap)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (nameAddrMap_.find(name) != nameAddrMap_.end()) {
         return nameAddrMap_[name];
     }
     CHECK_AND_RETURN_RET_LOG(sizeOfCap > 0, nullptr, "Get capability buffer failed: invalid size");
-    void *buf = static_cast<void *>(malloc(sizeOfCap));
+    void* buf = static_cast<void*>(malloc(sizeOfCap));
     if (buf != nullptr) {
         nameAddrMap_[name] = buf;
         return buf;
@@ -151,21 +151,21 @@ void *AVCodecListImpl::GetBuffer(const std::string &name, uint32_t sizeOfCap)
     }
 }
 
-void *AVCodecListImpl::NewBuffer(size_t bufSize)
+void* AVCodecListImpl::NewBuffer(size_t bufSize)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(bufSize > 0, nullptr, "new buffer failed: invalid size");
-    uint8_t *temp = new uint8_t[bufSize];
+    uint8_t* temp = new uint8_t[bufSize];
     CHECK_AND_RETURN_RET_LOG(temp != nullptr, nullptr, "new buffer failed: no memory");
 
     bufAddrSet_.insert(temp);
-    return static_cast<void *>(temp);
+    return static_cast<void*>(temp);
 }
 
-void AVCodecListImpl::DeleteBuffer(void *bufAddr)
+void AVCodecListImpl::DeleteBuffer(void* bufAddr)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    uint8_t *temp = static_cast<uint8_t *>(bufAddr);
+    uint8_t* temp = static_cast<uint8_t*>(bufAddr);
     bufAddrSet_.erase(temp);
     delete[] temp;
 }

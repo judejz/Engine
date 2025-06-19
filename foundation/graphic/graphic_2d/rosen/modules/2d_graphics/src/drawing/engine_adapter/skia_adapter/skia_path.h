@@ -33,7 +33,7 @@ public:
     SkiaPath() noexcept {};
     ~SkiaPath() override {};
     SkiaPath(const SkiaPath& p) noexcept;
-    SkiaPath &operator=(const SkiaPath& p) noexcept;
+    SkiaPath& operator=(const SkiaPath& p) noexcept;
 
     AdapterType GetType() const override
     {
@@ -110,6 +110,7 @@ public:
 
     std::shared_ptr<Data> Serialize() const override;
     bool Deserialize(std::shared_ptr<Data> data) override;
+
 private:
     SkPath path_;
     std::unique_ptr<SkPathMeasure> pathMeasure_ = nullptr;

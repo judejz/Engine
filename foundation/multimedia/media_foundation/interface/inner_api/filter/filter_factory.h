@@ -39,7 +39,7 @@ public:
 
     static FilterFactory& Instance();
 
-    template <typename T>
+    template<typename T>
     std::shared_ptr<T> CreateFilter(const std::string& filterName, const FilterType type)
     {
         auto filter = CreateFilterPriv(filterName, type);
@@ -47,7 +47,7 @@ public:
         return typedFilter;
     }
 
-    template <typename T>
+    template<typename T>
     void RegisterFilter(const std::string& name, const FilterType type, const InstanceGenerator& generator = nullptr)
     {
         RegisterFilterPriv<T>(name, type, generator);
@@ -58,14 +58,12 @@ private:
 
     std::shared_ptr<Filter> CreateFilterPriv(const std::string& filterName, const FilterType type);
 
-    template <typename T>
+    template<typename T>
     void RegisterFilterPriv(const std::string& name, const FilterType type, const InstanceGenerator& generator)
     {
         if (generator == nullptr) {
-            auto result = generators.emplace(
-                type, [](const std::string &aliaName, const FilterType type) {
-                    return std::make_shared<T>(aliaName, type);
-                });
+            auto result = generators.emplace(type,
+                [](const std::string& aliaName, const FilterType type) { return std::make_shared<T>(aliaName, type); });
             if (!result.second) {
                 result.first->second = generator;
             }
@@ -80,7 +78,7 @@ private:
     std::unordered_map<FilterType, InstanceGenerator> generators;
 };
 
-template <typename T>
+template<typename T>
 class AutoRegisterFilter {
 public:
     explicit AutoRegisterFilter(const std::string& name, const FilterType type)

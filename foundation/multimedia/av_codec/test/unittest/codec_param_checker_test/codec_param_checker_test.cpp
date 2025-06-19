@@ -27,34 +27,30 @@ using namespace OHOS::Media;
 namespace {
 constexpr double DEFAULT_FRAME_RATE = 30.0;
 constexpr uint32_t DEFAULT_QUALITY = 30;
-constexpr uint32_t VALID_ROTATION_ANGLE[] = {0, 90, 180, 270};
+constexpr uint32_t VALID_ROTATION_ANGLE[] = { 0, 90, 180, 270 };
 constexpr uint32_t DIVISOR = 2;
-std::vector<uint32_t> PIXEL_FORMATS = {
-    AV_PIXEL_FORMAT_YUVI420,
-    AV_PIXEL_FORMAT_NV12,
-    AV_PIXEL_FORMAT_NV21,
-    AV_PIXEL_FORMAT_RGBA
-};
+std::vector<uint32_t> PIXEL_FORMATS = { AV_PIXEL_FORMAT_YUVI420, AV_PIXEL_FORMAT_NV12, AV_PIXEL_FORMAT_NV21,
+    AV_PIXEL_FORMAT_RGBA };
 uint32_t DEFAULT_WIDTH = 1280;
 uint32_t DEFAULT_HEIGHT = 720;
 uint32_t DEFAULT_BITRATE = 10000000;
 uint32_t ENCODER_PIXEL_FORMAT = AV_PIXEL_FORMAT_SURFACE_FORMAT;
 uint32_t DECODER_PIXEL_FORMAT = AV_PIXEL_FORMAT_SURFACE_FORMAT;
-OH_AVFormat *g_format;
-OH_AVCodec *g_videoEnc;
-OH_AVCodec *g_videoDec;
+OH_AVFormat* g_format;
+OH_AVCodec* g_videoEnc;
+OH_AVCodec* g_videoDec;
 
 class AVCodecParamCheckerTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
-    static void TearDownTestCase(void){};
+    static void TearDownTestCase(void) {};
     void SetUp(void);
     void TearDown(void);
 };
 
 void AVCodecParamCheckerTest::SetUpTestCase(void)
 {
-    OH_AVCapability *encoderCapability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    OH_AVCapability* encoderCapability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
     OH_AVRange range;
     if (OH_AVCapability_GetVideoWidthRange(encoderCapability, &range) == AV_ERR_OK) {
         std::cout << "width min = " << range.minVal << " width max = " << range.maxVal << std::endl;
@@ -71,7 +67,7 @@ void AVCodecParamCheckerTest::SetUpTestCase(void)
         DEFAULT_BITRATE = (range.minVal + range.maxVal) / DIVISOR;
     }
 
-    const int32_t *pixFormats = nullptr;
+    const int32_t* pixFormats = nullptr;
     uint32_t pixFormatNum = 0;
     auto ret = OH_AVCapability_GetVideoSupportedPixelFormats(encoderCapability, &pixFormats, &pixFormatNum);
     if (ret == AV_ERR_OK) {
@@ -79,7 +75,7 @@ void AVCodecParamCheckerTest::SetUpTestCase(void)
         std::cout << "encoder pixel format = " << ENCODER_PIXEL_FORMAT << std::endl;
     }
 
-    OH_AVCapability *decoderCapability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false);
+    OH_AVCapability* decoderCapability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false);
     pixFormats = nullptr;
     pixFormatNum = 0;
     ret = OH_AVCapability_GetVideoSupportedPixelFormats(decoderCapability, &pixFormats, &pixFormatNum);
@@ -245,8 +241,8 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_PIXEL_FORMAT_INVALID_TEST_0301, Tes
  */
 HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_PIXEL_FORMAT_INVALID_TEST_0302, TestSize.Level3)
 {
-    OH_AVCapability *encoderCapability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
-    const int32_t *pixFormats = nullptr;
+    OH_AVCapability* encoderCapability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    const int32_t* pixFormats = nullptr;
     uint32_t pixFormatNum = 0;
     auto ret = OH_AVCapability_GetVideoSupportedPixelFormats(encoderCapability, &pixFormats, &pixFormatNum);
     ASSERT_EQ(AV_ERR_OK, ret);
@@ -263,9 +259,9 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_PIXEL_FORMAT_INVALID_TEST_0302, Tes
         int32_t unsupportedPixelFormat = unsupportedPixelFormats[i];
         std::cout << "Unsupported Pixel Format = " << unsupportedPixelFormat << std::endl;
 
-        OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
+        OH_AVCodec* videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
         ASSERT_NE(nullptr, videoEnc);
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         ASSERT_NE(nullptr, format);
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH));
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT));
@@ -351,7 +347,7 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_FRAME_RATE_INVALID_TEST_0404, TestS
 HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_VALID_TEST_0501, TestSize.Level3)
 {
     SetFormatBasicParam(false);
-    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    OH_AVCapability* capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
     if (OH_AVCapability_IsEncoderBitrateModeSupported(capability, BITRATE_MODE_CBR)) {
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, CBR));
         OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
@@ -367,7 +363,7 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_VALID_TEST_0501, T
 HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_VALID_TEST_0502, TestSize.Level3)
 {
     SetFormatBasicParam(false);
-    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    OH_AVCapability* capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
     if (OH_AVCapability_IsEncoderBitrateModeSupported(capability, BITRATE_MODE_VBR)) {
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, VBR));
         OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
@@ -398,7 +394,7 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_VALID_TEST_0504, T
     SetFormatBasicParam(false);
     ASSERT_EQ(true, OH_AVFormat_SetLongValue(g_format, OH_MD_KEY_BITRATE, DEFAULT_BITRATE));
 
-    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    OH_AVCapability* capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
     if (OH_AVCapability_IsEncoderBitrateModeSupported(capability, BITRATE_MODE_VBR)) {
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, VBR));
         OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
@@ -416,7 +412,7 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_VALID_TEST_0505, T
     SetFormatBasicParam(false);
     ASSERT_EQ(true, OH_AVFormat_SetLongValue(g_format, OH_MD_KEY_BITRATE, DEFAULT_BITRATE));
 
-    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    OH_AVCapability* capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
     if (OH_AVCapability_IsEncoderBitrateModeSupported(capability, BITRATE_MODE_CBR)) {
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, CBR));
         OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
@@ -434,7 +430,7 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_INVALID_TEST_0506,
     SetFormatBasicParam(false);
     ASSERT_EQ(true, OH_AVFormat_SetLongValue(g_format, OH_MD_KEY_BITRATE, DEFAULT_BITRATE));
 
-    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    OH_AVCapability* capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
     if (OH_AVCapability_IsEncoderBitrateModeSupported(capability, BITRATE_MODE_CQ)) {
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, CQ));
         OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
@@ -505,7 +501,7 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_INVALID_TEST_0511,
     SetFormatBasicParam(false);
     ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_QUALITY, DEFAULT_QUALITY));
 
-    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    OH_AVCapability* capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
     if (OH_AVCapability_IsEncoderBitrateModeSupported(capability, BITRATE_MODE_VBR)) {
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, VBR));
         OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
@@ -523,7 +519,7 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_INVALID_TEST_0512,
     SetFormatBasicParam(false);
     ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_QUALITY, DEFAULT_QUALITY));
 
-    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    OH_AVCapability* capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
     if (OH_AVCapability_IsEncoderBitrateModeSupported(capability, BITRATE_MODE_CBR)) {
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, CBR));
         OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
@@ -541,7 +537,7 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_VALID_TEST_0513, T
     SetFormatBasicParam(false);
     ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_QUALITY, DEFAULT_QUALITY));
 
-    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    OH_AVCapability* capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
     if (OH_AVCapability_IsEncoderBitrateModeSupported(capability, BITRATE_MODE_CQ)) {
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, CQ));
         OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
@@ -583,7 +579,7 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_INVALID_TEST_0515,
 HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_INVALID_TEST_0516, TestSize.Level3)
 {
     SetFormatBasicParam(false);
-    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    OH_AVCapability* capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
     if (OH_AVCapability_IsEncoderBitrateModeSupported(capability, BITRATE_MODE_CQ)) {
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, CQ));
         OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
@@ -624,8 +620,8 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_BITRATE_QUALLITY_INVALID_TEST_0518,
  */
 HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_PROFILE_VALID_TEST_0601, TestSize.Level3)
 {
-    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
-    const int32_t *profiles = nullptr;
+    OH_AVCapability* capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+    const int32_t* profiles = nullptr;
     uint32_t profilesNum = 0;
     int profilesRet = OH_AVCapability_GetSupportedProfiles(capability, &profiles, &profilesNum);
     ASSERT_EQ(AV_ERR_OK, profilesRet);
@@ -633,9 +629,9 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_PROFILE_VALID_TEST_0601, TestSize.L
     for (int32_t i = 0; i < profilesNum; i++) {
         std::cout << "Capability Supported Profile = " << profiles[i] << std::endl;
 
-        OH_AVCodec *videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
+        OH_AVCodec* videoEnc = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
         ASSERT_NE(nullptr, videoEnc);
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         ASSERT_NE(nullptr, format);
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH));
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT));
@@ -709,9 +705,7 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_COLOR_PRIMARIES_INVALID_TEST_0702, 
 HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_COLOR_PRIMARIES_VALID_TEST_0703, TestSize.Level3)
 {
     SetFormatBasicParam(false);
-    ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format,
-        OH_MD_KEY_COLOR_PRIMARIES,
-        OH_ColorPrimary::COLOR_PRIMARY_BT709));
+    ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT709));
     OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
     ASSERT_EQ(ret, AV_ERR_OK);
 }
@@ -725,7 +719,7 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_TRANSFER_CHARACTERISTICS_VALID_TEST
 {
     SetFormatBasicParam(false);
     ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
-        OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_LINEAR));
+                        OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_LINEAR));
     OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
     ASSERT_EQ(ret, AV_ERR_OK);
 }
@@ -764,8 +758,8 @@ HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_TRANSFER_CHARACTERISTICS_INVALID_TE
 HWTEST_F(AVCodecParamCheckerTest, ENCODE_KEY_MATRIX_COEFFICIENTS_VALID_TEST_0901, TestSize.Level3)
 {
     SetFormatBasicParam(false);
-    ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_MATRIX_COEFFICIENTS,
-        OH_MatrixCoefficient::MATRIX_COEFFICIENT_YCGCO));
+    ASSERT_EQ(true, OH_AVFormat_SetIntValue(
+                        g_format, OH_MD_KEY_MATRIX_COEFFICIENTS, OH_MatrixCoefficient::MATRIX_COEFFICIENT_YCGCO));
     OH_AVErrCode ret = OH_VideoEncoder_Configure(g_videoEnc, g_format);
     ASSERT_EQ(ret, AV_ERR_OK);
 }
@@ -926,8 +920,8 @@ HWTEST_F(AVCodecParamCheckerTest, DECODE_KEY_PIXEL_FORMAT_VALID_TEST_1301, TestS
  */
 HWTEST_F(AVCodecParamCheckerTest, DECODE_KEY_PIXEL_FORMAT_VALID_TEST_1302, TestSize.Level3)
 {
-    OH_AVCapability *encoderCapability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false);
-    const int32_t *pixFormats = nullptr;
+    OH_AVCapability* encoderCapability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false);
+    const int32_t* pixFormats = nullptr;
     uint32_t pixFormatNum = 0;
     auto ret = OH_AVCapability_GetVideoSupportedPixelFormats(encoderCapability, &pixFormats, &pixFormatNum);
     ASSERT_EQ(AV_ERR_OK, ret);
@@ -944,9 +938,9 @@ HWTEST_F(AVCodecParamCheckerTest, DECODE_KEY_PIXEL_FORMAT_VALID_TEST_1302, TestS
         int32_t unsupportedPixelFormat = unsupportedPixelFormats[i];
         std::cout << "Unsupported Pixel Format = " << unsupportedPixelFormat << std::endl;
 
-        OH_AVCodec *videoDec = OH_VideoDecoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
+        OH_AVCodec* videoDec = OH_VideoDecoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
         ASSERT_NE(nullptr, videoDec);
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         ASSERT_NE(nullptr, format);
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH));
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT));
@@ -1036,9 +1030,9 @@ HWTEST_F(AVCodecParamCheckerTest, DECODE_KEY_ROTATION_VALID_TEST_1501, TestSize.
         uint32_t rotationAngle = VALID_ROTATION_ANGLE[i];
         std::cout << "Valid Rotation Angle = " << rotationAngle << std::endl;
 
-        OH_AVCodec *videoDec = OH_VideoDecoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
+        OH_AVCodec* videoDec = OH_VideoDecoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
         ASSERT_NE(nullptr, videoDec);
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         ASSERT_NE(nullptr, format);
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH));
         ASSERT_EQ(true, OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT));
@@ -1067,9 +1061,9 @@ HWTEST_F(AVCodecParamCheckerTest, DECODE_KEY_ROTATION_INVALID_TEST_1502, TestSiz
             uint32_t rotationAngle = i;
             std::cout << "Invalid Rotation Angle =" << rotationAngle << std::endl;
 
-            OH_AVCodec *videoDec = OH_VideoDecoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
+            OH_AVCodec* videoDec = OH_VideoDecoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
             ASSERT_NE(nullptr, videoDec);
-            OH_AVFormat *format = OH_AVFormat_Create();
+            OH_AVFormat* format = OH_AVFormat_Create();
             ASSERT_NE(nullptr, format);
             ASSERT_EQ(true, OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH));
             ASSERT_EQ(true, OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT));
@@ -1092,8 +1086,7 @@ HWTEST_F(AVCodecParamCheckerTest, DECODE_KEY_ROTATION_INVALID_TEST_1502, TestSiz
 HWTEST_F(AVCodecParamCheckerTest, DECODE_KEY_SCALING_MODE_VALID_TEST_1601, TestSize.Level3)
 {
     SetFormatBasicParam(true);
-    ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_SCALING_MODE,
-        OH_ScalingMode::SCALING_MODE_SCALE_CROP));
+    ASSERT_EQ(true, OH_AVFormat_SetIntValue(g_format, OH_MD_KEY_SCALING_MODE, OH_ScalingMode::SCALING_MODE_SCALE_CROP));
     OH_AVErrCode ret = OH_VideoDecoder_Configure(g_videoDec, g_format);
     ASSERT_EQ(ret, AV_ERR_OK);
 }
@@ -1123,4 +1116,4 @@ HWTEST_F(AVCodecParamCheckerTest, DECODE_KEY_SCALING_MODE_VALID_TEST_1603, TestS
     OH_AVErrCode ret = OH_VideoDecoder_Configure(g_videoDec, g_format);
     ASSERT_EQ(ret, AV_ERR_INVALID_VAL);
 }
-}
+} // namespace

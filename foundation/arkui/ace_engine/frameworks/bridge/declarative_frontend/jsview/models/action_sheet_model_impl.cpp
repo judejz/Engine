@@ -71,8 +71,8 @@ void ActionSheetModelImpl::SetCancel(std::function<void()>&& eventFunc, DialogPr
     arg.callbacks.try_emplace("cancel", cancelId);
 }
 
-void ActionSheetModelImpl::SetConfirm(GestureEventFunc&& gestureEvent, std::function<void()>&& eventFunc,
-    ButtonInfo& buttonInfo, DialogProperties& arg)
+void ActionSheetModelImpl::SetConfirm(
+    GestureEventFunc&& gestureEvent, std::function<void()>&& eventFunc, ButtonInfo& buttonInfo, DialogProperties& arg)
 {
     EventMarker actionId(std::move(eventFunc));
     arg.primaryId = actionId;

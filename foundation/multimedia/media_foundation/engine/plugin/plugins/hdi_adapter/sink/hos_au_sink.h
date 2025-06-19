@@ -105,17 +105,17 @@ private:
 
 private:
     OSAL::Mutex renderMutex_ {};
-    AudioManager* audioManager_ {nullptr};
+    AudioManager* audioManager_ { nullptr };
     AudioAdapterDescriptor adapterDescriptor_ {};
-    AudioAdapter* audioAdapter_ {nullptr};
-    AudioRender* audioRender_ {nullptr};
+    AudioAdapter* audioAdapter_ { nullptr };
+    AudioRender* audioRender_ { nullptr };
     AudioDeviceDescriptor deviceDescriptor_ {};
     AudioSampleAttributes sampleAttributes_ {};
-    bool isInputInterleaved_{false};
-    AudioChannelMask channelMask_{AUDIO_CHANNEL_MONO};
+    bool isInputInterleaved_ { false };
+    AudioChannelMask channelMask_ { AUDIO_CHANNEL_MONO };
     Callback* eventCallback_ {};
     std::vector<uint8_t> cacheData_;
-    bool usingDefaultInCaps_ {true}; // if true pass hdi with S16P pcm data and convert input into non-interleaved
+    bool usingDefaultInCaps_ { true }; // if true pass hdi with S16P pcm data and convert input into non-interleaved
     std::atomic<bool> processing_;
     OSAL::ConditionVariable renderCond_;
 };

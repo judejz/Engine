@@ -244,4 +244,4 @@ HWTEST(RSBaseRenderEngineUnitTest, ConvertColorGamutToDrawingColorSpace, TestSiz
     ASSERT_EQ(colorSpace, nullptr);
 }
 #endif
-}
+} // namespace OHOS::Rosen

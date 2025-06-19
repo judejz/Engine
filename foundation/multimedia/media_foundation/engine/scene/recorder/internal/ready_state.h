@@ -26,21 +26,19 @@ namespace Media {
 namespace Record {
 class ReadyState : public State {
 public:
-    explicit ReadyState(StateId stateId, RecorderExecutor& executor) : State(stateId, "ReadyState", executor)
-    {
-    }
+    explicit ReadyState(StateId stateId, RecorderExecutor& executor) : State(stateId, "ReadyState", executor) {}
 
     ~ReadyState() override = default;
 
     std::tuple<ErrorCode, Action> Start() override
     {
         MEDIA_LOG_D("Start in ready state.");
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_RECORDING};
+        return { ErrorCode::SUCCESS, Action::TRANS_TO_RECORDING };
     }
 
     std::tuple<ErrorCode, Action> Stop(const Plugin::Any& param) override
     {
-        return {ErrorCode::ERROR_INVALID_OPERATION, Action::TRANS_TO_ERROR};
+        return { ErrorCode::ERROR_INVALID_OPERATION, Action::TRANS_TO_ERROR };
     }
 };
 } // namespace Record

@@ -18,7 +18,7 @@
 namespace OHOS {
 namespace Media {
 
-std::unique_ptr<PixelMap> PixelMap::Create(const InitializationOptions &opts)
+std::unique_ptr<PixelMap> PixelMap::Create(const InitializationOptions& opts)
 {
     return nullptr;
 }
@@ -43,16 +43,14 @@ int32_t PixelMap::GetByteCount()
     return 0;
 }
 
-const uint32_t *PixelMap::GetPixel32(int32_t x, int32_t y)
+const uint32_t* PixelMap::GetPixel32(int32_t x, int32_t y)
 {
     return nullptr;
 }
 
-void PixelMap::GetImageInfo(ImageInfo &imageInfo)
-{
-}
+void PixelMap::GetImageInfo(ImageInfo& imageInfo) {}
 
-const uint8_t *PixelMap::GetPixels()
+const uint8_t* PixelMap::GetPixels()
 {
     return nullptr;
 }
@@ -62,13 +60,13 @@ AllocatorType PixelMap::GetAllocatorType()
     return allocatorType_;
 }
 
-PixelMap *PixelMap::Unmarshalling(Parcel &data)
+PixelMap* PixelMap::Unmarshalling(Parcel& data)
 {
     return nullptr;
 }
 
 #ifdef IMAGE_COLORSPACE_FLAG
-void PixelMap::InnerSetColorSpace(const OHOS::ColorManager::ColorSpace &grColorSpace)
+void PixelMap::InnerSetColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace)
 {
     return;
 }

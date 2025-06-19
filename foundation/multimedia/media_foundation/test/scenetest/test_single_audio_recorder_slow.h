@@ -41,31 +41,30 @@ FIXTURE(DataDrivenSingleAudioRecorderTestSlow)
     int32_t fd;
     // file name: 44100_2_02.pcm,  44100 - sample rate, 2 - channel count, 02 - file index
     DATA_PROVIDER(pcmSources, 1,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/8000_1_01.pcm"), 8000, 1, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/8000_2_01.pcm"), 8000, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/11025_2_01.pcm"), 11025, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/12000_2_01.pcm"), 12000, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/16000_1_01.pcm"), 16000, 1, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/16000_1_02.pcm"), 16000, 1, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/16000_2_01.pcm"), 16000, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/22050_2_01.pcm"), 22050, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/24000_2_01.pcm"), 24000, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/32000_1_01.pcm"), 32000, 1, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_01.pcm"), 44100, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_1_01.pcm"), 48000, 1, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_1_02.pcm"), 48000, 1, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_1_03.pcm"), 48000, 1, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_2_01.pcm"), 48000, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_2_02.pcm"), 48000, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_2_03.pcm"), 48000, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_2_04.pcm"), 48000, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/64000_1_01.pcm"), 64000, 1, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/96000_1_01.pcm"), 96000, 1, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/96000_1_02.pcm"), 96000, 1, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/96000_2_01.pcm"), 96000, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/96000_2_02.pcm"), 96000, 2, 320000)),
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/96000_2_03.pcm"), 96000, 2, 320000))
-    );
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/8000_1_01.pcm"), 8000, 1, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/8000_2_01.pcm"), 8000, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/11025_2_01.pcm"), 11025, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/12000_2_01.pcm"), 12000, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/16000_1_01.pcm"), 16000, 1, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/16000_1_02.pcm"), 16000, 1, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/16000_2_01.pcm"), 16000, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/22050_2_01.pcm"), 22050, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/24000_2_01.pcm"), 24000, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/32000_1_01.pcm"), 32000, 1, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_01.pcm"), 44100, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_1_01.pcm"), 48000, 1, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_1_02.pcm"), 48000, 1, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_1_03.pcm"), 48000, 1, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_2_01.pcm"), 48000, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_2_02.pcm"), 48000, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_2_03.pcm"), 48000, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/48000_2_04.pcm"), 48000, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/64000_1_01.pcm"), 64000, 1, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/96000_1_01.pcm"), 96000, 1, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/96000_1_02.pcm"), 96000, 1, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/96000_2_01.pcm"), 96000, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/96000_2_02.pcm"), 96000, 2, 320000)),
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/96000_2_03.pcm"), 96000, 2, 320000)));
 
     SETUP()
     {
@@ -106,4 +105,3 @@ FIXTURE(DataDrivenSingleAudioRecorderTestSlow)
         OHOS::Media::OSAL::FileSystem::RemoveFilesInDir(filePath);
     }
 };
-

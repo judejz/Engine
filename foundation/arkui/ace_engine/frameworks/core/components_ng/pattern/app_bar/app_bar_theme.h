@@ -316,10 +316,10 @@ private:
         theme->hoverColor_ = appBarPattern->GetAttr<Color>("hover_color", Color());
         theme->clickEffectColorLight_ = appBarPattern->GetAttr<Color>("click_effect_color_light", Color(0x19182431));
         theme->clickEffectColorDark_ = appBarPattern->GetAttr<Color>("click_effect_color_Dark", Color(0x26ffffff));
-        theme->focusedOutlineColorLight_ = appBarPattern->GetAttr<Color>("focused_outline_color_light",
-            Color(0xff007dff));
-        theme->focusedOutlineColorDark_ = appBarPattern->GetAttr<Color>("focused_outline_color_dark",
-            Color(0xff3f97e9));
+        theme->focusedOutlineColorLight_ =
+            appBarPattern->GetAttr<Color>("focused_outline_color_light", Color(0xff007dff));
+        theme->focusedOutlineColorDark_ =
+            appBarPattern->GetAttr<Color>("focused_outline_color_dark", Color(0xff3f97e9));
         theme->blurColorLight_ = appBarPattern->GetAttr<Color>("blur_color_light", Color(0x99FFFFFF));
         theme->blurColorDark_ = appBarPattern->GetAttr<Color>("blur_color_dark", Color(0x99000000));
         theme->dividerColorLight_ = appBarPattern->GetAttr<Color>("divider_color_light", Color(0x33000000));

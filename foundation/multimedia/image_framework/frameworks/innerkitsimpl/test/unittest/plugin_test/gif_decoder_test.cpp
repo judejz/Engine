@@ -283,5 +283,5 @@ HWTEST_F(GifDecoderTest, GetTopLevelImageNum002, TestSize.Level3)
     ASSERT_EQ(res, ERR_IMAGE_SOURCE_DATA_INCOMPLETE);
     GTEST_LOG_(INFO) << "GifDecoderTest: GetTopLevelImageNum002 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

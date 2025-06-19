@@ -78,9 +78,7 @@ void RunTest::SetUpTestCase()
     }
 }
 
-void RunTest::TearDownTestCase()
-{
-}
+void RunTest::TearDownTestCase() {}
 
 /*
  * @tc.name: RunTest001

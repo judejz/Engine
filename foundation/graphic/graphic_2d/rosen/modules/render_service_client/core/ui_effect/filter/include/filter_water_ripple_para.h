@@ -17,7 +17,7 @@
 #include <iostream>
 #include "filter_para.h"
 #include "common/rs_vector2.h"
- 
+
 namespace OHOS {
 namespace Rosen {
 class WaterRipplePara : public FilterPara {
@@ -27,32 +27,32 @@ public:
         this->type_ = FilterPara::ParaType::WATER_RIPPLE;
     }
     ~WaterRipplePara() override = default;
-    
+
     void SetProgress(float progress)
     {
         progress_ = progress;
     }
- 
+
     float GetProgress() const
     {
         return progress_;
     }
- 
+
     void SetWaveCount(uint32_t waveCount)
     {
         waveCount_ = waveCount;
     }
- 
-    uint32_t GetWaveCount () const
+
+    uint32_t GetWaveCount() const
     {
         return waveCount_;
     }
- 
+
     void SetRippleCenterX(float rippleCenterX)
     {
         rippleCenterX_ = rippleCenterX;
     }
- 
+
     float GetRippleCenterX() const
     {
         return rippleCenterX_;
@@ -62,7 +62,7 @@ public:
     {
         rippleCenterY_ = rippleCenterY;
     }
- 
+
     float GetRippleCenterY() const
     {
         return rippleCenterY_;

@@ -17,13 +17,11 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-KvDBObserverHandle::KvDBObserverHandle(uint32_t mode)
-    : mode_(mode)
-{}
+KvDBObserverHandle::KvDBObserverHandle(uint32_t mode) : mode_(mode) {}
 
 KvDBObserverHandle::~KvDBObserverHandle()
 {
-    for (auto &listener : listeners_) {
+    for (auto& listener : listeners_) {
         int errCode = listener->Drop(true);
         if (errCode != E_OK) {
             LOGE("Drop listener failed!");
@@ -32,7 +30,7 @@ KvDBObserverHandle::~KvDBObserverHandle()
     }
 }
 
-void KvDBObserverHandle::InsertListener(NotificationChain::Listener *listener)
+void KvDBObserverHandle::InsertListener(NotificationChain::Listener* listener)
 {
     listeners_.push_back(listener);
 }

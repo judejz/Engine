@@ -51,11 +51,10 @@ struct CPositionWithAffinity {
     int32_t affinity_;
 };
 
-class ACE_EXPORT NativeLayoutManager: public OHOS::FFI::FFIData {
+class ACE_EXPORT NativeLayoutManager : public OHOS::FFI::FFIData {
     DECL_TYPE(NativeLayoutManager, OHOS::FFI::FFIData)
 
 public:
-    
     NativeLayoutManager();
 
     void SetLayoutManager(const RefPtr<NG::LayoutInfoInterface>& layout)
@@ -71,15 +70,13 @@ public:
     OHOS::Ace::Framework::CPositionWithAffinity GetGlyphPositionAtCoordinate(int32_t x, int32_t y)
     {
         auto value = layout_->GetGlyphPositionAtCoordinate(x, y);
-        OHOS::Ace::Framework::CPositionWithAffinity  cPositionWithAffinity =
-            {static_cast<int32_t>(value.position_), static_cast<int32_t>(value.affinity_)};
+        OHOS::Ace::Framework::CPositionWithAffinity cPositionWithAffinity = { static_cast<int32_t>(value.position_),
+            static_cast<int32_t>(value.affinity_) };
         return cPositionWithAffinity;
     }
 
 private:
-     RefPtr<NG::LayoutInfoInterface> layout_;
-
-
+    RefPtr<NG::LayoutInfoInterface> layout_;
 };
 } // namespace OHOS::Ace::Framework
 

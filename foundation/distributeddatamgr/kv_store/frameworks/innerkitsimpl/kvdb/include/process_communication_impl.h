@@ -28,29 +28,29 @@ public:
     using DBStatus = DistributedDB::DBStatus;
     using OnDeviceChange = DistributedDB::OnDeviceChange;
     using OnDataReceive = DistributedDB::OnDataReceive;
-    
+
     API_EXPORT explicit ProcessCommunicationImpl(std::shared_ptr<Endpoint> endpoint);
     API_EXPORT ~ProcessCommunicationImpl() override;
 
-    DBStatus Start(const std::string &processLabel) override;
+    DBStatus Start(const std::string& processLabel) override;
     DBStatus Stop() override;
 
-    DBStatus RegOnDeviceChange(const OnDeviceChange &callback) override;
-    DBStatus RegOnDataReceive(const OnDataReceive &callback) override;
+    DBStatus RegOnDeviceChange(const OnDeviceChange& callback) override;
+    DBStatus RegOnDataReceive(const OnDataReceive& callback) override;
 
-    DBStatus SendData(const DistributedDB::DeviceInfos &dstDevInfo, const uint8_t *data, uint32_t length) override;
+    DBStatus SendData(const DistributedDB::DeviceInfos& dstDevInfo, const uint8_t* data, uint32_t length) override;
     uint32_t GetMtuSize() override;
-    uint32_t GetMtuSize(const DistributedDB::DeviceInfos &devInfo) override;
+    uint32_t GetMtuSize(const DistributedDB::DeviceInfos& devInfo) override;
     DistributedDB::DeviceInfos GetLocalDeviceInfos() override;
     std::vector<DistributedDB::DeviceInfos> GetRemoteOnlineDeviceInfosList() override;
-    bool IsSameProcessLabelStartedOnPeerDevice(const DistributedDB::DeviceInfos &peerDevInfo) override;
+    bool IsSameProcessLabelStartedOnPeerDevice(const DistributedDB::DeviceInfos& peerDevInfo) override;
     std::shared_ptr<DistributedDB::ExtendHeaderHandle> GetExtendHeaderHandle(
-        const DistributedDB::ExtendInfo &paramInfo) override;
+        const DistributedDB::ExtendInfo& paramInfo) override;
+
 private:
-    
     std::shared_ptr<Endpoint> endpoint_;
     bool isCreateSessionServer_ = false;
 };
-}  // namespace AppDistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS
 #endif // PROCESS_COMMUNICATION_IMPL_H

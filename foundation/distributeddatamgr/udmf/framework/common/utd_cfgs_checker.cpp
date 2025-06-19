@@ -21,26 +21,22 @@
 
 namespace OHOS {
 namespace UDMF {
-constexpr const char *TYPE_ID_REGEX = "[a-zA-Z0-9/.-]+$";
+constexpr const char* TYPE_ID_REGEX = "[a-zA-Z0-9/.-]+$";
 constexpr const char FILE_EXTENSION_PREFIX = '.';
 constexpr const int32_t MAX_UTD_SIZE = 50;
 
-UtdCfgsChecker::UtdCfgsChecker()
-{
-}
+UtdCfgsChecker::UtdCfgsChecker() {}
 
-UtdCfgsChecker::~UtdCfgsChecker()
-{
-}
+UtdCfgsChecker::~UtdCfgsChecker() {}
 
-UtdCfgsChecker &UtdCfgsChecker::GetInstance()
+UtdCfgsChecker& UtdCfgsChecker::GetInstance()
 {
     static auto instance = new UtdCfgsChecker();
     return *instance;
 }
 
-bool UtdCfgsChecker::CheckTypeDescriptors(CustomUtdCfgs &typeCfgs, const std::vector<TypeDescriptorCfg> &presetCfgs,
-    const std::vector<TypeDescriptorCfg> &customCfgs, const std::string &bundleName)
+bool UtdCfgsChecker::CheckTypeDescriptors(CustomUtdCfgs& typeCfgs, const std::vector<TypeDescriptorCfg>& presetCfgs,
+    const std::vector<TypeDescriptorCfg>& customCfgs, const std::string& bundleName)
 {
     if (!CheckTypesFormat(typeCfgs, bundleName)) {
         LOG_ERROR(UDMF_CLIENT, "CheckTypesFormat not pass, bundleName: %{public}s.", bundleName.c_str());
@@ -53,16 +49,16 @@ bool UtdCfgsChecker::CheckTypeDescriptors(CustomUtdCfgs &typeCfgs, const std::ve
     return true;
 }
 
-bool UtdCfgsChecker::CheckTypesFormat(CustomUtdCfgs &typeCfgs, const std::string &bundleName)
+bool UtdCfgsChecker::CheckTypesFormat(CustomUtdCfgs& typeCfgs, const std::string& bundleName)
 {
-    for (auto declarationType: typeCfgs.first) {
+    for (auto declarationType : typeCfgs.first) {
         if (!std::regex_match(declarationType.typeId, std::regex(bundleName + TYPE_ID_REGEX))) {
             LOG_ERROR(UDMF_CLIENT, "Declaration typeId check failed, id: %{public}s, bundleName: %{public}s.",
                 declarationType.typeId.c_str(), bundleName.c_str());
             return false;
         }
     }
-    for (auto referenceTypes: typeCfgs.second) {
+    for (auto referenceTypes : typeCfgs.second) {
         if (!std::regex_match(referenceTypes.typeId, std::regex(TYPE_ID_REGEX))) {
             LOG_ERROR(UDMF_CLIENT, "Reference typeId check failed, id: %{public}s, bundleName: %{public}s.",
                 referenceTypes.typeId.c_str(), bundleName.c_str());
@@ -76,7 +72,7 @@ bool UtdCfgsChecker::CheckTypesFormat(CustomUtdCfgs &typeCfgs, const std::string
     if (!typeCfgs.second.empty()) {
         inputTypeCfgs.insert(inputTypeCfgs.end(), typeCfgs.second.begin(), typeCfgs.second.end());
     }
-    for (TypeDescriptorCfg &typeCfg : inputTypeCfgs) {
+    for (TypeDescriptorCfg& typeCfg : inputTypeCfgs) {
         for (std::string filenames : typeCfg.filenameExtensions) {
             if (!(filenames[0] == FILE_EXTENSION_PREFIX)) {
                 LOG_ERROR(UDMF_CLIENT, "Extension not valid, extension: %{public}s, bundleName: %{public}s.",
@@ -90,8 +86,8 @@ bool UtdCfgsChecker::CheckTypesFormat(CustomUtdCfgs &typeCfgs, const std::string
         }
         for (std::string mimeType : typeCfg.mimeTypes) {
             if (mimeType.empty()) {
-                LOG_ERROR(UDMF_CLIENT, "mimeType can not be an empty string, typeId: %{public}s.",
-                    typeCfg.typeId.c_str());
+                LOG_ERROR(
+                    UDMF_CLIENT, "mimeType can not be an empty string, typeId: %{public}s.", typeCfg.typeId.c_str());
                 return false;
             }
         }
@@ -99,8 +95,8 @@ bool UtdCfgsChecker::CheckTypesFormat(CustomUtdCfgs &typeCfgs, const std::string
     return true;
 }
 
-bool UtdCfgsChecker::CheckTypesRelation(CustomUtdCfgs &typeCfgs, const std::vector<TypeDescriptorCfg> &presetCfgs,
-    const std::vector<TypeDescriptorCfg> &customCfgs)
+bool UtdCfgsChecker::CheckTypesRelation(CustomUtdCfgs& typeCfgs, const std::vector<TypeDescriptorCfg>& presetCfgs,
+    const std::vector<TypeDescriptorCfg>& customCfgs)
 {
     std::vector<TypeDescriptorCfg> inputTypeCfgs;
     if (!typeCfgs.first.empty()) {
@@ -110,14 +106,14 @@ bool UtdCfgsChecker::CheckTypesRelation(CustomUtdCfgs &typeCfgs, const std::vect
         inputTypeCfgs.insert(inputTypeCfgs.end(), typeCfgs.second.begin(), typeCfgs.second.end());
     }
     std::vector<std::string> typeIds;
-    for (auto &inputTypeCfg: inputTypeCfgs) {
+    for (auto& inputTypeCfg : inputTypeCfgs) {
         typeIds.push_back(inputTypeCfg.typeId);
     }
     if (typeIds.size() > MAX_UTD_SIZE) {
         LOG_ERROR(UDMF_CLIENT, "Create more UTDs than limit.");
         return false;
     }
-    for (auto &presetCfg: presetCfgs) {
+    for (auto& presetCfg : presetCfgs) {
         typeIds.push_back(presetCfg.typeId);
     }
     if (std::set<std::string>(typeIds.begin(), typeIds.end()).size() != typeIds.size()) {
@@ -135,17 +131,17 @@ bool UtdCfgsChecker::CheckTypesRelation(CustomUtdCfgs &typeCfgs, const std::vect
     return true;
 }
 
-bool UtdCfgsChecker::CheckBelongingToTypes(const std::vector<TypeDescriptorCfg> &typeCfgs,
-    const std::vector<TypeDescriptorCfg> &presetCfgs)
+bool UtdCfgsChecker::CheckBelongingToTypes(
+    const std::vector<TypeDescriptorCfg>& typeCfgs, const std::vector<TypeDescriptorCfg>& presetCfgs)
 {
     std::vector<std::string> typeIds;
-    for (auto &typeCfg: typeCfgs) {
+    for (auto& typeCfg : typeCfgs) {
         typeIds.push_back(typeCfg.typeId);
     }
-    for (auto &presetCfg: presetCfgs) {
+    for (auto& presetCfg : presetCfgs) {
         typeIds.push_back(presetCfg.typeId);
     }
-    for (auto &inputCfg : typeCfgs) {
+    for (auto& inputCfg : typeCfgs) {
         for (std::string belongingToType : inputCfg.belongingToTypes) {
             if (belongingToType.empty()) {
                 LOG_ERROR(UDMF_CLIENT, "BelongingToType can not be an empty string, typeId: %{public}s.",
@@ -153,8 +149,8 @@ bool UtdCfgsChecker::CheckBelongingToTypes(const std::vector<TypeDescriptorCfg> 
                 return false;
             }
             if (inputCfg.typeId == belongingToType) {
-                LOG_ERROR(UDMF_CLIENT, "TypeId cannot equals belongingToType, typeId: %{public}s.",
-                    inputCfg.typeId.c_str());
+                LOG_ERROR(
+                    UDMF_CLIENT, "TypeId cannot equals belongingToType, typeId: %{public}s.", inputCfg.typeId.c_str());
                 return false;
             }
             if (find(typeIds.begin(), typeIds.end(), belongingToType) == typeIds.end()) {
@@ -167,26 +163,26 @@ bool UtdCfgsChecker::CheckBelongingToTypes(const std::vector<TypeDescriptorCfg> 
     return true;
 }
 
-bool UtdCfgsChecker::CanConstructDAG(CustomUtdCfgs &typeCfgs, const std::vector<TypeDescriptorCfg> &presetCfgs,
-    const std::vector<TypeDescriptorCfg> &customCfgs)
+bool UtdCfgsChecker::CanConstructDAG(CustomUtdCfgs& typeCfgs, const std::vector<TypeDescriptorCfg>& presetCfgs,
+    const std::vector<TypeDescriptorCfg>& customCfgs)
 {
     std::vector<TypeDescriptorCfg> allTypeCfgs;
     if (!customCfgs.empty()) {
         allTypeCfgs.insert(allTypeCfgs.end(), customCfgs.begin(), customCfgs.end());
     }
-    for (TypeDescriptorCfg &declarationType : typeCfgs.first) {
+    for (TypeDescriptorCfg& declarationType : typeCfgs.first) {
         for (auto iter = allTypeCfgs.begin(); iter != allTypeCfgs.end();) {
             if (iter->typeId == declarationType.typeId) {
                 iter = allTypeCfgs.erase(iter);
             } else {
-                iter ++;
+                iter++;
             }
         }
         allTypeCfgs.push_back(declarationType);
     }
-    for (TypeDescriptorCfg &referenceTypes : typeCfgs.second) {
+    for (TypeDescriptorCfg& referenceTypes : typeCfgs.second) {
         bool found = false;
-        for (auto &typeCfg : allTypeCfgs) {
+        for (auto& typeCfg : allTypeCfgs) {
             if (typeCfg.typeId == referenceTypes.typeId) {
                 found = true;
                 break;

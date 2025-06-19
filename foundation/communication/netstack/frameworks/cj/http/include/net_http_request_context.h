@@ -38,7 +38,7 @@ struct CertsPath {
 
 struct LoadBytes {
     LoadBytes() : nLen(0), tLen(0) {};
-    LoadBytes(curl_off_t nowLen, curl_off_t totalLen): nLen(nowLen), tLen(totalLen) {};
+    LoadBytes(curl_off_t nowLen, curl_off_t totalLen) : nLen(nowLen), tLen(totalLen) {};
 
     ~LoadBytes() = default;
     curl_off_t nLen;
@@ -62,7 +62,7 @@ public:
 
     void StartTiming();
 
-    void ParseParams(std::string url, CHttpRequestOptions *ops);
+    void ParseParams(std::string url, CHttpRequestOptions* ops);
 
     HttpRequest options;
 
@@ -70,11 +70,11 @@ public:
 
     [[nodiscard]] bool IsUsingCache() const;
 
-    void SetCurlHeaderList(struct curl_slist *curlHeaderList);
+    void SetCurlHeaderList(struct curl_slist* curlHeaderList);
 
-    struct curl_slist *GetCurlHeaderList();
+    struct curl_slist* GetCurlHeaderList();
 
-    void SetCacheResponse(const HttpResponse &cacheResponse);
+    void SetCacheResponse(const HttpResponse& cacheResponse);
 
     void SetResponseByCache();
 
@@ -98,23 +98,23 @@ public:
 
     bool CompareWithLastElement(curl_off_t nowLen, curl_off_t totalLen);
 
-    void SetTempData(const void *data, size_t size);
+    void SetTempData(const void* data, size_t size);
 
     std::string GetTempData();
 
     void PopTempData();
 
-    void SetCertsPath(std::vector<std::string> &&certPathList, const std::string &certFile);
+    void SetCertsPath(std::vector<std::string>&& certPathList, const std::string& certFile);
 
-    const CertsPath &GetCertsPath();
+    const CertsPath& GetCertsPath();
 
-    void CachePerformanceTimingItem(const std::string &key, double value);
+    void CachePerformanceTimingItem(const std::string& key, double value);
 
-    void StopAndCachePerformanceTiming(const char *key);
+    void StopAndCachePerformanceTiming(const char* key);
 
-    void SetPerformanceTimingToResult(CHttpResponse &resp);
+    void SetPerformanceTimingToResult(CHttpResponse& resp);
 
-    void SetMultipart(curl_mime *multipart);
+    void SetMultipart(curl_mime* multipart);
 
     void SetParseOK();
 
@@ -136,7 +136,8 @@ public:
 
     std::function<void(CHttpResponse)> respCallback;
 
-    std::shared_ptr<RequestCallback> streamingCallback{nullptr};
+    std::shared_ptr<RequestCallback> streamingCallback { nullptr };
+
 private:
     bool usingCache_ = true;
     bool requestInStream_ = false;
@@ -147,10 +148,10 @@ private:
     HttpResponse cacheResponse_;
     std::queue<LoadBytes> dlBytes_;
     std::queue<LoadBytes> ulBytes_;
-    struct curl_slist *curlHeaderList_ = nullptr;
+    struct curl_slist* curlHeaderList_ = nullptr;
     TimerMap timerMap_;
     std::map<std::string, double> performanceTimingMap_;
-    curl_mime *multipart_ = nullptr;
+    curl_mime* multipart_ = nullptr;
     int32_t errCode_ = 0;
     std::string errMsg_;
     CertsPath certsPath_;
@@ -170,9 +171,10 @@ private:
 
 class HttpRequestProxy : public OHOS::FFI::FFIData {
     DECL_TYPE(HttpRequestProxy, OHOS::FFI::FFIData);
+
 public:
-    RequestContext* Request(std::string url, CHttpRequestOptions *ops, bool isInStream);
-    RequestContext* RequestInStream(std::string url, CHttpRequestOptions *ops);
+    RequestContext* Request(std::string url, CHttpRequestOptions* ops, bool isInStream);
+    RequestContext* RequestInStream(std::string url, CHttpRequestOptions* ops);
     void Destroy();
 
     std::shared_ptr<RequestCallback> callbacks = std::make_shared<RequestCallback>();
@@ -180,5 +182,5 @@ public:
     bool isDestroyed = false;
 };
 
-}
+} // namespace OHOS::NetStack::Http
 #endif

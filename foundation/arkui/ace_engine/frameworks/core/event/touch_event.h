@@ -663,8 +663,8 @@ struct StateRecord {
     std::string disposal;
     int64_t timestamp = 0;
 
-    StateRecord(const std::string& procedure, const std::string& state, const std::string& disposal,
-        int64_t timestamp):procedure(procedure), state(state), disposal(disposal), timestamp(timestamp)
+    StateRecord(const std::string& procedure, const std::string& state, const std::string& disposal, int64_t timestamp)
+        : procedure(procedure), state(state), disposal(disposal), timestamp(timestamp)
     {}
 
     void Dump(std::list<std::pair<int32_t, std::string>>& dumpList, int32_t depth) const
@@ -672,10 +672,12 @@ struct StateRecord {
         std::stringstream oss;
         oss << "procedure: " << procedure;
         if (!state.empty()) {
-            oss << ", " << "state: " << state << ", "
+            oss << ", "
+                << "state: " << state << ", "
                 << "disposal: " << disposal;
         }
-        oss << ", " << "timestamp: " << ConvertTimestampToStr(timestamp);
+        oss << ", "
+            << "timestamp: " << ConvertTimestampToStr(timestamp);
         dumpList.emplace_back(std::make_pair(depth, oss.str()));
     }
 };
@@ -684,8 +686,8 @@ struct GestureSnapshot : public virtual AceType {
     DECLARE_ACE_TYPE(GestureSnapshot, AceType);
 
 public:
-    void AddProcedure(const std::string& procedure, const std::string& state, const std::string& disposal,
-        int64_t timestamp)
+    void AddProcedure(
+        const std::string& procedure, const std::string& state, const std::string& disposal, int64_t timestamp)
     {
         if (timestamp == 0) {
             timestamp = GetCurrentTimestamp();
@@ -695,8 +697,7 @@ public:
 
     bool CheckNeedAddMove(const std::string& state, const std::string& disposal)
     {
-        return stateHistory.empty() ||
-            stateHistory.back().state != state || stateHistory.back().disposal != disposal;
+        return stateHistory.empty() || stateHistory.back().state != state || stateHistory.back().disposal != disposal;
     }
 
     void Dump(std::list<std::pair<int32_t, std::string>>& dumpList, int32_t depth) const
@@ -704,12 +705,11 @@ public:
         std::stringstream oss;
         oss << "frameNodeId: " << nodeId << ", "
             << "type: " << type << ", "
-            << "depth: " << this->depth << ", "
-            << std::hex
-            << "id: 0x" << id << ", "
+            << "depth: " << this->depth << ", " << std::hex << "id: 0x" << id << ", "
             << "parentId: 0x" << parentId;
         if (!customInfo.empty()) {
-            oss << ", " << "customInfo: " << customInfo;
+            oss << ", "
+                << "customInfo: " << customInfo;
         }
         dumpList.emplace_back(std::make_pair(depth + this->depth, oss.str()));
         dumpList.emplace_back(std::make_pair(depth + 1 + this->depth, "stateHistory:"));
@@ -888,7 +888,10 @@ public:
     }
 
 private:
-    virtual bool ShouldResponse() { return true; };
+    virtual bool ShouldResponse()
+    {
+        return true;
+    };
 
 protected:
     Offset coordinateOffset_;
@@ -986,6 +989,7 @@ public:
         touchEvent.time = timeStamp_;
         return touchEvent;
     }
+
 private:
     std::shared_ptr<MMI::PointerEvent> pointerEvent_;
     std::list<TouchLocationInfo> touches_;
@@ -1009,10 +1013,10 @@ class NativeEmbeadTouchInfo : public BaseEventInfo {
     DECLARE_RELATIONSHIP_OF_CLASSES(NativeEmbeadTouchInfo, BaseEventInfo);
 
 public:
-    NativeEmbeadTouchInfo(const std::string& embedId,
-        const TouchEventInfo& touchEventInfo,
-        const RefPtr<GestureEventResult>& result)
-        : BaseEventInfo("NativeEmbeadTouchInfo"), embedId_(embedId), touchEvent_(touchEventInfo), result_(result) {}
+    NativeEmbeadTouchInfo(
+        const std::string& embedId, const TouchEventInfo& touchEventInfo, const RefPtr<GestureEventResult>& result)
+        : BaseEventInfo("NativeEmbeadTouchInfo"), embedId_(embedId), touchEvent_(touchEventInfo), result_(result)
+    {}
     ~NativeEmbeadTouchInfo() override = default;
 
     const std::string& GetEmbedId() const
@@ -1028,6 +1032,7 @@ public:
     {
         return result_;
     }
+
 private:
     std::string embedId_;
     TouchEventInfo touchEvent_;

@@ -35,14 +35,14 @@ public:
      *
      * @return Returns pointer of the new 'EventRunnerNativeImplement'.
      */
-    static const EventRunnerNativeImplement *GetEventRunnerNativeObj();
+    static const EventRunnerNativeImplement* GetEventRunnerNativeObj();
 
     /**
      * Create new 'EventRunnerNativeImplement'.
      *
      * @return Returns pointer of the new 'EventRunnerNativeImplement'.
      */
-    static const EventRunnerNativeImplement *CreateEventRunnerNativeObj();
+    static const EventRunnerNativeImplement* CreateEventRunnerNativeObj();
 
     /**
      * Start to run the 'EventRunnerNativeImplement'. Only running on single thread.
@@ -70,7 +70,7 @@ public:
      * @return Return 'ERR_OK' on success.
      */
     ErrCode AddFileDescriptorListener(
-        int32_t fileDescriptor, uint32_t events, const FileDescriptorCallbacks *fdCallbacks) const;
+        int32_t fileDescriptor, uint32_t events, const FileDescriptorCallbacks* fdCallbacks) const;
 
     /**
      * Remove file descriptor listener for a file descriptor.
@@ -83,4 +83,4 @@ private:
     std::shared_ptr<EventRunner> eventRunner_ = nullptr;
 };
 
-#endif  // AAFWK_APPEXECFWK_NATIVE_IMPLEMENT_EVENTHANDLER_H
+#endif // AAFWK_APPEXECFWK_NATIVE_IMPLEMENT_EVENTHANDLER_H

@@ -112,11 +112,11 @@ using AVBufferConfig = struct AVBufferConfig {
     int32_t capacity = 0; // get from buffer
 
     AVBufferConfig();
-    AVBufferConfig(const AVBufferConfig &rhs);
-    AVBufferConfig(AVBufferConfig &&rhs) noexcept;
-    AVBufferConfig &operator=(const AVBufferConfig &rhs);
-    AVBufferConfig &operator=(AVBufferConfig &&rhs) noexcept;
-    bool operator<=(const struct AVBufferConfig &rhs) const;
+    AVBufferConfig(const AVBufferConfig& rhs);
+    AVBufferConfig(AVBufferConfig&& rhs) noexcept;
+    AVBufferConfig& operator=(const AVBufferConfig& rhs);
+    AVBufferConfig& operator=(AVBufferConfig&& rhs) noexcept;
+    bool operator<=(const struct AVBufferConfig& rhs) const;
 };
 } // namespace Media
 } // namespace OHOS

@@ -78,8 +78,8 @@ HWTEST_F(RefreshVersionElevenTestNg, Drag001, TestSize.Level1)
      * @tc.expected: scrollOffset_ is 64.f(Plus previous delta),
      *               onStateChange event triggered and refreshStatus is OVER_DRAG
      */
-    pattern_->HandleDragUpdate((TRIGGER_REFRESH_DISTANCE - TRIGGER_LOADING_DISTANCE).ConvertToPx()
-                               / pattern_->CalculatePullDownRatio());
+    pattern_->HandleDragUpdate(
+        (TRIGGER_REFRESH_DISTANCE - TRIGGER_LOADING_DISTANCE).ConvertToPx() / pattern_->CalculatePullDownRatio());
     EXPECT_EQ(pattern_->scrollOffset_, TRIGGER_REFRESH_DISTANCE.ConvertToPx());
     EXPECT_EQ(refreshStatus, RefreshStatus::OVER_DRAG);
 
@@ -171,8 +171,8 @@ HWTEST_F(RefreshVersionElevenTestNg, CustomDrag001, TestSize.Level1)
      * @tc.expected: scrollOffset_ is 64.f(Plus previous delta),
      *               onStateChange event triggered and refreshStatus is OVER_DRAG
      */
-    pattern_->HandleDragUpdate(((TRIGGER_REFRESH_DISTANCE - TRIGGER_LOADING_DISTANCE).ConvertToPx())
-                               / pattern_->CalculatePullDownRatio());
+    pattern_->HandleDragUpdate(
+        ((TRIGGER_REFRESH_DISTANCE - TRIGGER_LOADING_DISTANCE).ConvertToPx()) / pattern_->CalculatePullDownRatio());
     EXPECT_EQ(pattern_->scrollOffset_, TRIGGER_REFRESH_DISTANCE.ConvertToPx());
     EXPECT_EQ(refreshStatus, RefreshStatus::OVER_DRAG);
 
@@ -207,9 +207,7 @@ HWTEST_F(RefreshVersionElevenTestNg, CustomDrag002, TestSize.Level1)
      * @tc.expected: Would not trigger refresh
      */
     MockPipelineContext::pipeline_->SetMinPlatformVersion(static_cast<int32_t>(PlatformVersion::VERSION_ELEVEN));
-    Create([](RefreshModelNG model) {
-        model.SetCustomBuilder(CreateCustomNode());
-    });
+    Create([](RefreshModelNG model) { model.SetCustomBuilder(CreateCustomNode()); });
     pattern_->HandleDragStart();
     EXPECT_EQ(pattern_->refreshStatus_, RefreshStatus::INACTIVE);
     pattern_->HandleDragUpdate(TRIGGER_REFRESH_DISTANCE.ConvertToPx() - 1.f);

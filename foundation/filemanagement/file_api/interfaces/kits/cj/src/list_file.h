@@ -20,7 +20,6 @@
 #include "cj_common_ffi.h"
 #include "file_filter.h"
 
-
 namespace OHOS {
 namespace CJSystemapi {
 
@@ -57,9 +56,9 @@ const int32_t MAX_SUFFIX_LENGTH = 256;
 
 struct OptionArgs {
     OHOS::FileManagement::ModuleFileIO::FileFilter filter = OHOS::FileManagement::ModuleFileIO::FileFilterBuilder()
-        .SetFileSizeOver(DEFAULT_SIZE)
-        .SetLastModifiedAfter(DEFAULT_MODIFY_AFTER)
-        .Build();
+                                                                .SetFileSizeOver(DEFAULT_SIZE)
+                                                                .SetLastModifiedAfter(DEFAULT_MODIFY_AFTER)
+                                                                .Build();
     int listNum = 0;
     int countNum = 0;
     bool recursion = false;
@@ -78,11 +77,10 @@ struct OptionArgs {
 
 class ListFileImpl {
 public:
-    static RetDataCArrStringN ListFile(const std::string &path, CListFileOptions options);
+    static RetDataCArrStringN ListFile(const std::string& path, CListFileOptions options);
 };
 
-}
-}
-
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_LIST_FILE_H

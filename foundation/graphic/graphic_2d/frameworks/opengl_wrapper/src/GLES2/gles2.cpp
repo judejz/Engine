@@ -17,32 +17,34 @@
 #include "wrapper_log.h"
 
 #undef CALL_HOOK_API
-#define CALL_HOOK_API(api, ...)                                                         \
-    do {                                                                                \
-        OHOS::GlHookTable const *table = OHOS::ThreadPrivateDataCtl::GetGlHookTable();  \
-        if (table && table->table2.api) {                                               \
-            table->table2.api(__VA_ARGS__);                                             \
-        } else {                                                                        \
-            WLOGE("%{public}s is invalid.", #api);                                      \
-        }                                                                               \
-    } while (0);                                                                        \
-}
+#define CALL_HOOK_API(api, ...)                                                        \
+    do {                                                                               \
+        OHOS::GlHookTable const* table = OHOS::ThreadPrivateDataCtl::GetGlHookTable(); \
+        if (table && table->table2.api) {                                              \
+            table->table2.api(__VA_ARGS__);                                            \
+        } else {                                                                       \
+            WLOGE("%{public}s is invalid.", #api);                                     \
+        }                                                                              \
+    } while (0);                                                                       \
+    }
 
 #undef CALL_HOOK_API_RET
-#define CALL_HOOK_API_RET(api, ...) do {                                                \
-        OHOS::GlHookTable const *table = OHOS::ThreadPrivateDataCtl::GetGlHookTable();  \
-        if (table && table->table2.api) {                                               \
-            return table->table2.api(__VA_ARGS__);                                      \
-        } else {                                                                        \
-            WLOGE("%{public}s is invalid.", #api);                                      \
-            return 0;                                                                   \
-        }                                                                               \
-    } while (0);                                                                        \
-}
+#define CALL_HOOK_API_RET(api, ...)                                                    \
+    do {                                                                               \
+        OHOS::GlHookTable const* table = OHOS::ThreadPrivateDataCtl::GetGlHookTable(); \
+        if (table && table->table2.api) {                                              \
+            return table->table2.api(__VA_ARGS__);                                     \
+        } else {                                                                       \
+            WLOGE("%{public}s is invalid.", #api);                                     \
+            return 0;                                                                  \
+        }                                                                              \
+    } while (0);                                                                       \
+    }
 
 #undef HOOK_API_ENTRY
-#define HOOK_API_ENTRY(r, api, ...) r api(__VA_ARGS__) {                                \
-
+#define HOOK_API_ENTRY(r, api, ...) \
+    r api(__VA_ARGS__)              \
+    {
 extern "C" {
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #include "gl2_hook_entries.in"

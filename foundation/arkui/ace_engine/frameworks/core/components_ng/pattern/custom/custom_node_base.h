@@ -219,7 +219,8 @@ public:
         return extraInfo_;
     }
 
-    bool HasExtraInfo() {
+    bool HasExtraInfo()
+    {
         if (!extraInfo_.page.empty()) {
             return true;
         }

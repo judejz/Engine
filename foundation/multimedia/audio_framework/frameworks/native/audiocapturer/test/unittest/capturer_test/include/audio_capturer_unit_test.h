@@ -23,17 +23,17 @@ namespace OHOS {
 namespace AudioStandard {
 class CapturerPositionCallbackTest : public CapturerPositionCallback {
 public:
-    void OnMarkReached(const int64_t &framePosition) override {}
+    void OnMarkReached(const int64_t& framePosition) override {}
 };
 
 class CapturerPeriodPositionCallbackTest : public CapturerPeriodPositionCallback {
 public:
-    void OnPeriodReached(const int64_t &frameNumber) override {}
+    void OnPeriodReached(const int64_t& frameNumber) override {}
 };
 
 class AudioCapturerCallbackTest : public AudioCapturerCallback {
 public:
-    void OnInterrupt(const InterruptEvent &interruptEvent) override {}
+    void OnInterrupt(const InterruptEvent& interruptEvent) override {}
     void OnStateChange(const CapturerState state) override {}
 };
 
@@ -68,6 +68,7 @@ public:
     {
         return exeCount_;
     }
+
 private:
     std::function<void(size_t)> executor_;
     std::atomic<uint32_t> exeCount_ = 0;
@@ -83,7 +84,7 @@ public:
      * @param state Indicates updated device of the capturer.
      * since 11
      */
-    virtual void OnStateChange(const DeviceInfo &deviceInfo) override {};
+    virtual void OnStateChange(const DeviceInfo& deviceInfo) override {};
 };
 
 class AudioCapturerInfoChangeCallbackTest : public AudioCapturerInfoChangeCallback {
@@ -96,7 +97,7 @@ public:
      * @param state Indicates info of the capturer.
      * since 11
      */
-    virtual void OnStateChange(const AudioCapturerChangeInfo &capturerChangeInfo) override {};
+    virtual void OnStateChange(const AudioCapturerChangeInfo& capturerChangeInfo) override {};
 };
 
 class AudioCapturerUnitTest : public testing::Test {
@@ -110,11 +111,11 @@ public:
     // TearDown: Called after each test cases
     void TearDown(void);
     // Init Capturer
-    static int32_t InitializeCapturer(std::unique_ptr<AudioCapturer> &audioCapturer);
+    static int32_t InitializeCapturer(std::unique_ptr<AudioCapturer>& audioCapturer);
     // Init Capturer Options
-    static void InitializeCapturerOptions(AudioCapturerOptions &capturerOptions);
+    static void InitializeCapturerOptions(AudioCapturerOptions& capturerOptions);
     // Init Playback Capture Options
-    static void InitializePlaybackCapturerOptions(AudioCapturerOptions &capturerOptions);
+    static void InitializePlaybackCapturerOptions(AudioCapturerOptions& capturerOptions);
 };
 } // namespace AudioStandard
 } // namespace OHOS

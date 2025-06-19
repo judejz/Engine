@@ -23,9 +23,9 @@
 namespace OHOS {
 namespace MediaAVCodec {
 std::mutex VideoDecCapiMock::mutex_;
-std::map<OH_AVCodec *, std::shared_ptr<AVCodecCallbackMock>> VideoDecCapiMock::mockCbMap_;
-std::map<OH_AVCodec *, std::shared_ptr<MediaCodecCallbackMock>> VideoDecCapiMock::mockCbExtMap_;
-void VideoDecCapiMock::OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+std::map<OH_AVCodec*, std::shared_ptr<AVCodecCallbackMock>> VideoDecCapiMock::mockCbMap_;
+std::map<OH_AVCodec*, std::shared_ptr<MediaCodecCallbackMock>> VideoDecCapiMock::mockCbExtMap_;
+void VideoDecCapiMock::OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)userData;
     std::shared_ptr<AVCodecCallbackMock> mockCb = GetCallback(codec);
@@ -34,7 +34,7 @@ void VideoDecCapiMock::OnError(OH_AVCodec *codec, int32_t errorCode, void *userD
     }
 }
 
-void VideoDecCapiMock::OnStreamChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+void VideoDecCapiMock::OnStreamChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)userData;
     std::shared_ptr<AVCodecCallbackMock> mockCb = GetCallback(codec);
@@ -44,7 +44,7 @@ void VideoDecCapiMock::OnStreamChanged(OH_AVCodec *codec, OH_AVFormat *format, v
     }
 }
 
-void VideoDecCapiMock::OnNeedInputData(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+void VideoDecCapiMock::OnNeedInputData(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
     (void)userData;
     std::shared_ptr<AVCodecCallbackMock> mockCb = GetCallback(codec);
@@ -54,8 +54,8 @@ void VideoDecCapiMock::OnNeedInputData(OH_AVCodec *codec, uint32_t index, OH_AVM
     }
 }
 
-void VideoDecCapiMock::OnNewOutputData(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr,
-                                       void *userData)
+void VideoDecCapiMock::OnNewOutputData(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
     (void)userData;
     std::shared_ptr<AVCodecCallbackMock> mockCb = GetCallback(codec);
@@ -65,7 +65,7 @@ void VideoDecCapiMock::OnNewOutputData(OH_AVCodec *codec, uint32_t index, OH_AVM
     }
 }
 
-void VideoDecCapiMock::OnErrorExt(OH_AVCodec *codec, int32_t errorCode, void *userData)
+void VideoDecCapiMock::OnErrorExt(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)userData;
     std::shared_ptr<MediaCodecCallbackMock> mockCb = GetCallbackExt(codec);
@@ -74,7 +74,7 @@ void VideoDecCapiMock::OnErrorExt(OH_AVCodec *codec, int32_t errorCode, void *us
     }
 }
 
-void VideoDecCapiMock::OnStreamChangedExt(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+void VideoDecCapiMock::OnStreamChangedExt(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)userData;
     std::shared_ptr<MediaCodecCallbackMock> mockCb = GetCallbackExt(codec);
@@ -84,7 +84,7 @@ void VideoDecCapiMock::OnStreamChangedExt(OH_AVCodec *codec, OH_AVFormat *format
     }
 }
 
-void VideoDecCapiMock::OnNeedInputDataExt(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *data, void *userData)
+void VideoDecCapiMock::OnNeedInputDataExt(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* data, void* userData)
 {
     (void)userData;
     std::shared_ptr<MediaCodecCallbackMock> mockCb = GetCallbackExt(codec);
@@ -94,7 +94,7 @@ void VideoDecCapiMock::OnNeedInputDataExt(OH_AVCodec *codec, uint32_t index, OH_
     }
 }
 
-void VideoDecCapiMock::OnNewOutputDataExt(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *data, void *userData)
+void VideoDecCapiMock::OnNewOutputDataExt(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* data, void* userData)
 {
     (void)userData;
     std::shared_ptr<MediaCodecCallbackMock> mockCb = GetCallbackExt(codec);
@@ -104,7 +104,7 @@ void VideoDecCapiMock::OnNewOutputDataExt(OH_AVCodec *codec, uint32_t index, OH_
     }
 }
 
-std::shared_ptr<AVCodecCallbackMock> VideoDecCapiMock::GetCallback(OH_AVCodec *codec)
+std::shared_ptr<AVCodecCallbackMock> VideoDecCapiMock::GetCallback(OH_AVCodec* codec)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (mockCbMap_.find(codec) != mockCbMap_.end()) {
@@ -113,7 +113,7 @@ std::shared_ptr<AVCodecCallbackMock> VideoDecCapiMock::GetCallback(OH_AVCodec *c
     return nullptr;
 }
 
-std::shared_ptr<MediaCodecCallbackMock> VideoDecCapiMock::GetCallbackExt(OH_AVCodec *codec)
+std::shared_ptr<MediaCodecCallbackMock> VideoDecCapiMock::GetCallbackExt(OH_AVCodec* codec)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (mockCbExtMap_.find(codec) != mockCbExtMap_.end()) {
@@ -122,19 +122,19 @@ std::shared_ptr<MediaCodecCallbackMock> VideoDecCapiMock::GetCallbackExt(OH_AVCo
     return nullptr;
 }
 
-void VideoDecCapiMock::SetCallback(OH_AVCodec *codec, std::shared_ptr<AVCodecCallbackMock> cb)
+void VideoDecCapiMock::SetCallback(OH_AVCodec* codec, std::shared_ptr<AVCodecCallbackMock> cb)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     mockCbMap_[codec] = cb;
 }
 
-void VideoDecCapiMock::SetCallback(OH_AVCodec *codec, std::shared_ptr<MediaCodecCallbackMock> cb)
+void VideoDecCapiMock::SetCallback(OH_AVCodec* codec, std::shared_ptr<MediaCodecCallbackMock> cb)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     mockCbExtMap_[codec] = cb;
 }
 
-void VideoDecCapiMock::DelCallback(OH_AVCodec *codec)
+void VideoDecCapiMock::DelCallback(OH_AVCodec* codec)
 {
     auto it = mockCbMap_.find(codec);
     if (it != mockCbMap_.end()) {
@@ -172,7 +172,7 @@ int32_t VideoDecCapiMock::SetOutputSurface(std::shared_ptr<SurfaceMock> surface)
 {
     if (surface != nullptr) {
         auto surfaceMock = std::static_pointer_cast<SurfaceCapiMock>(surface);
-        OHNativeWindow *nativeWindow = surfaceMock->GetSurface();
+        OHNativeWindow* nativeWindow = surfaceMock->GetSurface();
         if (nativeWindow != nullptr) {
             return OH_VideoDecoder_SetSurface(codec_, nativeWindow);
         }
@@ -183,7 +183,7 @@ int32_t VideoDecCapiMock::SetOutputSurface(std::shared_ptr<SurfaceMock> surface)
 int32_t VideoDecCapiMock::Configure(std::shared_ptr<FormatMock> format)
 {
     auto formatMock = std::static_pointer_cast<AVFormatCapiMock>(format);
-    OH_AVFormat *avFormat = formatMock->GetFormat();
+    OH_AVFormat* avFormat = formatMock->GetFormat();
     if (avFormat != nullptr) {
         return OH_VideoDecoder_Configure(codec_, avFormat);
     }
@@ -225,7 +225,7 @@ int32_t VideoDecCapiMock::Release()
 
 std::shared_ptr<FormatMock> VideoDecCapiMock::GetOutputDescription()
 {
-    OH_AVFormat *format = OH_VideoDecoder_GetOutputDescription(codec_);
+    OH_AVFormat* format = OH_VideoDecoder_GetOutputDescription(codec_);
     return std::make_shared<AVFormatCapiMock>(format);
 }
 
@@ -235,7 +235,7 @@ int32_t VideoDecCapiMock::SetParameter(std::shared_ptr<FormatMock> format)
     return OH_VideoDecoder_SetParameter(codec_, formatMock->GetFormat());
 }
 
-int32_t VideoDecCapiMock::PushInputData(uint32_t index, OH_AVCodecBufferAttr &attr)
+int32_t VideoDecCapiMock::PushInputData(uint32_t index, OH_AVCodecBufferAttr& attr)
 {
     return OH_VideoDecoder_PushInputData(codec_, index, attr);
 }

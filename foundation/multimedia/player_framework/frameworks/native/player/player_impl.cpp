@@ -19,7 +19,7 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerImpl" };
 }
 
 namespace OHOS {
@@ -78,14 +78,14 @@ int32_t PlayerImpl::SetMediaMuted(OHOS::Media::MediaType mediaType, bool isMuted
     return playerService_->SetMediaMuted(mediaType, isMuted);
 }
 
-int32_t PlayerImpl::SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc)
+int32_t PlayerImpl::SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " SetSource in(dataSrc)", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(dataSrc != nullptr, MSERR_INVALID_VAL, "failed to create data source");
     return playerService_->SetSource(dataSrc);
 }
 
-int32_t PlayerImpl::SetSource(const std::string &url)
+int32_t PlayerImpl::SetSource(const std::string& url)
 {
     MEDIA_LOGD("PlayerImpl:0x%{private}06" PRIXPTR " SetSource in(url): %{private}s", FAKE_POINTER(this), url.c_str());
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
@@ -100,10 +100,10 @@ int32_t PlayerImpl::SetSource(int32_t fd, int64_t offset, int64_t size)
     return playerService_->SetSource(fd, offset, size);
 }
 
-int32_t PlayerImpl::AddSubSource(const std::string &url)
+int32_t PlayerImpl::AddSubSource(const std::string& url)
 {
-    MEDIA_LOGD("PlayerImpl:0x%{private}06" PRIXPTR " AddSubSource in(url): %{private}s",
-        FAKE_POINTER(this), url.c_str());
+    MEDIA_LOGD(
+        "PlayerImpl:0x%{private}06" PRIXPTR " AddSubSource in(url): %{private}s", FAKE_POINTER(this), url.c_str());
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     CHECK_AND_RETURN_RET_LOG(!url.empty(), MSERR_INVALID_VAL, "url is empty..");
     return playerService_->AddSubSource(url);
@@ -146,8 +146,8 @@ int32_t PlayerImpl::Prepare()
 
 int32_t PlayerImpl::SetRenderFirstFrame(bool display)
 {
-    MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " SetRenderFirstFrame in, display %{public}d",
-         FAKE_POINTER(this), display);
+    MEDIA_LOGD(
+        "PlayerImpl:0x%{public}06" PRIXPTR " SetRenderFirstFrame in, display %{public}d", FAKE_POINTER(this), display);
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerService_->SetRenderFirstFrame(display);
 }
@@ -204,8 +204,8 @@ int32_t PlayerImpl::ReleaseSync()
 
 int32_t PlayerImpl::SetVolume(float leftVolume, float rightVolume)
 {
-    MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " SetVolume(%{public}f, %{public}f) in",
-        FAKE_POINTER(this), leftVolume, rightVolume);
+    MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " SetVolume(%{public}f, %{public}f) in", FAKE_POINTER(this),
+        leftVolume, rightVolume);
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerService_->SetVolume(leftVolume, rightVolume);
 }
@@ -265,7 +265,7 @@ void PlayerImpl::HandleSeekDoneInfo(PlayerOnInfoType type, int32_t extra)
     }
 }
 
-void PlayerImpl::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void PlayerImpl::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     HandleSeekDoneInfo(type, extra);
     std::shared_ptr<PlayerCallback> callback;
@@ -290,35 +290,35 @@ void PlayerImpl::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &info
     }
 }
 
-int32_t PlayerImpl::GetCurrentTime(int32_t &currentTime)
+int32_t PlayerImpl::GetCurrentTime(int32_t& currentTime)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " GetCurrentTime in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerService_->GetCurrentTime(currentTime);
 }
 
-int32_t PlayerImpl::GetVideoTrackInfo(std::vector<Format> &videoTrack)
+int32_t PlayerImpl::GetVideoTrackInfo(std::vector<Format>& videoTrack)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " GetVideoTrackInfo in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerService_->GetVideoTrackInfo(videoTrack);
 }
 
-int32_t PlayerImpl::GetPlaybackInfo(Format &playbackInfo)
+int32_t PlayerImpl::GetPlaybackInfo(Format& playbackInfo)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " GetPlaybackInfo in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerService_->GetPlaybackInfo(playbackInfo);
 }
 
-int32_t PlayerImpl::GetAudioTrackInfo(std::vector<Format> &audioTrack)
+int32_t PlayerImpl::GetAudioTrackInfo(std::vector<Format>& audioTrack)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " GetAudioTrackInfo in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerService_->GetAudioTrackInfo(audioTrack);
 }
 
-int32_t PlayerImpl::GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack)
+int32_t PlayerImpl::GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " GetSubtitleTrackInfo in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
@@ -346,7 +346,7 @@ int32_t PlayerImpl::SetPlaybackSpeed(PlaybackRateMode mode)
     return playerService_->SetPlaybackSpeed(mode);
 }
 
-int32_t PlayerImpl::SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy)
+int32_t PlayerImpl::SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " SetMediaSource in(dataSrc)", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(mediaSource != nullptr, MSERR_INVALID_VAL, "mediaSource is nullptr!");
@@ -354,7 +354,7 @@ int32_t PlayerImpl::SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSo
     return playerService_->SetMediaSource(mediaSource, strategy);
 }
 
-int32_t PlayerImpl::GetPlaybackSpeed(PlaybackRateMode &mode)
+int32_t PlayerImpl::GetPlaybackSpeed(PlaybackRateMode& mode)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " GetPlaybackSpeed in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
@@ -368,7 +368,7 @@ int32_t PlayerImpl::SelectBitRate(uint32_t bitRate)
     return playerService_->SelectBitRate(bitRate);
 }
 
-int32_t PlayerImpl::GetDuration(int32_t &duration)
+int32_t PlayerImpl::GetDuration(int32_t& duration)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " GetDuration in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
@@ -409,7 +409,7 @@ int32_t PlayerImpl::SetLooping(bool loop)
     return playerService_->SetLooping(loop);
 }
 
-int32_t PlayerImpl::SetPlayerCallback(const std::shared_ptr<PlayerCallback> &callback)
+int32_t PlayerImpl::SetPlayerCallback(const std::shared_ptr<PlayerCallback>& callback)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " SetPlayerCallback in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
@@ -423,7 +423,7 @@ int32_t PlayerImpl::SetPlayerCallback(const std::shared_ptr<PlayerCallback> &cal
     return playerService_->SetPlayerCallback(playerCb);
 }
 
-int32_t PlayerImpl::SetParameter(const Format &param)
+int32_t PlayerImpl::SetParameter(const Format& param)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " SetParameter in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
@@ -444,15 +444,14 @@ int32_t PlayerImpl::DeselectTrack(int32_t index)
     return playerService_->DeselectTrack(index);
 }
 
-int32_t PlayerImpl::GetCurrentTrack(int32_t trackType, int32_t &index)
+int32_t PlayerImpl::GetCurrentTrack(int32_t trackType, int32_t& index)
 {
     MEDIA_LOGD("PlayerImpl:0x%{public}06" PRIXPTR " GetCurrentTrack in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(playerService_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerService_->GetCurrentTrack(trackType, index);
 }
 
-
-int32_t PlayerImpl::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy, bool svp)
+int32_t PlayerImpl::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp)
 {
     MEDIA_LOGI("PlayerImpl DRM SetDecryptConfig");
 #ifdef SUPPORT_DRM
@@ -474,21 +473,21 @@ int32_t PlayerImpl::SetPlaybackStrategy(AVPlayStrategy playbackStrategy)
     return playerService_->SetPlaybackStrategy(playbackStrategy);
 }
 
-PlayerImplCallback::PlayerImplCallback(const std::shared_ptr<PlayerCallback> playerCb,
-    std::shared_ptr<PlayerImpl> player)
+PlayerImplCallback::PlayerImplCallback(
+    const std::shared_ptr<PlayerCallback> playerCb, std::shared_ptr<PlayerImpl> player)
 {
     playerCb_ = playerCb;
     player_ = player;
 }
 
-void PlayerImplCallback::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void PlayerImplCallback::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     auto player = player_.lock();
     CHECK_AND_RETURN_LOG(player != nullptr, "player does not exist..");
     player->OnInfo(type, extra, infoBody);
 }
 
-void PlayerImplCallback::OnError(int32_t errorCode, const std::string &errorMsg)
+void PlayerImplCallback::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     std::shared_ptr<PlayerCallback> playerCb;
     {

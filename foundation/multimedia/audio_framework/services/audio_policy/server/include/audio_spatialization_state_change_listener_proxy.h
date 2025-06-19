@@ -21,13 +21,12 @@
 
 namespace OHOS {
 namespace AudioStandard {
-class AudioSpatializationStateChangeListenerProxy :
-    public IRemoteProxy<IStandardSpatializationStateChangeListener> {
+class AudioSpatializationStateChangeListenerProxy : public IRemoteProxy<IStandardSpatializationStateChangeListener> {
 public:
-    explicit AudioSpatializationStateChangeListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit AudioSpatializationStateChangeListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~AudioSpatializationStateChangeListenerProxy();
     DISALLOW_COPY_AND_MOVE(AudioSpatializationStateChangeListenerProxy);
-    void OnSpatializationStateChange(const AudioSpatializationState &spatializationState) override;
+    void OnSpatializationStateChange(const AudioSpatializationState& spatializationState) override;
 
 private:
     static inline BrokerDelegator<AudioSpatializationStateChangeListenerProxy> delegator_;
@@ -35,10 +34,11 @@ private:
 
 class AudioSpatializationStateChangeListenerCallback : public AudioSpatializationStateChangeCallback {
 public:
-    AudioSpatializationStateChangeListenerCallback(const sptr<IStandardSpatializationStateChangeListener> &listener);
+    AudioSpatializationStateChangeListenerCallback(const sptr<IStandardSpatializationStateChangeListener>& listener);
     virtual ~AudioSpatializationStateChangeListenerCallback();
     DISALLOW_COPY_AND_MOVE(AudioSpatializationStateChangeListenerCallback);
-    void OnSpatializationStateChange(const AudioSpatializationState &spatializationState) override;
+    void OnSpatializationStateChange(const AudioSpatializationState& spatializationState) override;
+
 private:
     sptr<IStandardSpatializationStateChangeListener> listener_ = nullptr;
 };

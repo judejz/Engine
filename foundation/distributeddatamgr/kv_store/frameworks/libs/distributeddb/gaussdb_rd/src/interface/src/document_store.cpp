@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "document_store.h"
 
@@ -27,16 +27,16 @@
 
 namespace DocumentDB {
 constexpr int JSON_LENS_MAX = 1024 * 1024;
-constexpr const char *KEY_ID = "_id";
+constexpr const char* KEY_ID = "_id";
 
-DocumentStore::DocumentStore(KvStoreExecutor *executor) : executor_(executor) {}
+DocumentStore::DocumentStore(KvStoreExecutor* executor) : executor_(executor) {}
 
 DocumentStore::~DocumentStore()
 {
     delete executor_;
 }
 
-int DocumentStore::CreateCollection(const std::string &name, const std::string &option, uint32_t flags)
+int DocumentStore::CreateCollection(const std::string& name, const std::string& option, uint32_t flags)
 {
     std::string lowerCaseName;
     int errCode = E_OK;
@@ -82,7 +82,7 @@ END:
     return errCode;
 }
 
-int DocumentStore::DropCollection(const std::string &name, uint32_t flags)
+int DocumentStore::DropCollection(const std::string& name, uint32_t flags)
 {
     std::string lowerCaseName;
     int errCode = E_OK;
@@ -128,7 +128,7 @@ END:
     return errCode;
 }
 
-int TranFilter(JsonObject &filterObj, std::vector<std::vector<std::string>> &filterAllPath, bool &isIdExist)
+int TranFilter(JsonObject& filterObj, std::vector<std::vector<std::string>>& filterAllPath, bool& isIdExist)
 {
     int errCode = E_OK;
     filterAllPath = JsonCommon::ParsePath(filterObj, errCode);
@@ -139,7 +139,7 @@ int TranFilter(JsonObject &filterObj, std::vector<std::vector<std::string>> &fil
     return CheckCommon::CheckFilter(filterObj, filterAllPath, isIdExist);
 }
 
-int UpdateArgsCheck(const std::string &collection, const std::string &filter, const std::string &update, uint32_t flags)
+int UpdateArgsCheck(const std::string& collection, const std::string& filter, const std::string& update, uint32_t flags)
 {
     std::string lowerCaseCollName;
     int errCode = E_OK;
@@ -170,8 +170,8 @@ int UpdateArgsCheck(const std::string &collection, const std::string &filter, co
     return errCode;
 }
 
-int GetUpDataRePlaceData(ResultSet &resultSet, const std::string &id, const std::string &update, std::string &valStr,
-    bool isReplace)
+int GetUpDataRePlaceData(
+    ResultSet& resultSet, const std::string& id, const std::string& update, std::string& valStr, bool isReplace)
 {
     std::string valueGotStr;
     int errCode = resultSet.GetValue(valueGotStr);
@@ -205,8 +205,8 @@ int GetUpDataRePlaceData(ResultSet &resultSet, const std::string &id, const std:
     return errCode;
 }
 
-int DocumentStore::UpdateDataIntoDB(std::shared_ptr<QueryContext> &context, JsonObject &filterObj,
-    const std::string &update, bool &isReplace)
+int DocumentStore::UpdateDataIntoDB(
+    std::shared_ptr<QueryContext>& context, JsonObject& filterObj, const std::string& update, bool& isReplace)
 {
     std::lock_guard<std::mutex> lock(dbMutex_);
     if (executor_ == nullptr) {
@@ -254,8 +254,8 @@ END:
     return (errCode == E_OK) ? count : errCode;
 }
 
-int DocumentStore::UpdateDocument(const std::string &collection, const std::string &filter, const std::string &update,
-    uint32_t flags)
+int DocumentStore::UpdateDocument(
+    const std::string& collection, const std::string& filter, const std::string& update, uint32_t flags)
 {
     int errCode = UpdateArgsCheck(collection, filter, update, flags);
     if (errCode != E_OK) {
@@ -281,8 +281,8 @@ int DocumentStore::UpdateDocument(const std::string &collection, const std::stri
     return UpdateDataIntoDB(context, filterObj, update, isReplace);
 }
 
-int UpsertArgsCheck(const std::string &collection, const std::string &filter, const std::string &document,
-    uint32_t flags)
+int UpsertArgsCheck(
+    const std::string& collection, const std::string& filter, const std::string& document, uint32_t flags)
 {
     std::string lowerCaseCollName;
     int errCode = E_OK;
@@ -301,8 +301,8 @@ int UpsertArgsCheck(const std::string &collection, const std::string &filter, co
     return errCode;
 }
 
-int CheckUpsertConflict(ResultSet &resultSet, JsonObject &filterObj, std::string &docId, Collection &coll,
-    bool &isDataExist)
+int CheckUpsertConflict(
+    ResultSet& resultSet, JsonObject& filterObj, std::string& docId, Collection& coll, bool& isDataExist)
 {
     std::string val; // use to know whether there is data in the resultSet or not.
     int errCode = resultSet.GetValue(val);
@@ -319,7 +319,7 @@ int CheckUpsertConflict(ResultSet &resultSet, JsonObject &filterObj, std::string
     return errCode;
 }
 
-int GetUpsertRePlaceData(ResultSet &resultSet, JsonObject &documentObj, bool isReplace, std::string &valStr)
+int GetUpsertRePlaceData(ResultSet& resultSet, JsonObject& documentObj, bool isReplace, std::string& valStr)
 {
     int errCode = resultSet.GetValue(valStr);
     if (errCode != E_OK || isReplace) {
@@ -353,7 +353,7 @@ int GetUpsertRePlaceData(ResultSet &resultSet, JsonObject &documentObj, bool isR
     return errCode;
 }
 
-int InsertIdToDocument(ResultSet &resultSet, JsonObject &filterObj, JsonObject &documentObj, std::string &docId)
+int InsertIdToDocument(ResultSet& resultSet, JsonObject& filterObj, JsonObject& documentObj, std::string& docId)
 {
     auto filterObjChild = filterObj.GetChild();
     bool isIdExist;
@@ -368,7 +368,7 @@ int InsertIdToDocument(ResultSet &resultSet, JsonObject &filterObj, JsonObject &
         JsonObject idObj = filterObj.GetObjectItem(KEY_ID, errCode); // this errCode will always be E_OK.
         documentObj.InsertItemObject(0, idObj);
     } else {
-        if (ret == E_OK) { // E_OK means find data.
+        if (ret == E_OK) {                 // E_OK means find data.
             (void)resultSet.GetKey(docId); // This errCode will always be E_OK.
         } else {
             DocKey docKey;
@@ -379,8 +379,8 @@ int InsertIdToDocument(ResultSet &resultSet, JsonObject &filterObj, JsonObject &
     return errCode;
 }
 
-int DocumentStore::UpsertDataIntoDB(std::shared_ptr<QueryContext> &context, JsonObject &filterObj,
-    const std::string &document, JsonObject &documentObj, bool &isReplace)
+int DocumentStore::UpsertDataIntoDB(std::shared_ptr<QueryContext>& context, JsonObject& filterObj,
+    const std::string& document, JsonObject& documentObj, bool& isReplace)
 {
     std::lock_guard<std::mutex> lock(dbMutex_);
     if (executor_ == nullptr) {
@@ -429,7 +429,7 @@ END:
     return (errCode == E_OK) ? count : errCode;
 }
 
-int UpsertDocumentFormatCheck(const std::string &document, JsonObject &documentObj)
+int UpsertDocumentFormatCheck(const std::string& document, JsonObject& documentObj)
 {
     int errCode = E_OK;
     if (document != "{}") {
@@ -442,8 +442,8 @@ int UpsertDocumentFormatCheck(const std::string &document, JsonObject &documentO
     return errCode;
 }
 
-int DocumentStore::UpsertDocument(const std::string &collection, const std::string &filter,
-    const std::string &document, uint32_t flags)
+int DocumentStore::UpsertDocument(
+    const std::string& collection, const std::string& filter, const std::string& document, uint32_t flags)
 {
     int errCode = UpsertArgsCheck(collection, filter, document, flags);
     if (errCode != E_OK) {
@@ -480,7 +480,7 @@ int DocumentStore::UpsertDocument(const std::string &collection, const std::stri
     return UpsertDataIntoDB(context, filterObj, document, documentObj, isReplace);
 }
 
-int InsertArgsCheck(const std::string &collection, const std::string &document, uint32_t flags)
+int InsertArgsCheck(const std::string& collection, const std::string& document, uint32_t flags)
 {
     if (flags != 0u) {
         GLOGE("InsertDocument flags is not zero");
@@ -499,8 +499,8 @@ int InsertArgsCheck(const std::string &collection, const std::string &document, 
     return errCode;
 }
 
-int DocumentStore::InsertDataIntoDB(const std::string &collection, const std::string &document,
-    JsonObject &documentObj, bool &isIdExist)
+int DocumentStore::InsertDataIntoDB(
+    const std::string& collection, const std::string& document, JsonObject& documentObj, bool& isIdExist)
 {
     std::lock_guard<std::mutex> lock(dbMutex_);
     std::string id;
@@ -517,7 +517,7 @@ int DocumentStore::InsertDataIntoDB(const std::string &collection, const std::st
     return coll.InsertDocument(id, document, isIdExist);
 }
 
-int DocumentStore::InsertDocument(const std::string &collection, const std::string &document, uint32_t flags)
+int DocumentStore::InsertDocument(const std::string& collection, const std::string& document, uint32_t flags)
 {
     int errCode = InsertArgsCheck(collection, document, flags);
     if (errCode != E_OK) {
@@ -536,7 +536,7 @@ int DocumentStore::InsertDocument(const std::string &collection, const std::stri
     return InsertDataIntoDB(collection, document, documentObj, isIdExist);
 }
 
-int DeleteArgsCheck(const std::string &collection, const std::string &filter, uint32_t flags)
+int DeleteArgsCheck(const std::string& collection, const std::string& filter, uint32_t flags)
 {
     if (flags != 0u) {
         GLOGE("DeleteDocument flags is not zero");
@@ -559,7 +559,7 @@ int DeleteArgsCheck(const std::string &collection, const std::string &filter, ui
     return errCode;
 }
 
-int DocumentStore::DeleteDataFromDB(std::shared_ptr<QueryContext> &context, JsonObject &filterObj)
+int DocumentStore::DeleteDataFromDB(std::shared_ptr<QueryContext>& context, JsonObject& filterObj)
 {
     std::lock_guard<std::mutex> lock(dbMutex_);
     if (executor_ == nullptr) {
@@ -593,7 +593,7 @@ END:
     }
     return errCode;
 }
-int DocumentStore::DeleteDocument(const std::string &collection, const std::string &filter, uint32_t flags)
+int DocumentStore::DeleteDocument(const std::string& collection, const std::string& filter, uint32_t flags)
 {
     int errCode = DeleteArgsCheck(collection, filter, flags);
     if (errCode != E_OK) {
@@ -615,12 +615,12 @@ int DocumentStore::DeleteDocument(const std::string &collection, const std::stri
     context->collectionName = collection;
     return DeleteDataFromDB(context, filterObj);
 }
-Collection DocumentStore::GetCollection(std::string &collectionName)
+Collection DocumentStore::GetCollection(std::string& collectionName)
 {
     return Collection(collectionName, executor_);
 }
 
-int JudgeBoolViewType(const size_t index, ValueObject &leafItem, bool &viewType)
+int JudgeBoolViewType(const size_t index, ValueObject& leafItem, bool& viewType)
 {
     if (leafItem.GetBoolValue()) {
         if (index != 0 && !viewType) {
@@ -636,7 +636,7 @@ int JudgeBoolViewType(const size_t index, ValueObject &leafItem, bool &viewType)
     return E_OK;
 }
 
-int JudgeStringViewType(const size_t index, ValueObject &leafItem, bool &viewType)
+int JudgeStringViewType(const size_t index, ValueObject& leafItem, bool& viewType)
 {
     if (leafItem.GetStringValue() == "") {
         if (index != 0 && !viewType) {
@@ -649,7 +649,7 @@ int JudgeStringViewType(const size_t index, ValueObject &leafItem, bool &viewTyp
     return E_OK;
 }
 
-int JudgeIntViewType(const size_t index, ValueObject &leafItem, bool &viewType)
+int JudgeIntViewType(const size_t index, ValueObject& leafItem, bool& viewType)
 {
     if (leafItem.GetIntValue() == 0) {
         if (index != 0 && viewType) {
@@ -665,7 +665,7 @@ int JudgeIntViewType(const size_t index, ValueObject &leafItem, bool &viewType)
     return E_OK;
 }
 
-int JudgeViewType(const size_t index, ValueObject &leafItem, bool &viewType)
+int JudgeViewType(const size_t index, ValueObject& leafItem, bool& viewType)
 {
     int errCode = E_OK;
     switch (leafItem.GetValueType()) {
@@ -693,7 +693,7 @@ int JudgeViewType(const size_t index, ValueObject &leafItem, bool &viewType)
     return E_OK;
 }
 
-int GetViewType(JsonObject &jsonObj, bool &viewType)
+int GetViewType(JsonObject& jsonObj, bool& viewType)
 {
     std::vector<ValueObject> leafValue = JsonCommon::GetLeafValue(jsonObj);
     if (leafValue.size() == 0) {
@@ -709,8 +709,8 @@ int GetViewType(JsonObject &jsonObj, bool &viewType)
     return ret;
 }
 
-int FindArgsCheck(const std::string &collection, const std::string &filter, const std::string &projection,
-    uint32_t flags)
+int FindArgsCheck(
+    const std::string& collection, const std::string& filter, const std::string& projection, uint32_t flags)
 {
     if (flags != 0u && flags != GRD_DOC_ID_DISPLAY) {
         GLOGE("FindDocument flags is illegal");
@@ -733,7 +733,7 @@ int FindArgsCheck(const std::string &collection, const std::string &filter, cons
     return errCode;
 }
 
-int FindProjectionInit(const std::string &projection, const std::shared_ptr<QueryContext> &context)
+int FindProjectionInit(const std::string& projection, const std::shared_ptr<QueryContext>& context)
 {
     int errCode = E_OK;
     std::vector<std::vector<std::string>> allPath;
@@ -763,7 +763,7 @@ int FindProjectionInit(const std::string &projection, const std::shared_ptr<Quer
     return errCode;
 }
 
-int DocumentStore::InitFindResultSet(GRD_ResultSet *grdResultSet, std::shared_ptr<QueryContext> &context)
+int DocumentStore::InitFindResultSet(GRD_ResultSet* grdResultSet, std::shared_ptr<QueryContext>& context)
 {
     std::lock_guard<std::mutex> lock(dbMutex_);
     int errCode = E_OK;
@@ -798,8 +798,8 @@ END:
     return errCode;
 }
 
-int DocumentStore::FindDocument(const std::string &collection, const std::string &filter,
-    const std::string &projection, uint32_t flags, GRD_ResultSet *grdResultSet)
+int DocumentStore::FindDocument(const std::string& collection, const std::string& filter, const std::string& projection,
+    uint32_t flags, GRD_ResultSet* grdResultSet)
 {
     int errCode = FindArgsCheck(collection, filter, projection, flags);
     if (errCode != E_OK) {
@@ -834,7 +834,7 @@ int DocumentStore::FindDocument(const std::string &collection, const std::string
     return InitFindResultSet(grdResultSet, context);
 }
 
-bool DocumentStore::IsExistResultSet(const std::string &collection)
+bool DocumentStore::IsExistResultSet(const std::string& collection)
 {
     if (collections_.find(collection) != collections_.end()) {
         GLOGE("DB is resource busy");
@@ -843,7 +843,7 @@ bool DocumentStore::IsExistResultSet(const std::string &collection)
     return false;
 }
 
-int DocumentStore::EraseCollection(const std::string &collectionName)
+int DocumentStore::EraseCollection(const std::string& collectionName)
 {
     std::lock_guard<std::mutex> lock(dbMutex_);
     if (collections_.find(collectionName) != collections_.end()) {
@@ -854,7 +854,7 @@ int DocumentStore::EraseCollection(const std::string &collectionName)
     return E_INVALID_ARGS;
 }
 
-void DocumentStore::OnClose(const std::function<void(void)> &notifier)
+void DocumentStore::OnClose(const std::function<void(void)>& notifier)
 {
     closeNotifier_ = notifier;
 }
@@ -895,7 +895,7 @@ int DocumentStore::Rollback()
     return executor_->Rollback();
 }
 
-bool DocumentStore::IsCollectionExists(const std::string &collectionName, int &errCode)
+bool DocumentStore::IsCollectionExists(const std::string& collectionName, int& errCode)
 {
     if (executor_ == nullptr) {
         errCode = -E_INNER_ERROR;

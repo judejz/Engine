@@ -22,7 +22,7 @@
 #include <linux/rtnetlink.h>
 #include <netinet/icmp6.h>
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 namespace OHOS {
 namespace nmd {
 class NET_SYMBOL_VISIBLE WrapperDecoder {
@@ -37,7 +37,7 @@ public:
      * @param buffSize message buffer size
      * @return true if decode success, otherwise false
      */
-    bool DecodeAscii(const char *buffer, int32_t buffSize);
+    bool DecodeAscii(const char* buffer, int32_t buffSize);
 
     /**
      * Decode Binary event message
@@ -45,25 +45,25 @@ public:
      * @param buffSize message buffer size
      * @return true if decode success, otherwise false
      */
-    bool DecodeBinary(const char *buffer, int32_t buffSize);
+    bool DecodeBinary(const char* buffer, int32_t buffSize);
 
 private:
     static constexpr int32_t SPLIT_SIZE = 2;
     std::shared_ptr<NetsysEventMessage> message_ = nullptr;
 
-    bool PushAsciiMessage(const std::vector<std::string> &recvmsg);
-    bool InterpreteInfoMsg(const nlmsghdr *hdrMsg);
-    bool InterpreteUlogMsg(const nlmsghdr *hdrMsg);
-    bool InterpreteAddressMsg(const nlmsghdr *hdrMsg);
-    bool InterpreteRtMsg(const nlmsghdr *hdrMsg);
-    bool InterpreteIFaceAddr(ifaddrmsg *ifAddr, char *addrStr, socklen_t sockLen, const std::string &msgType,
-                             char *ifName, rtattr *rta);
-    bool SaveAddressMsg(const std::string addrStr, const ifaddrmsg *addrMsg, const std::string flags,
-                        const ifa_cacheinfo *cacheInfo, const std::string ifname);
-    bool SaveRtMsg(std::string dst, const std::string gateWay, const std::string device, int32_t length,
-                   int32_t family);
-    rtmsg *CheckRtParam(const nlmsghdr *hdrMsg, uint8_t type);
-    void SaveOtherMsg(const std::string &info);
+    bool PushAsciiMessage(const std::vector<std::string>& recvmsg);
+    bool InterpreteInfoMsg(const nlmsghdr* hdrMsg);
+    bool InterpreteUlogMsg(const nlmsghdr* hdrMsg);
+    bool InterpreteAddressMsg(const nlmsghdr* hdrMsg);
+    bool InterpreteRtMsg(const nlmsghdr* hdrMsg);
+    bool InterpreteIFaceAddr(
+        ifaddrmsg* ifAddr, char* addrStr, socklen_t sockLen, const std::string& msgType, char* ifName, rtattr* rta);
+    bool SaveAddressMsg(const std::string addrStr, const ifaddrmsg* addrMsg, const std::string flags,
+        const ifa_cacheinfo* cacheInfo, const std::string ifname);
+    bool SaveRtMsg(
+        std::string dst, const std::string gateWay, const std::string device, int32_t length, int32_t family);
+    rtmsg* CheckRtParam(const nlmsghdr* hdrMsg, uint8_t type);
+    void SaveOtherMsg(const std::string& info);
 };
 } // namespace nmd
 } // namespace OHOS

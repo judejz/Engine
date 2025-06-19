@@ -27,7 +27,7 @@
 
 namespace OHOS {
 namespace RdbNdk {
-int RelationalCursor::GetColumnCount(OH_Cursor *cursor, int *count)
+int RelationalCursor::GetColumnCount(OH_Cursor* cursor, int* count)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -36,7 +36,7 @@ int RelationalCursor::GetColumnCount(OH_Cursor *cursor, int *count)
     return self->GetColumnCount(count);
 }
 
-int RelationalCursor::GetColumnType(OH_Cursor *cursor, int32_t columnIndex, OH_ColumnType *columnType)
+int RelationalCursor::GetColumnType(OH_Cursor* cursor, int32_t columnIndex, OH_ColumnType* columnType)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -45,7 +45,7 @@ int RelationalCursor::GetColumnType(OH_Cursor *cursor, int32_t columnIndex, OH_C
     return self->GetColumnType(columnIndex, columnType);
 }
 
-int RelationalCursor::GetColumnIndex(OH_Cursor *cursor, const char *name, int *columnIndex)
+int RelationalCursor::GetColumnIndex(OH_Cursor* cursor, const char* name, int* columnIndex)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -54,7 +54,7 @@ int RelationalCursor::GetColumnIndex(OH_Cursor *cursor, const char *name, int *c
     return self->GetColumnIndex(name, columnIndex);
 }
 
-int RelationalCursor::GetColumnName(OH_Cursor *cursor, int32_t columnIndex, char *name, int length)
+int RelationalCursor::GetColumnName(OH_Cursor* cursor, int32_t columnIndex, char* name, int length)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -63,7 +63,7 @@ int RelationalCursor::GetColumnName(OH_Cursor *cursor, int32_t columnIndex, char
     return self->GetColumnName(columnIndex, name, length);
 }
 
-int RelationalCursor::GetRowCount(OH_Cursor *cursor, int *count)
+int RelationalCursor::GetRowCount(OH_Cursor* cursor, int* count)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -72,7 +72,7 @@ int RelationalCursor::GetRowCount(OH_Cursor *cursor, int *count)
     return self->GetRowCount(count);
 }
 
-int RelationalCursor::GoToNextRow(OH_Cursor *cursor)
+int RelationalCursor::GoToNextRow(OH_Cursor* cursor)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -81,7 +81,7 @@ int RelationalCursor::GoToNextRow(OH_Cursor *cursor)
     return self->GoToNextRow();
 }
 
-int RelationalCursor::GetSize(OH_Cursor *cursor, int32_t columnIndex, size_t *size)
+int RelationalCursor::GetSize(OH_Cursor* cursor, int32_t columnIndex, size_t* size)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -90,7 +90,7 @@ int RelationalCursor::GetSize(OH_Cursor *cursor, int32_t columnIndex, size_t *si
     return self->GetSize(columnIndex, size);
 }
 
-int RelationalCursor::GetText(OH_Cursor *cursor, int32_t columnIndex, char *value, int length)
+int RelationalCursor::GetText(OH_Cursor* cursor, int32_t columnIndex, char* value, int length)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -99,7 +99,7 @@ int RelationalCursor::GetText(OH_Cursor *cursor, int32_t columnIndex, char *valu
     return self->GetText(columnIndex, value, length);
 }
 
-int RelationalCursor::GetInt64(OH_Cursor *cursor, int32_t columnIndex, int64_t *value)
+int RelationalCursor::GetInt64(OH_Cursor* cursor, int32_t columnIndex, int64_t* value)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -108,7 +108,7 @@ int RelationalCursor::GetInt64(OH_Cursor *cursor, int32_t columnIndex, int64_t *
     return self->GetInt64(columnIndex, value);
 }
 
-int RelationalCursor::GetReal(OH_Cursor *cursor, int32_t columnIndex, double *value)
+int RelationalCursor::GetReal(OH_Cursor* cursor, int32_t columnIndex, double* value)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -117,7 +117,7 @@ int RelationalCursor::GetReal(OH_Cursor *cursor, int32_t columnIndex, double *va
     return self->GetReal(columnIndex, value);
 }
 
-int RelationalCursor::GetBlob(OH_Cursor *cursor, int32_t columnIndex, unsigned char *value, int length)
+int RelationalCursor::GetBlob(OH_Cursor* cursor, int32_t columnIndex, unsigned char* value, int length)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -126,7 +126,7 @@ int RelationalCursor::GetBlob(OH_Cursor *cursor, int32_t columnIndex, unsigned c
     return self->GetBlob(columnIndex, value, length);
 }
 
-int RelationalCursor::GetAsset(OH_Cursor *cursor, int32_t columnIndex, Data_Asset *value)
+int RelationalCursor::GetAsset(OH_Cursor* cursor, int32_t columnIndex, Data_Asset* value)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -135,7 +135,7 @@ int RelationalCursor::GetAsset(OH_Cursor *cursor, int32_t columnIndex, Data_Asse
     return self->GetAsset(columnIndex, value);
 }
 
-int RelationalCursor::GetAssets(OH_Cursor *cursor, int32_t columnIndex, Data_Asset **value, uint32_t *length)
+int RelationalCursor::GetAssets(OH_Cursor* cursor, int32_t columnIndex, Data_Asset** value, uint32_t* length)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -144,7 +144,7 @@ int RelationalCursor::GetAssets(OH_Cursor *cursor, int32_t columnIndex, Data_Ass
     return self->GetAssets(columnIndex, value, length);
 }
 
-int RelationalCursor::IsNull(OH_Cursor *cursor, int32_t columnIndex, bool *isNull)
+int RelationalCursor::IsNull(OH_Cursor* cursor, int32_t columnIndex, bool* isNull)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -153,8 +153,7 @@ int RelationalCursor::IsNull(OH_Cursor *cursor, int32_t columnIndex, bool *isNul
     return self->IsNull(columnIndex, isNull);
 }
 
-
-int RelationalCursor::GetAssetsCount(OH_Cursor *cursor, int32_t columnIndex, uint32_t *count)
+int RelationalCursor::GetAssetsCount(OH_Cursor* cursor, int32_t columnIndex, uint32_t* count)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -163,7 +162,7 @@ int RelationalCursor::GetAssetsCount(OH_Cursor *cursor, int32_t columnIndex, uin
     return self->GetAssetsCount(columnIndex, count);
 }
 
-int RelationalCursor::Destroy(OH_Cursor *cursor)
+int RelationalCursor::Destroy(OH_Cursor* cursor)
 {
     auto self = GetSelf(cursor);
     if (self == nullptr) {
@@ -177,8 +176,7 @@ int RelationalCursor::Destroy(OH_Cursor *cursor)
     return errCode;
 }
 
-RelationalCursor::RelationalCursor(std::shared_ptr<NativeRdb::ResultSet> resultSet)
-    : resultSet_(std::move(resultSet))
+RelationalCursor::RelationalCursor(std::shared_ptr<NativeRdb::ResultSet> resultSet) : resultSet_(std::move(resultSet))
 {
     id = RDB_CURSOR_CID;
 
@@ -200,16 +198,16 @@ RelationalCursor::RelationalCursor(std::shared_ptr<NativeRdb::ResultSet> resultS
     getAssetsCount = GetAssetsCount;
 }
 
-RelationalCursor *RelationalCursor::GetSelf(OH_Cursor *cursor)
+RelationalCursor* RelationalCursor::GetSelf(OH_Cursor* cursor)
 {
     if (cursor == nullptr || cursor->id != RdbNdk::RDB_CURSOR_CID) {
         LOG_ERROR("cursor invalid. is null %{public}d", (cursor == nullptr));
         return nullptr;
     }
-    return static_cast<RdbNdk::RelationalCursor *>(cursor);
+    return static_cast<RdbNdk::RelationalCursor*>(cursor);
 }
 
-int RelationalCursor::GetColumnCount(int *count)
+int RelationalCursor::GetColumnCount(int* count)
 {
     if (count == nullptr || resultSet_ == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -217,7 +215,7 @@ int RelationalCursor::GetColumnCount(int *count)
     return ConvertorErrorCode::NativeToNdk(resultSet_->GetColumnCount(*count));
 }
 
-int RelationalCursor::GetColumnType(int32_t columnIndex, OH_ColumnType *columnType)
+int RelationalCursor::GetColumnType(int32_t columnIndex, OH_ColumnType* columnType)
 {
     if (columnType == nullptr || columnIndex < 0 || resultSet_ == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -228,7 +226,7 @@ int RelationalCursor::GetColumnType(int32_t columnIndex, OH_ColumnType *columnTy
     return ConvertorErrorCode::NativeToNdk(result);
 }
 
-int RelationalCursor::GetColumnIndex(const char *name, int *columnIndex)
+int RelationalCursor::GetColumnIndex(const char* name, int* columnIndex)
 {
     if (name == nullptr || columnIndex == nullptr || resultSet_ == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -236,7 +234,7 @@ int RelationalCursor::GetColumnIndex(const char *name, int *columnIndex)
     return ConvertorErrorCode::NativeToNdk(resultSet_->GetColumnIndex(name, *columnIndex));
 }
 
-int RelationalCursor::GetColumnName(int32_t columnIndex, char *name, int length)
+int RelationalCursor::GetColumnName(int32_t columnIndex, char* name, int length)
 {
     if (name == nullptr || length <= 0 || resultSet_ == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -254,7 +252,7 @@ int RelationalCursor::GetColumnName(int32_t columnIndex, char *name, int length)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int RelationalCursor::GetRowCount(int *count)
+int RelationalCursor::GetRowCount(int* count)
 {
     if (count == nullptr || resultSet_ == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -270,7 +268,7 @@ int RelationalCursor::GoToNextRow()
     return ConvertorErrorCode::NativeToNdk(resultSet_->GoToNextRow());
 }
 
-int RelationalCursor::GetSize(int32_t columnIndex, size_t *size)
+int RelationalCursor::GetSize(int32_t columnIndex, size_t* size)
 {
     if (size == nullptr || resultSet_ == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -278,7 +276,7 @@ int RelationalCursor::GetSize(int32_t columnIndex, size_t *size)
     return ConvertorErrorCode::NativeToNdk(resultSet_->GetSize(columnIndex, *size));
 }
 
-int RelationalCursor::GetText(int32_t columnIndex, char *value, int length)
+int RelationalCursor::GetText(int32_t columnIndex, char* value, int length)
 {
     if (value == nullptr || length <= 0 || resultSet_ == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -296,7 +294,7 @@ int RelationalCursor::GetText(int32_t columnIndex, char *value, int length)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int RelationalCursor::GetInt64(int32_t columnIndex, int64_t *value)
+int RelationalCursor::GetInt64(int32_t columnIndex, int64_t* value)
 {
     if (value == nullptr || resultSet_ == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -304,7 +302,7 @@ int RelationalCursor::GetInt64(int32_t columnIndex, int64_t *value)
     return ConvertorErrorCode::NativeToNdk(resultSet_->GetLong(columnIndex, *value));
 }
 
-int RelationalCursor::GetReal(int32_t columnIndex, double *value)
+int RelationalCursor::GetReal(int32_t columnIndex, double* value)
 {
     if (value == nullptr || resultSet_ == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -312,7 +310,7 @@ int RelationalCursor::GetReal(int32_t columnIndex, double *value)
     return ConvertorErrorCode::NativeToNdk(resultSet_->GetDouble(columnIndex, *value));
 }
 
-int RelationalCursor::GetBlob(int32_t columnIndex, unsigned char *value, int length)
+int RelationalCursor::GetBlob(int32_t columnIndex, unsigned char* value, int length)
 {
     if (value == nullptr || length <= 0 || resultSet_ == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -330,7 +328,7 @@ int RelationalCursor::GetBlob(int32_t columnIndex, unsigned char *value, int len
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int RelationalCursor::GetAsset(int32_t columnIndex, Data_Asset *value)
+int RelationalCursor::GetAsset(int32_t columnIndex, Data_Asset* value)
 {
     if (resultSet_ == nullptr || value == nullptr || columnIndex < 0 || value->cid != DATA_ASSET_V0) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -345,7 +343,7 @@ int RelationalCursor::GetAsset(int32_t columnIndex, Data_Asset *value)
     return ConvertorErrorCode::NativeToNdk(errCode);
 }
 
-int RelationalCursor::GetAssets(int32_t columnIndex, Data_Asset **value, uint32_t *length)
+int RelationalCursor::GetAssets(int32_t columnIndex, Data_Asset** value, uint32_t* length)
 {
     if (resultSet_ == nullptr || length == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -374,7 +372,7 @@ int RelationalCursor::GetAssets(int32_t columnIndex, Data_Asset **value, uint32_
     return ConvertorErrorCode::NativeToNdk(errCode);
 }
 
-int RelationalCursor::IsNull(int32_t columnIndex, bool *isNull)
+int RelationalCursor::IsNull(int32_t columnIndex, bool* isNull)
 {
     if (isNull == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -390,7 +388,7 @@ int RelationalCursor::Destroy()
     return ConvertorErrorCode::NativeToNdk(resultSet_->Close());
 }
 
-int RelationalCursor::GetAssetsCount(int32_t columnIndex, uint32_t *count)
+int RelationalCursor::GetAssetsCount(int32_t columnIndex, uint32_t* count)
 {
     if (count == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;

@@ -20,7 +20,7 @@
 extern "C" {
 #endif /* End of #ifdef __cplusplus */
 
-int GetFileLocation(char *uri, int uriLength, int *location);
+int GetFileLocation(char* uri, int uriLength, int* location);
 
 #ifdef __cplusplus
 }

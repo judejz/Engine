@@ -44,7 +44,7 @@ static std::string GetUserName()
     return DEFAULT_USERNAME;
 }
 
-static std::string GetPublicPath(const std::string &directoryName)
+static std::string GetPublicPath(const std::string& directoryName)
 {
     return STORAGE_PATH + GetUserName() + directoryName;
 }
@@ -55,9 +55,9 @@ static bool CheckFileManagerFullMountEnable()
     int retSystem = GetParameter(FILE_MANAGER_FULL_MOUNT_ENABLE_PARAMETER.c_str(), "false", value, sizeof(value));
     return (retSystem > 0) && (!std::strcmp(value, "true"));
 }
-}
+} // namespace
 
-int GetUserDir(char *path, char **result)
+int GetUserDir(char* path, char** result)
 {
     if (!CheckFileManagerFullMountEnable()) {
         HILOGD("Failed to enable the parameter: %{public}s", FILE_MANAGER_FULL_MOUNT_ENABLE_PARAMETER.c_str());
@@ -65,7 +65,7 @@ int GetUserDir(char *path, char **result)
     }
     std::string dirPath = "";
     dirPath = GetPublicPath(path);
-    *result = (char *) malloc((dirPath.length() + 1) * sizeof(char));
+    *result = (char*)malloc((dirPath.length() + 1) * sizeof(char));
     if (*result == nullptr) {
         return -ENOMEM;
     }

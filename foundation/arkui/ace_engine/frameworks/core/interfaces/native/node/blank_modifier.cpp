@@ -24,14 +24,14 @@
 namespace OHOS::Ace::NG {
 void SetColor(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     BlankModelNG::SetColor(frameNode, Color(value));
 }
 
 void ResetColor(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     BlankModelNG::SetColor(frameNode, Color::TRANSPARENT);
 }
@@ -67,16 +67,16 @@ void ResetBlankMin(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIBlankModifier* GetBlankModifier()
 {
-    static const ArkUIBlankModifier modifier = { SetColor, ResetColor, SetBlankHeight, ResetBlankHeight,
-        SetBlankMin, ResetBlankMin };
+    static const ArkUIBlankModifier modifier = { SetColor, ResetColor, SetBlankHeight, ResetBlankHeight, SetBlankMin,
+        ResetBlankMin };
     return &modifier;
 }
 
 const CJUIBlankModifier* GetCJUIBlankModifier()
 {
-    static const CJUIBlankModifier modifier = { SetColor, ResetColor, SetBlankHeight, ResetBlankHeight,
-        SetBlankMin, ResetBlankMin };
+    static const CJUIBlankModifier modifier = { SetColor, ResetColor, SetBlankHeight, ResetBlankHeight, SetBlankMin,
+        ResetBlankMin };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

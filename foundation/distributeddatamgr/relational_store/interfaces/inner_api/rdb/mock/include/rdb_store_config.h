@@ -56,13 +56,7 @@ enum class DatabaseFileType {
     CORRUPT,
 };
 
-enum class SecurityLevel : int32_t {
-    S1 = 1,
-    S2,
-    S3,
-    S4,
-    LAST
-};
+enum class SecurityLevel : int32_t { S1 = 1, S2, S3, S4, LAST };
 
 enum HAMode : int32_t {
     SINGLE = 0,
@@ -75,16 +69,9 @@ enum RoleType : uint32_t {
     VISITOR,
 };
 
-enum DBType : uint32_t {
-    DB_SQLITE = 0,
-    DB_VECTOR,
-    DB_BUTT
-};
+enum DBType : uint32_t { DB_SQLITE = 0, DB_VECTOR, DB_BUTT };
 
-enum DistributedType {
-    RDB_DEVICE_COLLABORATION = 10,
-    RDB_DISTRIBUTED_TYPE_MAX
-};
+enum DistributedType { RDB_DEVICE_COLLABORATION = 10, RDB_DISTRIBUTED_TYPE_MAX };
 
 using ScalarFunction = std::function<std::string(const std::vector<std::string>&)>;
 
@@ -96,17 +83,16 @@ struct ScalarFunctionInfo {
 
 class RdbStoreConfig {
 public:
-    static constexpr int DB_PAGE_SIZE = 4096;    /* default page size : 4k */
+    static constexpr int DB_PAGE_SIZE = 4096;           /* default page size : 4k */
     static constexpr int DB_JOURNAL_SIZE = 1024 * 1024; /* default file size : 1M */
     static constexpr char DB_DEFAULT_JOURNAL_MODE[] = "WAL";
     static constexpr char DB_DEFAULT_ENCRYPT_ALGO[] = "sha256";
-    RdbStoreConfig(const std::string &path, StorageMode storageMode = StorageMode::MODE_DISK, bool readOnly = false,
-        const std::vector<uint8_t> &encryptKey = std::vector<uint8_t>(),
-        const std::string &journalMode = DB_DEFAULT_JOURNAL_MODE,
-        const std::string &syncMode = "", const std::string &databaseFileType = "",
-        SecurityLevel securityLevel = SecurityLevel::LAST, bool isCreateNecessary = true,
-        bool autoCheck = false, int journalSize = 1048576, int pageSize = 4096,
-        const std::string &encryptAlgo = "sha256");
+    RdbStoreConfig(const std::string& path, StorageMode storageMode = StorageMode::MODE_DISK, bool readOnly = false,
+        const std::vector<uint8_t>& encryptKey = std::vector<uint8_t>(),
+        const std::string& journalMode = DB_DEFAULT_JOURNAL_MODE, const std::string& syncMode = "",
+        const std::string& databaseFileType = "", SecurityLevel securityLevel = SecurityLevel::LAST,
+        bool isCreateNecessary = true, bool autoCheck = false, int journalSize = 1048576, int pageSize = 4096,
+        const std::string& encryptAlgo = "sha256");
     ~RdbStoreConfig();
     std::string GetName() const;
     std::string GetPath() const;
@@ -132,7 +118,7 @@ public:
     void SetSecurityLevel(SecurityLevel secLevel);
     void SetCreateNecessary(bool isCreateNecessary);
     // distributed rdb
-    int SetBundleName(const std::string &bundleName);
+    int SetBundleName(const std::string& bundleName);
     std::string GetBundleName() const;
     int SetDistributedType(DistributedType type);
     DistributedType GetDistributedType() const;
@@ -151,30 +137,30 @@ public:
     int GetPageSize() const;
     void SetPageSize(int pageSize);
     const std::string GetEncryptAlgo() const;
-    void SetEncryptAlgo(const std::string &encryptAlgo);
+    void SetEncryptAlgo(const std::string& encryptAlgo);
     int GetReadConSize() const;
     void SetReadConSize(int readConSize);
-    void SetEncryptKey(const std::vector<uint8_t> &encryptKey);
-    void RestoreEncryptKey(const std::vector<uint8_t> &encryptKey) const;
+    void SetEncryptKey(const std::vector<uint8_t>& encryptKey);
+    void RestoreEncryptKey(const std::vector<uint8_t>& encryptKey) const;
     std::vector<uint8_t> GetEncryptKey() const;
     void ChangeEncryptKey() const;
     std::vector<uint8_t> GetNewEncryptKey() const;
     int32_t Initialize() const;
-    void SetScalarFunction(const std::string &functionName, int argc, ScalarFunction function);
+    void SetScalarFunction(const std::string& functionName, int argc, ScalarFunction function);
 
     std::map<std::string, ScalarFunctionInfo> GetScalarFunctions() const;
-    void SetDataGroupId(const std::string &dataGroupId);
+    void SetDataGroupId(const std::string& dataGroupId);
     std::string GetDataGroupId() const;
     void SetAutoClean(bool isAutoClean);
     bool GetAutoClean() const;
     void SetIsVector(bool isVector);
     bool IsVector() const;
 
-    void SetCustomDir(const std::string &customDir);
+    void SetCustomDir(const std::string& customDir);
     std::string GetCustomDir() const;
-    void SetVisitorDir(const std::string &visitorDir);
+    void SetVisitorDir(const std::string& visitorDir);
     std::string GetVisitorDir() const;
-    bool operator==(const RdbStoreConfig &config) const
+    bool operator==(const RdbStoreConfig& config) const
     {
         if (this->customScalarFunctions.size() != config.customScalarFunctions.size()) {
             return false;
@@ -221,7 +207,7 @@ public:
     int32_t GetDBType() const;
     void SetIntegrityCheck(IntegrityCheck checkMode);
     IntegrityCheck GetIntegrityCheck() const;
-    void SetPluginLibs(const std::vector<std::string> &pluginLibs);
+    void SetPluginLibs(const std::vector<std::string>& pluginLibs);
     std::vector<std::string> GetPluginLibs() const;
     void SetIter(int32_t iter) const;
     int32_t GetIter() const;
@@ -229,7 +215,7 @@ public:
     void SetHaMode(int32_t haMode);
     void SetNewEncryptKey(const std::vector<uint8_t> newEncryptKey);
     void SetScalarFunctions(const std::map<std::string, ScalarFunctionInfo> functions);
-    void SetJournalMode(const std::string &journalMode);
+    void SetJournalMode(const std::string& journalMode);
 
     void EnableRekey(bool enable);
 
@@ -251,7 +237,7 @@ private:
     int32_t readConSize_ = 4;
     int32_t area_ = 0;
     int32_t writeTimeout_ = 2; // seconds
-    int32_t readTimeout_ = 1; // seconds
+    int32_t readTimeout_ = 1;  // seconds
     int32_t dbType_ = DB_SQLITE;
     int32_t haMode_ = HAMode::SINGLE;
     SecurityLevel securityLevel_ = SecurityLevel::LAST;
@@ -271,10 +257,10 @@ private:
     std::string encryptAlgo_;
     std::string dataGroupId_;
     std::string customDir_;
-    mutable std::vector<uint8_t> encryptKey_{};
-    mutable std::vector<uint8_t> newEncryptKey_{};
+    mutable std::vector<uint8_t> encryptKey_ {};
+    mutable std::vector<uint8_t> newEncryptKey_ {};
     std::map<std::string, ScalarFunctionInfo> customScalarFunctions;
-    std::vector<std::string> pluginLibs_{};
+    std::vector<std::string> pluginLibs_ {};
 
     static constexpr int MAX_TIMEOUT = 300; // seconds
     static constexpr int MIN_TIMEOUT = 1;   // seconds

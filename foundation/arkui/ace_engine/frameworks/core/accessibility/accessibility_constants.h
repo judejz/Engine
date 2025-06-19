@@ -18,12 +18,7 @@
 
 namespace OHOS::Ace::NG {
 
-enum class AccessibilityHoverEventType {
-    ENTER,
-    MOVE,
-    EXIT,
-    Count
-};
+enum class AccessibilityHoverEventType { ENTER, MOVE, EXIT, Count };
 
 constexpr float DEFAULT_ACCESSIBILITY_SCROLL_OFFSET = -1.0f;
 } // namespace OHOS::Ace::NG

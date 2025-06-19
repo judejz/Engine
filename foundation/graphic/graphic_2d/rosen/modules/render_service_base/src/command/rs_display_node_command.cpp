@@ -24,8 +24,8 @@ namespace Rosen {
 
 void DisplayNodeCommandHelper::Create(RSContext& context, NodeId id, const RSDisplayNodeConfig& config)
 {
-    auto node = std::shared_ptr<RSDisplayRenderNode>(new RSDisplayRenderNode(id,
-        config, context.weak_from_this()), RSRenderNodeGC::NodeDestructor);
+    auto node = std::shared_ptr<RSDisplayRenderNode>(
+        new RSDisplayRenderNode(id, config, context.weak_from_this()), RSRenderNodeGC::NodeDestructor);
     auto& nodeMap = context.GetMutableNodeMap();
     nodeMap.RegisterDisplayRenderNode(node);
     context.GetGlobalRootRenderNode()->AddChild(node);
@@ -107,7 +107,8 @@ void DisplayNodeCommandHelper::SetDisplayMode(RSContext& context, NodeId id, con
             auto mirrorSourceNode = nodeMap.GetRenderNode<RSDisplayRenderNode>(mirrorNodeId);
             if (mirrorSourceNode == nullptr) {
                 ROSEN_LOGD("DisplayNodeCommandHelper::SetDisplayMode fail, displayNodeId:[%{public}" PRIu64 "]"
-                    "mirrorNodeId:[%{public}" PRIu64 "]", id, mirrorNodeId);
+                           "mirrorNodeId:[%{public}" PRIu64 "]",
+                    id, mirrorNodeId);
                 return;
             }
             node->SetMirrorSource(mirrorSourceNode);
@@ -124,8 +125,8 @@ void DisplayNodeCommandHelper::SetBootAnimation(RSContext& context, NodeId nodeI
     }
 }
 
-void DisplayNodeCommandHelper::SetScbNodePid(RSContext& context, NodeId nodeId,
-    const std::vector<int32_t>& oldScbPids, int32_t currentScbPid)
+void DisplayNodeCommandHelper::SetScbNodePid(
+    RSContext& context, NodeId nodeId, const std::vector<int32_t>& oldScbPids, int32_t currentScbPid)
 {
     if (auto node = context.GetNodeMap().GetRenderNode<RSDisplayRenderNode>(nodeId)) {
         ROSEN_LOGI("SetScbNodePid NodeId:[%{public}" PRIu64 "] currentPid:[%{public}d]", nodeId, currentScbPid);

@@ -15,11 +15,9 @@
 
 #include "core/components_ng/pattern/model/model_paint_method.h"
 
-
 namespace OHOS::Ace::NG {
 
-ModelPaintMethod::ModelPaintMethod(const WeakPtr<ModelAdapterWrapper>& adapter) : modelAdapter_(adapter)
-{}
+ModelPaintMethod::ModelPaintMethod(const WeakPtr<ModelAdapterWrapper>& adapter) : modelAdapter_(adapter) {}
 
 CanvasDrawFunction ModelPaintMethod::GetContentDrawFunction(PaintWrapper* paintWrapper)
 {

@@ -26,7 +26,7 @@
 #include "core/pipeline/base/element.h"
 
 namespace OHOS::Ace {
-    
+
 const std::string DEFAULT_FORMAT = "hms";
 class ACE_EXPORT TextClockComponent : public TextComponentV2 {
     DECLARE_ACE_TYPE(TextClockComponent, TextComponentV2);

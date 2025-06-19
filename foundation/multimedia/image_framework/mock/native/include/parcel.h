@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef MOCK_NATIVE_INCLUDE_PARCEL_H
 #define MOCK_NATIVE_INCLUDE_PARCEL_H
 
@@ -49,9 +48,9 @@ public:
 
     uint32_t ReadUint32();
 
-    bool ReadInt32(int32_t &value);
+    bool ReadInt32(int32_t& value);
 
-    const uint8_t *ReadBuffer(size_t length);
+    const uint8_t* ReadBuffer(size_t length);
 };
 } // namespace OHOS
 #endif // MOCK_NATIVE_INCLUDE_PARCEL_H

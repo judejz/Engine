@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "rd_json_object.h"
 
@@ -25,11 +25,9 @@
 namespace DocumentDB {
 #ifndef OMIT_cJSON
 namespace {
-bool IsNumber(const std::string &str)
+bool IsNumber(const std::string& str)
 {
-    return std::all_of(str.begin(), str.end(), [](char c) {
-        return std::isdigit(c);
-    });
+    return std::all_of(str.begin(), str.end(), [](char c) { return std::isdigit(c); });
 }
 } // namespace
 
@@ -45,7 +43,7 @@ ValueObject::ValueObject(double val)
     doubleValue = val;
 }
 
-ValueObject::ValueObject(const char *val)
+ValueObject::ValueObject(const char* val)
 {
     valueType = ValueType::VALUE_STRING;
     stringValue = val;
@@ -76,7 +74,7 @@ std::string ValueObject::GetStringValue() const
     return stringValue;
 }
 
-JsonObject JsonObject::Parse(const std::string &jsonStr, int &errCode, bool caseSensitive, bool isFilter)
+JsonObject JsonObject::Parse(const std::string& jsonStr, int& errCode, bool caseSensitive, bool isFilter)
 {
     JsonObject obj;
     errCode = obj.Init(jsonStr, isFilter);
@@ -96,7 +94,7 @@ JsonObject::~JsonObject()
     }
 }
 
-bool JsonObject::operator==(const JsonObject &other) const
+bool JsonObject::operator==(const JsonObject& other) const
 {
     return (cJSON_Compare(this->cjson_, other.cjson_, true) != 0); // CaseSensitive
 }
@@ -129,7 +127,7 @@ int JsonObject::GetDeep()
     return jsonDeep_;
 }
 
-int JsonObject::GetDeep(cJSON *cjson)
+int JsonObject::GetDeep(cJSON* cjson)
 {
     if (cjson->child == nullptr) {
         jsonDeep_ = 0;
@@ -137,7 +135,7 @@ int JsonObject::GetDeep(cJSON *cjson)
     }
 
     int depth = -1;
-    cJSON *child = cjson->child;
+    cJSON* child = cjson->child;
     while (child != nullptr) {
         depth = std::max(depth, GetDeep(child) + 1);
         child = child->next;
@@ -146,12 +144,12 @@ int JsonObject::GetDeep(cJSON *cjson)
     return depth;
 }
 
-int JsonObject::CheckNumber(cJSON *item)
+int JsonObject::CheckNumber(cJSON* item)
 {
-    std::queue<cJSON *> cjsonQueue;
+    std::queue<cJSON*> cjsonQueue;
     cjsonQueue.push(item);
     while (!cjsonQueue.empty()) {
-        cJSON *node = cjsonQueue.front();
+        cJSON* node = cjsonQueue.front();
         cjsonQueue.pop();
         if (node == nullptr) {
             return -E_INVALID_ARGS;
@@ -172,9 +170,9 @@ int JsonObject::CheckNumber(cJSON *item)
     return E_OK;
 }
 
-int JsonObject::Init(const std::string &str, bool isFilter)
+int JsonObject::Init(const std::string& str, bool isFilter)
 {
-    const char *end = NULL;
+    const char* end = NULL;
     isOwner_ = true;
     cjson_ = cJSON_ParseWithOpts(str.c_str(), &end, true);
     if (cjson_ == nullptr) {
@@ -202,7 +200,7 @@ int JsonObject::Init(const std::string &str, bool isFilter)
     return E_OK;
 }
 
-int JsonObject::CheckJsonRepeatField(cJSON *object, bool isFirstFloor)
+int JsonObject::CheckJsonRepeatField(cJSON* object, bool isFirstFloor)
 {
     if (object == nullptr) {
         return -E_INVALID_ARGS;
@@ -213,7 +211,7 @@ int JsonObject::CheckJsonRepeatField(cJSON *object, bool isFirstFloor)
         return ret;
     }
     std::set<std::string> fieldSet;
-    cJSON *subObj = object->child;
+    cJSON* subObj = object->child;
     while (subObj != nullptr) {
         ret = CheckSubObj(fieldSet, subObj, type, isFirstFloor);
         if (ret != E_OK) {
@@ -224,7 +222,7 @@ int JsonObject::CheckJsonRepeatField(cJSON *object, bool isFirstFloor)
     return ret;
 }
 
-bool IsFieldNameLegal(const std::string &fieldName)
+bool IsFieldNameLegal(const std::string& fieldName)
 {
     for (auto oneChar : fieldName) {
         if (!((isalpha(oneChar)) || (isdigit(oneChar)) || (oneChar == '_'))) {
@@ -234,7 +232,7 @@ bool IsFieldNameLegal(const std::string &fieldName)
     return true;
 }
 
-int JsonObject::CheckSubObj(std::set<std::string> &fieldSet, cJSON *subObj, int parentType, bool isFirstFloor)
+int JsonObject::CheckSubObj(std::set<std::string>& fieldSet, cJSON* subObj, int parentType, bool isFirstFloor)
 {
     if (subObj == nullptr) {
         return -E_INVALID_ARGS;
@@ -271,13 +269,13 @@ std::string JsonObject::Print() const
     if (cjson_ == nullptr) {
         return "";
     }
-    char *ret = cJSON_PrintUnformatted(cjson_);
+    char* ret = cJSON_PrintUnformatted(cjson_);
     std::string str = (ret == nullptr ? "" : ret);
     cJSON_free(ret);
     return str;
 }
 
-JsonObject JsonObject::GetObjectItem(const std::string &field, int &errCode)
+JsonObject JsonObject::GetObjectItem(const std::string& field, int& errCode)
 {
     if (cjson_ == nullptr || cjson_->type != cJSON_Object) {
         errCode = -E_INVALID_ARGS;
@@ -325,7 +323,7 @@ JsonObject JsonObject::GetChild() const
     return child;
 }
 
-int JsonObject::DeleteItemFromObject(const std::string &field)
+int JsonObject::DeleteItemFromObject(const std::string& field)
 {
     if (field.empty()) {
         return E_OK;
@@ -334,7 +332,7 @@ int JsonObject::DeleteItemFromObject(const std::string &field)
     return E_OK;
 }
 
-int JsonObject::AddItemToObject(const std::string &fieldName, const JsonObject &item)
+int JsonObject::AddItemToObject(const std::string& fieldName, const JsonObject& item)
 {
     if (cjson_ == nullptr) {
         return -E_ERROR;
@@ -346,7 +344,7 @@ int JsonObject::AddItemToObject(const std::string &fieldName, const JsonObject &
     }
     if (cjson_->type == cJSON_Array) {
         int n = 0;
-        cJSON *child = cjson_->child;
+        cJSON* child = cjson_->child;
         while (child != nullptr) {
             child = child->next;
             n++;
@@ -360,16 +358,16 @@ int JsonObject::AddItemToObject(const std::string &fieldName, const JsonObject &
         GLOGE("type conflict.");
         return -E_DATA_CONFLICT;
     }
-    cJSON *cpoyItem = cJSON_Duplicate(item.cjson_, true);
+    cJSON* cpoyItem = cJSON_Duplicate(item.cjson_, true);
     cJSON_AddItemToObject(cjson_, fieldName.c_str(), cpoyItem);
     return E_OK;
 }
 
-int JsonObject::AddItemToObject(const std::string &fieldName)
+int JsonObject::AddItemToObject(const std::string& fieldName)
 {
     if (cjson_->type == cJSON_Array) {
         int n = 0;
-        cJSON *child = cjson_->child;
+        cJSON* child = cjson_->child;
         while (child != nullptr) {
             child = child->next;
             n++;
@@ -383,7 +381,7 @@ int JsonObject::AddItemToObject(const std::string &fieldName)
         GLOGE("type conflict.");
         return -E_DATA_CONFLICT;
     }
-    cJSON *emptyitem = cJSON_CreateObject();
+    cJSON* emptyitem = cJSON_CreateObject();
     cJSON_AddItemToObject(cjson_, fieldName.c_str(), emptyitem);
     return E_OK;
 }
@@ -414,32 +412,32 @@ ValueObject JsonObject::GetItemValue() const
     return value;
 }
 
-void JsonObject::ReplaceItemInObject(const std::string &fieldName, const JsonObject &newItem, int &errCode)
+void JsonObject::ReplaceItemInObject(const std::string& fieldName, const JsonObject& newItem, int& errCode)
 {
     if (!newItem.IsNull() || !this->IsNull()) {
         if (this->GetType() == JsonObject::Type::JSON_OBJECT) {
             if (!(this->GetObjectItem(fieldName.c_str(), errCode).IsNull())) {
-                cJSON *copyItem = cJSON_Duplicate(newItem.cjson_, true);
+                cJSON* copyItem = cJSON_Duplicate(newItem.cjson_, true);
                 cJSON_ReplaceItemInObjectCaseSensitive(this->cjson_, fieldName.c_str(), copyItem);
             } else {
-                cJSON *copyItem = cJSON_Duplicate(newItem.cjson_, true);
+                cJSON* copyItem = cJSON_Duplicate(newItem.cjson_, true);
                 cJSON_AddItemToObject(this->cjson_, fieldName.c_str(), copyItem);
             }
         }
     }
 }
 
-void JsonObject::ReplaceItemInArray(const int &index, const JsonObject &newItem, int &errCode)
+void JsonObject::ReplaceItemInArray(const int& index, const JsonObject& newItem, int& errCode)
 {
     if (!newItem.IsNull() || !this->IsNull()) {
         if (this->GetType() == JsonObject::Type::JSON_ARRAY) {
-            cJSON *copyItem = cJSON_Duplicate(newItem.cjson_, true);
+            cJSON* copyItem = cJSON_Duplicate(newItem.cjson_, true);
             cJSON_ReplaceItemInArray(this->cjson_, index, copyItem);
         }
     }
 }
 
-int JsonObject::InsertItemObject(int which, const JsonObject &newItem)
+int JsonObject::InsertItemObject(int which, const JsonObject& newItem)
 {
     if (cjson_ == nullptr) {
         return E_OK;
@@ -448,7 +446,7 @@ int JsonObject::InsertItemObject(int which, const JsonObject &newItem)
         GLOGD("Add null object.");
         return E_OK;
     }
-    cJSON *cpoyItem = cJSON_Duplicate(newItem.cjson_, true);
+    cJSON* cpoyItem = cJSON_Duplicate(newItem.cjson_, true);
     cJSON_InsertItemInArray(cjson_, which, cpoyItem);
     return E_OK;
 }
@@ -460,13 +458,13 @@ std::string JsonObject::GetItemField() const
     }
 
     if (cjson_->string == nullptr) {
-        cJSON *tail = cjson_;
+        cJSON* tail = cjson_;
         while (tail->next != nullptr) {
             tail = tail->next;
         }
 
         int index = 0;
-        cJSON *head = cjson_;
+        cJSON* head = cjson_;
         while (head->prev != tail) {
             head = head->prev;
             index++;
@@ -477,7 +475,7 @@ std::string JsonObject::GetItemField() const
     }
 }
 
-std::string JsonObject::GetItemField(int &errCode) const
+std::string JsonObject::GetItemField(int& errCode) const
 {
     if (cjson_ == nullptr || cjson_->string == nullptr) {
         errCode = E_INVALID_ARGS;
@@ -487,7 +485,7 @@ std::string JsonObject::GetItemField(int &errCode) const
     return cjson_->string;
 }
 
-cJSON *GetChild(cJSON *cjson, const std::string &field, bool caseSens)
+cJSON* GetChild(cJSON* cjson, const std::string& field, bool caseSens)
 {
     if (cjson->type == cJSON_Object) {
         if (caseSens) {
@@ -507,7 +505,7 @@ cJSON *GetChild(cJSON *cjson, const std::string &field, bool caseSens)
     return nullptr;
 }
 
-cJSON *GetChildPowerMode(cJSON *cjson, const std::string &field, bool caseSens)
+cJSON* GetChildPowerMode(cJSON* cjson, const std::string& field, bool caseSens)
 {
     if (cjson->type != cJSON_Object && cjson->type != cJSON_Array) {
         GLOGW("Invalid json field type, expect object or array.");
@@ -524,7 +522,7 @@ cJSON *GetChildPowerMode(cJSON *cjson, const std::string &field, bool caseSens)
     if (!IsNumber(field)) {
         cjson = cjson->child;
         while (cjson != nullptr) {
-            cJSON *resultItem = GetChild(cjson, field, caseSens);
+            cJSON* resultItem = GetChild(cjson, field, caseSens);
             if (resultItem != nullptr) {
                 return resultItem;
             }
@@ -535,9 +533,9 @@ cJSON *GetChildPowerMode(cJSON *cjson, const std::string &field, bool caseSens)
     return cJSON_GetArrayItem(cjson, std::stoi(field));
 }
 
-cJSON *MoveToPath(cJSON *cjson, const JsonFieldPath &jsonPath, bool caseSens)
+cJSON* MoveToPath(cJSON* cjson, const JsonFieldPath& jsonPath, bool caseSens)
 {
-    for (const auto &field : jsonPath) {
+    for (const auto& field : jsonPath) {
         cjson = GetChild(cjson, field, caseSens);
         if (cjson == nullptr) {
             break;
@@ -546,9 +544,9 @@ cJSON *MoveToPath(cJSON *cjson, const JsonFieldPath &jsonPath, bool caseSens)
     return cjson;
 }
 
-cJSON *MoveToPathPowerMode(cJSON *cjson, const JsonFieldPath &jsonPath, bool caseSens)
+cJSON* MoveToPathPowerMode(cJSON* cjson, const JsonFieldPath& jsonPath, bool caseSens)
 {
-    for (const auto &field : jsonPath) {
+    for (const auto& field : jsonPath) {
         cjson = GetChildPowerMode(cjson, field, caseSens);
         if (cjson == nullptr) {
             break;
@@ -557,17 +555,17 @@ cJSON *MoveToPathPowerMode(cJSON *cjson, const JsonFieldPath &jsonPath, bool cas
     return cjson;
 }
 
-bool JsonObject::IsFieldExists(const JsonFieldPath &jsonPath) const
+bool JsonObject::IsFieldExists(const JsonFieldPath& jsonPath) const
 {
     return (MoveToPath(cjson_, jsonPath, caseSensitive_) != nullptr);
 }
 
-bool JsonObject::IsFieldExistsPowerMode(const JsonFieldPath &jsonPath) const
+bool JsonObject::IsFieldExistsPowerMode(const JsonFieldPath& jsonPath) const
 {
     return (MoveToPathPowerMode(cjson_, jsonPath, caseSensitive_) != nullptr);
 }
 
-JsonObject JsonObject::FindItem(const JsonFieldPath &jsonPath, int &errCode) const
+JsonObject JsonObject::FindItem(const JsonFieldPath& jsonPath, int& errCode) const
 {
     if (jsonPath.empty()) {
         JsonObject curr = JsonObject();
@@ -577,7 +575,7 @@ JsonObject JsonObject::FindItem(const JsonFieldPath &jsonPath, int &errCode) con
         return curr;
     }
 
-    cJSON *findItem = MoveToPath(cjson_, jsonPath, caseSensitive_);
+    cJSON* findItem = MoveToPath(cjson_, jsonPath, caseSensitive_);
     if (findItem == nullptr) {
         GLOGE("Find item failed. json field path not found.");
         errCode = -E_JSON_PATH_NOT_EXISTS;
@@ -592,7 +590,7 @@ JsonObject JsonObject::FindItem(const JsonFieldPath &jsonPath, int &errCode) con
 
 // Compared with the non-powerMode mode, the node found by this function is an Array, and target is an object,
 // if the Array contains the same object as the target, it can match this object in this mode.
-JsonObject JsonObject::FindItemPowerMode(const JsonFieldPath &jsonPath, int &errCode) const
+JsonObject JsonObject::FindItemPowerMode(const JsonFieldPath& jsonPath, int& errCode) const
 {
     if (jsonPath.empty()) {
         JsonObject curr = JsonObject();
@@ -602,7 +600,7 @@ JsonObject JsonObject::FindItemPowerMode(const JsonFieldPath &jsonPath, int &err
         return curr;
     }
 
-    cJSON *findItem = MoveToPathPowerMode(cjson_, jsonPath, caseSensitive_);
+    cJSON* findItem = MoveToPathPowerMode(cjson_, jsonPath, caseSensitive_);
     if (findItem == nullptr) {
         GLOGE("Find item failed. json field path not found.");
         errCode = -E_JSON_PATH_NOT_EXISTS;
@@ -614,7 +612,7 @@ JsonObject JsonObject::FindItemPowerMode(const JsonFieldPath &jsonPath, int &err
     return item;
 }
 
-ValueObject JsonObject::GetObjectByPath(const JsonFieldPath &jsonPath, int &errCode) const
+ValueObject JsonObject::GetObjectByPath(const JsonFieldPath& jsonPath, int& errCode) const
 {
     JsonObject objGot = FindItem(jsonPath, errCode);
     if (errCode != E_OK) {
@@ -624,7 +622,7 @@ ValueObject JsonObject::GetObjectByPath(const JsonFieldPath &jsonPath, int &errC
     return objGot.GetItemValue();
 }
 
-int JsonObject::DeleteItemDeeplyOnTarget(const JsonFieldPath &path)
+int JsonObject::DeleteItemDeeplyOnTarget(const JsonFieldPath& path)
 {
     if (path.empty()) {
         return -E_INVALID_ARGS;
@@ -634,7 +632,7 @@ int JsonObject::DeleteItemDeeplyOnTarget(const JsonFieldPath &path)
     JsonFieldPath patherPath = path;
     patherPath.pop_back();
 
-    cJSON *nodeFather = MoveToPath(cjson_, patherPath, caseSensitive_);
+    cJSON* nodeFather = MoveToPath(cjson_, patherPath, caseSensitive_);
     if (nodeFather == nullptr) {
         return -E_JSON_PATH_NOT_EXISTS;
     }
@@ -680,7 +678,7 @@ ValueObject::ValueObject(double val)
     doubleValue = val;
 }
 
-ValueObject::ValueObject(const char *val)
+ValueObject::ValueObject(const char* val)
 {
     valueType = ValueType::VALUE_STRING;
     stringValue = val;
@@ -711,7 +709,7 @@ std::string ValueObject::GetStringValue() const
     return stringValue;
 }
 
-JsonObject JsonObject::Parse(const std::string &jsonStr, int &errCode, bool caseSensitive, bool isFilter)
+JsonObject JsonObject::Parse(const std::string& jsonStr, int& errCode, bool caseSensitive, bool isFilter)
 {
     (void)jsonStr;
     (void)errCode;
@@ -728,15 +726,12 @@ JsonObject::JsonObject()
     caseSensitive_ = false;
 }
 
-JsonObject::~JsonObject()
-{
-}
+JsonObject::~JsonObject() {}
 
-bool JsonObject::operator==(const JsonObject &other) const
+bool JsonObject::operator==(const JsonObject& other) const
 {
     return true;
 }
-
 
 bool JsonObject::IsNull() const
 {
@@ -753,38 +748,38 @@ int JsonObject::GetDeep()
     return jsonDeep_;
 }
 
-int JsonObject::GetDeep(cJSON *cjson)
+int JsonObject::GetDeep(cJSON* cjson)
 {
     return jsonDeep_;
 }
 
-int JsonObject::CheckNumber(cJSON *item)
+int JsonObject::CheckNumber(cJSON* item)
 {
     (void)item;
     return E_OK;
 }
 
-int JsonObject::Init(const std::string &str, bool isFilter)
+int JsonObject::Init(const std::string& str, bool isFilter)
 {
     (void)str;
     (void)isFilter;
     return E_OK;
 }
 
-int JsonObject::CheckJsonRepeatField(cJSON *object, bool isFirstFloor)
+int JsonObject::CheckJsonRepeatField(cJSON* object, bool isFirstFloor)
 {
     (void)object;
     (void)isFirstFloor;
     return E_OK;
 }
 
-bool IsFieldNameLegal(const std::string &fieldName)
+bool IsFieldNameLegal(const std::string& fieldName)
 {
     (void)fieldName;
     return true;
 }
 
-int JsonObject::CheckSubObj(std::set<std::string> &fieldSet, cJSON *subObj, int parentType, bool isFirstFloor)
+int JsonObject::CheckSubObj(std::set<std::string>& fieldSet, cJSON* subObj, int parentType, bool isFirstFloor)
 {
     (void)fieldSet;
     (void)subObj;
@@ -798,7 +793,7 @@ std::string JsonObject::Print() const
     return std::string();
 }
 
-JsonObject JsonObject::GetObjectItem(const std::string &field, int &errCode)
+JsonObject JsonObject::GetObjectItem(const std::string& field, int& errCode)
 {
     (void)field;
     (void)errCode;
@@ -815,20 +810,20 @@ JsonObject JsonObject::GetChild() const
     return {};
 }
 
-int JsonObject::DeleteItemFromObject(const std::string &field)
+int JsonObject::DeleteItemFromObject(const std::string& field)
 {
     (void)field;
     return E_OK;
 }
 
-int JsonObject::AddItemToObject(const std::string &fieldName, const JsonObject &item)
+int JsonObject::AddItemToObject(const std::string& fieldName, const JsonObject& item)
 {
     (void)fieldName;
     (void)item;
     return E_OK;
 }
 
-int JsonObject::AddItemToObject(const std::string &fieldName)
+int JsonObject::AddItemToObject(const std::string& fieldName)
 {
     (void)fieldName;
     return E_OK;
@@ -839,21 +834,21 @@ ValueObject JsonObject::GetItemValue() const
     return {};
 }
 
-void JsonObject::ReplaceItemInObject(const std::string &fieldName, const JsonObject &newItem, int &errCode)
+void JsonObject::ReplaceItemInObject(const std::string& fieldName, const JsonObject& newItem, int& errCode)
 {
     (void)fieldName;
     (void)newItem;
     (void)errCode;
 }
 
-void JsonObject::ReplaceItemInArray(const int &index, const JsonObject &newItem, int &errCode)
+void JsonObject::ReplaceItemInArray(const int& index, const JsonObject& newItem, int& errCode)
 {
     (void)index;
     (void)newItem;
     (void)errCode;
 }
 
-int JsonObject::InsertItemObject(int which, const JsonObject &newItem)
+int JsonObject::InsertItemObject(int which, const JsonObject& newItem)
 {
     (void)which;
     (void)newItem;
@@ -865,13 +860,13 @@ std::string JsonObject::GetItemField() const
     return std::string();
 }
 
-std::string JsonObject::GetItemField(int &errCode) const
+std::string JsonObject::GetItemField(int& errCode) const
 {
     (void)errCode;
     return std::string();
 }
 
-cJSON *GetChild(cJSON *cjson, const std::string &field, bool caseSens)
+cJSON* GetChild(cJSON* cjson, const std::string& field, bool caseSens)
 {
     (void)cjson;
     (void)field;
@@ -879,7 +874,7 @@ cJSON *GetChild(cJSON *cjson, const std::string &field, bool caseSens)
     return nullptr;
 }
 
-cJSON *GetChildPowerMode(cJSON *cjson, const std::string &field, bool caseSens)
+cJSON* GetChildPowerMode(cJSON* cjson, const std::string& field, bool caseSens)
 {
     (void)cjson;
     (void)field;
@@ -887,7 +882,7 @@ cJSON *GetChildPowerMode(cJSON *cjson, const std::string &field, bool caseSens)
     return nullptr;
 }
 
-cJSON *MoveToPath(cJSON *cjson, const JsonFieldPath &jsonPath, bool caseSens)
+cJSON* MoveToPath(cJSON* cjson, const JsonFieldPath& jsonPath, bool caseSens)
 {
     (void)cjson;
     (void)jsonPath;
@@ -895,26 +890,26 @@ cJSON *MoveToPath(cJSON *cjson, const JsonFieldPath &jsonPath, bool caseSens)
     return nullptr;
 }
 
-cJSON *MoveToPathPowerMode(cJSON *cjson, const JsonFieldPath &jsonPath, bool caseSens)
+cJSON* MoveToPathPowerMode(cJSON* cjson, const JsonFieldPath& jsonPath, bool caseSens)
 {
     (void)jsonPath;
     (void)caseSens;
     return nullptr;
 }
 
-bool JsonObject::IsFieldExists(const JsonFieldPath &jsonPath) const
+bool JsonObject::IsFieldExists(const JsonFieldPath& jsonPath) const
 {
     (void)jsonPath;
     return true;
 }
 
-bool JsonObject::IsFieldExistsPowerMode(const JsonFieldPath &jsonPath) const
+bool JsonObject::IsFieldExistsPowerMode(const JsonFieldPath& jsonPath) const
 {
     (void)jsonPath;
     return true;
 }
 
-JsonObject JsonObject::FindItem(const JsonFieldPath &jsonPath, int &errCode) const
+JsonObject JsonObject::FindItem(const JsonFieldPath& jsonPath, int& errCode) const
 {
     (void)jsonPath;
     (void)errCode;
@@ -923,21 +918,21 @@ JsonObject JsonObject::FindItem(const JsonFieldPath &jsonPath, int &errCode) con
 
 // Compared with the non-powerMode mode, the node found by this function is an Array, and target is an object,
 // if the Array contains the same object as the target, it can match this object in this mode.
-JsonObject JsonObject::FindItemPowerMode(const JsonFieldPath &jsonPath, int &errCode) const
+JsonObject JsonObject::FindItemPowerMode(const JsonFieldPath& jsonPath, int& errCode) const
 {
     (void)jsonPath;
     (void)errCode;
     return {};
 }
 
-ValueObject JsonObject::GetObjectByPath(const JsonFieldPath &jsonPath, int &errCode) const
+ValueObject JsonObject::GetObjectByPath(const JsonFieldPath& jsonPath, int& errCode) const
 {
     (void)jsonPath;
     (void)errCode;
     return {};
 }
 
-int JsonObject::DeleteItemDeeplyOnTarget(const JsonFieldPath &path)
+int JsonObject::DeleteItemDeeplyOnTarget(const JsonFieldPath& path)
 {
     (void)path;
     return E_OK;

@@ -107,7 +107,7 @@ bool SwitchSubscriberHandler::OnSubscribeSwitchEvent(std::shared_ptr<SwitchEvent
     DfxHisysevent::OnLidSwitchChanged(switchEvent->GetSwitchValue());
 
     bool handled = false;
-    for (const auto &subscriber : subscribers_) {
+    for (const auto& subscriber : subscribers_) {
         NotifySubscriber(switchEvent, subscriber);
         handled = true;
     }
@@ -121,8 +121,8 @@ void SwitchSubscriberHandler::InsertSubScriber(std::shared_ptr<Subscriber> subs)
     CHKPV(subs);
     for (auto it = subscribers_.begin(); it != subscribers_.end(); ++it) {
         if (subs->sess_ != nullptr && (*it)->id_ == subs->id_ && (*it)->sess_ == subs->sess_) {
-            MMI_HILOGW("Repeat registration id:%{public}d desc:%{public}s",
-                subs->id_, subs->sess_->GetDescript().c_str());
+            MMI_HILOGW(
+                "Repeat registration id:%{public}d desc:%{public}s", subs->id_, subs->sess_->GetDescript().c_str());
             return;
         }
     }
@@ -142,8 +142,8 @@ void SwitchSubscriberHandler::OnSessionDelete(SessionPtr sess)
     }
 }
 
-void SwitchSubscriberHandler::NotifySubscriber(std::shared_ptr<SwitchEvent> switchEvent,
-                                               const std::shared_ptr<Subscriber> &subscriber)
+void SwitchSubscriberHandler::NotifySubscriber(
+    std::shared_ptr<SwitchEvent> switchEvent, const std::shared_ptr<Subscriber>& subscriber)
 {
     CALL_DEBUG_ENTER;
     CHKPV(switchEvent);
@@ -158,8 +158,8 @@ void SwitchSubscriberHandler::NotifySubscriber(std::shared_ptr<SwitchEvent> swit
     }
     int32_t fd = subscriber->sess_->GetFd();
     pkt << fd << subscriber->id_;
-    MMI_HILOGI("Notify subscriber id:%{public}d, switchValue:%{public}d, pid:%{public}d",
-        subscriber->id_, switchEvent->GetSwitchValue(), subscriber->sess_->GetPid());
+    MMI_HILOGI("Notify subscriber id:%{public}d, switchValue:%{public}d, pid:%{public}d", subscriber->id_,
+        switchEvent->GetSwitchValue(), subscriber->sess_->GetPid());
     if (pkt.ChkRWError()) {
         MMI_HILOGE("Packet write dispatch subscriber failed");
         return;
@@ -185,18 +185,18 @@ bool SwitchSubscriberHandler::InitSessionDeleteCallback()
     return true;
 }
 
-void SwitchSubscriberHandler::Dump(int32_t fd, const std::vector<std::string> &args)
+void SwitchSubscriberHandler::Dump(int32_t fd, const std::vector<std::string>& args)
 {
     CALL_DEBUG_ENTER;
     mprintf(fd, "Subscriber information:\t");
     mprintf(fd, "subscribers: count=%d", subscribers_.size());
-    for (const auto &item : subscribers_) {
+    for (const auto& item : subscribers_) {
         std::shared_ptr<Subscriber> subscriber = item;
         CHKPV(subscriber);
         SessionPtr session = item->sess_;
         CHKPV(session);
-        mprintf(fd, "subscriber id:%d | Pid:%d | Uid:%d | Fd:%d\t",
-                subscriber->id_, session->GetPid(), session->GetUid(), session->GetFd());
+        mprintf(fd, "subscriber id:%d | Pid:%d | Uid:%d | Fd:%d\t", subscriber->id_, session->GetPid(),
+            session->GetUid(), session->GetFd());
     }
 }
 } // namespace MMI

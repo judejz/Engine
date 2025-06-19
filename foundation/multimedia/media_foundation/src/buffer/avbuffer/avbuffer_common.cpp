@@ -28,7 +28,7 @@ AVBufferConfig::AVBufferConfig()
     this->surfaceBufferConfig = std::make_unique<BufferRequestConfig>();
 }
 
-AVBufferConfig::AVBufferConfig(const AVBufferConfig &rhs)
+AVBufferConfig::AVBufferConfig(const AVBufferConfig& rhs)
 {
     FALSE_RETURN_W(&rhs != this);
     this->surfaceBufferConfig = std::make_unique<BufferRequestConfig>();
@@ -41,7 +41,7 @@ AVBufferConfig::AVBufferConfig(const AVBufferConfig &rhs)
     this->memoryType = rhs.memoryType;
 }
 
-AVBufferConfig::AVBufferConfig(AVBufferConfig &&rhs) noexcept
+AVBufferConfig::AVBufferConfig(AVBufferConfig&& rhs) noexcept
 {
     this->surfaceBufferConfig = std::move(rhs.surfaceBufferConfig);
     this->size = rhs.size;
@@ -52,7 +52,7 @@ AVBufferConfig::AVBufferConfig(AVBufferConfig &&rhs) noexcept
     this->memoryType = rhs.memoryType;
 }
 
-AVBufferConfig &AVBufferConfig::operator=(const AVBufferConfig &rhs)
+AVBufferConfig& AVBufferConfig::operator=(const AVBufferConfig& rhs)
 {
     if (&rhs == this) {
         return *this;
@@ -67,7 +67,7 @@ AVBufferConfig &AVBufferConfig::operator=(const AVBufferConfig &rhs)
     return *this;
 }
 
-AVBufferConfig &AVBufferConfig::operator=(AVBufferConfig &&rhs) noexcept
+AVBufferConfig& AVBufferConfig::operator=(AVBufferConfig&& rhs) noexcept
 {
     FALSE_RETURN_V(&rhs != this, *this);
     this->surfaceBufferConfig = std::move(rhs.surfaceBufferConfig);
@@ -80,7 +80,7 @@ AVBufferConfig &AVBufferConfig::operator=(AVBufferConfig &&rhs) noexcept
     return *this;
 }
 
-bool AVBufferConfig::operator<=(const struct AVBufferConfig &rhs) const
+bool AVBufferConfig::operator<=(const struct AVBufferConfig& rhs) const
 {
     FALSE_RETURN_V(memoryType == rhs.memoryType, false);
     int32_t configAllocSize = rhs.align ? (rhs.capacity + rhs.align - 1) : rhs.capacity;

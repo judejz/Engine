@@ -47,7 +47,7 @@ namespace MMI {
 namespace {
 constexpr int32_t FINGER_NUM = 2;
 constexpr int32_t MT_TOOL_PALM = 2;
-}
+} // namespace
 
 void EventNormalizeHandler::HandleEvent(libinput_event* event, int64_t frameTime)
 {
@@ -148,11 +148,11 @@ void EventNormalizeHandler::HandleEvent(libinput_event* event, int64_t frameTime
     DfxHisysevent::ReportDispTimes();
 }
 
-bool EventNormalizeHandler::ProcessNullEvent(libinput_event *event, int64_t frameTime)
+bool EventNormalizeHandler::ProcessNullEvent(libinput_event* event, int64_t frameTime)
 {
     std::shared_ptr<PointerEvent> pointerEvent = EventResampleHdr->GetPointerEvent();
-    if ((event == nullptr) && (pointerEvent != nullptr) && MMISceneBoardJudgement::IsSceneBoardEnabled()
-        && MMISceneBoardJudgement::IsResampleEnabled()) {
+    if ((event == nullptr) && (pointerEvent != nullptr) && MMISceneBoardJudgement::IsSceneBoardEnabled() &&
+        MMISceneBoardJudgement::IsResampleEnabled()) {
         int32_t sourceType = pointerEvent->GetSourceType();
         if (sourceType == PointerEvent::SOURCE_TYPE_TOUCHSCREEN) {
             HandleTouchEvent(event, frameTime);
@@ -164,7 +164,7 @@ bool EventNormalizeHandler::ProcessNullEvent(libinput_event *event, int64_t fram
     return false;
 }
 
-int32_t EventNormalizeHandler::OnEventDeviceAdded(libinput_event *event)
+int32_t EventNormalizeHandler::OnEventDeviceAdded(libinput_event* event)
 {
     CHKPR(event, ERROR_NULL_POINTER);
     auto device = libinput_event_get_device(event);
@@ -178,7 +178,7 @@ int32_t EventNormalizeHandler::OnEventDeviceAdded(libinput_event *event)
     return RET_OK;
 }
 
-int32_t EventNormalizeHandler::OnEventDeviceRemoved(libinput_event *event)
+int32_t EventNormalizeHandler::OnEventDeviceRemoved(libinput_event* event)
 {
     CHKPR(event, ERROR_NULL_POINTER);
     auto device = libinput_event_get_device(event);
@@ -220,8 +220,8 @@ void EventNormalizeHandler::HandlePointerEvent(const std::shared_ptr<PointerEven
     CHKPV(pointerEvent);
     if (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_AXIS_END) {
         MMI_HILOGI("MouseEvent Normalization Results, PointerAction:%{public}d,PointerId:%{public}d,"
-            "SourceType:%{public}d,ButtonId:%{public}d,"
-            "VerticalAxisValue:%{public}lf,HorizontalAxisValue:%{public}lf",
+                   "SourceType:%{public}d,ButtonId:%{public}d,"
+                   "VerticalAxisValue:%{public}lf,HorizontalAxisValue:%{public}lf",
             pointerEvent->GetPointerAction(), pointerEvent->GetPointerId(), pointerEvent->GetSourceType(),
             pointerEvent->GetButtonId(), pointerEvent->GetAxisValue(PointerEvent::AXIS_TYPE_SCROLL_VERTICAL),
             pointerEvent->GetAxisValue(PointerEvent::AXIS_TYPE_SCROLL_HORIZONTAL));
@@ -231,8 +231,8 @@ void EventNormalizeHandler::HandlePointerEvent(const std::shared_ptr<PointerEven
             return;
         }
         MMI_HILOGI("MouseEvent Item Normalization Results, DownTime:%{public}" PRId64 ",IsPressed:%{public}d,"
-            "DisplayX:%{public}d,DisplayY:%{public}d,WindowX:%{public}d,WindowY:%{public}d,"
-            "Width:%{public}d,Height:%{public}d,Pressure:%{public}f,Device:%{public}d",
+                   "DisplayX:%{public}d,DisplayY:%{public}d,WindowX:%{public}d,WindowY:%{public}d,"
+                   "Width:%{public}d,Height:%{public}d,Pressure:%{public}f,Device:%{public}d",
             item.GetDownTime(), static_cast<int32_t>(item.IsPressed()), item.GetDisplayX(), item.GetDisplayY(),
             item.GetWindowX(), item.GetWindowY(), item.GetWidth(), item.GetHeight(), item.GetPressure(),
             item.GetDeviceId());
@@ -333,7 +333,7 @@ int32_t EventNormalizeHandler::HandleMouseEvent(libinput_event* event)
     }
 #ifdef OHOS_BUILD_ENABLE_POINTER
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    const auto &keyEvent = KeyEventHdr->GetKeyEvent();
+    const auto& keyEvent = KeyEventHdr->GetKeyEvent();
     CHKPR(keyEvent, ERROR_NULL_POINTER);
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
     if (MouseEventHdr->OnEvent(event) == RET_ERR) {
@@ -512,8 +512,8 @@ int32_t EventNormalizeHandler::HandleTouchEvent(libinput_event* event, int64_t f
             MMI_HILOGD("NULL output event received: %{public}d", status);
             return RET_OK;
         } else {
-            MMI_HILOGD("Output event received: %{public}d %{public}d %{public}d",
-                       outputEvent->GetSourceType(), outputEvent->GetPointerAction(), status);
+            MMI_HILOGD("Output event received: %{public}d %{public}d %{public}d", outputEvent->GetSourceType(),
+                outputEvent->GetPointerAction(), status);
             pointerEvent = outputEvent;
         }
     }
@@ -535,8 +535,7 @@ int32_t EventNormalizeHandler::HandleTouchEvent(libinput_event* event, int64_t f
     return RET_OK;
 }
 
-void EventNormalizeHandler::ResetTouchUpEvent(std::shared_ptr<PointerEvent> pointerEvent,
-    struct libinput_event *event)
+void EventNormalizeHandler::ResetTouchUpEvent(std::shared_ptr<PointerEvent> pointerEvent, struct libinput_event* event)
 {
     CHKPV(pointerEvent);
     CHKPV(event);
@@ -600,7 +599,7 @@ int32_t EventNormalizeHandler::HandleSwitchInputEvent(libinput_event* event)
     }
 #ifdef OHOS_BUILD_ENABLE_SWITCH
     CHKPR(event, ERROR_NULL_POINTER);
-    struct libinput_event_switch *swev = libinput_event_get_switch_event(event);
+    struct libinput_event_switch* swev = libinput_event_get_switch_event(event);
     CHKPR(swev, ERROR_NULL_POINTER);
 
     enum libinput_switch_state state = libinput_event_switch_get_switch_state(swev);
@@ -639,8 +638,7 @@ int32_t EventNormalizeHandler::SetOriginPointerId(std::shared_ptr<PointerEvent> 
     }
     pointerItem.SetOriginPointerId(pointerItem.GetPointerId());
     pointerEvent->UpdatePointerItem(pointerId, pointerItem);
-    MMI_HILOGD("pointerId:%{public}d, originPointerId:%{public}d",
-        pointerId, pointerItem.GetPointerId());
+    MMI_HILOGD("pointerId:%{public}d, originPointerId:%{public}d", pointerId, pointerItem.GetPointerId());
     return RET_OK;
 }
 } // namespace MMI

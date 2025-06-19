@@ -37,7 +37,7 @@ RSNodeMap::RSNodeMap()
     g_instance_valid.store(true);
 }
 
-RSNodeMap::~RSNodeMap()  noexcept
+RSNodeMap::~RSNodeMap() noexcept
 {
     animationFallbackNode_ = nullptr;
     std::unique_lock<std::mutex> lock(mutex_);

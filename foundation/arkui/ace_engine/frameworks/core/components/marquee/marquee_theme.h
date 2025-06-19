@@ -25,7 +25,7 @@
 
 namespace OHOS::Ace {
 namespace {
-    constexpr Dimension MARQUEE_FONT_SIZE = 37.5_px;
+constexpr Dimension MARQUEE_FONT_SIZE = 37.5_px;
 }
 
 /**

@@ -71,22 +71,22 @@ enum OperationCode : int32_t {
 };
 
 std::map<int32_t, std::string> g_OptStrMap = {
-    {RENDERER_CODE_INIT, "call spk init process"},
-    {RENDERER_CODE_START, "call start spk process"},
-    {RENDERER_CODE_PAUSE, "call pause spk process"},
-    {RENDERER_CODE_FLUSH, "call flush spk process"},
-    {RENDERER_CODE_DRAIN, "call drain spk process"},
-    {RENDERER_CODE_STOP, "call stop spk process"},
-    {RENDERER_CODE_RELEASE, "release spk process"},
-    {RENDERER_CODE_WRITE, "write data"},
-    {CAPTURER_CODE_INIT, "call capturer init process"},
-    {CAPTURER_CODE_START, "call start capturer process"},
-    {CAPTURER_CODE_PAUSE, "call pause capturer process"},
-    {CAPTURER_CODE_FLUSH, "call flush capturer process"},
-    {CAPTURER_CODE_STOP, "call stop capturer process"},
-    {CAPTURER_CODE_RELEASE, "call release capturer process"},
-    {CAPTURER_CODE_READ, "read data"},
-    {EXIT_DEMO, "exit interactive run test"},
+    { RENDERER_CODE_INIT, "call spk init process" },
+    { RENDERER_CODE_START, "call start spk process" },
+    { RENDERER_CODE_PAUSE, "call pause spk process" },
+    { RENDERER_CODE_FLUSH, "call flush spk process" },
+    { RENDERER_CODE_DRAIN, "call drain spk process" },
+    { RENDERER_CODE_STOP, "call stop spk process" },
+    { RENDERER_CODE_RELEASE, "release spk process" },
+    { RENDERER_CODE_WRITE, "write data" },
+    { CAPTURER_CODE_INIT, "call capturer init process" },
+    { CAPTURER_CODE_START, "call start capturer process" },
+    { CAPTURER_CODE_PAUSE, "call pause capturer process" },
+    { CAPTURER_CODE_FLUSH, "call flush capturer process" },
+    { CAPTURER_CODE_STOP, "call stop capturer process" },
+    { CAPTURER_CODE_RELEASE, "call release capturer process" },
+    { CAPTURER_CODE_READ, "read data" },
+    { EXIT_DEMO, "exit interactive run test" },
 };
 
 class PaRendererTest : public AudioRendererWriteCallback, public enable_shared_from_this<PaRendererTest> {
@@ -103,13 +103,13 @@ public:
     void WriteDataWorker();
     void OnWriteData(size_t length) override;
     AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat) const;
-    bool OpenSpkFile(const std::string &spkFilePath);
+    bool OpenSpkFile(const std::string& spkFilePath);
     void CloseSpkFile();
 
 private:
     std::unique_ptr<AudioRenderer> audioRenderer_ = nullptr;
     static constexpr long WAV_HEADER_SIZE = 44;
-    FILE *spkWavFile_ = nullptr;
+    FILE* spkWavFile_ = nullptr;
     size_t bytesAlreadyWrite_ = 0;
 
     std::condition_variable enableWriteCv_;
@@ -123,8 +123,8 @@ private:
     RendererMode rendererMode_ = DIRECTLY_WRITE;
 
     std::map<int32_t, std::string> filePathMap_ = {
-        {0, "/data/test.wav"},
-        {1, "/data/test2.wav"},
+        { 0, "/data/test.wav" },
+        { 1, "/data/test2.wav" },
     };
 };
 
@@ -144,7 +144,7 @@ AudioSampleFormat PaRendererTest::GetSampleFormat(int32_t wavSampleFormat) const
     }
 }
 
-bool PaRendererTest::OpenSpkFile(const std::string &spkFilePath)
+bool PaRendererTest::OpenSpkFile(const std::string& spkFilePath)
 {
     if (spkWavFile_ != nullptr) {
         AUDIO_ERR_LOG("Spk file has been opened, spkFilePath %{public}s", spkFilePath.c_str());
@@ -180,7 +180,7 @@ int32_t PaRendererTest::InitRenderer(RendererMode rendererMode, int32_t fileInde
         AUDIO_INFO_LOG("Start OpenSpkFile, fileIndex: %{public}d", fileIndex);
         std::string path = filePathMap_[fileIndex];
         OpenSpkFile(path);
-        
+
         size_t headerSize = sizeof(wav_hdr);
         size_t bytesRead = fread(&wavHeader_, 1, headerSize, spkWavFile_);
         AUDIO_DEBUG_LOG("Init renderer, bytesRead: %{public}zu", bytesRead);
@@ -325,7 +325,7 @@ void PaRendererTest::WriteDataWorker()
             AUDIO_INFO_LOG("enable write state: %{public}d", enableWrite_);
             return enableWrite_;
         });
-        
+
         std::random_device rd;
         std::mt19937 gen(rd());
         std::uniform_int_distribution<> dis(fast_, slow_);
@@ -335,12 +335,12 @@ void PaRendererTest::WriteDataWorker()
         if (audioRenderer_ == nullptr) {
             AUDIO_ERR_LOG("Audiorenderer init failed.");
             enableWrite_ = false;
-            return ;
+            return;
         }
         if (spkWavFile_ == nullptr) {
             AUDIO_ERR_LOG("wavFile is nullptr");
             enableWrite_ = false;
-            return ;
+            return;
         }
         if (feof(spkWavFile_)) {
             fseek(spkWavFile_, WAV_HEADER_SIZE, SEEK_SET);
@@ -351,8 +351,8 @@ void PaRendererTest::WriteDataWorker()
             AUDIO_ERR_LOG("WriteDataWorker: bufferLength_ %{public}zu", bufferLength_);
             fread(buffer.get(), 1, bufferLength_, spkWavFile_);
             bytesAlreadyWrite_ += audioRenderer_->Write(buffer.get(), bufferLength_);
-            AUDIO_INFO_LOG("bytesAlreadyWrite_: %{public}zu, bufferLength_: %{public}zu",
-                bytesAlreadyWrite_, bufferLength_);
+            AUDIO_INFO_LOG(
+                "bytesAlreadyWrite_: %{public}zu, bufferLength_: %{public}zu", bytesAlreadyWrite_, bufferLength_);
         }
     }
 }
@@ -360,10 +360,10 @@ void PaRendererTest::WriteDataWorker()
 void PaRendererTest::OnWriteData(size_t length)
 {
     AUDIO_INFO_LOG("On write data callback, length %{public}zu", length);
-    BufferDesc currentWriteBuffer = { nullptr, 0, 0};
+    BufferDesc currentWriteBuffer = { nullptr, 0, 0 };
     audioRenderer_->GetBufferDesc(currentWriteBuffer);
     if (currentWriteBuffer.buffer == nullptr) {
-        return  ;
+        return;
     }
     if (length > currentWriteBuffer.bufLength) {
         currentWriteBuffer.dataLength = currentWriteBuffer.bufLength;
@@ -373,8 +373,7 @@ void PaRendererTest::OnWriteData(size_t length)
     fread(currentWriteBuffer.buffer, 1, currentWriteBuffer.dataLength, spkWavFile_);
     bytesAlreadyWrite_ += currentWriteBuffer.dataLength;
     audioRenderer_->Enqueue(currentWriteBuffer);
-    AUDIO_INFO_LOG("Callback mode, bytesAlreadyWrite_: %{public}zu, length: %{public}zu",
-        bytesAlreadyWrite_, length);
+    AUDIO_INFO_LOG("Callback mode, bytesAlreadyWrite_: %{public}zu, length: %{public}zu", bytesAlreadyWrite_, length);
 }
 
 class PaCapturerTest : public AudioCapturerReadCallback, public enable_shared_from_this<PaCapturerTest> {
@@ -400,7 +399,7 @@ private:
     bool enableRead_ = false;
     int32_t fast_ = 1; // min sleep time
     int32_t slow_ = 2; // max sleep time
-    FILE *pfd_ = nullptr;
+    FILE* pfd_ = nullptr;
     CapturerMode capturerMode_ = DIRECTLY_READ;
 };
 
@@ -409,7 +408,7 @@ void PaCapturerTest::OnReadData(size_t length)
     AUDIO_INFO_LOG("PaCapturerTest::OnReadData, length: %{public}zu", length);
     BufferDesc bufferDesc = { nullptr, 0, 0 };
     audioCapturer_->GetBufferDesc(bufferDesc);
-    fwrite(reinterpret_cast<void *>(bufferDesc.buffer), 1, bufferDesc.bufLength, pfd_);
+    fwrite(reinterpret_cast<void*>(bufferDesc.buffer), 1, bufferDesc.bufLength, pfd_);
     audioCapturer_->Enqueue(bufferDesc);
 }
 
@@ -539,15 +538,15 @@ void PaCapturerTest::ReadDataWorker()
         std::mt19937 gen(rd());
         std::uniform_int_distribution<> dis(fast_, slow_);
 
-        uint8_t *buffer = reinterpret_cast<uint8_t *>(malloc(ONE_READ_FRAME));
+        uint8_t* buffer = reinterpret_cast<uint8_t*>(malloc(ONE_READ_FRAME));
         memset_s(buffer, ONE_READ_FRAME, 0, ONE_READ_FRAME);
         int32_t currentReadIndex = 0;
         while (currentReadIndex < ONE_READ_FRAME) {
-            int32_t len = audioCapturer_->Read(*(buffer + currentReadIndex),
-                ONE_READ_FRAME - currentReadIndex, isBlocking_);
+            int32_t len =
+                audioCapturer_->Read(*(buffer + currentReadIndex), ONE_READ_FRAME - currentReadIndex, isBlocking_);
             currentReadIndex += len;
         }
-        fwrite(reinterpret_cast<void *>(buffer), 1, ONE_READ_FRAME, pfd_);
+        fwrite(reinterpret_cast<void*>(buffer), 1, ONE_READ_FRAME, pfd_);
     }
 }
 
@@ -588,7 +587,7 @@ void PrintUsage()
     cout << "  105: Stop read." << endl;
     cout << "  106: Release read." << endl;
     cout << "  107: Read data run." << endl;
-    
+
     cout << "  1000: exit demo." << endl;
     cout << " Please input your choice: " << endl;
 }
@@ -803,8 +802,8 @@ int32_t ReadData(std::shared_ptr<PaCapturerTest> capturerTest)
     return 0;
 }
 
-void HandleCapturerCode(OperationCode optCode, std::shared_ptr<PaRendererTest> streamTest,
-    std::shared_ptr<PaCapturerTest> capturerTest)
+void HandleCapturerCode(
+    OperationCode optCode, std::shared_ptr<PaRendererTest> streamTest, std::shared_ptr<PaCapturerTest> capturerTest)
 {
     switch (optCode) {
         case RENDERER_CODE_START:
@@ -888,8 +887,8 @@ void Loop(std::shared_ptr<PaRendererTest> streamTest, std::shared_ptr<PaCapturer
         }
     }
 }
-}
-}
+} // namespace AudioStandard
+} // namespace OHOS
 
 using namespace OHOS::AudioStandard;
 using namespace std;
@@ -898,7 +897,7 @@ int main(int argc, char* argv[])
     cout << "oh pa stream test." << endl;
     std::shared_ptr<PaRendererTest> streamTest = std::make_shared<PaRendererTest>();
     std::shared_ptr<PaCapturerTest> capturerTest = std::make_shared<PaCapturerTest>();
-    
+
     Loop(streamTest, capturerTest);
     streamTest->CloseSpkFile();
     return 0;

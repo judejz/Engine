@@ -38,7 +38,7 @@ std::map<std::string, std::shared_ptr<const AVCodec>> codecMap;
 const size_t BUFFER_QUEUE_SIZE = 6;
 const size_t DEFAULT_ALIGN = 16;
 
-std::set<AVCodecID> supportedCodec = {AV_CODEC_ID_H264};
+std::set<AVCodecID> supportedCodec = { AV_CODEC_ID_H264 };
 
 Status RegisterVideoEncoderPlugins(const std::shared_ptr<Register>& reg)
 {
@@ -92,7 +92,7 @@ void UpdateInCaps(const AVCodec* codec, CodecPluginDef& definition)
             capBuilder.SetVideoPixelFormatList(values);
         }
     } else {
-        capBuilder.SetVideoPixelFormatList({VideoPixelFormat::YUV420P});
+        capBuilder.SetVideoPixelFormatList({ VideoPixelFormat::YUV420P });
     }
     definition.inCaps.push_back(capBuilder.Build());
 }
@@ -127,15 +127,14 @@ namespace Plugin {
 namespace Ffmpeg {
 VideoFfmpegEncoderPlugin::VideoFfmpegEncoderPlugin(std::string name)
     : CodecPlugin(std::move(name)), outBufferQ_("vencPluginQueue", BUFFER_QUEUE_SIZE)
-{
-}
+{}
 
 Status VideoFfmpegEncoderPlugin::Init()
 {
     OSAL::ScopedLock lock(avMutex_);
     auto iter = codecMap.find(pluginName_);
     FALSE_RETURN_V_MSG_E(iter != codecMap.end(), Status::ERROR_UNSUPPORTED_FORMAT,
-                      "cannot find codec with name " PUBLIC_LOG_S, pluginName_.c_str());
+        "cannot find codec with name " PUBLIC_LOG_S, pluginName_.c_str());
     avCodec_ = iter->second;
     cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame* fp) { av_frame_free(&fp); });
     cachedPacket_ = std::make_shared<AVPacket>();
@@ -186,7 +185,7 @@ Status VideoFfmpegEncoderPlugin::GetParameter(Tag tag, ValueType& value)
     return GetVideoEncoderParameters(*avCodecContext_, tag, value);
 }
 
-template <typename T>
+template<typename T>
 void VideoFfmpegEncoderPlugin::FindInParameterMapThenAssignLocked(Tag tag, T& assign)
 {
     auto iter = vencParams_.find(tag);
@@ -222,8 +221,9 @@ void VideoFfmpegEncoderPlugin::InitCodecContext()
     FindInParameterMapThenAssignLocked<std::uint32_t>(Tag::VIDEO_HEIGHT, height_);
     FindInParameterMapThenAssignLocked<uint32_t>(Tag::VIDEO_FRAME_RATE, frameRate_);
     FindInParameterMapThenAssignLocked<Plugin::VideoPixelFormat>(Tag::VIDEO_PIXEL_FORMAT, pixelFormat_);
-    MEDIA_LOG_D("width: " PUBLIC_LOG_U32 ", height: " PUBLIC_LOG_U32 ", pixelFormat: " PUBLIC_LOG_S ", frameRate_: "
-                PUBLIC_LOG_U32, width_, height_, GetVideoPixelFormatNameStr(pixelFormat_), frameRate_);
+    MEDIA_LOG_D("width: " PUBLIC_LOG_U32 ", height: " PUBLIC_LOG_U32 ", pixelFormat: " PUBLIC_LOG_S
+                ", frameRate_: " PUBLIC_LOG_U32,
+        width_, height_, GetVideoPixelFormatNameStr(pixelFormat_), frameRate_);
     ConfigVideoEncoder(*avCodecContext_, vencParams_);
 }
 
@@ -381,8 +381,8 @@ Status VideoFfmpegEncoderPlugin::Flush()
 Status VideoFfmpegEncoderPlugin::QueueInputBuffer(const std::shared_ptr<Buffer>& inputBuffer, int32_t timeoutMs)
 {
     MEDIA_LOG_DD("queue input buffer");
-    FALSE_RETURN_V_MSG_E(!inputBuffer->IsEmpty() || (inputBuffer->flag & BUFFER_FLAG_EOS),
-        Status::ERROR_INVALID_DATA, "encoder does not support fd buffer");
+    FALSE_RETURN_V_MSG_E(!inputBuffer->IsEmpty() || (inputBuffer->flag & BUFFER_FLAG_EOS), Status::ERROR_INVALID_DATA,
+        "encoder does not support fd buffer");
     Status ret;
     {
         OSAL::ScopedLock lock(avMutex_);
@@ -397,13 +397,13 @@ Status VideoFfmpegEncoderPlugin::FillAvFrame(const std::shared_ptr<Buffer>& inpu
     if (inputBuffer->GetMemory() == nullptr) {
         return Status::ERROR_NULL_POINTER;
     }
-    const uint8_t *data = inputBuffer->GetMemory()->GetReadOnlyData();
+    const uint8_t* data = inputBuffer->GetMemory()->GetReadOnlyData();
     auto bufferMeta = inputBuffer->GetBufferMeta();
     FALSE_RETURN_V_MSG_W(bufferMeta != nullptr && bufferMeta->GetType() == BufferMetaType::VIDEO,
         Status::ERROR_INVALID_PARAMETER, "invalid buffer meta");
     std::shared_ptr<VideoBufferMeta> videoMeta = std::reinterpret_pointer_cast<VideoBufferMeta>(bufferMeta);
-    FALSE_RETURN_V_MSG_W(pixelFormat_ == videoMeta->videoPixelFormat, Status::ERROR_INVALID_PARAMETER,
-        "pixel format change");
+    FALSE_RETURN_V_MSG_W(
+        pixelFormat_ == videoMeta->videoPixelFormat, Status::ERROR_INVALID_PARAMETER, "pixel format change");
     cachedFrame_->format = ConvertPixelFormatToFFmpeg(videoMeta->videoPixelFormat);
     cachedFrame_->width = static_cast<int>(videoMeta->width);
     cachedFrame_->height = static_cast<int>(videoMeta->height);
@@ -416,29 +416,28 @@ Status VideoFfmpegEncoderPlugin::FillAvFrame(const std::shared_ptr<Buffer>& inpu
     // AV_PIX_FMT_YUV420P: linesize[0] = linesize[1] * 2, AV_PIX_FMT_NV12: linesize[0] = linesize[1]
     int32_t uvSize = cachedFrame_->linesize[1] * AlignUp(cachedFrame_->height, DEFAULT_ALIGN) / 2; // 2
     if (cachedFrame_->format == AV_PIX_FMT_YUV420P) {
-        cachedFrame_->data[0] = const_cast<uint8_t *>(data);
+        cachedFrame_->data[0] = const_cast<uint8_t*>(data);
         cachedFrame_->data[1] = cachedFrame_->data[0] + ySize;
         cachedFrame_->data[2] = cachedFrame_->data[1] + uvSize; // 2: plane 2
     } else if ((cachedFrame_->format == AV_PIX_FMT_NV12) || (cachedFrame_->format == AV_PIX_FMT_NV21)) {
-        cachedFrame_->data[0] = const_cast<uint8_t *>(data);
+        cachedFrame_->data[0] = const_cast<uint8_t*>(data);
         cachedFrame_->data[1] = cachedFrame_->data[0] + ySize;
     } else {
         MEDIA_LOG_E("Unsupported pixel format: " PUBLIC_LOG_D32, cachedFrame_->format);
         return Status::ERROR_UNSUPPORTED_FORMAT;
     }
-    cachedFrame_->pts = ConvertTimeToFFmpeg(
-        static_cast<uint64_t>(HstTime2Us(inputBuffer->pts)) / avCodecContext_->ticks_per_frame,
-        avCodecContext_->time_base);
-    MEDIA_LOG_D("hst pts: " PUBLIC_LOG_U64 " ns, ffmpeg pts: " PUBLIC_LOG_D64
-                " us, den: " PUBLIC_LOG_D32 ", num: " PUBLIC_LOG_D32,
-                inputBuffer->pts, cachedFrame_->pts, avCodecContext_->time_base.den, avCodecContext_->time_base.num);
+    cachedFrame_->pts =
+        ConvertTimeToFFmpeg(static_cast<uint64_t>(HstTime2Us(inputBuffer->pts)) / avCodecContext_->ticks_per_frame,
+            avCodecContext_->time_base);
+    MEDIA_LOG_D("hst pts: " PUBLIC_LOG_U64 " ns, ffmpeg pts: " PUBLIC_LOG_D64 " us, den: " PUBLIC_LOG_D32
+                ", num: " PUBLIC_LOG_D32,
+        inputBuffer->pts, cachedFrame_->pts, avCodecContext_->time_base.den, avCodecContext_->time_base.num);
     return Status::OK;
 }
 
 Status VideoFfmpegEncoderPlugin::SendBufferLocked(const std::shared_ptr<Buffer>& inputBuffer)
 {
-    FALSE_RETURN_V_MSG_E(state_ == State::RUNNING,
-        Status::ERROR_WRONG_STATE, "queue input buffer in wrong state");
+    FALSE_RETURN_V_MSG_E(state_ == State::RUNNING, Status::ERROR_WRONG_STATE, "queue input buffer in wrong state");
     bool isEos = false;
     if (inputBuffer == nullptr || (inputBuffer->flag & BUFFER_FLAG_EOS) != 0) {
         isEos = true;
@@ -446,7 +445,7 @@ Status VideoFfmpegEncoderPlugin::SendBufferLocked(const std::shared_ptr<Buffer>&
         auto res = FillAvFrame(inputBuffer);
         FALSE_RETURN_V(res == Status::OK, res);
     }
-    AVFrame *frame = nullptr;
+    AVFrame* frame = nullptr;
     if (!isEos) {
         frame = cachedFrame_.get();
     }
@@ -463,38 +462,35 @@ Status VideoFfmpegEncoderPlugin::SendBufferLocked(const std::shared_ptr<Buffer>&
 
 Status VideoFfmpegEncoderPlugin::FillFrameBuffer(const std::shared_ptr<Buffer>& packetBuffer)
 {
-    FALSE_RETURN_V_MSG_E(cachedPacket_->data != nullptr, Status::ERROR_UNKNOWN,
-                         "avcodec_receive_packet() packet data is empty");
+    FALSE_RETURN_V_MSG_E(
+        cachedPacket_->data != nullptr, Status::ERROR_UNKNOWN, "avcodec_receive_packet() packet data is empty");
     auto frameBufferMem = packetBuffer->GetMemory();
     if (frameBufferMem == nullptr) {
         return Status::ERROR_NULL_POINTER;
     }
-    FALSE_RETURN_V_MSG_E(frameBufferMem->Write(cachedPacket_->data, cachedPacket_->size, 0) ==
-                         static_cast<size_t>(cachedPacket_->size), Status::ERROR_UNKNOWN,
-                         "copy packet data to buffer fail");
+    FALSE_RETURN_V_MSG_E(
+        frameBufferMem->Write(cachedPacket_->data, cachedPacket_->size, 0) == static_cast<size_t>(cachedPacket_->size),
+        Status::ERROR_UNKNOWN, "copy packet data to buffer fail");
     if (static_cast<uint32_t>(cachedPacket_->flags) & AV_PKT_FLAG_KEY) {
         MEDIA_LOG_D("It is key frame");
         packetBuffer->flag |= BUFFER_FLAG_KEY_FRAME;
     }
-    packetBuffer->pts =
-            static_cast<int64_t>(ConvertTimeFromFFmpeg(cachedPacket_->pts, avCodecContext_->time_base));
-    packetBuffer->dts =
-            static_cast<int64_t>(ConvertTimeFromFFmpeg(cachedPacket_->dts, avCodecContext_->time_base));
+    packetBuffer->pts = static_cast<int64_t>(ConvertTimeFromFFmpeg(cachedPacket_->pts, avCodecContext_->time_base));
+    packetBuffer->dts = static_cast<int64_t>(ConvertTimeFromFFmpeg(cachedPacket_->dts, avCodecContext_->time_base));
 #ifdef DUMP_RAW_DATA
     if (dumpFd_) {
-        std::fwrite(reinterpret_cast<const char *>(cachedPacket_->data), 1, cachedPacket_->size, dumpFd_);
+        std::fwrite(reinterpret_cast<const char*>(cachedPacket_->data), 1, cachedPacket_->size, dumpFd_);
     }
 #endif
     MEDIA_LOG_D("receive one pkt, hst pts: " PUBLIC_LOG_U64 " ns, ffmpeg pts: " PUBLIC_LOG_D64
                 " us, duration: " PUBLIC_LOG_D64 ", pos: " PUBLIC_LOG_D64,
-                packetBuffer->pts, cachedPacket_->pts, cachedPacket_->duration, cachedPacket_->pos);
+        packetBuffer->pts, cachedPacket_->pts, cachedPacket_->duration, cachedPacket_->pos);
     return Status::OK;
 }
 
 Status VideoFfmpegEncoderPlugin::ReceiveBufferLocked(const std::shared_ptr<Buffer>& packetBuffer)
 {
-    FALSE_RETURN_V_MSG_E(state_ == State::RUNNING, Status::ERROR_WRONG_STATE,
-        "encode task in wrong state");
+    FALSE_RETURN_V_MSG_E(state_ == State::RUNNING, Status::ERROR_WRONG_STATE, "encode task in wrong state");
     Status status;
     auto ret = avcodec_receive_packet(avCodecContext_.get(), cachedPacket_.get());
     if (ret >= 0) {
@@ -520,7 +516,7 @@ void VideoFfmpegEncoderPlugin::ReceiveBuffer()
 {
     std::shared_ptr<Buffer> packetBuffer = outBufferQ_.Pop();
     FALSE_RETURN_MSG(packetBuffer != nullptr && !packetBuffer->IsEmpty() &&
-        packetBuffer->GetBufferMeta()->GetType() == BufferMetaType::VIDEO,
+                         packetBuffer->GetBufferMeta()->GetType() == BufferMetaType::VIDEO,
         "cannot fetch valid buffer to output");
     Status status;
     {

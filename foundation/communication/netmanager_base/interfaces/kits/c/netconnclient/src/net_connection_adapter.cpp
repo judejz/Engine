@@ -1,16 +1,16 @@
 /*
-* Copyright (c) 2023-2024 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*    http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
+ * Copyright (c) 2023-2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  */
 
 #include <map>
@@ -28,44 +28,35 @@ using ReverseBearTypeMap = std::map<NetConn_NetBearerType, NetBearType>;
 using NetCapMap = std::map<NetCap, NetConn_NetCap>;
 using ReverseNetCapMap = std::map<NetConn_NetCap, NetCap>;
 
-static BearTypeMap bearTypeMap = {{BEARER_CELLULAR, NETCONN_BEARER_CELLULAR},
-                                  {BEARER_WIFI, NETCONN_BEARER_WIFI},
-                                  {BEARER_BLUETOOTH, NETCONN_BEARER_BLUETOOTH},
-                                  {BEARER_ETHERNET, NETCONN_BEARER_ETHERNET},
-                                  {BEARER_VPN, NETCONN_BEARER_VPN}};
+static BearTypeMap bearTypeMap = { { BEARER_CELLULAR, NETCONN_BEARER_CELLULAR }, { BEARER_WIFI, NETCONN_BEARER_WIFI },
+    { BEARER_BLUETOOTH, NETCONN_BEARER_BLUETOOTH }, { BEARER_ETHERNET, NETCONN_BEARER_ETHERNET },
+    { BEARER_VPN, NETCONN_BEARER_VPN } };
 
-static ReverseBearTypeMap reverseBearTypeMap = {{NETCONN_BEARER_CELLULAR, BEARER_CELLULAR},
-                                                {NETCONN_BEARER_WIFI, BEARER_WIFI},
-                                                {NETCONN_BEARER_BLUETOOTH, BEARER_BLUETOOTH},
-                                                {NETCONN_BEARER_ETHERNET, BEARER_ETHERNET},
-                                                {NETCONN_BEARER_VPN, BEARER_VPN}};
+static ReverseBearTypeMap reverseBearTypeMap = { { NETCONN_BEARER_CELLULAR, BEARER_CELLULAR },
+    { NETCONN_BEARER_WIFI, BEARER_WIFI }, { NETCONN_BEARER_BLUETOOTH, BEARER_BLUETOOTH },
+    { NETCONN_BEARER_ETHERNET, BEARER_ETHERNET }, { NETCONN_BEARER_VPN, BEARER_VPN } };
 
-static NetCapMap netCapMap = {{NET_CAPABILITY_MMS, NETCONN_NET_CAPABILITY_MMS},
-                              {NET_CAPABILITY_SUPL, NETCONN_NET_CAPABILITY_SUPL},
-                              {NET_CAPABILITY_DUN, NETCONN_NET_CAPABILITY_DUN},
-                              {NET_CAPABILITY_IA, NETCONN_NET_CAPABILITY_IA},
-                              {NET_CAPABILITY_XCAP, NETCONN_NET_CAPABILITY_XCAP},
-                              {NET_CAPABILITY_NOT_METERED, NETCONN_NET_CAPABILITY_NOT_METERED},
-                              {NET_CAPABILITY_INTERNET, NETCONN_NET_CAPABILITY_INTERNET},
-                              {NET_CAPABILITY_NOT_VPN, NETCONN_NET_CAPABILITY_NOT_VPN},
-                              {NET_CAPABILITY_VALIDATED, NETCONN_NET_CAPABILITY_VALIDATED},
-                              {NET_CAPABILITY_PORTAL, NETCONN_NET_CAPABILITY_PORTAL},
-                              {NET_CAPABILITY_CHECKING_CONNECTIVITY, NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY}};
+static NetCapMap netCapMap = { { NET_CAPABILITY_MMS, NETCONN_NET_CAPABILITY_MMS },
+    { NET_CAPABILITY_SUPL, NETCONN_NET_CAPABILITY_SUPL }, { NET_CAPABILITY_DUN, NETCONN_NET_CAPABILITY_DUN },
+    { NET_CAPABILITY_IA, NETCONN_NET_CAPABILITY_IA }, { NET_CAPABILITY_XCAP, NETCONN_NET_CAPABILITY_XCAP },
+    { NET_CAPABILITY_NOT_METERED, NETCONN_NET_CAPABILITY_NOT_METERED },
+    { NET_CAPABILITY_INTERNET, NETCONN_NET_CAPABILITY_INTERNET },
+    { NET_CAPABILITY_NOT_VPN, NETCONN_NET_CAPABILITY_NOT_VPN },
+    { NET_CAPABILITY_VALIDATED, NETCONN_NET_CAPABILITY_VALIDATED },
+    { NET_CAPABILITY_PORTAL, NETCONN_NET_CAPABILITY_PORTAL },
+    { NET_CAPABILITY_CHECKING_CONNECTIVITY, NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY } };
 
-static ReverseNetCapMap reverseNetCapMap = {
-    {NETCONN_NET_CAPABILITY_MMS, NET_CAPABILITY_MMS},
-    {NETCONN_NET_CAPABILITY_SUPL, NET_CAPABILITY_SUPL},
-    {NETCONN_NET_CAPABILITY_DUN, NET_CAPABILITY_DUN},
-    {NETCONN_NET_CAPABILITY_IA, NET_CAPABILITY_IA},
-    {NETCONN_NET_CAPABILITY_XCAP, NET_CAPABILITY_XCAP},
-    {NETCONN_NET_CAPABILITY_NOT_METERED, NET_CAPABILITY_NOT_METERED},
-    {NETCONN_NET_CAPABILITY_INTERNET, NET_CAPABILITY_INTERNET},
-    {NETCONN_NET_CAPABILITY_NOT_VPN, NET_CAPABILITY_NOT_VPN},
-    {NETCONN_NET_CAPABILITY_VALIDATED, NET_CAPABILITY_VALIDATED},
-    {NETCONN_NET_CAPABILITY_PORTAL, NET_CAPABILITY_PORTAL},
-    {NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY, NET_CAPABILITY_CHECKING_CONNECTIVITY}};
+static ReverseNetCapMap reverseNetCapMap = { { NETCONN_NET_CAPABILITY_MMS, NET_CAPABILITY_MMS },
+    { NETCONN_NET_CAPABILITY_SUPL, NET_CAPABILITY_SUPL }, { NETCONN_NET_CAPABILITY_DUN, NET_CAPABILITY_DUN },
+    { NETCONN_NET_CAPABILITY_IA, NET_CAPABILITY_IA }, { NETCONN_NET_CAPABILITY_XCAP, NET_CAPABILITY_XCAP },
+    { NETCONN_NET_CAPABILITY_NOT_METERED, NET_CAPABILITY_NOT_METERED },
+    { NETCONN_NET_CAPABILITY_INTERNET, NET_CAPABILITY_INTERNET },
+    { NETCONN_NET_CAPABILITY_NOT_VPN, NET_CAPABILITY_NOT_VPN },
+    { NETCONN_NET_CAPABILITY_VALIDATED, NET_CAPABILITY_VALIDATED },
+    { NETCONN_NET_CAPABILITY_PORTAL, NET_CAPABILITY_PORTAL },
+    { NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY, NET_CAPABILITY_CHECKING_CONNECTIVITY } };
 
-static int32_t Conv2Ch(const std::string s, char *ch)
+static int32_t Conv2Ch(const std::string s, char* ch)
 {
     if (s.length() > NETCONN_MAX_STR_LEN - 1) {
         NETMGR_LOG_E("string out of memory");
@@ -78,7 +69,7 @@ static int32_t Conv2Ch(const std::string s, char *ch)
     return NETMANAGER_SUCCESS;
 }
 
-static int32_t Conv2INetAddr(const INetAddr &netAddrObj, NetConn_NetAddr *netAddr)
+static int32_t Conv2INetAddr(const INetAddr& netAddrObj, NetConn_NetAddr* netAddr)
 {
     netAddr->family = netAddrObj.family_;
     netAddr->prefixlen = netAddrObj.prefixlen_;
@@ -91,10 +82,10 @@ static int32_t Conv2INetAddr(const INetAddr &netAddrObj, NetConn_NetAddr *netAdd
     return NETMANAGER_SUCCESS;
 }
 
-int32_t Conv2NetHandleList(const std::list<sptr<NetHandle>> &netHandleObjList, NetConn_NetHandleList *netHandleList)
+int32_t Conv2NetHandleList(const std::list<sptr<NetHandle>>& netHandleObjList, NetConn_NetHandleList* netHandleList)
 {
     int32_t i = 0;
-    for (const auto &netHandleObj : netHandleObjList) {
+    for (const auto& netHandleObj : netHandleObjList) {
         if (i > NETCONN_MAX_NET_SIZE - 1) {
             NETMGR_LOG_E("netHandleList out of memory");
             return NETMANAGER_ERR_INTERNAL;
@@ -105,19 +96,19 @@ int32_t Conv2NetHandleList(const std::list<sptr<NetHandle>> &netHandleObjList, N
     return NETMANAGER_SUCCESS;
 }
 
-int32_t Conv2NetHandle(NetHandle &netHandleObj, NetConn_NetHandle *netHandle)
+int32_t Conv2NetHandle(NetHandle& netHandleObj, NetConn_NetHandle* netHandle)
 {
     netHandle->netId = netHandleObj.GetNetId();
     return NETMANAGER_SUCCESS;
 }
 
-int32_t Conv2NetHandleObj(NetConn_NetHandle *netHandle, NetHandle &netHandleObj)
+int32_t Conv2NetHandleObj(NetConn_NetHandle* netHandle, NetHandle& netHandleObj)
 {
     netHandleObj.SetNetId(netHandle->netId);
     return NETMANAGER_SUCCESS;
 }
 
-int32_t Conv2HttpProxy(const HttpProxy &httpProxyObj, NetConn_HttpProxy *httpProxy)
+int32_t Conv2HttpProxy(const HttpProxy& httpProxyObj, NetConn_HttpProxy* httpProxy)
 {
     int32_t ret = Conv2Ch(httpProxyObj.GetHost(), httpProxy->host);
     if (ret != NETMANAGER_SUCCESS) {
@@ -126,7 +117,7 @@ int32_t Conv2HttpProxy(const HttpProxy &httpProxyObj, NetConn_HttpProxy *httpPro
     httpProxy->port = httpProxyObj.GetPort();
 
     int32_t i = 0;
-    for (const auto &exclusion : httpProxyObj.GetExclusionList()) {
+    for (const auto& exclusion : httpProxyObj.GetExclusionList()) {
         if (i > NETCONN_MAX_EXCLUSION_SIZE - 1) {
             NETMGR_LOG_E("exclusionList out of memory");
             return NETMANAGER_ERR_INTERNAL;
@@ -142,7 +133,7 @@ int32_t Conv2HttpProxy(const HttpProxy &httpProxyObj, NetConn_HttpProxy *httpPro
     return NETMANAGER_SUCCESS;
 }
 
-void ConvertNetConn2HttpProxy(const NetConn_HttpProxy &netConn, HttpProxy &httpProxyObj)
+void ConvertNetConn2HttpProxy(const NetConn_HttpProxy& netConn, HttpProxy& httpProxyObj)
 {
     httpProxyObj.SetHost(std::string(netConn.host));
     httpProxyObj.SetPort(netConn.port);
@@ -153,7 +144,7 @@ void ConvertNetConn2HttpProxy(const NetConn_HttpProxy &netConn, HttpProxy &httpP
     httpProxyObj.SetExclusionList(exclusionList);
 }
 
-int32_t Conv2NetLinkInfo(NetLinkInfo &infoObj, NetConn_ConnectionProperties *prop)
+int32_t Conv2NetLinkInfo(NetLinkInfo& infoObj, NetConn_ConnectionProperties* prop)
 {
     int32_t ret = Conv2Ch(infoObj.ifaceName_, prop->ifaceName);
     if (ret != NETMANAGER_SUCCESS) {
@@ -169,7 +160,7 @@ int32_t Conv2NetLinkInfo(NetLinkInfo &infoObj, NetConn_ConnectionProperties *pro
     }
 
     int32_t i = 0;
-    for (const auto &netAddr : infoObj.netAddrList_) {
+    for (const auto& netAddr : infoObj.netAddrList_) {
         if (i > NETCONN_MAX_ADDR_SIZE - 1) {
             NETMGR_LOG_E("netAddrList out of memory");
             return NETMANAGER_ERR_INTERNAL;
@@ -182,7 +173,7 @@ int32_t Conv2NetLinkInfo(NetLinkInfo &infoObj, NetConn_ConnectionProperties *pro
     prop->netAddrListSize = static_cast<int32_t>(infoObj.netAddrList_.size());
 
     i = 0;
-    for (const auto &dns : infoObj.dnsList_) {
+    for (const auto& dns : infoObj.dnsList_) {
         if (i > NETCONN_MAX_ADDR_SIZE - 1) {
             NETMGR_LOG_E("dnsList out of memory");
             return NETMANAGER_ERR_INTERNAL;
@@ -202,13 +193,13 @@ int32_t Conv2NetLinkInfo(NetLinkInfo &infoObj, NetConn_ConnectionProperties *pro
     return NETMANAGER_SUCCESS;
 }
 
-int32_t Conv2NetAllCapabilities(NetAllCapabilities &netAllCapsObj, NetConn_NetCapabilities *netAllCaps)
+int32_t Conv2NetAllCapabilities(NetAllCapabilities& netAllCapsObj, NetConn_NetCapabilities* netAllCaps)
 {
     netAllCaps->linkUpBandwidthKbps = netAllCapsObj.linkUpBandwidthKbps_;
     netAllCaps->linkDownBandwidthKbps = netAllCapsObj.linkDownBandwidthKbps_;
 
     int32_t i = 0;
-    for (const auto &netCap : netAllCapsObj.netCaps_) {
+    for (const auto& netCap : netAllCapsObj.netCaps_) {
         if (i > NETCONN_MAX_CAP_SIZE - 1) {
             NETMGR_LOG_E("netCapsList out of memory");
             return NETMANAGER_ERR_INTERNAL;
@@ -224,7 +215,7 @@ int32_t Conv2NetAllCapabilities(NetAllCapabilities &netAllCapsObj, NetConn_NetCa
     netAllCaps->netCapsSize = static_cast<int32_t>(netAllCapsObj.netCaps_.size());
 
     i = 0;
-    for (const auto &bearType : netAllCapsObj.bearerTypes_) {
+    for (const auto& bearType : netAllCapsObj.bearerTypes_) {
         if (i > NETCONN_MAX_BEARER_TYPE_SIZE - 1) {
             NETMGR_LOG_E("bearerTypes out of memory");
             return NETMANAGER_ERR_INTERNAL;
@@ -242,7 +233,7 @@ int32_t Conv2NetAllCapabilities(NetAllCapabilities &netAllCapsObj, NetConn_NetCa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t ConvFromNetAllCapabilities(NetAllCapabilities &netAllCapsObj, NetConn_NetCapabilities *netAllCaps)
+int32_t ConvFromNetAllCapabilities(NetAllCapabilities& netAllCapsObj, NetConn_NetCapabilities* netAllCaps)
 {
     netAllCapsObj.linkUpBandwidthKbps_ = netAllCaps->linkUpBandwidthKbps;
     netAllCapsObj.linkDownBandwidthKbps_ = netAllCaps->linkDownBandwidthKbps;
@@ -280,7 +271,7 @@ int32_t ConvFromNetAllCapabilities(NetAllCapabilities &netAllCapsObj, NetConn_Ne
     return NETMANAGER_SUCCESS;
 }
 
-NetConnCallbackStubAdapter::NetConnCallbackStubAdapter(NetConn_NetConnCallback *callback)
+NetConnCallbackStubAdapter::NetConnCallbackStubAdapter(NetConn_NetConnCallback* callback)
 {
     this->callback_.onNetworkAvailable = callback->onNetworkAvailable;
     this->callback_.onNetCapabilitiesChange = callback->onNetCapabilitiesChange;
@@ -290,7 +281,7 @@ NetConnCallbackStubAdapter::NetConnCallbackStubAdapter(NetConn_NetConnCallback *
     this->callback_.onNetBlockStatusChange = callback->onNetBlockStatusChange;
 }
 
-int32_t NetConnCallbackStubAdapter::NetAvailable(sptr<NetHandle> &netHandle)
+int32_t NetConnCallbackStubAdapter::NetAvailable(sptr<NetHandle>& netHandle)
 {
     if (this->callback_.onNetworkAvailable == nullptr || netHandle == nullptr) {
         return NETMANAGER_SUCCESS;
@@ -305,8 +296,8 @@ int32_t NetConnCallbackStubAdapter::NetAvailable(sptr<NetHandle> &netHandle)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStubAdapter::NetCapabilitiesChange(sptr<NetHandle> &netHandle,
-                                                          const sptr<NetAllCapabilities> &netAllCap)
+int32_t NetConnCallbackStubAdapter::NetCapabilitiesChange(
+    sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap)
 {
     if (this->callback_.onNetCapabilitiesChange == nullptr || netHandle == nullptr || netAllCap == nullptr) {
         return NETMANAGER_SUCCESS;
@@ -326,8 +317,8 @@ int32_t NetConnCallbackStubAdapter::NetCapabilitiesChange(sptr<NetHandle> &netHa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStubAdapter::NetConnectionPropertiesChange(sptr<NetHandle> &netHandle,
-                                                                  const sptr<NetLinkInfo> &info)
+int32_t NetConnCallbackStubAdapter::NetConnectionPropertiesChange(
+    sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info)
 {
     if (this->callback_.onConnetionProperties == nullptr || netHandle == nullptr || info == nullptr) {
         return NETMANAGER_SUCCESS;
@@ -347,7 +338,7 @@ int32_t NetConnCallbackStubAdapter::NetConnectionPropertiesChange(sptr<NetHandle
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStubAdapter::NetLost(sptr<NetHandle> &netHandle)
+int32_t NetConnCallbackStubAdapter::NetLost(sptr<NetHandle>& netHandle)
 {
     if (this->callback_.onNetLost == nullptr || netHandle == nullptr) {
         return NETMANAGER_SUCCESS;
@@ -371,7 +362,7 @@ int32_t NetConnCallbackStubAdapter::NetUnavailable()
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStubAdapter::NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked)
+int32_t NetConnCallbackStubAdapter::NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked)
 {
     if (this->callback_.onNetBlockStatusChange == nullptr || netHandle == nullptr) {
         return NETMANAGER_SUCCESS;
@@ -385,15 +376,14 @@ int32_t NetConnCallbackStubAdapter::NetBlockStatusChange(sptr<NetHandle> &netHan
     return NETMANAGER_SUCCESS;
 }
 
-NetConnCallbackManager &NetConnCallbackManager::GetInstance()
+NetConnCallbackManager& NetConnCallbackManager::GetInstance()
 {
     static NetConnCallbackManager instance;
     return instance;
 }
 
-int32_t NetConnCallbackManager::RegisterNetConnCallback(NetConn_NetSpecifier *specifier,
-                                                        NetConn_NetConnCallback *netConnCallback,
-                                                        const uint32_t &timeout, uint32_t *callbackId)
+int32_t NetConnCallbackManager::RegisterNetConnCallback(NetConn_NetSpecifier* specifier,
+    NetConn_NetConnCallback* netConnCallback, const uint32_t& timeout, uint32_t* callbackId)
 {
     sptr<NetConnCallbackStubAdapter> callback = sptr<NetConnCallbackStubAdapter>::MakeSptr(netConnCallback);
     sptr<NetSpecifier> specifierInner = new NetSpecifier;

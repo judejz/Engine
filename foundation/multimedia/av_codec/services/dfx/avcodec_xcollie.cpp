@@ -26,46 +26,45 @@
 #endif
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecXCollie"};
-    constexpr uint32_t DUMP_XCOLLIE_INDEX = 0x01000000;
-    constexpr uint8_t DUMP_OFFSET_16 = 16;
-    constexpr uint64_t COLLIE_INVALID_INDEX = 0;
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecXCollie" };
+constexpr uint32_t DUMP_XCOLLIE_INDEX = 0x01000000;
+constexpr uint8_t DUMP_OFFSET_16 = 16;
+constexpr uint64_t COLLIE_INVALID_INDEX = 0;
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
-AVCodecXCollie &AVCodecXCollie::GetInstance()
+AVCodecXCollie& AVCodecXCollie::GetInstance()
 {
     static AVCodecXCollie instance;
     return instance;
 }
 
-void AVCodecXCollie::ServiceTimerCallback(void *data)
+void AVCodecXCollie::ServiceTimerCallback(void* data)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     threadDeadlockCount_++;
-    std::string name = data != nullptr ? (char *)data : "";
+    std::string name = data != nullptr ? (char*)data : "";
 
     AVCODEC_LOGE("Service task %{public}s timeout", name.c_str());
-    FaultEventWrite(FaultType::FAULT_TYPE_FREEZE, std::string("Service task ") +
-        name + std::string(" timeout"), "Service");
-        
+    FaultEventWrite(
+        FaultType::FAULT_TYPE_FREEZE, std::string("Service task ") + name + std::string(" timeout"), "Service");
+
     static constexpr uint32_t threshold = 1; // >= 1 Restart service
     if (threadDeadlockCount_ >= threshold) {
-        FaultEventWrite(FaultType::FAULT_TYPE_FREEZE,
-            "Process timeout, AVCodec service process exit.", "Service");
+        FaultEventWrite(FaultType::FAULT_TYPE_FREEZE, "Process timeout, AVCodec service process exit.", "Service");
         AVCODEC_LOGF("Process timeout, AVCodec service process exit.");
         _exit(-1);
     }
 }
 
-void AVCodecXCollie::ClientTimerCallback(void *data)
+void AVCodecXCollie::ClientTimerCallback(void* data)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    std::string name = data != nullptr ? (char *)data : "";
+    std::string name = data != nullptr ? (char*)data : "";
     AVCODEC_LOGE("Client task %{public}s timeout", name.c_str());
-    FaultEventWrite(FaultType::FAULT_TYPE_FREEZE, std::string("Client task ") +
-        name + std::string(" timeout"), "Client");
+    FaultEventWrite(
+        FaultType::FAULT_TYPE_FREEZE, std::string("Client task ") + name + std::string(" timeout"), "Client");
 }
 
 int32_t AVCodecXCollie::Dump(int32_t fd)
@@ -73,12 +72,12 @@ int32_t AVCodecXCollie::Dump(int32_t fd)
     if (dfxDumper_.empty()) {
         return AVCS_ERR_OK;
     }
-    
+
     std::lock_guard<std::mutex> lock(mutex_);
     std::string dumpString = "[AVCodec_XCollie]\n";
     AVCodecDumpControler dumpControler;
     uint32_t dumperIndex = 1;
-    for (const auto &iter : dfxDumper_) {
+    for (const auto& iter : dfxDumper_) {
         dumpControler.AddInfo(DUMP_XCOLLIE_INDEX + (dumperIndex << DUMP_OFFSET_16), "Timer_Name", iter.second.second);
         dumperIndex++;
     }
@@ -90,27 +89,26 @@ int32_t AVCodecXCollie::Dump(int32_t fd)
     return AVCS_ERR_OK;
 }
 
-
-uint64_t AVCodecXCollie::SetTimer(const std::string &name, bool isService, bool recovery, uint32_t timeout)
+uint64_t AVCodecXCollie::SetTimer(const std::string& name, bool isService, bool recovery, uint32_t timeout)
 {
 #ifdef HICOLLIE_ENABLE
     std::lock_guard<std::mutex> lock(mutex_);
-    
-    std::function<void (void *)> func;
+
+    std::function<void(void*)> func;
     if (isService) {
-        func = [this](void *data) { this->ServiceTimerCallback(data); };
+        func = [this](void* data) { this->ServiceTimerCallback(data); };
     } else {
-        func = [this](void *data) { this->ClientTimerCallback(data); };
+        func = [this](void* data) { this->ClientTimerCallback(data); };
     }
-    
+
     unsigned int flag = HiviewDFX::XCOLLIE_FLAG_LOG | HiviewDFX::XCOLLIE_FLAG_NOOP;
     if (recovery) {
         flag |= HiviewDFX::XCOLLIE_FLAG_RECOVERY;
     }
     uint64_t tempIndex = dumperIndex_++;
     dfxDumper_.emplace(tempIndex, std::pair<int32_t, std::string>(HiviewDFX::INVALID_ID, name));
-    int32_t id = HiviewDFX::XCollie::GetInstance().SetTimer(name,
-        timeout, func, (void *)dfxDumper_[tempIndex].second.c_str(), flag);
+    int32_t id = HiviewDFX::XCollie::GetInstance().SetTimer(
+        name, timeout, func, (void*)dfxDumper_[tempIndex].second.c_str(), flag);
     if (id == HiviewDFX::INVALID_ID) {
         auto it = dfxDumper_.find(tempIndex);
         if (it != dfxDumper_.end()) {

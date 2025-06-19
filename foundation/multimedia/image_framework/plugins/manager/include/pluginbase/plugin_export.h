@@ -27,16 +27,16 @@ extern "C" {
 
 NATIVEEXPORT bool PluginExternalStart();
 NATIVEEXPORT void PluginExternalStop();
-NATIVEEXPORT OHOS::MultimediaPlugin::PluginClassBase *PluginExternalCreate(const std::string &className);
+NATIVEEXPORT OHOS::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const std::string& className);
 
 // function pointer for plugin interface "PluginExternalStart"
-typedef decltype(PluginExternalStart) *PluginStartFunc;
+typedef decltype(PluginExternalStart)* PluginStartFunc;
 
 // function pointer for plugin interface "PluginExternalStop"
-typedef decltype(PluginExternalStop) *PluginStopFunc;
+typedef decltype(PluginExternalStop)* PluginStopFunc;
 
 // function pointer for plugin interface "PluginExternalCreate"
-typedef decltype(PluginExternalCreate) *PluginCreateFunc;
+typedef decltype(PluginExternalCreate)* PluginCreateFunc;
 
 #ifdef __cplusplus
 }

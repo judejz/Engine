@@ -26,7 +26,7 @@ namespace Media {
 class IStandardScreenCaptureMonitorService : public IRemoteBroker {
 public:
     virtual ~IStandardScreenCaptureMonitorService() = default;
-    virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t SetListenerObject(const sptr<IRemoteObject>& object) = 0;
     virtual int32_t CloseListenerObject() = 0;
     virtual int32_t IsScreenCaptureWorking() = 0;
     virtual int32_t DestroyStub() = 0;

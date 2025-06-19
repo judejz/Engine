@@ -27,17 +27,17 @@ namespace Media {
 class IStandardRecorderService : public IRemoteBroker {
 public:
     virtual ~IStandardRecorderService() = default;
-    virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
-    virtual int32_t SetVideoSource(VideoSourceType source, int32_t &sourceId) = 0;
+    virtual int32_t SetListenerObject(const sptr<IRemoteObject>& object) = 0;
+    virtual int32_t SetVideoSource(VideoSourceType source, int32_t& sourceId) = 0;
     virtual int32_t SetVideoEncoder(int32_t sourceId, VideoCodecFormat encoder) = 0;
     virtual int32_t SetVideoSize(int32_t sourceId, int32_t width, int32_t height) = 0;
     virtual int32_t SetVideoFrameRate(int32_t sourceId, int32_t frameRate) = 0;
     virtual int32_t SetVideoEncodingBitRate(int32_t sourceId, int32_t rate) = 0;
     virtual int32_t SetMetaConfigs(int32_t sourceId) = 0;
-    virtual int32_t SetMetaSource(MetaSourceType source, int32_t &sourceId) = 0;
-    virtual int32_t SetMetaMimeType(int32_t sourceId, const std::string_view &type) = 0;
-    virtual int32_t SetMetaTimedKey(int32_t sourceId, const std::string_view &timedKey) = 0;
-    virtual int32_t SetMetaSourceTrackMime(int32_t sourceId, const std::string_view &srcTrackMime) = 0;
+    virtual int32_t SetMetaSource(MetaSourceType source, int32_t& sourceId) = 0;
+    virtual int32_t SetMetaMimeType(int32_t sourceId, const std::string_view& type) = 0;
+    virtual int32_t SetMetaTimedKey(int32_t sourceId, const std::string_view& timedKey) = 0;
+    virtual int32_t SetMetaSourceTrackMime(int32_t sourceId, const std::string_view& srcTrackMime) = 0;
     virtual int32_t SetCaptureRate(int32_t sourceId, double fps)
     {
         (void)sourceId;
@@ -46,14 +46,14 @@ public:
     };
     virtual sptr<OHOS::Surface> GetSurface(int32_t sourceId) = 0;
     virtual sptr<OHOS::Surface> GetMetaSurface(int32_t sourceId) = 0;
-    virtual int32_t SetAudioSource(AudioSourceType source, int32_t &sourceId) = 0;
+    virtual int32_t SetAudioSource(AudioSourceType source, int32_t& sourceId) = 0;
     virtual int32_t SetAudioEncoder(int32_t sourceId, AudioCodecFormat encoder) = 0;
     virtual int32_t SetAudioSampleRate(int32_t sourceId, int32_t rate) = 0;
     virtual int32_t SetAudioChannels(int32_t sourceId, int32_t num) = 0;
     virtual int32_t SetAudioEncodingBitRate(int32_t sourceId, int32_t bitRate) = 0;
-    virtual int32_t SetDataSource(DataSourceType dataType, int32_t &sourceId) = 0;
-    virtual int32_t SetUserCustomInfo(Meta &userCustomInfo) = 0;
-    virtual int32_t SetGenre(std::string &genre) = 0;
+    virtual int32_t SetDataSource(DataSourceType dataType, int32_t& sourceId) = 0;
+    virtual int32_t SetUserCustomInfo(Meta& userCustomInfo) = 0;
+    virtual int32_t SetGenre(std::string& genre) = 0;
     virtual int32_t SetMaxDuration(int32_t duration) = 0;
     virtual int32_t SetOutputFormat(OutputFormatType format) = 0;
     virtual int32_t SetOutputFile(int32_t fd) = 0;
@@ -85,12 +85,12 @@ public:
         return MSERR_UNSUPPORT;
     };
     virtual int32_t DestroyStub() = 0;
-    virtual int32_t GetAVRecorderConfig(ConfigMap &configMap) = 0;
-    virtual int32_t GetLocation(Location &location) = 0;
+    virtual int32_t GetAVRecorderConfig(ConfigMap& configMap) = 0;
+    virtual int32_t GetLocation(Location& location) = 0;
     virtual int32_t SetVideoIsHdr(int32_t sourceId, bool isHdr) = 0;
     virtual int32_t SetVideoEnableTemporalScale(int32_t sourceId, bool enableTemporalScale) = 0;
-    virtual int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo) = 0;
-    virtual int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo) = 0;
+    virtual int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo) = 0;
+    virtual int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo) = 0;
     virtual int32_t GetMaxAmplitude() = 0;
     /**
      * IPC code ID
@@ -133,7 +133,7 @@ public:
         GET_LOCATION,
         SET_VIDEO_IS_HDR,
         SET_VIDEO_ENABLE_TEMPORAL_SCALE,
-		GET_AUDIO_CAPTURER_CHANGE_INFO,
+        GET_AUDIO_CAPTURER_CHANGE_INFO,
         GET_AVAILABLE_ENCODER,
         GET_MAX_AMPLITUDE,
         SET_META_CONFIGS,

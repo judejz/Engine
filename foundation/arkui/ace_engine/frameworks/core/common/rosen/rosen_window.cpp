@@ -53,13 +53,9 @@ void RSWindow::RegisterVsyncCallback(AceVsyncCallback&& callback)
     pendingVsyncCallbacks_.emplace_back(std::move(callback));
 }
 
-void RSWindow::SetRootRenderNode(const RefPtr<RenderNode>& root)
-{
-}
+void RSWindow::SetRootRenderNode(const RefPtr<RenderNode>& root) {}
 
-void RSWindow::SetUiDvsyncSwitch(bool dvsyncSwitch)
-{
-}
+void RSWindow::SetUiDvsyncSwitch(bool dvsyncSwitch) {}
 
 void RSWindow::VsyncThreadMain()
 {
@@ -75,9 +71,10 @@ void RSWindow::VsyncThreadMain()
             std::unique_lock lock(mutex_);
             vsyncCallbacks_.swap(pendingVsyncCallbacks_);
         }
-        int64_t now = std::chrono::duration_cast<std::chrono::nanoseconds>(
-            std::chrono::steady_clock::now().time_since_epoch()).count();
-        for (auto &callback : vsyncCallbacks_) {
+        int64_t now =
+            std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch())
+                .count();
+        for (auto& callback : vsyncCallbacks_) {
             callback(now, 0);
         }
         vsyncCallbacks_.clear();

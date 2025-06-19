@@ -22,10 +22,7 @@
 #include "db_errno.h"
 
 namespace DistributedDB {
-EventLoopEpoll::EventLoopEpoll()
-    : pollFdCount_(0)
-{
-}
+EventLoopEpoll::EventLoopEpoll() : pollFdCount_(0) {}
 
 EventLoopEpoll::~EventLoopEpoll()
 {
@@ -75,7 +72,7 @@ int EventLoopEpoll::Initialize()
     return E_OK;
 }
 
-int EventLoopEpoll::Prepare(const std::set<EventImpl *> &polling)
+int EventLoopEpoll::Prepare(const std::set<EventImpl*>& polling)
 {
     if (pollFdCount_ > 0) {
         revents_.resize(pollFdCount_);
@@ -102,12 +99,12 @@ int EventLoopEpoll::Poll(EventTime sleepTime)
     }
 
     for (int index = 0; index < nReady; ++index) {
-        struct epoll_event *revent = &revents_[index];
+        struct epoll_event* revent = &revents_[index];
         if (revent->data.ptr == this) {
             EpollWokenUp();
             continue;
         }
-        auto event = static_cast<EventImpl *>(revent->data.ptr);
+        auto event = static_cast<EventImpl*>(revent->data.ptr);
         EventsMask revents = CalEventsMask(revent->events);
         event->SetRevents(revents);
     }
@@ -138,7 +135,7 @@ int EventLoopEpoll::WakeUp()
     return E_OK;
 }
 
-int EventLoopEpoll::Exit(const std::set<EventImpl *> &polling)
+int EventLoopEpoll::Exit(const std::set<EventImpl*>& polling)
 {
     if (revents_.capacity() > 0) {
         std::vector<epoll_event> revents;
@@ -198,11 +195,9 @@ EventsMask EventLoopEpoll::CalEventsMask(uint32_t epollEvents)
     return events;
 }
 
-int EventLoopEpoll::EpollCtl(int operation, EventImpl *event, EventsMask events)
+int EventLoopEpoll::EpollCtl(int operation, EventImpl* event, EventsMask events)
 {
-    if (operation != EPOLL_CTL_ADD &&
-        operation != EPOLL_CTL_MOD &&
-        operation != EPOLL_CTL_DEL) {
+    if (operation != EPOLL_CTL_ADD && operation != EPOLL_CTL_MOD && operation != EPOLL_CTL_DEL) {
         return -E_INVALID_ARGS;
     }
     if (event == nullptr) {
@@ -227,7 +222,7 @@ int EventLoopEpoll::EpollCtl(int operation, EventImpl *event, EventsMask events)
     return E_OK;
 }
 
-int EventLoopEpoll::AddEvent(EventImpl *event)
+int EventLoopEpoll::AddEvent(EventImpl* event)
 {
     if (event == nullptr) {
         return -E_INVALID_ARGS;
@@ -244,7 +239,7 @@ int EventLoopEpoll::AddEvent(EventImpl *event)
     return E_OK;
 }
 
-int EventLoopEpoll::RemoveEvent(EventImpl *event)
+int EventLoopEpoll::RemoveEvent(EventImpl* event)
 {
     if (event == nullptr) {
         return -E_INVALID_ARGS;
@@ -261,7 +256,7 @@ int EventLoopEpoll::RemoveEvent(EventImpl *event)
     return E_OK;
 }
 
-int EventLoopEpoll::ModifyEvent(EventImpl *event, bool isAdd, EventsMask events)
+int EventLoopEpoll::ModifyEvent(EventImpl* event, bool isAdd, EventsMask events)
 {
     if (event == nullptr) {
         return -E_INVALID_ARGS;
@@ -283,5 +278,5 @@ int EventLoopEpoll::ModifyEvent(EventImpl *event, bool isAdd, EventsMask events)
 }
 
 DEFINE_OBJECT_TAG_FACILITIES(EventLoopEpoll)
-}
+} // namespace DistributedDB
 #endif // EVENT_LOOP_USE_EPOLL

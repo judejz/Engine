@@ -34,14 +34,10 @@ public:
     void TearDown();
 };
 
-void UIServiceStubTest::SetUpTestCase(void)
-{}
-void UIServiceStubTest::TearDownTestCase(void)
-{}
-void UIServiceStubTest::SetUp()
-{}
-void UIServiceStubTest::TearDown()
-{}
+void UIServiceStubTest::SetUpTestCase(void) {}
+void UIServiceStubTest::TearDownTestCase(void) {}
+void UIServiceStubTest::SetUp() {}
+void UIServiceStubTest::TearDown() {}
 
 /*
  * Feature: UIServiceStub.
@@ -62,8 +58,7 @@ HWTEST_F(UIServiceStubTest, UIServiceStub_remoteDescriptor_001, TestSize.Level1)
     data.WriteInterfaceToken(Str8ToStr16(std::string("descrip_test")));
 
     EXPECT_CALL(*mockUIServiceCallBack, OnRequestCallBack(_, _, _)).Times(0);
-    int res = mockUIServiceCallBack->OnRemoteRequest(
-        IUIService::UI_SERVICE_REQUEST_CALL_BACK, data, reply, option);
+    int res = mockUIServiceCallBack->OnRemoteRequest(IUIService::UI_SERVICE_REQUEST_CALL_BACK, data, reply, option);
     EXPECT_EQ(res, ERR_INVALID_STATE);
 }
 /*
@@ -106,8 +101,7 @@ HWTEST_F(UIServiceStubTest, UIServiceStub_OnPushCallBack_001, TestSize.Level1)
     }
     EXPECT_CALL(*mockUIServiceCallBack, OnPushCallBack(_, _, _, _, _)).Times(1);
 
-    int res = mockUIServiceCallBack->OnRemoteRequest(
-        IUIService::UI_SERVICE_PUSH_CALL_BACK, data, reply, option);
+    int res = mockUIServiceCallBack->OnRemoteRequest(IUIService::UI_SERVICE_PUSH_CALL_BACK, data, reply, option);
     EXPECT_EQ(res, ERR_OK);
 }
 /*
@@ -138,10 +132,9 @@ HWTEST_F(UIServiceStubTest, UIServiceStub_OnRequestCallBack_001, TestSize.Level1
     if (!data.WriteString(dataStr)) {
         return;
     }
-    EXPECT_CALL(*mockUIServiceCallBack, OnRequestCallBack(_,  _, _)).Times(1);
+    EXPECT_CALL(*mockUIServiceCallBack, OnRequestCallBack(_, _, _)).Times(1);
 
-    int res = mockUIServiceCallBack->OnRemoteRequest(
-        IUIService::UI_SERVICE_REQUEST_CALL_BACK, data, reply, option);
+    int res = mockUIServiceCallBack->OnRemoteRequest(IUIService::UI_SERVICE_REQUEST_CALL_BACK, data, reply, option);
     EXPECT_EQ(res, ERR_OK);
 }
 
@@ -177,11 +170,10 @@ HWTEST_F(UIServiceStubTest, UIServiceStub_OnReturnRequest_001, TestSize.Level1)
     if (!data.WriteString(extraData)) {
         return;
     }
-    EXPECT_CALL(*mockUIServiceCallBack, OnReturnRequest(_,  _, _, _)).Times(1);
+    EXPECT_CALL(*mockUIServiceCallBack, OnReturnRequest(_, _, _, _)).Times(1);
 
-    int res = mockUIServiceCallBack->OnRemoteRequest(
-        IUIService::UI_SERVICE_RETURN_REQUEST, data, reply, option);
+    int res = mockUIServiceCallBack->OnRemoteRequest(IUIService::UI_SERVICE_RETURN_REQUEST, data, reply, option);
     EXPECT_EQ(res, ERR_OK);
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

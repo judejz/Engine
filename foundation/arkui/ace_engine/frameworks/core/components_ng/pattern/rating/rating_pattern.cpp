@@ -218,8 +218,8 @@ RefPtr<NodePaintMethod> RatingPattern::CreateNodePaintMethod()
     }
     ratingModifier_->SetUseContentModifier(UseContentModifier());
     auto direction = ratingLayoutProperty->GetLayoutDirection();
-    auto reverse = direction == TextDirection::AUTO ? AceApplicationInfo::GetInstance().IsRightToLeft() :
-        direction == TextDirection::RTL;
+    auto reverse = direction == TextDirection::AUTO ? AceApplicationInfo::GetInstance().IsRightToLeft()
+                                                    : direction == TextDirection::RTL;
     auto paintMethod = MakeRefPtr<RatingPaintMethod>(ratingModifier_, starNum, state_, reverse);
     paintMethod->UpdateFocusState(isfocus_, focusRatingScore_);
     return paintMethod;
@@ -295,8 +295,8 @@ void RatingPattern::RecalculatedRatingScoreBasedOnEventPoint(double eventPointX,
     const auto& content = host->GetGeometryNode()->GetContent();
     CHECK_NULL_VOID(content);
     auto direction = ratingLayoutProperty->GetLayoutDirection();
-    auto reverse = direction == TextDirection::AUTO ? AceApplicationInfo::GetInstance().IsRightToLeft() :
-        direction == TextDirection::RTL;
+    auto reverse = direction == TextDirection::AUTO ? AceApplicationInfo::GetInstance().IsRightToLeft()
+                                                    : direction == TextDirection::RTL;
     auto touchLocationX =
         reverse ? (content->GetRect().Right() - eventPointX) : (eventPointX - content->GetRect().Left());
 
@@ -497,8 +497,8 @@ void RatingPattern::GetInnerFocusPaintRect(RoundRect& paintRect)
     auto wholeStarNum =
         fmax((NearEqual(ratingScore, std::round(ratingScore)) ? ratingScore : ceil(ratingScore)) - 1, 0.0);
     auto direction = property->GetLayoutDirection();
-    auto reverse = direction == TextDirection::AUTO ? AceApplicationInfo::GetInstance().IsRightToLeft() :
-        direction == TextDirection::RTL;
+    auto reverse = direction == TextDirection::AUTO ? AceApplicationInfo::GetInstance().IsRightToLeft()
+                                                    : direction == TextDirection::RTL;
     if (reverse) {
         double starNum = property->GetStarsValue(themeStarNum_);
         wholeStarNum = starNum - wholeStarNum - 1;

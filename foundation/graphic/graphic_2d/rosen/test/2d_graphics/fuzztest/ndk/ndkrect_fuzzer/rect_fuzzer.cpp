@@ -40,7 +40,7 @@ void RectFuzzTest000(const uint8_t* data, size_t size)
     float top = GetObject<float>();
     float right = GetObject<float>();
     float bottom = GetObject<float>();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(left, top, right, bottom);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
 
     OH_Drawing_RectSetTop(nullptr, top);
     OH_Drawing_RectSetTop(rect, top);
@@ -81,9 +81,9 @@ void RectFuzzTest001(const uint8_t* data, size_t size)
     float top = GetObject<float>();
     float right = GetObject<float>();
     float bottom = GetObject<float>();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(left, top, right, bottom);
-    OH_Drawing_Rect *rect1 = OH_Drawing_RectCreate(left, top, right, bottom);
-    
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
+    OH_Drawing_Rect* rect1 = OH_Drawing_RectCreate(left, top, right, bottom);
+
     OH_Drawing_RectCopy(nullptr, rect1);
     OH_Drawing_RectCopy(rect, nullptr);
     OH_Drawing_RectCopy(rect, rect1);

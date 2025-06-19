@@ -67,8 +67,8 @@ static DeviceType GetInternalDeviceType(AudioDeviceType hdiDeviceType)
     return internalDeviceType;
 }
 
-static void ReceviceDistributedInfo(struct ServiceStatus* serviceStatus, std::string & info,
-    DeviceStatusListener * devListener)
+static void ReceviceDistributedInfo(
+    struct ServiceStatus* serviceStatus, std::string& info, DeviceStatusListener* devListener)
 {
     if (serviceStatus->status == SERVIE_STATUS_START) {
         AUDIO_DEBUG_LOG("distributed service online");
@@ -76,9 +76,9 @@ static void ReceviceDistributedInfo(struct ServiceStatus* serviceStatus, std::st
         DStatusInfo statusInfo;
         statusInfo.connectType = ConnectType::CONNECT_TYPE_DISTRIBUTED;
         AudioEventType hdiEventType = AUDIO_EVENT_UNKNOWN;
-        if (sscanf_s(info.c_str(), "EVENT_TYPE=%d;NID=%[^;];PIN=%d;VID=%d;IID=%d", &hdiEventType,
-            statusInfo.networkId, sizeof(statusInfo.networkId), &(statusInfo.hdiPin), &(statusInfo.mappingVolumeId),
-            &(statusInfo.mappingInterruptId)) < D_EVENT_PARAMS) {
+        if (sscanf_s(info.c_str(), "EVENT_TYPE=%d;NID=%[^;];PIN=%d;VID=%d;IID=%d", &hdiEventType, statusInfo.networkId,
+                sizeof(statusInfo.networkId), &(statusInfo.hdiPin), &(statusInfo.mappingVolumeId),
+                &(statusInfo.mappingInterruptId)) < D_EVENT_PARAMS) {
             AUDIO_ERR_LOG("[DeviceStatusListener]: Failed to scan info string");
             return;
         }
@@ -92,7 +92,7 @@ static void ReceviceDistributedInfo(struct ServiceStatus* serviceStatus, std::st
     }
 }
 
-static void OnDeviceStatusChange(const std::string &info, DeviceStatusListener *devListener)
+static void OnDeviceStatusChange(const std::string& info, DeviceStatusListener* devListener)
 {
     CHECK_AND_RETURN_LOG(!info.empty(), "OnDeviceStatusChange invalid info");
     AudioDeviceType hdiDeviceType = AUDIO_DEVICE_UNKNOWN;
@@ -111,14 +111,14 @@ static void OnDeviceStatusChange(const std::string &info, DeviceStatusListener *
     devListener->deviceObserver_.OnDeviceStatusUpdated(internalDevice, isConnected, "", "", streamInfo);
 }
 
-static void OnServiceStatusReceived(struct ServiceStatusListener *listener, struct ServiceStatus *serviceStatus)
+static void OnServiceStatusReceived(struct ServiceStatusListener* listener, struct ServiceStatus* serviceStatus)
 {
     CHECK_AND_RETURN_LOG(serviceStatus != nullptr, "Invalid ServiceStatus");
     std::string info = serviceStatus->info;
-    AUDIO_INFO_LOG("OnServiceStatusReceived: [service name:%{public}s] [status:%{public}d]",
-        serviceStatus->serviceName, serviceStatus->status);
+    AUDIO_INFO_LOG("OnServiceStatusReceived: [service name:%{public}s] [status:%{public}d]", serviceStatus->serviceName,
+        serviceStatus->status);
 
-    DeviceStatusListener *devListener = reinterpret_cast<DeviceStatusListener *>(listener->priv);
+    DeviceStatusListener* devListener = reinterpret_cast<DeviceStatusListener*>(listener->priv);
     CHECK_AND_RETURN_LOG(devListener != nullptr, "Invalid deviceStatusListener");
     if (serviceStatus->serviceName == AUDIO_HDI_SERVICE_NAME) {
         if (serviceStatus->status == SERVIE_STATUS_START) {
@@ -147,8 +147,9 @@ static void OnServiceStatusReceived(struct ServiceStatusListener *listener, stru
     }
 }
 
-DeviceStatusListener::DeviceStatusListener(IDeviceStatusObserver &observer)
-    : deviceObserver_(observer), hdiServiceManager_(nullptr), listener_(nullptr) {}
+DeviceStatusListener::DeviceStatusListener(IDeviceStatusObserver& observer)
+    : deviceObserver_(observer), hdiServiceManager_(nullptr), listener_(nullptr)
+{}
 
 DeviceStatusListener::~DeviceStatusListener() = default;
 
@@ -156,26 +157,25 @@ int32_t DeviceStatusListener::RegisterDeviceStatusListener()
 {
     AUDIO_INFO_LOG("Enter");
     hdiServiceManager_ = HDIServiceManagerGet();
-    CHECK_AND_RETURN_RET_LOG(hdiServiceManager_ != nullptr, ERR_OPERATION_FAILED,
-        "[DeviceStatusListener]: Get HDI service manager failed");
+    CHECK_AND_RETURN_RET_LOG(
+        hdiServiceManager_ != nullptr, ERR_OPERATION_FAILED, "[DeviceStatusListener]: Get HDI service manager failed");
 
     listener_ = HdiServiceStatusListenerNewInstance();
-    CHECK_AND_RETURN_RET_LOG(listener_ != nullptr, ERR_ILLEGAL_STATE,
-        "[DeviceStatusListener]: status listener failed");
+    CHECK_AND_RETURN_RET_LOG(listener_ != nullptr, ERR_ILLEGAL_STATE, "[DeviceStatusListener]: status listener failed");
     listener_->callback = OnServiceStatusReceived;
-    listener_->priv = (void *)this;
-    int32_t status = hdiServiceManager_->RegisterServiceStatusListener(hdiServiceManager_, listener_,
-        DeviceClass::DEVICE_CLASS_AUDIO);
-    CHECK_AND_RETURN_RET_LOG(status == HDF_SUCCESS, ERR_OPERATION_FAILED,
-        "[DeviceStatusListener]: Register service status listener failed");
+    listener_->priv = (void*)this;
+    int32_t status = hdiServiceManager_->RegisterServiceStatusListener(
+        hdiServiceManager_, listener_, DeviceClass::DEVICE_CLASS_AUDIO);
+    CHECK_AND_RETURN_RET_LOG(
+        status == HDF_SUCCESS, ERR_OPERATION_FAILED, "[DeviceStatusListener]: Register service status listener failed");
     AUDIO_INFO_LOG("Register service status listener finished");
 
     audioPnpServer_ = &AudioPnpServer::GetAudioPnpServer();
     pnpDeviceCB_ = std::make_shared<AudioPnpStatusCallback>();
     pnpDeviceCB_->SetDeviceStatusListener(this);
     int32_t cbstatus = audioPnpServer_->RegisterPnpStatusListener(pnpDeviceCB_);
-    CHECK_AND_RETURN_RET_LOG(cbstatus == SUCCESS, ERR_OPERATION_FAILED,
-        "[DeviceStatusListener]: Register Pnp Status Listener failed");
+    CHECK_AND_RETURN_RET_LOG(
+        cbstatus == SUCCESS, ERR_OPERATION_FAILED, "[DeviceStatusListener]: Register Pnp Status Listener failed");
     AUDIO_INFO_LOG("Done");
     return SUCCESS;
 }
@@ -202,28 +202,27 @@ int32_t DeviceStatusListener::UnRegisterDeviceStatusListener()
     return SUCCESS;
 }
 
-void DeviceStatusListener::OnPnpDeviceStatusChanged(const std::string &info)
+void DeviceStatusListener::OnPnpDeviceStatusChanged(const std::string& info)
 {
     CHECK_AND_RETURN_LOG(!info.empty(), "OnPnpDeviceStatusChange invalid info");
     AudioDeviceType hdiDeviceType = AUDIO_DEVICE_UNKNOWN;
     AudioEventType hdiEventType = AUDIO_EVENT_UNKNOWN;
     std::string name = "";
     std::string address = "";
- 
+
     if (sscanf_s(info.c_str(), "EVENT_TYPE=%d;DEVICE_TYPE=%d;", &hdiEventType, &hdiDeviceType) < EVENT_NUM_TYPE) {
         AUDIO_ERR_LOG("Failed to scan info string %{public}s", info.c_str());
         return;
     }
- 
+
     auto nameBegin = info.find("EVENT_NAME=");
     auto nameEnd = info.find_first_of(";", nameBegin);
-    name = info.substr(nameBegin + std::strlen("EVENT_NAME="),
-        nameEnd - nameBegin - std::strlen("EVENT_NAME="));
+    name = info.substr(nameBegin + std::strlen("EVENT_NAME="), nameEnd - nameBegin - std::strlen("EVENT_NAME="));
 
     auto addressBegin = info.find("DEVICE_ADDRESS=");
     auto addressEnd = info.find_first_of(";", addressBegin);
-    string portId = info.substr(addressBegin + std::strlen("DEVICE_ADDRESS="),
-        addressEnd - addressBegin - std::strlen("DEVICE_ADDRESS="));
+    string portId = info.substr(
+        addressBegin + std::strlen("DEVICE_ADDRESS="), addressEnd - addressBegin - std::strlen("DEVICE_ADDRESS="));
 
     DeviceType internalDevice = GetInternalDeviceType(hdiDeviceType);
     CHECK_AND_RETURN_LOG(internalDevice != DEVICE_TYPE_NONE, "Unsupported device %{public}d", hdiDeviceType);
@@ -233,7 +232,8 @@ void DeviceStatusListener::OnPnpDeviceStatusChanged(const std::string &info)
         address = DP_ADDRESS + portId;
     }
     AUDIO_INFO_LOG("[device type :%{public}d], [connection state: %{public}d] "
-        "[name: %{public}s]", internalDevice, isConnected, name.c_str());
+                   "[name: %{public}s]",
+        internalDevice, isConnected, name.c_str());
     deviceObserver_.OnPnpDeviceStatusUpdated(internalDevice, isConnected, name, address);
 }
 
@@ -244,12 +244,12 @@ AudioPnpStatusCallback::AudioPnpStatusCallback()
 
 AudioPnpStatusCallback::~AudioPnpStatusCallback() {}
 
-void AudioPnpStatusCallback::SetDeviceStatusListener(DeviceStatusListener *listener)
+void AudioPnpStatusCallback::SetDeviceStatusListener(DeviceStatusListener* listener)
 {
     listener_ = listener;
 }
 
-void AudioPnpStatusCallback::OnPnpDeviceStatusChanged(const std::string &info)
+void AudioPnpStatusCallback::OnPnpDeviceStatusChanged(const std::string& info)
 {
     listener_->OnPnpDeviceStatusChanged(info);
 }

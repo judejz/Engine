@@ -32,7 +32,7 @@ constexpr int32_t INVALID_USERID = -1;
 constexpr int32_t MESSAGE_PARCEL_KEY_SIZE = 3;
 std::atomic_bool g_isDialogShow = false;
 sptr<IRemoteObject> g_remoteObject = nullptr;
-}
+} // namespace
 
 std::string AuthorizationDialog::bundleName_ = "com.ohos.powerdialog";
 std::string AuthorizationDialog::abilityName_ = "PowerUiExtensionAbility";
@@ -91,8 +91,9 @@ void AuthorizationDialog::DialogAbilityConnection::OnAbilityConnectDone(
         data.WriteString16(Str8ToStr16(AuthorizationDialog::GetAbilityName()));
         data.WriteString16(u"parameters");
         std::string midStr = "\"";
-        std::string paramStr = "{\"ability.want.params.uiExtensionType\":"+ midStr +
-            AuthorizationDialog::GetUiExtensionType() + midStr + ",\"sysDialogZOrder\":2,\"isInputDlg\":true}";
+        std::string paramStr = "{\"ability.want.params.uiExtensionType\":" + midStr +
+                               AuthorizationDialog::GetUiExtensionType() + midStr +
+                               ",\"sysDialogZOrder\":2,\"isInputDlg\":true}";
         data.WriteString16(Str8ToStr16(paramStr));
         MMI_HILOGI("show power dialog is begin");
         const uint32_t cmdCode = 1;

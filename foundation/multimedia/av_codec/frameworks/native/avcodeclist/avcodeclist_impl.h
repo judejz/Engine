@@ -30,19 +30,19 @@ public:
     int32_t Init();
     bool IsServiceDied();
     // AVCodecList
-    std::string FindDecoder(const Format &format) override;
-    std::string FindEncoder(const Format &format) override;
-    CapabilityData *GetCapability(const std::string &mime, const bool isEncoder,
-                                  const AVCodecCategory &category) override;
-    void *GetBuffer(const std::string &name, uint32_t sizeOfCap) override;
-    void *NewBuffer(size_t bufSize) override;
-    void DeleteBuffer(void *bufAddr) override;
+    std::string FindDecoder(const Format& format) override;
+    std::string FindEncoder(const Format& format) override;
+    CapabilityData* GetCapability(
+        const std::string& mime, const bool isEncoder, const AVCodecCategory& category) override;
+    void* GetBuffer(const std::string& name, uint32_t sizeOfCap) override;
+    void* NewBuffer(size_t bufSize) override;
+    void DeleteBuffer(void* bufAddr) override;
 
 private:
     std::shared_ptr<ICodecListService> codecListService_ = nullptr;
-    std::unordered_map<std::string, std::vector<CapabilityData *>> mimeCapsMap_;
-    std::unordered_map<std::string, void *> nameAddrMap_;
-    std::set<uint8_t *> bufAddrSet_;
+    std::unordered_map<std::string, std::vector<CapabilityData*>> mimeCapsMap_;
+    std::unordered_map<std::string, void*> nameAddrMap_;
+    std::set<uint8_t*> bufAddrSet_;
     std::mutex mutex_;
 };
 } // namespace MediaAVCodec

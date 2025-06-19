@@ -28,7 +28,7 @@ std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface()
     return std::make_shared<SurfaceInnerMock>();
 }
 
-std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface(sptr<Surface> &surface)
+std::shared_ptr<SurfaceMock> SurfaceMockFactory::CreateSurface(sptr<Surface>& surface)
 {
     return std::make_shared<SurfaceInnerMock>(surface);
 }
@@ -44,7 +44,7 @@ sptr<Surface> SurfaceInnerMock::GetSurface()
 {
     if (surface_ == nullptr) {
         sptr<Rosen::WindowOption> option = new Rosen::WindowOption();
-        option->SetWindowRect({0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT});
+        option->SetWindowRect({ 0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT });
         option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_LAUNCHING);
         option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
         window_ = Rosen::Window::Create("vcodec_unittest", option);

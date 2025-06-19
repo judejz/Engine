@@ -180,7 +180,6 @@ public:
         return stateAttributeList_ != nullptr;
     }
 
-
 private:
     Matrix4 transform_;
     AnimatableTransformOperations transformEffects;

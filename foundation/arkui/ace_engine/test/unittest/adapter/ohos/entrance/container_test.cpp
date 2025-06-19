@@ -61,7 +61,6 @@ HWTEST_F(ContainerTest, ContainerTest001, TestSize.Level1)
     EXPECT_EQ(ret, false);
 }
 
-
 /**
  * @tc.name: ContainerTest002
  * @tc.desc: Test autofill interface with web call

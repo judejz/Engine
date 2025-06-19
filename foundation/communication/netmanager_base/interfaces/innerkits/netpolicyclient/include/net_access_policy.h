@@ -29,10 +29,10 @@ class NetworkAccessPolicy {
 public:
     NetworkAccessPolicy() = default;
     bool wifiAllow;     // true means allow. false means deny.
-    bool cellularAllow;  // true means allow. false means deny.
+    bool cellularAllow; // true means allow. false means deny.
 
-    static int32_t Marshalling(Parcel &parcel, AccessPolicySave& policies, bool flag);
-    static int32_t Unmarshalling(Parcel &parcel, AccessPolicySave& policies, bool flag);
+    static int32_t Marshalling(Parcel& parcel, AccessPolicySave& policies, bool flag);
+    static int32_t Unmarshalling(Parcel& parcel, AccessPolicySave& policies, bool flag);
 };
 
 class AccessPolicyParameter {

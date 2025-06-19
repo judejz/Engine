@@ -27,7 +27,7 @@ namespace Rosen {
 class RSWindowAnimationFinishedCallbackProxy : public IRemoteProxy<RSIWindowAnimationFinishedCallback> {
 public:
     explicit RSWindowAnimationFinishedCallbackProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSWindowAnimationFinishedCallbackProxy() =default;
+    virtual ~RSWindowAnimationFinishedCallbackProxy() = default;
 
     void OnAnimationFinished() override;
 

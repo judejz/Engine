@@ -32,7 +32,7 @@ public:
     ~AVCodecServerManager();
 
     enum StubType { CODECLIST, CODEC };
-    int32_t CreateStubObject(StubType type, sptr<IRemoteObject> &object);
+    int32_t CreateStubObject(StubType type, sptr<IRemoteObject>& object);
     void DestroyStubObject(StubType type, sptr<IRemoteObject> object);
     void DestroyStubObjectForPid(pid_t pid);
     int32_t Dump(int32_t fd, const std::vector<std::u16string>& args);
@@ -43,16 +43,14 @@ private:
     AVCodecServerManager();
 
 #ifdef SUPPORT_CODEC
-    int32_t CreateCodecStubObject(sptr<IRemoteObject> &object);
+    int32_t CreateCodecStubObject(sptr<IRemoteObject>& object);
 #endif
 #ifdef SUPPORT_CODECLIST
-    int32_t CreateCodecListStubObject(sptr<IRemoteObject> &object);
+    int32_t CreateCodecListStubObject(sptr<IRemoteObject>& object);
 #endif
 
     void EraseObject(std::map<sptr<IRemoteObject>, pid_t>::iterator& iter,
-                     std::map<sptr<IRemoteObject>, pid_t>& stubMap,
-                     pid_t pid,
-                     const std::string& stubName);
+        std::map<sptr<IRemoteObject>, pid_t>& stubMap, pid_t pid, const std::string& stubName);
     void EraseObject(std::map<sptr<IRemoteObject>, pid_t>& stubMap, pid_t pid);
     void Init();
 
@@ -74,8 +72,8 @@ private:
     AsyncExecutor executor_;
     pid_t pid_ = 0;
     std::mutex mutex_;
-    using NotifyProcessStatusFunc = int32_t(*)(int32_t pid, int32_t type, int32_t status, int32_t saId);
-    using SetCriticalFunc = int32_t(*)(int32_t pid, bool critical, int32_t saId);
+    using NotifyProcessStatusFunc = int32_t (*)(int32_t pid, int32_t type, int32_t status, int32_t saId);
+    using SetCriticalFunc = int32_t (*)(int32_t pid, bool critical, int32_t saId);
     static constexpr char LIB_PATH[] = "libmemmgrclient.z.so";
     static constexpr char NOTIFY_STATUS_FUNC_NAME[] = "notify_process_status";
     static constexpr char SET_CRITICAL_FUNC_NAME[] = "set_critical";

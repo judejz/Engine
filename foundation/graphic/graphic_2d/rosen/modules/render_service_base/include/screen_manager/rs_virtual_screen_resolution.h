@@ -32,8 +32,8 @@ public:
     RSVirtualScreenResolution(const RSVirtualScreenResolution& other);
     RSVirtualScreenResolution& operator=(const RSVirtualScreenResolution& other);
 
-    bool Marshalling(Parcel &parcel) const override;
-    static RSVirtualScreenResolution *Unmarshalling(Parcel &parcel);
+    bool Marshalling(Parcel& parcel) const override;
+    static RSVirtualScreenResolution* Unmarshalling(Parcel& parcel);
 
     uint32_t GetVirtualScreenWidth() const;
     uint32_t GetVirtualScreenHeight() const;

@@ -16,25 +16,25 @@
 #include "collaboration_log_table_manager.h"
 
 namespace DistributedDB {
-bool CollaborationLogTableManager::IsCollaborationWithoutKey(const TableInfo &table)
+bool CollaborationLogTableManager::IsCollaborationWithoutKey(const TableInfo& table)
 {
-    return ((table.GetIdentifyKey().size() == 1u && table.GetIdentifyKey().at(0) == "rowid") ||
-        table.GetAutoIncrement());
+    return (
+        (table.GetIdentifyKey().size() == 1u && table.GetIdentifyKey().at(0) == "rowid") || table.GetAutoIncrement());
 }
 
-std::string CollaborationLogTableManager::CalcPrimaryKeyHash(const std::string &references, const TableInfo &table,
-    const std::string &identity)
+std::string CollaborationLogTableManager::CalcPrimaryKeyHash(
+    const std::string& references, const TableInfo& table, const std::string& identity)
 {
     std::string sql;
     if (IsCollaborationWithoutKey(table)) {
         sql = "calc_hash('" + identity + "'||calc_hash(" + references + std::string(DBConstant::SQLITE_INNER_ROWID) +
-            ", 0), 0)";
+              ", 0), 0)";
     } else {
         if (table.GetIdentifyKey().size() == 1u) {
             sql = "calc_hash(" + references + "'" + table.GetIdentifyKey().at(0) + "', 0)";
         } else {
             sql = "calc_hash(";
-            for (const auto &it : table.GetIdentifyKey()) {
+            for (const auto& it : table.GetIdentifyKey()) {
                 sql += "calc_hash(" + references + "'" + it + "', 0)||";
             }
             sql.pop_back();
@@ -45,7 +45,7 @@ std::string CollaborationLogTableManager::CalcPrimaryKeyHash(const std::string &
     return sql;
 }
 
-std::string CollaborationLogTableManager::GetInsertTrigger(const TableInfo &table, const std::string &identity)
+std::string CollaborationLogTableManager::GetInsertTrigger(const TableInfo& table, const std::string& identity)
 {
     std::string logTblName = DBConstant::RELATIONAL_PREFIX + table.GetTableName() + "_log";
     std::string insertTrigger = "CREATE TRIGGER IF NOT EXISTS ";
@@ -56,16 +56,17 @@ std::string CollaborationLogTableManager::GetInsertTrigger(const TableInfo &tabl
     insertTrigger += "BEGIN\n";
     insertTrigger += "\t INSERT OR REPLACE INTO " + logTblName;
     insertTrigger += " (data_key, device, ori_device, timestamp, wtimestamp, flag, hash_key)";
-    insertTrigger += " VALUES (new." +  std::string(DBConstant::SQLITE_INNER_ROWID) + ", '', '',";
+    insertTrigger += " VALUES (new." + std::string(DBConstant::SQLITE_INNER_ROWID) + ", '', '',";
     insertTrigger += " get_sys_time(0), get_last_time(),";
-    insertTrigger += " CASE WHEN (SELECT count(*)<>0 FROM " + logTblName + " WHERE hash_key=" +
-        CalcPrimaryKeyHash("NEW.", table, identity) + " AND flag&0x02=0x02) THEN 0x22 ELSE 0x02 END,";
+    insertTrigger += " CASE WHEN (SELECT count(*)<>0 FROM " + logTblName +
+                     " WHERE hash_key=" + CalcPrimaryKeyHash("NEW.", table, identity) +
+                     " AND flag&0x02=0x02) THEN 0x22 ELSE 0x02 END,";
     insertTrigger += CalcPrimaryKeyHash("NEW.", table, identity) + ");\n";
     insertTrigger += "END;";
     return insertTrigger;
 }
 
-std::string CollaborationLogTableManager::GetUpdateTrigger(const TableInfo &table, const std::string &identity)
+std::string CollaborationLogTableManager::GetUpdateTrigger(const TableInfo& table, const std::string& identity)
 {
     std::string logTblName = DBConstant::RELATIONAL_PREFIX + table.GetTableName() + "_log";
     std::string updateTrigger = "CREATE TRIGGER IF NOT EXISTS ";
@@ -78,26 +79,28 @@ std::string CollaborationLogTableManager::GetUpdateTrigger(const TableInfo &tabl
         // primary key is rowid, it can't be changed
         updateTrigger += "\t UPDATE " + DBConstant::RELATIONAL_PREFIX + table.GetTableName() + "_log";
         updateTrigger += " SET timestamp=get_sys_time(0), device='', flag=0x22";
-        updateTrigger += " WHERE data_key = OLD." +  std::string(DBConstant::SQLITE_INNER_ROWID) + ";";
+        updateTrigger += " WHERE data_key = OLD." + std::string(DBConstant::SQLITE_INNER_ROWID) + ";";
     } else {
         // primary key may be changed, so we need to set the old log record deleted, then insert or replace a new
         // log record(if primary key not change, insert or replace will modify the log record we set deleted in previous
         // step)
         updateTrigger += "\t UPDATE " + logTblName;
         updateTrigger += " SET data_key=-1, timestamp=get_sys_time(0), device='', flag=0x03";
-        updateTrigger += " WHERE data_key = OLD." +  std::string(DBConstant::SQLITE_INNER_ROWID)+ ";\n";
+        updateTrigger += " WHERE data_key = OLD." + std::string(DBConstant::SQLITE_INNER_ROWID) + ";\n";
         updateTrigger += "\t INSERT OR REPLACE INTO " + logTblName + " VALUES (NEW." +
-            std::string(DBConstant::SQLITE_INNER_ROWID) + ", '', '', get_sys_time(0), "
-            "get_last_time(), CASE WHEN (" + CalcPrimaryKeyHash("NEW.", table, identity) + " != " +
-            CalcPrimaryKeyHash("NEW.", table, identity) + ") THEN 0x02 ELSE 0x22 END, " +
-            // status not used, default value 0 is UNLOCK.
-            CalcPrimaryKeyHash("NEW.", table, identity) + ", '', '', '', '', '', 0);\n";
+                         std::string(DBConstant::SQLITE_INNER_ROWID) +
+                         ", '', '', get_sys_time(0), "
+                         "get_last_time(), CASE WHEN (" +
+                         CalcPrimaryKeyHash("NEW.", table, identity) +
+                         " != " + CalcPrimaryKeyHash("NEW.", table, identity) + ") THEN 0x02 ELSE 0x22 END, " +
+                         // status not used, default value 0 is UNLOCK.
+                         CalcPrimaryKeyHash("NEW.", table, identity) + ", '', '', '', '', '', 0);\n";
     }
     updateTrigger += "END;";
     return updateTrigger;
 }
 
-std::string CollaborationLogTableManager::GetDeleteTrigger(const TableInfo &table, const std::string &identity)
+std::string CollaborationLogTableManager::GetDeleteTrigger(const TableInfo& table, const std::string& identity)
 {
     (void)identity;
     std::string deleteTrigger = "CREATE TRIGGER IF NOT EXISTS ";
@@ -108,25 +111,25 @@ std::string CollaborationLogTableManager::GetDeleteTrigger(const TableInfo &tabl
     deleteTrigger += "BEGIN\n";
     deleteTrigger += "\t UPDATE " + DBConstant::RELATIONAL_PREFIX + table.GetTableName() + "_log";
     deleteTrigger += " SET data_key=-1,flag=0x03,timestamp=get_sys_time(0)";
-    deleteTrigger += " WHERE data_key = OLD." +  std::string(DBConstant::SQLITE_INNER_ROWID) + ";";
+    deleteTrigger += " WHERE data_key = OLD." + std::string(DBConstant::SQLITE_INNER_ROWID) + ";";
     deleteTrigger += "END;";
     return deleteTrigger;
 }
 
-std::string CollaborationLogTableManager::GetPrimaryKeySql(const TableInfo &table)
+std::string CollaborationLogTableManager::GetPrimaryKeySql(const TableInfo& table)
 {
     return "PRIMARY KEY(hash_key)";
 }
 
-void CollaborationLogTableManager::GetIndexSql(const TableInfo &table, std::vector<std::string> &schema)
+void CollaborationLogTableManager::GetIndexSql(const TableInfo& table, std::vector<std::string>& schema)
 {
     SqliteLogTableManager::GetIndexSql(table, schema);
     std::string dataKeyIndex = "CREATE INDEX IF NOT EXISTS " + DBConstant::RELATIONAL_PREFIX + "datakey_index ON " +
-        GetLogTableName(table) + "(data_key);";
+                               GetLogTableName(table) + "(data_key);";
     schema.emplace_back(dataKeyIndex);
 }
 
-std::vector<std::string> CollaborationLogTableManager::GetDropTriggers(const TableInfo &table)
+std::vector<std::string> CollaborationLogTableManager::GetDropTriggers(const TableInfo& table)
 {
     std::vector<std::string> dropTriggers;
     std::string tableName = table.GetTableName();
@@ -138,4 +141,4 @@ std::vector<std::string> CollaborationLogTableManager::GetDropTriggers(const Tab
     dropTriggers.emplace_back(deleteTrigger);
     return dropTriggers;
 }
-}
+} // namespace DistributedDB

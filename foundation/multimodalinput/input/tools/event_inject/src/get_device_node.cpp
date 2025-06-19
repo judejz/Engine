@@ -30,7 +30,7 @@ GetDeviceNode::GetDeviceNode()
     InitDeviceInfo();
 }
 
-int32_t GetDeviceNode::GetDeviceNodeName(const std::string &targetName, uint16_t devIndex, std::string &deviceNode)
+int32_t GetDeviceNode::GetDeviceNodeName(const std::string& targetName, uint16_t devIndex, std::string& deviceNode)
 {
     std::vector<std::string> devices = ReadDeviceFile();
     if (devices.empty()) {
@@ -56,8 +56,7 @@ int32_t GetDeviceNode::GetDeviceNodeName(const std::string &targetName, uint16_t
     }
     std::string nodeRootPath = "/dev/input/";
     deviceNode = nodeRootPath + iter->second[devIndex];
-    MMI_HILOGI("%{public}s[%{public}d] --> %{public}s", targetName.c_str(), devIndex,
-               deviceNode.c_str());
+    MMI_HILOGI("%{public}s[%{public}d] --> %{public}s", targetName.c_str(), devIndex, deviceNode.c_str());
 
     return RET_OK;
 }
@@ -106,11 +105,11 @@ std::vector<std::string> GetDeviceNode::ReadDeviceFile()
     return deviceStrs;
 }
 
-void GetDeviceNode::AnalyseDevices(const std::vector<std::string> &deviceStrs,
-    std::map<std::string, std::vector<std::string>> &deviceList) const
+void GetDeviceNode::AnalyseDevices(
+    const std::vector<std::string>& deviceStrs, std::map<std::string, std::vector<std::string>>& deviceList) const
 {
     std::string name;
-    for (const auto &item : deviceStrs) {
+    for (const auto& item : deviceStrs) {
         if (item.empty()) {
             MMI_HILOGE("Device info is empty");
             return;

@@ -50,7 +50,7 @@ void DashMultSegBaseNode::ParseNode(std::shared_ptr<XmlParser> xmlParser, std::s
     }
 }
 
-void DashMultSegBaseNode::GetAttr(const std::string &attrName, std::string &sAttrVal)
+void DashMultSegBaseNode::GetAttr(const std::string& attrName, std::string& sAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, multiSegBaseAttrs_, DASH_MULT_SEG_BASE_ATTR_NUM);
     if (index < DASH_MULT_SEG_BASE_ATTR_NUM) {
@@ -64,7 +64,7 @@ void DashMultSegBaseNode::GetAttr(const std::string &attrName, std::string &sAtt
     }
 }
 
-void DashMultSegBaseNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
+void DashMultSegBaseNode::GetAttr(const std::string& attrName, uint32_t& uiAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, multiSegBaseAttrs_, DASH_MULT_SEG_BASE_ATTR_NUM);
     if (index < DASH_MULT_SEG_BASE_ATTR_NUM) {
@@ -78,7 +78,7 @@ void DashMultSegBaseNode::GetAttr(const std::string &attrName, uint32_t &uiAttrV
     }
 }
 
-void DashMultSegBaseNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
+void DashMultSegBaseNode::GetAttr(const std::string& attrName, int32_t& iAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, multiSegBaseAttrs_, DASH_MULT_SEG_BASE_ATTR_NUM);
     if (index < DASH_MULT_SEG_BASE_ATTR_NUM) {
@@ -92,7 +92,7 @@ void DashMultSegBaseNode::GetAttr(const std::string &attrName, int32_t &iAttrVal
     }
 }
 
-void DashMultSegBaseNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
+void DashMultSegBaseNode::GetAttr(const std::string& attrName, uint64_t& ullAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, multiSegBaseAttrs_, DASH_MULT_SEG_BASE_ATTR_NUM);
     if (index < DASH_MULT_SEG_BASE_ATTR_NUM) {
@@ -106,7 +106,7 @@ void DashMultSegBaseNode::GetAttr(const std::string &attrName, uint64_t &ullAttr
     }
 }
 
-void DashMultSegBaseNode::GetAttr(const std::string &attrName, double &dAttrVal)
+void DashMultSegBaseNode::GetAttr(const std::string& attrName, double& dAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, multiSegBaseAttrs_, DASH_MULT_SEG_BASE_ATTR_NUM);
     if (index < DASH_MULT_SEG_BASE_ATTR_NUM) {
@@ -119,7 +119,7 @@ void DashMultSegBaseNode::GetAttr(const std::string &attrName, double &dAttrVal)
         segBaseNode_->GetAttr(attrName, dAttrVal);
     }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

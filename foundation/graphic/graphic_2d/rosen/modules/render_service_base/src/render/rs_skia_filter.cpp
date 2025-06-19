@@ -20,7 +20,8 @@
 namespace OHOS {
 namespace Rosen {
 RSDrawingFilterOriginal::RSDrawingFilterOriginal(std::shared_ptr<Drawing::ImageFilter> imageFilter)
-    : RSFilter(), imageFilter_(imageFilter) {}
+    : RSFilter(), imageFilter_(imageFilter)
+{}
 
 RSDrawingFilterOriginal::~RSDrawingFilterOriginal() {}
 

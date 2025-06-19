@@ -39,8 +39,8 @@ public:
     static RefPtr<FrameNode> CreateButtonChild(
         int32_t id, bool isAdd, const RefPtr<CalendarTheme>& theme, TextDirection textDirection);
     static RefPtr<FrameNode> CreateButtonImageChild(bool isAdd, const RefPtr<CalendarTheme>& theme);
-    static RefPtr<FrameNode> CreateCalendarNodeChild(int32_t contentId,
-        const CalendarSettingData& settingData, const RefPtr<CalendarTheme>& theme, TextDirection textDirection);
+    static RefPtr<FrameNode> CreateCalendarNodeChild(int32_t contentId, const CalendarSettingData& settingData,
+        const RefPtr<CalendarTheme>& theme, TextDirection textDirection);
     static RefPtr<FrameNode> CreateButtonFlexChild(int32_t buttonFlexId, const RefPtr<CalendarTheme>& theme);
     static void CreateDateNode(int32_t contentId, const CalendarSettingData& settingData);
     static RefPtr<FrameNode> CreateDateTextNode(const std::string& textContent);

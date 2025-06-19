@@ -21,13 +21,13 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-template <typename I, typename Identity, typename... Args>
+template<typename I, typename Identity, typename... Args>
 class AVCodecBaseFactory {
 public:
     using self = AVCodecBaseFactory<I, Identity, Args...>;
 
-    template <typename... TS>
-    static std::shared_ptr<I> make_sharePtr(const Identity &k, TS &&...args)
+    template<typename... TS>
+    static std::shared_ptr<I> make_sharePtr(const Identity& k, TS&&... args)
     {
         auto it = builders().find(k);
         if (it == builders().end())
@@ -35,13 +35,13 @@ public:
         return it->second(std::forward<TS>(args)...);
     }
 
-    template <typename T>
+    template<typename T>
     struct CodecRegister : public I {
         friend T;
         static bool avRegister()
         {
             const auto r = T::Identify();
-            AVCodecBaseFactory::builders()[r] = [](Args &&...args) -> std::shared_ptr<I> {
+            AVCodecBaseFactory::builders()[r] = [](Args&&... args) -> std::shared_ptr<I> {
                 return std::make_shared<T>(std::forward<Args>(args)...);
             };
             return true;
@@ -60,15 +60,15 @@ private:
     AVCodecBaseFactory() = default;
     using builder = std::function<std::shared_ptr<I>(Args...)>;
 
-    static auto &builders()
+    static auto& builders()
     {
         static std::unordered_map<Identity, builder> box;
         return box;
     }
 };
 
-template <typename I, typename Identify, typename... Args>
-template <typename T>
+template<typename I, typename Identify, typename... Args>
+template<typename T>
 bool AVCodecBaseFactory<I, Identify, Args...>::CodecRegister<T>::registered =
     AVCodecBaseFactory<I, Identify, Args...>::CodecRegister<T>::avRegister();
 } // namespace MediaAVCodec

@@ -118,9 +118,7 @@ RefPtr<FrameNode> TextPickerDialogView::RangeShow(const DialogProperties& dialog
     CHECK_NULL_RETURN(dialogPattern, nullptr);
     dialogPattern->SetIsPickerDiaglog(true);
     auto closeDiaglogEvent = CloseDiaglogEvent(textPickerPattern, dialogNode);
-    auto closeCallback = [func = std::move(closeDiaglogEvent)](const GestureEvent& /* info */) {
-        func();
-    };
+    auto closeCallback = [func = std::move(closeDiaglogEvent)](const GestureEvent& /* info */) { func(); };
 
     auto contentRow =
         CreateButtonNode(textPickerNode, buttonInfos, dialogEvent, std::move(dialogCancelEvent), closeCallback);
@@ -136,11 +134,11 @@ RefPtr<FrameNode> TextPickerDialogView::RangeShow(const DialogProperties& dialog
     return dialogNode;
 }
 
-std::function<void()> TextPickerDialogView::CloseDiaglogEvent(const RefPtr<TextPickerPattern>& textPickerPattern,
-    const RefPtr<FrameNode>& dialogNode)
+std::function<void()> TextPickerDialogView::CloseDiaglogEvent(
+    const RefPtr<TextPickerPattern>& textPickerPattern, const RefPtr<FrameNode>& dialogNode)
 {
     auto event = [weak = WeakPtr<FrameNode>(dialogNode),
-        weakPattern = WeakPtr<TextPickerPattern>(textPickerPattern)]() {
+                     weakPattern = WeakPtr<TextPickerPattern>(textPickerPattern)]() {
         auto dialogNode = weak.Upgrade();
         CHECK_NULL_VOID(dialogNode);
         auto dialogPattern = dialogNode->GetPattern<DialogPattern>();
@@ -166,8 +164,7 @@ void TextPickerDialogView::OptionsCreateNode(const RefPtr<TextPickerPattern>& te
     totalPageNum_ = columnCount;
     if (textPickerNode->GetChildren().empty()) {
         for (size_t i = 0; i < columnCount; i++) {
-            auto columnNode = CreateColumnNode(settingData.columnKind,
-                showCount, pickerTheme);
+            auto columnNode = CreateColumnNode(settingData.columnKind, showCount, pickerTheme);
             auto stackNode = CreateStackNode(pickerTheme);
             auto buttonNode = CreateButtonNode();
             auto columnBlendNode = CreateColumnNode();
@@ -272,16 +269,14 @@ RefPtr<FrameNode> TextPickerDialogView::OptionsShow(const DialogProperties& dial
     dialogPattern->SetIsPickerDiaglog(true);
 
     auto closeDiaglogEvent = CloseDiaglogEvent(textPickerPattern, dialogNode);
-    auto closeCallBack = [func = std::move(closeDiaglogEvent)](const GestureEvent& /* info */) {
-        func();
-    };
+    auto closeCallBack = [func = std::move(closeDiaglogEvent)](const GestureEvent& /* info */) { func(); };
 
     auto pipeline = PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_RETURN(pipeline, nullptr);
     float scale = pipeline->GetFontScale();
     if (NeedAdaptForAging()) {
-        dialogNode = SeparatedOptionsShow(contentColumn, textPickerNode, buttonInfos, settingData,
-            dialogEvent, dialogCancelEvent, scale, closeCallBack, dialogNode);
+        dialogNode = SeparatedOptionsShow(contentColumn, textPickerNode, buttonInfos, settingData, dialogEvent,
+            dialogCancelEvent, scale, closeCallBack, dialogNode);
         return dialogNode;
     }
 
@@ -448,8 +443,8 @@ RefPtr<FrameNode> TextPickerDialogView::CreateDividerNode(const RefPtr<FrameNode
         layoutProps->UpdateMargin(margin);
         layoutProps->UpdateMainAxisAlign(FlexAlign::SPACE_AROUND);
         layoutProps->UpdateMeasureType(MeasureType::MATCH_PARENT_MAIN_AXIS);
-        layoutProps->UpdateUserDefinedIdealSize(CalcSize(
-            CalcLength(dialogTheme->GetActionsPadding().Bottom()), CalcLength(buttonTheme->GetHeight())));
+        layoutProps->UpdateUserDefinedIdealSize(
+            CalcSize(CalcLength(dialogTheme->GetActionsPadding().Bottom()), CalcLength(buttonTheme->GetHeight())));
         dividerNode->MountToParent(dividerWrapper);
         return dividerWrapper;
     }
@@ -489,8 +484,8 @@ RefPtr<FrameNode> TextPickerDialogView::CreateButtonNode(const RefPtr<FrameNode>
     return contentRow;
 }
 
-void TextPickerDialogView::UpdateButtonConfirmLayoutProperty(const RefPtr<FrameNode>& buttonConfirmNode,
-    RefPtr<PickerTheme> pickerTheme)
+void TextPickerDialogView::UpdateButtonConfirmLayoutProperty(
+    const RefPtr<FrameNode>& buttonConfirmNode, RefPtr<PickerTheme> pickerTheme)
 {
     auto buttonConfirmLayoutProperty = buttonConfirmNode->GetLayoutProperty<ButtonLayoutProperty>();
     CHECK_NULL_VOID(buttonConfirmLayoutProperty);
@@ -576,8 +571,7 @@ void TextPickerDialogView::UpdateConfirmButtonTextLayoutProperty(
     if (!NeedAdaptForAging()) {
         textLayoutProperty->UpdateMaxFontScale(pickerTheme->GetNormalFontScale());
     }
-    textLayoutProperty->UpdateFontSize(
-        ConvertFontScaleValue(pickerTheme->GetOptionStyle(false, false).GetFontSize()));
+    textLayoutProperty->UpdateFontSize(ConvertFontScaleValue(pickerTheme->GetOptionStyle(false, false).GetFontSize()));
     textLayoutProperty->UpdateFontWeight(pickerTheme->GetOptionStyle(true, false).GetFontWeight());
 }
 
@@ -822,7 +816,7 @@ RefPtr<FrameNode> TextPickerDialogView::CreateCancelNode(NG::DialogGestureEvent&
     buttonCancelEventHub->SetStateEffect(true);
 
     UpdateButtonCancelLayoutProperty(buttonCancelNode, pipeline);
-    
+
     auto buttonCancelRenderContext = buttonCancelNode->GetRenderContext();
     buttonCancelRenderContext->UpdateBackgroundColor(Color::TRANSPARENT);
     auto buttonCancelLayoutProperty = buttonCancelNode->GetLayoutProperty<ButtonLayoutProperty>();
@@ -832,7 +826,6 @@ RefPtr<FrameNode> TextPickerDialogView::CreateCancelNode(NG::DialogGestureEvent&
     buttonCancelNode->MarkModifyDone();
     return buttonCancelNode;
 }
-
 
 void TextPickerDialogView::UpdateButtonCancelLayoutProperty(
     const RefPtr<FrameNode>& buttonCancelNode, const RefPtr<PipelineContext>& pipeline)
@@ -941,8 +934,8 @@ void TextPickerDialogView::SetTextProperties(
         ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontSize,
             ConvertFontScaleValue(properties.normalTextStyle_.fontSize.value(), normalTextStyleFont_, true));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontSize,
-            ConvertFontScaleValue(normalStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TextPickerLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, Color, properties.normalTextStyle_.textColor.value_or(normalStyle.GetTextColor()));
@@ -954,12 +947,11 @@ void TextPickerDialogView::SetTextProperties(
         properties.normalTextStyle_.fontStyle.value_or(normalStyle.GetFontStyle()));
 
     if (properties.selectedTextStyle_.fontSize.has_value() && properties.selectedTextStyle_.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(
-            TextPickerLayoutProperty, SelectedFontSize,
+        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, SelectedFontSize,
             ConvertFontScaleValue(properties.selectedTextStyle_.fontSize.value(), selectedTextStyleFont_, true));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(selectedStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TextPickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(selectedStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, SelectedColor,
         properties.selectedTextStyle_.textColor.value_or(selectedStyle.GetTextColor()));
@@ -978,12 +970,11 @@ void TextPickerDialogView::SetTextDisappearProperties(
     CHECK_NULL_VOID(pickerTheme);
     auto disappearStyle = pickerTheme->GetDisappearOptionStyle();
     if (properties.disappearTextStyle_.fontSize.has_value() && properties.disappearTextStyle_.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(
-            TextPickerLayoutProperty, DisappearFontSize,
+        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearFontSize,
             ConvertFontScaleValue(properties.disappearTextStyle_.fontSize.value(), disappearTextStyleFont_, true));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearFontSize,
-            ConvertFontScaleValue(disappearStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TextPickerLayoutProperty, DisappearFontSize, ConvertFontScaleValue(disappearStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearColor,
         properties.disappearTextStyle_.textColor.value_or(disappearStyle.GetTextColor()));
@@ -1039,8 +1030,8 @@ bool TextPickerDialogView::OnKeyEvent(const KeyEvent& event)
     return false;
 }
 
-void TextPickerDialogView::UpdateButtonDefaultFocus(const std::vector<ButtonInfo>& buttonInfos,
-    const RefPtr<FrameNode>& buttonNode, bool isConfirm)
+void TextPickerDialogView::UpdateButtonDefaultFocus(
+    const std::vector<ButtonInfo>& buttonInfos, const RefPtr<FrameNode>& buttonNode, bool isConfirm)
 {
     bool setDefaultFocus = false;
     if (buttonInfos.size() > CANCEL_BUTTON_INDEX) {
@@ -1102,7 +1093,7 @@ RefPtr<FrameNode> TextPickerDialogView::CreateForwardNode(NG::DialogGestureEvent
     buttonForwardEventHub->SetStateEffect(true);
 
     UpdateButtonForwardLayoutProperty(buttonForwardNode, pipeline);
-    
+
     const auto& buttonForwardRenderContext = buttonForwardNode->GetRenderContext();
     buttonForwardRenderContext->UpdateBackgroundColor(Color::TRANSPARENT);
     auto buttonForwardLayoutProperty = buttonForwardNode->GetLayoutProperty<ButtonLayoutProperty>();
@@ -1149,7 +1140,7 @@ RefPtr<FrameNode> TextPickerDialogView::CreateBackwardNode(NG::DialogGestureEven
     buttonBackwardEventHub->SetStateEffect(true);
 
     UpdateButtonBackwardLayoutProperty(buttonBackwardNode, pipeline);
-    
+
     const auto& buttonBackwardRenderContext = buttonBackwardNode->GetRenderContext();
     buttonBackwardRenderContext->UpdateBackgroundColor(Color::TRANSPARENT);
     auto buttonBackwardLayoutProperty = buttonBackwardNode->GetLayoutProperty<ButtonLayoutProperty>();
@@ -1268,8 +1259,8 @@ void TextPickerDialogView::SetThirdDialogButtonActive(RefPtr<UINode>& contentRow
     buttonConfirmLayoutProperty->UpdateVisibility(VisibleType::VISIBLE);
 }
 
-void TextPickerDialogView::SetDialogButtonActive(RefPtr<FrameNode>& contentColumn,
-    const uint32_t& dialogNodePage, const uint32_t& columnCount)
+void TextPickerDialogView::SetDialogButtonActive(
+    RefPtr<FrameNode>& contentColumn, const uint32_t& dialogNodePage, const uint32_t& columnCount)
 {
     CHECK_NULL_VOID(contentColumn);
     auto contentRow = contentColumn->GetLastChild();
@@ -1285,8 +1276,8 @@ void TextPickerDialogView::SetDialogButtonActive(RefPtr<FrameNode>& contentColum
     }
 }
 
-void TextPickerDialogView::SetDividerNodeActive(RefPtr<UINode>& contentRow, bool firstDividerActive,
-    bool secondDividerActive, bool thirdDividerActive)
+void TextPickerDialogView::SetDividerNodeActive(
+    RefPtr<UINode>& contentRow, bool firstDividerActive, bool secondDividerActive, bool thirdDividerActive)
 {
     CHECK_NULL_VOID(contentRow);
     auto firstDivider = contentRow->GetChildAtIndex(1);
@@ -1317,8 +1308,7 @@ void TextPickerDialogView::SetSingleDividerNodeActive(RefPtr<FrameNode>& divider
     }
 }
 
-void TextPickerDialogView::SetDialogNodePageActive(RefPtr<FrameNode>& contentColumn,
-    RefPtr<FrameNode>& textPickerNode,
+void TextPickerDialogView::SetDialogNodePageActive(RefPtr<FrameNode>& contentColumn, RefPtr<FrameNode>& textPickerNode,
     const uint32_t& dialogNodePage, const uint32_t& columnCount)
 {
     CHECK_NULL_VOID(textPickerNode);
@@ -1340,14 +1330,12 @@ void TextPickerDialogView::SetDialogNodePageActive(RefPtr<FrameNode>& contentCol
     SetDialogButtonActive(contentColumn, dialogNodePage, columnCount);
 }
 
-RefPtr<FrameNode> TextPickerDialogView::CreateAgingButtonNode(
-    RefPtr<FrameNode>& frameNode,
-    const std::vector<ButtonInfo>& buttonInfos,
-    std::map<std::string, NG::DialogTextEvent> dialogEvent,
+RefPtr<FrameNode> TextPickerDialogView::CreateAgingButtonNode(RefPtr<FrameNode>& frameNode,
+    const std::vector<ButtonInfo>& buttonInfos, std::map<std::string, NG::DialogTextEvent> dialogEvent,
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
     std::map<std::string, NG::DialogGestureEvent> dialogMoveForwardEvent,
-    std::map<std::string, NG::DialogGestureEvent> dialogMoveBackwardEvent,
-    GestureEventFunc closeCallback, GestureEventFunc nextCallBack, GestureEventFunc previousCallBack)
+    std::map<std::string, NG::DialogGestureEvent> dialogMoveBackwardEvent, GestureEventFunc closeCallback,
+    GestureEventFunc nextCallBack, GestureEventFunc previousCallBack)
 {
     auto acceptEvent = dialogEvent["acceptId"];
     auto cancelEvent = dialogCancelEvent["cancelId"];
@@ -1401,13 +1389,11 @@ RefPtr<FrameNode> TextPickerDialogView::CreateAgingButtonNode(
     return contentRow;
 }
 
-RefPtr<FrameNode> TextPickerDialogView::SeparatedOptionsShow(
-    RefPtr<FrameNode>& contentColumn, RefPtr<FrameNode>& textPickerNode,
-    const std::vector<ButtonInfo>& buttonInfos,
-    const TextPickerSettingData& settingData,
-    std::map<std::string, NG::DialogTextEvent>& dialogEvent,
-    std::map<std::string, NG::DialogGestureEvent>& dialogCancelEvent,
-    const float& scale, GestureEventFunc closeCallBack, RefPtr<FrameNode>& dialogNode)
+RefPtr<FrameNode> TextPickerDialogView::SeparatedOptionsShow(RefPtr<FrameNode>& contentColumn,
+    RefPtr<FrameNode>& textPickerNode, const std::vector<ButtonInfo>& buttonInfos,
+    const TextPickerSettingData& settingData, std::map<std::string, NG::DialogTextEvent>& dialogEvent,
+    std::map<std::string, NG::DialogGestureEvent>& dialogCancelEvent, const float& scale,
+    GestureEventFunc closeCallBack, RefPtr<FrameNode>& dialogNode)
 {
     dialogNodePage = 0;
     auto moveForwardFunc = [](const GestureEvent& info) { (void)info; };
@@ -1418,21 +1404,21 @@ RefPtr<FrameNode> TextPickerDialogView::SeparatedOptionsShow(
     dialogMoveBackwardFunc["moveBackwardId"] = moveBackwardFunc;
 
     uint32_t columnCount = totalPageNum_;
-    auto nextCallBack = [weak = WeakPtr<FrameNode>(dialogNode),
-        weakText = WeakPtr<FrameNode>(textPickerNode),
-        columnCount, weakColumn = WeakPtr<FrameNode>(contentColumn)](const GestureEvent& /* info */) {
-    auto dialogNode = weak.Upgrade();
-    auto textPickerNode = weakText.Upgrade();
-    auto contentColumn = weakColumn.Upgrade();
-    CHECK_NULL_VOID(dialogNode);
-    if (dialogNodePage < (columnCount - 1)) {
-        dialogNodePage++;
-    }
-    SetDialogNodePageActive(contentColumn, textPickerNode, dialogNodePage, columnCount);
+    auto nextCallBack = [weak = WeakPtr<FrameNode>(dialogNode), weakText = WeakPtr<FrameNode>(textPickerNode),
+                            columnCount,
+                            weakColumn = WeakPtr<FrameNode>(contentColumn)](const GestureEvent& /* info */) {
+        auto dialogNode = weak.Upgrade();
+        auto textPickerNode = weakText.Upgrade();
+        auto contentColumn = weakColumn.Upgrade();
+        CHECK_NULL_VOID(dialogNode);
+        if (dialogNodePage < (columnCount - 1)) {
+            dialogNodePage++;
+        }
+        SetDialogNodePageActive(contentColumn, textPickerNode, dialogNodePage, columnCount);
     };
-    auto previousCallBack = [weak = WeakPtr<FrameNode>(dialogNode),
-        weakText = WeakPtr<FrameNode>(textPickerNode),
-        columnCount, weakColumn = WeakPtr<FrameNode>(contentColumn)](const GestureEvent& /* info */) {
+    auto previousCallBack = [weak = WeakPtr<FrameNode>(dialogNode), weakText = WeakPtr<FrameNode>(textPickerNode),
+                                columnCount,
+                                weakColumn = WeakPtr<FrameNode>(contentColumn)](const GestureEvent& /* info */) {
         auto dialogNode = weak.Upgrade();
         auto textPickerNode = weakText.Upgrade();
         auto contentColumn = weakColumn.Upgrade();
@@ -1442,10 +1428,9 @@ RefPtr<FrameNode> TextPickerDialogView::SeparatedOptionsShow(
         }
         SetDialogNodePageActive(contentColumn, textPickerNode, dialogNodePage, columnCount);
     };
-    auto contentRow =
-        CreateAgingButtonNode(textPickerNode, buttonInfos, dialogEvent, std::move(dialogCancelEvent),
-            std::move(dialogMoveForwardEvent), std::move(dialogMoveBackwardFunc),
-            closeCallBack, nextCallBack, previousCallBack);
+    auto contentRow = CreateAgingButtonNode(textPickerNode, buttonInfos, dialogEvent, std::move(dialogCancelEvent),
+        std::move(dialogMoveForwardEvent), std::move(dialogMoveBackwardFunc), closeCallBack, nextCallBack,
+        previousCallBack);
     CHECK_NULL_RETURN(contentRow, nullptr);
     contentRow->AddChild(CreateDividerNode(textPickerNode), 1);
     contentRow->AddChild(CreateDividerNode(textPickerNode), SECOND_DIVEDER_NODE_INDEX);
@@ -1476,8 +1461,7 @@ const Dimension TextPickerDialogView::AdjustFontSizeScale(const Dimension& fontS
     auto pickerTheme = pipeline->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(pickerTheme, fontSizeValue);
 
-    auto adjustedScale = std::clamp(fontScale, pickerTheme->GetNormalFontScale(),
-        pickerTheme->GetMaxTwoFontScale());
+    auto adjustedScale = std::clamp(fontScale, pickerTheme->GetNormalFontScale(), pickerTheme->GetMaxTwoFontScale());
     return fontSizeValue * adjustedScale;
 }
 

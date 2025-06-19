@@ -32,12 +32,12 @@ struct CNetCapabilities {
     int64_t networkCapSize;
     uint32_t linkUpBandwidthKbps;
     uint32_t linkDownBandwidthKbps;
-    int32_t *bearerTypes;
-    int32_t *networkCap;
+    int32_t* bearerTypes;
+    int32_t* networkCap;
 };
 
 struct CNetAddress {
-    char *address;
+    char* address;
     uint32_t family;
     uint16_t port;
 };
@@ -45,7 +45,7 @@ struct CNetAddress {
 struct RetNetAddressArr {
     int32_t code;
     int64_t size;
-    CNetAddress *data;
+    CNetAddress* data;
 };
 
 struct CLinkAddress {
@@ -54,7 +54,7 @@ struct CLinkAddress {
 };
 
 struct CRouteInfo {
-    char *interfaceName;
+    char* interfaceName;
     CLinkAddress destination;
     CNetAddress gateway;
     bool hasGateway;
@@ -62,27 +62,27 @@ struct CRouteInfo {
 };
 
 struct CConnectionProperties {
-    char *interfaceName;
-    char *domains;
+    char* interfaceName;
+    char* domains;
     int64_t linkAddressSize;
     int64_t dnsSize;
     int64_t routeSize;
     uint16_t mtu;
-    CLinkAddress *linkAddresses;
-    CNetAddress *dnses;
-    CRouteInfo *routes;
+    CLinkAddress* linkAddresses;
+    CNetAddress* dnses;
+    CRouteInfo* routes;
 };
 
 struct CNetSpecifier {
     CNetCapabilities netCapabilities;
-    char *bearerPrivateIdentifier;
+    char* bearerPrivateIdentifier;
     bool hasSpecifier;
 };
 
 struct CHttpProxy {
-    char *host;
+    char* host;
     uint16_t port;
-    char **exclusionList;
+    char** exclusionList;
     int64_t exclusionListSize;
 };
 

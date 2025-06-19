@@ -26,11 +26,11 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioRendererSink : public IAudioRendererSink {
 public:
-    static AudioRendererSink *GetInstance(std::string halName);
+    static AudioRendererSink* GetInstance(std::string halName);
 
     AudioRendererSink() = default;
     ~AudioRendererSink() = default;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_RENDERER_SINK_H

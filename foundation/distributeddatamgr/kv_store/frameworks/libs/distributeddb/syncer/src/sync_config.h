@@ -42,5 +42,5 @@ public:
     static const std::vector<AbilityItem> ABILITYBITS;
     static const std::map<const uint8_t, const AbilityItem> COMPRESSALGOMAP;
 };
-}
+} // namespace DistributedDB
 #endif

@@ -20,14 +20,11 @@ namespace OHOS {
 namespace Media {
 PlayerServerCommonEventReceiver::PlayerServerCommonEventReceiver(const std::weak_ptr<PlayerServer>& server)
     : server_(server)
-{
-}
+{}
 
-PlayerServerCommonEventReceiver::~PlayerServerCommonEventReceiver()
-{
-}
+PlayerServerCommonEventReceiver::~PlayerServerCommonEventReceiver() {}
 
-void PlayerServerCommonEventReceiver::OnCommonEventReceived(const std::string &event)
+void PlayerServerCommonEventReceiver::OnCommonEventReceived(const std::string& event)
 {
     std::shared_ptr<PlayerServer> serverSp = server_.lock();
     if (serverSp == nullptr) {

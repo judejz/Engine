@@ -49,7 +49,7 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastStopReset)
         return true;
     }
 
-    bool CheckTrackInfo(std::vector<OHOS::Media::Format> &audioTrack, AudioRecordSource recordSource)
+    bool CheckTrackInfo(std::vector<OHOS::Media::Format> & audioTrack, AudioRecordSource recordSource)
     {
         int32_t audioSampleRate;
         int32_t audioBitRate;
@@ -91,7 +91,7 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastStopReset)
 
     // file name: 44100_2_02.pcm,  44100 - sample rate, 2 - channel count, 02 - file index
     DATA_PROVIDER(pcmSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
 
     // The recorder stop error, release
     // @test(data="pcmSources", tags=audio_record_fast)
@@ -243,7 +243,7 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastStopReset)
         ASSERT_EQ(0, recorder->Reset());
         ASSERT_NE(0, recorder->Stop());
         (void)recorder->Configure(recordSource); // errorState configure fail.
-        (void)recorder->Prepare(); // prepare fail.
+        (void)recorder->Prepare();               // prepare fail.
         ASSERT_EQ(0, recorder->Release());
         ASSERT_EQ(0, close(fd));
     }
@@ -443,4 +443,4 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastStopReset)
     }
 };
 
-#endif //HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_STOP_RESET_H
+#endif // HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_STOP_RESET_H

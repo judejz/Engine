@@ -63,13 +63,11 @@ constexpr int64_t POINTER_ITEM_DOWNTIME_THREE = 10003;
 constexpr int64_t POINTER_ITEM_DOWNTIME_FOUR = 10009;
 constexpr int64_t POINTER_ITEM_DOWNTIME_FIVE = 10010;
 
-HapInfoParams infoManagerTestInfoParms = {
-    .userID = 1,
+HapInfoParams infoManagerTestInfoParms = { .userID = 1,
     .bundleName = "InputManagerPointerTest",
     .instIndex = 0,
     .appIDDesc = "test",
-    .isSystemApp = true
-};
+    .isSystemApp = true };
 
 PermissionDef infoManagerTestPermDef = {
     .permissionName = "ohos.permission.test",
@@ -90,12 +88,10 @@ PermissionStateFull infoManagerTestState = {
     .grantFlags = { 1 },
 };
 
-HapPolicyParams infoManagerTestPolicyPrams = {
-    .apl = APL_SYSTEM_CORE,
+HapPolicyParams infoManagerTestPolicyPrams = { .apl = APL_SYSTEM_CORE,
     .domain = "test.domain",
     .permList = { infoManagerTestPermDef },
-    .permStateList = { infoManagerTestState }
-};
+    .permStateList = { infoManagerTestState } };
 } // namespace
 
 class AccessToken {
@@ -112,6 +108,7 @@ public:
         AccessTokenKit::DeleteToken(accessID_);
         SetSelfTokenID(currentID_);
     }
+
 private:
     uint64_t currentID_ = 0;
     uint64_t accessID_ = 0;
@@ -147,9 +144,7 @@ void InputManagerPointerTest::SetUpTestCase()
     ASSERT_TRUE(TestUtil->Init());
 }
 
-void InputManagerPointerTest::TearDownTestCase(void)
-{
-}
+void InputManagerPointerTest::TearDownTestCase(void) {}
 
 void InputManagerPointerTest::SetUp()
 {
@@ -204,7 +199,7 @@ std::string InputManagerPointerTest::GetEventDump()
 HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeave_001, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent014()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent014() };
     ASSERT_NE(pointerEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_POINTER
     AccessToken accessToken;
@@ -221,7 +216,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeav
 HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeave_002, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<KeyEvent> keyEvent{InputManagerUtil::SetupKeyEvent002()};
+    std::shared_ptr<KeyEvent> keyEvent { InputManagerUtil::SetupKeyEvent002() };
     ASSERT_NE(keyEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
     AccessToken accessToken;
@@ -238,7 +233,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeav
 HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeave_003, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<KeyEvent> keyEvent{InputManagerUtil::SetupKeyEvent003()};
+    std::shared_ptr<KeyEvent> keyEvent { InputManagerUtil::SetupKeyEvent003() };
     ASSERT_NE(keyEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
     AccessToken accessToken;
@@ -255,7 +250,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeav
 HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseEventEnterAndLeave_004, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupPointerEvent015()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupPointerEvent015() };
     ASSERT_NE(pointerEvent, nullptr);
 #ifdef OHOS_BUILD_ENABLE_POINTER
     AccessToken accessToken;
@@ -337,7 +332,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddScreenMonitor_002
 {
     CALL_TEST_DEBUG;
     TestUtil->SetRecvFlag(RECV_FLAG::RECV_MONITOR);
-    const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
+    const std::vector<int32_t>::size_type N_TEST_CASES { SIZE_TYPE_CASE };
     std::vector<int32_t> ids(N_TEST_CASES);
     std::vector<std::shared_ptr<InputEventCallback>> cbs(N_TEST_CASES);
 
@@ -356,7 +351,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddScreenMonitor_002
     auto pointerEvent = InputManagerUtil::SetupPointerEvent002();
     InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
 
-    for (const auto &id : ids) {
+    for (const auto& id : ids) {
         std::string sPointerEs = GetEventDump();
         MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
 #if defined(OHOS_BUILD_ENABLE_TOUCH) && defined(OHOS_BUILD_ENABLE_MONITOR)
@@ -543,7 +538,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_0
     pointerEvent->SetPointerId(0);
     pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
 
-    const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
+    const std::vector<int32_t>::size_type N_TEST_CASES { SIZE_TYPE_CASE };
     std::vector<int32_t> ids(N_TEST_CASES);
     auto callbackPtr = GetPtr<InputEventCallback>();
     ASSERT_TRUE(callbackPtr != nullptr);
@@ -559,7 +554,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddTouchPadMonitor_0
 
     InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
 
-    for (const auto &id : ids) {
+    for (const auto& id : ids) {
         std::string sPointerEs = GetEventDump();
         MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_MONITOR)
@@ -674,7 +669,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMouseMonitor_004, T
 {
     CALL_TEST_DEBUG;
     TestUtil->SetRecvFlag(RECV_FLAG::RECV_MONITOR);
-    const std::vector<int32_t>::size_type N_TEST_CASES{MAX_N_INPUT_HANDLERS - 1};
+    const std::vector<int32_t>::size_type N_TEST_CASES { MAX_N_INPUT_HANDLERS - 1 };
     std::vector<int32_t> ids;
     int32_t maxMonitor = 0;
 
@@ -693,7 +688,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_AddMouseMonitor_004, T
     ASSERT_TRUE(pointerEvent != nullptr);
     InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
     maxMonitor = 0;
-    for (const auto &id : ids) {
+    for (const auto& id : ids) {
         if (!GetEventDump().empty()) {
             maxMonitor++;
         }
@@ -719,7 +714,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddKeyboardMonitor_0
 {
     CALL_TEST_DEBUG;
     TestUtil->SetRecvFlag(RECV_FLAG::RECV_MONITOR);
-    const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
+    const std::vector<int32_t>::size_type N_TEST_CASES { SIZE_TYPE_CASE };
     std::vector<int32_t> ids;
     auto callbackPtr = GetPtr<InputEventCallback>();
     ASSERT_TRUE(callbackPtr != nullptr);
@@ -735,7 +730,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddKeyboardMonitor_0
     ASSERT_TRUE(injectEvent != nullptr);
     InputManager::GetInstance()->SimulateInputEvent(injectEvent);
 
-    for (const auto &id : ids) {
+    for (const auto& id : ids) {
         std::string sPointerEs = GetEventDump();
         MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
 #if defined(OHOS_BUILD_ENABLE_KEYBOARD) && defined(OHOS_BUILD_ENABLE_MONITOR)
@@ -759,7 +754,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddKeyboardMonitor_0
 HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddKeyboardMonitor_002, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    const std::vector<int32_t>::size_type N_TEST_CASES{SIZE_TYPE_CASE};
+    const std::vector<int32_t>::size_type N_TEST_CASES { SIZE_TYPE_CASE };
     std::vector<int32_t> ids;
     auto callbackPtr = GetPtr<InputEventCallback>();
     ASSERT_TRUE(callbackPtr != nullptr);
@@ -776,7 +771,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_OnAddKeyboardMonitor_0
     injectEvent->SetKeyCode(KeyEvent::KEYCODE_UNKNOWN);
     InputManager::GetInstance()->SimulateInputEvent(injectEvent);
 
-    for (const auto &id : ids) {
+    for (const auto& id : ids) {
         std::string sPointerEs = GetEventDump();
         MMI_HILOGD("sPointerEs:%{public}s", sPointerEs.c_str());
         ASSERT_TRUE(sPointerEs.empty());
@@ -900,7 +895,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MoveMouse_02, TestSize
 HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseHotArea_001, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupMouseEvent001()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupMouseEvent001() };
     ASSERT_TRUE(pointerEvent != nullptr);
     InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
     ASSERT_EQ(pointerEvent->GetSourceType(), PointerEvent::SOURCE_TYPE_MOUSE);
@@ -915,7 +910,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseHotArea_001, Test
 HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_MouseHotArea_002, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupMouseEvent002()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupMouseEvent002() };
     ASSERT_TRUE(pointerEvent != nullptr);
     ASSERT_EQ(pointerEvent->GetSourceType(), PointerEvent::SOURCE_TYPE_MOUSE);
 }
@@ -956,7 +951,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerLocation_002
  */
 HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerVisible_001, TestSize.Level1)
 {
-    bool isVisible{true};
+    bool isVisible { true };
     if (InputManager::GetInstance()->SetPointerVisible(isVisible) == RET_OK) {
         ASSERT_TRUE(InputManager::GetInstance()->IsPointerVisible() == isVisible);
     }
@@ -970,7 +965,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerVisible_001,
  */
 HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerVisible_002, TestSize.Level1)
 {
-    bool isVisible{false};
+    bool isVisible { false };
     if (InputManager::GetInstance()->SetPointerVisible(isVisible) == RET_OK) {
         ASSERT_TRUE(InputManager::GetInstance()->IsPointerVisible() == isVisible);
     }
@@ -1253,11 +1248,11 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_001, Test
     std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
     ASSERT_NE(pixelMap, nullptr);
     pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetMouseIcon(windowId, (void *)pixelMap.get()) == RET_OK) {
+    if (InputManager::GetInstance()->SetMouseIcon(windowId, (void*)pixelMap.get()) == RET_OK) {
         ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
         ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
     } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
+        ASSERT_FALSE(false); // errors occur
     } else {
         ASSERT_TRUE(false);
     }
@@ -1280,11 +1275,11 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_002, Test
     std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
     ASSERT_NE(pixelMap, nullptr);
     pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetMouseIcon(windowId, (void *)pixelMap.get()) == RET_OK) {
+    if (InputManager::GetInstance()->SetMouseIcon(windowId, (void*)pixelMap.get()) == RET_OK) {
         ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
         ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
     } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
+        ASSERT_FALSE(false); // errors occur
     } else {
         ASSERT_TRUE(false);
     }
@@ -1310,7 +1305,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseIcon_003, Test
     std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
     ASSERT_TRUE(pixelMap != nullptr);
     pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    ret = InputManager::GetInstance()->SetMouseIcon(INVAID_VALUE, (void *)pixelMap.get());
+    ret = InputManager::GetInstance()->SetMouseIcon(INVAID_VALUE, (void*)pixelMap.get());
     ASSERT_EQ(ret, RET_ERR);
     ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
     ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEFAULT);
@@ -1355,7 +1350,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetMouseHotSpot_002, T
     std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
     ASSERT_NE(pixelMap, nullptr);
     pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetMouseIcon(windowId, (void *)pixelMap.get()) == RET_OK) {
+    if (InputManager::GetInstance()->SetMouseIcon(windowId, (void*)pixelMap.get()) == RET_OK) {
         ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
         ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
         ASSERT_TRUE(
@@ -1648,16 +1643,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetPointerColor_001, T
 {
     CALL_TEST_DEBUG;
     std::vector<int32_t> deviceIds;
-    auto callback = [&deviceIds] (std::vector<int32_t> ids) {
-        deviceIds = ids;
-    };
+    auto callback = [&deviceIds](std::vector<int32_t> ids) { deviceIds = ids; };
     int32_t ret = InputManager::GetInstance()->GetDeviceIds(callback);
     ASSERT_EQ(ret, RET_OK);
     for (const auto& devicedId : deviceIds) {
         std::shared_ptr<InputDevice> device;
-        auto tmpcallback = [&device] (std::shared_ptr<InputDevice> inputDevice) {
-            device = inputDevice;
-        };
+        auto tmpcallback = [&device](std::shared_ptr<InputDevice> inputDevice) { device = inputDevice; };
         ASSERT_EQ(InputManager::GetInstance()->GetDevice(devicedId, tmpcallback), RET_OK);
         ASSERT_TRUE(device != nullptr);
         if (device->HasCapability(InputDeviceCapability::INPUT_DEV_CAP_POINTER)) {
@@ -1680,16 +1671,12 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_GetPointerColor_001, T
 {
     CALL_TEST_DEBUG;
     std::vector<int32_t> deviceIds;
-    auto callback = [&deviceIds] (std::vector<int32_t> ids) {
-        deviceIds = ids;
-    };
+    auto callback = [&deviceIds](std::vector<int32_t> ids) { deviceIds = ids; };
     int32_t ret = InputManager::GetInstance()->GetDeviceIds(callback);
     ASSERT_EQ(ret, RET_OK);
     for (const auto& devicedId : deviceIds) {
         std::shared_ptr<InputDevice> device;
-        auto tmpcallback = [&device] (std::shared_ptr<InputDevice> inputDevice) {
-            device = inputDevice;
-        };
+        auto tmpcallback = [&device](std::shared_ptr<InputDevice> inputDevice) { device = inputDevice; };
         ASSERT_EQ(InputManager::GetInstance()->GetDevice(devicedId, tmpcallback), RET_OK);
         ASSERT_TRUE(device != nullptr);
         if (device->HasCapability(InputDeviceCapability::INPUT_DEV_CAP_POINTER)) {
@@ -1720,11 +1707,11 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_001, T
     std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
     ASSERT_NE(pixelMap, nullptr);
     pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void *)pixelMap.get(), 32, 32) == RET_OK) {
+    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void*)pixelMap.get(), 32, 32) == RET_OK) {
         ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
         ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
     } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
+        ASSERT_FALSE(false); // errors occur
     } else {
         ASSERT_TRUE(false);
     }
@@ -1747,11 +1734,11 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_002, T
     std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
     ASSERT_NE(pixelMap, nullptr);
     pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void *)pixelMap.get(), 64, 64) == RET_OK) {
+    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void*)pixelMap.get(), 64, 64) == RET_OK) {
         ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
         ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
     } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
+        ASSERT_FALSE(false); // errors occur
     } else {
         ASSERT_TRUE(false);
     }
@@ -1777,7 +1764,7 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_003, T
     std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
     ASSERT_TRUE(pixelMap != nullptr);
     pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    ret = InputManager::GetInstance()->SetCustomCursor(INVAID_VALUE, (void *)pixelMap.get(), 0, 0);
+    ret = InputManager::GetInstance()->SetCustomCursor(INVAID_VALUE, (void*)pixelMap.get(), 0, 0);
     ASSERT_EQ(ret, RET_ERR);
     ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
     ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEFAULT);
@@ -1800,11 +1787,11 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_004, T
     std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
     ASSERT_NE(pixelMap, nullptr);
     pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void *)pixelMap.get()) == RET_OK) {
+    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void*)pixelMap.get()) == RET_OK) {
         ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
         ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
     } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
+        ASSERT_FALSE(false); // errors occur
     } else {
         ASSERT_TRUE(false);
     }
@@ -1828,11 +1815,11 @@ HWTEST_F(InputManagerPointerTest, InputManagerPointerTest_SetCustomCursor_005, T
     ASSERT_NE(pixelMap, nullptr);
     pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
     int32_t focusX = 64;
-    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void *)pixelMap.get(), focusX) == RET_OK) {
+    if (InputManager::GetInstance()->SetCustomCursor(windowId, (void*)pixelMap.get(), focusX) == RET_OK) {
         ASSERT_TRUE(InputManager::GetInstance()->GetPointerStyle(windowId, pointerStyle) == RET_OK);
         ASSERT_EQ(pointerStyle.id, MOUSE_ICON::DEVELOPER_DEFINED_ICON);
     } else if (Rosen::SceneBoardJudgement::IsSceneBoardEnabled()) {
-        ASSERT_FALSE(false);  // errors occur
+        ASSERT_FALSE(false); // errors occur
     } else {
         ASSERT_TRUE(false);
     }

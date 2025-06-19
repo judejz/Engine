@@ -23,7 +23,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE NetInterfaceConfiguration : public Parcelable {
     std::string ifName_;
     std::string hwAddr_;
@@ -34,8 +34,8 @@ struct NET_SYMBOL_VISIBLE NetInterfaceConfiguration : public Parcelable {
     bool IsInterfaceUp();
     bool IsInterfaceRunning();
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, NetInterfaceConfiguration &config);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, NetInterfaceConfiguration& config);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

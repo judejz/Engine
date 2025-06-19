@@ -53,9 +53,9 @@ public:
         std::shared_ptr<AVBuffer> outBuf;
     } DrmDecryptVideoBuf;
 
-    int32_t Init(AVCodecType type, bool isMimeType, const std::string &name,
-                 Meta &callerInfo, API_VERSION apiVersion = API_VERSION::API_VERSION_10) override;
-    int32_t Configure(const Format &format) override;
+    int32_t Init(AVCodecType type, bool isMimeType, const std::string& name, Meta& callerInfo,
+        API_VERSION apiVersion = API_VERSION::API_VERSION_10) override;
+    int32_t Configure(const Format& format) override;
     int32_t Start() override;
     int32_t Stop() override;
     int32_t Flush() override;
@@ -68,37 +68,36 @@ public:
     int32_t QueueInputBuffer(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag) override;
     int32_t QueueInputBuffer(uint32_t index) override;
     int32_t QueueInputParameter(uint32_t index) override;
-    int32_t GetOutputFormat(Format &format) override;
+    int32_t GetOutputFormat(Format& format) override;
     int32_t ReleaseOutputBuffer(uint32_t index, bool render) override;
     int32_t RenderOutputBufferAtTime(uint32_t index, int64_t renderTimestampNs) override;
-    int32_t SetParameter(const Format &format) override;
-    int32_t SetCallback(const std::shared_ptr<AVCodecCallback> &callback) override;
-    int32_t SetCallback(const std::shared_ptr<MediaCodecCallback> &callback) override;
-    int32_t SetCallback(const std::shared_ptr<MediaCodecParameterCallback> &callback) override;
-    int32_t SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback> &callback) override;
-    int32_t GetInputFormat(Format &format) override;
+    int32_t SetParameter(const Format& format) override;
+    int32_t SetCallback(const std::shared_ptr<AVCodecCallback>& callback) override;
+    int32_t SetCallback(const std::shared_ptr<MediaCodecCallback>& callback) override;
+    int32_t SetCallback(const std::shared_ptr<MediaCodecParameterCallback>& callback) override;
+    int32_t SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback>& callback) override;
+    int32_t GetInputFormat(Format& format) override;
 #ifdef SUPPORT_DRM
-    int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-        const bool svpFlag) override;
+    int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag) override;
 #endif
     int32_t SetCustomBuffer(std::shared_ptr<AVBuffer> buffer) override;
     int32_t DumpInfo(int32_t fd);
-    void SetCallerInfo(const Meta &callerInfo);
+    void SetCallerInfo(const Meta& callerInfo);
 
     void OnError(int32_t errorType, int32_t errorCode);
-    void OnOutputFormatChanged(const Format &format);
+    void OnOutputFormatChanged(const Format& format);
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVSharedMemory> buffer);
-    void OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                 std::shared_ptr<AVSharedMemory> buffer);
+    void OnOutputBufferAvailable(
+        uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer);
 
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
 
-    int32_t Configure(const std::shared_ptr<Media::Meta> &meta) override;
-    int32_t SetParameter(const std::shared_ptr<Media::Meta> &parameter) override;
-    int32_t GetOutputFormat(std::shared_ptr<Media::Meta> &parameter) override;
+    int32_t Configure(const std::shared_ptr<Media::Meta>& meta) override;
+    int32_t SetParameter(const std::shared_ptr<Media::Meta>& parameter) override;
+    int32_t GetOutputFormat(std::shared_ptr<Media::Meta>& parameter) override;
 
-    int32_t SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer> &bufferQueueProducer) override;
+    int32_t SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer>& bufferQueueProducer) override;
     int32_t Prepare() override;
     sptr<Media::AVBufferQueueProducer> GetInputBufferQueue() override;
     void ProcessInputBuffer() override;
@@ -107,28 +106,28 @@ public:
     // post processing callback
     void PostProcessingOnError(int32_t errorCode);
     void PostProcessingOnOutputBufferAvailable(uint32_t index, [[maybe_unused]] int32_t flag);
-    void PostProcessingOnOutputFormatChanged(const Format &format);
+    void PostProcessingOnOutputFormatChanged(const Format& format);
 
 #ifdef SUPPORT_DRM
-    int32_t SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-        const bool svpFlag) override;
+    int32_t SetAudioDecryptionConfig(
+        const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag) override;
 #endif
 
 private:
-    int32_t InitByName(Meta &callerInfo, API_VERSION apiVersion);
-    int32_t InitByMime(Meta &callerInfo, API_VERSION apiVersion);
+    int32_t InitByName(Meta& callerInfo, API_VERSION apiVersion);
+    int32_t InitByMime(Meta& callerInfo, API_VERSION apiVersion);
     int32_t InitServer();
-    int32_t CodecScenarioInit(Format &config);
+    int32_t CodecScenarioInit(Format& config);
     void StartInputParamTask();
     void ExitProcessor();
-    const std::string &GetStatusDescription(OHOS::MediaAVCodec::CodecServer::CodecStatus status);
+    const std::string& GetStatusDescription(OHOS::MediaAVCodec::CodecServer::CodecStatus status);
     void StatusChanged(CodecStatus newStatus);
-    int32_t GetCodecDfxInfo(CodecDfxInfo &codecDfxInfo);
+    int32_t GetCodecDfxInfo(CodecDfxInfo& codecDfxInfo);
     int32_t DrmVideoCencDecrypt(uint32_t index);
     void SetFreeStatus(bool isFree);
     int32_t QueueInputBufferIn(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag);
     int32_t ReleaseOutputBufferOfCodec(uint32_t index, bool render);
-    int32_t ParamCheck(Format &config);
+    int32_t ParamCheck(Format& config);
 
     CodecStatus status_ = UNINITIALIZED;
 
@@ -176,32 +175,32 @@ private:
     void DeactivatePostProcessingQueue();
     void CleanPostProcessingResource();
     using PostProcessingType = PostProcessing::DynamicPostProcessing;
-    std::unique_ptr<PostProcessingType> postProcessing_{nullptr};
-    void* postProcessingUserData_{nullptr};
+    std::unique_ptr<PostProcessingType> postProcessing_ { nullptr };
+    void* postProcessingUserData_ { nullptr };
     PostProcessing::Callback postProcessingCallback_;
-    static constexpr size_t decodedBufferInfoQueueSize_{8};
+    static constexpr size_t decodedBufferInfoQueueSize_ { 8 };
     struct DecodedBufferInfo {
         uint32_t index;
         std::shared_ptr<AVBuffer> buffer;
     };
     using DecodedBufferInfoQueue = LockFreeQueue<std::shared_ptr<DecodedBufferInfo>, decodedBufferInfoQueueSize_>;
-    std::shared_ptr<DecodedBufferInfoQueue> decodedBufferInfoQueue_{nullptr};
-    std::shared_ptr<DecodedBufferInfoQueue> postProcessingInputBufferInfoQueue_{nullptr};
-    std::shared_ptr<DecodedBufferInfoQueue> postProcessingOutputBufferInfoQueue_{nullptr};
-    std::unique_ptr<TaskThread> postProcessingTask_{nullptr};
+    std::shared_ptr<DecodedBufferInfoQueue> decodedBufferInfoQueue_ { nullptr };
+    std::shared_ptr<DecodedBufferInfoQueue> postProcessingInputBufferInfoQueue_ { nullptr };
+    std::shared_ptr<DecodedBufferInfoQueue> postProcessingOutputBufferInfoQueue_ { nullptr };
+    std::unique_ptr<TaskThread> postProcessingTask_ { nullptr };
     Format outputFormatChanged_;
 };
 
 class CodecBaseCallback : public AVCodecCallback, public NoCopyable {
 public:
-    explicit CodecBaseCallback(const std::shared_ptr<CodecServer> &codec);
+    explicit CodecBaseCallback(const std::shared_ptr<CodecServer>& codec);
     virtual ~CodecBaseCallback();
 
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVSharedMemory> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                 std::shared_ptr<AVSharedMemory> buffer) override;
+        std::shared_ptr<AVSharedMemory> buffer) override;
 
 private:
     std::shared_ptr<CodecServer> codec_ = nullptr;
@@ -209,11 +208,11 @@ private:
 
 class VCodecBaseCallback : public MediaCodecCallback, public NoCopyable {
 public:
-    explicit VCodecBaseCallback(const std::shared_ptr<CodecServer> &codec);
+    explicit VCodecBaseCallback(const std::shared_ptr<CodecServer>& codec);
     virtual ~VCodecBaseCallback();
 
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
 

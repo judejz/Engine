@@ -68,12 +68,12 @@ public:
         return streamType == STREAM_RING || streamType == STREAM_VOICE_RING || streamType == STREAM_ALARM;
     }
 
-    static bool IsRingerOrAlarmerStreamUsage(const StreamUsage &usage)
+    static bool IsRingerOrAlarmerStreamUsage(const StreamUsage& usage)
     {
         return usage == STREAM_USAGE_ALARM || usage == STREAM_USAGE_VOICE_RINGTONE || usage == STREAM_USAGE_RINGTONE;
     }
 
-    static bool IsRingerAudioScene(const AudioScene &audioScene)
+    static bool IsRingerAudioScene(const AudioScene& audioScene)
     {
         return audioScene == AUDIO_SCENE_RINGING || audioScene == AUDIO_SCENE_VOICE_RINGING;
     }
@@ -81,12 +81,13 @@ public:
 
 class Trace {
 public:
-    static void Count(const std::string &value, int64_t count);
+    static void Count(const std::string& value, int64_t count);
     // Show if data is silent.
-    static void CountVolume(const std::string &value, uint8_t data);
-    Trace(const std::string &value);
+    static void CountVolume(const std::string& value, uint8_t data);
+    Trace(const std::string& value);
     void End();
     ~Trace();
+
 private:
     std::string value_;
     bool isFinished_;
@@ -94,10 +95,11 @@ private:
 
 class AudioXCollie {
 public:
-    AudioXCollie(const std::string &tag, uint32_t timeoutSeconds,
-        std::function<void(void *)> func = nullptr, void *arg = nullptr, uint32_t flag = 1);
+    AudioXCollie(const std::string& tag, uint32_t timeoutSeconds, std::function<void(void*)> func = nullptr,
+        void* arg = nullptr, uint32_t flag = 1);
     ~AudioXCollie();
     void CancelXCollieTimer();
+
 private:
     int32_t id_;
     std::string tag_;
@@ -117,27 +119,27 @@ public:
     static bool VerifyIsSystemApp();
     static bool VerifySelfPermission();
     static bool VerifySystemPermission();
-    static bool VerifyPermission(const std::string &permissionName, uint32_t tokenId);
+    static bool VerifyPermission(const std::string& permissionName, uint32_t tokenId);
     static bool NeedVerifyBackgroundCapture(int32_t callingUid, SourceType sourceType);
     static bool VerifyBackgroundCapture(uint32_t tokenId, uint64_t fullTokenId);
     static bool NotifyPrivacy(uint32_t targetTokenId, AudioPermissionState state);
 };
 
-void AdjustStereoToMonoForPCM8Bit(int8_t *data, uint64_t len);
-void AdjustStereoToMonoForPCM16Bit(int16_t *data, uint64_t len);
-void AdjustStereoToMonoForPCM24Bit(uint8_t *data, uint64_t len);
-void AdjustStereoToMonoForPCM32Bit(int32_t *data, uint64_t len);
-void AdjustAudioBalanceForPCM8Bit(int8_t *data, uint64_t len, float left, float right);
-void AdjustAudioBalanceForPCM16Bit(int16_t *data, uint64_t len, float left, float right);
-void AdjustAudioBalanceForPCM24Bit(uint8_t *data, uint64_t len, float left, float right);
-void AdjustAudioBalanceForPCM32Bit(int32_t *data, uint64_t len, float left, float right);
+void AdjustStereoToMonoForPCM8Bit(int8_t* data, uint64_t len);
+void AdjustStereoToMonoForPCM16Bit(int16_t* data, uint64_t len);
+void AdjustStereoToMonoForPCM24Bit(uint8_t* data, uint64_t len);
+void AdjustStereoToMonoForPCM32Bit(int32_t* data, uint64_t len);
+void AdjustAudioBalanceForPCM8Bit(int8_t* data, uint64_t len, float left, float right);
+void AdjustAudioBalanceForPCM16Bit(int16_t* data, uint64_t len, float left, float right);
+void AdjustAudioBalanceForPCM24Bit(uint8_t* data, uint64_t len, float left, float right);
+void AdjustAudioBalanceForPCM32Bit(int32_t* data, uint64_t len, float left, float right);
 
-void ConvertFrom24BitToFloat(unsigned n, const uint8_t *a, float *b);
-void ConvertFrom32BitToFloat(unsigned n, const int32_t *a, float *b);
-void ConvertFromFloatTo24Bit(unsigned n, const float *a, uint8_t *b);
-void ConvertFromFloatTo32Bit(unsigned n, const float *a, int32_t *b);
+void ConvertFrom24BitToFloat(unsigned n, const uint8_t* a, float* b);
+void ConvertFrom32BitToFloat(unsigned n, const int32_t* a, float* b);
+void ConvertFromFloatTo24Bit(unsigned n, const float* a, uint8_t* b);
+void ConvertFromFloatTo32Bit(unsigned n, const float* a, int32_t* b);
 
-std::string GetEncryptStr(const std::string &str);
+std::string GetEncryptStr(const std::string& str);
 
 enum ConvertHdiFormat {
     SAMPLE_U8_C = 0,
@@ -148,27 +150,27 @@ enum ConvertHdiFormat {
     INVALID_WIDTH_C = -1
 }; // same with HdiAdapterFormat
 
-float UpdateMaxAmplitude(ConvertHdiFormat adapterFormat, char *frame, uint64_t replyBytes);
-float CalculateMaxAmplitudeForPCM8Bit(int8_t *frame, uint64_t nSamples);
-float CalculateMaxAmplitudeForPCM16Bit(int16_t *frame, uint64_t nSamples);
-float CalculateMaxAmplitudeForPCM24Bit(char *frame, uint64_t nSamples);
-float CalculateMaxAmplitudeForPCM32Bit(int32_t *frame, uint64_t nSamples);
+float UpdateMaxAmplitude(ConvertHdiFormat adapterFormat, char* frame, uint64_t replyBytes);
+float CalculateMaxAmplitudeForPCM8Bit(int8_t* frame, uint64_t nSamples);
+float CalculateMaxAmplitudeForPCM16Bit(int16_t* frame, uint64_t nSamples);
+float CalculateMaxAmplitudeForPCM24Bit(char* frame, uint64_t nSamples);
+float CalculateMaxAmplitudeForPCM32Bit(int32_t* frame, uint64_t nSamples);
 
-template <typename T>
+template<typename T>
 bool isEqual(T a, T b, double precision = 0.01)
 {
     return std::abs(a - b) < precision;
 }
 
 // return true if value is not in the array.
-template <typename V>
-inline bool NotContain(const std::vector<V> &array, const V &value)
+template<typename V>
+inline bool NotContain(const std::vector<V>& array, const V& value)
 {
     return std::find(array.begin(), array.end(), value) == array.end();
 }
 
-template <typename T>
-bool GetSysPara(const char *key, T &value);
+template<typename T>
+bool GetSysPara(const char* key, T& value);
 
 enum AudioDumpFileType {
     AUDIO_APP = 0,
@@ -198,19 +200,20 @@ const std::string BETA_VERSION = "beta";
 
 class DumpFileUtil {
 public:
-    static void WriteDumpFile(FILE *dumpFile, void *buffer, size_t bufferSize);
-    static void CloseDumpFile(FILE **dumpFile);
+    static void WriteDumpFile(FILE* dumpFile, void* buffer, size_t bufferSize);
+    static void CloseDumpFile(FILE** dumpFile);
     static std::map<std::string, std::string> g_lastPara;
-    static void OpenDumpFile(std::string para, std::string fileName, FILE **file);
+    static void OpenDumpFile(std::string para, std::string fileName, FILE** file);
+
 private:
-    static FILE *OpenDumpFileInner(std::string para, std::string fileName, AudioDumpFileType fileType);
-    static void ChangeDumpFileState(std::string para, FILE **dumpFile, std::string fileName);
+    static FILE* OpenDumpFileInner(std::string para, std::string fileName, AudioDumpFileType fileType);
+    static void ChangeDumpFileState(std::string para, FILE** dumpFile, std::string fileName);
 };
 
-template <typename...Args>
-void AppendFormat(std::string& out, const char* fmt, Args&& ... args)
+template<typename... Args>
+void AppendFormat(std::string& out, const char* fmt, Args&&... args)
 {
-    char buf[STRING_BUFFER_SIZE] = {0};
+    char buf[STRING_BUFFER_SIZE] = { 0 };
     int len = ::sprintf_s(buf, sizeof(buf), fmt, args...);
     if (len <= 0) {
         return;
@@ -232,34 +235,34 @@ class ObjectRefMap {
 public:
     static std::mutex allObjLock;
     static std::map<T*, uint32_t> refMap;
-    static void Insert(T *obj);
-    static void Erase(T *obj);
-    static T *IncreaseRef(T *obj);
-    static void DecreaseRef(T *obj);
+    static void Insert(T* obj);
+    static void Erase(T* obj);
+    static T* IncreaseRef(T* obj);
+    static void DecreaseRef(T* obj);
 
-    ObjectRefMap(T *obj);
+    ObjectRefMap(T* obj);
     ~ObjectRefMap();
-    T *GetPtr();
+    T* GetPtr();
 
 private:
-    T *obj_ = nullptr;
+    T* obj_ = nullptr;
 };
 
-template <typename T>
+template<typename T>
 std::mutex ObjectRefMap<T>::allObjLock;
 
-template <typename T>
-std::map<T *, uint32_t> ObjectRefMap<T>::refMap;
+template<typename T>
+std::map<T*, uint32_t> ObjectRefMap<T>::refMap;
 
-template <typename T>
-void ObjectRefMap<T>::Insert(T *obj)
+template<typename T>
+void ObjectRefMap<T>::Insert(T* obj)
 {
     std::lock_guard<std::mutex> lock(allObjLock);
     refMap[obj] = 1;
 }
 
-template <typename T>
-void ObjectRefMap<T>::Erase(T *obj)
+template<typename T>
+void ObjectRefMap<T>::Erase(T* obj)
 {
     std::lock_guard<std::mutex> lock(allObjLock);
     auto it = refMap.find(obj);
@@ -268,8 +271,8 @@ void ObjectRefMap<T>::Erase(T *obj)
     }
 }
 
-template <typename T>
-T *ObjectRefMap<T>::IncreaseRef(T *obj)
+template<typename T>
+T* ObjectRefMap<T>::IncreaseRef(T* obj)
 {
     std::lock_guard<std::mutex> lock(allObjLock);
     if (refMap.count(obj)) {
@@ -280,8 +283,8 @@ T *ObjectRefMap<T>::IncreaseRef(T *obj)
     }
 }
 
-template <typename T>
-void ObjectRefMap<T>::DecreaseRef(T *obj)
+template<typename T>
+void ObjectRefMap<T>::DecreaseRef(T* obj)
 {
     std::lock_guard<std::mutex> lock(allObjLock);
     if (refMap.count(obj) && --refMap[obj] == 0) {
@@ -291,15 +294,15 @@ void ObjectRefMap<T>::DecreaseRef(T *obj)
     }
 }
 
-template <typename T>
-ObjectRefMap<T>::ObjectRefMap(T *obj)
+template<typename T>
+ObjectRefMap<T>::ObjectRefMap(T* obj)
 {
     if (obj != nullptr) {
         obj_ = ObjectRefMap::IncreaseRef(obj);
     }
 }
 
-template <typename T>
+template<typename T>
 ObjectRefMap<T>::~ObjectRefMap()
 {
     if (obj_ != nullptr) {
@@ -307,8 +310,8 @@ ObjectRefMap<T>::~ObjectRefMap()
     }
 }
 
-template <typename T>
-T *ObjectRefMap<T>::GetPtr()
+template<typename T>
+T* ObjectRefMap<T>::GetPtr()
 {
     return obj_;
 }
@@ -318,8 +321,8 @@ std::string GetTime();
 int32_t GetFormatByteSize(int32_t format);
 
 struct SignalDetectAgent {
-    bool CheckAudioData(uint8_t *buffer, size_t bufferLen);
-    bool DetectSignalData(int32_t *buffer, size_t bufferLen);
+    bool CheckAudioData(uint8_t* buffer, size_t bufferLen);
+    bool DetectSignalData(int32_t* buffer, size_t bufferLen);
     void ResetDetectResult();
     int32_t channels_ = STEREO;
     int32_t sampleRate_ = SAMPLE_RATE_48000;
@@ -341,13 +344,13 @@ class AudioLatencyMeasurement {
 public:
     // static methods, invoked without instantiation in sinks and sources
     static bool CheckIfEnabled();
-    AudioLatencyMeasurement(const int32_t &sampleRate, const int32_t &channelCount,
-        const int32_t &sampleFormat, const std::string &appName, const uint32_t &sessionId);
+    AudioLatencyMeasurement(const int32_t& sampleRate, const int32_t& channelCount, const int32_t& sampleFormat,
+        const std::string& appName, const uint32_t& sessionId);
     ~AudioLatencyMeasurement();
 
     // non-static methods, invoked after instantiation in AudioRenderer and AudioCapturer
     void InitSignalData();
-    bool MockPcmData(uint8_t *buffer, size_t bufferLen); // mute data and insert signal data
+    bool MockPcmData(uint8_t* buffer, size_t bufferLen); // mute data and insert signal data
 private:
     int32_t format_ = SAMPLE_S16LE;
     int32_t formatByteSize_;
@@ -365,9 +368,10 @@ public:
     static LatencyMonitor& GetInstance();
     void ShowTimestamp(bool isRenderer);
     void ShowBluetoothTimestamp();
-    void UpdateClientTime(bool isRenderer, std::string &timestamp);
-    void UpdateSinkOrSourceTime(bool isRenderer, std::string &timestamp);
+    void UpdateClientTime(bool isRenderer, std::string& timestamp);
+    void UpdateSinkOrSourceTime(bool isRenderer, std::string& timestamp);
     void UpdateDspTime(std::string dspTime);
+
 private:
     std::string rendererMockTime_ = "";
     std::string sinkDetectedTime_ = "";
@@ -385,14 +389,15 @@ public:
     static AudioDump& GetInstance();
     void SetVersionType(const std::string& versionType);
     std::string GetVersionType();
+
 private:
     AudioDump() {}
     ~AudioDump() {}
     std::string versionType_ = "commercial";
 };
 
-template <typename EnumType, typename V>
-int32_t GetKeyFromValue(const std::unordered_map<EnumType, V> &map, const V &value)
+template<typename EnumType, typename V>
+int32_t GetKeyFromValue(const std::unordered_map<EnumType, V>& map, const V& value)
 {
     for (auto it : map) {
         if (it.second == value) {
@@ -402,8 +407,8 @@ int32_t GetKeyFromValue(const std::unordered_map<EnumType, V> &map, const V &val
     return -1;
 }
 
-template <typename T, typename Compare>
-bool CasWithCompare(std::atomic<T> &atomicVar, T newValue, Compare compare)
+template<typename T, typename Compare>
+bool CasWithCompare(std::atomic<T>& atomicVar, T newValue, Compare compare)
 {
     T old = atomicVar;
     do {
@@ -421,12 +426,10 @@ bool CasWithCompare(std::atomic<T> &atomicVar, T newValue, Compare compare)
  * The interfaces can be used to perform blocking and non-blocking push and
  * pop operations on queues.
  */
-template <typename T>
+template<typename T>
 class AudioSafeBlockQueue {
 public:
-    explicit AudioSafeBlockQueue(int capacity) : maxSize_(capacity)
-    {
-    }
+    explicit AudioSafeBlockQueue(int capacity) : maxSize_(capacity) {}
 
     /**
      * @brief Inserts an element at the end of this queue in blocking mode.
@@ -527,13 +530,11 @@ public:
         return queueT_.size();
     }
 
-    template< class Rep, class Period >
+    template<class Rep, class Period>
     void WaitNotEmptyFor(const std::chrono::duration<Rep, Period>& rel_time)
     {
         std::unique_lock<std::mutex> lock(mutexLock_);
-        cvNotEmpty_.wait_for(lock, rel_time, [this] {
-            return !queueT_.empty();
-        });
+        cvNotEmpty_.wait_for(lock, rel_time, [this] { return !queueT_.empty(); });
     }
 
     bool IsEmpty()
@@ -558,7 +559,7 @@ public:
     virtual ~AudioSafeBlockQueue() {}
 
 protected:
-    unsigned long maxSize_;  // Capacity of the queue
+    unsigned long maxSize_; // Capacity of the queue
     std::mutex mutexLock_;
     std::condition_variable cvNotEmpty_;
     std::condition_variable cvNotFull_;

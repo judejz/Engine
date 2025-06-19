@@ -44,14 +44,14 @@ HWTEST_F(OHSkiaTxtTest, OHSkiaTxtTest001, TestSize.Level1)
     EXPECT_EQ(rectTest.height_, 2);
 
     // 0 is used for initialization
-    RectStyle rectStyle1 = {0, 0, 0, 0, 0};
+    RectStyle rectStyle1 = { 0, 0, 0, 0, 0 };
     // 1 is used for initialization
-    RectStyle rectStyle2 = {1, 1, 1, 1, 1};
+    RectStyle rectStyle2 = { 1, 1, 1, 1, 1 };
     EXPECT_EQ(rectStyle1 != rectStyle2, true);
 
     Drawing::Color color = Drawing::Color::COLOR_WHITE;
     // 0 is used for initialization
-    Drawing::Point offset{0, 0};
+    Drawing::Point offset { 0, 0 };
     // 0 is used for initialization
     TextShadow TextShadow1(color, offset, 0);
     // 1 is used for initialization

@@ -36,6 +36,7 @@ public:
     std::vector<uint8_t> HexSequence() const;
     std::pair<std::size_t, std::size_t> GetByteRange() const;
     std::pair<int, int> GetResolution() const;
+
 private:
     std::string name_;
     std::string value_;
@@ -49,10 +50,10 @@ enum struct HlsTagSection : uint8_t {
 };
 
 enum struct HlsTag : uint32_t {
-    SECTION_REGULAR_START = static_cast<uint8_t>(HlsTagSection::REGULAR) << 16U,  // regular tag
-    SECTION_SINGLE_VALUE_START = static_cast<uint8_t>(HlsTagSection::SINGLE_VALUE) << 16U,  // single value tag
-    SECTION_ATTRIBUTES_START = static_cast<uint8_t>(HlsTagSection::ATTRIBUTES) << 16U,  // attributes tag
-    SECTION_VALUES_LIST_START = static_cast<uint8_t>(HlsTagSection::VALUES_LIST) << 16U,  // values list tag
+    SECTION_REGULAR_START = static_cast<uint8_t>(HlsTagSection::REGULAR) << 16U,           // regular tag
+    SECTION_SINGLE_VALUE_START = static_cast<uint8_t>(HlsTagSection::SINGLE_VALUE) << 16U, // single value tag
+    SECTION_ATTRIBUTES_START = static_cast<uint8_t>(HlsTagSection::ATTRIBUTES) << 16U,     // attributes tag
+    SECTION_VALUES_LIST_START = static_cast<uint8_t>(HlsTagSection::VALUES_LIST) << 16U,   // values list tag
 
     EXTXDISCONTINUITY = SECTION_REGULAR_START,
     EXTXENDLIST,
@@ -83,6 +84,7 @@ public:
     explicit Tag(HlsTag type);
     virtual ~Tag() = default;
     HlsTag GetType() const;
+
 private:
     HlsTag type_;
 };
@@ -92,6 +94,7 @@ public:
     SingleValueTag(HlsTag type, const std::string& v);
     ~SingleValueTag() override = default;
     const Attribute& GetValue() const;
+
 private:
     Attribute attr_;
 };
@@ -102,9 +105,11 @@ public:
     ~AttributesTag() override = default;
     std::shared_ptr<Attribute> GetAttributeByName(const char* name) const;
     void AddAttribute(std::shared_ptr<Attribute>& attr);
+
 protected:
     virtual void ParseAttributes(const std::string& field);
     std::list<std::shared_ptr<Attribute>> attributes;
+
 private:
     static std::string ParseAttributeName(std::istringstream& iss, std::ostringstream& oss);
     static std::string ParseAttributeValue(std::istringstream& iss, std::ostringstream& oss);
@@ -114,6 +119,7 @@ class ValuesListTag : public AttributesTag {
 public:
     ValuesListTag(HlsTag type, const std::string& v);
     ~ValuesListTag() override = default;
+
 protected:
     void ParseAttributes(const std::string& field) override;
 };
@@ -124,9 +130,9 @@ public:
 };
 
 std::list<std::shared_ptr<Tag>> ParseEntries(std::string& s);
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 
 #endif // HISTREAMER_HLS_TAGS_H

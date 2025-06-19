@@ -62,5 +62,5 @@ Drawing::Canvas* VulkanRenderBackend::AcquireDrCanvas(std::unique_ptr<SurfaceFra
     drSurface_ = vulkan_frame->GetSurface();
     return vulkan_frame->GetCanvas();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

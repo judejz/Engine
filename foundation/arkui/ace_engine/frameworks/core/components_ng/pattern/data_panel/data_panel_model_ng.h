@@ -21,15 +21,14 @@
 
 namespace OHOS::Ace::NG {
 class DataPanelConfiguration : public CommonConfiguration {
-    public:
-        DataPanelConfiguration(std::vector<double>& values, double maxValue, bool enabled)
-            : CommonConfiguration(enabled), values_(values), maxValue_(maxValue)
-        {}
-        std::vector<double>& values_;
-        double maxValue_;
+public:
+    DataPanelConfiguration(std::vector<double>& values, double maxValue, bool enabled)
+        : CommonConfiguration(enabled), values_(values), maxValue_(maxValue)
+    {}
+    std::vector<double>& values_;
+    double maxValue_;
 };
-using DataPanelMakeCallback =
-    std::function<RefPtr<FrameNode>(const DataPanelConfiguration& dataPanelConfiguration)>;
+using DataPanelMakeCallback = std::function<RefPtr<FrameNode>(const DataPanelConfiguration& dataPanelConfiguration)>;
 class ACE_EXPORT DataPanelModelNG : public OHOS::Ace::DataPanelModel {
 public:
     void Create(const std::vector<double>& values, double max, int32_t dataPanelType) override;

@@ -28,6 +28,7 @@ public:
     TimepickerAudioHapticFactory() = delete;
     ~TimepickerAudioHapticFactory() = delete;
     static std::shared_ptr<ITimepickerAudioHaptic> GetInstance();
+
 private:
     static std::shared_ptr<ITimepickerAudioHaptic> instance_;
     static std::mutex mutex_;

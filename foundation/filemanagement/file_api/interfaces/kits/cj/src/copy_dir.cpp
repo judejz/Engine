@@ -26,10 +26,10 @@ using namespace OHOS::FileManagement::LibN;
 
 namespace {
 
-static int RecurCopyDir(const std::string &srcPath, const std::string &destPath, const int mode,
-    std::vector<struct ConflictFiles> &errfiles);
+static int RecurCopyDir(const std::string& srcPath, const std::string& destPath, const int mode,
+    std::vector<struct ConflictFiles>& errfiles);
 
-static int MakeDir(const std::string &path)
+static int MakeDir(const std::string& path)
 {
     std::filesystem::path destDir(path);
     std::error_code errCode;
@@ -45,7 +45,7 @@ struct NameList {
     int direntNum = 0;
 };
 
-static int RemoveFile(const std::string &destPath)
+static int RemoveFile(const std::string& destPath)
 {
     std::filesystem::path destFile(destPath);
     std::error_code errCode;
@@ -56,7 +56,7 @@ static int RemoveFile(const std::string &destPath)
     return OHOS::FileManagement::LibN::ERRNO_NOERR;
 }
 
-static void Deleter(struct NameList *arg)
+static void Deleter(struct NameList* arg)
 {
     for (int i = 0; i < arg->direntNum; i++) {
         free((arg->namelist)[i]);
@@ -66,7 +66,7 @@ static void Deleter(struct NameList *arg)
     arg->namelist = nullptr;
 }
 
-static int CopyFile(const std::string &src, const std::string &dest, const int mode)
+static int CopyFile(const std::string& src, const std::string& dest, const int mode)
 {
     std::filesystem::path dstPath(dest);
     if (std::filesystem::exists(dstPath)) {
@@ -85,8 +85,8 @@ static int CopyFile(const std::string &src, const std::string &dest, const int m
     return OHOS::FileManagement::LibN::ERRNO_NOERR;
 }
 
-static int CopySubDir(const std::string &srcPath, const std::string &destPath, const int mode,
-    std::vector<struct ConflictFiles> &errfiles)
+static int CopySubDir(const std::string& srcPath, const std::string& destPath, const int mode,
+    std::vector<struct ConflictFiles>& errfiles)
 {
     if (!std::filesystem::exists(destPath)) {
         int res = MakeDir(destPath);
@@ -98,7 +98,7 @@ static int CopySubDir(const std::string &srcPath, const std::string &destPath, c
     return RecurCopyDir(srcPath, destPath, mode, errfiles);
 }
 
-static int FilterFunc(const struct dirent *filename)
+static int FilterFunc(const struct dirent* filename)
 {
     if (std::string_view(filename->d_name) == "." || std::string_view(filename->d_name) == "..") {
         return DISMATCH;
@@ -106,10 +106,10 @@ static int FilterFunc(const struct dirent *filename)
     return MATCH;
 }
 
-static int RecurCopyDir(const std::string &srcPath, const std::string &destPath, const int mode,
-    std::vector<struct ConflictFiles> &errfiles)
+static int RecurCopyDir(const std::string& srcPath, const std::string& destPath, const int mode,
+    std::vector<struct ConflictFiles>& errfiles)
 {
-    std::unique_ptr<struct NameList, decltype(Deleter)*> pNameList = {new (std::nothrow) struct NameList, Deleter};
+    std::unique_ptr<struct NameList, decltype(Deleter)*> pNameList = { new (std::nothrow) struct NameList, Deleter };
     if (pNameList == nullptr) {
         LOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -158,8 +158,8 @@ static bool AllowToCopy(const std::string& src, const std::string& dest)
     return true;
 }
 
-static int CopyDirFunc(const std::string &src, const std::string &dest, const int mode,
-    std::vector<struct ConflictFiles> &errfiles)
+static int CopyDirFunc(
+    const std::string& src, const std::string& dest, const int mode, std::vector<struct ConflictFiles>& errfiles)
 {
     size_t found = std::string(src).rfind('/');
     if (found == std::string::npos) {
@@ -184,16 +184,16 @@ static int CopyDirFunc(const std::string &src, const std::string &dest, const in
     return res;
 }
 
-static CConflictFiles* VectorToCConflict(std::vector<struct ConflictFiles> &errfiles)
+static CConflictFiles* VectorToCConflict(std::vector<struct ConflictFiles>& errfiles)
 {
-    CConflictFiles* result = new(std::nothrow) CConflictFiles[errfiles.size()];
+    CConflictFiles* result = new (std::nothrow) CConflictFiles[errfiles.size()];
     if (result == nullptr) {
         return nullptr;
     }
     size_t temp = 0;
     for (size_t i = 0; i < errfiles.size(); i++) {
         size_t srcFilesLen = errfiles[i].srcFiles.length() + 1;
-        result[i].srcFiles = new(std::nothrow) char[srcFilesLen];
+        result[i].srcFiles = new (std::nothrow) char[srcFilesLen];
         if (result[i].srcFiles == nullptr) {
             break;
         }
@@ -203,7 +203,7 @@ static CConflictFiles* VectorToCConflict(std::vector<struct ConflictFiles> &errf
             break;
         }
         size_t destFilesLen = errfiles[i].destFiles.length() + 1;
-        result[i].destFiles = new(std::nothrow) char[destFilesLen];
+        result[i].destFiles = new (std::nothrow) char[destFilesLen];
         if (result[i].destFiles == nullptr) {
             delete[] result[i].srcFiles;
             result[i].srcFiles = nullptr;
@@ -233,7 +233,7 @@ static CConflictFiles* VectorToCConflict(std::vector<struct ConflictFiles> &errf
     return result;
 }
 
-}
+} // namespace
 
 namespace OHOS {
 namespace CJSystemapi {
@@ -262,5 +262,5 @@ RetDataCArrConflictFiles CopyDirImpl::CopyDir(const std::string& src, const std:
     return ret;
 }
 
-}
-} // namespace OHOS::CJSystemapi
+} // namespace CJSystemapi
+} // namespace OHOS

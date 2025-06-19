@@ -29,16 +29,16 @@ namespace Media {
 class __attribute__((visibility("default"))) DraggingPlayer {
 public:
     virtual ~DraggingPlayer() = default;
-    virtual Status Init(const std::shared_ptr<Pipeline::DemuxerFilter> &demuxer,
-                        const std::shared_ptr<Pipeline::DecoderSurfaceFilter> &decoder) = 0;
+    virtual Status Init(const std::shared_ptr<Pipeline::DemuxerFilter>& demuxer,
+        const std::shared_ptr<Pipeline::DecoderSurfaceFilter>& decoder) = 0;
     virtual void UpdateSeekPos(int64_t seekMs) = 0;
     virtual bool IsVideoStreamDiscardable(const std::shared_ptr<AVBuffer> avBuffer) = 0;
     virtual void ConsumeVideoFrame(const std::shared_ptr<AVBuffer> AVBuffer, uint32_t bufferIndex) = 0;
     virtual void Release() = 0;
 };
 
-extern "C" __attribute__((visibility("default"))) DraggingPlayer *CreateDraggingPlayer();
-extern "C" __attribute__((visibility("default"))) void DestroyDraggingPlayer(DraggingPlayer *draggingPlayer);
+extern "C" __attribute__((visibility("default"))) DraggingPlayer* CreateDraggingPlayer();
+extern "C" __attribute__((visibility("default"))) void DestroyDraggingPlayer(DraggingPlayer* draggingPlayer);
 
 } // namespace Media
 } // namespace OHOS

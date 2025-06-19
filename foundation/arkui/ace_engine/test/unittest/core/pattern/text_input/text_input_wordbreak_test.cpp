@@ -249,9 +249,7 @@ HWTEST_F(TextInputWordBreakTest, LayoutProperty001, TestSize.Level1)
     /**
      * @tc.steps: Create Text filed node with default attrs
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetWordBreak(WordBreak::BREAK_ALL);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetWordBreak(WordBreak::BREAK_ALL); });
 
     /**
      * @tc.expected: Check if all set properties are displayed in the corresponding JSON
@@ -273,9 +271,7 @@ HWTEST_F(TextInputWordBreakTest, textInputWordBreak001, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set wordBreak NORMAL
@@ -296,9 +292,7 @@ HWTEST_F(TextInputWordBreakTest, textInputWordBreak002, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set wordBreak BREAK_ALL
@@ -319,9 +313,7 @@ HWTEST_F(TextInputWordBreakTest, textInputWordBreak003, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set wordBreak BREAK_WORD
@@ -342,9 +334,7 @@ HWTEST_F(TextInputWordBreakTest, textInputWordBreak004, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set wordBreak invalid value
@@ -366,9 +356,7 @@ HWTEST_F(TextInputWordBreakTest, textInputWordBreak005, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set wordBreak invalid value
@@ -390,9 +378,7 @@ HWTEST_F(TextInputWordBreakTest, textInputLayout001, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set wordBreak NORMAL
@@ -426,9 +412,7 @@ HWTEST_F(TextInputWordBreakTest, textInputLayout002, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set wordBreak BREAK_ALL
@@ -462,9 +446,7 @@ HWTEST_F(TextInputWordBreakTest, textInputLayout003, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set wordBreak BREAK_WORD
@@ -498,9 +480,7 @@ HWTEST_F(TextInputWordBreakTest, textInputLayout004, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set wordBreak invalid value
@@ -536,9 +516,7 @@ HWTEST_F(TextInputWordBreakTest, textInputLayout005, TestSize.Level1)
      * @tc.step1: Create Text filed node
      * @tc.expected: style is Inline
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetInputStyle(DEFAULT_INPUT_STYLE);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetInputStyle(DEFAULT_INPUT_STYLE); });
 
     /**
      * @tc.step: step2. Set wordBreak invalid value

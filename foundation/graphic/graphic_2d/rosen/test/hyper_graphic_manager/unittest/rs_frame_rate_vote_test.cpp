@@ -27,8 +27,7 @@ using namespace testing::ext;
 
 namespace OHOS {
 namespace Rosen {
-namespace {
-}
+namespace {}
 class RSFrameRateVoteTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -102,8 +101,8 @@ HWTEST_F(RSFrameRateVoteTest, VideoFrameRateVote001, Function | SmallTest | Leve
  */
 HWTEST_F(RSFrameRateVoteTest, ReleaseSurfaceMap001, Function | SmallTest | Level1)
 {
-    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote = std::make_shared<RSVideoFrameRateVote>(0,
-        nullptr, nullptr);
+    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote =
+        std::make_shared<RSVideoFrameRateVote>(0, nullptr, nullptr);
     DelayedSingleton<RSFrameRateVote>::GetInstance()->frameRateMgr_ = nullptr;
     DelayedSingleton<RSFrameRateVote>::GetInstance()->surfaceVideoFrameRateVote_.insert(
         std::pair<uint64_t, std::shared_ptr<RSVideoFrameRateVote>>(1001, rsVideoFrameRateVote));
@@ -124,8 +123,8 @@ HWTEST_F(RSFrameRateVoteTest, ReleaseSurfaceMap001, Function | SmallTest | Level
  */
 HWTEST_F(RSFrameRateVoteTest, SurfaceVideoVote001, Function | SmallTest | Level1)
 {
-    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote = std::make_shared<RSVideoFrameRateVote>(0,
-        nullptr, nullptr);
+    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote =
+        std::make_shared<RSVideoFrameRateVote>(0, nullptr, nullptr);
     DelayedSingleton<RSFrameRateVote>::GetInstance()->frameRateMgr_ = nullptr;
     DelayedSingleton<RSFrameRateVote>::GetInstance()->SurfaceVideoVote(1000, 30);
     ASSERT_EQ(DelayedSingleton<RSFrameRateVote>::GetInstance()->surfaceVideoRate_.size(), 1);

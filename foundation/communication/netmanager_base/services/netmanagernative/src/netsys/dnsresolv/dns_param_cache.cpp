@@ -26,29 +26,29 @@
 namespace OHOS::nmd {
 using namespace OHOS::NetManagerStandard::CommonUtils;
 namespace {
-void GetVectorData(const std::vector<std::string> &data, std::string &result)
+void GetVectorData(const std::vector<std::string>& data, std::string& result)
 {
     result.append("{ ");
-    std::for_each(data.begin(), data.end(), [&result](const auto &str) { result.append(ToAnonymousIp(str) + ", "); });
+    std::for_each(data.begin(), data.end(), [&result](const auto& str) { result.append(ToAnonymousIp(str) + ", "); });
     result.append("}\n");
 }
 constexpr int RES_TIMEOUT = 5000;    // min. milliseconds between retries
 constexpr int RES_DEFAULT_RETRY = 2; // Default
 
 #ifdef FEATURE_NET_FIREWALL_ENABLE
-constexpr int32_t USER_ID_DIVIDOR  = 200000;
+constexpr int32_t USER_ID_DIVIDOR = 200000;
 #endif
 } // namespace
 
 DnsParamCache::DnsParamCache() : defaultNetId_(0) {}
 
-DnsParamCache &DnsParamCache::GetInstance()
+DnsParamCache& DnsParamCache::GetInstance()
 {
     static DnsParamCache instance;
     return instance;
 }
 
-std::vector<std::string> DnsParamCache::SelectNameservers(const std::vector<std::string> &servers)
+std::vector<std::string> DnsParamCache::SelectNameservers(const std::vector<std::string>& servers)
 {
     std::vector<std::string> res = servers;
     if (res.size() > MAX_SERVER_NUM) {
@@ -86,12 +86,11 @@ int32_t DnsParamCache::DestroyNetworkCache(uint16_t netId)
 }
 
 int32_t DnsParamCache::SetResolverConfig(uint16_t netId, uint16_t baseTimeoutMsec, uint8_t retryCount,
-                                         const std::vector<std::string> &servers,
-                                         const std::vector<std::string> &domains)
+    const std::vector<std::string>& servers, const std::vector<std::string>& domains)
 {
     std::vector<std::string> nameservers = SelectNameservers(servers);
     NETNATIVE_LOG_D("DnsParamCache::SetResolverConfig, netid:%{public}d, numServers:%{public}d,", netId,
-                    static_cast<int>(nameservers.size()));
+        static_cast<int>(nameservers.size()));
 
     std::lock_guard<ffrt::mutex> guard(cacheMutex_);
 
@@ -161,9 +160,8 @@ bool DnsParamCache::IsIpv6Enable(uint16_t netId)
     return it->second.IsIpv6Enable();
 }
 
-int32_t DnsParamCache::GetResolverConfig(uint16_t netId, std::vector<std::string> &servers,
-                                         std::vector<std::string> &domains, uint16_t &baseTimeoutMsec,
-                                         uint8_t &retryCount)
+int32_t DnsParamCache::GetResolverConfig(uint16_t netId, std::vector<std::string>& servers,
+    std::vector<std::string>& domains, uint16_t& baseTimeoutMsec, uint8_t& retryCount)
 {
     NETNATIVE_LOG_D("DnsParamCache::GetResolverConfig no uid");
     if (netId == 0) {
@@ -193,16 +191,15 @@ int32_t DnsParamCache::GetResolverConfig(uint16_t netId, std::vector<std::string
     return 0;
 }
 
-int32_t DnsParamCache::GetResolverConfig(uint16_t netId, uint32_t uid, std::vector<std::string> &servers,
-                                         std::vector<std::string> &domains, uint16_t &baseTimeoutMsec,
-                                         uint8_t &retryCount)
+int32_t DnsParamCache::GetResolverConfig(uint16_t netId, uint32_t uid, std::vector<std::string>& servers,
+    std::vector<std::string>& domains, uint16_t& baseTimeoutMsec, uint8_t& retryCount)
 {
     NETNATIVE_LOG_D("DnsParamCache::GetResolverConfig has uid");
     if (netId == 0) {
         netId = defaultNetId_;
         NETNATIVE_LOG_D("defaultNetId_ = [%{public}u]", netId);
     }
-    
+
     {
         std::lock_guard<ffrt::mutex> guard(cacheMutex_);
         for (auto mem : vpnUidRanges_) {
@@ -236,7 +233,7 @@ int32_t DnsParamCache::GetDefaultNetwork() const
     return defaultNetId_;
 }
 
-void DnsParamCache::SetDnsCache(uint16_t netId, const std::string &hostName, const AddrInfo &addrInfo)
+void DnsParamCache::SetDnsCache(uint16_t netId, const std::string& hostName, const AddrInfo& addrInfo)
 {
     if (netId == 0) {
         netId = defaultNetId_;
@@ -258,7 +255,7 @@ void DnsParamCache::SetDnsCache(uint16_t netId, const std::string &hostName, con
     it->second.GetCache().Put(hostName, addrInfo);
 }
 
-std::vector<AddrInfo> DnsParamCache::GetDnsCache(uint16_t netId, const std::string &hostName)
+std::vector<AddrInfo> DnsParamCache::GetDnsCache(uint16_t netId, const std::string& hostName)
 {
     if (netId == 0) {
         netId = defaultNetId_;
@@ -287,7 +284,7 @@ std::vector<AddrInfo> DnsParamCache::GetDnsCache(uint16_t netId, const std::stri
     return it->second.GetCache().Get(hostName);
 }
 
-void DnsParamCache::SetCacheDelayed(uint16_t netId, const std::string &hostName)
+void DnsParamCache::SetCacheDelayed(uint16_t netId, const std::string& hostName)
 {
     if (netId == 0) {
         netId = defaultNetId_;
@@ -303,7 +300,7 @@ void DnsParamCache::SetCacheDelayed(uint16_t netId, const std::string &hostName)
     it->second.SetCacheDelayed(hostName);
 }
 
-int32_t DnsParamCache::AddUidRange(uint32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges)
+int32_t DnsParamCache::AddUidRange(uint32_t netId, const std::vector<NetManagerStandard::UidRange>& uidRanges)
 {
     std::lock_guard<ffrt::mutex> guard(uidRangeMutex_);
     NETNATIVE_LOG_D("DnsParamCache::AddUidRange size = [%{public}zu]", uidRanges.size());
@@ -313,13 +310,13 @@ int32_t DnsParamCache::AddUidRange(uint32_t netId, const std::vector<NetManagerS
     return 0;
 }
 
-int32_t DnsParamCache::DelUidRange(uint32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges)
+int32_t DnsParamCache::DelUidRange(uint32_t netId, const std::vector<NetManagerStandard::UidRange>& uidRanges)
 {
     std::lock_guard<ffrt::mutex> guard(uidRangeMutex_);
     NETNATIVE_LOG_D("DnsParamCache::DelUidRange size = [%{public}zu]", uidRanges.size());
     vpnNetId_ = 0;
-    auto end = std::set_difference(vpnUidRanges_.begin(), vpnUidRanges_.end(), uidRanges.begin(),
-                                   uidRanges.end(), vpnUidRanges_.begin());
+    auto end = std::set_difference(
+        vpnUidRanges_.begin(), vpnUidRanges_.end(), uidRanges.begin(), uidRanges.end(), vpnUidRanges_.begin());
     vpnUidRanges_.erase(end, vpnUidRanges_.end());
     return 0;
 }
@@ -336,7 +333,7 @@ int32_t DnsParamCache::GetUserId(int32_t appUid)
     return userId > 0 ? userId : currentUserId_;
 }
 
-bool DnsParamCache::GetDnsServersByAppUid(int32_t appUid, std::vector<std::string> &servers)
+bool DnsParamCache::GetDnsServersByAppUid(int32_t appUid, std::vector<std::string>& servers)
 {
     if (netFirewallDnsRuleMap_.empty()) {
         return false;
@@ -350,7 +347,7 @@ bool DnsParamCache::GetDnsServersByAppUid(int32_t appUid, std::vector<std::strin
     if (it != netFirewallDnsRuleMap_.end()) {
         int32_t userId = GetUserId(appUid);
         std::vector<sptr<NetFirewallDnsRule>> rules = it->second;
-        for (const auto &rule : rules) {
+        for (const auto& rule : rules) {
             if (rule->userId != userId) {
                 continue;
             }
@@ -362,8 +359,8 @@ bool DnsParamCache::GetDnsServersByAppUid(int32_t appUid, std::vector<std::strin
     return false;
 }
 
-int32_t DnsParamCache::SetFirewallRules(NetFirewallRuleType type,
-                                        const std::vector<sptr<NetFirewallBaseRule>> &ruleList, bool isFinish)
+int32_t DnsParamCache::SetFirewallRules(
+    NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>>& ruleList, bool isFinish)
 {
     std::lock_guard<ffrt::mutex> guard(cacheMutex_);
     NETNATIVE_LOGI("SetFirewallRules: size=%{public}zu isFinish=%{public}" PRId32, ruleList.size(), isFinish);
@@ -374,7 +371,7 @@ int32_t DnsParamCache::SetFirewallRules(NetFirewallRuleType type,
     int32_t ret = 0;
     switch (type) {
         case NetFirewallRuleType::RULE_DNS: {
-            for (const auto &rule : ruleList) {
+            for (const auto& rule : ruleList) {
                 firewallDnsRules_.emplace_back(firewall_rule_cast<NetFirewallDnsRule>(rule));
             }
             if (isFinish) {
@@ -384,7 +381,7 @@ int32_t DnsParamCache::SetFirewallRules(NetFirewallRuleType type,
             break;
         }
         case NetFirewallRuleType::RULE_DOMAIN: {
-            for (const auto &rule : ruleList) {
+            for (const auto& rule : ruleList) {
                 firewallDomainRules_.emplace_back(firewall_rule_cast<NetFirewallDomainRule>(rule));
             }
             if (isFinish) {
@@ -399,9 +396,9 @@ int32_t DnsParamCache::SetFirewallRules(NetFirewallRuleType type,
     return ret;
 }
 
-int32_t DnsParamCache::SetFirewallDnsRules(const std::vector<sptr<NetFirewallDnsRule>> &ruleList)
+int32_t DnsParamCache::SetFirewallDnsRules(const std::vector<sptr<NetFirewallDnsRule>>& ruleList)
 {
-    for (const auto &rule : ruleList) {
+    for (const auto& rule : ruleList) {
         std::vector<sptr<NetFirewallDnsRule>> rules;
         auto it = netFirewallDnsRuleMap_.find(rule->appUid);
         if (it != netFirewallDnsRuleMap_.end()) {
@@ -413,11 +410,11 @@ int32_t DnsParamCache::SetFirewallDnsRules(const std::vector<sptr<NetFirewallDns
     return 0;
 }
 
-FirewallRuleAction DnsParamCache::GetFirewallRuleAction(int32_t appUid,
-                                                        const std::vector<sptr<NetFirewallDomainRule>> &rules)
+FirewallRuleAction DnsParamCache::GetFirewallRuleAction(
+    int32_t appUid, const std::vector<sptr<NetFirewallDomainRule>>& rules)
 {
     int32_t userId = GetUserId(appUid);
-    for (const auto &rule : rules) {
+    for (const auto& rule : rules) {
         if (rule->userId != userId) {
             continue;
         }
@@ -429,7 +426,7 @@ FirewallRuleAction DnsParamCache::GetFirewallRuleAction(int32_t appUid,
     return FirewallRuleAction::RULE_INVALID;
 }
 
-bool DnsParamCache::checkEmpty4InterceptDomain(const std::string &hostName)
+bool DnsParamCache::checkEmpty4InterceptDomain(const std::string& hostName)
 {
     if (hostName.empty()) {
         return true;
@@ -443,7 +440,7 @@ bool DnsParamCache::checkEmpty4InterceptDomain(const std::string &hostName)
     return !domainDenyLsmTrie_ || domainDenyLsmTrie_->Empty();
 }
 
-bool DnsParamCache::IsInterceptDomain(int32_t appUid, const std::string &hostName)
+bool DnsParamCache::IsInterceptDomain(int32_t appUid, const std::string& hostName)
 {
     if (checkEmpty4InterceptDomain(hostName)) {
         return (firewallDefaultAction_ == FirewallRuleAction::RULE_DENY);
@@ -499,7 +496,7 @@ int32_t DnsParamCache::SetFirewallDefaultAction(FirewallRuleAction inDefault, Fi
     return 0;
 }
 
-void DnsParamCache::BuildFirewallDomainLsmTrie(const sptr<NetFirewallDomainRule> &rule, const std::string &domain)
+void DnsParamCache::BuildFirewallDomainLsmTrie(const sptr<NetFirewallDomainRule>& rule, const std::string& domain)
 {
     std::vector<sptr<NetFirewallDomainRule>> rules;
     std::string suffix(domain);
@@ -528,7 +525,7 @@ void DnsParamCache::BuildFirewallDomainLsmTrie(const sptr<NetFirewallDomainRule>
     }
 }
 
-void DnsParamCache::BuildFirewallDomainMap(const sptr<NetFirewallDomainRule> &rule, const std::string &raw)
+void DnsParamCache::BuildFirewallDomainMap(const sptr<NetFirewallDomainRule>& rule, const std::string& raw)
 {
     DNS_CONFIG_PRINT("BuildFirewallDomainMap: domain: %{public}s", raw.c_str());
     std::string domain(raw);
@@ -553,7 +550,7 @@ void DnsParamCache::BuildFirewallDomainMap(const sptr<NetFirewallDomainRule> &ru
     }
 }
 
-int32_t DnsParamCache::SetFirewallDomainRules(const std::vector<sptr<NetFirewallDomainRule>> &ruleList)
+int32_t DnsParamCache::SetFirewallDomainRules(const std::vector<sptr<NetFirewallDomainRule>>& ruleList)
 {
     if (!domainAllowLsmTrie_) {
         domainAllowLsmTrie_ =
@@ -563,8 +560,8 @@ int32_t DnsParamCache::SetFirewallDomainRules(const std::vector<sptr<NetFirewall
         domainDenyLsmTrie_ =
             std::make_shared<NetManagerStandard::SuffixMatchTrie<std::vector<sptr<NetFirewallDomainRule>>>>();
     }
-    for (const auto &rule : ruleList) {
-        for (const auto &param : rule->domains) {
+    for (const auto& rule : ruleList) {
+        for (const auto& param : rule->domains) {
             if (param.isWildcard) {
                 BuildFirewallDomainLsmTrie(rule, param.domain);
             } else {
@@ -615,7 +612,7 @@ int32_t DnsParamCache::ClearFirewallRules(NetFirewallRuleType type)
     return 0;
 }
 
-void DnsParamCache::NotifyDomianIntercept(int32_t appUid, const std::string &hostName)
+void DnsParamCache::NotifyDomianIntercept(int32_t appUid, const std::string& hostName)
 {
     if (hostName.empty()) {
         return;
@@ -633,12 +630,12 @@ void DnsParamCache::NotifyDomianIntercept(int32_t appUid, const std::string &hos
         }
     }
     oldRecord_ = record;
-    for (const auto &callback : callbacks_) {
+    for (const auto& callback : callbacks_) {
         callback->OnIntercept(record);
     }
 }
 
-int32_t DnsParamCache::RegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback)
+int32_t DnsParamCache::RegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback>& callback)
 {
     if (!callback) {
         return -1;
@@ -650,7 +647,7 @@ int32_t DnsParamCache::RegisterNetFirewallCallback(const sptr<NetsysNative::INet
     return 0;
 }
 
-int32_t DnsParamCache::UnRegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback)
+int32_t DnsParamCache::UnRegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback>& callback)
 {
     if (!callback) {
         return -1;
@@ -667,12 +664,12 @@ int32_t DnsParamCache::UnRegisterNetFirewallCallback(const sptr<NetsysNative::IN
 }
 #endif
 
-void DnsParamCache::GetDumpInfo(std::string &info)
+void DnsParamCache::GetDumpInfo(std::string& info)
 {
     std::string dnsData;
     static const std::string TAB = "  ";
     std::lock_guard<ffrt::mutex> guard(cacheMutex_);
-    std::for_each(serverConfigMap_.begin(), serverConfigMap_.end(), [&dnsData](const auto &serverConfig) {
+    std::for_each(serverConfigMap_.begin(), serverConfigMap_.end(), [&dnsData](const auto& serverConfig) {
         dnsData.append(TAB + "NetId: " + std::to_string(serverConfig.second.GetNetId()) + "\n");
         dnsData.append(TAB + "TimeoutMsec: " + std::to_string(serverConfig.second.GetTimeoutMsec()) + "\n");
         dnsData.append(TAB + "RetryCount: " + std::to_string(serverConfig.second.GetRetryCount()) + "\n");

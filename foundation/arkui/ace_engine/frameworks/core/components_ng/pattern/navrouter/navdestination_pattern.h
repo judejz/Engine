@@ -58,7 +58,7 @@ public:
         layout->SetIsShown(isOnShow_);
         return layout;
     }
-    
+
     bool CheckCustomAvoidKeyboard() const override
     {
         return !NearZero(avoidKeyboardOffset_);
@@ -191,7 +191,7 @@ public:
     {
         return navDestinationId_;
     }
-    
+
     void SetNavigationNode(const RefPtr<UINode>& navigationNode)
     {
         navigationNode_ = AceType::WeakClaim(RawPtr(navigationNode));
@@ -226,7 +226,7 @@ public:
 
     void SetNavigationId(const std::string& id)
     {
-        inspectorId_= id;
+        inspectorId_ = id;
     }
 
     std::string GetNavigationId() const

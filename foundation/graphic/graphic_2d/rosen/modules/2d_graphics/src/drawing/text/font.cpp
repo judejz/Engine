@@ -26,7 +26,8 @@ namespace Drawing {
 Font::Font() : fontImpl_(ImplFactory::CreateFontImpl()) {}
 
 Font::Font(std::shared_ptr<Typeface> typeface, scalar size, scalar scaleX, scalar skewX)
-    : fontImpl_(ImplFactory::CreateFontImpl(typeface, size, scaleX, skewX)) {}
+    : fontImpl_(ImplFactory::CreateFontImpl(typeface, size, scaleX, skewX))
+{}
 
 Font::Font(const Font& font) : fontImpl_(ImplFactory::CreateFontImpl(font)) {}
 
@@ -170,8 +171,8 @@ uint16_t Font::UnicharToGlyph(int32_t uni) const
     return fontImpl_->UnicharToGlyph(uni);
 }
 
-int Font::TextToGlyphs(const void* text, size_t byteLength, TextEncoding encoding,
-    uint16_t glyphs[], int maxGlyphCount) const
+int Font::TextToGlyphs(
+    const void* text, size_t byteLength, TextEncoding encoding, uint16_t glyphs[], int maxGlyphCount) const
 {
     return fontImpl_->TextToGlyphs(text, byteLength, encoding, glyphs, maxGlyphCount);
 }
@@ -207,12 +208,13 @@ std::shared_ptr<Font> Font::GetFallbackFont(int32_t unicode) const
     std::shared_ptr<Typeface> currentTypeface = GetTypeface();
     std::shared_ptr<Typeface> fallbackTypeface = nullptr;
     if (currentTypeface) {
-        fallbackTypeface = std::shared_ptr<Typeface>(fontMgr->MatchFamilyStyleCharacter(nullptr,
-            currentTypeface->GetFontStyle(), nullptr, 0, unicode < 0 ? 0xFFFD : unicode));
+        fallbackTypeface = std::shared_ptr<Typeface>(fontMgr->MatchFamilyStyleCharacter(
+            nullptr, currentTypeface->GetFontStyle(), nullptr, 0, unicode < 0 ? 0xFFFD : unicode));
     } else {
         std::shared_ptr<Typeface> defaultTypeface = Typeface::MakeDefault();
-        fallbackTypeface = std::shared_ptr<Typeface>(fontMgr->MatchFamilyStyleCharacter(nullptr, defaultTypeface
-            ? defaultTypeface->GetFontStyle() : FontStyle(), nullptr, 0, unicode < 0 ? 0xFFFD : unicode));
+        fallbackTypeface = std::shared_ptr<Typeface>(
+            fontMgr->MatchFamilyStyleCharacter(nullptr, defaultTypeface ? defaultTypeface->GetFontStyle() : FontStyle(),
+                nullptr, 0, unicode < 0 ? 0xFFFD : unicode));
     }
     if (fallbackTypeface == nullptr) {
         LOGE("Font::GetFallbackFont, fallback typeface is nullptr.");

@@ -209,8 +209,8 @@ void HyperlinkPattern::OnTouchEvent(const TouchEventInfo& info)
             hyperlinkLayoutProperty->UpdateTextDecorationColor(
                 hyperlinkLayoutProperty->GetColor().value_or(color).BlendColor(theme->GetTextLinkedColor()));
         } else {
-            hyperlinkLayoutProperty->UpdateTextColor(hyperlinkLayoutProperty->GetColor().value_or(color).BlendColor(
-                theme->GetTextTouchedColor()));
+            hyperlinkLayoutProperty->UpdateTextColor(
+                hyperlinkLayoutProperty->GetColor().value_or(color).BlendColor(theme->GetTextTouchedColor()));
             hyperlinkLayoutProperty->UpdateTextDecorationColor(
                 hyperlinkLayoutProperty->GetColor().value_or(color).BlendColor(theme->GetTextTouchedColor()));
             hyperlinkLayoutProperty->UpdateForegroundColor(
@@ -307,9 +307,9 @@ void HyperlinkPattern::OnMouseEvent(MouseInfo& info)
     TouchEvent touchEvent;
 
     if (frame->IsOutOfTouchTestRegion(
-        { static_cast<float>(info.GetLocalLocation().GetX()) + GetHostFrameOffset()->GetX(),
-            static_cast<float>(info.GetLocalLocation().GetY()) + GetHostFrameOffset()->GetY() },
-        touchEvent)) {
+            { static_cast<float>(info.GetLocalLocation().GetX()) + GetHostFrameOffset()->GetX(),
+                static_cast<float>(info.GetLocalLocation().GetY()) + GetHostFrameOffset()->GetY() },
+            touchEvent)) {
         pipeline->ChangeMouseStyle(frameId, MouseFormat::DEFAULT);
         pipeline->FreeMouseStyleHoldNode(frameId);
     } else {

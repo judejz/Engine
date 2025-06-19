@@ -26,13 +26,9 @@ namespace Media {
 void RecorderProfilesUnitTest::SetUpTestCase(void) {}
 void RecorderProfilesUnitTest::TearDownTestCase(void) {}
 
-void RecorderProfilesUnitTest::SetUp(void)
-{
-}
+void RecorderProfilesUnitTest::SetUp(void) {}
 
-void RecorderProfilesUnitTest::TearDown(void)
-{
-}
+void RecorderProfilesUnitTest::TearDown(void) {}
 
 /**
  * @tc.name: recorder_profile_IsAudioRecorderConfigSupported_0100
@@ -42,12 +38,12 @@ void RecorderProfilesUnitTest::TearDown(void)
  */
 HWTEST_F(RecorderProfilesUnitTest, recorder_profile_IsAudioRecorderConfigSupported_0100, TestSize.Level0)
 {
-    std::shared_ptr<AudioRecorderProfile> profile  = std::make_shared<AudioRecorderProfile>();
+    std::shared_ptr<AudioRecorderProfile> profile = std::make_shared<AudioRecorderProfile>();
     profile->containerFormatType = ContainerFormatType::CFT_MPEG_4;
     profile->audioCodec = CodecMimeType::AUDIO_AAC;
-    profile->audioBitrate = 96000; // 96000 common bitrate
+    profile->audioBitrate = 96000;    // 96000 common bitrate
     profile->audioSampleRate = 48000; // 48000 common sample rate
-    profile->audioChannels = 2; // 2 common channels
+    profile->audioChannels = 2;       // 2 common channels
     EXPECT_TRUE(RecorderProfilesFactory::CreateRecorderProfiles().IsAudioRecorderConfigSupported(*profile));
 }
 
@@ -59,12 +55,12 @@ HWTEST_F(RecorderProfilesUnitTest, recorder_profile_IsAudioRecorderConfigSupport
  */
 HWTEST_F(RecorderProfilesUnitTest, recorder_profile_IsAudioRecorderConfigSupported_0200, TestSize.Level0)
 {
-    std::shared_ptr<AudioRecorderProfile> profile  = std::make_shared<AudioRecorderProfile>();
+    std::shared_ptr<AudioRecorderProfile> profile = std::make_shared<AudioRecorderProfile>();
     profile->containerFormatType = ContainerFormatType::CFT_MPEG_4;
     profile->audioCodec = CodecMimeType::AUDIO_AAC;
-    profile->audioBitrate = 96000; // 96000 common bitrate
+    profile->audioBitrate = 96000;    // 96000 common bitrate
     profile->audioSampleRate = 48000; // 48000 common sample rate
-    profile->audioChannels = -1; // the wrong channels
+    profile->audioChannels = -1;      // the wrong channels
     EXPECT_FALSE(RecorderProfilesFactory::CreateRecorderProfiles().IsAudioRecorderConfigSupported(*profile));
 }
 
@@ -95,7 +91,7 @@ HWTEST_F(RecorderProfilesUnitTest, recorder_profile_HasVideoRecorderProfile_0200
 }
 
 bool RecorderProfilesUnitTest::CheckAudioRecorderCapsArray(
-    const std::vector<std::shared_ptr<AudioRecorderCaps>> &audioRecorderArray) const
+    const std::vector<std::shared_ptr<AudioRecorderCaps>>& audioRecorderArray) const
 {
     bool flagM4a = false;
     bool flagAAC = false;
@@ -115,14 +111,14 @@ bool RecorderProfilesUnitTest::CheckAudioRecorderCapsArray(
 }
 
 bool RecorderProfilesUnitTest::CheckVideoRecorderCapsArray(
-    const std::vector<std::shared_ptr<VideoRecorderCaps>> &videoRecorderArray) const
+    const std::vector<std::shared_ptr<VideoRecorderCaps>>& videoRecorderArray) const
 {
     bool flagMP4 = false;
     bool flagMP4A = false;
     bool flagMP4V = false;
     bool flagAVC = false;
-    for (auto iter =  videoRecorderArray.begin(); iter !=  videoRecorderArray.end(); iter++) {
-        std::shared_ptr< VideoRecorderCaps> pVideoRecorderCaps = *iter;
+    for (auto iter = videoRecorderArray.begin(); iter != videoRecorderArray.end(); iter++) {
+        std::shared_ptr<VideoRecorderCaps> pVideoRecorderCaps = *iter;
         if ((pVideoRecorderCaps->containerFormatType.compare(ContainerFormatType::CFT_MPEG_4) == 0)) {
             flagMP4 = true;
         }
@@ -188,16 +184,16 @@ HWTEST_F(RecorderProfilesUnitTest, recorder_profile_GetVideoRecorderProfile_0100
     ASSERT_TRUE(videoRecorderProfile != nullptr);
     EXPECT_EQ(ContainerFormatType::CFT_MPEG_4, videoRecorderProfile->containerFormatType);
     EXPECT_EQ(96000, videoRecorderProfile->audioBitrate); // 96000 expect audio bitrate
-    EXPECT_EQ(2, videoRecorderProfile->audioChannels); // 2 expect channels
+    EXPECT_EQ(2, videoRecorderProfile->audioChannels);    // 2 expect channels
     EXPECT_EQ(CodecMimeType::AUDIO_AAC, videoRecorderProfile->audioCodec);
     EXPECT_EQ(48000, videoRecorderProfile->audioSampleRate); // 48000 expect sample rate
-    EXPECT_EQ(30, videoRecorderProfile->durationTime); // 30 expect duration time
+    EXPECT_EQ(30, videoRecorderProfile->durationTime);       // 30 expect duration time
     EXPECT_EQ(RECORDER_QUALITY_LOW, videoRecorderProfile->qualityLevel);
     EXPECT_EQ(192000, videoRecorderProfile->videoBitrate); // 192000 expect video bitrate
     EXPECT_EQ(CodecMimeType::VIDEO_MPEG4, videoRecorderProfile->videoCodec);
-    EXPECT_EQ(176, videoRecorderProfile->videoFrameWidth); // 176 expect width
+    EXPECT_EQ(176, videoRecorderProfile->videoFrameWidth);  // 176 expect width
     EXPECT_EQ(144, videoRecorderProfile->videoFrameHeight); // 144 expect height
-    EXPECT_EQ(30, videoRecorderProfile->videoFrameRate); // 30 expect frame rate
+    EXPECT_EQ(30, videoRecorderProfile->videoFrameRate);    // 30 expect frame rate
 }
 
 /**
@@ -211,7 +207,7 @@ HWTEST_F(RecorderProfilesUnitTest, recorder_profile_GetVideoRecorderProfile_0200
     int32_t sourceId = -1;
     int32_t qualityLevel = RECORDER_QUALITY_HIGH;
     std::shared_ptr<VideoRecorderProfile> videoRecorderProfile =
-    RecorderProfilesFactory::CreateRecorderProfiles().GetVideoRecorderProfile(sourceId, qualityLevel);
+        RecorderProfilesFactory::CreateRecorderProfiles().GetVideoRecorderProfile(sourceId, qualityLevel);
     ASSERT_TRUE(videoRecorderProfile != nullptr);
     EXPECT_NE(ContainerFormatType::CFT_MPEG_4, videoRecorderProfile->containerFormatType);
 }

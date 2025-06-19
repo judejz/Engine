@@ -62,6 +62,7 @@ public:
     void RenderFrame() override;
     SkCanvas* AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
     Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
+
 private:
     EGLManager* eglManager_ = nullptr;
 #if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
@@ -75,6 +76,6 @@ private:
     std::shared_ptr<Drawing::GPUContext> drGPUContext_ = nullptr;
     std::shared_ptr<Drawing::Surface> drSurface_ = nullptr;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

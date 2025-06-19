@@ -35,8 +35,8 @@ using namespace testing::ext;
 namespace {
 string g_codecName;
 string g_codecNameHEVC;
-OH_AVCapability *cap = nullptr;
-OH_AVCapability *cap_hevc = nullptr;
+OH_AVCapability* cap = nullptr;
+OH_AVCapability* cap_hevc = nullptr;
 constexpr uint32_t MAX_THREAD = 16;
 } // namespace
 namespace OHOS {
@@ -54,36 +54,36 @@ public:
     int32_t Stop();
 
 protected:
-    OH_AVCodec *vdec_;
+    OH_AVCodec* vdec_;
     bool createCodecSuccess_ = false;
-    const char *INP_DIR = "/data/test/media/1920x1080_30_10M.h264";
-    const char *INP_DIR_720_30 = "/data/test/media/1280x720_30_10M.h264";
-    const char *INP_DIR_1080_30 = "/data/test/media/1920x1080_30_10M.h264";
-    const char *INP_DIR_2160_30 = "/data/test/media/3840x2160_30_50M.h264";
-    const char *INP_DIR_720_60 = "/data/test/media/1280x720_60_10Mb.h264";
-    const char *INP_DIR_1080_60 = "/data/test/media/1920x1080_60_20Mb.h264";
-    const char *INP_DIR_2160_60 = "/data/test/media/3840x2160_60_50Mb.h264";
+    const char* INP_DIR = "/data/test/media/1920x1080_30_10M.h264";
+    const char* INP_DIR_720_30 = "/data/test/media/1280x720_30_10M.h264";
+    const char* INP_DIR_1080_30 = "/data/test/media/1920x1080_30_10M.h264";
+    const char* INP_DIR_2160_30 = "/data/test/media/3840x2160_30_50M.h264";
+    const char* INP_DIR_720_60 = "/data/test/media/1280x720_60_10Mb.h264";
+    const char* INP_DIR_1080_60 = "/data/test/media/1920x1080_60_20Mb.h264";
+    const char* INP_DIR_2160_60 = "/data/test/media/3840x2160_60_50Mb.h264";
 
-    const char *INP_DIR_720_30_1 = "/data/test/media/1280x720_30_10M_1.h264";
-    const char *INP_DIR_1080_30_1 = "/data/test/media/1920x1080_30_10M_1.h264";
-    const char *INP_DIR_2160_30_1 = "/data/test/media/3840x2160_30_50M_1.h264";
-    const char *INP_DIR_720_60_1 = "/data/test/media/1280x720_60_10Mb_1.h264";
-    const char *INP_DIR_1080_60_1 = "/data/test/media/1920x1080_60_20Mb_1.h264";
-    const char *INP_DIR_2160_60_1 = "/data/test/media/3840x2160_60_50Mb_1.h264";
+    const char* INP_DIR_720_30_1 = "/data/test/media/1280x720_30_10M_1.h264";
+    const char* INP_DIR_1080_30_1 = "/data/test/media/1920x1080_30_10M_1.h264";
+    const char* INP_DIR_2160_30_1 = "/data/test/media/3840x2160_30_50M_1.h264";
+    const char* INP_DIR_720_60_1 = "/data/test/media/1280x720_60_10Mb_1.h264";
+    const char* INP_DIR_1080_60_1 = "/data/test/media/1920x1080_60_20Mb_1.h264";
+    const char* INP_DIR_2160_60_1 = "/data/test/media/3840x2160_60_50Mb_1.h264";
 
-    const char *INP_DIR_720_30_264 = "/data/test/media/1280_720_10M_30.h264";
-    const char *INP_DIR_720_60_264 = "/data/test/media/1280_720_10M_60.h264";
-    const char *INP_DIR_1080_30_264 = "/data/test/media/1920_1080_20M_30.h264";
-    const char *INP_DIR_1080_60_264 = "/data/test/media/1920_1080_20M_60.h264";
-    const char *INP_DIR_2160_30_264 = "/data/test/media/3840_2160_30M_30.h264";
-    const char *INP_DIR_2160_60_264 = "/data/test/media/3840_2160_30M_60.h264";
+    const char* INP_DIR_720_30_264 = "/data/test/media/1280_720_10M_30.h264";
+    const char* INP_DIR_720_60_264 = "/data/test/media/1280_720_10M_60.h264";
+    const char* INP_DIR_1080_30_264 = "/data/test/media/1920_1080_20M_30.h264";
+    const char* INP_DIR_1080_60_264 = "/data/test/media/1920_1080_20M_60.h264";
+    const char* INP_DIR_2160_30_264 = "/data/test/media/3840_2160_30M_30.h264";
+    const char* INP_DIR_2160_60_264 = "/data/test/media/3840_2160_30M_60.h264";
 
-    const char *INP_DIR_720_30_265 = "/data/test/media/1280_720_10M_30.h265";
-    const char *INP_DIR_720_60_265 = "/data/test/media/1280_720_10M_60.h265";
-    const char *INP_DIR_1080_30_265 = "/data/test/media/1920_1080_20M_30.h265";
-    const char *INP_DIR_1080_60_265 = "/data/test/media/1920_1080_20M_60.h265";
-    const char *INP_DIR_2160_30_265 = "/data/test/media/3840_2160_30M_30.h265";
-    const char *INP_DIR_2160_60_265 = "/data/test/media/3840_2160_30M_60.h265";
+    const char* INP_DIR_720_30_265 = "/data/test/media/1280_720_10M_30.h265";
+    const char* INP_DIR_720_60_265 = "/data/test/media/1280_720_10M_60.h265";
+    const char* INP_DIR_1080_30_265 = "/data/test/media/1920_1080_20M_30.h265";
+    const char* INP_DIR_1080_60_265 = "/data/test/media/1920_1080_20M_60.h265";
+    const char* INP_DIR_2160_30_265 = "/data/test/media/3840_2160_30M_30.h265";
+    const char* INP_DIR_2160_60_265 = "/data/test/media/3840_2160_30M_60.h265";
     int64_t NANOS_IN_SECOND = 1000000000L;
     int64_t NANOS_IN_MICRO = 1000L;
 };

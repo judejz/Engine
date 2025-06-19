@@ -67,16 +67,16 @@ typedef struct OH_ImageSource_Info OH_ImageSource_Info;
  */
 typedef enum {
     /*
-    * Dynamic range depends on the image.
-    */
+     * Dynamic range depends on the image.
+     */
     IMAGE_DYNAMIC_RANGE_AUTO = 0,
     /*
-    * Standard dynamic range.
-    */
+     * Standard dynamic range.
+     */
     IMAGE_DYNAMIC_RANGE_SDR = 1,
     /*
-    * High dynamic range.
-    */
+     * High dynamic range.
+     */
     IMAGE_DYNAMIC_RANGE_HDR = 2,
 } IMAGE_DYNAMIC_RANGE;
 
@@ -87,7 +87,7 @@ typedef enum {
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceInfo_Create(OH_ImageSource_Info **info);
+Image_ErrorCode OH_ImageSourceInfo_Create(OH_ImageSource_Info** info);
 
 /**
  * @brief Get width number for OH_ImageSource_Info struct.
@@ -97,7 +97,7 @@ Image_ErrorCode OH_ImageSourceInfo_Create(OH_ImageSource_Info **info);
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info *info, uint32_t *width);
+Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info* info, uint32_t* width);
 
 /**
  * @brief Get height number for OH_ImageSource_Info struct.
@@ -107,7 +107,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info *info, uint32_t 
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info *info, uint32_t *height);
+Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info* info, uint32_t* height);
 
 /**
  * @brief Get isHdr for OH_ImageSource_Info struct.
@@ -117,7 +117,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info *info, uint32_t
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info *info, bool *isHdr);
+Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info* info, bool* isHdr);
 
 /**
  * @brief delete OH_ImageSource_Info pointer.
@@ -126,7 +126,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info *info, bo
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceInfo_Release(OH_ImageSource_Info *info);
+Image_ErrorCode OH_ImageSourceInfo_Release(OH_ImageSource_Info* info);
 
 /**
  * @brief Defines the options for decoding the image source.
@@ -144,7 +144,7 @@ typedef struct OH_DecodingOptions OH_DecodingOptions;
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_Create(OH_DecodingOptions **options);
+Image_ErrorCode OH_DecodingOptions_Create(OH_DecodingOptions** options);
 
 /**
  * @brief Get pixelFormat number for DecodingOptions struct.
@@ -154,8 +154,7 @@ Image_ErrorCode OH_DecodingOptions_Create(OH_DecodingOptions **options);
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions *options,
-    int32_t *pixelFormat);
+Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions* options, int32_t* pixelFormat);
 
 /**
  * @brief Set pixelFormat number for DecodingOptions struct.
@@ -165,8 +164,7 @@ Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions *options,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions *options,
-    int32_t pixelFormat);
+Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions* options, int32_t pixelFormat);
 
 /**
  * @brief Get index number for DecodingOptions struct.
@@ -176,7 +174,7 @@ Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions *options,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions *options, uint32_t *index);
+Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions* options, uint32_t* index);
 
 /**
  * @brief Set index number for DecodingOptions struct.
@@ -186,7 +184,7 @@ Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions *options, uint32_
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions *options, uint32_t index);
+Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions* options, uint32_t index);
 
 /**
  * @brief Get rotate number for DecodingOptions struct.
@@ -196,7 +194,7 @@ Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions *options, uint32_
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions *options, float *rotate);
+Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions* options, float* rotate);
 
 /**
  * @brief Set rotate number for DecodingOptions struct.
@@ -206,7 +204,7 @@ Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions *options, float 
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions *options, float rotate);
+Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions* options, float rotate);
 
 /**
  * @brief Get desiredSize number for DecodingOptions struct.
@@ -216,8 +214,7 @@ Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions *options, float 
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions *options,
-    Image_Size *desiredSize);
+Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions* options, Image_Size* desiredSize);
 
 /**
  * @brief Set desiredSize number for DecodingOptions struct.
@@ -227,8 +224,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions *options,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions *options,
-    Image_Size *desiredSize);
+Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions* options, Image_Size* desiredSize);
 
 /**
  * @brief Set desiredRegion number for DecodingOptions struct.
@@ -238,8 +234,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions *options,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions *options,
-    Image_Region *desiredRegion);
+Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions* options, Image_Region* desiredRegion);
 
 /**
  * @brief Set desiredRegion number for DecodingOptions struct.
@@ -249,8 +244,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions *options,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions *options,
-    Image_Region *desiredRegion);
+Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions* options, Image_Region* desiredRegion);
 
 /**
  * @brief Set desiredDynamicRange number for OH_DecodingOptions struct.
@@ -260,8 +254,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions *options,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions *options,
-    int32_t *desiredDynamicRange);
+Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions* options, int32_t* desiredDynamicRange);
 
 /**
  * @brief Set desiredDynamicRange number for OH_DecodingOptions struct.
@@ -271,8 +264,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions *op
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions *options,
-    int32_t desiredDynamicRange);
+Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions* options, int32_t desiredDynamicRange);
 
 /**
  * @brief delete DecodingOptions pointer.
@@ -281,7 +273,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions *op
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_DecodingOptions_Release(OH_DecodingOptions *options);
+Image_ErrorCode OH_DecodingOptions_Release(OH_DecodingOptions* options);
 
 /**
  * @brief Creates an ImageSource pointer.
@@ -292,7 +284,7 @@ Image_ErrorCode OH_DecodingOptions_Release(OH_DecodingOptions *options);
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_CreateFromUri(char *uri, size_t uriSize, OH_ImageSourceNative **res);
+Image_ErrorCode OH_ImageSourceNative_CreateFromUri(char* uri, size_t uriSize, OH_ImageSourceNative** res);
 
 /**
  * @brief Creates an void pointer
@@ -302,7 +294,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateFromUri(char *uri, size_t uriSize, OH
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_CreateFromFd(int32_t fd, OH_ImageSourceNative **res);
+Image_ErrorCode OH_ImageSourceNative_CreateFromFd(int32_t fd, OH_ImageSourceNative** res);
 
 /**
  * @brief Creates an void pointer
@@ -313,7 +305,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateFromFd(int32_t fd, OH_ImageSourceNati
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_CreateFromData(uint8_t *data, size_t dataSize, OH_ImageSourceNative **res);
+Image_ErrorCode OH_ImageSourceNative_CreateFromData(uint8_t* data, size_t dataSize, OH_ImageSourceNative** res);
 
 /**
  * @brief Creates an void pointer
@@ -323,7 +315,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateFromData(uint8_t *data, size_t dataSi
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_CreateFromRawFile(RawFileDescriptor *rawFile, OH_ImageSourceNative **res);
+Image_ErrorCode OH_ImageSourceNative_CreateFromRawFile(RawFileDescriptor* rawFile, OH_ImageSourceNative** res);
 
 /**
  * @brief Decodes an void pointer
@@ -336,8 +328,8 @@ Image_ErrorCode OH_ImageSourceNative_CreateFromRawFile(RawFileDescriptor *rawFil
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative *source, OH_DecodingOptions *options,
-    OH_PixelmapNative **pixelmap);
+Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(
+    OH_ImageSourceNative* source, OH_DecodingOptions* options, OH_PixelmapNative** pixelmap);
 
 /**
  * @brief Decodes an void pointer
@@ -353,8 +345,8 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative *source
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_CreatePixelmapList(OH_ImageSourceNative *source, OH_DecodingOptions *options,
-    OH_PixelmapNative *resVecPixMap[], size_t outSize);
+Image_ErrorCode OH_ImageSourceNative_CreatePixelmapList(
+    OH_ImageSourceNative* source, OH_DecodingOptions* options, OH_PixelmapNative* resVecPixMap[], size_t outSize);
 
 /**
  * @brief Obtains the delay time list from some <b>ImageSource</b> objects (such as GIF image sources).
@@ -365,8 +357,8 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmapList(OH_ImageSourceNative *so
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(OH_ImageSourceNative *source,
-    int32_t *delayTimeList, size_t size);
+Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(
+    OH_ImageSourceNative* source, int32_t* delayTimeList, size_t size);
 
 /**
  * @brief Obtains image source information from an <b>ImageSource</b> object by index.
@@ -378,8 +370,8 @@ Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(OH_ImageSourceNative *sour
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_GetImageInfo(OH_ImageSourceNative *source, int32_t index,
-    OH_ImageSource_Info *info);
+Image_ErrorCode OH_ImageSourceNative_GetImageInfo(
+    OH_ImageSourceNative* source, int32_t index, OH_ImageSource_Info* info);
 
 /**
  * @brief Obtains the value of an image property from an <b>ImageSource</b> object.
@@ -392,8 +384,8 @@ Image_ErrorCode OH_ImageSourceNative_GetImageInfo(OH_ImageSourceNative *source, 
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_GetImageProperty(OH_ImageSourceNative *source, Image_String *key,
-    Image_String *value);
+Image_ErrorCode OH_ImageSourceNative_GetImageProperty(
+    OH_ImageSourceNative* source, Image_String* key, Image_String* value);
 
 /**
  * @brief Modifies the value of an image property of an <b>ImageSource</b> object.
@@ -404,8 +396,8 @@ Image_ErrorCode OH_ImageSourceNative_GetImageProperty(OH_ImageSourceNative *sour
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(OH_ImageSourceNative *source, Image_String *key,
-    Image_String *value);
+Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(
+    OH_ImageSourceNative* source, Image_String* key, Image_String* value);
 
 /**
  * @brief Obtains the number of frames from an <b>ImageSource</b> object.
@@ -415,7 +407,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(OH_ImageSourceNative *s
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_GetFrameCount(OH_ImageSourceNative *source, uint32_t *frameCount);
+Image_ErrorCode OH_ImageSourceNative_GetFrameCount(OH_ImageSourceNative* source, uint32_t* frameCount);
 
 /**
  * @brief Releases an <b>ImageSourc</b> object.
@@ -424,7 +416,7 @@ Image_ErrorCode OH_ImageSourceNative_GetFrameCount(OH_ImageSourceNative *source,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImageSourceNative_Release(OH_ImageSourceNative *source);
+Image_ErrorCode OH_ImageSourceNative_Release(OH_ImageSourceNative* source);
 
 #ifdef __cplusplus
 };

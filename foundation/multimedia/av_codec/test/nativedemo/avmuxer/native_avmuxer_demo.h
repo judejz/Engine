@@ -20,7 +20,7 @@ extern "C" {
 #endif
 
 void NativeSelectMode(void);
-int RunNativeMuxer(const char *out);
+int RunNativeMuxer(const char* out);
 
 #ifdef __cplusplus
 }

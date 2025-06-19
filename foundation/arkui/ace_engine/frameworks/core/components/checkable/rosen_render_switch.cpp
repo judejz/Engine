@@ -55,8 +55,7 @@ void RosenRenderSwitch::Paint(RenderContext& context, const Offset& offset)
     paint.setAntiAlias(true);
 #else
     RSAutoCanvasRestore acr(*canvas, true);
-    canvas->ClipRect(RSRect(0, 0, GetLayoutSize().Width(), GetLayoutSize().Height()),
-        RSClipOp::INTERSECT);
+    canvas->ClipRect(RSRect(0, 0, GetLayoutSize().Width(), GetLayoutSize().Height()), RSClipOp::INTERSECT);
     Offset paintOffset = offset + paintPosition_;
     RosenPaint trackPaint;
     trackPaint.pen.SetAntiAlias(true);
@@ -150,13 +149,12 @@ void RosenRenderSwitch::PaintTrack(
     canvas->drawRRect(rrect, skPaint);
 }
 #else
-void RosenRenderSwitch::PaintTrack(RSCanvas* canvas, RosenPaint& trackPaint, double originX,
-    double originY, uint32_t trackColor) const
+void RosenRenderSwitch::PaintTrack(
+    RSCanvas* canvas, RosenPaint& trackPaint, double originX, double originY, uint32_t trackColor) const
 {
     double trackRadius = switchSize_.Height() / 2.0;
-    RSRoundRect rrect(
-        RSRect(originX, originY, paintTrackSize_.Width() + originX, paintTrackSize_.Height() + originY),
-            trackRadius, trackRadius);
+    RSRoundRect rrect(RSRect(originX, originY, paintTrackSize_.Width() + originX, paintTrackSize_.Height() + originY),
+        trackRadius, trackRadius);
     if (trackPaint.useBrush) {
         trackPaint.brush.SetAntiAlias(true);
         trackPaint.brush.SetColor(trackColor);
@@ -195,8 +193,8 @@ void RosenRenderSwitch::PaintCenterPoint(
     canvas->drawRRect(rrect, skPaint);
 }
 #else
-void RosenRenderSwitch::PaintCenterPoint(RSCanvas* canvas,
-    double pointOriginX, double pointOriginY, uint32_t pointColor) const
+void RosenRenderSwitch::PaintCenterPoint(
+    RSCanvas* canvas, double pointOriginX, double pointOriginY, uint32_t pointColor) const
 {
     RSPen pen;
     RSBrush brush;
@@ -205,8 +203,7 @@ void RosenRenderSwitch::PaintCenterPoint(RSCanvas* canvas,
     brush.SetAntiAlias(true);
     brush.SetColor(pointColor);
     rrect = RSRoundRect(
-        RSRect(
-            pointOriginX, pointOriginY, rawPointSize_.Width() + pointOriginX, rawPointSize_.Height() + pointOriginY),
+        RSRect(pointOriginX, pointOriginY, rawPointSize_.Width() + pointOriginX, rawPointSize_.Height() + pointOriginY),
         pointRadius_, pointRadius_);
     canvas->AttachBrush(brush);
     canvas->DrawRoundRect(rrect);
@@ -214,10 +211,9 @@ void RosenRenderSwitch::PaintCenterPoint(RSCanvas* canvas,
     double shadowBorderWidth = NormalizeToPx(shadowWidth_);
     SetStrokeWidth(shadowBorderWidth, pen);
     pen.SetColor(shadowColor_);
-    rrect = RSRoundRect(
-        RSRect(pointOriginX - shadowBorderWidth, pointOriginY - shadowBorderWidth,
-            rawPointSize_.Width() + pointOriginX + shadowBorderWidth,
-            rawPointSize_.Height() + pointOriginY + shadowBorderWidth),
+    rrect = RSRoundRect(RSRect(pointOriginX - shadowBorderWidth, pointOriginY - shadowBorderWidth,
+                            rawPointSize_.Width() + pointOriginX + shadowBorderWidth,
+                            rawPointSize_.Height() + pointOriginY + shadowBorderWidth),
         pointRadius_ + shadowBorderWidth, pointRadius_ + shadowBorderWidth);
     canvas->AttachPen(pen);
     canvas->DrawRoundRect(rrect);
@@ -228,8 +224,7 @@ void RosenRenderSwitch::PaintCenterPoint(RSCanvas* canvas,
 #ifndef USE_ROSEN_DRAWING
 void RosenRenderSwitch::DrawTrackAnimation(const Offset& paintOffset, SkCanvas* canvas, SkPaint& trackPaint) const
 #else
-void RosenRenderSwitch::DrawTrackAnimation(
-    const Offset& paintOffset, RSCanvas* canvas, RosenPaint& trackPaint) const
+void RosenRenderSwitch::DrawTrackAnimation(const Offset& paintOffset, RSCanvas* canvas, RosenPaint& trackPaint) const
 #endif
 {
     if (!canvas) {
@@ -252,8 +247,8 @@ void RosenRenderSwitch::DrawTrackAnimation(
 void RosenRenderSwitch::DrawTrackOffAndOn(
     const Offset& paintOffset, double trackRadius, SkCanvas* canvas, SkPaint& trackPaint) const
 #else
-void RosenRenderSwitch::DrawTrackOffAndOn(const Offset& paintOffset, double trackRadius,
-    RSCanvas* canvas, RosenPaint& trackPaint) const
+void RosenRenderSwitch::DrawTrackOffAndOn(
+    const Offset& paintOffset, double trackRadius, RSCanvas* canvas, RosenPaint& trackPaint) const
 #endif
 {
 #ifndef USE_ROSEN_DRAWING
@@ -276,9 +271,9 @@ void RosenRenderSwitch::DrawTrackOffAndOn(const Offset& paintOffset, double trac
     canvas->drawRRect(rrectBottom, skPaint);
 #else
     RSRoundRect rrectUpper;
-    RSRoundRect rrectBottom = RSRoundRect(
-        RSRect(originX, originY, paintTrackSize_.Width() + originX, paintTrackSize_.Height() + originY),
-        trackRadius, trackRadius);
+    RSRoundRect rrectBottom =
+        RSRoundRect(RSRect(originX, originY, paintTrackSize_.Width() + originX, paintTrackSize_.Height() + originY),
+            trackRadius, trackRadius);
     if (trackPaint.useBrush) {
         trackPaint.brush.SetAntiAlias(true);
         trackPaint.brush.SetColor(inactiveColor_);
@@ -315,8 +310,7 @@ void RosenRenderSwitch::DrawTrackOffAndOn(const Offset& paintOffset, double trac
     canvas->drawRRect(rrectUpper, skPaint);
 #else
     rrectUpper = RSRoundRect(
-        RSRect(
-            trackStartX, trackStartY, trackEnd, rawPointSize_.Height() + pointOriginY + trackHeightDelta * ratio),
+        RSRect(trackStartX, trackStartY, trackEnd, rawPointSize_.Height() + pointOriginY + trackHeightDelta * ratio),
         pointRadius_ + radiusDelta * ratio, pointRadius_ + radiusDelta * ratio);
     if (trackPaint.useBrush) {
         trackPaint.brush.SetColor(activeColor_);
@@ -434,8 +428,7 @@ void RosenRenderSwitch::PaintFocusBorder(RenderContext& context, const Offset& o
     pen.SetColor(FOCUS_BORDER_COLOR);
     pen.SetWidth(NormalizeToPx(FOCUS_BORDER_WIDTH));
     pen.SetAntiAlias(true);
-    RSRoundRect rRect(
-        RSRect(0, 0, focusBorderWidth, focusBorderHeight), focusRadius, focusRadius);
+    RSRoundRect rRect(RSRect(0, 0, focusBorderWidth, focusBorderHeight), focusRadius, focusRadius);
     rRect.Offset(offset.GetX() - NormalizeToPx(FOCUS_PADDING + FOCUS_BORDER_WIDTH * HALF),
         offset.GetY() - NormalizeToPx(FOCUS_PADDING + FOCUS_BORDER_WIDTH * HALF));
     canvas->AttachPen(pen);
@@ -455,8 +448,10 @@ void RosenRenderSwitch::PaintTouchBoard(const Offset& offset, RenderContext& con
     if (pipelineContext) {
         dipScale = pipelineContext->GetDipScale();
     }
-    RosenUniversalPainter::DrawRRectBackground(canvas, RRect::MakeRRect(Rect(offset.GetX(), offset.GetY(),
-        width_, height_), Radius(NormalizeToPx(PRESS_BORDER_RADIUS))), PRESS_COLOR, dipScale);
+    RosenUniversalPainter::DrawRRectBackground(canvas,
+        RRect::MakeRRect(
+            Rect(offset.GetX(), offset.GetY(), width_, height_), Radius(NormalizeToPx(PRESS_BORDER_RADIUS))),
+        PRESS_COLOR, dipScale);
 }
 
 void RosenRenderSwitch::PaintHoverBoard(const Offset& offset, RenderContext& context)
@@ -466,8 +461,8 @@ void RosenRenderSwitch::PaintHoverBoard(const Offset& offset, RenderContext& con
         return;
     }
     Size hoverSize = Size(width_, height_);
-    RosenUniversalPainter::DrawHoverBackground(canvas, Rect(offset, hoverSize), HOVER_COLOR,
-        NormalizeToPx(HOVER_BORDER_RADIUS));
+    RosenUniversalPainter::DrawHoverBackground(
+        canvas, Rect(offset, hoverSize), HOVER_COLOR, NormalizeToPx(HOVER_BORDER_RADIUS));
 }
 
 } // namespace OHOS::Ace

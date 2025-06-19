@@ -48,8 +48,8 @@ const unsigned int ANY_RECORDS_NUM_END = 1000;
 const unsigned int LONG_TIME_TEST_SECONDS = 10;
 const unsigned int LONG_TIME_INTERVAL_MILLSECONDS = 5;
 
-KvStoreNbDelegate *g_nbObserverDelegate = nullptr;
-KvStoreDelegateManager *g_nbObserverManager = nullptr;
+KvStoreNbDelegate* g_nbObserverDelegate = nullptr;
+KvStoreDelegateManager* g_nbObserverManager = nullptr;
 
 struct ConcurParam {
     unsigned int threadId_;
@@ -66,6 +66,7 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
@@ -75,24 +76,22 @@ void DistributeddbNbObserverTest::SetUpTestCase(void)
     (void)g_passwd2.SetValue(PASSWD_VECTOR_2.data(), PASSWD_VECTOR_2.size());
 }
 
-void DistributeddbNbObserverTest::TearDownTestCase(void)
-{
-}
+void DistributeddbNbObserverTest::TearDownTestCase(void) {}
 
 void DistributeddbNbObserverTest::SetUp(void)
 {
     MST_LOG("SetUpTest before case local.");
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
 
-    g_nbObserverDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager,
-        g_dbParameter1, g_option);
+    g_nbObserverDelegate =
+        DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager, g_dbParameter1, g_option);
     EXPECT_TRUE(g_nbObserverManager != nullptr && g_nbObserverDelegate != nullptr);
 }
 
@@ -106,11 +105,10 @@ void RegisterAndUnRegisterObserver(ConcurParam* paramsPtr)
 {
     KvStoreObserverImpl observerLocal;
     KvStoreObserverImpl observerSync;
-    DBStatus status = g_nbObserverDelegate->RegisterObserver(
-        paramsPtr->entryPtr_->key, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status =
+        g_nbObserverDelegate->RegisterObserver(paramsPtr->entryPtr_->key, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
-    status = g_nbObserverDelegate->RegisterObserver(
-        paramsPtr->entryPtr_->key, OBSERVER_CHANGES_NATIVE, &observerSync);
+    status = g_nbObserverDelegate->RegisterObserver(paramsPtr->entryPtr_->key, OBSERVER_CHANGES_NATIVE, &observerSync);
     EXPECT_EQ(status, OK);
     status = g_nbObserverDelegate->UnRegisterObserver(&observerLocal);
     EXPECT_EQ(status, OK);
@@ -120,7 +118,7 @@ void RegisterAndUnRegisterObserver(ConcurParam* paramsPtr)
 
 void ConcurOperThread(ConcurParam* args)
 {
-    auto paramsPtr = static_cast<ConcurParam *>(args);
+    auto paramsPtr = static_cast<ConcurParam*>(args);
     DBStatus status;
     Value valueResult;
 
@@ -131,8 +129,8 @@ void ConcurOperThread(ConcurParam* args)
             EXPECT_TRUE(DistributedDBNbTestTools::isValueEquals(valueResult, paramsPtr->entryPtr_->value));
         }
     } else if (paramsPtr->tag_ == ReadOrWriteTag::WRITE) {
-        status = DistributedDBNbTestTools::Put(*g_nbObserverDelegate,
-            paramsPtr->entryPtr_->key, paramsPtr->entryPtr_->value);
+        status = DistributedDBNbTestTools::Put(
+            *g_nbObserverDelegate, paramsPtr->entryPtr_->key, paramsPtr->entryPtr_->value);
         ASSERT_EQ(status, DBStatus::OK);
 
         status = DistributedDBNbTestTools::Get(*g_nbObserverDelegate, paramsPtr->entryPtr_->key, valueResult);
@@ -228,7 +226,7 @@ HWTEST_F(DistributeddbNbObserverTest, RegisterData001, TestSize.Level1)
     g_nbObserverDelegate->UnRegisterObserver(&observerSync);
 }
 
-void CheckObserverAllLocalValue(KvStoreObserverImpl &observerLocal)
+void CheckObserverAllLocalValue(KvStoreObserverImpl& observerLocal)
 {
     /**
      * @tc.steps: step2. put one entries (KEY_1, VALUE_1) to local db.
@@ -319,7 +317,7 @@ HWTEST_F(DistributeddbNbObserverTest, RegisterData002, TestSize.Level1)
     g_nbObserverDelegate->Delete(KEY_2);
 }
 
-void CheckObserverAllNativeValue(KvStoreObserverImpl &observerLocal, KvStoreObserverImpl &observerSync)
+void CheckObserverAllNativeValue(KvStoreObserverImpl& observerLocal, KvStoreObserverImpl& observerSync)
 {
     /**
      * @tc.steps: step2. put one entries (KEY_1, VALUE_1) to local db.
@@ -431,8 +429,7 @@ HWTEST_F(DistributeddbNbObserverTest, UnRegister001, TestSize.Level1)
      * @tc.steps: step1. register local observerLocal use key = KEY_1.
      * @tc.expected: step1. register success.
      */
-    DBStatus status =
-        g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
     /**
      * @tc.steps: step2. register sync observerSync use  key = KEY_2.
@@ -500,8 +497,7 @@ HWTEST_F(DistributeddbNbObserverTest, UnRegister002, TestSize.Level1)
     KvStoreObserverImpl observerSync;
     g_nbObserverDelegate->PutLocal(KEY_1, VALUE_1);
     g_nbObserverDelegate->Put(KEY_1, VALUE_1);
-    DBStatus status =
-        g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
     status = g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_NATIVE, &observerSync);
     EXPECT_EQ(status, OK);
@@ -549,8 +545,7 @@ HWTEST_F(DistributeddbNbObserverTest, UnRegister003, TestSize.Level1)
     KvStoreObserverImpl observerSync;
     g_nbObserverDelegate->PutLocal(KEY_1, VALUE_1);
     g_nbObserverDelegate->Put(KEY_1, VALUE_1);
-    DBStatus status =
-        g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_TRUE(status == OK);
     status = g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_NATIVE, &observerSync);
     EXPECT_TRUE(status == OK);
@@ -599,8 +594,7 @@ HWTEST_F(DistributeddbNbObserverTest, UnRegister004, TestSize.Level1)
     KvStoreObserverImpl observerSync;
     g_nbObserverDelegate->PutLocal(KEY_1, VALUE_1);
     g_nbObserverDelegate->Put(KEY_1, VALUE_1);
-    DBStatus status =
-        g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
     status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_NATIVE, &observerSync);
     EXPECT_EQ(status, OK);
@@ -649,8 +643,7 @@ HWTEST_F(DistributeddbNbObserverTest, UnRegister005, TestSize.Level1)
     KvStoreObserverImpl observerSync;
     g_nbObserverDelegate->PutLocal(KEY_1, VALUE_1);
     g_nbObserverDelegate->Put(KEY_1, VALUE_1);
-    DBStatus status =
-        g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
     status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_NATIVE, &observerSync);
     EXPECT_EQ(status, OK);
@@ -696,15 +689,14 @@ HWTEST_F(DistributeddbNbObserverTest, ParamCheck001, TestSize.Level1)
 {
     KvStoreObserverImpl observer1, observer2, observer3, observer4, observer;
 
-    DBStatus status =
-        g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_LOCAL_ONLY, &observer1);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_LOCAL_ONLY, &observer1);
     EXPECT_EQ(status, OK);
     status = g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_NATIVE, &observer2);
     EXPECT_EQ(status, OK);
     status = g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_FOREIGN, &observer3);
     EXPECT_EQ(status, OK);
-    status = g_nbObserverDelegate->RegisterObserver(KEY_1,
-        OBSERVER_CHANGES_FOREIGN | OBSERVER_CHANGES_NATIVE, &observer4);
+    status =
+        g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_FOREIGN | OBSERVER_CHANGES_NATIVE, &observer4);
     EXPECT_EQ(status, OK);
     /**
      * @tc.steps: step1. Register observer with the mode is not in (1, 2, 3, 4).
@@ -747,8 +739,7 @@ HWTEST_F(DistributeddbNbObserverTest, ParamCheck002, TestSize.Level1)
      * @tc.steps: step1. Register local observer with the key = eKey1 size of which is 1024.
      * @tc.expected: step1. Register success.
      */
-    DBStatus status =
-        g_nbObserverDelegate->RegisterObserver(eKey1, OBSERVER_CHANGES_LOCAL_ONLY, &observer1);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(eKey1, OBSERVER_CHANGES_LOCAL_ONLY, &observer1);
     EXPECT_EQ(status, OK);
     /**
      * @tc.steps: step2. Register local observer with the key = eKey2 size of which is 1025.
@@ -790,7 +781,7 @@ HWTEST_F(DistributeddbNbObserverTest, ParamCheck002, TestSize.Level1)
     g_nbObserverDelegate->UnRegisterObserver(&observer6);
 }
 
-void CheckPressureActionInNative(KvStoreObserverImpl &observerLocal, KvStoreObserverImpl &observerSync)
+void CheckPressureActionInNative(KvStoreObserverImpl& observerLocal, KvStoreObserverImpl& observerSync)
 {
     /**
      * @tc.steps: step3. put one entries (KEY_1, VALUE_1) to local db.
@@ -859,15 +850,14 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure001, TestSize.Level1)
      * @tc.steps: step1. Register local observer with the key = KEY_A_1 which do not exist in db.
      * @tc.expected: step1. Register success.
      */
-    DBStatus status =
-        g_nbObserverDelegate->RegisterObserver(KEY_A_1, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_A_1, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
     /**
      * @tc.steps: step2. Register sync observer with the key = KEY_EMPTY.
      * @tc.expected: step2. Register success.
      */
-    status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+    status = g_nbObserverDelegate->RegisterObserver(
+        KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
     EXPECT_EQ(status, OK);
 
     CheckPressureActionInNative(observerLocal, observerSync);
@@ -904,7 +894,7 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure001, TestSize.Level1)
     EXPECT_EQ(status, OK);
 }
 
-void CheckPressureActionInLocal(KvStoreObserverImpl &observerLocal, KvStoreObserverImpl &observerSync)
+void CheckPressureActionInLocal(KvStoreObserverImpl& observerLocal, KvStoreObserverImpl& observerSync)
 {
     /**
      * @tc.steps: step3. put one entries (KEY_1, VALUE_1) to local db.
@@ -969,8 +959,7 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure002, TestSize.Level1)
      * @tc.steps: step1. Register local observer with the key = KEY_EMPTY.
      * @tc.expected: step1. Register success.
      */
-    DBStatus status =
-        g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
     /**
      * @tc.steps: step2. Register sync observer with the key = KEY_A_1 which do not exist in db.
@@ -1054,7 +1043,7 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure004, TestSize.Level1)
     EXPECT_EQ(status, INVALID_ARGS);
 }
 
-void CheckPressureActionAfterUnregister(KvStoreObserverImpl &observerLocal, KvStoreObserverImpl &observerSync)
+void CheckPressureActionAfterUnregister(KvStoreObserverImpl& observerLocal, KvStoreObserverImpl& observerSync)
 {
     /**
      * @tc.steps: step4. Crud to local and sync db.
@@ -1109,11 +1098,10 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure005, TestSize.Level1)
     KvStoreObserverImpl observerLocal;
     KvStoreObserverImpl observerSync;
 
-    DBStatus status =
-        g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
-    status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+    status = g_nbObserverDelegate->RegisterObserver(
+        KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
     EXPECT_EQ(status, OK);
 
     /**
@@ -1177,8 +1165,8 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure006, TestSize.Level1)
     for (unsigned int opCnt = NB_OPERATION_CNT_START; opCnt < NB_OPERATION_CNT_END; ++opCnt) {
         status = g_nbObserverDelegate->RegisterObserver(KEY_1, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
         EXPECT_EQ(status, OK);
-        status = g_nbObserverDelegate->RegisterObserver(KEY_1,
-            OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+        status = g_nbObserverDelegate->RegisterObserver(
+            KEY_1, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
         EXPECT_EQ(status, OK);
 
         status = g_nbObserverDelegate->UnRegisterObserver(&observerLocal);
@@ -1193,7 +1181,7 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure006, TestSize.Level1)
     EXPECT_EQ(status, OK);
 }
 
-void CheckPressureForRepeatAction(KvStoreObserverImpl &observerLocal, KvStoreObserverImpl &observerSync)
+void CheckPressureForRepeatAction(KvStoreObserverImpl& observerLocal, KvStoreObserverImpl& observerSync)
 {
     /**
      * @tc.steps: step2. crud KEY_1 of local and sync db.
@@ -1261,8 +1249,8 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure007, TestSize.Level1)
         } else {
             EXPECT_EQ(status, ALREADY_SET);
         }
-        status = g_nbObserverDelegate->RegisterObserver(KEY_1,
-            OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+        status = g_nbObserverDelegate->RegisterObserver(
+            KEY_1, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
         if (opCnt == NB_OPERATION_CNT_START) {
             EXPECT_EQ(status, OK);
         } else {
@@ -1278,8 +1266,8 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure007, TestSize.Level1)
     EXPECT_EQ(status, OK);
 }
 
-void CheckPressureForLocalRepeat(KvStoreObserverImpl &observerLocal, KvStoreObserverImpl &observerSync,
-    vector< vector<DistributedDB::Entry> > &entries)
+void CheckPressureForLocalRepeat(KvStoreObserverImpl& observerLocal, KvStoreObserverImpl& observerSync,
+    vector<vector<DistributedDB::Entry>>& entries)
 {
     /**
      * @tc.steps: step2. Crud on local db.
@@ -1350,7 +1338,7 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure008, TestSize.Level1)
         }
     }
 
-    vector< vector<DistributedDB::Entry> > entries(6); // 6 element
+    vector<vector<DistributedDB::Entry>> entries(6); // 6 element
     CheckPressureForLocalRepeat(observerLocal, observerSync, entries);
 
     status = g_nbObserverDelegate->Put(KEY_1, VALUE_2);
@@ -1373,8 +1361,8 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure008, TestSize.Level1)
     EXPECT_EQ(status, OK);
 }
 
-void CheckPressureForNativeRepeat(KvStoreObserverImpl &observerLocal, KvStoreObserverImpl &observerSync,
-    vector< vector<DistributedDB::Entry> > &entries)
+void CheckPressureForNativeRepeat(KvStoreObserverImpl& observerLocal, KvStoreObserverImpl& observerSync,
+    vector<vector<DistributedDB::Entry>>& entries)
 {
     /**
      * @tc.steps: step2. Crud on local db.
@@ -1430,8 +1418,8 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure009, TestSize.Level1)
      * @tc.expected: step1. Register observerSync success first time and failed later.
      */
     for (unsigned int opCnt = NB_OPERATION_CNT_START; opCnt < NB_OPERATION_CNT_END; ++opCnt) {
-        status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-            OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+        status = g_nbObserverDelegate->RegisterObserver(
+            KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
         if (opCnt == NB_OPERATION_CNT_START) {
             EXPECT_EQ(status, OK);
         } else {
@@ -1439,7 +1427,7 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure009, TestSize.Level1)
         }
     }
 
-    vector< vector<DistributedDB::Entry> > entries(6); // 6 element
+    vector<vector<DistributedDB::Entry>> entries(6); // 6 element
     CheckPressureForNativeRepeat(observerLocal, observerSync, entries);
 
     status = g_nbObserverDelegate->Put(KEY_1, VALUE_2);
@@ -1477,11 +1465,10 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure012, TestSize.Level1)
     KvStoreObserverImpl observerLocal;
     KvStoreObserverImpl observerSync;
 
-    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
-    status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+    status = g_nbObserverDelegate->RegisterObserver(
+        KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
     EXPECT_EQ(status, OK);
 
     /**
@@ -1520,11 +1507,10 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure013, TestSize.Level1)
     KvStoreObserverImpl observerLocal;
     KvStoreObserverImpl observerSync;
 
-    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
-    status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+    status = g_nbObserverDelegate->RegisterObserver(
+        KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
     EXPECT_EQ(status, OK);
 
     /**
@@ -1564,11 +1550,10 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure014, TestSize.Level1)
     KvStoreObserverImpl observerSync;
     g_nbObserverDelegate->PutLocal(KEY_1, VALUE_1);
     g_nbObserverDelegate->Put(KEY_1, VALUE_1);
-    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
-    status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+    status = g_nbObserverDelegate->RegisterObserver(
+        KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
     EXPECT_EQ(status, OK);
 
     /**
@@ -1606,8 +1591,8 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure014, TestSize.Level1)
     EXPECT_EQ(status, OK);
 }
 
-void CheckPressureAfterClose(KvStoreObserverImpl &observerLocal, KvStoreObserverImpl &observerSync,
-    vector< vector<DistributedDB::Entry> > &entries)
+void CheckPressureAfterClose(KvStoreObserverImpl& observerLocal, KvStoreObserverImpl& observerSync,
+    vector<vector<DistributedDB::Entry>>& entries)
 {
     /**
      * @tc.steps: step3. Crud on local and sync db and check corresponding observerLocal or observerSync.
@@ -1665,8 +1650,8 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure015, TestSize.Level1)
     KvStoreObserverImpl observerLocal, observerSync;
     DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
-    status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+    status = g_nbObserverDelegate->RegisterObserver(
+        KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
     EXPECT_EQ(status, OK);
 
     /**
@@ -1685,11 +1670,10 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure015, TestSize.Level1)
     if (!option.isMemoryDb) {
         option.createIfNecessary = IS_NOT_NEED_CREATE;
     }
-    g_nbObserverDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager,
-        g_dbParameter1, option);
+    g_nbObserverDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager, g_dbParameter1, option);
     ASSERT_TRUE(g_nbObserverManager != nullptr && g_nbObserverDelegate != nullptr);
 
-    vector< vector<DistributedDB::Entry> > entries(6); // 6 element
+    vector<vector<DistributedDB::Entry>> entries(6); // 6 element
     CheckPressureAfterClose(observerLocal, observerSync, entries);
 
     vector<DistributedDB::Entry> insertLocalEntries;
@@ -1698,8 +1682,8 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure015, TestSize.Level1)
     EXPECT_TRUE(VerifyObserverResult(observerSync, CHANGED_ZERO_TIME, INSERT_LIST, insertNativeEntries));
 }
 
-void CheckPressureAfterReopen(KvStoreObserverImpl &observerLocal, KvStoreObserverImpl &observerSync,
-    vector< vector<DistributedDB::Entry> > &entries)
+void CheckPressureAfterReopen(KvStoreObserverImpl& observerLocal, KvStoreObserverImpl& observerSync,
+    vector<vector<DistributedDB::Entry>>& entries)
 {
     /**
      * @tc.steps: step5. Crud on local and sync db and check corresponding observer.
@@ -1759,11 +1743,10 @@ void CheckPressureAfterReopen(KvStoreObserverImpl &observerLocal, KvStoreObserve
 HWTEST_F(DistributeddbNbObserverTest, Pressure016, TestSize.Level2)
 {
     KvStoreObserverImpl observerSync, observerLocal;
-    DBStatus status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+    DBStatus status = g_nbObserverDelegate->RegisterObserver(
+        KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
     EXPECT_EQ(status, OK);
-    status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
     /**
      * @tc.steps: step1. close db.
@@ -1778,27 +1761,26 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure016, TestSize.Level2)
      * @tc.expected: step2. opened success.
      */
     if (g_option.isMemoryDb) {
-        g_nbObserverDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager,
-            g_dbParameter1, g_option);
+        g_nbObserverDelegate =
+            DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager, g_dbParameter1, g_option);
     } else {
         Option option = g_option;
         option.createIfNecessary = IS_NOT_NEED_CREATE;
-        g_nbObserverDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager,
-            g_dbParameter1, option);
+        g_nbObserverDelegate =
+            DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager, g_dbParameter1, option);
     }
     ASSERT_TRUE(g_nbObserverManager != nullptr && g_nbObserverDelegate != nullptr);
-    vector< vector<DistributedDB::Entry> > entries(6); // 6 element
+    vector<vector<DistributedDB::Entry>> entries(6); // 6 element
     CheckPressureAfterClose(observerLocal, observerSync, entries);
 
     /**
      * @tc.steps: step3. register observerLocal and observerSync on key = KEY_EMPTY again.
      * @tc.expected: step3. register success.
      */
-    status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
-    status = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+    status = g_nbObserverDelegate->RegisterObserver(
+        KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
     EXPECT_EQ(status, OK);
 
     CheckPressureAfterReopen(observerLocal, observerSync, entries);
@@ -1828,11 +1810,11 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure016, TestSize.Level2)
 HWTEST_F(DistributeddbNbObserverTest, Pressure017, TestSize.Level2)
 {
     KvStoreObserverImpl observerSync, observerLocal;
-    DBStatus registerStatus = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus registerStatus =
+        g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(registerStatus, OK);
-    registerStatus = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+    registerStatus = g_nbObserverDelegate->RegisterObserver(
+        KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
     EXPECT_EQ(registerStatus, OK);
 
     /**
@@ -1854,13 +1836,13 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure017, TestSize.Level2)
     EXPECT_TRUE(VerifyObserverResult(observerSync, CHANGED_ZERO_TIME, DELETE_LIST, deleteNativeEntries));
 
     if (g_option.isMemoryDb) {
-        g_nbObserverDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager,
-            g_dbParameter1, g_option);
+        g_nbObserverDelegate =
+            DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager, g_dbParameter1, g_option);
     } else {
         Option option = g_option;
         option.createIfNecessary = IS_NOT_NEED_CREATE;
-        g_nbObserverDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager,
-            g_dbParameter1, option);
+        g_nbObserverDelegate =
+            DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager, g_dbParameter1, option);
     }
     ASSERT_TRUE(g_nbObserverManager != nullptr && g_nbObserverDelegate != nullptr);
 }
@@ -1876,11 +1858,11 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure018, TestSize.Level2)
 {
     KvStoreObserverImpl observerLocal;
     KvStoreObserverImpl observerSync;
-    DBStatus statusLocal = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus statusLocal =
+        g_nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(statusLocal, OK);
-    DBStatus statusSync = g_nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+    DBStatus statusSync = g_nbObserverDelegate->RegisterObserver(
+        KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
     EXPECT_EQ(statusSync, OK);
 
     /**
@@ -1906,13 +1888,13 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure018, TestSize.Level2)
     EXPECT_TRUE(VerifyObserverResult(observerSync, CHANGED_ZERO_TIME, DELETE_LIST, deleteNativeEntries));
 
     RemoveDir(DIRECTOR);
-    g_nbObserverDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager,
-        g_dbParameter1, g_option);
+    g_nbObserverDelegate =
+        DistributedDBNbTestTools::GetNbDelegateSuccess(g_nbObserverManager, g_dbParameter1, g_option);
     ASSERT_TRUE(g_nbObserverManager != nullptr && g_nbObserverDelegate != nullptr);
 }
 
-void CheckPressureAcrossDatabase(vector<KvStoreNbDelegate *> &nbDelegateVec, KvStoreObserverImpl *observerLocals,
-    KvStoreObserverImpl *observerSyncs, vector< vector<DistributedDB::Entry> > &entries, unsigned int &opCnt)
+void CheckPressureAcrossDatabase(vector<KvStoreNbDelegate*>& nbDelegateVec, KvStoreObserverImpl* observerLocals,
+    KvStoreObserverImpl* observerSyncs, vector<vector<DistributedDB::Entry>>& entries, unsigned int& opCnt)
 {
     DBStatus status = nbDelegateVec[opCnt]->PutLocal(KEY_1, VALUE_1);
     EXPECT_EQ(status, OK);
@@ -1970,11 +1952,11 @@ void CheckPressureAcrossDatabase(vector<KvStoreNbDelegate *> &nbDelegateVec, KvS
  */
 HWTEST_F(DistributeddbNbObserverTest, Pressure019, TestSize.Level2)
 {
-    KvStoreDelegateManager *nbObserverManager = nullptr;
+    KvStoreDelegateManager* nbObserverManager = nullptr;
     vector<string> storeIds = { STORE_ID_2, STORE_ID_3 };
-    vector<KvStoreNbDelegate *> nbDelegateVec;
-    DBStatus status = DistributedDBNbTestTools::GetNbDelegateStoresSuccess(nbObserverManager,
-        nbDelegateVec, storeIds, APP_ID_2, USER_ID_2, g_option);
+    vector<KvStoreNbDelegate*> nbDelegateVec;
+    DBStatus status = DistributedDBNbTestTools::GetNbDelegateStoresSuccess(
+        nbObserverManager, nbDelegateVec, storeIds, APP_ID_2, USER_ID_2, g_option);
     EXPECT_EQ(status, OK);
     MST_LOG("nbDelegateVec.size() = %zu", nbDelegateVec.size());
 
@@ -1988,8 +1970,8 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure019, TestSize.Level2)
         MST_LOG("opCnt = %d", opCnt);
         status = nbDelegateVec[opCnt]->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocals[opCnt]);
         EXPECT_EQ(status, OK);
-        status = nbDelegateVec[opCnt]->RegisterObserver(KEY_EMPTY,
-            OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSyncs[opCnt]);
+        status = nbDelegateVec[opCnt]->RegisterObserver(
+            KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSyncs[opCnt]);
         EXPECT_EQ(status, OK);
     }
 
@@ -1997,7 +1979,7 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure019, TestSize.Level2)
      * @tc.steps: step2. crud on each db of corresponding observer on different stores.
      * @tc.expected: step2. each observer is triggered successfully.
      */
-    vector< vector<DistributedDB::Entry> > entries(6); // 6 element
+    vector<vector<DistributedDB::Entry>> entries(6); // 6 element
     for (unsigned int opCnt = 0; opCnt < static_cast<unsigned int>(nbDelegateVec.size()); ++opCnt) {
         CheckPressureAcrossDatabase(nbDelegateVec, observerLocals, observerSyncs, entries, opCnt);
     }
@@ -2017,11 +1999,11 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure019, TestSize.Level2)
     nbObserverManager = nullptr;
 }
 
-void CheckPressureLongCompare(vector<Entry> &entriesBatch, ConcurParam *threadParam, Entry &entryCurrent)
+void CheckPressureLongCompare(vector<Entry>& entriesBatch, ConcurParam* threadParam, Entry& entryCurrent)
 {
     bool isExist = false;
     if (threadParam->tag_ == ReadOrWriteTag::WRITE) {
-        for (auto &entry : entriesBatch) {
+        for (auto& entry : entriesBatch) {
             if (CompareVector(entry.key, entryCurrent.key)) {
                 isExist = true;
             }
@@ -2038,13 +2020,13 @@ void CheckPressureLongCompare(vector<Entry> &entriesBatch, ConcurParam *threadPa
     }
 }
 
-void CheckPressureLongConcurrency(vector<Entry> &entriesBatch)
+void CheckPressureLongConcurrency(vector<Entry>& entriesBatch)
 {
     std::random_device randDevAnyKeyNo, randDevTag;
     std::mt19937 genRandAnyKeyNo(randDevAnyKeyNo()), genRandTag(randDevTag());
     std::uniform_int_distribution<unsigned int> disRandAnyKeyNo(ANY_RECORDS_NUM_START, ANY_RECORDS_NUM_END);
-    std::uniform_int_distribution<int> disRandTag(static_cast<int>(ReadOrWriteTag::READ),
-        static_cast<int>(ReadOrWriteTag::REGISTER));
+    std::uniform_int_distribution<int> disRandTag(
+        static_cast<int>(ReadOrWriteTag::READ), static_cast<int>(ReadOrWriteTag::REGISTER));
     unsigned int randKeyNo;
     unsigned int threadCurId = 0;
     int randFlag;
@@ -2071,14 +2053,14 @@ void CheckPressureLongConcurrency(vector<Entry> &entriesBatch)
 
         threadParam->entryPtr_->key = entryCurrent.key;
         threadParam->entryPtr_->value = entryCurrent.value;
-        std::thread thread = std::thread(ConcurOperThread, reinterpret_cast<ConcurParam *>(threadParam));
+        std::thread thread = std::thread(ConcurOperThread, reinterpret_cast<ConcurParam*>(threadParam));
         thread.join();
 
         std::this_thread::sleep_for(std::chrono::duration<float, std::milli>(LONG_TIME_INTERVAL_MILLSECONDS));
         end = std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::steady_clock::now());
         dur = std::chrono::duration_cast<chrono::microseconds>(end - start);
-        operInterval = static_cast<double>(dur.count()) * chrono::microseconds::period::num
-            / chrono::microseconds::period::den;
+        operInterval =
+            static_cast<double>(dur.count()) * chrono::microseconds::period::num / chrono::microseconds::period::den;
         delete threadParam->entryPtr_;
         threadParam->entryPtr_ = nullptr;
         delete threadParam;
@@ -2131,8 +2113,8 @@ HWTEST_F(DistributeddbNbObserverTest, Pressure021, TestSize.Level3)
  */
 HWTEST_F(DistributeddbNbObserverTest, RekeyNbDb001, TestSize.Level2)
 {
-    KvStoreNbDelegate *nbObserverDelegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* nbObserverDelegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option;
 
     nbObserverDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
@@ -2144,11 +2126,10 @@ HWTEST_F(DistributeddbNbObserverTest, RekeyNbDb001, TestSize.Level2)
      */
     KvStoreObserverImpl observerLocal;
     KvStoreObserverImpl observerSync;
-    DBStatus status = nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
+    DBStatus status = nbObserverDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observerLocal);
     EXPECT_EQ(status, OK);
-    status = nbObserverDelegate->RegisterObserver(KEY_EMPTY,
-        OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
+    status = nbObserverDelegate->RegisterObserver(
+        KEY_EMPTY, OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN, &observerSync);
     EXPECT_EQ(status, OK);
 
     /**
@@ -2219,4 +2200,4 @@ HWTEST_F(DistributeddbNbObserverTest, RekeyNbDb002, TestSize.Level1)
      */
     EXPECT_TRUE(g_nbObserverDelegate->Rekey(g_passwd1) == BUSY);
 }
-}
+} // namespace DistributeddbNbObserver

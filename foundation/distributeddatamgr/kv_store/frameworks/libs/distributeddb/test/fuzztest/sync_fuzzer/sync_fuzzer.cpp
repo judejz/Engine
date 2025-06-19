@@ -30,11 +30,10 @@ using namespace DistributedDB;
 using namespace DistributedDBTest;
 
 /* Keep C++ file names the same as the class name. */
-class SyncFuzzer {
-};
+class SyncFuzzer {};
 
 VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-KvVirtualDevice *g_deviceB = nullptr;
+KvVirtualDevice* g_deviceB = nullptr;
 KvStoreDelegateManager g_mgr("APP_ID", "USER_ID");
 KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
 const std::string DEVICE_B = "deviceB";
@@ -57,18 +56,17 @@ void FinalizeEnv()
 
 void SetUpTestcase()
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
-    g_mgr.GetKvStore("distributed_nb_delegate_test", option,
-        [] (DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
-            if (status == DBStatus::OK) {
-                g_kvDelegatePtr = kvNbDelegate;
-            }
-        });
+    KvStoreNbDelegate::Option option = { true, false, false };
+    g_mgr.GetKvStore("distributed_nb_delegate_test", option, [](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
+        if (status == DBStatus::OK) {
+            g_kvDelegatePtr = kvNbDelegate;
+        }
+    });
     g_deviceB = new (std::nothrow) KvVirtualDevice(DEVICE_B);
     if (g_deviceB == nullptr) {
         return;
     }
-    VirtualSingleVerSyncDBInterface *syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     if (syncInterfaceB == nullptr) {
         return;
     }
@@ -136,14 +134,12 @@ void NormalSyncPull(const uint8_t* data, size_t size, bool isWithQuery = false)
     std::vector<Entry> tmp = CreateEntries(data, size, keys);
     g_kvDelegatePtr->PutBatch(tmp);
     int i = 0;
-    for (auto &item : tmp) {
+    for (auto& item : tmp) {
         g_deviceB->PutData(item.key, item.value, i++, 0);
     }
     int pushfinishedFlag = 0;
     g_kvDelegatePtr->SetRemotePushFinishedNotify(
-        [&pushfinishedFlag](const RemotePushNotifyInfo &info) {
-            pushfinishedFlag = 1;
-    });
+        [&pushfinishedFlag](const RemotePushNotifyInfo& info) { pushfinishedFlag = 1; });
 
     std::vector<std::string> devices;
     devices.push_back(g_deviceB->GetDeviceId());
@@ -242,14 +238,14 @@ void PragmaOperation(const uint8_t* data, size_t size)
     int len = std::min(size, size_t(100));
     std::string tmpStr(data, data + len);
     param1.deviceID = tmpStr;
-    PragmaData input = static_cast<void *>(&param1);
+    PragmaData input = static_cast<void*>(&param1);
     g_kvDelegatePtr->Pragma(GET_IDENTIFIER_OF_DEVICE, input);
 
     PragmaEntryDeviceIdentifier param2;
     len = std::min(size, size_t(10)); // use min 10
     param2.key.assign(data, data + len);
     param2.origDevice = false;
-    input = static_cast<void *>(&param2);
+    input = static_cast<void*>(&param2);
     g_kvDelegatePtr->Pragma(GET_DEVICE_IDENTIFIER_OF_ENTRY, input);
 
     int size2;
@@ -258,7 +254,7 @@ void PragmaOperation(const uint8_t* data, size_t size)
 
     int limit = 1; // init 1
     if (size > sizeof(int)) {
-        auto *r = reinterpret_cast<const int *>(data);
+        auto* r = reinterpret_cast<const int*>(data);
         limit = *r;
     }
     input = static_cast<PragmaData>(&limit);
@@ -288,7 +284,7 @@ void FuzzSync(const uint8_t* data, size_t size)
     FinalizeEnv();
     DistributedDBToolsTest::RemoveTestDbFiles(config.dataDir);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -296,4 +292,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::FuzzSync(data, size);
     return 0;
 }
-

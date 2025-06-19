@@ -46,7 +46,7 @@ void JsBackendAssetManager::GetFileInfo(const std::string& fileUri, std::string&
         fileName = fileUri.substr(slashPos + 1);
         filePath = fileUri.substr(0, slashPos + 1);
     }
- 
+
     if (Framework::StartWith(filePath, SLASHSTR)) {
         filePath = filePath.substr(1);
     }

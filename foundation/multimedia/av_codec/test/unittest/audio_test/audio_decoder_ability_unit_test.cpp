@@ -53,81 +53,57 @@ const int FLAC_TESTCASES_NUMS = 8;
 const int OGG_TESTCASES_NUMS = 11;
 const int AAC_TESTCASES_NUMS = 6;
 
-const string INPUT_MP3_FILE_SOURCE_PATH[][5] = {{"MP3_11k_2c_20kb.dat", "11025", "2", "32000", "16"},
-                                                {"MP3_16k_2c_32kb.dat", "16000", "2", "32000", "16"},
-                                                {"MP3_16k_2c_40kb.dat", "16000", "2", "40000", "16"},
-                                                {"MP3_22k_1c_32kb.dat", "22050", "1", "32000", "16"},
-                                                {"MP3_24k_2c_80kb.dat", "24000", "2", "80000", "16"},
-                                                {"MP3_44k_1c_128kb.dat", "44100", "1", "128000", "16"},
-                                                {"MP3_44k_2c_128kb.dat", "44100", "2", "128000", "16"},
-                                                {"MP3_44k_2c_160kb.dat", "44100", "2", "160000", "16"},
-                                                {"MP3_44k_2c_320kb.dat", "44100", "2", "320000", "16"},
-                                                {"MP3_48k_1c_128kb.dat", "48000", "1", "128000", "16"},
-                                                {"MP3_48k_1c_320kb.dat", "48000", "1", "320000", "16"},
-                                                {"MP3_48k_2c_320kb.dat", "48000", "2", "320000", "16"},
-                                                {"MP3_8k_1c_8kb.dat", "8000", "1", "32000", "16"},
-                                                {"MP3_8k_2c_16kb.dat", "16000", "2", "32000", "16"},
-                                                {"MP3_8k_2c_18kb.dat", "16000", "2", "32000", "16"}};
+const string INPUT_MP3_FILE_SOURCE_PATH[][5] = { { "MP3_11k_2c_20kb.dat", "11025", "2", "32000", "16" },
+    { "MP3_16k_2c_32kb.dat", "16000", "2", "32000", "16" }, { "MP3_16k_2c_40kb.dat", "16000", "2", "40000", "16" },
+    { "MP3_22k_1c_32kb.dat", "22050", "1", "32000", "16" }, { "MP3_24k_2c_80kb.dat", "24000", "2", "80000", "16" },
+    { "MP3_44k_1c_128kb.dat", "44100", "1", "128000", "16" }, { "MP3_44k_2c_128kb.dat", "44100", "2", "128000", "16" },
+    { "MP3_44k_2c_160kb.dat", "44100", "2", "160000", "16" }, { "MP3_44k_2c_320kb.dat", "44100", "2", "320000", "16" },
+    { "MP3_48k_1c_128kb.dat", "48000", "1", "128000", "16" }, { "MP3_48k_1c_320kb.dat", "48000", "1", "320000", "16" },
+    { "MP3_48k_2c_320kb.dat", "48000", "2", "320000", "16" }, { "MP3_8k_1c_8kb.dat", "8000", "1", "32000", "16" },
+    { "MP3_8k_2c_16kb.dat", "16000", "2", "32000", "16" }, { "MP3_8k_2c_18kb.dat", "16000", "2", "32000", "16" } };
 
-const string INPUT_FLAC_FILE_SOURCE_PATH[][5] = {{"FLAC_6k_1c_xxkb.dat", "8000", "1", "320000", "16"},
-                                                 {"FLAC_6k_2c_xxkb.dat", "8000", "2", "320000", "16"},
-                                                 {"FLAC_6k_3c_xxkb.dat", "8000", "3", "320000", "16"},
-                                                 {"FLAC_6k_4c_xxkb.dat", "8000", "4", "320000", "16"},
-                                                 {"FLAC_6k_5c_xxkb.dat", "8000", "5", "320000", "16"},
-                                                 {"FLAC_6k_6c_xxkb.dat", "8000", "6", "320000", "16"},
-                                                 {"FLAC_6k_7c_xxkb.dat", "8000", "7", "320000", "16"},
-                                                 {"FLAC_6k_8c_xxkb.dat", "8000", "8", "320000", "16"}};
+const string INPUT_FLAC_FILE_SOURCE_PATH[][5] = { { "FLAC_6k_1c_xxkb.dat", "8000", "1", "320000", "16" },
+    { "FLAC_6k_2c_xxkb.dat", "8000", "2", "320000", "16" }, { "FLAC_6k_3c_xxkb.dat", "8000", "3", "320000", "16" },
+    { "FLAC_6k_4c_xxkb.dat", "8000", "4", "320000", "16" }, { "FLAC_6k_5c_xxkb.dat", "8000", "5", "320000", "16" },
+    { "FLAC_6k_6c_xxkb.dat", "8000", "6", "320000", "16" }, { "FLAC_6k_7c_xxkb.dat", "8000", "7", "320000", "16" },
+    { "FLAC_6k_8c_xxkb.dat", "8000", "8", "320000", "16" } };
 
-const string INPUT_OGG_FILE_SOURCE_PATH[][5] = {{"OGG_192k_1c_100pkb.dat", "176400", "1", "320000", "16"},
-                                                {"OGG_192k_1c_xxkb.dat", "176400", "1", "320000", "16"},
-                                                {"OGG_192k_2c_xxkb.dat", "176400", "2", "320000", "16"},
-                                                {"OGG_192k_3c_xxkb.dat", "192000", "3", "320000", "16"},
-                                                {"OGG_192k_4c_xxkb.dat", "192000", "4", "320000", "16"},
-                                                {"OGG_192k_5c_xxkb.dat", "192000", "5", "320000", "16"},
-                                                {"OGG_192k_6c_xxkb.dat", "192000", "6", "320000", "16"},
-                                                {"OGG_192k_7c_xxkb.dat", "192000", "7", "320000", "16"},
-                                                {"OGG_192k_8c_xxkb.dat", "192000", "8", "320000", "16"},
-                                                {"OGG_8k_1c_0pkb.dat", "8000", "1", "32000", "16"},
-                                                {"OGG_8k_1c_100pkb.dat", "8000", "1", "32000", "16"}};
+const string INPUT_OGG_FILE_SOURCE_PATH[][5] = { { "OGG_192k_1c_100pkb.dat", "176400", "1", "320000", "16" },
+    { "OGG_192k_1c_xxkb.dat", "176400", "1", "320000", "16" },
+    { "OGG_192k_2c_xxkb.dat", "176400", "2", "320000", "16" },
+    { "OGG_192k_3c_xxkb.dat", "192000", "3", "320000", "16" },
+    { "OGG_192k_4c_xxkb.dat", "192000", "4", "320000", "16" },
+    { "OGG_192k_5c_xxkb.dat", "192000", "5", "320000", "16" },
+    { "OGG_192k_6c_xxkb.dat", "192000", "6", "320000", "16" },
+    { "OGG_192k_7c_xxkb.dat", "192000", "7", "320000", "16" },
+    { "OGG_192k_8c_xxkb.dat", "192000", "8", "320000", "16" }, { "OGG_8k_1c_0pkb.dat", "8000", "1", "32000", "16" },
+    { "OGG_8k_1c_100pkb.dat", "8000", "1", "32000", "16" } };
 
-const string INPUT_OGG_FILE_WITH_HEADER[][5] = {{"OGG_44k_2c_with_header.dat", "44100", "2", "128000", "16"}};
+const string INPUT_OGG_FILE_WITH_HEADER[][5] = { { "OGG_44k_2c_with_header.dat", "44100", "2", "128000", "16" } };
 
-const string INPUT_AAC_FILE_SOURCE_PATH[][5] = {{"AAC_44k_1c_xxkb.dat", "44100", "1", "32000", "16"},
-                                                {"AAC_44k_2c_xxkb.dat", "44100", "2", "320000", "16"},
-                                                {"AAC_44k_6c_xxkb.dat", "44100", "6", "320000", "16"},
-                                                {"AAC_48k_1c_xxkb.dat", "48000", "1", "320000", "16"},
-                                                {"AAC_48k_2c_xxkb.dat", "48000", "2", "320000", "16"},
-                                                {"AAC_48k_6c_xxkb.dat", "48000", "6", "192000", "16"}};
+const string INPUT_AAC_FILE_SOURCE_PATH[][5] = { { "AAC_44k_1c_xxkb.dat", "44100", "1", "32000", "16" },
+    { "AAC_44k_2c_xxkb.dat", "44100", "2", "320000", "16" }, { "AAC_44k_6c_xxkb.dat", "44100", "6", "320000", "16" },
+    { "AAC_48k_1c_xxkb.dat", "48000", "1", "320000", "16" }, { "AAC_48k_2c_xxkb.dat", "48000", "2", "320000", "16" },
+    { "AAC_48k_6c_xxkb.dat", "48000", "6", "192000", "16" } };
 
-std::vector<std::vector<string>>  INPUT_AMRWB_FILE_SOURCE_PATH = {{"voice_amrwb_6600.dat", "16000", "1"},
-                                                                  {"voice_amrwb_8850.dat", "16000", "1"},
-                                                                  {"voice_amrwb_12650.dat", "16000", "1"},
-                                                                  {"voice_amrwb_14250.dat", "16000", "1"},
-                                                                  {"voice_amrwb_15850.dat", "16000", "1"},
-                                                                  {"voice_amrwb_18250.dat", "16000", "1"},
-                                                                  {"voice_amrwb_19850.dat", "16000", "1"},
-                                                                  {"voice_amrwb_23050.dat", "16000", "1"},
-                                                                  {"voice_amrwb_23850.dat", "16000", "1"}};
+std::vector<std::vector<string>> INPUT_AMRWB_FILE_SOURCE_PATH = { { "voice_amrwb_6600.dat", "16000", "1" },
+    { "voice_amrwb_8850.dat", "16000", "1" }, { "voice_amrwb_12650.dat", "16000", "1" },
+    { "voice_amrwb_14250.dat", "16000", "1" }, { "voice_amrwb_15850.dat", "16000", "1" },
+    { "voice_amrwb_18250.dat", "16000", "1" }, { "voice_amrwb_19850.dat", "16000", "1" },
+    { "voice_amrwb_23050.dat", "16000", "1" }, { "voice_amrwb_23850.dat", "16000", "1" } };
 
-std::vector<std::vector<string>>  INPUT_AMRNB_FILE_SOURCE_PATH = {{"voice_amrnb_4750.dat", "8000", "1"},
-                                                                  {"voice_amrnb_5150.dat", "8000", "1"},
-                                                                  {"voice_amrnb_5900.dat", "8000", "1"},
-                                                                  {"voice_amrnb_6700.dat", "8000", "1"},
-                                                                  {"voice_amrnb_7400.dat", "8000", "1"},
-                                                                  {"voice_amrnb_7950.dat", "8000", "1"},
-                                                                  {"voice_amrnb_10200.dat", "8000", "1"},
-                                                                  {"voice_amrnb_12200.dat", "8000", "1"}};
-                                                                
-std::vector<std::vector<string>>  INPUT_OPUS_FILE_SOURCE_PATH = {{"voice_opus.dat", "8000", "1"},
-                                                                 {"voice_opus.dat", "12000", "1"},
-                                                                 {"voice_opus.dat", "16000", "1"},
-                                                                 {"voice_opus.dat", "24000", "1"},
-                                                                 {"voice_opus.dat", "48000", "1"},
-                                                                 {"voice_opus.dat", "8000", "2"},
-                                                                 {"voice_opus.dat", "16000", "2"},
-                                                                 {"voice_opus.dat", "48000", "2"}};
+std::vector<std::vector<string>> INPUT_AMRNB_FILE_SOURCE_PATH = { { "voice_amrnb_4750.dat", "8000", "1" },
+    { "voice_amrnb_5150.dat", "8000", "1" }, { "voice_amrnb_5900.dat", "8000", "1" },
+    { "voice_amrnb_6700.dat", "8000", "1" }, { "voice_amrnb_7400.dat", "8000", "1" },
+    { "voice_amrnb_7950.dat", "8000", "1" }, { "voice_amrnb_10200.dat", "8000", "1" },
+    { "voice_amrnb_12200.dat", "8000", "1" } };
 
-std::vector<std::vector<string>>  INPUT_G711MU_FILE_SOURCE_PATH = {{"g711mu_8kHz.dat", "8000", "1"}};
+std::vector<std::vector<string>> INPUT_OPUS_FILE_SOURCE_PATH = { { "voice_opus.dat", "8000", "1" },
+    { "voice_opus.dat", "12000", "1" }, { "voice_opus.dat", "16000", "1" }, { "voice_opus.dat", "24000", "1" },
+    { "voice_opus.dat", "48000", "1" }, { "voice_opus.dat", "8000", "2" }, { "voice_opus.dat", "16000", "2" },
+    { "voice_opus.dat", "48000", "2" } };
+
+std::vector<std::vector<string>> INPUT_G711MU_FILE_SOURCE_PATH = { { "g711mu_8kHz.dat", "8000", "1" } };
 constexpr string_view OUTPUT_PCM_FILE_PATH = "/data/test/media/out.pcm";
 } // namespace
 
@@ -143,12 +119,12 @@ public:
     std::condition_variable startCond_;
     std::queue<uint32_t> inQueue_;
     std::queue<uint32_t> outQueue_;
-    std::queue<OH_AVMemory *> inBufferQueue_;
-    std::queue<OH_AVMemory *> outBufferQueue_;
+    std::queue<OH_AVMemory*> inBufferQueue_;
+    std::queue<OH_AVMemory*> outBufferQueue_;
     std::queue<OH_AVCodecBufferAttr> attrQueue_;
 };
 
-static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)codec;
     (void)errorCode;
@@ -156,7 +132,7 @@ static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
     cout << "Error received, errorCode:" << errorCode << endl;
 }
 
-static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)codec;
     (void)format;
@@ -164,21 +140,21 @@ static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *
     cout << "OnOutputFormatChanged received" << endl;
 }
 
-static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+static void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
     (void)codec;
-    ADecSignal *signal = static_cast<ADecSignal *>(userData);
+    ADecSignal* signal = static_cast<ADecSignal*>(userData);
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inQueue_.push(index);
     signal->inBufferQueue_.push(data);
     signal->inCond_.notify_all();
 }
 
-static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr,
-                                    void *userData)
+static void OnOutputBufferAvailable(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
     (void)codec;
-    ADecSignal *signal = static_cast<ADecSignal *>(userData);
+    ADecSignal* signal = static_cast<ADecSignal*>(userData);
     unique_lock<mutex> lock(signal->outMutex_);
     signal->outQueue_.push(index);
     signal->outBufferQueue_.push(data);
@@ -196,11 +172,11 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
-    int32_t InitFile(const string &codecName, string inputTestFile);
+    int32_t InitFile(const string& codecName, string inputTestFile);
     void InputFunc();
     void OutputFunc();
     void HandleInputEOS(const uint32_t index);
-    int32_t HandleNormalInput(const uint32_t &index, const int64_t pts, const size_t size);
+    int32_t HandleNormalInput(const uint32_t& index, const int64_t pts, const size_t size);
     int32_t Stop();
     void Release();
     int32_t SetVorbisHeader();
@@ -212,9 +188,9 @@ protected:
     std::unique_ptr<std::thread> inputLoop_;
     std::unique_ptr<std::thread> outputLoop_;
     struct OH_AVCodecAsyncCallback cb_;
-    ADecSignal *signal_;
-    OH_AVCodec *audioDec_;
-    OH_AVFormat *format_;
+    ADecSignal* signal_;
+    OH_AVCodec* audioDec_;
+    OH_AVFormat* format_;
     bool isFirstFrame_ = true;
     std::ifstream inputFile_;
     std::ofstream pcmOutputFile_;
@@ -284,7 +260,7 @@ void AudioCodeCapiDecoderUnitTest::HandleInputEOS(const uint32_t index)
     signal_->inQueue_.pop();
 }
 
-int32_t AudioCodeCapiDecoderUnitTest::HandleNormalInput(const uint32_t &index, const int64_t pts, const size_t size)
+int32_t AudioCodeCapiDecoderUnitTest::HandleNormalInput(const uint32_t& index, const int64_t pts, const size_t size)
 {
     OH_AVCodecBufferAttr info;
     info.size = size;
@@ -326,7 +302,7 @@ void AudioCodeCapiDecoderUnitTest::InputFunc()
             cout << "Fatal: GetInputBuffer fail" << endl;
             break;
         }
-        inputFile_.read(reinterpret_cast<char *>(&size), sizeof(size));
+        inputFile_.read(reinterpret_cast<char*>(&size), sizeof(size));
         if (inputFile_.eof() || inputFile_.gcount() == 0) {
             HandleInputEOS(index);
             cout << "end buffer\n";
@@ -336,12 +312,12 @@ void AudioCodeCapiDecoderUnitTest::InputFunc()
             cout << "Fatal: read size fail" << endl;
             break;
         }
-        inputFile_.read(reinterpret_cast<char *>(&pts), sizeof(pts));
+        inputFile_.read(reinterpret_cast<char*>(&pts), sizeof(pts));
         if (inputFile_.gcount() != sizeof(pts)) {
             cout << "Fatal: read size fail" << endl;
             break;
         }
-        inputFile_.read((char *)OH_AVMemory_GetAddr(buffer), size);
+        inputFile_.read((char*)OH_AVMemory_GetAddr(buffer), size);
         if (inputFile_.gcount() != size) {
             cout << "Fatal: read buffer fail" << endl;
             break;
@@ -372,9 +348,9 @@ void AudioCodeCapiDecoderUnitTest::OutputFunc()
 
         uint32_t index = signal_->outQueue_.front();
         OH_AVCodecBufferAttr attr = signal_->attrQueue_.front();
-        OH_AVMemory *data = signal_->outBufferQueue_.front();
+        OH_AVMemory* data = signal_->outBufferQueue_.front();
         if (data != nullptr) {
-            pcmOutputFile_.write(reinterpret_cast<char *>(OH_AVMemory_GetAddr(data)), attr.size);
+            pcmOutputFile_.write(reinterpret_cast<char*>(OH_AVMemory_GetAddr(data)), attr.size);
         }
 
         if (attr.flags == AVCODEC_BUFFER_FLAGS_EOS) {
@@ -414,7 +390,7 @@ int32_t AudioCodeCapiDecoderUnitTest::SetVorbisHeader()
 {
     // set identification header
     int64_t headerSize;
-    inputFile_.read(reinterpret_cast<char *>(&headerSize), sizeof(int64_t));
+    inputFile_.read(reinterpret_cast<char*>(&headerSize), sizeof(int64_t));
     if (headerSize < 0) {
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
     }
@@ -424,11 +400,11 @@ int32_t AudioCodeCapiDecoderUnitTest::SetVorbisHeader()
         cout << "read extradata bytes error" << endl;
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
     }
-    OH_AVFormat_SetBuffer(format_, MediaDescriptionKey::MD_KEY_IDENTIFICATION_HEADER.data(), (uint8_t *)idBuffer,
-                          headerSize);
+    OH_AVFormat_SetBuffer(
+        format_, MediaDescriptionKey::MD_KEY_IDENTIFICATION_HEADER.data(), (uint8_t*)idBuffer, headerSize);
 
     // set setup header
-    inputFile_.read(reinterpret_cast<char *>(&headerSize), sizeof(int64_t));
+    inputFile_.read(reinterpret_cast<char*>(&headerSize), sizeof(int64_t));
     if (headerSize < 0) {
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
     }
@@ -438,8 +414,7 @@ int32_t AudioCodeCapiDecoderUnitTest::SetVorbisHeader()
         cout << "read extradata bytes error" << endl;
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
     }
-    OH_AVFormat_SetBuffer(format_, MediaDescriptionKey::MD_KEY_SETUP_HEADER.data(), (uint8_t *)setupBuffer,
-                          headerSize);
+    OH_AVFormat_SetBuffer(format_, MediaDescriptionKey::MD_KEY_SETUP_HEADER.data(), (uint8_t*)setupBuffer, headerSize);
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
@@ -454,7 +429,7 @@ int32_t AudioCodeCapiDecoderUnitTest::CheckSoFunc()
     return true;
 }
 
-int32_t AudioCodeCapiDecoderUnitTest::InitFile(const string &codecName, string inputTestFile)
+int32_t AudioCodeCapiDecoderUnitTest::InitFile(const string& codecName, string inputTestFile)
 {
     format_ = OH_AVFormat_Create();
     if (codecName.compare(CODEC_AAC_NAME) == 0) {
@@ -477,7 +452,7 @@ int32_t AudioCodeCapiDecoderUnitTest::InitFile(const string &codecName, string i
     }
 
     signal_ = new ADecSignal();
-    cb_ = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable};
+    cb_ = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable };
     int32_t ret = OH_AudioDecoder_SetCallback(audioDec_, cb_, signal_);
     if (ret != AVCodecServiceErrCode::AVCS_ERR_OK) {
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
@@ -488,7 +463,7 @@ int32_t AudioCodeCapiDecoderUnitTest::InitFile(const string &codecName, string i
             return SetVorbisHeader();
         }
         int64_t extradataSize;
-        inputFile_.read(reinterpret_cast<char *>(&extradataSize), sizeof(int64_t));
+        inputFile_.read(reinterpret_cast<char*>(&extradataSize), sizeof(int64_t));
         if (extradataSize < 0) {
             return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
         }
@@ -497,8 +472,8 @@ int32_t AudioCodeCapiDecoderUnitTest::InitFile(const string &codecName, string i
         if (inputFile_.gcount() != extradataSize) {
             cout << "read extradata bytes error" << endl;
         }
-        OH_AVFormat_SetBuffer(format_, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t *)buffer,
-                              extradataSize);
+        OH_AVFormat_SetBuffer(
+            format_, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t*)buffer, extradataSize);
     }
 
     return AVCodecServiceErrCode::AVCS_ERR_OK;
@@ -511,14 +486,14 @@ HWTEST_F(AudioCodeCapiDecoderUnitTest, audioDecoder_Normalcase_01, TestSize.Leve
         cout << "decode start " << INPUT_MP3_FILE_SOURCE_PATH[i][0] << endl;
         ASSERT_EQ(AVCodecServiceErrCode::AVCS_ERR_OK, InitFile(CODEC_MP3_NAME, INPUT_MP3_FILE_SOURCE_PATH[i][0]));
 
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(),
-                                stoi(INPUT_MP3_FILE_SOURCE_PATH[i][1]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(),
-                                stoi(INPUT_MP3_FILE_SOURCE_PATH[i][2]));
-        OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                                 stol(INPUT_MP3_FILE_SOURCE_PATH[i][3]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE.data(),
-                                stoi(INPUT_MP3_FILE_SOURCE_PATH[i][4]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), stoi(INPUT_MP3_FILE_SOURCE_PATH[i][1]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), stoi(INPUT_MP3_FILE_SOURCE_PATH[i][2]));
+        OH_AVFormat_SetLongValue(
+            format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), stol(INPUT_MP3_FILE_SOURCE_PATH[i][3]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE.data(), stoi(INPUT_MP3_FILE_SOURCE_PATH[i][4]));
         OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE.data(), (uint32_t)16);
 
         EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioDecoder_Configure(audioDec_, format_));
@@ -548,14 +523,14 @@ HWTEST_F(AudioCodeCapiDecoderUnitTest, audioDecoder_Normalcase_02, TestSize.Leve
     for (int i = 0; i < FLAC_TESTCASES_NUMS; i++) {
         cout << "decode start " << INPUT_FLAC_FILE_SOURCE_PATH[i][0] << endl;
         ASSERT_EQ(AVCodecServiceErrCode::AVCS_ERR_OK, InitFile(CODEC_FLAC_NAME, INPUT_FLAC_FILE_SOURCE_PATH[i][0]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(),
-                                stoi(INPUT_FLAC_FILE_SOURCE_PATH[i][1]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(),
-                                stoi(INPUT_FLAC_FILE_SOURCE_PATH[i][2]));
-        OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                                 stol(INPUT_FLAC_FILE_SOURCE_PATH[i][3]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE.data(),
-                                    stoi(INPUT_FLAC_FILE_SOURCE_PATH[i][4]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), stoi(INPUT_FLAC_FILE_SOURCE_PATH[i][1]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), stoi(INPUT_FLAC_FILE_SOURCE_PATH[i][2]));
+        OH_AVFormat_SetLongValue(
+            format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), stol(INPUT_FLAC_FILE_SOURCE_PATH[i][3]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE.data(), stoi(INPUT_FLAC_FILE_SOURCE_PATH[i][4]));
 
         EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioDecoder_Configure(audioDec_, format_));
 
@@ -583,12 +558,12 @@ HWTEST_F(AudioCodeCapiDecoderUnitTest, oggDecodeWithHeader, TestSize.Level1)
     cout << "decode start " << INPUT_OGG_FILE_WITH_HEADER[0][0] << endl;
     vorbisHasExtradata_ = false;
     ASSERT_EQ(AVCodecServiceErrCode::AVCS_ERR_OK, InitFile(CODEC_OGG_NAME, INPUT_OGG_FILE_WITH_HEADER[0][0]));
-    OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(),
-                            stoi(INPUT_OGG_FILE_WITH_HEADER[0][1]));
-    OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(),
-                            stoi(INPUT_OGG_FILE_WITH_HEADER[0][2]));
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                             stol(INPUT_OGG_FILE_WITH_HEADER[0][3]));
+    OH_AVFormat_SetIntValue(
+        format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), stoi(INPUT_OGG_FILE_WITH_HEADER[0][1]));
+    OH_AVFormat_SetIntValue(
+        format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), stoi(INPUT_OGG_FILE_WITH_HEADER[0][2]));
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), stol(INPUT_OGG_FILE_WITH_HEADER[0][3]));
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioDecoder_Configure(audioDec_, format_));
 
     isRunning_.store(true);
@@ -617,14 +592,14 @@ HWTEST_F(AudioCodeCapiDecoderUnitTest, audioDecoder_Normalcase_03, TestSize.Leve
         cout << "decode start " << INPUT_OGG_FILE_SOURCE_PATH[i][0] << endl;
         ASSERT_EQ(AVCodecServiceErrCode::AVCS_ERR_OK, InitFile(CODEC_OGG_NAME, INPUT_OGG_FILE_SOURCE_PATH[i][0]));
 
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(),
-                                stoi(INPUT_OGG_FILE_SOURCE_PATH[i][1]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(),
-                                stoi(INPUT_OGG_FILE_SOURCE_PATH[i][2]));
-        OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                                 stol(INPUT_OGG_FILE_SOURCE_PATH[i][3]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE.data(),
-                                    stoi(INPUT_OGG_FILE_SOURCE_PATH[i][4]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), stoi(INPUT_OGG_FILE_SOURCE_PATH[i][1]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), stoi(INPUT_OGG_FILE_SOURCE_PATH[i][2]));
+        OH_AVFormat_SetLongValue(
+            format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), stol(INPUT_OGG_FILE_SOURCE_PATH[i][3]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE.data(), stoi(INPUT_OGG_FILE_SOURCE_PATH[i][4]));
         EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioDecoder_Configure(audioDec_, format_));
 
         isRunning_.store(true);
@@ -653,14 +628,14 @@ HWTEST_F(AudioCodeCapiDecoderUnitTest, audioDecoder_Normalcase_04, TestSize.Leve
         cout << "decode start " << INPUT_AAC_FILE_SOURCE_PATH[i][0] << endl;
         ASSERT_EQ(AVCodecServiceErrCode::AVCS_ERR_OK, InitFile(CODEC_AAC_NAME, INPUT_AAC_FILE_SOURCE_PATH[i][0]));
 
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(),
-                                stoi(INPUT_AAC_FILE_SOURCE_PATH[i][1]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(),
-                                stoi(INPUT_AAC_FILE_SOURCE_PATH[i][2]));
-        OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                                 stol(INPUT_AAC_FILE_SOURCE_PATH[i][3]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE.data(),
-                                    stoi(INPUT_AAC_FILE_SOURCE_PATH[i][4]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), stoi(INPUT_AAC_FILE_SOURCE_PATH[i][1]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), stoi(INPUT_AAC_FILE_SOURCE_PATH[i][2]));
+        OH_AVFormat_SetLongValue(
+            format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), stol(INPUT_AAC_FILE_SOURCE_PATH[i][3]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE.data(), stoi(INPUT_AAC_FILE_SOURCE_PATH[i][4]));
 
         EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioDecoder_Configure(audioDec_, format_));
 
@@ -690,10 +665,10 @@ HWTEST_F(AudioCodeCapiDecoderUnitTest, audioDecoder_Normalcase_05, TestSize.Leve
         cout << "decode start " << INPUT_AMRWB_FILE_SOURCE_PATH[i][0] << endl;
         ASSERT_EQ(AVCodecServiceErrCode::AVCS_ERR_OK, InitFile(CODEC_AMRWB_NAME, INPUT_AMRWB_FILE_SOURCE_PATH[i][0]));
 
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(),
-                                stoi(INPUT_AMRWB_FILE_SOURCE_PATH[i][1]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(),
-                                stoi(INPUT_AMRWB_FILE_SOURCE_PATH[i][2]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), stoi(INPUT_AMRWB_FILE_SOURCE_PATH[i][1]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), stoi(INPUT_AMRWB_FILE_SOURCE_PATH[i][2]));
 
         EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioDecoder_Configure(audioDec_, format_));
 
@@ -723,10 +698,10 @@ HWTEST_F(AudioCodeCapiDecoderUnitTest, audioDecoder_Normalcase_06, TestSize.Leve
         cout << "decode start " << INPUT_AMRNB_FILE_SOURCE_PATH[i][0] << endl;
         ASSERT_EQ(AVCodecServiceErrCode::AVCS_ERR_OK, InitFile(CODEC_AMRNB_NAME, INPUT_AMRNB_FILE_SOURCE_PATH[i][0]));
 
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(),
-                                stoi(INPUT_AMRNB_FILE_SOURCE_PATH[i][1]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(),
-                                stoi(INPUT_AMRNB_FILE_SOURCE_PATH[i][2]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), stoi(INPUT_AMRNB_FILE_SOURCE_PATH[i][1]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), stoi(INPUT_AMRNB_FILE_SOURCE_PATH[i][2]));
 
         EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioDecoder_Configure(audioDec_, format_));
 
@@ -760,10 +735,10 @@ HWTEST_F(AudioCodeCapiDecoderUnitTest, audioDecoder_Normalcase_07, TestSize.Leve
         cout << "decode start " << INPUT_OPUS_FILE_SOURCE_PATH[i][0] << endl;
         ASSERT_EQ(AVCodecServiceErrCode::AVCS_ERR_OK, InitFile(CODEC_OPUS_NAME, INPUT_OPUS_FILE_SOURCE_PATH[i][0]));
 
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(),
-                                stoi(INPUT_OPUS_FILE_SOURCE_PATH[i][1]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(),
-                                stoi(INPUT_OPUS_FILE_SOURCE_PATH[i][2]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), stoi(INPUT_OPUS_FILE_SOURCE_PATH[i][1]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), stoi(INPUT_OPUS_FILE_SOURCE_PATH[i][2]));
         EXPECT_NE(nullptr, signal_);
         EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioDecoder_Configure(audioDec_, format_));
 
@@ -793,10 +768,10 @@ HWTEST_F(AudioCodeCapiDecoderUnitTest, audioDecoder_Normalcase_08, TestSize.Leve
         cout << "decode start " << INPUT_G711MU_FILE_SOURCE_PATH[i][0] << endl;
         ASSERT_EQ(AVCodecServiceErrCode::AVCS_ERR_OK, InitFile(CODEC_G711MU_NAME, INPUT_G711MU_FILE_SOURCE_PATH[i][0]));
 
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(),
-                                stoi(INPUT_G711MU_FILE_SOURCE_PATH[i][1]));
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(),
-                                stoi(INPUT_G711MU_FILE_SOURCE_PATH[i][2]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), stoi(INPUT_G711MU_FILE_SOURCE_PATH[i][1]));
+        OH_AVFormat_SetIntValue(
+            format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), stoi(INPUT_G711MU_FILE_SOURCE_PATH[i][2]));
 
         EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioDecoder_Configure(audioDec_, format_));
 

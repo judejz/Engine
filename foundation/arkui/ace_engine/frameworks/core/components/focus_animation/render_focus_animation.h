@@ -34,8 +34,8 @@ public:
     void Update(const RefPtr<Component>& component) override;
     bool MarkNeedRenderSpecial() override;
     void SetFocusAnimationProperties(const RRect& rrect, const Color& color, const Offset& offset, bool isIndented);
-    void SetFocusAnimationProperties(const RRect& rrect, const Color& color, const Offset& offset,
-        const Rect& clipRect);
+    void SetFocusAnimationProperties(
+        const RRect& rrect, const Color& color, const Offset& offset, const Rect& clipRect);
     void SetFocusAnimationProperties(const RRect& rrect, const Offset& offset);
     void CancelFocusAnimation();
     void StopFocusAnimation();

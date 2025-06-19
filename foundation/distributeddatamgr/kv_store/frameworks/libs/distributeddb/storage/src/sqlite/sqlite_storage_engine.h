@@ -31,20 +31,19 @@ public:
     // Delete the copy and assign constructors
     DISABLE_COPY_ASSIGN_MOVE(SQLiteStorageEngine);
 
-    int InitSQLiteStorageEngine(const StorageEngineAttr &poolSize, const OpenDbProperties &option,
-        const std::string &identifier = std::string());
+    int InitSQLiteStorageEngine(const StorageEngineAttr& poolSize, const OpenDbProperties& option,
+        const std::string& identifier = std::string());
 
     void ClearEnginePasswd();
 
-    int CheckEngineOption(const KvDBProperties &kvDBProp) const override;
+    int CheckEngineOption(const KvDBProperties& kvDBProp) const override;
 
 protected:
+    virtual int Upgrade(sqlite3* db);
 
-    virtual int Upgrade(sqlite3 *db);
+    virtual StorageExecutor* NewSQLiteStorageExecutor(sqlite3* dbHandle, bool isWrite, bool isMemDb) = 0;
 
-    virtual StorageExecutor *NewSQLiteStorageExecutor(sqlite3 *dbHandle, bool isWrite, bool isMemDb) = 0;
-
-    int CreateNewExecutor(bool isWrite, StorageExecutor *&handle) override;
+    int CreateNewExecutor(bool isWrite, StorageExecutor*& handle) override;
 };
 } // namespace DistributedDB
 #endif // SQLITE_STORAGE_ENGINE_H

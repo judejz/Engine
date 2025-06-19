@@ -34,17 +34,10 @@
 #include "include/core/SkSurface.h"
 #include "include/effects/SkImageFilters.h"
 
-
 namespace OHOS {
 namespace Rosen {
 
-enum class DrawError {
-    ERR_OK = 0,
-    ERR_CPU_CANVAS,
-    ERR_GPU_CANVAS,
-    ERR_IMAGE_NULL,
-    ERR_READ_PIXEL
-};
+enum class DrawError { ERR_OK = 0, ERR_CPU_CANVAS, ERR_GPU_CANVAS, ERR_IMAGE_NULL, ERR_READ_PIXEL };
 
 class SKImageChain {
 public:

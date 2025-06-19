@@ -315,9 +315,8 @@ void ExclusiveRecognizer::CleanRecognizerState()
             child->CleanRecognizerState();
         }
     }
-    if ((refereeState_ == RefereeState::SUCCEED ||
-        refereeState_ == RefereeState::FAIL ||
-        refereeState_ == RefereeState::DETECTING) &&
+    if ((refereeState_ == RefereeState::SUCCEED || refereeState_ == RefereeState::FAIL ||
+            refereeState_ == RefereeState::DETECTING) &&
         currentFingers_ == 0) {
         refereeState_ = RefereeState::READY;
         disposal_ = GestureDisposal::NONE;
@@ -344,8 +343,7 @@ void ExclusiveRecognizer::DispatchEventToActiveRecognizers(const TouchEvent& poi
             "ExclusiveRecognizer receive down event has activeRecognizer, type: %{public}s, refereeState: "
             "%{public}d, node tag = %{public}s, id = %{public}s",
             AceType::TypeName(activeRecognizer_), activeRecognizer_->GetRefereeState(),
-            node ? node->GetTag().c_str() : "null",
-            node ? std::to_string(node->GetId()).c_str() : "invalid");
+            node ? node->GetTag().c_str() : "null", node ? std::to_string(node->GetId()).c_str() : "invalid");
     }
     auto saveRecognizer = activeRecognizer_;
     activeRecognizer_->SetEventImportGestureGroup(WeakClaim(this));
@@ -354,9 +352,8 @@ void ExclusiveRecognizer::DispatchEventToActiveRecognizers(const TouchEvent& poi
     int32_t count = 0;
     // if activeRecognizer_ change to another recognizer, call the handleEvent function of the new
     // recognizer.
-    while (activeRecognizer_ && saveRecognizer != activeRecognizer_ &&
-            activeRecognizer_->CheckTouchId(point.id) &&
-            count < static_cast<int32_t>(recognizers_.size()) - 1) {
+    while (activeRecognizer_ && saveRecognizer != activeRecognizer_ && activeRecognizer_->CheckTouchId(point.id) &&
+           count < static_cast<int32_t>(recognizers_.size()) - 1) {
         saveRecognizer = activeRecognizer_;
         activeRecognizer_->SetEventImportGestureGroup(WeakClaim(this));
         activeRecognizer_->HandleEvent(point);
@@ -369,8 +366,7 @@ void ExclusiveRecognizer::DispatchEventToActiveRecognizers(const TouchEvent& poi
     }
     auto blockRecognizer = UnBlockGesture();
     // ensure do not dispatch same recognizer twice
-    if (!blockRecognizer || blockRecognizer == saveRecognizer ||
-        !blockRecognizer->CheckTouchId(point.id)) {
+    if (!blockRecognizer || blockRecognizer == saveRecognizer || !blockRecognizer->CheckTouchId(point.id)) {
         return;
     }
     blockRecognizer->SetEventImportGestureGroup(WeakClaim(this));

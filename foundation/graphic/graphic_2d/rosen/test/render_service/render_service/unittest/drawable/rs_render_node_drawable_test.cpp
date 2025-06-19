@@ -42,8 +42,8 @@ void RSRenderNodeDrawableTest::TearDown() {}
 std::shared_ptr<RSRenderNodeDrawable> RSRenderNodeDrawableTest::CreateDrawable()
 {
     auto renderNode = std::make_shared<RSRenderNode>(id);
-    auto drawable = std::static_pointer_cast<RSRenderNodeDrawable>(
-        DrawableV2::RSRenderNodeDrawableAdapter::OnGenerate(renderNode));
+    auto drawable =
+        std::static_pointer_cast<RSRenderNodeDrawable>(DrawableV2::RSRenderNodeDrawableAdapter::OnGenerate(renderNode));
     return drawable;
 }
 
@@ -283,7 +283,7 @@ HWTEST_F(RSRenderNodeDrawableTest, BeforeDrawCacheFindRootNode, TestSize.Level1)
     drawable->BeforeDrawCacheFindRootNode(paintFilterCanvas, params, isOpincDropNodeExt);
 
     params.isOpincRootFlag_ = true;
-    params.SetCacheSize({100, 100});
+    params.SetCacheSize({ 100, 100 });
     paintFilterCanvas.SetCacheType(Drawing::CacheType::ENABLED);
     drawable->BeforeDrawCacheFindRootNode(paintFilterCanvas, params, isOpincDropNodeExt);
 }
@@ -349,28 +349,26 @@ HWTEST_F(RSRenderNodeDrawableTest, DrawAutoCache, TestSize.Level1)
     Drawing::SamplingOptions samplingOptions;
     drawable->opCanCache_ = true;
     drawable->isDrawAreaEnable_ = DrawAreaEnableState::DRAW_AREA_DISABLE;
-    ASSERT_FALSE(drawable->DrawAutoCache(paintFilterCanvas, image, samplingOptions,
-        Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT));
+    ASSERT_FALSE(drawable->DrawAutoCache(
+        paintFilterCanvas, image, samplingOptions, Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT));
 
     drawable->opCanCache_ = false;
     drawable->isDrawAreaEnable_ = DrawAreaEnableState::DRAW_AREA_ENABLE;
-    ASSERT_FALSE(drawable->DrawAutoCache(paintFilterCanvas, image, samplingOptions,
-        Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT));
+    ASSERT_FALSE(drawable->DrawAutoCache(
+        paintFilterCanvas, image, samplingOptions, Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT));
 
     drawable->opCanCache_ = false;
     drawable->isDrawAreaEnable_ = DrawAreaEnableState::DRAW_AREA_DISABLE;
-    ASSERT_FALSE(drawable->DrawAutoCache(paintFilterCanvas, image, samplingOptions,
-        Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT));
+    ASSERT_FALSE(drawable->DrawAutoCache(
+        paintFilterCanvas, image, samplingOptions, Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT));
 
-    Drawing::OpListHandle::OpInfo opInfo = {
-        .unionRect = Drawing::Rect { 100, 100, 300, 300 },
-        .drawAreaRects = { Drawing::Rect { 100, 100, 300, 300 } }
-    };
+    Drawing::OpListHandle::OpInfo opInfo = { .unionRect = Drawing::Rect { 100, 100, 300, 300 },
+        .drawAreaRects = { Drawing::Rect { 100, 100, 300, 300 } } };
     drawable->opCanCache_ = true;
     drawable->opListDrawAreas_ = Drawing::OpListHandle(opInfo);
     drawable->isDrawAreaEnable_ = DrawAreaEnableState::DRAW_AREA_ENABLE;
-    ASSERT_TRUE(drawable->DrawAutoCache(paintFilterCanvas, image, samplingOptions,
-        Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT));
+    ASSERT_TRUE(drawable->DrawAutoCache(
+        paintFilterCanvas, image, samplingOptions, Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT));
 }
 
 /**
@@ -383,10 +381,8 @@ HWTEST_F(RSRenderNodeDrawableTest, DrawAutoCacheDfx, TestSize.Level1)
 {
     auto drawable = RSRenderNodeDrawableTest::CreateDrawable();
 
-    std::vector<std::pair<RectI, std::string>> autoCacheRenderNodeInfos = {
-        { RectI(100, 100, 200, 200), "" },
-        { RectI(100, 100, 200, 200), "" }
-    };
+    std::vector<std::pair<RectI, std::string>> autoCacheRenderNodeInfos = { { RectI(100, 100, 200, 200), "" },
+        { RectI(100, 100, 200, 200), "" } };
     Drawing::Canvas canvas;
     RSPaintFilterCanvas paintFilterCanvas(&canvas);
     drawable->DrawAutoCacheDfx(paintFilterCanvas, autoCacheRenderNodeInfos);
@@ -537,7 +533,7 @@ HWTEST_F(RSRenderNodeDrawableTest, DrawDfxForCacheInfoTest, TestSize.Level1)
     ASSERT_FALSE(!drawable->isDrawingCacheDfxEnabled_);
 
     drawable->isDrawingCacheEnabled_ = true;
-    drawable->autoCacheDrawingEnable_  = true;
+    drawable->autoCacheDrawingEnable_ = true;
     drawable->DrawDfxForCacheInfo(paintFilterCanvas);
     ASSERT_TRUE(drawable->isDrawingCacheEnabled_);
 
@@ -842,4 +838,4 @@ HWTEST_F(RSRenderNodeDrawableTest, CheckRegionAndDrawWithFilter, TestSize.Level1
     drawable->CheckRegionAndDrawWithFilter(begin, filterInfoVec, canvas, params);
     ASSERT_FALSE(drawable->filterInfoVec_.empty());
 }
-}
+} // namespace OHOS::Rosen

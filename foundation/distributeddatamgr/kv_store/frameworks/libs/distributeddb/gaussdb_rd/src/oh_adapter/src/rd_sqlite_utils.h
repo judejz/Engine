@@ -30,27 +30,27 @@ enum class TransactType {
 
 class RDSQLiteUtils {
 public:
-    static int CreateDataBase(const std::string &path, int flag, sqlite3 *&db);
+    static int CreateDataBase(const std::string& path, int flag, sqlite3*& db);
 
-    static int GetStatement(sqlite3 *db, const std::string &sql, sqlite3_stmt *&statement);
-    static int StepWithRetry(sqlite3_stmt *statement);
-    static int ResetStatement(sqlite3_stmt *&statement, bool finalize);
+    static int GetStatement(sqlite3* db, const std::string& sql, sqlite3_stmt*& statement);
+    static int StepWithRetry(sqlite3_stmt* statement);
+    static int ResetStatement(sqlite3_stmt*& statement, bool finalize);
 
-    static int BindBlobToStatement(sqlite3_stmt *statement, int index, const std::vector<uint8_t> &value);
-    static int GetColumnBlobValue(sqlite3_stmt *statement, int index, std::vector<uint8_t> &value);
+    static int BindBlobToStatement(sqlite3_stmt* statement, int index, const std::vector<uint8_t>& value);
+    static int GetColumnBlobValue(sqlite3_stmt* statement, int index, std::vector<uint8_t>& value);
 
-    static int BindTextToStatement(sqlite3_stmt *statement, int index, const std::string &value);
+    static int BindTextToStatement(sqlite3_stmt* statement, int index, const std::string& value);
 
-    static int BeginTransaction(sqlite3 *db, TransactType type = TransactType::DEFERRED);
-    static int CommitTransaction(sqlite3 *db);
-    static int RollbackTransaction(sqlite3 *db);
+    static int BeginTransaction(sqlite3* db, TransactType type = TransactType::DEFERRED);
+    static int CommitTransaction(sqlite3* db);
+    static int RollbackTransaction(sqlite3* db);
 
-    static int ExecSql(sqlite3 *db, const std::string &sql);
-    static int ExecSql(sqlite3 *db, const std::string &sql, const std::function<int(sqlite3_stmt *)> &bindCallback,
-        const std::function<int(sqlite3_stmt *, bool &)> &resultCallback);
+    static int ExecSql(sqlite3* db, const std::string& sql);
+    static int ExecSql(sqlite3* db, const std::string& sql, const std::function<int(sqlite3_stmt*)>& bindCallback,
+        const std::function<int(sqlite3_stmt*, bool&)>& resultCallback);
 
 private:
-    static void SqliteLogCallback(void *data, int err, const char *msg);
+    static void SqliteLogCallback(void* data, int err, const char* msg);
 };
 } // namespace DocumentDB
 #endif // SQLITE_UTILS_H

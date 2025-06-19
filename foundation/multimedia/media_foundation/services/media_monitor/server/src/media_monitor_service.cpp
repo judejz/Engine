@@ -25,7 +25,7 @@
 #include "iservice_registry.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION, "MediaMonitorService"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "MediaMonitorService" };
 }
 
 using namespace std;
@@ -37,11 +37,10 @@ constexpr int32_t WAIT_DUMP_TIMEOUT_S = 1;
 REGISTER_SYSTEM_ABILITY_BY_ID(MediaMonitorService, MEDIA_MONITOR_SERVICE_ID, true)
 
 MediaMonitorService::MediaMonitorService(int32_t systemAbilityId, bool runOnCreate)
-    : SystemAbility(systemAbilityId, runOnCreate),
-    eventAggregate_(EventAggregate::GetEventAggregate()),
-    audioMemo_(AudioMemo::GetAudioMemo())
+    : SystemAbility(systemAbilityId, runOnCreate), eventAggregate_(EventAggregate::GetEventAggregate()),
+      audioMemo_(AudioMemo::GetAudioMemo())
 {
-        MEDIA_LOG_I("MediaMonitorService constructor");
+    MEDIA_LOG_I("MediaMonitorService constructor");
 }
 
 void MediaMonitorService::OnDump()
@@ -49,7 +48,7 @@ void MediaMonitorService::OnDump()
     MEDIA_LOG_I("OnDump");
 }
 
-int32_t MediaMonitorService::Dump(int32_t fd, const std::vector<std::u16string> &args)
+int32_t MediaMonitorService::Dump(int32_t fd, const std::vector<std::u16string>& args)
 {
     MEDIA_LOG_I("MediaMonitorService Dump");
     std::string dumpString = "------------------MediaMonitor------------------\n";
@@ -94,7 +93,7 @@ void MediaMonitorService::OnRemoveSystemAbility(int32_t systemAbilityId, const s
     MEDIA_LOG_I("OnRemoveSystemAbility systemAbilityId:%{public}d removed", systemAbilityId);
 }
 
-void MediaMonitorService::WriteLogMsg(std::shared_ptr<EventBean> &bean)
+void MediaMonitorService::WriteLogMsg(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Write event");
     if (bean == nullptr) {
@@ -133,7 +132,7 @@ void MediaMonitorService::MessageLoopFunc()
     }
 }
 
-void MediaMonitorService::GetMessageFromQueue(std::shared_ptr<EventBean> &message)
+void MediaMonitorService::GetMessageFromQueue(std::shared_ptr<EventBean>& message)
 {
     if (message == nullptr) {
         MEDIA_LOG_E("eventBean is nullptr");
@@ -142,7 +141,7 @@ void MediaMonitorService::GetMessageFromQueue(std::shared_ptr<EventBean> &messag
     eventAggregate_.WriteEvent(message);
 }
 
-void MediaMonitorService::AddMessageToQueue(std::shared_ptr<EventBean> &message)
+void MediaMonitorService::AddMessageToQueue(std::shared_ptr<EventBean>& message)
 {
     MEDIA_LOG_D("MediaMonitorService AddMessageToQueue");
     if (signal_ == nullptr) {
@@ -158,8 +157,8 @@ void MediaMonitorService::AddMessageToQueue(std::shared_ptr<EventBean> &message)
     signal_->messageCond_.notify_all();
 }
 
-int32_t MediaMonitorService::GetAudioRouteMsg(std::map<PerferredType,
-    std::shared_ptr<MonitorDeviceInfo>> &perferredDevices)
+int32_t MediaMonitorService::GetAudioRouteMsg(
+    std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>>& perferredDevices)
 {
     MEDIA_LOG_D("MediaMonitorService GetAudioRouteMsg");
     return audioMemo_.GetAudioRouteMsg(perferredDevices);
@@ -185,7 +184,7 @@ bool MediaMonitorService::IsNeedDump()
     return false;
 }
 
-int32_t MediaMonitorService::WriteAudioBuffer(const std::string &fileName, std::shared_ptr<AVBuffer> &buffer)
+int32_t MediaMonitorService::WriteAudioBuffer(const std::string& fileName, std::shared_ptr<AVBuffer>& buffer)
 {
     if (!IsNeedDump()) {
         AudioBufferRelease(buffer);
@@ -200,7 +199,7 @@ int32_t MediaMonitorService::WriteAudioBuffer(const std::string &fileName, std::
     return SUCCESS;
 }
 
-int32_t MediaMonitorService::GetInputBuffer(std::shared_ptr<AVBuffer> &buffer, int32_t size)
+int32_t MediaMonitorService::GetInputBuffer(std::shared_ptr<AVBuffer>& buffer, int32_t size)
 {
     if (!IsNeedDump()) {
         return ERR_ILLEGAL_STATE;
@@ -310,9 +309,8 @@ void MediaMonitorService::DumpLoopFunc()
         std::queue<std::pair<std::string, std::shared_ptr<AVBuffer>>> tmpBufferQue;
         {
             unique_lock<mutex> lock(dumpSignal_->dumpMutex_);
-            dumpSignal_->dumpCond_.wait_for(lock, std::chrono::seconds(WAIT_DUMP_TIMEOUT_S), [this]() {
-                return dumpSignal_->dumpQueue_.size() > 0;
-            });
+            dumpSignal_->dumpCond_.wait_for(lock, std::chrono::seconds(WAIT_DUMP_TIMEOUT_S),
+                [this]() { return dumpSignal_->dumpQueue_.size() > 0; });
             tmpBufferQue.swap(dumpSignal_->dumpQueue_);
         }
 
@@ -325,7 +323,7 @@ void MediaMonitorService::DumpLoopFunc()
     }
 }
 
-void MediaMonitorService::DumpBufferWrite(std::queue<std::pair<std::string, std::shared_ptr<AVBuffer>>> &bufferQueue)
+void MediaMonitorService::DumpBufferWrite(std::queue<std::pair<std::string, std::shared_ptr<AVBuffer>>>& bufferQueue)
 {
     std::pair<std::string, std::shared_ptr<AVBuffer>> dumpData;
     while (!bufferQueue.empty()) {
@@ -338,7 +336,7 @@ void MediaMonitorService::DumpBufferWrite(std::queue<std::pair<std::string, std:
     }
 }
 
-void MediaMonitorService::AddBufferToQueue(const std::string &fileName, std::shared_ptr<AVBuffer> &buffer)
+void MediaMonitorService::AddBufferToQueue(const std::string& fileName, std::shared_ptr<AVBuffer>& buffer)
 {
     MEDIA_LOG_D("AddBufferToQueue enter");
     FALSE_RETURN_MSG(dumpSignal_ != nullptr, "signal is nullptr");
@@ -351,14 +349,14 @@ void MediaMonitorService::AddBufferToQueue(const std::string &fileName, std::sha
     dumpSignal_->dumpCond_.notify_all();
 }
 
-void MediaMonitorService::WriteBufferFromQueue(const std::string &fileName, std::shared_ptr<AVBuffer> &buffer)
+void MediaMonitorService::WriteBufferFromQueue(const std::string& fileName, std::shared_ptr<AVBuffer>& buffer)
 {
     MEDIA_LOG_D("WriteBufferFromQueue enter");
     FALSE_RETURN_MSG(buffer != nullptr, "buffer is nullptr");
     std::string realFilePath = fileFloader_ + fileName;
-    FILE *dumpFile = fopen(realFilePath.c_str(), "a");
-    FALSE_RETURN_MSG(dumpFile != nullptr, "pcm file %{public}s open fail, error %{public}s",
-        realFilePath.c_str(), strerror(errno));
+    FILE* dumpFile = fopen(realFilePath.c_str(), "a");
+    FALSE_RETURN_MSG(
+        dumpFile != nullptr, "pcm file %{public}s open fail, error %{public}s", realFilePath.c_str(), strerror(errno));
     if (fseek(dumpFile, 0, SEEK_END)) {
         return;
     }
@@ -394,7 +392,7 @@ void MediaMonitorService::DumpBufferClear()
     dumpSignal_->dumpMutex_.unlock();
 }
 
-void MediaMonitorService::AudioBufferRelease(std::shared_ptr<AVBuffer> &buffer)
+void MediaMonitorService::AudioBufferRelease(std::shared_ptr<AVBuffer>& buffer)
 {
     FALSE_RETURN_MSG(buffer != nullptr, "buffer is nullptr");
     if (audioBufferCache_) {
@@ -414,13 +412,13 @@ void MediaMonitorService::HistoryFilesHandle()
             mediaFileVecs.emplace_back(elem.path());
         }
     }
-    MEDIA_LOG_D("HistoryFilesHandle dumpType %{public}s size: %{public}d",
-        dumpType_.c_str(), (int)mediaFileVecs.size());
-    std::sort(mediaFileVecs.begin(), mediaFileVecs.end(),
-        [](const filesystem::path& file1, const filesystem::path& file2) {
+    MEDIA_LOG_D(
+        "HistoryFilesHandle dumpType %{public}s size: %{public}d", dumpType_.c_str(), (int)mediaFileVecs.size());
+    std::sort(
+        mediaFileVecs.begin(), mediaFileVecs.end(), [](const filesystem::path& file1, const filesystem::path& file2) {
             return filesystem::file_time_type(filesystem::last_write_time(file1)) <
-            filesystem::file_time_type(filesystem::last_write_time(file2));
-    });
+                   filesystem::file_time_type(filesystem::last_write_time(file2));
+        });
     while (static_cast<int>(mediaFileVecs.size()) > MAX_FILE_COUNT) {
         std::string delFilePath = (mediaFileVecs.front()).string();
         if (DeleteHistoryFile(delFilePath) && !mediaFileVecs.empty()) {
@@ -430,7 +428,7 @@ void MediaMonitorService::HistoryFilesHandle()
     MEDIA_LOG_I("HistoryFilesHandle exit");
 }
 
-bool MediaMonitorService::DeleteHistoryFile(const std::string &filePath)
+bool MediaMonitorService::DeleteHistoryFile(const std::string& filePath)
 {
     MEDIA_LOG_I("DeleteHistoryFile enter");
     if (!IsRealPath(filePath)) {

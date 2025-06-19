@@ -25,16 +25,14 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 
-unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetMediaRenderDevice(StreamUsage streamUsage,
-    int32_t clientUID)
+unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetMediaRenderDevice(StreamUsage streamUsage, int32_t clientUID)
 {
     DistributedRoutingInfo routingInfo = AudioPolicyService::GetAudioPolicyService().GetDistributedRoutingRoleInfo();
     if (routingInfo.descriptor != nullptr) {
         sptr<AudioDeviceDescriptor> deviceDescriptor = routingInfo.descriptor;
         CastType type = routingInfo.type;
         bool hasDescriptor = false;
-        AUDIO_INFO_LOG("streamUsage %{public}d clientUid %{public}d",
-            streamUsage, clientUID);
+        AUDIO_INFO_LOG("streamUsage %{public}d clientUid %{public}d", streamUsage, clientUID);
 
         switch (type) {
             case CAST_TYPE_NULL: {
@@ -71,16 +69,14 @@ unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetMediaRenderDevice(Strea
     return make_unique<AudioDeviceDescriptor>();
 }
 
-unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetCallRenderDevice(StreamUsage streamUsage,
-    int32_t clientUID)
+unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID)
 {
     DistributedRoutingInfo routingInfo = AudioPolicyService::GetAudioPolicyService().GetDistributedRoutingRoleInfo();
     if (routingInfo.descriptor != nullptr) {
         sptr<AudioDeviceDescriptor> deviceDescriptor = routingInfo.descriptor;
         CastType type = routingInfo.type;
         bool hasDescriptor = false;
-        AUDIO_INFO_LOG("streamUsage %{public}d clientUid %{public}d",
-            streamUsage, clientUID);
+        AUDIO_INFO_LOG("streamUsage %{public}d clientUid %{public}d", streamUsage, clientUID);
 
         switch (type) {
             case CAST_TYPE_NULL: {
@@ -112,16 +108,14 @@ unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetCallRenderDevice(Stream
     return make_unique<AudioDeviceDescriptor>();
 }
 
-unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetCallCaptureDevice(SourceType sourceType,
-    int32_t clientUID)
+unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetCallCaptureDevice(SourceType sourceType, int32_t clientUID)
 {
     DistributedRoutingInfo routingInfo = AudioPolicyService::GetAudioPolicyService().GetDistributedRoutingRoleInfo();
     if (routingInfo.descriptor != nullptr) {
         sptr<AudioDeviceDescriptor> deviceDescriptor = routingInfo.descriptor;
         CastType type = routingInfo.type;
         bool hasDescriptor = false;
-        AUDIO_INFO_LOG("sourceType %{public}d clientUid %{public}d",
-            sourceType, clientUID);
+        AUDIO_INFO_LOG("sourceType %{public}d clientUid %{public}d", sourceType, clientUID);
         switch (type) {
             case CAST_TYPE_NULL: {
                 break;
@@ -152,15 +146,14 @@ unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetCallCaptureDevice(Sourc
     return make_unique<AudioDeviceDescriptor>();
 }
 
-vector<std::unique_ptr<AudioDeviceDescriptor>> StreamFilterRouter::GetRingRenderDevices(StreamUsage streamUsage,
-    int32_t clientUID)
+vector<std::unique_ptr<AudioDeviceDescriptor>> StreamFilterRouter::GetRingRenderDevices(
+    StreamUsage streamUsage, int32_t clientUID)
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
     return descs;
 }
 
-unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetRecordCaptureDevice(SourceType sourceType,
-    int32_t clientUID)
+unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID)
 {
     DistributedRoutingInfo routingInfo = AudioPolicyService::GetAudioPolicyService().GetDistributedRoutingRoleInfo();
     if (routingInfo.descriptor != nullptr) {
@@ -168,8 +161,7 @@ unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetRecordCaptureDevice(Sou
         CastType type = routingInfo.type;
         bool hasDescriptor = false;
         unique_ptr<AudioDeviceDescriptor> captureDevice;
-        AUDIO_INFO_LOG("sourceType %{public}d clientUid %{public}d",
-            sourceType, clientUID);
+        AUDIO_INFO_LOG("sourceType %{public}d clientUid %{public}d", sourceType, clientUID);
         switch (type) {
             case CAST_TYPE_NULL: {
                 break;
@@ -204,23 +196,20 @@ unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetRecordCaptureDevice(Sou
     return make_unique<AudioDeviceDescriptor>();
 }
 
-unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetToneRenderDevice(StreamUsage streamUsage,
-    int32_t clientUID)
+unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID)
 {
     return make_unique<AudioDeviceDescriptor>();
 }
 
-bool StreamFilterRouter::IsIncomingDeviceInRemoteDevice(vector<unique_ptr<AudioDeviceDescriptor>> &descriptors,
-    sptr<AudioDeviceDescriptor> incomingDevice)
+bool StreamFilterRouter::IsIncomingDeviceInRemoteDevice(
+    vector<unique_ptr<AudioDeviceDescriptor>>& descriptors, sptr<AudioDeviceDescriptor> incomingDevice)
 {
-    for (const auto &desc : descriptors) {
+    for (const auto& desc : descriptors) {
         if (desc != nullptr) {
-            if (desc->deviceRole_ == incomingDevice->deviceRole_ &&
-                desc->deviceType_ == incomingDevice->deviceType_ &&
+            if (desc->deviceRole_ == incomingDevice->deviceRole_ && desc->deviceType_ == incomingDevice->deviceType_ &&
                 desc->interruptGroupId_ == incomingDevice->interruptGroupId_ &&
                 desc->volumeGroupId_ == incomingDevice->volumeGroupId_ &&
-                desc->networkId_ == incomingDevice->networkId_ &&
-                desc->macAddress_ == incomingDevice->macAddress_) {
+                desc->networkId_ == incomingDevice->networkId_ && desc->macAddress_ == incomingDevice->macAddress_) {
                 return true;
             }
         }
@@ -229,14 +218,12 @@ bool StreamFilterRouter::IsIncomingDeviceInRemoteDevice(vector<unique_ptr<AudioD
 }
 
 std::unique_ptr<AudioDeviceDescriptor> StreamFilterRouter::SelectRemoteCaptureDevice(
-    vector<unique_ptr<AudioDeviceDescriptor>> &descriptors, sptr<AudioDeviceDescriptor> incomingDevice,
-    bool &hasDescriptor)
+    vector<unique_ptr<AudioDeviceDescriptor>>& descriptors, sptr<AudioDeviceDescriptor> incomingDevice,
+    bool& hasDescriptor)
 {
-    for (auto &descriptor : descriptors) {
-        if (descriptor != nullptr &&
-            descriptor->networkId_ == incomingDevice->networkId_ &&
-            descriptor->deviceRole_ == INPUT_DEVICE &&
-            descriptor->deviceType_ == DEVICE_TYPE_MIC) {
+    for (auto& descriptor : descriptors) {
+        if (descriptor != nullptr && descriptor->networkId_ == incomingDevice->networkId_ &&
+            descriptor->deviceRole_ == INPUT_DEVICE && descriptor->deviceType_ == DEVICE_TYPE_MIC) {
             hasDescriptor = true;
             return make_unique<AudioDeviceDescriptor>(*descriptor);
         }

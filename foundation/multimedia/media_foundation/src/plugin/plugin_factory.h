@@ -21,7 +21,7 @@
 namespace OHOS {
 namespace Media {
 namespace Plugins {
-template <typename T>
+template<typename T>
 class AutoRegisterPlugin {
 public:
     explicit AutoRegisterPlugin(const GenericPluginDef& pluginDef)
@@ -39,4 +39,4 @@ public:
 } // namespace Plugins
 } // namespace Media
 } // namespace OHOS
-#endif //HISTREAMER_PLUGINS_FACTORY_H
+#endif // HISTREAMER_PLUGINS_FACTORY_H

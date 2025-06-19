@@ -30,19 +30,24 @@ int SQLiteSingleVerStorageExecutor::PrepareForSavingCacheData(SingleVerDataType 
 {
     int errCode = -E_NOT_SUPPORT;
     if (type == SingleVerDataType::LOCAL_TYPE_SQLITE) {
-        std::string insertLocalSql = ((executorState_ == ExecutorState::CACHE_ATTACH_MAIN) ?
-            INSERT_LOCAL_SQL_FROM_CACHEHANDLE : INSERT_CACHE_LOCAL_SQL);
-        std::string updateLocalSql = ((executorState_ == ExecutorState::CACHE_ATTACH_MAIN) ?
-            UPDATE_LOCAL_SQL_FROM_CACHEHANDLE : UPDATE_CACHE_LOCAL_SQL);
-        errCode = PrepareForSavingData(SELECT_CACHE_LOCAL_HASH_SQL, insertLocalSql, updateLocalSql,
-            saveLocalStatements_);
+        std::string insertLocalSql =
+            ((executorState_ == ExecutorState::CACHE_ATTACH_MAIN) ? INSERT_LOCAL_SQL_FROM_CACHEHANDLE
+                                                                  : INSERT_CACHE_LOCAL_SQL);
+        std::string updateLocalSql =
+            ((executorState_ == ExecutorState::CACHE_ATTACH_MAIN) ? UPDATE_LOCAL_SQL_FROM_CACHEHANDLE
+                                                                  : UPDATE_CACHE_LOCAL_SQL);
+        errCode =
+            PrepareForSavingData(SELECT_CACHE_LOCAL_HASH_SQL, insertLocalSql, updateLocalSql, saveLocalStatements_);
     } else if (type == SingleVerDataType::SYNC_TYPE) {
-        std::string insertSyncSql = ((executorState_ == ExecutorState::MAIN_ATTACH_CACHE) ?
-            INSERT_CACHE_SYNC_SQL_FROM_MAINHANDLE : INSERT_CACHE_SYNC_SQL);
-        std::string updateSyncSql = ((executorState_ == ExecutorState::MAIN_ATTACH_CACHE) ?
-            UPDATE_CACHE_SYNC_SQL_FROM_MAINHANDLE : UPDATE_CACHE_SYNC_SQL);
-        std::string selectSyncHashSql = ((executorState_ == ExecutorState::MAIN_ATTACH_CACHE) ?
-            SELECT_CACHE_SYNC_HASH_SQL_FROM_MAINHANDLE : SELECT_CACHE_SYNC_HASH_SQL);
+        std::string insertSyncSql =
+            ((executorState_ == ExecutorState::MAIN_ATTACH_CACHE) ? INSERT_CACHE_SYNC_SQL_FROM_MAINHANDLE
+                                                                  : INSERT_CACHE_SYNC_SQL);
+        std::string updateSyncSql =
+            ((executorState_ == ExecutorState::MAIN_ATTACH_CACHE) ? UPDATE_CACHE_SYNC_SQL_FROM_MAINHANDLE
+                                                                  : UPDATE_CACHE_SYNC_SQL);
+        std::string selectSyncHashSql =
+            ((executorState_ == ExecutorState::MAIN_ATTACH_CACHE) ? SELECT_CACHE_SYNC_HASH_SQL_FROM_MAINHANDLE
+                                                                  : SELECT_CACHE_SYNC_HASH_SQL);
         errCode = PrepareForSavingData(selectSyncHashSql, insertSyncSql, updateSyncSql, saveSyncStatements_);
     }
     if (errCode != E_OK) {
@@ -77,8 +82,8 @@ int SQLiteSingleVerStorageExecutor::ResetForMigrateCacheData()
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteSingleVerStorageExecutor::RemoveDeviceDataInCacheMode(const std::string &hashDev,
-    bool isNeedNotify, uint64_t recordVersion) const
+int SQLiteSingleVerStorageExecutor::RemoveDeviceDataInCacheMode(
+    const std::string& hashDev, bool isNeedNotify, uint64_t recordVersion) const
 {
     // device name always hash string.
     std::vector<uint8_t> devVect(hashDev.begin(), hashDev.end());
@@ -98,9 +103,9 @@ int SQLiteSingleVerStorageExecutor::RemoveDeviceDataInCacheMode(const std::strin
         dataItem.flag = DataItem::REMOVE_DEVICE_DATA_FLAG;
     }
 
-    sqlite3_stmt *statement = nullptr;
-    std::string sql = (executorState_ == ExecutorState::MAIN_ATTACH_CACHE) ?
-        INSERT_CACHE_SYNC_SQL_FROM_MAINHANDLE : INSERT_CACHE_SYNC_SQL;
+    sqlite3_stmt* statement = nullptr;
+    std::string sql = (executorState_ == ExecutorState::MAIN_ATTACH_CACHE) ? INSERT_CACHE_SYNC_SQL_FROM_MAINHANDLE
+                                                                           : INSERT_CACHE_SYNC_SQL;
     errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         goto ERROR;
@@ -124,18 +129,18 @@ ERROR:
 }
 
 int SQLiteSingleVerStorageExecutor::GetMinVersionCacheData(
-    std::vector<DataItem> &dataItems, uint64_t &minVerIncurCacheDb) const
+    std::vector<DataItem>& dataItems, uint64_t& minVerIncurCacheDb) const
 {
     std::string sql;
     if (executorState_ == ExecutorState::MAIN_ATTACH_CACHE) {
         sql = MIGRATE_SELECT_MIN_VER_CACHEDATA_FROM_MAINHANDLE;
-    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN)  {
+    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN) {
         sql = MIGRATE_SELECT_MIN_VER_CACHEDATA_FROM_CACHEHANDLE;
     } else {
         return -E_INVALID_ARGS;
     }
 
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         LOGE("GetStatement fail when get min version cache data! errCode = [%d]", errCode);
@@ -151,7 +156,7 @@ int SQLiteSingleVerStorageExecutor::GetMinVersionCacheData(
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteSingleVerStorageExecutor::MigrateRmDevData(const DataItem &dataItem) const
+int SQLiteSingleVerStorageExecutor::MigrateRmDevData(const DataItem& dataItem) const
 {
     if (dataItem.key != REMOVE_DEVICE_DATA_KEY) {
         LOGE("This item not means remove devices data, can not continue exe!");
@@ -161,13 +166,13 @@ int SQLiteSingleVerStorageExecutor::MigrateRmDevData(const DataItem &dataItem) c
     std::string sql;
     if (executorState_ == ExecutorState::MAIN_ATTACH_CACHE) {
         sql = dataItem.value.empty() ? REMOVE_ALL_DEV_DATA_SQL : REMOVE_DEV_DATA_SQL;
-    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN)  {
-        sql = dataItem.value.empty() ? REMOVE_ALL_DEV_DATA_SQL_FROM_CACHEHANDLE: REMOVE_DEV_DATA_SQL_FROM_CACHEHANDLE;
+    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN) {
+        sql = dataItem.value.empty() ? REMOVE_ALL_DEV_DATA_SQL_FROM_CACHEHANDLE : REMOVE_DEV_DATA_SQL_FROM_CACHEHANDLE;
     } else {
         return -E_INVALID_ARGS;
     }
 
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         LOGE("GetStatement fail when remove device data migrating-data to main! errCode = [%d]", errCode);
@@ -191,13 +196,13 @@ END:
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteSingleVerStorageExecutor::AttachMainDbAndCacheDb(CipherType type, const CipherPassword &passwd,
-    const std::string &attachDbAbsPath, EngineState engineState)
+int SQLiteSingleVerStorageExecutor::AttachMainDbAndCacheDb(
+    CipherType type, const CipherPassword& passwd, const std::string& attachDbAbsPath, EngineState engineState)
 {
     std::string attachAsName;
     if (engineState == EngineState::MAINDB) {
         attachAsName = "cache";
-    } else if (engineState == EngineState::CACHEDB)  {
+    } else if (engineState == EngineState::CACHEDB) {
         attachAsName = "maindb";
     } else if (engineState == EngineState::ATTACHING) {
         executorState_ = ExecutorState::MAIN_ATTACH_CACHE;
@@ -214,7 +219,7 @@ int SQLiteSingleVerStorageExecutor::AttachMainDbAndCacheDb(CipherType type, cons
 
     if (engineState == EngineState::MAINDB) {
         executorState_ = ExecutorState::MAIN_ATTACH_CACHE;
-    } else if (engineState == EngineState::CACHEDB)  {
+    } else if (engineState == EngineState::CACHEDB) {
         executorState_ = ExecutorState::CACHE_ATTACH_MAIN;
     } else {
         return -E_INVALID_ARGS;
@@ -224,13 +229,13 @@ int SQLiteSingleVerStorageExecutor::AttachMainDbAndCacheDb(CipherType type, cons
     return errCode;
 }
 
-int SQLiteSingleVerStorageExecutor::GetMaxVersionInCacheDb(uint64_t &maxVersion) const
+int SQLiteSingleVerStorageExecutor::GetMaxVersionInCacheDb(uint64_t& maxVersion) const
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     std::string sql;
     if (executorState_ == ExecutorState::MAIN_ATTACH_CACHE) {
         sql = GET_MAX_VER_CACHEDATA_FROM_MAINHANDLE;
-    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN)  {
+    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN) {
         sql = GET_MAX_VER_CACHEDATA_FROM_CACHEHANDLE;
     } else {
         return -E_INVALID_ARGS;
@@ -254,13 +259,13 @@ int SQLiteSingleVerStorageExecutor::GetMaxVersionInCacheDb(uint64_t &maxVersion)
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteSingleVerStorageExecutor::MigrateDataItem(DataItem &dataItem, const NotifyMigrateSyncData &syncData)
+int SQLiteSingleVerStorageExecutor::MigrateDataItem(DataItem& dataItem, const NotifyMigrateSyncData& syncData)
 {
     // Put or delete. Prepare notify data here.
     NotifyConflictAndObserverData notify;
     notify.committedData = syncData.committedData;
-    int errCode = PutIntoConflictAndCommitForMigrateCache(dataItem, {dataItem.dev.empty(), dataItem.dev}, notify,
-        syncData.isPermitForceWrite);
+    int errCode = PutIntoConflictAndCommitForMigrateCache(
+        dataItem, { dataItem.dev.empty(), dataItem.dev }, notify, syncData.isPermitForceWrite);
     if (errCode != E_OK) {
         ResetForMigrateCacheData();
         LOGE("PutIntoConflictAndCommitForMigrateCache failed, errCode = %d", errCode);
@@ -272,7 +277,7 @@ int SQLiteSingleVerStorageExecutor::MigrateDataItem(DataItem &dataItem, const No
         return errCode;
     }
     bool isUpdate = notify.dataStatus.preStatus != DataStatus::NOEXISTED;
-    sqlite3_stmt *statement = migrateSyncStatements_.GetDataSaveStatement(isUpdate);
+    sqlite3_stmt* statement = migrateSyncStatements_.GetDataSaveStatement(isUpdate);
     if (statement == nullptr) {
         LOGE("GetStatement fail when put migrating-data to main! ");
         return -E_INVALID_ARGS;
@@ -299,11 +304,11 @@ END:
     return errCode;
 }
 
-int SQLiteSingleVerStorageExecutor::CheckDataWithQuery(std::vector<DataItem> &dataItems)
+int SQLiteSingleVerStorageExecutor::CheckDataWithQuery(std::vector<DataItem>& dataItems)
 {
     int errCode = E_OK;
-    sqlite3_stmt *stmt = nullptr;
-    for (auto &item : dataItems) {
+    sqlite3_stmt* stmt = nullptr;
+    for (auto& item : dataItems) {
         if ((item.flag & DataItem::REMOTE_DEVICE_DATA_MISS_QUERY) == 0) {
             continue;
         }
@@ -334,11 +339,11 @@ int SQLiteSingleVerStorageExecutor::CheckDataWithQuery(std::vector<DataItem> &da
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteSingleVerStorageExecutor::MigrateDataItems(std::vector<DataItem> &dataItems, NotifyMigrateSyncData &syncData)
+int SQLiteSingleVerStorageExecutor::MigrateDataItems(std::vector<DataItem>& dataItems, NotifyMigrateSyncData& syncData)
 {
     syncData.isRemote = ((dataItems[0].flag & DataItem::LOCAL_FLAG) == 0);
     syncData.isRemoveDeviceData = (dataItems[0].flag & DataItem::REMOVE_DEVICE_DATA_FLAG) != 0 ||
-        (dataItems[0].flag & DataItem::REMOVE_DEVICE_DATA_NOTIFY_FLAG) != 0;
+                                  (dataItems[0].flag & DataItem::REMOVE_DEVICE_DATA_NOTIFY_FLAG) != 0;
 
     int errCode = CheckDataWithQuery(dataItems);
     if (errCode != E_OK) {
@@ -346,7 +351,7 @@ int SQLiteSingleVerStorageExecutor::MigrateDataItems(std::vector<DataItem> &data
         goto END;
     }
 
-    for (auto &item : dataItems) {
+    for (auto& item : dataItems) {
         // Remove device data owns one version itself.
         // Get entry here. Prepare notify data in storageEngine.
         if (syncData.isRemoveDeviceData) {
@@ -378,8 +383,8 @@ END:
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteSingleVerStorageExecutor::MigrateSyncDataByVersion(uint64_t recordVer, NotifyMigrateSyncData &syncData,
-    std::vector<DataItem> &dataItems)
+int SQLiteSingleVerStorageExecutor::MigrateSyncDataByVersion(
+    uint64_t recordVer, NotifyMigrateSyncData& syncData, std::vector<DataItem>& dataItems)
 {
     int errCode = StartTransaction(TransactType::IMMEDIATE);
     if (errCode != E_OK) {
@@ -428,13 +433,13 @@ int SQLiteSingleVerStorageExecutor::DelCacheDbDataByVersion(uint64_t version) co
     std::string sql;
     if (executorState_ == ExecutorState::MAIN_ATTACH_CACHE) {
         sql = MIGRATE_DEL_DATA_BY_VERSION_FROM_MAINHANDLE;
-    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN)  {
+    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN) {
         sql = MIGRATE_DEL_DATA_BY_VERSION_FROM_CACHEHANDLE;
     } else {
         return -E_INVALID_ARGS;
     }
 
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         LOGE("GetStatement fail when delete cache data by version! errCode = [%d]", errCode);
@@ -462,7 +467,7 @@ int SQLiteSingleVerStorageExecutor::VacuumLocalData() const
     std::string sql;
     if (executorState_ == ExecutorState::MAIN_ATTACH_CACHE) {
         sql = MIGRATE_VACUUM_LOCAL_SQL_FROM_MAINHANDLE;
-    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN)  {
+    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN) {
         sql = MIGRATE_VACUUM_LOCAL_SQL_FROM_CACHEHANDLE;
     } else {
         return -E_INVALID_ARGS;
@@ -484,7 +489,7 @@ int SQLiteSingleVerStorageExecutor::MigrateLocalData()
     std::string migrateLocaldataSql;
     if (executorState_ == ExecutorState::MAIN_ATTACH_CACHE) {
         migrateLocaldataSql = MIGRATE_LOCAL_SQL_FROM_MAINHANDLE;
-    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN)  {
+    } else if (executorState_ == ExecutorState::CACHE_ATTACH_MAIN) {
         migrateLocaldataSql = MIGRATE_LOCAL_SQL_FROM_CACHEHANDLE;
     } else {
         return -E_INVALID_ARGS;
@@ -499,8 +504,8 @@ int SQLiteSingleVerStorageExecutor::MigrateLocalData()
     return VacuumLocalData();
 }
 
-int SQLiteSingleVerStorageExecutor::BindSyncDataInCacheMode(sqlite3_stmt *statement,
-    const DataItem &dataItem, const Key &hashKey, uint64_t recordVersion) const
+int SQLiteSingleVerStorageExecutor::BindSyncDataInCacheMode(
+    sqlite3_stmt* statement, const DataItem& dataItem, const Key& hashKey, uint64_t recordVersion) const
 {
     int errCode = BindPrimaryKeySyncDataInCacheMode(statement, hashKey, recordVersion);
     if (errCode != E_OK) {
@@ -528,8 +533,8 @@ int SQLiteSingleVerStorageExecutor::BindSyncDataInCacheMode(sqlite3_stmt *statem
 
     LOGD("Write timestamp:%" PRIu64 " timestamp:%" PRIu64 ", flag:%" PRIu64 ", version:%" PRIu64,
         dataItem.writeTimestamp, dataItem.timestamp, dataItem.flag, recordVersion);
-    errCode = SQLiteUtils::BindInt64ToStatement(statement, BIND_CACHE_SYNC_FLAG_INDEX,
-        static_cast<int64_t>(dataItem.flag));
+    errCode =
+        SQLiteUtils::BindInt64ToStatement(statement, BIND_CACHE_SYNC_FLAG_INDEX, static_cast<int64_t>(dataItem.flag));
     if (errCode != E_OK) {
         LOGE("Bind saved sync data flag failed:%d", errCode);
         return errCode;
@@ -543,7 +548,7 @@ int SQLiteSingleVerStorageExecutor::BindSyncDataInCacheMode(sqlite3_stmt *statem
 }
 
 int SQLiteSingleVerStorageExecutor::BindPrimaryKeySyncDataInCacheMode(
-    sqlite3_stmt *statement, const Key &hashKey, uint64_t recordVersion) const
+    sqlite3_stmt* statement, const Key& hashKey, uint64_t recordVersion) const
 {
     int errCode = SQLiteUtils::BindBlobToStatement(statement, BIND_CACHE_SYNC_HASH_KEY_INDEX, hashKey, false);
     if (errCode != E_OK) {
@@ -558,7 +563,7 @@ int SQLiteSingleVerStorageExecutor::BindPrimaryKeySyncDataInCacheMode(
 }
 
 int SQLiteSingleVerStorageExecutor::BindTimestampSyncDataInCacheMode(
-    sqlite3_stmt *statement, const DataItem &dataItem) const
+    sqlite3_stmt* statement, const DataItem& dataItem) const
 {
     int errCode = SQLiteUtils::BindInt64ToStatement(statement, BIND_CACHE_SYNC_STAMP_INDEX, dataItem.timestamp);
     if (errCode != E_OK) {
@@ -573,8 +578,8 @@ int SQLiteSingleVerStorageExecutor::BindTimestampSyncDataInCacheMode(
     return errCode;
 }
 
-int SQLiteSingleVerStorageExecutor::BindDevSyncDataInCacheMode(sqlite3_stmt *statement,
-    const std::string &origDev, const std::string &deviceName) const
+int SQLiteSingleVerStorageExecutor::BindDevSyncDataInCacheMode(
+    sqlite3_stmt* statement, const std::string& origDev, const std::string& deviceName) const
 {
     std::string devName = DBCommon::TransferHashString(deviceName);
     std::vector<uint8_t> devVect(devName.begin(), devName.end());
@@ -592,7 +597,7 @@ int SQLiteSingleVerStorageExecutor::BindDevSyncDataInCacheMode(sqlite3_stmt *sta
     return errCode;
 }
 
-int SQLiteSingleVerStorageExecutor::GetExpandedCheckSql(QueryObject query, DataItem &dataItem)
+int SQLiteSingleVerStorageExecutor::GetExpandedCheckSql(QueryObject query, DataItem& dataItem)
 {
     int errCode = E_OK;
     SqliteQueryHelper helper = query.GetQueryHelper(errCode);
@@ -604,7 +609,7 @@ int SQLiteSingleVerStorageExecutor::GetExpandedCheckSql(QueryObject query, DataI
         LOGE("Get sync data check sql failed");
         return errCode;
     }
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     errCode = SQLiteUtils::GetStatement(dbHandle_, sql, stmt);
     if (errCode != E_OK) {
         LOGE("Get statement fail. %d", errCode);
@@ -626,8 +631,8 @@ END:
     return errCode;
 }
 
-int SQLiteSingleVerStorageExecutor::SaveSyncDataItemInCacheMode(DataItem &dataItem, const DeviceInfo &deviceInfo,
-    Timestamp &maxStamp, uint64_t recordVersion, const QueryObject &query)
+int SQLiteSingleVerStorageExecutor::SaveSyncDataItemInCacheMode(DataItem& dataItem, const DeviceInfo& deviceInfo,
+    Timestamp& maxStamp, uint64_t recordVersion, const QueryObject& query)
 {
     Key hashKey;
     int errCode = E_OK;
@@ -663,8 +668,8 @@ int SQLiteSingleVerStorageExecutor::SaveSyncDataItemInCacheMode(DataItem &dataIt
     return ResetForSavingCacheData(SingleVerDataType::SYNC_TYPE);
 }
 
-int SQLiteSingleVerStorageExecutor::SaveSyncDataToCacheDatabase(const DataItem &dataItem,
-    const Key &hashKey, uint64_t recordVersion) const
+int SQLiteSingleVerStorageExecutor::SaveSyncDataToCacheDatabase(
+    const DataItem& dataItem, const Key& hashKey, uint64_t recordVersion) const
 {
     auto statement = saveSyncStatements_.GetDataSaveStatement(false);
     if (statement == nullptr) {
@@ -682,9 +687,9 @@ int SQLiteSingleVerStorageExecutor::SaveSyncDataToCacheDatabase(const DataItem &
     return errCode;
 }
 
-int SQLiteSingleVerStorageExecutor::PutLocalDataToCacheDB(const LocalDataItem &dataItem) const
+int SQLiteSingleVerStorageExecutor::PutLocalDataToCacheDB(const LocalDataItem& dataItem) const
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, INSERT_CACHE_LOCAL_SQL, statement);
     if (errCode != E_OK) {
         goto ERROR;
@@ -705,11 +710,10 @@ ERROR:
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteSingleVerStorageExecutor::BindLocalDataInCacheMode(sqlite3_stmt *statement,
-    const LocalDataItem &dataItem) const
+int SQLiteSingleVerStorageExecutor::BindLocalDataInCacheMode(
+    sqlite3_stmt* statement, const LocalDataItem& dataItem) const
 {
-    int errCode = SQLiteUtils::BindBlobToStatement(statement,
-        BIND_CACHE_LOCAL_HASH_KEY_INDEX, dataItem.hashKey, false);
+    int errCode = SQLiteUtils::BindBlobToStatement(statement, BIND_CACHE_LOCAL_HASH_KEY_INDEX, dataItem.hashKey, false);
     if (errCode != E_OK) {
         LOGE("[SingleVerExe][BindLocalData]Bind hash key error:%d", errCode);
         return errCode;
@@ -739,8 +743,8 @@ int SQLiteSingleVerStorageExecutor::BindLocalDataInCacheMode(sqlite3_stmt *state
         return errCode;
     }
 
-    errCode = SQLiteUtils::BindInt64ToStatement(statement, BIND_CACHE_LOCAL_FLAG_INDEX,
-        static_cast<int64_t>(dataItem.flag));
+    errCode =
+        SQLiteUtils::BindInt64ToStatement(statement, BIND_CACHE_LOCAL_FLAG_INDEX, static_cast<int64_t>(dataItem.flag));
     if (errCode != E_OK) {
         LOGE("[SingleVerExe][BindLocalData]Bind local data flag failed:%d", errCode);
         return errCode;
@@ -749,8 +753,8 @@ int SQLiteSingleVerStorageExecutor::BindLocalDataInCacheMode(sqlite3_stmt *state
     return E_OK;
 }
 
-int SQLiteSingleVerStorageExecutor::PutIntoConflictAndCommitForMigrateCache(DataItem &dataItem,
-    const DeviceInfo &deviceInfo, NotifyConflictAndObserverData &notify, bool isPermitForceWrite)
+int SQLiteSingleVerStorageExecutor::PutIntoConflictAndCommitForMigrateCache(
+    DataItem& dataItem, const DeviceInfo& deviceInfo, NotifyConflictAndObserverData& notify, bool isPermitForceWrite)
 {
     int errCode = PrepareForNotifyConflictAndObserver(dataItem, deviceInfo, notify, isPermitForceWrite);
     if (errCode != E_OK) {
@@ -777,15 +781,15 @@ int SQLiteSingleVerStorageExecutor::PutIntoConflictAndCommitForMigrateCache(Data
     return ResetForMigrateCacheData();
 }
 
-int SQLiteSingleVerStorageExecutor::GetMinTimestampInCacheDB(Timestamp &minStamp) const
+int SQLiteSingleVerStorageExecutor::GetMinTimestampInCacheDB(Timestamp& minStamp) const
 {
     if (dbHandle_ == nullptr) {
         return E_OK;
     }
-    std::string sql = ((executorState_ == ExecutorState::CACHE_ATTACH_MAIN) ?
-        SELECT_NATIVE_MIN_TIMESTAMP_IN_CACHE_SYNC_DATA_SQL :
-        SELECT_NATIVE_MIN_TIMESTAMP_IN_CACHE_SYNC_DATA_SQL_FROM_MAINHANDLE);
-    sqlite3_stmt *statement = nullptr;
+    std::string sql = ((executorState_ == ExecutorState::CACHE_ATTACH_MAIN)
+                           ? SELECT_NATIVE_MIN_TIMESTAMP_IN_CACHE_SYNC_DATA_SQL
+                           : SELECT_NATIVE_MIN_TIMESTAMP_IN_CACHE_SYNC_DATA_SQL_FROM_MAINHANDLE);
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         goto ERROR;
@@ -835,11 +839,12 @@ int SQLiteSingleVerStorageExecutor::InitMigrateTimestampOffset()
     // the last data record in the original mainDB after the migration.
     migrateTimeOffset_ = minTimeInCache - maxTimeInMain - 1;
     LOGI("Min timestamp in cacheDB is %" PRIu64 ", max timestamp in mainDB is %" PRIu64 ". Time offset during migrating"
-        " is %" PRId64 ".", minTimeInCache, maxTimeInMain, migrateTimeOffset_);
+         " is %" PRId64 ".",
+        minTimeInCache, maxTimeInMain, migrateTimeOffset_);
     return E_OK;
 }
 
-int SQLiteSingleVerStorageExecutor::ProcessTimestampForSyncDataInCacheDB(std::vector<DataItem> &dataItems)
+int SQLiteSingleVerStorageExecutor::ProcessTimestampForSyncDataInCacheDB(std::vector<DataItem>& dataItems)
 {
     if (dataItems.empty()) {
         LOGE("[SQLiteSingleVerStorageExecutor::ProcessTimestampForCacheDB] Invalid parameter : dataItems.");
@@ -854,7 +859,7 @@ int SQLiteSingleVerStorageExecutor::ProcessTimestampForSyncDataInCacheDB(std::ve
 
     // Set real timestamp for DataItem in dataItems and get the max timestamp in these dataitems.
     Timestamp maxTimeInDataItems = 0;
-    for (auto &item : dataItems) {
+    for (auto& item : dataItems) {
         item.timestamp -= migrateTimeOffset_;
         maxTimeInDataItems = std::max(maxTimeInDataItems, item.timestamp);
     }
@@ -864,8 +869,8 @@ int SQLiteSingleVerStorageExecutor::ProcessTimestampForSyncDataInCacheDB(std::ve
     return E_OK;
 }
 
-int SQLiteSingleVerStorageExecutor::GetEntriesForNotifyRemoveDevData(const DataItem &item,
-    std::vector<Entry> &entries) const
+int SQLiteSingleVerStorageExecutor::GetEntriesForNotifyRemoveDevData(
+    const DataItem& item, std::vector<Entry>& entries) const
 {
     // When removing device data, key is 'remove', value is device name.
     if (item.key != REMOVE_DEVICE_DATA_KEY) {
@@ -928,7 +933,7 @@ void SQLiteSingleVerStorageExecutor::ClearMigrateData()
     isSyncMigrating_ = false;
 }
 
-int SQLiteSingleVerStorageExecutor::GetMaxTimestampDuringMigrating(Timestamp &maxTimestamp) const
+int SQLiteSingleVerStorageExecutor::GetMaxTimestampDuringMigrating(Timestamp& maxTimestamp) const
 {
     if (maxTimestampInMainDB_ == 0) {
         return -E_NOT_INIT;
@@ -937,16 +942,16 @@ int SQLiteSingleVerStorageExecutor::GetMaxTimestampDuringMigrating(Timestamp &ma
     return E_OK;
 }
 
-int SQLiteSingleVerStorageExecutor::DeleteMetaData(const std::vector<Key> &keys)
+int SQLiteSingleVerStorageExecutor::DeleteMetaData(const std::vector<Key>& keys)
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     const std::string sql = attachMetaMode_ ? REMOVE_ATTACH_META_VALUE_SQL : REMOVE_META_VALUE_SQL;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         return errCode;
     }
 
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         errCode = SQLiteUtils::BindBlobToStatement(statement, 1, key, false); // first arg.
         if (errCode != E_OK) {
             break;
@@ -964,11 +969,11 @@ int SQLiteSingleVerStorageExecutor::DeleteMetaData(const std::vector<Key> &keys)
     return CheckCorruptedStatus(errCode);
 }
 
-int SQLiteSingleVerStorageExecutor::DeleteMetaDataByPrefixKey(const Key &keyPrefix)
+int SQLiteSingleVerStorageExecutor::DeleteMetaDataByPrefixKey(const Key& keyPrefix)
 {
-    sqlite3_stmt *statement = nullptr;
-    const std::string sql = attachMetaMode_ ?
-        REMOVE_ATTACH_META_VALUE_BY_KEY_PREFIX_SQL : REMOVE_META_VALUE_BY_KEY_PREFIX_SQL;
+    sqlite3_stmt* statement = nullptr;
+    const std::string sql =
+        attachMetaMode_ ? REMOVE_ATTACH_META_VALUE_BY_KEY_PREFIX_SQL : REMOVE_META_VALUE_BY_KEY_PREFIX_SQL;
 
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {

@@ -23,7 +23,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
-constexpr const char *TEST_IFACE = "TEST_IFACE";
+constexpr const char* TEST_IFACE = "TEST_IFACE";
 constexpr uint32_t TEST_UID = 4454;
 } // namespace
 

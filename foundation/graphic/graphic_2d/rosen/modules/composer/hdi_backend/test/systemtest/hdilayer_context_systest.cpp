@@ -20,9 +20,7 @@ namespace Rosen {
 namespace MockSys {
 class SurfaceListener : public IBufferConsumerListener {
 public:
-    void OnBufferAvailable() override
-    {
-    }
+    void OnBufferAvailable() override {}
 };
 
 HdiLayerContext::HdiLayerContext(GraphicIRect dstRect, GraphicIRect srcRect, uint32_t zOrder)
@@ -72,7 +70,7 @@ GSError HdiLayerContext::DrawBufferColor()
         return SURFACE_ERROR_NULLPTR;
     }
 
-    auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
+    auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
     DrawColor(addr, (uint32_t)buffer->GetWidth(), (uint32_t)buffer->GetHeight());
 
     BufferFlushConfig flushConfig = {
@@ -86,12 +84,12 @@ GSError HdiLayerContext::DrawBufferColor()
     return ret;
 }
 
-void HdiLayerContext::DrawColor(void *image, uint32_t width, uint32_t height)
+void HdiLayerContext::DrawColor(void* image, uint32_t width, uint32_t height)
 {
     static uint32_t value = 0xff00ffff;
-    uint32_t *pixel = static_cast<uint32_t *>(image);
+    uint32_t* pixel = static_cast<uint32_t*>(image);
     for (uint32_t x = 0; x < width; x++) {
-        for (uint32_t y = 0;  y < height; y++) {
+        for (uint32_t y = 0; y < height; y++) {
             *pixel++ = value;
         }
     }

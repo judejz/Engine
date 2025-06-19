@@ -23,35 +23,32 @@
 #include "syspara/parameters.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "SampleHelper"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "SampleHelper" };
 constexpr std::string_view DEVICE_SAMPLE_RUN_TIMES_SYS_PARAM_KEY = "OHOS.Media.AVCodecSample.DeviceSampleRunTimes";
 constexpr int32_t MAX_PAUSE_TIME = 60;
 
 const std::unordered_map<OHOS::MediaAVCodec::Sample::CodecType, std::string> CODEC_TYPE_TO_STRING = {
-    {OHOS::MediaAVCodec::Sample::CodecType::VIDEO_HW_DECODER, "Hardware Decoder"},
-    {OHOS::MediaAVCodec::Sample::CodecType::VIDEO_SW_DECODER, "Software Decoder"},
-    {OHOS::MediaAVCodec::Sample::CodecType::VIDEO_HW_ENCODER, "Hardware Encoder"},
-    {OHOS::MediaAVCodec::Sample::CodecType::VIDEO_SW_ENCODER, "Software Encoder"},
+    { OHOS::MediaAVCodec::Sample::CodecType::VIDEO_HW_DECODER, "Hardware Decoder" },
+    { OHOS::MediaAVCodec::Sample::CodecType::VIDEO_SW_DECODER, "Software Decoder" },
+    { OHOS::MediaAVCodec::Sample::CodecType::VIDEO_HW_ENCODER, "Hardware Encoder" },
+    { OHOS::MediaAVCodec::Sample::CodecType::VIDEO_SW_ENCODER, "Software Encoder" },
 };
 
 const std::unordered_map<OHOS::MediaAVCodec::Sample::CodecRunMode, std::string> RUN_MODE_TO_STRING = {
-    {OHOS::MediaAVCodec::Sample::CodecRunMode::API10_SURFACE, "Surface API10"},
-    {OHOS::MediaAVCodec::Sample::CodecRunMode::API10_BUFFER,  "Buffer API10"},
-    {OHOS::MediaAVCodec::Sample::CodecRunMode::API11_BUFFER,  "Buffer API11"},
-    {OHOS::MediaAVCodec::Sample::CodecRunMode::API11_SURFACE, "Surface API11"},
+    { OHOS::MediaAVCodec::Sample::CodecRunMode::API10_SURFACE, "Surface API10" },
+    { OHOS::MediaAVCodec::Sample::CodecRunMode::API10_BUFFER, "Buffer API10" },
+    { OHOS::MediaAVCodec::Sample::CodecRunMode::API11_BUFFER, "Buffer API11" },
+    { OHOS::MediaAVCodec::Sample::CodecRunMode::API11_SURFACE, "Surface API11" },
 };
 
-const std::unordered_map<bool, std::string> BOOL_TO_STRING = {
-    {false, "false"},
-    {true,  "true"}
-};
+const std::unordered_map<bool, std::string> BOOL_TO_STRING = { { false, "false" }, { true, "true" } };
 
 const std::unordered_map<OH_AVPixelFormat, std::string> PIXEL_FORMAT_TO_STRING = {
-    {AV_PIXEL_FORMAT_YUVI420,           "YUVI420"},
-    {AV_PIXEL_FORMAT_NV12,              "NV12"},
-    {AV_PIXEL_FORMAT_NV21,              "NV21"},
-    {AV_PIXEL_FORMAT_SURFACE_FORMAT,    "SURFACE_FORMAT"},
-    {AV_PIXEL_FORMAT_RGBA,              "RGBA"},
+    { AV_PIXEL_FORMAT_YUVI420, "YUVI420" },
+    { AV_PIXEL_FORMAT_NV12, "NV12" },
+    { AV_PIXEL_FORMAT_NV21, "NV21" },
+    { AV_PIXEL_FORMAT_SURFACE_FORMAT, "SURFACE_FORMAT" },
+    { AV_PIXEL_FORMAT_RGBA, "RGBA" },
 };
 
 inline void Pause(int32_t sleepTime)
@@ -67,7 +64,7 @@ inline void Pause(int32_t sleepTime)
         sleep(sleepTime);
     }
 }
-}
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
@@ -82,7 +79,7 @@ std::string ToString(OH_AVPixelFormat pixelFormat)
     return ret;
 }
 
-int32_t RunSample(const SampleInfo &info)
+int32_t RunSample(const SampleInfo& info)
 {
     std::shared_ptr<SampleBase> sample = SampleFactory::CreateSample(info);
 
@@ -97,7 +94,7 @@ int32_t RunSample(const SampleInfo &info)
     return AVCODEC_SAMPLE_ERR_OK;
 }
 
-void PrintSampleInfo(const SampleInfo &info)
+void PrintSampleInfo(const SampleInfo& info)
 {
     int32_t deviceSampleRunTimes = system::GetIntParameter(DEVICE_SAMPLE_RUN_TIMES_SYS_PARAM_KEY.data(), 0);
     deviceSampleRunTimes++;
@@ -115,15 +112,16 @@ void PrintSampleInfo(const SampleInfo &info)
         info.codecMime.c_str(), info.videoWidth, info.videoHeight, info.frameRate,
         static_cast<double>(info.bitrate) / 1024 / 1024, // 1024: precision
         OHOS::MediaAVCodec::Sample::ToString(static_cast<OH_AVPixelFormat>(info.pixelFormat)).c_str());
-    AVCODEC_LOGI("interval: %{public}dms, dump output: %{public}s",
-        info.frameInterval, BOOL_TO_STRING.at(info.needDumpOutput).c_str());
+    AVCODEC_LOGI("interval: %{public}dms, dump output: %{public}s", info.frameInterval,
+        BOOL_TO_STRING.at(info.needDumpOutput).c_str());
     AVCODEC_LOGI("====== Video sample config ======");
 }
 
 void PrintProgress(int32_t times, int32_t frames)
 {
-    std::cout << "\r\033[K" << "Repeat times left: " << times << ", frames: " << frames  << " " << std::flush;
+    std::cout << "\r\033[K"
+              << "Repeat times left: " << times << ", frames: " << frames << " " << std::flush;
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

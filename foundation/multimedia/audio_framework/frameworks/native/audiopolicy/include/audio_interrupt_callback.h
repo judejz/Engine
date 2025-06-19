@@ -29,9 +29,9 @@ public:
      * @param interruptEvent Indicates the InterruptEvent information needed by client.
      * For details, refer InterruptEventInternal struct in audio_info.h
      */
-    virtual void OnInterrupt(const InterruptEventInternal &interruptEvent) = 0;
+    virtual void OnInterrupt(const InterruptEventInternal& interruptEvent) = 0;
 };
-} // namespce AudioStandard
+} // namespace AudioStandard
 } // namespace OHOS
 
 #endif // ST_AUDIO_INTERRUPT_CALLBACK_H

@@ -25,22 +25,21 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    string g_databaseName;
-    string g_identifier;
-    KvDBProperties g_property;
+string g_testDir;
+string g_databaseName;
+string g_identifier;
+KvDBProperties g_property;
 
-    RdSingleVerNaturalStore *g_store = nullptr;
-    RdSingleVerNaturalStoreConnection *g_connection = nullptr;
+RdSingleVerNaturalStore* g_store = nullptr;
+RdSingleVerNaturalStoreConnection* g_connection = nullptr;
 
-    void GetStorageEngine(RdSingleVerStorageEngine *&storageEngine)
-    {
-        int errCode;
-        storageEngine =
-            static_cast<RdSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
-        EXPECT_EQ(errCode, E_OK);
-    }
+void GetStorageEngine(RdSingleVerStorageEngine*& storageEngine)
+{
+    int errCode;
+    storageEngine = static_cast<RdSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    EXPECT_EQ(errCode, E_OK);
 }
+} // namespace
 
 class DistributedDBStorageRdSingleVerStorageEngineTest : public testing::Test {
 public:
@@ -59,7 +58,7 @@ void DistributedDBStorageRdSingleVerStorageEngineTest::SetUpTestCase(void)
     g_identifier = DBCommon::TransferStringToHex(identifier);
 
     g_databaseName = "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR + "/" + DBConstant::MAINDB_DIR + "/" +
-        DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+                     DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     g_property.SetStringProp(KvDBProperties::DATA_DIR, g_testDir);
     g_property.SetStringProp(KvDBProperties::STORE_ID, "TestGeneralNBStorageEngine");
     g_property.SetStringProp(KvDBProperties::IDENTIFIER_DIR, g_identifier);
@@ -80,7 +79,7 @@ void DistributedDBStorageRdSingleVerStorageEngineTest::SetUp(void)
     ASSERT_EQ(g_store->Open(g_property), E_OK);
 
     int erroCode = E_OK;
-    g_connection = static_cast<RdSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(erroCode));
+    g_connection = static_cast<RdSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(erroCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(erroCode, E_OK);
@@ -96,15 +95,15 @@ void DistributedDBStorageRdSingleVerStorageEngineTest::TearDown(void)
 }
 
 /**
-  * @tc.name: DataTest001
-  * @tc.desc: Change engine state, execute migrate
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: DataTest001
+ * @tc.desc: Change engine state, execute migrate
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerStorageEngineTest, DataTest001, TestSize.Level1)
 {
-    RdSingleVerStorageEngine *storageEngine = nullptr;
+    RdSingleVerStorageEngine* storageEngine = nullptr;
     GetStorageEngine(storageEngine);
     ASSERT_NE(storageEngine, nullptr);
 

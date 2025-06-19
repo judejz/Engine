@@ -45,17 +45,9 @@ unsigned int SyncEngine::discardMsgNum_ = 0;
 std::mutex SyncEngine::queueLock_;
 
 SyncEngine::SyncEngine()
-    : syncInterface_(nullptr),
-      communicator_(nullptr),
-      deviceManager_(nullptr),
-      metadata_(nullptr),
-      execTaskCount_(0),
-      isSyncRetry_(false),
-      communicatorProxy_(nullptr),
-      isActive_(false),
-      remoteExecutor_(nullptr)
-{
-}
+    : syncInterface_(nullptr), communicator_(nullptr), deviceManager_(nullptr), metadata_(nullptr), execTaskCount_(0),
+      isSyncRetry_(false), communicatorProxy_(nullptr), isActive_(false), remoteExecutor_(nullptr)
+{}
 
 SyncEngine::~SyncEngine()
 {
@@ -66,8 +58,8 @@ SyncEngine::~SyncEngine()
     LOGD("[SyncEngine] ~SyncEngine ok!");
 }
 
-int SyncEngine::Initialize(ISyncInterface *syncInterface, const std::shared_ptr<Metadata> &metadata,
-    const InitCallbackParam &callbackParam)
+int SyncEngine::Initialize(
+    ISyncInterface* syncInterface, const std::shared_ptr<Metadata>& metadata, const InitCallbackParam& callbackParam)
 {
     if ((syncInterface == nullptr) || (metadata == nullptr)) {
         return -E_INVALID_ARGS;
@@ -113,17 +105,17 @@ int SyncEngine::Close()
     isActive_ = false;
     UnRegCommunicatorsCallback();
     StopAutoSubscribeTimer();
-    std::vector<ISyncTaskContext *> decContext;
+    std::vector<ISyncTaskContext*> decContext;
     // Clear SyncContexts
     {
         std::unique_lock<std::mutex> lock(contextMapLock_);
-        for (auto &iter : syncTaskContextMap_) {
+        for (auto& iter : syncTaskContextMap_) {
             decContext.push_back(iter.second);
             iter.second = nullptr;
         }
         syncTaskContextMap_.clear();
     }
-    for (auto &iter : decContext) {
+    for (auto& iter : decContext) {
         RefObject::KillAndDecObjRef(iter);
         iter = nullptr;
     }
@@ -132,7 +124,7 @@ int SyncEngine::Close()
     {
         std::lock_guard<std::mutex> msgLock(queueLock_);
         while (!msgQueue_.empty()) {
-            Message *inMsg = msgQueue_.front();
+            Message* inMsg = msgQueue_.front();
             msgQueue_.pop_front();
             if (inMsg != nullptr) {
                 queueCacheSize_ -= GetMsgSize(inMsg);
@@ -147,7 +139,7 @@ int SyncEngine::Close()
         subManager_->ClearAllRemoteQuery();
     }
 
-    RemoteExecutor *executor = GetAndIncRemoteExector();
+    RemoteExecutor* executor = GetAndIncRemoteExector();
     if (executor != nullptr) {
         executor->Close();
         RefObject::DecObjRef(executor);
@@ -158,7 +150,7 @@ int SyncEngine::Close()
     return E_OK;
 }
 
-int SyncEngine::AddSyncOperation(SyncOperation *operation)
+int SyncEngine::AddSyncOperation(SyncOperation* operation)
 {
     if (operation == nullptr) {
         LOGE("[SyncEngine] operation is nullptr");
@@ -168,10 +160,10 @@ int SyncEngine::AddSyncOperation(SyncOperation *operation)
     std::vector<std::string> devices = operation->GetDevices();
     std::string localDeviceId;
     int errCode = GetLocalDeviceId(localDeviceId);
-    for (const auto &deviceId : devices) {
+    for (const auto& deviceId : devices) {
         if (errCode != E_OK) {
-            operation->SetStatus(deviceId, errCode == -E_BUSY ?
-                SyncOperation::OP_BUSY_FAILURE : SyncOperation::OP_FAILED);
+            operation->SetStatus(
+                deviceId, errCode == -E_BUSY ? SyncOperation::OP_BUSY_FAILURE : SyncOperation::OP_FAILED);
             continue;
         }
         if (!CheckDeviceIdValid(deviceId, localDeviceId)) {
@@ -189,8 +181,8 @@ int SyncEngine::AddSyncOperation(SyncOperation *operation)
 void SyncEngine::RemoveSyncOperation(int syncId)
 {
     std::lock_guard<std::mutex> lock(contextMapLock_);
-    for (auto &iter : syncTaskContextMap_) {
-        ISyncTaskContext *context = iter.second;
+    for (auto& iter : syncTaskContextMap_) {
+        ISyncTaskContext* context = iter.second;
         if (context != nullptr) {
             context->RemoveSyncOperation(syncId);
         }
@@ -214,9 +206,10 @@ void SyncEngine::StartCommunicator()
     }
     LOGD("[SyncEngine][StartCommunicator] RegOnConnectCallback");
     int errCode = communicator_->RegOnConnectCallback(
-        [this, deviceManager = deviceManager_](const std::string &targetDev, bool isConnect) {
+        [this, deviceManager = deviceManager_](const std::string& targetDev, bool isConnect) {
             deviceManager->OnDeviceConnectCallback(targetDev, isConnect);
-        }, nullptr);
+        },
+        nullptr);
     if (errCode != E_OK) {
         LOGE("[SyncEngine][StartCommunicator] register failed, auto sync can not use! err %d", errCode);
         return;
@@ -224,7 +217,7 @@ void SyncEngine::StartCommunicator()
     communicator_->Activate();
 }
 
-void SyncEngine::GetOnlineDevices(std::vector<std::string> &devices) const
+void SyncEngine::GetOnlineDevices(std::vector<std::string>& devices) const
 {
     devices.clear();
     if (deviceManager_ != nullptr) {
@@ -232,8 +225,8 @@ void SyncEngine::GetOnlineDevices(std::vector<std::string> &devices) const
     }
 }
 
-int SyncEngine::InitInnerSource(const std::function<void(std::string)> &onRemoteDataChanged,
-    const std::function<void(std::string)> &offlineChanged)
+int SyncEngine::InitInnerSource(
+    const std::function<void(std::string)>& onRemoteDataChanged, const std::function<void(std::string)>& offlineChanged)
 {
     deviceManager_ = new (std::nothrow) DeviceManager();
     if (deviceManager_ == nullptr) {
@@ -250,7 +243,7 @@ int SyncEngine::InitInnerSource(const std::function<void(std::string)> &onRemote
 
     int errCode = E_OK;
     do {
-        CommunicatorProxy *comProxy = nullptr;
+        CommunicatorProxy* comProxy = nullptr;
         {
             std::lock_guard<std::mutex> lock(communicatorProxyLock_);
             comProxy = communicatorProxy_;
@@ -275,9 +268,9 @@ int SyncEngine::InitInnerSource(const std::function<void(std::string)> &onRemote
     return errCode;
 }
 
-int SyncEngine::InitComunicator(const ISyncInterface *syncInterface)
+int SyncEngine::InitComunicator(const ISyncInterface* syncInterface)
 {
-    ICommunicatorAggregator *communicatorAggregator = nullptr;
+    ICommunicatorAggregator* communicatorAggregator = nullptr;
     int errCode = RuntimeContext::GetInstance()->GetCommunicatorAggregator(communicatorAggregator);
     if (communicatorAggregator == nullptr) {
         LOGE("[SyncEngine] Get ICommunicatorAggregator error when init the sync engine err = %d", errCode);
@@ -299,7 +292,7 @@ int SyncEngine::InitComunicator(const ISyncInterface *syncInterface)
     }
 
     errCode = communicator_->RegOnMessageCallback(
-        [this](const std::string &targetDev, Message *inMsg) { MessageReciveCallback(targetDev, inMsg); }, []() {});
+        [this](const std::string& targetDev, Message* inMsg) { MessageReciveCallback(targetDev, inMsg); }, []() {});
     if (errCode != E_OK) {
         LOGE("[SyncEngine] SyncRequestCallback register failed! err = %d", errCode);
         communicatorAggregator->ReleaseCommunicator(communicator_);
@@ -322,10 +315,10 @@ int SyncEngine::InitComunicator(const ISyncInterface *syncInterface)
     return errCode;
 }
 
-int SyncEngine::AddSyncOperForContext(const std::string &deviceId, SyncOperation *operation)
+int SyncEngine::AddSyncOperForContext(const std::string& deviceId, SyncOperation* operation)
 {
     int errCode = E_OK;
-    ISyncTaskContext *context = nullptr;
+    ISyncTaskContext* context = nullptr;
     {
         std::lock_guard<std::mutex> lock(contextMapLock_);
         context = FindSyncTaskContext(deviceId);
@@ -352,8 +345,7 @@ int SyncEngine::AddSyncOperForContext(const std::string &deviceId, SyncOperation
     return errCode;
 }
 
-void SyncEngine::MessageReciveCallbackTask(ISyncTaskContext *context, const ICommunicator *communicator,
-    Message *inMsg)
+void SyncEngine::MessageReciveCallbackTask(ISyncTaskContext* context, const ICommunicator* communicator, Message* inMsg)
 {
     std::string deviceId = context->GetDeviceId();
 
@@ -377,7 +369,7 @@ MSG_CALLBACK_OUT_NOT_DEL:
     ScheduleTaskOut(context, communicator);
 }
 
-void SyncEngine::RemoteDataChangedTask(ISyncTaskContext *context, const ICommunicator *communicator, Message *inMsg)
+void SyncEngine::RemoteDataChangedTask(ISyncTaskContext* context, const ICommunicator* communicator, Message* inMsg)
 {
     std::string deviceId = context->GetDeviceId();
     if (onRemoteDataChanged_ && deviceManager_->IsDeviceOnline(deviceId)) {
@@ -390,7 +382,7 @@ void SyncEngine::RemoteDataChangedTask(ISyncTaskContext *context, const ICommuni
     ScheduleTaskOut(context, communicator);
 }
 
-void SyncEngine::ScheduleTaskOut(ISyncTaskContext *context, const ICommunicator *communicator)
+void SyncEngine::ScheduleTaskOut(ISyncTaskContext* context, const ICommunicator* communicator)
 {
     (void)DealMsgUtilQueueEmpty();
     DecExecTaskCount();
@@ -404,7 +396,7 @@ int SyncEngine::DealMsgUtilQueueEmpty()
         return -E_BUSY; // db is closing just return
     }
     int errCode = E_OK;
-    Message *inMsg = nullptr;
+    Message* inMsg = nullptr;
     {
         std::lock_guard<std::mutex> lock(queueLock_);
         if (msgQueue_.empty()) {
@@ -419,7 +411,7 @@ int SyncEngine::DealMsgUtilQueueEmpty()
     // it will deal with the first message in queue, we should increase object reference counts and sure that resources
     // could be prevented from destroying by other threads.
     do {
-        ISyncTaskContext *nextContext = GetContextForMsg(inMsg->GetTarget(), errCode);
+        ISyncTaskContext* nextContext = GetContextForMsg(inMsg->GetTarget(), errCode);
         if (errCode != E_OK) {
             break;
         }
@@ -436,9 +428,9 @@ int SyncEngine::DealMsgUtilQueueEmpty()
     return errCode;
 }
 
-ISyncTaskContext *SyncEngine::GetContextForMsg(const std::string &targetDev, int &errCode)
+ISyncTaskContext* SyncEngine::GetContextForMsg(const std::string& targetDev, int& errCode)
 {
-    ISyncTaskContext *context = nullptr;
+    ISyncTaskContext* context = nullptr;
     {
         std::lock_guard<std::mutex> lock(contextMapLock_);
         context = FindSyncTaskContext(targetDev);
@@ -463,14 +455,14 @@ ISyncTaskContext *SyncEngine::GetContextForMsg(const std::string &targetDev, int
     return context;
 }
 
-int SyncEngine::ScheduleDealMsg(ISyncTaskContext *context, Message *inMsg)
+int SyncEngine::ScheduleDealMsg(ISyncTaskContext* context, Message* inMsg)
 {
     if (inMsg == nullptr) {
         LOGE("[SyncEngine] MessageReciveCallback inMsg is null!");
         DecExecTaskCount();
         return E_OK;
     }
-    CommunicatorProxy *comProxy = nullptr;
+    CommunicatorProxy* comProxy = nullptr;
     {
         std::lock_guard<std::mutex> lock(communicatorProxyLock_);
         comProxy = communicatorProxy_;
@@ -492,7 +484,7 @@ int SyncEngine::ScheduleDealMsg(ISyncTaskContext *context, Message *inMsg)
     return errCode;
 }
 
-void SyncEngine::MessageReciveCallback(const std::string &targetDev, Message *inMsg)
+void SyncEngine::MessageReciveCallback(const std::string& targetDev, Message* inMsg)
 {
     IncExecTaskCount();
     int errCode = MessageReciveCallbackInner(targetDev, inMsg);
@@ -504,7 +496,7 @@ void SyncEngine::MessageReciveCallback(const std::string &targetDev, Message *in
     }
 }
 
-int SyncEngine::MessageReciveCallbackInner(const std::string &targetDev, Message *inMsg)
+int SyncEngine::MessageReciveCallbackInner(const std::string& targetDev, Message* inMsg)
 {
     if (targetDev.empty() || inMsg == nullptr) {
         LOGE("[SyncEngine][MessageReciveCallback] from a invalid device or inMsg is null ");
@@ -544,7 +536,7 @@ int SyncEngine::MessageReciveCallbackInner(const std::string &targetDev, Message
     }
 
     int errCode = E_OK;
-    ISyncTaskContext *nextContext = GetContextForMsg(targetDev, errCode);
+    ISyncTaskContext* nextContext = GetContextForMsg(targetDev, errCode);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -552,13 +544,12 @@ int SyncEngine::MessageReciveCallbackInner(const std::string &targetDev, Message
     return ScheduleDealMsg(nextContext, inMsg);
 }
 
-void SyncEngine::PutMsgIntoQueue(const std::string &targetDev, Message *inMsg, int msgSize)
+void SyncEngine::PutMsgIntoQueue(const std::string& targetDev, Message* inMsg, int msgSize)
 {
     if (inMsg->GetMessageId() == LOCAL_DATA_CHANGED) {
-        auto iter = std::find_if(msgQueue_.begin(), msgQueue_.end(),
-            [&targetDev](const Message *msg) {
-                return targetDev == msg->GetTarget() && msg->GetMessageId() == LOCAL_DATA_CHANGED;
-            });
+        auto iter = std::find_if(msgQueue_.begin(), msgQueue_.end(), [&targetDev](const Message* msg) {
+            return targetDev == msg->GetTarget() && msg->GetMessageId() == LOCAL_DATA_CHANGED;
+        });
         if (iter != msgQueue_.end()) {
             delete inMsg;
             inMsg = nullptr;
@@ -571,7 +562,7 @@ void SyncEngine::PutMsgIntoQueue(const std::string &targetDev, Message *inMsg, i
     LOGW("[SyncEngine] The quantity of executing threads is beyond maximum. msgQueueSize = %zu", msgQueue_.size());
 }
 
-int SyncEngine::GetMsgSize(const Message *inMsg) const
+int SyncEngine::GetMsgSize(const Message* inMsg) const
 {
     switch (inMsg->GetMessageId()) {
         case TIME_SYNC_MESSAGE:
@@ -598,19 +589,19 @@ int SyncEngine::GetMsgSize(const Message *inMsg) const
     }
 }
 
-ISyncTaskContext *SyncEngine::FindSyncTaskContext(const std::string &deviceId)
+ISyncTaskContext* SyncEngine::FindSyncTaskContext(const std::string& deviceId)
 {
     auto iter = syncTaskContextMap_.find(deviceId);
     if (iter != syncTaskContextMap_.end()) {
-        ISyncTaskContext *context = iter->second;
+        ISyncTaskContext* context = iter->second;
         return context;
     }
     return nullptr;
 }
 
-ISyncTaskContext *SyncEngine::GetSyncTaskContextAndInc(const std::string &deviceId)
+ISyncTaskContext* SyncEngine::GetSyncTaskContextAndInc(const std::string& deviceId)
 {
-    ISyncTaskContext *context = nullptr;
+    ISyncTaskContext* context = nullptr;
     std::lock_guard<std::mutex> lock(contextMapLock_);
     context = FindSyncTaskContext(deviceId);
     if (context == nullptr) {
@@ -625,9 +616,9 @@ ISyncTaskContext *SyncEngine::GetSyncTaskContextAndInc(const std::string &device
     return context;
 }
 
-ISyncTaskContext *SyncEngine::GetSyncTaskContext(const std::string &deviceId, int &errCode)
+ISyncTaskContext* SyncEngine::GetSyncTaskContext(const std::string& deviceId, int& errCode)
 {
-    ISyncTaskContext *context = CreateSyncTaskContext();
+    ISyncTaskContext* context = CreateSyncTaskContext();
     if (context == nullptr) {
         errCode = -E_OUT_OF_MEMORY;
         LOGE("[SyncEngine] SyncTaskContext alloc failed, may be no memory available!");
@@ -640,7 +631,7 @@ ISyncTaskContext *SyncEngine::GetSyncTaskContext(const std::string &deviceId, in
         context = nullptr;
         return nullptr;
     }
-    syncTaskContextMap_.insert(std::pair<std::string, ISyncTaskContext *>(deviceId, context));
+    syncTaskContextMap_.insert(std::pair<std::string, ISyncTaskContext*>(deviceId, context));
     // IncRef for SyncEngine to make sure SyncEngine is valid when context access
     RefObject::IncObjRef(this);
     auto storage = syncInterface_;
@@ -658,7 +649,7 @@ ISyncTaskContext *SyncEngine::GetSyncTaskContext(const std::string &deviceId, in
     return context;
 }
 
-int SyncEngine::ExecSyncTask(ISyncTaskContext *context)
+int SyncEngine::ExecSyncTask(ISyncTaskContext* context)
 {
     if (IsKilled()) {
         return -E_OBJ_IS_KILLED;
@@ -738,21 +729,21 @@ void SyncEngine::SetSyncRetry(bool isRetry)
     isSyncRetry_ = isRetry;
     LOGI("[SyncEngine] SetSyncRetry:%d ok", isRetry);
     std::lock_guard<std::mutex> lock(contextMapLock_);
-    for (auto &iter : syncTaskContextMap_) {
-        ISyncTaskContext *context = iter.second;
+    for (auto& iter : syncTaskContextMap_) {
+        ISyncTaskContext* context = iter.second;
         if (context != nullptr) {
             context->SetSyncRetry(isRetry);
         }
     }
 }
 
-int SyncEngine::SetEqualIdentifier(const std::string &identifier, const std::vector<std::string> &targets)
+int SyncEngine::SetEqualIdentifier(const std::string& identifier, const std::vector<std::string>& targets)
 {
     if (!isActive_) {
         LOGI("[SyncEngine] engine is closed, just put into map");
         return E_OK;
     }
-    ICommunicator *communicator = nullptr;
+    ICommunicator* communicator = nullptr;
     {
         std::lock_guard<std::mutex> lock(equalCommunicatorsLock_);
         if (equalCommunicators_.count(identifier) != 0) {
@@ -767,7 +758,7 @@ int SyncEngine::SetEqualIdentifier(const std::string &identifier, const std::vec
         }
     }
     std::string targetDevices;
-    for (const auto &dev : targets) {
+    for (const auto& dev : targets) {
         targetDevices += DBCommon::StringMasking(dev) + ",";
     }
     LOGI("[SyncEngine] set equal identifier=%.3s, original=%.3s, targetDevices=%s",
@@ -787,19 +778,19 @@ int SyncEngine::SetEqualIdentifier(const std::string &identifier, const std::vec
 void SyncEngine::SetEqualIdentifier()
 {
     std::map<std::string, std::vector<std::string>> equalIdentifier; // key: equalIdentifier value: devices
-    for (auto &item : equalIdentifierMap_) {
+    for (auto& item : equalIdentifierMap_) {
         if (equalIdentifier.find(item.second) == equalIdentifier.end()) {
-            equalIdentifier[item.second] = {item.first};
+            equalIdentifier[item.second] = { item.first };
         } else {
             equalIdentifier[item.second].push_back(item.first);
         }
     }
-    for (const auto &item : equalIdentifier) {
+    for (const auto& item : equalIdentifier) {
         SetEqualIdentifier(item.first, item.second);
     }
 }
 
-void SyncEngine::SetEqualIdentifierMap(const std::string &identifier, const std::vector<std::string> &targets)
+void SyncEngine::SetEqualIdentifierMap(const std::string& identifier, const std::vector<std::string>& targets)
 {
     for (auto iter = equalIdentifierMap_.begin(); iter != equalIdentifierMap_.end();) {
         if (identifier == iter->second) {
@@ -808,18 +799,18 @@ void SyncEngine::SetEqualIdentifierMap(const std::string &identifier, const std:
         }
         iter++;
     }
-    for (const auto &device : targets) {
+    for (const auto& device : targets) {
         equalIdentifierMap_[device] = identifier;
     }
 }
 
-void SyncEngine::OfflineHandleByDevice(const std::string &deviceId, ISyncInterface *storage)
+void SyncEngine::OfflineHandleByDevice(const std::string& deviceId, ISyncInterface* storage)
 {
     if (!isActive_) {
         LOGD("[SyncEngine][OfflineHandleByDevice] ignore offline because not init");
         return;
     }
-    RemoteExecutor *executor = GetAndIncRemoteExector();
+    RemoteExecutor* executor = GetAndIncRemoteExector();
     if (executor != nullptr) {
         executor->NotifyDeviceOffline(deviceId);
         RefObject::DecObjRef(executor);
@@ -830,16 +821,16 @@ void SyncEngine::OfflineHandleByDevice(const std::string &deviceId, ISyncInterfa
     std::vector<std::string> remoteQueryId;
     subManager_->GetRemoteSubscribeQueryIds(deviceId, remoteQueryId);
     subManager_->ClearRemoteSubscribeQuery(deviceId);
-    for (const auto &queryId: remoteQueryId) {
+    for (const auto& queryId : remoteQueryId) {
         if (!subManager_->IsQueryExistSubscribe(queryId)) {
-            static_cast<SingleVerKvDBSyncInterface *>(storage)->RemoveSubscribe(queryId);
+            static_cast<SingleVerKvDBSyncInterface*>(storage)->RemoveSubscribe(queryId);
         }
     }
     DBInfo dbInfo;
-    static_cast<SyncGenericInterface *>(storage)->GetDBInfo(dbInfo);
+    static_cast<SyncGenericInterface*>(storage)->GetDBInfo(dbInfo);
     RuntimeContext::GetInstance()->RemoveRemoteSubscribe(dbInfo, deviceId);
     // get context and Inc context if context is not nullptr
-    ISyncTaskContext *context = GetSyncTaskContextAndInc(deviceId);
+    ISyncTaskContext* context = GetSyncTaskContextAndInc(deviceId);
     {
         std::lock_guard<std::mutex> lock(communicatorProxyLock_);
         if (communicatorProxy_ == nullptr) {
@@ -860,35 +851,35 @@ void SyncEngine::OfflineHandleByDevice(const std::string &deviceId, ISyncInterfa
     }
 }
 
-void SyncEngine::GetLocalSubscribeQueries(const std::string &device, std::vector<QuerySyncObject> &subscribeQueries)
+void SyncEngine::GetLocalSubscribeQueries(const std::string& device, std::vector<QuerySyncObject>& subscribeQueries)
 {
     subManager_->GetLocalSubscribeQueries(device, subscribeQueries);
 }
 
-void SyncEngine::GetRemoteSubscribeQueryIds(const std::string &device, std::vector<std::string> &subscribeQueryIds)
+void SyncEngine::GetRemoteSubscribeQueryIds(const std::string& device, std::vector<std::string>& subscribeQueryIds)
 {
     subManager_->GetRemoteSubscribeQueryIds(device, subscribeQueryIds);
 }
 
-void SyncEngine::GetRemoteSubscribeQueries(const std::string &device, std::vector<QuerySyncObject> &subscribeQueries)
+void SyncEngine::GetRemoteSubscribeQueries(const std::string& device, std::vector<QuerySyncObject>& subscribeQueries)
 {
     subManager_->GetRemoteSubscribeQueries(device, subscribeQueries);
 }
 
-void SyncEngine::PutUnfinishedSubQueries(const std::string &device,
-    const std::vector<QuerySyncObject> &subscribeQueries)
+void SyncEngine::PutUnfinishedSubQueries(
+    const std::string& device, const std::vector<QuerySyncObject>& subscribeQueries)
 {
     subManager_->PutLocalUnFinishedSubQueries(device, subscribeQueries);
 }
 
-void SyncEngine::GetAllUnFinishSubQueries(std::map<std::string, std::vector<QuerySyncObject>> &allSyncQueries)
+void SyncEngine::GetAllUnFinishSubQueries(std::map<std::string, std::vector<QuerySyncObject>>& allSyncQueries)
 {
     subManager_->GetAllUnFinishSubQueries(allSyncQueries);
 }
 
-ICommunicator *SyncEngine::AllocCommunicator(const std::string &identifier, int &errCode)
+ICommunicator* SyncEngine::AllocCommunicator(const std::string& identifier, int& errCode)
 {
-    ICommunicatorAggregator *communicatorAggregator = nullptr;
+    ICommunicatorAggregator* communicatorAggregator = nullptr;
     errCode = RuntimeContext::GetInstance()->GetCommunicatorAggregator(communicatorAggregator);
     if (communicatorAggregator == nullptr) {
         LOGE("[SyncEngine] Get ICommunicatorAggregator error when SetEqualIdentifier err = %d", errCode);
@@ -902,7 +893,7 @@ ICommunicator *SyncEngine::AllocCommunicator(const std::string &identifier, int 
     }
 
     errCode = communicator->RegOnMessageCallback(
-        [this](const std::string &targetDev, Message *inMsg) { MessageReciveCallback(targetDev, inMsg); }, []() {});
+        [this](const std::string& targetDev, Message* inMsg) { MessageReciveCallback(targetDev, inMsg); }, []() {});
     if (errCode != E_OK) {
         LOGE("[SyncEngine] SyncRequestCallback register failed in SetEqualIdentifier! err = %d", errCode);
         communicatorAggregator->ReleaseCommunicator(communicator);
@@ -910,9 +901,10 @@ ICommunicator *SyncEngine::AllocCommunicator(const std::string &identifier, int 
     }
 
     errCode = communicator->RegOnConnectCallback(
-        [this, deviceManager = deviceManager_](const std::string &targetDev, bool isConnect) {
+        [this, deviceManager = deviceManager_](const std::string& targetDev, bool isConnect) {
             deviceManager->OnDeviceConnectCallback(targetDev, isConnect);
-        }, nullptr);
+        },
+        nullptr);
     if (errCode != E_OK) {
         LOGE("[SyncEngine][RegConnCB] register failed in SetEqualIdentifier! err %d", errCode);
         communicator->RegOnMessageCallback(nullptr, nullptr);
@@ -931,7 +923,7 @@ void SyncEngine::UnRegCommunicatorsCallback()
         communicator_->RegOnSendableCallback(nullptr, nullptr);
     }
     std::lock_guard<std::mutex> lock(equalCommunicatorsLock_);
-    for (const auto &iter : equalCommunicators_) {
+    for (const auto& iter : equalCommunicators_) {
         iter.second->RegOnMessageCallback(nullptr, nullptr);
         iter.second->RegOnConnectCallback(nullptr, nullptr);
         iter.second->RegOnSendableCallback(nullptr, nullptr);
@@ -945,7 +937,7 @@ void SyncEngine::ReleaseCommunicators()
         RefObject::KillAndDecObjRef(communicatorProxy_);
         communicatorProxy_ = nullptr;
     }
-    ICommunicatorAggregator *communicatorAggregator = nullptr;
+    ICommunicatorAggregator* communicatorAggregator = nullptr;
     int errCode = RuntimeContext::GetInstance()->GetCommunicatorAggregator(communicatorAggregator);
     if (communicatorAggregator == nullptr) {
         LOGF("[SyncEngine] ICommunicatorAggregator get failed when fialize SyncEngine err %d", errCode);
@@ -958,13 +950,13 @@ void SyncEngine::ReleaseCommunicators()
     }
 
     std::lock_guard<std::mutex> lock(equalCommunicatorsLock_);
-    for (auto &iter : equalCommunicators_) {
+    for (auto& iter : equalCommunicators_) {
         communicatorAggregator->ReleaseCommunicator(iter.second);
     }
     equalCommunicators_.clear();
 }
 
-bool SyncEngine::IsSkipCalculateLen(const Message *inMsg)
+bool SyncEngine::IsSkipCalculateLen(const Message* inMsg)
 {
     if (inMsg->IsFeedbackError()) {
         LOGE("[SyncEngine] Feedback Message with errorNo=%u.", inMsg->GetErrorNo());
@@ -973,8 +965,8 @@ bool SyncEngine::IsSkipCalculateLen(const Message *inMsg)
     return false;
 }
 
-void SyncEngine::GetSubscribeSyncParam(const std::string &device, const QuerySyncObject &query,
-    InternalSyncParma &outParam)
+void SyncEngine::GetSubscribeSyncParam(
+    const std::string& device, const QuerySyncObject& query, InternalSyncParma& outParam)
 {
     outParam.devices = { device };
     outParam.mode = SyncModeType::AUTO_SUBSCRIBE_QUERY;
@@ -982,8 +974,8 @@ void SyncEngine::GetSubscribeSyncParam(const std::string &device, const QuerySyn
     outParam.syncQuery = query;
 }
 
-void SyncEngine::GetQueryAutoSyncParam(const std::string &device, const QuerySyncObject &query,
-    InternalSyncParma &outParam)
+void SyncEngine::GetQueryAutoSyncParam(
+    const std::string& device, const QuerySyncObject& query, InternalSyncParma& outParam)
 {
     outParam.devices = { device };
     outParam.mode = SyncModeType::AUTO_PUSH;
@@ -996,15 +988,12 @@ int SyncEngine::StartAutoSubscribeTimer()
     return E_OK;
 }
 
-void SyncEngine::StopAutoSubscribeTimer()
-{
-}
+void SyncEngine::StopAutoSubscribeTimer() {}
 
-int SyncEngine::SubscribeLimitCheck(const std::vector<std::string> &devices, QuerySyncObject &query) const
+int SyncEngine::SubscribeLimitCheck(const std::vector<std::string>& devices, QuerySyncObject& query) const
 {
     return subManager_->LocalSubscribeLimitCheck(devices, query);
 }
-
 
 void SyncEngine::ClearInnerResource()
 {
@@ -1035,10 +1024,10 @@ bool SyncEngine::IsEngineActive() const
 
 void SyncEngine::SchemaChange()
 {
-    std::vector<ISyncTaskContext *> tmpContextVec;
+    std::vector<ISyncTaskContext*> tmpContextVec;
     {
         std::lock_guard<std::mutex> lock(contextMapLock_);
-        for (const auto &entry : syncTaskContextMap_) {
+        for (const auto& entry : syncTaskContextMap_) {
             auto context = entry.second;
             if (context == nullptr || context->IsKilled()) {
                 continue;
@@ -1047,7 +1036,7 @@ void SyncEngine::SchemaChange()
             tmpContextVec.push_back(context);
         }
     }
-    for (const auto &entryContext : tmpContextVec) {
+    for (const auto& entryContext : tmpContextVec) {
         entryContext->SchemaChange();
         RefObject::DecObjRef(entryContext);
     }
@@ -1085,7 +1074,7 @@ void SyncEngine::Dump(int fd)
     DBDumpHelper::Dump(fd, "\t]\n\tcontext info [\n");
     // dump context info
     std::lock_guard<std::mutex> autoLock(contextMapLock_);
-    for (const auto &entry : syncTaskContextMap_) {
+    for (const auto& entry : syncTaskContextMap_) {
         if (entry.second != nullptr) {
             entry.second->Dump(fd);
         }
@@ -1093,10 +1082,10 @@ void SyncEngine::Dump(int fd)
     DBDumpHelper::Dump(fd, "\t]\n\n");
 }
 
-int SyncEngine::RemoteQuery(const std::string &device, const RemoteCondition &condition,
-    uint64_t timeout, uint64_t connectionId, std::shared_ptr<ResultSet> &result)
+int SyncEngine::RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+    uint64_t connectionId, std::shared_ptr<ResultSet>& result)
 {
-    RemoteExecutor *executor = GetAndIncRemoteExector();
+    RemoteExecutor* executor = GetAndIncRemoteExector();
     if (!isActive_ || executor == nullptr) {
         RefObject::DecObjRef(executor);
         return -E_BUSY; // db is closing just return
@@ -1108,7 +1097,7 @@ int SyncEngine::RemoteQuery(const std::string &device, const RemoteCondition &co
 
 void SyncEngine::NotifyConnectionClosed(uint64_t connectionId)
 {
-    RemoteExecutor *executor = GetAndIncRemoteExector();
+    RemoteExecutor* executor = GetAndIncRemoteExector();
     if (!isActive_ || executor == nullptr) {
         RefObject::DecObjRef(executor);
         return; // db is closing just return
@@ -1119,7 +1108,7 @@ void SyncEngine::NotifyConnectionClosed(uint64_t connectionId)
 
 void SyncEngine::NotifyUserChange()
 {
-    RemoteExecutor *executor = GetAndIncRemoteExector();
+    RemoteExecutor* executor = GetAndIncRemoteExector();
     if (!isActive_ || executor == nullptr) {
         RefObject::DecObjRef(executor);
         return; // db is closing just return
@@ -1128,20 +1117,20 @@ void SyncEngine::NotifyUserChange()
     RefObject::DecObjRef(executor);
 }
 
-RemoteExecutor *SyncEngine::GetAndIncRemoteExector()
+RemoteExecutor* SyncEngine::GetAndIncRemoteExector()
 {
     std::lock_guard<std::mutex> autoLock(remoteExecutorLock_);
     RefObject::IncObjRef(remoteExecutor_);
     return remoteExecutor_;
 }
 
-void SyncEngine::SetRemoteExector(RemoteExecutor *executor)
+void SyncEngine::SetRemoteExector(RemoteExecutor* executor)
 {
     std::lock_guard<std::mutex> autoLock(remoteExecutorLock_);
     remoteExecutor_ = executor;
 }
 
-bool SyncEngine::CheckDeviceIdValid(const std::string &checkDeviceId, const std::string &localDeviceId)
+bool SyncEngine::CheckDeviceIdValid(const std::string& checkDeviceId, const std::string& localDeviceId)
 {
     if (checkDeviceId.empty()) {
         return false;
@@ -1153,7 +1142,7 @@ bool SyncEngine::CheckDeviceIdValid(const std::string &checkDeviceId, const std:
     return localDeviceId != checkDeviceId;
 }
 
-int SyncEngine::GetLocalDeviceId(std::string &deviceId)
+int SyncEngine::GetLocalDeviceId(std::string& deviceId)
 {
     if (!isActive_ || communicator_ == nullptr) {
         // db is closing
@@ -1168,10 +1157,10 @@ int SyncEngine::GetLocalDeviceId(std::string &deviceId)
 
 void SyncEngine::AbortMachineIfNeed(uint32_t syncId)
 {
-    std::vector<ISyncTaskContext *> abortContexts;
+    std::vector<ISyncTaskContext*> abortContexts;
     {
         std::lock_guard<std::mutex> lock(contextMapLock_);
-        for (const auto &entry : syncTaskContextMap_) {
+        for (const auto& entry : syncTaskContextMap_) {
             auto context = entry.second;
             if (context == nullptr || context->IsKilled()) {
                 continue;
@@ -1184,7 +1173,7 @@ void SyncEngine::AbortMachineIfNeed(uint32_t syncId)
             RefObject::DecObjRef(context);
         }
     }
-    for (const auto &abortContext : abortContexts) {
+    for (const auto& abortContext : abortContexts) {
         abortContext->AbortMachineIfNeed(static_cast<uint32_t>(syncId));
         RefObject::DecObjRef(abortContext);
     }
@@ -1193,16 +1182,16 @@ void SyncEngine::AbortMachineIfNeed(uint32_t syncId)
 void SyncEngine::WaitingExecTaskExist()
 {
     std::unique_lock<std::mutex> closeLock(execTaskCountLock_);
-    bool isTimeout = execTaskCv_.wait_for(closeLock, std::chrono::milliseconds(DBConstant::MIN_TIMEOUT),
-        [this]() { return execTaskCount_ == 0; });
+    bool isTimeout = execTaskCv_.wait_for(
+        closeLock, std::chrono::milliseconds(DBConstant::MIN_TIMEOUT), [this]() { return execTaskCount_ == 0; });
     if (!isTimeout) {
         LOGD("SyncEngine Close with executing task!");
     }
 }
 
-int SyncEngine::HandleRemoteExecutorMsg(const std::string &targetDev, Message *inMsg)
+int SyncEngine::HandleRemoteExecutorMsg(const std::string& targetDev, Message* inMsg)
 {
-    RemoteExecutor *executor = GetAndIncRemoteExector();
+    RemoteExecutor* executor = GetAndIncRemoteExector();
     int errCode = E_OK;
     if (executor != nullptr) {
         errCode = executor->ReceiveMessage(targetDev, inMsg);
@@ -1214,23 +1203,23 @@ int SyncEngine::HandleRemoteExecutorMsg(const std::string &targetDev, Message *i
     return errCode;
 }
 
-void SyncEngine::AddSubscribe(SyncGenericInterface *storage,
-    const std::map<std::string, std::vector<QuerySyncObject>> &subscribeQuery)
+void SyncEngine::AddSubscribe(
+    SyncGenericInterface* storage, const std::map<std::string, std::vector<QuerySyncObject>>& subscribeQuery)
 {
-    for (const auto &[device, queryList]: subscribeQuery) {
-        for (const auto &query: queryList) {
+    for (const auto& [device, queryList] : subscribeQuery) {
+        for (const auto& query : queryList) {
             AddQuerySubscribe(storage, device, query);
         }
     }
 }
 
-void SyncEngine::AddQuerySubscribe(SyncGenericInterface *storage, const std::string &device,
-    const QuerySyncObject &query)
+void SyncEngine::AddQuerySubscribe(
+    SyncGenericInterface* storage, const std::string& device, const QuerySyncObject& query)
 {
     int errCode = storage->AddSubscribe(query.GetIdentify(), query, true);
     if (errCode != E_OK) {
-        LOGW("[SyncEngine][AddSubscribe] Add trigger failed dev = %s queryId = %s",
-            STR_MASK(device), STR_MASK(query.GetIdentify()));
+        LOGW("[SyncEngine][AddSubscribe] Add trigger failed dev = %s queryId = %s", STR_MASK(device),
+            STR_MASK(query.GetIdentify()));
         return;
     }
     errCode = subManager_->ReserveRemoteSubscribeQuery(device, query);
@@ -1245,16 +1234,16 @@ void SyncEngine::AddQuerySubscribe(SyncGenericInterface *storage, const std::str
 
 void SyncEngine::TimeChange()
 {
-    std::vector<ISyncTaskContext *> decContext;
+    std::vector<ISyncTaskContext*> decContext;
     {
         // copy context
         std::lock_guard<std::mutex> lock(contextMapLock_);
-        for (const auto &iter : syncTaskContextMap_) {
+        for (const auto& iter : syncTaskContextMap_) {
             RefObject::IncObjRef(iter.second);
             decContext.push_back(iter.second);
         }
     }
-    for (auto &iter : decContext) {
+    for (auto& iter : decContext) {
         iter->TimeChange();
         RefObject::DecObjRef(iter);
     }
@@ -1262,17 +1251,17 @@ void SyncEngine::TimeChange()
 
 int32_t SyncEngine::GetResponseTaskCount()
 {
-    std::vector<ISyncTaskContext *> decContext;
+    std::vector<ISyncTaskContext*> decContext;
     {
         // copy context
         std::lock_guard<std::mutex> lock(contextMapLock_);
-        for (const auto &iter : syncTaskContextMap_) {
+        for (const auto& iter : syncTaskContextMap_) {
             RefObject::IncObjRef(iter.second);
             decContext.push_back(iter.second);
         }
     }
     int32_t taskCount = 0;
-    for (auto &iter : decContext) {
+    for (auto& iter : decContext) {
         taskCount += iter->GetResponseTaskCount();
         RefObject::DecObjRef(iter);
     }

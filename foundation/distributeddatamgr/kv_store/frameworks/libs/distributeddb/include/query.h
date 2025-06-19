@@ -28,17 +28,16 @@ namespace DistributedDB {
 class GetQueryInfo;
 class Query {
 public:
-
     // Do not support concurrent use of query objects
     DB_API static Query Select();
-    DB_API static Query Select(const std::string &tableName);
+    DB_API static Query Select(const std::string& tableName);
 
-    DB_API Query &FromTable(const std::vector<std::string> &tableNames);
+    DB_API Query& FromTable(const std::vector<std::string>& tableNames);
 
-    DB_API Query &From(const std::string &tableName);
+    DB_API Query& From(const std::string& tableName);
 
     template<typename T>
-    DB_API Query &EqualTo(const std::string &field, const T &value)
+    DB_API Query& EqualTo(const std::string& field, const T& value)
     {
         FieldValue fieldValue;
         QueryValueType type = GetFieldTypeAndValue(value, fieldValue);
@@ -47,7 +46,7 @@ public:
     }
 
     template<typename T>
-    DB_API Query &NotEqualTo(const std::string &field, const T &value)
+    DB_API Query& NotEqualTo(const std::string& field, const T& value)
     {
         FieldValue fieldValue;
         QueryValueType type = GetFieldTypeAndValue(value, fieldValue);
@@ -56,7 +55,7 @@ public:
     }
 
     template<typename T>
-    DB_API Query &GreaterThan(const std::string &field, const T &value)
+    DB_API Query& GreaterThan(const std::string& field, const T& value)
     {
         FieldValue fieldValue;
         QueryValueType type = GetFieldTypeAndValue(value, fieldValue);
@@ -65,7 +64,7 @@ public:
     }
 
     template<typename T>
-    DB_API Query &LessThan(const std::string &field, const T &value)
+    DB_API Query& LessThan(const std::string& field, const T& value)
     {
         FieldValue fieldValue;
         QueryValueType type = GetFieldTypeAndValue(value, fieldValue);
@@ -74,7 +73,7 @@ public:
     }
 
     template<typename T>
-    DB_API Query &GreaterThanOrEqualTo(const std::string &field, const T &value)
+    DB_API Query& GreaterThanOrEqualTo(const std::string& field, const T& value)
     {
         FieldValue fieldValue;
         QueryValueType type = GetFieldTypeAndValue(value, fieldValue);
@@ -83,7 +82,7 @@ public:
     }
 
     template<typename T>
-    DB_API Query &LessThanOrEqualTo(const std::string &field, const T &value)
+    DB_API Query& LessThanOrEqualTo(const std::string& field, const T& value)
     {
         FieldValue fieldValue;
         QueryValueType type = GetFieldTypeAndValue(value, fieldValue);
@@ -91,22 +90,22 @@ public:
         return *this;
     }
 
-    DB_API Query &OrderBy(const std::string &field, bool isAsc = true);
+    DB_API Query& OrderBy(const std::string& field, bool isAsc = true);
 
-    DB_API Query &OrderByWriteTime(bool isAsc = true);
+    DB_API Query& OrderByWriteTime(bool isAsc = true);
 
-    DB_API Query &Limit(int number, int offset = 0);
+    DB_API Query& Limit(int number, int offset = 0);
 
-    DB_API Query &Like(const std::string &field, const std::string &value);
+    DB_API Query& Like(const std::string& field, const std::string& value);
 
-    DB_API Query &NotLike(const std::string &field, const std::string &value);
+    DB_API Query& NotLike(const std::string& field, const std::string& value);
 
     template<typename T>
-    DB_API Query &In(const std::string &field, const std::vector<T> &values)
+    DB_API Query& In(const std::string& field, const std::vector<T>& values)
     {
         std::vector<FieldValue> fieldValues;
         QueryValueType type = QueryValueType::VALUE_TYPE_NULL;
-        for (const auto &value : values) {
+        for (const auto& value : values) {
             FieldValue fieldValue;
             type = GetFieldTypeAndValue(value, fieldValue);
             fieldValues.push_back(fieldValue);
@@ -117,11 +116,11 @@ public:
     }
 
     template<typename T>
-    DB_API Query &NotIn(const std::string &field, const std::vector<T> &values)
+    DB_API Query& NotIn(const std::string& field, const std::vector<T>& values)
     {
         std::vector<FieldValue> fieldValues;
         QueryValueType type = QueryValueType::VALUE_TYPE_NULL;
-        for (const auto &value : values) {
+        for (const auto& value : values) {
             FieldValue fieldValue;
             type = GetFieldTypeAndValue(value, fieldValue);
             fieldValues.push_back(fieldValue);
@@ -131,39 +130,40 @@ public:
         return *this;
     }
 
-    DB_API Query &IsNull(const std::string &field);
+    DB_API Query& IsNull(const std::string& field);
 
-    DB_API Query &And();
+    DB_API Query& And();
 
-    DB_API Query &Or();
+    DB_API Query& Or();
 
-    DB_API Query &IsNotNull(const std::string &field);
+    DB_API Query& IsNotNull(const std::string& field);
 
-    DB_API Query &BeginGroup();
+    DB_API Query& BeginGroup();
 
-    DB_API Query &EndGroup();
+    DB_API Query& EndGroup();
 
-    DB_API Query &PrefixKey(const std::vector<uint8_t> &key);
+    DB_API Query& PrefixKey(const std::vector<uint8_t>& key);
 
-    DB_API Query &SuggestIndex(const std::string &indexName);
+    DB_API Query& SuggestIndex(const std::string& indexName);
 
-    DB_API Query &InKeys(const std::set<Key> &keys);
+    DB_API Query& InKeys(const std::set<Key>& keys);
 
-    DB_API Query &Range(const std::vector<uint8_t> &keyBegin, const std::vector<uint8_t> &keyEnd);
+    DB_API Query& Range(const std::vector<uint8_t>& keyBegin, const std::vector<uint8_t>& keyEnd);
 
     friend class GetQueryInfo;
     DB_API ~Query() = default;
     DB_API Query() = default;
-private:
-    explicit Query(const std::string &tableName);
 
-    DB_SYMBOL void ExecuteCompareOperation(QueryObjType operType, const std::string &field,
-        const QueryValueType type, const FieldValue &fieldValue);
-    DB_SYMBOL void ExecuteCompareOperation(QueryObjType operType, const std::string &field,
-        const QueryValueType type, const std::vector<FieldValue> &fieldValue);
+private:
+    explicit Query(const std::string& tableName);
+
+    DB_SYMBOL void ExecuteCompareOperation(
+        QueryObjType operType, const std::string& field, const QueryValueType type, const FieldValue& fieldValue);
+    DB_SYMBOL void ExecuteCompareOperation(QueryObjType operType, const std::string& field, const QueryValueType type,
+        const std::vector<FieldValue>& fieldValue);
 
     template<typename T>
-    QueryValueType GetFieldTypeAndValue(const T &queryValue, FieldValue &fieldValue)
+    QueryValueType GetFieldTypeAndValue(const T& queryValue, FieldValue& fieldValue)
     {
         return GetQueryValueType::GetFieldTypeAndValue(queryValue, fieldValue);
     }

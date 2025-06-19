@@ -39,28 +39,11 @@ constexpr int32_t FIRST_FRAME_TIMEOUT_TIME = 500;
 const std::string DUMP_DIRECT_STREAM_FILE = "dump_direct_audio_stream.pcm";
 
 ProRendererStreamImpl::ProRendererStreamImpl(AudioProcessConfig processConfig, bool isDirect)
-    : isDirect_(isDirect),
-      isNeedResample_(false),
-      isNeedMcr_(false),
-      isBlock_(true),
-      isDrain_(false),
-      isFirstFrame_(true),
-      privacyType_(0),
-      renderRate_(0),
-      streamIndex_(static_cast<uint32_t>(-1)),
-      currentRate_(1),
-      desSamplingRate_(0),
-      desFormat_(AudioSampleFormat::SAMPLE_S32LE),
-      byteSizePerFrame_(0),
-      spanSizeInFrame_(0),
-      totalBytesWritten_(0),
-      minBufferSize_(0),
-      powerVolumeFactor_(1.f),
-      status_(I_STATUS_INVALID),
-      resample_(nullptr),
-      processConfig_(processConfig),
-      downMixer_(nullptr),
-      dumpFile_(nullptr)
+    : isDirect_(isDirect), isNeedResample_(false), isNeedMcr_(false), isBlock_(true), isDrain_(false),
+      isFirstFrame_(true), privacyType_(0), renderRate_(0), streamIndex_(static_cast<uint32_t>(-1)), currentRate_(1),
+      desSamplingRate_(0), desFormat_(AudioSampleFormat::SAMPLE_S32LE), byteSizePerFrame_(0), spanSizeInFrame_(0),
+      totalBytesWritten_(0), minBufferSize_(0), powerVolumeFactor_(1.f), status_(I_STATUS_INVALID), resample_(nullptr),
+      processConfig_(processConfig), downMixer_(nullptr), dumpFile_(nullptr)
 {
     AUDIO_DEBUG_LOG("constructor");
 }
@@ -133,8 +116,8 @@ int32_t ProRendererStreamImpl::InitParams()
         Trace::Count("ProRendererStreamImpl::InitParams", streamInfo.samplingRate);
         AUDIO_INFO_LOG("stream need resample, dest:%{public}d", desSamplingRate_);
         isNeedResample_ = true;
-        resample_ = std::make_shared<AudioResample>(desChannels, streamInfo.samplingRate, desSamplingRate_,
-            DEFAULT_RESAMPLE_QUANTITY);
+        resample_ = std::make_shared<AudioResample>(
+            desChannels, streamInfo.samplingRate, desSamplingRate_, DEFAULT_RESAMPLE_QUANTITY);
         if (!resample_->IsResampleInit()) {
             AUDIO_ERR_LOG("resample not supported.");
             return ERR_INVALID_PARAM;
@@ -222,7 +205,7 @@ int32_t ProRendererStreamImpl::Flush()
             drainSync_.notify_all();
         }
     }
-    for (auto &buffer : sinkBuffer_) {
+    for (auto& buffer : sinkBuffer_) {
         memset_s(buffer.data(), buffer.size(), 0, buffer.size());
     }
     std::shared_ptr<IStatusCallback> statusCallback = statusCallback_.lock();
@@ -239,8 +222,8 @@ int32_t ProRendererStreamImpl::Drain()
     isDrain_ = true;
     if (!readQueue_.empty()) {
         std::unique_lock lock(enqueueMutex);
-        drainSync_.wait_for(lock, std::chrono::milliseconds(DRAIN_WAIT_TIMEOUT_TIME),
-            [this] { return readQueue_.empty(); });
+        drainSync_.wait_for(
+            lock, std::chrono::milliseconds(DRAIN_WAIT_TIMEOUT_TIME), [this] { return readQueue_.empty(); });
     }
     isDrain_ = false;
     std::shared_ptr<IStatusCallback> statusCallback = statusCallback_.lock();
@@ -280,14 +263,14 @@ int32_t ProRendererStreamImpl::Release()
     return SUCCESS;
 }
 
-int32_t ProRendererStreamImpl::GetStreamFramesWritten(uint64_t &framesWritten)
+int32_t ProRendererStreamImpl::GetStreamFramesWritten(uint64_t& framesWritten)
 {
     CHECK_AND_RETURN_RET_LOG(byteSizePerFrame_ != 0, ERR_ILLEGAL_STATE, "Error frame size");
     framesWritten = totalBytesWritten_ / byteSizePerFrame_;
     return SUCCESS;
 }
 
-int32_t ProRendererStreamImpl::GetCurrentTimeStamp(uint64_t &timestamp)
+int32_t ProRendererStreamImpl::GetCurrentTimeStamp(uint64_t& timestamp)
 {
     int64_t timeSec = 0;
     int64_t timeNsec = 0;
@@ -298,7 +281,7 @@ int32_t ProRendererStreamImpl::GetCurrentTimeStamp(uint64_t &timestamp)
     return SUCCESS;
 }
 
-int32_t ProRendererStreamImpl::GetCurrentPosition(uint64_t &framePosition, uint64_t &timestamp)
+int32_t ProRendererStreamImpl::GetCurrentPosition(uint64_t& framePosition, uint64_t& timestamp)
 {
     int64_t timeSec = 0;
     int64_t timeNsec = 0;
@@ -308,7 +291,7 @@ int32_t ProRendererStreamImpl::GetCurrentPosition(uint64_t &framePosition, uint6
     return SUCCESS;
 }
 
-int32_t ProRendererStreamImpl::GetLatency(uint64_t &latency)
+int32_t ProRendererStreamImpl::GetLatency(uint64_t& latency)
 {
     uint64_t framePos;
     GetStreamFramesWritten(framePos);
@@ -341,7 +324,7 @@ int32_t ProRendererStreamImpl::SetLowPowerVolume(float volume)
     return SUCCESS;
 }
 
-int32_t ProRendererStreamImpl::GetLowPowerVolume(float &powerVolume)
+int32_t ProRendererStreamImpl::GetLowPowerVolume(float& powerVolume)
 {
     powerVolume = powerVolumeFactor_;
     return SUCCESS;
@@ -352,7 +335,7 @@ int32_t ProRendererStreamImpl::SetAudioEffectMode(int32_t effectMode)
     return SUCCESS;
 }
 
-int32_t ProRendererStreamImpl::GetAudioEffectMode(int32_t &effectMode)
+int32_t ProRendererStreamImpl::GetAudioEffectMode(int32_t& effectMode)
 {
     return SUCCESS;
 }
@@ -363,19 +346,19 @@ int32_t ProRendererStreamImpl::SetPrivacyType(int32_t privacyType)
     return SUCCESS;
 }
 
-int32_t ProRendererStreamImpl::GetPrivacyType(int32_t &privacyType)
+int32_t ProRendererStreamImpl::GetPrivacyType(int32_t& privacyType)
 {
     privacyType = privacyType_;
     return SUCCESS;
 }
 
-void ProRendererStreamImpl::RegisterStatusCallback(const std::weak_ptr<IStatusCallback> &callback)
+void ProRendererStreamImpl::RegisterStatusCallback(const std::weak_ptr<IStatusCallback>& callback)
 {
     AUDIO_DEBUG_LOG("enter in");
     statusCallback_ = callback;
 }
 
-void ProRendererStreamImpl::RegisterWriteCallback(const std::weak_ptr<IWriteCallback> &callback)
+void ProRendererStreamImpl::RegisterWriteCallback(const std::weak_ptr<IWriteCallback>& callback)
 {
     AUDIO_DEBUG_LOG("enter in");
     writeCallback_ = callback;
@@ -384,16 +367,16 @@ void ProRendererStreamImpl::RegisterWriteCallback(const std::weak_ptr<IWriteCall
 BufferDesc ProRendererStreamImpl::DequeueBuffer(size_t length)
 {
     Trace trace("ProRendererStreamImpl::DequeueBuffer");
-    BufferDesc bufferDesc = {nullptr, 0, 0};
+    BufferDesc bufferDesc = { nullptr, 0, 0 };
     if (status_ != I_STATUS_STARTED) {
         return bufferDesc;
     }
-    bufferDesc.buffer = reinterpret_cast<uint8_t *>(sinkBuffer_[0].data());
+    bufferDesc.buffer = reinterpret_cast<uint8_t*>(sinkBuffer_[0].data());
     bufferDesc.bufLength = sinkBuffer_[0].size();
     return bufferDesc;
 }
 
-int32_t ProRendererStreamImpl::EnqueueBuffer(const BufferDesc &bufferDesc)
+int32_t ProRendererStreamImpl::EnqueueBuffer(const BufferDesc& bufferDesc)
 {
     Trace trace("ProRendererStreamImpl::EnqueueBuffer");
     int32_t writeIndex = PopWriteBufferIndex();
@@ -424,10 +407,10 @@ int32_t ProRendererStreamImpl::EnqueueBuffer(const BufferDesc &bufferDesc)
         uint32_t frameLength = bufferDesc.bufLength / samplePerFrame;
         if (desFormat_ == AudioSampleFormat::SAMPLE_S16LE) {
             AudioCommonConverter::ConvertBufferTo16Bit(bufferDesc.buffer, streamInfo.format,
-                reinterpret_cast<int16_t *>(sinkBuffer_[writeIndex].data()), frameLength, volume);
+                reinterpret_cast<int16_t*>(sinkBuffer_[writeIndex].data()), frameLength, volume);
         } else {
             AudioCommonConverter::ConvertBufferTo32Bit(bufferDesc.buffer, streamInfo.format,
-                reinterpret_cast<int32_t *>(sinkBuffer_[writeIndex].data()), frameLength, volume);
+                reinterpret_cast<int32_t*>(sinkBuffer_[writeIndex].data()), frameLength, volume);
         }
     }
     readQueue_.emplace(writeIndex);
@@ -440,18 +423,18 @@ int32_t ProRendererStreamImpl::EnqueueBuffer(const BufferDesc &bufferDesc)
     return SUCCESS;
 }
 
-int32_t ProRendererStreamImpl::GetMinimumBufferSize(size_t &minBufferSize) const
+int32_t ProRendererStreamImpl::GetMinimumBufferSize(size_t& minBufferSize) const
 {
     minBufferSize = minBufferSize_;
     return SUCCESS;
 }
 
-void ProRendererStreamImpl::GetByteSizePerFrame(size_t &byteSizePerFrame) const
+void ProRendererStreamImpl::GetByteSizePerFrame(size_t& byteSizePerFrame) const
 {
     byteSizePerFrame = byteSizePerFrame_;
 }
 
-void ProRendererStreamImpl::GetSpanSizePerFrame(size_t &spanSizeInFrame) const
+void ProRendererStreamImpl::GetSpanSizePerFrame(size_t& spanSizeInFrame) const
 {
     spanSizeInFrame = spanSizeInFrame_;
 }
@@ -480,8 +463,8 @@ int32_t ProRendererStreamImpl::UnsetOffloadMode()
     return SUCCESS;
 }
 
-int32_t ProRendererStreamImpl::GetOffloadApproximatelyCacheTime(uint64_t &timestamp, uint64_t &paWriteIndex,
-    uint64_t &cacheTimeDsp, uint64_t &cacheTimePa)
+int32_t ProRendererStreamImpl::GetOffloadApproximatelyCacheTime(
+    uint64_t& timestamp, uint64_t& paWriteIndex, uint64_t& cacheTimeDsp, uint64_t& cacheTimePa)
 {
     return SUCCESS;
 }
@@ -506,7 +489,7 @@ AudioProcessConfig ProRendererStreamImpl::GetAudioProcessConfig() const noexcept
     return processConfig_;
 }
 
-bool ProRendererStreamImpl::GetAudioTime(uint64_t &framePos, int64_t &sec, int64_t &nanoSec)
+bool ProRendererStreamImpl::GetAudioTime(uint64_t& framePos, int64_t& sec, int64_t& nanoSec)
 {
     GetStreamFramesWritten(framePos);
     int64_t time = handleTimeModel_.GetTimeOfPos(framePos);
@@ -517,7 +500,7 @@ bool ProRendererStreamImpl::GetAudioTime(uint64_t &framePos, int64_t &sec, int64
     return true;
 }
 
-int32_t ProRendererStreamImpl::Peek(std::vector<char> *audioBuffer, int32_t &index)
+int32_t ProRendererStreamImpl::Peek(std::vector<char>* audioBuffer, int32_t& index)
 {
     Trace trace("ProRendererStreamImpl::Peek");
     int32_t result = SUCCESS;
@@ -597,7 +580,7 @@ int32_t ProRendererStreamImpl::PopWriteBufferIndex()
     return writeIndex;
 }
 
-void ProRendererStreamImpl::PopSinkBuffer(std::vector<char> *audioBuffer, int32_t &index)
+void ProRendererStreamImpl::PopSinkBuffer(std::vector<char>* audioBuffer, int32_t& index)
 {
     if (readQueue_.empty() && isFirstFrame_) {
         std::unique_lock firstFrameLock(firstFrameMutex);
@@ -649,7 +632,7 @@ void ProRendererStreamImpl::SetOffloadDisable()
     }
 }
 
-void ProRendererStreamImpl::ConvertSrcToFloat(uint8_t *buffer, size_t bufLength, float volume)
+void ProRendererStreamImpl::ConvertSrcToFloat(uint8_t* buffer, size_t bufLength, float volume)
 {
     auto streamInfo = processConfig_.streamInfo;
     uint32_t samplePerFrame = GetSamplePerFrame(streamInfo.format);
@@ -661,7 +644,7 @@ void ProRendererStreamImpl::ConvertSrcToFloat(uint8_t *buffer, size_t bufLength,
                 AUDIO_ERR_LOG("copy failed");
             }
         } else {
-            float *tempBuffer = reinterpret_cast<float *>(buffer);
+            float* tempBuffer = reinterpret_cast<float*>(buffer);
             for (uint32_t i = 0; i < resampleSrcBuffer.size(); i++) {
                 resampleSrcBuffer[i] = volume * tempBuffer[i];
             }
@@ -685,8 +668,8 @@ void ProRendererStreamImpl::ConvertFloatToDes(int32_t writeIndex)
         }
         return;
     }
-    AudioCommonConverter::ConvertFloatToAudioBuffer(resampleDesBuffer,
-        reinterpret_cast<uint8_t *>(sinkBuffer_[writeIndex].data()), samplePerFrame);
+    AudioCommonConverter::ConvertFloatToAudioBuffer(
+        resampleDesBuffer, reinterpret_cast<uint8_t*>(sinkBuffer_[writeIndex].data()), samplePerFrame);
 }
 
 float ProRendererStreamImpl::GetStreamVolume()
@@ -694,14 +677,14 @@ float ProRendererStreamImpl::GetStreamVolume()
     float volume = 1.0f;
     AudioVolumeType volumeType = PolicyHandler::GetInstance().GetVolumeTypeFromStreamType(processConfig_.streamType);
     DeviceType currentOutputDevice = PolicyHandler::GetInstance().GetActiveOutPutDevice();
-    Volume vol = {true, 1.0f, 0};
+    Volume vol = { true, 1.0f, 0 };
     if (PolicyHandler::GetInstance().GetSharedVolume(volumeType, currentOutputDevice, vol)) {
         volume = vol.isMute ? 0 : vol.volumeFloat;
     }
     return volume;
 }
 
-void ProRendererStreamImpl::InitBasicInfo(const AudioStreamInfo &streamInfo)
+void ProRendererStreamImpl::InitBasicInfo(const AudioStreamInfo& streamInfo)
 {
     currentRate_ = streamInfo.samplingRate;
     desSamplingRate_ = GetDirectSampleRate(streamInfo.samplingRate);

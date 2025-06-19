@@ -19,7 +19,7 @@
 #include "avcodec_errors.h"
 #include "fsurface_memory.h"
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AvCodec-FSurfaceMemory"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AvCodec-FSurfaceMemory" };
 }
 namespace OHOS {
 namespace MediaAVCodec {
@@ -90,10 +90,10 @@ void FSurfaceMemory::UpdateSurfaceBufferScaleMode()
     }
 }
 
-uint8_t *FSurfaceMemory::GetBase() const
+uint8_t* FSurfaceMemory::GetBase() const
 {
     CHECK_AND_RETURN_RET_LOG(surfaceBuffer_ != nullptr, nullptr, "surfaceBuffer is nullptr");
-    return static_cast<uint8_t *>(surfaceBuffer_->GetVirAddr());
+    return static_cast<uint8_t*>(surfaceBuffer_->GetVirAddr());
 }
 
 int32_t FSurfaceMemory::GetSize() const

@@ -51,7 +51,7 @@ public:
         return E_OK;
     }
 
-    int Update(const std::vector<uint8_t> &value)
+    int Update(const std::vector<uint8_t>& value)
     {
         if (context_ == nullptr) {
             return -E_CALC_HASH;
@@ -64,7 +64,7 @@ public:
         return E_OK;
     }
 
-    int GetResult(std::vector<uint8_t> &value)
+    int GetResult(std::vector<uint8_t>& value)
     {
         if (context_ == nullptr) {
             return -E_CALC_HASH;
@@ -81,8 +81,8 @@ public:
     }
 
 private:
-    SHA256_CTX *context_ = nullptr;
+    SHA256_CTX* context_ = nullptr;
 };
-}
+} // namespace DistributedDB
 
 #endif // VALUE_HASH_CALC_H

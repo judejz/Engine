@@ -55,4 +55,4 @@ HWTEST_F(XCollieTestSuilt, DUMP_TEST, TestSize.Level1)
         task.join();
     }
 }
-}
+} // namespace OHOS::MediaAVCodec

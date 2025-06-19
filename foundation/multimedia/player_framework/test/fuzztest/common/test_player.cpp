@@ -25,12 +25,12 @@ using namespace std;
 using namespace OHOS;
 using namespace OHOS::Media;
 
-void TestPlayerCallback::OnError(int32_t errorCode, const std::string &errorMsg)
+void TestPlayerCallback::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     cout << "Error received, errorCode: " << errorCode << "errorMsg: " << errorMsg << endl;
 }
 
-void TestPlayerCallback::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void TestPlayerCallback::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     switch (type) {
@@ -62,9 +62,7 @@ void TestPlayerCallback::OnInfo(PlayerOnInfoType type, int32_t extra, const Form
             break;
     }
 }
-TestPlayer::TestPlayer()
-{
-}
+TestPlayer::TestPlayer() {}
 
 TestPlayer::~TestPlayer()
 {
@@ -88,7 +86,7 @@ sptr<Surface> TestPlayer::GetVideoSurface()
     return previewWindow_->GetSurfaceNode()->GetSurface();
 }
 
-int32_t TestPlayer::SetFdSource(const string &path)
+int32_t TestPlayer::SetFdSource(const string& path)
 {
     int32_t fdValue = open(path.c_str(), O_RDONLY);
     if (fdValue < 0) {

@@ -20,13 +20,13 @@
 using namespace OHOS;
 using namespace OHOS::NativeRdb;
 namespace OHOS {
-void RdStatementPrepareFuzz(const uint8_t *data, size_t size)
+void RdStatementPrepareFuzz(const uint8_t* data, size_t size)
 {
     auto stmt = std::make_shared<RdStatement>();
-    std::string sqlString(reinterpret_cast<const char *>(data), size);
+    std::string sqlString(reinterpret_cast<const char*>(data), size);
     stmt->Prepare(sqlString);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -35,4 +35,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::RdStatementPrepareFuzz(data, size);
     return 0;
 }
-

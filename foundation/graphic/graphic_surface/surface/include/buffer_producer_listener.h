@@ -71,6 +71,7 @@ public:
         }
         return GSERROR_OK;
     }
+
 private:
     static inline BrokerDelegator<ProducerListenerProxy> delegator_;
 };
@@ -79,8 +80,8 @@ class ProducerListenerStub : public IRemoteStub<IProducerListener> {
 public:
     ProducerListenerStub() = default;
     ~ProducerListenerStub() = default;
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &arguments,
-                            MessageParcel &reply, MessageOption &option) override
+    int32_t OnRemoteRequest(
+        uint32_t code, MessageParcel& arguments, MessageParcel& reply, MessageOption& option) override
     {
         (void)(option);
         auto remoteDescriptor = arguments.ReadInterfaceToken();
@@ -107,6 +108,7 @@ public:
         }
         return ret;
     }
+
 private:
     GSError OnBufferReleasedWithFenceRemote(MessageParcel& arguments)
     {
@@ -146,6 +148,7 @@ public:
         }
         return GSERROR_INTERNAL;
     }
+
 private:
     OnReleaseFunc func_;
     OnReleaseFuncWithFence funcWithFence_;

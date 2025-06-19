@@ -30,9 +30,9 @@ public:
      * @param deleteEntries Deleted entries.
      * @param deviceId The device ID.
      * @param icClear Indicate whether the clear function cause this change.
-    */
-    API_EXPORT ChangeNotification(std::vector<Entry> &&insertEntries, std::vector<Entry> &&updateEntries,
-                       std::vector<Entry> &&deleteEntries, const std::string &deviceId, bool isClear);
+     */
+    API_EXPORT ChangeNotification(std::vector<Entry>&& insertEntries, std::vector<Entry>&& updateEntries,
+        std::vector<Entry>&& deleteEntries, const std::string& deviceId, bool isClear);
 
     /**
      * @brief Destructor.
@@ -41,28 +41,28 @@ public:
 
     /**
      * @brief Get all inserted entries in this change.
-    */
-    API_EXPORT const std::vector<Entry> &GetInsertEntries() const;
+     */
+    API_EXPORT const std::vector<Entry>& GetInsertEntries() const;
 
     /**
      * @brief Get all updated entries in this changing.
-    */
-    API_EXPORT const std::vector<Entry> &GetUpdateEntries() const;
+     */
+    API_EXPORT const std::vector<Entry>& GetUpdateEntries() const;
 
     /**
      * @brief Get all deleted entries in this changing.
-    */
-    API_EXPORT const std::vector<Entry> &GetDeleteEntries() const;
+     */
+    API_EXPORT const std::vector<Entry>& GetDeleteEntries() const;
 
     /**
      * @brief Get the device ID.
-    */
-    API_EXPORT const std::string &GetDeviceId() const;
+     */
+    API_EXPORT const std::string& GetDeviceId() const;
 
     /**
      * @brief Check if this change is made by calling the clear function.
      * @return Return true if caused by clear function, otherwise false.
-    */
+     */
     API_EXPORT bool IsClear() const;
 
 private:
@@ -76,6 +76,6 @@ private:
 
     bool isClear_ = false;
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // CHANGE_NOTIFICATION_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // CHANGE_NOTIFICATION_H

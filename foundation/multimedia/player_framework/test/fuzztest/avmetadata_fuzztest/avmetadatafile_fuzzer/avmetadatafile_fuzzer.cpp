@@ -28,15 +28,11 @@ using namespace PlayerTestParam;
 
 namespace OHOS {
 namespace Media {
-AVMetadataFileFuzzer::AVMetadataFileFuzzer()
-{
-}
+AVMetadataFileFuzzer::AVMetadataFileFuzzer() {}
 
-AVMetadataFileFuzzer::~AVMetadataFileFuzzer()
-{
-}
+AVMetadataFileFuzzer::~AVMetadataFileFuzzer() {}
 
-bool AVMetadataFileFuzzer::FuzzAVMetadataFile(uint8_t *data, size_t size)
+bool AVMetadataFileFuzzer::FuzzAVMetadataFile(uint8_t* data, size_t size)
 {
     std::shared_ptr<AVMetadataHelper> avmetadata = OHOS::Media::AVMetadataHelperFactory::CreateAVMetadataHelper();
     if (avmetadata == nullptr) {
@@ -68,13 +64,13 @@ bool AVMetadataFileFuzzer::FuzzAVMetadataFile(uint8_t *data, size_t size)
         avmetadata->Release();
         return true;
     }
-    
+
     avmetadata->Release();
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestavMetadataFile(uint8_t *data, size_t size)
+bool FuzzTestavMetadataFile(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return 0;
@@ -82,10 +78,10 @@ bool FuzzTestavMetadataFile(uint8_t *data, size_t size)
     AVMetadataFileFuzzer metadata;
     return metadata.FuzzAVMetadataFile(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestavMetadataFile(data, size);

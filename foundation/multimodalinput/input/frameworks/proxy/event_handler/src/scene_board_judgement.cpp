@@ -40,7 +40,7 @@ bool MMISceneBoardJudgement::IsResampleEnabled()
     if (!resampleInited) {
         MMI_HILOGD("resample algorithm switch is not inited!");
         isResampleEnabled =
-        (std::atoi((OHOS::system::GetParameter("persist.sys.input.resampleEnabled", "0")).c_str()) != 0);
+            (std::atoi((OHOS::system::GetParameter("persist.sys.input.resampleEnabled", "0")).c_str()) != 0);
         MMI_HILOGD("isResampleEnabled is set to %{public}d", isResampleEnabled);
         resampleInited = true;
     }

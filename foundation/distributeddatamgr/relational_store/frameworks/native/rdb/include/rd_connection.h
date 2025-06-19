@@ -35,7 +35,7 @@ public:
     static std::pair<int32_t, std::shared_ptr<Connection>> Create(const RdbStoreConfig& config, bool isWrite);
     static int32_t Repair(const RdbStoreConfig& config);
     static int32_t Delete(const RdbStoreConfig& config);
-    RdConnection(const RdbStoreConfig &config, bool isWriteConnection);
+    RdConnection(const RdbStoreConfig& config, bool isWriteConnection);
     ~RdConnection();
     int32_t OnInitialize() override;
     std::pair<int32_t, Stmt> CreateStatement(const std::string& sql, SConn conn) override;
@@ -50,32 +50,32 @@ public:
     int32_t GetMaxVariable() const override;
     int32_t GetJournalMode() override;
     int32_t ClearCache() override;
-    int32_t Subscribe(const std::string& event,
-        const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer) override;
-    int32_t Unsubscribe(const std::string& event,
-        const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer) override;
-    int32_t Backup(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey,
-        bool isAsync, SlaveStatus &slaveStatus) override;
-    int32_t Restore(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey,
-        SlaveStatus &slaveStatus) override;
-    ExchangeStrategy GenerateExchangeStrategy(const SlaveStatus &status) override;
-    
+    int32_t Subscribe(
+        const std::string& event, const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer) override;
+    int32_t Unsubscribe(
+        const std::string& event, const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer) override;
+    int32_t Backup(const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey, bool isAsync,
+        SlaveStatus& slaveStatus) override;
+    int32_t Restore(
+        const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey, SlaveStatus& slaveStatus) override;
+    ExchangeStrategy GenerateExchangeStrategy(const SlaveStatus& status) override;
+
 private:
     static constexpr int MAX_VARIABLE_NUM = 500;
-    static constexpr const char *GRD_OPEN_CONFIG_STR =
+    static constexpr const char* GRD_OPEN_CONFIG_STR =
         "{\"pageSize\":8, \"crcCheckEnable\":0, \"redoFlushByTrx\":1, \"bufferPoolSize\":10240,"
         "\"sharedModeEnable\":1, \"metaInfoBak\":1, \"maxConnNum\":500 }";
     static constexpr uint32_t NO_ITER = 0;
     static constexpr uint32_t ITER_V1 = 5000;
-    static constexpr uint32_t ITERS[] = {NO_ITER, ITER_V1};
+    static constexpr uint32_t ITERS[] = { NO_ITER, ITER_V1 };
     static constexpr uint32_t ITERS_COUNT = sizeof(ITERS) / sizeof(ITERS[0]);
     static const int32_t regCreator_;
     static const int32_t regRepairer_;
     static const int32_t regDeleter_;
 
-    int InnerOpen(const RdbStoreConfig &config);
+    int InnerOpen(const RdbStoreConfig& config);
     bool isWriter_ = false;
-    GRD_DB *dbHandle_ = nullptr;
+    GRD_DB* dbHandle_ = nullptr;
     std::string configStr_ = GRD_OPEN_CONFIG_STR;
     const RdbStoreConfig config_;
 };

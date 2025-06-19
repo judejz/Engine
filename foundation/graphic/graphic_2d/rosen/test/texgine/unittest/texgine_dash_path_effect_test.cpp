@@ -33,8 +33,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineDashPathEffectTest : public testing::Test {
-};
+class TexgineDashPathEffectTest : public testing::Test {};
 
 /**
  * @tc.name:Make
@@ -43,10 +42,8 @@ class TexgineDashPathEffectTest : public testing::Test {
  */
 HWTEST_F(TexgineDashPathEffectTest, Make, TestSize.Level1)
 {
-    float intervals[] = {0.0};
-    EXPECT_NO_THROW({
-        TexgineDashPathEffect::Make(intervals, 0, 0.0);
-    });
+    float intervals[] = { 0.0 };
+    EXPECT_NO_THROW({ TexgineDashPathEffect::Make(intervals, 0, 0.0); });
 }
 } // namespace TextEngine
 } // namespace Rosen
@@ -55,8 +52,7 @@ HWTEST_F(TexgineDashPathEffectTest, Make, TestSize.Level1)
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexginePathEffectTest : public testing::Test {
-};
+class TexginePathEffectTest : public testing::Test {};
 
 /**
  * @tc.name:SetAndGet

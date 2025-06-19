@@ -75,34 +75,41 @@ void ButtonDeclaration::InitializeStyle()
 bool ButtonDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
 {
     static const LinearMapNode<void (*)(ButtonDeclaration&, const std::string&)> buttonAttrOperators[] = {
-        { DOM_BUTTON_AUTO_FOCUS, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
-            buttonAttr.isAutoFocus = StringToBool(value);
-        } },
-        { DOM_DISABLED, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
-            buttonAttr.isDisabled = StringToBool(value);
-        } },
-        { DOM_BUTTON_ICON, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
-            buttonAttr.iconSrc = value;
-        } },
-        { DOM_PLACEMENT, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
-            buttonAttr.placement = value;
-        } },
-        { DOM_BUTTON_TYPE, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
-            buttonAttr.buttonType = value;
-        } },
-        { DOM_BUTTON_TEXT_DATA, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
-            buttonAttr.textData = value;
-        } },
-        { DOM_BUTTON_WAITING, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
-            buttonAttr.isWaiting = StringToBool(value);
-        } },
+        { DOM_BUTTON_AUTO_FOCUS,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
+                buttonAttr.isAutoFocus = StringToBool(value);
+            } },
+        { DOM_DISABLED,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
+                buttonAttr.isDisabled = StringToBool(value);
+            } },
+        { DOM_BUTTON_ICON,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
+                buttonAttr.iconSrc = value;
+            } },
+        { DOM_PLACEMENT,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
+                buttonAttr.placement = value;
+            } },
+        { DOM_BUTTON_TYPE,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
+                buttonAttr.buttonType = value;
+            } },
+        { DOM_BUTTON_TEXT_DATA,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
+                buttonAttr.textData = value;
+            } },
+        { DOM_BUTTON_WAITING,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonAttr = button.MaybeResetAttribute<ButtonAttribute>(AttributeTag::SPECIALIZED_ATTR);
+                buttonAttr.isWaiting = StringToBool(value);
+            } },
     };
     auto operatorIter = BinarySearchFindIndex(buttonAttrOperators, ArraySize(buttonAttrOperators), attr.first.c_str());
     if (operatorIter != -1) {
@@ -116,107 +123,131 @@ bool ButtonDeclaration::SetSpecializedStyle(const std::pair<std::string, std::st
 {
     // Static linear map should be sorted by key.
     const static LinearMapNode<void (*)(ButtonDeclaration&, const std::string&)> buttonStyleOperators[] = {
-        { DOM_TEXT_ALLOW_SCALE, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.textStyle.SetAllowScale(StringToBool(value));
-        } },
-        { DOM_BUTTON_DEFAULT_COLOR, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.backgroundColor = button.ParseColor(value);
-            buttonStyle.bgColorDefined = true;
-        } },
-        { DOM_BUTTON_BORDER_COLOR, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.borderEdge.SetColor(button.ParseColor(value));
-        } },
-        { DOM_BUTTON_BORDER_WIDTH, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.borderEdge.SetWidth(button.ParseDimension(value));
-        } },
-        { DOM_BUTTON_ICON_DIRECTION, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.matchTextDirection = StringToBool(value);
-        } },
-        { DOM_BUTTON_CLICKED_COLOR, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.clickedColor = button.ParseColor(value);
-        } },
-        { DOM_BUTTON_PROGRESS_DIAMETER, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.diameter = button.ParseDimension(value);
-        } },
-        { DOM_BUTTON_DISABLE_COLOR, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.disabledColor = button.ParseColor(value);
-        } },
-        { DOM_BUTTON_TEXT_DISABLE_COLOR, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.disabledTextColor = button.ParseColor(value);
-        } },
-        { DOM_BUTTON_FOCUS_COLOR, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.focusColor = button.ParseColor(value);
-        } },
-        { DOM_BUTTON_FONT_FAMILY, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.textStyle.SetFontFamilies(button.ParseFontFamilies(value));
-        } },
-        { DOM_BUTTON_FONT_SIZE, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.textStyle.SetFontSize(button.ParseDimension(value));
-            buttonStyle.fontSizeDefined = true;
-        } },
-        { DOM_BUTTON_FONT_STYLE, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.textStyle.SetFontStyle(ConvertStrToFontStyle(value));
-        } },
-        { DOM_BUTTON_FONT_WEIGHT, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.textStyle.SetFontWeight(ConvertStrToFontWeight(value));
-        } },
-        { DOM_BUTTON_HEIGHT, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.height = button.ParseDimension(value);
-            buttonStyle.heightDefined = true;
-        } },
-        { DOM_BUTTON_ICON_HEIGHT, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.iconHeight = button.ParseDimension(value);
-        } },
-        { DOM_BUTTON_ICON_WIDTH, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.iconWidth = button.ParseDimension(value);
-        } },
-        { DOM_BUTTON_INNER_PADDING, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.innerLeftPadding = button.ParseDimension(value);
-        } },
-        { DOM_BUTTON_MIN_WIDTH, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.minWidth = button.ParseDimension(value);
-        } },
-        { DOM_BUTTON_PROGRESS_COLOR, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.progressColor = button.ParseColor(value);
-        } },
-        { DOM_BUTTON_PROGRESS_FOCUS_COLOR, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.progressFocusColor = button.ParseColor(value);
-        } },
-        { DOM_BUTTON_RRECT_RADIUS, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.radius = button.ParseDimension(value);
-            buttonStyle.radiusDefined = true;
-        } },
-        { DOM_BUTTON_TEXT_COLOR, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.textStyle.SetTextColor(button.ParseColor(value));
-            buttonStyle.textColorDefined = true;
-        } },
-        { DOM_BUTTON_WIDTH, [](ButtonDeclaration& button, const std::string& value) {
-            auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
-            buttonStyle.width = button.ParseDimension(value);
-        } },
+        { DOM_TEXT_ALLOW_SCALE,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.textStyle.SetAllowScale(StringToBool(value));
+            } },
+        { DOM_BUTTON_DEFAULT_COLOR,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.backgroundColor = button.ParseColor(value);
+                buttonStyle.bgColorDefined = true;
+            } },
+        { DOM_BUTTON_BORDER_COLOR,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.borderEdge.SetColor(button.ParseColor(value));
+            } },
+        { DOM_BUTTON_BORDER_WIDTH,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.borderEdge.SetWidth(button.ParseDimension(value));
+            } },
+        { DOM_BUTTON_ICON_DIRECTION,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.matchTextDirection = StringToBool(value);
+            } },
+        { DOM_BUTTON_CLICKED_COLOR,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.clickedColor = button.ParseColor(value);
+            } },
+        { DOM_BUTTON_PROGRESS_DIAMETER,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.diameter = button.ParseDimension(value);
+            } },
+        { DOM_BUTTON_DISABLE_COLOR,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.disabledColor = button.ParseColor(value);
+            } },
+        { DOM_BUTTON_TEXT_DISABLE_COLOR,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.disabledTextColor = button.ParseColor(value);
+            } },
+        { DOM_BUTTON_FOCUS_COLOR,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.focusColor = button.ParseColor(value);
+            } },
+        { DOM_BUTTON_FONT_FAMILY,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.textStyle.SetFontFamilies(button.ParseFontFamilies(value));
+            } },
+        { DOM_BUTTON_FONT_SIZE,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.textStyle.SetFontSize(button.ParseDimension(value));
+                buttonStyle.fontSizeDefined = true;
+            } },
+        { DOM_BUTTON_FONT_STYLE,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.textStyle.SetFontStyle(ConvertStrToFontStyle(value));
+            } },
+        { DOM_BUTTON_FONT_WEIGHT,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.textStyle.SetFontWeight(ConvertStrToFontWeight(value));
+            } },
+        { DOM_BUTTON_HEIGHT,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.height = button.ParseDimension(value);
+                buttonStyle.heightDefined = true;
+            } },
+        { DOM_BUTTON_ICON_HEIGHT,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.iconHeight = button.ParseDimension(value);
+            } },
+        { DOM_BUTTON_ICON_WIDTH,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.iconWidth = button.ParseDimension(value);
+            } },
+        { DOM_BUTTON_INNER_PADDING,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.innerLeftPadding = button.ParseDimension(value);
+            } },
+        { DOM_BUTTON_MIN_WIDTH,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.minWidth = button.ParseDimension(value);
+            } },
+        { DOM_BUTTON_PROGRESS_COLOR,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.progressColor = button.ParseColor(value);
+            } },
+        { DOM_BUTTON_PROGRESS_FOCUS_COLOR,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.progressFocusColor = button.ParseColor(value);
+            } },
+        { DOM_BUTTON_RRECT_RADIUS,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.radius = button.ParseDimension(value);
+                buttonStyle.radiusDefined = true;
+            } },
+        { DOM_BUTTON_TEXT_COLOR,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.textStyle.SetTextColor(button.ParseColor(value));
+                buttonStyle.textColorDefined = true;
+            } },
+        { DOM_BUTTON_WIDTH,
+            [](ButtonDeclaration& button, const std::string& value) {
+                auto& buttonStyle = button.MaybeResetStyle<ButtonStyle>(StyleTag::SPECIALIZED_STYLE);
+                buttonStyle.width = button.ParseDimension(value);
+            } },
     };
     auto operatorIter =
         BinarySearchFindIndex(buttonStyleOperators, ArraySize(buttonStyleOperators), style.first.c_str());

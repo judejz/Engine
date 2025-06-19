@@ -27,21 +27,21 @@ namespace DistributedDB {
 class SchemaMgr {
 public:
     explicit SchemaMgr();
-    ~SchemaMgr() =default;
-    void SetCloudDbSchema(const DataBaseSchema &schema);
+    ~SchemaMgr() = default;
+    void SetCloudDbSchema(const DataBaseSchema& schema);
     std::shared_ptr<DataBaseSchema> GetCloudDbSchema();
-    int GetCloudTableSchema(const TableName &tableName, TableSchema &retSchema);
-    int ChkSchema(const TableName &tableName, RelationalSchemaObject &localSchema);
-    bool IsSharedTable(const std::string &tableName);
+    int GetCloudTableSchema(const TableName& tableName, TableSchema& retSchema);
+    int ChkSchema(const TableName& tableName, RelationalSchemaObject& localSchema);
+    bool IsSharedTable(const std::string& tableName);
     std::map<std::string, std::string> GetSharedTableOriginNames();
 
 private:
-    bool IsAssetPrimaryField(const Field &cloudField);
-    bool CompareType(const FieldInfo &localField, const Field &cloudField);
-    bool CompareNullable(const FieldInfo &localField, const Field &cloudField);
-    bool ComparePrimaryField(std::map<int, FieldName> &localPrimaryKeys, const Field &cloudField);
-    int CompareFieldSchema(std::map<int, FieldName> &primaryKeys, FieldInfoMap &localFields,
-        std::vector<Field> &cloudFields);
+    bool IsAssetPrimaryField(const Field& cloudField);
+    bool CompareType(const FieldInfo& localField, const Field& cloudField);
+    bool CompareNullable(const FieldInfo& localField, const Field& cloudField);
+    bool ComparePrimaryField(std::map<int, FieldName>& localPrimaryKeys, const Field& cloudField);
+    int CompareFieldSchema(
+        std::map<int, FieldName>& primaryKeys, FieldInfoMap& localFields, std::vector<Field>& cloudFields);
     std::shared_ptr<DataBaseSchema> cloudSchema_ = nullptr;
     std::map<std::string, bool> sharedTableMap_;
 };

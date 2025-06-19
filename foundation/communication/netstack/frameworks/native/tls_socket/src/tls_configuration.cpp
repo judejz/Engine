@@ -24,7 +24,7 @@
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
-TLSConfiguration::TLSConfiguration(const TLSConfiguration &other)
+TLSConfiguration::TLSConfiguration(const TLSConfiguration& other)
 {
     privateKey_ = other.privateKey_;
     localCertificate_ = other.localCertificate_;
@@ -36,12 +36,12 @@ TLSConfiguration::TLSConfiguration(const TLSConfiguration &other)
     whetherToSkip_ = other.whetherToSkip_;
 }
 
-const TLSKey &TLSConfiguration::PrivateKey() const
+const TLSKey& TLSConfiguration::PrivateKey() const
 {
     return privateKey_;
 }
 
-TLSConfiguration &TLSConfiguration::operator=(const TLSConfiguration &other)
+TLSConfiguration& TLSConfiguration::operator=(const TLSConfiguration& other)
 {
     privateKey_ = other.privateKey_;
     localCertificate_ = other.localCertificate_;
@@ -57,43 +57,43 @@ TLSConfiguration &TLSConfiguration::operator=(const TLSConfiguration &other)
     return *this;
 }
 
-void TLSConfiguration::SetLocalCertificate(const TLSCertificate &certificate)
+void TLSConfiguration::SetLocalCertificate(const TLSCertificate& certificate)
 {
     localCertificate_ = certificate;
 }
 
-void TLSConfiguration::SetCaCertificate(const TLSCertificate &certificate)
+void TLSConfiguration::SetCaCertificate(const TLSCertificate& certificate)
 {
     caCertificate_ = certificate;
 }
 
-void TLSConfiguration::SetPrivateKey(const TLSKey &key)
+void TLSConfiguration::SetPrivateKey(const TLSKey& key)
 {
     privateKey_ = key;
 }
 
-void TLSConfiguration::SetPrivateKey(const SecureData &key, const SecureData &keyPass)
+void TLSConfiguration::SetPrivateKey(const SecureData& key, const SecureData& keyPass)
 {
     TLSKey pkey(key, keyPass);
     privateKey_ = pkey;
 }
 
-void TLSConfiguration::SetLocalCertificate(const std::string &certificate)
+void TLSConfiguration::SetLocalCertificate(const std::string& certificate)
 {
     TLSCertificate local(certificate, LOCAL_CERT);
     localCertificate_ = local;
 }
 
-void TLSConfiguration::SetCaCertificate(const std::vector<std::string> &certificate)
+void TLSConfiguration::SetCaCertificate(const std::vector<std::string>& certificate)
 {
     caCertificateChain_ = certificate;
 }
 
-void TLSConfiguration::SetProtocol(const std::vector<std::string> &Protocol)
+void TLSConfiguration::SetProtocol(const std::vector<std::string>& Protocol)
 {
     bool isTls1_3 = false;
     bool isTls1_2 = false;
-    for (const auto &p : Protocol) {
+    for (const auto& p : Protocol) {
         if (p == PROTOCOL_TLS_V13) {
             maxProtocol_ = TLS_V1_3;
             isTls1_3 = true;
@@ -137,22 +137,22 @@ std::vector<CipherSuite> TLSConfiguration::GetCipherSuiteVec() const
     return cipherSuiteVec_;
 }
 
-const X509CertRawData &TLSConfiguration::GetCertificate() const
+const X509CertRawData& TLSConfiguration::GetCertificate() const
 {
     return localCertificate_.GetLocalCertRawData();
 }
 
-void TLSConfiguration::SetCipherSuite(const std::string &cipherSuite)
+void TLSConfiguration::SetCipherSuite(const std::string& cipherSuite)
 {
     cipherSuite_ = cipherSuite;
 }
 
-void TLSConfiguration::SetSignatureAlgorithms(const std::string &signatureAlgorithms)
+void TLSConfiguration::SetSignatureAlgorithms(const std::string& signatureAlgorithms)
 {
     signatureAlgorithms_ = signatureAlgorithms;
 }
 
-const std::string &TLSConfiguration::GetSignatureAlgorithms() const
+const std::string& TLSConfiguration::GetSignatureAlgorithms() const
 {
     return signatureAlgorithms_;
 }

@@ -28,7 +28,7 @@
 namespace DistributedDB {
 std::mutex SingleVerSerializeManager::handlesLock_;
 std::map<uint32_t, TransformFunc> SingleVerSerializeManager::messageHandles_;
-int SingleVerSerializeManager::Serialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int SingleVerSerializeManager::Serialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if ((buffer == nullptr) || !(IsPacketValid(inMsg))) {
         return -E_MESSAGE_ID_ERROR;
@@ -50,7 +50,7 @@ int SingleVerSerializeManager::Serialization(uint8_t *buffer, uint32_t length, c
     return DataSerialization(buffer, length, inMsg);
 }
 
-int SingleVerSerializeManager::DataSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int SingleVerSerializeManager::DataSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     switch (inMsg->GetMessageType()) {
         case TYPE_REQUEST:
@@ -63,7 +63,7 @@ int SingleVerSerializeManager::DataSerialization(uint8_t *buffer, uint32_t lengt
     }
 }
 
-int SingleVerSerializeManager::ControlSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int SingleVerSerializeManager::ControlSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     switch (inMsg->GetMessageType()) {
         case TYPE_REQUEST:
@@ -75,7 +75,7 @@ int SingleVerSerializeManager::ControlSerialization(uint8_t *buffer, uint32_t le
     }
 }
 
-int SingleVerSerializeManager::DeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int SingleVerSerializeManager::DeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     if ((buffer == nullptr) || !(IsPacketValid(inMsg))) {
         return -E_MESSAGE_ID_ERROR;
@@ -96,7 +96,7 @@ int SingleVerSerializeManager::DeSerialization(const uint8_t *buffer, uint32_t l
     return DataDeSerialization(buffer, length, inMsg);
 }
 
-int SingleVerSerializeManager::DataDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int SingleVerSerializeManager::DataDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     switch (inMsg->GetMessageType()) {
         case TYPE_REQUEST:
@@ -109,7 +109,7 @@ int SingleVerSerializeManager::DataDeSerialization(const uint8_t *buffer, uint32
     }
 }
 
-int SingleVerSerializeManager::ControlDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int SingleVerSerializeManager::ControlDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     switch (inMsg->GetMessageType()) {
         case TYPE_REQUEST:
@@ -121,7 +121,7 @@ int SingleVerSerializeManager::ControlDeSerialization(const uint8_t *buffer, uin
     }
 }
 
-uint32_t SingleVerSerializeManager::CalculateLen(const Message *inMsg)
+uint32_t SingleVerSerializeManager::CalculateLen(const Message* inMsg)
 {
     if (!(IsPacketValid(inMsg))) {
         return 0;
@@ -142,7 +142,7 @@ uint32_t SingleVerSerializeManager::CalculateLen(const Message *inMsg)
     return CalculateDataLen(inMsg);
 }
 
-uint32_t SingleVerSerializeManager::CalculateDataLen(const Message *inMsg)
+uint32_t SingleVerSerializeManager::CalculateDataLen(const Message* inMsg)
 {
     uint32_t len = 0;
     int errCode;
@@ -167,7 +167,7 @@ uint32_t SingleVerSerializeManager::CalculateDataLen(const Message *inMsg)
     }
 }
 
-uint32_t SingleVerSerializeManager::CalculateControlLen(const Message *inMsg)
+uint32_t SingleVerSerializeManager::CalculateControlLen(const Message* inMsg)
 {
     uint32_t len = 0;
     int errCode;
@@ -198,7 +198,7 @@ int SingleVerSerializeManager::RegisterTransformFunc()
     return RegisterCommunicatorTransformFunc();
 }
 
-int SingleVerSerializeManager::DataPacketSyncerPartSerialization(Parcel &parcel, const DataRequestPacket *packet)
+int SingleVerSerializeManager::DataPacketSyncerPartSerialization(Parcel& parcel, const DataRequestPacket* packet)
 {
     parcel.WriteUInt64(packet->GetEndWaterMark());
     parcel.WriteUInt64(packet->GetLocalWaterMark());
@@ -220,7 +220,7 @@ int SingleVerSerializeManager::DataPacketSyncerPartSerialization(Parcel &parcel,
     return E_OK;
 }
 
-int SingleVerSerializeManager::DataPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int SingleVerSerializeManager::DataPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     auto packet = inMsg->GetObject<DataRequestPacket>();
     if (packet == nullptr) {
@@ -256,8 +256,8 @@ int SingleVerSerializeManager::DataPacketSerialization(uint8_t *buffer, uint32_t
     }
     if (packet->IsCompressData()) {
         // serialize compress data
-        errCode = GenericSingleVerKvEntry::SerializeCompressedDatas(packet->GetData(), packet->GetCompressData(),
-            parcel, packet->GetVersion(), packet->GetCompressAlgo());
+        errCode = GenericSingleVerKvEntry::SerializeCompressedDatas(
+            packet->GetData(), packet->GetCompressData(), parcel, packet->GetVersion(), packet->GetCompressAlgo());
         if (errCode != E_OK) {
             LOGE("[DataPacketSerialization] Serialize compress Data failed");
             return errCode;
@@ -266,7 +266,7 @@ int SingleVerSerializeManager::DataPacketSerialization(uint8_t *buffer, uint32_t
     return DataPacketInnerSerialization(packet, parcel);
 }
 
-int SingleVerSerializeManager::DataPacketQuerySyncSerialization(Parcel &parcel, const DataRequestPacket *packet)
+int SingleVerSerializeManager::DataPacketQuerySyncSerialization(Parcel& parcel, const DataRequestPacket* packet)
 {
     // deleted record send watermark
     int errCode = parcel.WriteUInt64(packet->GetDeletedWaterMark());
@@ -289,9 +289,9 @@ int SingleVerSerializeManager::DataPacketQuerySyncSerialization(Parcel &parcel, 
     return errCode;
 }
 
-int SingleVerSerializeManager::DataPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int SingleVerSerializeManager::DataPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
-    const DataRequestPacket *packet = inMsg->GetObject<DataRequestPacket>();
+    const DataRequestPacket* packet = inMsg->GetObject<DataRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -300,9 +300,9 @@ int SingleVerSerializeManager::DataPacketCalculateLen(const Message *inMsg, uint
     return E_OK;
 }
 
-int SingleVerSerializeManager::AckPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int SingleVerSerializeManager::AckPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
-    const DataAckPacket *packet = inMsg->GetObject<DataAckPacket>();
+    const DataAckPacket* packet = inMsg->GetObject<DataAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -311,7 +311,7 @@ int SingleVerSerializeManager::AckPacketCalculateLen(const Message *inMsg, uint3
     return E_OK;
 }
 
-bool SingleVerSerializeManager::IsPacketValid(const Message *inMsg)
+bool SingleVerSerializeManager::IsPacketValid(const Message* inMsg)
 {
     if (inMsg == nullptr) {
         return false;
@@ -325,9 +325,9 @@ bool SingleVerSerializeManager::IsPacketValid(const Message *inMsg)
     return true;
 }
 
-int SingleVerSerializeManager::AckPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int SingleVerSerializeManager::AckPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
-    const DataAckPacket *packet = inMsg->GetObject<DataAckPacket>();
+    const DataAckPacket* packet = inMsg->GetObject<DataAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -341,7 +341,7 @@ int SingleVerSerializeManager::AckPacketSerialization(uint8_t *buffer, uint32_t 
     return AckPacketSyncerPartSerializationV1(parcel, packet);
 }
 
-int SingleVerSerializeManager::AckPacketSyncerPartSerializationV1(Parcel &parcel, const DataAckPacket *packet)
+int SingleVerSerializeManager::AckPacketSyncerPartSerializationV1(Parcel& parcel, const DataAckPacket* packet)
 {
     parcel.WriteUInt64(packet->GetData());
     parcel.WriteInt(packet->GetRecvCode());
@@ -353,11 +353,11 @@ int SingleVerSerializeManager::AckPacketSyncerPartSerializationV1(Parcel &parcel
     return E_OK;
 }
 
-int SingleVerSerializeManager::DataPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int SingleVerSerializeManager::DataPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     std::vector<SendDataItem> dataItems;
     uint32_t version;
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     uint32_t packLen = parcel.ReadUInt32(version);
     if (parcel.IsError()) {
         return -E_PARSE_FAIL;
@@ -404,7 +404,7 @@ ERROR:
     return errCode;
 }
 
-int SingleVerSerializeManager::DataPacketQuerySyncDeSerialization(Parcel &parcel, DataRequestPacket *packet)
+int SingleVerSerializeManager::DataPacketQuerySyncDeSerialization(Parcel& parcel, DataRequestPacket* packet)
 {
     WaterMark deletedWatermark = 0;
     parcel.ReadUInt64(deletedWatermark);
@@ -433,7 +433,7 @@ int SingleVerSerializeManager::DataPacketQuerySyncDeSerialization(Parcel &parcel
     return E_OK;
 }
 
-int SingleVerSerializeManager::DataPacketCompressDataDeSerialization(Parcel &parcel, DataRequestPacket *packet)
+int SingleVerSerializeManager::DataPacketCompressDataDeSerialization(Parcel& parcel, DataRequestPacket* packet)
 {
     std::vector<SendDataItem> originalData;
     int errCode = GenericSingleVerKvEntry::DeSerializeCompressedDatas(originalData, parcel);
@@ -445,8 +445,8 @@ int SingleVerSerializeManager::DataPacketCompressDataDeSerialization(Parcel &par
     return E_OK;
 }
 
-int SingleVerSerializeManager::DataPacketSyncerPartDeSerialization(Parcel &parcel, DataRequestPacket *packet,
-    uint32_t packLen, uint32_t length, uint32_t version)
+int SingleVerSerializeManager::DataPacketSyncerPartDeSerialization(
+    Parcel& parcel, DataRequestPacket* packet, uint32_t packLen, uint32_t length, uint32_t version)
 {
     WaterMark waterMark;
     WaterMark localWaterMark;
@@ -471,7 +471,7 @@ int SingleVerSerializeManager::DataPacketSyncerPartDeSerialization(Parcel &parce
     }
     if (totPacketLen > INT32_MAX) {
         LOGE("[DataSync][DataPacketDeSerialization] deserialize failed! input totPackLen=%" PRIu64 " is over limit.",
-             totPacketLen);
+            totPacketLen);
         return -E_LENGTH_ERROR;
     }
     parcel.EightByteAlign();
@@ -491,10 +491,10 @@ int SingleVerSerializeManager::DataPacketSyncerPartDeSerialization(Parcel &parce
     return E_OK;
 }
 
-int SingleVerSerializeManager::AckPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int SingleVerSerializeManager::AckPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     DataAckPacket packet;
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     uint32_t version;
 
     parcel.ReadUInt32(version);
@@ -516,7 +516,7 @@ int SingleVerSerializeManager::AckPacketDeSerialization(const uint8_t *buffer, u
     return inMsg->SetCopiedObject<>(packet);
 }
 
-int SingleVerSerializeManager::AckPacketSyncerPartDeSerializationV1(Parcel &parcel, DataAckPacket &packet)
+int SingleVerSerializeManager::AckPacketSyncerPartDeSerializationV1(Parcel& parcel, DataAckPacket& packet)
 {
     WaterMark mark;
     int32_t errCode;
@@ -535,7 +535,7 @@ int SingleVerSerializeManager::AckPacketSyncerPartDeSerializationV1(Parcel &parc
     return E_OK;
 }
 
-int SingleVerSerializeManager::ControlPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int SingleVerSerializeManager::ControlPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
     auto packet = inMsg->GetObject<ControlRequestPacket>();
     if (packet == nullptr || packet->GetcontrolCmdType() >= INVALID_CONTROL_CMD) {
@@ -548,7 +548,7 @@ int SingleVerSerializeManager::ControlPacketCalculateLen(const Message *inMsg, u
     return E_OK;
 }
 
-int SingleVerSerializeManager::ControlPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int SingleVerSerializeManager::ControlPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     auto packet = inMsg->GetObject<ControlRequestPacket>();
     if (packet == nullptr || packet->GetcontrolCmdType() >= INVALID_CONTROL_CMD) {
@@ -561,9 +561,9 @@ int SingleVerSerializeManager::ControlPacketSerialization(uint8_t *buffer, uint3
     return E_OK;
 }
 
-int SingleVerSerializeManager::ControlPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int SingleVerSerializeManager::ControlPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     ControlRequestPacket packet;
     int errCode = ControlRequestDeSerialization(parcel, packet);
     if (errCode != E_OK) {
@@ -575,7 +575,7 @@ int SingleVerSerializeManager::ControlPacketDeSerialization(const uint8_t *buffe
     return errCode;
 }
 
-int SingleVerSerializeManager::AckControlPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int SingleVerSerializeManager::AckControlPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
     auto packet = inMsg->GetObject<ControlAckPacket>();
     if (packet == nullptr) {
@@ -586,7 +586,7 @@ int SingleVerSerializeManager::AckControlPacketCalculateLen(const Message *inMsg
     return E_OK;
 }
 
-int SingleVerSerializeManager::AckControlPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int SingleVerSerializeManager::AckControlPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     auto packet = inMsg->GetObject<ControlAckPacket>();
     if (packet == nullptr) {
@@ -605,13 +605,13 @@ int SingleVerSerializeManager::AckControlPacketSerialization(uint8_t *buffer, ui
     return E_OK;
 }
 
-int SingleVerSerializeManager::AckControlPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int SingleVerSerializeManager::AckControlPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     auto packet = new (std::nothrow) ControlAckPacket();
     if (packet == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     int32_t recvCode = 0;
     uint32_t version = 0;
     uint32_t controlCmdType = 0;
@@ -638,7 +638,7 @@ ERROR:
     return errCode;
 }
 
-int SingleVerSerializeManager::ControlRequestSerialization(Parcel &parcel, const Message *inMsg)
+int SingleVerSerializeManager::ControlRequestSerialization(Parcel& parcel, const Message* inMsg)
 {
     auto packet = inMsg->GetObject<ControlRequestPacket>();
     if (packet == nullptr) {
@@ -656,7 +656,7 @@ int SingleVerSerializeManager::ControlRequestSerialization(Parcel &parcel, const
     return E_OK;
 }
 
-int SingleVerSerializeManager::ControlRequestDeSerialization(Parcel &parcel, ControlRequestPacket &packet)
+int SingleVerSerializeManager::ControlRequestDeSerialization(Parcel& parcel, ControlRequestPacket& packet)
 {
     uint32_t version = 0;
     int32_t sendCode = 0;
@@ -677,7 +677,7 @@ int SingleVerSerializeManager::ControlRequestDeSerialization(Parcel &parcel, Con
     return E_OK;
 }
 
-int SingleVerSerializeManager::SubscribeCalculateLen(const Message *inMsg, uint32_t &len)
+int SingleVerSerializeManager::SubscribeCalculateLen(const Message* inMsg, uint32_t& len)
 {
     auto packet = inMsg->GetObject<SubscribeRequest>();
     if (packet == nullptr) {
@@ -687,7 +687,7 @@ int SingleVerSerializeManager::SubscribeCalculateLen(const Message *inMsg, uint3
     return E_OK;
 }
 
-int SingleVerSerializeManager::SubscribeSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int SingleVerSerializeManager::SubscribeSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     auto packet = inMsg->GetObject<SubscribeRequest>();
     if (packet == nullptr) {
@@ -708,8 +708,8 @@ int SingleVerSerializeManager::SubscribeSerialization(uint8_t *buffer, uint32_t 
     return E_OK;
 }
 
-int SingleVerSerializeManager::SubscribeDeSerialization(Parcel &parcel, Message *inMsg,
-    ControlRequestPacket &controlPacket)
+int SingleVerSerializeManager::SubscribeDeSerialization(
+    Parcel& parcel, Message* inMsg, ControlRequestPacket& controlPacket)
 {
     auto packet = new (std::nothrow) SubscribeRequest();
     if (packet == nullptr) {
@@ -737,19 +737,18 @@ ERROR:
 int SingleVerSerializeManager::RegisterCommunicatorTransformFunc()
 {
     TransformFunc func;
-    func.computeFunc = [](const Message *inMsg) { return CalculateLen(inMsg); };
-    func.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg) {
+    func.computeFunc = [](const Message* inMsg) { return CalculateLen(inMsg); };
+    func.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) {
         return Serialization(buffer, length, inMsg);
     };
-    func.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg) {
+    func.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) {
         return DeSerialization(buffer, length, inMsg);
     };
 
-    static std::vector<MessageId> messageIds = {
-        QUERY_SYNC_MESSAGE, DATA_SYNC_MESSAGE, CONTROL_SYNC_MESSAGE, REMOTE_EXECUTE_MESSAGE
-    };
+    static std::vector<MessageId> messageIds = { QUERY_SYNC_MESSAGE, DATA_SYNC_MESSAGE, CONTROL_SYNC_MESSAGE,
+        REMOTE_EXECUTE_MESSAGE };
     int errCode = E_OK;
-    for (auto &id : messageIds) {
+    for (auto& id : messageIds) {
         int retCode = MessageTransform::RegTransformFunction(static_cast<uint32_t>(id), func);
         if (retCode != E_OK) {
             LOGE("[SingleVerSerializeManager][RegisterTransformFunc] regist messageId %u failed %d",
@@ -763,18 +762,18 @@ int SingleVerSerializeManager::RegisterCommunicatorTransformFunc()
 void SingleVerSerializeManager::RegisterInnerTransformFunc()
 {
     TransformFunc func;
-    func.computeFunc = [](const Message *inMsg) { return ISyncPacketCalculateLen(inMsg); };
-    func.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg) {
+    func.computeFunc = [](const Message* inMsg) { return ISyncPacketCalculateLen(inMsg); };
+    func.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) {
         return ISyncPacketSerialization(buffer, length, inMsg);
     };
-    func.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg) {
+    func.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) {
         return ISyncPacketDeSerialization(buffer, length, inMsg);
     };
     std::lock_guard<std::mutex> autoLock(handlesLock_);
     messageHandles_.emplace(static_cast<uint32_t>(REMOTE_EXECUTE_MESSAGE), func);
 }
 
-uint32_t SingleVerSerializeManager::ISyncPacketCalculateLen(const Message *inMsg)
+uint32_t SingleVerSerializeManager::ISyncPacketCalculateLen(const Message* inMsg)
 {
     if (inMsg == nullptr) {
         return 0u;
@@ -787,8 +786,7 @@ uint32_t SingleVerSerializeManager::ISyncPacketCalculateLen(const Message *inMsg
     return len;
 }
 
-int SingleVerSerializeManager::ISyncPacketSerialization(uint8_t *buffer, uint32_t length,
-    const Message *inMsg)
+int SingleVerSerializeManager::ISyncPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if (inMsg == nullptr) {
         return -E_INVALID_ARGS;
@@ -802,18 +800,17 @@ int SingleVerSerializeManager::ISyncPacketSerialization(uint8_t *buffer, uint32_
     return errCode;
 }
 
-int SingleVerSerializeManager::ISyncPacketDeSerialization(const uint8_t *buffer, uint32_t length,
-    Message *inMsg)
+int SingleVerSerializeManager::ISyncPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     if (inMsg == nullptr) {
         return -E_INVALID_ARGS;
     }
-    ISyncPacket *packet = nullptr;
+    ISyncPacket* packet = nullptr;
     int errCode = BuildISyncPacket(inMsg, packet);
     if (errCode != E_OK) {
         return errCode;
     }
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     do {
         errCode = packet->DeSerialization(parcel);
         if (errCode != E_OK) {
@@ -828,7 +825,7 @@ int SingleVerSerializeManager::ISyncPacketDeSerialization(const uint8_t *buffer,
     return E_OK;
 }
 
-int SingleVerSerializeManager::BuildISyncPacket(Message *inMsg, ISyncPacket *&packet)
+int SingleVerSerializeManager::BuildISyncPacket(Message* inMsg, ISyncPacket*& packet)
 {
     uint32_t messageId = inMsg->GetMessageId();
     if (messageId != static_cast<uint32_t>(REMOTE_EXECUTE_MESSAGE)) {
@@ -836,10 +833,10 @@ int SingleVerSerializeManager::BuildISyncPacket(Message *inMsg, ISyncPacket *&pa
     }
     switch (inMsg->GetMessageType()) {
         case TYPE_REQUEST:
-            packet = new(std::nothrow) RemoteExecutorRequestPacket();
+            packet = new (std::nothrow) RemoteExecutorRequestPacket();
             break;
         case TYPE_RESPONSE:
-            packet = new(std::nothrow) RemoteExecutorAckPacket();
+            packet = new (std::nothrow) RemoteExecutorAckPacket();
             break;
         default:
             packet = nullptr;
@@ -851,14 +848,14 @@ int SingleVerSerializeManager::BuildISyncPacket(Message *inMsg, ISyncPacket *&pa
     return E_OK;
 }
 
-int SingleVerSerializeManager::DataPacketExtraConditionsSerialization(Parcel &parcel, const DataRequestPacket *packet)
+int SingleVerSerializeManager::DataPacketExtraConditionsSerialization(Parcel& parcel, const DataRequestPacket* packet)
 {
     std::map<std::string, std::string> extraConditions = packet->GetExtraConditions();
     if (extraConditions.size() > DBConstant::MAX_CONDITION_COUNT) {
         return -E_INVALID_ARGS;
     }
     parcel.WriteUInt32(static_cast<uint32_t>(extraConditions.size()));
-    for (const auto &entry : extraConditions) {
+    for (const auto& entry : extraConditions) {
         if (entry.first.length() > DBConstant::MAX_CONDITION_KEY_LEN ||
             entry.second.length() > DBConstant::MAX_CONDITION_VALUE_LEN) {
             return -E_INVALID_ARGS;
@@ -873,13 +870,13 @@ int SingleVerSerializeManager::DataPacketExtraConditionsSerialization(Parcel &pa
     return E_OK;
 }
 
-int SingleVerSerializeManager::DataPacketExtraConditionsDeserialization(Parcel &parcel, DataRequestPacket *packet)
+int SingleVerSerializeManager::DataPacketExtraConditionsDeserialization(Parcel& parcel, DataRequestPacket* packet)
 {
     if (!packet->IsExtraConditionData()) {
         return E_OK;
     }
     uint32_t conditionSize = 0u;
-    (void) parcel.ReadUInt32(conditionSize);
+    (void)parcel.ReadUInt32(conditionSize);
     if (conditionSize > DBConstant::MAX_CONDITION_COUNT) {
         return -E_INVALID_ARGS;
     }
@@ -887,8 +884,8 @@ int SingleVerSerializeManager::DataPacketExtraConditionsDeserialization(Parcel &
     for (uint32_t i = 0; i < conditionSize; i++) {
         std::string conditionKey;
         std::string conditionVal;
-        (void) parcel.ReadString(conditionKey);
-        (void) parcel.ReadString(conditionVal);
+        (void)parcel.ReadString(conditionKey);
+        (void)parcel.ReadString(conditionVal);
         if (conditionKey.length() > DBConstant::MAX_CONDITION_KEY_LEN ||
             conditionVal.length() > DBConstant::MAX_CONDITION_VALUE_LEN) {
             return -E_INVALID_ARGS;
@@ -903,7 +900,7 @@ int SingleVerSerializeManager::DataPacketExtraConditionsDeserialization(Parcel &
     return E_OK;
 }
 
-int SingleVerSerializeManager::DataPacketInnerDeSerialization(DataRequestPacket *packet, Parcel &parcel)
+int SingleVerSerializeManager::DataPacketInnerDeSerialization(DataRequestPacket* packet, Parcel& parcel)
 {
     int errCode = E_OK;
     if (packet->IsCompressData()) {
@@ -941,7 +938,7 @@ int SingleVerSerializeManager::DataPacketInnerDeSerialization(DataRequestPacket 
     return errCode;
 }
 
-int SingleVerSerializeManager::DataPacketInnerSerialization(const DataRequestPacket *packet, Parcel &parcel)
+int SingleVerSerializeManager::DataPacketInnerSerialization(const DataRequestPacket* packet, Parcel& parcel)
 {
     // flag mask add in 103
     if (packet->GetVersion() < SOFTWARE_VERSION_RELEASE_3_0) {
@@ -972,4 +969,4 @@ int SingleVerSerializeManager::DataPacketInnerSerialization(const DataRequestPac
     }
     return E_OK;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB

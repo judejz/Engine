@@ -35,13 +35,13 @@ uint32_t ImagePackerOhos::AddImage(PixelMap& pixelMap)
 
 uint32_t ImagePackerOhos::StartPacking(uint8_t* data, uint32_t maxSize, const PackOption& option)
 {
-    Media::PackOption packOption {option.format, option.quality, option.numberHint};
+    Media::PackOption packOption { option.format, option.quality, option.numberHint };
     return imagePacker_->StartPacking(data, maxSize, packOption);
 }
 
 uint32_t ImagePackerOhos::StartPacking(const std::string& filePath, const PackOption& option)
 {
-    Media::PackOption packOption {option.format, option.quality, option.numberHint};
+    Media::PackOption packOption { option.format, option.quality, option.numberHint };
     return imagePacker_->StartPacking(filePath, packOption);
 }
 

@@ -37,30 +37,25 @@ HdfDeviceEventDispatch::HdfDeviceEventDispatch(const uint32_t maxX, const uint32
 
 HdfDeviceEventDispatch::~HdfDeviceEventDispatch() {}
 
-int32_t HdfDeviceEventDispatch::EventPkgCallback(const std::vector<EventPackage> &pkgs, uint32_t devIndex)
+int32_t HdfDeviceEventDispatch::EventPkgCallback(const std::vector<EventPackage>& pkgs, uint32_t devIndex)
 {
     if (pkgs.empty()) {
         MMI_HILOGE("The pkgs is empty");
         return HDF_FAILURE;
     }
 
-    for (const auto &item : pkgs) {
+    for (const auto& item : pkgs) {
         if ((item.type == 0) && (item.code == 0) && (item.value == 0)) {
             InjectInputEvent injectInputSync = { injectThread_.TOUCH_SCREEN_DEVICE_ID, 0, SYN_MT_REPORT, 0 };
             injectThread_.WaitFunc(injectInputSync);
         }
-        InjectInputEvent injectInputEvent = {
-            injectThread_.TOUCH_SCREEN_DEVICE_ID,
-            item.type,
-            item.code,
-            item.value
-        };
+        InjectInputEvent injectInputEvent = { injectThread_.TOUCH_SCREEN_DEVICE_ID, item.type, item.code, item.value };
         injectThread_.WaitFunc(injectInputEvent);
     }
     return HDF_SUCCESS;
 }
 
-int32_t HdfDeviceEventDispatch::HotPlugCallback(const HotPlugEvent &event)
+int32_t HdfDeviceEventDispatch::HotPlugCallback(const HotPlugEvent& event)
 {
     return HDF_SUCCESS;
 }

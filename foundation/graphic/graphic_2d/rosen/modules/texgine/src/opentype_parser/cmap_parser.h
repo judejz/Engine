@@ -34,7 +34,7 @@ public:
      * @param data The data stream of cmap table
      * @param size The size of data
      */
-    int Parse(const char *data, int32_t size);
+    int Parse(const char* data, int32_t size);
 
     /*
      * @brief Return the glyph id of the codepoint in cmap table
@@ -47,10 +47,10 @@ public:
     void Dump() const;
 
 private:
-    friend void ReportMemoryUsage(const std::string &member, const CmapParser &that, bool needThis);
+    friend void ReportMemoryUsage(const std::string& member, const CmapParser& that, bool needThis);
 
-    int ParseFormat4(const CmapSubtable &subtable, const std::size_t size);
-    int ParseFormat12(const CmapSubtable &subtable, const std::size_t size);
+    int ParseFormat4(const CmapSubtable& subtable, const std::size_t size);
+    int ParseFormat12(const CmapSubtable& subtable, const std::size_t size);
     void ParseFormat4NoOffset(int32_t delta, uint32_t start, uint32_t end);
 
     Ranges ranges_;

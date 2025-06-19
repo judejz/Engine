@@ -26,11 +26,11 @@ public:
     DB_API virtual ~KvStoreChangedData() {}
 
     // Interface for Getting the inserted, updated, delete entries.
-    DB_API virtual const std::list<Entry> &GetEntriesInserted() const = 0;
+    DB_API virtual const std::list<Entry>& GetEntriesInserted() const = 0;
 
-    DB_API virtual const std::list<Entry> &GetEntriesUpdated() const = 0;
+    DB_API virtual const std::list<Entry>& GetEntriesUpdated() const = 0;
 
-    DB_API virtual const std::list<Entry> &GetEntriesDeleted() const = 0;
+    DB_API virtual const std::list<Entry>& GetEntriesDeleted() const = 0;
 
     DB_API virtual bool IsCleared() const = 0;
 };

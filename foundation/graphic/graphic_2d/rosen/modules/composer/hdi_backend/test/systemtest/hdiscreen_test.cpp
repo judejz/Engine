@@ -61,7 +61,7 @@ namespace {
  * @tc.require:AR000GGP0P
  * @tc.author:
  */
-HWTEST_F(HdiScreenSysTest, TestHdiScreen001, Function | MediumTest| Level3)
+HWTEST_F(HdiScreenSysTest, TestHdiScreen001, Function | MediumTest | Level3)
 {
     ASSERT_EQ(HdiScreenSysTest::hdiScreen_->Init(), true);
 

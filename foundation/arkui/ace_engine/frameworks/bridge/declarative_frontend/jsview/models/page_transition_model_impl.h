@@ -20,7 +20,7 @@
 
 namespace OHOS::Ace {
 class PageTransition;
-} // OHOS::Ace
+} // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 class PageTransitionModelImpl : public PageTransitionModel {

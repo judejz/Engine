@@ -24,14 +24,14 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetFactoryResetCallbackProxy : public IRemoteProxy<INetFactoryResetCallback> {
 public:
-    explicit NetFactoryResetCallbackProxy(const sptr<IRemoteObject> &impl);
+    explicit NetFactoryResetCallbackProxy(const sptr<IRemoteObject>& impl);
     virtual ~NetFactoryResetCallbackProxy();
 
 public:
     int32_t OnNetFactoryReset() override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
+    bool WriteInterfaceToken(MessageParcel& data);
 
 private:
     static inline BrokerDelegator<NetFactoryResetCallbackProxy> delegator_;

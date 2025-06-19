@@ -25,16 +25,16 @@ namespace OHOS {
 namespace Media {
 class AbstractExifMetadataAccessor : public MetadataAccessor {
 public:
-    AbstractExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream);
+    AbstractExifMetadataAccessor(std::shared_ptr<MetadataStream>& stream);
     virtual ~AbstractExifMetadataAccessor();
 
     virtual bool Create() override;
     virtual std::shared_ptr<ExifMetadata> Get() override;
-    virtual void Set(std::shared_ptr<ExifMetadata> &ptr) override;
-    virtual bool WriteToOutput(SkWStream &output) override;
+    virtual void Set(std::shared_ptr<ExifMetadata>& ptr) override;
+    virtual bool WriteToOutput(SkWStream& output) override;
     virtual std::shared_ptr<MetadataStream> GetOutputStream() override;
-    virtual uint32_t GetFilterArea(const std::vector<std::string> &exifKeys,
-                                   std::vector<std::pair<uint32_t, uint32_t>> &ranges) override;
+    virtual uint32_t GetFilterArea(
+        const std::vector<std::string>& exifKeys, std::vector<std::pair<uint32_t, uint32_t>>& ranges) override;
     virtual long GetTiffOffset()
     {
         return tiffOffset_;

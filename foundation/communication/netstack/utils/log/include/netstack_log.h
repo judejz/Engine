@@ -32,8 +32,7 @@
 #define NETSTACK_HILOG_PRINT(Level, fmt, ...) \
     (void)HILOG_##Level(LOG_CORE, "[%{public}s:%{public}d] " fmt, MAKE_FILE_NAME, __LINE__, ##__VA_ARGS__)
 
-#define NETSTACK_CORE_HILOG_PRINT(Level, fmt, ...) \
-    (void)HILOG_##Level(LOG_CORE, fmt, ##__VA_ARGS__)
+#define NETSTACK_CORE_HILOG_PRINT(Level, fmt, ...) (void)HILOG_##Level(LOG_CORE, fmt, ##__VA_ARGS__)
 
 #else
 
@@ -43,14 +42,14 @@
 
 static constexpr uint32_t NETSTACK_MAX_BUFFER_SIZE = 4096;
 
-static void NetStackStripFormatString(const std::string &prefix, std::string &str)
+static void NetStackStripFormatString(const std::string& prefix, std::string& str)
 {
     for (auto pos = str.find(prefix, 0); pos != std::string::npos; pos = str.find(prefix, pos)) {
         str.erase(pos, prefix.size());
     }
 }
 
-static void NetStackPrintLog(const char *fmt, ...)
+static void NetStackPrintLog(const char* fmt, ...)
 {
     std::string newFmt(fmt);
     NetStackStripFormatString("{public}", newFmt);
@@ -59,7 +58,7 @@ static void NetStackPrintLog(const char *fmt, ...)
     va_list args;
     va_start(args, fmt);
 
-    char buf[NETSTACK_MAX_BUFFER_SIZE] = {0};
+    char buf[NETSTACK_MAX_BUFFER_SIZE] = { 0 };
     int ret = vsnprintf_s(buf, sizeof(buf), sizeof(buf) - 1, newFmt.c_str(), args);
     if (ret < 0) {
         va_end(args);

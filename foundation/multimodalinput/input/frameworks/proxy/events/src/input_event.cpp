@@ -36,11 +36,11 @@ InputEvent::InputEvent(int32_t eventType) : eventType_(eventType)
 }
 
 InputEvent::InputEvent(const InputEvent& other)
-    : eventType_(other.eventType_), id_(other.id_), actionTime_(other.actionTime_),
-      action_(other.action_), actionStartTime_(other.actionStartTime_),
-      deviceId_(other.deviceId_), targetDisplayId_(other.targetDisplayId_),
-      targetWindowId_(other.targetWindowId_), agentWindowId_(other.agentWindowId_),
-      bitwise_(other.bitwise_), markEnabled_(other.markEnabled_), processedCallback_(other.processedCallback_) {}
+    : eventType_(other.eventType_), id_(other.id_), actionTime_(other.actionTime_), action_(other.action_),
+      actionStartTime_(other.actionStartTime_), deviceId_(other.deviceId_), targetDisplayId_(other.targetDisplayId_),
+      targetWindowId_(other.targetWindowId_), agentWindowId_(other.agentWindowId_), bitwise_(other.bitwise_),
+      markEnabled_(other.markEnabled_), processedCallback_(other.processedCallback_)
+{}
 
 InputEvent::~InputEvent() {}
 
@@ -222,12 +222,10 @@ bool InputEvent::IsMarkEnabled() const
     return markEnabled_;
 }
 
-
 void InputEvent::SetMarkEnabled(bool markEnabled)
 {
     markEnabled_ = markEnabled;
 }
-
 
 void InputEvent::SetProcessedCallback(std::function<void(int32_t, int64_t)> callback)
 {
@@ -256,7 +254,7 @@ void InputEvent::SetExtraData(const std::shared_ptr<const uint8_t[]> data, uint3
     }
 }
 
-void InputEvent::GetExtraData(std::shared_ptr<const uint8_t[]> &data, uint32_t &length) const
+void InputEvent::GetExtraData(std::shared_ptr<const uint8_t[]>& data, uint32_t& length) const
 {
     if (extraData_ && extraDataLength_ != 0) {
         data = extraData_;
@@ -266,7 +264,7 @@ void InputEvent::GetExtraData(std::shared_ptr<const uint8_t[]> &data, uint32_t &
     }
 }
 
-bool InputEvent::WriteToParcel(Parcel &out) const
+bool InputEvent::WriteToParcel(Parcel& out) const
 {
     WRITEINT32(out, eventType_);
     WRITEINT32(out, id_);
@@ -282,14 +280,14 @@ bool InputEvent::WriteToParcel(Parcel &out) const
     WRITEBOOL(out, markEnabled_);
     if (extraData_ && extraDataLength_ != 0) {
         WRITEUINT32(out, extraDataLength_);
-        WRITEBUFFER(out, (void *)extraData_.get(), extraDataLength_);
+        WRITEBUFFER(out, (void*)extraData_.get(), extraDataLength_);
     } else {
         WRITEUINT32(out, 0);
     }
     return true;
 }
 
-bool InputEvent::ReadFromParcel(Parcel &in)
+bool InputEvent::ReadFromParcel(Parcel& in)
 {
     READINT32(in, eventType_);
     READINT32(in, id_);
@@ -312,7 +310,7 @@ bool InputEvent::ReadFromParcel(Parcel &in)
         extraDataLength_ = 0;
         return false;
     }
-    const uint8_t *buffer = in.ReadBuffer(extraDataLength_);
+    const uint8_t* buffer = in.ReadBuffer(extraDataLength_);
     if (buffer == nullptr) {
         extraDataLength_ = 0;
         return false;

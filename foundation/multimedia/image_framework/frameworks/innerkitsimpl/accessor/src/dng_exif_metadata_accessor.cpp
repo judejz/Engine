@@ -29,13 +29,12 @@
 namespace OHOS {
 namespace Media {
 namespace {
-    using uint_8 = byte;
+using uint_8 = byte;
 }
 
-DngExifMetadataAccessor::DngExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream)
+DngExifMetadataAccessor::DngExifMetadataAccessor(std::shared_ptr<MetadataStream>& stream)
     : AbstractExifMetadataAccessor(stream)
-{
-}
+{}
 
 DngExifMetadataAccessor::~DngExifMetadataAccessor() {}
 
@@ -48,7 +47,7 @@ uint32_t DngExifMetadataAccessor::Read()
 
     imageStream_->Seek(0, SeekPos::BEGIN);
     ssize_t size = imageStream_->GetSize();
-    byte *byteStream = imageStream_->GetAddr();
+    byte* byteStream = imageStream_->GetAddr();
     if ((size == 0) || (byteStream == nullptr)) {
         IMAGE_LOGE("Input image stream is empty.");
         return ERR_IMAGE_SOURCE_DATA;
@@ -60,9 +59,9 @@ uint32_t DngExifMetadataAccessor::Read()
         return ERR_IMAGE_SOURCE_DATA;
     }
 
-    ExifData *exifData;
-    TiffParser::Decode(reinterpret_cast<const unsigned char *>(byteStream + tiffHeaderPos),
-                       (size - tiffHeaderPos), &exifData);
+    ExifData* exifData;
+    TiffParser::Decode(
+        reinterpret_cast<const unsigned char*>(byteStream + tiffHeaderPos), (size - tiffHeaderPos), &exifData);
     if (exifData == nullptr) {
         IMAGE_LOGE("Failed to decode TIFF buffer.");
         return ERR_EXIF_DECODE_FAILED;
@@ -73,7 +72,7 @@ uint32_t DngExifMetadataAccessor::Read()
     return SUCCESS;
 }
 
-bool DngExifMetadataAccessor::ReadBlob(DataBuf &blob)
+bool DngExifMetadataAccessor::ReadBlob(DataBuf& blob)
 {
     return false;
 }
@@ -83,7 +82,7 @@ uint32_t DngExifMetadataAccessor::Write()
     return ERROR;
 }
 
-uint32_t DngExifMetadataAccessor::WriteBlob(DataBuf &blob)
+uint32_t DngExifMetadataAccessor::WriteBlob(DataBuf& blob)
 {
     return ERROR;
 }

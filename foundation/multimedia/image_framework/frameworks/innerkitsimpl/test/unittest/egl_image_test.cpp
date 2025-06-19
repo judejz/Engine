@@ -34,7 +34,7 @@ public:
     static inline sptr<OHOS::Surface> cSurface;
     class ConsumerSurfaceListener : public IBufferConsumerListener {
     public:
-        explicit ConsumerSurfaceListener(const sptr<OHOS::Surface> &cSurface) : surface(cSurface) {}
+        explicit ConsumerSurfaceListener(const sptr<OHOS::Surface>& cSurface) : surface(cSurface) {}
         void OnBufferAvailable()
         {
             if (surface == nullptr) {
@@ -54,6 +54,7 @@ public:
             surface->ReleaseBuffer(lastBuffer, -1);
             lastBuffer = buffer;
         };
+
     private:
         sptr<OHOS::Surface> surface;
         sptr<SurfaceBuffer> lastBuffer;
@@ -67,7 +68,7 @@ public:
 
 void EglImageTest::Draw()
 {
-    Region::Rect srcRect = {0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT};
+    Region::Rect srcRect = { 0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT };
     Region region;
     region.rects = &srcRect;
     region.rectNumber = 1;
@@ -76,7 +77,7 @@ void EglImageTest::Draw()
     }
 
     int fence = -1;
-    NativeWindowBuffer *buffer;
+    NativeWindowBuffer* buffer;
     int ret = NativeWindowRequestBuffer(nativeWindow, &buffer, &fence);
     if (ret != 0 || buffer == nullptr) {
         close(fence);
@@ -89,7 +90,7 @@ void EglImageTest::Draw()
     // draw pixels.
     auto bufferHandle = GetBufferHandleFromNative(buffer);
     if (bufferHandle != nullptr) {
-        uint8_t *data = reinterpret_cast<uint8_t *>(
+        uint8_t* data = reinterpret_cast<uint8_t*>(
             mmap(bufferHandle->virAddr, bufferHandle->size, PROT_READ | PROT_WRITE, MAP_SHARED, bufferHandle->fd, 0));
         if (data != MAP_FAILED) {
             uint8_t val = 128;
@@ -108,7 +109,7 @@ void EglImageTest::SetUpTestCase()
 {
     cSurface = Surface::CreateSurfaceAsConsumer("imageFrameWorkEglImageTestSurface");
     consumerListener = sptr<OHOS::IBufferConsumerListener>(new ConsumerSurfaceListener(cSurface));
-    
+
     if (cSurface != nullptr) {
         auto producer = cSurface->GetProducer();
         pSurface = Surface::CreateSurfaceAsProducer(producer);
@@ -211,8 +212,7 @@ HWTEST_F(EglImageTest, RenderContextTest005, TestSize.Level1)
     // even though MakeCurrent(EGL_NO_SURFACE), current surface is still not EGL_NO_SURFACE
     // in our renderContext, it will be a pbufferSurface.
     EXPECT_NE(currSurface, EGL_NO_SURFACE);
-    EGLSurface surface = eglCreateWindowSurface(
-        renderContext->GetEGLDisplay(), renderContext->GetEGLConfig(),
+    EGLSurface surface = eglCreateWindowSurface(renderContext->GetEGLDisplay(), renderContext->GetEGLConfig(),
         static_cast<EGLNativeWindowType>(nativeWindow), nullptr);
     EXPECT_NE(surface, EGL_NO_SURFACE);
     renderContext->MakeCurrent(surface);
@@ -226,12 +226,11 @@ HWTEST_F(EglImageTest, RenderContextTest005, TestSize.Level1)
  */
 HWTEST_F(EglImageTest, PixelMapFromSurfaceTest001, TestSize.Level3)
 {
-    Rect srcRect = {0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT};
+    Rect srcRect = { 0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT };
     // pass an invalid surfaceId to expect to get an invalid result.
     auto pixelMap = CreatePixelMapFromSurfaceId(0, srcRect);
     EXPECT_EQ(pixelMap, nullptr);
 }
-
 
 /**
  * @tc.name: PixelMapFromSurfaceTest002
@@ -242,7 +241,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest002, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass a valid srcRect to expect to get a valid result.
-    Rect srcRect = {0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT};
+    Rect srcRect = { 0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_NE(pixelMap, nullptr);
@@ -258,7 +257,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest003, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
-    Rect srcRect = {-1, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT};
+    Rect srcRect = { -1, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -274,7 +273,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest004, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
-    Rect srcRect = {0, -1, DEFAULT_WIDTH, DEFAULT_HEIGHT};
+    Rect srcRect = { 0, -1, DEFAULT_WIDTH, DEFAULT_HEIGHT };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -290,7 +289,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest005, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
-    Rect srcRect = {-1, -1, DEFAULT_WIDTH, DEFAULT_HEIGHT};
+    Rect srcRect = { -1, -1, DEFAULT_WIDTH, DEFAULT_HEIGHT };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -306,7 +305,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest006, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
-    Rect srcRect = {DEFAULT_WIDTH, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT};
+    Rect srcRect = { DEFAULT_WIDTH, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -322,7 +321,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest007, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
-    Rect srcRect = {0, DEFAULT_HEIGHT + 1, DEFAULT_WIDTH, DEFAULT_HEIGHT};
+    Rect srcRect = { 0, DEFAULT_HEIGHT + 1, DEFAULT_WIDTH, DEFAULT_HEIGHT };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -338,7 +337,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest008, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
-    Rect srcRect = {DEFAULT_WIDTH + 1, DEFAULT_HEIGHT, DEFAULT_WIDTH, DEFAULT_HEIGHT};
+    Rect srcRect = { DEFAULT_WIDTH + 1, DEFAULT_HEIGHT, DEFAULT_WIDTH, DEFAULT_HEIGHT };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -354,7 +353,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest009, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
-    Rect srcRect = {0, 0, 0, DEFAULT_HEIGHT};
+    Rect srcRect = { 0, 0, 0, DEFAULT_HEIGHT };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -370,7 +369,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest010, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
-    Rect srcRect = {0, 0, 0, 0};
+    Rect srcRect = { 0, 0, 0, 0 };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -386,7 +385,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest011, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
-    Rect srcRect = {0, 0, DEFAULT_WIDTH, 0};
+    Rect srcRect = { 0, 0, DEFAULT_WIDTH, 0 };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -402,7 +401,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest012, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
-    Rect srcRect = {0, 0, DEFAULT_WIDTH + 1, DEFAULT_HEIGHT};
+    Rect srcRect = { 0, 0, DEFAULT_WIDTH + 1, DEFAULT_HEIGHT };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -418,7 +417,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest013, TestSize.Level3)
 {
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
-    Rect srcRect = {0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT + 1};
+    Rect srcRect = { 0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT + 1 };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -435,7 +434,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest014, TestSize.Level3)
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
     // DEFAULT_WIDTH / 2 + DEFAULT_WIDTH > DEFAULT_WIDTH
-    Rect srcRect = {DEFAULT_WIDTH / 2, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT};
+    Rect srcRect = { DEFAULT_WIDTH / 2, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -452,7 +451,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest015, TestSize.Level3)
     EglImageTest::Draw();
     // pass an invalid srcRect to expect to get an invalid result.
     // DEFAULT_HEIGHT / 2 + DEFAULT_HEIGHT > DEFAULT_HEIGHT
-    Rect srcRect = {0, DEFAULT_HEIGHT / 2, DEFAULT_WIDTH, DEFAULT_HEIGHT};
+    Rect srcRect = { 0, DEFAULT_HEIGHT / 2, DEFAULT_WIDTH, DEFAULT_HEIGHT };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_EQ(pixelMap, nullptr);
@@ -469,7 +468,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest016, TestSize.Level3)
     EglImageTest::Draw();
     // pass a valid srcRect to expect to get a valid result.
     // DEFAULT_WIDTH / 2, DEFAULT_HEIGHT / 3 are valid rect sizes.
-    Rect srcRect = {0, 0, DEFAULT_WIDTH / 2, DEFAULT_HEIGHT / 3};
+    Rect srcRect = { 0, 0, DEFAULT_WIDTH / 2, DEFAULT_HEIGHT / 3 };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_NE(pixelMap, nullptr);
@@ -486,7 +485,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest017, TestSize.Level3)
     EglImageTest::Draw();
     // pass a valid srcRect to expect to get a valid result.
     // DEFAULT_WIDTH / 2 + DEFAULT_WIDTH / 2 <= DEFAULT_WIDTH, DEFAULT_HEIGHT / 3 + DEFAULT_HEIGHT / 3 < DEFAULT_HEIGHT.
-    Rect srcRect = {DEFAULT_WIDTH / 2, DEFAULT_HEIGHT / 3, DEFAULT_WIDTH / 2, DEFAULT_HEIGHT / 3};
+    Rect srcRect = { DEFAULT_WIDTH / 2, DEFAULT_HEIGHT / 3, DEFAULT_WIDTH / 2, DEFAULT_HEIGHT / 3 };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_NE(pixelMap, nullptr);
@@ -503,7 +502,7 @@ HWTEST_F(EglImageTest, PixelMapFromSurfaceTest018, TestSize.Level3)
     EglImageTest::Draw();
     // pass a valid srcRect to expect to get a valid result.
     // DEFAULT_WIDTH / 2 + DEFAULT_WIDTH / 3 < DEFAULT_WIDTH, 0 + DEFAULT_HEIGHT / 3 < DEFAULT_HEIGHT.
-    Rect srcRect = {DEFAULT_WIDTH / 2, 0, DEFAULT_WIDTH / 3, DEFAULT_HEIGHT / 3};
+    Rect srcRect = { DEFAULT_WIDTH / 2, 0, DEFAULT_WIDTH / 3, DEFAULT_HEIGHT / 3 };
     if (pSurface != nullptr) {
         auto pixelMap = CreatePixelMapFromSurfaceId(pSurface->GetUniqueId(), srcRect);
         EXPECT_NE(pixelMap, nullptr);
@@ -535,5 +534,5 @@ HWTEST_F(EglImageTest, CreatePbufferSurface001, TestSize.Level3)
     bool ret = renderContext->CreatePbufferSurface();
     EXPECT_EQ(ret, false);
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

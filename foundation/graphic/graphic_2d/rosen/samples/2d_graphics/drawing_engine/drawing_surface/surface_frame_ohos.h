@@ -24,10 +24,7 @@ namespace Rosen {
 class SurfaceFrameOhos : public SurfaceFrame {
 public:
     SurfaceFrameOhos() = default;
-    SurfaceFrameOhos(int32_t width, int32_t height)
-        : width_(width), height_(height), releaseFence_(-1)
-    {
-    }
+    SurfaceFrameOhos(int32_t width, int32_t height) : width_(width), height_(height), releaseFence_(-1) {}
 
     ~SurfaceFrameOhos() = default;
 
@@ -50,6 +47,7 @@ public:
     {
         return height_;
     }
+
 protected:
     int32_t width_ = -1;
     int32_t height_ = -1;

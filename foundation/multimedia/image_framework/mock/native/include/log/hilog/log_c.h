@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef MOCK_NATIVE_INCLUDE_HILOG_LOG_C_H
 #define MOCK_NATIVE_INCLUDE_HILOG_LOG_C_H
 
@@ -55,7 +54,7 @@ typedef enum {
     LOG_LEVEL_MAX,
 } LogLevel;
 
-int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char *tag, const char *fmt, ...)
+int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char* tag, const char* fmt, ...)
     __attribute__((__format__(os_log, 5, 6)));
 
 #define HILOG_DEBUG(type, ...) ((void)HiLogPrint((type), LOG_DEBUG, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
@@ -68,7 +67,7 @@ int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char *ta
 
 #define HILOG_FATAL(type, ...) ((void)HiLogPrint((type), LOG_FATAL, LOG_DOMAIN, LOG_TAG, __VA_ARGS__))
 
-bool HiLogIsLoggable(unsigned int domain, const char *tag, LogLevel level);
+bool HiLogIsLoggable(unsigned int domain, const char* tag, LogLevel level);
 
 #ifdef __cplusplus
 }

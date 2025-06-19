@@ -30,9 +30,7 @@
 
 namespace OHOS::Ace::NG {
 
-enum class MarqueeState {
-    IDLE, RUNNING, PAUSED, STOPPED
-};
+enum class MarqueeState { IDLE, RUNNING, PAUSED, STOPPED };
 
 class TextContentModifier : public ContentModifier {
     DECLARE_ACE_TYPE(TextContentModifier, ContentModifier)
@@ -97,11 +95,13 @@ public:
     {
         imageNodeList_ = imageNodeList;
     }
+
 protected:
     OffsetF GetPaintOffset() const
     {
         return paintOffset_;
     }
+
 private:
     double NormalizeToPx(const Dimension& dimension);
     void SetDefaultAnimatablePropertyValue(const TextStyle& textStyle);

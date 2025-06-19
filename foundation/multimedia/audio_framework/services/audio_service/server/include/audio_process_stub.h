@@ -24,7 +24,7 @@ namespace OHOS {
 namespace AudioStandard {
 class ProcessCbProxy : public IRemoteProxy<IProcessCb> {
 public:
-    explicit ProcessCbProxy(const sptr<IRemoteObject> &impl);
+    explicit ProcessCbProxy(const sptr<IRemoteObject>& impl);
     virtual ~ProcessCbProxy();
 
     int32_t OnEndpointChange(int32_t status) override;
@@ -36,22 +36,23 @@ private:
 class AudioProcessStub : public IRemoteStub<IAudioProcess> {
 public:
     virtual ~AudioProcessStub() = default;
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+
 private:
-    static bool CheckInterfaceToken(MessageParcel &data);
+    static bool CheckInterfaceToken(MessageParcel& data);
 
-    int32_t HandleResolveBuffer(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleGetSessionId(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleStart(MessageParcel &data, MessageParcel &reply);
-    int32_t HandlePause(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleResume(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleStop(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleRequestHandleInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleRelease(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleRegisterProcessCb(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleRegisterThreadPriority(MessageParcel &data, MessageParcel &reply);
+    int32_t HandleResolveBuffer(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleGetSessionId(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleStart(MessageParcel& data, MessageParcel& reply);
+    int32_t HandlePause(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleResume(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleStop(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleRequestHandleInfo(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleRelease(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleRegisterProcessCb(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleRegisterThreadPriority(MessageParcel& data, MessageParcel& reply);
 
-    using HandlerFunc = int32_t(AudioProcessStub::*)(MessageParcel &data, MessageParcel &reply);
+    using HandlerFunc = int32_t (AudioProcessStub::*)(MessageParcel& data, MessageParcel& reply);
     static inline HandlerFunc funcList_[IAudioProcessMsg::PROCESS_MAX_MSG] = {
         &AudioProcessStub::HandleResolveBuffer,
         &AudioProcessStub::HandleGetSessionId,

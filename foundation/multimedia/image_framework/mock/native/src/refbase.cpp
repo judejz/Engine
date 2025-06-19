@@ -13,11 +13,10 @@
  * limitations under the License.
  */
 
-
 #include "refbase.h"
 
 namespace OHOS {
-WeakRefCounter::WeakRefCounter(RefCounter *counter, void *cookie)
+WeakRefCounter::WeakRefCounter(RefCounter* counter, void* cookie)
     : atomicWeak_(0), refCounter_(counter), cookie_(cookie)
 {
     if (refCounter_ != nullptr) {
@@ -40,14 +39,14 @@ void* WeakRefCounter::GetRefPtr()
     return cookie_;
 }
 
-void WeakRefCounter::IncWeakRefCount(const void *objectId)
+void WeakRefCounter::IncWeakRefCount(const void* objectId)
 {
     if (atomicWeak_.fetch_add(1, std::memory_order_relaxed) == 0) {
         refCounter_->IncWeakRefCount(objectId);
     }
 }
 
-void WeakRefCounter::DecWeakRefCount(const void *objectId)
+void WeakRefCounter::DecWeakRefCount(const void* objectId)
 {
     if (atomicWeak_.fetch_sub(1, std::memory_order_release) == 1) {
         refCounter_->DecWeakRefCount(objectId);
@@ -55,7 +54,7 @@ void WeakRefCounter::DecWeakRefCount(const void *objectId)
     }
 }
 
-bool WeakRefCounter::AttemptIncStrongRef(const void *objectId)
+bool WeakRefCounter::AttemptIncStrongRef(const void* objectId)
 {
     int unuse = 0;
     return refCounter_->AttemptIncStrongRef(objectId, unuse);
@@ -63,8 +62,7 @@ bool WeakRefCounter::AttemptIncStrongRef(const void *objectId)
 
 RefCounter::RefCounter()
     : atomicStrong_(INITIAL_PRIMARY_VALUE), atomicWeak_(0), atomicRefCount_(0), atomicFlags_(0), atomicAttempt_(0)
-{
-}
+{}
 int RefCounter::GetRefCount()
 {
     return atomicRefCount_.load(std::memory_order_relaxed);
@@ -99,11 +97,9 @@ bool RefCounter::IsRefPtrValid()
     return callback_ != nullptr;
 }
 
-RefCounter::~RefCounter()
-{
-}
+RefCounter::~RefCounter() {}
 
-int RefCounter::IncStrongRefCount(const void * /*objectId*/)
+int RefCounter::IncStrongRefCount(const void* /*objectId*/)
 {
     int curCount = atomicStrong_.load(std::memory_order_relaxed);
     if (curCount >= 0) {
@@ -115,7 +111,7 @@ int RefCounter::IncStrongRefCount(const void * /*objectId*/)
     return curCount;
 }
 
-int RefCounter::DecStrongRefCount(const void * /*objectId*/)
+int RefCounter::DecStrongRefCount(const void* /*objectId*/)
 {
     int curCount = GetStrongRefCount();
     if (curCount == INITIAL_PRIMARY_VALUE) {
@@ -133,12 +129,12 @@ int RefCounter::GetStrongRefCount()
     return atomicStrong_.load(std::memory_order_relaxed);
 }
 
-int RefCounter::IncWeakRefCount(const void * /*objectId*/)
+int RefCounter::IncWeakRefCount(const void* /*objectId*/)
 {
     return atomicWeak_.fetch_add(1, std::memory_order_relaxed);
 }
 
-int RefCounter::DecWeakRefCount(const void * /*objectId*/)
+int RefCounter::DecWeakRefCount(const void* /*objectId*/)
 {
     int curCount = GetWeakRefCount();
     if (curCount > 0) {
@@ -183,7 +179,7 @@ bool RefCounter::IsLifeTimeExtended()
     return static_cast<bool>(atomicFlags_.load(std::memory_order_relaxed) & FLAG_EXTEND_LIFE_TIME);
 }
 
-bool RefCounter::AttemptIncStrongRef(const void *objectId, int &outCount)
+bool RefCounter::AttemptIncStrongRef(const void* objectId, int& outCount)
 {
     int curCount = GetStrongRefCount();
     IncWeakRefCount(objectId);
@@ -231,9 +227,7 @@ attempt_success:
 RefBase::RefBase() : refs_(new RefCounter())
 {
     refs_->IncRefCount();
-    refs_->SetCallback([this] {
-        this->RefPtrCallback();
-    });
+    refs_->SetCallback([this] { this->RefPtrCallback(); });
 }
 
 RefBase::RefBase(const RefBase& /*other*/)
@@ -241,9 +235,7 @@ RefBase::RefBase(const RefBase& /*other*/)
     refs_ = new RefCounter();
     if (refs_ != nullptr) {
         refs_->IncRefCount();
-        refs_->SetCallback([this] {
-            this->RefPtrCallback();
-        });
+        refs_->SetCallback([this] { this->RefPtrCallback(); });
     }
 }
 
@@ -258,7 +250,7 @@ void RefBase::RefPtrCallback()
  * RISK: If there is a reference count on the left of the equal sign,
  * it may cause a reference count exception
  */
-RefBase &RefBase::operator=(const RefBase& /*other*/)
+RefBase& RefBase::operator=(const RefBase& /*other*/)
 {
     if (refs_ != nullptr) {
         refs_->RemoveCallback();
@@ -267,20 +259,18 @@ RefBase &RefBase::operator=(const RefBase& /*other*/)
     refs_ = new RefCounter();
     if (refs_ != nullptr) {
         refs_->IncRefCount();
-        refs_->SetCallback([this] {
-            this->RefPtrCallback();
-        });
+        refs_->SetCallback([this] { this->RefPtrCallback(); });
     }
     return *this;
 }
 
-RefBase::RefBase(RefBase &&other) noexcept
+RefBase::RefBase(RefBase&& other) noexcept
 {
     refs_ = other.refs_;
     other.refs_ = nullptr;
 }
 
-RefBase &RefBase::operator=(RefBase &&other)  noexcept
+RefBase& RefBase::operator=(RefBase&& other) noexcept
 {
     if (refs_ == other.refs_) {
         return *this;
@@ -308,7 +298,7 @@ void RefBase::ExtendObjectLifetime()
     refs_->ExtendObjectLifetime();
 }
 
-void RefBase::IncStrongRef(const void *objectId)
+void RefBase::IncStrongRef(const void* objectId)
 {
     if (refs_ == nullptr) {
         return;
@@ -324,7 +314,7 @@ void RefBase::IncStrongRef(const void *objectId)
     }
 }
 
-void RefBase::DecStrongRef(const void *objectId)
+void RefBase::DecStrongRef(const void* objectId)
 {
     if (refs_ == nullptr) {
         return;
@@ -345,7 +335,7 @@ int RefBase::GetSptrRefCount()
     }
 }
 
-WeakRefCounter *RefBase::CreateWeakRef(void *cookie)
+WeakRefCounter* RefBase::CreateWeakRef(void* cookie)
 {
     if (refs_ != nullptr) {
         return new WeakRefCounter(refs_, cookie);
@@ -354,14 +344,14 @@ WeakRefCounter *RefBase::CreateWeakRef(void *cookie)
     return nullptr;
 }
 
-void RefBase::IncWeakRef(const void *objectId)
+void RefBase::IncWeakRef(const void* objectId)
 {
     if (refs_ != nullptr) {
         refs_->IncWeakRefCount(objectId);
     }
 }
 
-void RefBase::DecWeakRef(const void *objectId)
+void RefBase::DecWeakRef(const void* objectId)
 {
     if (refs_ != nullptr) {
         refs_->DecWeakRefCount(objectId);
@@ -377,7 +367,7 @@ int RefBase::GetWptrRefCount()
     }
 }
 
-bool RefBase::AttemptAcquire(const void *objectId)
+bool RefBase::AttemptAcquire(const void* objectId)
 {
     if (refs_ != nullptr) {
         int count = 0;
@@ -392,7 +382,7 @@ bool RefBase::AttemptAcquire(const void *objectId)
     return false;
 }
 
-bool RefBase::AttemptIncStrongRef(const void *objectId)
+bool RefBase::AttemptIncStrongRef(const void* objectId)
 {
     if ((refs_ != nullptr) && (OnAttemptPromoted(objectId))) {
         int count = 0;
@@ -421,16 +411,13 @@ bool RefBase::IsExtendLifeTimeSet()
     return false;
 }
 
-void RefBase::OnFirstStrongRef(const void *)
-{}
+void RefBase::OnFirstStrongRef(const void*) {}
 
-void RefBase::OnLastStrongRef(const void *)
-{}
+void RefBase::OnLastStrongRef(const void*) {}
 
-void RefBase::OnLastWeakRef(const void *)
-{}
+void RefBase::OnLastWeakRef(const void*) {}
 
-bool RefBase::OnAttemptPromoted(const void *)
+bool RefBase::OnAttemptPromoted(const void*)
 {
     return true;
 }

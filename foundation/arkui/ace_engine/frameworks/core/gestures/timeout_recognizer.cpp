@@ -1,40 +1,35 @@
 /*
-* Copyright (c) 2022 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2022 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "core/gestures/timeout_recognizer.h"
 
 #include <unordered_set>
 
 namespace OHOS::Ace {
-SingleChildGestureRecognizer::SingleChildGestureRecognizer(WeakPtr<PipelineBase> context)
-    : context_(std::move(context))
-{
-}
+SingleChildGestureRecognizer::SingleChildGestureRecognizer(WeakPtr<PipelineBase> context) : context_(std::move(context))
+{}
 
-SingleChildGestureRecognizer::SingleChildGestureRecognizer(WeakPtr<PipelineBase> context,
-    RefPtr<GestureRecognizer> child)
-    : child_(std::move(child)),
-    context_(std::move(context))
+SingleChildGestureRecognizer::SingleChildGestureRecognizer(
+    WeakPtr<PipelineBase> context, RefPtr<GestureRecognizer> child)
+    : child_(std::move(child)), context_(std::move(context))
 {
     child_->SetGestureGroup(AceType::WeakClaim(this));
     child_->SetIsExternalGesture(true);
 }
 
-SingleChildGestureRecognizer::~SingleChildGestureRecognizer()
-{
-}
+SingleChildGestureRecognizer::~SingleChildGestureRecognizer() {}
 
 void SingleChildGestureRecognizer::SetChild(RefPtr<GestureRecognizer> recognizer)
 {
@@ -76,21 +71,14 @@ RefPtr<GestureRecognizer> SingleChildGestureRecognizer::GetChild() const
     return child_;
 }
 
-TimeoutRecognizer::TimeoutRecognizer(WeakPtr<PipelineBase> context,
-    std::chrono::duration<float> timeout)
-    : SingleChildGestureRecognizer(context),
-    context_(context),
-    timeout_(timeout)
-{
-}
+TimeoutRecognizer::TimeoutRecognizer(WeakPtr<PipelineBase> context, std::chrono::duration<float> timeout)
+    : SingleChildGestureRecognizer(context), context_(context), timeout_(timeout)
+{}
 
-TimeoutRecognizer::TimeoutRecognizer(WeakPtr<PipelineBase> context,
-    RefPtr<GestureRecognizer> child, std::chrono::duration<float> timeout)
-    : SingleChildGestureRecognizer(context, std::move(child)),
-    context_(context),
-    timeout_(timeout)
-{
-}
+TimeoutRecognizer::TimeoutRecognizer(
+    WeakPtr<PipelineBase> context, RefPtr<GestureRecognizer> child, std::chrono::duration<float> timeout)
+    : SingleChildGestureRecognizer(context, std::move(child)), context_(context), timeout_(timeout)
+{}
 
 void TimeoutRecognizer::OnAccepted(size_t touchId)
 {
@@ -122,8 +110,8 @@ bool TimeoutRecognizer::ReconcileFrom(const RefPtr<GestureRecognizer>& recognize
     return SingleChildGestureRecognizer::ReconcileFrom(recognizer);
 }
 
-void TimeoutRecognizer::BatchAdjudicate(const std::set<size_t>& touchIds,
-    const RefPtr<GestureRecognizer>& recognizer, GestureDisposal disposal)
+void TimeoutRecognizer::BatchAdjudicate(
+    const std::set<size_t>& touchIds, const RefPtr<GestureRecognizer>& recognizer, GestureDisposal disposal)
 {
     if (disposal == GestureDisposal::ACCEPT) {
         start_.reset();

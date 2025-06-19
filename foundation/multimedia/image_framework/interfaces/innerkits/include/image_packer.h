@@ -56,7 +56,7 @@ struct PackOption {
 
     /**
      * desired image dynamic range.
-    */
+     */
     EncodeDynamicRange desiredDynamicRange = EncodeDynamicRange::SDR;
 
     /**
@@ -80,7 +80,7 @@ struct PackOption {
 
     /**
      * Hint to pack image with properties.
-    */
+     */
     bool needsPackProperties = false;
 };
 
@@ -90,33 +90,33 @@ class ImagePacker {
 public:
     ImagePacker();
     ~ImagePacker();
-    static uint32_t GetSupportedFormats(std::set<std::string> &formats);
-    uint32_t StartPacking(uint8_t *data, uint32_t maxSize, const PackOption &option);
-    uint32_t StartPacking(const std::string &filePath, const PackOption &option);
-    uint32_t StartPacking(const int &fd, const PackOption &option);
-    uint32_t StartPacking(std::ostream &outputStream, const PackOption &option);
-    uint32_t AddImage(PixelMap &pixelMap);
-    uint32_t AddImage(ImageSource &source);
-    uint32_t AddImage(ImageSource &source, uint32_t index);
+    static uint32_t GetSupportedFormats(std::set<std::string>& formats);
+    uint32_t StartPacking(uint8_t* data, uint32_t maxSize, const PackOption& option);
+    uint32_t StartPacking(const std::string& filePath, const PackOption& option);
+    uint32_t StartPacking(const int& fd, const PackOption& option);
+    uint32_t StartPacking(std::ostream& outputStream, const PackOption& option);
+    uint32_t AddImage(PixelMap& pixelMap);
+    uint32_t AddImage(ImageSource& source);
+    uint32_t AddImage(ImageSource& source, uint32_t index);
     uint32_t FinalizePacking();
-    uint32_t FinalizePacking(int64_t &packedSize);
+    uint32_t FinalizePacking(int64_t& packedSize);
 
 protected:
-    uint32_t StartPackingAdapter(PackerStream &outputStream, const PackOption &option);
+    uint32_t StartPackingAdapter(PackerStream& outputStream, const PackOption& option);
 
 private:
     DISALLOW_COPY_AND_MOVE(ImagePacker);
-    static void CopyOptionsToPlugin(const PackOption &opts, ImagePlugin::PlEncodeOptions &plOpts);
-    uint32_t StartPackingImpl(const PackOption &option);
+    static void CopyOptionsToPlugin(const PackOption& opts, ImagePlugin::PlEncodeOptions& plOpts);
+    uint32_t StartPackingImpl(const PackOption& option);
     uint32_t DoEncodingFunc(std::function<uint32_t(ImagePlugin::AbsImageEncoder*)> func, bool forAll = true);
-    bool GetEncoderPlugin(const PackOption &option);
+    bool GetEncoderPlugin(const PackOption& option);
     void FreeOldPackerStream();
-    bool IsPackOptionValid(const PackOption &option);
+    bool IsPackOptionValid(const PackOption& option);
     std::unique_ptr<PackerStream> packerStream_;
     std::vector<std::unique_ptr<ImagePlugin::AbsImageEncoder>> encoders_;
     std::unique_ptr<ImagePlugin::AbsImageEncoder> encoder_;
     std::unique_ptr<ImagePlugin::AbsImageEncoder> exEncoder_;
-    std::unique_ptr<PixelMap> pixelMap_;  // inner imagesource create, our manage the lifecycle
+    std::unique_ptr<PixelMap> pixelMap_; // inner imagesource create, our manage the lifecycle
     bool encodeToSdr_ = true;
 };
 } // namespace Media

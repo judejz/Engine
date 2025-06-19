@@ -20,7 +20,7 @@
 #include "pipeline/rs_recording_canvas.h"
 #endif
 
-#if defined (OHOS_STANDARD_SYSTEM) && defined (ENABLE_ROSEN_BACKEND)
+#if defined(OHOS_STANDARD_SYSTEM) && defined(ENABLE_ROSEN_BACKEND)
 #include <ui/rs_surface_node.h>
 #endif
 #include "core/components_ng/render/adapter/rosen_render_surface.h"

@@ -30,17 +30,18 @@ public:
     static std::unique_ptr<IncrementalSourceStream> CreateSourceStream(IncrementalMode mode);
     explicit IncrementalSourceStream(IncrementalMode mode);
     ~IncrementalSourceStream() = default;
-    bool Read(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData) override;
-    bool Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override;
-    bool Peek(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData) override;
-    bool Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override;
+    bool Read(uint32_t desiredSize, ImagePlugin::DataStreamBuffer& outData) override;
+    bool Read(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) override;
+    bool Peek(uint32_t desiredSize, ImagePlugin::DataStreamBuffer& outData) override;
+    bool Peek(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) override;
     uint32_t Tell() override;
     bool Seek(uint32_t position) override;
 
-    uint32_t UpdateData(const uint8_t *data, uint32_t size, bool isCompleted) override;
+    uint32_t UpdateData(const uint8_t* data, uint32_t size, bool isCompleted) override;
     bool IsStreamCompleted() override;
     size_t GetStreamSize() override;
-    uint8_t *GetDataPtr() override;
+    uint8_t* GetDataPtr() override;
+
 private:
     IncrementalMode incrementalMode_;
     bool isFinalize_;

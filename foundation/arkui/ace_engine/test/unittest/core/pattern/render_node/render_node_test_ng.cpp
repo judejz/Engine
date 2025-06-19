@@ -75,7 +75,7 @@ HWTEST_F(RenderNodeTestNg, RenderNodePattern001, TestSize.Level1)
 
     renderNodePattern->Invalidate();
     EXPECT_EQ(renderNodePattern->renderNodeModifier_->renderNodeFlag_->Get(), 1);
-    
+
     renderNodePattern->SetLabel("LabelOne");
 
     const NG::InspectorFilter filter;
@@ -321,4 +321,4 @@ HWTEST_F(RenderNodeTestNg, RenderNodeLayoutAlgorithmTest006, TestSize.Level1)
     renderNodeLayoutAlgorithm->Measure(AceType::RawPtr(layoutWrapper));
     EXPECT_EQ(layoutWrapper->GetGeometryNode()->GetFrameSize().ToString(), "[1.00 x 0.00]");
 }
-}
+} // namespace OHOS::Ace::NG

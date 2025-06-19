@@ -17,11 +17,9 @@
 
 namespace OHOS {
 namespace UDMF {
-Audio::Audio() : Audio("")
-{
-}
+Audio::Audio() : Audio("") {}
 
-Audio::Audio(const std::string &uri) : File(uri)
+Audio::Audio(const std::string& uri) : File(uri)
 {
     this->dataType_ = AUDIO;
 }

@@ -74,8 +74,8 @@ TouchEvent ModelTouchHandler::CreateTouchEvent(const TouchEventInfo& info) const
         .SetType(point.GetTouchType());
 }
 
-Render3D::PointerEvent ModelTouchHandler::CreateSceneTouchEvent(const TouchEvent& point,
-    uint32_t viewWidth, uint32_t viewHeight) const
+Render3D::PointerEvent ModelTouchHandler::CreateSceneTouchEvent(
+    const TouchEvent& point, uint32_t viewWidth, uint32_t viewHeight) const
 {
     if (viewWidth == 0U || viewHeight == 0U) {
         LOGE("CreateSceneTouchEvent error view width and height %d x %d", viewWidth, viewHeight);

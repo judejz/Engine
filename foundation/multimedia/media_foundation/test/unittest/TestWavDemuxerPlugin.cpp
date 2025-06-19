@@ -51,25 +51,25 @@ HWTEST(TestWavDemuxerPlugin, find_wav_demuxer_plugins_get_parameter, TestSize.Le
     std::shared_ptr<WavDemuxerPlugin> wavDemuxerPlugin = WavDemuxerPluginCreate("get parameter");
     ASSERT_TRUE(wavDemuxerPlugin != nullptr);
     ValueType para;
-    auto channelLayoutStatus =  wavDemuxerPlugin->GetParameter(Tag::AUDIO_CHANNEL_LAYOUT, para);
+    auto channelLayoutStatus = wavDemuxerPlugin->GetParameter(Tag::AUDIO_CHANNEL_LAYOUT, para);
     ASSERT_TRUE(channelLayoutStatus == Status::ERROR_UNIMPLEMENTED);
-    auto mediaTypeStatus =  wavDemuxerPlugin->GetParameter(Tag::MEDIA_TYPE, para);
+    auto mediaTypeStatus = wavDemuxerPlugin->GetParameter(Tag::MEDIA_TYPE, para);
     ASSERT_TRUE(mediaTypeStatus == Status::ERROR_UNIMPLEMENTED);
-    auto sampleRateStatus =  wavDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_RATE, para);
+    auto sampleRateStatus = wavDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_RATE, para);
     ASSERT_TRUE(sampleRateStatus == Status::ERROR_UNIMPLEMENTED);
-    auto bitrateStatus =  wavDemuxerPlugin->GetParameter(Tag::MEDIA_BITRATE, para);
+    auto bitrateStatus = wavDemuxerPlugin->GetParameter(Tag::MEDIA_BITRATE, para);
     ASSERT_TRUE(bitrateStatus == Status::ERROR_UNIMPLEMENTED);
-    auto channelsStatus =  wavDemuxerPlugin->GetParameter(Tag::AUDIO_CHANNELS, para);
+    auto channelsStatus = wavDemuxerPlugin->GetParameter(Tag::AUDIO_CHANNELS, para);
     ASSERT_TRUE(channelsStatus == Status::ERROR_UNIMPLEMENTED);
-    auto trackIdStatus =  wavDemuxerPlugin->GetParameter(Tag::TRACK_ID, para);
+    auto trackIdStatus = wavDemuxerPlugin->GetParameter(Tag::TRACK_ID, para);
     ASSERT_TRUE(trackIdStatus == Status::ERROR_UNIMPLEMENTED);
-    auto mimeStatus =  wavDemuxerPlugin->GetParameter(Tag::MIME, para);
+    auto mimeStatus = wavDemuxerPlugin->GetParameter(Tag::MIME, para);
     ASSERT_TRUE(mimeStatus == Status::ERROR_UNIMPLEMENTED);
-    auto mpegVersionStatus =  wavDemuxerPlugin->GetParameter(Tag::AUDIO_MPEG_VERSION, para);
+    auto mpegVersionStatus = wavDemuxerPlugin->GetParameter(Tag::AUDIO_MPEG_VERSION, para);
     ASSERT_TRUE(mpegVersionStatus == Status::ERROR_UNIMPLEMENTED);
-    auto sampleFormatStatus =  wavDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_FORMAT, para);
+    auto sampleFormatStatus = wavDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_FORMAT, para);
     ASSERT_TRUE(sampleFormatStatus == Status::ERROR_UNIMPLEMENTED);
-    auto samplePerFrameStatus =  wavDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_PER_FRAME, para);
+    auto samplePerFrameStatus = wavDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_PER_FRAME, para);
     ASSERT_TRUE(samplePerFrameStatus == Status::ERROR_UNIMPLEMENTED);
 }
 
@@ -77,22 +77,22 @@ HWTEST(TestWavDemuxerPlugin, find_wav_demuxer_plugins_set_parameter, TestSize.Le
 {
     std::shared_ptr<WavDemuxerPlugin> wavDemuxerPlugin = WavDemuxerPluginCreate("get parameter");
     ASSERT_TRUE(wavDemuxerPlugin != nullptr);
-    ASSERT_TRUE(wavDemuxerPlugin->SetParameter(Tag::AUDIO_CHANNEL_LAYOUT, AudioChannelLayout::STEREO)
-        == Status::ERROR_UNIMPLEMENTED);
+    ASSERT_TRUE(wavDemuxerPlugin->SetParameter(Tag::AUDIO_CHANNEL_LAYOUT, AudioChannelLayout::STEREO) ==
+                Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(wavDemuxerPlugin->SetParameter(Tag::MEDIA_TYPE, MediaType::AUDIO) == Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(wavDemuxerPlugin->SetParameter(Tag::TRACK_ID, 0) == Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(wavDemuxerPlugin->SetParameter(Tag::MIME, MEDIA_MIME_AUDIO_RAW) == Status::ERROR_UNIMPLEMENTED);
-    ASSERT_TRUE(wavDemuxerPlugin->SetParameter(Tag::AUDIO_SAMPLE_FORMAT, AudioSampleFormat::WAVE_FORMAT_PCM)
-        == Status::ERROR_UNIMPLEMENTED);
+    ASSERT_TRUE(wavDemuxerPlugin->SetParameter(Tag::AUDIO_SAMPLE_FORMAT, AudioSampleFormat::WAVE_FORMAT_PCM) ==
+                Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(wavDemuxerPlugin->SetParameter(Tag::AUDIO_SAMPLE_PER_FRAME, 8192) // sample per frame: 8192
-        == Status::ERROR_UNIMPLEMENTED);
+                == Status::ERROR_UNIMPLEMENTED);
 }
 
 HWTEST(TestWavDemuxerPlugin, find_wav_demuxer_plugins_get_allocator, TestSize.Level1)
 {
     std::shared_ptr<WavDemuxerPlugin> wavDemuxerPlugin = WavDemuxerPluginCreate("get allocator");
     ASSERT_TRUE(wavDemuxerPlugin != nullptr);
-    auto allocator =  wavDemuxerPlugin->GetAllocator();
+    auto allocator = wavDemuxerPlugin->GetAllocator();
     ASSERT_TRUE(allocator == nullptr);
 }
 

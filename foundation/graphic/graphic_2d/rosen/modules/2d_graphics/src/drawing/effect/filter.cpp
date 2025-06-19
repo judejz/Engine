@@ -88,13 +88,13 @@ void Filter::Reset()
 bool operator==(const Filter& f1, const Filter& f2)
 {
     return f1.colorFilter_ == f2.colorFilter_ && f1.imageFilter_ == f2.imageFilter_ &&
-        f1.maskFilter_ == f2.maskFilter_ && f1.filterQuality_ == f2.filterQuality_;
+           f1.maskFilter_ == f2.maskFilter_ && f1.filterQuality_ == f2.filterQuality_;
 }
 
 bool operator!=(const Filter& f1, const Filter& f2)
 {
     return f1.colorFilter_ != f2.colorFilter_ || f1.imageFilter_ != f2.imageFilter_ ||
-        f1.maskFilter_ != f2.maskFilter_ || f1.filterQuality_ != f2.filterQuality_;
+           f1.maskFilter_ != f2.maskFilter_ || f1.filterQuality_ != f2.filterQuality_;
 }
 } // namespace Drawing
 } // namespace Rosen

@@ -44,22 +44,22 @@ public:
     void TearDown(void);
 
 protected:
-    const ::testing::TestInfo *testInfo_ = nullptr;
+    const ::testing::TestInfo* testInfo_ = nullptr;
     bool createCodecSuccess_ = false;
-    OH_AVCapability *cap = nullptr;
+    OH_AVCapability* cap = nullptr;
 };
 
 void HwEncStateNdkTest::SetUpTestCase(void) {}
 
 void HwEncStateNdkTest::TearDownTestCase(void) {}
 
-VEncNdkSample *vEncSample = NULL;
+VEncNdkSample* vEncSample = NULL;
 
 void HwEncStateNdkTest::SetUp(void)
 {
     vEncSample = new VEncNdkSample();
     cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
-    const char *codeName = OH_AVCapability_GetName(cap);
+    const char* codeName = OH_AVCapability_GetName(cap);
     cout << "codecname: " << codeName << endl;
     int32_t ret = vEncSample->CreateVideoEncoder(codeName);
     ASSERT_EQ(AV_ERR_OK, ret);

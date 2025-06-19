@@ -28,25 +28,25 @@ using namespace OHOS::MediaAVCodec::AudioBufferDemo;
 
 namespace OHOS {
 
-bool AudioDecoderFuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
     // FUZZ OH_AudioCodec_CreateByMime
     std::string codecdata(reinterpret_cast<const char*>(data), size);
-    OH_AVCodec *source =  OH_AudioCodec_CreateByMime(codecdata.c_str(), true);
+    OH_AVCodec* source = OH_AudioCodec_CreateByMime(codecdata.c_str(), true);
     if (source) {
         OH_AudioCodec_Destroy(source);
     }
-    OH_AVCodec *sourcename =  OH_AudioCodec_CreateByName(codecdata.c_str());
+    OH_AVCodec* sourcename = OH_AudioCodec_CreateByName(codecdata.c_str());
     if (sourcename) {
         OH_AudioCodec_Destroy(sourcename);
     }
     return true;
 }
 
-bool AudioDecoderAACFuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderAACFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -59,7 +59,7 @@ bool AudioDecoderAACFuzzTest(const uint8_t *data, size_t size)
     return res;
 }
 
-bool AudioDecoderFlacFuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderFlacFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -72,7 +72,7 @@ bool AudioDecoderFlacFuzzTest(const uint8_t *data, size_t size)
     return res;
 }
 
-bool AudioDecoderVORBISFuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderVORBISFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -85,7 +85,7 @@ bool AudioDecoderVORBISFuzzTest(const uint8_t *data, size_t size)
     return res;
 }
 
-bool AudioDecoderAMRNBFuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderAMRNBFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -98,7 +98,7 @@ bool AudioDecoderAMRNBFuzzTest(const uint8_t *data, size_t size)
     return res;
 }
 
-bool AudioDecoderAMRWBFuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderAMRWBFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -111,7 +111,7 @@ bool AudioDecoderAMRWBFuzzTest(const uint8_t *data, size_t size)
     return res;
 }
 
-bool AudioDecoderVividFuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderVividFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -124,7 +124,7 @@ bool AudioDecoderVividFuzzTest(const uint8_t *data, size_t size)
     return res;
 }
 
-bool AudioDecoderOPUSFuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderOPUSFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -137,7 +137,7 @@ bool AudioDecoderOPUSFuzzTest(const uint8_t *data, size_t size)
     return res;
 }
 
-bool AudioDecoderG711FuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderG711FuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -150,7 +150,7 @@ bool AudioDecoderG711FuzzTest(const uint8_t *data, size_t size)
     return res;
 }
 
-bool AudioDecoderAPEFuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderAPEFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -163,7 +163,7 @@ bool AudioDecoderAPEFuzzTest(const uint8_t *data, size_t size)
     return res;
 }
 
-bool AudioDecoderLBVCFuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderLBVCFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -176,7 +176,7 @@ bool AudioDecoderLBVCFuzzTest(const uint8_t *data, size_t size)
     return res;
 }
 
-bool AudioDecoderMP3FuzzTest(const uint8_t *data, size_t size)
+bool AudioDecoderMP3FuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -188,10 +188,10 @@ bool AudioDecoderMP3FuzzTest(const uint8_t *data, size_t size)
     delete aDecBufferDemo;
     return res;
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::AudioDecoderFuzzTest(data, size);

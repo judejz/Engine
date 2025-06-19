@@ -42,13 +42,13 @@ public:
     int32_t Stop();
 
 protected:
-    OH_AVCapability *cap = nullptr;
-    OH_AVCapability *cap_hevc = nullptr;
+    OH_AVCapability* cap = nullptr;
+    OH_AVCapability* cap_hevc = nullptr;
     const string codecName;
     const string codecNameHEVC;
-    const char *inpDir720 = "/data/test/media/1280_720_nv.yuv";
-    const char *inpDir1080 = "/data/test/media/1920_1080_nv.yuv";
-    const char *inpDir2160 = "/data/test/media/3840_2160_nv.yuv";
+    const char* inpDir720 = "/data/test/media/1280_720_nv.yuv";
+    const char* inpDir1080 = "/data/test/media/1920_1080_nv.yuv";
+    const char* inpDir2160 = "/data/test/media/3840_2160_nv.yuv";
 };
 } // namespace Media
 } // namespace OHOS

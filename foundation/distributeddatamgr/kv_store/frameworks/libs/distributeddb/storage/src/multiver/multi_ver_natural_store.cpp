@@ -41,194 +41,188 @@
 
 namespace DistributedDB {
 namespace {
-    // file block doesn't support the atomic of the upgrade temporarily.
-    struct VersionFileBlock {
-        static const uint64_t MAGIC_NUMBER = 0x37F8C35AULL;
-        uint64_t magic = MAGIC_NUMBER; // magic number.
-        uint32_t fileVersion = VERSION_FILE_VERSION_CURRENT; // file format version.
-        uint32_t version = 0U; // version of the database.
-        uint8_t tag[MULTI_VER_TAG_SIZE] = {0}; // tag of the multi ver branch.
-        uint8_t reserved[72] = {0}; // reserved data.
-        uint8_t checkSum[32] = {0}; // check sum
-    };
+// file block doesn't support the atomic of the upgrade temporarily.
+struct VersionFileBlock {
+    static const uint64_t MAGIC_NUMBER = 0x37F8C35AULL;
+    uint64_t magic = MAGIC_NUMBER;                       // magic number.
+    uint32_t fileVersion = VERSION_FILE_VERSION_CURRENT; // file format version.
+    uint32_t version = 0U;                               // version of the database.
+    uint8_t tag[MULTI_VER_TAG_SIZE] = { 0 };             // tag of the multi ver branch.
+    uint8_t reserved[72] = { 0 };                        // reserved data.
+    uint8_t checkSum[32] = { 0 };                        // check sum
+};
 
-    void TransferHostFileBlockToNet(VersionFileBlock &block)
-    {
-        block.magic = HostToNet(block.magic);
-        block.fileVersion = HostToNet(block.fileVersion);
-        block.version = HostToNet(block.version);
-    }
-
-    void TransferNetFileBlockToHost(VersionFileBlock &block)
-    {
-        block.magic = NetToHost(block.magic);
-        block.fileVersion = NetToHost(block.fileVersion);
-        block.version = NetToHost(block.version);
-    }
-
-    int CalcFileBlockCheckSum(VersionFileBlock &block)
-    {
-        std::vector<uint8_t> vect(reinterpret_cast<uint8_t *>(&block),
-            reinterpret_cast<uint8_t *>(&block) + sizeof(block) - sizeof(block.checkSum));
-        std::vector<uint8_t> hashVect;
-        int errCode = DBCommon::CalcValueHash(vect, hashVect);
-        if (errCode != E_OK) {
-            return errCode;
-        }
-        errCode = memcpy_s(block.checkSum, sizeof(block.checkSum), hashVect.data(), hashVect.size());
-        if (errCode != EOK) {
-            return -E_SECUREC_ERROR;
-        }
-        return E_OK;
-    }
-
-    int CheckFileBlock(VersionFileBlock &block)
-    {
-        uint64_t readMagic = NetToHost(block.magic);
-        if (readMagic != block.MAGIC_NUMBER) {
-            LOGE("Invalid file head");
-            return -E_UNEXPECTED_DATA;
-        }
-
-        std::vector<uint8_t> vect(reinterpret_cast<uint8_t *>(&block),
-            reinterpret_cast<uint8_t *>(&block) + sizeof(block) - sizeof(block.checkSum));
-        std::vector<uint8_t> hashVect;
-        int errCode = DBCommon::CalcValueHash(vect, hashVect);
-        if (errCode != E_OK) {
-            return errCode;
-        }
-        if (memcmp(hashVect.data(), block.checkSum, sizeof(block.checkSum)) != 0) {
-            LOGE("Check block error");
-            return -E_UNEXPECTED_DATA;
-        }
-
-        return E_OK;
-    }
-
-    int CreateNewVersionFile(const std::string &versionFileDir, uint32_t version, std::vector<uint8_t> &tag)
-    {
-        VersionFileBlock block;
-        block.version = version;
-    #ifdef SQLITE_HAS_CODEC
-        RAND_bytes(block.tag, sizeof(block.tag));
-    #endif
-        int errCode = memset_s(block.reserved, sizeof(block.reserved), 0, sizeof(block.reserved));
-        if (errCode != EOK) {
-            return -E_SECUREC_ERROR;
-        }
-
-        TransferHostFileBlockToNet(block);
-        errCode = CalcFileBlockCheckSum(block);
-        if (errCode != E_OK) {
-            return errCode;
-        }
-        FILE *versionFile = fopen(versionFileDir.c_str(), "wb+");
-        if (versionFile == nullptr) {
-            LOGE("Open the version file error:%d", errno);
-            return -E_SYSTEM_API_FAIL;
-        }
-        size_t writeSize = fwrite(static_cast<void *>(&block), 1, sizeof(VersionFileBlock), versionFile);
-        if (writeSize != sizeof(VersionFileBlock)) {
-            LOGE("Write version file head error:%d", errno);
-            errCode = -E_SYSTEM_API_FAIL;
-        } else {
-            errCode = E_OK;
-            tag.assign(block.tag, block.tag + sizeof(block.tag));
-        }
-
-        fclose(versionFile);
-        versionFile = nullptr;
-        return errCode;
-    }
-
-    int ChangeVersionFile(const std::string &versionFileDir, uint32_t version, std::vector<uint8_t> &tag,
-        bool isChangeTag)
-    {
-        FILE *versionFile = fopen(versionFileDir.c_str(), "rb+");
-        if (versionFile == nullptr) {
-            LOGE("Open the version file error:%d", errno);
-            return -E_SYSTEM_API_FAIL;
-        }
-        VersionFileBlock block;
-        size_t operateSize = fread(static_cast<void *>(&block), 1, sizeof(VersionFileBlock), versionFile);
-        if (operateSize != sizeof(VersionFileBlock)) {
-            fclose(versionFile);
-            LOGE("Read file error:%d", errno);
-            return -E_SYSTEM_API_FAIL;
-        };
-        int errCode = CheckFileBlock(block);
-        if (errCode != E_OK) {
-            goto END;
-        }
-        TransferHostFileBlockToNet(block);
-        block.version = version;
-
-        if (isChangeTag) {
-            RAND_bytes(block.tag, sizeof(block.tag));
-            tag.assign(block.tag, block.tag + sizeof(block.tag));
-        }
-
-        TransferHostFileBlockToNet(block);
-        errCode = CalcFileBlockCheckSum(block);
-        if (errCode != E_OK) {
-            goto END;
-        }
-#ifdef OS_TYPE_MAC
-        fseeko(versionFile, 0LL, SEEK_SET);
-#else
-        fseeko64(versionFile, 0LL, SEEK_SET);
-#endif
-        operateSize = fwrite(&block, 1, sizeof(VersionFileBlock), versionFile);
-        if (operateSize != sizeof(VersionFileBlock)) {
-            LOGE("write the file error:%d", errno);
-            errCode = -E_SYSTEM_API_FAIL;
-            goto END;
-        }
-    END:
-        fclose(versionFile);
-        versionFile = nullptr;
-        return errCode;
-    }
-
-    int GetVersionAndTag(const std::string &versionFileDir, uint32_t &version, std::vector<uint8_t> &tag)
-    {
-        FILE *versionFile = fopen(versionFileDir.c_str(), "rb+");
-        if (versionFile == nullptr) {
-            LOGE("Open the version file error:%d", errno);
-            return -E_SYSTEM_API_FAIL;
-        }
-        int errCode = E_OK;
-        VersionFileBlock block;
-        size_t readSize = fread(static_cast<void *>(&block), 1, sizeof(VersionFileBlock), versionFile);
-        if (readSize != sizeof(VersionFileBlock)) {
-            LOGE("read the file error:%d", errno);
-            errCode = -E_SYSTEM_API_FAIL;
-            goto END;
-        };
-        errCode = CheckFileBlock(block);
-        if (errCode != E_OK) {
-            LOGE("Check the file block error");
-            goto END;
-        }
-        TransferNetFileBlockToHost(block);
-        version = block.version;
-        tag.assign(block.tag, block.tag + sizeof(block.tag));
-    END:
-        fclose(versionFile);
-        versionFile = nullptr;
-        return errCode;
-    }
+void TransferHostFileBlockToNet(VersionFileBlock& block)
+{
+    block.magic = HostToNet(block.magic);
+    block.fileVersion = HostToNet(block.fileVersion);
+    block.version = HostToNet(block.version);
 }
+
+void TransferNetFileBlockToHost(VersionFileBlock& block)
+{
+    block.magic = NetToHost(block.magic);
+    block.fileVersion = NetToHost(block.fileVersion);
+    block.version = NetToHost(block.version);
+}
+
+int CalcFileBlockCheckSum(VersionFileBlock& block)
+{
+    std::vector<uint8_t> vect(reinterpret_cast<uint8_t*>(&block),
+        reinterpret_cast<uint8_t*>(&block) + sizeof(block) - sizeof(block.checkSum));
+    std::vector<uint8_t> hashVect;
+    int errCode = DBCommon::CalcValueHash(vect, hashVect);
+    if (errCode != E_OK) {
+        return errCode;
+    }
+    errCode = memcpy_s(block.checkSum, sizeof(block.checkSum), hashVect.data(), hashVect.size());
+    if (errCode != EOK) {
+        return -E_SECUREC_ERROR;
+    }
+    return E_OK;
+}
+
+int CheckFileBlock(VersionFileBlock& block)
+{
+    uint64_t readMagic = NetToHost(block.magic);
+    if (readMagic != block.MAGIC_NUMBER) {
+        LOGE("Invalid file head");
+        return -E_UNEXPECTED_DATA;
+    }
+
+    std::vector<uint8_t> vect(reinterpret_cast<uint8_t*>(&block),
+        reinterpret_cast<uint8_t*>(&block) + sizeof(block) - sizeof(block.checkSum));
+    std::vector<uint8_t> hashVect;
+    int errCode = DBCommon::CalcValueHash(vect, hashVect);
+    if (errCode != E_OK) {
+        return errCode;
+    }
+    if (memcmp(hashVect.data(), block.checkSum, sizeof(block.checkSum)) != 0) {
+        LOGE("Check block error");
+        return -E_UNEXPECTED_DATA;
+    }
+
+    return E_OK;
+}
+
+int CreateNewVersionFile(const std::string& versionFileDir, uint32_t version, std::vector<uint8_t>& tag)
+{
+    VersionFileBlock block;
+    block.version = version;
+#ifdef SQLITE_HAS_CODEC
+    RAND_bytes(block.tag, sizeof(block.tag));
+#endif
+    int errCode = memset_s(block.reserved, sizeof(block.reserved), 0, sizeof(block.reserved));
+    if (errCode != EOK) {
+        return -E_SECUREC_ERROR;
+    }
+
+    TransferHostFileBlockToNet(block);
+    errCode = CalcFileBlockCheckSum(block);
+    if (errCode != E_OK) {
+        return errCode;
+    }
+    FILE* versionFile = fopen(versionFileDir.c_str(), "wb+");
+    if (versionFile == nullptr) {
+        LOGE("Open the version file error:%d", errno);
+        return -E_SYSTEM_API_FAIL;
+    }
+    size_t writeSize = fwrite(static_cast<void*>(&block), 1, sizeof(VersionFileBlock), versionFile);
+    if (writeSize != sizeof(VersionFileBlock)) {
+        LOGE("Write version file head error:%d", errno);
+        errCode = -E_SYSTEM_API_FAIL;
+    } else {
+        errCode = E_OK;
+        tag.assign(block.tag, block.tag + sizeof(block.tag));
+    }
+
+    fclose(versionFile);
+    versionFile = nullptr;
+    return errCode;
+}
+
+int ChangeVersionFile(const std::string& versionFileDir, uint32_t version, std::vector<uint8_t>& tag, bool isChangeTag)
+{
+    FILE* versionFile = fopen(versionFileDir.c_str(), "rb+");
+    if (versionFile == nullptr) {
+        LOGE("Open the version file error:%d", errno);
+        return -E_SYSTEM_API_FAIL;
+    }
+    VersionFileBlock block;
+    size_t operateSize = fread(static_cast<void*>(&block), 1, sizeof(VersionFileBlock), versionFile);
+    if (operateSize != sizeof(VersionFileBlock)) {
+        fclose(versionFile);
+        LOGE("Read file error:%d", errno);
+        return -E_SYSTEM_API_FAIL;
+    };
+    int errCode = CheckFileBlock(block);
+    if (errCode != E_OK) {
+        goto END;
+    }
+    TransferHostFileBlockToNet(block);
+    block.version = version;
+
+    if (isChangeTag) {
+        RAND_bytes(block.tag, sizeof(block.tag));
+        tag.assign(block.tag, block.tag + sizeof(block.tag));
+    }
+
+    TransferHostFileBlockToNet(block);
+    errCode = CalcFileBlockCheckSum(block);
+    if (errCode != E_OK) {
+        goto END;
+    }
+#ifdef OS_TYPE_MAC
+    fseeko(versionFile, 0LL, SEEK_SET);
+#else
+    fseeko64(versionFile, 0LL, SEEK_SET);
+#endif
+    operateSize = fwrite(&block, 1, sizeof(VersionFileBlock), versionFile);
+    if (operateSize != sizeof(VersionFileBlock)) {
+        LOGE("write the file error:%d", errno);
+        errCode = -E_SYSTEM_API_FAIL;
+        goto END;
+    }
+END:
+    fclose(versionFile);
+    versionFile = nullptr;
+    return errCode;
+}
+
+int GetVersionAndTag(const std::string& versionFileDir, uint32_t& version, std::vector<uint8_t>& tag)
+{
+    FILE* versionFile = fopen(versionFileDir.c_str(), "rb+");
+    if (versionFile == nullptr) {
+        LOGE("Open the version file error:%d", errno);
+        return -E_SYSTEM_API_FAIL;
+    }
+    int errCode = E_OK;
+    VersionFileBlock block;
+    size_t readSize = fread(static_cast<void*>(&block), 1, sizeof(VersionFileBlock), versionFile);
+    if (readSize != sizeof(VersionFileBlock)) {
+        LOGE("read the file error:%d", errno);
+        errCode = -E_SYSTEM_API_FAIL;
+        goto END;
+    };
+    errCode = CheckFileBlock(block);
+    if (errCode != E_OK) {
+        LOGE("Check the file block error");
+        goto END;
+    }
+    TransferNetFileBlockToHost(block);
+    version = block.version;
+    tag.assign(block.tag, block.tag + sizeof(block.tag));
+END:
+    fclose(versionFile);
+    versionFile = nullptr;
+    return errCode;
+}
+} // namespace
 
 MultiVerVacuum MultiVerNaturalStore::shadowTrimmer_;
 MultiVerNaturalStore::MultiVerNaturalStore()
-    : multiVerData_(nullptr),
-      commitHistory_(nullptr),
-      multiVerKvStorage_(nullptr),
-      multiVerEngine_(nullptr),
-      trimmerImpl_(nullptr),
-      maxRecordTimestamp_(0),
-      maxCommitVersion_(0)
+    : multiVerData_(nullptr), commitHistory_(nullptr), multiVerKvStorage_(nullptr), multiVerEngine_(nullptr),
+      trimmerImpl_(nullptr), maxRecordTimestamp_(0), maxCommitVersion_(0)
 {}
 
 MultiVerNaturalStore::~MultiVerNaturalStore()
@@ -272,7 +266,7 @@ void MultiVerNaturalStore::Clear()
     multiVerEngine_ = nullptr;
 }
 
-int MultiVerNaturalStore::InitStorages(const KvDBProperties &kvDBProp, bool isChangeTag)
+int MultiVerNaturalStore::InitStorages(const KvDBProperties& kvDBProp, bool isChangeTag)
 {
     std::string dataDir = kvDBProp.GetStringProp(KvDBProperties::DATA_DIR, "");
     std::string identifierDir = kvDBProp.GetStringProp(KvDBProperties::IDENTIFIER_DIR, "");
@@ -281,9 +275,9 @@ int MultiVerNaturalStore::InitStorages(const KvDBProperties &kvDBProp, bool isCh
     CipherPassword passwd;
     kvDBProp.GetPassword(cipherType, passwd);
 
-    IKvDBMultiVerDataStorage::Property multiVerProp = {dataDir, identifierDir, isNeedCreate, cipherType, passwd};
-    IKvDBCommitStorage::Property commitProp = {dataDir, identifierDir, isNeedCreate, cipherType, passwd};
-    MultiVerKvDataStorage::Property multiVerKvProp = {dataDir, identifierDir, isNeedCreate, cipherType, passwd};
+    IKvDBMultiVerDataStorage::Property multiVerProp = { dataDir, identifierDir, isNeedCreate, cipherType, passwd };
+    IKvDBCommitStorage::Property commitProp = { dataDir, identifierDir, isNeedCreate, cipherType, passwd };
+    MultiVerKvDataStorage::Property multiVerKvProp = { dataDir, identifierDir, isNeedCreate, cipherType, passwd };
 
     int errCode = DBCommon::CreateStoreDirectory(dataDir, identifierDir, DBConstant::MULTI_SUB_DIR, isNeedCreate);
     if (errCode != E_OK) {
@@ -322,7 +316,7 @@ int MultiVerNaturalStore::InitStorages(const KvDBProperties &kvDBProp, bool isCh
     return InitStorageContext(isChangeTag);
 }
 
-int MultiVerNaturalStore::CheckSubStorageVersion(const KvDBProperties &kvDBProp, bool &isSubStorageAllExist) const
+int MultiVerNaturalStore::CheckSubStorageVersion(const KvDBProperties& kvDBProp, bool& isSubStorageAllExist) const
 {
     std::string dataDir = kvDBProp.GetStringProp(KvDBProperties::DATA_DIR, "");
     std::string identifierDir = kvDBProp.GetStringProp(KvDBProperties::IDENTIFIER_DIR, "");
@@ -331,9 +325,9 @@ int MultiVerNaturalStore::CheckSubStorageVersion(const KvDBProperties &kvDBProp,
     CipherPassword passwd;
     kvDBProp.GetPassword(cipherType, passwd);
 
-    IKvDBMultiVerDataStorage::Property multiVerProp = {dataDir, identifierDir, isNeedCreate, cipherType, passwd};
-    IKvDBCommitStorage::Property commitProp = {dataDir, identifierDir, isNeedCreate, cipherType, passwd};
-    MultiVerKvDataStorage::Property multiVerKvProp = {dataDir, identifierDir, true, cipherType, passwd};
+    IKvDBMultiVerDataStorage::Property multiVerProp = { dataDir, identifierDir, isNeedCreate, cipherType, passwd };
+    IKvDBCommitStorage::Property commitProp = { dataDir, identifierDir, isNeedCreate, cipherType, passwd };
+    MultiVerKvDataStorage::Property multiVerKvProp = { dataDir, identifierDir, true, cipherType, passwd };
 
     bool isDataStorageExist = false;
     bool isCommitStorageExist = false;
@@ -362,7 +356,7 @@ int MultiVerNaturalStore::CheckSubStorageVersion(const KvDBProperties &kvDBProp,
 int MultiVerNaturalStore::CreateStorages()
 {
     int errCode = E_OK;
-    IKvDBFactory *factory = IKvDBFactory::GetCurrent();
+    IKvDBFactory* factory = IKvDBFactory::GetCurrent();
     if (factory == nullptr) {
         return -E_INVALID_DB;
     }
@@ -383,10 +377,10 @@ int MultiVerNaturalStore::CreateStorages()
     return E_OK;
 }
 
-int MultiVerNaturalStore::ClearTempFile(const KvDBProperties &kvDBProp)
+int MultiVerNaturalStore::ClearTempFile(const KvDBProperties& kvDBProp)
 {
-    std::unique_ptr<MultiVerDatabaseOper> operation = std::make_unique<MultiVerDatabaseOper>(this, multiVerData_,
-        commitHistory_, multiVerKvStorage_);
+    std::unique_ptr<MultiVerDatabaseOper> operation =
+        std::make_unique<MultiVerDatabaseOper>(this, multiVerData_, commitHistory_, multiVerKvStorage_);
     (void)operation->ClearExportedTempFiles(kvDBProp);
     int errCode = operation->RekeyRecover(kvDBProp);
     if (errCode != E_OK) {
@@ -402,9 +396,9 @@ int MultiVerNaturalStore::ClearTempFile(const KvDBProperties &kvDBProp)
 }
 
 // Open the database
-int MultiVerNaturalStore::Open(const KvDBProperties &kvDBProp)
+int MultiVerNaturalStore::Open(const KvDBProperties& kvDBProp)
 {
-    StorageEngineAttr poolSize = {0, 1, 0, 16}; // 1 write 16 read at most.
+    StorageEngineAttr poolSize = { 0, 1, 0, 16 }; // 1 write 16 read at most.
     int errCode = CreateStorages();
     if (errCode != E_OK) {
         goto ERROR;
@@ -454,7 +448,7 @@ void MultiVerNaturalStore::Close()
     Clear();
 }
 
-GenericKvDBConnection *MultiVerNaturalStore::NewConnection(int &errCode)
+GenericKvDBConnection* MultiVerNaturalStore::NewConnection(int& errCode)
 {
     auto connection = new (std::nothrow) MultiVerNaturalStoreConnection(this);
     if (connection == nullptr) {
@@ -467,7 +461,7 @@ GenericKvDBConnection *MultiVerNaturalStore::NewConnection(int &errCode)
 }
 
 // Get interface for syncer.
-IKvDBSyncInterface *MultiVerNaturalStore::GetSyncInterface()
+IKvDBSyncInterface* MultiVerNaturalStore::GetSyncInterface()
 {
     return this;
 }
@@ -506,7 +500,7 @@ std::string MultiVerNaturalStore::GetStringIdentifier() const
 }
 
 // Get the max timestamp of all entries in database.
-void MultiVerNaturalStore::GetMaxTimestamp(Timestamp &stamp) const
+void MultiVerNaturalStore::GetMaxTimestamp(Timestamp& stamp) const
 {
     std::lock_guard<std::mutex> lock(maxTimeMutex_);
     stamp = maxRecordTimestamp_;
@@ -519,7 +513,7 @@ void MultiVerNaturalStore::SetMaxTimestamp(Timestamp stamp)
 }
 
 // Get meta data associated with the given key.
-int MultiVerNaturalStore::GetMetaData(const Key &key, Value &value) const
+int MultiVerNaturalStore::GetMetaData(const Key& key, Value& value) const
 {
     int errCode = E_OK;
     auto handle = GetHandle(false, errCode);
@@ -533,7 +527,7 @@ int MultiVerNaturalStore::GetMetaData(const Key &key, Value &value) const
 }
 
 // Put meta data as a key-value entry.
-int MultiVerNaturalStore::PutMetaData(const Key &key, const Value &value, bool isInTransaction)
+int MultiVerNaturalStore::PutMetaData(const Key& key, const Value& value, bool isInTransaction)
 {
     (void)isInTransaction;
     int errCode = E_OK;
@@ -547,18 +541,18 @@ int MultiVerNaturalStore::PutMetaData(const Key &key, const Value &value, bool i
     return errCode;
 }
 
-int MultiVerNaturalStore::DeleteMetaData(const std::vector<Key> &keys)
+int MultiVerNaturalStore::DeleteMetaData(const std::vector<Key>& keys)
 {
     return -E_NOT_SUPPORT;
 }
 
 // Get all meta data keys.
-int MultiVerNaturalStore::GetAllMetaKeys(std::vector<Key> &keys) const
+int MultiVerNaturalStore::GetAllMetaKeys(std::vector<Key>& keys) const
 {
     return E_OK;
 }
 
-bool MultiVerNaturalStore::IsCommitExisted(const MultiVerCommitNode &commit) const
+bool MultiVerNaturalStore::IsCommitExisted(const MultiVerCommitNode& commit) const
 {
     int errCode = E_OK;
     auto handle = GetHandle(false, errCode);
@@ -571,7 +565,7 @@ bool MultiVerNaturalStore::IsCommitExisted(const MultiVerCommitNode &commit) con
     return result;
 }
 
-int MultiVerNaturalStore::GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode> &commitMap) const
+int MultiVerNaturalStore::GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode>& commitMap) const
 {
     int errCode = E_OK;
     auto handle = GetHandle(false, errCode);
@@ -584,8 +578,8 @@ int MultiVerNaturalStore::GetDeviceLatestCommit(std::map<std::string, MultiVerCo
     return errCode;
 }
 
-int MultiVerNaturalStore::GetCommitTree(const std::map<std::string, MultiVerCommitNode> &commitMap,
-    std::vector<MultiVerCommitNode> &commits) const
+int MultiVerNaturalStore::GetCommitTree(
+    const std::map<std::string, MultiVerCommitNode>& commitMap, std::vector<MultiVerCommitNode>& commits) const
 {
     int errCode = E_OK;
     auto handle = GetHandle(false, errCode);
@@ -598,7 +592,7 @@ int MultiVerNaturalStore::GetCommitTree(const std::map<std::string, MultiVerComm
     return errCode;
 }
 
-int MultiVerNaturalStore::GetCommitData(const MultiVerCommitNode &commit, std::vector<MultiVerKvEntry *> &entries) const
+int MultiVerNaturalStore::GetCommitData(const MultiVerCommitNode& commit, std::vector<MultiVerKvEntry*>& entries) const
 {
     int errCode = E_OK;
     auto handle = GetHandle(false, errCode);
@@ -611,7 +605,7 @@ int MultiVerNaturalStore::GetCommitData(const MultiVerCommitNode &commit, std::v
     return errCode;
 }
 
-MultiVerKvEntry *MultiVerNaturalStore::CreateKvEntry(const std::vector<uint8_t> &data)
+MultiVerKvEntry* MultiVerNaturalStore::CreateKvEntry(const std::vector<uint8_t>& data)
 {
     auto kvEntry = new (std::nothrow) GenericMultiVerKvEntry;
     if (kvEntry == nullptr) {
@@ -627,7 +621,7 @@ MultiVerKvEntry *MultiVerNaturalStore::CreateKvEntry(const std::vector<uint8_t> 
     return kvEntry;
 }
 
-void MultiVerNaturalStore::ReleaseKvEntry(const MultiVerKvEntry *entry)
+void MultiVerNaturalStore::ReleaseKvEntry(const MultiVerKvEntry* entry)
 {
     if (entry != nullptr) {
         delete entry;
@@ -635,7 +629,7 @@ void MultiVerNaturalStore::ReleaseKvEntry(const MultiVerKvEntry *entry)
     }
 }
 
-bool MultiVerNaturalStore::IsValueSliceExisted(const ValueSliceHash &value) const
+bool MultiVerNaturalStore::IsValueSliceExisted(const ValueSliceHash& value) const
 {
     int errCode = E_OK;
     auto handle = GetHandle(false, errCode);
@@ -648,7 +642,7 @@ bool MultiVerNaturalStore::IsValueSliceExisted(const ValueSliceHash &value) cons
     return result;
 }
 
-int MultiVerNaturalStore::GetValueSlice(const ValueSliceHash &hashValue, ValueSlice &sliceValue) const
+int MultiVerNaturalStore::GetValueSlice(const ValueSliceHash& hashValue, ValueSlice& sliceValue) const
 {
     int errCode = E_OK;
     auto handle = GetHandle(false, errCode);
@@ -661,7 +655,7 @@ int MultiVerNaturalStore::GetValueSlice(const ValueSliceHash &hashValue, ValueSl
     return errCode;
 }
 
-int MultiVerNaturalStore::PutValueSlice(const ValueSliceHash &hashValue, const ValueSlice &sliceValue) const
+int MultiVerNaturalStore::PutValueSlice(const ValueSliceHash& hashValue, const ValueSlice& sliceValue) const
 {
     int errCode = E_OK;
     auto handle = GetHandle(true, errCode);
@@ -674,8 +668,8 @@ int MultiVerNaturalStore::PutValueSlice(const ValueSliceHash &hashValue, const V
     return errCode;
 }
 
-int MultiVerNaturalStore::PutCommitData(const MultiVerCommitNode &commit, const std::vector<MultiVerKvEntry *> &entries,
-    const std::string &deviceName)
+int MultiVerNaturalStore::PutCommitData(
+    const MultiVerCommitNode& commit, const std::vector<MultiVerKvEntry*>& entries, const std::string& deviceName)
 {
     int errCode = E_OK;
     auto handle = GetHandle(true, errCode);
@@ -688,8 +682,8 @@ int MultiVerNaturalStore::PutCommitData(const MultiVerCommitNode &commit, const 
     return errCode;
 }
 
-int MultiVerNaturalStore::MergeSyncCommit(const MultiVerCommitNode &commit,
-    const std::vector<MultiVerCommitNode> &commits)
+int MultiVerNaturalStore::MergeSyncCommit(
+    const MultiVerCommitNode& commit, const std::vector<MultiVerCommitNode>& commits)
 {
     int errCode = E_OK;
     auto handle = GetHandle(true, errCode);
@@ -712,8 +706,8 @@ void MultiVerNaturalStore::NotifyFinishSyncOperation()
     shadowTrimmer_.Continue(GetStringIdentifier(), true);
 }
 
-int MultiVerNaturalStore::TransferSyncCommitDevInfo(MultiVerCommitNode &commit, const std::string &devId,
-    bool isSyncedIn) const
+int MultiVerNaturalStore::TransferSyncCommitDevInfo(
+    MultiVerCommitNode& commit, const std::string& devId, bool isSyncedIn) const
 {
     std::string hashDevId = DBCommon::TransferHashString(devId);
     if (isSyncedIn) {
@@ -739,7 +733,7 @@ int MultiVerNaturalStore::TransferSyncCommitDevInfo(MultiVerCommitNode &commit, 
     }
 }
 
-int MultiVerNaturalStore::Rekey(const CipherPassword &passwd)
+int MultiVerNaturalStore::Rekey(const CipherPassword& passwd)
 {
     if (multiVerEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -758,8 +752,8 @@ int MultiVerNaturalStore::Rekey(const CipherPassword &passwd)
         return errCode;
     }
 
-    std::unique_ptr<MultiVerDatabaseOper> operation = std::make_unique<MultiVerDatabaseOper>(this, multiVerData_,
-        commitHistory_, multiVerKvStorage_);
+    std::unique_ptr<MultiVerDatabaseOper> operation =
+        std::make_unique<MultiVerDatabaseOper>(this, multiVerData_, commitHistory_, multiVerKvStorage_);
     errCode = operation->Rekey(passwd);
 
     multiVerEngine_->Enable(OperatePerm::REKEY_MONOPOLIZE_PERM);
@@ -769,7 +763,7 @@ int MultiVerNaturalStore::Rekey(const CipherPassword &passwd)
     return errCode;
 }
 
-int MultiVerNaturalStore::Export(const std::string &filePath, const CipherPassword &passwd)
+int MultiVerNaturalStore::Export(const std::string& filePath, const CipherPassword& passwd)
 {
     if (multiVerEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -785,8 +779,8 @@ int MultiVerNaturalStore::Export(const std::string &filePath, const CipherPasswo
         return errCode;
     }
 
-    std::unique_ptr<MultiVerDatabaseOper> operation = std::make_unique<MultiVerDatabaseOper>(this, multiVerData_,
-        commitHistory_, multiVerKvStorage_);
+    std::unique_ptr<MultiVerDatabaseOper> operation =
+        std::make_unique<MultiVerDatabaseOper>(this, multiVerData_, commitHistory_, multiVerKvStorage_);
     operation->SetLocalDevId(localDev);
     errCode = operation->Export(filePath, passwd);
 
@@ -795,7 +789,7 @@ int MultiVerNaturalStore::Export(const std::string &filePath, const CipherPasswo
     return errCode;
 }
 
-int MultiVerNaturalStore::Import(const std::string &filePath, const CipherPassword &passwd)
+int MultiVerNaturalStore::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     if (multiVerEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -832,7 +826,7 @@ uint64_t MultiVerNaturalStore::GetCurrentTimestamp()
     return GetTimestamp();
 }
 
-int MultiVerNaturalStore::GetDiffEntries(const CommitID &begin, const CommitID &end, MultiVerDiffData &data) const
+int MultiVerNaturalStore::GetDiffEntries(const CommitID& begin, const CommitID& end, MultiVerDiffData& data) const
 {
     // Get one connection.
     int errCode = E_OK;
@@ -853,7 +847,7 @@ int MultiVerNaturalStore::RecoverFromException()
         return -E_INVALID_DB;
     }
 
-    IKvDBMultiVerTransaction *transaction = nullptr;
+    IKvDBMultiVerTransaction* transaction = nullptr;
     int errCode = multiVerData_->StartWrite(KvDataType::KV_DATA_SYNC_P2P, transaction);
     if (transaction == nullptr) {
         goto END;
@@ -878,7 +872,7 @@ END:
     return errCode;
 }
 
-int MultiVerNaturalStore::CompareVerDataAndLog(IKvDBMultiVerTransaction *transaction) const
+int MultiVerNaturalStore::CompareVerDataAndLog(IKvDBMultiVerTransaction* transaction) const
 {
     // Get the latest local version, we only care the local data.
     Version maxLocalVersion = 0;
@@ -899,7 +893,7 @@ int MultiVerNaturalStore::CompareVerDataAndLog(IKvDBMultiVerTransaction *transac
         return E_OK;
     }
 
-    IKvDBCommit *commitHead = commitHistory_->GetCommit(headerId, errCode);
+    IKvDBCommit* commitHead = commitHistory_->GetCommit(headerId, errCode);
     if (commitHead == nullptr) {
         return errCode;
     }
@@ -922,13 +916,13 @@ Version MultiVerNaturalStore::GetMaxCommitVersion() const
     return maxCommitVersion_;
 }
 
-void MultiVerNaturalStore::SetMaxCommitVersion(const Version &version)
+void MultiVerNaturalStore::SetMaxCommitVersion(const Version& version)
 {
     maxCommitVersion_ = (version > maxCommitVersion_) ? version : maxCommitVersion_;
 }
 
-MultiVerStorageExecutor *MultiVerNaturalStore::GetHandle(bool isWrite, int &errCode,
-    bool isTrimming, OperatePerm perm) const
+MultiVerStorageExecutor* MultiVerNaturalStore::GetHandle(
+    bool isWrite, int& errCode, bool isTrimming, OperatePerm perm) const
 {
     if (multiVerEngine_ == nullptr) {
         errCode = -E_INVALID_DB;
@@ -939,7 +933,7 @@ MultiVerStorageExecutor *MultiVerNaturalStore::GetHandle(bool isWrite, int &errC
         // stop the trimming
         shadowTrimmer_.Pause(GetStringIdentifier());
     }
-    StorageExecutor *handle = nullptr;
+    StorageExecutor* handle = nullptr;
     if (isTrimming) {
         handle = multiVerEngine_->FindExecutor(isWrite, OperatePerm::NORMAL_PERM, errCode, 0);
     } else {
@@ -953,20 +947,20 @@ MultiVerStorageExecutor *MultiVerNaturalStore::GetHandle(bool isWrite, int &errC
         }
     } else {
         if (!handle->GetWritable() && isTrimming) {
-            static_cast<MultiVerStorageExecutor *>(handle)->InitCurrentReadVersion();
+            static_cast<MultiVerStorageExecutor*>(handle)->InitCurrentReadVersion();
         }
     }
-    return static_cast<MultiVerStorageExecutor *>(handle);
+    return static_cast<MultiVerStorageExecutor*>(handle);
 }
 
-void MultiVerNaturalStore::ReleaseHandle(MultiVerStorageExecutor *&handle, bool isTrimming) const
+void MultiVerNaturalStore::ReleaseHandle(MultiVerStorageExecutor*& handle, bool isTrimming) const
 {
     if (multiVerEngine_ == nullptr || handle == nullptr) {
         return;
     }
     bool isCorrupted = handle->GetCorruptedStatus();
     bool isWrite = handle->GetWritable();
-    StorageExecutor *databaseHandle = handle;
+    StorageExecutor* databaseHandle = handle;
     multiVerEngine_->Recycle(databaseHandle);
     handle = nullptr;
     if (isCorrupted) {
@@ -1011,7 +1005,7 @@ int MultiVerNaturalStore::InitStorageContextVersion(bool isChangeTag)
     return GetVersionAndTag(verFilePath, version, branchTag_);
 }
 
-void MultiVerNaturalStore::GetCurrentTag(std::vector<uint8_t> &tag) const
+void MultiVerNaturalStore::GetCurrentTag(std::vector<uint8_t>& tag) const
 {
     tag = branchTag_;
 }
@@ -1042,7 +1036,7 @@ Version MultiVerNaturalStore::GetMaxTrimmableVersion() const
     return *(versionConstraints_.begin());
 }
 
-int MultiVerNaturalStore::TransObserverTypeToRegisterFunctionType(int observerType, RegisterFuncType &type) const
+int MultiVerNaturalStore::TransObserverTypeToRegisterFunctionType(int observerType, RegisterFuncType& type) const
 {
     if (observerType == static_cast<uint32_t>(NATURAL_STORE_COMMIT_EVENT)) {
         type = RegisterFuncType::OBSERVER_MULTI_VERSION_NS_COMMIT_EVENT;
@@ -1051,12 +1045,12 @@ int MultiVerNaturalStore::TransObserverTypeToRegisterFunctionType(int observerTy
     return -E_NOT_SUPPORT;
 }
 
-const KvDBProperties &MultiVerNaturalStore::GetDbProperties() const
+const KvDBProperties& MultiVerNaturalStore::GetDbProperties() const
 {
     return GetMyProperties();
 }
 
-int MultiVerNaturalStore::RemoveKvDB(const KvDBProperties &properties)
+int MultiVerNaturalStore::RemoveKvDB(const KvDBProperties& properties)
 {
     std::string storeOnlyDir;
     std::string storeDir;
@@ -1065,8 +1059,8 @@ int MultiVerNaturalStore::RemoveKvDB(const KvDBProperties &properties)
     int errCodeCommit = KvDBUtils::RemoveKvDB(storeDir, storeOnlyDir, DBConstant::MULTI_VER_COMMIT_STORE);
     int errCodeValue = KvDBUtils::RemoveKvDB(storeDir, storeOnlyDir, DBConstant::MULTI_VER_VALUE_STORE);
     int errCodeMeta = KvDBUtils::RemoveKvDB(storeDir, storeOnlyDir, DBConstant::MULTI_VER_META_STORE);
-    LOGD("Delete the versionStorage:%d, commitStorage:%d, valueStorage:%d, metaStorage:%d",
-        errCodeVersion, errCodeCommit, errCodeValue, errCodeMeta);
+    LOGD("Delete the versionStorage:%d, commitStorage:%d, valueStorage:%d, metaStorage:%d", errCodeVersion,
+        errCodeCommit, errCodeValue, errCodeMeta);
     DBCommon::RemoveAllFilesOfDirectory(storeDir, true);
     DBCommon::RemoveAllFilesOfDirectory(storeOnlyDir, true);
     if (errCodeVersion == E_OK && errCodeCommit == E_OK) {
@@ -1084,21 +1078,17 @@ int MultiVerNaturalStore::RemoveKvDB(const KvDBProperties &properties)
     return errCodeCommit;
 }
 
-int MultiVerNaturalStore::GetKvDBSize(const KvDBProperties &properties, uint64_t &size) const
+int MultiVerNaturalStore::GetKvDBSize(const KvDBProperties& properties, uint64_t& size) const
 {
     std::string storeOnlyDir;
     std::string storeDir;
     GenericKvDB::GetStoreDirectory(properties, KvDBProperties::MULTI_VER_TYPE_SQLITE, storeDir, storeOnlyDir);
 
-    std::vector<std::string> storageNames = {
-        DBConstant::MULTI_VER_DATA_STORE,
-        DBConstant::MULTI_VER_COMMIT_STORE,
-        DBConstant::MULTI_VER_VALUE_STORE,
-        DBConstant::MULTI_VER_META_STORE
-    };
+    std::vector<std::string> storageNames = { DBConstant::MULTI_VER_DATA_STORE, DBConstant::MULTI_VER_COMMIT_STORE,
+        DBConstant::MULTI_VER_VALUE_STORE, DBConstant::MULTI_VER_META_STORE };
 
     // there only calculate db related file size
-    for (const auto &storageName : storageNames) {
+    for (const auto& storageName : storageNames) {
         uint64_t dbSize = 0;
         int errCode = KvDBUtils::GetKvDbSize(storeDir, storeOnlyDir, storageName, dbSize);
         if (errCode == E_OK) {
@@ -1116,12 +1106,12 @@ int MultiVerNaturalStore::GetKvDBSize(const KvDBProperties &properties, uint64_t
     return E_OK;
 }
 
-KvDBProperties &MultiVerNaturalStore::GetDbPropertyForUpdate()
+KvDBProperties& MultiVerNaturalStore::GetDbPropertyForUpdate()
 {
     return MyProp();
 }
 
-int MultiVerNaturalStore::CheckVersion(const KvDBProperties &kvDBProp) const
+int MultiVerNaturalStore::CheckVersion(const KvDBProperties& kvDBProp) const
 {
     LOGD("[MultiVerStore][CheckVer] Current Overall Version: %u.", MULTI_VER_STORE_VERSION_CURRENT);
     bool isVerFileExist = false;
@@ -1135,13 +1125,13 @@ int MultiVerNaturalStore::CheckVersion(const KvDBProperties &kvDBProp) const
         return errCode;
     }
     if (isVerFileExist != isSubStorageExist) {
-        LOGW("[MultiVerStore][CheckVer] Detect File Lost, isVerFileExist=%d, isSubStorageExist=%d.",
-            isVerFileExist, isSubStorageExist);
+        LOGW("[MultiVerStore][CheckVer] Detect File Lost, isVerFileExist=%d, isSubStorageExist=%d.", isVerFileExist,
+            isSubStorageExist);
     }
     return E_OK;
 }
 
-int MultiVerNaturalStore::CheckOverallVersionViaVersionFile(const KvDBProperties &kvDBProp, bool &isVerFileExist) const
+int MultiVerNaturalStore::CheckOverallVersionViaVersionFile(const KvDBProperties& kvDBProp, bool& isVerFileExist) const
 {
     std::string verFilePath;
     int errCode = GetVersionFilePath(kvDBProp, verFilePath);
@@ -1172,7 +1162,7 @@ int MultiVerNaturalStore::CheckOverallVersionViaVersionFile(const KvDBProperties
     return E_OK;
 }
 
-int MultiVerNaturalStore::GetVersionFilePath(const KvDBProperties &kvDBProp, std::string &outPath) const
+int MultiVerNaturalStore::GetVersionFilePath(const KvDBProperties& kvDBProp, std::string& outPath) const
 {
     std::string verFiledir;
     int errCode = GetWorkDir(kvDBProp, verFiledir);
@@ -1184,19 +1174,19 @@ int MultiVerNaturalStore::GetVersionFilePath(const KvDBProperties &kvDBProp, std
     return E_OK;
 }
 
-int MultiVerNaturalStore::DeleteMetaDataByPrefixKey(const Key &keyPrefix) const
+int MultiVerNaturalStore::DeleteMetaDataByPrefixKey(const Key& keyPrefix) const
 {
     (void)keyPrefix;
     return -E_NOT_SUPPORT;
 }
 
-void MultiVerNaturalStore::SetSendDataInterceptor(const PushDataInterceptor &interceptor)
+void MultiVerNaturalStore::SetSendDataInterceptor(const PushDataInterceptor& interceptor)
 {
     (void)interceptor;
     return;
 }
 
-void MultiVerNaturalStore::SetReceiveDataInterceptor(const DataInterceptor &interceptor)
+void MultiVerNaturalStore::SetReceiveDataInterceptor(const DataInterceptor& interceptor)
 {
     (void)interceptor;
     return;

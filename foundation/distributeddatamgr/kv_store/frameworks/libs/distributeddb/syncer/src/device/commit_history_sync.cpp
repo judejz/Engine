@@ -29,14 +29,14 @@ uint32_t CommitHistorySyncRequestPacket::CalculateLen() const
 {
     uint64_t len = Parcel::GetUInt64Len();
     // commitMap len
-    for (const auto &iter : commitMap_) {
+    for (const auto& iter : commitMap_) {
         len += Parcel::GetStringLen(iter.first);
         len += Parcel::GetMultiVerCommitLen(iter.second);
         if (len > INT32_MAX) {
             return 0;
         }
     }
-    len += Parcel::GetUInt32Len(); // version
+    len += Parcel::GetUInt32Len();                    // version
     len += Parcel::GetVectorLen<uint64_t>(reserved_); // reserved
     len = Parcel::GetEightByteAlign(len);
     if (len > INT32_MAX) {
@@ -45,12 +45,12 @@ uint32_t CommitHistorySyncRequestPacket::CalculateLen() const
     return len;
 }
 
-void CommitHistorySyncRequestPacket::SetCommitMap(std::map<std::string, MultiVerCommitNode> &inMap)
+void CommitHistorySyncRequestPacket::SetCommitMap(std::map<std::string, MultiVerCommitNode>& inMap)
 {
     commitMap_ = std::move(inMap);
 }
 
-void CommitHistorySyncRequestPacket::GetCommitMap(std::map<std::string, MultiVerCommitNode> &outMap) const
+void CommitHistorySyncRequestPacket::GetCommitMap(std::map<std::string, MultiVerCommitNode>& outMap) const
 {
     outMap = commitMap_;
 }
@@ -65,7 +65,7 @@ uint32_t CommitHistorySyncRequestPacket::GetVersion() const
     return version_;
 }
 
-void CommitHistorySyncRequestPacket::SetReserved(std::vector<uint64_t> &reserved)
+void CommitHistorySyncRequestPacket::SetReserved(std::vector<uint64_t>& reserved)
 {
     reserved_ = std::move(reserved);
 }
@@ -78,7 +78,7 @@ std::vector<uint64_t> CommitHistorySyncRequestPacket::GetReserved() const
 uint32_t CommitHistorySyncAckPacket::CalculateLen() const
 {
     uint64_t len = Parcel::GetIntLen(); // errCode
-    len += Parcel::GetUInt32Len(); // version
+    len += Parcel::GetUInt32Len();      // version
     len = Parcel::GetEightByteAlign(len);
 
     // commits vector len
@@ -91,12 +91,12 @@ uint32_t CommitHistorySyncAckPacket::CalculateLen() const
     return len;
 }
 
-void CommitHistorySyncAckPacket::SetData(std::vector<MultiVerCommitNode> &inData)
+void CommitHistorySyncAckPacket::SetData(std::vector<MultiVerCommitNode>& inData)
 {
     commits_ = std::move(inData);
 }
 
-void CommitHistorySyncAckPacket::GetData(std::vector<MultiVerCommitNode> &outData) const
+void CommitHistorySyncAckPacket::GetData(std::vector<MultiVerCommitNode>& outData) const
 {
     outData = commits_;
 }
@@ -106,7 +106,7 @@ void CommitHistorySyncAckPacket::SetErrorCode(int32_t errCode)
     errorCode_ = errCode;
 }
 
-void CommitHistorySyncAckPacket::GetErrorCode(int32_t &errCode) const
+void CommitHistorySyncAckPacket::GetErrorCode(int32_t& errCode) const
 {
     errCode = errorCode_;
 }
@@ -121,7 +121,7 @@ uint32_t CommitHistorySyncAckPacket::GetVersion() const
     return version_;
 }
 
-void CommitHistorySyncAckPacket::SetReserved(std::vector<uint64_t> &reserved)
+void CommitHistorySyncAckPacket::SetReserved(std::vector<uint64_t>& reserved)
 {
     reserved_ = std::move(reserved);
 }
@@ -138,7 +138,7 @@ CommitHistorySync::~CommitHistorySync()
     communicateHandle_ = nullptr;
 }
 
-int CommitHistorySync::Serialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int CommitHistorySync::Serialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if ((buffer == nullptr) || !(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return -E_MESSAGE_ID_ERROR;
@@ -154,7 +154,7 @@ int CommitHistorySync::Serialization(uint8_t *buffer, uint32_t length, const Mes
     }
 }
 
-int CommitHistorySync::DeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int CommitHistorySync::DeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     if ((buffer == nullptr) || !(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return -E_MESSAGE_ID_ERROR;
@@ -170,7 +170,7 @@ int CommitHistorySync::DeSerialization(const uint8_t *buffer, uint32_t length, M
     }
 }
 
-uint32_t CommitHistorySync::CalculateLen(const Message *inMsg)
+uint32_t CommitHistorySync::CalculateLen(const Message* inMsg)
 {
     if (!(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return 0;
@@ -199,17 +199,17 @@ uint32_t CommitHistorySync::CalculateLen(const Message *inMsg)
 int CommitHistorySync::RegisterTransformFunc()
 {
     TransformFunc func;
-    func.computeFunc = [](const Message *inMsg) { return CalculateLen(inMsg); };
-    func.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg) {
+    func.computeFunc = [](const Message* inMsg) { return CalculateLen(inMsg); };
+    func.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) {
         return Serialization(buffer, length, inMsg);
     };
-    func.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg) {
+    func.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) {
         return DeSerialization(buffer, length, inMsg);
     };
     return MessageTransform::RegTransformFunction(COMMIT_HISTORY_SYNC_MESSAGE, func);
 }
 
-int CommitHistorySync::Initialize(MultiVerKvDBSyncInterface *storagePtr, ICommunicator *communicateHandle)
+int CommitHistorySync::Initialize(MultiVerKvDBSyncInterface* storagePtr, ICommunicator* communicateHandle)
 {
     if ((storagePtr == nullptr) || (communicateHandle == nullptr)) {
         return -E_INVALID_ARGS;
@@ -219,19 +219,19 @@ int CommitHistorySync::Initialize(MultiVerKvDBSyncInterface *storagePtr, ICommun
     return E_OK;
 }
 
-void CommitHistorySync::TimeOutCallback(MultiVerSyncTaskContext *context, const Message *message) const
+void CommitHistorySync::TimeOutCallback(MultiVerSyncTaskContext* context, const Message* message) const
 {
     (void)context;
     (void)message;
     return;
 }
 
-int CommitHistorySync::SyncStart(MultiVerSyncTaskContext *context)
+int CommitHistorySync::SyncStart(MultiVerSyncTaskContext* context)
 {
     if (context == nullptr) {
         return -E_INVALID_ARGS;
     }
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_GET_DEVICE_LATEST_COMMIT);
     }
@@ -248,12 +248,12 @@ int CommitHistorySync::SyncStart(MultiVerSyncTaskContext *context)
     return SendRequestPacket(context, commitMap);
 }
 
-int CommitHistorySync::RequestRecvCallback(const MultiVerSyncTaskContext *context, const Message *message)
+int CommitHistorySync::RequestRecvCallback(const MultiVerSyncTaskContext* context, const Message* message)
 {
     if (!IsPacketValid(message, TYPE_REQUEST) || context == nullptr) {
         return -E_INVALID_ARGS;
     }
-    const CommitHistorySyncRequestPacket *packet = message->GetObject<CommitHistorySyncRequestPacket>();
+    const CommitHistorySyncRequestPacket* packet = message->GetObject<CommitHistorySyncRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -267,7 +267,7 @@ int CommitHistorySync::RequestRecvCallback(const MultiVerSyncTaskContext *contex
     std::map<std::string, MultiVerCommitNode> commitMap;
     packet->GetCommitMap(commitMap);
     uint32_t ver = packet->GetVersion();
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_GET_COMMIT_TREE);
     }
@@ -281,7 +281,8 @@ int CommitHistorySync::RequestRecvCallback(const MultiVerSyncTaskContext *contex
 
     errCode = SendAckPacket(context, commits, errCode, message);
     LOGD("CommitHistorySync::RequestRecvCallback:SendAckPacket, errno = %d, dst=%s{private}, ver = %" PRIu32
-        ", myversion = %" PRIu32, errCode, context->GetDeviceId().c_str(), ver, SOFTWARE_VERSION_CURRENT);
+         ", myversion = %" PRIu32,
+        errCode, context->GetDeviceId().c_str(), ver, SOFTWARE_VERSION_CURRENT);
     if (errCode == E_OK) {
         if (commitMap.empty()) {
             LOGD("[CommitHistorySync][RequestRecvCallback] no need to start SyncResponse");
@@ -291,7 +292,7 @@ int CommitHistorySync::RequestRecvCallback(const MultiVerSyncTaskContext *contex
     return errCode;
 }
 
-int CommitHistorySync::AckRecvCallback(MultiVerSyncTaskContext *context, const Message *message)
+int CommitHistorySync::AckRecvCallback(MultiVerSyncTaskContext* context, const Message* message)
 {
     if (!IsPacketValid(message, TYPE_RESPONSE) || (context == nullptr)) {
         return -E_INVALID_ARGS;
@@ -300,7 +301,7 @@ int CommitHistorySync::AckRecvCallback(MultiVerSyncTaskContext *context, const M
     std::vector<MultiVerCommitNode> commits;
     int32_t errCode;
 
-    const CommitHistorySyncAckPacket *packet = message->GetObject<CommitHistorySyncAckPacket>();
+    const CommitHistorySyncAckPacket* packet = message->GetObject<CommitHistorySyncAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -319,12 +320,12 @@ int CommitHistorySync::AckRecvCallback(MultiVerSyncTaskContext *context, const M
     return E_OK;
 }
 
-int CommitHistorySync::RequestPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int CommitHistorySync::RequestPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
     if (inMsg == nullptr) {
         return -E_INVALID_ARGS;
     }
-    const CommitHistorySyncRequestPacket *packet = inMsg->GetObject<CommitHistorySyncRequestPacket>();
+    const CommitHistorySyncRequestPacket* packet = inMsg->GetObject<CommitHistorySyncRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -336,12 +337,12 @@ int CommitHistorySync::RequestPacketCalculateLen(const Message *inMsg, uint32_t 
     return E_OK;
 }
 
-int CommitHistorySync::RequestPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int CommitHistorySync::RequestPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if ((buffer == nullptr) || (inMsg == nullptr)) {
         return -E_INVALID_ARGS;
     }
-    const CommitHistorySyncRequestPacket *packet = inMsg->GetObject<CommitHistorySyncRequestPacket>();
+    const CommitHistorySyncRequestPacket* packet = inMsg->GetObject<CommitHistorySyncRequestPacket>();
     if ((packet == nullptr) || (length != packet->CalculateLen())) {
         return -E_INVALID_ARGS;
     }
@@ -355,7 +356,7 @@ int CommitHistorySync::RequestPacketSerialization(uint8_t *buffer, uint32_t leng
         return -E_SECUREC_ERROR;
     }
     // commitMap Serialization
-    for (auto &iter : commitMap) {
+    for (auto& iter : commitMap) {
         errCode = parcel.WriteString(iter.first);
         if (errCode != E_OK) {
             return -E_SECUREC_ERROR;
@@ -380,7 +381,7 @@ int CommitHistorySync::RequestPacketSerialization(uint8_t *buffer, uint32_t leng
     return errCode;
 }
 
-int CommitHistorySync::RequestPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int CommitHistorySync::RequestPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     if ((buffer == nullptr) || (inMsg == nullptr)) {
         return -E_INVALID_ARGS;
@@ -388,7 +389,7 @@ int CommitHistorySync::RequestPacketDeSerialization(const uint8_t *buffer, uint3
 
     uint64_t packLen = 0;
     uint64_t len = 0;
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     packLen += parcel.ReadUInt64(len);
     if (len > DBConstant::MAX_DEVICES_SIZE) {
         LOGE("CommitHistorySync::RequestPacketDeSerialization : commitMap size too large = %" PRIu64, len);
@@ -414,10 +415,11 @@ int CommitHistorySync::RequestPacketDeSerialization(const uint8_t *buffer, uint3
     packLen = Parcel::GetEightByteAlign(packLen);
     if (packLen != length || parcel.IsError()) {
         LOGE("CommitHistorySync::RequestPacketDeSerialization : length error, input len = %" PRIu32
-            ", cac len = %" PRIu64, length, packLen);
+             ", cac len = %" PRIu64,
+            length, packLen);
         return -E_INVALID_ARGS;
     }
-    CommitHistorySyncRequestPacket *packet = new (std::nothrow) CommitHistorySyncRequestPacket();
+    CommitHistorySyncRequestPacket* packet = new (std::nothrow) CommitHistorySyncRequestPacket();
     if (packet == nullptr) {
         LOGE("CommitHistorySync::RequestPacketDeSerialization : new packet error");
         return -E_OUT_OF_MEMORY;
@@ -433,12 +435,12 @@ int CommitHistorySync::RequestPacketDeSerialization(const uint8_t *buffer, uint3
     return errCode;
 }
 
-int CommitHistorySync::AckPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int CommitHistorySync::AckPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
     if (inMsg == nullptr) {
         return -E_INVALID_ARGS;
     }
-    const CommitHistorySyncAckPacket *packet = inMsg->GetObject<CommitHistorySyncAckPacket>();
+    const CommitHistorySyncAckPacket* packet = inMsg->GetObject<CommitHistorySyncAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -450,12 +452,12 @@ int CommitHistorySync::AckPacketCalculateLen(const Message *inMsg, uint32_t &len
     return E_OK;
 }
 
-int CommitHistorySync::AckPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int CommitHistorySync::AckPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if ((buffer == nullptr) || (inMsg == nullptr)) {
         return -E_INVALID_ARGS;
     }
-    const CommitHistorySyncAckPacket *packet = inMsg->GetObject<CommitHistorySyncAckPacket>();
+    const CommitHistorySyncAckPacket* packet = inMsg->GetObject<CommitHistorySyncAckPacket>();
     if ((packet == nullptr) || (length != packet->CalculateLen())) {
         return -E_INVALID_ARGS;
     }
@@ -489,11 +491,11 @@ int CommitHistorySync::AckPacketSerialization(uint8_t *buffer, uint32_t length, 
     return errCode;
 }
 
-int CommitHistorySync::AckPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int CommitHistorySync::AckPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     std::vector<MultiVerCommitNode> commits;
     uint32_t packLen = 0;
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     int32_t pktErrCode;
     uint32_t version;
     std::vector<uint64_t> reserved;
@@ -511,11 +513,11 @@ int CommitHistorySync::AckPacketDeSerialization(const uint8_t *buffer, uint32_t 
     packLen += parcel.ReadVector<uint64_t>(reserved);
     packLen = Parcel::GetEightByteAlign(packLen);
     if (packLen != length || parcel.IsError()) {
-        LOGE("CommitHistorySync::AckPacketDeSerialization : packet len error, input len = %u, cal len = %u",
-            length, packLen);
+        LOGE("CommitHistorySync::AckPacketDeSerialization : packet len error, input len = %u, cal len = %u", length,
+            packLen);
         return -E_INVALID_ARGS;
     }
-    CommitHistorySyncAckPacket *packet = new (std::nothrow) CommitHistorySyncAckPacket();
+    CommitHistorySyncAckPacket* packet = new (std::nothrow) CommitHistorySyncAckPacket();
     if (packet == nullptr) {
         LOGE("CommitHistorySync::AckPacketDeSerialization : new packet error");
         return -E_OUT_OF_MEMORY;
@@ -532,7 +534,7 @@ int CommitHistorySync::AckPacketDeSerialization(const uint8_t *buffer, uint32_t 
     return errCode;
 }
 
-bool CommitHistorySync::IsPacketValid(const Message *inMsg, uint16_t messageType)
+bool CommitHistorySync::IsPacketValid(const Message* inMsg, uint16_t messageType)
 {
     if ((inMsg == nullptr) || (inMsg->GetMessageId() != COMMIT_HISTORY_SYNC_MESSAGE)) {
         return false;
@@ -543,9 +545,9 @@ bool CommitHistorySync::IsPacketValid(const Message *inMsg, uint16_t messageType
     return true;
 }
 
-int CommitHistorySync::Send(const DeviceID &deviceId, const Message *inMsg)
+int CommitHistorySync::Send(const DeviceID& deviceId, const Message* inMsg)
 {
-    SendConfig conf = {false, false, SEND_TIME_OUT, {}};
+    SendConfig conf = { false, false, SEND_TIME_OUT, {} };
     int errCode = communicateHandle_->SendMessage(deviceId, inMsg, conf);
     if (errCode != E_OK) {
         LOGE("CommitHistorySync::Send ERR! err = %d", errCode);
@@ -553,7 +555,7 @@ int CommitHistorySync::Send(const DeviceID &deviceId, const Message *inMsg)
     return errCode;
 }
 
-int CommitHistorySync::GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode> &commitMap)
+int CommitHistorySync::GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode>& commitMap)
 {
     std::map<std::string, MultiVerCommitNode> readCommitMap;
     int errCode = storagePtr_->GetDeviceLatestCommit(readCommitMap);
@@ -568,7 +570,7 @@ int CommitHistorySync::GetDeviceLatestCommit(std::map<std::string, MultiVerCommi
         return errCode;
     }
 
-    for (auto &item : readCommitMap) {
+    for (auto& item : readCommitMap) {
         errCode = storagePtr_->TransferSyncCommitDevInfo(item.second, localDevice, false);
         if (errCode != E_OK) {
             break;
@@ -579,8 +581,8 @@ int CommitHistorySync::GetDeviceLatestCommit(std::map<std::string, MultiVerCommi
     return errCode;
 }
 
-int CommitHistorySync::GetCommitTree(const std::map<std::string, MultiVerCommitNode> &commitMap,
-    std::vector<MultiVerCommitNode> &commits)
+int CommitHistorySync::GetCommitTree(
+    const std::map<std::string, MultiVerCommitNode>& commitMap, std::vector<MultiVerCommitNode>& commits)
 {
     std::map<std::string, MultiVerCommitNode> newCommitMap;
 
@@ -591,7 +593,7 @@ int CommitHistorySync::GetCommitTree(const std::map<std::string, MultiVerCommitN
         return errCode;
     }
 
-    for (const auto &item : commitMap) {
+    for (const auto& item : commitMap) {
         MultiVerCommitNode commitNode = item.second;
         errCode = storagePtr_->TransferSyncCommitDevInfo(commitNode, localDevice, true);
         if (errCode != E_OK) {
@@ -604,7 +606,7 @@ int CommitHistorySync::GetCommitTree(const std::map<std::string, MultiVerCommitN
     if (errCode != E_OK) {
         return errCode;
     }
-    for (auto &commit : commits) {
+    for (auto& commit : commits) {
         errCode = storagePtr_->TransferSyncCommitDevInfo(commit, localDevice, false);
         if (errCode != E_OK) {
             break;
@@ -613,17 +615,17 @@ int CommitHistorySync::GetCommitTree(const std::map<std::string, MultiVerCommitN
     return errCode;
 }
 
-int CommitHistorySync::SendRequestPacket(const MultiVerSyncTaskContext *context,
-    std::map<std::string, MultiVerCommitNode> &commitMap)
+int CommitHistorySync::SendRequestPacket(
+    const MultiVerSyncTaskContext* context, std::map<std::string, MultiVerCommitNode>& commitMap)
 {
-    CommitHistorySyncRequestPacket *packet = new (std::nothrow) CommitHistorySyncRequestPacket();
+    CommitHistorySyncRequestPacket* packet = new (std::nothrow) CommitHistorySyncRequestPacket();
     if (packet == nullptr) {
         LOGE("CommitHistorySync::SendRequestPacket : new packet error");
         return -E_OUT_OF_MEMORY;
     }
     packet->SetCommitMap(commitMap);
     packet->SetVersion(SOFTWARE_VERSION_CURRENT);
-    Message *message = new (std::nothrow) Message(COMMIT_HISTORY_SYNC_MESSAGE);
+    Message* message = new (std::nothrow) Message(COMMIT_HISTORY_SYNC_MESSAGE);
     if (message == nullptr) {
         LOGE("CommitHistorySync::SendRequestPacket : new message error");
         delete packet;
@@ -644,7 +646,7 @@ int CommitHistorySync::SendRequestPacket(const MultiVerSyncTaskContext *context,
     message->SetSessionId(context->GetRequestSessionId());
     message->SetSequenceId(context->GetSequenceId());
 
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_COMMIT_SEND_REQUEST_TO_ACK_RECV);
     }
@@ -657,19 +659,19 @@ int CommitHistorySync::SendRequestPacket(const MultiVerSyncTaskContext *context,
     return errCode;
 }
 
-int CommitHistorySync::SendAckPacket(const MultiVerSyncTaskContext *context,
-    std::vector<MultiVerCommitNode> &commits, int ackCode, const Message *message)
+int CommitHistorySync::SendAckPacket(const MultiVerSyncTaskContext* context, std::vector<MultiVerCommitNode>& commits,
+    int ackCode, const Message* message)
 {
     if (message == nullptr) {
         LOGE("CommitHistorySync::SendAckPacket : message is nullptr");
         return -E_INVALID_ARGS;
     }
-    CommitHistorySyncAckPacket *packet = new (std::nothrow) CommitHistorySyncAckPacket();
+    CommitHistorySyncAckPacket* packet = new (std::nothrow) CommitHistorySyncAckPacket();
     if (packet == nullptr) {
         LOGE("CommitHistorySync::SendAckPacket : packet is nullptr");
         return -E_OUT_OF_MEMORY;
     }
-    Message *ackMessage = new (std::nothrow) Message(COMMIT_HISTORY_SYNC_MESSAGE);
+    Message* ackMessage = new (std::nothrow) Message(COMMIT_HISTORY_SYNC_MESSAGE);
     if (ackMessage == nullptr) {
         LOGE("CommitHistorySync::SendAckPacket : new message error");
         delete packet;
@@ -702,12 +704,12 @@ int CommitHistorySync::SendAckPacket(const MultiVerSyncTaskContext *context,
     return errCode;
 }
 
-int CommitHistorySync::GetLocalDeviceInfo(std::string &deviceInfo)
+int CommitHistorySync::GetLocalDeviceInfo(std::string& deviceInfo)
 {
     return communicateHandle_->GetLocalIdentity(deviceInfo);
 }
 
-int CommitHistorySync::RunPermissionCheck(const std::string &deviceId) const
+int CommitHistorySync::RunPermissionCheck(const std::string& deviceId) const
 {
     std::string appId = storagePtr_->GetDbProperties().GetStringProp(KvDBProperties::APP_ID, "");
     std::string userId = storagePtr_->GetDbProperties().GetStringProp(KvDBProperties::USER_ID, "");
@@ -721,5 +723,5 @@ int CommitHistorySync::RunPermissionCheck(const std::string &deviceId) const
     }
     return errCode;
 }
-}
+} // namespace DistributedDB
 #endif

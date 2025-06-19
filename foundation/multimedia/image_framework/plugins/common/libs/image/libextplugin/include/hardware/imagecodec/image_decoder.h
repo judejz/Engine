@@ -16,16 +16,17 @@
 #ifndef IMAGE_DECODER_H
 #define IMAGE_DECODER_H
 
- #include "hardware/imagecodec/image_codec.h"
+#include "hardware/imagecodec/image_codec.h"
 
 namespace OHOS::ImagePlugin {
 class ImageDecoder : public ImageCodec {
 public:
     ImageDecoder();
+
 private:
     // configure
-    int32_t OnConfigure(const Format &format) override;
-    int32_t SetupPort(const Format &format);
+    int32_t OnConfigure(const Format& format) override;
+    int32_t SetupPort(const Format& format);
     int32_t UpdateInPortFormat() override;
     int32_t UpdateOutPortFormat() override;
     bool UpdateConfiguredFmt(OMX_COLOR_FORMATTYPE portFmt);
@@ -50,6 +51,7 @@ private:
 
     // stop/release
     void EraseBufferFromPool(OMX_DIRTYPE portIndex, size_t i) override;
+
 private:
     static constexpr uint64_t BUFFER_MODE_REQUEST_USAGE =
         BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_VIDEO_DECODER | BUFFER_USAGE_CPU_READ | BUFFER_USAGE_MEM_MMZ_CACHE;

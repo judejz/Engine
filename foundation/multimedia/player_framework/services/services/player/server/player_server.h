@@ -30,7 +30,7 @@ namespace OHOS {
 namespace Media {
 class PlayerServerState {
 public:
-    explicit PlayerServerState(const std::string &name) : name_(name) {}
+    explicit PlayerServerState(const std::string& name) : name_(name) {}
     virtual ~PlayerServerState() = default;
 
     std::string GetStateName() const;
@@ -40,7 +40,7 @@ public:
 protected:
     virtual void StateEnter() {}
     virtual void StateExit() {}
-    virtual int32_t OnMessageReceived(PlayerOnInfoType type, int32_t extra, const Format &infoBody) = 0;
+    virtual int32_t OnMessageReceived(PlayerOnInfoType type, int32_t extra, const Format& infoBody) = 0;
 
     friend class PlayerServerStateMachine;
 
@@ -56,9 +56,9 @@ public:
     DISALLOW_COPY_AND_MOVE(PlayerServerStateMachine);
 
 protected:
-    int32_t HandleMessage(PlayerOnInfoType type, int32_t extra, const Format &infoBody);
-    void Init(const std::shared_ptr<PlayerServerState> &state);
-    void ChangeState(const std::shared_ptr<PlayerServerState> &state);
+    int32_t HandleMessage(PlayerOnInfoType type, int32_t extra, const Format& infoBody);
+    void Init(const std::shared_ptr<PlayerServerState>& state);
+    void ChangeState(const std::shared_ptr<PlayerServerState>& state);
     std::shared_ptr<PlayerServerState> GetCurrState();
 
 private:
@@ -66,11 +66,10 @@ private:
     std::shared_ptr<PlayerServerState> currState_ = nullptr;
 };
 
-class PlayerServer
-    : public IPlayerService,
-      public IPlayerEngineObs,
-      public NoCopyable,
-      public PlayerServerStateMachine {
+class PlayerServer : public IPlayerService,
+                     public IPlayerEngineObs,
+                     public NoCopyable,
+                     public PlayerServerStateMachine {
 public:
     static std::shared_ptr<IPlayerService> Create();
     PlayerServer();
@@ -88,50 +87,49 @@ public:
     int32_t Pause() override;
     int32_t SetVolume(float leftVolume, float rightVolume) override;
     int32_t Seek(int32_t mSeconds, PlayerSeekMode mode) override;
-    int32_t GetCurrentTime(int32_t &currentTime) override;
+    int32_t GetCurrentTime(int32_t& currentTime) override;
     int32_t GetVideoWidth() override;
     int32_t GetVideoHeight() override;
-    int32_t GetVideoTrackInfo(std::vector<Format> &videoTrack) override;
-    int32_t GetPlaybackInfo(Format &playbackInfo) override;
-    int32_t GetAudioTrackInfo(std::vector<Format> &audioTrack) override;
-    int32_t GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack) override;
-    int32_t GetDuration(int32_t &duration) override;
+    int32_t GetVideoTrackInfo(std::vector<Format>& videoTrack) override;
+    int32_t GetPlaybackInfo(Format& playbackInfo) override;
+    int32_t GetAudioTrackInfo(std::vector<Format>& audioTrack) override;
+    int32_t GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack) override;
+    int32_t GetDuration(int32_t& duration) override;
     int32_t SetPlaybackSpeed(PlaybackRateMode mode) override;
-    int32_t SetSource(const std::string &url) override;
-    int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) override;
+    int32_t SetSource(const std::string& url) override;
+    int32_t SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc) override;
     int32_t SetSource(int32_t fd, int64_t offset, int64_t size) override;
-    int32_t AddSubSource(const std::string &url) override;
+    int32_t AddSubSource(const std::string& url) override;
     int32_t AddSubSource(int32_t fd, int64_t offset, int64_t size) override;
-    int32_t GetPlaybackSpeed(PlaybackRateMode &mode) override;
-    int32_t SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy) override;
+    int32_t GetPlaybackSpeed(PlaybackRateMode& mode) override;
+    int32_t SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy) override;
     int32_t SetPlaybackStrategy(AVPlayStrategy playbackStrategy) override;
     int32_t SetMediaMuted(MediaType mediaType, bool isMuted) override;
 #ifdef SUPPORT_VIDEO
     int32_t SetVideoSurface(sptr<Surface> surface) override;
 #endif
-    int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy,
-        bool svp) override;
+    int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp) override;
     bool IsPlaying() override;
     bool IsLooping() override;
     int32_t SetLooping(bool loop) override;
-    int32_t SetParameter(const Format &param) override;
-    int32_t SetPlayerCallback(const std::shared_ptr<PlayerCallback> &callback) override;
+    int32_t SetParameter(const Format& param) override;
+    int32_t SetPlayerCallback(const std::shared_ptr<PlayerCallback>& callback) override;
     virtual int32_t DumpInfo(int32_t fd);
     int32_t SelectBitRate(uint32_t bitRate) override;
     int32_t BackGroundChangeState(PlayerStates state, bool isBackGroundCb);
     int32_t SelectTrack(int32_t index, PlayerSwitchMode mode) override;
     int32_t DeselectTrack(int32_t index) override;
-    int32_t GetCurrentTrack(int32_t trackType, int32_t &index) override;
+    int32_t GetCurrentTrack(int32_t trackType, int32_t& index) override;
 
     // IPlayerEngineObs override
     void OnError(PlayerErrorType errorType, int32_t errorCode) override;
-    void OnErrorMessage(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
-    void OnBufferingUpdate(PlayerOnInfoType type, int32_t extra, const Format &infoBody);
+    void OnErrorMessage(int32_t errorCode, const std::string& errorMsg) override;
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody = {}) override;
+    void OnBufferingUpdate(PlayerOnInfoType type, int32_t extra, const Format& infoBody);
     void OnNotifyBufferingStart();
     void OnNotifyBufferingEnd();
 
-    void OnCommonEventReceived(const std::string &event);
+    void OnCommonEventReceived(const std::string& event);
     int32_t GetUserId();
     std::shared_ptr<CommonEventReceiver> GetCommonEventReceiver();
     bool IsBootCompleted();
@@ -173,8 +171,8 @@ protected:
     bool IsPrepared();
     bool IsCompleted();
     bool IsValidSeekMode(PlayerSeekMode mode);
-    void OnInfoNoChangeStatus(PlayerOnInfoType type, int32_t extra, const Format &infoBody = {});
-    const std::string &GetStatusDescription(int32_t status);
+    void OnInfoNoChangeStatus(PlayerOnInfoType type, int32_t extra, const Format& infoBody = {});
+    const std::string& GetStatusDescription(int32_t status);
     struct ConfigInfo {
         std::atomic<bool> looping = false;
         float leftVolume = INVALID_VALUE;
@@ -188,7 +186,7 @@ protected:
 
 private:
     bool IsEngineStarted();
-    int32_t InitPlayEngine(const std::string &url);
+    int32_t InitPlayEngine(const std::string& url);
     int32_t OnPrepare(bool sync);
     int32_t OnPlay();
     int32_t OnPause();
@@ -208,10 +206,10 @@ private:
 
     void HandleEos();
     void PreparedHandleEos();
-    void HandleInterruptEvent(const Format &infoBody);
-    void FormatToString(std::string &dumpString, std::vector<Format> &videoTrack);
-    void OnErrorCb(int32_t errorCode, const std::string &errorMsg);
-    void InnerOnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody, const int32_t ret);
+    void HandleInterruptEvent(const Format& infoBody);
+    void FormatToString(std::string& dumpString, std::vector<Format>& videoTrack);
+    void OnErrorCb(int32_t errorCode, const std::string& errorMsg);
+    void InnerOnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody, const int32_t ret);
 
     int32_t CheckSeek(int32_t mSeconds, PlayerSeekMode mode);
     int32_t SeekContinous(int32_t mSeconds);
@@ -239,10 +237,10 @@ private:
     std::shared_ptr<AVMediaSource> mediaSource_ = nullptr;
     AVPlayStrategy strategy_;
     uint64_t instanceId_ = 0;
-    std::atomic<bool> isInterruptNeeded_{false};
+    std::atomic<bool> isInterruptNeeded_ { false };
     std::mutex seekContinousMutex_;
-    std::atomic<bool> isInSeekContinous_ {false};
-    std::atomic<int64_t> seekContinousBatchNo_ {-1};
+    std::atomic<bool> isInSeekContinous_ { false };
+    std::atomic<int64_t> seekContinousBatchNo_ { -1 };
     bool isAudioMuted_ = false;
 };
 } // namespace Media

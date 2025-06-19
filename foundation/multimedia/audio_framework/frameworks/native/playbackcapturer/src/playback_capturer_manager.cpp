@@ -34,43 +34,41 @@ using namespace OHOS::AudioStandard;
 
 bool IsStreamSupportInnerCapturer(int32_t streamUsage)
 {
-    PlaybackCapturerManager *playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
-    CHECK_AND_RETURN_RET_LOG(playbackCapturerMgr != nullptr, false,
-        "IsStreamSupportInnerCapturer return false for null manager.");
+    PlaybackCapturerManager* playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
+    CHECK_AND_RETURN_RET_LOG(
+        playbackCapturerMgr != nullptr, false, "IsStreamSupportInnerCapturer return false for null manager.");
 
     return playbackCapturerMgr->IsStreamSupportInnerCapturer(streamUsage);
 }
 
 bool IsPrivacySupportInnerCapturer(int32_t privacyType)
 {
-    PlaybackCapturerManager *playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
-    CHECK_AND_RETURN_RET_LOG(playbackCapturerMgr != nullptr, false,
-        "IsPrivacySupportInnerCapturer return false for null manager.");
+    PlaybackCapturerManager* playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
+    CHECK_AND_RETURN_RET_LOG(
+        playbackCapturerMgr != nullptr, false, "IsPrivacySupportInnerCapturer return false for null manager.");
 
     return playbackCapturerMgr->IsPrivacySupportInnerCapturer(privacyType);
 }
 
 bool IsCaptureSilently()
 {
-    PlaybackCapturerManager *playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
-    CHECK_AND_RETURN_RET_LOG(playbackCapturerMgr != nullptr, false,
-        "IsCaptureSilently return false for null manager.");
+    PlaybackCapturerManager* playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
+    CHECK_AND_RETURN_RET_LOG(playbackCapturerMgr != nullptr, false, "IsCaptureSilently return false for null manager.");
 
     return playbackCapturerMgr->IsCaptureSilently();
 }
 
 extern "C" __attribute__((visibility("default"))) bool GetInnerCapturerState()
 {
-    PlaybackCapturerManager *playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
-    CHECK_AND_RETURN_RET_LOG(playbackCapturerMgr != nullptr, false,
-        "IsCaptureSilently return false for null manager.");
+    PlaybackCapturerManager* playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
+    CHECK_AND_RETURN_RET_LOG(playbackCapturerMgr != nullptr, false, "IsCaptureSilently return false for null manager.");
 
     return playbackCapturerMgr->GetInnerCapturerState();
 }
 
 extern "C" __attribute__((visibility("default"))) void SetInnerCapturerState(bool state)
 {
-    PlaybackCapturerManager *playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
+    PlaybackCapturerManager* playbackCapturerMgr = PlaybackCapturerManager::GetInstance();
     CHECK_AND_RETURN_LOG(playbackCapturerMgr != nullptr, "IsCaptureSilently return false for null manager.");
 
     playbackCapturerMgr->SetInnerCapturerState(state);
@@ -107,8 +105,8 @@ bool PlaybackCapturerManager::IsStreamSupportInnerCapturer(int32_t streamUsage)
     std::lock_guard<std::mutex> lock(setMutex_);
     if (supportStreamUsageSet_.empty()) {
         return streamUsage == STREAM_USAGE_MEDIA || streamUsage == STREAM_USAGE_MUSIC ||
-            streamUsage == STREAM_USAGE_MOVIE || streamUsage == STREAM_USAGE_GAME ||
-            streamUsage == STREAM_USAGE_AUDIOBOOK;
+               streamUsage == STREAM_USAGE_MOVIE || streamUsage == STREAM_USAGE_GAME ||
+               streamUsage == STREAM_USAGE_AUDIOBOOK;
     }
     return supportStreamUsageSet_.find(streamUsage) != supportStreamUsageSet_.end();
 }
@@ -143,7 +141,7 @@ std::vector<StreamUsage> PlaybackCapturerManager::GetDefaultUsages()
     return defaultUsages_;
 }
 
-bool PlaybackCapturerManager::RegisterCapturerFilterListener(ICapturerFilterListener *listener)
+bool PlaybackCapturerManager::RegisterCapturerFilterListener(ICapturerFilterListener* listener)
 {
     if (listener == nullptr || listener_ != nullptr) {
         AUDIO_ERR_LOG("Register fail: listener is %{public}s", (listener == nullptr ? "null." : "already set."));
@@ -154,8 +152,8 @@ bool PlaybackCapturerManager::RegisterCapturerFilterListener(ICapturerFilterList
     return true;
 }
 
-int32_t PlaybackCapturerManager::SetPlaybackCapturerFilterInfo(uint32_t sessionId,
-    const AudioPlaybackCaptureConfig &config)
+int32_t PlaybackCapturerManager::SetPlaybackCapturerFilterInfo(
+    uint32_t sessionId, const AudioPlaybackCaptureConfig& config)
 {
     CHECK_AND_RETURN_RET_LOG(listener_ != nullptr, ERR_ILLEGAL_STATE, "listener is null!");
 
@@ -168,5 +166,5 @@ int32_t PlaybackCapturerManager::RemovePlaybackCapturerFilterInfo(uint32_t sessi
 
     return listener_->OnCapturerFilterRemove(sessionId);
 }
-} // namespace OHOS
 } // namespace AudioStandard
+} // namespace OHOS

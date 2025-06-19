@@ -64,7 +64,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t Configure(const float &volume, const bool &loop) = 0;
+    virtual int32_t Configure(const float& volume, const bool& loop) = 0;
 
     /**
      * @brief Start playing ringtone
@@ -94,7 +94,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t GetAudioRendererInfo(AudioStandard::AudioRendererInfo &rendererInfo) const = 0;
+    virtual int32_t GetAudioRendererInfo(AudioStandard::AudioRendererInfo& rendererInfo) const = 0;
 
     /**
      * @brief Returns the title of the uri set.
@@ -124,10 +124,9 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetRingtonePlayerInterruptCallback
-        (const std::shared_ptr<RingtonePlayerInterruptCallback> &interruptCallback) = 0;
+    virtual int32_t SetRingtonePlayerInterruptCallback(
+        const std::shared_ptr<RingtonePlayerInterruptCallback>& interruptCallback) = 0;
 };
-
 
 class RingtonePlayerInterruptCallback {
 public:
@@ -138,7 +137,7 @@ public:
      * @param interruptEvent Indicates the InterruptEvent information needed by client.
      * For details, refer InterruptEventInternal struct in audio_info.h
      */
-    virtual void OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) = 0;
+    virtual void OnInterrupt(const AudioStandard::InterruptEvent& interruptEvent) = 0;
 };
 } // namespace Media
 } // namespace OHOS

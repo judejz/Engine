@@ -23,7 +23,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-IpcStreamProxy::IpcStreamProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IpcStream>(impl)
+IpcStreamProxy::IpcStreamProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IpcStream>(impl)
 {
     AUDIO_INFO_LOG("IpcStreamProxy()");
 }
@@ -49,13 +49,15 @@ int32_t IpcStreamProxy::RegisterStreamListener(sptr<IRemoteObject> object)
     data.WriteRemoteObject(object);
 
     int ret = Remote()->SendRequest(IpcStreamMsg::ON_REGISTER_STREAM_LISTENER, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED, "RegisterStreamListener failed,"
-        "error: %{public}d", ret);
+    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED,
+        "RegisterStreamListener failed,"
+        "error: %{public}d",
+        ret);
 
     return reply.ReadInt32();
 }
 
-int32_t IpcStreamProxy::ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer)
+int32_t IpcStreamProxy::ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -85,7 +87,7 @@ int32_t IpcStreamProxy::UpdatePosition()
     return reply.ReadInt32();
 }
 
-int32_t IpcStreamProxy::GetAudioSessionID(uint32_t &sessionId)
+int32_t IpcStreamProxy::GetAudioSessionID(uint32_t& sessionId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -183,7 +185,7 @@ int32_t IpcStreamProxy::Drain(bool stopFlag)
     return reply.ReadInt32();
 }
 
-int32_t IpcStreamProxy::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config)
+int32_t IpcStreamProxy::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig& config)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -199,7 +201,7 @@ int32_t IpcStreamProxy::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureCo
     return reply.ReadInt32();
 }
 
-int32_t IpcStreamProxy::GetAudioTime(uint64_t &framePos, uint64_t &timestamp)
+int32_t IpcStreamProxy::GetAudioTime(uint64_t& framePos, uint64_t& timestamp)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -216,7 +218,7 @@ int32_t IpcStreamProxy::GetAudioTime(uint64_t &framePos, uint64_t &timestamp)
     return ret;
 }
 
-int32_t IpcStreamProxy::GetAudioPosition(uint64_t &framePos, uint64_t &timestamp)
+int32_t IpcStreamProxy::GetAudioPosition(uint64_t& framePos, uint64_t& timestamp)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -233,7 +235,7 @@ int32_t IpcStreamProxy::GetAudioPosition(uint64_t &framePos, uint64_t &timestamp
     return ret;
 }
 
-int32_t IpcStreamProxy::GetLatency(uint64_t &latency)
+int32_t IpcStreamProxy::GetLatency(uint64_t& latency)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -264,7 +266,7 @@ int32_t IpcStreamProxy::SetRate(int32_t rate)
     return reply.ReadInt32();
 }
 
-int32_t IpcStreamProxy::GetRate(int32_t &rate)
+int32_t IpcStreamProxy::GetRate(int32_t& rate)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -296,7 +298,7 @@ int32_t IpcStreamProxy::SetLowPowerVolume(float volume)
     return reply.ReadInt32();
 }
 
-int32_t IpcStreamProxy::GetLowPowerVolume(float &volume)
+int32_t IpcStreamProxy::GetLowPowerVolume(float& volume)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -323,13 +325,13 @@ int32_t IpcStreamProxy::SetAudioEffectMode(int32_t effectMode)
 
     data.WriteInt32(effectMode);
     int ret = Remote()->SendRequest(IpcStreamMsg::ON_SET_EFFECT_MODE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED, "SetAudioEffectMode failed, ipc error: %{public}d",
-        ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret == AUDIO_OK, ERR_OPERATION_FAILED, "SetAudioEffectMode failed, ipc error: %{public}d", ret);
 
     return reply.ReadInt32();
 }
 
-int32_t IpcStreamProxy::GetAudioEffectMode(int32_t &effectMode)
+int32_t IpcStreamProxy::GetAudioEffectMode(int32_t& effectMode)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -360,7 +362,7 @@ int32_t IpcStreamProxy::SetPrivacyType(int32_t privacyType)
     return reply.ReadInt32();
 }
 
-int32_t IpcStreamProxy::GetPrivacyType(int32_t &privacyType)
+int32_t IpcStreamProxy::GetPrivacyType(int32_t& privacyType)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -411,8 +413,8 @@ int32_t IpcStreamProxy::UnsetOffloadMode()
     return ret;
 }
 
-int32_t IpcStreamProxy::GetOffloadApproximatelyCacheTime(uint64_t &timestamp, uint64_t &paWriteIndex,
-    uint64_t &cacheTimeDsp, uint64_t &cacheTimePa)
+int32_t IpcStreamProxy::GetOffloadApproximatelyCacheTime(
+    uint64_t& timestamp, uint64_t& paWriteIndex, uint64_t& cacheTimeDsp, uint64_t& cacheTimePa)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -425,8 +427,7 @@ int32_t IpcStreamProxy::GetOffloadApproximatelyCacheTime(uint64_t &timestamp, ui
     data.WriteUint64(cacheTimeDsp);
     data.WriteUint64(cacheTimePa);
     int ret = Remote()->SendRequest(IpcStreamMsg::ON_GET_OFFLOAD_APPROXIMATELY_CACHE_TIME, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ret, "failed, ipc error: %{public}d",
-        ret);
+    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ret, "failed, ipc error: %{public}d", ret);
     ret = reply.ReadInt32();
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret, "failed, error: %{public}d", ret);
     timestamp = reply.ReadUint64();
@@ -512,7 +513,7 @@ int32_t IpcStreamProxy::SetClientVolume()
     return reply.ReadInt32();
 }
 
-int32_t IpcStreamProxy::RegisterThreadPriority(uint32_t tid, const std::string &bundleName)
+int32_t IpcStreamProxy::RegisterThreadPriority(uint32_t tid, const std::string& bundleName)
 {
     MessageParcel data;
     MessageParcel reply;

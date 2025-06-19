@@ -30,7 +30,7 @@ public:
     ~NetsysController() = default;
     void Init();
 
-    static NetsysController &GetInstance();
+    static NetsysController& GetInstance();
 
     /**
      * Disallow or allow a app to create AF_INET or AF_INET6 socket
@@ -67,11 +67,11 @@ public:
      */
     int32_t NetworkDestroy(int32_t netId);
 
-    int32_t CreateVnic(uint16_t mtu, const std::string &tunAddr, int32_t prefix, const std::set<int32_t> &uids);
+    int32_t CreateVnic(uint16_t mtu, const std::string& tunAddr, int32_t prefix, const std::set<int32_t>& uids);
     int32_t DestroyVnic();
 
-    int32_t NetworkAddUids(int32_t netId, const std::vector<int32_t> &beginUids, const std::vector<int32_t> &endUids);
-    int32_t NetworkDelUids(int32_t netId, const std::vector<int32_t> &beginUids, const std::vector<int32_t> &endUids);
+    int32_t NetworkAddUids(int32_t netId, const std::vector<int32_t>& beginUids, const std::vector<int32_t>& endUids);
+    int32_t NetworkDelUids(int32_t netId, const std::vector<int32_t>& beginUids, const std::vector<int32_t>& endUids);
 
     /**
      * Add network port device
@@ -81,7 +81,7 @@ public:
      * @param netBearerType Network bearer type
      * @return Return the return value of the netsys interface call
      */
-    int32_t NetworkAddInterface(int32_t netId, const std::string &iface, NetBearType netBearerType = BEARER_DEFAULT);
+    int32_t NetworkAddInterface(int32_t netId, const std::string& iface, NetBearType netBearerType = BEARER_DEFAULT);
 
     /**
      * Delete network port device
@@ -90,7 +90,7 @@ public:
      * @param iface Network port device name
      * @return Return the return value of the netsys interface call
      */
-    int32_t NetworkRemoveInterface(int32_t netId, const std::string &iface);
+    int32_t NetworkRemoveInterface(int32_t netId, const std::string& iface);
 
     /**
      * Add route
@@ -101,8 +101,8 @@ public:
      * @param nextHop Next hop address
      * @return Return the return value of the netsys interface call
      */
-    int32_t NetworkAddRoute(int32_t netId, const std::string &ifName, const std::string &destination,
-                            const std::string &nextHop);
+    int32_t NetworkAddRoute(
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop);
 
     /**
      * Remove route
@@ -113,8 +113,8 @@ public:
      * @param nextHop Next hop address
      * @return Return the return value of the netsys interface call
      */
-    int32_t NetworkRemoveRoute(int32_t netId, const std::string &ifName, const std::string &destination,
-                               const std::string &nextHop);
+    int32_t NetworkRemoveRoute(
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop);
 
     /**
      * @brief Get interface config
@@ -122,7 +122,7 @@ public:
      * @param iface Network port device name
      * @return Return the result of this action, ERR_NONE is success
      */
-    int32_t GetInterfaceConfig(OHOS::nmd::InterfaceConfigurationParcel &cfg);
+    int32_t GetInterfaceConfig(OHOS::nmd::InterfaceConfigurationParcel& cfg);
 
     /**
      * @brief Set interface config
@@ -130,7 +130,7 @@ public:
      * @param cfg Network port info
      * @return Return the result of this action, ERR_NONE is success
      */
-    int32_t SetInterfaceConfig(const OHOS::nmd::InterfaceConfigurationParcel &cfg);
+    int32_t SetInterfaceConfig(const OHOS::nmd::InterfaceConfigurationParcel& cfg);
 
     /**
      * Turn off the device
@@ -138,7 +138,7 @@ public:
      * @param iface Network port device name
      * @return Return the result of this action
      */
-    int32_t SetInterfaceDown(const std::string &iface);
+    int32_t SetInterfaceDown(const std::string& iface);
 
     /**
      * Turn on the device
@@ -146,14 +146,14 @@ public:
      * @param iface Network port device name
      * @return Return the result of this action
      */
-    int32_t SetInterfaceUp(const std::string &iface);
+    int32_t SetInterfaceUp(const std::string& iface);
 
     /**
      * Clear the network interface ip address
      *
      * @param ifName Network port device name
      */
-    void ClearInterfaceAddrs(const std::string &ifName);
+    void ClearInterfaceAddrs(const std::string& ifName);
 
     /**
      * Obtain mtu from the network interface device
@@ -161,7 +161,7 @@ public:
      * @param ifName Network port device name
      * @return Return the return value of the netsys interface call
      */
-    int32_t GetInterfaceMtu(const std::string &ifName);
+    int32_t GetInterfaceMtu(const std::string& ifName);
 
     /**
      * Set mtu to network interface device
@@ -170,7 +170,7 @@ public:
      * @param mtu
      * @return Return the return value of the netsys interface call
      */
-    int32_t SetInterfaceMtu(const std::string &ifName, int32_t mtu);
+    int32_t SetInterfaceMtu(const std::string& ifName, int32_t mtu);
 
     /**
      * @brief Set tcp buffer sizes
@@ -178,7 +178,7 @@ public:
      * @param tcpBufferSizes tcpBufferSizes
      * @return Return the return value of the netsys interface call
      */
-    int32_t SetTcpBufferSizes(const std::string &tcpBufferSizes);
+    int32_t SetTcpBufferSizes(const std::string& tcpBufferSizes);
 
     /**
      * Add ip address
@@ -188,7 +188,7 @@ public:
      * @param prefixLength  subnet mask
      * @return Return the return value of the netsys interface call
      */
-    int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength);
+    int32_t AddInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength);
 
     /**
      * Delete ip address
@@ -198,7 +198,7 @@ public:
      * @param prefixLength subnet mask
      * @return Return the return value of the netsys interface call
      */
-    int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength);
+    int32_t DelInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength);
 
     /**
      * Delete ip address
@@ -209,8 +209,8 @@ public:
      * @param netCapabilities Net capabilities in string format
      * @return Return the return value of the netsys interface call
      */
-    int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength,
-                                const std::string &netCapabilities);
+    int32_t DelInterfaceAddress(
+        const std::string& ifName, const std::string& ipAddr, int32_t prefixLength, const std::string& netCapabilities);
 
     /**
      * Set iface ip address
@@ -219,7 +219,7 @@ public:
      * @param ipAddress Ip address
      * @return Return the return value of the netsys interface call
      */
-    int32_t InterfaceSetIpAddress(const std::string &ifaceName, const std::string &ipAddress);
+    int32_t InterfaceSetIpAddress(const std::string& ifaceName, const std::string& ipAddress);
 
     /**
      * Set iface up
@@ -227,7 +227,7 @@ public:
      * @param ifaceName Network port device name
      * @return Return the return value of the netsys interface call
      */
-    int32_t InterfaceSetIffUp(const std::string &ifaceName);
+    int32_t InterfaceSetIffUp(const std::string& ifaceName);
 
     /**
      * Set dns
@@ -240,7 +240,7 @@ public:
      * @return Return the return value of the netsys interface call
      */
     int32_t SetResolverConfig(uint16_t netId, uint16_t baseTimeoutMsec, uint8_t retryCount,
-                              const std::vector<std::string> &servers, const std::vector<std::string> &domains);
+        const std::vector<std::string>& servers, const std::vector<std::string>& domains);
     /**
      * Get dns server param info
      *
@@ -251,8 +251,8 @@ public:
      * @param retryCount
      * @return Return the return value of the netsys interface call
      */
-    int32_t GetResolverConfig(uint16_t netId, std::vector<std::string> &servers, std::vector<std::string> &domains,
-                              uint16_t &baseTimeoutMsec, uint8_t &retryCount);
+    int32_t GetResolverConfig(uint16_t netId, std::vector<std::string>& servers, std::vector<std::string>& domains,
+        uint16_t& baseTimeoutMsec, uint8_t& retryCount);
 
     /**
      * Create dns cache before set dns
@@ -280,23 +280,23 @@ public:
      * @param res return addrinfo
      * @return Return the return value of the netsys interface call
      */
-    int32_t GetAddrInfo(const std::string &hostName, const std::string &serverName, const AddrInfo &hints,
-                        uint16_t netId, std::vector<AddrInfo> &res);
+    int32_t GetAddrInfo(const std::string& hostName, const std::string& serverName, const AddrInfo& hints,
+        uint16_t netId, std::vector<AddrInfo>& res);
 
     /**
      * free addrinfo
      *
      * @param aihead struct is addrinfo's variable
      */
-    void FreeAddrInfo(addrinfo *aihead);
+    void FreeAddrInfo(addrinfo* aihead);
 
     /**
      * Obtains the bytes of the sharing network.
      *
      * @return Success return 0.
      */
-    int32_t GetNetworkSharingTraffic(const std::string &downIface, const std::string &upIface,
-                                     nmd::NetworkSharingTraffic &traffic);
+    int32_t GetNetworkSharingTraffic(
+        const std::string& downIface, const std::string& upIface, nmd::NetworkSharingTraffic& traffic);
 
     /**
      * Obtains the bytes received over the cellular network.
@@ -349,7 +349,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of received bytes.
      */
-    int64_t GetUidOnIfaceRxBytes(uint32_t uid, const std::string &interfaceName);
+    int64_t GetUidOnIfaceRxBytes(uint32_t uid, const std::string& interfaceName);
 
     /**
      * Obtains the bytes sent through a specified UID on Iface.
@@ -358,7 +358,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of sent bytes.
      */
-    int64_t GetUidOnIfaceTxBytes(uint32_t uid, const std::string &interfaceName);
+    int64_t GetUidOnIfaceTxBytes(uint32_t uid, const std::string& interfaceName);
 
     /**
      * Obtains the bytes received through a specified NIC.
@@ -366,7 +366,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of received bytes.
      */
-    int64_t GetIfaceRxBytes(const std::string &interfaceName);
+    int64_t GetIfaceRxBytes(const std::string& interfaceName);
 
     /**
      * Obtains the bytes sent through a specified NIC.
@@ -374,7 +374,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of sent bytes.
      */
-    int64_t GetIfaceTxBytes(const std::string &interfaceName);
+    int64_t GetIfaceTxBytes(const std::string& interfaceName);
 
     /**
      * Obtains the NIC list.
@@ -396,7 +396,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of received packets.
      */
-    int64_t GetIfaceRxPackets(const std::string &interfaceName);
+    int64_t GetIfaceRxPackets(const std::string& interfaceName);
 
     /**
      * Obtains the packets sent through a specified NIC.
@@ -404,7 +404,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of sent packets.
      */
-    int64_t GetIfaceTxPackets(const std::string &interfaceName);
+    int64_t GetIfaceTxPackets(const std::string& interfaceName);
 
     /**
      *  set default network.
@@ -435,7 +435,7 @@ public:
      * @param requestor the requestor of forwarding
      * @return Return the return value of the netsys interface call.
      */
-    int32_t IpEnableForwarding(const std::string &requestor);
+    int32_t IpEnableForwarding(const std::string& requestor);
 
     /**
      * Disable ip forwarding.
@@ -443,7 +443,7 @@ public:
      * @param requestor the requestor of forwarding
      * @return Return the return value of the netsys interface call.
      */
-    int32_t IpDisableForwarding(const std::string &requestor);
+    int32_t IpDisableForwarding(const std::string& requestor);
 
     /**
      * Enable Nat.
@@ -452,7 +452,7 @@ public:
      * @param upstreamIface the name of upstream interface
      * @return Return the return value of the netsys interface call.
      */
-    int32_t EnableNat(const std::string &downstreamIface, const std::string &upstreamIface);
+    int32_t EnableNat(const std::string& downstreamIface, const std::string& upstreamIface);
     /**
      * Disable Nat.
      *
@@ -460,7 +460,7 @@ public:
      * @param upstreamIface the name of upstream interface
      * @return Return the return value of the netsys interface call.
      */
-    int32_t DisableNat(const std::string &downstreamIface, const std::string &upstreamIface);
+    int32_t DisableNat(const std::string& downstreamIface, const std::string& upstreamIface);
 
     /**
      * Add interface forward.
@@ -469,7 +469,7 @@ public:
      * @param toIface the name of outcoming interface
      * @return Return the return value of the netsys interface call.
      */
-    int32_t IpfwdAddInterfaceForward(const std::string &fromIface, const std::string &toIface);
+    int32_t IpfwdAddInterfaceForward(const std::string& fromIface, const std::string& toIface);
 
     /**
      * Remove interface forward.
@@ -478,7 +478,7 @@ public:
      * @param toIface the name of outcoming interface
      * @return Return the return value of the netsys interface call.
      */
-    int32_t IpfwdRemoveInterfaceForward(const std::string &fromIface, const std::string &toIface);
+    int32_t IpfwdRemoveInterfaceForward(const std::string& fromIface, const std::string& toIface);
 
     /**
      * Set tether dns.
@@ -509,7 +509,7 @@ public:
      * @param callback callback function class
      * @return Return the return value of the netsys interface call.
      */
-    int32_t RegisterNetsysNotifyCallback(const NetsysNotifyCallback &callback);
+    int32_t RegisterNetsysNotifyCallback(const NetsysNotifyCallback& callback);
 
     /**
      * Protect tradition network to connect VPN.
@@ -527,7 +527,7 @@ public:
      * @param ifaceFd interface file description at output parameter
      * @return Return the return value of the netsys interface call.
      */
-    int32_t EnableVirtualNetIfaceCard(int32_t socketFd, struct ifreq &ifRequest, int32_t &ifaceFd);
+    int32_t EnableVirtualNetIfaceCard(int32_t socketFd, struct ifreq& ifRequest, int32_t& ifaceFd);
 
     /**
      * Set ip address.
@@ -538,7 +538,7 @@ public:
      * @param ifRequest interface request
      * @return Return the return value of the netsys interface call.
      */
-    int32_t SetIpAddress(int32_t socketFd, const std::string &ipAddress, int32_t prefixLen, struct ifreq &ifRequest);
+    int32_t SetIpAddress(int32_t socketFd, const std::string& ipAddress, int32_t prefixLen, struct ifreq& ifRequest);
 
     /**
      * Set network blocking.
@@ -555,7 +555,7 @@ public:
      * @param bIpv6 network blocking
      * @return success or failed
      */
-    int32_t StartDhcpClient(const std::string &iface, bool bIpv6);
+    int32_t StartDhcpClient(const std::string& iface, bool bIpv6);
     /**
      * Stop Dhcp Client.
      *
@@ -563,7 +563,7 @@ public:
      * @param bIpv6 network blocking
      * @return success or failed
      */
-    int32_t StopDhcpClient(const std::string &iface, bool bIpv6);
+    int32_t StopDhcpClient(const std::string& iface, bool bIpv6);
     /**
      * Register Notify Callback
      *
@@ -579,7 +579,7 @@ public:
      * @param ipv4addr ipv4 addr
      * @return Return the return value of the netsys interface call.
      */
-    int32_t StartDhcpService(const std::string &iface, const std::string &ipv4addr);
+    int32_t StartDhcpService(const std::string& iface, const std::string& ipv4addr);
 
     /**
      * stop dhcpservice.
@@ -587,7 +587,7 @@ public:
      * @param iface interface name
      * @return Return the return value of the netsys interface call.
      */
-    int32_t StopDhcpService(const std::string &iface);
+    int32_t StopDhcpService(const std::string& iface);
 
     /**
      * Turn on data saving mode.
@@ -604,7 +604,7 @@ public:
      * @param bytes
      * @return success or failed
      */
-    int32_t BandwidthSetIfaceQuota(const std::string &ifName, int64_t bytes);
+    int32_t BandwidthSetIfaceQuota(const std::string& ifName, int64_t bytes);
 
     /**
      * Delete quota.
@@ -612,7 +612,7 @@ public:
      * @param iface interface name
      * @return success or failed
      */
-    int32_t BandwidthRemoveIfaceQuota(const std::string &ifName);
+    int32_t BandwidthRemoveIfaceQuota(const std::string& ifName);
 
     /**
      * Add DeniedList.
@@ -654,7 +654,7 @@ public:
      * @param uids
      * @return Return the return value of the netsys interface call.
      */
-    int32_t FirewallSetUidsAllowedListChain(uint32_t chain, const std::vector<uint32_t> &uids);
+    int32_t FirewallSetUidsAllowedListChain(uint32_t chain, const std::vector<uint32_t>& uids);
 
     /**
      * Set firewall rules.
@@ -664,7 +664,7 @@ public:
      * @param uids
      * @return Return the return value of the netsys interface call.
      */
-    int32_t FirewallSetUidsDeniedListChain(uint32_t chain, const std::vector<uint32_t> &uids);
+    int32_t FirewallSetUidsDeniedListChain(uint32_t chain, const std::vector<uint32_t>& uids);
 
     /**
      * Enable or disable the specified firewall chain.
@@ -683,7 +683,7 @@ public:
      * @param firewallRule firewall rule
      * @return success or failed
      */
-    int32_t FirewallSetUidRule(uint32_t chain, const std::vector<uint32_t> &uids, uint32_t firewallRule);
+    int32_t FirewallSetUidRule(uint32_t chain, const std::vector<uint32_t>& uids, uint32_t firewallRule);
 
     /**
      * Get total traffic
@@ -692,7 +692,7 @@ public:
      * @param type type
      * @return returns the total traffic of the specified type
      */
-    int32_t GetTotalStats(uint64_t &stats, uint32_t type);
+    int32_t GetTotalStats(uint64_t& stats, uint32_t type);
 
     /**
      * Get uid traffic
@@ -702,7 +702,7 @@ public:
      * @param uid uid
      * @return returns the traffic of the uid
      */
-    int32_t GetUidStats(uint64_t &stats, uint32_t type, uint32_t uid);
+    int32_t GetUidStats(uint64_t& stats, uint32_t type, uint32_t uid);
 
     /**
      * Get Iface traffic
@@ -712,14 +712,14 @@ public:
      * @param interfaceName interfaceName
      * @return returns the traffic of the Iface
      */
-    int32_t GetIfaceStats(uint64_t &stats, uint32_t type, const std::string &interfaceName);
+    int32_t GetIfaceStats(uint64_t& stats, uint32_t type, const std::string& interfaceName);
 
     /**
      * Get all Sim stats info
      * @param stats stats
      * @return returns the all info of the stats
      */
-    int32_t GetAllSimStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo> &stats);
+    int32_t GetAllSimStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo>& stats);
 
     /**
      * Delete the Sim Iface Stats with uid
@@ -735,7 +735,7 @@ public:
      * @param stats stats
      * @return returns the all info of the stats
      */
-    int32_t GetAllStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo> &stats);
+    int32_t GetAllStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo>& stats);
 
     /**
      * Delete the Iface Stats with uid
@@ -753,8 +753,8 @@ public:
      * @param ipType The type of iptables command, the default value is ipv4
      * @return Value the return value of the netsys interface call
      */
-    int32_t SetIptablesCommandForRes(const std::string &cmd, std::string &respond,
-                                     NetsysNative::IptablesType ipType = NetsysNative::IPTYPE_IPV4);
+    int32_t SetIptablesCommandForRes(
+        const std::string& cmd, std::string& respond, NetsysNative::IptablesType ipType = NetsysNative::IPTYPE_IPV4);
 
     /**
      * Check network connectivity by sending packets to a host and reporting its response.
@@ -763,8 +763,8 @@ public:
      * @param callback The respond of execute ping cmd.
      * @return Value the return value of the netsys interface call
      */
-    int32_t NetDiagPingHost(const OHOS::NetsysNative::NetDiagPingOption &pingOption,
-                            const sptr<OHOS::NetsysNative::INetDiagCallback> &callback);
+    int32_t NetDiagPingHost(const OHOS::NetsysNative::NetDiagPingOption& pingOption,
+        const sptr<OHOS::NetsysNative::INetDiagCallback>& callback);
 
     /**
      * Get networking route table
@@ -772,7 +772,7 @@ public:
      * @param routeTables Network route table list.
      * @return Value the return value of the netsys interface call
      */
-    int32_t NetDiagGetRouteTable(std::list<OHOS::NetsysNative::NetDiagRouteTable> &routeTables);
+    int32_t NetDiagGetRouteTable(std::list<OHOS::NetsysNative::NetDiagRouteTable>& routeTables);
 
     /**
      * Get networking sockets info.
@@ -781,8 +781,8 @@ public:
      * @param socketsInfo The result of network sockets info.
      * @return Value the return value of the netsys interface call
      */
-    int32_t NetDiagGetSocketsInfo(OHOS::NetsysNative::NetDiagProtocolType socketType,
-                                  OHOS::NetsysNative::NetDiagSocketsInfo &socketsInfo);
+    int32_t NetDiagGetSocketsInfo(
+        OHOS::NetsysNative::NetDiagProtocolType socketType, OHOS::NetsysNative::NetDiagSocketsInfo& socketsInfo);
 
     /**
      * Get network interface configuration.
@@ -792,8 +792,8 @@ public:
      *                  If the interface name is empty, default to getting all interface configuration information.
      * @return Value the return value of the netsys interface call
      */
-    int32_t NetDiagGetInterfaceConfig(std::list<OHOS::NetsysNative::NetDiagIfaceConfig> &configs,
-                                      const std::string &ifaceName);
+    int32_t NetDiagGetInterfaceConfig(
+        std::list<OHOS::NetsysNative::NetDiagIfaceConfig>& configs, const std::string& ifaceName);
 
     /**
      * Update network interface configuration.
@@ -803,8 +803,8 @@ public:
      * @param add Add or delete.
      * @return Value the return value of the netsys interface call
      */
-    int32_t NetDiagUpdateInterfaceConfig(const OHOS::NetsysNative::NetDiagIfaceConfig &config,
-                                         const std::string &ifaceName, bool add);
+    int32_t NetDiagUpdateInterfaceConfig(
+        const OHOS::NetsysNative::NetDiagIfaceConfig& config, const std::string& ifaceName, bool add);
 
     /**
      * Set network interface up/down state.
@@ -813,9 +813,9 @@ public:
      * @param up Up or down.
      * @return Value the return value of the netsys interface call
      */
-    int32_t NetDiagSetInterfaceActiveState(const std::string &ifaceName, bool up);
-    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName);
-    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName);
+    int32_t NetDiagSetInterfaceActiveState(const std::string& ifaceName, bool up);
+    int32_t AddStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName);
+    int32_t DelStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName);
 
     /**
      * Register Dns Result Callback Listener.
@@ -824,8 +824,8 @@ public:
      * @param timestep Time gap between two callbacks
      * @return Value the return value of the netsys interface call
      */
-    int32_t RegisterDnsResultCallback(const sptr<OHOS::NetManagerStandard::NetsysDnsReportCallback> &callback,
-        uint32_t timeStep);
+    int32_t RegisterDnsResultCallback(
+        const sptr<OHOS::NetManagerStandard::NetsysDnsReportCallback>& callback, uint32_t timeStep);
 
     /**
      * Unregister Dns Result Callback Listener.
@@ -833,7 +833,7 @@ public:
      * @param callback Callback function
      * @return Value the return value of the netsys interface call
      */
-    int32_t UnregisterDnsResultCallback(const sptr<OHOS::NetManagerStandard::NetsysDnsReportCallback> &callback);
+    int32_t UnregisterDnsResultCallback(const sptr<OHOS::NetManagerStandard::NetsysDnsReportCallback>& callback);
 
     /**
      * Register Dns Health Callback Listener.
@@ -841,7 +841,7 @@ public:
      * @param callback Callback function
      * @return Value the return value of the netsys interface call
      */
-    int32_t RegisterDnsHealthCallback(const sptr<OHOS::NetsysNative::INetDnsHealthCallback> &callback);
+    int32_t RegisterDnsHealthCallback(const sptr<OHOS::NetsysNative::INetDnsHealthCallback>& callback);
 
     /**
      * Unregister Dns Health Callback Listener.
@@ -849,7 +849,7 @@ public:
      * @param callback Callback function
      * @return Value the return value of the netsys interface call
      */
-    int32_t UnregisterDnsHealthCallback(const sptr<OHOS::NetsysNative::INetDnsHealthCallback> &callback);
+    int32_t UnregisterDnsHealthCallback(const sptr<OHOS::NetsysNative::INetDnsHealthCallback>& callback);
 
     /**
      * Get Cookie Stats
@@ -859,7 +859,7 @@ public:
      * @param cookie cookie
      * @return returns the stats of the cookie
      */
-    int32_t GetCookieStats(uint64_t &stats, uint32_t type, uint64_t cookie);
+    int32_t GetCookieStats(uint64_t& stats, uint32_t type, uint64_t cookie);
 
     int32_t GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn);
 
@@ -874,8 +874,8 @@ public:
      * @param isFinish transmit finish or not
      * @return 0 if success or -1 if an error occurred
      */
-    int32_t SetFirewallRules(NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>> &ruleList,
-                             bool isFinish);
+    int32_t SetFirewallRules(
+        NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>>& ruleList, bool isFinish);
 
     /**
      * Set firewall default action
@@ -908,7 +908,7 @@ public:
      * @param callback implement of INetFirewallCallback
      * @return 0 if success or -1 if an error occurred
      */
-    int32_t RegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback);
+    int32_t RegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback>& callback);
 
     /**
      * Unregister callback for recevie intercept event
@@ -916,12 +916,12 @@ public:
      * @param callback register callback for recevie intercept event
      * @return 0 if success or -1 if an error occurred
      */
-    int32_t UnRegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback);
+    int32_t UnRegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback>& callback);
 #endif
 
-    int32_t SetIpv6PrivacyExtensions(const std::string &interfaceName, const uint32_t on);
+    int32_t SetIpv6PrivacyExtensions(const std::string& interfaceName, const uint32_t on);
 
-    int32_t SetEnableIpv6(const std::string &interfaceName, const uint32_t on);
+    int32_t SetEnableIpv6(const std::string& interfaceName, const uint32_t on);
 
     /**
      * Set the policy to access the network of the specified application.
@@ -937,8 +937,8 @@ public:
     int32_t NotifyNetBearerTypeChange(std::set<NetBearType> bearerTypes);
     int32_t DeleteNetworkAccessPolicy(uint32_t uid);
 
-    int32_t StartClat(const std::string &interfaceName, int32_t netId, const std::string &nat64PrefixStr);
-    int32_t StopClat(const std::string &interfaceName);
+    int32_t StartClat(const std::string& interfaceName, int32_t netId, const std::string& nat64PrefixStr);
+    int32_t StopClat(const std::string& interfaceName);
 
     /**
      * Clear Firewall All Rules
@@ -952,7 +952,8 @@ public:
      * @param status true for allowed, false for disallowed
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status);
+    int32_t SetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status);
+
 private:
     NetsysController() = default;
 

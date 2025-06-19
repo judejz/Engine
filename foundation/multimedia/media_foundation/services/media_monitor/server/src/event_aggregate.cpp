@@ -25,7 +25,7 @@
 #include "iservice_registry.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION, "EventAggregate"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "EventAggregate" };
 }
 
 using OHOS::AudioStandard::AudioSystemManager;
@@ -39,7 +39,7 @@ static constexpr int32_t UNINITIALIZED = -1;
 
 static AppExecFwk::BundleInfo GetBundleInfoFromUid(int32_t appUid)
 {
-    std::string bundleName {""};
+    std::string bundleName { "" };
     AppExecFwk::BundleInfo bundleInfo;
     auto systemAbilityManager = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
     FALSE_RETURN_V_MSG_E(systemAbilityManager != nullptr, bundleInfo, "systemAbilityManager is nullptr");
@@ -52,20 +52,17 @@ static AppExecFwk::BundleInfo GetBundleInfoFromUid(int32_t appUid)
 
     bundleMgrProxy->GetNameForUid(appUid, bundleName);
 
-    bundleMgrProxy->GetBundleInfoV9(bundleName, AppExecFwk::BundleFlag::GET_BUNDLE_DEFAULT |
-        AppExecFwk::BundleFlag::GET_BUNDLE_WITH_ABILITIES |
-        AppExecFwk::BundleFlag::GET_BUNDLE_WITH_REQUESTED_PERMISSION |
-        AppExecFwk::BundleFlag::GET_BUNDLE_WITH_EXTENSION_INFO |
-        AppExecFwk::BundleFlag::GET_BUNDLE_WITH_HASH_VALUE,
-        bundleInfo,
-        AppExecFwk::Constants::ALL_USERID);
+    bundleMgrProxy->GetBundleInfoV9(bundleName,
+        AppExecFwk::BundleFlag::GET_BUNDLE_DEFAULT | AppExecFwk::BundleFlag::GET_BUNDLE_WITH_ABILITIES |
+            AppExecFwk::BundleFlag::GET_BUNDLE_WITH_REQUESTED_PERMISSION |
+            AppExecFwk::BundleFlag::GET_BUNDLE_WITH_EXTENSION_INFO | AppExecFwk::BundleFlag::GET_BUNDLE_WITH_HASH_VALUE,
+        bundleInfo, AppExecFwk::Constants::ALL_USERID);
 
     return bundleInfo;
 }
 
 EventAggregate::EventAggregate()
-    :audioMemo_(AudioMemo::GetAudioMemo()),
-    mediaMonitorPolicy_(MediaMonitorPolicy::GetMediaMonitorPolicy())
+    : audioMemo_(AudioMemo::GetAudioMemo()), mediaMonitorPolicy_(MediaMonitorPolicy::GetMediaMonitorPolicy())
 {
     MEDIA_LOG_D("EventAggregate Constructor");
 }
@@ -75,7 +72,7 @@ EventAggregate::~EventAggregate()
     MEDIA_LOG_D("EventAggregate Destructor");
 }
 
-void EventAggregate::WriteEvent(std::shared_ptr<EventBean> &bean)
+void EventAggregate::WriteEvent(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("WriteEvent enter");
     if (bean == nullptr) {
@@ -100,7 +97,7 @@ void EventAggregate::WriteEvent(std::shared_ptr<EventBean> &bean)
     }
 }
 
-void EventAggregate::UpdateAggregateEventList(std::shared_ptr<EventBean> &bean)
+void EventAggregate::UpdateAggregateEventList(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Update Aggregate Event List");
     EventId eventId = bean->GetEventId();
@@ -143,7 +140,7 @@ void EventAggregate::UpdateAggregateEventList(std::shared_ptr<EventBean> &bean)
     }
 }
 
-void EventAggregate::HandleDeviceChangeEvent(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleDeviceChangeEvent(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Begin handle device change event");
     HandleDeviceChangeForDeviceUsage(bean);
@@ -152,10 +149,10 @@ void EventAggregate::HandleDeviceChangeEvent(std::shared_ptr<EventBean> &bean)
     mediaMonitorPolicy_.WriteEvent(bean->GetEventId(), bean);
 }
 
-void EventAggregate::HandleDeviceChangeForDeviceUsage(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleDeviceChangeForDeviceUsage(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle device change for device event aggregate.");
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &deviceUsageBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& deviceUsageBean) {
         if (bean->GetIntValue("ISOUTPUT") == deviceUsageBean->GetIntValue("IS_PLAYBACK") &&
             bean->GetIntValue("STREAMID") == deviceUsageBean->GetIntValue("STREAMID")) {
             MEDIA_LOG_D("Find the existing device usage");
@@ -170,14 +167,14 @@ void EventAggregate::HandleDeviceChangeForDeviceUsage(std::shared_ptr<EventBean>
     }
 }
 
-void EventAggregate::HandleDeviceChangeForCaptureMuted(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleDeviceChangeForCaptureMuted(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle device change for capture muted event aggregate");
     if (bean->GetIntValue("ISOUTPUT")) {
         MEDIA_LOG_W("HandleDeviceChangeForCaptureMuted is playback");
         return;
     }
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &captureMutedBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& captureMutedBean) {
         if (bean->GetIntValue("STREAMID") == captureMutedBean->GetIntValue("STREAMID")) {
             MEDIA_LOG_D("Find the existing capture muted");
             return true;
@@ -190,14 +187,14 @@ void EventAggregate::HandleDeviceChangeForCaptureMuted(std::shared_ptr<EventBean
     }
 }
 
-void EventAggregate::HandleDeviceChangeForVolume(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleDeviceChangeForVolume(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle device change for volume event aggregate");
     if (!bean->GetIntValue("ISOUTPUT")) {
         MEDIA_LOG_D("HandleDeviceChangeForVolume is not playback");
         return;
     }
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &volumeBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& volumeBean) {
         if (bean->GetIntValue("STREAMID") == volumeBean->GetIntValue("STREAMID")) {
             MEDIA_LOG_D("Find the existing volume");
             return true;
@@ -210,8 +207,8 @@ void EventAggregate::HandleDeviceChangeForVolume(std::shared_ptr<EventBean> &bea
     }
 }
 
-void EventAggregate::HandleDeviceChangeForDuration(const DeviceChangeEvent &event,
-    std::shared_ptr<EventBean> &bean, std::shared_ptr<EventBean> &beanInVector)
+void EventAggregate::HandleDeviceChangeForDuration(
+    const DeviceChangeEvent& event, std::shared_ptr<EventBean>& bean, std::shared_ptr<EventBean>& beanInVector)
 {
     if (bean->GetIntValue("DEVICETYPE") != beanInVector->GetIntValue("DEVICE_TYPE")) {
         uint64_t duration = TimeUtils::GetCurSec() - beanInVector->GetUint64Value("START_TIME");
@@ -231,7 +228,7 @@ void EventAggregate::HandleDeviceChangeForDuration(const DeviceChangeEvent &even
     }
 }
 
-void EventAggregate::HandleStreamChangeEvent(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleStreamChangeEvent(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle stream change event");
     if (bean->GetIntValue("STATE") == AudioStandard::State::RUNNING) {
@@ -245,8 +242,8 @@ void EventAggregate::HandleStreamChangeEvent(std::shared_ptr<EventBean> &bean)
         AddToCaptureMuteUsage(bean, curruntTime);
         AddToVolumeVector(bean, curruntTime);
     } else if (bean->GetIntValue("STATE") == AudioStandard::State::STOPPED ||
-                bean->GetIntValue("STATE") == AudioStandard::State::PAUSED ||
-                bean->GetIntValue("STATE") == AudioStandard::State::RELEASED) {
+               bean->GetIntValue("STATE") == AudioStandard::State::PAUSED ||
+               bean->GetIntValue("STATE") == AudioStandard::State::RELEASED) {
         MEDIA_LOG_D("Stream State STOPPED/PAUSED/RELEASED");
         AppExecFwk::BundleInfo bundleInfo = GetBundleInfoFromUid(bean->GetIntValue("UID"));
         bean->Add("APP_NAME", bundleInfo.name);
@@ -259,10 +256,10 @@ void EventAggregate::HandleStreamChangeEvent(std::shared_ptr<EventBean> &bean)
     mediaMonitorPolicy_.WriteEvent(bean->GetEventId(), bean);
 }
 
-void EventAggregate::AddToDeviceUsage(std::shared_ptr<EventBean> &bean, uint64_t curruntTime)
+void EventAggregate::AddToDeviceUsage(std::shared_ptr<EventBean>& bean, uint64_t curruntTime)
 {
     MEDIA_LOG_D("Add to device usage from stream change event");
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& eventBean) {
         if (bean->GetIntValue("ISOUTPUT") == eventBean->GetIntValue("IS_PLAYBACK") &&
             bean->GetIntValue("STREAMID") == eventBean->GetIntValue("STREAMID") &&
             bean->GetIntValue("UID") == eventBean->GetIntValue("UID") &&
@@ -297,10 +294,10 @@ void EventAggregate::AddToDeviceUsage(std::shared_ptr<EventBean> &bean, uint64_t
     }
 }
 
-void EventAggregate::AddToStreamUsage(std::shared_ptr<EventBean> &bean, uint64_t curruntTime)
+void EventAggregate::AddToStreamUsage(std::shared_ptr<EventBean>& bean, uint64_t curruntTime)
 {
     MEDIA_LOG_D("Add to stream usage from stream change event");
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& eventBean) {
         if (bean->GetIntValue("STREAMID") == eventBean->GetIntValue("STREAMID") &&
             bean->GetIntValue("UID") == eventBean->GetIntValue("UID") &&
             bean->GetIntValue("PID") == eventBean->GetIntValue("PID") &&
@@ -335,10 +332,10 @@ void EventAggregate::AddToStreamUsage(std::shared_ptr<EventBean> &bean, uint64_t
     streamUsageVector_.push_back(streamUsageBean);
 }
 
-void EventAggregate::AddToStreamPropertyVector(std::shared_ptr<EventBean> &bean, uint64_t curruntTime)
+void EventAggregate::AddToStreamPropertyVector(std::shared_ptr<EventBean>& bean, uint64_t curruntTime)
 {
     MEDIA_LOG_D("Add to stream prorerty vector from stream change event");
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& eventBean) {
         if (bean->GetUint64Value("CHANNEL_LAYOUT") == eventBean->GetUint64Value("CHANNEL_LAYOUT") &&
             bean->GetIntValue("UID") == eventBean->GetIntValue("UID") &&
             bean->GetIntValue("ENCODING_TYPE") == eventBean->GetIntValue("ENCODING_TYPE") &&
@@ -366,7 +363,7 @@ void EventAggregate::AddToStreamPropertyVector(std::shared_ptr<EventBean> &bean,
     streamPropertyVector_.push_back(streamPropertyBean);
 }
 
-void EventAggregate::AddToCaptureMuteUsage(std::shared_ptr<EventBean> &bean, uint64_t curruntTime)
+void EventAggregate::AddToCaptureMuteUsage(std::shared_ptr<EventBean>& bean, uint64_t curruntTime)
 {
     MEDIA_LOG_D("Add to capture mute usage from stream change event");
     if (bean->GetIntValue("ISOUTPUT")) {
@@ -377,7 +374,7 @@ void EventAggregate::AddToCaptureMuteUsage(std::shared_ptr<EventBean> &bean, uin
         MEDIA_LOG_D("AddToCaptureMuteUsage is not muted");
         return;
     }
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& eventBean) {
         if (bean->GetIntValue("STREAMID") == eventBean->GetIntValue("STREAMID") &&
             bean->GetIntValue("STREAM_TYPE") == eventBean->GetIntValue("STREAM_TYPE") &&
             bean->GetIntValue("DEVICETYPE") == eventBean->GetIntValue("DEVICE_TYPE")) {
@@ -399,14 +396,14 @@ void EventAggregate::AddToCaptureMuteUsage(std::shared_ptr<EventBean> &bean, uin
     captureMutedVector_.push_back(captureMutedBean);
 }
 
-void EventAggregate::AddToVolumeVector(std::shared_ptr<EventBean> &bean, uint64_t curruntTime)
+void EventAggregate::AddToVolumeVector(std::shared_ptr<EventBean>& bean, uint64_t curruntTime)
 {
     MEDIA_LOG_D("Add to volume vector from stream change event");
     if (!bean->GetIntValue("ISOUTPUT")) {
         MEDIA_LOG_D("EventAggregate AddToVolumeVector is not playback");
         return;
     }
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &volumeBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& volumeBean) {
         if (bean->GetIntValue("STREAMID") == volumeBean->GetIntValue("STREAMID")) {
             MEDIA_LOG_D("Find the existing capture volume vector");
             return true;
@@ -427,10 +424,10 @@ void EventAggregate::AddToVolumeVector(std::shared_ptr<EventBean> &bean, uint64_
     volumeVector_.push_back(volumeBean);
 }
 
-void EventAggregate::HandleDeviceUsage(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleDeviceUsage(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle device usage");
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &deviceUsageBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& deviceUsageBean) {
         if (bean->GetIntValue("STREAMID") == deviceUsageBean->GetIntValue("STREAMID") &&
             bean->GetIntValue("UID") == deviceUsageBean->GetIntValue("UID") &&
             bean->GetIntValue("PID") == deviceUsageBean->GetIntValue("PID") &&
@@ -459,10 +456,10 @@ void EventAggregate::HandleDeviceUsage(std::shared_ptr<EventBean> &bean)
     }
 }
 
-void EventAggregate::HandleStreamUsage(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleStreamUsage(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle stream usage");
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &streamUsageBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& streamUsageBean) {
         if (bean->GetIntValue("STREAMID") == streamUsageBean->GetIntValue("STREAMID") &&
             bean->GetIntValue("UID") == streamUsageBean->GetIntValue("UID") &&
             bean->GetIntValue("PID") == streamUsageBean->GetIntValue("PID") &&
@@ -487,10 +484,10 @@ void EventAggregate::HandleStreamUsage(std::shared_ptr<EventBean> &bean)
     }
 }
 
-void EventAggregate::HandleStreamPropertyStats(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleStreamPropertyStats(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle stream property stats");
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &streamPropertyBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& streamPropertyBean) {
         if (bean->GetUint64Value("CHANNEL_LAYOUT") == streamPropertyBean->GetUint64Value("CHANNEL_LAYOUT") &&
             bean->GetIntValue("UID") == streamPropertyBean->GetIntValue("UID") &&
             bean->GetIntValue("ENCODING_TYPE") == streamPropertyBean->GetIntValue("ENCODING_TYPE") &&
@@ -513,14 +510,14 @@ void EventAggregate::HandleStreamPropertyStats(std::shared_ptr<EventBean> &bean)
     }
 }
 
-void EventAggregate::HandleCaptureMuted(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleCaptureMuted(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle capture muted");
     if (bean->GetIntValue("ISOUTPUT")) {
         MEDIA_LOG_D("HandleCaptureMuted is playback");
         return;
     }
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &captureMutedBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& captureMutedBean) {
         if (bean->GetIntValue("STREAMID") == captureMutedBean->GetIntValue("STREAMID") &&
             bean->GetIntValue("STREAM_TYPE") == captureMutedBean->GetIntValue("STREAM_TYPE") &&
             bean->GetIntValue("DEVICETYPE") == captureMutedBean->GetIntValue("DEVICE_TYPE")) {
@@ -541,12 +538,11 @@ void EventAggregate::HandleCaptureMuted(std::shared_ptr<EventBean> &bean)
     }
 }
 
-void EventAggregate::HandleStreamChangeForVolume(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleStreamChangeForVolume(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle stream Change for volume");
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &volumeBean) {
-        if (bean->GetIntValue("ISOUTPUT") &&
-            bean->GetIntValue("STREAMID") == volumeBean->GetIntValue("STREAMID") &&
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& volumeBean) {
+        if (bean->GetIntValue("ISOUTPUT") && bean->GetIntValue("STREAMID") == volumeBean->GetIntValue("STREAMID") &&
             bean->GetIntValue("STREAM_TYPE") == volumeBean->GetIntValue("STREAM_TYPE") &&
             bean->GetIntValue("DEVICETYPE") == volumeBean->GetIntValue("DEVICE_TYPE")) {
             MEDIA_LOG_D("Find the existing volume vector");
@@ -567,7 +563,7 @@ void EventAggregate::HandleStreamChangeForVolume(std::shared_ptr<EventBean> &bea
     }
 }
 
-void EventAggregate::HandleCaptureMutedStatusChange(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleCaptureMutedStatusChange(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle capture muted status change");
     if (!bean->GetIntValue("MUTED")) {
@@ -578,7 +574,7 @@ void EventAggregate::HandleCaptureMutedStatusChange(std::shared_ptr<EventBean> &
     }
 }
 
-void EventAggregate::HandleVolumeChange(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleVolumeChange(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle volume change");
     mediaMonitorPolicy_.WriteEvent(bean->GetEventId(), bean);
@@ -587,7 +583,7 @@ void EventAggregate::HandleVolumeChange(std::shared_ptr<EventBean> &bean)
         MEDIA_LOG_D("EventAggregate HandleVolumeChange is not playback");
         return;
     }
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &volumeBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& volumeBean) {
         if (bean->GetIntValue("STREAMID") == volumeBean->GetIntValue("STREAMID") &&
             bean->GetIntValue("SYSVOLUME") != volumeBean->GetIntValue("LEVEL")) {
             MEDIA_LOG_D("Find the existing volume vector");
@@ -612,7 +608,7 @@ void EventAggregate::HandleVolumeChange(std::shared_ptr<EventBean> &bean)
     systemVol_ = bean->GetIntValue("SYSVOLUME");
 }
 
-void EventAggregate::HandlePipeChange(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandlePipeChange(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle pipe change");
     AppExecFwk::BundleInfo bundleInfo = GetBundleInfoFromUid(bean->GetIntValue("CLIENT_UID"));
@@ -620,7 +616,7 @@ void EventAggregate::HandlePipeChange(std::shared_ptr<EventBean> &bean)
     mediaMonitorPolicy_.WriteEvent(bean->GetEventId(), bean);
 }
 
-void EventAggregate::HandleStreamExhaustedErrorEvent(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleStreamExhaustedErrorEvent(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle stream exhausted error event");
     AppExecFwk::BundleInfo bundleInfo = GetBundleInfoFromUid(bean->GetIntValue("CLIENT_UID"));
@@ -628,7 +624,7 @@ void EventAggregate::HandleStreamExhaustedErrorEvent(std::shared_ptr<EventBean> 
     mediaMonitorPolicy_.WhetherToHiSysEvent();
 }
 
-void EventAggregate::HandleStreamCreateErrorEvent(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleStreamCreateErrorEvent(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle stream create error event");
     AppExecFwk::BundleInfo bundleInfo = GetBundleInfoFromUid(bean->GetIntValue("CLIENT_UID"));
@@ -637,7 +633,7 @@ void EventAggregate::HandleStreamCreateErrorEvent(std::shared_ptr<EventBean> &be
     mediaMonitorPolicy_.WhetherToHiSysEvent();
 }
 
-void EventAggregate::HandleBackgroundSilentPlayback(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleBackgroundSilentPlayback(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle background silent playback");
     AppExecFwk::BundleInfo bundleInfo = GetBundleInfoFromUid(bean->GetIntValue("CLIENT_UID"));
@@ -649,7 +645,7 @@ void EventAggregate::HandleBackgroundSilentPlayback(std::shared_ptr<EventBean> &
     mediaMonitorPolicy_.WriteEvent(bean->GetEventId(), bean);
 }
 
-void EventAggregate::HandleUnderrunStatistic(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleUnderrunStatistic(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle underrun statistic");
     AppExecFwk::BundleInfo bundleInfo = GetBundleInfoFromUid(bean->GetIntValue("CLIENT_UID"));
@@ -658,7 +654,7 @@ void EventAggregate::HandleUnderrunStatistic(std::shared_ptr<EventBean> &bean)
     mediaMonitorPolicy_.WhetherToHiSysEvent();
 }
 
-void EventAggregate::HandleForceUseDevice(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleForceUseDevice(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle force use device");
     AppExecFwk::BundleInfo bundleInfo = GetBundleInfoFromUid(bean->GetIntValue("CLIENT_UID"));
@@ -667,7 +663,7 @@ void EventAggregate::HandleForceUseDevice(std::shared_ptr<EventBean> &bean)
     mediaMonitorPolicy_.WriteEvent(bean->GetEventId(), bean);
 }
 
-void EventAggregate::HandleFocusMigrate(std::shared_ptr<EventBean> &bean)
+void EventAggregate::HandleFocusMigrate(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Handle focus use migrate");
     AppExecFwk::BundleInfo bundleInfo = GetBundleInfoFromUid(bean->GetIntValue("CLIENT_UID"));
@@ -675,7 +671,7 @@ void EventAggregate::HandleFocusMigrate(std::shared_ptr<EventBean> &bean)
     mediaMonitorPolicy_.WriteEvent(bean->GetEventId(), bean);
 }
 
-void EventAggregate::WriteInfo(int32_t fd, std::string &dumpString)
+void EventAggregate::WriteInfo(int32_t fd, std::string& dumpString)
 {
     if (fd != -1) {
         mediaMonitorPolicy_.WriteInfo(fd, dumpString);

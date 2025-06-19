@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "cj_context.h"
 
 #include "context.h"
@@ -249,10 +249,11 @@ CJ_EXPORT napi_value FfiConvertBaseContext2Napi(napi_env env, int64_t id)
         return undefined;
     }
     auto workContext = new (std::nothrow) std::weak_ptr<Context>(cjContext->GetContext());
-    auto res = napi_wrap(env, result, workContext,
-        [](napi_env, void *data, void *) {
+    auto res = napi_wrap(
+        env, result, workContext,
+        [](napi_env, void* data, void*) {
             TAG_LOGD(AAFwkTag::APPKIT, "Finalizer for weak_ptr base context is called");
-            delete static_cast<std::weak_ptr<Context> *>(data);
+            delete static_cast<std::weak_ptr<Context>*>(data);
         },
         nullptr, nullptr);
     if (res != napi_ok && workContext != nullptr) {
@@ -295,5 +296,5 @@ CJ_EXPORT int64_t FfiCreateBaseContextFromNapi(napi_env env, napi_value baseCont
     return cjContext->GetID();
 }
 }
-}
-}
+} // namespace FfiContext
+} // namespace OHOS

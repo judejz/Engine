@@ -41,8 +41,8 @@ void JSLayoutManager::GetLineMetrics(const JSCallbackInfo& args)
     if (args.Length() < 1 || args[0]->IsUndefined() || args[0]->IsNull() || !args[0]->IsNumber()) {
         return;
     }
-    if (double lineIndex = 0.0; !JSContainerBase::ParseJsDouble(args[0], lineIndex)
-        || lineIndex != static_cast<double>(static_cast<int>(lineIndex))) {
+    if (double lineIndex = 0.0; !JSContainerBase::ParseJsDouble(args[0], lineIndex) ||
+                                lineIndex != static_cast<double>(static_cast<int>(lineIndex))) {
         return;
     }
     int32_t lineIndex = 0;
@@ -54,24 +54,21 @@ void JSLayoutManager::GetLineMetrics(const JSCallbackInfo& args)
 
     auto vm = args.GetVm();
     CHECK_NULL_VOID(vm);
-    const char* keysMetrics[] = { "startIndex", "endIndex", "ascent", "descent",
-        "height", "width", "left", "baseline", "lineNumber", "topHeight"};
+    const char* keysMetrics[] = { "startIndex", "endIndex", "ascent", "descent", "height", "width", "left", "baseline",
+        "lineNumber", "topHeight" };
 
     Local<JSValueRef> valuesOfMetrics[] = { panda::NumberRef::New(vm, static_cast<uint32_t>(lineMetrics.startIndex)),
         panda::NumberRef::New(vm, static_cast<uint32_t>(lineMetrics.endIndex)),
-        panda::NumberRef::New(vm, lineMetrics.ascender),
-        panda::NumberRef::New(vm, lineMetrics.descender),
-        panda::NumberRef::New(vm, lineMetrics.height),
-        panda::NumberRef::New(vm, lineMetrics.width),
-        panda::NumberRef::New(vm, lineMetrics.x),
-        panda::NumberRef::New(vm, lineMetrics.baseline),
+        panda::NumberRef::New(vm, lineMetrics.ascender), panda::NumberRef::New(vm, lineMetrics.descender),
+        panda::NumberRef::New(vm, lineMetrics.height), panda::NumberRef::New(vm, lineMetrics.width),
+        panda::NumberRef::New(vm, lineMetrics.x), panda::NumberRef::New(vm, lineMetrics.baseline),
         panda::NumberRef::New(vm, static_cast<uint32_t>(lineMetrics.lineNumber)),
-        panda::NumberRef::New(vm, lineMetrics.y)};
+        panda::NumberRef::New(vm, lineMetrics.y) };
 
-    auto lineMetricsObj = panda::ObjectRef::NewWithNamedProperties(
-        vm, ArraySize(keysMetrics), keysMetrics, valuesOfMetrics);
-    lineMetricsObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "runMetrics"),
-        CreateJSRunMetrics(lineMetrics.runMetrics, args));
+    auto lineMetricsObj =
+        panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keysMetrics), keysMetrics, valuesOfMetrics);
+    lineMetricsObj->Set(
+        vm, panda::StringRef::NewFromUtf8(vm, "runMetrics"), CreateJSRunMetrics(lineMetrics.runMetrics, args));
 
     args.SetReturnValue(JsiRef<JsiObject>(JsiObject(lineMetricsObj)));
 }
@@ -88,8 +85,8 @@ void JSLayoutManager::DidExceedMaxLines(const JSCallbackInfo& args)
     args.SetReturnValue(JsiRef<JsiObject>(JsiObject(exceedMaxLineObj)));
 }
 
-Local<panda::ObjectRef> JSLayoutManager::CreateJSRunMetrics(const std::map<size_t,
-    RunMetrics>& mapRunMetrics, const JSCallbackInfo& args)
+Local<panda::ObjectRef> JSLayoutManager::CreateJSRunMetrics(
+    const std::map<size_t, RunMetrics>& mapRunMetrics, const JSCallbackInfo& args)
 {
     Local<panda::ObjectRef> obj;
     auto vm = args.GetVm();
@@ -98,67 +95,59 @@ Local<panda::ObjectRef> JSLayoutManager::CreateJSRunMetrics(const std::map<size_
 
     for (const auto& [key, val] : mapRunMetrics) {
         auto runMetricsObj = panda::ObjectRef::New(vm);
-        runMetricsObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "textStyle"),
-            CreateJSTextStyleResult(val.textStyle, args));
-        runMetricsObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "fontMetrics"),
-            CreateJSFontMetrics(val.fontMetrics, args));
+        runMetricsObj->Set(
+            vm, panda::StringRef::NewFromUtf8(vm, "textStyle"), CreateJSTextStyleResult(val.textStyle, args));
+        runMetricsObj->Set(
+            vm, panda::StringRef::NewFromUtf8(vm, "fontMetrics"), CreateJSFontMetrics(val.fontMetrics, args));
         mapRunMetricsObj->Set(vm, panda::NumberRef::New(vm, static_cast<uint32_t>(key)), runMetricsObj);
     }
     return mapRunMetricsObj;
 }
 
-Local<panda::ObjectRef> JSLayoutManager::CreateJSFontMetrics(const FontMetrics& fontMetrics,
-    const JSCallbackInfo& args)
+Local<panda::ObjectRef> JSLayoutManager::CreateJSFontMetrics(const FontMetrics& fontMetrics, const JSCallbackInfo& args)
 {
     Local<panda::ObjectRef> obj;
     auto vm = args.GetVm();
     CHECK_NULL_RETURN(vm, obj);
 
-    const char* keysFontMetrics[] = { "flags", "top", "ascent", "descent",
-        "bottom", "leading", "avgCharWidth", "maxCharWidth", "xMin", "xMax", "xHeight", "capHeight",
-        "underlineThickness", "underlinePosition", "strikethroughThickness", "strikethroughPosition"};
+    const char* keysFontMetrics[] = { "flags", "top", "ascent", "descent", "bottom", "leading", "avgCharWidth",
+        "maxCharWidth", "xMin", "xMax", "xHeight", "capHeight", "underlineThickness", "underlinePosition",
+        "strikethroughThickness", "strikethroughPosition" };
 
     Local<JSValueRef> valuesOfFontMetrics[] = { panda::NumberRef::New(vm, fontMetrics.fFlags),
-        panda::NumberRef::New(vm, fontMetrics.fTop),
-        panda::NumberRef::New(vm, fontMetrics.fAscent),
-        panda::NumberRef::New(vm, fontMetrics.fDescent),
-        panda::NumberRef::New(vm, fontMetrics.fBottom),
-        panda::NumberRef::New(vm, fontMetrics.fLeading),
-        panda::NumberRef::New(vm, fontMetrics.fAvgCharWidth),
-        panda::NumberRef::New(vm, fontMetrics.fMaxCharWidth),
-        panda::NumberRef::New(vm, fontMetrics.fXMin),
-        panda::NumberRef::New(vm, fontMetrics.fXMax),
-        panda::NumberRef::New(vm, fontMetrics.fXHeight),
-        panda::NumberRef::New(vm, fontMetrics.fCapHeight),
-        panda::NumberRef::New(vm, fontMetrics.fUnderlineThickness),
+        panda::NumberRef::New(vm, fontMetrics.fTop), panda::NumberRef::New(vm, fontMetrics.fAscent),
+        panda::NumberRef::New(vm, fontMetrics.fDescent), panda::NumberRef::New(vm, fontMetrics.fBottom),
+        panda::NumberRef::New(vm, fontMetrics.fLeading), panda::NumberRef::New(vm, fontMetrics.fAvgCharWidth),
+        panda::NumberRef::New(vm, fontMetrics.fMaxCharWidth), panda::NumberRef::New(vm, fontMetrics.fXMin),
+        panda::NumberRef::New(vm, fontMetrics.fXMax), panda::NumberRef::New(vm, fontMetrics.fXHeight),
+        panda::NumberRef::New(vm, fontMetrics.fCapHeight), panda::NumberRef::New(vm, fontMetrics.fUnderlineThickness),
         panda::NumberRef::New(vm, fontMetrics.fUnderlinePosition),
         panda::NumberRef::New(vm, fontMetrics.fStrikeoutThickness),
         panda::NumberRef::New(vm, fontMetrics.fStrikeoutPosition) };
 
-    auto fontMetricsObj = panda::ObjectRef::NewWithNamedProperties(
-        vm, ArraySize(keysFontMetrics), keysFontMetrics, valuesOfFontMetrics);
+    auto fontMetricsObj =
+        panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keysFontMetrics), keysFontMetrics, valuesOfFontMetrics);
 
     return fontMetricsObj;
 }
 
-Local<panda::ObjectRef> JSLayoutManager::CreateJSTextStyleResult(const TextStyle& textStyle,
-    const JSCallbackInfo& args)
+Local<panda::ObjectRef> JSLayoutManager::CreateJSTextStyleResult(const TextStyle& textStyle, const JSCallbackInfo& args)
 {
     Local<panda::ObjectRef> obj;
     auto vm = args.GetVm();
     CHECK_NULL_RETURN(vm, obj);
 
     auto fontFamiliesArray = panda::ArrayRef::New(vm, textStyle.GetFontFamilies().size());
-    for (uint32_t i = 0; i<textStyle.GetFontFamilies().size(); i++) {
-        panda::ArrayRef::SetValueAt(vm, fontFamiliesArray, i, panda::StringRef::NewFromUtf8(
-            vm, textStyle.GetFontFamilies().at(i).c_str()));
+    for (uint32_t i = 0; i < textStyle.GetFontFamilies().size(); i++) {
+        panda::ArrayRef::SetValueAt(
+            vm, fontFamiliesArray, i, panda::StringRef::NewFromUtf8(vm, textStyle.GetFontFamilies().at(i).c_str()));
     }
 
     const char* keysTextStyle[] = { "decoration", "color", "fontWeight", "fontStyle", "baseline", "fontSize",
-        "letterSpacing", "wordSpacing", "heightScale", "halfLeading", "heightOnly", "ellipsisMode", "locale"};
+        "letterSpacing", "wordSpacing", "heightScale", "halfLeading", "heightOnly", "ellipsisMode", "locale" };
 
     Local<JSValueRef> valuesOfFontMetrics[] = { panda::NumberRef::New(
-        vm, static_cast<int32_t>(textStyle.GetTextDecoration())),
+                                                    vm, static_cast<int32_t>(textStyle.GetTextDecoration())),
         panda::NumberRef::New(vm, textStyle.GetTextColor().GetValue()),
         panda::NumberRef::New(vm, static_cast<int32_t>(textStyle.GetFontWeight())),
         panda::NumberRef::New(vm, static_cast<int32_t>(textStyle.GetFontStyle())),
@@ -166,15 +155,14 @@ Local<panda::ObjectRef> JSLayoutManager::CreateJSTextStyleResult(const TextStyle
         panda::NumberRef::New(vm, textStyle.GetFontSize().Value()),
         panda::NumberRef::New(vm, textStyle.GetLetterSpacing().Value()),
         panda::NumberRef::New(vm, textStyle.GetWordSpacing().Value()),
-        panda::NumberRef::New(vm, textStyle.GetHeightScale()),
-        panda::NumberRef::New(vm, textStyle.GetHalfLeading()),
+        panda::NumberRef::New(vm, textStyle.GetHeightScale()), panda::NumberRef::New(vm, textStyle.GetHalfLeading()),
         panda::NumberRef::New(vm, textStyle.GetHeightOnly()),
         panda::StringRef::NewFromUtf8(vm, StringUtils::Str16ToStr8(textStyle.GetEllipsis()).c_str()),
         panda::NumberRef::New(vm, static_cast<int32_t>(textStyle.GetEllipsisMode())),
         panda::StringRef::NewFromUtf8(vm, textStyle.GetLocale().c_str()) };
 
-    auto textStyleObj = panda::ObjectRef::NewWithNamedProperties(
-        vm, ArraySize(keysTextStyle), keysTextStyle, valuesOfFontMetrics);
+    auto textStyleObj =
+        panda::ObjectRef::NewWithNamedProperties(vm, ArraySize(keysTextStyle), keysTextStyle, valuesOfFontMetrics);
     textStyleObj->Set(vm, panda::StringRef::NewFromUtf8(vm, "fontFamilies"), fontFamiliesArray);
     return textStyleObj;
 }
@@ -192,7 +180,7 @@ void JSLayoutManager::GetGlyphPositionAtCoordinate(const JSCallbackInfo& args)
     JSContainerBase::ParseJsInt32(args[0], coordinateX);
     JSContainerBase::ParseJsInt32(args[1], coordinateY);
     auto value = layoutInfoInterface->GetGlyphPositionAtCoordinate(coordinateX, coordinateY);
-    
+
     auto vm = args.GetVm();
     CHECK_NULL_VOID(vm);
     auto positionObj = panda::NumberRef::New(vm, static_cast<int32_t>(value.position_));

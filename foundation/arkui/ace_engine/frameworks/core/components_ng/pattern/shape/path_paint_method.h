@@ -32,8 +32,7 @@ class ACE_EXPORT PathPaintMethod : public ShapePaintMethod {
 public:
     PathPaintMethod() = default;
     PathPaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
+        const RefPtr<ShapePaintProperty>& shapePaintProperty, const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
         : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
     {}
     ~PathPaintMethod() override = default;
@@ -64,11 +63,11 @@ public:
             return nullptr;
         }
         return [shapePaintProperty, paintWrapper](RSCanvas& canvas) {
-                    PathPainter::DrawPath(canvas, *shapePaintProperty);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+            PathPainter::DrawPath(canvas, *shapePaintProperty);
+            if (paintWrapper) {
+                paintWrapper->FlushOverlayModifier();
+            }
+        };
     }
 
     ACE_DISALLOW_COPY_AND_MOVE(PathPaintMethod);

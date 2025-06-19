@@ -32,7 +32,7 @@ std::mutex RuntimeConfig::multiUserMutex_;
 std::shared_ptr<IProcessCommunicator> RuntimeConfig::processCommunicator_ = nullptr;
 
 // Used to set the process userid and appId
-DBStatus RuntimeConfig::SetProcessLabel(const std::string &appId, const std::string &userId)
+DBStatus RuntimeConfig::SetProcessLabel(const std::string& appId, const std::string& userId)
 {
     if (appId.size() > DBConstant::MAX_APP_ID_LENGTH || appId.empty() ||
         userId.size() > DBConstant::MAX_USER_ID_LENGTH || userId.empty()) {
@@ -49,7 +49,7 @@ DBStatus RuntimeConfig::SetProcessLabel(const std::string &appId, const std::str
 }
 
 // Set process communicator.
-DBStatus RuntimeConfig::SetProcessCommunicator(const std::shared_ptr<IProcessCommunicator> &inCommunicator)
+DBStatus RuntimeConfig::SetProcessCommunicator(const std::shared_ptr<IProcessCommunicator>& inCommunicator)
 {
     std::lock_guard<std::mutex> lock(communicatorMutex_);
     if (processCommunicator_ != nullptr) {
@@ -63,7 +63,7 @@ DBStatus RuntimeConfig::SetProcessCommunicator(const std::shared_ptr<IProcessCom
         return DB_ERROR;
     }
 
-    auto *adapter = new (std::nothrow) NetworkAdapter(processLabel, inCommunicator);
+    auto* adapter = new (std::nothrow) NetworkAdapter(processLabel, inCommunicator);
     if (adapter == nullptr) {
         LOGE("New NetworkAdapter failed!");
         return DB_ERROR;
@@ -78,27 +78,27 @@ DBStatus RuntimeConfig::SetProcessCommunicator(const std::shared_ptr<IProcessCom
     return OK;
 }
 
-DBStatus RuntimeConfig::SetPermissionCheckCallback(const PermissionCheckCallbackV2 &callback)
+DBStatus RuntimeConfig::SetPermissionCheckCallback(const PermissionCheckCallbackV2& callback)
 {
     return TransferDBErrno(RuntimeContext::GetInstance()->SetPermissionCheckCallback(callback));
 }
 
-DBStatus RuntimeConfig::SetPermissionCheckCallback(const PermissionCheckCallbackV3 &callback)
+DBStatus RuntimeConfig::SetPermissionCheckCallback(const PermissionCheckCallbackV3& callback)
 {
     return TransferDBErrno(RuntimeContext::GetInstance()->SetPermissionCheckCallback(callback));
 }
 
-DBStatus RuntimeConfig::SetProcessSystemAPIAdapter(const std::shared_ptr<IProcessSystemApiAdapter> &adapter)
+DBStatus RuntimeConfig::SetProcessSystemAPIAdapter(const std::shared_ptr<IProcessSystemApiAdapter>& adapter)
 {
     return TransferDBErrno(RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(adapter));
 }
 
-void RuntimeConfig::Dump(int fd, const std::vector<std::u16string> &args)
+void RuntimeConfig::Dump(int fd, const std::vector<std::u16string>& args)
 {
     DBDfxAdapter::Dump(fd, args);
 }
 
-DBStatus RuntimeConfig::SetSyncActivationCheckCallback(const SyncActivationCheckCallback &callback)
+DBStatus RuntimeConfig::SetSyncActivationCheckCallback(const SyncActivationCheckCallback& callback)
 {
     std::lock_guard<std::mutex> lock(multiUserMutex_);
     return TransferDBErrno(RuntimeContext::GetInstance()->SetSyncActivationCheckCallback(callback));
@@ -115,33 +115,33 @@ bool RuntimeConfig::IsProcessSystemApiAdapterValid()
     return RuntimeContext::GetInstance()->IsProcessSystemApiAdapterValid();
 }
 
-DBStatus RuntimeConfig::SetSyncActivationCheckCallback(const SyncActivationCheckCallbackV2 &callback)
+DBStatus RuntimeConfig::SetSyncActivationCheckCallback(const SyncActivationCheckCallbackV2& callback)
 {
     std::lock_guard<std::mutex> lock(multiUserMutex_);
     return TransferDBErrno(RuntimeContext::GetInstance()->SetSyncActivationCheckCallback(callback));
 }
 
-DBStatus RuntimeConfig::SetPermissionConditionCallback(const PermissionConditionCallback &callback)
+DBStatus RuntimeConfig::SetPermissionConditionCallback(const PermissionConditionCallback& callback)
 {
     return TransferDBErrno(RuntimeContext::GetInstance()->SetPermissionConditionCallback(callback));
 }
 
-void RuntimeConfig::SetDBInfoHandle(const std::shared_ptr<DBInfoHandle> &handle)
+void RuntimeConfig::SetDBInfoHandle(const std::shared_ptr<DBInfoHandle>& handle)
 {
     RuntimeContext::GetInstance()->SetDBInfoHandle(handle);
 }
 
-void RuntimeConfig::NotifyDBInfos(const DeviceInfos &devInfos, const std::vector<DBInfo> &dbInfos)
+void RuntimeConfig::NotifyDBInfos(const DeviceInfos& devInfos, const std::vector<DBInfo>& dbInfos)
 {
     RuntimeContext::GetInstance()->NotifyDBInfos(devInfos, dbInfos);
 }
 
-void RuntimeConfig::SetTranslateToDeviceIdCallback(const DistributedDB::TranslateToDeviceIdCallback &callback)
+void RuntimeConfig::SetTranslateToDeviceIdCallback(const DistributedDB::TranslateToDeviceIdCallback& callback)
 {
     RuntimeContext::GetInstance()->SetTranslateToDeviceIdCallback(callback);
 }
 
-void RuntimeConfig::SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback &callback, DBType type)
+void RuntimeConfig::SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback& callback, DBType type)
 {
     DBTypeInner innerType = DBTypeInner::DB_INVALID;
     if (type == DBType::DB_KV) {
@@ -152,8 +152,8 @@ void RuntimeConfig::SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback
     RuntimeContext::GetInstance()->SetAutoLaunchRequestCallback(callback, innerType);
 }
 
-std::string RuntimeConfig::GetStoreIdentifier(const std::string &userId, const std::string &appId,
-    const std::string &storeId, bool syncDualTupleMode)
+std::string RuntimeConfig::GetStoreIdentifier(
+    const std::string& userId, const std::string& appId, const std::string& storeId, bool syncDualTupleMode)
 {
     if (!ParamCheckUtils::CheckStoreParameter(storeId, appId, userId, syncDualTupleMode)) {
         return "";
@@ -164,8 +164,8 @@ std::string RuntimeConfig::GetStoreIdentifier(const std::string &userId, const s
     return DBCommon::TransferHashString(userId + "-" + appId + "-" + storeId);
 }
 
-void RuntimeConfig::ReleaseAutoLaunch(const std::string &userId, const std::string &appId, const std::string &storeId,
-    DBType type)
+void RuntimeConfig::ReleaseAutoLaunch(
+    const std::string& userId, const std::string& appId, const std::string& storeId, DBType type)
 {
     DBProperties properties;
     properties.SetIdentifier(userId, appId, storeId);
@@ -174,12 +174,12 @@ void RuntimeConfig::ReleaseAutoLaunch(const std::string &userId, const std::stri
     RuntimeContext::GetInstance()->CloseAutoLaunchConnection(innerType, properties);
 }
 
-void RuntimeConfig::SetThreadPool(const std::shared_ptr<IThreadPool> &threadPool)
+void RuntimeConfig::SetThreadPool(const std::shared_ptr<IThreadPool>& threadPool)
 {
     RuntimeContext::GetInstance()->SetThreadPool(threadPool);
 }
 
-void RuntimeConfig::SetCloudTranslate(const std::shared_ptr<ICloudDataTranslate> &dataTranslate)
+void RuntimeConfig::SetCloudTranslate(const std::shared_ptr<ICloudDataTranslate>& dataTranslate)
 {
     RuntimeContext::GetInstance()->SetCloudTranslate(dataTranslate);
 }

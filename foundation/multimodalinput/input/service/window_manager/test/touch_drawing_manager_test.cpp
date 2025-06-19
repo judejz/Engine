@@ -42,7 +42,7 @@ public:
         // 创建displayInfo_
         DisplayInfo info;
         info.id = 1;
-        info.x =1;
+        info.x = 1;
         info.y = 1;
         info.width = 1;
         info.height = 1;
@@ -219,11 +219,11 @@ HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_UpdateDisplayInfo_001,
     displayInfo.dpi = 160;
     manager.UpdateDisplayInfo(displayInfo);
     EXPECT_EQ(manager.bubble_.innerCircleRadius,
-    displayInfo.dpi * INDEPENDENT_INNER_PIXELS / DENSITY_BASELINE / CALCULATE_MIDDLE);
+        displayInfo.dpi * INDEPENDENT_INNER_PIXELS / DENSITY_BASELINE / CALCULATE_MIDDLE);
     EXPECT_EQ(manager.bubble_.outerCircleRadius,
-    displayInfo.dpi * INDEPENDENT_OUTER_PIXELS / DENSITY_BASELINE / CALCULATE_MIDDLE);
+        displayInfo.dpi * INDEPENDENT_OUTER_PIXELS / DENSITY_BASELINE / CALCULATE_MIDDLE);
     EXPECT_EQ(manager.bubble_.outerCircleWidth,
-    static_cast<float>(displayInfo.dpi * INDEPENDENT_WIDTH_PIXELS) / DENSITY_BASELINE);
+        static_cast<float>(displayInfo.dpi * INDEPENDENT_WIDTH_PIXELS) / DENSITY_BASELINE);
     EXPECT_NO_FATAL_FAILURE(manager.UpdateDisplayInfo(displayInfo));
 }
 

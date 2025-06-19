@@ -32,13 +32,13 @@ namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
 namespace {
-constexpr const char *BIO_FILE_FLAG = "r";
-constexpr const char *FILE_OPEN_FLAG = "rb";
-constexpr const char *CERT_VERSION_FLAG = "V";
+constexpr const char* BIO_FILE_FLAG = "r";
+constexpr const char* FILE_OPEN_FLAG = "rb";
+constexpr const char* CERT_VERSION_FLAG = "V";
 constexpr int FILE_READ_CERT_LEN = 4096;
 } // namespace
 
-TLSCertificate::TLSCertificate(const std::string &data, EncodingFormat format, CertType certType)
+TLSCertificate::TLSCertificate(const std::string& data, EncodingFormat format, CertType certType)
 {
     rawData_.encodingFormat = PEM;
     if (data.empty()) {
@@ -61,7 +61,7 @@ TLSCertificate::TLSCertificate(const std::string &data, EncodingFormat format, C
     }
 }
 
-TLSCertificate::TLSCertificate(const std::string &data, CertType certType)
+TLSCertificate::TLSCertificate(const std::string& data, CertType certType)
 {
     rawData_.encodingFormat = PEM;
     if (data.empty()) {
@@ -73,12 +73,12 @@ TLSCertificate::TLSCertificate(const std::string &data, CertType certType)
     }
 }
 
-TLSCertificate::TLSCertificate(const TLSCertificate &other)
+TLSCertificate::TLSCertificate(const TLSCertificate& other)
 {
     *this = other;
 }
 
-TLSCertificate &TLSCertificate::operator=(const TLSCertificate &other)
+TLSCertificate& TLSCertificate::operator=(const TLSCertificate& other)
 {
     if (other.x509_ != nullptr) {
         x509_ = X509_new();
@@ -94,18 +94,18 @@ TLSCertificate &TLSCertificate::operator=(const TLSCertificate &other)
     return *this;
 }
 
-bool TLSCertificate::CertificateFromData(const std::string &data, CertType certType)
+bool TLSCertificate::CertificateFromData(const std::string& data, CertType certType)
 {
     if (data.empty()) {
         NETSTACK_LOGE("The parameter data is empty");
         return false;
     }
-    BIO *bio = BIO_new_mem_buf(data.c_str(), -1);
+    BIO* bio = BIO_new_mem_buf(data.c_str(), -1);
     if (!bio) {
         NETSTACK_LOGE("create BIO mem buf failed!");
         return false;
     }
-    X509 *x509 = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr);
+    X509* x509 = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr);
     BIO_free(bio);
 
     if (!x509) {
@@ -123,14 +123,14 @@ bool TLSCertificate::CertificateFromData(const std::string &data, CertType certT
     return true;
 }
 
-bool TLSCertificate::CertificateFromPem(const std::string &data, CertType certType)
+bool TLSCertificate::CertificateFromPem(const std::string& data, CertType certType)
 {
-    BIO *bio = BIO_new_file((data.c_str()), BIO_FILE_FLAG);
+    BIO* bio = BIO_new_file((data.c_str()), BIO_FILE_FLAG);
     if (!bio) {
         NETSTACK_LOGE("bio new file fail errno");
         return false;
     }
-    X509 *x509 = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr);
+    X509* x509 = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr);
     BIO_free(bio);
 
     if (!x509) {
@@ -148,7 +148,7 @@ bool TLSCertificate::CertificateFromPem(const std::string &data, CertType certTy
     return true;
 }
 
-bool TLSCertificate::CertificateFromDer(const std::string &data, CertType certType)
+bool TLSCertificate::CertificateFromDer(const std::string& data, CertType certType)
 {
     if (data.empty()) {
         NETSTACK_LOGE("The certificate file to be converted is empty");
@@ -160,7 +160,7 @@ bool TLSCertificate::CertificateFromDer(const std::string &data, CertType certTy
         return false;
     }
 
-    FILE *fp = fopen(realPath.c_str(), FILE_OPEN_FLAG);
+    FILE* fp = fopen(realPath.c_str(), FILE_OPEN_FLAG);
     if (!fp) {
         NETSTACK_LOGE("Couldn't open file for reading, error string %{public}s", strerror(errno));
         return false;
@@ -172,8 +172,8 @@ bool TLSCertificate::CertificateFromDer(const std::string &data, CertType certTy
         NETSTACK_LOGE("Insufficient size bytes were read");
         return false;
     }
-    const auto *cert_data = reinterpret_cast<const unsigned char *>(cert);
-    X509 *x509 = d2i_X509(nullptr, &cert_data, static_cast<long>(certLen));
+    const auto* cert_data = reinterpret_cast<const unsigned char*>(cert);
+    X509* x509 = d2i_X509(nullptr, &cert_data, static_cast<long>(certLen));
     if (!x509) {
         NETSTACK_LOGE("x509 is null");
         return false;
@@ -188,7 +188,7 @@ bool TLSCertificate::CertificateFromDer(const std::string &data, CertType certTy
     return true;
 }
 
-bool TLSCertificate::AnalysisCertificate(CertType certType, X509 *x509)
+bool TLSCertificate::AnalysisCertificate(CertType certType, X509* x509)
 {
     if (!x509) {
         NETSTACK_LOGE("x509 is null");
@@ -229,13 +229,13 @@ bool TLSCertificate::AnalysisCertificate(CertType certType, X509 *x509)
     return true;
 }
 
-bool TLSCertificate::CaCertToString(X509 *x509)
+bool TLSCertificate::CaCertToString(X509* x509)
 {
     if (!x509) {
         NETSTACK_LOGE("x509 is null");
         return false;
     }
-    BIO *bio = BIO_new(BIO_s_mem());
+    BIO* bio = BIO_new(BIO_s_mem());
     X509_print(bio, x509);
     char data[FILE_READ_CERT_LEN] = {};
     if (!BIO_read(bio, data, FILE_READ_CERT_LEN)) {
@@ -248,13 +248,13 @@ bool TLSCertificate::CaCertToString(X509 *x509)
     return true;
 }
 
-bool TLSCertificate::LocalCertToString(X509 *x509)
+bool TLSCertificate::LocalCertToString(X509* x509)
 {
     if (!x509) {
         NETSTACK_LOGE("x509 is null");
         return false;
     }
-    BIO *bio = BIO_new(BIO_s_mem());
+    BIO* bio = BIO_new(BIO_s_mem());
     if (!bio) {
         NETSTACK_LOGE("bio is null");
         return false;
@@ -271,7 +271,7 @@ bool TLSCertificate::LocalCertToString(X509 *x509)
     return true;
 }
 
-bool TLSCertificate::SetX509Version(X509 *x509)
+bool TLSCertificate::SetX509Version(X509* x509)
 {
     if (!x509) {
         NETSTACK_LOGE("x509 is null");
@@ -283,13 +283,13 @@ bool TLSCertificate::SetX509Version(X509 *x509)
     return true;
 }
 
-bool TLSCertificate::SetSerialNumber(X509 *x509)
+bool TLSCertificate::SetSerialNumber(X509* x509)
 {
     if (!x509) {
         NETSTACK_LOGE("x509 is null");
         return false;
     }
-    ASN1_INTEGER *serial = X509_get_serialNumber(x509);
+    ASN1_INTEGER* serial = X509_get_serialNumber(x509);
     if (!serial) {
         NETSTACK_LOGE("Failed to get serial number");
         return false;
@@ -298,7 +298,7 @@ bool TLSCertificate::SetSerialNumber(X509 *x509)
         NETSTACK_LOGE("Serial length error");
         return false;
     }
-    BIGNUM *bn = ASN1_INTEGER_to_BN(serial, nullptr);
+    BIGNUM* bn = ASN1_INTEGER_to_BN(serial, nullptr);
     if (!bn) {
         NETSTACK_LOGE("Unable to convert ASN1INTEGER to BN");
         return false;
@@ -308,24 +308,24 @@ bool TLSCertificate::SetSerialNumber(X509 *x509)
     return true;
 }
 
-bool TLSCertificate::SetNotValidTime(X509 *x509)
+bool TLSCertificate::SetNotValidTime(X509* x509)
 {
     if (!x509) {
         NETSTACK_LOGE("x509 is null");
         return false;
     }
-    ASN1_TIME *before = X509_get_notBefore(x509);
+    ASN1_TIME* before = X509_get_notBefore(x509);
     if (!before) {
         NETSTACK_LOGE("before is null");
         return false;
     }
-    tm tmBefore = {0};
+    tm tmBefore = { 0 };
     if (!ASN1_TIME_to_tm(before, &tmBefore)) {
         NETSTACK_LOGE("ASN1_TIME_to_tm before is false");
         return false;
     }
 
-    ASN1_TIME *after = X509_get_notAfter(x509);
+    ASN1_TIME* after = X509_get_notAfter(x509);
     if (!after) {
         NETSTACK_LOGE("after is null");
         return false;
@@ -338,14 +338,14 @@ bool TLSCertificate::SetNotValidTime(X509 *x509)
     return true;
 }
 
-bool TLSCertificate::SetSignatureAlgorithm(X509 *x509)
+bool TLSCertificate::SetSignatureAlgorithm(X509* x509)
 {
     if (!x509) {
         NETSTACK_LOGE("x509 is null");
         return false;
     }
     int signNid = X509_get_signature_nid(x509);
-    const char *sign = OBJ_nid2sn(signNid);
+    const char* sign = OBJ_nid2sn(signNid);
     if (!sign) {
         NETSTACK_LOGE("OBJ_nid2sn is null");
         return false;
@@ -354,7 +354,7 @@ bool TLSCertificate::SetSignatureAlgorithm(X509 *x509)
     return true;
 }
 
-bool TLSCertificate::SetLocalCertRawData(X509 *x509)
+bool TLSCertificate::SetLocalCertRawData(X509* x509)
 {
     if (!x509) {
         NETSTACK_LOGE("x509 is null");
@@ -365,7 +365,7 @@ bool TLSCertificate::SetLocalCertRawData(X509 *x509)
         NETSTACK_LOGE("Failed to convert x509 to der format, length is %{public}d", length);
         return false;
     }
-    unsigned char *der = nullptr;
+    unsigned char* der = nullptr;
     (void)i2d_X509(x509, &der);
     SecureData data(der, length);
     rawData_.data = data;
@@ -388,7 +388,7 @@ Handle TLSCertificate::handle() const
     return Handle(x509_);
 }
 
-const X509CertRawData &TLSCertificate::GetLocalCertRawData() const
+const X509CertRawData& TLSCertificate::GetLocalCertRawData() const
 {
     return rawData_;
 }

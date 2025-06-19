@@ -123,18 +123,17 @@ void TimePickerDisplay24TestNg::TearDownTestSuite()
 void TimePickerDisplay24TestNg::SetUp()
 {
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    EXPECT_CALL(*themeManager, GetTheme(_))
-        .WillRepeatedly([](ThemeType type) -> RefPtr<Theme> {
-            if (type == IconTheme::TypeId()) {
-                return AceType::MakeRefPtr<IconTheme>();
-            } else if (type == DialogTheme::TypeId()) {
-                return AceType::MakeRefPtr<DialogTheme>();
-            } else if (type == PickerTheme::TypeId()) {
-                return MockThemeDefault::GetPickerTheme();
-            } else {
-                return nullptr;
-            }
-        });
+    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly([](ThemeType type) -> RefPtr<Theme> {
+        if (type == IconTheme::TypeId()) {
+            return AceType::MakeRefPtr<IconTheme>();
+        } else if (type == DialogTheme::TypeId()) {
+            return AceType::MakeRefPtr<DialogTheme>();
+        } else if (type == PickerTheme::TypeId()) {
+            return MockThemeDefault::GetPickerTheme();
+        } else {
+            return nullptr;
+        }
+    });
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 }
 
@@ -216,10 +215,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg001, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -272,10 +270,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg002, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -328,10 +325,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg003, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -384,10 +380,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg004, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -440,10 +435,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg005, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -496,10 +490,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg006, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -552,10 +545,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg007, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -608,10 +600,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg008, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -664,10 +655,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg009, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -720,10 +710,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg010, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -776,10 +765,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg011, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -832,10 +820,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg012, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -888,10 +875,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg013, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -944,10 +930,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg014, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1000,10 +985,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg015, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1056,10 +1040,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg016, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1112,10 +1095,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg017, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1168,10 +1150,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg018, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1224,10 +1205,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg019, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE1));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE1));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1280,10 +1260,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg020, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1336,10 +1315,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg021, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1392,10 +1370,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg022, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1448,10 +1425,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg023, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE1) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE1) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1504,10 +1480,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg024, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1560,10 +1535,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg025, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1616,10 +1590,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg026, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1672,10 +1645,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg027, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE2));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE2));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1728,10 +1700,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg028, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE3));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE3));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1784,10 +1755,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg029, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE3));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE3));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1840,10 +1810,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg030, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE3));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE3));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1896,10 +1865,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg031, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE3));
+    EXPECT_EQ(accessibilityProperty->GetText(), ZERO + std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE2) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE3));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -1952,10 +1920,9 @@ HWTEST_F(TimePickerDisplay24TestNg, TimePickerTextDisplayHour24TestNg032, TestSi
     auto accessibilityProperty = frameNode->GetAccessibilityProperty<TimePickerRowAccessibilityProperty>();
     ASSERT_NE(accessibilityProperty, nullptr);
 
-    EXPECT_EQ(accessibilityProperty->GetText(),
-        std::to_string(CURRENT_INDEX_VALUE2) + COLON +
-        ZERO + std::to_string(CURRENT_INDEX_VALUE3) + COLON +
-        std::to_string(CURRENT_INDEX_VALUE3));
+    EXPECT_EQ(accessibilityProperty->GetText(), std::to_string(CURRENT_INDEX_VALUE2) + COLON + ZERO +
+                                                    std::to_string(CURRENT_INDEX_VALUE3) + COLON +
+                                                    std::to_string(CURRENT_INDEX_VALUE3));
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 } // namespace OHOS::Ace::NG

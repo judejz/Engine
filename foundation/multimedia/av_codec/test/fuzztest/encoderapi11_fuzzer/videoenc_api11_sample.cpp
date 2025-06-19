@@ -33,8 +33,7 @@ constexpr uint32_t DOUBLE = 2;
 sptr<Surface> cs = nullptr;
 sptr<Surface> ps = nullptr;
 
-
-void clearIntqueue(std::queue<uint32_t> &q)
+void clearIntqueue(std::queue<uint32_t>& q)
 {
     std::queue<uint32_t> empty;
     swap(empty, q);
@@ -50,31 +49,31 @@ VEncAPI11FuzzSample::~VEncAPI11FuzzSample()
     Release();
 }
 
-static void VencError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void VencError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     cout << "Error errorCode=" << errorCode << endl;
 }
 
-static void VencFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void VencFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     cout << "Format Changed" << endl;
 }
 
-static void onEncInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void onEncInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    VEncSignal *signal = static_cast<VEncSignal *>(userData);
+    VEncSignal* signal = static_cast<VEncSignal*>(userData);
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inIdxQueue_.push(index);
     signal->inBufferQueue_.push(buffer);
     signal->inCond_.notify_all();
 }
 
-static void onEncOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void onEncOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
     OH_VideoEncoder_FreeOutputBuffer(codec, index);
 }
 
-static void onEncInputParam(OH_AVCodec *codec, uint32_t index, OH_AVFormat *parameter, void *userData)
+static void onEncInputParam(OH_AVCodec* codec, uint32_t index, OH_AVFormat* parameter, void* userData)
 {
     OH_AVFormat_SetIntValue(parameter, OH_MD_KEY_BITRATE, DEFAULT_BITRATE);
     OH_VideoEncoder_PushInputParameter(codec, index);
@@ -92,7 +91,7 @@ int64_t VEncAPI11FuzzSample::GetSystemTimeUs()
 
 int32_t VEncAPI11FuzzSample::ConfigureVideoEncoderFuzz(int32_t data)
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (format == nullptr) {
         cout << "Fatal: Failed to create format" << endl;
         return AV_ERR_UNKNOWN;
@@ -121,7 +120,7 @@ int32_t VEncAPI11FuzzSample::ConfigureVideoEncoderFuzz(int32_t data)
 
 int32_t VEncAPI11FuzzSample::ConfigureVideoEncoder()
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (format == nullptr) {
         return AV_ERR_UNKNOWN;
     }
@@ -148,7 +147,7 @@ int32_t VEncAPI11FuzzSample::SetVideoEncoderCallback()
         return AV_ERR_UNKNOWN;
     }
     if (surfInput) {
-        int32_t ret = OH_VideoEncoder_RegisterParameterCallback(venc_, onEncInputParam, static_cast<void *>(this));
+        int32_t ret = OH_VideoEncoder_RegisterParameterCallback(venc_, onEncInputParam, static_cast<void*>(this));
         if (ret != AV_ERR_OK) {
             return ret;
         }
@@ -157,7 +156,7 @@ int32_t VEncAPI11FuzzSample::SetVideoEncoderCallback()
     cb_.onStreamChanged = VencFormatChanged;
     cb_.onNeedInputBuffer = onEncInputBufferAvailable;
     cb_.onNewOutputBuffer = onEncOutputBufferAvailable;
-    return OH_VideoEncoder_RegisterCallback(venc_, cb_, static_cast<void *>(signal_));
+    return OH_VideoEncoder_RegisterCallback(venc_, cb_, static_cast<void*>(signal_));
 }
 
 void VEncAPI11FuzzSample::StopInloop()
@@ -230,7 +229,7 @@ int32_t VEncAPI11FuzzSample::OpenFile()
 
 void VEncAPI11FuzzSample::GetStride()
 {
-    OH_AVFormat *format = OH_VideoEncoder_GetInputDescription(venc_);
+    OH_AVFormat* format = OH_VideoEncoder_GetInputDescription(venc_);
     int32_t inputStride = 0;
     OH_AVFormat_GetIntValue(format, "stride", &inputStride);
     stride_ = inputStride;
@@ -283,11 +282,11 @@ void VEncAPI11FuzzSample::WaitForEOS()
     inputLoop_ = nullptr;
 }
 
-int32_t VEncAPI11FuzzSample::PushData(OH_AVBuffer *buffer, uint32_t index, int32_t &result)
+int32_t VEncAPI11FuzzSample::PushData(OH_AVBuffer* buffer, uint32_t index, int32_t& result)
 {
     int32_t res = -2;
     OH_AVCodecBufferAttr attr;
-    uint8_t *fileBuffer = OH_AVBuffer_GetAddr(buffer);
+    uint8_t* fileBuffer = OH_AVBuffer_GetAddr(buffer);
     if (fileBuffer == nullptr) {
         cout << "Fatal: no memory" << endl;
         return -1;
@@ -313,12 +312,12 @@ int32_t VEncAPI11FuzzSample::PushData(OH_AVBuffer *buffer, uint32_t index, int32
     return res;
 }
 
-uint32_t VEncAPI11FuzzSample::ReadOneFrameYUV420SP(uint8_t *dst)
+uint32_t VEncAPI11FuzzSample::ReadOneFrameYUV420SP(uint8_t* dst)
 {
-    uint8_t *start = dst;
+    uint8_t* start = dst;
     // copy Y
     for (uint32_t i = 0; i < defaultWidth; i++) {
-        inFile_->read(reinterpret_cast<char *>(dst), defaultWidth);
+        inFile_->read(reinterpret_cast<char*>(dst), defaultWidth);
         if (!ReturnZeroIfEOS(defaultWidth)) {
             return 0;
         }
@@ -326,7 +325,7 @@ uint32_t VEncAPI11FuzzSample::ReadOneFrameYUV420SP(uint8_t *dst)
     }
     // copy UV
     for (uint32_t i = 0; i < defaultWidth / DOUBLE; i++) {
-        inFile_->read(reinterpret_cast<char *>(dst), defaultWidth);
+        inFile_->read(reinterpret_cast<char*>(dst), defaultWidth);
         if (!ReturnZeroIfEOS(defaultWidth)) {
             return 0;
         }
@@ -344,10 +343,10 @@ uint32_t VEncAPI11FuzzSample::ReturnZeroIfEOS(uint32_t expectedSize)
     return 1;
 }
 
-uint32_t VEncAPI11FuzzSample::FlushSurf(OHNativeWindowBuffer *ohNativeWindowBuffer, OH_NativeBuffer *nativeBuffer)
+uint32_t VEncAPI11FuzzSample::FlushSurf(OHNativeWindowBuffer* ohNativeWindowBuffer, OH_NativeBuffer* nativeBuffer)
 {
     struct Region region;
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0;
     rect->y = 0;
     rect->w = defaultWidth;
@@ -369,7 +368,7 @@ uint32_t VEncAPI11FuzzSample::FlushSurf(OHNativeWindowBuffer *ohNativeWindowBuff
 void VEncAPI11FuzzSample::InputFuncSurface()
 {
     while (isRunning_.load()) {
-        OHNativeWindowBuffer *ohNativeWindowBuffer;
+        OHNativeWindowBuffer* ohNativeWindowBuffer;
         int fenceFd = -1;
         if (nativeWindow == nullptr) {
             cout << "nativeWindow == nullptr" << endl;
@@ -385,8 +384,8 @@ void VEncAPI11FuzzSample::InputFuncSurface()
         if (fenceFd > 0) {
             close(fenceFd);
         }
-        OH_NativeBuffer *nativeBuffer = OH_NativeBufferFromNativeWindowBuffer(ohNativeWindowBuffer);
-        void *virAddr = nullptr;
+        OH_NativeBuffer* nativeBuffer = OH_NativeBufferFromNativeWindowBuffer(ohNativeWindowBuffer);
+        void* virAddr = nullptr;
         err = OH_NativeBuffer_Map(nativeBuffer, &virAddr);
         if (err != 0) {
             cout << "OH_NativeBuffer_Map failed, GSError=" << err << endl;
@@ -409,7 +408,7 @@ void VEncAPI11FuzzSample::InputFuncSurface()
     }
 }
 
-void VEncAPI11FuzzSample::SetEOS(uint32_t index, OH_AVBuffer *buffer)
+void VEncAPI11FuzzSample::SetEOS(uint32_t index, OH_AVBuffer* buffer)
 {
     OH_AVCodecBufferAttr attr;
     attr.pts = 0;
@@ -443,7 +442,7 @@ void VEncAPI11FuzzSample::InputFunc()
 
         lock.unlock();
         OH_AVCodecBufferAttr attr;
-        uint8_t *fileBuffer = OH_AVBuffer_GetAddr(buffer);
+        uint8_t* fileBuffer = OH_AVBuffer_GetAddr(buffer);
         if (fileBuffer == nullptr) {
             break;
         }
@@ -523,7 +522,7 @@ int32_t VEncAPI11FuzzSample::Start()
 int32_t VEncAPI11FuzzSample::SetParameter(int32_t data)
 {
     if (venc_) {
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         if (format == nullptr) {
             return AV_ERR_UNKNOWN;
         }

@@ -29,30 +29,31 @@ class ProcessReleaseCallback {
 public:
     virtual ~ProcessReleaseCallback() = default;
 
-    virtual int32_t OnProcessRelease(IAudioProcessStream *process) = 0;
+    virtual int32_t OnProcessRelease(IAudioProcessStream* process) = 0;
 };
 class AudioProcessInServer;
 class ProcessDeathRecipient : public IRemoteObject::DeathRecipient {
 public:
-    ProcessDeathRecipient(AudioProcessInServer *processInServer, ProcessReleaseCallback *processHolder);
+    ProcessDeathRecipient(AudioProcessInServer* processInServer, ProcessReleaseCallback* processHolder);
     virtual ~ProcessDeathRecipient() = default;
     // overridde for DeathRecipient
-    void OnRemoteDied(const wptr<IRemoteObject> &remote) override;
+    void OnRemoteDied(const wptr<IRemoteObject>& remote) override;
+
 private:
-    ProcessReleaseCallback *processHolder_ = nullptr;
-    AudioProcessInServer *processInServer_ = nullptr;
+    ProcessReleaseCallback* processHolder_ = nullptr;
+    AudioProcessInServer* processInServer_ = nullptr;
 };
 
 class AudioProcessInServer : public AudioProcessStub, public IAudioProcessStream {
 public:
-    static sptr<AudioProcessInServer> Create(const AudioProcessConfig &processConfig,
-        ProcessReleaseCallback *releaseCallback);
+    static sptr<AudioProcessInServer> Create(
+        const AudioProcessConfig& processConfig, ProcessReleaseCallback* releaseCallback);
     virtual ~AudioProcessInServer();
 
     // override for AudioProcess
-    int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer) override;
+    int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer) override;
 
-    int32_t GetSessionId(uint32_t &sessionId) override;
+    int32_t GetSessionId(uint32_t& sessionId) override;
 
     int32_t Start() override;
 
@@ -73,11 +74,11 @@ public:
     AudioStreamInfo GetStreamInfo() override;
     AudioStreamType GetAudioStreamType() override;
 
-    int Dump(int fd, const std::vector<std::u16string> &args) override;
-    void Dump(std::string &dumpString);
+    int Dump(int fd, const std::vector<std::u16string>& args) override;
+    void Dump(std::string& dumpString);
 
-    int32_t ConfigProcessBuffer(uint32_t &totalSizeInframe, uint32_t &spanSizeInframe,
-        DeviceStreamInfo &serverStreamInfo, const std::shared_ptr<OHAudioBuffer> &endpoint = nullptr);
+    int32_t ConfigProcessBuffer(uint32_t& totalSizeInframe, uint32_t& spanSizeInframe,
+        DeviceStreamInfo& serverStreamInfo, const std::shared_ptr<OHAudioBuffer>& endpoint = nullptr);
 
     int32_t AddProcessStatusListener(std::shared_ptr<IProcessStatusListener> listener);
     int32_t RemoveProcessStatusListener(std::shared_ptr<IProcessStatusListener> listener);
@@ -87,24 +88,25 @@ public:
     bool GetInnerCapState() override;
 
     AppInfo GetAppInfo() override final;
-    BufferDesc &GetConvertedBuffer() override;
-    int32_t RegisterThreadPriority(uint32_t tid, const std::string &bundleName) override;
+    BufferDesc& GetConvertedBuffer() override;
+    int32_t RegisterThreadPriority(uint32_t tid, const std::string& bundleName) override;
+
 public:
     const AudioProcessConfig processConfig_;
 
 private:
-    AudioProcessInServer(const AudioProcessConfig &processConfig, ProcessReleaseCallback *releaseCallback);
+    AudioProcessInServer(const AudioProcessConfig& processConfig, ProcessReleaseCallback* releaseCallback);
     int32_t InitBufferStatus();
 
 private:
     bool isInnerCapped_ = false;
-    ProcessReleaseCallback *releaseCallback_ = nullptr;
+    ProcessReleaseCallback* releaseCallback_ = nullptr;
 
     bool needCheckBackground_ = false;
 
     uint32_t sessionId_ = 0;
     bool isInited_ = false;
-    std::atomic<StreamStatus> *streamStatus_ = nullptr;
+    std::atomic<StreamStatus>* streamStatus_ = nullptr;
     std::mutex statusLock_;
 
     uint32_t clientTid_ = 0;

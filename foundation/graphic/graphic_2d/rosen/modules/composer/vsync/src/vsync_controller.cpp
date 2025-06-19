@@ -19,15 +19,11 @@
 
 namespace OHOS {
 namespace Rosen {
-VSyncController::VSyncController(const sptr<VSyncGenerator> &geng, int64_t offset)
-    : generator_(geng), callbackMutex_(), callback_(nullptr),
-    offsetMutex_(), phaseOffset_(offset), enabled_(false)
-{
-}
+VSyncController::VSyncController(const sptr<VSyncGenerator>& geng, int64_t offset)
+    : generator_(geng), callbackMutex_(), callback_(nullptr), offsetMutex_(), phaseOffset_(offset), enabled_(false)
+{}
 
-VSyncController::~VSyncController()
-{
-}
+VSyncController::~VSyncController() {}
 
 VsyncError VSyncController::SetEnable(bool enable, bool& isGeneratorEnable)
 {
@@ -62,7 +58,7 @@ VsyncError VSyncController::SetEnable(bool enable, bool& isGeneratorEnable)
     return ret;
 }
 
-VsyncError VSyncController::SetCallback(Callback *cb)
+VsyncError VSyncController::SetCallback(Callback* cb)
 {
     if (cb == nullptr) {
         return VSYNC_ERROR_NULLPTR;
@@ -90,7 +86,7 @@ VsyncError VSyncController::SetPhaseOffset(int64_t offset)
 
 void VSyncController::OnVSyncEvent(int64_t now, int64_t period, uint32_t refreshRate, VSyncMode vsyncMode)
 {
-    Callback *cb = nullptr;
+    Callback* cb = nullptr;
     {
         std::lock_guard<std::mutex> locker(callbackMutex_);
         cb = callback_;
@@ -107,9 +103,9 @@ void VSyncController::OnPhaseOffsetChanged(int64_t phaseOffset)
 }
 
 /* std::pair<id, refresh rate> */
-void VSyncController::OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>> &refreshRates)
+void VSyncController::OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>>& refreshRates)
 {
-    Callback *cb = nullptr;
+    Callback* cb = nullptr;
     {
         std::lock_guard<std::mutex> locker(callbackMutex_);
         cb = callback_;
@@ -118,5 +114,5 @@ void VSyncController::OnConnsRefreshRateChanged(const std::vector<std::pair<uint
         cb->OnConnsRefreshRateChanged(refreshRates);
     }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

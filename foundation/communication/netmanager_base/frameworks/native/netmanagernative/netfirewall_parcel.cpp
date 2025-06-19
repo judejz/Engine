@@ -19,11 +19,10 @@
 #include "net_mgr_log_wrapper.h"
 #include "refbase.h"
 
-
 namespace OHOS {
 namespace NetManagerStandard {
 // Firewall IP parameters
-bool NetFirewallIpParam::Marshalling(Parcel &parcel) const
+bool NetFirewallIpParam::Marshalling(Parcel& parcel) const
 {
     parcel.WriteUint8(family);
     if (!parcel.WriteUint8(type)) {
@@ -46,7 +45,7 @@ bool NetFirewallIpParam::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<NetFirewallIpParam> NetFirewallIpParam::Unmarshalling(Parcel &parcel)
+sptr<NetFirewallIpParam> NetFirewallIpParam::Unmarshalling(Parcel& parcel)
 {
     sptr<NetFirewallIpParam> ptr = new (std::nothrow) NetFirewallIpParam();
     if (ptr == nullptr) {
@@ -75,7 +74,7 @@ sptr<NetFirewallIpParam> NetFirewallIpParam::Unmarshalling(Parcel &parcel)
     return ptr;
 }
 
-std::vector<std::string> NetFirewallUtils::split(const std::string &text, char delim)
+std::vector<std::string> NetFirewallUtils::split(const std::string& text, char delim)
 {
     std::vector<std::string> tokens;
     std::stringstream ss(text);
@@ -88,7 +87,7 @@ std::vector<std::string> NetFirewallUtils::split(const std::string &text, char d
     return tokens;
 }
 
-std::string NetFirewallUtils::erase(const std::string &src, const std::string &sub)
+std::string NetFirewallUtils::erase(const std::string& src, const std::string& sub)
 {
     size_t index = src.find(sub);
     if (index == std::string::npos) {
@@ -123,7 +122,7 @@ std::string NetFirewallIpParam::GetEndIp() const
 }
 
 // Firewall port parameters
-bool NetFirewallPortParam::Marshalling(Parcel &parcel) const
+bool NetFirewallPortParam::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint16(startPort)) {
         return false;
@@ -134,7 +133,7 @@ bool NetFirewallPortParam::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<NetFirewallPortParam> NetFirewallPortParam::Unmarshalling(Parcel &parcel)
+sptr<NetFirewallPortParam> NetFirewallPortParam::Unmarshalling(Parcel& parcel)
 {
     sptr<NetFirewallPortParam> ptr = new (std::nothrow) NetFirewallPortParam();
     if (ptr == nullptr) {
@@ -151,7 +150,7 @@ sptr<NetFirewallPortParam> NetFirewallPortParam::Unmarshalling(Parcel &parcel)
 }
 
 // Firewall domain name parameters
-bool NetFirewallDomainParam::Marshalling(Parcel &parcel) const
+bool NetFirewallDomainParam::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteBool(isWildcard)) {
         return false;
@@ -162,7 +161,7 @@ bool NetFirewallDomainParam::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<NetFirewallDomainParam> NetFirewallDomainParam::Unmarshalling(Parcel &parcel)
+sptr<NetFirewallDomainParam> NetFirewallDomainParam::Unmarshalling(Parcel& parcel)
 {
     sptr<NetFirewallDomainParam> ptr = new (std::nothrow) NetFirewallDomainParam();
     if (ptr == nullptr) {
@@ -179,7 +178,7 @@ sptr<NetFirewallDomainParam> NetFirewallDomainParam::Unmarshalling(Parcel &parce
 }
 
 // Firewall DNS parameters
-bool NetFirewallDnsParam::Marshalling(Parcel &parcel) const
+bool NetFirewallDnsParam::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(primaryDns)) {
         return false;
@@ -188,7 +187,7 @@ bool NetFirewallDnsParam::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<NetFirewallDnsParam> NetFirewallDnsParam::Unmarshalling(Parcel &parcel)
+sptr<NetFirewallDnsParam> NetFirewallDnsParam::Unmarshalling(Parcel& parcel)
 {
     sptr<NetFirewallDnsParam> ptr = new (std::nothrow) NetFirewallDnsParam();
     if (ptr == nullptr) {
@@ -202,7 +201,8 @@ sptr<NetFirewallDnsParam> NetFirewallDnsParam::Unmarshalling(Parcel &parcel)
     return ptr;
 }
 
-template <typename T> bool NetFirewallUtils::MarshallingList(const std::vector<T> &list, Parcel &parcel)
+template<typename T>
+bool NetFirewallUtils::MarshallingList(const std::vector<T>& list, Parcel& parcel)
 {
     uint32_t size = static_cast<uint32_t>(list.size());
     if (!parcel.WriteUint32(size)) {
@@ -220,7 +220,8 @@ template <typename T> bool NetFirewallUtils::MarshallingList(const std::vector<T
     return true;
 }
 
-template <typename T> bool NetFirewallUtils::UnmarshallingList(Parcel &parcel, std::vector<T> &list)
+template<typename T>
+bool NetFirewallUtils::UnmarshallingList(Parcel& parcel, std::vector<T>& list)
 {
     std::vector<T>().swap(list);
 
@@ -240,7 +241,7 @@ template <typename T> bool NetFirewallUtils::UnmarshallingList(Parcel &parcel, s
 }
 
 // Firewall rules, external interfaces
-bool NetFirewallRule::Marshalling(Parcel &parcel) const
+bool NetFirewallRule::Marshalling(Parcel& parcel) const
 {
     parcel.WriteInt32(ruleId);
     if (!parcel.WriteString(ruleName)) {
@@ -271,7 +272,7 @@ bool NetFirewallRule::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<NetFirewallRule> NetFirewallRule::Unmarshalling(Parcel &parcel)
+sptr<NetFirewallRule> NetFirewallRule::Unmarshalling(Parcel& parcel)
 {
     sptr<NetFirewallRule> ptr = new (std::nothrow) NetFirewallRule();
     if (ptr == nullptr) {
@@ -324,27 +325,27 @@ std::string NetFirewallRule::ToString() const
 {
     const std::string size = " size=";
     std::stringstream ss;
-    ss << "NetFirewallRule:{" << NET_FIREWALL_RULE_ID << EQUAL << this->ruleId << COMMA << NET_FIREWALL_RULE_NAME <<
-        EQUAL << this->ruleName << COMMA << NET_FIREWALL_RULE_DESC << EQUAL << this->ruleDescription << COMMA <<
-        NET_FIREWALL_RULE_DIR << EQUAL << int(this->ruleDirection) << COMMA << NET_FIREWALL_RULE_ACTION << EQUAL <<
-        int(this->ruleAction) << COMMA << NET_FIREWALL_RULE_TYPE << EQUAL << int(this->ruleType) << COMMA <<
-        NET_FIREWALL_IS_ENABLED << EQUAL << this->isEnabled << COMMA << NET_FIREWALL_APP_ID << EQUAL << this->appUid <<
-        COMMA << NET_FIREWALL_PROTOCOL << EQUAL << int(this->protocol) << COMMA << NET_FIREWALL_USER_ID << EQUAL <<
-        this->userId << COMMA << NET_FIREWALL_LOCAL_IP << size << this->localIps.size() << COMMA <<
-        NET_FIREWALL_REMOTE_IP << size << this->remoteIps.size() << COMMA << NET_FIREWALL_LOCAL_PORT << size <<
-        this->localPorts.size() << COMMA << NET_FIREWALL_DOMAIN << size << this->remotePorts.size() << COMMA <<
-        NET_FIREWALL_REMOTE_PORT << size << this->domains.size() << "}";
+    ss << "NetFirewallRule:{" << NET_FIREWALL_RULE_ID << EQUAL << this->ruleId << COMMA << NET_FIREWALL_RULE_NAME
+       << EQUAL << this->ruleName << COMMA << NET_FIREWALL_RULE_DESC << EQUAL << this->ruleDescription << COMMA
+       << NET_FIREWALL_RULE_DIR << EQUAL << int(this->ruleDirection) << COMMA << NET_FIREWALL_RULE_ACTION << EQUAL
+       << int(this->ruleAction) << COMMA << NET_FIREWALL_RULE_TYPE << EQUAL << int(this->ruleType) << COMMA
+       << NET_FIREWALL_IS_ENABLED << EQUAL << this->isEnabled << COMMA << NET_FIREWALL_APP_ID << EQUAL << this->appUid
+       << COMMA << NET_FIREWALL_PROTOCOL << EQUAL << int(this->protocol) << COMMA << NET_FIREWALL_USER_ID << EQUAL
+       << this->userId << COMMA << NET_FIREWALL_LOCAL_IP << size << this->localIps.size() << COMMA
+       << NET_FIREWALL_REMOTE_IP << size << this->remoteIps.size() << COMMA << NET_FIREWALL_LOCAL_PORT << size
+       << this->localPorts.size() << COMMA << NET_FIREWALL_DOMAIN << size << this->remotePorts.size() << COMMA
+       << NET_FIREWALL_REMOTE_PORT << size << this->domains.size() << "}";
     return ss.str();
 }
 
-bool NetFirewallBaseRule::Marshalling(Parcel &parcel) const
+bool NetFirewallBaseRule::Marshalling(Parcel& parcel) const
 {
     parcel.WriteInt32(userId);
     parcel.WriteInt32(appUid);
     return true;
 }
 
-sptr<NetFirewallBaseRule> NetFirewallBaseRule::Unmarshalling(Parcel &parcel)
+sptr<NetFirewallBaseRule> NetFirewallBaseRule::Unmarshalling(Parcel& parcel)
 {
     sptr<NetFirewallBaseRule> ptr = new (std::nothrow) NetFirewallBaseRule();
     if (ptr == nullptr) {
@@ -356,7 +357,7 @@ sptr<NetFirewallBaseRule> NetFirewallBaseRule::Unmarshalling(Parcel &parcel)
     return ptr;
 }
 
-bool NetFirewallBaseRule::UnmarshallingBase(Parcel &parcel, sptr<NetFirewallBaseRule> ptr)
+bool NetFirewallBaseRule::UnmarshallingBase(Parcel& parcel, sptr<NetFirewallBaseRule> ptr)
 {
     parcel.ReadInt32(ptr->userId);
     parcel.ReadInt32(ptr->appUid);
@@ -364,7 +365,7 @@ bool NetFirewallBaseRule::UnmarshallingBase(Parcel &parcel, sptr<NetFirewallBase
 }
 
 // IP rule data
-bool NetFirewallIpRule::Marshalling(Parcel &parcel) const
+bool NetFirewallIpRule::Marshalling(Parcel& parcel) const
 {
     NetFirewallBaseRule::Marshalling(parcel);
     if (!parcel.WriteInt32(static_cast<int32_t>(ruleDirection))) {
@@ -381,7 +382,7 @@ bool NetFirewallIpRule::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<NetFirewallIpRule> NetFirewallIpRule::Unmarshalling(Parcel &parcel)
+sptr<NetFirewallIpRule> NetFirewallIpRule::Unmarshalling(Parcel& parcel)
 {
     sptr<NetFirewallIpRule> ptr = new (std::nothrow) NetFirewallIpRule();
     if (ptr == nullptr) {
@@ -411,7 +412,7 @@ sptr<NetFirewallIpRule> NetFirewallIpRule::Unmarshalling(Parcel &parcel)
 }
 
 // domain rule data
-bool NetFirewallDomainRule::Marshalling(Parcel &parcel) const
+bool NetFirewallDomainRule::Marshalling(Parcel& parcel) const
 {
     NetFirewallBaseRule::Marshalling(parcel);
     if (!parcel.WriteInt32(static_cast<int32_t>(ruleAction))) {
@@ -421,7 +422,7 @@ bool NetFirewallDomainRule::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<NetFirewallDomainRule> NetFirewallDomainRule::Unmarshalling(Parcel &parcel)
+sptr<NetFirewallDomainRule> NetFirewallDomainRule::Unmarshalling(Parcel& parcel)
 {
     sptr<NetFirewallDomainRule> ptr = new (std::nothrow) NetFirewallDomainRule();
     if (ptr == nullptr) {
@@ -439,7 +440,7 @@ sptr<NetFirewallDomainRule> NetFirewallDomainRule::Unmarshalling(Parcel &parcel)
 }
 
 // DNS rule data
-bool NetFirewallDnsRule::Marshalling(Parcel &parcel) const
+bool NetFirewallDnsRule::Marshalling(Parcel& parcel) const
 {
     NetFirewallBaseRule::Marshalling(parcel);
     if (!parcel.WriteString(primaryDns)) {
@@ -449,7 +450,7 @@ bool NetFirewallDnsRule::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<NetFirewallDnsRule> NetFirewallDnsRule::Unmarshalling(Parcel &parcel)
+sptr<NetFirewallDnsRule> NetFirewallDnsRule::Unmarshalling(Parcel& parcel)
 {
     sptr<NetFirewallDnsRule> ptr = new (std::nothrow) NetFirewallDnsRule();
     if (ptr == nullptr) {
@@ -465,7 +466,7 @@ sptr<NetFirewallDnsRule> NetFirewallDnsRule::Unmarshalling(Parcel &parcel)
 }
 
 // Interception Record
-bool InterceptRecord::Marshalling(Parcel &parcel) const
+bool InterceptRecord::Marshalling(Parcel& parcel) const
 {
     parcel.WriteUint16(localPort);
     parcel.WriteUint16(remotePort);
@@ -488,7 +489,7 @@ bool InterceptRecord::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<InterceptRecord> InterceptRecord::Unmarshalling(Parcel &parcel)
+sptr<InterceptRecord> InterceptRecord::Unmarshalling(Parcel& parcel)
 {
     sptr<InterceptRecord> ptr = new (std::nothrow) InterceptRecord();
     if (ptr == nullptr) {

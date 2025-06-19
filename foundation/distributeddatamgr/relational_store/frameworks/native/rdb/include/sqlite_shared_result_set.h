@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef NATIVE_RDB_SQLITE_SHARED_RESULT_SET_H
 #define NATIVE_RDB_SQLITE_SHARED_RESULT_SET_H
 
@@ -34,12 +33,12 @@ namespace OHOS {
 namespace NativeRdb {
 class SqliteSharedResultSet : public AbsSharedResultSet {
 public:
-    SqliteSharedResultSet(std::shared_ptr<ConnectionPool> pool, std::string path,
-        std::string sql, const std::vector<ValueObject> &bindArgs);
+    SqliteSharedResultSet(std::shared_ptr<ConnectionPool> pool, std::string path, std::string sql,
+        const std::vector<ValueObject>& bindArgs);
     ~SqliteSharedResultSet() override;
     int Close() override;
     int32_t OnGo(int oldPosition, int newPosition) override;
-    void SetBlock(AppDataFwk::SharedBlock *block) override;
+    void SetBlock(AppDataFwk::SharedBlock* block) override;
     int PickFillBlockStartPosition(int resultSetPosition, int blockCapacity) const;
     void SetFillBlockForwardOnly(bool isOnlyFillResultSetBlockInput);
 

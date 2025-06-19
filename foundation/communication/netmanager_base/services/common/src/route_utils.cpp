@@ -22,8 +22,8 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-static constexpr const char *IPV6_DEFAULT_PRIFX = "fe80::";
-static constexpr const char *IPV6_DEFAULT_GATEWAY = "::";
+static constexpr const char* IPV6_DEFAULT_PRIFX = "fe80::";
+static constexpr const char* IPV6_DEFAULT_GATEWAY = "::";
 static constexpr int32_t IPV6_PRIFX_LEN = 64;
 static constexpr int32_t IPV4_PRIFX_LEN = 32;
 static constexpr int32_t IPV6_UINT_LEN = 16;
@@ -31,7 +31,7 @@ static constexpr int32_t IPV4_UINT_LEN = 4;
 static constexpr int32_t IP_PER_UINT_SIZE = 8;
 static constexpr int32_t IP_PER_UINT_MASK = 0xFF;
 
-int32_t RouteUtils::AddRoutesToLocal(const std::string &iface, const std::list<Route> &routes)
+int32_t RouteUtils::AddRoutesToLocal(const std::string& iface, const std::list<Route>& routes)
 {
     std::list<Route>::const_iterator iter;
     for (iter = routes.begin(); iter != routes.end(); ++iter) {
@@ -54,7 +54,7 @@ int32_t RouteUtils::AddRoutesToLocal(const std::string &iface, const std::list<R
     return AddRoute(LOCAL_NET_ID, ipv6Rt);
 }
 
-int32_t RouteUtils::RemoveRoutesFromLocal(const std::list<Route> &routes)
+int32_t RouteUtils::RemoveRoutesFromLocal(const std::list<Route>& routes)
 {
     std::list<Route>::const_iterator iter;
     for (iter = routes.begin(); iter != routes.end(); ++iter) {
@@ -64,17 +64,17 @@ int32_t RouteUtils::RemoveRoutesFromLocal(const std::list<Route> &routes)
     return 0;
 }
 
-int32_t RouteUtils::AddRoute(int32_t netId, const Route &route)
+int32_t RouteUtils::AddRoute(int32_t netId, const Route& route)
 {
     return ModifyRoute(ROUTE_ADD, netId, route);
 }
 
-int32_t RouteUtils::RemoveRoute(int32_t netId, const Route &route)
+int32_t RouteUtils::RemoveRoute(int32_t netId, const Route& route)
 {
     return ModifyRoute(ROUTE_REMOVE, netId, route);
 }
 
-int32_t RouteUtils::UpdateRoutes(int32_t netId, const NetLinkInfo &newnl, const NetLinkInfo &oldnl)
+int32_t RouteUtils::UpdateRoutes(int32_t netId, const NetLinkInfo& newnl, const NetLinkInfo& oldnl)
 {
     std::list<Route> added;
     std::list<Route> updated;
@@ -121,7 +121,7 @@ int32_t RouteUtils::UpdateRoutes(int32_t netId, const NetLinkInfo &newnl, const 
     return (!added.empty() || !updated.empty() || !removed.empty()) ? 1 : 0;
 }
 
-int32_t RouteUtils::ModifyRoute(routeOperateType op, int32_t netId, const Route &route)
+int32_t RouteUtils::ModifyRoute(routeOperateType op, int32_t netId, const Route& route)
 {
     int32_t ret = -1;
     std::string nextHop;
@@ -165,7 +165,7 @@ int32_t RouteUtils::ModifyRoute(routeOperateType op, int32_t netId, const Route 
     return ret;
 }
 
-void RouteUtils::ToPrefixString(const std::string &src, int32_t prefixLen, std::string &dest)
+void RouteUtils::ToPrefixString(const std::string& src, int32_t prefixLen, std::string& dest)
 {
     dest = MaskAddress(src, prefixLen);
     NETMGR_LOG_D("ToPrefixString: src addr, src prefixlen[%{public}d], mask dest addr", prefixLen);
@@ -175,13 +175,13 @@ void RouteUtils::ToPrefixString(const std::string &src, int32_t prefixLen, std::
     }
 }
 
-std::string RouteUtils::MaskAddress(const std::string &addr, int32_t prefixLen)
+std::string RouteUtils::MaskAddress(const std::string& addr, int32_t prefixLen)
 {
     int32_t netScope = 0;
     int32_t hostScope = 0;
     uint8_t mask = 0;
-    uint8_t array[IPV6_UINT_LEN] = {0};
-    char str[INET6_ADDRSTRLEN] = {0};
+    uint8_t array[IPV6_UINT_LEN] = { 0 };
+    char str[INET6_ADDRSTRLEN] = { 0 };
     int32_t af = prefixLen > IPV4_PRIFX_LEN ? AF_INET6 : AF_INET;
     int32_t arrayLen = (af == AF_INET ? IPV4_UINT_LEN : IPV6_UINT_LEN);
 

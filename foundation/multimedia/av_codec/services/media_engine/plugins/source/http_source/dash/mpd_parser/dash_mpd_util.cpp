@@ -32,12 +32,12 @@ namespace HttpPlugin {
 static const int MATRIX_COEFFICIENTS_BT_2020 = 9;
 static const int COLOUR_PRIMARIES_BT_2020 = 9;
 static const int TRANSFER_CHARACTERISTICS_BT_2020 = 14;
- 
+
 static const std::string MPD_SCHEME_CICP_MATRIX_COEFFICIENTS = "cicp:MatrixCoefficients";
 static const std::string MPD_SCHEME_CICP_COLOUR_PRIMARIES = "cicp:ColourPrimaries";
 static const std::string MPD_SCHEME_CICP_TRANSFER_CHARACTERISTICS = "cicp:TransferCharacteristics";
 
-bool DashUrlIsAbsolute(const std::string &url)
+bool DashUrlIsAbsolute(const std::string& url)
 {
     if (url.find("http://") == 0 || url.find("https://") == 0) {
         return true;
@@ -46,7 +46,7 @@ bool DashUrlIsAbsolute(const std::string &url)
     return false;
 }
 
-void DashAppendBaseUrl(std::string &srcUrl, DashList<std::string> baseUrlList)
+void DashAppendBaseUrl(std::string& srcUrl, DashList<std::string> baseUrlList)
 {
     if (baseUrlList.size() > 0) {
         std::string baseUrl = baseUrlList.front();
@@ -54,7 +54,7 @@ void DashAppendBaseUrl(std::string &srcUrl, DashList<std::string> baseUrlList)
     }
 }
 
-void DashAppendBaseUrl(std::string &srcUrl, std::string baseUrl)
+void DashAppendBaseUrl(std::string& srcUrl, std::string baseUrl)
 {
     if (DashUrlIsAbsolute(baseUrl)) {
         // absolute url use baseUrl
@@ -69,7 +69,7 @@ void DashAppendBaseUrl(std::string &srcUrl, std::string baseUrl)
     }
 }
 
-void BuildSrcUrl(std::string &srcUrl, std::string &baseUrl)
+void BuildSrcUrl(std::string& srcUrl, std::string& baseUrl)
 {
     if (DashUrlIsAbsolute(srcUrl)) {
         std::string urlSchem;
@@ -91,7 +91,7 @@ void BuildSrcUrl(std::string &srcUrl, std::string &baseUrl)
     }
 }
 
-static std::string &ReplaceSubStr(std::string &str, uint32_t position, uint32_t length, const std::string &dstSubStr)
+static std::string& ReplaceSubStr(std::string& str, uint32_t position, uint32_t length, const std::string& dstSubStr)
 {
     if (str.length() > position + length) {
         return str.replace(position, length, dstSubStr);
@@ -99,8 +99,8 @@ static std::string &ReplaceSubStr(std::string &str, uint32_t position, uint32_t 
     return str;
 }
 
-int32_t DashSubstituteTmpltStr(std::string &segTmpltStr, const std::string &segTmpltIdentifier,
-                               std::string substitutionStr)
+int32_t DashSubstituteTmpltStr(
+    std::string& segTmpltStr, const std::string& segTmpltIdentifier, std::string substitutionStr)
 {
     std::string::size_type pos = segTmpltStr.find(segTmpltIdentifier);
     uint32_t identifierLength = segTmpltIdentifier.length();
@@ -116,22 +116,21 @@ int32_t DashSubstituteTmpltStr(std::string &segTmpltStr, const std::string &segT
 
             GetSubstitutionStr(substitutionStr, str);
             segTmpltStr =
-                    ReplaceSubStr(segTmpltStr, (uint32_t) pos, (uint32_t) (posEnd + identifierLength + 1),
-                                  substitutionStr);
+                ReplaceSubStr(segTmpltStr, (uint32_t)pos, (uint32_t)(posEnd + identifierLength + 1), substitutionStr);
         } else if (str[0] == '$') {
-            segTmpltStr = ReplaceSubStr(segTmpltStr, (uint32_t) pos, identifierLength + 1, substitutionStr);
+            segTmpltStr = ReplaceSubStr(segTmpltStr, (uint32_t)pos, identifierLength + 1, substitutionStr);
         } else {
             // error format, should drop the representation
             return -1;
         }
-        
+
         pos = segTmpltStr.find(segTmpltIdentifier);
     }
 
     return 0;
 }
 
-void GetSubstitutionStr(std::string &substitutionStr, std::string &str)
+void GetSubstitutionStr(std::string& substitutionStr, std::string& str)
 {
     size_t strLength = strlen("%0");
     str = str.substr(strLength);
@@ -143,12 +142,12 @@ void GetSubstitutionStr(std::string &substitutionStr, std::string &str)
     }
 }
 
-int32_t DashStrToDuration(const std::string &str, uint32_t &duration)
+int32_t DashStrToDuration(const std::string& str, uint32_t& duration)
 {
     int64_t time = 0;
     int32_t secondTime = 0;
-    char *end = nullptr;
-    char *start = const_cast<char *>(str.c_str());
+    char* end = nullptr;
+    char* start = const_cast<char*>(str.c_str());
     if (str.length() == 0 || *start != 'P') {
         return -1;
     }
@@ -197,7 +196,7 @@ int32_t DashStrToDuration(const std::string &str, uint32_t &duration)
     return 0;
 }
 
-uint32_t DashGetAttrIndex(const std::string &attrName, const char *const *nodeAttrs, uint32_t attrNums)
+uint32_t DashGetAttrIndex(const std::string& attrName, const char* const* nodeAttrs, uint32_t attrNums)
 {
     uint32_t i;
     for (i = 0; i < attrNums; i++) {
@@ -209,7 +208,7 @@ uint32_t DashGetAttrIndex(const std::string &attrName, const char *const *nodeAt
     return i;
 }
 
-void DashParseRange(const std::string &rangeStr, int64_t &startRange, int64_t &endRange)
+void DashParseRange(const std::string& rangeStr, int64_t& startRange, int64_t& endRange)
 {
     if (rangeStr.length() > 0) {
         std::string::size_type separatePosition = rangeStr.find_first_of('-');
@@ -230,8 +229,8 @@ void DashParseRange(const std::string &rangeStr, int64_t &startRange, int64_t &e
             std::string lastRange = rangeStr.substr(separatePosition + 1, rangeStr.length() - separatePosition - 1);
             endRange = atoll(lastRange.c_str());
         }
-        MEDIA_LOG_D("startRange=" PUBLIC_LOG_D64 ", endRange=" PUBLIC_LOG_D64 ", range="
-            PUBLIC_LOG_S, startRange, endRange, rangeStr.c_str());
+        MEDIA_LOG_D("startRange=" PUBLIC_LOG_D64 ", endRange=" PUBLIC_LOG_D64 ", range=" PUBLIC_LOG_S, startRange,
+            endRange, rangeStr.c_str());
     }
 }
 
@@ -240,7 +239,7 @@ bool DashStreamIsHdr(DashList<DashDescriptor*> essentialPropertyList)
     int matrixCoefficients = 1;
     int colourPrimaries = 1;
     int transferCharacteristics = 1;
- 
+
     for (auto descriptor : essentialPropertyList) {
         if (descriptor != nullptr && descriptor->value_.length() > 0) {
             if (descriptor->schemeIdUrl_.find(MPD_SCHEME_CICP_MATRIX_COEFFICIENTS) != std::string::npos) {
@@ -252,17 +251,16 @@ bool DashStreamIsHdr(DashList<DashDescriptor*> essentialPropertyList)
             }
         }
     }
- 
-    if (matrixCoefficients >= MATRIX_COEFFICIENTS_BT_2020 &&
-        colourPrimaries >= COLOUR_PRIMARIES_BT_2020 &&
+
+    if (matrixCoefficients >= MATRIX_COEFFICIENTS_BT_2020 && colourPrimaries >= COLOUR_PRIMARIES_BT_2020 &&
         transferCharacteristics >= TRANSFER_CHARACTERISTICS_BT_2020) {
         return true;
     }
- 
+
     return false;
 }
 
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

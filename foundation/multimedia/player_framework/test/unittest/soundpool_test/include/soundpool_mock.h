@@ -50,8 +50,9 @@ public:
     int32_t SetVolume(int32_t streamID, float leftVolume, float rigthVolume);
     int32_t Unload(int32_t soundID);
     int32_t Release();
-    int32_t SetSoundPoolCallback(const std::shared_ptr<ISoundPoolCallback> &soundPoolCallback);
+    int32_t SetSoundPoolCallback(const std::shared_ptr<ISoundPoolCallback>& soundPoolCallback);
     size_t GetFileSize(const std::string& fileName);
+
 private:
     std::shared_ptr<ISoundPool> soundPool_ = nullptr;
     std::atomic<bool> isExit_ { false };

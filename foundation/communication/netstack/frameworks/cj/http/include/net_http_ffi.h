@@ -21,25 +21,25 @@
 #include "netstack_log.h"
 
 EXTERN_C_START
-    FFI_EXPORT int32_t CJ_CreateHttpResponseCache(uint32_t cacheSize);
-    FFI_EXPORT int32_t CJ_HttpResponseCacheFlush();
-    FFI_EXPORT int32_t CJ_HttpResponseCacheDelete();
-    FFI_EXPORT int64_t CJ_CreateHttp();
-    FFI_EXPORT void CJ_DestroyRequest(int64_t id);
-    FFI_EXPORT RetDataCString CJ_SendRequest(int64_t id, char* url,
-        CHttpRequestOptions* opt, bool isInStream, void (*callback)(CHttpResponse));
+FFI_EXPORT int32_t CJ_CreateHttpResponseCache(uint32_t cacheSize);
+FFI_EXPORT int32_t CJ_HttpResponseCacheFlush();
+FFI_EXPORT int32_t CJ_HttpResponseCacheDelete();
+FFI_EXPORT int64_t CJ_CreateHttp();
+FFI_EXPORT void CJ_DestroyRequest(int64_t id);
+FFI_EXPORT RetDataCString CJ_SendRequest(
+    int64_t id, char* url, CHttpRequestOptions* opt, bool isInStream, void (*callback)(CHttpResponse));
 
-    // callback events
-    FFI_EXPORT void CJ_OnHeadersReceive(int64_t id, bool once, void (*callback)(CArrString));
-    FFI_EXPORT void CJ_OffHeadersReceive(int64_t id);
-    FFI_EXPORT void CJ_OnDataReceive(int64_t id, void (*callback)(CArrUI8));
-    FFI_EXPORT void CJ_OffDataReceive(int64_t id);
-    FFI_EXPORT void CJ_OnDataEnd(int64_t id, void (*callback)());
-    FFI_EXPORT void CJ_OffDataEnd(int64_t id);
-    FFI_EXPORT void CJ_OnDataReceiveProgress(int64_t id, void (*callback)(CDataReceiveProgressInfo));
-    FFI_EXPORT void CJ_OffDataReceiveProgress(int64_t id);
-    FFI_EXPORT void CJ_OnDataSendProgress(int64_t id, void (*callback)(CDataSendProgressInfo));
-    FFI_EXPORT void CJ_OffDataSendProgress(int64_t id);
+// callback events
+FFI_EXPORT void CJ_OnHeadersReceive(int64_t id, bool once, void (*callback)(CArrString));
+FFI_EXPORT void CJ_OffHeadersReceive(int64_t id);
+FFI_EXPORT void CJ_OnDataReceive(int64_t id, void (*callback)(CArrUI8));
+FFI_EXPORT void CJ_OffDataReceive(int64_t id);
+FFI_EXPORT void CJ_OnDataEnd(int64_t id, void (*callback)());
+FFI_EXPORT void CJ_OffDataEnd(int64_t id);
+FFI_EXPORT void CJ_OnDataReceiveProgress(int64_t id, void (*callback)(CDataReceiveProgressInfo));
+FFI_EXPORT void CJ_OffDataReceiveProgress(int64_t id);
+FFI_EXPORT void CJ_OnDataSendProgress(int64_t id, void (*callback)(CDataSendProgressInfo));
+FFI_EXPORT void CJ_OffDataSendProgress(int64_t id);
 EXTERN_C_END
 
 #endif

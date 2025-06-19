@@ -43,31 +43,31 @@ static const std::string CREATE_TABLE = "CREATE TABLE IF NOT EXISTS " + NETCONNP
 const std::string NETMGR_BASE_PATH = "/data/service/el1/public/netmanager/";
 } // namespace
 
-int32_t DataBaseRdbOpenCallBack::OnCreate(NativeRdb::RdbStore &store)
+int32_t DataBaseRdbOpenCallBack::OnCreate(NativeRdb::RdbStore& store)
 {
     NETMGR_LOG_D("net_conn permission database onCreate");
     return NativeRdb::E_OK;
 }
 
-int32_t DataBaseRdbOpenCallBack::OnOpen(NativeRdb::RdbStore &store)
+int32_t DataBaseRdbOpenCallBack::OnOpen(NativeRdb::RdbStore& store)
 {
     NETMGR_LOG_D("net_conn permission database onOpen, create table");
     return store.ExecuteSql(CREATE_TABLE);
 }
 
-int32_t DataBaseRdbOpenCallBack::OnUpgrade(NativeRdb::RdbStore &rdbStore, int32_t currentVersion, int32_t targetVersion)
+int32_t DataBaseRdbOpenCallBack::OnUpgrade(NativeRdb::RdbStore& rdbStore, int32_t currentVersion, int32_t targetVersion)
 {
     NETMGR_LOG_D("net_conn permission database upgrade");
     return OHOS::NativeRdb::E_OK;
 }
 
-NetProxyUserinfo &NetProxyUserinfo::GetInstance()
+NetProxyUserinfo& NetProxyUserinfo::GetInstance()
 {
     static NetProxyUserinfo instance;
     return instance;
 }
 
-void NetProxyUserinfo::SaveHttpProxyHostPass(const HttpProxy &httpProxy)
+void NetProxyUserinfo::SaveHttpProxyHostPass(const HttpProxy& httpProxy)
 {
     NETMGR_LOG_I("net_conn database save user and pass info");
     if (rdbStore_ == nullptr) {
@@ -87,7 +87,7 @@ void NetProxyUserinfo::SaveHttpProxyHostPass(const HttpProxy &httpProxy)
     valuesBucket.PutString(NETCONNPROXY_PRIM_KEY_COL, NETCONNPROXY_PRIMARY_KEY);
     valuesBucket.PutString(NETCONNPROXY_HOST_COL, userTemp);
     valuesBucket.PutString(NETCONNPROXY_PASS_COL, passTemp);
-    
+
     errno_t userErrCode = memset_s(userTemp.data(), userTemp.size(), 0, userTemp.size());
     if (userErrCode != 0) {
         NETMGR_LOG_E("net_conn userData memory clearing failed, errCode=%{public}d", userErrCode);
@@ -98,8 +98,8 @@ void NetProxyUserinfo::SaveHttpProxyHostPass(const HttpProxy &httpProxy)
     }
 
     int64_t outRowId;
-    int32_t errCode = rdbStore_->InsertWithConflictResolution(outRowId, NETCONNPROXY_TABLE_NAME, valuesBucket,
-                                                              ConflictResolution::ON_CONFLICT_REPLACE);
+    int32_t errCode = rdbStore_->InsertWithConflictResolution(
+        outRowId, NETCONNPROXY_TABLE_NAME, valuesBucket, ConflictResolution::ON_CONFLICT_REPLACE);
     if (errCode != NativeRdb::E_OK) {
         NETMGR_LOG_E("net_conn database rdb store insert failed, errCode=%{public}d", errCode);
         return;
@@ -107,7 +107,7 @@ void NetProxyUserinfo::SaveHttpProxyHostPass(const HttpProxy &httpProxy)
     NETMGR_LOG_D("net_conn database save user and pass info end");
 }
 
-void NetProxyUserinfo::GetHttpProxyHostPass(HttpProxy &httpProxy)
+void NetProxyUserinfo::GetHttpProxyHostPass(HttpProxy& httpProxy)
 {
     if (rdbStore_ == nullptr) {
         NETMGR_LOG_E("net_conn get rdbStore_ is empty");

@@ -25,8 +25,8 @@ struct aac_stream_info_t {
 
 int aac_decoder_init(void);
 void aac_decoder_close(void);
-int aac_decoder_input_data(unsigned char **input_ptr, const unsigned int *input_length, unsigned int *remain_size);
-int aac_decoder_get_frame(signed short *cached_frame, const int out_pcm_size, const unsigned int flags);
-aac_stream_info_t *aac_decoder_get_meida_info(void);
+int aac_decoder_input_data(unsigned char** input_ptr, const unsigned int* input_length, unsigned int* remain_size);
+int aac_decoder_get_frame(signed short* cached_frame, const int out_pcm_size, const unsigned int flags);
+aac_stream_info_t* aac_decoder_get_meida_info(void);
 
 #endif

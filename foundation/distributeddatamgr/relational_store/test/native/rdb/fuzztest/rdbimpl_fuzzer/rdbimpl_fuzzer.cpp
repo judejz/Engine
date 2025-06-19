@@ -20,19 +20,19 @@
 using namespace OHOS;
 using namespace OHOS::NativeRdb;
 namespace OHOS {
-void RdbStoreImplFuzz(const uint8_t *data, size_t size)
+void RdbStoreImplFuzz(const uint8_t* data, size_t size)
 {
     int errorCode = E_ERROR;
     RdbStoreImpl rdbStoreImpl(RdbStoreConfig("name"), errorCode);
     if (errorCode != E_OK) {
         return;
     }
-    std::string rawString(reinterpret_cast<const char *>(data), size);
+    std::string rawString(reinterpret_cast<const char*>(data), size);
     std::vector<std::string> tables;
     tables.push_back(rawString);
     rdbStoreImpl.SetDistributedTables(tables, size & 0x1, { size & 0x1 });
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -41,4 +41,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::RdbStoreImplFuzz(data, size);
     return 0;
 }
-

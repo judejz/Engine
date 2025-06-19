@@ -41,8 +41,8 @@ void SkiaHMSymbol::PathOutlineDecompose(const Path& path, std::vector<Path>& pat
     }
 }
 
-void SkiaHMSymbol::MultilayerPath(const std::vector<std::vector<size_t>>& multMap,
-    const std::vector<Path>& paths, std::vector<Path>& multPaths)
+void SkiaHMSymbol::MultilayerPath(
+    const std::vector<std::vector<size_t>>& multMap, const std::vector<Path>& paths, std::vector<Path>& multPaths)
 {
     // multPaths only call push_back, Improve performance!
     std::vector<SkPath> skMultPaths;

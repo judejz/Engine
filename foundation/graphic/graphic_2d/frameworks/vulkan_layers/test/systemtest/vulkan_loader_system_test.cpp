@@ -82,7 +82,7 @@ public:
 
     static inline PFN_vkGetPhysicalDeviceSurfaceCapabilities2KHR fpGetPhysicalDeviceSurfaceCapabilities2KHR;
     static inline PFN_vkGetDeviceGroupPresentCapabilitiesKHR fpGetDeviceGroupPresentCapabilitiesKHR;
-    static inline void *libVulkan_ = nullptr;
+    static inline void* libVulkan_ = nullptr;
     static inline VkInstance instance_ = nullptr;
     static inline VkSurfaceKHR surface_ = VK_NULL_HANDLE;
     static inline VkPhysicalDevice physicalDevice_ = nullptr;
@@ -94,9 +94,9 @@ public:
 void VulkanLoaderSystemTest::DLOpenLibVulkan()
 {
 #if (defined(__aarch64__) || defined(__x86_64__))
-    const char *path = "/system/lib64/platformsdk/libvulkan.so";
+    const char* path = "/system/lib64/platformsdk/libvulkan.so";
 #else
-    const char *path = "/system/lib/platformsdk/libvulkan.so";
+    const char* path = "/system/lib/platformsdk/libvulkan.so";
 #endif
     libVulkan_ = dlopen(path, RTLD_NOW | RTLD_LOCAL);
     if (libVulkan_ == nullptr) {
@@ -115,11 +115,8 @@ void VulkanLoaderSystemTest::TrytoCreateVkInstance()
     appInfo.pEngineName = "pEngineName";
     appInfo.apiVersion = VK_API_VERSION_1_0;
 
-    std::vector<const char*> instanceExtensions = {
-        VK_KHR_SURFACE_EXTENSION_NAME,
-        VK_OHOS_SURFACE_EXTENSION_NAME,
-        VK_KHR_GET_SURFACE_CAPABILITIES_2_EXTENSION_NAME
-    };
+    std::vector<const char*> instanceExtensions = { VK_KHR_SURFACE_EXTENSION_NAME, VK_OHOS_SURFACE_EXTENSION_NAME,
+        VK_KHR_GET_SURFACE_CAPABILITIES_2_EXTENSION_NAME };
 
     VkInstanceCreateInfo instanceCreateInfo = {};
     instanceCreateInfo.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
@@ -182,19 +179,18 @@ HWTEST_F(VulkanLoaderSystemTest, LoadInstanceFuncPtr, TestSize.Level1)
         vkGetPhysicalDeviceQueueFamilyProperties = reinterpret_cast<PFN_vkGetPhysicalDeviceQueueFamilyProperties>(
             vkGetInstanceProcAddr(instance_, "vkGetPhysicalDeviceQueueFamilyProperties"));
         EXPECT_NE(vkEnumeratePhysicalDevices, nullptr);
-        vkCreateDevice = reinterpret_cast<PFN_vkCreateDevice>(
-            vkGetInstanceProcAddr(instance_, "vkCreateDevice"));
+        vkCreateDevice = reinterpret_cast<PFN_vkCreateDevice>(vkGetInstanceProcAddr(instance_, "vkCreateDevice"));
         EXPECT_NE(vkCreateDevice, nullptr);
-        vkCreateSurfaceOHOS = reinterpret_cast<PFN_vkCreateSurfaceOHOS>(
-            vkGetInstanceProcAddr(instance_, "vkCreateSurfaceOHOS"));
+        vkCreateSurfaceOHOS =
+            reinterpret_cast<PFN_vkCreateSurfaceOHOS>(vkGetInstanceProcAddr(instance_, "vkCreateSurfaceOHOS"));
         EXPECT_NE(vkCreateSurfaceOHOS, nullptr);
-        vkDestroySurfaceKHR = reinterpret_cast<PFN_vkDestroySurfaceKHR>(
-            vkGetInstanceProcAddr(instance_, "vkDestroySurfaceKHR"));
+        vkDestroySurfaceKHR =
+            reinterpret_cast<PFN_vkDestroySurfaceKHR>(vkGetInstanceProcAddr(instance_, "vkDestroySurfaceKHR"));
         EXPECT_NE(vkDestroySurfaceKHR, nullptr);
         fpGetPhysicalDeviceSurfaceSupportKHR = reinterpret_cast<PFN_vkGetPhysicalDeviceSurfaceSupportKHR>(
             vkGetInstanceProcAddr(instance_, "vkGetPhysicalDeviceSurfaceSupportKHR"));
         EXPECT_NE(fpGetPhysicalDeviceSurfaceSupportKHR, nullptr);
-        fpGetPhysicalDeviceSurfaceCapabilitiesKHR =  reinterpret_cast<PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR>(
+        fpGetPhysicalDeviceSurfaceCapabilitiesKHR = reinterpret_cast<PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR>(
             vkGetInstanceProcAddr(instance_, "vkGetPhysicalDeviceSurfaceCapabilitiesKHR"));
         EXPECT_NE(fpGetPhysicalDeviceSurfaceCapabilitiesKHR, nullptr);
         fpGetPhysicalDeviceSurfaceFormatsKHR = reinterpret_cast<PFN_vkGetPhysicalDeviceSurfaceFormatsKHR>(
@@ -210,17 +206,16 @@ HWTEST_F(VulkanLoaderSystemTest, LoadInstanceFuncPtr, TestSize.Level1)
             vkGetInstanceProcAddr(instance_, "vkGetPhysicalDeviceSurfaceFormats2KHR"));
         EXPECT_NE(fpGetPhysicalDeviceSurfaceFormats2KHR, nullptr);
 
-        fpDestroyInstance = reinterpret_cast<PFN_vkDestroyInstance>(
-            vkGetInstanceProcAddr(instance_, "vkDestroyInstance"));
+        fpDestroyInstance =
+            reinterpret_cast<PFN_vkDestroyInstance>(vkGetInstanceProcAddr(instance_, "vkDestroyInstance"));
         EXPECT_NE(fpDestroyInstance, nullptr);
-        fpDestroySurfaceKHR = reinterpret_cast<PFN_vkDestroySurfaceKHR>(
-            vkGetInstanceProcAddr(instance_, "vkDestroySurfaceKHR"));
+        fpDestroySurfaceKHR =
+            reinterpret_cast<PFN_vkDestroySurfaceKHR>(vkGetInstanceProcAddr(instance_, "vkDestroySurfaceKHR"));
         EXPECT_NE(fpDestroySurfaceKHR, nullptr);
-        fpDestroyDevice = reinterpret_cast<PFN_vkDestroyDevice>(
-            vkGetInstanceProcAddr(instance_, "vkDestroyDevice"));
+        fpDestroyDevice = reinterpret_cast<PFN_vkDestroyDevice>(vkGetInstanceProcAddr(instance_, "vkDestroyDevice"));
         EXPECT_NE(fpDestroyDevice, nullptr);
-        fpDestroySwapchainKHR = reinterpret_cast<PFN_vkDestroySwapchainKHR>(
-            vkGetInstanceProcAddr(instance_, "vkDestroySwapchainKHR"));
+        fpDestroySwapchainKHR =
+            reinterpret_cast<PFN_vkDestroySwapchainKHR>(vkGetInstanceProcAddr(instance_, "vkDestroySwapchainKHR"));
         EXPECT_NE(fpDestroySwapchainKHR, nullptr);
 
         fpGetPhysicalDeviceSurfaceCapabilities2KHR = reinterpret_cast<PFN_vkGetPhysicalDeviceSurfaceCapabilities2KHR>(
@@ -273,16 +268,16 @@ HWTEST_F(VulkanLoaderSystemTest, createDevice_Test, TestSize.Level1)
         }
         EXPECT_NE(graphicsQueueFamilyIndex, UINT32_MAX);
 
-        VkDeviceQueueCreateInfo queueInfo{};
+        VkDeviceQueueCreateInfo queueInfo {};
         queueInfo.sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO;
         queueInfo.pNext = nullptr;
         queueInfo.flags = 0;
         queueInfo.queueFamilyIndex = graphicsQueueFamilyIndex;
         queueInfo.queueCount = 2;
-        const float priorities[1] = {1.0f};
+        const float priorities[1] = { 1.0f };
         queueInfo.pQueuePriorities = priorities;
-        
-        std::vector<VkDeviceQueueCreateInfo> queueCreateInfos{};
+
+        std::vector<VkDeviceQueueCreateInfo> queueCreateInfos {};
         queueCreateInfos.push_back(queueInfo);
 
         // Device
@@ -313,22 +308,22 @@ HWTEST_F(VulkanLoaderSystemTest, createDevice_Test, TestSize.Level1)
 HWTEST_F(VulkanLoaderSystemTest, LoadDeviceFuncPtr, TestSize.Level1)
 {
     if (isSupportedVulkan_) {
-        fpCreateSwapchainKHR = reinterpret_cast<PFN_vkCreateSwapchainKHR>(
-            vkGetDeviceProcAddr(device_, "vkCreateSwapchainKHR"));
+        fpCreateSwapchainKHR =
+            reinterpret_cast<PFN_vkCreateSwapchainKHR>(vkGetDeviceProcAddr(device_, "vkCreateSwapchainKHR"));
         EXPECT_NE(fpCreateSwapchainKHR, nullptr);
-        fpDestroySwapchainKHR = reinterpret_cast<PFN_vkDestroySwapchainKHR>(
-            vkGetDeviceProcAddr(device_, "vkDestroySwapchainKHR"));
+        fpDestroySwapchainKHR =
+            reinterpret_cast<PFN_vkDestroySwapchainKHR>(vkGetDeviceProcAddr(device_, "vkDestroySwapchainKHR"));
         EXPECT_NE(fpDestroySwapchainKHR, nullptr);
-        fpGetSwapchainImagesKHR = reinterpret_cast<PFN_vkGetSwapchainImagesKHR>(
-            vkGetDeviceProcAddr(device_, "vkGetSwapchainImagesKHR"));
+        fpGetSwapchainImagesKHR =
+            reinterpret_cast<PFN_vkGetSwapchainImagesKHR>(vkGetDeviceProcAddr(device_, "vkGetSwapchainImagesKHR"));
         EXPECT_NE(fpGetSwapchainImagesKHR, nullptr);
-        fpAcquireNextImageKHR = reinterpret_cast<PFN_vkAcquireNextImageKHR>(
-            vkGetDeviceProcAddr(device_, "vkAcquireNextImageKHR"));
+        fpAcquireNextImageKHR =
+            reinterpret_cast<PFN_vkAcquireNextImageKHR>(vkGetDeviceProcAddr(device_, "vkAcquireNextImageKHR"));
         EXPECT_NE(fpAcquireNextImageKHR, nullptr);
         fpQueuePresentKHR = reinterpret_cast<PFN_vkQueuePresentKHR>(vkGetDeviceProcAddr(device_, "vkQueuePresentKHR"));
         EXPECT_NE(fpQueuePresentKHR, nullptr);
-        fpSetHdrMetadataEXT = reinterpret_cast<PFN_vkSetHdrMetadataEXT>(
-            vkGetDeviceProcAddr(device_, "vkSetHdrMetadataEXT"));
+        fpSetHdrMetadataEXT =
+            reinterpret_cast<PFN_vkSetHdrMetadataEXT>(vkGetDeviceProcAddr(device_, "vkSetHdrMetadataEXT"));
         EXPECT_NE(fpAcquireNextImageKHR, nullptr);
     }
 }
@@ -524,4 +519,4 @@ HWTEST_F(VulkanLoaderSystemTest, getDeviceGroupPresentCapabilitiesKHR_Test, Test
     }
 }
 
-}
+} // namespace vulkan::loader

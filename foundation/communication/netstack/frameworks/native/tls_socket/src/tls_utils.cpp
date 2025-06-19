@@ -24,16 +24,16 @@
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
-bool IsValidPath(const std::string &filePath)
+bool IsValidPath(const std::string& filePath)
 {
     std::string path = filePath.substr(0, CERT_PATH_LEN);
     return strcmp(path.c_str(), CERT_PATH) == 0;
 }
 
-bool CheckFilePath(const std::string &fileName, std::string &realPath)
+bool CheckFilePath(const std::string& fileName, std::string& realPath)
 {
-    char tmpPath[PATH_MAX] = {0};
-    if (!realpath(static_cast<const char *>(fileName.c_str()), tmpPath)) {
+    char tmpPath[PATH_MAX] = { 0 };
+    if (!realpath(static_cast<const char*>(fileName.c_str()), tmpPath)) {
         NETSTACK_LOGE("file name is error");
         return false;
     }

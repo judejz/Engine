@@ -62,7 +62,7 @@ ErrorCode InPort::Activate(const std::vector<WorkMode>& modes, WorkMode& outMode
         return ErrorCode::SUCCESS;
     }
     MEDIA_LOG_E("[Filter " PUBLIC_LOG_S "] InPort " PUBLIC_LOG_S " Activate error: prevPort destructed",
-                filter->GetName().c_str(), name.c_str());
+        filter->GetName().c_str(), name.c_str());
     return ErrorCode::ERROR_INVALID_PARAMETER_VALUE;
 }
 
@@ -71,20 +71,17 @@ std::shared_ptr<Port> InPort::GetPeerPort()
     return prevPort.lock();
 }
 
-bool InPort::Negotiate(const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                       Plugin::Capability& negotiatedCap,
-                       const Plugin::Meta& upstreamParams,
-                       Plugin::Meta& downstreamParams)
+bool InPort::Negotiate(const std::shared_ptr<const Plugin::Capability>& upstreamCap, Plugin::Capability& negotiatedCap,
+    const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     return filter && filter->Negotiate(name, upstreamCap, negotiatedCap, upstreamParams, downstreamParams);
 }
 
 bool InPort::Configure(const std::shared_ptr<const Plugin::Meta>& upstreamMeta, Plugin::Meta& upstreamParams,
-                       Plugin::Meta& downstreamParams)
+    Plugin::Meta& downstreamParams)
 {
     return filter && filter->Configure(name, upstreamMeta, upstreamParams, downstreamParams);
 }
-
 
 void InPort::PushData(const AVBufferPtr& buffer, int64_t offset)
 {
@@ -157,16 +154,14 @@ std::shared_ptr<Port> OutPort::GetPeerPort()
     return nextPort;
 }
 
-bool OutPort::Negotiate(const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                        Plugin::Capability& negotiatedCap,
-                        const Plugin::Meta& upstreamParams,
-                        Plugin::Meta& downstreamParams)
+bool OutPort::Negotiate(const std::shared_ptr<const Plugin::Capability>& upstreamCap, Plugin::Capability& negotiatedCap,
+    const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     return nextPort->Negotiate(upstreamCap, negotiatedCap, upstreamParams, downstreamParams);
 }
 
 bool OutPort::Configure(const std::shared_ptr<const Plugin::Meta>& upstreamMeta, Plugin::Meta& upstreamParams,
-                        Plugin::Meta& downstreamParams)
+    Plugin::Meta& downstreamParams)
 {
     return nextPort->Configure(upstreamMeta, upstreamParams, downstreamParams);
 }
@@ -201,9 +196,7 @@ ErrorCode EmptyInPort::Activate(const std::vector<WorkMode>& modes, WorkMode& ou
 }
 
 bool EmptyInPort::Negotiate(const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                            Plugin::Capability& negotiatedCap,
-                            const Plugin::Meta& upstreamParams,
-                            Plugin::Meta& downstreamParams)
+    Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     UNUSED_VARIABLE(upstreamCap);
     UNUSED_VARIABLE(negotiatedCap);
@@ -214,7 +207,7 @@ bool EmptyInPort::Negotiate(const std::shared_ptr<const Plugin::Capability>& ups
 }
 
 bool EmptyInPort::Configure(const std::shared_ptr<const Plugin::Meta>& upstreamMeta, Plugin::Meta& upstreamParams,
-                            Plugin::Meta& downstreamParams)
+    Plugin::Meta& downstreamParams)
 {
     UNUSED_VARIABLE(upstreamMeta);
     UNUSED_VARIABLE(upstreamParams);
@@ -252,9 +245,7 @@ ErrorCode EmptyOutPort::Activate(const std::vector<WorkMode>& modes, WorkMode& o
     return ErrorCode::SUCCESS;
 }
 bool EmptyOutPort::Negotiate(const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                             Plugin::Capability& negotiatedCap,
-                             const Plugin::Meta& upstreamParams,
-                             Plugin::Meta& downstreamParams)
+    Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     UNUSED_VARIABLE(upstreamCap);
     UNUSED_VARIABLE(negotiatedCap);
@@ -265,7 +256,7 @@ bool EmptyOutPort::Negotiate(const std::shared_ptr<const Plugin::Capability>& up
 }
 
 bool EmptyOutPort::Configure(const std::shared_ptr<const Plugin::Meta>& upstreamMeta, Plugin::Meta& upstreamParams,
-                             Plugin::Meta& downstreamParams)
+    Plugin::Meta& downstreamParams)
 {
     UNUSED_VARIABLE(upstreamMeta);
     UNUSED_VARIABLE(upstreamParams);

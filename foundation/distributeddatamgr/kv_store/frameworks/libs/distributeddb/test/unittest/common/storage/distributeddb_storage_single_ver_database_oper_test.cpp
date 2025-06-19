@@ -32,19 +32,16 @@ public:
     static void TearDownTestCase();
     void SetUp();
     void TearDown();
+
 protected:
     std::string testDir_;
-    SQLiteSingleVerNaturalStore *singleVerNaturalStore_ = nullptr;
-    SQLiteSingleVerStorageEngine *singleVerStorageEngine_ = nullptr;
+    SQLiteSingleVerNaturalStore* singleVerNaturalStore_ = nullptr;
+    SQLiteSingleVerStorageEngine* singleVerStorageEngine_ = nullptr;
 };
 
-void DistributedDBStorageSingleVerDatabaseOperTest::SetUpTestCase(void)
-{
-}
+void DistributedDBStorageSingleVerDatabaseOperTest::SetUpTestCase(void) {}
 
-void DistributedDBStorageSingleVerDatabaseOperTest::TearDownTestCase(void)
-{
-}
+void DistributedDBStorageSingleVerDatabaseOperTest::TearDownTestCase(void) {}
 
 void DistributedDBStorageSingleVerDatabaseOperTest::SetUp(void)
 {
@@ -59,7 +56,7 @@ void DistributedDBStorageSingleVerDatabaseOperTest::SetUp(void)
     property.SetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::SINGLE_VER_TYPE_SQLITE);
     int errCode = E_OK;
     singleVerStorageEngine_ =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(property, errCode));
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(singleVerStorageEngine_, nullptr);
 }
@@ -131,4 +128,4 @@ HWTEST_F(DistributedDBStorageSingleVerDatabaseOperTest, DatabaseOperationTest002
     singleVerDatabaseOper->SetLocalDevId("device");
     EXPECT_EQ(singleVerDatabaseOper->Export("", passwd), -E_INVALID_ARGS);
 }
-}
+} // namespace

@@ -29,11 +29,9 @@
 #include "multi_ver_vacuum.h"
 
 namespace DistributedDB {
-enum NaturalStoreNotificationEventType {
-    NATURAL_STORE_COMMIT_EVENT = 0
-};
+enum NaturalStoreNotificationEventType { NATURAL_STORE_COMMIT_EVENT = 0 };
 class MultiVerVacuumExecutorImpl;
-class MultiVerNaturalStore final: public SyncAbleKvDB, public MultiVerKvDBSyncInterface {
+class MultiVerNaturalStore final : public SyncAbleKvDB, public MultiVerKvDBSyncInterface {
 public:
     MultiVerNaturalStore();
     ~MultiVerNaturalStore() override;
@@ -42,16 +40,16 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(MultiVerNaturalStore);
 
     // Open the database
-    int Open(const KvDBProperties &kvDBProp) override;
+    int Open(const KvDBProperties& kvDBProp) override;
 
     // Invoked automatically when connection count is zero
     void Close() override;
 
     // Create a connection object.
-    GenericKvDBConnection *NewConnection(int &errCode) override;
+    GenericKvDBConnection* NewConnection(int& errCode) override;
 
     // Get interface for syncer.
-    IKvDBSyncInterface *GetSyncInterface() override;
+    IKvDBSyncInterface* GetSyncInterface() override;
 
     // Get interface type of this kvdb.
     int GetInterfaceType() const override;
@@ -66,59 +64,59 @@ public:
     std::vector<uint8_t> GetIdentifier() const override;
 
     // Get the max timestamp of all entries in database.
-    void GetMaxTimestamp(Timestamp &stamp) const override;
+    void GetMaxTimestamp(Timestamp& stamp) const override;
 
     // Get meta data associated with the given key.
-    int GetMetaData(const Key &key, Value &value) const override;
+    int GetMetaData(const Key& key, Value& value) const override;
 
     // Put meta data as a key-value entry.
-    int PutMetaData(const Key &key, const Value &value, bool isInTransaction) override;
+    int PutMetaData(const Key& key, const Value& value, bool isInTransaction) override;
 
     // Delete multiple meta data records in a transaction.
-    int DeleteMetaData(const std::vector<Key> &keys) override;
+    int DeleteMetaData(const std::vector<Key>& keys) override;
     // Delete multiple meta data records with key prefix in a transaction.
-    int DeleteMetaDataByPrefixKey(const Key &keyPrefix) const override;
+    int DeleteMetaDataByPrefixKey(const Key& keyPrefix) const override;
 
     // Get all meta data keys.
-    int GetAllMetaKeys(std::vector<Key> &keys) const override;
+    int GetAllMetaKeys(std::vector<Key>& keys) const override;
 
-    bool IsCommitExisted(const MultiVerCommitNode &commit) const override;
+    bool IsCommitExisted(const MultiVerCommitNode& commit) const override;
 
-    int GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode> &) const override;
+    int GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode>&) const override;
 
-    int GetCommitTree(const std::map<std::string, MultiVerCommitNode> &,
-        std::vector<MultiVerCommitNode> &) const override;
+    int GetCommitTree(
+        const std::map<std::string, MultiVerCommitNode>&, std::vector<MultiVerCommitNode>&) const override;
 
-    int GetCommitData(const MultiVerCommitNode &commit, std::vector<MultiVerKvEntry *> &entries) const override;
+    int GetCommitData(const MultiVerCommitNode& commit, std::vector<MultiVerKvEntry*>& entries) const override;
 
-    MultiVerKvEntry *CreateKvEntry(const std::vector<uint8_t> &data) override;
+    MultiVerKvEntry* CreateKvEntry(const std::vector<uint8_t>& data) override;
 
-    void ReleaseKvEntry(const MultiVerKvEntry *entry) override;
+    void ReleaseKvEntry(const MultiVerKvEntry* entry) override;
 
-    bool IsValueSliceExisted(const ValueSliceHash &value) const override;
+    bool IsValueSliceExisted(const ValueSliceHash& value) const override;
 
-    int GetValueSlice(const ValueSliceHash &hashValue, ValueSlice &sliceValue) const override;
+    int GetValueSlice(const ValueSliceHash& hashValue, ValueSlice& sliceValue) const override;
 
-    int PutValueSlice(const ValueSliceHash &hashValue, const ValueSlice &sliceValue) const override;
+    int PutValueSlice(const ValueSliceHash& hashValue, const ValueSlice& sliceValue) const override;
 
-    int PutCommitData(const MultiVerCommitNode &commit, const std::vector<MultiVerKvEntry *> &entries,
-        const std::string &deviceName) override;
+    int PutCommitData(const MultiVerCommitNode& commit, const std::vector<MultiVerKvEntry*>& entries,
+        const std::string& deviceName) override;
 
-    int MergeSyncCommit(const MultiVerCommitNode &commit, const std::vector<MultiVerCommitNode> &commits) override;
+    int MergeSyncCommit(const MultiVerCommitNode& commit, const std::vector<MultiVerCommitNode>& commits) override;
 
     void NotifyStartSyncOperation() override;
 
     void NotifyFinishSyncOperation() override;
 
-    int TransferSyncCommitDevInfo(MultiVerCommitNode &commit, const std::string &devId, bool isSyncedIn) const override;
+    int TransferSyncCommitDevInfo(MultiVerCommitNode& commit, const std::string& devId, bool isSyncedIn) const override;
 
-    int Rekey(const CipherPassword &passwd) override;
+    int Rekey(const CipherPassword& passwd) override;
 
-    int Export(const std::string &filePath, const CipherPassword &passwd) override;
+    int Export(const std::string& filePath, const CipherPassword& passwd) override;
 
-    int Import(const std::string &filePath, const CipherPassword &passwd) override;
+    int Import(const std::string& filePath, const CipherPassword& passwd) override;
 
-    int GetDiffEntries(const CommitID &begin, const CommitID &end, MultiVerDiffData &data) const;
+    int GetDiffEntries(const CommitID& begin, const CommitID& end, MultiVerDiffData& data) const;
 
     uint64_t GetCurrentTimestamp();
 
@@ -127,14 +125,14 @@ public:
 
     Version GetMaxCommitVersion() const;
 
-    void SetMaxCommitVersion(const Version &version);
+    void SetMaxCommitVersion(const Version& version);
 
-    MultiVerStorageExecutor *GetHandle(bool isWrite, int &errCode,
-        bool isTrimming = false, OperatePerm perm = OperatePerm::NORMAL_PERM) const;
+    MultiVerStorageExecutor* GetHandle(
+        bool isWrite, int& errCode, bool isTrimming = false, OperatePerm perm = OperatePerm::NORMAL_PERM) const;
 
-    void ReleaseHandle(MultiVerStorageExecutor *&handle, bool isTrimming = false) const;
+    void ReleaseHandle(MultiVerStorageExecutor*& handle, bool isTrimming = false) const;
 
-    void GetCurrentTag(std::vector<uint8_t> &tag) const;
+    void GetCurrentTag(std::vector<uint8_t>& tag) const;
 
     // Just provide the version constraint for trimmming data(include observer and the snapshot)
     void AddVersionConstraintToList(Version version);
@@ -144,37 +142,36 @@ public:
     // Get the max trimmable version, if no need trimming, return 0; if need trimming all return the MAX_UINT64.
     Version GetMaxTrimmableVersion() const;
 
-    int TransObserverTypeToRegisterFunctionType(int observerType, RegisterFuncType &type) const override;
+    int TransObserverTypeToRegisterFunctionType(int observerType, RegisterFuncType& type) const override;
 
-    const KvDBProperties &GetDbProperties() const override;
+    const KvDBProperties& GetDbProperties() const override;
 
-    int RemoveKvDB(const KvDBProperties &properties) override;
+    int RemoveKvDB(const KvDBProperties& properties) override;
 
-    int GetKvDBSize(const KvDBProperties &properties, uint64_t &size) const override;
+    int GetKvDBSize(const KvDBProperties& properties, uint64_t& size) const override;
 
-    KvDBProperties &GetDbPropertyForUpdate();
+    KvDBProperties& GetDbPropertyForUpdate();
 
-    int InitStorages(const KvDBProperties &kvDBProp, bool isChangeTag = false);
+    int InitStorages(const KvDBProperties& kvDBProp, bool isChangeTag = false);
 
-    void SetSendDataInterceptor(const PushDataInterceptor &interceptor) override;
+    void SetSendDataInterceptor(const PushDataInterceptor& interceptor) override;
 
-    void SetReceiveDataInterceptor(const DataInterceptor &interceptor) override;
+    void SetReceiveDataInterceptor(const DataInterceptor& interceptor) override;
 
 private:
-
-    int CheckSubStorageVersion(const KvDBProperties &kvDBProp, bool &isSubStorageAllExist) const;
+    int CheckSubStorageVersion(const KvDBProperties& kvDBProp, bool& isSubStorageAllExist) const;
 
     int CreateStorages();
 
-    int CreateStoreDirectory(const std::string &directory, const std::string &identifierName);
+    int CreateStoreDirectory(const std::string& directory, const std::string& identifierName);
 
     void Clear();
 
     int RecoverFromException();
 
-    int CompareVerDataAndLog(IKvDBMultiVerTransaction *transaction) const;
+    int CompareVerDataAndLog(IKvDBMultiVerTransaction* transaction) const;
 
-    int ClearTempFile(const KvDBProperties &kvDBProp);
+    int ClearTempFile(const KvDBProperties& kvDBProp);
 
     int InitStorageContext(bool isChangeTag);
 
@@ -182,20 +179,20 @@ private:
 
     std::string GetStringIdentifier() const;
 
-    int CheckVersion(const KvDBProperties &kvDBProp) const;
+    int CheckVersion(const KvDBProperties& kvDBProp) const;
 
-    int CheckOverallVersionViaVersionFile(const KvDBProperties &kvDBProp, bool &isVerFileExist) const;
+    int CheckOverallVersionViaVersionFile(const KvDBProperties& kvDBProp, bool& isVerFileExist) const;
 
-    int GetVersionFilePath(const KvDBProperties &kvDBProp, std::string &outPath) const;
+    int GetVersionFilePath(const KvDBProperties& kvDBProp, std::string& outPath) const;
 
     DECLARE_OBJECT_TAG(MultiVerNaturalStore);
 
     static MultiVerVacuum shadowTrimmer_;
-    IKvDBMultiVerDataStorage *multiVerData_;
-    IKvDBCommitStorage *commitHistory_;
-    MultiVerKvDataStorage *multiVerKvStorage_;
+    IKvDBMultiVerDataStorage* multiVerData_;
+    IKvDBCommitStorage* commitHistory_;
+    MultiVerKvDataStorage* multiVerKvStorage_;
     std::unique_ptr<MultiVerStorageEngine> multiVerEngine_;
-    MultiVerVacuumExecutorImpl *trimmerImpl_;
+    MultiVerVacuumExecutorImpl* trimmerImpl_;
     mutable std::mutex commitHistMutex_;
     mutable std::mutex multiDataMutex_;
     mutable std::mutex syncerKvMutex_;
@@ -208,5 +205,5 @@ private:
 };
 } // namespace DistributedDB
 
-#endif  // MULTI_VER_NATURAL_STORE_H
+#endif // MULTI_VER_NATURAL_STORE_H
 #endif

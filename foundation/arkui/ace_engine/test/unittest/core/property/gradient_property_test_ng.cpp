@@ -88,7 +88,7 @@ HWTEST_F(GradientPropertyTestNg, gradientPropertyTest001, TestSize.Level1)
     gradient.type_ = GradientType::RADIAL;
     auto linearJson = gradient.LinearGradientToJson();
     EXPECT_TRUE(linearJson);
-    
+
     gradient.type_ = GradientType::LINEAR;
     linearJson = gradient.LinearGradientToJson();
     auto str = linearJson->GetString("angle");
@@ -127,7 +127,7 @@ HWTEST_F(GradientPropertyTestNg, gradientPropertyTest002, TestSize.Level1)
     gradient.type_ = GradientType::RADIAL;
     auto sweepJson = gradient.SweepGradientToJson();
     EXPECT_TRUE(sweepJson);
-    
+
     gradient.type_ = GradientType::SWEEP;
     sweepJson = gradient.SweepGradientToJson();
     auto str = sweepJson->GetString("start");
@@ -153,7 +153,7 @@ HWTEST_F(GradientPropertyTestNg, gradientPropertyTest003, TestSize.Level1)
     gradient.type_ = GradientType::SWEEP;
     auto radialJson = gradient.RadialGradientToJson();
     EXPECT_TRUE(radialJson);
-    
+
     gradient.type_ = GradientType::RADIAL;
     radialJson = gradient.RadialGradientToJson();
     auto str = radialJson->GetString("radius");

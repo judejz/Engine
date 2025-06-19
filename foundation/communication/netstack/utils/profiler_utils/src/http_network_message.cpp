@@ -20,38 +20,35 @@ namespace {
 #if HAS_NETMANAGER_BASE
 constexpr const size_t RESPONSE_BODY_MAX_SIZE = 64 * 1024;
 #endif
-}
+} // namespace
 
 #if HAS_NETMANAGER_BASE
-HttpNetworkMessage::HttpNetworkMessage(std::string requestId, Http::HttpRequestOptions &request,
-                                       Http::HttpResponse &response, CURL *handle)
-    : INetworkMessage(std::move(requestId)),
-      handle_(handle),
-      request_(request),
-      response_(response) {}
+HttpNetworkMessage::HttpNetworkMessage(
+    std::string requestId, Http::HttpRequestOptions& request, Http::HttpResponse& response, CURL* handle)
+    : INetworkMessage(std::move(requestId)), handle_(handle), request_(request), response_(response)
+{}
 #endif
 
 HttpNetworkMessage::~HttpNetworkMessage() = default;
 
 DfxMessage HttpNetworkMessage::Parse()
 {
-    DfxMessage msg{};
+    DfxMessage msg {};
 #if HAS_NETMANAGER_BASE
     GetTimeInfoFromCurlHandle(timeInfo_, handle_);
     msg.requestBeginTime_ = requestBeginTime_;
     msg.dnsEndTime_ = msg.requestBeginTime_ + static_cast<uint64_t>(timeInfo_.dnsTime);
     msg.tcpConnectEndTime_ =
-            msg.dnsEndTime_ + static_cast<uint64_t>(std::max(0.0, timeInfo_.tcpConnectTime - timeInfo_.dnsTime));
-    msg.tlsHandshakeEndTime_ = msg.tcpConnectEndTime_ +
-                               static_cast<uint64_t>(std::max(0.0, timeInfo_.tlsHandshakeTime -
-                                                                   timeInfo_.tcpConnectTime));
-    msg.firstSendTime_ = msg.tlsHandshakeEndTime_ +
-                         static_cast<uint64_t>(std::max(0.0, timeInfo_.firstSendTime -
-                                                             std::max({timeInfo_.dnsTime,
-                                                                       timeInfo_.tcpConnectTime,
-                                                                       timeInfo_.tlsHandshakeTime})));
-    msg.firstRecvTime_ = msg.firstSendTime_ +
-                         static_cast<uint64_t>(std::max(0.0, timeInfo_.firstRecvTime - timeInfo_.firstSendTime));
+        msg.dnsEndTime_ + static_cast<uint64_t>(std::max(0.0, timeInfo_.tcpConnectTime - timeInfo_.dnsTime));
+    msg.tlsHandshakeEndTime_ = msg.tcpConnectEndTime_ + static_cast<uint64_t>(std::max(0.0,
+                                                            timeInfo_.tlsHandshakeTime - timeInfo_.tcpConnectTime));
+    msg.firstSendTime_ =
+        msg.tlsHandshakeEndTime_ +
+        static_cast<uint64_t>(
+            std::max(0.0, timeInfo_.firstSendTime -
+                              std::max({ timeInfo_.dnsTime, timeInfo_.tcpConnectTime, timeInfo_.tlsHandshakeTime })));
+    msg.firstRecvTime_ =
+        msg.firstSendTime_ + static_cast<uint64_t>(std::max(0.0, timeInfo_.firstRecvTime - timeInfo_.firstSendTime));
     msg.requestEndTime_ = msg.firstRecvTime_ + static_cast<uint64_t>(timeInfo_.totalTime - timeInfo_.firstRecvTime);
     msg.requestId_ = requestId_;
     msg.requestUrl_ = request_.GetUrl();
@@ -71,4 +68,4 @@ DfxMessage HttpNetworkMessage::Parse()
 #endif
     return msg;
 }
-}
+} // namespace OHOS::NetStack

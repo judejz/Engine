@@ -24,16 +24,11 @@ namespace OHOS {
 namespace MMI {
 JoystickTransformProcessor::JoystickTransformProcessor(int32_t deviceId) : deviceId_(deviceId)
 {
-    joystickType.emplace_back(
-        std::make_pair(LIBINPUT_JOYSTICK_AXIS_SOURCE_ABS_X, PointerEvent::AXIS_TYPE_ABS_X));
-    joystickType.emplace_back(
-        std::make_pair(LIBINPUT_JOYSTICK_AXIS_SOURCE_ABS_Y, PointerEvent::AXIS_TYPE_ABS_Y));
-    joystickType.emplace_back(
-        std::make_pair(LIBINPUT_JOYSTICK_AXIS_SOURCE_ABS_Z, PointerEvent::AXIS_TYPE_ABS_Z));
-    joystickType.emplace_back(
-        std::make_pair(LIBINPUT_JOYSTICK_AXIS_SOURCE_ABS_RZ, PointerEvent::AXIS_TYPE_ABS_RZ));
-    joystickType.emplace_back(
-        std::make_pair(LIBINPUT_JOYSTICK_AXIS_SOURCE_ABS_GAS, PointerEvent::AXIS_TYPE_ABS_GAS));
+    joystickType.emplace_back(std::make_pair(LIBINPUT_JOYSTICK_AXIS_SOURCE_ABS_X, PointerEvent::AXIS_TYPE_ABS_X));
+    joystickType.emplace_back(std::make_pair(LIBINPUT_JOYSTICK_AXIS_SOURCE_ABS_Y, PointerEvent::AXIS_TYPE_ABS_Y));
+    joystickType.emplace_back(std::make_pair(LIBINPUT_JOYSTICK_AXIS_SOURCE_ABS_Z, PointerEvent::AXIS_TYPE_ABS_Z));
+    joystickType.emplace_back(std::make_pair(LIBINPUT_JOYSTICK_AXIS_SOURCE_ABS_RZ, PointerEvent::AXIS_TYPE_ABS_RZ));
+    joystickType.emplace_back(std::make_pair(LIBINPUT_JOYSTICK_AXIS_SOURCE_ABS_GAS, PointerEvent::AXIS_TYPE_ABS_GAS));
     joystickType.emplace_back(
         std::make_pair(LIBINPUT_JOYSTICK_AXIS_SOURCE_ABS_BRAKE, PointerEvent::AXIS_TYPE_ABS_BRAKE));
     joystickType.emplace_back(
@@ -85,7 +80,7 @@ int32_t JoystickTransformProcessor::LibinputButtonToPointer(const uint32_t butto
     return (iter == LibinputChangeToPointer.end() ? PointerEvent::BUTTON_NONE : iter->second);
 }
 
-bool JoystickTransformProcessor::OnEventJoystickAxis(struct libinput_event *event)
+bool JoystickTransformProcessor::OnEventJoystickAxis(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     CHKPF(event);
@@ -99,7 +94,7 @@ bool JoystickTransformProcessor::OnEventJoystickAxis(struct libinput_event *even
     pointerEvent_->SetPointerAction(PointerEvent::POINTER_ACTION_AXIS_UPDATE);
     pointerEvent_->SetSourceType(PointerEvent::SOURCE_TYPE_JOYSTICK);
 
-    for (const auto &item : joystickType) {
+    for (const auto& item : joystickType) {
         if (libinput_event_get_joystick_axis_value_is_changed(data, item.first) != 0) {
             struct libinput_event_joystick_axis_abs_info* axisInfo =
                 libinput_event_get_joystick_axis_abs_info(data, item.first);
@@ -111,7 +106,7 @@ bool JoystickTransformProcessor::OnEventJoystickAxis(struct libinput_event *even
     return true;
 }
 
-std::shared_ptr<PointerEvent> JoystickTransformProcessor::OnEvent(struct libinput_event *event)
+std::shared_ptr<PointerEvent> JoystickTransformProcessor::OnEvent(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     CHKPP(event);
@@ -142,7 +137,7 @@ std::shared_ptr<PointerEvent> JoystickTransformProcessor::OnEvent(struct libinpu
         }
     }
     WinMgr->UpdateTargetPointer(pointerEvent_);
-   
+
     return pointerEvent_;
 }
 } // namespace MMI

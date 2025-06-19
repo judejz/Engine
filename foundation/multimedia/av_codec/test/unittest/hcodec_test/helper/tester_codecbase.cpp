@@ -27,7 +27,7 @@ void TesterCodecBase::CallBack::OnError(AVCodecErrorType errorType, int32_t erro
     TLOGI(">>");
 }
 
-void TesterCodecBase::CallBack::OnOutputFormatChanged(const Format &format)
+void TesterCodecBase::CallBack::OnOutputFormatChanged(const Format& format)
 {
     TLOGI(">>");
 }
@@ -83,7 +83,7 @@ bool TesterCodecBase::Create()
         TLOGE("Create failed");
         return false;
     }
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = codec_->Init(meta);
     if (err != AVCS_ERR_OK) {
         TLOGE("Init failed");
@@ -211,10 +211,10 @@ bool TesterCodecBase::ConfigureEncoder()
         fmt.PutIntValue(OHOS::Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, true);
         int32_t temporalGopSize = 0;
         switch (opt_.layerCnt.value()) {
-            case 2: // 2: temporal layerCnt
+            case 2:                  // 2: temporal layerCnt
                 temporalGopSize = 2; // 2: temporalGopSize
                 break;
-            case 3: // 3: temporal layerCnt
+            case 3:                  // 3: temporal layerCnt
                 temporalGopSize = 4; // 4: temporalGopSize
                 break;
             default:
@@ -292,11 +292,11 @@ bool TesterCodecBase::SetEncoderPerFrameParam(BufInfo& buf, const PerFrameParams
         meta->SetData(OHOS::Media::Tag::VIDEO_ENCODER_QP_MAX, static_cast<int32_t>(param.qpRange->qpMax));
     }
     if (param.ltrParam.has_value()) {
-        meta->SetData(OHOS::Media::Tag::VIDEO_ENCODER_PER_FRAME_MARK_LTR,
-            static_cast<int32_t>(param.ltrParam->markAsLTR));
+        meta->SetData(
+            OHOS::Media::Tag::VIDEO_ENCODER_PER_FRAME_MARK_LTR, static_cast<int32_t>(param.ltrParam->markAsLTR));
         if (param.ltrParam->useLTR > 0) {
-            meta->SetData(OHOS::Media::Tag::VIDEO_ENCODER_PER_FRAME_USE_LTR,
-                static_cast<int32_t>(param.ltrParam->useLTRPoc));
+            meta->SetData(
+                OHOS::Media::Tag::VIDEO_ENCODER_PER_FRAME_USE_LTR, static_cast<int32_t>(param.ltrParam->useLTRPoc));
         }
     }
     if (param.discard.has_value()) {
@@ -387,13 +387,10 @@ bool TesterCodecBase::WaitForInput(BufInfo& buf)
     {
         unique_lock<mutex> lk(inputMtx_);
         if (opt_.timeout == -1) {
-            inputCond_.wait(lk, [this] {
-                return !inputList_.empty();
-            });
+            inputCond_.wait(lk, [this] { return !inputList_.empty(); });
         } else {
-            bool ret = inputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] {
-                return !inputList_.empty();
-            });
+            bool ret =
+                inputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] { return !inputList_.empty(); });
             if (!ret) {
                 TLOGE("time out");
                 return false;
@@ -448,13 +445,10 @@ bool TesterCodecBase::WaitForOutput(BufInfo& buf)
     {
         unique_lock<mutex> lk(outputMtx_);
         if (opt_.timeout == -1) {
-            outputCond_.wait(lk, [this] {
-                return !outputList_.empty();
-            });
+            outputCond_.wait(lk, [this] { return !outputList_.empty(); });
         } else {
-            bool waitRes = outputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] {
-                return !outputList_.empty();
-            });
+            bool waitRes =
+                outputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] { return !outputList_.empty(); });
             if (!waitRes) {
                 TLOGE("time out");
                 return false;
@@ -531,4 +525,4 @@ bool TesterCodecBase::ConfigureDecoder()
     CostRecorder::Instance().Update(begin, "Configure");
     return true;
 }
-}
+} // namespace OHOS::MediaAVCodec

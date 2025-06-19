@@ -90,7 +90,7 @@ AshmemAllocator::~AshmemAllocator()
 
 bool AshmemAllocator::MapAshmem(int mapType)
 {
-    void *startAddr = ::mmap(nullptr, size_, mapType, MAP_SHARED, fd_, 0);
+    void* startAddr = ::mmap(nullptr, size_, mapType, MAP_SHARED, fd_, 0);
     if (startAddr == MAP_FAILED) {
         ROSEN_LOGE("AshmemAllocator::MapAshmem MAP_FAILED");
         return false;
@@ -99,7 +99,7 @@ bool AshmemAllocator::MapAshmem(int mapType)
     return true;
 }
 
-bool AshmemAllocator::WriteToAshmem(const void *data, size_t size)
+bool AshmemAllocator::WriteToAshmem(const void* data, size_t size)
 {
     if (data == nullptr || size_ < size) {
         return false;
@@ -179,8 +179,7 @@ void* AshmemAllocator::Realloc(void* data, size_t newSize)
     return data_;
 }
 
-void RSAshmemHelper::CopyFileDescriptor(
-    MessageParcel* ashmemParcel, std::shared_ptr<MessageParcel>& dataParcel)
+void RSAshmemHelper::CopyFileDescriptor(MessageParcel* ashmemParcel, std::shared_ptr<MessageParcel>& dataParcel)
 {
     binder_size_t* object = reinterpret_cast<binder_size_t*>(dataParcel->GetObjectOffsets());
     size_t objectNum = dataParcel->GetOffsetsSize();

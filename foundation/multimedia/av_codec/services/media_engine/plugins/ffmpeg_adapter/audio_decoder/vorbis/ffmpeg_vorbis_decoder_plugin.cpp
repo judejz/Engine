@@ -26,7 +26,7 @@ using namespace OHOS::Media;
 using namespace OHOS::Media::Plugins;
 using namespace Ffmpeg;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-FFmpegVorbisDecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-FFmpegVorbisDecoderPlugin" };
 constexpr uint8_t EXTRADATA_FIRST_CHAR = 2;
 constexpr int COMMENT_HEADER_LENGTH = 16;
 constexpr int COMMENT_HEADER_PADDING_LENGTH = 8;
@@ -48,8 +48,7 @@ namespace Plugins {
 namespace Ffmpeg {
 FFmpegVorbisDecoderPlugin::FFmpegVorbisDecoderPlugin(const std::string& name)
     : CodecPlugin(name), channels_(0), basePlugin(std::make_unique<FfmpegBaseDecoder>())
-{
-}
+{}
 
 FFmpegVorbisDecoderPlugin::~FFmpegVorbisDecoderPlugin()
 {
@@ -83,7 +82,7 @@ Status FFmpegVorbisDecoderPlugin::Stop()
     return Status::OK;
 }
 
-Status FFmpegVorbisDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &parameter)
+Status FFmpegVorbisDecoderPlugin::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     if (!CheckFormat(parameter)) {
         return Status::ERROR_INVALID_PARAMETER;
@@ -116,28 +115,28 @@ Status FFmpegVorbisDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &para
     return basePlugin->OpenContext();
 }
 
-Status FFmpegVorbisDecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
+Status FFmpegVorbisDecoderPlugin::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     parameter = basePlugin->GetFormat();
     return Status::OK;
 }
 
-Status FFmpegVorbisDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status FFmpegVorbisDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-Status FFmpegVorbisDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer)
+Status FFmpegVorbisDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     return basePlugin->ProcessReceiveData(outputBuffer);
 }
 
-Status FFmpegVorbisDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers)
+Status FFmpegVorbisDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers)
 {
     return Status::OK;
 }
 
-Status FFmpegVorbisDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers)
+Status FFmpegVorbisDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers)
 {
     return Status::OK;
 }
@@ -152,12 +151,12 @@ Status FFmpegVorbisDecoderPlugin::Release()
     return basePlugin->Release();
 }
 
-bool FFmpegVorbisDecoderPlugin::CheckSampleFormat(const std::shared_ptr<Meta> &format)
+bool FFmpegVorbisDecoderPlugin::CheckSampleFormat(const std::shared_ptr<Meta>& format)
 {
     return basePlugin->CheckSampleFormat(format, channels_);
 }
 
-bool FFmpegVorbisDecoderPlugin::CheckFormat(const std::shared_ptr<Meta> &format)
+bool FFmpegVorbisDecoderPlugin::CheckFormat(const std::shared_ptr<Meta>& format)
 {
     if (!CheckChannelCount(format) || !CheckSampleRate(format)) {
         return false;
@@ -165,7 +164,7 @@ bool FFmpegVorbisDecoderPlugin::CheckFormat(const std::shared_ptr<Meta> &format)
     return true;
 }
 
-bool FFmpegVorbisDecoderPlugin::CheckChannelCount(const std::shared_ptr<Meta> &format)
+bool FFmpegVorbisDecoderPlugin::CheckChannelCount(const std::shared_ptr<Meta>& format)
 {
     if (!format->GetData(Tag::AUDIO_CHANNEL_COUNT, channels_)) {
         AVCODEC_LOGE("parameter channel_count missing");
@@ -178,7 +177,7 @@ bool FFmpegVorbisDecoderPlugin::CheckChannelCount(const std::shared_ptr<Meta> &f
     return true;
 }
 
-bool FFmpegVorbisDecoderPlugin::CheckSampleRate(const std::shared_ptr<Meta> &format) const
+bool FFmpegVorbisDecoderPlugin::CheckSampleRate(const std::shared_ptr<Meta>& format) const
 {
     int32_t sampleRate;
     if (!format->GetData(Tag::AUDIO_SAMPLE_RATE, sampleRate)) {
@@ -197,11 +196,11 @@ void FFmpegVorbisDecoderPlugin::GetExtradataSize(size_t idSize, size_t setupSize
 {
     auto codecCtx = basePlugin->GetCodecContext();
     auto extradata_size = 1 + (1 + idSize / NUMBER_PER_BYTES + idSize) +
-                               (1 + COMMENT_HEADER_LENGTH / NUMBER_PER_BYTES + COMMENT_HEADER_LENGTH) + setupSize;
+                          (1 + COMMENT_HEADER_LENGTH / NUMBER_PER_BYTES + COMMENT_HEADER_LENGTH) + setupSize;
     codecCtx->extradata_size = static_cast<int32_t>(extradata_size);
 }
 
-int FFmpegVorbisDecoderPlugin::PutHeaderLength(uint8_t *p, size_t value) const
+int FFmpegVorbisDecoderPlugin::PutHeaderLength(uint8_t* p, size_t value) const
 {
     int n = 0;
     while (value >= 0xff) {
@@ -229,7 +228,7 @@ void FFmpegVorbisDecoderPlugin::PutCommentHeader(int offset) const
     data[pos] = COMMENT_HEADER_LAST_CHAR;
 }
 
-Status FFmpegVorbisDecoderPlugin::GenExtradata(const std::shared_ptr<Meta> &format) const
+Status FFmpegVorbisDecoderPlugin::GenExtradata(const std::shared_ptr<Meta>& format) const
 {
     AVCODEC_LOGD("GenExtradata start");
     std::vector<uint8_t> idHeader;
@@ -244,7 +243,7 @@ Status FFmpegVorbisDecoderPlugin::GenExtradata(const std::shared_ptr<Meta> &form
     }
     GetExtradataSize(idHeader.size(), setupHeader.size());
     auto codecCtx = basePlugin->GetCodecContext();
-    codecCtx->extradata = static_cast<uint8_t *>(av_mallocz(codecCtx->extradata_size + AV_INPUT_BUFFER_PADDING_SIZE));
+    codecCtx->extradata = static_cast<uint8_t*>(av_mallocz(codecCtx->extradata_size + AV_INPUT_BUFFER_PADDING_SIZE));
 
     int offset = 0;
     codecCtx->extradata[0] = EXTRADATA_FIRST_CHAR;
@@ -264,8 +263,8 @@ Status FFmpegVorbisDecoderPlugin::GenExtradata(const std::shared_ptr<Meta> &form
     PutCommentHeader(offset);
     offset += COMMENT_HEADER_LENGTH;
     // put setup header
-    ret = memcpy_s(codecCtx->extradata + offset, codecCtx->extradata_size - offset, setupHeader.data(),
-                   setupHeader.size());
+    ret = memcpy_s(
+        codecCtx->extradata + offset, codecCtx->extradata_size - offset, setupHeader.data(), setupHeader.size());
     if (ret != 0) {
         AVCODEC_LOGE("memory copy failed: %{public}d", ret);
         return Status::ERROR_UNKNOWN;

@@ -99,12 +99,11 @@ public:
             return;
         }
         json->PutExtAttr("enableArrow", V2::ConvertBoolToString(GetEnableArrow().value_or(false)).c_str(), filter);
-        json->PutExtAttr("arrowOffset",
-            GetArrowOffset().value_or(Dimension(0.0, DimensionUnit::VP)).ToString().c_str(), filter);
-        json->PutExtAttr("arrowPosition",
-            GetArrowPosition().value_or(OffsetF(0.0f, 0.0f)).ToString().c_str(), filter);
-        json->PutExtAttr("arrowPlacement",
-            ConvertPlacementToString(GetArrowPlacement().value_or(Placement::NONE)).c_str(), filter);
+        json->PutExtAttr(
+            "arrowOffset", GetArrowOffset().value_or(Dimension(0.0, DimensionUnit::VP)).ToString().c_str(), filter);
+        json->PutExtAttr("arrowPosition", GetArrowPosition().value_or(OffsetF(0.0f, 0.0f)).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "arrowPlacement", ConvertPlacementToString(GetArrowPlacement().value_or(Placement::NONE)).c_str(), filter);
     }
 
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(EnableArrow, bool, PROPERTY_UPDATE_RENDER);

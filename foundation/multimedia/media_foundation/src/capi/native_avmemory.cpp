@@ -25,22 +25,22 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION,
 
 using namespace OHOS::Media;
 
-struct OH_AVMemory *OH_AVMemory_Create(int32_t size)
+struct OH_AVMemory* OH_AVMemory_Create(int32_t size)
 {
     FALSE_RETURN_V_MSG_E(size >= 0, nullptr, "size %{public}d is error!", size);
     std::shared_ptr<AVSharedMemoryBase> sharedMemory =
         std::make_shared<AVSharedMemoryBase>(size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
-    FALSE_RETURN_V_MSG_E(sharedMemory->Init() == static_cast<int32_t>(Status::OK), nullptr,
-                         "create OH_AVMemory failed");
+    FALSE_RETURN_V_MSG_E(
+        sharedMemory->Init() == static_cast<int32_t>(Status::OK), nullptr, "create OH_AVMemory failed");
 
-    struct OH_AVMemory *mem = new (std::nothrow) OH_AVMemory(sharedMemory);
+    struct OH_AVMemory* mem = new (std::nothrow) OH_AVMemory(sharedMemory);
     FALSE_RETURN_V_MSG_E(mem != nullptr, nullptr, "failed to new OH_AVMemory");
     mem->isUserCreated = true;
 
     return mem;
 }
 
-uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem)
+uint8_t* OH_AVMemory_GetAddr(struct OH_AVMemory* mem)
 {
     FALSE_RETURN_V_MSG_E(mem != nullptr, nullptr, "input mem is nullptr!");
     FALSE_RETURN_V_MSG_E(mem->magic_ == MFMagic::MFMAGIC_SHARED_MEMORY, nullptr, "magic error!");
@@ -48,7 +48,7 @@ uint8_t *OH_AVMemory_GetAddr(struct OH_AVMemory *mem)
     return mem->memory_->GetBase();
 }
 
-int32_t OH_AVMemory_GetSize(struct OH_AVMemory *mem)
+int32_t OH_AVMemory_GetSize(struct OH_AVMemory* mem)
 {
     FALSE_RETURN_V_MSG_E(mem != nullptr, -1, "input mem is nullptr!");
     FALSE_RETURN_V_MSG_E(mem->magic_ == MFMagic::MFMAGIC_SHARED_MEMORY, -1, "magic error!");
@@ -56,7 +56,7 @@ int32_t OH_AVMemory_GetSize(struct OH_AVMemory *mem)
     return mem->memory_->GetSize();
 }
 
-OH_AVErrCode OH_AVMemory_Destroy(struct OH_AVMemory *mem)
+OH_AVErrCode OH_AVMemory_Destroy(struct OH_AVMemory* mem)
 {
     FALSE_RETURN_V_MSG_E(mem != nullptr, AV_ERR_INVALID_VAL, "input mem is nullptr!");
     FALSE_RETURN_V_MSG_E(mem->magic_ == MFMagic::MFMAGIC_SHARED_MEMORY, AV_ERR_INVALID_VAL, "magic error!");

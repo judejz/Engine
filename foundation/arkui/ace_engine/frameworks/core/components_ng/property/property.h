@@ -223,16 +223,16 @@ public:                                                                         
         On##name##Update(value);                                                        \
     }
 
-#define ACE_DEFINE_PROPERTY_FUNC_WITH_GROUP(group, name, type)  \
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_GET(group, name, type)  \
-    void Update##name(const type& value)                        \
-    {                                                           \
-        auto& groupProperty = GetOrCreate##group();             \
-        if (groupProperty->Check##name(value)) {                \
-            return;                                             \
-        }                                                       \
-        groupProperty->Update##name(value);                     \
-        On##name##Update(value);                                \
+#define ACE_DEFINE_PROPERTY_FUNC_WITH_GROUP(group, name, type) \
+    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_GET(group, name, type) \
+    void Update##name(const type& value)                       \
+    {                                                          \
+        auto& groupProperty = GetOrCreate##group();            \
+        if (groupProperty->Check##name(value)) {               \
+            return;                                            \
+        }                                                      \
+        groupProperty->Update##name(value);                    \
+        On##name##Update(value);                               \
     }
 
 #define ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_GET(name, type)   \
@@ -297,18 +297,18 @@ public:                                                                         
         On##name##Update(value);                                                          \
     }
 
-#define ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(name, type)     \
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_GET(name, type)          \
-public:                                                             \
-    void Update##name(const type& value)                            \
-    {                                                               \
-        if (prop##name##_.has_value()) {                            \
-            if (NearEqual(prop##name##_.value(), value)) {          \
-                return;                                             \
-            }                                                       \
-        }                                                           \
-        prop##name##_ = value;                                      \
-        On##name##Update(value);                                    \
+#define ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(name, type) \
+    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_GET(name, type)      \
+public:                                                         \
+    void Update##name(const type& value)                        \
+    {                                                           \
+        if (prop##name##_.has_value()) {                        \
+            if (NearEqual(prop##name##_.value(), value)) {      \
+                return;                                         \
+            }                                                   \
+        }                                                       \
+        prop##name##_ = value;                                  \
+        On##name##Update(value);                                \
     }
 
 #define ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP_FOR_VIRTUAL_NODE(name, type)                 \

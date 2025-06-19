@@ -23,12 +23,12 @@
 #include "codeclist_builder.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecList_builder"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecList_builder" };
 }
 namespace OHOS {
 namespace MediaAVCodec {
 #ifndef CLIENT_SUPPORT_CODEC
-int32_t VideoCodecList::GetCapabilityList(std::vector<CapabilityData> &caps)
+int32_t VideoCodecList::GetCapabilityList(std::vector<CapabilityData>& caps)
 {
     auto ret = FCodecLoader::GetCapabilityList(caps);
     if (ret == AVCS_ERR_OK) {
@@ -37,7 +37,7 @@ int32_t VideoCodecList::GetCapabilityList(std::vector<CapabilityData> &caps)
     return ret;
 }
 
-int32_t VideoHevcDecoderList::GetCapabilityList(std::vector<CapabilityData> &caps)
+int32_t VideoHevcDecoderList::GetCapabilityList(std::vector<CapabilityData>& caps)
 {
     auto ret = HevcDecoderLoader::GetCapabilityList(caps);
     if (ret == AVCS_ERR_OK) {
@@ -46,10 +46,10 @@ int32_t VideoHevcDecoderList::GetCapabilityList(std::vector<CapabilityData> &cap
     return ret;
 }
 #endif
-int32_t AudioCodecList::GetCapabilityList(std::vector<CapabilityData> &caps)
+int32_t AudioCodecList::GetCapabilityList(std::vector<CapabilityData>& caps)
 {
     auto audioCapabilities = AudioCodeclistInfo::GetInstance().GetAudioCapabilities();
-    for (const auto &v : audioCapabilities) {
+    for (const auto& v : audioCapabilities) {
         caps.emplace_back(v);
     }
     AVCODEC_LOGI("Get capability from audio codec list successful");

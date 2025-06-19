@@ -18,12 +18,12 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderClient"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderClient" };
 }
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<RecorderClient> RecorderClient::Create(const sptr<IStandardRecorderService> &ipcProxy)
+std::shared_ptr<RecorderClient> RecorderClient::Create(const sptr<IStandardRecorderService>& ipcProxy)
 {
     CHECK_AND_RETURN_RET_LOG(ipcProxy != nullptr, nullptr, "ipcProxy is nullptr..");
 
@@ -36,8 +36,7 @@ std::shared_ptr<RecorderClient> RecorderClient::Create(const sptr<IStandardRecor
     return recorder;
 }
 
-RecorderClient::RecorderClient(const sptr<IStandardRecorderService> &ipcProxy)
-    : recorderProxy_(ipcProxy)
+RecorderClient::RecorderClient(const sptr<IStandardRecorderService>& ipcProxy) : recorderProxy_(ipcProxy)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -70,7 +69,7 @@ void RecorderClient::MediaServerDied()
 int32_t RecorderClient::CreateListenerObject()
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    listenerStub_ = new(std::nothrow) RecorderListenerStub();
+    listenerStub_ = new (std::nothrow) RecorderListenerStub();
     CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, MSERR_NO_MEMORY, "failed to new RecorderListenerStub object");
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
 
@@ -82,7 +81,7 @@ int32_t RecorderClient::CreateListenerObject()
     return recorderProxy_->SetListenerObject(object);
 }
 
-int32_t RecorderClient::SetVideoSource(VideoSourceType source, int32_t &sourceId)
+int32_t RecorderClient::SetVideoSource(VideoSourceType source, int32_t& sourceId)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
@@ -141,18 +140,17 @@ int32_t RecorderClient::SetVideoEnableTemporalScale(int32_t sourceId, bool enabl
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
 
-    MEDIA_LOGD("SetVideoEnableTemporalScale sourceId(%{public}d), enableTemporalScale(%{public}d)",
-        sourceId, enableTemporalScale);
+    MEDIA_LOGD("SetVideoEnableTemporalScale sourceId(%{public}d), enableTemporalScale(%{public}d)", sourceId,
+        enableTemporalScale);
     return recorderProxy_->SetVideoEnableTemporalScale(sourceId, enableTemporalScale);
 }
 
-int32_t RecorderClient::SetMetaSource(MetaSourceType source, int32_t &sourceId)
+int32_t RecorderClient::SetMetaSource(MetaSourceType source, int32_t& sourceId)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
 
-    MEDIA_LOGD("SetMetaSourceType source(%{public}d), sourceId(%{public}d)",
-        source, sourceId);
+    MEDIA_LOGD("SetMetaSourceType source(%{public}d), sourceId(%{public}d)", source, sourceId);
     return recorderProxy_->SetMetaSource(source, sourceId);
 }
 
@@ -165,33 +163,30 @@ int32_t RecorderClient::SetMetaConfigs(int32_t sourceId)
     return recorderProxy_->SetMetaConfigs(sourceId);
 }
 
-int32_t RecorderClient::SetMetaMimeType(int32_t sourceId, const std::string_view &type)
+int32_t RecorderClient::SetMetaMimeType(int32_t sourceId, const std::string_view& type)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
 
-    MEDIA_LOGD("SetMetaMimeType sourceId(%{public}d), MetaMimeType(%{public}s)",
-        sourceId, type.data());
+    MEDIA_LOGD("SetMetaMimeType sourceId(%{public}d), MetaMimeType(%{public}s)", sourceId, type.data());
     return recorderProxy_->SetMetaMimeType(sourceId, type);
 }
 
-int32_t RecorderClient::SetMetaTimedKey(int32_t sourceId, const std::string_view &timedKey)
+int32_t RecorderClient::SetMetaTimedKey(int32_t sourceId, const std::string_view& timedKey)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
 
-    MEDIA_LOGD("SetMetaTimedKey sourceId(%{public}d), MetaTimedKey(%{public}s)",
-        sourceId, timedKey.data());
+    MEDIA_LOGD("SetMetaTimedKey sourceId(%{public}d), MetaTimedKey(%{public}s)", sourceId, timedKey.data());
     return recorderProxy_->SetMetaTimedKey(sourceId, timedKey);
 }
 
-int32_t RecorderClient::SetMetaSourceTrackMime(int32_t sourceId, const std::string_view &srcTrackMime)
+int32_t RecorderClient::SetMetaSourceTrackMime(int32_t sourceId, const std::string_view& srcTrackMime)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
 
-    MEDIA_LOGD("SetMetaSourceTrackMime sourceId(%{public}d), srcTrackMime(%{public}s)",
-        sourceId, srcTrackMime.data());
+    MEDIA_LOGD("SetMetaSourceTrackMime sourceId(%{public}d), srcTrackMime(%{public}s)", sourceId, srcTrackMime.data());
     return recorderProxy_->SetMetaSourceTrackMime(sourceId, srcTrackMime);
 }
 
@@ -222,7 +217,7 @@ sptr<OHOS::Surface> RecorderClient::GetMetaSurface(int32_t sourceId)
     return recorderProxy_->GetMetaSurface(sourceId);
 }
 
-int32_t RecorderClient::SetAudioSource(AudioSourceType source, int32_t &sourceId)
+int32_t RecorderClient::SetAudioSource(AudioSourceType source, int32_t& sourceId)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
@@ -267,7 +262,7 @@ int32_t RecorderClient::SetAudioEncodingBitRate(int32_t sourceId, int32_t bitRat
     return recorderProxy_->SetAudioEncodingBitRate(sourceId, bitRate);
 }
 
-int32_t RecorderClient::SetDataSource(DataSourceType dataType, int32_t &sourceId)
+int32_t RecorderClient::SetDataSource(DataSourceType dataType, int32_t& sourceId)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
@@ -276,7 +271,7 @@ int32_t RecorderClient::SetDataSource(DataSourceType dataType, int32_t &sourceId
     return recorderProxy_->SetDataSource(dataType, sourceId);
 }
 
-int32_t RecorderClient::SetUserCustomInfo(Meta &userCustomInfo)
+int32_t RecorderClient::SetUserCustomInfo(Meta& userCustomInfo)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
@@ -285,7 +280,7 @@ int32_t RecorderClient::SetUserCustomInfo(Meta &userCustomInfo)
     return recorderProxy_->SetUserCustomInfo(userCustomInfo);
 }
 
-int32_t RecorderClient::SetGenre(std::string &genre)
+int32_t RecorderClient::SetGenre(std::string& genre)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
@@ -325,7 +320,7 @@ int32_t RecorderClient::SetFileGenerationMode(FileGenerationMode mode)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
- 
+
     MEDIA_LOGD("SetFileGenerationMode FileGenerationMode(%{public}d)", static_cast<int32_t>(mode));
     return recorderProxy_->SetFileGenerationMode(mode);
 }
@@ -361,11 +356,11 @@ void RecorderClient::SetOrientationHint(int32_t rotation)
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_LOG(recorderProxy_ != nullptr, "recorder service does not exist.");
 
-    MEDIA_LOGD ("SetLocation orientation hint: %{public}d", rotation);
+    MEDIA_LOGD("SetLocation orientation hint: %{public}d", rotation);
     recorderProxy_->SetOrientationHint(rotation);
 }
 
-int32_t RecorderClient::SetRecorderCallback(const std::shared_ptr<RecorderCallback> &callback)
+int32_t RecorderClient::SetRecorderCallback(const std::shared_ptr<RecorderCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, MSERR_NO_MEMORY, "input param callback is nullptr.");
     CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, MSERR_NO_MEMORY, "listenerStub_ is nullptr.");
@@ -459,14 +454,14 @@ int32_t RecorderClient::SetFileSplitDuration(FileSplitType type, int64_t timesta
     return recorderProxy_->SetFileSplitDuration(type, timestamp, duration);
 }
 
-int32_t RecorderClient::SetParameter(int32_t sourceId, const Format &format)
+int32_t RecorderClient::SetParameter(int32_t sourceId, const Format& format)
 {
     (void)sourceId;
     (void)format;
     return MSERR_INVALID_OPERATION;
 }
 
-int32_t RecorderClient::GetAVRecorderConfig(ConfigMap &configMap)
+int32_t RecorderClient::GetAVRecorderConfig(ConfigMap& configMap)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
@@ -475,7 +470,7 @@ int32_t RecorderClient::GetAVRecorderConfig(ConfigMap &configMap)
     return recorderProxy_->GetAVRecorderConfig(configMap);
 }
 
-int32_t RecorderClient::GetLocation(Location &location)
+int32_t RecorderClient::GetLocation(Location& location)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
@@ -484,7 +479,7 @@ int32_t RecorderClient::GetLocation(Location &location)
     return recorderProxy_->GetLocation(location);
 }
 
-int32_t RecorderClient::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo)
+int32_t RecorderClient::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");
@@ -493,7 +488,7 @@ int32_t RecorderClient::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &ch
     return recorderProxy_->GetCurrentCapturerChangeInfo(changeInfo);
 }
 
-int32_t RecorderClient::GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo)
+int32_t RecorderClient::GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProxy_ != nullptr, MSERR_NO_MEMORY, "recorder service does not exist.");

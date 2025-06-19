@@ -237,7 +237,7 @@ void SkiaGPUContext::PurgeUnlockedResources(bool scratchResourcesOnly)
     grContext_->purgeUnlockedResources(scratchResourcesOnly);
 }
 
-void SkiaGPUContext::PurgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GPUResourceTag &tag)
+void SkiaGPUContext::PurgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GPUResourceTag& tag)
 {
     if (!grContext_) {
         LOGD("SkiaGPUContext::PurgeUnlockedResourcesByTag, grContext_ is nullptr");
@@ -265,8 +265,8 @@ void SkiaGPUContext::PurgeUnlockAndSafeCacheGpuResources()
     grContext_->purgeUnlockAndSafeCacheGpuResources();
 }
 
-void SkiaGPUContext::PurgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet,
-    const std::set<pid_t>& protectedPidSet)
+void SkiaGPUContext::PurgeCacheBetweenFrames(
+    bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet, const std::set<pid_t>& protectedPidSet)
 {
     if (!grContext_) {
         LOGD("SkiaGPUContext::PurgeCacheBetweenFrames,grContext_ is nullptr");
@@ -275,7 +275,7 @@ void SkiaGPUContext::PurgeCacheBetweenFrames(bool scratchResourcesOnly, const st
     grContext_->purgeCacheBetweenFrames(scratchResourcesOnly, exitedPidSet, protectedPidSet);
 }
 
-void SkiaGPUContext::ReleaseByTag(const GPUResourceTag &tag)
+void SkiaGPUContext::ReleaseByTag(const GPUResourceTag& tag)
 {
     if (!grContext_) {
         LOGD("SkiaGPUContext::ReleaseByTag, grContext_ is nullptr");
@@ -294,7 +294,7 @@ void SkiaGPUContext::ResetContext()
     grContext_->resetContext();
 }
 
-void SkiaGPUContext::DumpMemoryStatisticsByTag(TraceMemoryDump* traceMemoryDump, GPUResourceTag &tag)
+void SkiaGPUContext::DumpMemoryStatisticsByTag(TraceMemoryDump* traceMemoryDump, GPUResourceTag& tag)
 {
     if (!grContext_) {
         LOGD("SkiaGPUContext::DumpMemoryStatisticsByTag, grContext_ is nullptr");
@@ -333,7 +333,7 @@ void SkiaGPUContext::DumpMemoryStatistics(TraceMemoryDump* traceMemoryDump)
     grContext_->dumpMemoryStatistics(skTraceMemoryDump);
 }
 
-void SkiaGPUContext::SetCurrentGpuResourceTag(const GPUResourceTag &tag)
+void SkiaGPUContext::SetCurrentGpuResourceTag(const GPUResourceTag& tag)
 {
     if (!grContext_) {
         LOGD("SkiaGPUContext::ReleaseByTag, grContext_ is nullptr");
@@ -353,7 +353,7 @@ void SkiaGPUContext::SetGrContext(const sk_sp<GrDirectContext>& grContext)
     grContext_ = grContext;
 }
 
-void SkiaGPUContext::GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t> &out)
+void SkiaGPUContext::GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t>& out)
 {
     if (!grContext_) {
         LOGD("SkiaGPUContext::GetUpdatedMemoryMap, grContext_ is nullptr");

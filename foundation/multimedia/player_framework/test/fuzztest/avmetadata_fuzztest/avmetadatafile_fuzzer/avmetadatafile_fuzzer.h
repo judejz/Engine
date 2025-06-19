@@ -25,9 +25,9 @@ class AVMetadataFileFuzzer : public TestMetadata {
 public:
     AVMetadataFileFuzzer();
     ~AVMetadataFileFuzzer();
-    bool FuzzAVMetadataFile(uint8_t *data, size_t size);
+    bool FuzzAVMetadataFile(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestavMetadataFile(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestavMetadataFile(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

@@ -36,7 +36,7 @@ constexpr auto DEV_INPUT_PATH = "/dev/input/";
 
 auto SystemError()
 {
-    return std::error_code{ errno, std::system_category() };
+    return std::error_code { errno, std::system_category() };
 }
 
 class HotplugTest : public ::testing::Test {
@@ -56,14 +56,14 @@ void FakeInputDevice::Create()
 {
     fd_ = open("/dev/uinput", O_WRONLY | O_NONBLOCK | O_CLOEXEC);
     auto err = SystemError();
-    ASSERT_GE(fd_, 0) << "Failed to create uinput device. Error: " << err.message() <<
-        (err == std::errc::permission_denied ? ". Run test as ROOT!" : "") << std::endl;
+    ASSERT_GE(fd_, 0) << "Failed to create uinput device. Error: " << err.message()
+                      << (err == std::errc::permission_denied ? ". Run test as ROOT!" : "") << std::endl;
     int res = ioctl(fd_, UI_SET_EVBIT, EV_KEY);
     ASSERT_GE(res, 0) << "Operation UI_SET_EVBIT failed. Error: " << SystemError().message() << std::endl;
     res = ioctl(fd_, UI_SET_KEYBIT, KEY_SPACE);
     ASSERT_GE(res, 0) << "Operation UI_SET_KEYBIT failed. Error: " << SystemError().message() << std::endl;
 
-    uinput_setup usetup{};
+    uinput_setup usetup {};
     usetup.id.bustype = BUS_USB;
     usetup.id.vendor = 0x1234;  /* sample vendor */
     usetup.id.product = 0x5678; /* sample product */
@@ -83,13 +83,13 @@ void FakeInputDevice::Destroy()
     fd_ = -1;
 }
 
-bool Exists(const std::string &path)
+bool Exists(const std::string& path)
 {
-    std::ifstream file{ path };
+    std::ifstream file { path };
     return file.good();
 }
 
-static void PollEvents(const OHOS::MMI::HotplugDetector &detector)
+static void PollEvents(const OHOS::MMI::HotplugDetector& detector)
 {
     constexpr int timeout = 10; // milliseconds
     struct pollfd buf = { detector.GetFd(), POLLIN, 0 };
@@ -178,10 +178,10 @@ HWTEST_F(HotplugTest, TestSsystemFail, TestSize.Level1)
     OHOS::MMI::HotplugDetector detector;
     auto dummy = [](std::string path) {};
 
-    std::vector<DIR *> dirs;
+    std::vector<DIR*> dirs;
     // Exhaust system resources
     while (true) {
-        auto *dir = opendir(DEV_INPUT_PATH);
+        auto* dir = opendir(DEV_INPUT_PATH);
         if (dir == nullptr) {
             break;
         }

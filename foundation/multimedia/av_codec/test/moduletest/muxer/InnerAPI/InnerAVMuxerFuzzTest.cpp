@@ -27,25 +27,25 @@ using namespace OHOS::MediaAVCodec;
 using namespace OHOS::Media;
 
 namespace {
-    class InnerAVMuxerFuzzTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
-    void InnerAVMuxerFuzzTest::SetUpTestCase() {}
-    void InnerAVMuxerFuzzTest::TearDownTestCase() {}
-    void InnerAVMuxerFuzzTest::SetUp() {}
-    void InnerAVMuxerFuzzTest::TearDown() {}
+class InnerAVMuxerFuzzTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
+void InnerAVMuxerFuzzTest::SetUpTestCase() {}
+void InnerAVMuxerFuzzTest::TearDownTestCase() {}
+void InnerAVMuxerFuzzTest::SetUp() {}
+void InnerAVMuxerFuzzTest::TearDown() {}
 
-    constexpr int FUZZ_TEST_NUM = 1000000;
-    int32_t GetIntRand()
-    {
-        int32_t data = -10000 + rand() % 20001;
-        return data;
-    }
+constexpr int FUZZ_TEST_NUM = 1000000;
+int32_t GetIntRand()
+{
+    int32_t data = -10000 + rand() % 20001;
+    return data;
 }
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_001
@@ -85,7 +85,6 @@ HWTEST_F(InnerAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_002, TestSize.Lev
     fd = muxerDemo->InnerGetFdByMode(format);
     muxerDemo->InnerCreate(fd, format);
 
-
     int32_t rotation;
     int32_t ret;
 
@@ -115,8 +114,7 @@ HWTEST_F(InnerAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_003, TestSize.Lev
     fd = muxerDemo->InnerGetFdByMode(format);
     muxerDemo->InnerCreate(fd, format);
 
-
-    string mimeType[] = {"audio/mp4a-latm", "audio/mpeg", "video/avc", "video/mp4v-es"};
+    string mimeType[] = { "audio/mp4a-latm", "audio/mpeg", "video/avc", "video/mp4v-es" };
     std::shared_ptr<Meta> mediaParams = std::make_shared<memset_sOptAsm>();
 
     for (int i = 0; i < FUZZ_TEST_NUM; i++) {
@@ -135,10 +133,10 @@ HWTEST_F(InnerAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_003, TestSize.Lev
 
         cout << "OH_AV_KEY_MIME is: " << mimeType[typeIndex] << endl;
         cout << "OH_AV_KEY_BIT_RATE is: " << bitRate << ", OH_AV_KEY_CODEC_CONFIG len is: " << dataLen << endl;
-        cout << "OH_AV_KEY_AUDIO_SAMPLE_FORMAT is: " << audioSampleFormat <<
-        ", OH_AV_KEY_AUDIO_CHANNELS len is: " << audioChannels << endl;
-        cout << "OH_AV_KEY_VIDEO_HEIGHT is: " << videoHeight <<
-        ", OH_AV_KEY_VIDEO_FRAME_RATE len is: " << videoFrameRate << endl;
+        cout << "OH_AV_KEY_AUDIO_SAMPLE_FORMAT is: " << audioSampleFormat
+             << ", OH_AV_KEY_AUDIO_CHANNELS len is: " << audioChannels << endl;
+        cout << "OH_AV_KEY_VIDEO_HEIGHT is: " << videoHeight
+             << ", OH_AV_KEY_VIDEO_FRAME_RATE len is: " << videoFrameRate << endl;
 
         mediaParams->Set<Tag::MIME_TYPE>(mimeType[typeIndex].c_str());
         mediaParams->Set<Tag::MEDIA_BITRATE>(bitRate);
@@ -158,7 +156,6 @@ HWTEST_F(InnerAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_003, TestSize.Lev
     muxerDemo->InnerDestroy();
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_004
@@ -217,7 +214,7 @@ HWTEST_F(InnerAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_004, TestSize.Lev
     delete muxerDemo;
 }
 
-static int HwTest_AddTrack(std::shared_ptr<Meta> mediaParams, int64_t *pts, int32_t *size, AVMuxerDemo *muxerDemo)
+static int HwTest_AddTrack(std::shared_ptr<Meta> mediaParams, int64_t* pts, int32_t* size, AVMuxerDemo* muxerDemo)
 {
     string mimeType[] = { "audio/mp4a-latm", "audio/mpeg", "video/avc", "video/mp4v-es" };
     // AddTrack
@@ -236,9 +233,9 @@ static int HwTest_AddTrack(std::shared_ptr<Meta> mediaParams, int64_t *pts, int3
     cout << "OH_AV_KEY_MIME is: " << mimeType[typeIndex] << endl;
     cout << "OH_AV_KEY_BIT_RATE is: " << bitRate << ", OH_AV_KEY_CODEC_CONFIG len is: " << configLen << endl;
     cout << "OH_AV_KEY_AUDIO_SAMPLE_FORMAT is: " << audioSampleFormat
-        << ", OH_AV_KEY_AUDIO_CHANNELS len is: " << audioChannels << endl;
-    cout << "OH_AV_KEY_VIDEO_HEIGHT is: " << videoHeight <<
-        ", OH_AV_KEY_VIDEO_FRAME_RATE len is: " << videoFrameRate << endl;
+         << ", OH_AV_KEY_AUDIO_CHANNELS len is: " << audioChannels << endl;
+    cout << "OH_AV_KEY_VIDEO_HEIGHT is: " << videoHeight << ", OH_AV_KEY_VIDEO_FRAME_RATE len is: " << videoFrameRate
+         << endl;
 
     // audio config
     mediaParams->Set<Tag::MIME_TYPE>(mimeType[typeIndex].c_str());
@@ -285,7 +282,6 @@ HWTEST_F(InnerAVMuxerFuzzTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUZZ_005, TestSize.Lev
 
     Plugins::OutputFormat format = Plugins::OutputFormat::MPEG_4;
     int32_t fd = -1;
-
 
     string test_key = "";
     string test_value = "";

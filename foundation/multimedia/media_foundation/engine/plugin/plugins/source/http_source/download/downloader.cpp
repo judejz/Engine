@@ -26,25 +26,25 @@ namespace Plugin {
 namespace HttpPlugin {
 namespace {
 constexpr int PER_REQUEST_SIZE = 48 * 1024 * 10;
-constexpr unsigned int SLEEP_TIME = 5;    // Sleep 5ms
-constexpr size_t RETRY_TIMES = 200;  // Retry 200 times
+constexpr unsigned int SLEEP_TIME = 5; // Sleep 5ms
+constexpr size_t RETRY_TIMES = 200;    // Retry 200 times
 constexpr size_t REQUEST_QUEUE_SIZE = 50;
-}
+} // namespace
 
-DownloadRequest::DownloadRequest(const std::string& url, DataSaveFunc saveData, StatusCallbackFunc statusCallback,
-                                 bool requestWholeFile)
+DownloadRequest::DownloadRequest(
+    const std::string& url, DataSaveFunc saveData, StatusCallbackFunc statusCallback, bool requestWholeFile)
     : url_(url), saveData_(std::move(saveData)), statusCallback_(std::move(statusCallback)),
-    requestWholeFile_(requestWholeFile)
+      requestWholeFile_(requestWholeFile)
 {
     (void)memset_s(&headerInfo_, sizeof(HeaderInfo), 0x00, sizeof(HeaderInfo));
     headerInfo_.fileContentLen = 0;
     headerInfo_.contentLen = 0;
 }
 
-DownloadRequest::DownloadRequest(const std::string& url, double duration, DataSaveFunc saveData, StatusCallbackFunc statusCallback,
-                                 bool requestWholeFile)
+DownloadRequest::DownloadRequest(const std::string& url, double duration, DataSaveFunc saveData,
+    StatusCallbackFunc statusCallback, bool requestWholeFile)
     : url_(url), duration_(duration), saveData_(std::move(saveData)), statusCallback_(std::move(statusCallback)),
-    requestWholeFile_(requestWholeFile)
+      requestWholeFile_(requestWholeFile)
 {
     (void)memset_s(&headerInfo_, sizeof(HeaderInfo), 0x00, sizeof(HeaderInfo));
     headerInfo_.fileContentLen = 0;
@@ -120,8 +120,8 @@ Downloader::Downloader(const std::string& name) noexcept : name_(std::move(name)
 
     client_ = std::make_shared<HttpCurlClient>(&RxHeaderData, &RxBodyData, this);
     client_->Init();
-    requestQue_ = std::make_shared<BlockingQueue<std::shared_ptr<DownloadRequest>>>(name_ + "RequestQue",
-        REQUEST_QUEUE_SIZE);
+    requestQue_ =
+        std::make_shared<BlockingQueue<std::shared_ptr<DownloadRequest>>>(name_ + "RequestQue", REQUEST_QUEUE_SIZE);
     task_ = std::make_shared<OSAL::Task>(std::string(name_ + "Downloader"));
     task_->RegisterHandler([this] { HttpDownloadLoop(); });
 }
@@ -166,7 +166,7 @@ void Downloader::Pause()
 }
 
 void Downloader::Cancle()
-{   
+{
     requestQue_->SetActive(false, true);
     if (currentRequest_ != nullptr) {
         currentRequest_->Close();
@@ -175,7 +175,6 @@ void Downloader::Cancle()
     }
     task_->Pause();
 }
-
 
 void Downloader::Resume()
 {
@@ -197,7 +196,7 @@ void Downloader::Stop(bool isAsync)
     requestQue_->SetActive(false);
     if (currentRequest_ != nullptr) {
         currentRequest_->Close();
-        client_->Close(); 
+        client_->Close();
         shouldStartNextRequest = true;
     }
     if (isAsync) {
@@ -273,7 +272,7 @@ void Downloader::HttpDownloadLoop()
 {
     OSAL::ScopedLock lock(operatorMutex_);
     if (shouldStartNextRequest) {
-        std::shared_ptr<DownloadRequest> tempRequest = requestQue_->Pop(1000); //1000ms超时限制
+        std::shared_ptr<DownloadRequest> tempRequest = requestQue_->Pop(1000); // 1000ms超时限制
         if (!tempRequest) {
             MEDIA_LOG_W("HttpDownloadLoop tempRequest is null.");
             return;
@@ -289,27 +288,26 @@ void Downloader::HttpDownloadLoop()
     if (currentRequest_->requestWholeFile_) {
         startPos = -1;
     }
-    Status ret = client_->RequestData(startPos, currentRequest_->requestSize_,
-                                      serverCode, clientCode);
+    Status ret = client_->RequestData(startPos, currentRequest_->requestSize_, serverCode, clientCode);
     currentRequest_->clientError_ = clientCode;
     currentRequest_->serverError_ = serverCode;
     if (ret == Status::OK) {
         HandleRetOK();
     } else {
         MEDIA_LOG_E("Client request data failed. ret = " PUBLIC_LOG_D32 ", clientCode = " PUBLIC_LOG_D32,
-                    static_cast<int32_t>(ret), static_cast<int32_t>(clientCode));
+            static_cast<int32_t>(ret), static_cast<int32_t>(clientCode));
         std::shared_ptr<Downloader> unused;
         currentRequest_->statusCallback_(DownloadStatus::PARTTAL_DOWNLOAD, unused, currentRequest_);
         task_->PauseAsync();
     }
 }
 
-void Downloader::HandleRetOK() {
+void Downloader::HandleRetOK()
+{
     if (currentRequest_->retryTimes_ > 0) {
         currentRequest_->retryTimes_ = 0;
     }
-    int64_t remaining = static_cast<int64_t>(currentRequest_->headerInfo_.fileContentLen) -
-        currentRequest_->startPos_;
+    int64_t remaining = static_cast<int64_t>(currentRequest_->headerInfo_.fileContentLen) - currentRequest_->startPos_;
     if (currentRequest_->headerInfo_.fileContentLen > 0 && remaining <= 0) { // 检查是否播放结束
         MEDIA_LOG_I("http transfer reach end, startPos_ " PUBLIC_LOG_D64 " url: " PUBLIC_LOG_S,
             currentRequest_->startPos_, currentRequest_->url_.c_str());
@@ -338,7 +336,7 @@ void Downloader::HandleRetOK() {
 
 size_t Downloader::RxBodyData(void* buffer, size_t size, size_t nitems, void* userParam)
 {
-    auto mediaDownloader = static_cast<Downloader *>(userParam);
+    auto mediaDownloader = static_cast<Downloader*>(userParam);
     if (mediaDownloader->currentRequest_->IsClosed()) {
         return 0;
     }
@@ -356,13 +354,13 @@ size_t Downloader::RxBodyData(void* buffer, size_t size, size_t nitems, void* us
     if (!mediaDownloader->currentRequest_->isDownloading_) {
         mediaDownloader->currentRequest_->isDownloading_ = true;
     }
-    if (!mediaDownloader->currentRequest_->saveData_(static_cast<uint8_t *>(buffer), dataLen)) {
+    if (!mediaDownloader->currentRequest_->saveData_(static_cast<uint8_t*>(buffer), dataLen)) {
         MEDIA_LOG_W("Save data failed.");
         return 0; // save data failed, make perform finished.
     }
     mediaDownloader->currentRequest_->isDownloading_ = false;
     MEDIA_LOG_I("RxBodyData: dataLen " PUBLIC_LOG_ZU ", startPos_ " PUBLIC_LOG_D64, dataLen,
-                mediaDownloader->currentRequest_->startPos_);
+        mediaDownloader->currentRequest_->startPos_);
     mediaDownloader->currentRequest_->startPos_ = mediaDownloader->currentRequest_->startPos_ + dataLen;
 
     return dataLen;
@@ -385,11 +383,11 @@ char* StringTrim(char* str)
     }
     return p;
 }
-}
+} // namespace
 
 size_t Downloader::RxHeaderData(void* buffer, size_t size, size_t nitems, void* userParam)
 {
-    auto mediaDownloader = reinterpret_cast<Downloader *>(userParam);
+    auto mediaDownloader = reinterpret_cast<Downloader*>(userParam);
     HeaderInfo* info = &(mediaDownloader->currentRequest_->headerInfo_);
     char* next = nullptr;
     char* key = strtok_s(reinterpret_cast<char*>(buffer), ":", &next);
@@ -427,8 +425,8 @@ size_t Downloader::RxHeaderData(void* buffer, size_t size, size_t nitems, void* 
         size_t start;
         size_t end;
         size_t fileLen;
-        FALSE_LOG_MSG(sscanf_s(strRange, "bytes %uld-%uld/%uld", &start, &end, &fileLen) != -1,
-            "sscanf get range failed");
+        FALSE_LOG_MSG(
+            sscanf_s(strRange, "bytes %uld-%uld/%uld", &start, &end, &fileLen) != -1, "sscanf get range failed");
         if (info->fileContentLen > 0 && info->fileContentLen != fileLen) {
             MEDIA_LOG_E("FileContentLen doesn't equal to fileLen");
         }
@@ -439,7 +437,7 @@ size_t Downloader::RxHeaderData(void* buffer, size_t size, size_t nitems, void* 
     mediaDownloader->currentRequest_->SaveHeader(info);
     return size * nitems;
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

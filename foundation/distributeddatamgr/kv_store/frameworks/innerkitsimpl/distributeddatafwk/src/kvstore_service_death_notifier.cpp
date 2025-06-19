@@ -36,16 +36,16 @@ KvStoreServiceDeathNotifier& KvStoreServiceDeathNotifier::GetInstance()
     return instance;
 }
 
-void KvStoreServiceDeathNotifier::SetAppId(const AppId &appId)
+void KvStoreServiceDeathNotifier::SetAppId(const AppId& appId)
 {
-    auto &instance = GetInstance();
+    auto& instance = GetInstance();
     std::lock_guard<decltype(mutex_)> lg(instance.mutex_);
     instance.appId_ = appId;
 }
 
 AppId KvStoreServiceDeathNotifier::GetAppId()
 {
-    auto &instance = GetInstance();
+    auto& instance = GetInstance();
     std::lock_guard<decltype(mutex_)> lg(instance.mutex_);
     return instance.appId_;
 }
@@ -53,7 +53,7 @@ AppId KvStoreServiceDeathNotifier::GetAppId()
 sptr<IKvStoreDataService> KvStoreServiceDeathNotifier::GetDistributedKvDataService()
 {
     ZLOGD("begin.");
-    auto &instance = GetInstance();
+    auto& instance = GetInstance();
     std::lock_guard<std::mutex> lg(instance.watchMutex_);
     if (instance.kvDataServiceProxy_ != nullptr) {
         return instance.kvDataServiceProxy_;
@@ -106,7 +106,7 @@ void KvStoreServiceDeathNotifier::RegisterClientDeathObserver()
 
 void KvStoreServiceDeathNotifier::AddServiceDeathWatcher(std::shared_ptr<KvStoreDeathRecipient> watcher)
 {
-    auto &instance = GetInstance();
+    auto& instance = GetInstance();
     std::lock_guard<std::mutex> lg(instance.watchMutex_);
     auto ret = instance.serviceDeathWatchers_.insert(std::move(watcher));
     if (ret.second) {
@@ -118,7 +118,7 @@ void KvStoreServiceDeathNotifier::AddServiceDeathWatcher(std::shared_ptr<KvStore
 
 void KvStoreServiceDeathNotifier::RemoveServiceDeathWatcher(std::shared_ptr<KvStoreDeathRecipient> watcher)
 {
-    auto &instance = GetInstance();
+    auto& instance = GetInstance();
     std::lock_guard<std::mutex> lg(instance.watchMutex_);
     auto it = instance.serviceDeathWatchers_.find(std::move(watcher));
     if (it != instance.serviceDeathWatchers_.end()) {
@@ -129,22 +129,20 @@ void KvStoreServiceDeathNotifier::RemoveServiceDeathWatcher(std::shared_ptr<KvSt
     }
 }
 
-void KvStoreServiceDeathNotifier::ServiceDeathRecipient::OnRemoteDied(const wptr<IRemoteObject> &remote)
+void KvStoreServiceDeathNotifier::ServiceDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& remote)
 {
     ZLOGW("DistributedDataMgrService died.");
-    auto &instance = GetInstance();
+    auto& instance = GetInstance();
     // Need to do this with the lock held
     std::lock_guard<std::mutex> lg(instance.watchMutex_);
     instance.kvDataServiceProxy_ = nullptr;
     ZLOGI("watcher set size: %zu", instance.serviceDeathWatchers_.size());
-    for (const auto &watcher : instance.serviceDeathWatchers_) {
+    for (const auto& watcher : instance.serviceDeathWatchers_) {
         if (watcher == nullptr) {
             ZLOGI("watcher is nullptr");
             continue;
         }
-        TaskExecutor::GetInstance().Execute([watcher] {
-            watcher->OnRemoteDied();
-        });
+        TaskExecutor::GetInstance().Execute([watcher] { watcher->OnRemoteDied(); });
     }
 }
 

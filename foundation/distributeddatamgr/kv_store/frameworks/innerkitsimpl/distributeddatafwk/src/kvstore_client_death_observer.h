@@ -26,6 +26,6 @@ public:
 
     virtual ~KvStoreClientDeathObserver();
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // KVSTORE_CLIENT_DEATH_OBSERVER_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // KVSTORE_CLIENT_DEATH_OBSERVER_H

@@ -106,8 +106,7 @@ OH_AudioStream_Result OH_AudioRenderer_Flush(OH_AudioRenderer* renderer);
  * @param state Pointer to a variable that will be set for the state value.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_GetCurrentState(OH_AudioRenderer* renderer,
-    OH_AudioStream_State* state);
+OH_AudioStream_Result OH_AudioRenderer_GetCurrentState(OH_AudioRenderer* renderer, OH_AudioStream_State* state);
 
 /*
  * Query the sample rate value of the renderer client
@@ -153,8 +152,8 @@ OH_AudioStream_Result OH_AudioRenderer_GetChannelCount(OH_AudioRenderer* rendere
  * @param sampleFormat Pointer to a variable that will be set for the sample format.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_GetSampleFormat(OH_AudioRenderer* renderer,
-    OH_AudioStream_SampleFormat* sampleFormat);
+OH_AudioStream_Result OH_AudioRenderer_GetSampleFormat(
+    OH_AudioRenderer* renderer, OH_AudioStream_SampleFormat* sampleFormat);
 
 /*
  * Query the latency mode of the renderer client.
@@ -165,8 +164,8 @@ OH_AudioStream_Result OH_AudioRenderer_GetSampleFormat(OH_AudioRenderer* rendere
  * @param latencyMode Pointer to a variable that will be set for the latency mode.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_GetLatencyMode(OH_AudioRenderer* renderer,
-    OH_AudioStream_LatencyMode* latencyMode);
+OH_AudioStream_Result OH_AudioRenderer_GetLatencyMode(
+    OH_AudioRenderer* renderer, OH_AudioStream_LatencyMode* latencyMode);
 /*
  * Query the renderer info of the renderer client.
  *
@@ -178,8 +177,7 @@ OH_AudioStream_Result OH_AudioRenderer_GetLatencyMode(OH_AudioRenderer* renderer
  * @param usage Pointer to a variable that will be set for the stream usage.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_GetRendererInfo(OH_AudioRenderer* renderer,
-    OH_AudioStream_Usage* usage);
+OH_AudioStream_Result OH_AudioRenderer_GetRendererInfo(OH_AudioRenderer* renderer, OH_AudioStream_Usage* usage);
 
 /*
  * Query the encoding type of the renderer client.
@@ -190,8 +188,8 @@ OH_AudioStream_Result OH_AudioRenderer_GetRendererInfo(OH_AudioRenderer* rendere
  * @param encodingType Pointer to a variable that will be set for the encoding type.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_GetEncodingType(OH_AudioRenderer* renderer,
-    OH_AudioStream_EncodingType* encodingType);
+OH_AudioStream_Result OH_AudioRenderer_GetEncodingType(
+    OH_AudioRenderer* renderer, OH_AudioStream_EncodingType* encodingType);
 
 /*
  * Query the the number of frames that have been written since the stream was created.
@@ -215,8 +213,8 @@ OH_AudioStream_Result OH_AudioRenderer_GetFramesWritten(OH_AudioRenderer* render
  * @param timestamp Pointer to a variable to receive the timestamp
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_GetTimestamp(OH_AudioRenderer* renderer,
-    clockid_t clockId, int64_t* framePosition, int64_t* timestamp);
+OH_AudioStream_Result OH_AudioRenderer_GetTimestamp(
+    OH_AudioRenderer* renderer, clockid_t clockId, int64_t* framePosition, int64_t* timestamp);
 
 /*
  * Query the frame size in callback, it is a fixed length that the stream want to be filled for each callback.
@@ -230,25 +228,25 @@ OH_AudioStream_Result OH_AudioRenderer_GetTimestamp(OH_AudioRenderer* renderer,
 OH_AudioStream_Result OH_AudioRenderer_GetFrameSizeInCallback(OH_AudioRenderer* renderer, int32_t* frameSize);
 
 /*
-* Query the playback speed of the stream client
-*
-* @since 11
-*
-* @param renderer Reference created by OH_AudioStreamBuilder_GenerateRenderer()
-* @param speed Pointer to a variable to receive the playback speed.
-* @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
-*/
+ * Query the playback speed of the stream client
+ *
+ * @since 11
+ *
+ * @param renderer Reference created by OH_AudioStreamBuilder_GenerateRenderer()
+ * @param speed Pointer to a variable to receive the playback speed.
+ * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
+ */
 OH_AudioStream_Result OH_AudioRenderer_GetSpeed(OH_AudioRenderer* renderer, float* speed);
 
 /*
-* Set the playback speed of the stream client
-*
-* @since 11
-*
-* @param renderer Reference created by OH_AudioStreamBuilder_GenerateRenderer()
-* @param speed The playback speed, form 0.25 to 4.0.
-* @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
-*/
+ * Set the playback speed of the stream client
+ *
+ * @since 11
+ *
+ * @param renderer Reference created by OH_AudioStreamBuilder_GenerateRenderer()
+ * @param speed The playback speed, form 0.25 to 4.0.
+ * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
+ */
 OH_AudioStream_Result OH_AudioRenderer_SetSpeed(OH_AudioRenderer* renderer, float speed);
 
 /**
@@ -263,8 +261,8 @@ OH_AudioStream_Result OH_AudioRenderer_SetSpeed(OH_AudioRenderer* renderer, floa
  * @param userData User data which is passed by user.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_SetMarkPosition(OH_AudioRenderer* renderer, uint32_t samplePos,
-    OH_AudioRenderer_OnMarkReachedCallback callback, void* userData);
+OH_AudioStream_Result OH_AudioRenderer_SetMarkPosition(
+    OH_AudioRenderer* renderer, uint32_t samplePos, OH_AudioRenderer_OnMarkReachedCallback callback, void* userData);
 
 /**
  * @brief Cancel mark which has set by {@link #OH_AudioRenderer_SetMarkPosition}.
@@ -326,8 +324,8 @@ OH_AudioStream_Result OH_AudioRenderer_GetUnderflowCount(OH_AudioRenderer* rende
  * @param channelLayout Pointer to a variable to receive the channel layout
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_GetChannelLayout(OH_AudioRenderer* renderer,
-    OH_AudioChannelLayout* channelLayout);
+OH_AudioStream_Result OH_AudioRenderer_GetChannelLayout(
+    OH_AudioRenderer* renderer, OH_AudioChannelLayout* channelLayout);
 
 /**
  * @brief Query current audio effect mode.
@@ -338,8 +336,8 @@ OH_AudioStream_Result OH_AudioRenderer_GetChannelLayout(OH_AudioRenderer* render
  * @param effectMode Pointer to a variable to receive current audio effect mode
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_GetEffectMode(OH_AudioRenderer* renderer,
-    OH_AudioStream_AudioEffectMode* effectMode);
+OH_AudioStream_Result OH_AudioRenderer_GetEffectMode(
+    OH_AudioRenderer* renderer, OH_AudioStream_AudioEffectMode* effectMode);
 
 /**
  * @brief Set current audio effect mode.
@@ -350,8 +348,8 @@ OH_AudioStream_Result OH_AudioRenderer_GetEffectMode(OH_AudioRenderer* renderer,
  * @param effectMode Audio effect mode that will be set for the stream
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_SetEffectMode(OH_AudioRenderer* renderer,
-    OH_AudioStream_AudioEffectMode effectMode);
+OH_AudioStream_Result OH_AudioRenderer_SetEffectMode(
+    OH_AudioRenderer* renderer, OH_AudioStream_AudioEffectMode effectMode);
 
 /**
  * @brief Query the playback capture privacy of the renderer client.
@@ -361,8 +359,8 @@ OH_AudioStream_Result OH_AudioRenderer_SetEffectMode(OH_AudioRenderer* renderer,
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  * @since 12
  */
-OH_AudioStream_Result OH_AudioRenderer_GetRendererPrivacy(OH_AudioRenderer* renderer,
-    OH_AudioStream_PrivacyType* privacy);
+OH_AudioStream_Result OH_AudioRenderer_GetRendererPrivacy(
+    OH_AudioRenderer* renderer, OH_AudioStream_PrivacyType* privacy);
 
 /*
  * Set silent and mix with other stream for this stream.
@@ -373,8 +371,7 @@ OH_AudioStream_Result OH_AudioRenderer_GetRendererPrivacy(OH_AudioRenderer* rend
  * @param on The silent and mix with other stream status.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_SetSilentModeAndMixWithOthers(
-    OH_AudioRenderer* renderer, bool on);
+OH_AudioStream_Result OH_AudioRenderer_SetSilentModeAndMixWithOthers(OH_AudioRenderer* renderer, bool on);
 
 /*
  * Query silent and mix with other stream status for this stream.
@@ -385,8 +382,7 @@ OH_AudioStream_Result OH_AudioRenderer_SetSilentModeAndMixWithOthers(
  * @param on Pointer to the silent and mix with other stream status.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioRenderer_GetSilentModeAndMixWithOthers(
-    OH_AudioRenderer* renderer, bool* on);
+OH_AudioStream_Result OH_AudioRenderer_GetSilentModeAndMixWithOthers(OH_AudioRenderer* renderer, bool* on);
 
 /**
  * @brief Temporarily changes the current audio device

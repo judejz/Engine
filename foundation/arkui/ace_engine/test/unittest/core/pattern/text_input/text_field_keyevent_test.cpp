@@ -439,8 +439,7 @@ HWTEST_F(TextFieldKeyEventTest, KeyEvent005, TestSize.Level1)
         ACTION_PASTE,
     };
     auto callback = [expectStr](const std::string& str) { EXPECT_EQ(expectStr, str); };
-    CreateTextField(DEFAULT_TEXT, DEFAULT_PLACE_HOLDER, [&](TextFieldModel& model) {
-        model.SetOnCut(callback); });
+    CreateTextField(DEFAULT_TEXT, DEFAULT_PLACE_HOLDER, [&](TextFieldModel& model) { model.SetOnCut(callback); });
 
     /**
      * @tc.steps: step2. Create keyboard events
@@ -482,9 +481,8 @@ HWTEST_F(TextFieldKeyEventTest, KeyEvent007, TestSize.Level1)
         commonEvent.SetKeepEditable(true);
         EXPECT_TRUE(commonEvent.keepEditable_);
     };
-    CreateTextField(DEFAULT_TEXT, DEFAULT_PLACE_HOLDER, [&](TextFieldModel& model) -> void {
-        model.SetOnSubmit(onSubmit);
-    });
+    CreateTextField(
+        DEFAULT_TEXT, DEFAULT_PLACE_HOLDER, [&](TextFieldModel& model) -> void { model.SetOnSubmit(onSubmit); });
     GetFocus();
 
     pattern_->PerformAction(TextInputAction::DONE, true);
@@ -505,9 +503,8 @@ HWTEST_F(TextFieldKeyEventTest, KeyEvent008, TestSize.Level1)
         EXPECT_FALSE(commonEvent.keepEditable_);
         EXPECT_EQ(commonEvent.text_, "abcdefghijklmnopqrstuvwxyz");
     };
-    CreateTextField(DEFAULT_TEXT, DEFAULT_PLACE_HOLDER, [&](TextFieldModel& model) -> void {
-        model.SetOnSubmit(onSubmit);
-    });
+    CreateTextField(
+        DEFAULT_TEXT, DEFAULT_PLACE_HOLDER, [&](TextFieldModel& model) -> void { model.SetOnSubmit(onSubmit); });
     GetFocus();
 
     pattern_->PerformAction(TextInputAction::DONE, true);
@@ -538,4 +535,4 @@ HWTEST_F(TextFieldKeyEventTest, KeyEvent009, TestSize.Level1)
     pattern_->PerformAction(TextInputAction::BEGIN, true);
     EXPECT_TRUE(focushHub->currentFocus_);
 }
-}
+} // namespace OHOS::Ace::NG

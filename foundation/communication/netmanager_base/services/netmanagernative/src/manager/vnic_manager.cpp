@@ -41,12 +41,11 @@ namespace OHOS {
 namespace NetManagerStandard {
 
 namespace {
-constexpr const char *VNIC_TUN_CARD_NAME = "vnic-tun";
-constexpr const char *VNIC_TUN_DEVICE_PATH = "/dev/tun";
+constexpr const char* VNIC_TUN_CARD_NAME = "vnic-tun";
+constexpr const char* VNIC_TUN_DEVICE_PATH = "/dev/tun";
 constexpr int32_t NET_MASK_MAX_LENGTH = 32;
 constexpr uint32_t MAX_VNIC_UID_ARRAY_SIZE = 20;
 } // namespace
-
 
 std::atomic_int& VnicManager::GetNetSock(bool ipv4)
 {
@@ -69,7 +68,7 @@ int32_t VnicManager::CreateVnicInterface()
         return NETMANAGER_SUCCESS;
     }
 
-    ifreq ifr{};
+    ifreq ifr {};
     if (InitIfreq(ifr, VNIC_TUN_CARD_NAME) != NETMANAGER_SUCCESS) {
         return NETMANAGER_ERROR;
     }
@@ -124,7 +123,7 @@ void VnicManager::DestroyVnicInterface()
     }
 }
 
-int32_t VnicManager::SetVnicResult(std::atomic_int &fd, unsigned long cmd, ifreq &ifr)
+int32_t VnicManager::SetVnicResult(std::atomic_int& fd, unsigned long cmd, ifreq& ifr)
 {
     if (fd > 0) {
         if (ioctl(fd, cmd, &ifr) < 0) {
@@ -135,7 +134,7 @@ int32_t VnicManager::SetVnicResult(std::atomic_int &fd, unsigned long cmd, ifreq
     return NETMANAGER_SUCCESS;
 }
 
-int32_t VnicManager::SetVnicMtu(const std::string &ifName, int32_t mtu)
+int32_t VnicManager::SetVnicMtu(const std::string& ifName, int32_t mtu)
 {
     if (mtu <= 0) {
         NETNATIVE_LOGE("invalid mtu value");
@@ -159,9 +158,9 @@ int32_t VnicManager::SetVnicMtu(const std::string &ifName, int32_t mtu)
     }
 }
 
-int32_t VnicManager::SetVnicAddress(const std::string &ifName, const std::string &tunAddr, int32_t prefix)
+int32_t VnicManager::SetVnicAddress(const std::string& ifName, const std::string& tunAddr, int32_t prefix)
 {
-    ifreq ifr{};
+    ifreq ifr {};
     if (InitIfreq(ifr, ifName) != NETMANAGER_SUCCESS) {
         return NETMANAGER_ERROR;
     }
@@ -169,7 +168,7 @@ int32_t VnicManager::SetVnicAddress(const std::string &ifName, const std::string
     bool isIpv6 = CommonUtils::IsValidIPV6(tunAddr);
     if (isIpv6) {
         struct in6_ifreq ifr6 = {};
-        if (ioctl(GetNetSock(false), SIOCGIFINDEX, &ifr) <0) {
+        if (ioctl(GetNetSock(false), SIOCGIFINDEX, &ifr) < 0) {
             NETNATIVE_LOGE(" get network interface ipv6 failed: %{public}d", errno);
             return NETMANAGER_ERROR;
         }
@@ -189,7 +188,7 @@ int32_t VnicManager::SetVnicAddress(const std::string &ifName, const std::string
             return NETMANAGER_ERROR;
         }
 
-        auto sin = reinterpret_cast<sockaddr_in *>(&ifr.ifr_addr);
+        auto sin = reinterpret_cast<sockaddr_in*>(&ifr.ifr_addr);
         sin->sin_family = AF_INET;
         sin->sin_addr = ipv4Addr;
         if (ioctl(GetNetSock(true), SIOCSIFADDR, &ifr) < 0) {
@@ -202,7 +201,7 @@ int32_t VnicManager::SetVnicAddress(const std::string &ifName, const std::string
             return NETMANAGER_ERROR;
         }
         in_addr_t mask = prefix ? (0xFFFFFFFF << (NET_MASK_MAX_LENGTH - prefix)) : 0;
-        sin = reinterpret_cast<sockaddr_in *>(&ifr.ifr_netmask);
+        sin = reinterpret_cast<sockaddr_in*>(&ifr.ifr_netmask);
         sin->sin_family = AF_INET;
         sin->sin_addr.s_addr = htonl(mask);
         if (ioctl(GetNetSock(true), SIOCSIFNETMASK, &ifr) < 0) {
@@ -217,7 +216,7 @@ int32_t VnicManager::SetVnicAddress(const std::string &ifName, const std::string
 
 int32_t VnicManager::SetVnicUp()
 {
-    ifreq ifr{};
+    ifreq ifr {};
     if (InitIfreq(ifr, VNIC_TUN_CARD_NAME) != NETMANAGER_SUCCESS) {
         return NETMANAGER_ERROR;
     }
@@ -236,7 +235,7 @@ int32_t VnicManager::SetVnicUp()
 
 int32_t VnicManager::SetVnicDown()
 {
-    ifreq ifr{};
+    ifreq ifr {};
     if (InitIfreq(ifr, VNIC_TUN_CARD_NAME) != NETMANAGER_SUCCESS) {
         return NETMANAGER_ERROR;
     }
@@ -269,7 +268,7 @@ int32_t VnicManager::DelDefaultRoute()
     return nmd::RouteManager::UpdateVnicRoute(interface, destinationName, nextHop, false);
 }
 
-int32_t VnicManager::InitIfreq(ifreq &ifr, const std::string &cardName)
+int32_t VnicManager::InitIfreq(ifreq& ifr, const std::string& cardName)
 {
     if (memset_s(&ifr, sizeof(ifr), 0, sizeof(ifr)) != EOK) {
         NETNATIVE_LOGE("memset_s ifr failed!");
@@ -282,12 +281,11 @@ int32_t VnicManager::InitIfreq(ifreq &ifr, const std::string &cardName)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t VnicManager::CreateVnic(uint16_t mtu, const std::string &tunAddr, int32_t prefix,
-                                const std::set<int32_t> &uids)
+int32_t VnicManager::CreateVnic(uint16_t mtu, const std::string& tunAddr, int32_t prefix, const std::set<int32_t>& uids)
 {
     uidRanges.clear();
-    for (const auto &uid: uids) {
-        uidRanges.push_back({uid, uid});
+    for (const auto& uid : uids) {
+        uidRanges.push_back({ uid, uid });
     }
 
     if (uidRanges.size() > MAX_VNIC_UID_ARRAY_SIZE) {
@@ -306,8 +304,7 @@ int32_t VnicManager::CreateVnic(uint16_t mtu, const std::string &tunAddr, int32_
         return NETMANAGER_ERROR;
     }
 
-    if (!uidRanges.empty() &&
-        nmd::RouteManager::UpdateVnicUidRangesRule(uidRanges, true) != NETMANAGER_SUCCESS) {
+    if (!uidRanges.empty() && nmd::RouteManager::UpdateVnicUidRangesRule(uidRanges, true) != NETMANAGER_SUCCESS) {
         uidRanges.clear();
         DelDefaultRoute();
         DestroyVnicInterface();

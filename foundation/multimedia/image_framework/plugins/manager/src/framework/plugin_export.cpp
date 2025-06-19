@@ -46,7 +46,7 @@
 #define LOG_TAG "BmpFormatAgent"
 
 namespace {
-    const std::string PACKAGE_NAME = ("LibImagePluginsExport");
+const std::string PACKAGE_NAME = ("LibImagePluginsExport");
 }
 
 // register implement classes of this plugin.
@@ -77,10 +77,10 @@ using std::string;
 // define the external interface of this plugin.
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_START()
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_STOP()
-OHOS::MultimediaPlugin::PluginClassBase *PluginExternalCreate(const string &className)
+OHOS::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
 {
-    IMAGE_LOGD("LibImagePluginsExport: create object for package: %{public}s, class: %{public}s.",
-        PACKAGE_NAME.c_str(), className.c_str());
+    IMAGE_LOGD("LibImagePluginsExport: create object for package: %{public}s, class: %{public}s.", PACKAGE_NAME.c_str(),
+        className.c_str());
 
     auto iter = implClassMap.find(className);
     if (iter == implClassMap.end()) {

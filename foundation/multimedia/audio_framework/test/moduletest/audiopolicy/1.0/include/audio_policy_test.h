@@ -44,7 +44,7 @@ struct PolicyParam {
 class AudioRingerModeCallbackTest : public AudioRingerModeCallback {
 public:
     AudioRingerMode ringerMode_;
-    void OnRingerModeUpdated(const AudioRingerMode &ringerMode) override;
+    void OnRingerModeUpdated(const AudioRingerMode& ringerMode) override;
 };
 
 class AudioPolicyTest : public TestWithParam<PolicyParam> {
@@ -65,4 +65,4 @@ public:
 } // namespace V1_0
 } // namespace AudioStandard
 } // namespace OHOS
-#endif  // AUDIO_POLICY_TEST_H
+#endif // AUDIO_POLICY_TEST_H

@@ -40,12 +40,9 @@ constexpr int32_t ERRNO_EAGAIN = -1;
 constexpr int32_t ERRNO_OTHER = -2;
 constexpr int32_t LEAK_FD_CNT = 200;
 static int32_t g_fdCnt = 0;
-}  // namespace
+} // namespace
 
-LocalSocketPair::LocalSocketPair()
-    : sendFd_(INVALID_FD), receiveFd_(INVALID_FD)
-{
-}
+LocalSocketPair::LocalSocketPair() : sendFd_(INVALID_FD), receiveFd_(INVALID_FD) {}
 
 LocalSocketPair::~LocalSocketPair()
 {
@@ -99,7 +96,7 @@ int32_t LocalSocketPair::CreateChannel(size_t sendSize, size_t receiveSize)
         return -1;
     }
     if (socketPair[0] == 0 || socketPair[1] == 0) {
-        int32_t unusedFds[SOCKET_PAIR_SIZE] = {socketPair[0], socketPair[1]};
+        int32_t unusedFds[SOCKET_PAIR_SIZE] = { socketPair[0], socketPair[1] };
         int32_t err = socketpair(AF_UNIX, SOCK_SEQPACKET, 0, socketPair);
         CloseFd(unusedFds[0]);
         CloseFd(unusedFds[1]);
@@ -118,8 +115,8 @@ int32_t LocalSocketPair::CreateChannel(size_t sendSize, size_t receiveSize)
     sendFd_ = socketPair[0];
     receiveFd_ = socketPair[1];
     if ((sendFd_ <= 0) || (receiveFd_ <= 0)) {
-        LOGE("%{public}s socketpair invalid fd, sendFd_:%{public}d, receiveFd_:%{public}d",
-            __func__, sendFd_, receiveFd_);
+        LOGE("%{public}s socketpair invalid fd, sendFd_:%{public}d, receiveFd_:%{public}d", __func__, sendFd_,
+            receiveFd_);
         return -1;
     }
     LOGD("%{public}s create socketpair success, receiveFd_ : %{public}d, sendFd_ : %{public}d", __func__, receiveFd_,
@@ -132,7 +129,7 @@ int32_t LocalSocketPair::CreateChannel(size_t sendSize, size_t receiveSize)
     return 0;
 }
 
-int32_t LocalSocketPair::SendData(const void *vaddr, size_t size)
+int32_t LocalSocketPair::SendData(const void* vaddr, size_t size)
 {
     if (vaddr == nullptr || sendFd_ < 0) {
         LOGE("%{public}s failed, param is invalid", __func__);
@@ -142,8 +139,8 @@ int32_t LocalSocketPair::SendData(const void *vaddr, size_t size)
     if (length < 0) {
         int errnoRecord = errno;
         ScopedBytrace func("SocketPair SendData failed, errno = " + std::to_string(errnoRecord) +
-                            ", sendFd_ = " + std::to_string(sendFd_) + ", receiveFd_ = " + std::to_string(receiveFd_) +
-                            ", length = " + std::to_string(length));
+                           ", sendFd_ = " + std::to_string(sendFd_) + ", receiveFd_ = " + std::to_string(receiveFd_) +
+                           ", length = " + std::to_string(length));
         LOGD("%{public}s send failed:%{public}d, length = %{public}d", __func__, errnoRecord,
             static_cast<int32_t>(length));
         if (errnoRecord == EAGAIN) {
@@ -155,7 +152,7 @@ int32_t LocalSocketPair::SendData(const void *vaddr, size_t size)
     return length;
 }
 
-int32_t LocalSocketPair::ReceiveData(void *vaddr, size_t size)
+int32_t LocalSocketPair::ReceiveData(void* vaddr, size_t size)
 {
     if (vaddr == nullptr || (receiveFd_ < 0)) {
         LOGE("%{public}s failed, vaddr is null or receiveFd_ invalid", __func__);
@@ -167,15 +164,15 @@ int32_t LocalSocketPair::ReceiveData(void *vaddr, size_t size)
     } while (errno == EINTR);
     if (length < 0) {
         ScopedBytrace func("SocketPair ReceiveData failed errno = " + std::to_string(errno) +
-                            ", sendFd_ = " + std::to_string(sendFd_) + ", receiveFd_ = " + std::to_string(receiveFd_) +
-                            ", length = " + std::to_string(length));
+                           ", sendFd_ = " + std::to_string(sendFd_) + ", receiveFd_ = " + std::to_string(receiveFd_) +
+                           ", length = " + std::to_string(length));
         return -1;
     }
     return length;
 }
 
 // internal interface
-int32_t LocalSocketPair::SendFdToBinder(MessageParcel &data, int32_t &fd)
+int32_t LocalSocketPair::SendFdToBinder(MessageParcel& data, int32_t& fd)
 {
     if (fd < 0) {
         return -1;
@@ -188,23 +185,22 @@ int32_t LocalSocketPair::SendFdToBinder(MessageParcel &data, int32_t &fd)
     return 0;
 }
 
-int32_t LocalSocketPair::SendToBinder(MessageParcel &data)
+int32_t LocalSocketPair::SendToBinder(MessageParcel& data)
 {
     return SendFdToBinder(data, sendFd_);
 }
 
-int32_t LocalSocketPair::ReceiveToBinder(MessageParcel &data)
+int32_t LocalSocketPair::ReceiveToBinder(MessageParcel& data)
 {
     return SendFdToBinder(data, receiveFd_);
 }
 
 // internal interface
-void LocalSocketPair::CloseFd(int32_t &fd)
+void LocalSocketPair::CloseFd(int32_t& fd)
 {
     if (fd != INVALID_FD) {
         close(fd);
         fd = INVALID_FD;
     }
 }
-}
-
+} // namespace OHOS

@@ -16,7 +16,7 @@
 #ifndef MEDIA_FOUNDATION_MEDIA_TYPES_H
 #define MEDIA_FOUNDATION_MEDIA_TYPES_H
 
-#include <cstdint>  // NOLINT: used it
+#include <cstdint> // NOLINT: used it
 #include <string_view>
 #include <vector>
 
@@ -30,12 +30,12 @@ namespace Plugins {
  * @version 1.0
  */
 enum class MediaType : int32_t {
-    UNKNOWN = -1,    ///< Usually treated as DATA
+    UNKNOWN = -1, ///< Usually treated as DATA
     AUDIO = 0,
     VIDEO = 1,
     SUBTITLE = 2,
-    ATTACHMENT,     ///< Opaque data information usually sparse
-    DATA,           ///< Opaque data information usually continuous
+    ATTACHMENT, ///< Opaque data information usually sparse
+    DATA,       ///< Opaque data information usually continuous
     TIMEDMETA
 };
 
@@ -45,11 +45,7 @@ enum class MediaType : int32_t {
  * @since 1.0
  * @version 1.0
  */
-enum class Seekable : int32_t {
-    INVALID = -1,
-    UNSEEKABLE = 0,
-    SEEKABLE = 1
-};
+enum class Seekable : int32_t { INVALID = -1, UNSEEKABLE = 0, SEEKABLE = 1 };
 
 /**
  * @enum Codec Mode.
@@ -91,11 +87,11 @@ struct Location {
  * @version 1.0
  */
 enum struct SeekMode : uint32_t {
-    SEEK_NEXT_SYNC = 0,     ///> sync to keyframes after the time point.
-    SEEK_PREVIOUS_SYNC,     ///> sync to keyframes before the time point.
-    SEEK_CLOSEST_SYNC,      ///> sync to closest keyframes.
-    SEEK_CLOSEST,           ///> seek to frames closest the time point.
-    SEEK_CLOSEST_INNER,     ///> seek to frames closest the time point for inner accurate seek.
+    SEEK_NEXT_SYNC = 0, ///> sync to keyframes after the time point.
+    SEEK_PREVIOUS_SYNC, ///> sync to keyframes before the time point.
+    SEEK_CLOSEST_SYNC,  ///> sync to closest keyframes.
+    SEEK_CLOSEST,       ///> seek to frames closest the time point.
+    SEEK_CLOSEST_INNER, ///> seek to frames closest the time point for inner accurate seek.
 };
 
 /**
@@ -206,7 +202,7 @@ enum struct PluginType : int32_t {
  * @version 1.0
  */
 enum struct State : int32_t {
-    CREATED = 0,     ///< Indicates the status of the plugin when it is constructed.
+    CREATED = 0, ///< Indicates the status of the plugin when it is constructed.
     ///< The plug-in will not be restored in the entire life cycle.
     INITIALIZED = 1, ///< Plugin global resource initialization completion status.
     PREPARED = 2,    ///< Status of parameters required for plugin running.
@@ -250,11 +246,11 @@ using CodecConfig = std::vector<uint8_t>;
 /**
  * DRM structure definition
  */
-#define META_DRM_KEY_ID_SIZE                    16
-#define META_DRM_IV_SIZE                        16
-#define META_DRM_MAX_SUB_SAMPLE_NUM             64
-#define META_DRM_MAX_DRM_UUID_LEN               16
-#define META_DRM_MAX_DRM_PSSH_LEN               2048
+#define META_DRM_KEY_ID_SIZE 16
+#define META_DRM_IV_SIZE 16
+#define META_DRM_MAX_SUB_SAMPLE_NUM 64
+#define META_DRM_MAX_DRM_UUID_LEN 16
+#define META_DRM_MAX_DRM_PSSH_LEN 2048
 
 enum struct MetaDrmCencAlgorithm : uint32_t {
     META_DRM_ALG_CENC_UNENCRYPTED = 0x0,

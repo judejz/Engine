@@ -50,8 +50,8 @@ public:
         MAX_DURATION_REACHED,
         MAX_FILESIZE_REACHED,
         NEXT_OUTPUT_FILE_STARTED,
-        FILE_SPLIT_FINISHED,  // reserved
-        FILE_START_TIME_MS,   // reserved
+        FILE_SPLIT_FINISHED, // reserved
+        FILE_START_TIME_MS,  // reserved
         NEXT_FILE_FD_NOT_SET,
         INTERNEL_WARNING,
         INFO_EXTEND_START = 0x10000,
@@ -67,7 +67,7 @@ public:
     virtual ~IRecorderEngineObs() = default;
     virtual void OnError(ErrorType errorType, int32_t errorCode) = 0;
     virtual void OnInfo(InfoType type, int32_t extra) = 0;
-    virtual void OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo) = 0;
+    virtual void OnAudioCaptureChange(const AudioRecorderChangeInfo& audioRecorderChangeInfo) = 0;
 };
 
 /**
@@ -83,7 +83,7 @@ public:
      * This interface must be called before SetOutputFormat.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t SetVideoSource(VideoSourceType source, int32_t &sourceId) = 0;
+    virtual int32_t SetVideoSource(VideoSourceType source, int32_t& sourceId) = 0;
 
     /**
      * Sets the audio source for recording. The sourceId can be used to identify the audio source when configure
@@ -91,7 +91,7 @@ public:
      * This interface must be called before SetOutputFormat.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t SetAudioSource(AudioSourceType source, int32_t &sourceId) = 0;
+    virtual int32_t SetAudioSource(AudioSourceType source, int32_t& sourceId) = 0;
 
     /**
      * Sets the meta source for recording. The sourceId can be used to identify the meta source when configure
@@ -99,7 +99,7 @@ public:
      * This interface must be called before SetOutputFormat.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t SetMetaSource(MetaSourceType source, int32_t &sourceId) = 0;
+    virtual int32_t SetMetaSource(MetaSourceType source, int32_t& sourceId) = 0;
 
     /**
      * Sets the audio data source for recording. The sourceId can be used to identify the audio data source
@@ -125,7 +125,7 @@ public:
      * Register a recording observer.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t SetObs(const std::weak_ptr<IRecorderEngineObs> &obs) = 0;
+    virtual int32_t SetObs(const std::weak_ptr<IRecorderEngineObs>& obs) = 0;
 
     /**
      * Configure static record parameters before calling the Prepare interface. The interface must be called after
@@ -133,7 +133,7 @@ public:
      * or SetAudioSource. Use the DUMMY_SOURCE_ID  to configure the source-independent parameters.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t Configure(int32_t sourceId, const RecorderParam &recParam) = 0;
+    virtual int32_t Configure(int32_t sourceId, const RecorderParam& recParam) = 0;
 
     /**
      * Obtains the surface of the video source. The sourceId indicates the video source ID, which can be obtained
@@ -193,17 +193,17 @@ public:
      * configure the source-independent parameters.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t SetParameter(int32_t sourceId, const RecorderParam &recParam) = 0;
+    virtual int32_t SetParameter(int32_t sourceId, const RecorderParam& recParam) = 0;
     /**
      * Get current audio capturer change info.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo) = 0;
+    virtual int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo) = 0;
     /**
      * Get available encoder capability info.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo) = 0;
+    virtual int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo) = 0;
     /**
      * Get current audio max amplitude.
      * Return max amplitude.
@@ -212,7 +212,7 @@ public:
     /**
      * Set App calling info for recording.
      */
-    virtual void SetCallingInfo(const std::string &bundleName, uint64_t instanceId) = 0;
+    virtual void SetCallingInfo(const std::string& bundleName, uint64_t instanceId) = 0;
 };
 } // namespace Media
 } // namespace OHOS

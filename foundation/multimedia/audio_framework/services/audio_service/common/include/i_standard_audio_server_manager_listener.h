@@ -31,12 +31,7 @@ public:
     virtual void OnCapturerState(bool isActive) = 0;
     virtual void OnWakeupClose() = 0;
 
-    enum AudioServerManagerListenerMsg {
-        ON_ERROR = 0,
-        ON_PARAMETER_CHANGED,
-        ON_CAPTURER_STATE,
-        ON_WAKEUP_CLOSE
-    };
+    enum AudioServerManagerListenerMsg { ON_ERROR = 0, ON_PARAMETER_CHANGED, ON_CAPTURER_STATE, ON_WAKEUP_CLOSE };
     DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAudioServerManagerListener");
 };
 } // namespace AudioStandard

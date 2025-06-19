@@ -38,7 +38,7 @@ ArcOfZorro::ArcOfZorro()
 
 ArcOfZorro::~ArcOfZorro() {}
 
-void ArcOfZorro::OnTestFunction(OH_Drawing_Canvas *canvas)
+void ArcOfZorro::OnTestFunction(OH_Drawing_Canvas* canvas)
 {
     // 用例名: arcofzorro 测试 OH_Drawing_CanvasDrawArc
     // 迁移基于源码arcofzorro->arcofzorro
@@ -47,9 +47,9 @@ void ArcOfZorro::OnTestFunction(OH_Drawing_Canvas *canvas)
     OH_Drawing_CanvasClear(canvas, 0xFFCCCCCC);
     // 创建一个矩形对象
     TestRend rand;
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(x, y, x + w, y + h);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(x, y, x + w, y + h);
     // 创建画笔pen对象
-    OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
     OH_Drawing_PenSetWidth(pen, 35); // stroke width is 35
     for (float arc = 134.0f; arc < 136.0f; arc += 0.01f) {
         DRAWING_LOGI("ArcOfZorro::arc");

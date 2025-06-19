@@ -26,8 +26,7 @@ namespace OHOS {
 namespace ImagePlugin {
 class NinePatchListener {
 public:
-    NinePatchListener() : patch_(nullptr), patchSize_(0)
-    {}
+    NinePatchListener() : patch_(nullptr), patchSize_(0) {}
     ~NinePatchListener()
     {
         if (patch_ != nullptr) {
@@ -35,9 +34,9 @@ public:
             patch_ = nullptr;
         }
     }
-    bool ReadChunk(const std::string &tag, void *data, size_t length);
+    bool ReadChunk(const std::string& tag, void* data, size_t length);
     void Scale(float scaleX, float scaleY, int32_t scaledWidth, int32_t scaledHeight);
-    PngNinePatchRes *patch_ = nullptr;
+    PngNinePatchRes* patch_ = nullptr;
     size_t patchSize_ = 0;
 
 private:

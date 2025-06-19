@@ -51,7 +51,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t GetPolicyByUid(uint32_t uid, uint32_t &policy);
+    [[nodiscard]] int32_t GetPolicyByUid(uint32_t uid, uint32_t& policy);
 
     /**
      * Get the application UIDs of the specified policy.
@@ -62,7 +62,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> &uids);
+    [[nodiscard]] int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t>& uids);
 
     /**
      * Get the status whether the specified uid app can access the metered network or non-metered network.
@@ -74,7 +74,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool &isAllowed);
+    [[nodiscard]] int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool& isAllowed);
 
     /**
      * Get the status whether the specified uid app can access the specified iface network.
@@ -86,17 +86,17 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t IsUidNetAllowed(uint32_t uid, const std::string &ifaceName, bool &isAllowed);
+    [[nodiscard]] int32_t IsUidNetAllowed(uint32_t uid, const std::string& ifaceName, bool& isAllowed);
 
     /**
      * @deprecated
      */
-    [[nodiscard]] int32_t IsUidNetAccess(uint32_t uid, bool isMetered, bool &isAllowed);
+    [[nodiscard]] int32_t IsUidNetAccess(uint32_t uid, bool isMetered, bool& isAllowed);
 
     /**
      * @deprecated
      */
-    [[nodiscard]] int32_t IsUidNetAccess(uint32_t uid, const std::string &ifaceName, bool &isAllowed);
+    [[nodiscard]] int32_t IsUidNetAccess(uint32_t uid, const std::string& ifaceName, bool& isAllowed);
 
     /**
      * Register network policy change callback.
@@ -106,7 +106,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback);
+    [[nodiscard]] int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback);
 
     /**
      * Unregister network policy change callback.
@@ -116,7 +116,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback);
+    [[nodiscard]] int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback);
 
     /**
      * Set network policies.
@@ -126,7 +126,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t SetNetQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies);
+    [[nodiscard]] int32_t SetNetQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies);
 
     /**
      * Get network policies.
@@ -136,7 +136,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quotaPolicies);
+    [[nodiscard]] int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy>& quotaPolicies);
 
     /**
      * SetFactoryPolicy reset policys for simId.
@@ -147,7 +147,7 @@ public:
      * @systemapi Hide this for inner system use.
      * @deprecated
      */
-    NetPolicyResultCode SetFactoryPolicy(const std::string &simId);
+    NetPolicyResultCode SetFactoryPolicy(const std::string& simId);
 
     /**
      * Reset network policies\rules\quota policies\firewall rules.
@@ -157,7 +157,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t ResetPolicies(const std::string &simId);
+    [[nodiscard]] int32_t ResetPolicies(const std::string& simId);
 
     /**
      * Control if apps can use data on background.
@@ -177,7 +177,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t GetBackgroundPolicy(bool &backgroundPolicy);
+    [[nodiscard]] int32_t GetBackgroundPolicy(bool& backgroundPolicy);
 
     /**
      * Get the background network restriction policy for the specified uid.
@@ -188,7 +188,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backgroundPolicyOfUid);
+    [[nodiscard]] int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t& backgroundPolicyOfUid);
 
     /**
      * SetSnoozePolicy for Hibernate current policy
@@ -200,7 +200,7 @@ public:
      * @systemapi Hide this for inner system use.
      * @deprecated
      */
-    NetPolicyResultCode SetSnoozePolicy(int8_t netType, const std::string &simId);
+    NetPolicyResultCode SetSnoozePolicy(int8_t netType, const std::string& simId);
 
     /**
      * Update the limit or warning remind time of quota policy.
@@ -212,7 +212,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t UpdateRemindPolicy(int32_t netType, const std::string &simId, uint32_t remindType);
+    [[nodiscard]] int32_t UpdateRemindPolicy(int32_t netType, const std::string& simId, uint32_t remindType);
 
     /**
      * SetIdleTrustlist for add trust list for Idle status
@@ -235,7 +235,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t SetDeviceIdleTrustlist(const std::vector<uint32_t> &uid, bool isAllowed);
+    [[nodiscard]] int32_t SetDeviceIdleTrustlist(const std::vector<uint32_t>& uid, bool isAllowed);
 
     /**
      * GetIdleTrustlist for get trust list for Idle status
@@ -246,7 +246,7 @@ public:
      * @systemapi Hide this for inner system use.
      * @deprecated
      */
-    NetPolicyResultCode GetIdleTrustlist(std::vector<uint32_t> &uids);
+    NetPolicyResultCode GetIdleTrustlist(std::vector<uint32_t>& uids);
 
     /**
      * Get the allow list of UID in device idle mode.
@@ -256,7 +256,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t GetDeviceIdleTrustlist(std::vector<uint32_t> &uids);
+    [[nodiscard]] int32_t GetDeviceIdleTrustlist(std::vector<uint32_t>& uids);
 
     /**
      * Process network policy in device idle mode.
@@ -276,7 +276,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t GetPowerSaveTrustlist(std::vector<uint32_t> &uids);
+    [[nodiscard]] int32_t GetPowerSaveTrustlist(std::vector<uint32_t>& uids);
 
     /**
      * Get the allow list of UID in power save mode.
@@ -287,7 +287,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    [[nodiscard]] int32_t SetPowerSaveTrustlist(const std::vector<uint32_t> &uid, bool isAllowed);
+    [[nodiscard]] int32_t SetPowerSaveTrustlist(const std::vector<uint32_t>& uid, bool isAllowed);
 
     /**
      *  Set the Power Save Policy object
@@ -338,26 +338,26 @@ public:
      * @param status true for allowed, false for disallowed
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status);
+    int32_t SetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status);
 
 private:
     class NetPolicyDeathRecipient : public IRemoteObject::DeathRecipient {
     public:
-        explicit NetPolicyDeathRecipient(NetPolicyClient &client) : client_(client) {}
+        explicit NetPolicyDeathRecipient(NetPolicyClient& client) : client_(client) {}
         ~NetPolicyDeathRecipient() override = default;
-        void OnRemoteDied(const wptr<IRemoteObject> &remote) override
+        void OnRemoteDied(const wptr<IRemoteObject>& remote) override
         {
             client_.OnRemoteDied(remote);
         }
 
     private:
-        NetPolicyClient &client_;
+        NetPolicyClient& client_;
     };
 
 private:
     sptr<INetPolicyService> GetProxy();
     void RecoverCallback();
-    void OnRemoteDied(const wptr<IRemoteObject> &remote);
+    void OnRemoteDied(const wptr<IRemoteObject>& remote);
 
 private:
     std::mutex mutex_;

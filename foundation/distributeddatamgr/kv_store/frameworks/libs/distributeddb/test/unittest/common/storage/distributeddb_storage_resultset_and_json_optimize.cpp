@@ -33,17 +33,17 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    const int INSERT_NUMBER = 10;
-    const Key EMPTY_KEY;
-    const SQLiteSingleVerResultSet::Option OPTION = {ResultSetCacheMode::CACHE_ENTRY_ID_ONLY, 1};
+const int INSERT_NUMBER = 10;
+const Key EMPTY_KEY;
+const SQLiteSingleVerResultSet::Option OPTION = { ResultSetCacheMode::CACHE_ENTRY_ID_ONLY, 1 };
 
-    string g_testDir;
-    string g_identifier;
-    SQLiteSingleVerNaturalStore *g_store = nullptr;
-    SQLiteSingleVerNaturalStoreConnection *g_connection = nullptr;
-    KvDBProperties g_Property;
-    const string STORE_ID = STORE_ID_SYNC;
-}
+string g_testDir;
+string g_identifier;
+SQLiteSingleVerNaturalStore* g_store = nullptr;
+SQLiteSingleVerNaturalStoreConnection* g_connection = nullptr;
+KvDBProperties g_Property;
+const string STORE_ID = STORE_ID_SYNC;
+} // namespace
 class DistributedDBStorageResultAndJsonOptimizeTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
@@ -59,7 +59,7 @@ void DistributedDBStorageResultAndJsonOptimizeTest::SetUpTestCase(void)
     std::string identifier = DBCommon::TransferHashString(origIdentifier);
     g_identifier = DBCommon::TransferStringToHex(identifier);
     std::string dir = g_testDir + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR;
-    DIR *dirTmp = opendir(dir.c_str());
+    DIR* dirTmp = opendir(dir.c_str());
     if (dirTmp == nullptr) {
         OS::MakeDBDirectory(dir);
     } else {
@@ -91,7 +91,7 @@ void DistributedDBStorageResultAndJsonOptimizeTest::SetUp(void)
     ASSERT_EQ(g_store->Open(g_Property), E_OK);
 
     int errCode = E_OK;
-    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(errCode));
+    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(errCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(errCode, E_OK);
@@ -124,12 +124,12 @@ void DistributedDBStorageResultAndJsonOptimizeTest::TearDown(void)
 }
 
 /**
-  * @tc.name: ResultSetOpen001
-  * @tc.desc: Test the SQLiteSingleVerResultSet Open function
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OP0
-  * @tc.author: xushaohua
-  */
+ * @tc.name: ResultSetOpen001
+ * @tc.desc: Test the SQLiteSingleVerResultSet Open function
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OP0
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetOpen001, TestSize.Level1)
 {
     /**
@@ -164,12 +164,12 @@ HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetOpen001, TestSi
 }
 
 /**
-  * @tc.name: ResultSetGetCount001
-  * @tc.desc: Test the SQLiteSingleVerResultSet GetCount function.
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OP0
-  * @tc.author: xushaohua
-  */
+ * @tc.name: ResultSetGetCount001
+ * @tc.desc: Test the SQLiteSingleVerResultSet GetCount function.
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OP0
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetGetCount001, TestSize.Level1)
 {
     /**
@@ -197,12 +197,12 @@ HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetGetCount001, Te
 }
 
 /**
-  * @tc.name: ResultSetMoveTo001
-  * @tc.desc: Test the SQLiteSingleVerResultSet MoveTo And GetPosition function.
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OP0
-  * @tc.author: xushaohua
-  */
+ * @tc.name: ResultSetMoveTo001
+ * @tc.desc: Test the SQLiteSingleVerResultSet MoveTo And GetPosition function.
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OP0
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetMoveTo001, TestSize.Level1)
 {
     /**
@@ -272,12 +272,12 @@ HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetMoveTo001, Test
 }
 
 /**
-  * @tc.name: ResultSetGetEntry001
-  * @tc.desc: Test the SQLiteSingleVerResultSet GetEntry function.
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OP0
-  * @tc.author: xushaohua
-  */
+ * @tc.name: ResultSetGetEntry001
+ * @tc.desc: Test the SQLiteSingleVerResultSet GetEntry function.
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OP0
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetGetEntry001, TestSize.Level1)
 {
     /**
@@ -314,12 +314,12 @@ HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetGetEntry001, Te
 }
 
 /**
-  * @tc.name: ResultSetTest001
-  * @tc.desc: Check the resultSet open
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ResultSetTest001
+ * @tc.desc: Check the resultSet open
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetTest001, TestSize.Level1)
 {
     /**
@@ -345,7 +345,7 @@ HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetTest001, TestSi
      * @tc.steps: step3. Check resultSet Open when db it is not opened
      * @tc.expected: step3. Expect Open return -E_INVALID_DB.
      */
-    SQLiteSingleVerNaturalStore *errStore = new (std::nothrow) SQLiteSingleVerNaturalStore;
+    SQLiteSingleVerNaturalStore* errStore = new (std::nothrow) SQLiteSingleVerNaturalStore;
     ASSERT_NE(errStore, nullptr);
     std::unique_ptr<SQLiteSingleVerResultSet> resultSet3 =
         std::make_unique<SQLiteSingleVerResultSet>(errStore, EMPTY_KEY, OPTION);
@@ -370,12 +370,12 @@ HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetTest001, TestSi
 }
 
 /**
-  * @tc.name: ResultSetTest002
-  * @tc.desc: Check the resultSet move,then get
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ResultSetTest002
+ * @tc.desc: Check the resultSet move,then get
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageResultAndJsonOptimizeTest, ResultSetTest002, TestSize.Level1)
 {
     /**

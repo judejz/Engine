@@ -32,30 +32,30 @@ using std::ios;
 using std::ios_base;
 
 namespace {
-    constexpr uint32_t MAX_FILE_NAME_LEN = 256;
-    constexpr uint32_t CHECKSUM_LEN = SHA256_DIGEST_LENGTH;
-    constexpr uint32_t CHECKSUM_BLOCK_SIZE = 64;
-    constexpr uint32_t DEVICE_ID_LEN = SHA256_DIGEST_LENGTH;
-    constexpr uint32_t MAGIC_LEN = 16;
-    constexpr uint32_t CURRENT_VERSION = 0;
-    constexpr uint64_t BUFFER_LEN = 4096;
-    const string MAGIC = "HW package file";
-    const string FILE_SEPARATOR = "/";
-    const string INVALID_FILE_WORDS = "..";
+constexpr uint32_t MAX_FILE_NAME_LEN = 256;
+constexpr uint32_t CHECKSUM_LEN = SHA256_DIGEST_LENGTH;
+constexpr uint32_t CHECKSUM_BLOCK_SIZE = 64;
+constexpr uint32_t DEVICE_ID_LEN = SHA256_DIGEST_LENGTH;
+constexpr uint32_t MAGIC_LEN = 16;
+constexpr uint32_t CURRENT_VERSION = 0;
+constexpr uint64_t BUFFER_LEN = 4096;
+const string MAGIC = "HW package file";
+const string FILE_SEPARATOR = "/";
+const string INVALID_FILE_WORDS = "..";
 
-    const uint32_t FILE_HEADER_LEN = MAGIC_LEN + CHECKSUM_LEN + DEVICE_ID_LEN + Parcel::GetUInt32Len() * 3;
-    const uint32_t FILE_CONTEXT_LEN = MAX_FILE_NAME_LEN + Parcel::GetUInt32Len() * 2 + Parcel::GetUInt64Len() * 2;
-}
+const uint32_t FILE_HEADER_LEN = MAGIC_LEN + CHECKSUM_LEN + DEVICE_ID_LEN + Parcel::GetUInt32Len() * 3;
+const uint32_t FILE_CONTEXT_LEN = MAX_FILE_NAME_LEN + Parcel::GetUInt32Len() * 2 + Parcel::GetUInt64Len() * 2;
+} // namespace
 
 struct FileContext {
-    char fileName[MAX_FILE_NAME_LEN] = {0};
+    char fileName[MAX_FILE_NAME_LEN] = { 0 };
     uint32_t fileType = 0;
     uint32_t parentID = 0;
     uint64_t fileLen = 0;
     uint64_t offset = 0;
 };
 
-static void Clear(ofstream &target, const string &targetFile)
+static void Clear(ofstream& target, const string& targetFile)
 {
     if (target.is_open()) {
         target.close();
@@ -65,7 +65,7 @@ static void Clear(ofstream &target, const string &targetFile)
     }
 }
 
-static int GetChecksum(const string &file, vector<char> &result)
+static int GetChecksum(const string& file, vector<char>& result)
 {
     ifstream fileHandle(file, ios::in | ios::binary);
     if (!fileHandle.good()) {
@@ -82,7 +82,7 @@ static int GetChecksum(const string &file, vector<char> &result)
     vector<uint8_t> buffer(CHECKSUM_BLOCK_SIZE, 0);
     bool readEnd = false;
     while (!readEnd) {
-        fileHandle.read(reinterpret_cast<char *>(buffer.data()), buffer.size());
+        fileHandle.read(reinterpret_cast<char*>(buffer.data()), buffer.size());
         if (fileHandle.eof()) {
             readEnd = true;
         } else if (!fileHandle.good()) {
@@ -106,7 +106,7 @@ static int GetChecksum(const string &file, vector<char> &result)
     return E_OK;
 }
 
-static int GetFileContexts(const string &sourcePath, list<FileContext> &fileContexts)
+static int GetFileContexts(const string& sourcePath, list<FileContext>& fileContexts)
 {
     list<OS::FileAttr> files;
     int errCode = OS::GetFileAttrFromPath(sourcePath, files, false);
@@ -149,7 +149,7 @@ static int GetFileContexts(const string &sourcePath, list<FileContext> &fileCont
     return E_OK;
 }
 
-static int FileContentCopy(ifstream &sourceFile, ofstream &targetFile, uint64_t fileLen)
+static int FileContentCopy(ifstream& sourceFile, ofstream& targetFile, uint64_t fileLen)
 {
     uint64_t leftLen = fileLen;
     vector<char> buffer(BUFFER_LEN, 0);
@@ -170,7 +170,7 @@ static int FileContentCopy(ifstream &sourceFile, ofstream &targetFile, uint64_t 
     return E_OK;
 }
 
-static int PackFileHeader(ofstream &targetFile, const FileInfo &fileInfo, uint32_t fileNum)
+static int PackFileHeader(ofstream& targetFile, const FileInfo& fileInfo, uint32_t fileNum)
 {
     if (fileInfo.deviceID.size() != DEVICE_ID_LEN) {
         return -E_INVALID_ARGS;
@@ -204,14 +204,14 @@ static int PackFileHeader(ofstream &targetFile, const FileInfo &fileInfo, uint32
     if (errCode != E_OK) {
         return errCode;
     }
-    targetFile.write(reinterpret_cast<char *>(buffer.data()), buffer.size());
+    targetFile.write(reinterpret_cast<char*>(buffer.data()), buffer.size());
     if (!targetFile.good()) {
         return -E_INVALID_PATH;
     }
     return E_OK;
 }
 
-static int CheckMagicHeader(Parcel &fileHeaderParcel)
+static int CheckMagicHeader(Parcel& fileHeaderParcel)
 {
     vector<char> buffer(MAGIC_LEN, 0);
     (void)fileHeaderParcel.ReadBlob(buffer.data(), MAGIC_LEN);
@@ -225,10 +225,10 @@ static int CheckMagicHeader(Parcel &fileHeaderParcel)
     return E_OK;
 }
 
-static int UnpackFileHeader(ifstream &sourceFile, const string &sourceFileName, FileInfo &fileInfo, uint32_t &fileNum)
+static int UnpackFileHeader(ifstream& sourceFile, const string& sourceFileName, FileInfo& fileInfo, uint32_t& fileNum)
 {
     vector<uint8_t> fileHeader(FILE_HEADER_LEN, 0);
-    sourceFile.read(reinterpret_cast<char *>(fileHeader.data()), FILE_HEADER_LEN);
+    sourceFile.read(reinterpret_cast<char*>(fileHeader.data()), FILE_HEADER_LEN);
     if (!sourceFile.good()) {
         LOGE("UnpackFileHeader sourceFile error!");
         return -E_INVALID_FILE;
@@ -272,7 +272,7 @@ static int UnpackFileHeader(ifstream &sourceFile, const string &sourceFileName, 
     return E_OK;
 }
 
-static int PackFileContext(ofstream &targetFile, const FileContext &fileContext)
+static int PackFileContext(ofstream& targetFile, const FileContext& fileContext)
 {
     vector<uint8_t> buffer(FILE_CONTEXT_LEN, 0);
     Parcel parcel(buffer.data(), FILE_CONTEXT_LEN);
@@ -297,17 +297,17 @@ static int PackFileContext(ofstream &targetFile, const FileContext &fileContext)
     if (errCode != E_OK) {
         return errCode;
     }
-    targetFile.write(reinterpret_cast<char *>(buffer.data()), buffer.size());
+    targetFile.write(reinterpret_cast<char*>(buffer.data()), buffer.size());
     if (!targetFile.good()) {
         return -E_INVALID_PATH;
     }
     return E_OK;
 }
 
-static int UnpackFileContext(ifstream &sourceFile, FileContext &fileContext)
+static int UnpackFileContext(ifstream& sourceFile, FileContext& fileContext)
 {
     vector<uint8_t> buffer(FILE_CONTEXT_LEN, 0);
-    sourceFile.read(reinterpret_cast<char *>(buffer.data()), buffer.size());
+    sourceFile.read(reinterpret_cast<char*>(buffer.data()), buffer.size());
     if (!sourceFile.good()) {
         return -E_INVALID_PATH;
     }
@@ -323,7 +323,7 @@ static int UnpackFileContext(ifstream &sourceFile, FileContext &fileContext)
     return E_OK;
 }
 
-static int PackFileContent(ofstream &targetFile, const string &sourcePath, const FileContext &fileContext)
+static int PackFileContent(ofstream& targetFile, const string& sourcePath, const FileContext& fileContext)
 {
     if (fileContext.fileType != OS::FILE) {
         return E_OK;
@@ -353,7 +353,7 @@ static int PackFileContent(ofstream &targetFile, const string &sourcePath, const
     return FileContentCopy(file, targetFile, fileLen);
 }
 
-static int UnpackFileContent(ifstream &sourceFile, const string &targetPath, const FileContext &fileContext)
+static int UnpackFileContent(ifstream& sourceFile, const string& targetPath, const FileContext& fileContext)
 {
     if (fileContext.fileType != OS::FILE) {
         return E_OK;
@@ -380,7 +380,7 @@ static int UnpackFileContent(ifstream &sourceFile, const string &targetPath, con
     return errCode;
 }
 
-static int WriteChecksum(const string &targetFile)
+static int WriteChecksum(const string& targetFile)
 {
     vector<char> checksum(CHECKSUM_LEN, 0);
     int errCode = GetChecksum(targetFile, checksum);
@@ -410,7 +410,7 @@ static int WriteChecksum(const string &targetFile)
     return E_OK;
 }
 
-static int CopyFilePermissions(const string &sourceFile, const string &targetFile)
+static int CopyFilePermissions(const string& sourceFile, const string& targetFile)
 {
     uint32_t permissions;
     int errCode = OS::GetFilePermissions(sourceFile, permissions);
@@ -425,8 +425,7 @@ static int CopyFilePermissions(const string &sourceFile, const string &targetFil
     return errCode;
 }
 
-int PackageFile::PackageFiles(const string &sourcePath, const string &targetFile,
-    const FileInfo &fileInfo)
+int PackageFile::PackageFiles(const string& sourcePath, const string& targetFile, const FileInfo& fileInfo)
 {
     int errCode = ExePackage(sourcePath, targetFile, fileInfo);
     if (errno == EKEYREVOKED) {
@@ -436,7 +435,7 @@ int PackageFile::PackageFiles(const string &sourcePath, const string &targetFile
     return errCode;
 }
 
-int PackageFile::GetPackageVersion(const std::string &sourceFile, uint32_t &version)
+int PackageFile::GetPackageVersion(const std::string& sourceFile, uint32_t& version)
 {
     int errCode = E_OK;
     vector<uint8_t> fileHeader(FILE_HEADER_LEN, 0);
@@ -449,7 +448,7 @@ int PackageFile::GetPackageVersion(const std::string &sourceFile, uint32_t &vers
         goto END;
     }
 
-    sourceHandle.read(reinterpret_cast<char *>(fileHeader.data()), FILE_HEADER_LEN);
+    sourceHandle.read(reinterpret_cast<char*>(fileHeader.data()), FILE_HEADER_LEN);
     if (!sourceHandle.good()) {
         LOGE("GetPackageVersion read sourceFile handle error!");
         errCode = -E_INVALID_PATH;
@@ -471,7 +470,7 @@ END:
     return errCode;
 }
 
-int PackageFile::ExePackage(const string &sourcePath, const string &targetFile, const FileInfo &fileInfo)
+int PackageFile::ExePackage(const string& sourcePath, const string& targetFile, const FileInfo& fileInfo)
 {
     list<FileContext> fileContexts;
     int errCode = GetFileContexts(sourcePath, fileContexts);
@@ -503,7 +502,7 @@ int PackageFile::ExePackage(const string &sourcePath, const string &targetFile, 
     }
     // FILE_HEADER_LEN is 92, FILE_CONTEXT_LEN is 280, fileContexts.size() < UINT_MAX, the offset will never overflow.
     uint64_t offset = FILE_HEADER_LEN + FILE_CONTEXT_LEN * static_cast<uint64_t>(fileContexts.size());
-    for (auto &file : fileContexts) {
+    for (auto& file : fileContexts) {
         file.offset = offset;
         errCode = PackFileContext(targetHandle, file);
         if (errCode != E_OK) {
@@ -513,7 +512,7 @@ int PackageFile::ExePackage(const string &sourcePath, const string &targetFile, 
         }
         offset += file.fileLen;
     }
-    for (const auto &file : fileContexts) {
+    for (const auto& file : fileContexts) {
         // If file type is path no need pack content in PackFileContent
         errCode = PackFileContent(targetHandle, sourcePath, file);
         if (errCode != E_OK) {
@@ -525,7 +524,7 @@ int PackageFile::ExePackage(const string &sourcePath, const string &targetFile, 
     return WriteChecksum(targetFile);
 }
 
-int PackageFile::UnpackFile(const string &sourceFile, const string &targetPath, FileInfo &fileInfo)
+int PackageFile::UnpackFile(const string& sourceFile, const string& targetPath, FileInfo& fileInfo)
 {
     ifstream sourceHandle(sourceFile, ios::in | ios::binary);
     if (!sourceHandle.good()) {
@@ -551,7 +550,7 @@ int PackageFile::UnpackFile(const string &sourceFile, const string &targetPath, 
         fileContexts.push_back(fileContext);
     }
 
-    for (const auto &file : fileContexts) {
+    for (const auto& file : fileContexts) {
         if (file.fileType == OS::PATH) {
             std::string dirPath = targetPath + "/" + std::string(file.fileName);
             if (!OS::CheckPathExistence(dirPath) && OS::MakeDBDirectory(dirPath) != E_OK) {
@@ -567,8 +566,8 @@ int PackageFile::UnpackFile(const string &sourceFile, const string &targetPath, 
     return E_OK;
 }
 
-int PackageFile::CopyFilePermissionsIfNeed(bool targetExists, const std::string &sourcePath,
-    const std::string &fileName, const std::string &targetFile, std::ofstream &targetHandle)
+int PackageFile::CopyFilePermissionsIfNeed(bool targetExists, const std::string& sourcePath,
+    const std::string& fileName, const std::string& targetFile, std::ofstream& targetHandle)
 {
     if (targetExists) {
         return E_OK;
@@ -580,4 +579,4 @@ int PackageFile::CopyFilePermissionsIfNeed(bool targetExists, const std::string 
     }
     return errCode;
 }
-}
+} // namespace DistributedDB

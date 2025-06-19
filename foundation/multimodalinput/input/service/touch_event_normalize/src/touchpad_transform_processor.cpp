@@ -45,13 +45,12 @@ constexpr int32_t TP_SYSTEM_PINCH_FINGER_CNT { 2 };
 const std::string TOUCHPAD_FILE_NAME = "touchpad_settings.xml";
 } // namespace
 
-TouchPadTransformProcessor::TouchPadTransformProcessor(int32_t deviceId)
-    : deviceId_(deviceId)
+TouchPadTransformProcessor::TouchPadTransformProcessor(int32_t deviceId) : deviceId_(deviceId)
 {
     InitToolType();
 }
 
-int32_t TouchPadTransformProcessor::OnEventTouchPadDown(struct libinput_event *event)
+int32_t TouchPadTransformProcessor::OnEventTouchPadDown(struct libinput_event* event)
 {
     CALL_INFO_TRACE;
     CHKPR(event, RET_ERR);
@@ -104,7 +103,7 @@ int32_t TouchPadTransformProcessor::OnEventTouchPadDown(struct libinput_event *e
     return RET_OK;
 }
 
-int32_t TouchPadTransformProcessor::OnEventTouchPadMotion(struct libinput_event *event)
+int32_t TouchPadTransformProcessor::OnEventTouchPadMotion(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     CHKPR(event, RET_ERR);
@@ -119,8 +118,8 @@ int32_t TouchPadTransformProcessor::OnEventTouchPadMotion(struct libinput_event 
     pointerEvent_->SetPointerAction(PointerEvent::POINTER_ACTION_MOVE);
     PointerEvent::PointerItem item;
     if (!pointerEvent_->GetPointerItem(seatSlot, item)) {
-        MMI_HILOGE("Can't find the pointer item data, seatSlot:%{public}d, errCode:%{public}d",
-                   seatSlot, PARAM_INPUT_FAIL);
+        MMI_HILOGE(
+            "Can't find the pointer item data, seatSlot:%{public}d, errCode:%{public}d", seatSlot, PARAM_INPUT_FAIL);
         return RET_ERR;
     }
     int32_t longAxis = libinput_event_touchpad_get_touch_contact_long_axis(touchpad);
@@ -152,7 +151,7 @@ int32_t TouchPadTransformProcessor::OnEventTouchPadMotion(struct libinput_event 
     return RET_OK;
 }
 
-int32_t TouchPadTransformProcessor::OnEventTouchPadUp(struct libinput_event *event)
+int32_t TouchPadTransformProcessor::OnEventTouchPadUp(struct libinput_event* event)
 {
     CALL_INFO_TRACE;
     CHKPR(event, RET_ERR);
@@ -172,8 +171,8 @@ int32_t TouchPadTransformProcessor::OnEventTouchPadUp(struct libinput_event *eve
     }
     PointerEvent::PointerItem item;
     if (!pointerEvent_->GetPointerItem(seatSlot, item)) {
-        MMI_HILOGE("Can't find the pointer item data, seatSlot:%{public}d, errCode:%{public}d",
-                   seatSlot, PARAM_INPUT_FAIL);
+        MMI_HILOGE(
+            "Can't find the pointer item data, seatSlot:%{public}d, errCode:%{public}d", seatSlot, PARAM_INPUT_FAIL);
         return RET_ERR;
     }
     item.SetPressed(false);
@@ -183,7 +182,7 @@ int32_t TouchPadTransformProcessor::OnEventTouchPadUp(struct libinput_event *eve
     return RET_OK;
 }
 
-std::shared_ptr<PointerEvent> TouchPadTransformProcessor::OnEvent(struct libinput_event *event)
+std::shared_ptr<PointerEvent> TouchPadTransformProcessor::OnEvent(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     CHKPP(event);
@@ -244,17 +243,17 @@ std::shared_ptr<PointerEvent> TouchPadTransformProcessor::OnEvent(struct libinpu
 
     pointerEvent_->UpdateId();
     MMI_HILOGD("Pointer event dispatcher of server:");
-    EventLogHelper::PrintEventData(pointerEvent_, pointerEvent_->GetPointerAction(),
-        pointerEvent_->GetPointerIds().size());
+    EventLogHelper::PrintEventData(
+        pointerEvent_, pointerEvent_->GetPointerAction(), pointerEvent_->GetPointerIds().size());
     auto device = InputDevMgr->GetInputDevice(pointerEvent_->GetDeviceId());
     CHKPP(device);
-    MMI_HILOGI("InputTracking id:%{public}d event created by:%{public}s, type:%{public}d",
-               pointerEvent_->GetId(), device->GetName().c_str(), type);
+    MMI_HILOGI("InputTracking id:%{public}d event created by:%{public}s, type:%{public}d", pointerEvent_->GetId(),
+        device->GetName().c_str(), type);
     return pointerEvent_;
 }
 
 int32_t TouchPadTransformProcessor::GetTouchPadToolType(
-    struct libinput_event_touch *touchpad, struct libinput_device *device)
+    struct libinput_event_touch* touchpad, struct libinput_device* device)
 {
     int32_t toolType = libinput_event_touchpad_get_tool_type(touchpad);
     switch (toolType) {
@@ -271,16 +270,16 @@ int32_t TouchPadTransformProcessor::GetTouchPadToolType(
             MMI_HILOGD("ToolType is MT_TOOL_PALM");
             return PointerEvent::TOOL_TYPE_PALM;
         }
-        default : {
+        default: {
             MMI_HILOGW("Unknown tool type, identified as finger, toolType:%{public}d", toolType);
             return PointerEvent::TOOL_TYPE_FINGER;
         }
     }
 }
 
-int32_t TouchPadTransformProcessor::GetTouchPadToolType(struct libinput_device *device)
+int32_t TouchPadTransformProcessor::GetTouchPadToolType(struct libinput_device* device)
 {
-    for (const auto &item : vecToolType_) {
+    for (const auto& item : vecToolType_) {
         if (libinput_device_touchpad_btn_tool_type_down(device, item.first) == BTN_DOWN) {
             return item.second;
         }
@@ -289,7 +288,7 @@ int32_t TouchPadTransformProcessor::GetTouchPadToolType(struct libinput_device *
     return PointerEvent::TOOL_TYPE_FINGER;
 }
 
-int32_t TouchPadTransformProcessor::SetTouchPadSwipeData(struct libinput_event *event, int32_t action)
+int32_t TouchPadTransformProcessor::SetTouchPadSwipeData(struct libinput_event* event, int32_t action)
 {
     CALL_DEBUG_ENTER;
 
@@ -304,7 +303,7 @@ int32_t TouchPadTransformProcessor::SetTouchPadSwipeData(struct libinput_event *
     }
 
     CHKPR(event, RET_ERR);
-    struct libinput_event_gesture *gesture = libinput_event_get_gesture_event(event);
+    struct libinput_event_gesture* gesture = libinput_event_get_gesture_event(event);
     CHKPR(gesture, RET_ERR);
 
     int64_t time = static_cast<int64_t>(libinput_event_gesture_get_time(gesture));
@@ -351,19 +350,19 @@ int32_t TouchPadTransformProcessor::SetTouchPadSwipeData(struct libinput_event *
     return RET_OK;
 }
 
-int32_t TouchPadTransformProcessor::OnEventTouchPadSwipeBegin(struct libinput_event *event)
+int32_t TouchPadTransformProcessor::OnEventTouchPadSwipeBegin(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     return SetTouchPadSwipeData(event, PointerEvent::POINTER_ACTION_SWIPE_BEGIN);
 }
 
-int32_t TouchPadTransformProcessor::OnEventTouchPadSwipeUpdate(struct libinput_event *event)
+int32_t TouchPadTransformProcessor::OnEventTouchPadSwipeUpdate(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     return SetTouchPadSwipeData(event, PointerEvent::POINTER_ACTION_SWIPE_UPDATE);
 }
 
-int32_t TouchPadTransformProcessor::OnEventTouchPadSwipeEnd(struct libinput_event *event)
+int32_t TouchPadTransformProcessor::OnEventTouchPadSwipeEnd(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     return SetTouchPadSwipeData(event, PointerEvent::POINTER_ACTION_SWIPE_END);
@@ -378,7 +377,7 @@ int32_t TouchPadTransformProcessor::SetTouchPadMultiTapData()
     return RET_OK;
 }
 
-int32_t TouchPadTransformProcessor::SetTouchPadPinchData(struct libinput_event *event, int32_t action)
+int32_t TouchPadTransformProcessor::SetTouchPadPinchData(struct libinput_event* event, int32_t action)
 {
     CALL_DEBUG_ENTER;
 
@@ -433,7 +432,7 @@ void TouchPadTransformProcessor::ProcessTouchPadPinchDataEvent(int32_t fingerCou
     pointerEvent_->ClearButtonPressed();
     std::vector<int32_t> pressedButtons;
     MouseState->GetPressedButtons(pressedButtons);
-    for (const auto &item : pressedButtons) {
+    for (const auto& item : pressedButtons) {
         pointerEvent_->SetButtonPressed(item);
     }
 
@@ -464,19 +463,19 @@ void TouchPadTransformProcessor::ProcessTouchPadPinchDataEvent(int32_t fingerCou
     }
 }
 
-int32_t TouchPadTransformProcessor::OnEventTouchPadPinchBegin(struct libinput_event *event)
+int32_t TouchPadTransformProcessor::OnEventTouchPadPinchBegin(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     return SetTouchPadPinchData(event, PointerEvent::POINTER_ACTION_AXIS_BEGIN);
 }
 
-int32_t TouchPadTransformProcessor::OnEventTouchPadPinchUpdate(struct libinput_event *event)
+int32_t TouchPadTransformProcessor::OnEventTouchPadPinchUpdate(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     return SetTouchPadPinchData(event, PointerEvent::POINTER_ACTION_AXIS_UPDATE);
 }
 
-int32_t TouchPadTransformProcessor::OnEventTouchPadPinchEnd(struct libinput_event *event)
+int32_t TouchPadTransformProcessor::OnEventTouchPadPinchEnd(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     return SetTouchPadPinchData(event, PointerEvent::POINTER_ACTION_AXIS_END);
@@ -502,12 +501,11 @@ int32_t TouchPadTransformProcessor::SetTouchpadSwipeSwitch(bool switchFlag)
         return RET_ERR;
     }
 
-    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_SWIPE_SETTING,
-        switchFlag);
+    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_SWIPE_SETTING, switchFlag);
     return RET_OK;
 }
 
-int32_t TouchPadTransformProcessor::GetTouchpadSwipeSwitch(bool &switchFlag)
+int32_t TouchPadTransformProcessor::GetTouchpadSwipeSwitch(bool& switchFlag)
 {
     std::string name = "touchpadSwipe";
     if (GetConfigDataFromDatabase(name, switchFlag) != RET_OK) {
@@ -526,12 +524,11 @@ int32_t TouchPadTransformProcessor::SetTouchpadPinchSwitch(bool switchFlag)
         return RET_ERR;
     }
 
-    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_PINCH_SETTING,
-        switchFlag);
+    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_PINCH_SETTING, switchFlag);
     return RET_OK;
 }
 
-int32_t TouchPadTransformProcessor::GetTouchpadPinchSwitch(bool &switchFlag)
+int32_t TouchPadTransformProcessor::GetTouchpadPinchSwitch(bool& switchFlag)
 {
     std::string name = "touchpadPinch";
     if (GetConfigDataFromDatabase(name, switchFlag) != RET_OK) {
@@ -550,12 +547,12 @@ int32_t TouchPadTransformProcessor::SetTouchpadRotateSwitch(bool rotateSwitch)
         return RET_ERR;
     }
 
-    DfxHisysevent::ReportTouchpadSettingState(DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_ROTATE_SETTING,
-        rotateSwitch);
+    DfxHisysevent::ReportTouchpadSettingState(
+        DfxHisysevent::TOUCHPAD_SETTING_CODE::TOUCHPAD_ROTATE_SETTING, rotateSwitch);
     return RET_OK;
 }
 
-int32_t TouchPadTransformProcessor::GetTouchpadRotateSwitch(bool &rotateSwitch)
+int32_t TouchPadTransformProcessor::GetTouchpadRotateSwitch(bool& rotateSwitch)
 {
     std::string name = "touchpadRotate";
     if (GetConfigDataFromDatabase(name, rotateSwitch) != RET_OK) {
@@ -566,12 +563,12 @@ int32_t TouchPadTransformProcessor::GetTouchpadRotateSwitch(bool &rotateSwitch)
     return RET_OK;
 }
 
-int32_t TouchPadTransformProcessor::PutConfigDataToDatabase(std::string &key, bool value)
+int32_t TouchPadTransformProcessor::PutConfigDataToDatabase(std::string& key, bool value)
 {
     return PREFERENCES_MGR->SetBoolValue(key, TOUCHPAD_FILE_NAME, value);
 }
 
-int32_t TouchPadTransformProcessor::GetConfigDataFromDatabase(std::string &key, bool &value)
+int32_t TouchPadTransformProcessor::GetConfigDataFromDatabase(std::string& key, bool& value)
 {
     value = PREFERENCES_MGR->GetBoolValue(key, true);
     return RET_OK;
@@ -581,7 +578,7 @@ MultiFingersTapHandler::MultiFingersTapHandler() {}
 
 MultiFingersTapHandler::~MultiFingersTapHandler() {}
 
-int32_t MultiFingersTapHandler::HandleMulFingersTap(struct libinput_event_touch *event, int32_t type)
+int32_t MultiFingersTapHandler::HandleMulFingersTap(struct libinput_event_touch* event, int32_t type)
 {
     CALL_DEBUG_ENTER;
     CHKPR(event, RET_ERR);
@@ -600,7 +597,8 @@ int32_t MultiFingersTapHandler::HandleMulFingersTap(struct libinput_event_touch 
     lastTime = time;
     if ((deltaTime > perTimeThreshold) || ((lastTime - beginTime) > totalTimeThreshold)) {
         MMI_HILOGD("Not multitap, single time interval or total time interval is out of range."
-            "single: %{public}" PRId64 ", total: %{public}" PRId64, deltaTime, (lastTime - beginTime));
+                   "single: %{public}" PRId64 ", total: %{public}" PRId64,
+            deltaTime, (lastTime - beginTime));
         SetMULTI_FINGERTAP_HDRDefault();
         return RET_OK;
     }
@@ -650,7 +648,7 @@ void MultiFingersTapHandler::SetMULTI_FINGERTAP_HDRDefault(bool isAlldefault)
 bool MultiFingersTapHandler::ClearPointerItems(std::shared_ptr<PointerEvent> pointer)
 {
     auto ids_ = pointer->GetPointerIds();
-    for (const auto &id : ids_) {
+    for (const auto& id : ids_) {
         pointer->RemovePointerItem(id);
     }
     return true;
@@ -661,7 +659,7 @@ MulFingersTap MultiFingersTapHandler::GetMultiFingersState()
     return multiFingersState;
 }
 
-bool MultiFingersTapHandler::CanAddToPointerMaps(struct libinput_event_touch *event)
+bool MultiFingersTapHandler::CanAddToPointerMaps(struct libinput_event_touch* event)
 {
     int32_t seatSlot = libinput_event_touchpad_get_seat_slot(event);
     if (pointerMaps.find(seatSlot) != pointerMaps.end()) {
@@ -669,11 +667,11 @@ bool MultiFingersTapHandler::CanAddToPointerMaps(struct libinput_event_touch *ev
     }
     auto currentX = libinput_event_touchpad_get_x(event);
     auto currentY = libinput_event_touchpad_get_y(event);
-    pointerMaps[seatSlot] = {currentX, currentY};
+    pointerMaps[seatSlot] = { currentX, currentY };
     return true;
 }
 
-bool MultiFingersTapHandler::IsInvalidMulTapGesture(struct libinput_event_touch *event)
+bool MultiFingersTapHandler::IsInvalidMulTapGesture(struct libinput_event_touch* event)
 {
     int32_t seatSlot = libinput_event_touchpad_get_seat_slot(event);
     if (pointerMaps.find(seatSlot) == pointerMaps.end()) {
@@ -683,21 +681,21 @@ bool MultiFingersTapHandler::IsInvalidMulTapGesture(struct libinput_event_touch 
     }
     auto currentX = libinput_event_touchpad_get_x(event);
     auto currentY = libinput_event_touchpad_get_y(event);
-    auto [ lastX, lastY ] = pointerMaps[seatSlot];
+    auto [lastX, lastY] = pointerMaps[seatSlot];
     auto deltaX = abs(currentX - lastX);
     auto deltaY = abs(currentY - lastY);
     auto distance = deltaX + deltaY;
-    pointerMaps[seatSlot] = {currentX, currentY};
+    pointerMaps[seatSlot] = { currentX, currentY };
     return ((deltaX > distanceThreshold) || (deltaY > distanceThreshold) || (distance > distanceThreshold));
 }
 
-bool MultiFingersTapHandler::CanUnsetPointerItem(struct libinput_event_touch *event)
+bool MultiFingersTapHandler::CanUnsetPointerItem(struct libinput_event_touch* event)
 {
     int32_t seatSlot = libinput_event_touchpad_get_seat_slot(event);
     if (pointerMaps.find(seatSlot) != pointerMaps.end()) {
         return false;
     } else {
-        pointerMaps[seatSlot] = {-1.0, -1.0};
+        pointerMaps[seatSlot] = { -1.0, -1.0 };
         return true;
     }
 }

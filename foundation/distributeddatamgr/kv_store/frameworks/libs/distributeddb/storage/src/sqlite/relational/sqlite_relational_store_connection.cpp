@@ -18,11 +18,11 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-SQLiteRelationalStoreConnection::SQLiteRelationalStoreConnection(SQLiteRelationalStore *store)
+SQLiteRelationalStoreConnection::SQLiteRelationalStoreConnection(SQLiteRelationalStore* store)
     : RelationalStoreConnection(store)
 {
     OnKill([this]() {
-        auto *store = GetDB<SQLiteRelationalStore>();
+        auto* store = GetDB<SQLiteRelationalStore>();
         if (store == nullptr) {
             return;
         }
@@ -55,7 +55,7 @@ int SQLiteRelationalStoreConnection::Close()
         }
     }
 
-    static_cast<SQLiteRelationalStore *>(store_)->ReleaseDBConnection(GetConnectionId(), this);
+    static_cast<SQLiteRelationalStore*>(store_)->ReleaseDBConnection(GetConnectionId(), this);
     return E_OK;
 }
 
@@ -67,9 +67,9 @@ std::string SQLiteRelationalStoreConnection::GetIdentifier()
     return store_->GetProperties().GetStringProp(RelationalDBProperties::IDENTIFIER_DATA, "");
 }
 
-SQLiteSingleVerRelationalStorageExecutor *SQLiteRelationalStoreConnection::GetExecutor(bool isWrite, int &errCode) const
+SQLiteSingleVerRelationalStorageExecutor* SQLiteRelationalStoreConnection::GetExecutor(bool isWrite, int& errCode) const
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         errCode = -E_NOT_INIT;
         LOGE("[RelationalConnection] store is null, get executor failed! errCode = [%d]", errCode);
@@ -79,9 +79,9 @@ SQLiteSingleVerRelationalStorageExecutor *SQLiteRelationalStoreConnection::GetEx
     return store->GetHandle(isWrite, errCode);
 }
 
-void SQLiteRelationalStoreConnection::ReleaseExecutor(SQLiteSingleVerRelationalStorageExecutor *&executor) const
+void SQLiteRelationalStoreConnection::ReleaseExecutor(SQLiteSingleVerRelationalStorageExecutor*& executor) const
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store != nullptr) {
         store->ReleaseHandle(executor);
     }
@@ -96,7 +96,7 @@ int SQLiteRelationalStoreConnection::StartTransaction()
     }
 
     int errCode = E_OK;
-    auto *handle = GetExecutor(true, errCode);
+    auto* handle = GetExecutor(true, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -141,9 +141,9 @@ int SQLiteRelationalStoreConnection::RollBack()
     return errCode;
 }
 
-int SQLiteRelationalStoreConnection::CreateDistributedTable(const std::string &tableName, TableSyncType syncType)
+int SQLiteRelationalStoreConnection::CreateDistributedTable(const std::string& tableName, TableSyncType syncType)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get DB failed!");
         return -E_INVALID_CONNECTION;
@@ -158,7 +158,7 @@ int SQLiteRelationalStoreConnection::CreateDistributedTable(const std::string &t
 
 int SQLiteRelationalStoreConnection::RemoveDeviceData()
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get DB failed!");
         return -E_INVALID_CONNECTION;
@@ -173,7 +173,7 @@ int SQLiteRelationalStoreConnection::RemoveDeviceData()
 
 int32_t SQLiteRelationalStoreConnection::GetCloudSyncTaskCount()
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get DB failed!");
         return -1;
@@ -187,7 +187,7 @@ int32_t SQLiteRelationalStoreConnection::GetCloudSyncTaskCount()
 
 int SQLiteRelationalStoreConnection::DoClean(ClearMode mode)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get DB failed!");
         return -E_INVALID_CONNECTION;
@@ -200,14 +200,14 @@ int SQLiteRelationalStoreConnection::DoClean(ClearMode mode)
     return errCode;
 }
 
-int SQLiteRelationalStoreConnection::RemoveDeviceData(const std::string &device)
+int SQLiteRelationalStoreConnection::RemoveDeviceData(const std::string& device)
 {
     return RemoveDeviceData(device, {});
 }
 
-int SQLiteRelationalStoreConnection::RemoveDeviceData(const std::string &device, const std::string &tableName)
+int SQLiteRelationalStoreConnection::RemoveDeviceData(const std::string& device, const std::string& tableName)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get DB failed!");
         return -E_INVALID_CONNECTION;
@@ -220,16 +220,16 @@ int SQLiteRelationalStoreConnection::RemoveDeviceData(const std::string &device,
     return errCode;
 }
 
-int SQLiteRelationalStoreConnection::Pragma(int cmd, void *parameter) // reserve for interface function fix
+int SQLiteRelationalStoreConnection::Pragma(int cmd, void* parameter) // reserve for interface function fix
 {
     (void)cmd;
     (void)parameter;
     return E_OK;
 }
 
-int SQLiteRelationalStoreConnection::SyncToDevice(SyncInfo &info)
+int SQLiteRelationalStoreConnection::SyncToDevice(SyncInfo& info)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get executor failed!");
         return -E_INVALID_CONNECTION;
@@ -251,9 +251,7 @@ int SQLiteRelationalStoreConnection::SyncToDevice(SyncInfo &info)
     syncParam.isQuerySync = true;
     syncParam.relationOnComplete = info.onComplete;
     syncParam.syncQuery = QuerySyncObject(info.query);
-    syncParam.onFinalize =  [this]() {
-        DecObjRef(this);
-    };
+    syncParam.onFinalize = [this]() { DecObjRef(this); };
     if (syncParam.syncQuery.GetSortType() != SortType::NONE) {
         LOGE("not support order by timestamp");
         DecObjRef(this);
@@ -267,9 +265,9 @@ int SQLiteRelationalStoreConnection::SyncToDevice(SyncInfo &info)
     return E_OK;
 }
 
-int SQLiteRelationalStoreConnection::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier &notifier)
+int SQLiteRelationalStoreConnection::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier& notifier)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get executor failed!");
         return -E_INVALID_CONNECTION;
@@ -278,21 +276,21 @@ int SQLiteRelationalStoreConnection::RegisterLifeCycleCallback(const DatabaseLif
     return store->RegisterLifeCycleCallback(notifier);
 }
 
-int SQLiteRelationalStoreConnection::RegisterObserverAction(const StoreObserver *observer,
-    const RelationalObserverAction &action)
+int SQLiteRelationalStoreConnection::RegisterObserverAction(
+    const StoreObserver* observer, const RelationalObserverAction& action)
 {
-    return static_cast<SQLiteRelationalStore *>(store_)->RegisterObserverAction(GetConnectionId(), observer, action);
+    return static_cast<SQLiteRelationalStore*>(store_)->RegisterObserverAction(GetConnectionId(), observer, action);
 }
 
-int SQLiteRelationalStoreConnection::UnRegisterObserverAction(const StoreObserver *observer)
+int SQLiteRelationalStoreConnection::UnRegisterObserverAction(const StoreObserver* observer)
 {
-    return static_cast<SQLiteRelationalStore *>(store_)->UnRegisterObserverAction(GetConnectionId(), observer);
+    return static_cast<SQLiteRelationalStore*>(store_)->UnRegisterObserverAction(GetConnectionId(), observer);
 }
 
-int SQLiteRelationalStoreConnection::RemoteQuery(const std::string &device, const RemoteCondition &condition,
-    uint64_t timeout, std::shared_ptr<ResultSet> &result)
+int SQLiteRelationalStoreConnection::RemoteQuery(
+    const std::string& device, const RemoteCondition& condition, uint64_t timeout, std::shared_ptr<ResultSet>& result)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get executor failed!");
         return -E_INVALID_CONNECTION;
@@ -300,9 +298,9 @@ int SQLiteRelationalStoreConnection::RemoteQuery(const std::string &device, cons
     return store->RemoteQuery(device, condition, timeout, GetConnectionId(), result);
 }
 
-int SQLiteRelationalStoreConnection::SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDb)
+int SQLiteRelationalStoreConnection::SetCloudDB(const std::shared_ptr<ICloudDb>& cloudDb)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get DB failed!");
         return -E_INVALID_CONNECTION;
@@ -311,9 +309,9 @@ int SQLiteRelationalStoreConnection::SetCloudDB(const std::shared_ptr<ICloudDb> 
     return store->SetCloudDB(cloudDb);
 }
 
-int SQLiteRelationalStoreConnection::PrepareAndSetCloudDbSchema(const DataBaseSchema &schema)
+int SQLiteRelationalStoreConnection::PrepareAndSetCloudDbSchema(const DataBaseSchema& schema)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get DB failed!");
         return -E_INVALID_CONNECTION;
@@ -326,9 +324,9 @@ int SQLiteRelationalStoreConnection::PrepareAndSetCloudDbSchema(const DataBaseSc
     return ret;
 }
 
-int SQLiteRelationalStoreConnection::SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader)
+int SQLiteRelationalStoreConnection::SetIAssetLoader(const std::shared_ptr<IAssetLoader>& loader)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get DB failed!");
         return -E_INVALID_CONNECTION;
@@ -341,9 +339,9 @@ int SQLiteRelationalStoreConnection::SetIAssetLoader(const std::shared_ptr<IAsse
     return ret;
 }
 
-int SQLiteRelationalStoreConnection::GetStoreInfo(std::string &userId, std::string &appId, std::string &storeId)
+int SQLiteRelationalStoreConnection::GetStoreInfo(std::string& userId, std::string& appId, std::string& storeId)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get storeInfo failed!");
         return -E_INVALID_CONNECTION;
@@ -355,9 +353,9 @@ int SQLiteRelationalStoreConnection::GetStoreInfo(std::string &userId, std::stri
     return E_OK;
 }
 
-int SQLiteRelationalStoreConnection::SetTrackerTable(const TrackerSchema &schema)
-    {
-    auto *store = GetDB<SQLiteRelationalStore>();
+int SQLiteRelationalStoreConnection::SetTrackerTable(const TrackerSchema& schema)
+{
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get DB failed!");
         return -E_INVALID_CONNECTION;
@@ -369,9 +367,9 @@ int SQLiteRelationalStoreConnection::SetTrackerTable(const TrackerSchema &schema
     return errCode;
 }
 
-int SQLiteRelationalStoreConnection::ExecuteSql(const SqlCondition &condition, std::vector<VBucket> &records)
+int SQLiteRelationalStoreConnection::ExecuteSql(const SqlCondition& condition, std::vector<VBucket>& records)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get executor failed!");
         return -E_INVALID_CONNECTION;
@@ -379,9 +377,9 @@ int SQLiteRelationalStoreConnection::ExecuteSql(const SqlCondition &condition, s
     return store->ExecuteSql(condition, records);
 }
 
-int SQLiteRelationalStoreConnection::SetReference(const std::vector<TableReferenceProperty> &tableReferenceProperty)
+int SQLiteRelationalStoreConnection::SetReference(const std::vector<TableReferenceProperty>& tableReferenceProperty)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[SetReference] store is null, get DB failed!");
         return -E_INVALID_CONNECTION;
@@ -389,9 +387,9 @@ int SQLiteRelationalStoreConnection::SetReference(const std::vector<TableReferen
     return store->SetReference(tableReferenceProperty);
 }
 
-int SQLiteRelationalStoreConnection::CleanTrackerData(const std::string &tableName, int64_t cursor)
+int SQLiteRelationalStoreConnection::CleanTrackerData(const std::string& tableName, int64_t cursor)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get executor failed!");
         return -E_INVALID_CONNECTION;
@@ -399,9 +397,9 @@ int SQLiteRelationalStoreConnection::CleanTrackerData(const std::string &tableNa
     return store->CleanTrackerData(tableName, cursor);
 }
 
-int SQLiteRelationalStoreConnection::Pragma(PragmaCmd cmd, PragmaData &pragmaData)
+int SQLiteRelationalStoreConnection::Pragma(PragmaCmd cmd, PragmaData& pragmaData)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get executor failed!");
         return -E_INVALID_CONNECTION;
@@ -409,10 +407,10 @@ int SQLiteRelationalStoreConnection::Pragma(PragmaCmd cmd, PragmaData &pragmaDat
     return store->Pragma(cmd, pragmaData);
 }
 
-int SQLiteRelationalStoreConnection::UpsertData(RecordStatus status, const std::string &tableName,
-    const std::vector<VBucket> &records)
+int SQLiteRelationalStoreConnection::UpsertData(
+    RecordStatus status, const std::string& tableName, const std::vector<VBucket>& records)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, upsert dara failed!");
         return -E_INVALID_CONNECTION;
@@ -420,9 +418,9 @@ int SQLiteRelationalStoreConnection::UpsertData(RecordStatus status, const std::
     return store->UpsertData(status, tableName, records);
 }
 
-int SQLiteRelationalStoreConnection::SetCloudSyncConfig(const CloudSyncConfig &config)
+int SQLiteRelationalStoreConnection::SetCloudSyncConfig(const CloudSyncConfig& config)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, set cloud sync config failed!");
         return -E_INVALID_CONNECTION;
@@ -430,10 +428,10 @@ int SQLiteRelationalStoreConnection::SetCloudSyncConfig(const CloudSyncConfig &c
     return store->SetCloudSyncConfig(config);
 }
 
-int SQLiteRelationalStoreConnection::Sync(const CloudSyncOption &option, const SyncProcessCallback &onProcess,
-    uint64_t taskId)
+int SQLiteRelationalStoreConnection::Sync(
+    const CloudSyncOption& option, const SyncProcessCallback& onProcess, uint64_t taskId)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get executor failed!");
         return -E_INVALID_CONNECTION;
@@ -454,7 +452,7 @@ int SQLiteRelationalStoreConnection::Sync(const CloudSyncOption &option, const S
 
 SyncProcess SQLiteRelationalStoreConnection::GetCloudTaskStatus(uint64_t taskId)
 {
-    auto *store = GetDB<SQLiteRelationalStore>();
+    auto* store = GetDB<SQLiteRelationalStore>();
     if (store == nullptr) {
         LOGE("[RelationalConnection] store is null, get executor failed!");
         SyncProcess process;
@@ -476,5 +474,5 @@ SyncProcess SQLiteRelationalStoreConnection::GetCloudTaskStatus(uint64_t taskId)
     DecObjRef(this);
     return process;
 }
-}
+} // namespace DistributedDB
 #endif

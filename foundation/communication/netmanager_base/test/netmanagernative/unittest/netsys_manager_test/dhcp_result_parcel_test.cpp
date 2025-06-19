@@ -70,5 +70,5 @@ HWTEST_F(DhcpResultParcelTest, InterfaceTest001, TestSize.Level1)
     sptr<DhcpResultParcel> resultParcel = DhcpResultParcel::Unmarshalling(parcel);
     EXPECT_NE(resultParcel, nullptr);
 }
-} // namespace nmd
+} // namespace NetsysNative
 } // namespace OHOS

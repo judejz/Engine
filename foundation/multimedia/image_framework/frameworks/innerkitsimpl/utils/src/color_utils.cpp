@@ -76,8 +76,8 @@ ColorManager::ColorSpaceName BT2020ToColorSpace(uint16_t transfer, uint8_t range
     return ColorManager::NONE;
 }
 
-ColorManager::ColorSpaceName ColorUtils::CicpToColorSpace(uint16_t primaries, uint16_t transfer,
-    uint16_t matrix, uint8_t range)
+ColorManager::ColorSpaceName ColorUtils::CicpToColorSpace(
+    uint16_t primaries, uint16_t transfer, uint16_t matrix, uint8_t range)
 {
     switch (primaries) {
         case CICP_COLORPRIMARIES_SRGB:
@@ -181,8 +181,8 @@ uint16_t GetRangeFlag(ColorManager::ColorSpaceName name)
     }
 }
 
-void ColorUtils::ColorSpaceGetCicp(ColorManager::ColorSpaceName name, uint16_t& primaries, uint16_t& transfer,
-    uint16_t& matrix, uint8_t& range)
+void ColorUtils::ColorSpaceGetCicp(
+    ColorManager::ColorSpaceName name, uint16_t& primaries, uint16_t& transfer, uint16_t& matrix, uint8_t& range)
 {
     primaries = GetPrimaries(name);
     transfer = GetTransfer(name);

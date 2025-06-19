@@ -43,6 +43,6 @@ int GetErrorCode(int errCode)
     return code;
 }
 
-}
-}
-}
+} // namespace FileFs
+} // namespace CJSystemapi
+} // namespace OHOS

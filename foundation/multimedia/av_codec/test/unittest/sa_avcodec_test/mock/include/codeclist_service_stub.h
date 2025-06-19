@@ -41,13 +41,13 @@ public:
     ~CodecListServiceStubMock() = default;
 
     MOCK_METHOD(void, CodecListServiceStubDtor, ());
-    MOCK_METHOD(CodecListServiceStub *, Create, ());
+    MOCK_METHOD(CodecListServiceStub*, Create, ());
     MOCK_METHOD(int32_t, DestroyStub, ());
 };
 
 class CodecListServiceStub : public IRemoteStub<IStandardCodecListService>, public NoCopyable {
 public:
-    static void RegisterMock(std::shared_ptr<CodecListServiceStubMock> &mock);
+    static void RegisterMock(std::shared_ptr<CodecListServiceStubMock>& mock);
 
     static sptr<CodecListServiceStub> Create();
     CodecListServiceStub();

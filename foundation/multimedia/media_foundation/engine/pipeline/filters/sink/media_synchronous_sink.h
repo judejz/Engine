@@ -31,12 +31,13 @@ public:
 
     void NotifyAllPrerolled() final;
 
-    void Init(EventReceiver *receiver, FilterCallback *callback) override;
+    void Init(EventReceiver* receiver, FilterCallback* callback) override;
 
     std::string GetSynchronizerName() override
     {
         return name_;
     }
+
 protected:
     virtual ErrorCode DoSyncWrite(const AVBufferPtr& buffer) = 0;
     virtual ErrorCode WriteToPluginRefTimeSync(const AVBufferPtr& buffer);
@@ -45,13 +46,13 @@ protected:
     void ResetPrerollReported();
     void UpdateMediaTimeRange(const Plugin::Meta& meta);
 
-    int8_t syncerPriority_ {IMediaSynchronizer::NONE};
-    bool hasReportedPreroll_ {false};
-    std::atomic<bool> waitForPrerolled_ {false};
+    int8_t syncerPriority_ { IMediaSynchronizer::NONE };
+    bool hasReportedPreroll_ { false };
+    std::atomic<bool> waitForPrerolled_ { false };
     OSAL::Mutex prerollMutex_ {};
     OSAL::ConditionVariable prerollCond_ {};
 
-    int64_t waitPrerolledTimeout_ {0};
+    int64_t waitPrerolledTimeout_ { 0 };
 };
 } // namespace Pipeline
 } // namespace Media

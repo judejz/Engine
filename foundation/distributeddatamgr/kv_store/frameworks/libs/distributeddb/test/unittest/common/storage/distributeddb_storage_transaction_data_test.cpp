@@ -39,23 +39,23 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    const int WAIT_TIME = 1000;
-    const uint64_t INVALID_TIMESTAMP = 0;
-    const uint64_t OPERATION_ADD = 1;
-    const uint64_t OPERATION_DELETE = 2;
-    const uint64_t OPERATION_CLEAR = 3;
+const int WAIT_TIME = 1000;
+const uint64_t INVALID_TIMESTAMP = 0;
+const uint64_t OPERATION_ADD = 1;
+const uint64_t OPERATION_DELETE = 2;
+const uint64_t OPERATION_CLEAR = 3;
 
-    string g_testDir;
-    KvDBProperties g_prop;
-    SQLiteMultiVerTransaction *g_transaction = nullptr;
-    MultiVerNaturalStore *g_naturalStore = nullptr;
-    MultiVerNaturalStoreConnection *g_naturalStoreConnection = nullptr;
-    Version g_version = 0;
-    const std::string CREATE_TABLE =
-        "CREATE TABLE IF NOT EXISTS version_data(key BLOB, value BLOB, oper_flag INTEGER, version INTEGER, " \
-        "timestamp INTEGER, ori_timestamp INTEGER, hash_key BLOB, " \
-        "PRIMARY key(hash_key, version));";
-}
+string g_testDir;
+KvDBProperties g_prop;
+SQLiteMultiVerTransaction* g_transaction = nullptr;
+MultiVerNaturalStore* g_naturalStore = nullptr;
+MultiVerNaturalStoreConnection* g_naturalStoreConnection = nullptr;
+Version g_version = 0;
+const std::string CREATE_TABLE =
+    "CREATE TABLE IF NOT EXISTS version_data(key BLOB, value BLOB, oper_flag INTEGER, version INTEGER, "
+    "timestamp INTEGER, ori_timestamp INTEGER, hash_key BLOB, "
+    "PRIMARY key(hash_key, version));";
+} // namespace
 
 class DistributedDBStorageTransactionDataTest : public testing::Test {
 public:
@@ -82,7 +82,7 @@ static void GetReadTransaction()
     g_transaction->SetVersion(versionInfo);
 }
 
-static void ValueEqual(const Value &read, const Value &origin)
+static void ValueEqual(const Value& read, const Value& origin)
 {
     EXPECT_EQ(read.size(), origin.size());
     if (read.size() != origin.size()) {
@@ -92,7 +92,7 @@ static void ValueEqual(const Value &read, const Value &origin)
     EXPECT_EQ(read, origin);
 }
 
-static int RunSyncMergeForOneCommit(std::vector<MultiVerKvEntry *> &entries)
+static int RunSyncMergeForOneCommit(std::vector<MultiVerKvEntry*>& entries)
 {
     MultiVerCommitNode multiVerCommit;
     multiVerCommit.commitId.resize(20); // 20 as commit id size
@@ -111,7 +111,7 @@ static int RunSyncMergeForOneCommit(std::vector<MultiVerKvEntry *> &entries)
     // Merge the multiver commit of other device.
     errCode = g_naturalStore->MergeSyncCommit(multiVerCommit, multiVerCommits);
 
-    for (auto &item : entries) {
+    for (auto& item : entries) {
         if (item != nullptr) {
             delete item;
             item = nullptr;
@@ -124,13 +124,13 @@ static int RunSyncMergeForOneCommit(std::vector<MultiVerKvEntry *> &entries)
 
 static uint64_t GetCommitTimestamp(const CommitID& commitId)
 {
-    MultiVerNaturalStoreCommitStorage *commitStorage = new (std::nothrow) MultiVerNaturalStoreCommitStorage();
+    MultiVerNaturalStoreCommitStorage* commitStorage = new (std::nothrow) MultiVerNaturalStoreCommitStorage();
     if (commitStorage == nullptr) {
         return 0;
     }
     Timestamp timestamp = INVALID_TIMESTAMP;
     CommitID newCommitId;
-    IKvDBCommit *commit = nullptr;
+    IKvDBCommit* commit = nullptr;
     IKvDBCommitStorage::Property property;
     property.isNeedCreate = false;
     property.path = g_testDir;
@@ -174,7 +174,7 @@ static uint64_t GetMaxTimestamp()
     return GetCommitTimestamp(commitId);
 }
 
-static void PutAndCommitEntry(const Key &key, const Value &value)
+static void PutAndCommitEntry(const Key& key, const Value& value)
 {
     EXPECT_EQ(g_naturalStoreConnection->StartTransaction(), E_OK);
     IOption option;
@@ -182,10 +182,10 @@ static void PutAndCommitEntry(const Key &key, const Value &value)
     EXPECT_EQ(g_naturalStoreConnection->Commit(), E_OK);
 }
 
-static void PushOneEntry(uint64_t opr, uint64_t timestamp, const Key &key, const Value &value,
-    std::vector<MultiVerKvEntry *> &entries)
+static void PushOneEntry(
+    uint64_t opr, uint64_t timestamp, const Key& key, const Value& value, std::vector<MultiVerKvEntry*>& entries)
 {
-    GenericMultiVerKvEntry *entry = new (std::nothrow) GenericMultiVerKvEntry;
+    GenericMultiVerKvEntry* entry = new (std::nothrow) GenericMultiVerKvEntry;
     if (entry != nullptr) {
         // set key
         entry->SetKey(key);
@@ -205,7 +205,7 @@ static void PushOneEntry(uint64_t opr, uint64_t timestamp, const Key &key, const
             DBCommon::CalcValueHash(key, hashKey);
             entry->SetKey(hashKey);
         } else if (opr == OPERATION_CLEAR) {
-            Key clearKey = {'c', 'l', 'e', 'a', 'r'};
+            Key clearKey = { 'c', 'l', 'e', 'a', 'r' };
             entry->SetKey(clearKey);
         }
 
@@ -213,7 +213,7 @@ static void PushOneEntry(uint64_t opr, uint64_t timestamp, const Key &key, const
     }
 }
 
-static void ValueEqualByKey(const Key &key, const Value &value)
+static void ValueEqualByKey(const Key& key, const Value& value)
 {
     IOption option;
     Value valueRead;
@@ -227,7 +227,7 @@ static void ValueEqualByKey(const Key &key, const Value &value)
 
 void DistributedDBStorageTransactionDataTest::SetUpTestCase(void)
 {
-    IKvDBFactory *factory = new (std::nothrow) DefaultFactory();
+    IKvDBFactory* factory = new (std::nothrow) DefaultFactory();
     ASSERT_TRUE(factory != nullptr);
     IKvDBFactory::Register(factory);
 }
@@ -264,9 +264,9 @@ void DistributedDBStorageTransactionDataTest::SetUp(void)
     EXPECT_EQ(g_naturalStore->Open(g_prop), E_OK);
 
     int errCode = 0;
-    IKvDBConnection *connection = g_naturalStore->GetDBConnection(errCode);
+    IKvDBConnection* connection = g_naturalStore->GetDBConnection(errCode);
     ASSERT_NE(connection, nullptr);
-    g_naturalStoreConnection = static_cast<MultiVerNaturalStoreConnection *>(connection);
+    g_naturalStoreConnection = static_cast<MultiVerNaturalStoreConnection*>(connection);
 
     LOGI("read directory :%s", g_testDir.c_str());
 }
@@ -290,12 +290,12 @@ void DistributedDBStorageTransactionDataTest::TearDown(void)
 }
 
 /**
-  * @tc.name: StorageInsert001
-  * @tc.desc: Put the non-empty key, non-empty value into the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageInsert001
+ * @tc.desc: Put the non-empty key, non-empty value into the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageInsert001, TestSize.Level1)
 {
     /**
@@ -331,13 +331,13 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageInsert001, TestSize.Lev
     ValueEqual(VALUE_2, valueRead);
 }
 
- /**
-  * @tc.name: StorageInsert002
-  * @tc.desc: Put the empty key, non-empty value into the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+/**
+ * @tc.name: StorageInsert002
+ * @tc.desc: Put the empty key, non-empty value into the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageInsert002, TestSize.Level1)
 {
     /**
@@ -351,12 +351,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageInsert002, TestSize.Lev
 }
 
 /**
-  * @tc.name: StorageInsert003
-  * @tc.desc: Put the non-empty key, empty value into the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageInsert003
+ * @tc.desc: Put the non-empty key, empty value into the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageInsert003, TestSize.Level1)
 {
     /**
@@ -377,12 +377,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageInsert003, TestSize.Lev
 }
 
 /**
-  * @tc.name: StorageUpdate001
-  * @tc.desc: Update the value to non-empty
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageUpdate001
+ * @tc.desc: Update the value to non-empty
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageUpdate001, TestSize.Level1)
 {
     IOption option;
@@ -407,12 +407,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageUpdate001, TestSize.Lev
 }
 
 /**
-  * @tc.name: StorageUpdate002
-  * @tc.desc: Update the value to empty
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageUpdate002
+ * @tc.desc: Update the value to empty
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageUpdate002, TestSize.Level1)
 {
     IOption option;
@@ -436,12 +436,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageUpdate002, TestSize.Lev
 }
 
 /**
-  * @tc.name: StorageDelete001
-  * @tc.desc: Delete the existed data
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageDelete001
+ * @tc.desc: Delete the existed data
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDelete001, TestSize.Level1)
 {
     IOption option;
@@ -463,12 +463,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDelete001, TestSize.Lev
 }
 
 /**
-  * @tc.name: StorageDelete002
-  * @tc.desc: Delete the non-existed data
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageDelete002
+ * @tc.desc: Delete the non-existed data
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDelete002, TestSize.Level1)
 {
     /**
@@ -487,12 +487,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDelete002, TestSize.Lev
 }
 
 /**
-  * @tc.name: StorageDelete003
-  * @tc.desc: Delete the invalid key data
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageDelete003
+ * @tc.desc: Delete the invalid key data
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDelete003, TestSize.Level1)
 {
     /**
@@ -504,12 +504,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDelete003, TestSize.Lev
 }
 
 /**
-  * @tc.name: StorageClear001
-  * @tc.desc: Clear the data
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageClear001
+ * @tc.desc: Clear the data
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageClear001, TestSize.Level1)
 {
     /**
@@ -532,12 +532,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageClear001, TestSize.Leve
 }
 
 /**
-  * @tc.name: StorageInsertBatch001
-  * @tc.desc: Put the valid batch data
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageInsertBatch001
+ * @tc.desc: Put the valid batch data
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageInsertBatch001, TestSize.Level1)
 {
     /**
@@ -562,12 +562,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageInsertBatch001, TestSiz
 }
 
 /**
-  * @tc.name: StorageInsertBatch002
-  * @tc.desc: Put the partially valid batch data
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageInsertBatch002
+ * @tc.desc: Put the partially valid batch data
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageInsertBatch002, TestSize.Level1)
 {
     /**
@@ -590,20 +590,20 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageInsertBatch002, TestSiz
 }
 
 /**
-  * @tc.name: StorageUpdateBatch001
-  * @tc.desc: Update the batch data
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageUpdateBatch001
+ * @tc.desc: Update the batch data
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageUpdateBatch001, TestSize.Level1)
 {
     std::vector<Entry> entries1;
     entries1.push_back(KV_ENTRY_1);
     entries1.push_back(KV_ENTRY_2);
 
-    Entry kvEntry1 = {KEY_1, VALUE_2};
-    Entry kvEntry2 = {KEY_2, VALUE_1};
+    Entry kvEntry1 = { KEY_1, VALUE_2 };
+    Entry kvEntry2 = { KEY_2, VALUE_1 };
     std::vector<Entry> entries2;
     entries2.push_back(kvEntry1);
     entries2.push_back(kvEntry2);
@@ -630,21 +630,21 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageUpdateBatch001, TestSiz
 }
 
 /**
-  * @tc.name: StorageUpdateBatch002
-  * @tc.desc: Update the batch data(partially invalid data)
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageUpdateBatch002
+ * @tc.desc: Update the batch data(partially invalid data)
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageUpdateBatch002, TestSize.Level1)
 {
     std::vector<Entry> entrys1;
     entrys1.push_back(KV_ENTRY_1);
     entrys1.push_back(KV_ENTRY_2);
 
-    Entry kvEntry1 = {KEY_1, VALUE_2};
+    Entry kvEntry1 = { KEY_1, VALUE_2 };
     Entry kvEntry;
-    Entry kvEntry2 = {KEY_2, VALUE_1};
+    Entry kvEntry2 = { KEY_2, VALUE_1 };
     std::vector<Entry> entrys2;
     entrys2.push_back(kvEntry1);
     entrys2.push_back(kvEntry);
@@ -672,12 +672,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageUpdateBatch002, TestSiz
 }
 
 /**
-  * @tc.name: StorageDeleteBatch001
-  * @tc.desc: Delete the batch data
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageDeleteBatch001
+ * @tc.desc: Delete the batch data
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDeleteBatch001, TestSize.Level1)
 {
     std::vector<Entry> entries;
@@ -708,12 +708,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDeleteBatch001, TestSiz
 }
 
 /**
-  * @tc.name: StorageDeleteBatch002
-  * @tc.desc: Delete the batch data(partially non-existed)
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageDeleteBatch002
+ * @tc.desc: Delete the batch data(partially non-existed)
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDeleteBatch002, TestSize.Level1)
 {
     std::vector<Entry> entries;
@@ -722,7 +722,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDeleteBatch002, TestSiz
     std::vector<Key> keys;
     keys.push_back(KEY_1);
     keys.push_back(KEY_2);
-    std::vector<uint8_t> k3 = {'3'};
+    std::vector<uint8_t> k3 = { '3' };
     keys.push_back(k3);
 
     IOption option;
@@ -746,12 +746,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDeleteBatch002, TestSiz
 }
 
 /**
-  * @tc.name: StorageDeleteBatch003
-  * @tc.desc: Delete the batch data(partially invalid)
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageDeleteBatch003
+ * @tc.desc: Delete the batch data(partially invalid)
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDeleteBatch003, TestSize.Level1)
 {
     std::vector<Entry> entries;
@@ -784,20 +784,20 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageDeleteBatch003, TestSiz
 }
 
 /**
-  * @tc.name: StorageTransactionCombo001
-  * @tc.desc: Multiple operation within the transaction
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: StorageTransactionCombo001
+ * @tc.desc: Multiple operation within the transaction
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, StorageTransactionCombo001, TestSize.Level1)
 {
     Entry kvEntry3;
     Entry kvEntry4;
-    kvEntry3.key = {'3'};
-    kvEntry4.key = {'4'};
-    kvEntry3.value = {'c'};
-    kvEntry4.value = {'d'};
+    kvEntry3.key = { '3' };
+    kvEntry4.key = { '4' };
+    kvEntry3.value = { 'c' };
+    kvEntry4.value = { 'd' };
     // inserted data
     std::vector<Entry> entrys1;
     entrys1.push_back(KV_ENTRY_1);
@@ -805,8 +805,8 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageTransactionCombo001, Te
     entrys1.push_back(kvEntry3);
     entrys1.push_back(kvEntry4);
 
-    kvEntry3.value = {'e'};
-    kvEntry4.value = {'f'};
+    kvEntry3.value = { 'e' };
+    kvEntry4.value = { 'f' };
     // updated data
     std::vector<Entry> entrys2;
     entrys2.push_back(kvEntry3);
@@ -850,12 +850,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, StorageTransactionCombo001, Te
 }
 
 /**
-  * @tc.name: TransactionRollback001
-  * @tc.desc: Multiple operation within the transaction
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: TransactionRollback001
+ * @tc.desc: Multiple operation within the transaction
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, TransactionRollback001, TestSize.Level1)
 {
     std::vector<Entry> entries;
@@ -884,12 +884,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, TransactionRollback001, TestSi
 }
 
 /**
-  * @tc.name: TransactionGetCommitData001
-  * @tc.desc: Get the commit data of one transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: TransactionGetCommitData001
+ * @tc.desc: Get the commit data of one transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, TransactionGetCommitData001, TestSize.Level1)
 {
     std::vector<Entry> entries;
@@ -915,10 +915,10 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, TransactionGetCommitData001, T
      * @tc.steps: step3. Get one commit data.
      */
     GetReadTransaction();
-    std::vector<MultiVerKvEntry *> multiVerKvEntries;
+    std::vector<MultiVerKvEntry*> multiVerKvEntries;
     EXPECT_EQ(g_transaction->GetEntriesByVersion(g_version, multiVerKvEntries), OK);
     ASSERT_EQ(multiVerKvEntries.size(), 2UL);
-    auto entry1 = static_cast<GenericMultiVerKvEntry *>(multiVerKvEntries[0]);
+    auto entry1 = static_cast<GenericMultiVerKvEntry*>(multiVerKvEntries[0]);
     ASSERT_NE(entry1, nullptr);
     valueRead.clear();
     EXPECT_EQ(entry1->GetValue(valueRead), E_OK);
@@ -926,23 +926,23 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, TransactionGetCommitData001, T
      * @tc.steps: step4. Check the commit data.
      * @tc.expected: step4. Could find the batch put data in the commit data.
      */
-    auto entry2 = static_cast<GenericMultiVerKvEntry *>(multiVerKvEntries[1]);
+    auto entry2 = static_cast<GenericMultiVerKvEntry*>(multiVerKvEntries[1]);
     ASSERT_NE(entry2, nullptr);
     valueRead.clear();
     EXPECT_EQ(entry2->GetValue(valueRead), E_OK);
-    for (auto &item : multiVerKvEntries) {
+    for (auto& item : multiVerKvEntries) {
         delete item;
         item = nullptr;
     }
 }
 
 /**
-  * @tc.name: TransactionSqliteKvEntry001
-  * @tc.desc: Serialize the kv entry and deserialize the data.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: TransactionSqliteKvEntry001
+ * @tc.desc: Serialize the kv entry and deserialize the data.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, TransactionSqliteKvEntry001, TestSize.Level1)
 {
     GenericMultiVerKvEntry entry;
@@ -991,12 +991,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, TransactionSqliteKvEntry001, T
 }
 
 /**
-  * @tc.name: TransactionPutForeignData001
-  * @tc.desc: Put the remote commit data into the current device database.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: TransactionPutForeignData001
+ * @tc.desc: Put the remote commit data into the current device database.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, TransactionPutForeignData001, TestSize.Level1)
 {
     GenericMultiVerKvEntry entry;
@@ -1012,7 +1012,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, TransactionPutForeignData001, 
     valueObject.GetSerialData(objectSerial);
     entry.SetValue(objectSerial);
 
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     entries.push_back(&entry);
     /**
      * @tc.steps: step1. Create the multiver commit.
@@ -1035,18 +1035,18 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, TransactionPutForeignData001, 
     /**
      * @tc.steps: step4. Get the commit data, the foreign synced data would be got from sync.
      */
-    std::vector<MultiVerKvEntry *> readEntries;
+    std::vector<MultiVerKvEntry*> readEntries;
     EXPECT_EQ(g_naturalStore->GetCommitData(multiVerCommit, readEntries), E_OK);
     ASSERT_EQ(readEntries.size(), 0UL);
 }
 
 /**
-  * @tc.name: DefaultConflictResolution001
-  * @tc.desc: Merge data without conflicts
-  * @tc.type: FUNC
-  * @tc.require: AR000CQE13 AR000CQE14
-  * @tc.author: wumin
-  */
+ * @tc.name: DefaultConflictResolution001
+ * @tc.desc: Merge data without conflicts
+ * @tc.type: FUNC
+ * @tc.require: AR000CQE13 AR000CQE14
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution001, TestSize.Level1)
 {
     /**
@@ -1058,7 +1058,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution001, 
      * @tc.steps: step2. Put the external data(KEY_2, VALUE_2) into the database.
      * @tc.expected: step2. Put returns E_OK
      */
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     PushOneEntry(OPERATION_ADD, 1, KEY_2, VALUE_2, entries);
     EXPECT_EQ(RunSyncMergeForOneCommit(entries), E_OK);
     /**
@@ -1070,12 +1070,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution001, 
 }
 
 /**
-  * @tc.name: DefaultConflictResolution002
-  * @tc.desc: Merge data with conflicts ,no clear operation in the external data and local data
-  * @tc.type: FUNC
-  * @tc.require: AR000CQE13 AR000CQE14
-  * @tc.author: wumin
-  */
+ * @tc.name: DefaultConflictResolution002
+ * @tc.desc: Merge data with conflicts ,no clear operation in the external data and local data
+ * @tc.type: FUNC
+ * @tc.require: AR000CQE13 AR000CQE14
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution002, TestSize.Level1)
 {
     PutAndCommitEntry(KEY_1, VALUE_1);
@@ -1098,7 +1098,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution002, 
      * @tc.steps: step3. Put the external entry[KEY_2,VALUE_4,T2] into the database.
      * @tc.expected: step3. Put returns E_OK
      */
-    std::vector<MultiVerKvEntry *> entriesV4;
+    std::vector<MultiVerKvEntry*> entriesV4;
     PushOneEntry(OPERATION_ADD, t1 - 1, KEY_2, VALUE_4, entriesV4);
     EXPECT_EQ(RunSyncMergeForOneCommit(entriesV4), E_OK);
     /**
@@ -1110,7 +1110,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution002, 
      * @tc.steps: step5. Put the external entry[KEY_2,VALUE_5,T3] into the database.
      * @tc.expected: step5. Put returns E_OK
      */
-    std::vector<MultiVerKvEntry *> entriesV5;
+    std::vector<MultiVerKvEntry*> entriesV5;
     PushOneEntry(OPERATION_ADD, t1 + 1, KEY_2, VALUE_5, entriesV5);
     EXPECT_EQ(RunSyncMergeForOneCommit(entriesV5), E_OK);
     /**
@@ -1122,7 +1122,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution002, 
      * @tc.steps: step7. Put the external Delete entry[KEY_3,T2] into the database.
      * @tc.expected: step7. Put returns E_OK
      */
-    std::vector<MultiVerKvEntry *> entriesV6;
+    std::vector<MultiVerKvEntry*> entriesV6;
     PushOneEntry(OPERATION_DELETE, t1 - 1, KEY_3, VALUE_6, entriesV6);
     EXPECT_EQ(RunSyncMergeForOneCommit(entriesV6), E_OK);
     /**
@@ -1134,7 +1134,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution002, 
      * @tc.steps: step9. Put the external Delete entry[KEY_3,T2] into the database.
      * @tc.expected: step9. Put returns E_OK
      */
-    std::vector<MultiVerKvEntry *> entriesV7;
+    std::vector<MultiVerKvEntry*> entriesV7;
     PushOneEntry(OPERATION_DELETE, t1 + 1, KEY_3, VALUE_7, entriesV7);
     EXPECT_EQ(RunSyncMergeForOneCommit(entriesV7), E_OK);
     /**
@@ -1148,7 +1148,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution002, 
      * @tc.steps: step11. Put the external entry[KEY_1,VALUE_6,T2] into the database.
      * @tc.expected: step11. Put returns E_OK
      */
-    std::vector<MultiVerKvEntry *> entriesV8;
+    std::vector<MultiVerKvEntry*> entriesV8;
     PushOneEntry(OPERATION_ADD, t1 - 1, KEY_1, VALUE_6, entriesV8);
     EXPECT_EQ(RunSyncMergeForOneCommit(entriesV8), E_OK);
     /**
@@ -1161,7 +1161,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution002, 
      * @tc.steps: step13. Put the external entry[KEY_1,VALUE_7,T2] into the database.
      * @tc.expected: step13. Put returns E_OK
      */
-    std::vector<MultiVerKvEntry *> entriesV9;
+    std::vector<MultiVerKvEntry*> entriesV9;
     PushOneEntry(OPERATION_ADD, t1 + 1, KEY_1, VALUE_7, entriesV9);
     EXPECT_EQ(RunSyncMergeForOneCommit(entriesV9), E_OK);
     /**
@@ -1172,12 +1172,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution002, 
 }
 
 /**
-  * @tc.name: DefaultConflictResolution003
-  * @tc.desc: Merge data with conflicts, clear operation is in the external data
-  * @tc.type: FUNC
-  * @tc.require: AR000CQE13 AR000CQE14
-  * @tc.author: wumin
-  */
+ * @tc.name: DefaultConflictResolution003
+ * @tc.desc: Merge data with conflicts, clear operation is in the external data
+ * @tc.type: FUNC
+ * @tc.require: AR000CQE13 AR000CQE14
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution003, TestSize.Level2)
 {
     /**
@@ -1204,7 +1204,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution003, 
      * @tc.steps: step5. Put the external clear entry into the database.
      * @tc.expected: step5. Put returns E_OK
      */
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     PushOneEntry(OPERATION_CLEAR, timestampClear, KEY_3, VALUE_3, entries);
     EXPECT_EQ(RunSyncMergeForOneCommit(entries), E_OK);
 
@@ -1223,12 +1223,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution003, 
 }
 
 /**
-  * @tc.name: DefaultConflictResolution004
-  * @tc.desc: Merge data with conflicts, clear operation is in the local data
-  * @tc.type: FUNC
-  * @tc.require: AR000CQE13 AR000CQE14
-  * @tc.author: wumin
-  */
+ * @tc.name: DefaultConflictResolution004
+ * @tc.desc: Merge data with conflicts, clear operation is in the local data
+ * @tc.type: FUNC
+ * @tc.require: AR000CQE13 AR000CQE14
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution004, TestSize.Level2)
 {
     /**
@@ -1262,7 +1262,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution004, 
      * @tc.expected: step5. Put returns E_OK
      */
     EXPECT_TRUE(t1 + 1 < t2);
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     // put clear entry
     PushOneEntry(OPERATION_CLEAR, t1 + 1, KEY_7, VALUE_7, entries);
     // put K4 entry
@@ -1285,12 +1285,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, DefaultConflictResolution004, 
 }
 
 /**
-  * @tc.name: CommitTimestamp001
-  * @tc.desc: Test the timestamp of the native commit.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQE11
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: CommitTimestamp001
+ * @tc.desc: Test the timestamp of the native commit.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQE11
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp001, TestSize.Level2)
 {
     /**
@@ -1311,7 +1311,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp001, TestSize.L
     std::this_thread::sleep_for(std::chrono::milliseconds(std::rand() % 1000));
     EXPECT_EQ(g_naturalStoreConnection->Put(option, KEY_1, VALUE_3), E_OK); // update
     std::this_thread::sleep_for(std::chrono::milliseconds(std::rand() % 1000));
-    EXPECT_EQ(g_naturalStoreConnection->Delete(option, KEY_2), E_OK);  // delete
+    EXPECT_EQ(g_naturalStoreConnection->Delete(option, KEY_2), E_OK); // delete
     std::this_thread::sleep_for(std::chrono::milliseconds(std::rand() % 1000));
     EXPECT_EQ(g_naturalStoreConnection->Clear(option), E_OK); // clear
     std::this_thread::sleep_for(std::chrono::milliseconds(std::rand() % 1000));
@@ -1321,7 +1321,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp001, TestSize.L
      * @tc.steps: step3. Get all the record data in the newest commit.
      */
     GetReadTransaction();
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     g_transaction->GetEntriesByVersion(g_version, entries);
     ASSERT_EQ(entries.size(), 4UL); // add, update, delete and clear for 4 operation.
 
@@ -1340,13 +1340,13 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp001, TestSize.L
     ASSERT_EQ(*(timeSet.begin()), commitTimestamp);
     ASSERT_NE(commitTimestamp, 0UL);
 
-    for (auto &item : entries) {
+    for (auto& item : entries) {
         g_naturalStore->ReleaseKvEntry(item);
         item = nullptr;
     }
 }
 
-static bool PutFirstSyncCommitData(MultiVerCommitNode &multiVerCommit)
+static bool PutFirstSyncCommitData(MultiVerCommitNode& multiVerCommit)
 {
     GenericMultiVerKvEntry entry;
     entry.SetOperFlag(1); // add the new data.
@@ -1359,12 +1359,12 @@ static bool PutFirstSyncCommitData(MultiVerCommitNode &multiVerCommit)
     entry.SetValue(objectSerial);
     entry.SetTimestamp(1000UL); // the first data timestamp.
 
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     entries.push_back(&entry);
     /**
      * @tc.steps: step1. Create the multiver commit.
      */
-    multiVerCommit.commitId.resize(20); // commit id size
+    multiVerCommit.commitId.resize(20);             // commit id size
     RAND_bytes(multiVerCommit.commitId.data(), 20); // commit id size
     multiVerCommit.deviceInfo = DBCommon::TransferHashString("deviceB") + "deviceB1";
     multiVerCommit.timestamp = 1000UL; // the first data timestamp.
@@ -1378,7 +1378,7 @@ static bool PutFirstSyncCommitData(MultiVerCommitNode &multiVerCommit)
     return true;
 }
 
-static bool PutSecondSyncCommitData(const MultiVerCommitNode &multiVerCommit, MultiVerCommitNode &newCommit)
+static bool PutSecondSyncCommitData(const MultiVerCommitNode& multiVerCommit, MultiVerCommitNode& newCommit)
 {
     GenericMultiVerKvEntry entry;
     entry.SetOperFlag(1); // add flag
@@ -1391,10 +1391,10 @@ static bool PutSecondSyncCommitData(const MultiVerCommitNode &multiVerCommit, Mu
     entry.SetValue(objectSerial);
     entry.SetTimestamp(2000UL); // bigger than the first one.
 
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     entries.push_back(&entry);
 
-    newCommit.commitId.resize(20); // commit id size
+    newCommit.commitId.resize(20);             // commit id size
     RAND_bytes(newCommit.commitId.data(), 20); // commit id size.
     newCommit.leftParent = multiVerCommit.commitId;
     newCommit.deviceInfo = DBCommon::TransferHashString("deviceB") + "deviceB1";
@@ -1416,12 +1416,12 @@ static bool PutSecondSyncCommitData(const MultiVerCommitNode &multiVerCommit, Mu
 }
 
 /**
-  * @tc.name: CommitTimestamp002
-  * @tc.desc: Test the timestamp of the native commits.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQE11
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: CommitTimestamp002
+ * @tc.desc: Test the timestamp of the native commits.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQE11
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp002, TestSize.Level1)
 {
     /**
@@ -1452,9 +1452,9 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp002, TestSize.L
     LOGD("TimeFirst:%" PRIu64 ", TimeSecond:%" PRIu64, stampFirst, stampSecond);
     ASSERT_GT(stampSecond, stampFirst);
 }
-static void ReleaseKvEntries(std::vector<MultiVerKvEntry *> &entries)
+static void ReleaseKvEntries(std::vector<MultiVerKvEntry*>& entries)
 {
-    for (auto &item : entries) {
+    for (auto& item : entries) {
         if (item == nullptr) {
             continue;
         }
@@ -1464,12 +1464,12 @@ static void ReleaseKvEntries(std::vector<MultiVerKvEntry *> &entries)
 }
 
 /**
-  * @tc.name: CommitTimestamp003
-  * @tc.desc: Test the timestamp of the foreign commits.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQE11
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: CommitTimestamp003
+ * @tc.desc: Test the timestamp of the foreign commits.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQE11
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp003, TestSize.Level1)
 {
     /**
@@ -1489,7 +1489,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp003, TestSize.L
     ASSERT_EQ(PutFirstSyncCommitData(commit), true); // add
 
     GetReadTransaction();
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     g_transaction->GetEntriesByVersion(g_version, entries);
     ASSERT_EQ(entries.size(), 1UL); // sync commit have only one entry.
     ASSERT_NE(entries[0], nullptr);
@@ -1508,12 +1508,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp003, TestSize.L
 }
 
 /**
-  * @tc.name: CommitTimestamp004
-  * @tc.desc: Test the timestamp of the merge commits.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQE11
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: CommitTimestamp004
+ * @tc.desc: Test the timestamp of the merge commits.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQE11
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp004, TestSize.Level1)
 {
     /**
@@ -1522,7 +1522,7 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp004, TestSize.L
     MultiVerCommitNode commit;
     ASSERT_EQ(PutFirstSyncCommitData(commit), true); // add the first sync commit.
 
-    std::srand(std::time(0)); // set the current time to the seed.
+    std::srand(std::time(0));                                                   // set the current time to the seed.
     std::this_thread::sleep_for(std::chrono::milliseconds(std::rand() % 1000)); // sleep for random interval.
 
     /**
@@ -1535,12 +1535,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp004, TestSize.L
      * @tc.steps: step3. Get the newest entries.
      */
     GetReadTransaction();
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     g_transaction->GetEntriesByVersion(g_version, entries);
     ASSERT_EQ(entries.size(), 2UL); // merge node has 2 entries.
 
     std::set<uint64_t> timeSet;
-    for (auto &item : entries) {
+    for (auto& item : entries) {
         ASSERT_NE(item, nullptr);
         uint64_t timestamp = 0;
         item->GetTimestamp(timestamp);
@@ -1559,12 +1559,12 @@ HWTEST_F(DistributedDBStorageTransactionDataTest, CommitTimestamp004, TestSize.L
 }
 
 /**
-  * @tc.name: GetBranchTag
-  * @tc.desc: Test the branch tag of the commits.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQE11
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetBranchTag
+ * @tc.desc: Test the branch tag of the commits.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQE11
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionDataTest, GetBranchTag001, TestSize.Level1)
 {
     KvStoreDelegateManager::SetProcessLabel("123", "456");

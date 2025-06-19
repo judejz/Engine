@@ -48,4 +48,4 @@ HWTEST(RSRootRenderNodeDrawableTest, CreateRootRenderNodeDrawable, TestSize.Leve
     auto drawable = RSRootRenderNodeDrawable::OnGenerate(renderNode);
     ASSERT_NE(drawable, nullptr);
 }
-}
+} // namespace OHOS::Rosen

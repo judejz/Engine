@@ -39,9 +39,10 @@ std::shared_ptr<FontCollection> FontCollection::From(std::shared_ptr<txt::FontCo
 }
 
 namespace AdapterTextEngine {
-FontCollection::FontCollection() : fontProviders_(TextEngine::FontProviders::Create()),
-    dfprovider_(TextEngine::DynamicFontProvider::Create()),
-    tfprovider_(TextEngine::ThemeFontProvider::GetInstance()) {}
+FontCollection::FontCollection()
+    : fontProviders_(TextEngine::FontProviders::Create()), dfprovider_(TextEngine::DynamicFontProvider::Create()),
+      tfprovider_(TextEngine::ThemeFontProvider::GetInstance())
+{}
 
 std::shared_ptr<TextEngine::FontProviders> FontCollection::Get()
 {
@@ -76,13 +77,13 @@ void FontCollection::DisableSystemFont()
     disableSystemFont_ = true;
 }
 
-void FontCollection::LoadFont(const std::string &familyName, const uint8_t *data, size_t datalen)
+void FontCollection::LoadFont(const std::string& familyName, const uint8_t* data, size_t datalen)
 {
     dfprovider_->LoadFont(familyName, data, datalen);
     fontProviders_->Clear();
 }
 
-void FontCollection::LoadThemeFont(const std::string &familyName, const uint8_t *data, size_t datalen)
+void FontCollection::LoadThemeFont(const std::string& familyName, const uint8_t* data, size_t datalen)
 {
     tfprovider_->LoadFont(familyName, data, datalen);
     fontProviders_->Clear();

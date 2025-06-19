@@ -23,19 +23,19 @@ namespace Media {
 // 需要参考OH的错误码编码规范来写，模块+错误码,常见具体错误是有固定定义
 // 后续再定义北向接口 MfErrCode，那么它应该是Status的子集。
 /**
-* @enum Api Return Status.
-*
-* @since 1.0
-* @version 1.0
-*/
+ * @enum Api Return Status.
+ *
+ * @since 1.0
+ * @version 1.0
+ */
 enum struct Status : int32_t {
-    END_OF_STREAM = 1,         ///< Read source when end of stream
-    OK = 0,                    ///< The execution result is correct.
-    NO_ERROR = OK,             ///< Same as Status::OK
-    ERROR_UNKNOWN = -1,        ///< An unknown error occurred.
+    END_OF_STREAM = 1,                ///< Read source when end of stream
+    OK = 0,                           ///< The execution result is correct.
+    NO_ERROR = OK,                    ///< Same as Status::OK
+    ERROR_UNKNOWN = -1,               ///< An unknown error occurred.
     ERROR_PLUGIN_ALREADY_EXISTS = -2, ///< The plugin already exists, usually occurs when in plugin registered.
     ERROR_INCOMPATIBLE_VERSION =
-        -3, ///< Incompatible version, may occur during plugin registration or function calling.
+        -3,                         ///< Incompatible version, may occur during plugin registration or function calling.
     ERROR_NO_MEMORY = -4,           ///< The system memory is insufficient.
     ERROR_WRONG_STATE = -5,         ///< The function is called in an invalid state.
     ERROR_UNIMPLEMENTED = -6,       ///< This method or interface is not implemented.

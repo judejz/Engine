@@ -80,7 +80,7 @@ public:
      * Get the error message.
      * @return Error message string.
      */
-    [[nodiscard]] const std::string &GetErrorMessage() const;
+    [[nodiscard]] const std::string& GetErrorMessage() const;
 
 private:
     friend class HttpClientTask;

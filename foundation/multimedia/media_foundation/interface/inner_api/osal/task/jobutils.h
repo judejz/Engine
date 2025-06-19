@@ -22,9 +22,9 @@
 namespace OHOS {
 namespace Media {
 #ifdef MEDIA_FOUNDATION_FFRT
-    using JobHandle = ffrt::task_handle;
+using JobHandle = ffrt::task_handle;
 #else
-    using JobHandle = pthread_t;
+using JobHandle = pthread_t;
 #endif
 
 void SleepInJob(unsigned ms);

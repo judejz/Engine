@@ -21,18 +21,19 @@
 
 namespace OHOS {
 namespace Media {
-#define EXEC_WHEN_GET(isGet, exec)     \
-    do {                               \
-        if (isGet) {                   \
-            exec;                      \
-        }                              \
+#define EXEC_WHEN_GET(isGet, exec) \
+    do {                           \
+        if (isGet) {               \
+            exec;                  \
+        }                          \
     } while (0)
 
 static const DataPacker::Position INVALID_POSITION = DataPacker::Position(-1, 0, 0);
 static constexpr size_t MAX_BUFFER_NUMBER_IN_DATA_PACKER = 30;
 
-DataPacker::DataPacker() : mutex_(), que_(), size_(0), mediaOffset_(0), pts_(0), dts_(0),
-    prevGet_(INVALID_POSITION), currentGet_(INVALID_POSITION), capacity_(MAX_BUFFER_NUMBER_IN_DATA_PACKER)
+DataPacker::DataPacker()
+    : mutex_(), que_(), size_(0), mediaOffset_(0), pts_(0), dts_(0), prevGet_(INVALID_POSITION),
+      currentGet_(INVALID_POSITION), capacity_(MAX_BUFFER_NUMBER_IN_DATA_PACKER)
 {
     MEDIA_LOG_I("DataPacker ctor...");
 }
@@ -62,8 +63,8 @@ inline static const uint8_t* GetBufferReadOnlyData(AVBufferPtr& ptr)
 void DataPacker::PushData(AVBufferPtr bufferPtr, uint64_t offset)
 {
     size_t bufferSize = GetBufferSize(bufferPtr);
-    MEDIA_LOG_DD("DataPacker PushData begin... buffer (offset " PUBLIC_LOG_U64 ", size " PUBLIC_LOG_ZU ")",
-                 offset, bufferSize);
+    MEDIA_LOG_DD(
+        "DataPacker PushData begin... buffer (offset " PUBLIC_LOG_U64 ", size " PUBLIC_LOG_ZU ")", offset, bufferSize);
     DUMP_BUFFER2LOG("DataPacker Push", bufferPtr, offset);
     FALSE_RETURN_MSG(bufferSize > 0, "Can not push zero length buffer.");
 
@@ -71,8 +72,8 @@ void DataPacker::PushData(AVBufferPtr bufferPtr, uint64_t offset)
     if (que_.size() >= capacity_) {
         MEDIA_LOG_D("DataPacker is full, waiting for pop.");
         do {
-            cvFull_.WaitFor(lock, 1000,  // 1000 ms
-                            [this] { return que_.size() < capacity_ || stopped_.load(); });
+            cvFull_.WaitFor(lock, 1000, // 1000 ms
+                [this] { return que_.size() < capacity_ || stopped_.load(); });
             if (stopped_.load()) {
                 MEDIA_LOG_D("DataPacker stopped, so return.");
                 return;
@@ -92,10 +93,10 @@ void DataPacker::PushData(AVBufferPtr bufferPtr, uint64_t offset)
 }
 
 // curOffset: the offset end of this dataPacker. if IsDataAvailable() false, we can get data from source from curOffset
-bool DataPacker::IsDataAvailable(uint64_t offset, uint32_t size, uint64_t &curOffset)
+bool DataPacker::IsDataAvailable(uint64_t offset, uint32_t size, uint64_t& curOffset)
 {
     MEDIA_LOG_DD("dataPacker (offset " PUBLIC_LOG_U64 ", size " PUBLIC_LOG_U32 "), curOffsetEnd is " PUBLIC_LOG_U64,
-                 mediaOffset_, size_.load(), mediaOffset_ + size_.load());
+        mediaOffset_, size_.load(), mediaOffset_ + size_.load());
     MEDIA_LOG_DD(PUBLIC_LOG_S, ToString().c_str());
     OSAL::ScopedLock lock(mutex_);
     auto curOffsetTemp = mediaOffset_;
@@ -118,20 +119,22 @@ bool DataPacker::IsDataAvailable(uint64_t offset, uint32_t size, uint64_t &curOf
         curOffsetEnd = preOffsetEnd + GetBufferSize(que_[i]);
         if (curOffsetEnd >= offsetEnd) {
             MEDIA_LOG_DD("IsDataAvailable true, last buffer index " PUBLIC_LOG_ZU ", offsetEnd " PUBLIC_LOG_U64
-                         ", curOffsetEnd " PUBLIC_LOG_U64, i, offsetEnd, curOffsetEnd);
+                         ", curOffsetEnd " PUBLIC_LOG_U64,
+                i, offsetEnd, curOffsetEnd);
             return true;
         } else {
             preOffsetEnd = curOffsetEnd;
         }
     }
     if (preOffsetEnd >= offsetEnd) {
-        MEDIA_LOG_DD("IsDataAvailable true, use all buffers, last buffer index " PUBLIC_LOG_ZU ", offsetEnd "
-                     PUBLIC_LOG_U64 ", curOffsetEnd " PUBLIC_LOG_U64, bufCnt - 1, offsetEnd, curOffsetEnd);
+        MEDIA_LOG_DD("IsDataAvailable true, use all buffers, last buffer index " PUBLIC_LOG_ZU
+                     ", offsetEnd " PUBLIC_LOG_U64 ", curOffsetEnd " PUBLIC_LOG_U64,
+            bufCnt - 1, offsetEnd, curOffsetEnd);
         return true;
     }
     curOffset = preOffsetEnd;
-    MEDIA_LOG_DD("IsDataAvailable false, offsetEnd " PUBLIC_LOG_U64 ", curOffsetEnd " PUBLIC_LOG_U64,
-                 offsetEnd, preOffsetEnd);
+    MEDIA_LOG_DD(
+        "IsDataAvailable false, offsetEnd " PUBLIC_LOG_U64 ", curOffsetEnd " PUBLIC_LOG_U64, offsetEnd, preOffsetEnd);
     return false;
 }
 
@@ -151,7 +154,7 @@ bool DataPacker::PeekRange(uint64_t offset, uint32_t size, AVBufferPtr& bufferPt
 // size : the size of data to peek
 // bufferPtr : out buffer
 // isGet : is it called from GetRange.
-bool DataPacker::PeekRangeInternal(uint64_t offset, uint32_t size, AVBufferPtr &bufferPtr, bool isGet)
+bool DataPacker::PeekRangeInternal(uint64_t offset, uint32_t size, AVBufferPtr& bufferPtr, bool isGet)
 {
     MEDIA_LOG_DD("PeekRangeInternal (offset, size) = (" PUBLIC_LOG_U64 ", " PUBLIC_LOG_U32 ")...", offset, size);
     int32_t startIndex = 0; // The index of buffer that we first use
@@ -176,8 +179,8 @@ bool DataPacker::PeekRangeInternal(uint64_t offset, uint32_t size, AVBufferPtr &
         // Find the first buffer that should copy
         uint64_t prevOffset; // The media offset of the startIndex buffer start byte
         FALSE_RETURN_V_MSG_E(FindFirstBufferToCopy(offset, startIndex, prevOffset), false,
-            "Read offset(" PUBLIC_LOG_D64 ") size(" PUBLIC_LOG_D32 ") from " PUBLIC_LOG_S,
-            offset, size, ToString().c_str());
+            "Read offset(" PUBLIC_LOG_D64 ") size(" PUBLIC_LOG_D32 ") from " PUBLIC_LOG_S, offset, size,
+            ToString().c_str());
         auto bufferOffset = static_cast<int32_t>(offset - prevOffset);
         FALSE_RETURN_V_MSG_E(bufferOffset >= 0, false, "Copy buffer start position error.");
         firstBufferOffset = bufferOffset;
@@ -203,8 +206,7 @@ bool DataPacker::PeekRangeInternal(uint64_t offset, uint32_t size, AVBufferPtr &
 // Call IsDataAvailable() first before call GetRange
 bool DataPacker::GetRange(uint64_t offset, uint32_t size, AVBufferPtr& bufferPtr)
 {
-    MEDIA_LOG_DD("DataPacker GetRange(offset, size) = (" PUBLIC_LOG_U64 ", "
-                 PUBLIC_LOG_U32 ")...", offset, size);
+    MEDIA_LOG_DD("DataPacker GetRange(offset, size) = (" PUBLIC_LOG_U64 ", " PUBLIC_LOG_U32 ")...", offset, size);
     DUMP_BUFFER2LOG("GetRange Input", bufferPtr, 0);
     FALSE_RETURN_V_MSG_E(bufferPtr && (!bufferPtr->IsEmpty()) && bufferPtr->GetMemory()->GetCapacity() >= size, false,
         "GetRange input bufferPtr empty or capacity not enough.");
@@ -339,7 +341,7 @@ void DataPacker::FlushInternal()
 }
 
 // Remove first removeSize data in the buffer
-void DataPacker::RemoveBufferContent(std::shared_ptr<AVBuffer> &buffer, size_t removeSize)
+void DataPacker::RemoveBufferContent(std::shared_ptr<AVBuffer>& buffer, size_t removeSize)
 {
     if (removeSize == 0) {
         return;
@@ -348,7 +350,8 @@ void DataPacker::RemoveBufferContent(std::shared_ptr<AVBuffer> &buffer, size_t r
     FALSE_RETURN(removeSize < memory->GetSize());
     auto copySize = memory->GetSize() - removeSize;
     FALSE_LOG_MSG(memmove_s(memory->GetWritableAddr(copySize), memory->GetCapacity(),
-        memory->GetReadOnlyData(removeSize), copySize) == EOK, "memmove failed.");
+                      memory->GetReadOnlyData(removeSize), copySize) == EOK,
+        "memmove failed.");
     FALSE_RETURN(UpdateWhenFrontDataRemoved(removeSize));
 }
 
@@ -401,8 +404,8 @@ bool DataPacker::RemoveTo(const Position& position)
 bool DataPacker::UpdateWhenFrontDataRemoved(size_t removeSize)
 {
     mediaOffset_ += removeSize;
-    FALSE_RETURN_V_MSG_E(size_.load() >= removeSize, false, "Total size(size_ " PUBLIC_LOG_U32
-        ") smaller than removeSize(" PUBLIC_LOG_ZU ")", size_.load(), removeSize);
+    FALSE_RETURN_V_MSG_E(size_.load() >= removeSize, false,
+        "Total size(size_ " PUBLIC_LOG_U32 ") smaller than removeSize(" PUBLIC_LOG_ZU ")", size_.load(), removeSize);
     size_ -= removeSize;
     return true;
 }
@@ -410,10 +413,10 @@ bool DataPacker::UpdateWhenFrontDataRemoved(size_t removeSize)
 // offset : from GetRange(offset, size)
 // startIndex : out, find the first buffer should copy
 // prevOffset : the first copied buffer's media offset.
-bool DataPacker::FindFirstBufferToCopy(uint64_t offset, int32_t &startIndex, uint64_t &prevOffset)
+bool DataPacker::FindFirstBufferToCopy(uint64_t offset, int32_t& startIndex, uint64_t& prevOffset)
 {
     startIndex = 0;
-    prevOffset= mediaOffset_;
+    prevOffset = mediaOffset_;
     do {
         if (offset >= prevOffset && offset - prevOffset < GetBufferSize(que_[startIndex])) {
             return true;
@@ -428,14 +431,13 @@ bool DataPacker::FindFirstBufferToCopy(uint64_t offset, int32_t &startIndex, uin
 // dstPtr : copy data to here
 // dstBufferPtr : the AVBuffer contains dstPtr, pass this parameter to update pts / dts.
 // bufferOffset : the buffer offset that we start copy
-size_t DataPacker::CopyFirstBuffer(size_t size, int32_t index, uint8_t *dstPtr, AVBufferPtr &dstBufferPtr,
-                                   int32_t bufferOffset)
+size_t DataPacker::CopyFirstBuffer(
+    size_t size, int32_t index, uint8_t* dstPtr, AVBufferPtr& dstBufferPtr, int32_t bufferOffset)
 {
     auto remainSize = static_cast<int32_t>(GetBufferSize(que_[index]) - bufferOffset);
     FALSE_RETURN_V_MSG_E(remainSize > 0, 0, "Copy size can not be negative.");
     size_t copySize = std::min(static_cast<size_t>(remainSize), size);
-    NZERO_LOG(memcpy_s(dstPtr, copySize,
-                       GetBufferReadOnlyData(que_[index]) + bufferOffset, copySize));
+    NZERO_LOG(memcpy_s(dstPtr, copySize, GetBufferReadOnlyData(que_[index]) + bufferOffset, copySize));
 
     dstBufferPtr->pts = que_[index]->pts;
     dstBufferPtr->dts = que_[index]->dts;
@@ -447,8 +449,8 @@ size_t DataPacker::CopyFirstBuffer(size_t size, int32_t index, uint8_t *dstPtr, 
 // startIndex : the index start copy data for this GetRange. CopyFromSuccessiveBuffer process from startIndex + 1.
 // dstPtr : copy data to here
 // needCopySize : in and out, indicate how many bytes still need to copy.
-int32_t DataPacker::CopyFromSuccessiveBuffer(uint64_t prevOffset, uint64_t offsetEnd, int32_t startIndex,
-                                             uint8_t *dstPtr, uint32_t &needCopySize)
+int32_t DataPacker::CopyFromSuccessiveBuffer(
+    uint64_t prevOffset, uint64_t offsetEnd, int32_t startIndex, uint8_t* dstPtr, uint32_t& needCopySize)
 {
     size_t copySize;
     int32_t usedCount = 0;

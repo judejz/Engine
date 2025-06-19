@@ -21,10 +21,10 @@ namespace IntegrationMCR {
 class IAudioMcrMixer {
 public:
     virtual int32_t InitMixer(AudioChannelLayout mode, int32_t channels) = 0;
-    virtual int32_t Apply(const int32_t &frameLength, float *input, float *output) = 0;
+    virtual int32_t Apply(const int32_t& frameLength, float* input, float* output) = 0;
 };
 } // namespace IntegrationMCR
 } // namespace AudioStandard
 } // namespace OHOS
-typedef int32_t AudioMcrMixerClassCreateFunc(OHOS::AudioStandard::IntegrationMCR::IAudioMcrMixer **mixer);
+typedef int32_t AudioMcrMixerClassCreateFunc(OHOS::AudioStandard::IntegrationMCR::IAudioMcrMixer** mixer);
 #endif

@@ -296,11 +296,10 @@ SymbolOpHandle CmdListHelper::AddSymbolToCmdList(CmdList& cmdList, const Drawing
 {
     auto symbolLayersHandle = AddSymbolLayersToCmdList(cmdList, symbol.symbolInfo_);
     auto pathHandle = AddPathToCmdList(cmdList, symbol.path_);
-    return {symbolLayersHandle, pathHandle, symbol.symbolId};
+    return { symbolLayersHandle, pathHandle, symbol.symbolId };
 }
 
-DrawingHMSymbolData CmdListHelper::GetSymbolFromCmdList(const CmdList& cmdList,
-    const SymbolOpHandle& symbolHandle)
+DrawingHMSymbolData CmdListHelper::GetSymbolFromCmdList(const CmdList& cmdList, const SymbolOpHandle& symbolHandle)
 {
     DrawingHMSymbolData symbol;
 
@@ -330,11 +329,11 @@ SymbolLayersHandle CmdListHelper::AddSymbolLayersToCmdList(CmdList& cmdList, con
     }
     std::pair<uint32_t, size_t> groupsHandle = AddVectorToCmdList(cmdList, handleVector2);
 
-    return { symbolLayers.symbolGlyphId, layersHandle, groupsHandle};
+    return { symbolLayers.symbolGlyphId, layersHandle, groupsHandle };
 }
 
-DrawingSymbolLayers CmdListHelper::GetSymbolLayersFromCmdList(const CmdList& cmdList,
-    const SymbolLayersHandle& symbolLayersHandle)
+DrawingSymbolLayers CmdListHelper::GetSymbolLayersFromCmdList(
+    const CmdList& cmdList, const SymbolLayersHandle& symbolLayersHandle)
 {
     DrawingSymbolLayers symbolLayers;
     symbolLayers.symbolGlyphId = symbolLayersHandle.id;
@@ -367,8 +366,8 @@ RenderGroupHandle CmdListHelper::AddRenderGroupToCmdList(CmdList& cmdList, const
     return { groupInfosHandle, group.color };
 }
 
-DrawingRenderGroup CmdListHelper::GetRenderGroupFromCmdList(const CmdList& cmdList,
-    const RenderGroupHandle& renderGroupHandle)
+DrawingRenderGroup CmdListHelper::GetRenderGroupFromCmdList(
+    const CmdList& cmdList, const RenderGroupHandle& renderGroupHandle)
 {
     DrawingRenderGroup group;
     group.color = renderGroupHandle.color;
@@ -413,8 +412,8 @@ OpDataHandle CmdListHelper::AddTextBlobToCmdList(CmdList& cmdList, const TextBlo
     return { offset, data->GetSize() };
 }
 
-std::shared_ptr<TextBlob> CmdListHelper::GetTextBlobFromCmdList(const CmdList& cmdList,
-    const OpDataHandle& textBlobHandle, uint64_t globalUniqueId)
+std::shared_ptr<TextBlob> CmdListHelper::GetTextBlobFromCmdList(
+    const CmdList& cmdList, const OpDataHandle& textBlobHandle, uint64_t globalUniqueId)
 {
     if (textBlobHandle.size == 0) {
         return nullptr;
@@ -424,7 +423,7 @@ std::shared_ptr<TextBlob> CmdListHelper::GetTextBlobFromCmdList(const CmdList& c
     if (DrawOpItem::customTypefaceQueryfunc_) {
         typeface = DrawOpItem::customTypefaceQueryfunc_(globalUniqueId);
     }
-    TextBlob::Context customCtx {typeface, false};
+    TextBlob::Context customCtx { typeface, false };
 
     const void* data = cmdList.GetImageData(textBlobHandle.offset);
     if (!data) {
@@ -483,8 +482,7 @@ OpDataHandle CmdListHelper::AddPathToCmdList(CmdList& cmdList, const Path& path)
     return { offset, data->GetSize() };
 }
 
-std::shared_ptr<Path> CmdListHelper::GetPathFromCmdList(const CmdList& cmdList,
-    const OpDataHandle& pathHandle)
+std::shared_ptr<Path> CmdListHelper::GetPathFromCmdList(const CmdList& cmdList, const OpDataHandle& pathHandle)
 {
     if (pathHandle.size == 0) {
         return nullptr;
@@ -558,8 +556,8 @@ OpDataHandle CmdListHelper::AddColorSpaceToCmdList(CmdList& cmdList, const std::
     return { offset, data->GetSize() };
 }
 
-std::shared_ptr<ColorSpace> CmdListHelper::GetColorSpaceFromCmdList(const CmdList& cmdList,
-    const OpDataHandle& imageHandle)
+std::shared_ptr<ColorSpace> CmdListHelper::GetColorSpaceFromCmdList(
+    const CmdList& cmdList, const OpDataHandle& imageHandle)
 {
     if (imageHandle.size == 0) {
         return nullptr;
@@ -603,8 +601,8 @@ FlattenableHandle CmdListHelper::AddShaderEffectToCmdList(CmdList& cmdList, std:
     return { offset, data->GetSize(), static_cast<uint32_t>(type) };
 }
 
-std::shared_ptr<ShaderEffect> CmdListHelper::GetShaderEffectFromCmdList(const CmdList& cmdList,
-    const FlattenableHandle& shaderEffectHandle)
+std::shared_ptr<ShaderEffect> CmdListHelper::GetShaderEffectFromCmdList(
+    const CmdList& cmdList, const FlattenableHandle& shaderEffectHandle)
 {
     if (shaderEffectHandle.size == 0) {
         return nullptr;
@@ -655,8 +653,8 @@ FlattenableHandle CmdListHelper::AddPathEffectToCmdList(CmdList& cmdList, std::s
     return { offset, data->GetSize(), static_cast<uint32_t>(type) };
 }
 
-std::shared_ptr<PathEffect> CmdListHelper::GetPathEffectFromCmdList(const CmdList& cmdList,
-    const FlattenableHandle& pathEffectHandle)
+std::shared_ptr<PathEffect> CmdListHelper::GetPathEffectFromCmdList(
+    const CmdList& cmdList, const FlattenableHandle& pathEffectHandle)
 {
     if (pathEffectHandle.size == 0) {
         return nullptr;
@@ -669,8 +667,7 @@ std::shared_ptr<PathEffect> CmdListHelper::GetPathEffectFromCmdList(const CmdLis
 
     auto pathEffectData = std::make_shared<Data>();
     pathEffectData->BuildWithoutCopy(ptr, pathEffectHandle.size);
-    auto pathEffect = std::make_shared<PathEffect>
-        (static_cast<PathEffect::PathEffectType>(pathEffectHandle.type));
+    auto pathEffect = std::make_shared<PathEffect>(static_cast<PathEffect::PathEffectType>(pathEffectHandle.type));
     if (pathEffect->Deserialize(pathEffectData) == false) {
         LOGD("pathEffect deserialize failed!");
         return nullptr;
@@ -693,8 +690,8 @@ FlattenableHandle CmdListHelper::AddMaskFilterToCmdList(CmdList& cmdList, std::s
     return { offset, data->GetSize(), static_cast<uint32_t>(type) };
 }
 
-std::shared_ptr<MaskFilter> CmdListHelper::GetMaskFilterFromCmdList(const CmdList& cmdList,
-    const FlattenableHandle& maskFilterHandle)
+std::shared_ptr<MaskFilter> CmdListHelper::GetMaskFilterFromCmdList(
+    const CmdList& cmdList, const FlattenableHandle& maskFilterHandle)
 {
     if (maskFilterHandle.size == 0) {
         return nullptr;
@@ -707,8 +704,7 @@ std::shared_ptr<MaskFilter> CmdListHelper::GetMaskFilterFromCmdList(const CmdLis
 
     auto maskFilterData = std::make_shared<Data>();
     maskFilterData->BuildWithoutCopy(ptr, maskFilterHandle.size);
-    auto maskFilter = std::make_shared<MaskFilter>
-        (static_cast<MaskFilter::FilterType>(maskFilterHandle.type));
+    auto maskFilter = std::make_shared<MaskFilter>(static_cast<MaskFilter::FilterType>(maskFilterHandle.type));
     if (maskFilter->Deserialize(maskFilterData) == false) {
         LOGD("maskFilter deserialize failed!");
         return nullptr;
@@ -732,8 +728,8 @@ FlattenableHandle CmdListHelper::AddColorFilterToCmdList(CmdList& cmdList, std::
     return { offset, data->GetSize(), static_cast<uint32_t>(type) };
 }
 
-std::shared_ptr<ColorFilter> CmdListHelper::GetColorFilterFromCmdList(const CmdList& cmdList,
-    const FlattenableHandle& colorFilterHandle)
+std::shared_ptr<ColorFilter> CmdListHelper::GetColorFilterFromCmdList(
+    const CmdList& cmdList, const FlattenableHandle& colorFilterHandle)
 {
     if (colorFilterHandle.size == 0) {
         return nullptr;
@@ -746,8 +742,7 @@ std::shared_ptr<ColorFilter> CmdListHelper::GetColorFilterFromCmdList(const CmdL
 
     auto colorFilterData = std::make_shared<Data>();
     colorFilterData->BuildWithoutCopy(ptr, colorFilterHandle.size);
-    auto colorFilter = std::make_shared<ColorFilter>
-        (static_cast<ColorFilter::FilterType>(colorFilterHandle.type));
+    auto colorFilter = std::make_shared<ColorFilter>(static_cast<ColorFilter::FilterType>(colorFilterHandle.type));
     if (colorFilter->Deserialize(colorFilterData) == false) {
         LOGD("colorFilter deserialize failed!");
         return nullptr;
@@ -770,14 +765,13 @@ FlattenableHandle CmdListHelper::AddImageFilterToCmdList(CmdList& cmdList, const
     return { offset, data->GetSize(), static_cast<uint32_t>(type) };
 }
 
-FlattenableHandle CmdListHelper::AddImageFilterToCmdList(CmdList& cmdList,
-    std::shared_ptr<ImageFilter> imageFilter)
+FlattenableHandle CmdListHelper::AddImageFilterToCmdList(CmdList& cmdList, std::shared_ptr<ImageFilter> imageFilter)
 {
     return AddImageFilterToCmdList(cmdList, imageFilter.get());
 }
 
-std::shared_ptr<ImageFilter> CmdListHelper::GetImageFilterFromCmdList(const CmdList& cmdList,
-    const FlattenableHandle& imageFilterHandle)
+std::shared_ptr<ImageFilter> CmdListHelper::GetImageFilterFromCmdList(
+    const CmdList& cmdList, const FlattenableHandle& imageFilterHandle)
 {
     if (imageFilterHandle.size == 0) {
         return nullptr;
@@ -790,8 +784,7 @@ std::shared_ptr<ImageFilter> CmdListHelper::GetImageFilterFromCmdList(const CmdL
 
     auto imageFilterData = std::make_shared<Data>();
     imageFilterData->BuildWithoutCopy(ptr, imageFilterHandle.size);
-    auto imageFilter = std::make_shared<ImageFilter>
-        (static_cast<ImageFilter::FilterType>(imageFilterHandle.type));
+    auto imageFilter = std::make_shared<ImageFilter>(static_cast<ImageFilter::FilterType>(imageFilterHandle.type));
     if (imageFilter->Deserialize(imageFilterData) == false) {
         LOGD("imageFilter deserialize failed!");
         return nullptr;
@@ -800,8 +793,7 @@ std::shared_ptr<ImageFilter> CmdListHelper::GetImageFilterFromCmdList(const CmdL
     return imageFilter;
 }
 
-OpDataHandle CmdListHelper::AddBlurDrawLooperToCmdList(CmdList& cmdList,
-    std::shared_ptr<BlurDrawLooper> blurDrawLooper)
+OpDataHandle CmdListHelper::AddBlurDrawLooperToCmdList(CmdList& cmdList, std::shared_ptr<BlurDrawLooper> blurDrawLooper)
 {
     if (blurDrawLooper == nullptr) {
         LOGD("blurDrawLooper is nullptr");
@@ -814,11 +806,11 @@ OpDataHandle CmdListHelper::AddBlurDrawLooperToCmdList(CmdList& cmdList,
         return { 0 };
     }
     auto offset = cmdList.AddImageData(data->GetData(), data->GetSize());
-    return { offset, data->GetSize()};
+    return { offset, data->GetSize() };
 }
 
-std::shared_ptr<BlurDrawLooper> CmdListHelper::GetBlurDrawLooperFromCmdList(const CmdList& cmdList,
-    const OpDataHandle& blurDrawLooperHandle)
+std::shared_ptr<BlurDrawLooper> CmdListHelper::GetBlurDrawLooperFromCmdList(
+    const CmdList& cmdList, const OpDataHandle& blurDrawLooperHandle)
 {
     if (blurDrawLooperHandle.size == 0) {
         return nullptr;
@@ -840,14 +832,13 @@ uint32_t CmdListHelper::AddSurfaceBufferToCmdList(CmdList& cmdList, const sptr<S
     return cmdList.AddSurfaceBuffer(surfaceBuffer);
 }
 
-sptr<SurfaceBuffer> CmdListHelper::GetSurfaceBufferFromCmdList(
-    const CmdList& cmdList, uint32_t surfaceBufferHandle)
+sptr<SurfaceBuffer> CmdListHelper::GetSurfaceBufferFromCmdList(const CmdList& cmdList, uint32_t surfaceBufferHandle)
 {
     return (const_cast<CmdList&>(cmdList)).GetSurfaceBuffer(surfaceBufferHandle);
 }
 #endif
 
-uint32_t CmdListHelper::AddDrawFuncObjToCmdList(CmdList &cmdList, const std::shared_ptr<ExtendDrawFuncObj> &object)
+uint32_t CmdListHelper::AddDrawFuncObjToCmdList(CmdList& cmdList, const std::shared_ptr<ExtendDrawFuncObj>& object)
 {
     return cmdList.AddDrawFuncOjb(object);
 }

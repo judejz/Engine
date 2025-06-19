@@ -24,7 +24,7 @@ namespace OHOS {
 namespace Media {
 class RecorderProfilesAbilitySingleton {
 public:
-    const char *MEDIA_PROFILE_CONFIG_FILE = "/etc/recorder/recorder_configs.xml";
+    const char* MEDIA_PROFILE_CONFIG_FILE = "/etc/recorder/recorder_configs.xml";
     ~RecorderProfilesAbilitySingleton();
     static RecorderProfilesAbilitySingleton& GetInstance();
     std::vector<RecorderProfilesData> GetCapabilityDataArray() const;
@@ -36,6 +36,6 @@ private:
     std::vector<RecorderProfilesData> capabilityDataArray_;
     std::mutex mutex_;
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILESABILITY_SINGLETON_H
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILESABILITY_SINGLETON_H

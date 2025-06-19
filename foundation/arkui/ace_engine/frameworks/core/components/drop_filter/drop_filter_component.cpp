@@ -21,7 +21,8 @@
 namespace OHOS::Ace {
 
 DropFilterComponent::DropFilterComponent(const RefPtr<Component>& child, double sigmaX, double sigmaY)
-    : SoleChildComponent(child), sigmaX_(sigmaX), sigmaY_(sigmaY) {}
+    : SoleChildComponent(child), sigmaX_(sigmaX), sigmaY_(sigmaY)
+{}
 
 RefPtr<RenderNode> DropFilterComponent::CreateRenderNode()
 {

@@ -49,7 +49,7 @@ namespace Rosen {
 namespace DrawableV2 {
 class RSRenderNodeDrawableAdapter;
 class RSRenderNodeShadowDrawable;
-}
+} // namespace DrawableV2
 class RSRenderParams;
 class RSContext;
 class RSNodeVisitor;
@@ -59,7 +59,7 @@ class VulkanCleanupHelper;
 }
 struct SharedTransitionParam;
 
-class RSB_EXPORT RSRenderNode : public std::enable_shared_from_this<RSRenderNode>  {
+class RSB_EXPORT RSRenderNode : public std::enable_shared_from_this<RSRenderNode> {
 public:
     using WeakPtr = std::weak_ptr<RSRenderNode>;
     using SharedPtr = std::shared_ptr<RSRenderNode>;
@@ -71,8 +71,8 @@ public:
     }
 
     explicit RSRenderNode(NodeId id, const std::weak_ptr<RSContext>& context = {}, bool isTextureExportNode = false);
-    explicit RSRenderNode(NodeId id, bool isOnTheTree, const std::weak_ptr<RSContext>& context = {},
-        bool isTextureExportNode = false);
+    explicit RSRenderNode(
+        NodeId id, bool isOnTheTree, const std::weak_ptr<RSContext>& context = {}, bool isTextureExportNode = false);
     RSRenderNode(const RSRenderNode&) = delete;
     RSRenderNode(const RSRenderNode&&) = delete;
     RSRenderNode& operator=(const RSRenderNode&) = delete;
@@ -94,10 +94,8 @@ public:
     void AddCrossParentChild(const SharedPtr& child, int32_t index = -1);
     void RemoveCrossParentChild(const SharedPtr& child, const WeakPtr& newParent);
 
-    virtual void CollectSurface(const std::shared_ptr<RSRenderNode>& node,
-                                std::vector<RSRenderNode::SharedPtr>& vec,
-                                bool isUniRender,
-                                bool onlyFirstLevel);
+    virtual void CollectSurface(const std::shared_ptr<RSRenderNode>& node, std::vector<RSRenderNode::SharedPtr>& vec,
+        bool isUniRender, bool onlyFirstLevel);
     virtual void CollectSurfaceForUIFirstSwitch(uint32_t& leashWindowCount, uint32_t minNodeNum);
     virtual void QuickPrepare(const std::shared_ptr<RSNodeVisitor>& visitor);
     void PrepareSelfNodeForApplyModifiers();
@@ -122,8 +120,8 @@ public:
     void ResetIsOnlyBasicGeoTransform();
     bool IsOnlyBasicGeoTransform() const;
     void ForceMergeSubTreeDirtyRegion(RSDirtyRegionManager& dirtyManager, const RectI& clipRect);
-    void SubTreeSkipPrepare(RSDirtyRegionManager& dirtymanager, bool isDirty, bool accumGeoDirty,
-        const RectI& clipRect);
+    void SubTreeSkipPrepare(
+        RSDirtyRegionManager& dirtymanager, bool isDirty, bool accumGeoDirty, const RectI& clipRect);
     inline bool LastFrameSubTreeSkipped() const
     {
         return lastFrameSubTreeSkipped_;
@@ -306,7 +304,10 @@ public:
 
     bool Update(RSDirtyRegionManager& dirtyManager, const std::shared_ptr<RSRenderNode>& parent, bool parentDirty,
         std::optional<RectI> clipRect = std::nullopt);
-    virtual std::optional<Drawing::Rect> GetContextClipRegion() const { return std::nullopt; }
+    virtual std::optional<Drawing::Rect> GetContextClipRegion() const
+    {
+        return std::nullopt;
+    }
 
     RSProperties& GetMutableRenderProperties();
     inline const RSProperties& GetRenderProperties() const
@@ -382,9 +383,8 @@ public:
         return renderContent_->drawCmdModifiers_;
     }
 
-    using ClearCacheSurfaceFunc =
-        std::function<void(std::shared_ptr<Drawing::Surface>&&,
-        std::shared_ptr<Drawing::Surface>&&, uint32_t, uint32_t)>;
+    using ClearCacheSurfaceFunc = std::function<void(
+        std::shared_ptr<Drawing::Surface>&&, std::shared_ptr<Drawing::Surface>&&, uint32_t, uint32_t)>;
     void InitCacheSurface(Drawing::GPUContext* grContext, ClearCacheSurfaceFunc func = nullptr,
         uint32_t threadIndex = UNI_MAIN_THREAD_INDEX);
 
@@ -396,14 +396,14 @@ public:
         return cacheSurface_;
     }
 
-// use for uni render visitor
-    std::shared_ptr<Drawing::Surface> GetCacheSurface(uint32_t threadIndex, bool needCheckThread,
-        bool releaseAfterGet = false);
+    // use for uni render visitor
+    std::shared_ptr<Drawing::Surface> GetCacheSurface(
+        uint32_t threadIndex, bool needCheckThread, bool releaseAfterGet = false);
 
     void UpdateCompletedCacheSurface();
     void SetTextureValidFlag(bool isValid);
-    std::shared_ptr<Drawing::Surface> GetCompletedCacheSurface(uint32_t threadIndex = UNI_MAIN_THREAD_INDEX,
-        bool needCheckThread = true, bool releaseAfterGet = false);
+    std::shared_ptr<Drawing::Surface> GetCompletedCacheSurface(
+        uint32_t threadIndex = UNI_MAIN_THREAD_INDEX, bool needCheckThread = true, bool releaseAfterGet = false);
     void ClearCacheSurfaceInThread();
     void ClearCacheSurface(bool isClearCompletedCacheSurface = true);
     bool IsCacheCompletedSurfaceValid() const;
@@ -413,8 +413,8 @@ public:
     void UpdateBackendTexture();
 #endif
 
-    void DrawCacheSurface(RSPaintFilterCanvas& canvas, uint32_t threadIndex = UNI_MAIN_THREAD_INDEX,
-        bool isUIFirst = false);
+    void DrawCacheSurface(
+        RSPaintFilterCanvas& canvas, uint32_t threadIndex = UNI_MAIN_THREAD_INDEX, bool isUIFirst = false);
 
     void SetCacheType(CacheType cacheType);
     CacheType GetCacheType() const;
@@ -516,8 +516,8 @@ public:
 
     // for blur filter cache
     void UpdateLastFilterCacheRegion();
-    void UpdateFilterRegionInSkippedSubTree(RSDirtyRegionManager& dirtyManager,
-        const RSRenderNode& subTreeRoot, RectI& filterRect, const RectI& clipRect);
+    void UpdateFilterRegionInSkippedSubTree(
+        RSDirtyRegionManager& dirtyManager, const RSRenderNode& subTreeRoot, RectI& filterRect, const RectI& clipRect);
     bool IsBackgroundInAppOrNodeSelfDirty() const;
     void PostPrepareForBlurFilterNode(RSDirtyRegionManager& dirtyManager, bool needRequestNextVsync);
     bool IsFilterCacheValid() const;
@@ -527,7 +527,10 @@ public:
     bool IsForcedDrawInGroup() const;
     bool IsSuggestedDrawInGroup() const;
     void CheckDrawingCacheType();
-    bool HasCacheableAnim() const { return hasCacheableAnim_; }
+    bool HasCacheableAnim() const
+    {
+        return hasCacheableAnim_;
+    }
     enum NodeGroupType : uint8_t {
         NONE = 0,
         GROUPED_BY_ANIM = 1,
@@ -710,11 +713,20 @@ public:
     void MarkUifirstNode(bool isUifirstNode);
 
     const RectI GetFilterCachedRegion() const;
-    virtual bool EffectNodeShouldPaint() const { return true; };
-    virtual bool FirstFrameHasEffectChildren() const { return false; }
+    virtual bool EffectNodeShouldPaint() const
+    {
+        return true;
+    };
+    virtual bool FirstFrameHasEffectChildren() const
+    {
+        return false;
+    }
     bool HasBlurFilter() const;
     void SetChildrenHasSharedTransition(bool hasSharedTransition);
-    virtual bool SkipFrame(uint32_t refreshRate, uint32_t skipFrameInterval) { return false; }
+    virtual bool SkipFrame(uint32_t refreshRate, uint32_t skipFrameInterval)
+    {
+        return false;
+    }
     void RemoveChildFromFulllist(NodeId nodeId);
     void SetStartingWindowFlag(bool startingFlag);
     bool GetStartingWindowFlag() const
@@ -813,6 +825,7 @@ protected:
     NodeDirty dirtyStatus_ = NodeDirty::CLEAN;
     NodeDirty curDirtyStatus_ = NodeDirty::CLEAN;
     bool flagIntersectWithDRM_ = false;
+
 private:
     NodeId id_;
     NodeId instanceRootNodeId_ = INVALID_NODEID;
@@ -834,7 +847,7 @@ private:
     // `for (auto child : *GetSortedChildren()) { ... }` will crash.
     // When an empty list is needed, use EmptyChildrenList instead.
     static const inline auto EmptyChildrenList = std::make_shared<const std::vector<std::shared_ptr<RSRenderNode>>>();
-    ChildrenListSharedPtr fullChildrenList_ = EmptyChildrenList ;
+    ChildrenListSharedPtr fullChildrenList_ = EmptyChildrenList;
     bool isChildrenSorted_ = true;
 
     void GenerateFullChildrenList();
@@ -860,14 +873,14 @@ private:
     RectI oldChildrenRect_;
     RectI oldClipRect_;
     Drawing::Matrix oldAbsMatrix_;
-    
+
     // aim to record children rect in abs coords, without considering clip
     RectI absChildrenRect_;
     // aim to record current frame clipped children dirty region, in abs coords
     RectI subTreeDirtyRegion_;
 
-    bool childHasVisibleFilter_ = false;  // only collect visible children filter status
-    bool childHasVisibleEffect_ = false;  // only collect visible children has useeffect
+    bool childHasVisibleFilter_ = false; // only collect visible children filter status
+    bool childHasVisibleEffect_ = false; // only collect visible children has useeffect
     std::vector<NodeId> visibleFilterChild_;
     std::unordered_set<NodeId> visibleEffectChild_;
 
@@ -969,7 +982,7 @@ private:
 
     OutOfParentType outOfParent_ = OutOfParentType::UNKNOWN;
     float globalAlpha_ = 1.0f;
-    Vector4f globalCornerRadius_{ 0.f, 0.f, 0.f, 0.f };
+    Vector4f globalCornerRadius_ { 0.f, 0.f, 0.f, 0.f };
 
     bool childrenHasSharedTransition_ = false;
     std::shared_ptr<SharedTransitionParam> sharedTransitionParam_;

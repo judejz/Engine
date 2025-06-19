@@ -101,7 +101,7 @@ void JSLine::SetPoint(const JSRef<JSArray>& array, ShapePoint& point)
         return;
     }
 
-    auto parseJsDimension = [](const JSRef<JSVal>& jsValue, Dimension &val) {
+    auto parseJsDimension = [](const JSRef<JSVal>& jsValue, Dimension& val) {
         if (jsValue->IsNumber()) {
             val = Dimension(jsValue->ToNumber<double>(), DimensionUnit::VP);
         } else if (jsValue->IsString()) {

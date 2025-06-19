@@ -22,8 +22,7 @@ namespace Rosen {
 namespace AdapterTxt {
 TextLineBaseImpl::TextLineBaseImpl(std::unique_ptr<SPText::TextLineBase> textlinebase)
     : textlinebase_(std::move(textlinebase))
-{
-}
+{}
 
 size_t TextLineBaseImpl::GetGlyphCount() const
 {
@@ -59,7 +58,7 @@ Boundary TextLineBaseImpl::GetTextRange() const
     return Convert(textlinebase_->GetTextRange());
 }
 
-void TextLineBaseImpl::Paint(Drawing::Canvas *canvas, double x, double y)
+void TextLineBaseImpl::Paint(Drawing::Canvas* canvas, double x, double y)
 {
     if (!textlinebase_) {
         return;

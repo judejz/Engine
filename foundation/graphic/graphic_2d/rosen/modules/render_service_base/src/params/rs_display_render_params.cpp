@@ -95,7 +95,7 @@ bool RSDisplayRenderParams::GetHDRPresent() const
     return hasHdrPresent_;
 }
 
-void RSDisplayRenderParams::SetBrightnessRatio (bool brightnessRatio)
+void RSDisplayRenderParams::SetBrightnessRatio(bool brightnessRatio)
 {
     if (brightnessRatio_ == brightnessRatio) {
         return;

@@ -33,8 +33,8 @@ public:
     std::string GetDatabaseDir() override;
     std::string GetPreferencesDir() override;
     std::string GetBundleName() const override;
-    int GetSystemDatabaseDir(const std::string &groupId, bool checkExist, std::string &databaseDir) override;
-    int GetSystemPreferencesDir(const std::string &groupId, bool checkExist, std::string &preferencesDir) override;
+    int GetSystemDatabaseDir(const std::string& groupId, bool checkExist, std::string& databaseDir) override;
+    int GetSystemPreferencesDir(const std::string& groupId, bool checkExist, std::string& preferencesDir) override;
     std::shared_ptr<AppExecFwk::ApplicationInfo> GetApplicationInfo() const override;
     std::shared_ptr<Global::Resource::ResourceManager> GetResourceManager() const override;
 
@@ -47,7 +47,7 @@ public:
     std::shared_ptr<Configuration> GetConfiguration() override;
     void GetResourcePaths(std::string& hapResPath, std::string& sysResPath) override;
     void GetResourcePaths(std::vector<std::string>& appResourcePaths, std::string& sysResourcePath) override;
-    std::shared_ptr<Context> CreateModuleContext(const std::string &moduleName) override;
+    std::shared_ptr<Context> CreateModuleContext(const std::string& moduleName) override;
     ErrCode StartAbilityForResult(const AAFwk::Want& want, int32_t requestCode, RuntimeTask&& task) override;
     ErrCode TerminateAbilityWithResult(const AAFwk::Want& resultWant, int32_t resultCode) override;
     ErrCode ReportDrawnCompleted() override;
@@ -61,6 +61,7 @@ public:
 
     void SetAbilityStageContext(const std::shared_ptr<Context>& abilityStageContext);
     void SetInstanceName(const std::string& instanceName);
+
 private:
     void HandleOnAbilityResult(int32_t requestCode, int32_t resultCode, const AAFwk::Want& want);
     std::shared_ptr<AppExecFwk::AbilityInfo> abilityInfo_ = nullptr;

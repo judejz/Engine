@@ -31,7 +31,7 @@ SecureData::~SecureData()
     }
 }
 
-SecureData::SecureData(const std::string &secureData)
+SecureData::SecureData(const std::string& secureData)
     : length_(secureData.length()), data_(std::make_unique<char[]>(length_ + 1))
 {
     if (length_ == 0) {
@@ -44,7 +44,7 @@ SecureData::SecureData(const std::string &secureData)
     }
 }
 
-SecureData::SecureData(const uint8_t *secureData, size_t length)
+SecureData::SecureData(const uint8_t* secureData, size_t length)
 {
     data_ = std::make_unique<char[]>(length + 1);
     length_ = length;
@@ -54,12 +54,12 @@ SecureData::SecureData(const uint8_t *secureData, size_t length)
     }
 }
 
-SecureData::SecureData(const SecureData &secureData)
+SecureData::SecureData(const SecureData& secureData)
 {
     *this = secureData;
 }
 
-SecureData &SecureData::operator=(const SecureData &secureData)
+SecureData& SecureData::operator=(const SecureData& secureData)
 {
     if (this != &secureData) {
         if (secureData.Length() == 0) {
@@ -75,7 +75,7 @@ SecureData &SecureData::operator=(const SecureData &secureData)
     return *this;
 }
 
-const char *SecureData::Data() const
+const char* SecureData::Data() const
 {
     return data_.get();
 }

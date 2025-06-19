@@ -27,24 +27,25 @@ public:
     ThreadPoolTestStub() = default;
     ~ThreadPoolTestStub();
 
-    TaskId Execute(const Task &task) override;
+    TaskId Execute(const Task& task) override;
 
-    TaskId Execute(const Task &task, Duration delay) override;
+    TaskId Execute(const Task& task, Duration delay) override;
 
-    TaskId Schedule(const Task &task, Duration interval) override;
+    TaskId Schedule(const Task& task, Duration interval) override;
 
-    TaskId Schedule(const Task &task, Duration delay, Duration interval) override;
+    TaskId Schedule(const Task& task, Duration delay, Duration interval) override;
 
-    TaskId Schedule(const Task &task, Duration delay, Duration interval, uint64_t times) override;
+    TaskId Schedule(const Task& task, Duration delay, Duration interval, uint64_t times) override;
 
-    bool Remove(const TaskId &taskId, bool wait) override;
+    bool Remove(const TaskId& taskId, bool wait) override;
 
-    TaskId Reset(const TaskId &taskId, Duration interval) override;
+    TaskId Reset(const TaskId& taskId, Duration interval) override;
+
 private:
     void StartThreadIfNeed();
 
     std::mutex taskPoolLock_;
-    TaskPool *taskPool_ = nullptr;
+    TaskPool* taskPool_ = nullptr;
 };
-}
+} // namespace DistributedDB
 #endif // THREAD_POOL_TEST_STUB_H

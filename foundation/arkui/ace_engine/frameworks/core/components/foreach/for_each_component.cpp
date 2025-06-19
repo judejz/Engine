@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "frameworks/core/components/foreach/for_each_component.h"
 
 #include "frameworks/core/components/foreach/for_each_element.h"

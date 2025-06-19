@@ -45,10 +45,8 @@ namespace OHOS {
 namespace Media {
 
 DataSourceImpl::DataSourceImpl(const std::shared_ptr<BaseStreamDemuxer>& stream, int32_t streamID)
-    : stream_(stream),
-    streamID_(streamID)
-{
-}
+    : stream_(stream), streamID_(streamID)
+{}
 
 bool DataSourceImpl::IsOffsetValid(int64_t offset) const
 {
@@ -65,18 +63,19 @@ Status DataSourceImpl::SetStreamID(int32_t streamID)
 }
 
 /**
-* ReadAt Plugins::DataSource::ReadAt implementation.
-* @param offset offset in media stream.
-* @param buffer caller allocate real buffer.
-* @param expectedLen buffer size wanted to read.
-* @return read result.
-*/
+ * ReadAt Plugins::DataSource::ReadAt implementation.
+ * @param offset offset in media stream.
+ * @param buffer caller allocate real buffer.
+ * @param expectedLen buffer size wanted to read.
+ * @return read result.
+ */
 Status DataSourceImpl::ReadAt(int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen)
 {
     MediaAVCodec::AVCodecTrace trace("DataSourceImpl::ReadAt");
     if (!buffer || !IsOffsetValid(offset)) {
         MEDIA_LOG_E("ReadAt failed, buffer empty: " PUBLIC_LOG_D32 ", expectedLen: " PUBLIC_LOG_D32
-                            ", offset: " PUBLIC_LOG_D64, !buffer, static_cast<int>(expectedLen), offset);
+                    ", offset: " PUBLIC_LOG_D64,
+            !buffer, static_cast<int>(expectedLen), offset);
         return Status::ERROR_UNKNOWN;
     }
     return stream_->CallbackReadAt(streamID_, offset, buffer, expectedLen);
@@ -132,7 +131,7 @@ size_t DemuxerPluginManager::GetStreamCount() const
 
 void DemuxerPluginManager::InitAudioTrack(const StreamInfo& info)
 {
-    if (curAudioStreamID_ == -1) {    // 获取第一个音频流
+    if (curAudioStreamID_ == -1) { // 获取第一个音频流
         curAudioStreamID_ = info.streamId;
         streamInfoMap_[info.streamId].activated = true;
         MEDIA_LOG_I("InitAudioTrack AUDIO");
@@ -170,7 +169,7 @@ void DemuxerPluginManager::InitVideoTrack(const StreamInfo& info)
 
 void DemuxerPluginManager::InitSubtitleTrack(const StreamInfo& info)
 {
-    if (curSubTitleStreamID_ == -1) {   // 获取第一个字幕流
+    if (curSubTitleStreamID_ == -1) { // 获取第一个字幕流
         curSubTitleStreamID_ = info.streamId;
         streamInfoMap_[info.streamId].activated = true;
         MEDIA_LOG_I("InitSubtitleTrack SUBTITLE");
@@ -191,7 +190,7 @@ Status DemuxerPluginManager::InitDefaultPlay(const std::vector<StreamInfo>& stre
         int32_t streamIndex = iter.streamId;
         streamInfoMap_[streamIndex].streamID = streamIndex;
         streamInfoMap_[streamIndex].bitRate = iter.bitRate;
-        if (iter.type == MIXED) {  // 存在混合流则只请求该流
+        if (iter.type == MIXED) { // 存在混合流则只请求该流
             curVideoStreamID_ = streamIndex;
             streamInfoMap_[streamIndex].activated = true;
             streamInfoMap_[streamIndex].type = MIXED;
@@ -223,9 +222,7 @@ std::shared_ptr<Plugins::DemuxerPlugin> DemuxerPluginManager::GetPluginByStreamI
 void DemuxerPluginManager::GetTrackInfoByStreamID(int32_t streamID, int32_t& trackId, int32_t& innerTrackId)
 {
     auto iter = std::find_if(trackInfoMap_.begin(), trackInfoMap_.end(),
-        [&](const std::pair<int32_t, MediaTrackMap> &item) {
-        return item.second.streamID == streamID;
-    });
+        [&](const std::pair<int32_t, MediaTrackMap>& item) { return item.second.streamID == streamID; });
     if (iter != trackInfoMap_.end()) {
         trackId = iter->first;
         innerTrackId = iter->second.innerTrackIndex;
@@ -253,8 +250,8 @@ Status DemuxerPluginManager::LoadDemuxerPlugin(int32_t streamID, std::shared_ptr
     return ret;
 }
 
-Status DemuxerPluginManager::LoadCurrentAllPlugin(std::shared_ptr<BaseStreamDemuxer> streamDemuxer,
-    Plugins::MediaInfo& mediaInfo)
+Status DemuxerPluginManager::LoadCurrentAllPlugin(
+    std::shared_ptr<BaseStreamDemuxer> streamDemuxer, Plugins::MediaInfo& mediaInfo)
 {
     if (curAudioStreamID_ != -1) {
         MEDIA_LOG_I("LoadCurrentAllPlugin audio plugin");
@@ -279,8 +276,8 @@ Status DemuxerPluginManager::LoadCurrentAllPlugin(std::shared_ptr<BaseStreamDemu
     return Status::OK;
 }
 
-Status DemuxerPluginManager::LoadCurrentSubtitlePlugin(std::shared_ptr<BaseStreamDemuxer> streamDemuxer,
-    Plugins::MediaInfo& mediaInfo)
+Status DemuxerPluginManager::LoadCurrentSubtitlePlugin(
+    std::shared_ptr<BaseStreamDemuxer> streamDemuxer, Plugins::MediaInfo& mediaInfo)
 {
     if (curSubTitleStreamID_ == -1) {
         MEDIA_LOG_I("LoadCurrentSubtitleDemuxerPlugin failed, curSubTitleStreamID_ invalid");
@@ -326,7 +323,7 @@ Status DemuxerPluginManager::AddTrackMapInfo(int32_t streamID, int32_t trackInde
 
 void DemuxerPluginManager::DeleteTempTrackMapInfo(int32_t oldTrackId)
 {
-    MEDIA_LOG_I("DeleteTempTrackMapInfo oldTrackId =  "  PUBLIC_LOG_D32, oldTrackId);
+    MEDIA_LOG_I("DeleteTempTrackMapInfo oldTrackId =  " PUBLIC_LOG_D32, oldTrackId);
     temp2TrackInfoMap_.erase(oldTrackId);
 }
 
@@ -334,12 +331,14 @@ void DemuxerPluginManager::UpdateTempTrackMapInfo(int32_t oldTrackId, int32_t ne
 {
     temp2TrackInfoMap_[oldTrackId].streamID = trackInfoMap_[newTrackId].streamID;
     if (newInnerTrackIndex == -1) {
-        MEDIA_LOG_I("UpdateTempTrackMapInfo oldTrackId =  "  PUBLIC_LOG_D32 " newTrackId = " PUBLIC_LOG_D32
-            " innerTrackIndex = " PUBLIC_LOG_D32, oldTrackId, newTrackId, trackInfoMap_[newTrackId].innerTrackIndex);
+        MEDIA_LOG_I("UpdateTempTrackMapInfo oldTrackId =  " PUBLIC_LOG_D32 " newTrackId = " PUBLIC_LOG_D32
+                    " innerTrackIndex = " PUBLIC_LOG_D32,
+            oldTrackId, newTrackId, trackInfoMap_[newTrackId].innerTrackIndex);
         temp2TrackInfoMap_[oldTrackId].innerTrackIndex = trackInfoMap_[newTrackId].innerTrackIndex;
     } else {
-        MEDIA_LOG_I("UpdateTempTrackMapInfo oldTrackId =  "  PUBLIC_LOG_D32 " newTrackId = " PUBLIC_LOG_D32
-            " innerTrackIndex = " PUBLIC_LOG_D32, oldTrackId, newTrackId, newInnerTrackIndex);
+        MEDIA_LOG_I("UpdateTempTrackMapInfo oldTrackId =  " PUBLIC_LOG_D32 " newTrackId = " PUBLIC_LOG_D32
+                    " innerTrackIndex = " PUBLIC_LOG_D32,
+            oldTrackId, newTrackId, newInnerTrackIndex);
         temp2TrackInfoMap_[oldTrackId].innerTrackIndex = newInnerTrackIndex;
     }
 }
@@ -350,7 +349,7 @@ int32_t DemuxerPluginManager::GetTmpInnerTrackIDByTrackID(int32_t trackId)
     if (iter != temp2TrackInfoMap_.end()) {
         return temp2TrackInfoMap_[trackId].innerTrackIndex;
     }
-    return -1;  // default
+    return -1; // default
 }
 
 int32_t DemuxerPluginManager::GetTmpStreamIDByTrackID(int32_t trackId)
@@ -359,7 +358,7 @@ int32_t DemuxerPluginManager::GetTmpStreamIDByTrackID(int32_t trackId)
     if (iter != temp2TrackInfoMap_.end()) {
         return temp2TrackInfoMap_[trackId].streamID;
     }
-    return -1;  // default
+    return -1; // default
 }
 
 Status DemuxerPluginManager::UpdateGeneralValue(int32_t trackCount, const Meta& format, Meta& formatNew)
@@ -420,7 +419,7 @@ int32_t DemuxerPluginManager::GetInnerTrackIDByTrackID(int32_t trackId)
     if (iter != trackInfoMap_.end()) {
         return trackInfoMap_[trackId].innerTrackIndex;
     }
-    return -1;  // default
+    return -1; // default
 }
 
 int32_t DemuxerPluginManager::GetStreamIDByTrackID(int32_t trackId)
@@ -429,7 +428,7 @@ int32_t DemuxerPluginManager::GetStreamIDByTrackID(int32_t trackId)
     if (iter != trackInfoMap_.end()) {
         return trackInfoMap_[trackId].streamID;
     }
-    return -1;  // default
+    return -1; // default
 }
 
 bool DemuxerPluginManager::CreatePlugin(std::string pluginName, int32_t id)
@@ -451,8 +450,8 @@ bool DemuxerPluginManager::CreatePlugin(std::string pluginName, int32_t id)
     return true;
 }
 
-bool DemuxerPluginManager::InitPlugin(std::shared_ptr<BaseStreamDemuxer> streamDemuxer,
-    const std::string& pluginName, int32_t id)
+bool DemuxerPluginManager::InitPlugin(
+    std::shared_ptr<BaseStreamDemuxer> streamDemuxer, const std::string& pluginName, int32_t id)
 {
     if (pluginName.empty()) {
         return false;
@@ -521,8 +520,8 @@ Status DemuxerPluginManager::StopPlugin(int32_t streamId, std::shared_ptr<BaseSt
     return Status::OK;
 }
 
-void DemuxerPluginManager::MediaTypeFound(std::shared_ptr<BaseStreamDemuxer> streamDemuxer,
-    const std::string& pluginName, int32_t id)
+void DemuxerPluginManager::MediaTypeFound(
+    std::shared_ptr<BaseStreamDemuxer> streamDemuxer, const std::string& pluginName, int32_t id)
 {
     MediaAVCodec::AVCodecTrace trace("DemuxerPluginManager::MediaTypeFound");
     if (!InitPlugin(streamDemuxer, pluginName, id)) {
@@ -533,7 +532,7 @@ void DemuxerPluginManager::MediaTypeFound(std::shared_ptr<BaseStreamDemuxer> str
 Status DemuxerPluginManager::localSubtitleSeekTo(int64_t seekTime)
 {
     FALSE_RETURN_V_MSG_E(curSubTitleStreamID_ != -1 && streamInfoMap_[curSubTitleStreamID_].plugin != nullptr,
-                         Status::ERROR_NO_MEMORY, "subtitle seek failed, no subtitle");
+        Status::ERROR_NO_MEMORY, "subtitle seek failed, no subtitle");
     int64_t realSeekTime = 0;
     auto plugin = streamInfoMap_[curSubTitleStreamID_].plugin;
     auto preSeekRes = plugin->SeekTo(-1, seekTime, Plugins::SeekMode::SEEK_PREVIOUS_SYNC, realSeekTime);
@@ -617,7 +616,7 @@ Status DemuxerPluginManager::Reset()
             return ret;
         }
     }
-    return Status::OK;   // todo: 待适配返回值
+    return Status::OK; // todo: 待适配返回值
 }
 
 Status DemuxerPluginManager::Stop()
@@ -640,7 +639,7 @@ Status DemuxerPluginManager::Stop()
             return ret;
         }
     }
-    return Status::OK;   // todo: 待适配返回值
+    return Status::OK; // todo: 待适配返回值
 }
 
 Status DemuxerPluginManager::Start()
@@ -663,7 +662,7 @@ Status DemuxerPluginManager::Start()
             return ret;
         }
     }
-    return Status::OK;   // todo: 待适配返回值
+    return Status::OK; // todo: 待适配返回值
 }
 
 Status DemuxerPluginManager::UpdateMediaInfo(int32_t streamID)
@@ -674,20 +673,20 @@ Status DemuxerPluginManager::UpdateMediaInfo(int32_t streamID)
         auto trackMeta = streamInfoMap_[streamID].mediaInfo.tracks[i];
         size_t j = 0;
         for (j = 0; j < tempTrackInfoMap.size(); j++) {
-            if (tempTrackInfoMap[j].streamID == streamID
-                && tempTrackInfoMap[j].innerTrackIndex == static_cast<int32_t>(i)) {
-                mediaInfo.tracks[j] = trackMeta;     // cover
+            if (tempTrackInfoMap[j].streamID == streamID &&
+                tempTrackInfoMap[j].innerTrackIndex == static_cast<int32_t>(i)) {
+                mediaInfo.tracks[j] = trackMeta; // cover
                 break;
             }
         }
-        if (j >= tempTrackInfoMap.size()) {   // can not find, add
+        if (j >= tempTrackInfoMap.size()) { // can not find, add
             AddTrackMapInfo(streamID, static_cast<int32_t>(i));
             mediaInfo.tracks.push_back(trackMeta);
         }
     }
 
-    UpdateGeneralValue(trackInfoMap_.size() - tempTrackInfoMap.size(),
-        streamInfoMap_[streamID].mediaInfo.general, mediaInfo.general);
+    UpdateGeneralValue(
+        trackInfoMap_.size() - tempTrackInfoMap.size(), streamInfoMap_[streamID].mediaInfo.general, mediaInfo.general);
 
     curMediaInfo_ = mediaInfo;
     return Status::OK;
@@ -702,7 +701,8 @@ Status DemuxerPluginManager::UpdateDefaultStreamID(Plugins::MediaInfo& mediaInfo
         curSubTitleStreamID_ = newStreamID;
     } else if (type == VIDEO) {
         curVideoStreamID_ = newStreamID;
-    } else {}
+    } else {
+    }
 
     mediaInfo = curMediaInfo_;
 

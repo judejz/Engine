@@ -27,13 +27,13 @@
 
 namespace DistributedDB {
 static constexpr const int ROW_ID_INDEX = 1;
-static constexpr const char *HASH_KEY = "HASH_KEY";
-static constexpr const char *FLAG_NOT_LOGIC_DELETE = "FLAG & 0x08 = 0"; // see if 3th bit of a flag is not logic delete
+static constexpr const char* HASH_KEY = "HASH_KEY";
+static constexpr const char* FLAG_NOT_LOGIC_DELETE = "FLAG & 0x08 = 0"; // see if 3th bit of a flag is not logic delete
 
 using PairStringVector = std::pair<std::vector<std::string>, std::vector<std::string>>;
 
-int SQLiteSingleVerRelationalStorageExecutor::GetQueryInfoSql(const std::string &tableName, const VBucket &vBucket,
-    std::set<std::string> &pkSet, std::vector<Field> &assetFields, std::string &querySql)
+int SQLiteSingleVerRelationalStorageExecutor::GetQueryInfoSql(const std::string& tableName, const VBucket& vBucket,
+    std::set<std::string>& pkSet, std::vector<Field>& assetFields, std::string& querySql)
 {
     if (assetFields.empty() && pkSet.empty()) {
         return GetQueryLogSql(tableName, vBucket, pkSet, querySql);
@@ -50,11 +50,11 @@ int SQLiteSingleVerRelationalStorageExecutor::GetQueryInfoSql(const std::string 
         return -E_CLOUD_ERROR;
     }
     std::string sql = "select a.data_key, a.device, a.ori_device, a.timestamp, a.wtimestamp, a.flag, a.hash_key,"
-        " a.cloud_gid, a.sharing_resource, a.status, a.version";
-    for (const auto &field : assetFields) {
+                      " a.cloud_gid, a.sharing_resource, a.status, a.version";
+    for (const auto& field : assetFields) {
         sql += ", b." + field.colName;
     }
-    for (const auto &pk : pkSet) {
+    for (const auto& pk : pkSet) {
         sql += ", b." + pk;
     }
     sql += CloudStorageUtils::GetLeftJoinLogSql(tableName) + " WHERE ";
@@ -66,17 +66,17 @@ int SQLiteSingleVerRelationalStorageExecutor::GetQueryInfoSql(const std::string 
     return E_OK;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetFillDownloadAssetStatement(const std::string &tableName,
-    const VBucket &vBucket, const std::vector<Field> &fields, sqlite3_stmt *&statement)
+int SQLiteSingleVerRelationalStorageExecutor::GetFillDownloadAssetStatement(
+    const std::string& tableName, const VBucket& vBucket, const std::vector<Field>& fields, sqlite3_stmt*& statement)
 {
     std::string sql = "UPDATE " + tableName + " SET ";
-    for (const auto &field: fields) {
+    for (const auto& field : fields) {
         sql += field.colName + " = ?,";
     }
     sql.pop_back();
     sql += " WHERE " + std::string(DBConstant::SQLITE_INNER_ROWID) + " = (";
     sql += "SELECT data_key FROM " + DBCommon::GetLogTableName(tableName) + " where cloud_gid = ?);";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, stmt);
     if (errCode != E_OK) {
         LOGE("Get fill asset statement failed, %d.", errCode);
@@ -93,8 +93,8 @@ int SQLiteSingleVerRelationalStorageExecutor::GetFillDownloadAssetStatement(cons
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::FillCloudAssetForDownload(const TableSchema &tableSchema,
-    VBucket &vBucket, bool isDownloadSuccess)
+int SQLiteSingleVerRelationalStorageExecutor::FillCloudAssetForDownload(
+    const TableSchema& tableSchema, VBucket& vBucket, bool isDownloadSuccess)
 {
     std::string cloudGid;
     int errCode = CloudStorageUtils::GetValueFromVBucket(CloudDbConstant::GID_FIELD, vBucket, cloudGid);
@@ -118,8 +118,8 @@ int SQLiteSingleVerRelationalStorageExecutor::FillCloudAssetForDownload(const Ta
         LOGE("get assets by gid or hashkey failed %d.", errCode);
         return errCode;
     }
-    AssetOperationUtils::RecordAssetOpType assetOpType = AssetOperationUtils::CalAssetOperation(vBucket, dbAssets,
-        AssetOperationUtils::CloudSyncAction::END_DOWNLOAD);
+    AssetOperationUtils::RecordAssetOpType assetOpType =
+        AssetOperationUtils::CalAssetOperation(vBucket, dbAssets, AssetOperationUtils::CloudSyncAction::END_DOWNLOAD);
 
     if (isDownloadSuccess) {
         CloudStorageUtils::FillAssetFromVBucketFinish(assetOpType, vBucket, dbAssets,
@@ -133,7 +133,7 @@ int SQLiteSingleVerRelationalStorageExecutor::FillCloudAssetForDownload(const Ta
             CloudStorageUtils::FillAssetAfterDownloadFail, CloudStorageUtils::FillAssetsAfterDownloadFail);
     }
 
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     errCode = GetFillDownloadAssetStatement(tableSchema.name, dbAssets, assetsField, stmt);
     if (errCode != E_OK) {
         return errCode;
@@ -143,21 +143,21 @@ int SQLiteSingleVerRelationalStorageExecutor::FillCloudAssetForDownload(const Ta
     return errCode == E_OK ? ret : errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::IncreaseCursorOnAssetData(const std::string &tableName,
-    const std::string &gid)
+int SQLiteSingleVerRelationalStorageExecutor::IncreaseCursorOnAssetData(
+    const std::string& tableName, const std::string& gid)
 {
     int cursor = GetCursor(tableName);
     cursor++;
     std::string sql = "UPDATE " + DBConstant::RELATIONAL_PREFIX + tableName + "_log";
     sql += " SET cursor = ? where cloud_gid = ?;";
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         LOGE("get update asset data cursor stmt failed %d.", errCode);
         return errCode;
     }
     ResFinalizer finalizer([statement]() {
-        sqlite3_stmt *statementInner = statement;
+        sqlite3_stmt* statementInner = statement;
         int ret = E_OK;
         SQLiteUtils::ResetStatement(statementInner, true, ret);
         if (ret != E_OK) {
@@ -188,8 +188,8 @@ int SQLiteSingleVerRelationalStorageExecutor::IncreaseCursorOnAssetData(const st
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::FillCloudAssetForUpload(OpType opType, const TableSchema &tableSchema,
-    const CloudSyncBatch &data)
+int SQLiteSingleVerRelationalStorageExecutor::FillCloudAssetForUpload(
+    OpType opType, const TableSchema& tableSchema, const CloudSyncBatch& data)
 {
     int errCode = E_OK;
     if (CloudStorageUtils::ChkFillCloudAssetParam(data, errCode)) {
@@ -200,7 +200,7 @@ int SQLiteSingleVerRelationalStorageExecutor::FillCloudAssetForUpload(OpType opT
         LOGE("Fail to set log trigger off, %d.", errCode);
         return errCode;
     }
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     for (size_t i = 0; i < data.assets.size(); ++i) {
         if (data.assets.at(i).empty()) {
             continue;
@@ -239,7 +239,7 @@ int SQLiteSingleVerRelationalStorageExecutor::FillCloudAssetForUpload(OpType opT
     return errCode != E_OK ? errCode : ret;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::FillCloudVersionForUpload(const OpType opType, const CloudSyncData &data)
+int SQLiteSingleVerRelationalStorageExecutor::FillCloudVersionForUpload(const OpType opType, const CloudSyncData& data)
 {
     switch (opType) {
         case OpType::UPDATE_VERSION:
@@ -252,13 +252,12 @@ int SQLiteSingleVerRelationalStorageExecutor::FillCloudVersionForUpload(const Op
     }
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::BindUpdateVersionStatement(const VBucket &vBucket, const Bytes &hashKey,
-    sqlite3_stmt *&stmt)
+int SQLiteSingleVerRelationalStorageExecutor::BindUpdateVersionStatement(
+    const VBucket& vBucket, const Bytes& hashKey, sqlite3_stmt*& stmt)
 {
     int errCode = E_OK;
     std::string version;
-    if (CloudStorageUtils::GetValueFromVBucket<std::string>(CloudDbConstant::VERSION_FIELD,
-        vBucket, version) != E_OK) {
+    if (CloudStorageUtils::GetValueFromVBucket<std::string>(CloudDbConstant::VERSION_FIELD, vBucket, version) != E_OK) {
         LOGW("get version from vBucket failed.");
     }
     if (hashKey.empty()) {
@@ -284,7 +283,7 @@ int SQLiteSingleVerRelationalStorageExecutor::BindUpdateVersionStatement(const V
 }
 
 int SQLiteSingleVerRelationalStorageExecutor::InitFillUploadAssetStatement(OpType opType,
-    const TableSchema &tableSchema, const CloudSyncBatch &data, const int &index, sqlite3_stmt *&statement)
+    const TableSchema& tableSchema, const CloudSyncBatch& data, const int& index, sqlite3_stmt*& statement)
 {
     VBucket vBucket = data.assets.at(index);
     VBucket dbAssets;
@@ -295,10 +294,11 @@ int SQLiteSingleVerRelationalStorageExecutor::InitFillUploadAssetStatement(OpTyp
     if (errCode != E_OK && errCode != -E_CLOUD_GID_MISMATCH) {
         return errCode;
     }
-    AssetOperationUtils::CloudSyncAction action = opType == OpType::SET_UPLOADING ?
-        AssetOperationUtils::CloudSyncAction::START_UPLOAD : AssetOperationUtils::CloudSyncAction::END_UPLOAD;
-    AssetOperationUtils::RecordAssetOpType assetOpType = AssetOperationUtils::CalAssetOperation(vBucket, dbAssets,
-        action);
+    AssetOperationUtils::CloudSyncAction action = opType == OpType::SET_UPLOADING
+                                                      ? AssetOperationUtils::CloudSyncAction::START_UPLOAD
+                                                      : AssetOperationUtils::CloudSyncAction::END_UPLOAD;
+    AssetOperationUtils::RecordAssetOpType assetOpType =
+        AssetOperationUtils::CalAssetOperation(vBucket, dbAssets, action);
     if (action == AssetOperationUtils::CloudSyncAction::START_UPLOAD) {
         CloudStorageUtils::FillAssetFromVBucketFinish(assetOpType, vBucket, dbAssets,
             CloudStorageUtils::FillAssetBeforeUpload, CloudStorageUtils::FillAssetsBeforeUpload);
@@ -321,13 +321,13 @@ int SQLiteSingleVerRelationalStorageExecutor::InitFillUploadAssetStatement(OpTyp
     return SQLiteUtils::BindInt64ToStatement(statement, dbAssets.size() + ROW_ID_INDEX, rowid);
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::AnalysisTrackerTable(const TrackerTable &trackerTable,
-    TableInfo &tableInfo)
+int SQLiteSingleVerRelationalStorageExecutor::AnalysisTrackerTable(
+    const TrackerTable& trackerTable, TableInfo& tableInfo)
 {
     return SQLiteRelationalUtils::AnalysisTrackerTable(dbHandle_, trackerTable, tableInfo);
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::CreateTrackerTable(const TrackerTable &trackerTable, bool isUpgrade)
+int SQLiteSingleVerRelationalStorageExecutor::CreateTrackerTable(const TrackerTable& trackerTable, bool isUpgrade)
 {
     TableInfo table;
     table.SetTableSyncType(TableSyncType::CLOUD_COOPERATION);
@@ -378,13 +378,13 @@ int SQLiteSingleVerRelationalStorageExecutor::CreateTrackerTable(const TrackerTa
     return E_OK;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetOrInitTrackerSchemaFromMeta(RelationalSchemaObject &schema)
+int SQLiteSingleVerRelationalStorageExecutor::GetOrInitTrackerSchemaFromMeta(RelationalSchemaObject& schema)
 {
     if (!schema.ToSchemaString().empty()) {
         return E_OK;
     }
-    const Key schemaKey(DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.begin(),
-        DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.end());
+    const Key schemaKey(
+        DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.begin(), DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.end());
     Value schemaVal;
     int errCode = GetKvData(schemaKey, schemaVal); // save schema to meta_data
     if (errCode != E_OK) {
@@ -402,9 +402,9 @@ int SQLiteSingleVerRelationalStorageExecutor::GetOrInitTrackerSchemaFromMeta(Rel
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::ExecuteSql(const SqlCondition &condition, std::vector<VBucket> &records)
+int SQLiteSingleVerRelationalStorageExecutor::ExecuteSql(const SqlCondition& condition, std::vector<VBucket>& records)
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, condition.sql, statement);
     if (errCode != E_OK) {
         LOGE("Execute sql failed when prepare stmt.");
@@ -441,11 +441,11 @@ int SQLiteSingleVerRelationalStorageExecutor::ExecuteSql(const SqlCondition &con
 }
 
 int SQLiteSingleVerRelationalStorageExecutor::GetClearWaterMarkTables(
-    const std::vector<TableReferenceProperty> &tableReferenceProperty, const RelationalSchemaObject &schema,
-    std::set<std::string> &clearWaterMarkTables)
+    const std::vector<TableReferenceProperty>& tableReferenceProperty, const RelationalSchemaObject& schema,
+    std::set<std::string>& clearWaterMarkTables)
 {
     std::set<std::string> changeTables = schema.CompareReferenceProperty(tableReferenceProperty);
-    for (const auto &table : changeTables) {
+    for (const auto& table : changeTables) {
         std::string logTableName = DBCommon::GetLogTableName(table);
         bool isExists = false;
         int errCode = SQLiteUtils::CheckTableExists(dbHandle_, logTableName, isExists);
@@ -473,15 +473,16 @@ int SQLiteSingleVerRelationalStorageExecutor::GetClearWaterMarkTables(
     return E_OK;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::UpgradedLogForExistedData(TableInfo &tableInfo, bool schemaChanged)
+int SQLiteSingleVerRelationalStorageExecutor::UpgradedLogForExistedData(TableInfo& tableInfo, bool schemaChanged)
 {
     if (tableInfo.GetTableSyncType() == TableSyncType::DEVICE_COOPERATION) {
         return E_OK;
     }
     std::string logTable = DBCommon::GetLogTableName(tableInfo.GetTableName());
     if (schemaChanged) {
-        std::string markAsInconsistent = "UPDATE " + logTable + " SET flag=" +
-            "(CASE WHEN (cloud_gid='' and data_key=-1 and flag&0x02=0x02) then flag else flag|0x20 END)";
+        std::string markAsInconsistent =
+            "UPDATE " + logTable +
+            " SET flag=" + "(CASE WHEN (cloud_gid='' and data_key=-1 and flag&0x02=0x02) then flag else flag|0x20 END)";
         int ret = SQLiteUtils::ExecuteRawSQL(dbHandle_, markAsInconsistent);
         if (ret != E_OK) {
             LOGE("Mark upgrade log info as inconsistent failed:%d", ret);
@@ -498,8 +499,7 @@ int SQLiteSingleVerRelationalStorageExecutor::UpgradedLogForExistedData(TableInf
     }
     std::string sql = "UPDATE " + tableInfo.GetTableName() + " SET _rowid_=_rowid_";
     TrackerTable trackerTable = tableInfo.GetTrackerTable();
-    errCode = trackerTable.ReBuildTempTrigger(dbHandle_, TriggerMode::TriggerModeEnum::UPDATE,
-        [this, &sql]() {
+    errCode = trackerTable.ReBuildTempTrigger(dbHandle_, TriggerMode::TriggerModeEnum::UPDATE, [this, &sql]() {
         int ret = SQLiteUtils::ExecuteRawSQL(dbHandle_, sql);
         if (ret != E_OK) {
             LOGE("Upgrade log for extend field failed.");
@@ -509,11 +509,11 @@ int SQLiteSingleVerRelationalStorageExecutor::UpgradedLogForExistedData(TableInf
     return SetLogTriggerStatus(true);
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::CreateTempSyncTrigger(const TrackerTable &trackerTable)
+int SQLiteSingleVerRelationalStorageExecutor::CreateTempSyncTrigger(const TrackerTable& trackerTable)
 {
     int errCode = E_OK;
     std::vector<std::string> dropSql = trackerTable.GetDropTempTriggerSql();
-    for (const auto &sql: dropSql) {
+    for (const auto& sql : dropSql) {
         errCode = SQLiteUtils::ExecuteRawSQL(dbHandle_, sql);
         if (errCode != E_OK) {
             LOGE("[RDBExecutor] execute drop sql failed %d.", errCode);
@@ -537,8 +537,8 @@ int SQLiteSingleVerRelationalStorageExecutor::CreateTempSyncTrigger(const Tracke
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetAndResetServerObserverData(const std::string &tableName,
-    ChangeProperties &changeProperties)
+int SQLiteSingleVerRelationalStorageExecutor::GetAndResetServerObserverData(
+    const std::string& tableName, ChangeProperties& changeProperties)
 {
     std::string fileName;
     if (!SQLiteRelationalUtils::GetDbFileName(dbHandle_, fileName)) {
@@ -551,7 +551,7 @@ int SQLiteSingleVerRelationalStorageExecutor::GetAndResetServerObserverData(cons
 
 int SQLiteSingleVerRelationalStorageExecutor::ClearAllTempSyncTrigger()
 {
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     static const std::string sql = "SELECT name FROM sqlite_temp_master WHERE type = 'trigger';";
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, stmt);
     if (errCode != E_OK) {
@@ -578,11 +578,11 @@ int SQLiteSingleVerRelationalStorageExecutor::ClearAllTempSyncTrigger()
     return errCode == -E_FINISHED ? (ret == E_OK ? E_OK : ret) : errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::CleanTrackerData(const std::string &tableName, int64_t cursor)
+int SQLiteSingleVerRelationalStorageExecutor::CleanTrackerData(const std::string& tableName, int64_t cursor)
 {
     std::string sql = "UPDATE " + DBConstant::RELATIONAL_PREFIX + tableName + "_log";
     sql += " SET extend_field = NULL where data_key = -1 and cursor <= ?;";
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         LOGE("get clean tracker data stmt failed %d.", errCode);
@@ -605,7 +605,7 @@ int SQLiteSingleVerRelationalStorageExecutor::CleanTrackerData(const std::string
     return errCode == E_OK ? ret : errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::CreateSharedTable(const TableSchema &tableSchema)
+int SQLiteSingleVerRelationalStorageExecutor::CreateSharedTable(const TableSchema& tableSchema)
 {
     std::map<int32_t, std::string> cloudFieldTypeMap;
     cloudFieldTypeMap[TYPE_INDEX<Nil>] = "NULL";
@@ -625,7 +625,7 @@ int SQLiteSingleVerRelationalStorageExecutor::CreateSharedTable(const TableSchem
     createTableSql += " TEXT";
     primaryKey += CloudDbConstant::CLOUD_OWNER;
     bool hasPrimaryKey = false;
-    for (const auto &field : tableSchema.fields) {
+    for (const auto& field : tableSchema.fields) {
         createTableSql += ", " + field.colName + " ";
         createTableSql += cloudFieldTypeMap[field.type];
         createTableSql += field.nullable ? "" : " NOT NULL";
@@ -645,9 +645,9 @@ int SQLiteSingleVerRelationalStorageExecutor::CreateSharedTable(const TableSchem
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::DeleteTable(const std::vector<std::string> &tableNames)
+int SQLiteSingleVerRelationalStorageExecutor::DeleteTable(const std::vector<std::string>& tableNames)
 {
-    for (const auto &tableName : tableNames) {
+    for (const auto& tableName : tableNames) {
         std::string deleteTableSql = "DROP TABLE IF EXISTS " + tableName + ";";
         int errCode = SQLiteUtils::ExecuteRawSQL(dbHandle_, deleteTableSql);
         if (errCode != E_OK) {
@@ -659,7 +659,7 @@ int SQLiteSingleVerRelationalStorageExecutor::DeleteTable(const std::vector<std:
 }
 
 int SQLiteSingleVerRelationalStorageExecutor::UpdateSharedTable(
-    const std::map<std::string, std::vector<Field>> &updateTableNames)
+    const std::map<std::string, std::vector<Field>>& updateTableNames)
 {
     int errCode = E_OK;
     std::map<int32_t, std::string> fieldTypeMap;
@@ -671,12 +671,12 @@ int SQLiteSingleVerRelationalStorageExecutor::UpdateSharedTable(
     fieldTypeMap[TYPE_INDEX<Bytes>] = "BLOB";
     fieldTypeMap[TYPE_INDEX<Asset>] = "ASSET";
     fieldTypeMap[TYPE_INDEX<Assets>] = "ASSETS";
-    for (const auto &table : updateTableNames) {
+    for (const auto& table : updateTableNames) {
         if (table.second.empty()) {
             continue;
         }
         std::string addColumnSql = "";
-        for (const auto &field : table.second) {
+        for (const auto& field : table.second) {
             addColumnSql += "ALTER TABLE " + table.first + " ADD ";
             addColumnSql += field.colName + " ";
             addColumnSql += fieldTypeMap[field.type];
@@ -692,9 +692,9 @@ int SQLiteSingleVerRelationalStorageExecutor::UpdateSharedTable(
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::AlterTableName(const std::map<std::string, std::string> &tableNames)
+int SQLiteSingleVerRelationalStorageExecutor::AlterTableName(const std::map<std::string, std::string>& tableNames)
 {
-    for (const auto &tableName : tableNames) {
+    for (const auto& tableName : tableNames) {
         std::string alterTableSql = "ALTER TABLE " + tableName.first + " RENAME TO " + tableName.second + ";";
         int errCode = SQLiteUtils::ExecuteRawSQL(dbHandle_, alterTableSql);
         if (errCode != E_OK) {
@@ -705,8 +705,8 @@ int SQLiteSingleVerRelationalStorageExecutor::AlterTableName(const std::map<std:
     return E_OK;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::AppendUpdateLogRecordWhereSqlCondition(const TableSchema &tableSchema,
-    const VBucket &vBucket, std::string &sql)
+int SQLiteSingleVerRelationalStorageExecutor::AppendUpdateLogRecordWhereSqlCondition(
+    const TableSchema& tableSchema, const VBucket& vBucket, std::string& sql)
 {
     std::string gidStr;
     int errCode = CloudStorageUtils::GetValueFromVBucket(CloudDbConstant::GID_FIELD, vBucket, gidStr);
@@ -729,13 +729,13 @@ int SQLiteSingleVerRelationalStorageExecutor::AppendUpdateLogRecordWhereSqlCondi
     return E_OK;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::DoCleanShareTableDataAndLog(const std::vector<std::string> &tableNameList)
+int SQLiteSingleVerRelationalStorageExecutor::DoCleanShareTableDataAndLog(const std::vector<std::string>& tableNameList)
 {
     int ret = E_OK;
     int errCode = E_OK;
-    for (const auto &tableName: tableNameList) {
+    for (const auto& tableName : tableNameList) {
         std::string delDataSql = "DELETE FROM '" + tableName + "';";
-        sqlite3_stmt *statement = nullptr;
+        sqlite3_stmt* statement = nullptr;
         errCode = SQLiteUtils::GetStatement(dbHandle_, delDataSql, statement);
         if (errCode != E_OK) {
             LOGE("get clean shared data stmt failed %d.", errCode);
@@ -768,12 +768,12 @@ int SQLiteSingleVerRelationalStorageExecutor::DoCleanShareTableDataAndLog(const 
     return errCode == E_OK ? ret : errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetReferenceGid(const std::string &tableName,
-    const CloudSyncBatch &syncBatch, const std::map<std::string, std::vector<TableReferenceProperty>> &tableReference,
-    std::map<int64_t, Entries> &referenceGid)
+int SQLiteSingleVerRelationalStorageExecutor::GetReferenceGid(const std::string& tableName,
+    const CloudSyncBatch& syncBatch, const std::map<std::string, std::vector<TableReferenceProperty>>& tableReference,
+    std::map<int64_t, Entries>& referenceGid)
 {
     int errCode = E_OK;
-    for (const auto &[targetTable, targetReference] : tableReference) {
+    for (const auto& [targetTable, targetReference] : tableReference) {
         errCode = GetReferenceGidInner(tableName, targetTable, syncBatch, targetReference, referenceGid);
         if (errCode != E_OK) {
             LOGE("[RDBExecutor] get reference gid inner failed %d.", errCode);
@@ -783,9 +783,9 @@ int SQLiteSingleVerRelationalStorageExecutor::GetReferenceGid(const std::string 
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetReferenceGidInner(const std::string &sourceTable,
-    const std::string &targetTable, const CloudSyncBatch &syncBatch,
-    const std::vector<TableReferenceProperty> &targetTableReference, std::map<int64_t, Entries> &referenceGid)
+int SQLiteSingleVerRelationalStorageExecutor::GetReferenceGidInner(const std::string& sourceTable,
+    const std::string& targetTable, const CloudSyncBatch& syncBatch,
+    const std::vector<TableReferenceProperty>& targetTableReference, std::map<int64_t, Entries>& referenceGid)
 {
     auto [sourceFields, targetFields] = SplitReferenceByField(targetTableReference);
     if (sourceFields.empty()) {
@@ -797,7 +797,7 @@ int SQLiteSingleVerRelationalStorageExecutor::GetReferenceGidInner(const std::st
         return -E_INTERNAL_ERROR;
     }
     std::string sql = GetReferenceGidSql(sourceTable, targetTable, sourceFields, targetFields);
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         LOGE("[RDBExecutor] get ref gid data stmt failed. %d", errCode);
@@ -809,9 +809,9 @@ int SQLiteSingleVerRelationalStorageExecutor::GetReferenceGidInner(const std::st
     return errCode == E_OK ? ret : errCode;
 }
 
-std::string SQLiteSingleVerRelationalStorageExecutor::GetReferenceGidSql(const std::string &sourceTable,
-    const std::string &targetTable, const std::vector<std::string> &sourceFields,
-    const std::vector<std::string> &targetFields)
+std::string SQLiteSingleVerRelationalStorageExecutor::GetReferenceGidSql(const std::string& sourceTable,
+    const std::string& targetTable, const std::vector<std::string>& sourceFields,
+    const std::vector<std::string>& targetFields)
 {
     // sql like this:
     // SELECT naturalbase_rdb_aux_parent_log.cloud_gid FROM naturalbase_rdb_aux_parent_log,
@@ -825,19 +825,18 @@ std::string SQLiteSingleVerRelationalStorageExecutor::GetReferenceGidSql(const s
     std::string sql;
     sql += "SELECT " + logTargetTable + ".cloud_gid" + " FROM " + logTargetTable + ", ";
     sql += "(";
-    sql += "SELECT " + targetTable + "._rowid_ AS rowid_b FROM " + targetTable
-           + ", ";
+    sql += "SELECT " + targetTable + "._rowid_ AS rowid_b FROM " + targetTable + ", ";
     sql += "(SELECT " + sourceTable + "._rowid_,";
     std::set<std::string> sourceFieldSet;
-    for (const auto &item : sourceFields) {
+    for (const auto& item : sourceFields) {
         sourceFieldSet.insert(item);
     }
-    for (const auto &sourceField : sourceFieldSet) {
+    for (const auto& sourceField : sourceFieldSet) {
         sql += sourceField + ",";
     }
     sql.pop_back();
     sql += " FROM " + sourceTable + ", " + logSourceTable;
-    sql +=" WHERE " + sourceTable + "._rowid_ = ? AND " + logSourceTable + ".timestamp = ? ";
+    sql += " WHERE " + sourceTable + "._rowid_ = ? AND " + logSourceTable + ".timestamp = ? ";
     sql += " AND " + logSourceTable + ".flag&0x08=0x00) source_a";
     sql += " WHERE ";
     for (size_t i = 0u; i < sourceFields.size(); ++i) {
@@ -852,8 +851,8 @@ std::string SQLiteSingleVerRelationalStorageExecutor::GetReferenceGidSql(const s
     return sql;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetReferenceGidByStmt(sqlite3_stmt *statement,
-    const CloudSyncBatch &syncBatch, const std::string &targetTable, std::map<int64_t, Entries> &referenceGid)
+int SQLiteSingleVerRelationalStorageExecutor::GetReferenceGidByStmt(sqlite3_stmt* statement,
+    const CloudSyncBatch& syncBatch, const std::string& targetTable, std::map<int64_t, Entries>& referenceGid)
 {
     int errCode = E_OK;
     if (syncBatch.rowid.size() != syncBatch.timestamp.size()) {
@@ -904,11 +903,11 @@ int SQLiteSingleVerRelationalStorageExecutor::GetReferenceGidByStmt(sqlite3_stmt
 }
 
 PairStringVector SQLiteSingleVerRelationalStorageExecutor::SplitReferenceByField(
-    const std::vector<TableReferenceProperty> &targetTableReference)
+    const std::vector<TableReferenceProperty>& targetTableReference)
 {
     PairStringVector sourceTargetFiled;
-    for (const auto &reference : targetTableReference) {
-        for (const auto &column : reference.columns) {
+    for (const auto& reference : targetTableReference) {
+        for (const auto& column : reference.columns) {
             sourceTargetFiled.first.push_back(column.first);
             sourceTargetFiled.second.push_back(column.second);
         }
@@ -916,8 +915,8 @@ PairStringVector SQLiteSingleVerRelationalStorageExecutor::SplitReferenceByField
     return sourceTargetFiled;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::BindStmtWithCloudGid(const CloudSyncData &cloudDataResult,
-    bool ignoreEmptyGid, sqlite3_stmt *&stmt)
+int SQLiteSingleVerRelationalStorageExecutor::BindStmtWithCloudGid(
+    const CloudSyncData& cloudDataResult, bool ignoreEmptyGid, sqlite3_stmt*& stmt)
 {
     int fillGidCount = 0;
     int errCode = E_OK;
@@ -941,8 +940,8 @@ int SQLiteSingleVerRelationalStorageExecutor::BindStmtWithCloudGid(const CloudSy
             continue;
         }
         std::string val;
-        if (CloudStorageUtils::GetValueFromVBucket<std::string>(CloudDbConstant::GID_FIELD,
-            cloudDataResult.insData.extend[i], val) != E_OK) {
+        if (CloudStorageUtils::GetValueFromVBucket<std::string>(
+                CloudDbConstant::GID_FIELD, cloudDataResult.insData.extend[i], val) != E_OK) {
             errCode = -E_INVALID_DATA;
             LOGE("[RDBExecutor] Can't get string gid from extend.");
             break;
@@ -962,7 +961,7 @@ int SQLiteSingleVerRelationalStorageExecutor::BindStmtWithCloudGid(const CloudSy
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::CleanExtendAndCursorForDeleteData(const std::string &tableName)
+int SQLiteSingleVerRelationalStorageExecutor::CleanExtendAndCursorForDeleteData(const std::string& tableName)
 {
     std::string logTable = DBConstant::RELATIONAL_PREFIX + tableName + "_log";
     std::string sql = "UPDATE " + logTable + " SET extend_field = NULL, cursor = NULL where flag&0x01=0x01;";
@@ -973,10 +972,10 @@ int SQLiteSingleVerRelationalStorageExecutor::CleanExtendAndCursorForDeleteData(
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::CheckIfExistUserTable(const std::string &tableName)
+int SQLiteSingleVerRelationalStorageExecutor::CheckIfExistUserTable(const std::string& tableName)
 {
     std::string sql = "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?";
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         LOGE("[RDBExecutor] Prepare the sql statement error: %d.", errCode);
@@ -997,35 +996,37 @@ int SQLiteSingleVerRelationalStorageExecutor::CheckIfExistUserTable(const std::s
     return E_OK;
 }
 
-std::string SQLiteSingleVerRelationalStorageExecutor::GetCloudDeleteSql(const std::string &logTable)
+std::string SQLiteSingleVerRelationalStorageExecutor::GetCloudDeleteSql(const std::string& logTable)
 {
     std::string sql;
     sql += " cloud_gid = '', version = '', ";
     if (isLogicDelete_) {
         // 1001 which is logicDelete|cloudForcePush|local|delete
         sql += "flag = flag&" + std::string(CONSISTENT_FLAG) + "|" +
-            std::to_string(static_cast<uint32_t>(LogInfoFlag::FLAG_DELETE) |
-            static_cast<uint32_t>(LogInfoFlag::FLAG_LOGIC_DELETE)) + ", cursor = (SELECT CASE WHEN (MAX(cursor) is "
-            "null) THEN 1 ELSE MAX(cursor) + 1 END FROM " + logTable + ")";
+               std::to_string(static_cast<uint32_t>(LogInfoFlag::FLAG_DELETE) |
+                              static_cast<uint32_t>(LogInfoFlag::FLAG_LOGIC_DELETE)) +
+               ", cursor = (SELECT CASE WHEN (MAX(cursor) is "
+               "null) THEN 1 ELSE MAX(cursor) + 1 END FROM " +
+               logTable + ")";
     } else {
         sql += "data_key = -1, flag = flag&" + std::string(CONSISTENT_FLAG) + "|" +
-            std::to_string(static_cast<uint32_t>(LogInfoFlag::FLAG_DELETE)) + ", sharing_resource = ''";
+               std::to_string(static_cast<uint32_t>(LogInfoFlag::FLAG_DELETE)) + ", sharing_resource = ''";
     }
     return sql;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::RemoveDataAndLog(const std::string &tableName, int64_t dataKey)
+int SQLiteSingleVerRelationalStorageExecutor::RemoveDataAndLog(const std::string& tableName, int64_t dataKey)
 {
     int errCode = E_OK;
-    std::string removeDataSql = "DELETE FROM " + tableName + " WHERE " + DBConstant::SQLITE_INNER_ROWID + " = " +
-        std::to_string(dataKey);
+    std::string removeDataSql =
+        "DELETE FROM " + tableName + " WHERE " + DBConstant::SQLITE_INNER_ROWID + " = " + std::to_string(dataKey);
     errCode = SQLiteUtils::ExecuteRawSQL(dbHandle_, removeDataSql);
     if (errCode != E_OK) {
         LOGE("[RDBExecutor] remove data failed %d", errCode);
         return errCode;
     }
-    std::string removeLogSql = "DELETE FROM " + DBCommon::GetLogTableName(tableName) + " WHERE data_key = " +
-        std::to_string(dataKey);
+    std::string removeLogSql =
+        "DELETE FROM " + DBCommon::GetLogTableName(tableName) + " WHERE data_key = " + std::to_string(dataKey);
     errCode = SQLiteUtils::ExecuteRawSQL(dbHandle_, removeLogSql);
     if (errCode != E_OK) {
         LOGE("[RDBExecutor] remove log failed %d", errCode);
@@ -1033,18 +1034,17 @@ int SQLiteSingleVerRelationalStorageExecutor::RemoveDataAndLog(const std::string
     return errCode;
 }
 
-int64_t SQLiteSingleVerRelationalStorageExecutor::GetLocalDataKey(size_t index,
-    const DownloadData &downloadData)
+int64_t SQLiteSingleVerRelationalStorageExecutor::GetLocalDataKey(size_t index, const DownloadData& downloadData)
 {
     if (index >= downloadData.existDataKey.size()) {
         LOGW("[RDBExecutor] index out of range when get local data key."); // should not happen
-        return -1; // -1 means not exist
+        return -1;                                                         // -1 means not exist
     }
     return downloadData.existDataKey[index];
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::BindStmtWithCloudGidInner(const std::string &gid, int64_t rowid,
-    sqlite3_stmt *&stmt, int &fillGidCount)
+int SQLiteSingleVerRelationalStorageExecutor::BindStmtWithCloudGidInner(
+    const std::string& gid, int64_t rowid, sqlite3_stmt*& stmt, int& fillGidCount)
 {
     int errCode = SQLiteUtils::BindTextToStatement(stmt, 1, gid); // 1 means the gid index
     if (errCode != E_OK) {
@@ -1065,15 +1065,15 @@ int SQLiteSingleVerRelationalStorageExecutor::BindStmtWithCloudGidInner(const st
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::RenewTableTrigger(DistributedTableMode mode,
-    const TableInfo &tableInfo, TableSyncType syncType)
+int SQLiteSingleVerRelationalStorageExecutor::RenewTableTrigger(
+    DistributedTableMode mode, const TableInfo& tableInfo, TableSyncType syncType)
 {
     auto tableManager = LogTableManagerFactory::GetTableManager(mode, syncType);
     return tableManager->AddRelationalLogTableTrigger(dbHandle_, tableInfo, "");
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::DoCleanAssetId(const std::string &tableName,
-    const RelationalSchemaObject &localSchema)
+int SQLiteSingleVerRelationalStorageExecutor::DoCleanAssetId(
+    const std::string& tableName, const RelationalSchemaObject& localSchema)
 {
     std::vector<int64_t> dataKeys;
     std::string logTableName = DBCommon::GetLogTableName(tableName);
@@ -1090,11 +1090,11 @@ int SQLiteSingleVerRelationalStorageExecutor::DoCleanAssetId(const std::string &
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::CleanAssetId(const std::string &tableName,
-    const std::vector<FieldInfo> &fieldInfos, const std::vector<int64_t> &dataKeys)
+int SQLiteSingleVerRelationalStorageExecutor::CleanAssetId(
+    const std::string& tableName, const std::vector<FieldInfo>& fieldInfos, const std::vector<int64_t>& dataKeys)
 {
     int errCode = E_OK;
-    for (const auto &fieldInfo : fieldInfos) {
+    for (const auto& fieldInfo : fieldInfos) {
         if (fieldInfo.IsAssetType()) {
             Assets assets;
             errCode = GetAssetOnTable(tableName, fieldInfo.GetFieldName(), dataKeys, assets);
@@ -1118,17 +1118,17 @@ int SQLiteSingleVerRelationalStorageExecutor::CleanAssetId(const std::string &ta
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::UpdateAssetIdOnUserTable(const std::string &tableName,
-    const std::string &fieldName, const std::vector<int64_t> &dataKeys, std::vector<Asset> &assets)
+int SQLiteSingleVerRelationalStorageExecutor::UpdateAssetIdOnUserTable(const std::string& tableName,
+    const std::string& fieldName, const std::vector<int64_t>& dataKeys, std::vector<Asset>& assets)
 {
     if (assets.empty()) {
         return E_OK;
     }
     int errCode = E_OK;
     int ret = E_OK;
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     size_t index = 0;
-    for (const auto &rowId : dataKeys) {
+    for (const auto& rowId : dataKeys) {
         if (rowId == -1) { // -1 means data is deleted
             continue;
         }
@@ -1136,8 +1136,8 @@ int SQLiteSingleVerRelationalStorageExecutor::UpdateAssetIdOnUserTable(const std
             index++;
             continue;
         }
-        std::string cleanAssetIdSql = "UPDATE " + tableName  + " SET " + fieldName + " = ? WHERE " +
-            std::string(DBConstant::SQLITE_INNER_ROWID) + " = " + std::to_string(rowId) + ";";
+        std::string cleanAssetIdSql = "UPDATE " + tableName + " SET " + fieldName + " = ? WHERE " +
+                                      std::string(DBConstant::SQLITE_INNER_ROWID) + " = " + std::to_string(rowId) + ";";
         errCode = SQLiteUtils::GetStatement(dbHandle_, cleanAssetIdSql, stmt);
         if (errCode != E_OK) {
             LOGE("Get statement failed, %d", errCode);
@@ -1166,15 +1166,15 @@ END:
     return errCode != E_OK ? errCode : ret;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetAssetsAndUpdateAssetsId(const std::string &tableName,
-    const std::string &fieldName, const std::vector<int64_t> &dataKeys)
+int SQLiteSingleVerRelationalStorageExecutor::GetAssetsAndUpdateAssetsId(
+    const std::string& tableName, const std::string& fieldName, const std::vector<int64_t>& dataKeys)
 {
     int errCode = E_OK;
     int ret = E_OK;
-    sqlite3_stmt *selectStmt = nullptr;
-    for (const auto &rowId : dataKeys) {
-        std::string queryAssetsSql = "SELECT " + fieldName + " FROM '" + tableName +
-            "' WHERE " + std::string(DBConstant::SQLITE_INNER_ROWID) + " = " + std::to_string(rowId) + ";";
+    sqlite3_stmt* selectStmt = nullptr;
+    for (const auto& rowId : dataKeys) {
+        std::string queryAssetsSql = "SELECT " + fieldName + " FROM '" + tableName + "' WHERE " +
+                                     std::string(DBConstant::SQLITE_INNER_ROWID) + " = " + std::to_string(rowId) + ";";
         errCode = SQLiteUtils::GetStatement(dbHandle_, queryAssetsSql, selectStmt);
         if (errCode != E_OK) {
             LOGE("Get select assets statement failed, %d.", errCode);
@@ -1190,7 +1190,7 @@ int SQLiteSingleVerRelationalStorageExecutor::GetAssetsAndUpdateAssetsId(const s
         if (assets.empty()) {
             continue;
         }
-        for (auto &asset : assets) {
+        for (auto& asset : assets) {
             asset.assetId = "";
             asset.status &= ~AssetStatus::UPLOADING;
         }
@@ -1212,12 +1212,12 @@ END:
     return errCode != E_OK ? errCode : ret;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::CleanAssetsIdOnUserTable(const std::string &tableName,
-    const std::string &fieldName, const int64_t rowId, const std::vector<uint8_t> &assetsValue)
+int SQLiteSingleVerRelationalStorageExecutor::CleanAssetsIdOnUserTable(const std::string& tableName,
+    const std::string& fieldName, const int64_t rowId, const std::vector<uint8_t>& assetsValue)
 {
-    std::string cleanAssetIdSql = "UPDATE " + tableName  + " SET " + fieldName + " = ? WHERE " +
-        std::string(DBConstant::SQLITE_INNER_ROWID) + " = " + std::to_string(rowId) + ";";
-    sqlite3_stmt *stmt = nullptr;
+    std::string cleanAssetIdSql = "UPDATE " + tableName + " SET " + fieldName + " = ? WHERE " +
+                                  std::string(DBConstant::SQLITE_INNER_ROWID) + " = " + std::to_string(rowId) + ";";
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, cleanAssetIdSql, stmt);
     if (errCode != E_OK) {
         LOGE("Get statement failed, %d", errCode);
@@ -1238,13 +1238,13 @@ int SQLiteSingleVerRelationalStorageExecutor::CleanAssetsIdOnUserTable(const std
 }
 
 std::pair<int, uint32_t> SQLiteSingleVerRelationalStorageExecutor::GetAssetsByGidOrHashKey(
-    const TableSchema &tableSchema, const std::string &gid, const Bytes &hashKey, VBucket &assets)
+    const TableSchema& tableSchema, const std::string& gid, const Bytes& hashKey, VBucket& assets)
 {
     std::pair<int, uint32_t> res = { E_OK, static_cast<uint32_t>(LockStatus::UNLOCK) };
-    auto &[errCode, status] = res;
+    auto& [errCode, status] = res;
     std::vector<Field> assetFields;
     std::string sql = "SELECT";
-    for (const auto &field: tableSchema.fields) {
+    for (const auto& field : tableSchema.fields) {
         if (field.type == TYPE_INDEX<Asset> || field.type == TYPE_INDEX<Assets>) {
             assetFields.emplace_back(field);
             sql += " b." + field.colName + ",";
@@ -1255,8 +1255,8 @@ std::pair<int, uint32_t> SQLiteSingleVerRelationalStorageExecutor::GetAssetsByGi
     }
     sql += "a.cloud_gid, a.status ";
     sql += CloudStorageUtils::GetLeftJoinLogSql(tableSchema.name) + " WHERE (a." + FLAG_NOT_LOGIC_DELETE + ") AND (" +
-        (gid.empty() ? "a.hash_key = ?);" : " a.cloud_gid = ? OR  a.hash_key = ?);");
-    sqlite3_stmt *stmt = nullptr;
+           (gid.empty() ? "a.hash_key = ?);" : " a.cloud_gid = ? OR  a.hash_key = ?);");
+    sqlite3_stmt* stmt = nullptr;
     errCode = InitGetAssetStmt(sql, gid, hashKey, stmt);
     if (errCode != E_OK) {
         return res;
@@ -1264,7 +1264,7 @@ std::pair<int, uint32_t> SQLiteSingleVerRelationalStorageExecutor::GetAssetsByGi
     errCode = SQLiteUtils::StepWithRetry(stmt);
     int index = 0;
     if (errCode == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
-        for (const auto &field: assetFields) {
+        for (const auto& field : assetFields) {
             Type cloudValue;
             errCode = SQLiteRelationalUtils::GetCloudValueByType(stmt, field.type, index++, cloudValue);
             if (errCode != E_OK) {
@@ -1291,8 +1291,8 @@ std::pair<int, uint32_t> SQLiteSingleVerRelationalStorageExecutor::GetAssetsByGi
     return res;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::InitGetAssetStmt(const std::string &sql, const std::string &gid,
-    const Bytes &hashKey, sqlite3_stmt *&stmt)
+int SQLiteSingleVerRelationalStorageExecutor::InitGetAssetStmt(
+    const std::string& sql, const std::string& gid, const Bytes& hashKey, sqlite3_stmt*& stmt)
 {
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, stmt);
     if (errCode != E_OK) {
@@ -1316,8 +1316,8 @@ int SQLiteSingleVerRelationalStorageExecutor::InitGetAssetStmt(const std::string
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::FillHandleWithOpType(const OpType opType, const CloudSyncData &data,
-    bool fillAsset, bool ignoreEmptyGid, const TableSchema &tableSchema)
+int SQLiteSingleVerRelationalStorageExecutor::FillHandleWithOpType(
+    const OpType opType, const CloudSyncData& data, bool fillAsset, bool ignoreEmptyGid, const TableSchema& tableSchema)
 {
     int errCode = E_OK;
     switch (opType) {
@@ -1368,7 +1368,7 @@ int SQLiteSingleVerRelationalStorageExecutor::FillHandleWithOpType(const OpType 
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetAssetsByRowId(sqlite3_stmt *&selectStmt, Assets &assets)
+int SQLiteSingleVerRelationalStorageExecutor::GetAssetsByRowId(sqlite3_stmt*& selectStmt, Assets& assets)
 {
     int errCode = SQLiteUtils::StepWithRetry(selectStmt);
     if (errCode == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
@@ -1391,13 +1391,13 @@ int SQLiteSingleVerRelationalStorageExecutor::GetAssetsByRowId(sqlite3_stmt *&se
     }
 }
 
-void SQLiteSingleVerRelationalStorageExecutor::SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader)
+void SQLiteSingleVerRelationalStorageExecutor::SetIAssetLoader(const std::shared_ptr<IAssetLoader>& loader)
 {
     assetLoader_ = loader;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::ExecuteFillDownloadAssetStatement(sqlite3_stmt *&stmt,
-    int beginIndex, const std::string &cloudGid)
+int SQLiteSingleVerRelationalStorageExecutor::ExecuteFillDownloadAssetStatement(
+    sqlite3_stmt*& stmt, int beginIndex, const std::string& cloudGid)
 {
     int errCode = SQLiteUtils::BindTextToStatement(stmt, beginIndex, cloudGid);
     if (errCode != E_OK) {
@@ -1418,7 +1418,7 @@ int SQLiteSingleVerRelationalStorageExecutor::ExecuteFillDownloadAssetStatement(
 }
 
 int SQLiteSingleVerRelationalStorageExecutor::CleanDownloadChangedAssets(
-    const VBucket &vBucket, const AssetOperationUtils::RecordAssetOpType &assetOpType)
+    const VBucket& vBucket, const AssetOperationUtils::RecordAssetOpType& assetOpType)
 {
     if (assetLoader_ == nullptr) {
         LOGE("assetLoader may be not set.");
@@ -1437,11 +1437,11 @@ int SQLiteSingleVerRelationalStorageExecutor::CleanDownloadChangedAssets(
     return E_OK;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetAndBindFillUploadAssetStatement(const std::string &tableName,
-    const VBucket &assets, sqlite3_stmt *&statement)
+int SQLiteSingleVerRelationalStorageExecutor::GetAndBindFillUploadAssetStatement(
+    const std::string& tableName, const VBucket& assets, sqlite3_stmt*& statement)
 {
     std::string sql = "UPDATE '" + tableName + "' SET ";
-    for (const auto &item: assets) {
+    for (const auto& item : assets) {
         sql += item.first + " = ?,";
     }
     sql.pop_back();
@@ -1451,10 +1451,8 @@ int SQLiteSingleVerRelationalStorageExecutor::GetAndBindFillUploadAssetStatement
         return errCode;
     }
     int bindIndex = 1;
-    for (const auto &item: assets) {
-        Field field = {
-            .colName = item.first, .type = static_cast<int32_t>(item.second.index())
-        };
+    for (const auto& item : assets) {
+        Field field = { .colName = item.first, .type = static_cast<int32_t>(item.second.index()) };
         errCode = bindCloudFieldFuncMap_[TYPE_INDEX<Assets>](bindIndex++, assets, field, statement);
         if (errCode != E_OK) {
             return errCode;
@@ -1463,8 +1461,8 @@ int SQLiteSingleVerRelationalStorageExecutor::GetAndBindFillUploadAssetStatement
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::OnlyUpdateAssetId(const std::string &tableName,
-    const TableSchema &tableSchema, const VBucket &vBucket, int64_t dataKey, OpType opType)
+int SQLiteSingleVerRelationalStorageExecutor::OnlyUpdateAssetId(const std::string& tableName,
+    const TableSchema& tableSchema, const VBucket& vBucket, int64_t dataKey, OpType opType)
 {
     if (opType != OpType::ONLY_UPDATE_GID && opType != OpType::NOT_HANDLE &&
         opType != OpType::SET_CLOUD_FORCE_PUSH_FLAG_ZERO) {
@@ -1481,30 +1479,30 @@ int SQLiteSingleVerRelationalStorageExecutor::OnlyUpdateAssetId(const std::strin
     return errCode;
 }
 
-void SQLiteSingleVerRelationalStorageExecutor::UpdateLocalAssetId(const VBucket &vBucket, const std::string &fieldName,
-    Asset &asset)
+void SQLiteSingleVerRelationalStorageExecutor::UpdateLocalAssetId(
+    const VBucket& vBucket, const std::string& fieldName, Asset& asset)
 {
-    for (const auto &[col, value] : vBucket) {
+    for (const auto& [col, value] : vBucket) {
         if (value.index() == TYPE_INDEX<Asset> && col == fieldName) {
             asset = std::get<Asset>(value);
         }
     }
 }
 
-void SQLiteSingleVerRelationalStorageExecutor::UpdateLocalAssetsId(const VBucket &vBucket, const std::string &fieldName,
-    Assets &assets)
+void SQLiteSingleVerRelationalStorageExecutor::UpdateLocalAssetsId(
+    const VBucket& vBucket, const std::string& fieldName, Assets& assets)
 {
-    for (const auto &[col, value] : vBucket) {
+    for (const auto& [col, value] : vBucket) {
         if (value.index() == TYPE_INDEX<Assets> && col == fieldName) {
             assets = std::get<Assets>(value);
         }
     }
 }
 
-void SQLiteSingleVerRelationalStorageExecutor::UpdateLocalAssetsIdInner(const Assets &cloudAssets, Assets &assets)
+void SQLiteSingleVerRelationalStorageExecutor::UpdateLocalAssetsIdInner(const Assets& cloudAssets, Assets& assets)
 {
-    for (const auto &cloudAsset : cloudAssets) {
-        for (auto &asset : assets) {
+    for (const auto& cloudAsset : cloudAssets) {
+        for (auto& asset : assets) {
             if (asset.name == cloudAsset.name) {
                 asset.assetId = cloudAsset.assetId;
             }
@@ -1512,8 +1510,8 @@ void SQLiteSingleVerRelationalStorageExecutor::UpdateLocalAssetsIdInner(const As
     }
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::BindAssetToBlobStatement(const Asset &asset, int index,
-    sqlite3_stmt *&stmt)
+int SQLiteSingleVerRelationalStorageExecutor::BindAssetToBlobStatement(
+    const Asset& asset, int index, sqlite3_stmt*& stmt)
 {
     std::vector<uint8_t> blobValue;
     int errCode = RuntimeContext::GetInstance()->AssetToBlob(asset, blobValue);
@@ -1528,8 +1526,8 @@ int SQLiteSingleVerRelationalStorageExecutor::BindAssetToBlobStatement(const Ass
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::BindAssetsToBlobStatement(const Assets &assets, int index,
-    sqlite3_stmt *&stmt)
+int SQLiteSingleVerRelationalStorageExecutor::BindAssetsToBlobStatement(
+    const Assets& assets, int index, sqlite3_stmt*& stmt)
 {
     std::vector<uint8_t> blobValue;
     int errCode = RuntimeContext::GetInstance()->AssetsToBlob(assets, blobValue);
@@ -1544,7 +1542,7 @@ int SQLiteSingleVerRelationalStorageExecutor::BindAssetsToBlobStatement(const As
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetAssetOnTableInner(sqlite3_stmt *&stmt, Asset &asset)
+int SQLiteSingleVerRelationalStorageExecutor::GetAssetOnTableInner(sqlite3_stmt*& stmt, Asset& asset)
 {
     int errCode = SQLiteUtils::StepWithRetry(stmt);
     if (errCode == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
@@ -1566,12 +1564,12 @@ int SQLiteSingleVerRelationalStorageExecutor::GetAssetOnTableInner(sqlite3_stmt 
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetAssetOnTable(const std::string &tableName,
-    const std::string &fieldName, const int64_t dataKey, Asset &asset)
+int SQLiteSingleVerRelationalStorageExecutor::GetAssetOnTable(
+    const std::string& tableName, const std::string& fieldName, const int64_t dataKey, Asset& asset)
 {
-    sqlite3_stmt *selectStmt = nullptr;
-    std::string queryAssetSql = "SELECT " + fieldName + " FROM '" + tableName +
-        "' WHERE " + std::string(DBConstant::SQLITE_INNER_ROWID) + " = " + std::to_string(dataKey) + ";";
+    sqlite3_stmt* selectStmt = nullptr;
+    std::string queryAssetSql = "SELECT " + fieldName + " FROM '" + tableName + "' WHERE " +
+                                std::string(DBConstant::SQLITE_INNER_ROWID) + " = " + std::to_string(dataKey) + ";";
     int errCode = SQLiteUtils::GetStatement(dbHandle_, queryAssetSql, selectStmt);
     if (errCode != E_OK) {
         LOGE("Get select asset statement failed, %d.", errCode);
@@ -1583,7 +1581,7 @@ int SQLiteSingleVerRelationalStorageExecutor::GetAssetOnTable(const std::string 
     return errCode != E_OK ? errCode : ret;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetAssetsOnTableInner(sqlite3_stmt *&stmt, Assets &assets)
+int SQLiteSingleVerRelationalStorageExecutor::GetAssetsOnTableInner(sqlite3_stmt*& stmt, Assets& assets)
 {
     int errCode = SQLiteUtils::StepWithRetry(stmt);
     if (errCode == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
@@ -1605,12 +1603,12 @@ int SQLiteSingleVerRelationalStorageExecutor::GetAssetsOnTableInner(sqlite3_stmt
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetAssetsOnTable(const std::string &tableName,
-    const std::string &fieldName, const int64_t dataKey, Assets &assets)
+int SQLiteSingleVerRelationalStorageExecutor::GetAssetsOnTable(
+    const std::string& tableName, const std::string& fieldName, const int64_t dataKey, Assets& assets)
 {
-    sqlite3_stmt *selectStmt = nullptr;
-    std::string queryAssetsSql = "SELECT " + fieldName + " FROM '" + tableName +
-        "' WHERE " + std::string(DBConstant::SQLITE_INNER_ROWID) + " = " + std::to_string(dataKey) + ";";
+    sqlite3_stmt* selectStmt = nullptr;
+    std::string queryAssetsSql = "SELECT " + fieldName + " FROM '" + tableName + "' WHERE " +
+                                 std::string(DBConstant::SQLITE_INNER_ROWID) + " = " + std::to_string(dataKey) + ";";
     int errCode = SQLiteUtils::GetStatement(dbHandle_, queryAssetsSql, selectStmt);
     if (errCode != E_OK) {
         LOGE("Get select assets statement failed, %d.", errCode);
@@ -1622,12 +1620,12 @@ int SQLiteSingleVerRelationalStorageExecutor::GetAssetsOnTable(const std::string
     return errCode != E_OK ? errCode : ret;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::BindAssetFiledToBlobStatement(const TableSchema &tableSchema,
-    const std::vector<Asset> &assetOfOneRecord, const std::vector<Assets> &assetsOfOneRecord, sqlite3_stmt *&stmt)
+int SQLiteSingleVerRelationalStorageExecutor::BindAssetFiledToBlobStatement(const TableSchema& tableSchema,
+    const std::vector<Asset>& assetOfOneRecord, const std::vector<Assets>& assetsOfOneRecord, sqlite3_stmt*& stmt)
 {
     int assetIndex = 0;
     int assetsIndex = 0;
-    for (const auto &field : tableSchema.fields) {
+    for (const auto& field : tableSchema.fields) {
         if (field.type == TYPE_INDEX<Asset>) {
             if (assetOfOneRecord[assetIndex].name.empty()) {
                 continue;
@@ -1653,12 +1651,12 @@ int SQLiteSingleVerRelationalStorageExecutor::BindAssetFiledToBlobStatement(cons
     return E_OK;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::UpdateAssetsIdForOneRecord(const TableSchema &tableSchema,
-    const std::string &sql, const std::vector<Asset> &assetOfOneRecord, const std::vector<Assets> &assetsOfOneRecord)
+int SQLiteSingleVerRelationalStorageExecutor::UpdateAssetsIdForOneRecord(const TableSchema& tableSchema,
+    const std::string& sql, const std::vector<Asset>& assetOfOneRecord, const std::vector<Assets>& assetsOfOneRecord)
 {
     int errCode = E_OK;
     int ret = E_OK;
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     errCode = SQLiteUtils::GetStatement(dbHandle_, sql, stmt);
     if (errCode != E_OK) {
         LOGE("Get update asset statement failed, %d.", errCode);
@@ -1680,14 +1678,14 @@ int SQLiteSingleVerRelationalStorageExecutor::UpdateAssetsIdForOneRecord(const T
     return errCode != E_OK ? errCode : ret;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::UpdateAssetId(const TableSchema &tableSchema, int64_t dataKey,
-    const VBucket &vBucket)
+int SQLiteSingleVerRelationalStorageExecutor::UpdateAssetId(
+    const TableSchema& tableSchema, int64_t dataKey, const VBucket& vBucket)
 {
     int errCode = E_OK;
     std::vector<Asset> assetOfOneRecord;
     std::vector<Assets> assetsOfOneRecord;
-    std::string updateAssetIdSql = "UPDATE " + tableSchema.name  + " SET";
-    for (const auto &field : tableSchema.fields) {
+    std::string updateAssetIdSql = "UPDATE " + tableSchema.name + " SET";
+    for (const auto& field : tableSchema.fields) {
         if (field.type == TYPE_INDEX<Asset>) {
             Asset asset;
             UpdateLocalAssetId(vBucket, field.colName, asset);
@@ -1705,7 +1703,7 @@ int SQLiteSingleVerRelationalStorageExecutor::UpdateAssetId(const TableSchema &t
             }
         }
     }
-    if (updateAssetIdSql == "UPDATE " + tableSchema.name  + " SET") {
+    if (updateAssetIdSql == "UPDATE " + tableSchema.name + " SET") {
         return E_OK;
     }
     updateAssetIdSql.pop_back();
@@ -1731,7 +1729,7 @@ int64_t SQLiteSingleVerRelationalStorageExecutor::GetDataFlag()
 {
     if (putDataMode_ != PutDataMode::USER) {
         return static_cast<int64_t>(LogInfoFlag::FLAG_CLOUD) |
-            static_cast<int64_t>(LogInfoFlag::FLAG_DEVICE_CLOUD_CONSISTENCY);
+               static_cast<int64_t>(LogInfoFlag::FLAG_DEVICE_CLOUD_CONSISTENCY);
     }
     uint32_t flag = static_cast<uint32_t>(LogInfoFlag::FLAG_LOCAL);
     if (markFlagOption_ == MarkFlagOption::SET_WAIT_COMPENSATED_SYNC) {
@@ -1757,24 +1755,24 @@ std::string SQLiteSingleVerRelationalStorageExecutor::GetDev()
     return putDataMode_ == PutDataMode::SYNC ? "cloud" : "";
 }
 
-std::vector<Field> SQLiteSingleVerRelationalStorageExecutor::GetUpdateField(const VBucket &vBucket,
-    const TableSchema &tableSchema)
+std::vector<Field> SQLiteSingleVerRelationalStorageExecutor::GetUpdateField(
+    const VBucket& vBucket, const TableSchema& tableSchema)
 {
     std::set<std::string> useFields;
     std::vector<Field> fields;
     if (putDataMode_ == PutDataMode::SYNC) {
-        for (const auto &field : tableSchema.fields) {
+        for (const auto& field : tableSchema.fields) {
             useFields.insert(field.colName);
         }
         fields = tableSchema.fields;
     } else {
-        for (const auto &field : vBucket) {
+        for (const auto& field : vBucket) {
             if (field.first.empty() || field.first[0] == '#') {
                 continue;
             }
             useFields.insert(field.first);
         }
-        for (const auto &field : tableSchema.fields) {
+        for (const auto& field : tableSchema.fields) {
             if (useFields.find(field.colName) == useFields.end()) {
                 continue;
             }
@@ -1784,8 +1782,8 @@ std::vector<Field> SQLiteSingleVerRelationalStorageExecutor::GetUpdateField(cons
     return fields;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::UpdateRecordFlag(const std::string &tableName, const std::string &sql,
-    const LogInfo &logInfo)
+int SQLiteSingleVerRelationalStorageExecutor::UpdateRecordFlag(
+    const std::string& tableName, const std::string& sql, const LogInfo& logInfo)
 {
     bool useHashKey = false;
     if (logInfo.cloudGid.empty() && logInfo.dataKey == DBConstant::DEFAULT_ROW_ID) {
@@ -1795,7 +1793,7 @@ int SQLiteSingleVerRelationalStorageExecutor::UpdateRecordFlag(const std::string
         }
         useHashKey = true;
     }
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, stmt);
     if (errCode != E_OK) {
         LOGE("[Storage Executor] Get stmt failed when update record flag, %d", errCode);
@@ -1832,12 +1830,12 @@ int SQLiteSingleVerRelationalStorageExecutor::UpdateRecordFlag(const std::string
     return errCode == E_OK ? ret : errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetWaitCompensatedSyncDataPk(const TableSchema &table,
-    std::vector<VBucket> &data)
+int SQLiteSingleVerRelationalStorageExecutor::GetWaitCompensatedSyncDataPk(
+    const TableSchema& table, std::vector<VBucket>& data)
 {
     std::string sql = "SELECT ";
     std::vector<Field> pkFields;
-    for (const auto &field : table.fields) {
+    for (const auto& field : table.fields) {
         if (!field.primary) {
             continue;
         }
@@ -1850,7 +1848,7 @@ int SQLiteSingleVerRelationalStorageExecutor::GetWaitCompensatedSyncDataPk(const
     }
     sql.pop_back();
     sql += CloudStorageUtils::GetLeftJoinLogSql(table.name) + " WHERE " + FLAG_IS_WAIT_COMPENSATED_SYNC;
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, stmt);
     if (errCode != E_OK) {
         LOGE("[RDBExecutor] Get stmt failed when get wait compensated sync pk! errCode = %d..", errCode);
@@ -1879,11 +1877,11 @@ int SQLiteSingleVerRelationalStorageExecutor::GetWaitCompensatedSyncDataPk(const
     return errCode == E_OK ? ret : errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::GetRecordFromStmt(sqlite3_stmt *stmt, const std::vector<Field> &fields,
-    int startIndex, VBucket &record)
+int SQLiteSingleVerRelationalStorageExecutor::GetRecordFromStmt(
+    sqlite3_stmt* stmt, const std::vector<Field>& fields, int startIndex, VBucket& record)
 {
     int errCode = E_OK;
-    for (const auto &field : fields) {
+    for (const auto& field : fields) {
         Type cloudValue;
         errCode = SQLiteRelationalUtils::GetCloudValueByType(stmt, field.type, startIndex, cloudValue);
         if (errCode != E_OK) {
@@ -1898,8 +1896,8 @@ int SQLiteSingleVerRelationalStorageExecutor::GetRecordFromStmt(sqlite3_stmt *st
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::BindShareValueToInsertLogStatement(const VBucket &vBucket,
-    const TableSchema &tableSchema, sqlite3_stmt *insertLogStmt)
+int SQLiteSingleVerRelationalStorageExecutor::BindShareValueToInsertLogStatement(
+    const VBucket& vBucket, const TableSchema& tableSchema, sqlite3_stmt* insertLogStmt)
 {
     int errCode = E_OK;
     std::string version;
@@ -1918,8 +1916,8 @@ int SQLiteSingleVerRelationalStorageExecutor::BindShareValueToInsertLogStatement
 
     std::string shareUri;
     if (putDataMode_ == PutDataMode::SYNC) {
-        errCode = CloudStorageUtils::GetValueFromVBucket<std::string>(CloudDbConstant::SHARING_RESOURCE_FIELD,
-            vBucket, shareUri);
+        errCode = CloudStorageUtils::GetValueFromVBucket<std::string>(
+            CloudDbConstant::SHARING_RESOURCE_FIELD, vBucket, shareUri);
         if (errCode != E_OK && errCode != -E_NOT_FOUND) {
             LOGE("get shareUri for insert log statement failed, %d", errCode);
             return -E_CLOUD_ERROR;
@@ -1933,16 +1931,16 @@ int SQLiteSingleVerRelationalStorageExecutor::BindShareValueToInsertLogStatement
     return errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::MarkFlagAsConsistent(const std::string &tableName,
-    const DownloadData &downloadData, const std::set<std::string> &gidFilters)
+int SQLiteSingleVerRelationalStorageExecutor::MarkFlagAsConsistent(
+    const std::string& tableName, const DownloadData& downloadData, const std::set<std::string>& gidFilters)
 {
     if (downloadData.data.size() != downloadData.opType.size()) {
         LOGE("The num of data:%zu an opType:%zu is not equal.", downloadData.data.size(), downloadData.opType.size());
         return -E_CLOUD_ERROR;
     }
-    std::string sql = "UPDATE " + DBCommon::GetLogTableName(tableName) +
-        " SET flag=flag&(~0x20), " + CloudDbConstant::UNLOCKING_TO_UNLOCK + " WHERE cloud_gid=? and timestamp=?;";
-    sqlite3_stmt *stmt = nullptr;
+    std::string sql = "UPDATE " + DBCommon::GetLogTableName(tableName) + " SET flag=flag&(~0x20), " +
+                      CloudDbConstant::UNLOCKING_TO_UNLOCK + " WHERE cloud_gid=? and timestamp=?;";
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, stmt);
     if (errCode != E_OK) {
         LOGE("Get mark flag as consistent stmt failed, %d.", errCode);
@@ -1950,7 +1948,7 @@ int SQLiteSingleVerRelationalStorageExecutor::MarkFlagAsConsistent(const std::st
     }
     int ret = E_OK;
     int index = 0;
-    for (const auto &data: downloadData.data) {
+    for (const auto& data : downloadData.data) {
         SQLiteUtils::ResetStatement(stmt, false, ret);
         OpType opType = downloadData.opType[index++];
         if (opType == OpType::NOT_HANDLE || opType == OpType::LOCKED_NOT_HANDLE) {
@@ -1965,8 +1963,8 @@ int SQLiteSingleVerRelationalStorageExecutor::MarkFlagAsConsistent(const std::st
     return errCode == E_OK ? ret : errCode;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::FillCloudVersionForUpload(const std::string &tableName,
-    const CloudSyncBatch &batchData)
+int SQLiteSingleVerRelationalStorageExecutor::FillCloudVersionForUpload(
+    const std::string& tableName, const CloudSyncBatch& batchData)
 {
     if (batchData.extend.empty()) {
         return E_OK;
@@ -1975,9 +1973,8 @@ int SQLiteSingleVerRelationalStorageExecutor::FillCloudVersionForUpload(const st
         LOGE("invalid sync data for filling version.");
         return -E_INVALID_ARGS;
     }
-    std::string sql = "UPDATE '" + DBCommon::GetLogTableName(tableName) +
-        "' SET version = ? WHERE hash_key = ? ";
-    sqlite3_stmt *stmt = nullptr;
+    std::string sql = "UPDATE '" + DBCommon::GetLogTableName(tableName) + "' SET version = ? WHERE hash_key = ? ";
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, stmt);
     if (errCode != E_OK) {
         return errCode;
@@ -1995,12 +1992,12 @@ int SQLiteSingleVerRelationalStorageExecutor::FillCloudVersionForUpload(const st
     return ret;
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::QueryCount(const std::string &tableName, int64_t &count)
+int SQLiteSingleVerRelationalStorageExecutor::QueryCount(const std::string& tableName, int64_t& count)
 {
     return SQLiteRelationalUtils::QueryCount(dbHandle_, tableName, count);
 }
 
-int SQLiteSingleVerRelationalStorageExecutor::CheckInventoryData(const std::string &tableName)
+int SQLiteSingleVerRelationalStorageExecutor::CheckInventoryData(const std::string& tableName)
 {
     int64_t dataCount = 0;
     int errCode = SQLiteRelationalUtils::QueryCount(dbHandle_, tableName, dataCount);

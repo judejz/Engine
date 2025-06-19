@@ -36,10 +36,10 @@ struct ManualResetEvent {
         close(underlying_);
     }
 
-    ManualResetEvent(const ManualResetEvent &) = delete;
-    ManualResetEvent(ManualResetEvent &&other) = default;
+    ManualResetEvent(const ManualResetEvent&) = delete;
+    ManualResetEvent(ManualResetEvent&& other) = default;
 
-    void RegisterForPolling(Epoller &poller) const
+    void RegisterForPolling(Epoller& poller) const
     {
         poller.RegisterMe(underlying_);
     }

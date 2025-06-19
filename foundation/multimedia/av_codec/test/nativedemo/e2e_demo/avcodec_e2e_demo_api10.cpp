@@ -40,15 +40,15 @@ constexpr double DEFAULT_FRAME_RATE = 25.0;
 typedef struct FrameInfo {
     uint32_t index;
     int32_t pts;
-}FrameInfo;
+} FrameInfo;
 static list<FrameInfo> frameList;
 
-static bool FrameCompare(const FrameInfo &f1, const FrameInfo &f2)
+static bool FrameCompare(const FrameInfo& f1, const FrameInfo& f2)
 {
     return f1.pts < f2.pts;
 }
 
-static int64_t GetFileSize(const char *fileName)
+static int64_t GetFileSize(const char* fileName)
 {
     int64_t fileSize = 0;
     if (fileName != nullptr) {
@@ -60,31 +60,31 @@ static int64_t GetFileSize(const char *fileName)
     return fileSize;
 }
 
-static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)codec;
     (void)userData;
-    cout<<"error :"<<errorCode<<endl;
+    cout << "error :" << errorCode << endl;
 }
 
-static void OnDecStreamChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnDecStreamChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)codec;
     (void)format;
     (void)userData;
 }
 
-static void OnDecInputDataAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+static void OnDecInputDataAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
-    AVCodecE2EDemoAPI10 *demo = static_cast<AVCodecE2EDemoAPI10*>(userData);
+    AVCodecE2EDemoAPI10* demo = static_cast<AVCodecE2EDemoAPI10*>(userData);
     OH_AVCodecBufferAttr info;
     OH_AVDemuxer_ReadSample(demo->demuxer, demo->videoTrackID, data, &info);
     OH_VideoDecoder_PushInputData(codec, index, info);
 }
 
-static void sortFrame(OH_AVCodec *codec, uint32_t index, int32_t pts, uint32_t duration)
+static void sortFrame(OH_AVCodec* codec, uint32_t index, int32_t pts, uint32_t duration)
 {
-    FrameInfo info = {index, pts};
+    FrameInfo info = { index, pts };
     frameList.emplace_back(info);
     if (frameList.size() > 1) {
         frameList.sort(FrameCompare);
@@ -98,10 +98,10 @@ static void sortFrame(OH_AVCodec *codec, uint32_t index, int32_t pts, uint32_t d
     }
 }
 
-static void OnDecOutputDataAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
-                                     OH_AVCodecBufferAttr *attr, void *userData)
+static void OnDecOutputDataAvailable(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
-    AVCodecE2EDemoAPI10 *demo = static_cast<AVCodecE2EDemoAPI10*>(userData);
+    AVCodecE2EDemoAPI10* demo = static_cast<AVCodecE2EDemoAPI10*>(userData);
     if (attr->flags & AVCODEC_BUFFER_FLAGS_EOS) {
         frameList.sort(FrameCompare);
         while (frameList.size() > 0) {
@@ -115,12 +115,12 @@ static void OnDecOutputDataAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMem
     sortFrame(codec, index, attr->pts, demo->frameDuration);
 }
 
-static void OnEncStreamChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnEncStreamChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
-    cout<<"format changed"<<endl;
+    cout << "format changed" << endl;
 }
 
-static void OnEncInputDataAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+static void OnEncInputDataAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
     (void)codec;
     (void)index;
@@ -128,10 +128,10 @@ static void OnEncInputDataAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemo
     (void)userData;
 }
 
-static void OnEncOutputDataAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
-                                     OH_AVCodecBufferAttr *attr, void *userData)
+static void OnEncOutputDataAvailable(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
-    AVCodecE2EDemoAPI10 *demo = static_cast<AVCodecE2EDemoAPI10*>(userData);
+    AVCodecE2EDemoAPI10* demo = static_cast<AVCodecE2EDemoAPI10*>(userData);
     if (attr->flags & AVCODEC_BUFFER_FLAGS_EOS) {
         demo->isFinish.store(true);
         demo->waitCond.notify_all();
@@ -141,7 +141,7 @@ static void OnEncOutputDataAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMem
     OH_VideoDecoder_FreeOutputData(codec, index);
 }
 
-AVCodecE2EDemoAPI10::AVCodecE2EDemoAPI10(const char *file)
+AVCodecE2EDemoAPI10::AVCodecE2EDemoAPI10(const char* file)
 {
     fd = open(file, O_RDONLY);
     outFd = open("./output.mp4", O_CREAT | O_RDWR | O_TRUNC, S_IRUSR | S_IWUSR);
@@ -160,11 +160,11 @@ AVCodecE2EDemoAPI10::AVCodecE2EDemoAPI10(const char *file)
     if (!enc || !dec) {
         cout << "create codec failed" << endl;
     }
-    OH_AVFormat *sourceFormat = OH_AVSource_GetSourceFormat(inSource);
+    OH_AVFormat* sourceFormat = OH_AVSource_GetSourceFormat(inSource);
     OH_AVFormat_GetIntValue(sourceFormat, OH_MD_KEY_TRACK_COUNT, &trackCount);
     for (int32_t index = 0; index < trackCount; index++) {
         OH_AVDemuxer_SelectTrackByID(demuxer, index);
-        OH_AVFormat *trackFormat = OH_AVSource_GetTrackFormat(inSource, index);
+        OH_AVFormat* trackFormat = OH_AVSource_GetTrackFormat(inSource, index);
         int32_t muxTrack = 0;
         OH_AVMuxer_AddTrack(muxer, &muxTrack, trackFormat);
         int32_t trackType = 0;
@@ -227,7 +227,7 @@ void AVCodecE2EDemoAPI10::Configure()
     decCallback.onNeedInputData = OnDecInputDataAvailable;
     decCallback.onNeedOutputData = OnDecOutputDataAvailable;
     OH_VideoDecoder_SetCallback(dec, decCallback, this);
-    OHNativeWindow *window = nullptr;
+    OHNativeWindow* window = nullptr;
     OH_VideoEncoder_GetSurface(enc, &window);
     OH_VideoDecoder_SetSurface(dec, window);
     isFinish.store(false);
@@ -235,7 +235,7 @@ void AVCodecE2EDemoAPI10::Configure()
 
 void AVCodecE2EDemoAPI10::WriteAudioTrack()
 {
-    OH_AVMemory *buffer = nullptr;
+    OH_AVMemory* buffer = nullptr;
     buffer = OH_AVMemory_Create(AUDIO_BUFFER_SIZE);
     while (true) {
         if (isFinish.load()) {
@@ -267,9 +267,7 @@ void AVCodecE2EDemoAPI10::WaitForEOS()
 {
     std::mutex waitMtx;
     unique_lock<mutex> lock(waitMtx);
-    waitCond.wait(lock, [this]() {
-        return isFinish.load();
-    });
+    waitCond.wait(lock, [this]() { return isFinish.load(); });
     if (audioThread) {
         audioThread->join();
     }

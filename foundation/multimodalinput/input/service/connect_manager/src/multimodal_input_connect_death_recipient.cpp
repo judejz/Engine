@@ -20,10 +20,11 @@
 namespace OHOS {
 namespace MMI {
 MultimodalInputConnectDeathRecipient::MultimodalInputConnectDeathRecipient(
-    const std::function<void(const wptr<IRemoteObject> &object)> &deathCallback)
-    : deathCallback_(deathCallback) {}
+    const std::function<void(const wptr<IRemoteObject>& object)>& deathCallback)
+    : deathCallback_(deathCallback)
+{}
 
-void MultimodalInputConnectDeathRecipient::OnRemoteDied(const OHOS::wptr<OHOS::IRemoteObject> &object)
+void MultimodalInputConnectDeathRecipient::OnRemoteDied(const OHOS::wptr<OHOS::IRemoteObject>& object)
 {
     if (deathCallback_ != nullptr) {
         deathCallback_(object);

@@ -116,8 +116,7 @@ public:
 
     bool GetLtpoEnabled() const
     {
-        return ltpoEnabled_ && (customFrameRateMode_ == HGM_REFRESHRATE_MODE_AUTO) &&
-            (maxTE_ == VSYNC_MAX_REFRESHRATE);
+        return ltpoEnabled_ && (customFrameRateMode_ == HGM_REFRESHRATE_MODE_AUTO) && (maxTE_ == VSYNC_MAX_REFRESHRATE);
     }
 
     bool IsVBlankIdleCorrectEnabled() const
@@ -192,7 +191,10 @@ public:
     std::vector<int32_t> GetScreenComponentRefreshRates(ScreenId id);
     std::unique_ptr<std::unordered_map<ScreenId, int32_t>> GetModesToApply();
     void SetActiveScreenId(ScreenId id);
-    std::shared_ptr<HgmFrameRateManager> GetFrameRateMgr() { return hgmFrameRateMgr_; };
+    std::shared_ptr<HgmFrameRateManager> GetFrameRateMgr()
+    {
+        return hgmFrameRateMgr_;
+    };
 
     // for LTPO
     void SetLtpoConfig();
@@ -219,6 +221,7 @@ public:
     {
         return enableDynamicMode_;
     }
+
 private:
     HgmCore();
     ~HgmCore() = default;
@@ -233,7 +236,7 @@ private:
     int32_t SetCustomRateMode(int32_t mode);
 
     bool isEnabled_ = true;
-    std::atomic<bool> isInit_{false};
+    std::atomic<bool> isInit_ { false };
     static constexpr char configFileProduct[] = "/sys_prod/etc/graphic/hgm_policy_config.xml";
     std::unique_ptr<XMLParser> mParser_ = nullptr;
     std::shared_ptr<PolicyConfigData> mPolicyConfigData_ = nullptr;
@@ -253,7 +256,7 @@ private:
 
     // for LTPO
     uint32_t pendingScreenRefreshRate_ = 0;
-    std::atomic<uint32_t> screenRefreshRateImme_{ 0 };
+    std::atomic<uint32_t> screenRefreshRateImme_ { 0 };
     uint64_t pendingConstraintRelativeTime_ = 0;
     uint64_t timestamp_ = 0;
     bool ltpoEnabled_ = false;

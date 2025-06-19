@@ -38,23 +38,14 @@ ResolutionInfo resolutionInfos[] = {
     { ABS_MT_TOOL_Y, FINGER_ABS_RANGE },
 };
 
-AbsInfo absInfos[] = {
-    { ABS_X, 0, ABS_MAX_X, 0, 0 },
-    { ABS_Y, 0, ABS_MAX_Y, 0, 0 },
-    { ABS_MT_SLOT, 0, ABS_MAX_MT_SLOT, 0, 0 },
-    { ABS_MT_TOUCH_MAJOR, 0, ABS_MAX_MT_TOUCH_MAJOR, 0, 0 },
-    { ABS_MT_TOUCH_MINOR, 0, ABS_MAX_MT_TOUCH_MINOR, 0, 0 },
-    { ABS_MT_ORIENTATION, 0, ABS_MAX_MT_ORIENTATION, 0, 0 },
-    { ABS_MT_POSITION_X, 0, ABS_MAX_X, 0, 0 },
-    { ABS_MT_POSITION_Y, 0, ABS_MAX_Y, 0, 0 },
-    { ABS_MT_TRACKING_ID, 0, ABS_MAX_MT_TRACKING_ID, 0, 0 },
-    { ABS_MT_PRESSURE, 0, ABS_MAX_MT_PRESSURE, 0, 0 },
-    { ABS_MT_TOOL_TYPE, 0, ABS_TOOL_TYPE_MAX, 0, 0 },
-    { ABS_MT_TOOL_X, 0, ABS_MAX_X, 0, 0 },
-    { ABS_MT_TOOL_Y, 0, ABS_MAX_Y, 0, 0 },
-    { ABS_MT_WIDTH_MAJOR, 0, ABS_MAX_X, 0, 0 },
-    { ABS_MT_WIDTH_MINOR, 0, ABS_MAX_Y, 0, 0 }
-};
+AbsInfo absInfos[] = { { ABS_X, 0, ABS_MAX_X, 0, 0 }, { ABS_Y, 0, ABS_MAX_Y, 0, 0 },
+    { ABS_MT_SLOT, 0, ABS_MAX_MT_SLOT, 0, 0 }, { ABS_MT_TOUCH_MAJOR, 0, ABS_MAX_MT_TOUCH_MAJOR, 0, 0 },
+    { ABS_MT_TOUCH_MINOR, 0, ABS_MAX_MT_TOUCH_MINOR, 0, 0 }, { ABS_MT_ORIENTATION, 0, ABS_MAX_MT_ORIENTATION, 0, 0 },
+    { ABS_MT_POSITION_X, 0, ABS_MAX_X, 0, 0 }, { ABS_MT_POSITION_Y, 0, ABS_MAX_Y, 0, 0 },
+    { ABS_MT_TRACKING_ID, 0, ABS_MAX_MT_TRACKING_ID, 0, 0 }, { ABS_MT_PRESSURE, 0, ABS_MAX_MT_PRESSURE, 0, 0 },
+    { ABS_MT_TOOL_TYPE, 0, ABS_TOOL_TYPE_MAX, 0, 0 }, { ABS_MT_TOOL_X, 0, ABS_MAX_X, 0, 0 },
+    { ABS_MT_TOOL_Y, 0, ABS_MAX_Y, 0, 0 }, { ABS_MT_WIDTH_MAJOR, 0, ABS_MAX_X, 0, 0 },
+    { ABS_MT_WIDTH_MINOR, 0, ABS_MAX_Y, 0, 0 } };
 } // namespace
 
 VirtualFinger::VirtualFinger() : VirtualDevice("Virtual Finger", BUS_USB, 0x56a, 0x392)
@@ -62,22 +53,18 @@ VirtualFinger::VirtualFinger() : VirtualDevice("Virtual Finger", BUS_USB, 0x56a,
     eventTypes_ = { EV_KEY, EV_ABS, EV_SW };
     properties_ = { INPUT_PROP_POINTER };
     switches_ = { SW_MUTE_DEVICE };
-    keys_ = {
-        BTN_TOOL_FINGER, BTN_TOOL_QUINTTAP, BTN_TOUCH, BTN_TOOL_DOUBLETAP, BTN_TOOL_TRIPLETAP,
-        BTN_TOOL_QUADTAP, BTN_TOOL_RUBBER, BTN_TOOL_BRUSH, BTN_TOOL_PENCIL, BTN_TOOL_AIRBRUSH,
-        BTN_TOOL_FINGER, BTN_TOOL_MOUSE, BTN_TOOL_LENS
-    };
-    abs_ = {
-        ABS_X, ABS_Y, ABS_MT_SLOT, ABS_MT_TOUCH_MAJOR, ABS_MT_TOUCH_MINOR, ABS_MT_ORIENTATION,
-        ABS_MT_POSITION_X, ABS_MT_POSITION_Y, ABS_MT_TRACKING_ID, ABS_MT_PRESSURE, ABS_MT_TOOL_TYPE,
-        ABS_MT_TOOL_X, ABS_MT_TOOL_Y, ABS_MT_WIDTH_MAJOR, ABS_MT_WIDTH_MINOR
-    };
+    keys_ = { BTN_TOOL_FINGER, BTN_TOOL_QUINTTAP, BTN_TOUCH, BTN_TOOL_DOUBLETAP, BTN_TOOL_TRIPLETAP, BTN_TOOL_QUADTAP,
+        BTN_TOOL_RUBBER, BTN_TOOL_BRUSH, BTN_TOOL_PENCIL, BTN_TOOL_AIRBRUSH, BTN_TOOL_FINGER, BTN_TOOL_MOUSE,
+        BTN_TOOL_LENS };
+    abs_ = { ABS_X, ABS_Y, ABS_MT_SLOT, ABS_MT_TOUCH_MAJOR, ABS_MT_TOUCH_MINOR, ABS_MT_ORIENTATION, ABS_MT_POSITION_X,
+        ABS_MT_POSITION_Y, ABS_MT_TRACKING_ID, ABS_MT_PRESSURE, ABS_MT_TOOL_TYPE, ABS_MT_TOOL_X, ABS_MT_TOOL_Y,
+        ABS_MT_WIDTH_MAJOR, ABS_MT_WIDTH_MINOR };
 
-    for (const auto &item : absInfos) {
+    for (const auto& item : absInfos) {
         SetAbsValue(item);
     }
 
-    for (const auto &item : resolutionInfos) {
+    for (const auto& item : resolutionInfos) {
         SetResolution(item);
     }
 }

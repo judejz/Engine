@@ -29,7 +29,7 @@ void SleepInJob(unsigned ms)
 void WaitForFinish(JobHandle handle)
 {
     if (handle) {
-        ffrt::wait({handle});
+        ffrt::wait({ handle });
         handle = nullptr;
     }
 }
@@ -37,9 +37,8 @@ void WaitForFinish(JobHandle handle)
 void SubmitJobOnce(std::function<void()> job)
 {
     JobHandle handle = ffrt::submit_h(job);
-    ffrt::wait({handle});
+    ffrt::wait({ handle });
 }
-
 
 JobHandle SubmitJobOnceAsync(std::function<void()> job)
 {

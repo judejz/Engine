@@ -19,7 +19,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkPostTaskToMainThread(void(*callback)());
+CJ_EXPORT void FfiOHOSAceFrameworkPostTaskToMainThread(void (*callback)());
 CJ_EXPORT bool FfiOHOSAceFrameworkHasContainer();
 }
 

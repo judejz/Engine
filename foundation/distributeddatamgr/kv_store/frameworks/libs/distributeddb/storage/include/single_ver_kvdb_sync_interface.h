@@ -32,6 +32,6 @@ public:
 
     virtual SchemaObject GetSchemaInfo() const = 0;
 };
-}
+} // namespace DistributedDB
 
 #endif // SINGLE_VER_KVDB_SYNC_INTERFACE_H

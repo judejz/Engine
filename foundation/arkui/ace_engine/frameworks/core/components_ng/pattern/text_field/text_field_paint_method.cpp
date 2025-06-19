@@ -78,9 +78,8 @@ void TextFieldPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
     CHECK_NULL_VOID(pipeline);
     auto theme = pipeline->GetTheme<TextFieldTheme>();
     CHECK_NULL_VOID(theme);
-    auto text =
-        TextFieldPattern::CreateDisplayText(textValue, textFieldPattern->GetNakedCharPosition(),
-            needObscureText, theme->IsShowPasswordDirectly());
+    auto text = TextFieldPattern::CreateDisplayText(
+        textValue, textFieldPattern->GetNakedCharPosition(), needObscureText, theme->IsShowPasswordDirectly());
     auto displayText = StringUtils::Str16ToStr8(text);
     textFieldContentModifier_->SetTextValue(displayText);
     textFieldContentModifier_->SetPlaceholderValue(textFieldPattern->GetPlaceHolder());
@@ -113,8 +112,7 @@ void TextFieldPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
     CHECK_NULL_VOID(layoutProperty);
     textFieldContentModifier_->SetTextObscured(textFieldPattern->GetTextObscured());
     textFieldContentModifier_->SetShowErrorState(
-        layoutProperty->GetShowErrorTextValue(false) &&
-        !textFieldPattern->IsNormalInlineState());
+        layoutProperty->GetShowErrorTextValue(false) && !textFieldPattern->IsNormalInlineState());
     textFieldContentModifier_->SetErrorTextValue(layoutProperty->GetErrorTextValue(""));
     textFieldContentModifier_->SetShowUnderlineState(layoutProperty->GetShowUnderlineValue(false));
     PropertyChangeFlag flag = 0;

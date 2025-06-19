@@ -28,10 +28,7 @@ namespace DistributedDB {
 DEFINE_OBJECT_TAG_FACILITIES(GenericKvDB);
 
 GenericKvDB::GenericKvDB()
-    : performance_(nullptr),
-      eventNotifyCounter_(0),
-      connectionCount_(0),
-      notificationChain_(nullptr),
+    : performance_(nullptr), eventNotifyCounter_(0), connectionCount_(0), notificationChain_(nullptr),
       operatePerm_(OperatePerm::NORMAL_PERM)
 {}
 
@@ -47,24 +44,24 @@ GenericKvDB::~GenericKvDB()
     }
 }
 
-const KvDBProperties &GenericKvDB::GetMyProperties() const
+const KvDBProperties& GenericKvDB::GetMyProperties() const
 {
     return MyProp();
 }
 
-IKvDBConnection *GenericKvDB::GetDBConnection(int &errCode)
+IKvDBConnection* GenericKvDB::GetDBConnection(int& errCode)
 {
     std::lock_guard<std::mutex> lock(connectMutex_);
     if (operatePerm_ == OperatePerm::DISABLE_PERM) {
         errCode = -E_STALE;
         return nullptr;
     } else if (operatePerm_ == OperatePerm::REKEY_MONOPOLIZE_PERM ||
-        operatePerm_ == OperatePerm::IMPORT_MONOPOLIZE_PERM) {
+               operatePerm_ == OperatePerm::IMPORT_MONOPOLIZE_PERM) {
         errCode = -E_BUSY;
         return nullptr;
     }
 
-    GenericKvDBConnection *connection = NewConnection(errCode);
+    GenericKvDBConnection* connection = NewConnection(errCode);
     if (connection != nullptr) {
         IncObjRef(this);
         IncreaseConnectionCounter();
@@ -72,7 +69,7 @@ IKvDBConnection *GenericKvDB::GetDBConnection(int &errCode)
     return connection;
 }
 
-void GenericKvDB::OnClose(const std::function<void(void)> &notifier)
+void GenericKvDB::OnClose(const std::function<void(void)>& notifier)
 {
     AutoLock lockGuard(this);
     if (notifier) {
@@ -87,13 +84,13 @@ std::string GenericKvDB::GetStoreId() const
     return MyProp().GetStringProp(KvDBProperties::STORE_ID, "");
 }
 
-void GenericKvDB::DelConnection(GenericKvDBConnection *connection)
+void GenericKvDB::DelConnection(GenericKvDBConnection* connection)
 {
     delete connection;
     connection = nullptr;
 }
 
-void GenericKvDB::ReleaseDBConnection(GenericKvDBConnection *connection)
+void GenericKvDB::ReleaseDBConnection(GenericKvDBConnection* connection)
 {
     if (connectionCount_.load() == 1) {
         SetConnectionFlag(false);
@@ -110,7 +107,7 @@ void GenericKvDB::ReleaseDBConnection(GenericKvDBConnection *connection)
     }
 }
 
-void GenericKvDB::CommitNotify(int notifyEvent, KvDBCommitNotifyFilterAbleData *data)
+void GenericKvDB::CommitNotify(int notifyEvent, KvDBCommitNotifyFilterAbleData* data)
 {
     if (notificationChain_ == nullptr) {
         LOGE("Failed to do commit notify, notificationChain_ is nullptr.");
@@ -122,8 +119,8 @@ void GenericKvDB::CommitNotify(int notifyEvent, KvDBCommitNotifyFilterAbleData *
     } else {
         data->SetMyDb(this, eventNotifyCounter_);
         data->IncObjRef(data);
-        int errCode = RuntimeContext::GetInstance()->ScheduleQueuedTask(GetStoreId(),
-            [this, notifyEvent, data] { CommitNotifyAsync(notifyEvent, data); });
+        int errCode = RuntimeContext::GetInstance()->ScheduleQueuedTask(
+            GetStoreId(), [this, notifyEvent, data] { CommitNotifyAsync(notifyEvent, data); });
         if (errCode != E_OK) {
             LOGE("Failed to do commit notify, schedule task err:%d.", errCode);
             data->DecObjRef(data);
@@ -147,8 +144,7 @@ void GenericKvDB::CorruptNotifyAsync() const
 void GenericKvDB::CorruptNotify() const
 {
     IncObjRef(this);
-    int errCode = RuntimeContext::GetInstance()->ScheduleQueuedTask(GetStoreId(),
-        [this] { CorruptNotifyAsync(); });
+    int errCode = RuntimeContext::GetInstance()->ScheduleQueuedTask(GetStoreId(), [this] { CorruptNotifyAsync(); });
     if (errCode != E_OK) {
         LOGE("Failed to do the corrupt notify, schedule task err:%d.", errCode);
         DecObjRef(this);
@@ -178,11 +174,11 @@ void GenericKvDB::ReEnableConnection(OperatePerm perm)
     }
 }
 
-NotificationChain::Listener *GenericKvDB::RegisterEventListener(EventType type,
-    const NotificationChain::Listener::OnEvent &onEvent,
-    const NotificationChain::Listener::OnFinalize &onFinalize, int &errCode)
+NotificationChain::Listener* GenericKvDB::RegisterEventListener(EventType type,
+    const NotificationChain::Listener::OnEvent& onEvent, const NotificationChain::Listener::OnFinalize& onFinalize,
+    int& errCode)
 {
-    NotificationChain::Listener *listener = nullptr;
+    NotificationChain::Listener* listener = nullptr;
     if (notificationChain_ != nullptr) {
         listener = notificationChain_->RegisterListener(type, onEvent, onFinalize, errCode);
     } else {
@@ -222,7 +218,7 @@ void GenericKvDB::DecreaseConnectionCounter()
     auto notifiers = std::move(closeNotifiers_);
     UnlockObj();
 
-    for (const auto &notifier : notifiers) {
+    for (const auto& notifier : notifiers) {
         if (notifier) {
             notifier();
         }
@@ -254,18 +250,18 @@ void GenericKvDB::UnRegisterNotificationEventType(int eventType)
     }
 }
 
-const KvDBProperties &GenericKvDB::MyProp() const
+const KvDBProperties& GenericKvDB::MyProp() const
 {
     return properties_;
 }
 
-KvDBProperties &GenericKvDB::MyProp()
+KvDBProperties& GenericKvDB::MyProp()
 {
     return properties_;
 }
 
 #ifndef OMIT_MULTI_VER
-int GenericKvDB::GetWorkDir(const KvDBProperties &kvDBProp, std::string &workDir)
+int GenericKvDB::GetWorkDir(const KvDBProperties& kvDBProp, std::string& workDir)
 {
     std::string origDataDir = kvDBProp.GetStringProp(KvDBProperties::DATA_DIR, "");
     std::string identifierDir = kvDBProp.GetStringProp(KvDBProperties::IDENTIFIER_DIR, "");
@@ -278,13 +274,13 @@ int GenericKvDB::GetWorkDir(const KvDBProperties &kvDBProp, std::string &workDir
 }
 #endif
 
-void GenericKvDB::SetCorruptHandler(const DatabaseCorruptHandler &handler)
+void GenericKvDB::SetCorruptHandler(const DatabaseCorruptHandler& handler)
 {
     std::lock_guard<std::mutex> lock(corruptMutex_);
     corruptHandler_ = handler;
 }
 
-void GenericKvDB::CommitNotifyAsync(int notifyEvent, KvDBCommitNotifyFilterAbleData *data)
+void GenericKvDB::CommitNotifyAsync(int notifyEvent, KvDBCommitNotifyFilterAbleData* data)
 {
     notificationChain_->NotifyEvent(static_cast<EventType>(notifyEvent), data);
     data->DecObjRef(data);
@@ -331,24 +327,23 @@ uint32_t GenericKvDB::GetRegisterFunctionCount(RegisterFuncType type) const
     return registerFunctionCount_[static_cast<int>(type)];
 }
 
-int GenericKvDB::TransObserverTypeToRegisterFunctionType(int observerType, RegisterFuncType &type) const
+int GenericKvDB::TransObserverTypeToRegisterFunctionType(int observerType, RegisterFuncType& type) const
 {
     (void)observerType;
     (void)type;
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDB::TransConflictTypeToRegisterFunctionType(int conflictType, RegisterFuncType &type) const
+int GenericKvDB::TransConflictTypeToRegisterFunctionType(int conflictType, RegisterFuncType& type) const
 {
     (void)conflictType;
     (void)type;
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDB::CheckDataStatus(const Key &key, const Value &value, bool isDeleted) const
+int GenericKvDB::CheckDataStatus(const Key& key, const Value& value, bool isDeleted) const
 {
-    if (key.empty() || key.size() > DBConstant::MAX_KEY_SIZE ||
-        value.size() > DBConstant::MAX_VALUE_SIZE) {
+    if (key.empty() || key.size() > DBConstant::MAX_KEY_SIZE || value.size() > DBConstant::MAX_VALUE_SIZE) {
         return -E_INVALID_ARGS;
     }
     return E_OK;
@@ -374,8 +369,8 @@ int GenericKvDB::CheckIntegrity() const
     return E_OK;
 }
 
-void GenericKvDB::GetStoreDirectory(const KvDBProperties &properties, int dbType,
-    std::string &storeDir, std::string &storeOnlyDir) const
+void GenericKvDB::GetStoreDirectory(
+    const KvDBProperties& properties, int dbType, std::string& storeDir, std::string& storeOnlyDir) const
 {
     std::string identifierDir = properties.GetStringProp(KvDBProperties::IDENTIFIER_DIR, "");
     std::string dataDir = properties.GetStringProp(KvDBProperties::DATA_DIR, "");
@@ -386,7 +381,7 @@ void GenericKvDB::GetStoreDirectory(const KvDBProperties &properties, int dbType
     storeDir = dataDir + "/" + identifierDir + "/" + subDir + "/";
 }
 
-std::string GenericKvDB::GetStoreIdOnlyIdentifier(const KvDBProperties &properties) const
+std::string GenericKvDB::GetStoreIdOnlyIdentifier(const KvDBProperties& properties) const
 {
     std::string storeId = properties.GetStringProp(KvDBProperties::STORE_ID, "");
     std::string hashStoreId = DBCommon::TransferHashString(storeId);
@@ -399,11 +394,7 @@ std::string GenericKvDB::GetStorePath() const
     return properties_.GetStringProp(KvDBProperties::DATA_DIR, "");
 }
 
-void GenericKvDB::Dump(int fd)
-{
-}
+void GenericKvDB::Dump(int fd) {}
 
-void GenericKvDB::ResetSyncStatus()
-{
-}
+void GenericKvDB::ResetSyncStatus() {}
 } // namespace DistributedDB

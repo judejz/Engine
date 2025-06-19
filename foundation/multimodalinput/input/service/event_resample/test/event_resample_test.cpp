@@ -74,7 +74,7 @@ public:
         int32_t dispY { INITIAL_COORDS };
         int32_t id { 0 };
 
-        void Initialize(int32_t action, TestData &testData, Context &context)
+        void Initialize(int32_t action, TestData& testData, Context& context)
         {
             this->action = action;
             dispX = context.lastDispX + testData.coordsDelta;
@@ -92,7 +92,7 @@ public:
             }
         }
 
-        void InitializeFrom(InputEvt &event)
+        void InitializeFrom(InputEvt& event)
         {
             action = event.action;
             actionTime = event.actionTime;
@@ -124,14 +124,14 @@ public:
             touchUpY = 0;
         }
 
-        void UpdateTouchState(InputEvt &event)
+        void UpdateTouchState(InputEvt& event)
         {
             if (id != event.id) {
                 return;
             }
 
             switch (event.action) {
-                case PointerEvent::POINTER_ACTION_DOWN : {
+                case PointerEvent::POINTER_ACTION_DOWN: {
                     touchState.clear();
                     eventBatch.clear();
                     InputEvt evt;
@@ -142,7 +142,7 @@ public:
                     dispY = event.dispY;
                     break;
                 }
-                case PointerEvent::POINTER_ACTION_UP : {
+                case PointerEvent::POINTER_ACTION_UP: {
                     touchState.clear();
                     eventBatch.clear();
                     touchUpTime = event.actionTime;
@@ -150,7 +150,7 @@ public:
                     touchUpY = event.dispY;
                     break;
                 }
-                case PointerEvent::POINTER_ACTION_MOVE : {
+                case PointerEvent::POINTER_ACTION_MOVE: {
                     while (touchState.size() > 1) {
                         touchState.pop_back();
                     }
@@ -165,7 +165,7 @@ public:
             }
         }
 
-        void AddEvent(InputEvt &event)
+        void AddEvent(InputEvt& event)
         {
             if (id != event.id) {
                 return;
@@ -221,7 +221,7 @@ public:
             return ResampleCoord(sampleTime, current);
         }
 
-        int32_t ResampleCoord(int64_t sampleTime, InputEvt &current)
+        int32_t ResampleCoord(int64_t sampleTime, InputEvt& current)
         {
             float alpha = 0.0;
             InputEvt other;
@@ -239,8 +239,8 @@ public:
                 } else if (delta > EventResample::RESAMPLE_MAX_DELTA) {
                     return ERR_OK;
                 }
-                int64_t maxPredict = touchState[0].actionTime +
-                                     std::min(delta / 2, EventResample::RESAMPLE_MAX_PREDICTION);
+                int64_t maxPredict =
+                    touchState[0].actionTime + std::min(delta / 2, EventResample::RESAMPLE_MAX_PREDICTION);
                 if (sampleTime > maxPredict) {
                     sampleTime = maxPredict;
                 }
@@ -248,12 +248,12 @@ public:
             } else {
                 // Coordinates interpolation
                 MMI_HILOGD("Interpolation");
-                InputEvt &next = eventBatch.front();
+                InputEvt& next = eventBatch.front();
                 other.InitializeFrom(next);
                 int64_t delta = next.actionTime - touchState[0].actionTime;
                 if (delta < EventResample::RESAMPLE_MIN_DELTA) {
                     MMI_HILOGD("RESAMPLE_MIN_DELTA = %{public}" PRId64 ", next_x = %{public}d, ts0_x = %{public}d",
-                               delta, next.dispX, touchState[0].dispX);
+                        delta, next.dispX, touchState[0].dispX);
                     return ERR_OK;
                 }
                 alpha = static_cast<float>(sampleTime - touchState[0].actionTime) / delta;
@@ -274,12 +274,11 @@ public:
     EventResampleTest();
     ~EventResampleTest();
 
-    bool SetupPointerEvent(InputEvt &event, TestData &testData);
-    int32_t CheckResults(std::shared_ptr<PointerEvent> outEvent,
-                         std::vector<ExpectedData> &expected, Context &context);
-    bool DoTest(TestData &testData, int32_t testId);
-    void ReadQueue(TestData &testData, Context &ctx, std::vector<ExpectedData> &expected);
-    void SendTouchUp(TestData &testData, Context &ctx, std::vector<ExpectedData> &expected);
+    bool SetupPointerEvent(InputEvt& event, TestData& testData);
+    int32_t CheckResults(std::shared_ptr<PointerEvent> outEvent, std::vector<ExpectedData>& expected, Context& context);
+    bool DoTest(TestData& testData, int32_t testId);
+    void ReadQueue(TestData& testData, Context& ctx, std::vector<ExpectedData>& expected);
+    void SendTouchUp(TestData& testData, Context& ctx, std::vector<ExpectedData>& expected);
 
     std::shared_ptr<PointerEvent> pointerEvent_ = nullptr;
     std::queue<InputEvt> eventQueue_;
@@ -291,11 +290,9 @@ EventResampleTest::EventResampleTest()
     pointerEvent_ = PointerEvent::Create();
 }
 
-EventResampleTest::~EventResampleTest()
-{
-}
+EventResampleTest::~EventResampleTest() {}
 
-bool EventResampleTest::SetupPointerEvent(InputEvt &event, TestData &testData)
+bool EventResampleTest::SetupPointerEvent(InputEvt& event, TestData& testData)
 {
     pointerEvent_->SetSourceType(PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
     pointerEvent_->SetPointerAction(event.action);
@@ -331,8 +328,8 @@ bool EventResampleTest::SetupPointerEvent(InputEvt &event, TestData &testData)
     return true;
 }
 
-int32_t EventResampleTest::CheckResults(std::shared_ptr<PointerEvent> outEvent,
-                                        std::vector<ExpectedData> &expected, Context &context)
+int32_t EventResampleTest::CheckResults(
+    std::shared_ptr<PointerEvent> outEvent, std::vector<ExpectedData>& expected, Context& context)
 {
     bool ret = ERR_OK;
     int32_t failCount = 0;
@@ -340,7 +337,7 @@ int32_t EventResampleTest::CheckResults(std::shared_ptr<PointerEvent> outEvent,
     int32_t dispX = 0;
     int32_t dispY = 0;
 
-    for (auto &it : expected) {
+    for (auto& it : expected) {
         PointerEvent::PointerItem pointerItem;
         if (!outEvent->GetPointerItem(it.id, pointerItem)) {
             EXPECT_TRUE(false);
@@ -364,8 +361,8 @@ int32_t EventResampleTest::CheckResults(std::shared_ptr<PointerEvent> outEvent,
         }
 
         MMI_HILOGD("OutEvent: x=%{public}d y=%{public}d t=%{public}" PRId64 " f=%{public}" PRId64 " (%{public}d)",
-                   pointerItem.GetDisplayX(), pointerItem.GetDisplayY(), outEvent->GetActionTime(),
-                   context.frameTime, outEvent->GetPointerAction());
+            pointerItem.GetDisplayX(), pointerItem.GetDisplayY(), outEvent->GetActionTime(), context.frameTime,
+            outEvent->GetPointerAction());
         MMI_HILOGD("Expected: x=%{public}d y=%{public}d t=%{public}" PRId64, dispX, dispY, actionTime);
 
         if (pointerItem.GetDisplayX() != dispX) {
@@ -390,7 +387,7 @@ int32_t EventResampleTest::CheckResults(std::shared_ptr<PointerEvent> outEvent,
     return ret;
 }
 
-bool EventResampleTest::DoTest(TestData &testData, int32_t testId)
+bool EventResampleTest::DoTest(TestData& testData, int32_t testId)
 {
     CHKPF(pointerEvent_);
     pointerEvent_->Reset();
@@ -417,8 +414,8 @@ bool EventResampleTest::DoTest(TestData &testData, int32_t testId)
         ctx.lastFrameTime = ctx.frameTime;
         ctx.frameTime += FRAME_TIME;
         ctx.lastTime = 0;
-        MMI_HILOGD("Frame %{public}d: lf = %{public}" PRId64 " f = %{public}" PRId64,
-                   idx, ctx.lastFrameTime, ctx.frameTime);
+        MMI_HILOGD(
+            "Frame %{public}d: lf = %{public}" PRId64 " f = %{public}" PRId64, idx, ctx.lastFrameTime, ctx.frameTime);
 
         for (uint32_t eidx = 0; eidx < testData.evtNum; eidx++) {
             InputEvt touchMove;
@@ -436,25 +433,25 @@ bool EventResampleTest::DoTest(TestData &testData, int32_t testId)
     return (failCount_ != 0) ? false : true;
 }
 
-void EventResampleTest::ReadQueue(TestData &testData, Context &ctx, std::vector<ExpectedData> &expected)
+void EventResampleTest::ReadQueue(TestData& testData, Context& ctx, std::vector<ExpectedData>& expected)
 {
     std::shared_ptr<PointerEvent> outEvent = nullptr;
     ErrCode status = RET_OK;
 
     while (!eventQueue_.empty()) {
-        InputEvt &event = eventQueue_.front();
+        InputEvt& event = eventQueue_.front();
         expected[event.id].AddEvent(event);
         SetupPointerEvent(event, testData);
 
         PointerEvent::PointerItem pointerItem;
         pointerEvent_->GetPointerItem(0, pointerItem);
-        MMI_HILOGD("pointerEvent_: x = %{public}d y = %{public}d t = %{public}" PRId64,
-                   pointerItem.GetDisplayX(), pointerItem.GetDisplayY(), pointerEvent_->GetActionTime());
+        MMI_HILOGD("pointerEvent_: x = %{public}d y = %{public}d t = %{public}" PRId64, pointerItem.GetDisplayX(),
+            pointerItem.GetDisplayY(), pointerEvent_->GetActionTime());
 
         outEvent = EventResampleHdr->OnEventConsume(pointerEvent_, ctx.frameTime, status);
         if ((outEvent != nullptr) && (PointerEvent::POINTER_ACTION_DOWN != outEvent->GetPointerAction())) {
-            MMI_HILOGE("Unexpected pointer action: %{public}d while %{public}d expected",
-                       outEvent->GetPointerAction(), PointerEvent::POINTER_ACTION_DOWN);
+            MMI_HILOGE("Unexpected pointer action: %{public}d while %{public}d expected", outEvent->GetPointerAction(),
+                PointerEvent::POINTER_ACTION_DOWN);
             failCount_++;
         } else if (outEvent != nullptr) {
             EXPECT_EQ(ERR_OK, CheckResults(outEvent, expected, ctx));
@@ -472,7 +469,7 @@ void EventResampleTest::ReadQueue(TestData &testData, Context &ctx, std::vector<
     }
 }
 
-void EventResampleTest::SendTouchUp(TestData &testData, Context &ctx, std::vector<ExpectedData> &expected)
+void EventResampleTest::SendTouchUp(TestData& testData, Context& ctx, std::vector<ExpectedData>& expected)
 {
     std::shared_ptr<PointerEvent> outEvent = nullptr;
     ErrCode status = RET_OK;
@@ -500,7 +497,7 @@ void EventResampleTest::SendTouchUp(TestData &testData, Context &ctx, std::vecto
 HWTEST_F(EventResampleTest, EventResampleTest_001, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    TestData testData = {.framesNum = 5, .fingerNum = 1, .evtNum = 0};
+    TestData testData = { .framesNum = 5, .fingerNum = 1, .evtNum = 0 };
     EXPECT_EQ(EventResampleHdr->GetPointerEvent(), nullptr);
     EXPECT_TRUE(DoTest(testData, 1));
     EXPECT_NE(EventResampleHdr->GetPointerEvent(), nullptr);
@@ -515,7 +512,7 @@ HWTEST_F(EventResampleTest, EventResampleTest_001, TestSize.Level1)
 HWTEST_F(EventResampleTest, EventResampleTest_002, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    TestData testData = {.framesNum = 5, .fingerNum = 1, .evtNum = 2};
+    TestData testData = { .framesNum = 5, .fingerNum = 1, .evtNum = 2 };
     EXPECT_TRUE(DoTest(testData, 2));
 }
 
@@ -528,7 +525,7 @@ HWTEST_F(EventResampleTest, EventResampleTest_002, TestSize.Level1)
 HWTEST_F(EventResampleTest, EventResampleTest_003, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    TestData testData = {.framesNum = 5, .fingerNum = 1, .evtNum = 1};
+    TestData testData = { .framesNum = 5, .fingerNum = 1, .evtNum = 1 };
     EXPECT_TRUE(DoTest(testData, 3));
 }
 
@@ -541,7 +538,7 @@ HWTEST_F(EventResampleTest, EventResampleTest_003, TestSize.Level1)
 HWTEST_F(EventResampleTest, EventResampleTest_004, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    TestData testData = {.framesNum = 5, .fingerNum = 1, .evtNum = 1, .timeDelta = 6000};
+    TestData testData = { .framesNum = 5, .fingerNum = 1, .evtNum = 1, .timeDelta = 6000 };
     EXPECT_TRUE(DoTest(testData, 4));
 }
 
@@ -554,7 +551,7 @@ HWTEST_F(EventResampleTest, EventResampleTest_004, TestSize.Level1)
 HWTEST_F(EventResampleTest, EventResampleTest_005, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    TestData testData = {.framesNum = 5, .fingerNum = 1, .evtNum = 5, .timeDelta = 1000};
+    TestData testData = { .framesNum = 5, .fingerNum = 1, .evtNum = 5, .timeDelta = 1000 };
     EXPECT_TRUE(DoTest(testData, 5));
 }
 
@@ -567,7 +564,7 @@ HWTEST_F(EventResampleTest, EventResampleTest_005, TestSize.Level1)
 HWTEST_F(EventResampleTest, EventResampleTest_006, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    TestData testData = {.framesNum = 5, .fingerNum = 1, .evtNum = 3};
+    TestData testData = { .framesNum = 5, .fingerNum = 1, .evtNum = 3 };
     EXPECT_TRUE(DoTest(testData, 6));
 }
 

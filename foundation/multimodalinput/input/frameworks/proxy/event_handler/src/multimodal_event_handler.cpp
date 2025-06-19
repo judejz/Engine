@@ -49,7 +49,7 @@ void OnConnected(const IfMMIClient& client)
 #endif // OHOS_BUILD_ENABLE_INTERCEPTOR
 }
 
-void OnDisconnected(const IfMMIClient &client)
+void OnDisconnected(const IfMMIClient& client)
 {
     CALL_DEBUG_ENTER;
     InputMgrImpl.OnDisconnected();
@@ -60,11 +60,11 @@ MultimodalEventHandler::~MultimodalEventHandler() {}
 
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
 int32_t MultimodalEventHandler::SubscribeKeyEvent(
-    const KeyEventInputSubscribeManager::SubscribeKeyEventInfo &subscribeInfo)
+    const KeyEventInputSubscribeManager::SubscribeKeyEventInfo& subscribeInfo)
 {
     CALL_DEBUG_ENTER;
-    return MULTIMODAL_INPUT_CONNECT_MGR->SubscribeKeyEvent(subscribeInfo.GetSubscribeId(),
-        subscribeInfo.GetKeyOption());
+    return MULTIMODAL_INPUT_CONNECT_MGR->SubscribeKeyEvent(
+        subscribeInfo.GetSubscribeId(), subscribeInfo.GetKeyOption());
 }
 
 int32_t MultimodalEventHandler::UnsubscribeKeyEvent(int32_t subscribeId)

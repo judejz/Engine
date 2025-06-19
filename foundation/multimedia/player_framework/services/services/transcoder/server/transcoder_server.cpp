@@ -24,16 +24,16 @@
 #include "media_dfx.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "TransCoderServer"};
-    const std::map<OHOS::Media::TransCoderServer::RecStatus, std::string> TRANSCODER_STATE_MAP = {
-        {OHOS::Media::TransCoderServer::REC_INITIALIZED, "initialized"},
-        {OHOS::Media::TransCoderServer::REC_CONFIGURED, "configured"},
-        {OHOS::Media::TransCoderServer::REC_PREPARED, "prepared"},
-        {OHOS::Media::TransCoderServer::REC_TRANSCODERING, "transcordring"},
-        {OHOS::Media::TransCoderServer::REC_PAUSED, "paused"},
-        {OHOS::Media::TransCoderServer::REC_ERROR, "error"},
-    };
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "TransCoderServer" };
+const std::map<OHOS::Media::TransCoderServer::RecStatus, std::string> TRANSCODER_STATE_MAP = {
+    { OHOS::Media::TransCoderServer::REC_INITIALIZED, "initialized" },
+    { OHOS::Media::TransCoderServer::REC_CONFIGURED, "configured" },
+    { OHOS::Media::TransCoderServer::REC_PREPARED, "prepared" },
+    { OHOS::Media::TransCoderServer::REC_TRANSCODERING, "transcordring" },
+    { OHOS::Media::TransCoderServer::REC_PAUSED, "paused" },
+    { OHOS::Media::TransCoderServer::REC_ERROR, "error" },
+};
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -48,8 +48,7 @@ std::shared_ptr<ITransCoderService> TransCoderServer::Create()
     return server;
 }
 
-TransCoderServer::TransCoderServer()
-    : taskQue_("TranscoderServer")
+TransCoderServer::TransCoderServer() : taskQue_("TranscoderServer")
 {
     taskQue_.Start();
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -72,13 +71,12 @@ int32_t TransCoderServer::Init()
     int32_t appPid = IPCSkeleton::GetCallingPid();
 
     auto task = std::make_shared<TaskHandler<MediaServiceErrCode>>([&, this] {
-        auto engineFactory = EngineFactoryRepo::Instance().GetEngineFactory(
-            IEngineFactory::Scene::SCENE_TRANSCODER, appUid);
-        CHECK_AND_RETURN_RET_LOG(engineFactory != nullptr, MSERR_CREATE_REC_ENGINE_FAILED,
-            "failed to get factory");
+        auto engineFactory =
+            EngineFactoryRepo::Instance().GetEngineFactory(IEngineFactory::Scene::SCENE_TRANSCODER, appUid);
+        CHECK_AND_RETURN_RET_LOG(engineFactory != nullptr, MSERR_CREATE_REC_ENGINE_FAILED, "failed to get factory");
         transCoderEngine_ = engineFactory->CreateTransCoderEngine(appUid, appPid, tokenId, fullTokenId);
-        CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_CREATE_REC_ENGINE_FAILED,
-            "failed to create transCoder engine");
+        CHECK_AND_RETURN_RET_LOG(
+            transCoderEngine_ != nullptr, MSERR_CREATE_REC_ENGINE_FAILED, "failed to create transCoder engine");
         return MSERR_OK;
     });
     int32_t ret = taskQue_.EnqueueTask(task);
@@ -95,8 +93,9 @@ int32_t TransCoderServer::Init()
 const std::string& TransCoderServer::GetStatusDescription(OHOS::Media::TransCoderServer::RecStatus status)
 {
     static const std::string ILLEGAL_STATE = "PLAYER_STATUS_ILLEGAL";
-    CHECK_AND_RETURN_RET(status >= OHOS::Media::TransCoderServer::REC_INITIALIZED &&
-        status <= OHOS::Media::TransCoderServer::REC_ERROR, ILLEGAL_STATE);
+    CHECK_AND_RETURN_RET(
+        status >= OHOS::Media::TransCoderServer::REC_INITIALIZED && status <= OHOS::Media::TransCoderServer::REC_ERROR,
+        ILLEGAL_STATE);
 
     return TRANSCODER_STATE_MAP.find(status)->second;
 }
@@ -126,9 +125,7 @@ int32_t TransCoderServer::SetVideoEncoder(VideoCodecFormat encoder)
     CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.videoCodec = encoder;
     VideoEnc vidEnc(encoder);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->Configure(vidEnc);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->Configure(vidEnc); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -145,9 +142,7 @@ int32_t TransCoderServer::SetVideoSize(int32_t width, int32_t height)
     config_.width = width;
     config_.height = height;
     VideoRectangle vidSize(width, height);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->Configure(vidSize);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->Configure(vidSize); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -163,9 +158,7 @@ int32_t TransCoderServer::SetVideoEncodingBitRate(int32_t rate)
     CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.videoBitRate = rate;
     VideoBitRate vidBitRate(rate);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->Configure(vidBitRate);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->Configure(vidBitRate); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -182,9 +175,7 @@ int32_t TransCoderServer::SetAudioEncoder(AudioCodecFormat encoder)
     config_.audioCodec = encoder;
     AudioEnc audEnc(encoder);
     MEDIA_LOGD("set audio encoder encoder:%{public}d", encoder);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->Configure(audEnc);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->Configure(audEnc); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -200,9 +191,7 @@ int32_t TransCoderServer::SetAudioEncodingBitRate(int32_t bitRate)
     CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.audioBitRate = bitRate;
     AudioBitRate audBitRate(bitRate);
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->Configure(audBitRate);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->Configure(audBitRate); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -217,9 +206,8 @@ int32_t TransCoderServer::SetOutputFormat(OutputFormatType format)
         "invalid status, current status is %{public}s", GetStatusDescription(status_).c_str());
     CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.format = format;
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->SetOutputFormat(format);
-    });
+    auto task =
+        std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->SetOutputFormat(format); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -240,11 +228,9 @@ int32_t TransCoderServer::SetInputFile(int32_t fd, int64_t offset, int64_t size)
     config_.srcFdOffset = offset;
     config_.srcFdSize = size;
     uriHelper_ = std::make_unique<UriHelper>(fd, offset, size);
-    CHECK_AND_RETURN_RET_LOG(uriHelper_->AccessCheck(UriHelper::URI_READ),
-        MSERR_INVALID_VAL, "Failed to read the fd");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->SetInputFile(uriHelper_->FormattedUri());
-    });
+    CHECK_AND_RETURN_RET_LOG(uriHelper_->AccessCheck(UriHelper::URI_READ), MSERR_INVALID_VAL, "Failed to read the fd");
+    auto task = std::make_shared<TaskHandler<int32_t>>(
+        [&, this] { return transCoderEngine_->SetInputFile(uriHelper_->FormattedUri()); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -259,9 +245,7 @@ int32_t TransCoderServer::SetOutputFile(int32_t fd)
         "invalid status, current status is %{public}s", GetStatusDescription(status_).c_str());
     CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     config_.dstUrl = fd;
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->SetOutputFile(fd);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->SetOutputFile(fd); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -269,7 +253,7 @@ int32_t TransCoderServer::SetOutputFile(int32_t fd)
     return result.Value();
 }
 
-int32_t TransCoderServer::SetTransCoderCallback(const std::shared_ptr<TransCoderCallback> &callback)
+int32_t TransCoderServer::SetTransCoderCallback(const std::shared_ptr<TransCoderCallback>& callback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ == REC_INITIALIZED || status_ == REC_CONFIGURED, MSERR_INVALID_OPERATION,
@@ -281,9 +265,7 @@ int32_t TransCoderServer::SetTransCoderCallback(const std::shared_ptr<TransCoder
 
     CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     std::shared_ptr<ITransCoderEngineObs> obs = shared_from_this();
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->SetObs(obs);
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->SetObs(obs); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -299,9 +281,7 @@ int32_t TransCoderServer::Prepare()
     CHECK_AND_RETURN_RET_LOG(status_ == REC_CONFIGURED, MSERR_INVALID_OPERATION,
         "invalid status, current status is %{public}s", GetStatusDescription(status_).c_str());
     CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->Prepare();
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->Prepare(); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -320,9 +300,7 @@ int32_t TransCoderServer::Start()
     CHECK_AND_RETURN_RET_LOG(status_ == REC_PREPARED, MSERR_INVALID_OPERATION,
         "invalid status, current status is %{public}s", GetStatusDescription(status_).c_str());
     CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->Start();
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->Start(); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -341,9 +319,7 @@ int32_t TransCoderServer::Pause()
     CHECK_AND_RETURN_RET_LOG(status_ == REC_TRANSCODERING, MSERR_INVALID_OPERATION,
         "invalid status, current status is %{public}s", GetStatusDescription(status_).c_str());
     CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->Pause();
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->Pause(); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -362,9 +338,7 @@ int32_t TransCoderServer::Resume()
     CHECK_AND_RETURN_RET_LOG(status_ == REC_TRANSCODERING || status_ == REC_PAUSED, MSERR_INVALID_OPERATION,
         "invalid status, current status is %{public}s", GetStatusDescription(status_).c_str());
     CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->Resume();
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->Resume(); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 
@@ -380,9 +354,7 @@ int32_t TransCoderServer::Cancel()
     std::lock_guard<std::mutex> lock(mutex_);
     MediaTrace trace("TransCoderServer::Cancel");
     CHECK_AND_RETURN_RET_LOG(transCoderEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
-    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] {
-        return transCoderEngine_->Cancel();
-    });
+    auto task = std::make_shared<TaskHandler<int32_t>>([&, this] { return transCoderEngine_->Cancel(); });
     int32_t ret = taskQue_.EnqueueTask(task);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "EnqueueTask failed");
 

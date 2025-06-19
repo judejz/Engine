@@ -54,7 +54,7 @@ bool RSRSRenderServiceSecurityUtilsFuzztest(const uint8_t* data, size_t size)
     DATA = data;
     g_size = size;
     g_pos = 0;
-    
+
     // get data
     uint32_t code = GetData<uint32_t>();
     RSRenderServiceSecurityUtils securityUtils;

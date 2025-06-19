@@ -25,7 +25,7 @@ const char DOWNLOAD_MANAGER_CLASS_NAME[] = "ohos/ace/adapter/DownloadManager";
 const char METHOD_DOWNLOAD[] = "download";
 const char SIGNATURE_DOWNLOAD[] = "(Ljava/lang/String;)[B";
 
-}
+} // namespace
 
 Platform::JniEnvironment::JavaGlobalRef DownloadManagerJni::downloadManagerClass_ = { nullptr, nullptr };
 jmethodID DownloadManagerJni::downloadMethod_ = nullptr;

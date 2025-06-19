@@ -20,8 +20,8 @@
 namespace OHOS::Ace::NG {
 TextPaintMethod::TextPaintMethod(const WeakPtr<Pattern>& pattern, float baselineOffset,
     RefPtr<TextContentModifier> textContentModifier, RefPtr<TextOverlayModifier> textOverlayModifier)
-    : pattern_(pattern), baselineOffset_(baselineOffset),
-      textContentModifier_(std::move(textContentModifier)), textOverlayModifier_(std::move(textOverlayModifier))
+    : pattern_(pattern), baselineOffset_(baselineOffset), textContentModifier_(std::move(textContentModifier)),
+      textOverlayModifier_(std::move(textOverlayModifier))
 {}
 
 RefPtr<Modifier> TextPaintMethod::GetContentModifier(PaintWrapper* paintWrapper)

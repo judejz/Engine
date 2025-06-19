@@ -34,7 +34,7 @@ public:
     static inline std::shared_ptr<HdiLayer> hdiLayer_;
     static inline LayerInfoPtr layerInfo_;
     static inline Mock::HdiDeviceMock* hdiDeviceMock_;
-    static inline std::vector<std::string> paramKey_{};
+    static inline std::vector<std::string> paramKey_ {};
 };
 
 void HdiLayerTest::SetUpTestCase()
@@ -43,8 +43,8 @@ void HdiLayerTest::SetUpTestCase()
     layerInfo_ = HdiLayerInfo::CreateHdiLayerInfo();
     sptr<IConsumerSurface> cSurface = IConsumerSurface::Create();
     layerInfo_->SetSurface(cSurface);
-    GraphicIRect srcRect = {0, 0, WIDTH_VAL, HEIGHT_VAL};
-    GraphicIRect dstRect = {0, 0, WIDTH_VAL, HEIGHT_VAL};
+    GraphicIRect srcRect = { 0, 0, WIDTH_VAL, HEIGHT_VAL };
+    GraphicIRect dstRect = { 0, 0, WIDTH_VAL, HEIGHT_VAL };
     layerInfo_->SetLayerSize(dstRect);
     std::vector<GraphicIRect> dirtyRegions;
     dirtyRegions.emplace_back(srcRect);
@@ -53,7 +53,7 @@ void HdiLayerTest::SetUpTestCase()
     std::vector<GraphicIRect> visibleRegions;
     visibleRegions.emplace_back(srcRect);
     layerInfo_->SetVisibleRegions(visibleRegions);
-    GraphicLayerAlpha layerAlpha = {false, false, 0, 0, 0};
+    GraphicLayerAlpha layerAlpha = { false, false, 0, 0, 0 };
     layerInfo_->SetAlpha(layerAlpha);
     layerInfo_->SetCompositionType(GraphicCompositionType::GRAPHIC_COMPOSITION_DEVICE);
     layerInfo_->SetBlendType(GraphicBlendType::GRAPHIC_BLEND_NONE);
@@ -91,14 +91,14 @@ void HdiLayerTest::TearDownTestCase() {}
 
 namespace {
 /*
-* Function: SetHdiDeviceMock001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetHdiDeviceMock()
-*                  2. check ret
-*/
-HWTEST_F(HdiLayerTest, SetHdiDeviceMock001, Function | MediumTest| Level1)
+ * Function: SetHdiDeviceMock001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetHdiDeviceMock()
+ *                  2. check ret
+ */
+HWTEST_F(HdiLayerTest, SetHdiDeviceMock001, Function | MediumTest | Level1)
 {
     // Set hdiLayer_->device_ to nullptr
     ASSERT_EQ(HdiLayerTest::hdiLayer_->SetHdiDeviceMock(nullptr), GRAPHIC_DISPLAY_NULL_PTR);
@@ -109,14 +109,14 @@ HWTEST_F(HdiLayerTest, SetHdiDeviceMock001, Function | MediumTest| Level1)
 }
 
 /*
-* Function: Init001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call Init()
-*                  2. check ret
-*/
-HWTEST_F(HdiLayerTest, Init001, Function | MediumTest| Level1)
+ * Function: Init001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Init()
+ *                  2. check ret
+ */
+HWTEST_F(HdiLayerTest, Init001, Function | MediumTest | Level1)
 {
     ASSERT_EQ(HdiLayerTest::hdiLayer_->Init(nullptr), false);
     EXPECT_CALL(*hdiDeviceMock_, CreateLayer(_, _, _, _)).WillRepeatedly(testing::Return(1));
@@ -126,14 +126,14 @@ HWTEST_F(HdiLayerTest, Init001, Function | MediumTest| Level1)
 }
 
 /*
-* Function: GetReleaseFence001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetReleaseFence()
-*                  2. check ret
-*/
-HWTEST_F(HdiLayerTest, GetReleaseFence001, Function | MediumTest| Level1)
+ * Function: GetReleaseFence001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetReleaseFence()
+ *                  2. check ret
+ */
+HWTEST_F(HdiLayerTest, GetReleaseFence001, Function | MediumTest | Level1)
 {
     ASSERT_EQ(HdiLayerTest::hdiLayer_->SetHdiLayerInfo(), GRAPHIC_DISPLAY_FAILURE);
     ASSERT_EQ(HdiLayerTest::hdiLayer_->GetReleaseFence(), SyncFence::INVALID_FENCE);
@@ -145,14 +145,14 @@ HWTEST_F(HdiLayerTest, GetReleaseFence001, Function | MediumTest| Level1)
 }
 
 /*
-* Function: SetLayerTunnelHandle001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetLayerTunnelHandle()
-*                  2. check ret
-*/
-HWTEST_F(HdiLayerTest, SetLayerTunnelHandle001, Function | MediumTest| Level3)
+ * Function: SetLayerTunnelHandle001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetLayerTunnelHandle()
+ *                  2. check ret
+ */
+HWTEST_F(HdiLayerTest, SetLayerTunnelHandle001, Function | MediumTest | Level3)
 {
     HdiLayerTest::layerInfo_->SetTunnelHandleChange(true);
     HdiLayerTest::layerInfo_->SetTunnelHandle(nullptr);
@@ -166,15 +166,15 @@ HWTEST_F(HdiLayerTest, SetLayerTunnelHandle001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: GetLayerStatus001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetLayerStatus()
-*                  2. call GetLayerStatus()
-*                  3. check ret
-*/
-HWTEST_F(HdiLayerTest, GetLayerStatus001, Function | MediumTest| Level3)
+ * Function: GetLayerStatus001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetLayerStatus()
+ *                  2. call GetLayerStatus()
+ *                  3. check ret
+ */
+HWTEST_F(HdiLayerTest, GetLayerStatus001, Function | MediumTest | Level3)
 {
     bool isUsing = true;
     HdiLayerTest::hdiLayer_->SetLayerStatus(isUsing);
@@ -196,14 +196,14 @@ HWTEST_F(HdiLayerTest, GetLayerStatus001, Function | MediumTest| Level3)
 }
 
 /*
-* Function: CloseLayer001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call CloseLayer()
-*                  2. check ret
-*/
-HWTEST_F(HdiLayerTest, CreateLayer001, Function | MediumTest| Level1)
+ * Function: CloseLayer001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call CloseLayer()
+ *                  2. check ret
+ */
+HWTEST_F(HdiLayerTest, CreateLayer001, Function | MediumTest | Level1)
 {
     uint32_t layerId = 1;
     EXPECT_CALL(*hdiDeviceMock_, CreateLayer(_, _, _, layerId)).WillRepeatedly(testing::Return(0));

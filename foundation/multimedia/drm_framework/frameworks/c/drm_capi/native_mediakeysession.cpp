@@ -29,8 +29,8 @@
 
 using namespace OHOS::DrmStandard;
 
-static Drm_ErrCode DealMediaKeyRequest(IMediaKeySessionService::MediaKeyRequest &licenseRequest,
-    DRM_MediaKeyRequest *mediaKeyRequest)
+static Drm_ErrCode DealMediaKeyRequest(
+    IMediaKeySessionService::MediaKeyRequest& licenseRequest, DRM_MediaKeyRequest* mediaKeyRequest)
 {
     DrmTrace trace("DealMediaKeyRequest");
     DRM_INFO_LOG("DealMediaKeyRequest enter.");
@@ -40,8 +40,8 @@ static Drm_ErrCode DealMediaKeyRequest(IMediaKeySessionService::MediaKeyRequest 
     DRM_CHECK_AND_RETURN_RET_LOG(
         ((mediaKeyRequest->dataLen > 0) && (mediaKeyRequest->dataLen <= MAX_MEDIA_KEY_REQUEST_DATA_LEN)),
         DRM_ERR_NO_MEMORY, "licenseRequest dataLen err!");
-    int ret = memcpy_s(mediaKeyRequest->data, sizeof(mediaKeyRequest->data), licenseRequest.mData.data(),
-        licenseRequest.mData.size());
+    int ret = memcpy_s(
+        mediaKeyRequest->data, sizeof(mediaKeyRequest->data), licenseRequest.mData.data(), licenseRequest.mData.size());
     if (ret != 0) {
         DRM_DEBUG_LOG("memcpy_s mediaKeyRequest->data failed!");
         return DRM_ERR_NO_MEMORY;
@@ -58,15 +58,16 @@ static Drm_ErrCode DealMediaKeyRequest(IMediaKeySessionService::MediaKeyRequest 
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode OH_MediaKeySession_GenerateMediaKeyRequest(MediaKeySession *mediaKeySession, DRM_MediaKeyRequestInfo *info,
-    DRM_MediaKeyRequest *mediaKeyRequest)
+Drm_ErrCode OH_MediaKeySession_GenerateMediaKeyRequest(
+    MediaKeySession* mediaKeySession, DRM_MediaKeyRequestInfo* info, DRM_MediaKeyRequest* mediaKeyRequest)
 {
     DRM_INFO_LOG("OH_MediaKeySession_GenerateMediaKeyRequest enter");
     DrmTrace trace("OH_MediaKeySession_GenerateMediaKeyRequest");
     DRM_CHECK_AND_RETURN_RET_LOG(((mediaKeySession != nullptr) && (info != nullptr) && (mediaKeyRequest != nullptr)),
         DRM_ERR_INVALID_VAL, "parameter is error.");
     DRM_CHECK_AND_RETURN_RET_LOG(((info->initDataLen >= 0) && (info->initDataLen <= MAX_INIT_DATA_LEN) &&
-        (info->optionsCount <= MAX_MEDIA_KEY_REQUEST_OPTION_COUNT)), DRM_ERR_INVALID_VAL, "info err");
+                                     (info->optionsCount <= MAX_MEDIA_KEY_REQUEST_OPTION_COUNT)),
+        DRM_ERR_INVALID_VAL, "info err");
     IMediaKeySessionService::MediaKeyRequestInfo licenseRequestInfo;
     IMediaKeySessionService::MediaKeyRequest licenseRequest;
     licenseRequest.requestType = OHOS::DrmStandard::IMediaKeySessionService::REQUEST_TYPE_RELEASE;
@@ -79,28 +80,28 @@ Drm_ErrCode OH_MediaKeySession_GenerateMediaKeyRequest(MediaKeySession *mediaKey
         std::string optionsvalue(info->optionData[i], info->optionData[i] + strlen(info->optionData[i]));
         licenseRequestInfo.optionalData.insert(std::make_pair(optionsname, optionsvalue));
     }
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_GenerateMediaKeyRequest inner sessionImpl is nullptr!");
     int ret = sessionObject->sessionImpl_->GenerateMediaKeyRequest(licenseRequestInfo, licenseRequest);
-    DRM_CHECK_AND_RETURN_RET_LOG((ret == DRM_ERR_OK), DRM_ERR_UNKNOWN,
-        "OH_MediaKeySession_GenerateMediaKeyRequest call Failed!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        (ret == DRM_ERR_OK), DRM_ERR_UNKNOWN, "OH_MediaKeySession_GenerateMediaKeyRequest call Failed!");
     Drm_ErrCode result = DealMediaKeyRequest(licenseRequest, mediaKeyRequest);
     return result;
 }
 
-Drm_ErrCode OH_MediaKeySession_ProcessMediaKeyResponse(MediaKeySession *mediaKeySession, uint8_t *response,
-    int32_t responseLen, uint8_t *offlineMediaKeyId, int32_t *offlineMediaKeyIdLen)
+Drm_ErrCode OH_MediaKeySession_ProcessMediaKeyResponse(MediaKeySession* mediaKeySession, uint8_t* response,
+    int32_t responseLen, uint8_t* offlineMediaKeyId, int32_t* offlineMediaKeyIdLen)
 {
     DRM_INFO_LOG("OH_MediaKeySession_ProcessMediaKeyResponse enter.");
-    int64_t beginTime = std::chrono::duration_cast<std::chrono::milliseconds>(
-        std::chrono::system_clock::now().time_since_epoch()).count();
+    int64_t beginTime =
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     DrmTrace trace("OH_MediaKeySession_ProcessMediaKeyResponse");
-    DRM_CHECK_AND_RETURN_RET_LOG(
-        ((mediaKeySession != nullptr) && (response != nullptr) && (responseLen > 0) &&
-        (offlineMediaKeyId != nullptr) && (offlineMediaKeyIdLen != nullptr)), DRM_ERR_INVALID_VAL,
-        "parameter is error!");
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
+    DRM_CHECK_AND_RETURN_RET_LOG(((mediaKeySession != nullptr) && (response != nullptr) && (responseLen > 0) &&
+                                     (offlineMediaKeyId != nullptr) && (offlineMediaKeyIdLen != nullptr)),
+        DRM_ERR_INVALID_VAL, "parameter is error!");
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_ProcessMediaKeyResponse inner sessionImpl is nullptr!");
     std::vector<uint8_t> licenseResponseVec(response, response + responseLen);
@@ -122,13 +123,13 @@ Drm_ErrCode OH_MediaKeySession_ProcessMediaKeyResponse(MediaKeySession *mediaKey
     return DRM_ERR_OK;
 }
 
-static Drm_ErrCode MapToClist(std::map<std::string, std::string> licenseStatus, DRM_MediaKeyStatus *mediaKeyStatus)
+static Drm_ErrCode MapToClist(std::map<std::string, std::string> licenseStatus, DRM_MediaKeyStatus* mediaKeyStatus)
 {
     DRM_INFO_LOG("MapToClist enter.");
     memset_s(mediaKeyStatus, sizeof(DRM_MediaKeyStatus), 0, sizeof(DRM_MediaKeyStatus));
     mediaKeyStatus->statusCount = licenseStatus.size();
-    DRM_CHECK_AND_RETURN_RET_LOG((mediaKeyStatus->statusCount <= MAX_MEDIA_KEY_STATUS_COUNT),
-        DRM_ERR_NO_MEMORY, "statusCount err!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        (mediaKeyStatus->statusCount <= MAX_MEDIA_KEY_STATUS_COUNT), DRM_ERR_NO_MEMORY, "statusCount err!");
     auto it = licenseStatus.begin();
     for (size_t i = 0; i < licenseStatus.size(); i++) {
         if (it->first.size() != 0) {
@@ -152,18 +153,18 @@ static Drm_ErrCode MapToClist(std::map<std::string, std::string> licenseStatus, 
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode OH_MediaKeySession_CheckMediaKeyStatus(MediaKeySession *mediaKeySessoin, DRM_MediaKeyStatus *mediaKeyStatus)
+Drm_ErrCode OH_MediaKeySession_CheckMediaKeyStatus(MediaKeySession* mediaKeySessoin, DRM_MediaKeyStatus* mediaKeyStatus)
 {
     DRM_INFO_LOG("OH_MediaKeySession_CheckMediaKeyStatus enter");
     std::map<std::string, std::string> licenseStatus;
     DRM_CHECK_AND_RETURN_RET_LOG(((mediaKeySessoin != nullptr) && (mediaKeyStatus != nullptr)), DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_CheckMediaKeyStatus parameter is error!");
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySessoin);
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySessoin);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_CheckMediaKeyStatus inner sessionImpl is nullptr!");
     int32_t result = sessionObject->sessionImpl_->CheckMediaKeyStatus(licenseStatus);
-    DRM_CHECK_AND_RETURN_RET_LOG(result == DRM_ERR_OK, DRM_ERR_UNKNOWN,
-        "mediaKeySystemImpl::CheckMediaKeyStatus faild!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        result == DRM_ERR_OK, DRM_ERR_UNKNOWN, "mediaKeySystemImpl::CheckMediaKeyStatus faild!");
     if (licenseStatus.size() == 0) {
         DRM_ERR_LOG("Licence not exist.");
         return DRM_ERR_UNKNOWN;
@@ -172,15 +173,15 @@ Drm_ErrCode OH_MediaKeySession_CheckMediaKeyStatus(MediaKeySession *mediaKeySess
     return ret;
 }
 
-Drm_ErrCode OH_MediaKeySession_ClearMediaKeys(MediaKeySession *mediaKeySessoin)
+Drm_ErrCode OH_MediaKeySession_ClearMediaKeys(MediaKeySession* mediaKeySessoin)
 {
     DRM_INFO_LOG("OH_MediaKeySession_ClearMediaKeys enter.");
-    DRM_CHECK_AND_RETURN_RET_LOG(mediaKeySessoin != nullptr, DRM_ERR_INVALID_VAL,
-        "OH_MediaKeySession_ClearMediaKeys parameter is error!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        mediaKeySessoin != nullptr, DRM_ERR_INVALID_VAL, "OH_MediaKeySession_ClearMediaKeys parameter is error!");
     int32_t currentPid = OHOS::IPCSkeleton::GetCallingPid();
     DRM_DEBUG_LOG("MediaKeySessionNapi GetCallingPID: %{public}d", currentPid);
     int32_t result = DRM_ERR_OK;
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySessoin);
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySessoin);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_ClearMediaKeys inner sessionImpl is nullptr!");
     result = sessionObject->sessionImpl_->ClearMediaKeys();
@@ -189,17 +190,18 @@ Drm_ErrCode OH_MediaKeySession_ClearMediaKeys(MediaKeySession *mediaKeySessoin)
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode OH_MediaKeySession_GenerateOfflineReleaseRequest(MediaKeySession *mediaKeySessoin,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t *releaseRequest, int32_t *releaseRequestLen)
+Drm_ErrCode OH_MediaKeySession_GenerateOfflineReleaseRequest(MediaKeySession* mediaKeySessoin,
+    uint8_t* offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t* releaseRequest, int32_t* releaseRequestLen)
 {
     DRM_INFO_LOG("OH_MediaKeySession_GenerateOfflineReleaseRequest enter");
-    DRM_CHECK_AND_RETURN_RET_LOG(((mediaKeySessoin != nullptr) && (offlineMediaKeyId != nullptr) &&
-        (offlineMediaKeyIdLen > 0) && (releaseRequest != nullptr) && (releaseRequestLen != nullptr)),
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        ((mediaKeySessoin != nullptr) && (offlineMediaKeyId != nullptr) && (offlineMediaKeyIdLen > 0) &&
+            (releaseRequest != nullptr) && (releaseRequestLen != nullptr)),
         DRM_ERR_INVALID_VAL, "OH_MediaKeySession_GenerateOfflineReleaseRequest parameter is error!");
     std::vector<uint8_t> ReleaseRequest;
     std::vector<uint8_t> licenseIdVec(offlineMediaKeyId, offlineMediaKeyId + offlineMediaKeyIdLen);
 
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySessoin);
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySessoin);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_GenerateOfflineReleaseRequest inner sessionImpl is nullptr!");
 
@@ -220,48 +222,50 @@ Drm_ErrCode OH_MediaKeySession_GenerateOfflineReleaseRequest(MediaKeySession *me
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode OH_MediaKeySession_ProcessOfflineReleaseResponse(MediaKeySession *mediaKeySessoin,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t *releaseReponse, int32_t releaseReponseLen)
+Drm_ErrCode OH_MediaKeySession_ProcessOfflineReleaseResponse(MediaKeySession* mediaKeySessoin,
+    uint8_t* offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t* releaseReponse, int32_t releaseReponseLen)
 {
     DRM_INFO_LOG("OH_MediaKeySession_ProcessOfflineReleaseResponse enter.");
-    DRM_CHECK_AND_RETURN_RET_LOG(((mediaKeySessoin != nullptr) && (offlineMediaKeyId != nullptr) &&
-        (offlineMediaKeyIdLen > 0) && (releaseReponse != nullptr) && (releaseReponseLen > 0)),
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        ((mediaKeySessoin != nullptr) && (offlineMediaKeyId != nullptr) && (offlineMediaKeyIdLen > 0) &&
+            (releaseReponse != nullptr) && (releaseReponseLen > 0)),
         DRM_ERR_INVALID_VAL, "OH_MediaKeySession_ProcessOfflineReleaseResponse parameter is error!");
     std::vector<uint8_t> licenseIdVec(offlineMediaKeyId, offlineMediaKeyId + offlineMediaKeyIdLen);
     std::vector<uint8_t> responseVec(releaseReponse, releaseReponse + releaseReponseLen);
     int32_t result = DRM_ERR_OK;
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySessoin);
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySessoin);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_ProcessOfflineReleaseResponse inner sessionImpl is nullptr!");
     result = sessionObject->sessionImpl_->ProcessOfflineReleaseResponse(licenseIdVec, responseVec);
-    DRM_CHECK_AND_RETURN_RET_LOG((result == DRM_ERR_OK), DRM_ERR_UNKNOWN,
-        "OH_MediaKeySession_ProcessOfflineReleaseResponse call Failed!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        (result == DRM_ERR_OK), DRM_ERR_UNKNOWN, "OH_MediaKeySession_ProcessOfflineReleaseResponse call Failed!");
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode OH_MediaKeySession_RestoreOfflineMediaKeys(MediaKeySession *mediaKeySessoin,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen)
+Drm_ErrCode OH_MediaKeySession_RestoreOfflineMediaKeys(
+    MediaKeySession* mediaKeySessoin, uint8_t* offlineMediaKeyId, int32_t offlineMediaKeyIdLen)
 {
     DRM_INFO_LOG("OH_MediaKeySession_RestoreOfflineMediaKeys enter.");
-    int64_t beginTime = std::chrono::duration_cast<std::chrono::milliseconds>(
-        std::chrono::system_clock::now().time_since_epoch()).count();
+    int64_t beginTime =
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     DRM_CHECK_AND_RETURN_RET_LOG(
         ((mediaKeySessoin != nullptr) && (offlineMediaKeyId != nullptr) && (offlineMediaKeyIdLen > 0)),
         DRM_ERR_INVALID_VAL, "OH_MediaKeySession_RestoreOfflineMediaKeys parameter is error!");
     std::vector<uint8_t> licenseIdVec(offlineMediaKeyId, offlineMediaKeyId + offlineMediaKeyIdLen);
     int32_t result = DRM_ERR_OK;
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySessoin);
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySessoin);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_RestoreOfflineMediaKeys inner sessionImpl is nullptr!");
     result = sessionObject->sessionImpl_->RestoreOfflineMediaKeys(licenseIdVec);
-    DRM_CHECK_AND_RETURN_RET_LOG((result == DRM_ERR_OK), DRM_ERR_UNKNOWN,
-        "OH_MediaKeySession_RestoreOfflineMediaKeys call Failed!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        (result == DRM_ERR_OK), DRM_ERR_UNKNOWN, "OH_MediaKeySession_RestoreOfflineMediaKeys call Failed!");
     ConfigParser::WriteEndEvent(0, 0, std::string("OH_MediaKeySession_RestoreOfflineMediaKeys"), beginTime);
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(MediaKeySession *mediaKeySessoin,
-    DRM_ContentProtectionLevel *contentProtectionLevel)
+Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(
+    MediaKeySession* mediaKeySessoin, DRM_ContentProtectionLevel* contentProtectionLevel)
 {
     DRM_INFO_LOG("OH_MediaKeySession_GetContentProtectionLevel enter.");
     DRM_CHECK_AND_RETURN_RET_LOG(((mediaKeySessoin != nullptr) && (contentProtectionLevel != nullptr)),
@@ -269,12 +273,12 @@ Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(MediaKeySession *mediaK
     int32_t result = DRM_ERR_OK;
     IMediaKeySessionService::ContentProtectionLevel level =
         IMediaKeySessionService::ContentProtectionLevel::CONTENT_PROTECTION_LEVEL_UNKNOWN;
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySessoin);
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySessoin);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_GetContentProtectionLevel inner sessionImpl is nullptr!");
     result = sessionObject->sessionImpl_->GetContentProtectionLevel(&level);
-    DRM_CHECK_AND_RETURN_RET_LOG((result == DRM_ERR_OK), DRM_ERR_UNKNOWN,
-        "OH_MediaKeySession_GetContentProtectionLevel get level fail!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        (result == DRM_ERR_OK), DRM_ERR_UNKNOWN, "OH_MediaKeySession_GetContentProtectionLevel get level fail!");
     *contentProtectionLevel = static_cast<DRM_ContentProtectionLevel>(level);
     if (*contentProtectionLevel <= CONTENT_PROTECTION_LEVEL_UNKNOWN ||
         *contentProtectionLevel >= CONTENT_PROTECTION_LEVEL_MAX) {
@@ -284,8 +288,8 @@ Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(MediaKeySession *mediaK
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode OH_MediaKeySession_RequireSecureDecoderModule(MediaKeySession *mediaKeySessoin, const char *mimeType,
-    bool *status)
+Drm_ErrCode OH_MediaKeySession_RequireSecureDecoderModule(
+    MediaKeySession* mediaKeySessoin, const char* mimeType, bool* status)
 {
     DRM_INFO_LOG("OH_MediaKeySession_RequireSecureDecoderModule enter.");
     DRM_CHECK_AND_RETURN_RET_LOG(((mediaKeySessoin != nullptr) && (mimeType != nullptr) && (status != nullptr)),
@@ -295,7 +299,7 @@ Drm_ErrCode OH_MediaKeySession_RequireSecureDecoderModule(MediaKeySession *media
         "OH_MediaKeySession_RequireSecureDecoderModule mimeTypesize is zero!");
     bool statusValue = false;
     int32_t result = DRM_ERR_OK;
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySessoin);
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySessoin);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_RequireSecureDecoderModule inner sessionImpl is nullptr!");
     result = sessionObject->sessionImpl_->RequireSecureDecoderModule(mimeTypeBuf, &statusValue);
@@ -307,39 +311,38 @@ Drm_ErrCode OH_MediaKeySession_RequireSecureDecoderModule(MediaKeySession *media
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode OH_MediaKeySession_SetMediaKeySessionCallback(MediaKeySession *mediaKeySessoin,
-    MediaKeySession_Callback *callback)
+Drm_ErrCode OH_MediaKeySession_SetMediaKeySessionCallback(
+    MediaKeySession* mediaKeySessoin, MediaKeySession_Callback* callback)
 {
     DRM_INFO_LOG("OH_MediaKeySession_SetMediaKeySessionCallback enter.");
-    DRM_CHECK_AND_RETURN_RET_LOG(((mediaKeySessoin != nullptr) && (callback != nullptr)), DRM_ERR_INVALID_VAL,
-        "mediaKeySessoin is nullptr!");
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySessoin);
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        ((mediaKeySessoin != nullptr) && (callback != nullptr)), DRM_ERR_INVALID_VAL, "mediaKeySessoin is nullptr!");
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySessoin);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_SetMediaKeySessionCallback inner sessionImpl is nullptr!");
     sessionObject->sessionCallback_->SetCallbackReference(*callback);
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode OH_MediaKeySession_SetCallback(MediaKeySession *mediaKeySessoin,
-    OH_MediaKeySession_Callback *callback)
+Drm_ErrCode OH_MediaKeySession_SetCallback(MediaKeySession* mediaKeySessoin, OH_MediaKeySession_Callback* callback)
 {
     DRM_INFO_LOG("OH_MediaKeySession_SetCallback enter.");
-    DRM_CHECK_AND_RETURN_RET_LOG(((mediaKeySessoin != nullptr) && (callback != nullptr)), DRM_ERR_INVALID_VAL,
-        "mediaKeySessoin is nullptr!");
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySessoin);
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        ((mediaKeySessoin != nullptr) && (callback != nullptr)), DRM_ERR_INVALID_VAL, "mediaKeySessoin is nullptr!");
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySessoin);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_SetCallback inner sessionImpl is nullptr!");
     sessionObject->sessionCallback_->SetCallbackReference(mediaKeySessoin, *callback);
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode OH_MediaKeySession_Destroy(MediaKeySession *keySession)
+Drm_ErrCode OH_MediaKeySession_Destroy(MediaKeySession* keySession)
 {
     DRM_INFO_LOG("OH_MediaKeySession_Destroy enter.");
-    DRM_CHECK_AND_RETURN_RET_LOG(keySession != nullptr, DRM_ERR_INVALID_VAL,
-        "OH_MediaKeySession_Destroy keySession is nullptr!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        keySession != nullptr, DRM_ERR_INVALID_VAL, "OH_MediaKeySession_Destroy keySession is nullptr!");
     int32_t result = DRM_ERR_OK;
-    MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(keySession);
+    MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(keySession);
     DRM_CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, DRM_ERR_INVALID_VAL,
         "OH_MediaKeySession_Destroy inner sessionImpl is nullptr!");
     result = sessionObject->sessionImpl_->Release();

@@ -20,7 +20,7 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgFilter::Update(const RefPtr<Component> &component)
+void RenderSvgFilter::Update(const RefPtr<Component>& component)
 {
     const RefPtr<SvgFilterComponent> FilterComponent = AceType::DynamicCast<SvgFilterComponent>(component);
     if (!FilterComponent) {
@@ -40,7 +40,7 @@ void RenderSvgFilter::Update(const RefPtr<Component> &component)
     MarkNeedLayout();
 }
 
-void RenderSvgFilter::PrepareAnimations(const RefPtr<Component> &component)
+void RenderSvgFilter::PrepareAnimations(const RefPtr<Component>& component)
 {
     const RefPtr<SvgFilterComponent> filterComponent = AceType::DynamicCast<SvgFilterComponent>(component);
     if (!filterComponent) {

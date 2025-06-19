@@ -31,18 +31,18 @@ public:
     void SetUp(void);
     // TearDown: Called after each test cases
     void TearDown(void);
-    int64_t GetFileSize(const std::string &fileName);
-    int32_t OpenFile(const std::string &fileName);
+    int64_t GetFileSize(const std::string& fileName);
+    int32_t OpenFile(const std::string& fileName);
     bool isEOS(std::map<uint32_t, bool>& countFlag);
     void SetInitValue();
     void ReadData();
-    void ReadData(int readNum, int64_t &seekTime);
+    void ReadData(int readNum, int64_t& seekTime);
     void RemoveValue();
     void SetEosValue();
     void CountFrames(uint32_t index);
 
-    void InitResource(const std::string &path, bool local);
-    void ReadSample(const std::string &path, bool local, bool checkBufferInfo = false);
+    void InitResource(const std::string& path, bool local);
+    void ReadSample(const std::string& path, bool local, bool checkBufferInfo = false);
 
 protected:
     std::shared_ptr<AVSourceMock> source_ = nullptr;

@@ -590,7 +590,6 @@ HWTEST_F(SelectOverlayPaintMethodTestNg, UpdateContentModifier003, TestSize.Leve
     EXPECT_EQ(selectOverlayPaintMethod->handleIsShown_, false);
 }
 
-
 /**
  * @tc.name: UpdateContentModifier004
  * @tc.desc: Test select_ovelay_paint_method UpdateContentModifier.
@@ -1511,7 +1510,7 @@ HWTEST_F(SelectOverlayPaintMethodTestNg, UpdateContentModifier018, TestSize.Leve
  */
 HWTEST_F(SelectOverlayPaintMethodTestNg, SelectOverlayPaintMethod001, TestSize.Level1)
 {
-/**
+    /**
      * @tc.steps: step1. Create selectOverlayNode and initialize properties.
      */
     SelectOverlayInfo selectInfo;

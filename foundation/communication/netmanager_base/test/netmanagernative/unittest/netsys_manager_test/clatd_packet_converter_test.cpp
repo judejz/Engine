@@ -24,10 +24,10 @@ namespace OHOS {
 namespace nmd {
 using namespace testing::ext;
 
-static constexpr const char *V4ADDR = "192.0.0.0";
-static constexpr const char *V6ADDR_UDP_ICMP = "2408:8456:3242:b272:28fb:90b4:fdc6:ce53";
-static constexpr const char *V6ADDR_TCP = "2408:8456:3226:d7a4:a265:ca6:72b2:3ef6";
-static constexpr const char *PREFIXADDR = "2407:c080:7ef:ffff::";
+static constexpr const char* V4ADDR = "192.0.0.0";
+static constexpr const char* V6ADDR_UDP_ICMP = "2408:8456:3242:b272:28fb:90b4:fdc6:ce53";
+static constexpr const char* V6ADDR_TCP = "2408:8456:3226:d7a4:a265:ca6:72b2:3ef6";
+static constexpr const char* PREFIXADDR = "2407:c080:7ef:ffff::";
 
 // clang-format off
 static const uint8_t V4_UDP_PACKET_TX[] = {
@@ -127,7 +127,7 @@ class ClatdPacketConverterTest : public ::testing::Test {
 public:
     void SetUp() override;
     void TearDown() override;
-    bool IsTranslatedPacketCorrect(std::vector<iovec> iovPackets, const uint8_t *packet);
+    bool IsTranslatedPacketCorrect(std::vector<iovec> iovPackets, const uint8_t* packet);
 
     in_addr v4Addr_;
     in6_addr v6Addr_;
@@ -142,7 +142,7 @@ void ClatdPacketConverterTest::SetUp()
 
 void ClatdPacketConverterTest::TearDown() {}
 
-bool ClatdPacketConverterTest::IsTranslatedPacketCorrect(std::vector<iovec> iovPackets, const uint8_t *packet)
+bool ClatdPacketConverterTest::IsTranslatedPacketCorrect(std::vector<iovec> iovPackets, const uint8_t* packet)
 {
     if (memcmp(iovPackets[CLATD_IPHDR].iov_base, packet, iovPackets[CLATD_IPHDR].iov_len) != 0) {
         return false;

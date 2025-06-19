@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "ipc_skeleton.h"
 
 #include "nap_process.h"
@@ -30,8 +30,8 @@ constexpr int32_t SUBSCRIBED = 1;
 constexpr int32_t ACTIVE_EVENT = 2;
 } // namespace
 
-NapProcess *NapProcess::instance_ = new (std::nothrow) NapProcess();
-NapProcess *NapProcess::GetInstance()
+NapProcess* NapProcess::instance_ = new (std::nothrow) NapProcess();
+NapProcess* NapProcess::GetInstance()
 {
     return instance_;
 }
@@ -49,8 +49,8 @@ int32_t NapProcess::NotifyBundleName(NapStatusData data, int32_t syncState)
         MMI_HILOGE("Client pid is unavailable!");
         return RET_ERR;
     }
-    MMI_HILOGD("NotifyBundle info is : %{public}d, %{public}d, %{public}s, %{public}d",
-        data.pid, data.uid, data.bundleName.c_str(), syncState);
+    MMI_HILOGD("NotifyBundle info is : %{public}d, %{public}d, %{public}s, %{public}d", data.pid, data.uid,
+        data.bundleName.c_str(), syncState);
     NetPacket pkt(MmiMessageId::NOTIFY_BUNDLE_NAME);
     pkt << data.pid;
     pkt << data.uid;
@@ -90,13 +90,13 @@ int32_t NapProcess::SetNapStatus(int32_t pid, int32_t uid, std::string bundleNam
     napData.bundleName = bundleName;
     if (napStatus == ACTIVE_EVENT) {
         RemoveMmiSubscribedEventData(napData);
-        MMI_HILOGD("Remove active event from napMap, pid = %{public}d, uid = %{public}d, bundleName = %{public}s",
-            pid, uid, bundleName.c_str());
+        MMI_HILOGD("Remove active event from napMap, pid = %{public}d, uid = %{public}d, bundleName = %{public}s", pid,
+            uid, bundleName.c_str());
     }
     if (napStatus == NAP_EVENT) {
         AddMmiSubscribedEventData(napData, napStatus);
-        MMI_HILOGD("Add nap process to napMap, pid = %{public}d, uid = %{public}d, bundleName = %{public}s",
-            pid, uid, bundleName.c_str());
+        MMI_HILOGD("Add nap process to napMap, pid = %{public}d, uid = %{public}d, bundleName = %{public}s", pid, uid,
+            bundleName.c_str());
     }
     return RET_OK;
 }
@@ -146,7 +146,7 @@ int32_t NapProcess::RemoveInputEventObserver()
     return RET_OK;
 }
 
-int32_t NapProcess::GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t> &datas)
+int32_t NapProcess::GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t>& datas)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard guard(mapMtx_);

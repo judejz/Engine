@@ -32,12 +32,12 @@
 #endif
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecFactory"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecFactory" };
 } // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
-CodecFactory &CodecFactory::Instance()
+CodecFactory& CodecFactory::Instance()
 {
     static CodecFactory inst;
     return inst;
@@ -45,18 +45,18 @@ CodecFactory &CodecFactory::Instance()
 
 CodecFactory::~CodecFactory() {}
 
-std::vector<std::string> CodecFactory::GetCodecNameArrayByMime(const std::string &mime, const bool isEncoder)
+std::vector<std::string> CodecFactory::GetCodecNameArrayByMime(const std::string& mime, const bool isEncoder)
 {
     auto codecListCore = std::make_shared<CodecListCore>();
     auto nameArray = codecListCore->FindCodecNameArray(mime, isEncoder);
 #ifndef CLIENT_SUPPORT_CODEC
-    auto checkFunc = [](const std::string &str) { return str.find("secure") != std::string::npos; };
+    auto checkFunc = [](const std::string& str) { return str.find("secure") != std::string::npos; };
     nameArray.erase(std::remove_if(nameArray.begin(), nameArray.end(), checkFunc), nameArray.end());
 #endif
     return nameArray;
 }
 
-std::shared_ptr<CodecBase> CodecFactory::CreateCodecByName(const std::string &name, API_VERSION apiVersion)
+std::shared_ptr<CodecBase> CodecFactory::CreateCodecByName(const std::string& name, API_VERSION apiVersion)
 {
     std::shared_ptr<CodecListCore> codecListCore = std::make_shared<CodecListCore>();
     CodecType codecType = codecListCore->FindCodecType(name);
@@ -79,8 +79,8 @@ std::shared_ptr<CodecBase> CodecFactory::CreateCodecByName(const std::string &na
             } else {
                 codec = std::make_shared<AudioCodec>();
                 auto ret = codec->CreateCodecByName(name);
-                CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, nullptr, "Create codec by name:%{public}s failed",
-                                         name.c_str());
+                CHECK_AND_RETURN_RET_LOG(
+                    ret == AVCS_ERR_OK, nullptr, "Create codec by name:%{public}s failed", name.c_str());
             }
             break;
 #endif

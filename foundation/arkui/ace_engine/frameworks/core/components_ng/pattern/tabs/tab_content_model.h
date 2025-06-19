@@ -69,9 +69,8 @@ struct IndicatorStyle final {
     }
     bool operator==(const IndicatorStyle& indicator) const
     {
-        return (color == indicator.color) && (height == indicator.height) &&
-               (width == indicator.width) && (borderRadius == indicator.borderRadius)
-               && (marginTop == indicator.marginTop);
+        return (color == indicator.color) && (height == indicator.height) && (width == indicator.width) &&
+               (borderRadius == indicator.borderRadius) && (marginTop == indicator.marginTop);
     }
 };
 
@@ -135,7 +134,7 @@ public:
     virtual void SetBoard(const BoardStyle& board) = 0;
     virtual void SetSelectedMode(SelectedMode selectedMode) = 0;
     virtual void SetLabelStyle(const LabelStyle& labelStyle) = 0;
-    virtual void SetIconStyle(const IconStyle& iconStyle)  {}
+    virtual void SetIconStyle(const IconStyle& iconStyle) {}
     virtual void SetPadding(const NG::PaddingProperty& padding) = 0;
     virtual void SetUseLocalizedPadding(bool useLocalizedPadding) = 0;
     virtual void SetLayoutMode(LayoutMode layoutMode) = 0;

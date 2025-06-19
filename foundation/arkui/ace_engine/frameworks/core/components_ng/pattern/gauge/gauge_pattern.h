@@ -167,7 +167,6 @@ public:
         return contentModifierNode_ != nullptr;
     }
 
-
 private:
     bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool skipLayout) override;
     void InitDescriptionNode();

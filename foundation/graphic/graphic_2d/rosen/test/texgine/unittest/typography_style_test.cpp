@@ -24,8 +24,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TypographyStyleTest : public testing::Test {
-};
+class TypographyStyleTest : public testing::Test {};
 
 /**
  * @tc.name: GetEquivalentAlign1

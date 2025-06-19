@@ -20,12 +20,12 @@
 #include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaDataSourceTestNoSeek"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaDataSourceTestNoSeek" };
 }
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<MediaDataSourceTest> MediaDataSourceTestNoSeek::Create(const std::string &uri, int32_t size)
+std::shared_ptr<MediaDataSourceTest> MediaDataSourceTestNoSeek::Create(const std::string& uri, int32_t size)
 {
     std::string realPath;
     if (!PathToRealPath(uri, realPath)) {
@@ -40,9 +40,7 @@ std::shared_ptr<MediaDataSourceTest> MediaDataSourceTestNoSeek::Create(const std
     return dataSrc;
 }
 
-MediaDataSourceTestNoSeek::MediaDataSourceTestNoSeek(const std::string &uri, int32_t size)
-    : uri_(uri),
-      fixedSize_(size)
+MediaDataSourceTestNoSeek::MediaDataSourceTestNoSeek(const std::string& uri, int32_t size) : uri_(uri), fixedSize_(size)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -60,7 +58,7 @@ int32_t MediaDataSourceTestNoSeek::Init()
 {
     fd_ = fopen(uri_.c_str(), "rb+");
     if (fd_ == nullptr) {
-        std::cout<<"open file failed"<<std::endl;
+        std::cout << "open file failed" << std::endl;
         return MSERR_INVALID_VAL;
     }
     return MSERR_OK;
@@ -68,12 +66,12 @@ int32_t MediaDataSourceTestNoSeek::Init()
 
 void MediaDataSourceTestNoSeek::Reset()
 {
-    std::cout<< "reset data source" << std::endl;
+    std::cout << "reset data source" << std::endl;
     pos_ = 0;
     (void)fseek(fd_, 0, SEEK_SET);
 }
 
-int32_t MediaDataSourceTestNoSeek::ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length, int64_t pos)
+int32_t MediaDataSourceTestNoSeek::ReadAt(const std::shared_ptr<AVSharedMemory>& mem, uint32_t length, int64_t pos)
 {
     MEDIA_LOGD("MediaDataSourceTestNoSeek ReadAt in");
     (void)pos;
@@ -100,7 +98,7 @@ int32_t MediaDataSourceTestNoSeek::ReadAt(const std::shared_ptr<AVSharedMemory> 
     return realLen;
 }
 
-int32_t MediaDataSourceTestNoSeek::ReadAt(int64_t pos, uint32_t length, const std::shared_ptr<AVSharedMemory> &mem)
+int32_t MediaDataSourceTestNoSeek::ReadAt(int64_t pos, uint32_t length, const std::shared_ptr<AVSharedMemory>& mem)
 {
     (void)pos;
     (void)length;
@@ -108,14 +106,14 @@ int32_t MediaDataSourceTestNoSeek::ReadAt(int64_t pos, uint32_t length, const st
     return MSERR_OK;
 }
 
-int32_t MediaDataSourceTestNoSeek::ReadAt(uint32_t length, const std::shared_ptr<AVSharedMemory> &mem)
+int32_t MediaDataSourceTestNoSeek::ReadAt(uint32_t length, const std::shared_ptr<AVSharedMemory>& mem)
 {
     (void)length;
     (void)mem;
     return MSERR_OK;
 }
 
-int32_t MediaDataSourceTestNoSeek::GetSize(int64_t &size)
+int32_t MediaDataSourceTestNoSeek::GetSize(int64_t& size)
 {
     size = -1;
     return MSERR_OK;

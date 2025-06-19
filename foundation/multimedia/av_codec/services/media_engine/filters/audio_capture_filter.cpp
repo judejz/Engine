@@ -27,9 +27,8 @@ namespace OHOS {
 namespace Media {
 namespace Pipeline {
 constexpr uint32_t TIME_OUT_MS = 0;
-static AutoRegisterFilter<AudioCaptureFilter> g_registerAudioCaptureFilter("builtin.recorder.audiocapture",
-    FilterType::AUDIO_CAPTURE,
-    [](const std::string& name, const FilterType type) {
+static AutoRegisterFilter<AudioCaptureFilter> g_registerAudioCaptureFilter(
+    "builtin.recorder.audiocapture", FilterType::AUDIO_CAPTURE, [](const std::string& name, const FilterType type) {
         return std::make_shared<AudioCaptureFilter>(name, FilterType::AUDIO_CAPTURE);
     });
 
@@ -39,10 +38,9 @@ class AudioCaptureFilterLinkCallback : public FilterLinkCallback {
 public:
     explicit AudioCaptureFilterLinkCallback(std::shared_ptr<AudioCaptureFilter> audioCaptureFilter)
         : audioCaptureFilter_(std::move(audioCaptureFilter))
-    {
-    }
+    {}
 
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta) override
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta) override
     {
         if (auto captureFilter = audioCaptureFilter_.lock()) {
             captureFilter->OnLinkedResult(queue, meta);
@@ -51,7 +49,7 @@ public:
         }
     }
 
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta) override
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto captureFilter = audioCaptureFilter_.lock()) {
             captureFilter->OnUnlinkedResult(meta);
@@ -60,7 +58,7 @@ public:
         }
     }
 
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta) override
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto captureFilter = audioCaptureFilter_.lock()) {
             captureFilter->OnUpdatedResult(meta);
@@ -75,20 +73,18 @@ private:
 
 class AudioCaptureModuleCallbackImpl : public AudioCaptureModule::AudioCaptureModuleCallback {
 public:
-    explicit AudioCaptureModuleCallbackImpl(std::shared_ptr<EventReceiver> receiver)
-        : receiver_(receiver)
-    {
-    }
-    void OnInterrupt(const std::string &interruptInfo) override
+    explicit AudioCaptureModuleCallbackImpl(std::shared_ptr<EventReceiver> receiver) : receiver_(receiver) {}
+    void OnInterrupt(const std::string& interruptInfo) override
     {
         MEDIA_LOG_I("AudioCaptureModuleCallback interrupt: " PUBLIC_LOG_S, interruptInfo.c_str());
-        receiver_->OnEvent({"audio_capture_filter", EventType::EVENT_ERROR, Status::ERROR_AUDIO_INTERRUPT});
+        receiver_->OnEvent({ "audio_capture_filter", EventType::EVENT_ERROR, Status::ERROR_AUDIO_INTERRUPT });
     }
+
 private:
     std::shared_ptr<EventReceiver> receiver_;
 };
 
-AudioCaptureFilter::AudioCaptureFilter(std::string name, FilterType type): Filter(name, type)
+AudioCaptureFilter::AudioCaptureFilter(std::string name, FilterType type) : Filter(name, type)
 {
     MEDIA_LOG_I("audio capture filter create");
 }
@@ -98,8 +94,8 @@ AudioCaptureFilter::~AudioCaptureFilter()
     MEDIA_LOG_I("audio capture filter destroy");
 }
 
-void AudioCaptureFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void AudioCaptureFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MEDIA_LOG_I("Init");
     MediaAVCodec::AVCodecTrace trace("AudioCaptureFilter::Init");
@@ -143,7 +139,7 @@ Status AudioCaptureFilter::PrepareAudioCapture()
 }
 
 Status AudioCaptureFilter::SetAudioCaptureChangeCallback(
-    const std::shared_ptr<AudioStandard::AudioCapturerInfoChangeCallback> &callback)
+    const std::shared_ptr<AudioStandard::AudioCapturerInfoChangeCallback>& callback)
 {
     if (audioCaptureModule_ == nullptr) {
         return Status::ERROR_WRONG_STATE;
@@ -159,8 +155,8 @@ Status AudioCaptureFilter::DoPrepare()
         MEDIA_LOG_E("callback is nullptr");
         return Status::ERROR_NULL_POINTER;
     }
-    return callback_->OnCallback(shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED,
-        StreamType::STREAMTYPE_RAW_AUDIO);
+    return callback_->OnCallback(
+        shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED, StreamType::STREAMTYPE_RAW_AUDIO);
 }
 
 Status AudioCaptureFilter::DoStart()
@@ -255,21 +251,21 @@ Status AudioCaptureFilter::DoRelease()
     return Status::OK;
 }
 
-void AudioCaptureFilter::SetParameter(const std::shared_ptr<Meta> &meta)
+void AudioCaptureFilter::SetParameter(const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("SetParameter");
     MediaAVCodec::AVCodecTrace trace("AudioCaptureFilter::SetParameter");
     audioCaptureConfig_ = meta;
 }
 
-void AudioCaptureFilter::GetParameter(std::shared_ptr<Meta> &meta)
+void AudioCaptureFilter::GetParameter(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("GetParameter");
     MediaAVCodec::AVCodecTrace trace("AudioCaptureFilter::GetParameter");
     audioCaptureModule_->GetParameter(meta);
 }
 
-Status AudioCaptureFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status AudioCaptureFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("LinkNext");
     MediaAVCodec::AVCodecTrace trace("AudioCaptureFilter::LinkNext");
@@ -358,7 +354,7 @@ void AudioCaptureFilter::ReadLoop()
     }
 }
 
-Status AudioCaptureFilter::GetCurrentCapturerChangeInfo(AudioStandard::AudioCapturerChangeInfo &changeInfo)
+Status AudioCaptureFilter::GetCurrentCapturerChangeInfo(AudioStandard::AudioCapturerChangeInfo& changeInfo)
 {
     MEDIA_LOG_I("GetCurrentCapturerChangeInfo");
     if (audioCaptureModule_ == nullptr) {
@@ -379,7 +375,7 @@ int32_t AudioCaptureFilter::GetMaxAmplitude()
     return audioCaptureModule_->GetMaxAmplitude();
 }
 
-void AudioCaptureFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta)
+void AudioCaptureFilter::OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnLinkedResult");
     MediaAVCodec::AVCodecTrace trace("AudioCaptureFilter::OnLinkedResult");
@@ -387,52 +383,52 @@ void AudioCaptureFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &queue
     PrepareAudioCapture();
 }
 
-Status AudioCaptureFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status AudioCaptureFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UpdateNext");
     return Status::OK;
 }
 
-Status AudioCaptureFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status AudioCaptureFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UnLinkNext");
     return Status::OK;
 }
 
-Status AudioCaptureFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status AudioCaptureFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnLinked");
     return Status::OK;
 }
 
-Status AudioCaptureFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status AudioCaptureFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnUpdated");
     return Status::OK;
 }
 
-Status AudioCaptureFilter::OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback> &callback)
+Status AudioCaptureFilter::OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnUnLinked");
     return Status::OK;
 }
 
-void AudioCaptureFilter::OnUnlinkedResult(const std::shared_ptr<Meta> &meta)
+void AudioCaptureFilter::OnUnlinkedResult(const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUnlinkedResult");
-    (void) meta;
+    (void)meta;
 }
 
-void AudioCaptureFilter::OnUpdatedResult(const std::shared_ptr<Meta> &meta)
+void AudioCaptureFilter::OnUpdatedResult(const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUpdatedResult");
-    (void) meta;
+    (void)meta;
 }
 
-void AudioCaptureFilter::SetCallingInfo(int32_t appUid, int32_t appPid,
-    const std::string &bundleName, uint64_t instanceId)
+void AudioCaptureFilter::SetCallingInfo(
+    int32_t appUid, int32_t appPid, const std::string& bundleName, uint64_t instanceId)
 {
     appUid_ = appUid;
     appPid_ = appPid;

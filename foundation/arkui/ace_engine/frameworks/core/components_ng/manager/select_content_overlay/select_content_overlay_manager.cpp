@@ -186,12 +186,12 @@ void SelectContentOverlayManager::RegisterHandleCallback(SelectOverlayInfo& info
     if (!callback->IsRegisterHandleCallback()) {
         return;
     }
-    info.onHandleMoveStart =
-        [weakCallback = WeakClaim(AceType::RawPtr(callback))](const GestureEvent& event, bool isFirst) {
-            auto overlayCallback = weakCallback.Upgrade();
-            CHECK_NULL_VOID(overlayCallback);
-            overlayCallback->OnHandleMoveStart(event, isFirst);
-        };
+    info.onHandleMoveStart = [weakCallback = WeakClaim(AceType::RawPtr(callback))](
+                                 const GestureEvent& event, bool isFirst) {
+        auto overlayCallback = weakCallback.Upgrade();
+        CHECK_NULL_VOID(overlayCallback);
+        overlayCallback->OnHandleMoveStart(event, isFirst);
+    };
     info.onHandleMove = [weakCallback = WeakClaim(AceType::RawPtr(callback))](const RectF& rect, bool isFirst) {
         auto overlayCallback = weakCallback.Upgrade();
         CHECK_NULL_VOID(overlayCallback);
@@ -548,9 +548,8 @@ void SelectContentOverlayManager::MountNodeToCaller(const RefPtr<FrameNode>& ove
     CHECK_NULL_VOID(selectOverlayHolder_);
     auto ownerFrameNode = selectOverlayHolder_->GetOwner();
     CHECK_NULL_VOID(ownerFrameNode);
-    TAG_LOGI(AceLogTag::ACE_SELECT_OVERLAY,
-        "Mount SelectOverlay node: %{public}s, id: %{public}d", ownerFrameNode->GetTag().c_str(),
-        ownerFrameNode->GetId());
+    TAG_LOGI(AceLogTag::ACE_SELECT_OVERLAY, "Mount SelectOverlay node: %{public}s, id: %{public}d",
+        ownerFrameNode->GetTag().c_str(), ownerFrameNode->GetId());
     ownerFrameNode->SetOverlayNode(overlayNode);
     overlayNode->SetParent(AceType::WeakClaim(AceType::RawPtr(ownerFrameNode)));
     overlayNode->SetActive(true);
@@ -616,8 +615,7 @@ void SelectContentOverlayManager::CloseInternal(int32_t id, bool animation, Clos
 {
     CHECK_NULL_VOID(selectOverlayHolder_);
     CHECK_NULL_VOID(selectOverlayHolder_->GetOwnerId() == id);
-    TAG_LOGI(AceLogTag::ACE_SELECT_OVERLAY, "Close selectoverlay, id:%{public}d, reason %{public}d",
-        id, reason);
+    TAG_LOGI(AceLogTag::ACE_SELECT_OVERLAY, "Close selectoverlay, id:%{public}d, reason %{public}d", id, reason);
     auto callback = selectOverlayHolder_->GetCallback();
     CHECK_NULL_VOID(shareOverlayInfo_);
     auto menuType = shareOverlayInfo_->menuInfo.menuType;
@@ -673,9 +671,8 @@ void SelectContentOverlayManager::DestroySelectOverlayNode(const RefPtr<FrameNod
             overlay->SetParent(nullptr);
         }
     }
-    TAG_LOGI(AceLogTag::ACE_SELECT_OVERLAY,
-        "Remove node [%{public}s, %{public}d] from [%{public}s, %{public}d]", overlay->GetTag().c_str(),
-        overlay->GetId(), parentNode->GetTag().c_str(), parentNode->GetId());
+    TAG_LOGI(AceLogTag::ACE_SELECT_OVERLAY, "Remove node [%{public}s, %{public}d] from [%{public}s, %{public}d]",
+        overlay->GetTag().c_str(), overlay->GetId(), parentNode->GetTag().c_str(), parentNode->GetId());
     parentNode->RemoveChild(overlay);
     parentNode->MarkNeedSyncRenderTree();
     parentNode->RebuildRenderContextTree();
@@ -954,14 +951,12 @@ bool SelectContentOverlayManager::IsEnableHandleLevel()
 
 RefPtr<Pattern> SelectContentOverlayManager::GetMenuPattern()
 {
-    return IsEnableHandleLevel() ? GetSelectOverlayPattern(menuNode_)
-                                      : GetSelectOverlayPattern(selectOverlayNode_);
+    return IsEnableHandleLevel() ? GetSelectOverlayPattern(menuNode_) : GetSelectOverlayPattern(selectOverlayNode_);
 }
 
 RefPtr<Pattern> SelectContentOverlayManager::GetHandlePattern()
 {
-    return IsEnableHandleLevel() ? GetSelectOverlayPattern(handleNode_)
-                                      : GetSelectOverlayPattern(selectOverlayNode_);
+    return IsEnableHandleLevel() ? GetSelectOverlayPattern(handleNode_) : GetSelectOverlayPattern(selectOverlayNode_);
 }
 
 RefPtr<FrameNode> SelectContentOverlayManager::GetHandleOverlayNode()

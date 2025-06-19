@@ -21,35 +21,37 @@
 
 #include "base/memory/referenced.h"
 
-#define ACE_DEFINE_COMPONENT_EVENT(name, func)                                                  \
-    private:                                                                                    \
-        std::unique_ptr<std::function<func>> event##name##_;                                    \
-    public:                                                                                     \
-        const std::unique_ptr<std::function<func>>& Get##name() const                           \
-        {                                                                                       \
-            return event##name##_;                                                              \
-        }                                                                                       \
-        void Set##name(std::function<func>&& event##name)                                       \
-        {                                                                                       \
-            if (event##name) {                                                                  \
-                event##name##_ = std::make_unique<std::function<func>>(std::move(event##name)); \
-            } else {                                                                            \
-                event##name##_.reset();                                                         \
-            }                                                                                   \
-        }
+#define ACE_DEFINE_COMPONENT_EVENT(name, func)                                              \
+private:                                                                                    \
+    std::unique_ptr<std::function<func>> event##name##_;                                    \
+                                                                                            \
+public:                                                                                     \
+    const std::unique_ptr<std::function<func>>& Get##name() const                           \
+    {                                                                                       \
+        return event##name##_;                                                              \
+    }                                                                                       \
+    void Set##name(std::function<func>&& event##name)                                       \
+    {                                                                                       \
+        if (event##name) {                                                                  \
+            event##name##_ = std::make_unique<std::function<func>>(std::move(event##name)); \
+        } else {                                                                            \
+            event##name##_.reset();                                                         \
+        }                                                                                   \
+    }
 
 #define ACE_DEFINE_COMPONENT_PROP(name, type, ...) \
-    private:                                       \
-        type prop##name##_ { __VA_ARGS__ };        \
-    public:                                        \
-        type Get##name() const                     \
-        {                                          \
-            return prop##name##_;                  \
-        }                                          \
-        void Set##name(const type& prop##name)     \
-        {                                          \
-            prop##name##_ = prop##name;            \
-        }
+private:                                           \
+    type prop##name##_ { __VA_ARGS__ };            \
+                                                   \
+public:                                            \
+    type Get##name() const                         \
+    {                                              \
+        return prop##name##_;                      \
+    }                                              \
+    void Set##name(const type& prop##name)         \
+    {                                              \
+        prop##name##_ = prop##name;                \
+    }
 
 namespace OHOS::Ace {
 namespace V1 = ::OHOS::Ace;

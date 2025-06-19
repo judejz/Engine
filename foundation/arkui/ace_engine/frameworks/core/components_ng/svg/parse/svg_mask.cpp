@@ -107,30 +107,17 @@ double SvgMask::ParseUnitsAttr(const Dimension& attr, double value)
 bool SvgMask::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgMaskAttribute&)> attrs[] = {
-        { DOM_SVG_HEIGHT,
-            [](const std::string& val, SvgMaskAttribute& attr) {
-                attr.height = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_HEIGHT, [](const std::string& val,
+                              SvgMaskAttribute& attr) { attr.height = SvgAttributesParser::ParseDimension(val); } },
         { DOM_SVG_MASK_CONTENT_UNITS,
-            [](const std::string& val, SvgMaskAttribute& attr) {
-                attr.maskContentUnits = val;
-            } },
-        { DOM_SVG_MASK_UNITS,
-            [](const std::string& val, SvgMaskAttribute& attr) {
-                attr.maskUnits = val;
-            } },
-        { DOM_SVG_WIDTH,
-            [](const std::string& val, SvgMaskAttribute& attr) {
-                attr.width = SvgAttributesParser::ParseDimension(val);
-            } },
+            [](const std::string& val, SvgMaskAttribute& attr) { attr.maskContentUnits = val; } },
+        { DOM_SVG_MASK_UNITS, [](const std::string& val, SvgMaskAttribute& attr) { attr.maskUnits = val; } },
+        { DOM_SVG_WIDTH, [](const std::string& val,
+                             SvgMaskAttribute& attr) { attr.width = SvgAttributesParser::ParseDimension(val); } },
         { DOM_SVG_X,
-            [](const std::string& val, SvgMaskAttribute& attr) {
-                attr.x = SvgAttributesParser::ParseDimension(val);
-            } },
+            [](const std::string& val, SvgMaskAttribute& attr) { attr.x = SvgAttributesParser::ParseDimension(val); } },
         { DOM_SVG_Y,
-            [](const std::string& val, SvgMaskAttribute& attr) {
-                attr.y = SvgAttributesParser::ParseDimension(val);
-            } },
+            [](const std::string& val, SvgMaskAttribute& attr) { attr.y = SvgAttributesParser::ParseDimension(val); } },
     };
     std::string key = name;
     StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);

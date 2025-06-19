@@ -33,12 +33,10 @@
 
 namespace DistributedDB {
 namespace {
-    constexpr const char *INVALID_CONNECTION = "[KvStoreDelegate] Invalid connection for operation";
+constexpr const char* INVALID_CONNECTION = "[KvStoreDelegate] Invalid connection for operation";
 }
-KvStoreDelegateImpl::KvStoreDelegateImpl(IKvDBConnection *conn, const std::string &storeId)
-    : conn_(conn),
-      storeId_(storeId),
-      releaseFlag_(false)
+KvStoreDelegateImpl::KvStoreDelegateImpl(IKvDBConnection* conn, const std::string& storeId)
+    : conn_(conn), storeId_(storeId), releaseFlag_(false)
 {}
 
 KvStoreDelegateImpl::~KvStoreDelegateImpl()
@@ -52,7 +50,7 @@ KvStoreDelegateImpl::~KvStoreDelegateImpl()
     conn_ = nullptr;
 }
 
-DBStatus KvStoreDelegateImpl::Put(const Key &key, const Value &value)
+DBStatus KvStoreDelegateImpl::Put(const Key& key, const Value& value)
 {
     if (conn_ != nullptr) {
         IOption option;
@@ -69,7 +67,7 @@ DBStatus KvStoreDelegateImpl::Put(const Key &key, const Value &value)
     return DB_ERROR;
 }
 
-DBStatus KvStoreDelegateImpl::PutBatch(const std::vector<Entry> &entries)
+DBStatus KvStoreDelegateImpl::PutBatch(const std::vector<Entry>& entries)
 {
     if (conn_ != nullptr) {
         IOption option;
@@ -86,7 +84,7 @@ DBStatus KvStoreDelegateImpl::PutBatch(const std::vector<Entry> &entries)
     return DB_ERROR;
 }
 
-DBStatus KvStoreDelegateImpl::Delete(const Key &key)
+DBStatus KvStoreDelegateImpl::Delete(const Key& key)
 {
     if (conn_ != nullptr) {
         IOption option;
@@ -103,7 +101,7 @@ DBStatus KvStoreDelegateImpl::Delete(const Key &key)
     return DB_ERROR;
 }
 
-DBStatus KvStoreDelegateImpl::DeleteBatch(const std::vector<Key> &keys)
+DBStatus KvStoreDelegateImpl::DeleteBatch(const std::vector<Key>& keys)
 {
     if (conn_ != nullptr) {
         IOption option;
@@ -142,8 +140,8 @@ std::string KvStoreDelegateImpl::GetStoreId() const
     return storeId_;
 }
 
-void KvStoreDelegateImpl::GetKvStoreSnapshot(KvStoreObserver *observer,
-    const std::function<void(DBStatus, KvStoreSnapshotDelegate *)> &callback)
+void KvStoreDelegateImpl::GetKvStoreSnapshot(
+    KvStoreObserver* observer, const std::function<void(DBStatus, KvStoreSnapshotDelegate*)>& callback)
 {
     if (!callback) {
         LOGE("[KvStoreDelegate] Invalid callback for snapshot!");
@@ -157,7 +155,7 @@ void KvStoreDelegateImpl::GetKvStoreSnapshot(KvStoreObserver *observer,
             return;
         }
 
-        IKvDBSnapshot *snapshot = nullptr;
+        IKvDBSnapshot* snapshot = nullptr;
         int errCode = conn_->GetSnapshot(snapshot);
         if (errCode == E_OK) {
             auto snapshotDelegate = new (std::nothrow) KvStoreSnapshotDelegateImpl(snapshot, observer);
@@ -180,18 +178,18 @@ void KvStoreDelegateImpl::GetKvStoreSnapshot(KvStoreObserver *observer,
     callback(DB_ERROR, nullptr);
 }
 
-DBStatus KvStoreDelegateImpl::ReleaseKvStoreSnapshot(KvStoreSnapshotDelegate *&snapshotDelegate)
+DBStatus KvStoreDelegateImpl::ReleaseKvStoreSnapshot(KvStoreSnapshotDelegate*& snapshotDelegate)
 {
     if (conn_ != nullptr && snapshotDelegate != nullptr) {
-        KvStoreObserver *observer = nullptr;
-        (static_cast<KvStoreSnapshotDelegateImpl *>(snapshotDelegate))->GetObserver(observer);
+        KvStoreObserver* observer = nullptr;
+        (static_cast<KvStoreSnapshotDelegateImpl*>(snapshotDelegate))->GetObserver(observer);
         if (observer != nullptr && UnRegisterObserver(observer) != E_OK) {
             LOGE("[KvStoreDelegate][ReleaseSnapshot] UnRegistObserver failed!");
             return DB_ERROR;
         }
 
-        IKvDBSnapshot *snapshot = nullptr;
-        (static_cast<KvStoreSnapshotDelegateImpl *>(snapshotDelegate))->GetSnapshot(snapshot);
+        IKvDBSnapshot* snapshot = nullptr;
+        (static_cast<KvStoreSnapshotDelegateImpl*>(snapshotDelegate))->GetSnapshot(snapshot);
         conn_->ReleaseSnapshot(snapshot);
         snapshot = nullptr;
         delete snapshotDelegate;
@@ -202,7 +200,7 @@ DBStatus KvStoreDelegateImpl::ReleaseKvStoreSnapshot(KvStoreSnapshotDelegate *&s
     return DB_ERROR;
 }
 
-DBStatus KvStoreDelegateImpl::RegisterObserver(KvStoreObserver *observer)
+DBStatus KvStoreDelegateImpl::RegisterObserver(KvStoreObserver* observer)
 {
     if (observer == nullptr) {
         return INVALID_ARGS;
@@ -221,10 +219,9 @@ DBStatus KvStoreDelegateImpl::RegisterObserver(KvStoreObserver *observer)
 
     Key key;
     int errCode = E_OK;
-    KvDBObserverHandle *observerHandle = conn_->RegisterObserver(
-        static_cast<unsigned int>(DATABASE_COMMIT_EVENT),
-        key,
-        [observer](const KvDBCommitNotifyData &ptr) {
+    KvDBObserverHandle* observerHandle = conn_->RegisterObserver(
+        static_cast<unsigned int>(DATABASE_COMMIT_EVENT), key,
+        [observer](const KvDBCommitNotifyData& ptr) {
             KvStoreChangedDataImpl data(&ptr);
             observer->OnChange(data);
         },
@@ -235,12 +232,12 @@ DBStatus KvStoreDelegateImpl::RegisterObserver(KvStoreObserver *observer)
         return DB_ERROR;
     }
 
-    observerMap_.insert(std::pair<const KvStoreObserver *, const KvDBObserverHandle *>(observer, observerHandle));
+    observerMap_.insert(std::pair<const KvStoreObserver*, const KvDBObserverHandle*>(observer, observerHandle));
     return OK;
 }
 
 // Unregister a data change observer
-DBStatus KvStoreDelegateImpl::UnRegisterObserver(const KvStoreObserver *observer)
+DBStatus KvStoreDelegateImpl::UnRegisterObserver(const KvStoreObserver* observer)
 {
     if (observer == nullptr) {
         return INVALID_ARGS;
@@ -258,7 +255,7 @@ DBStatus KvStoreDelegateImpl::UnRegisterObserver(const KvStoreObserver *observer
         return NOT_FOUND;
     }
 
-    const KvDBObserverHandle *observerHandle = iter->second;
+    const KvDBObserverHandle* observerHandle = iter->second;
     int errCode = conn_->UnRegisterObserver(observerHandle);
     if (errCode != E_OK) {
         LOGE("[KvStoreDelegate] UnRegister observer failed:%d!", errCode);
@@ -313,8 +310,8 @@ DBStatus KvStoreDelegateImpl::Rollback()
     return OK;
 }
 
-DBStatus KvStoreDelegateImpl::SetConflictResolutionPolicy(ResolutionPolicyType type,
-    const ConflictResolution &resolution)
+DBStatus KvStoreDelegateImpl::SetConflictResolutionPolicy(
+    ResolutionPolicyType type, const ConflictResolution& resolution)
 {
     if (type == AUTO_LAST_WIN) {
         return OK;
@@ -327,7 +324,7 @@ DBStatus KvStoreDelegateImpl::SetConflictResolutionPolicy(ResolutionPolicyType t
     return DB_ERROR;
 }
 
-DBStatus KvStoreDelegateImpl::Rekey(const CipherPassword &password)
+DBStatus KvStoreDelegateImpl::Rekey(const CipherPassword& password)
 {
     if (conn_ != nullptr) {
         int errCode = conn_->Rekey(password);
@@ -343,7 +340,7 @@ DBStatus KvStoreDelegateImpl::Rekey(const CipherPassword &password)
     return DB_ERROR;
 }
 
-DBStatus KvStoreDelegateImpl::Export(const std::string &filePath, const CipherPassword &passwd)
+DBStatus KvStoreDelegateImpl::Export(const std::string& filePath, const CipherPassword& passwd)
 {
     std::string fileDir;
     std::string fileName;
@@ -377,7 +374,7 @@ DBStatus KvStoreDelegateImpl::Export(const std::string &filePath, const CipherPa
     return DB_ERROR;
 }
 
-DBStatus KvStoreDelegateImpl::Import(const std::string &filePath, const CipherPassword &passwd)
+DBStatus KvStoreDelegateImpl::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     std::string fileDir;
     std::string fileName;
@@ -427,7 +424,7 @@ DBStatus KvStoreDelegateImpl::Close()
     return OK;
 }
 
-DBStatus KvStoreDelegateImpl::Pragma(PragmaCmd cmd, PragmaData &paramData)
+DBStatus KvStoreDelegateImpl::Pragma(PragmaCmd cmd, PragmaData& paramData)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);

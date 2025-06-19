@@ -19,13 +19,13 @@
 #include "netmanager_base_log.h"
 
 namespace OHOS::NetManagerStandard {
-int32_t ConnectionCallbackObserver::NetAvailable(sptr<NetHandle> &netHandle)
+int32_t ConnectionCallbackObserver::NetAvailable(sptr<NetHandle>& netHandle)
 {
     if (netHandle == nullptr) {
         return 0;
     }
     std::lock_guard<std::mutex> lock(g_netConnectionsMutex);
-    NetConnectionImpl *netConnection = NET_CONNECTIONS[this];
+    NetConnectionImpl* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGE("can not find netConnection handle");
         return 0;
@@ -42,11 +42,11 @@ int32_t ConnectionCallbackObserver::NetAvailable(sptr<NetHandle> &netHandle)
     return 0;
 }
 
-bool SetCapability(CNetCapabilities &capabilities, const std::set<NetBearType> &bearerTypes,
-                   const std::set<NetCap> &netCaps)
+bool SetCapability(
+    CNetCapabilities& capabilities, const std::set<NetBearType>& bearerTypes, const std::set<NetCap>& netCaps)
 {
     if (capabilities.bearedTypeSize > 0) {
-        capabilities.bearerTypes = static_cast<int32_t *>(malloc(sizeof(int32_t) * capabilities.bearedTypeSize));
+        capabilities.bearerTypes = static_cast<int32_t*>(malloc(sizeof(int32_t) * capabilities.bearedTypeSize));
         if (capabilities.bearerTypes == nullptr) {
             NETMANAGER_BASE_LOGE("NetCapabilitiesChange malloc bearerTypes failed");
             return false;
@@ -58,7 +58,7 @@ bool SetCapability(CNetCapabilities &capabilities, const std::set<NetBearType> &
     }
 
     if (capabilities.networkCapSize > 0) {
-        capabilities.networkCap = static_cast<int32_t *>(malloc(sizeof(int32_t) * capabilities.networkCapSize));
+        capabilities.networkCap = static_cast<int32_t*>(malloc(sizeof(int32_t) * capabilities.networkCapSize));
         if (capabilities.networkCap == nullptr) {
             NETMANAGER_BASE_LOGE("NetCapabilitiesChange malloc networkCap failed");
             free(capabilities.bearerTypes);
@@ -72,15 +72,15 @@ bool SetCapability(CNetCapabilities &capabilities, const std::set<NetBearType> &
     return true;
 }
 
-int32_t ConnectionCallbackObserver::NetCapabilitiesChange(sptr<NetHandle> &netHandle,
-                                                          const sptr<NetAllCapabilities> &netAllCap)
+int32_t ConnectionCallbackObserver::NetCapabilitiesChange(
+    sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap)
 {
     if (netHandle == nullptr) {
         NETMANAGER_BASE_LOGE("NetCapabilitiesChange netHandle is null");
         return 0;
     }
     std::lock_guard<std::mutex> lock(g_netConnectionsMutex);
-    NetConnectionImpl *netConnection = NET_CONNECTIONS[this];
+    NetConnectionImpl* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGE("can not find netConnection handle");
         return 0;
@@ -100,80 +100,80 @@ int32_t ConnectionCallbackObserver::NetCapabilitiesChange(sptr<NetHandle> &netHa
         auto bearTypes = netAllCap->bearerTypes_;
         auto netCaps = netAllCap->netCaps_;
 
-        CNetCapabilities capabilities = {.bearedTypeSize = bearTypes.size(),
-                                         .networkCapSize = netCaps.size(),
-                                         .linkUpBandwidthKbps = netAllCap->linkUpBandwidthKbps_,
-                                         .linkDownBandwidthKbps = netAllCap->linkDownBandwidthKbps_,
-                                         .bearerTypes = nullptr,
-                                         .networkCap = nullptr};
+        CNetCapabilities capabilities = { .bearedTypeSize = bearTypes.size(),
+            .networkCapSize = netCaps.size(),
+            .linkUpBandwidthKbps = netAllCap->linkUpBandwidthKbps_,
+            .linkDownBandwidthKbps = netAllCap->linkDownBandwidthKbps_,
+            .bearerTypes = nullptr,
+            .networkCap = nullptr };
         if (!SetCapability(capabilities, bearTypes, netCaps)) {
             return 0;
         }
 
-        CNetCapabilityInfo info = {.netHandle = id, .netCap = capabilities};
+        CNetCapabilityInfo info = { .netHandle = id, .netCap = capabilities };
         netConnection->netCapabilitiesChange[i](info);
     }
     return 0;
 }
 
-void SetConnectionProp(CConnectionProperties &props, const sptr<NetLinkInfo> &info)
+void SetConnectionProp(CConnectionProperties& props, const sptr<NetLinkInfo>& info)
 {
     if (props.linkAddressSize > 0) {
-        props.linkAddresses = static_cast<CLinkAddress *>(malloc(sizeof(CLinkAddress) * props.linkAddressSize));
+        props.linkAddresses = static_cast<CLinkAddress*>(malloc(sizeof(CLinkAddress) * props.linkAddressSize));
         if (props.linkAddresses == nullptr) {
             props.linkAddressSize = 0;
             return;
         }
         int i = 0;
         for (auto it = info->netAddrList_.begin(); it != info->netAddrList_.end(); ++it, ++i) {
-            CNetAddress netAddr{.address = MallocCString(it->address_), .family = it->family_, .port = it->port_};
-            props.linkAddresses[i] = CLinkAddress{.address = netAddr, .prefixLength = it->prefixlen_};
+            CNetAddress netAddr { .address = MallocCString(it->address_), .family = it->family_, .port = it->port_ };
+            props.linkAddresses[i] = CLinkAddress { .address = netAddr, .prefixLength = it->prefixlen_ };
         }
     }
 
     if (props.dnsSize > 0) {
-        props.dnses = static_cast<CNetAddress *>(malloc(sizeof(CNetAddress) * props.dnsSize));
+        props.dnses = static_cast<CNetAddress*>(malloc(sizeof(CNetAddress) * props.dnsSize));
         if (props.dnses == nullptr) {
             return;
         }
         int i = 0;
         for (auto it = info->dnsList_.begin(); it != info->dnsList_.end(); ++it, ++i) {
             props.dnses[i] =
-                CNetAddress{.address = MallocCString(it->address_), .family = it->family_, .port = it->port_};
+                CNetAddress { .address = MallocCString(it->address_), .family = it->family_, .port = it->port_ };
         }
     }
 
     if (props.routeSize > 0) {
-        props.routes = static_cast<CRouteInfo *>(malloc(sizeof(CRouteInfo) * props.routeSize));
+        props.routes = static_cast<CRouteInfo*>(malloc(sizeof(CRouteInfo) * props.routeSize));
         if (props.routes == nullptr) {
             return;
         }
         int i = 0;
         for (auto it = info->routeList_.begin(); it != info->routeList_.end(); ++it, ++i) {
-            CNetAddress destAddr = {.address = MallocCString(it->destination_.address_),
-                                    .family = it->destination_.family_,
-                                    .port = it->destination_.port_};
-            CLinkAddress dest = {.address = destAddr, .prefixLength = it->destination_.prefixlen_};
-            CNetAddress gateway = {.address = MallocCString(it->gateway_.address_),
-                                   .family = it->gateway_.family_,
-                                   .port = it->gateway_.port_};
-            props.routes[i] = CRouteInfo{.interfaceName = MallocCString(it->iface_),
-                                         .destination = dest,
-                                         .gateway = gateway,
-                                         .hasGateway = it->hasGateway_,
-                                         .isDefaultRoute = it->isDefaultRoute_};
+            CNetAddress destAddr = { .address = MallocCString(it->destination_.address_),
+                .family = it->destination_.family_,
+                .port = it->destination_.port_ };
+            CLinkAddress dest = { .address = destAddr, .prefixLength = it->destination_.prefixlen_ };
+            CNetAddress gateway = { .address = MallocCString(it->gateway_.address_),
+                .family = it->gateway_.family_,
+                .port = it->gateway_.port_ };
+            props.routes[i] = CRouteInfo { .interfaceName = MallocCString(it->iface_),
+                .destination = dest,
+                .gateway = gateway,
+                .hasGateway = it->hasGateway_,
+                .isDefaultRoute = it->isDefaultRoute_ };
         }
     }
 }
 
-int32_t ConnectionCallbackObserver::NetConnectionPropertiesChange(sptr<NetHandle> &netHandle,
-                                                                  const sptr<NetLinkInfo> &info)
+int32_t ConnectionCallbackObserver::NetConnectionPropertiesChange(
+    sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info)
 {
     if (netHandle == nullptr) {
         return 0;
     }
     std::lock_guard<std::mutex> lock(g_netConnectionsMutex);
-    NetConnectionImpl *netConnection = NET_CONNECTIONS[this];
+    NetConnectionImpl* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGE("can not find netConnection handle");
         return 0;
@@ -185,28 +185,28 @@ int32_t ConnectionCallbackObserver::NetConnectionPropertiesChange(sptr<NetHandle
     int32_t id = netHandle->GetNetId();
     int len = static_cast<int>(netConnection->netConnectionPropertiesChange.size());
     for (int i = 0; i < len; i++) {
-        CConnectionProperties props = {.interfaceName = MallocCString(info->ifaceName_),
-                                       .domains = MallocCString(info->domain_),
-                                       .linkAddressSize = info->netAddrList_.size(),
-                                       .dnsSize = info->dnsList_.size(),
-                                       .routeSize = info->routeList_.size(),
-                                       .mtu = info->mtu_,
-                                       .linkAddresses = nullptr,
-                                       .dnses = nullptr,
-                                       .routes = nullptr};
+        CConnectionProperties props = { .interfaceName = MallocCString(info->ifaceName_),
+            .domains = MallocCString(info->domain_),
+            .linkAddressSize = info->netAddrList_.size(),
+            .dnsSize = info->dnsList_.size(),
+            .routeSize = info->routeList_.size(),
+            .mtu = info->mtu_,
+            .linkAddresses = nullptr,
+            .dnses = nullptr,
+            .routes = nullptr };
         SetConnectionProp(props, info);
         netConnection->netConnectionPropertiesChange[i](id, props);
     }
     return 0;
 }
 
-int32_t ConnectionCallbackObserver::NetLost(sptr<NetHandle> &netHandle)
+int32_t ConnectionCallbackObserver::NetLost(sptr<NetHandle>& netHandle)
 {
     if (netHandle == nullptr) {
         return 0;
     }
     std::lock_guard<std::mutex> lock(g_netConnectionsMutex);
-    NetConnectionImpl *netConnection = NET_CONNECTIONS[this];
+    NetConnectionImpl* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGE("can not find netConnection handle");
         return 0;
@@ -226,7 +226,7 @@ int32_t ConnectionCallbackObserver::NetLost(sptr<NetHandle> &netHandle)
 int32_t ConnectionCallbackObserver::NetUnavailable()
 {
     std::lock_guard<std::mutex> lock(g_netConnectionsMutex);
-    NetConnectionImpl *netConnection = NET_CONNECTIONS[this];
+    NetConnectionImpl* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGE("can not find netConnection handle");
         return 0;
@@ -242,10 +242,10 @@ int32_t ConnectionCallbackObserver::NetUnavailable()
     return 0;
 }
 
-int32_t ConnectionCallbackObserver::NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked)
+int32_t ConnectionCallbackObserver::NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked)
 {
     std::lock_guard<std::mutex> lock(g_netConnectionsMutex);
-    NetConnectionImpl *netConnection = NET_CONNECTIONS[this];
+    NetConnectionImpl* netConnection = NET_CONNECTIONS[this];
     if (netConnection == nullptr) {
         NETMANAGER_BASE_LOGE("can not find netConnection handle");
         return 0;

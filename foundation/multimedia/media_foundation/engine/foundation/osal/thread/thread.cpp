@@ -21,9 +21,7 @@
 namespace OHOS {
 namespace Media {
 namespace OSAL {
-Thread::Thread(ThreadPriority priority) noexcept : id_(), name_(), priority_(priority), state_()
-{
-}
+Thread::Thread(ThreadPriority priority) noexcept : id_(), name_(), priority_(priority), state_() {}
 
 Thread::Thread(Thread&& other) noexcept
 {
@@ -71,7 +69,7 @@ bool Thread::CreateThread(const std::function<void()>& func)
     pthread_attr_setinheritsched(&attr, PTHREAD_EXPLICIT_SCHED);
     pthread_attr_setschedpolicy(&attr, SCHED_RR);
 #endif
-    struct sched_param sched = {static_cast<int>(priority_)};
+    struct sched_param sched = { static_cast<int>(priority_) };
     pthread_attr_setschedparam(&attr, &sched);
 #if defined(THREAD_STACK_SIZE) and THREAD_STACK_SIZE > 0
     pthread_attr_setstacksize(&attr, THREAD_STACK_SIZE);
@@ -93,8 +91,8 @@ void Thread::SetNameInternal()
     if (state_ && !name_.empty()) {
         constexpr int threadNameMaxSize = 15;
         if (name_.size() > threadNameMaxSize) {
-            MEDIA_LOG_W("task name " PUBLIC_LOG_S " exceed max size: " PUBLIC_LOG_D32,
-                        name_.c_str(), threadNameMaxSize);
+            MEDIA_LOG_W(
+                "task name " PUBLIC_LOG_S " exceed max size: " PUBLIC_LOG_D32, name_.c_str(), threadNameMaxSize);
             name_ = name_.substr(0, threadNameMaxSize);
         }
         pthread_setname_np(id_, name_.c_str());

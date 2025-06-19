@@ -19,14 +19,14 @@
 #define TYPE_CONVERTER_H
 
 #include <cstdint>
-#include "av_common.h"  // foundation/multimedia/av_codec/interfaces/inner_api/native/
+#include "av_common.h" // foundation/multimedia/av_codec/interfaces/inner_api/native/
 #include "avcodec_info.h"
 #include "media_description.h"
-#include "OMX_IVCommon.h"  // third_party/openmax/api/1.1.2
+#include "OMX_IVCommon.h" // third_party/openmax/api/1.1.2
 #include "OMX_Video.h"
 #include "OMX_VideoExt.h"
 #include "codec_omx_ext.h"
-#include "surface_type.h" // foundation/graphic/graphic_2d/interfaces/inner_api/surface/
+#include "surface_type.h"     // foundation/graphic/graphic_2d/interfaces/inner_api/surface/
 #include "meta/video_types.h" // foundation/multimedia/histreamer/interface/inner_api/
 #include "meta/mime_type.h"
 #include "codec_hdi.h"
@@ -52,7 +52,10 @@ public:
     // rotate
     static std::optional<GraphicTransformType> InnerRotateToDisplayRotate(VideoRotation rotate);
     // color aspects
-    static RangeType RangeFlagToOmxRangeType(bool isFullRange) { return isFullRange ? RANGE_FULL : RANGE_LIMITED; }
+    static RangeType RangeFlagToOmxRangeType(bool isFullRange)
+    {
+        return isFullRange ? RANGE_FULL : RANGE_LIMITED;
+    }
     static Primaries InnerPrimaryToOmxPrimary(ColorPrimary primary);
     static Transfer InnerTransferToOmxTransfer(TransferCharacteristic transfer);
     static MatrixCoeffs InnerMatrixToOmxMatrix(MatrixCoefficient matrix);
@@ -66,5 +69,5 @@ public:
     // bitrate mode
     static std::optional<VideoEncodeBitrateMode> HdiBitrateModeToInnerMode(CodecHDI::BitRateMode mode);
 };
-}
+} // namespace OHOS::MediaAVCodec
 #endif // TYPE_CONVERTER_H

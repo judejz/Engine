@@ -23,17 +23,17 @@ namespace UDMF {
 class API_EXPORT File : public UnifiedRecord {
 public:
     File();
-    explicit File(const std::string &uri);
+    explicit File(const std::string& uri);
     File(UDType type, ValueType value);
     int64_t GetSize() override;
 
     std::string GetUri() const;
-    void SetUri(const std::string &uri);
+    void SetUri(const std::string& uri);
 
     std::string GetRemoteUri() const;
-    void SetRemoteUri(const std::string &uri);
+    void SetRemoteUri(const std::string& uri);
 
-    void SetDetails(UDDetails &variantMap);
+    void SetDetails(UDDetails& variantMap);
     UDDetails GetDetails() const;
 
 protected:

@@ -18,12 +18,12 @@
 namespace OHOS {
 namespace Media {
 namespace CppExt {
-template <typename E>
+template<typename E>
 inline constexpr typename std::underlying_type<E>::type to_underlying(E e) noexcept
 {
     return static_cast<typename std::underlying_type<E>::type>(e);
 }
-} // CppExt
-} // Media
-} // OHOS
+} // namespace CppExt
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_FOUNDATION_CPP_EXT_TYPE_TRAITS_EXT_H

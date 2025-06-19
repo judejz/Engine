@@ -33,10 +33,7 @@ public:
 HWTEST_F(JpegHwDecoderTest, unsupported_img_empty_format, TestSize.Level1)
 {
     JpegHardwareDecoder testObj;
-    Size srcImgSize = {
-        .width = 8192,
-        .height = 8192
-    };
+    Size srcImgSize = { .width = 8192, .height = 8192 };
     bool ret = testObj.IsHardwareDecodeSupported("", srcImgSize);
     ASSERT_FALSE(ret);
 }
@@ -44,10 +41,7 @@ HWTEST_F(JpegHwDecoderTest, unsupported_img_empty_format, TestSize.Level1)
 HWTEST_F(JpegHwDecoderTest, unsupported_img_unknown_format, TestSize.Level1)
 {
     JpegHardwareDecoder testObj;
-    Size srcImgSize = {
-        .width = 512,
-        .height = 512
-    };
+    Size srcImgSize = { .width = 512, .height = 512 };
     bool ret = testObj.IsHardwareDecodeSupported(HEIF_FORMAT, srcImgSize);
     ASSERT_FALSE(ret);
 }
@@ -55,10 +49,7 @@ HWTEST_F(JpegHwDecoderTest, unsupported_img_unknown_format, TestSize.Level1)
 HWTEST_F(JpegHwDecoderTest, unsupported_img_size_too_small, TestSize.Level1)
 {
     JpegHardwareDecoder testObj;
-    Size srcImgSize = {
-        .width = 140,
-        .height = 512
-    };
+    Size srcImgSize = { .width = 140, .height = 512 };
     bool ret = testObj.IsHardwareDecodeSupported(JPEG_FORMAT, srcImgSize);
     ASSERT_FALSE(ret);
 }
@@ -66,10 +57,7 @@ HWTEST_F(JpegHwDecoderTest, unsupported_img_size_too_small, TestSize.Level1)
 HWTEST_F(JpegHwDecoderTest, unsupported_img_size_too_big, TestSize.Level1)
 {
     JpegHardwareDecoder testObj;
-    Size srcImgSize = {
-        .width = 8192,
-        .height = 8193
-    };
+    Size srcImgSize = { .width = 8192, .height = 8193 };
     bool ret = testObj.IsHardwareDecodeSupported(JPEG_FORMAT, srcImgSize);
     ASSERT_FALSE(ret);
 }

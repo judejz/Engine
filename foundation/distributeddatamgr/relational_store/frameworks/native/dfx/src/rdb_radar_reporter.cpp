@@ -23,10 +23,10 @@ namespace OHOS::NativeRdb {
 
 using namespace Security::AccessToken;
 
-std::string RdbRadar::hostPkg_{ "" };
+std::string RdbRadar::hostPkg_ { "" };
 std::mutex RdbRadar::mutex_;
 
-RdbRadar::RdbRadar(Scene scene, const char *funcName, std::string bundleName)
+RdbRadar::RdbRadar(Scene scene, const char* funcName, std::string bundleName)
     : scene_(scene), funcName_(funcName), bundleName_(bundleName)
 {
     if (funcName_ == nullptr) {
@@ -59,20 +59,14 @@ void RdbRadar::LocalReport(int bizSence, const char* funcName, int state, int er
     }
 
     std::string hostPkg = GetHostPkgInfo();
-    char *hostPkgPtr = hostPkg.data();
+    char* hostPkgPtr = hostPkg.data();
     if (hostPkgPtr == nullptr) {
         return;
     }
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::DISTRIBUTED_DATAMGR,
-        RdbRadar::EVENT_NAME,
-        OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR,
-        RdbRadar::ORG_PKG_LABEL, RdbRadar::ORG_PKG_VALUE,
-        RdbRadar::FUNC_LABEL, funcName,
-        RdbRadar::BIZ_SCENE_LABEL, bizSence,
-        RdbRadar::BIZ_STAGE_LABEL, SYNC_STAGE_RUN,
-        RdbRadar::STAGE_RES_LABEL, stageRes,
-        RdbRadar::ERROR_CODE_LABEL, errCode,
-        RdbRadar::BIZ_STATE_LABEL, state,
+    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::DISTRIBUTED_DATAMGR, RdbRadar::EVENT_NAME,
+        OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, RdbRadar::ORG_PKG_LABEL, RdbRadar::ORG_PKG_VALUE,
+        RdbRadar::FUNC_LABEL, funcName, RdbRadar::BIZ_SCENE_LABEL, bizSence, RdbRadar::BIZ_STAGE_LABEL, SYNC_STAGE_RUN,
+        RdbRadar::STAGE_RES_LABEL, stageRes, RdbRadar::ERROR_CODE_LABEL, errCode, RdbRadar::BIZ_STATE_LABEL, state,
         RdbRadar::HOST_PKG, hostPkgPtr);
     return;
 }
@@ -95,4 +89,4 @@ std::string RdbRadar::GetHostPkgInfo()
     }
     return hostPkg_;
 }
-}
+} // namespace OHOS::NativeRdb

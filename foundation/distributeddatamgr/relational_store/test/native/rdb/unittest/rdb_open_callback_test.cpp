@@ -40,18 +40,14 @@ public:
 
 const std::string RdbOpenCallbackTest::DATABASE_NAME = RDB_TEST_PATH + "open_helper.db";
 
-void RdbOpenCallbackTest::SetUpTestCase(void)
-{
-}
+void RdbOpenCallbackTest::SetUpTestCase(void) {}
 
 void RdbOpenCallbackTest::TearDownTestCase(void)
 {
     RdbHelper::DeleteRdbStore(RdbOpenCallbackTest::DATABASE_NAME);
 }
 
-void RdbOpenCallbackTest::SetUp(void)
-{
-}
+void RdbOpenCallbackTest::SetUp(void) {}
 
 void RdbOpenCallbackTest::TearDown(void)
 {
@@ -60,33 +56,33 @@ void RdbOpenCallbackTest::TearDown(void)
 
 class OpenCallbackA : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
-    int OnDowngrade(RdbStore &store, int oldVersion, int newVersion) override;
-    int OnOpen(RdbStore &store) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
+    int OnDowngrade(RdbStore& store, int oldVersion, int newVersion) override;
+    int OnOpen(RdbStore& store) override;
     int onCorruption(std::string databaseFile) override;
 
-    static std::string CreateTableSQL(const std::string &tableName);
-    static std::string DropTableSQL(const std::string &tableName);
+    static std::string CreateTableSQL(const std::string& tableName);
+    static std::string DropTableSQL(const std::string& tableName);
 };
 
-std::string OpenCallbackA::CreateTableSQL(const std::string &tableName)
+std::string OpenCallbackA::CreateTableSQL(const std::string& tableName)
 {
     return "CREATE TABLE IF NOT EXISTS " + tableName +
            " (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, age INTEGER)";
 }
 
-std::string OpenCallbackA::DropTableSQL(const std::string &tableName)
+std::string OpenCallbackA::DropTableSQL(const std::string& tableName)
 {
     return "DROP TABLE IF EXISTS " + tableName + ";";
 }
 
-int OpenCallbackA::OnCreate(RdbStore &store)
+int OpenCallbackA::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CreateTableSQL("test1"));
 }
 
-int OpenCallbackA::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int OpenCallbackA::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     LOG_INFO("RdbOpenCallbackTest onUpgrade begin.");
     if (oldVersion < newVersion) {
@@ -97,7 +93,7 @@ int OpenCallbackA::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
     return E_OK;
 }
 
-int OpenCallbackA::OnDowngrade(RdbStore &store, int oldVersion, int newVersion)
+int OpenCallbackA::OnDowngrade(RdbStore& store, int oldVersion, int newVersion)
 {
     LOG_INFO("RdbOpenCallbackTest OnDowngrade begin");
     if (oldVersion > newVersion) {
@@ -108,7 +104,7 @@ int OpenCallbackA::OnDowngrade(RdbStore &store, int oldVersion, int newVersion)
     return E_OK;
 }
 
-int OpenCallbackA::OnOpen(RdbStore &store)
+int OpenCallbackA::OnOpen(RdbStore& store)
 {
     int64_t id;
     ValuesBucket values;
@@ -175,11 +171,11 @@ HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_01, TestSize.Level1)
 
     values.Clear();
     values.PutInt("age", 20);
-    ret = store->Update(changedRows, "test1", values, "age = ?", std::vector<std::string>{ "18" });
+    ret = store->Update(changedRows, "test1", values, "age = ?", std::vector<std::string> { "18" });
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(2, changedRows);
 
-    ret = store->Delete(changedRows, "test1", "age = ?", std::vector<std::string>{ "20" });
+    ret = store->Delete(changedRows, "test1", "age = ?", std::vector<std::string> { "20" });
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(3, changedRows);
 }
@@ -231,11 +227,11 @@ HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_02, TestSize.Level1)
 
     values.Clear();
     values.PutInt("age", 20);
-    ret = store->Update(changedRows, "test2", values, "age = ?", std::vector<std::string>{ "18" });
+    ret = store->Update(changedRows, "test2", values, "age = ?", std::vector<std::string> { "18" });
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(2, changedRows);
 
-    ret = store->Delete(changedRows, "test2", "age = ?", std::vector<std::string>{ "20" });
+    ret = store->Delete(changedRows, "test2", "age = ?", std::vector<std::string> { "20" });
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(3, changedRows);
 }
@@ -270,30 +266,30 @@ HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_03, TestSize.Level1)
 
 class OpenCallbackB : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
 
-    static std::string CreateTableSQL(const std::string &tableName);
-    static std::string DropTableSQL(const std::string &tableName);
+    static std::string CreateTableSQL(const std::string& tableName);
+    static std::string DropTableSQL(const std::string& tableName);
 };
 
-std::string OpenCallbackB::CreateTableSQL(const std::string &tableName)
+std::string OpenCallbackB::CreateTableSQL(const std::string& tableName)
 {
     return "CREATE TABLE IF NOT EXISTS " + tableName +
            " (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, age INTEGER)";
 }
 
-std::string OpenCallbackB::DropTableSQL(const std::string &tableName)
+std::string OpenCallbackB::DropTableSQL(const std::string& tableName)
 {
     return "DROP TABLE IF EXISTS " + tableName + ";";
 }
 
-int OpenCallbackB::OnCreate(RdbStore &store)
+int OpenCallbackB::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CreateTableSQL("test1"));
 }
 
-int OpenCallbackB::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int OpenCallbackB::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     if (oldVersion < newVersion) {
         if (oldVersion <= 1) {
@@ -350,11 +346,11 @@ HWTEST_F(RdbOpenCallbackTest, RdbOpenCallback_04, TestSize.Level1)
 
     values.Clear();
     values.PutInt("age", 20);
-    ret = store->Update(changedRows, "test2", values, "age = ?", std::vector<std::string>{ "18" });
+    ret = store->Update(changedRows, "test2", values, "age = ?", std::vector<std::string> { "18" });
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(2, changedRows);
 
-    ret = store->Delete(changedRows, "test2", "age = ?", std::vector<std::string>{ "20" });
+    ret = store->Delete(changedRows, "test2", "age = ?", std::vector<std::string> { "20" });
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(3, changedRows);
 }

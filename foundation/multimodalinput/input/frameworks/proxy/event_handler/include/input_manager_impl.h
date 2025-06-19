@@ -54,20 +54,18 @@ class InputManagerImpl final {
 public:
     DISALLOW_MOVE(InputManagerImpl);
 
-    int32_t GetDisplayBindInfo(DisplayBindInfos &infos);
-    int32_t GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t> &datas);
-    int32_t SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg);
+    int32_t GetDisplayBindInfo(DisplayBindInfos& infos);
+    int32_t GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t>& datas);
+    int32_t SetDisplayBind(int32_t deviceId, int32_t displayId, std::string& msg);
     int32_t GetWindowPid(int32_t windowId);
-    int32_t UpdateDisplayInfo(const DisplayGroupInfo &displayGroupInfo);
-    int32_t UpdateWindowInfo(const WindowGroupInfo &windowGroupInfo);
+    int32_t UpdateDisplayInfo(const DisplayGroupInfo& displayGroupInfo);
+    int32_t UpdateWindowInfo(const WindowGroupInfo& windowGroupInfo);
     void SetWindowPointerStyle(WindowArea area, int32_t pid, int32_t windowId);
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-    void SetEnhanceConfig(uint8_t *cfg, uint32_t cfgLen);
+    void SetEnhanceConfig(uint8_t* cfg, uint32_t cfgLen);
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
     int32_t SubscribeKeyEvent(
-        std::shared_ptr<KeyOption> keyOption,
-        std::function<void(std::shared_ptr<KeyEvent>)> callback
-    );
+        std::shared_ptr<KeyOption> keyOption, std::function<void(std::shared_ptr<KeyEvent>)> callback);
     void UnsubscribeKeyEvent(int32_t subscriberId);
     int32_t SubscribeSwitchEvent(std::function<void(std::shared_ptr<SwitchEvent>)> callback);
     void UnsubscribeSwitchEvent(int32_t subscriberId);
@@ -89,12 +87,12 @@ public:
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
     void OnPointerEvent(std::shared_ptr<PointerEvent> pointerEvent);
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
-    int32_t PackDisplayData(NetPacket &pkt);
+    int32_t PackDisplayData(NetPacket& pkt);
 
     int32_t AddMonitor(std::function<void(std::shared_ptr<KeyEvent>)> monitor);
     int32_t AddMonitor(std::function<void(std::shared_ptr<PointerEvent>)> monitor);
-    int32_t AddMonitor(std::shared_ptr<IInputEventConsumer> consumer,
-        HandleEventType eventType = HANDLE_EVENT_TYPE_ALL);
+    int32_t AddMonitor(
+        std::shared_ptr<IInputEventConsumer> consumer, HandleEventType eventType = HANDLE_EVENT_TYPE_ALL);
 
     void RemoveMonitor(int32_t monitorId);
     void MarkConsumed(int32_t monitorId, int32_t eventId);
@@ -120,8 +118,8 @@ public:
     int32_t UnregisterDevListener(std::string type, std::shared_ptr<IInputDeviceListener> listener = nullptr);
     int32_t GetDeviceIds(std::function<void(std::vector<int32_t>&)> callback);
     int32_t GetDevice(int32_t deviceId, std::function<void(std::shared_ptr<InputDevice>)> callback);
-    int32_t SupportKeys(int32_t deviceId, std::vector<int32_t> &keyCodes,
-        std::function<void(std::vector<bool>&)> callback);
+    int32_t SupportKeys(
+        int32_t deviceId, std::vector<int32_t>& keyCodes, std::function<void(std::vector<bool>&)> callback);
     int32_t GetKeyboardType(int32_t deviceId, std::function<void(int32_t)> callback);
     int32_t SetKeyboardRepeatDelay(int32_t delay);
     int32_t SetKeyboardRepeatRate(int32_t rate);
@@ -129,44 +127,44 @@ public:
     int32_t GetKeyboardRepeatRate(std::function<void(int32_t)> callback);
 
     int32_t SetMouseScrollRows(int32_t rows);
-    int32_t GetMouseScrollRows(int32_t &rows);
+    int32_t GetMouseScrollRows(int32_t& rows);
     int32_t SetPointerSize(int32_t size);
-    int32_t GetPointerSize(int32_t &size);
+    int32_t GetPointerSize(int32_t& size);
     int32_t SetCustomCursor(int32_t windowId, int32_t focusX, int32_t focusY, void* pixelMap);
     int32_t SetMouseIcon(int32_t windowId, void* pixelMap);
     int32_t SetMouseHotSpot(int32_t windowId, int32_t hotSpotX, int32_t hotSpotY);
     int32_t SetMousePrimaryButton(int32_t primaryButton);
-    int32_t GetMousePrimaryButton(int32_t &primaryButton);
+    int32_t GetMousePrimaryButton(int32_t& primaryButton);
     int32_t SetHoverScrollState(bool state);
-    int32_t GetHoverScrollState(bool &state);
+    int32_t GetHoverScrollState(bool& state);
 
     int32_t SetPointerVisible(bool visible, int32_t priority);
     bool IsPointerVisible();
     int32_t SetPointerStyle(int32_t windowId, const PointerStyle& pointerStyle, bool isUiExtension = false);
-    int32_t GetPointerStyle(int32_t windowId, PointerStyle &pointerStyle, bool isUiExtension = false);
+    int32_t GetPointerStyle(int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension = false);
 
     int32_t SetPointerColor(int32_t color);
-    int32_t GetPointerColor(int32_t &color);
+    int32_t GetPointerColor(int32_t& color);
     int32_t EnableCombineKey(bool enable);
     int32_t SetPointerSpeed(int32_t speed);
-    int32_t GetPointerSpeed(int32_t &speed);
+    int32_t GetPointerSpeed(int32_t& speed);
 
     int32_t SetTouchpadScrollSwitch(bool switchFlag);
-    int32_t GetTouchpadScrollSwitch(bool &switchFlag);
+    int32_t GetTouchpadScrollSwitch(bool& switchFlag);
     int32_t SetTouchpadScrollDirection(bool state);
-    int32_t GetTouchpadScrollDirection(bool &state);
+    int32_t GetTouchpadScrollDirection(bool& state);
     int32_t SetTouchpadTapSwitch(bool switchFlag);
-    int32_t GetTouchpadTapSwitch(bool &switchFlag);
+    int32_t GetTouchpadTapSwitch(bool& switchFlag);
     int32_t SetTouchpadPointerSpeed(int32_t speed);
-    int32_t GetTouchpadPointerSpeed(int32_t &speed);
+    int32_t GetTouchpadPointerSpeed(int32_t& speed);
     int32_t SetTouchpadPinchSwitch(bool switchFlag);
-    int32_t GetTouchpadPinchSwitch(bool &switchFlag);
+    int32_t GetTouchpadPinchSwitch(bool& switchFlag);
     int32_t SetTouchpadSwipeSwitch(bool switchFlag);
-    int32_t GetTouchpadSwipeSwitch(bool &switchFlag);
+    int32_t GetTouchpadSwipeSwitch(bool& switchFlag);
     int32_t SetTouchpadRightClickType(int32_t type);
-    int32_t GetTouchpadRightClickType(int32_t &type);
+    int32_t GetTouchpadRightClickType(int32_t& type);
     int32_t SetTouchpadRotateSwitch(bool rotateSwitch);
-    int32_t GetTouchpadRotateSwitch(bool &rotateSwitch);
+    int32_t GetTouchpadRotateSwitch(bool& rotateSwitch);
 
     void SetAnrObserver(std::shared_ptr<IAnrObserver> observer);
     void OnAnr(int32_t pid);
@@ -178,58 +176,56 @@ public:
     int32_t SetPointerLocation(int32_t x, int32_t y);
     int32_t EnableInputDevice(bool enable);
     // 快捷键拉起Ability
-    int32_t SetKeyDownDuration(const std::string &businessId, int32_t delay);
+    int32_t SetKeyDownDuration(const std::string& businessId, int32_t delay);
 
     EventHandlerPtr GetEventHandler() const;
     void AppendExtraData(const ExtraData& extraData);
     int32_t SetShieldStatus(int32_t shieldMode, bool isShield);
-    int32_t GetShieldStatus(int32_t shieldMode, bool &isShield);
+    int32_t GetShieldStatus(int32_t shieldMode, bool& isShield);
 
     void AddServiceWatcher(std::shared_ptr<IInputServiceWatcher> watcher);
     void RemoveServiceWatcher(std::shared_ptr<IInputServiceWatcher> watcher);
 
     int32_t MarkProcessed(int32_t eventId, int64_t actionTime);
 
-    int32_t GetKeyState(std::vector<int32_t> &pressedKeys, std::map<int32_t, int32_t> &specialKeysState);
+    int32_t GetKeyState(std::vector<int32_t>& pressedKeys, std::map<int32_t, int32_t>& specialKeysState);
     void Authorize(bool isAuthorize);
     int32_t CancelInjection();
 
-    int32_t HasIrEmitter(bool &hasIrEmitter);
+    int32_t HasIrEmitter(bool& hasIrEmitter);
     int32_t GetInfraredFrequencies(std::vector<InfraredFrequency>& requencys);
     int32_t TransmitInfrared(int64_t number, std::vector<int64_t>& pattern);
     int32_t SetPixelMapData(int32_t infoId, void* pixelMap);
     int32_t SetCurrentUser(int32_t userId);
 
 private:
-    int32_t PackWindowInfo(NetPacket &pkt);
-    int32_t PackWindowGroupInfo(NetPacket &pkt);
-    int32_t PackDisplayInfo(NetPacket &pkt);
-    void PrintWindowInfo(const std::vector<WindowInfo> &windowsInfo);
-    void PrintForemostThreeWindowInfo(const std::vector<WindowInfo> &windowsInfo);
+    int32_t PackWindowInfo(NetPacket& pkt);
+    int32_t PackWindowGroupInfo(NetPacket& pkt);
+    int32_t PackDisplayInfo(NetPacket& pkt);
+    void PrintWindowInfo(const std::vector<WindowInfo>& windowsInfo);
+    void PrintForemostThreeWindowInfo(const std::vector<WindowInfo>& windowsInfo);
     void PrintDisplayInfo();
     void PrintWindowGroupInfo();
     int32_t SendDisplayInfo();
     int32_t SendWindowInfo();
     void SendWindowAreaInfo(WindowArea area, int32_t pid, int32_t windowId);
-    bool IsValiadWindowAreas(const std::vector<WindowInfo> &windows);
+    bool IsValiadWindowAreas(const std::vector<WindowInfo>& windows);
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-    int32_t PackEnhanceConfig(NetPacket &pkt);
+    int32_t PackEnhanceConfig(NetPacket& pkt);
     void SendEnhanceConfig();
     void PrintEnhanceConfig();
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
     void ReAddInputEventFilter();
 
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    void OnKeyEventTask(std::shared_ptr<IInputEventConsumer> consumer,
-        std::shared_ptr<KeyEvent> keyEvent);
+    void OnKeyEventTask(std::shared_ptr<IInputEventConsumer> consumer, std::shared_ptr<KeyEvent> keyEvent);
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
-    void OnPointerEventTask(std::shared_ptr<IInputEventConsumer> consumer,
-        std::shared_ptr<PointerEvent> pointerEvent);
+    void OnPointerEventTask(std::shared_ptr<IInputEventConsumer> consumer, std::shared_ptr<PointerEvent> pointerEvent);
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
 
 #ifdef OHOS_BUILD_ENABLE_ANCO
-    bool IsValidAncoWindow(const std::vector<WindowInfo> &windows);
+    bool IsValidAncoWindow(const std::vector<WindowInfo>& windows);
 #endif // OHOS_BUILD_ENABLE_ANCO
 
 private:

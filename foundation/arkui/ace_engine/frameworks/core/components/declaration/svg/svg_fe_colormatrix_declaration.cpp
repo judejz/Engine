@@ -38,13 +38,9 @@ bool SvgFeColorMatrixDeclaration::SetSpecializedValue(const std::pair<std::strin
 {
     static const LinearMapNode<void (*)(const std::string&, SvgFeColorMatrixDeclaration&)> attrs[] = {
         { DOM_SVG_FE_TYPE,
-            [](const std::string& val, SvgFeColorMatrixDeclaration& declaration) {
-                declaration.SetType(val);
-            } },
+            [](const std::string& val, SvgFeColorMatrixDeclaration& declaration) { declaration.SetType(val); } },
         { DOM_SVG_FE_VALUES,
-            [](const std::string& val, SvgFeColorMatrixDeclaration& declaration) {
-                declaration.SetValues(val);
-            } },
+            [](const std::string& val, SvgFeColorMatrixDeclaration& declaration) { declaration.SetValues(val); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
     if (attrIter != -1) {

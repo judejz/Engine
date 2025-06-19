@@ -34,8 +34,8 @@ void ScreenModel::Create(uint64_t screenId)
     auto stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
     ACE_SCOPED_TRACE("Create[%s][self:%d][%" PRIu64 "]", V2::SCREEN_ETS_TAG, nodeId, screenSession->GetScreenId());
-    auto frameNode = ScreenNode::GetOrCreateScreenNode(V2::SCREEN_ETS_TAG, nodeId,
-        [&screenSession]() { return AceType::MakeRefPtr<ScreenPattern>(screenSession); });
+    auto frameNode = ScreenNode::GetOrCreateScreenNode(
+        V2::SCREEN_ETS_TAG, nodeId, [&screenSession]() { return AceType::MakeRefPtr<ScreenPattern>(screenSession); });
     stack->Push(frameNode);
     frameNode->SetExclusiveEventForChild(true);
     ACE_UPDATE_LAYOUT_PROPERTY(LayoutProperty, Alignment, Alignment::TOP_LEFT);

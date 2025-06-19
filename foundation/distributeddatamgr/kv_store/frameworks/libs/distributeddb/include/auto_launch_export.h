@@ -30,7 +30,7 @@ struct AutoLaunchOption {
     std::string schema;
     bool createDirByStoreIdOnly = false;
     std::string dataDir;
-    KvStoreObserver *observer = nullptr;
+    KvStoreObserver* observer = nullptr;
     int conflictType = 0;
     KvStoreNbConflictNotifier notifier;
     SecurityOption secOption;
@@ -39,7 +39,7 @@ struct AutoLaunchOption {
     bool isNeedCompressOnSync = false;
     uint8_t compressionRate = 100; // valid in [1, 100].
     bool isAutoSync = true;
-    StoreObserver *storeObserver = nullptr;
+    StoreObserver* storeObserver = nullptr;
     bool syncDualTupleMode = false; // communicator label use dualTuple hash or not
     uint32_t iterateTimes = 0;
 };
@@ -53,7 +53,7 @@ struct AutoLaunchParam {
     std::string path;
 };
 
-using AutoLaunchRequestCallback = std::function<bool (const std::string &identifier, AutoLaunchParam &param)>;
+using AutoLaunchRequestCallback = std::function<bool(const std::string& identifier, AutoLaunchParam& param)>;
 } // namespace DistributedDB
 
 #endif // DISTRIBUTEDDB_AUTO_LAUNCH_EXPORT_H

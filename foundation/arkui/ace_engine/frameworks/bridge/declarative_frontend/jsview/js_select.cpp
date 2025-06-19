@@ -879,12 +879,12 @@ void JSSelect::SetDivider(const JSCallbackInfo& info)
 
     if (info.Length() >= 1 && info[0]->IsObject()) {
         JSRef<JSObject> obj = JSRef<JSObject>::Cast(info[0]);
-       
+
         Dimension strokeWidth = defaultStrokeWidth;
         if (ConvertFromJSValueNG(obj->GetProperty("strokeWidth"), strokeWidth) && CheckDividerValue(strokeWidth)) {
             divider.strokeWidth = strokeWidth;
         }
-        
+
         Color color = defaultColor;
         if (ConvertFromJSValue(obj->GetProperty("color"), color)) {
             divider.color = color;
@@ -896,7 +896,7 @@ void JSSelect::SetDivider(const JSCallbackInfo& info)
         }
 
         Dimension endMargin = defaultMargin;
-        if (ConvertFromJSValueNG(obj->GetProperty("endMargin"), endMargin) &&  CheckDividerValue(endMargin)) {
+        if (ConvertFromJSValueNG(obj->GetProperty("endMargin"), endMargin) && CheckDividerValue(endMargin)) {
             divider.endMargin = endMargin;
         }
     } else if (info.Length() >= 1 && info[0]->IsNull()) {
@@ -905,7 +905,7 @@ void JSSelect::SetDivider(const JSCallbackInfo& info)
     SelectModel::GetInstance()->SetDivider(divider);
 }
 
-bool JSSelect::CheckDividerValue(const Dimension &dimension)
+bool JSSelect::CheckDividerValue(const Dimension& dimension)
 {
     if (dimension.Value() >= 0.0f && dimension.Unit() != DimensionUnit::PERCENT) {
         return true;

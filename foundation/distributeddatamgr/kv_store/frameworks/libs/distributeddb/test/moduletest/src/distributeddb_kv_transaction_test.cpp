@@ -51,33 +51,30 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
-KvStoreDelegate *g_transactionDelegate = nullptr; // the delegate used in this suit.
-KvStoreDelegateManager *g_transactionManager = nullptr;
-void DistributeddbKvTransactionTest::SetUpTestCase(void)
-{
-}
+KvStoreDelegate* g_transactionDelegate = nullptr; // the delegate used in this suit.
+KvStoreDelegateManager* g_transactionManager = nullptr;
+void DistributeddbKvTransactionTest::SetUpTestCase(void) {}
 
-void DistributeddbKvTransactionTest::TearDownTestCase(void)
-{
-}
+void DistributeddbKvTransactionTest::TearDownTestCase(void) {}
 
 void DistributeddbKvTransactionTest::SetUp(void)
 {
     MST_LOG("SetUpTestCase before all cases local[%d].", IS_LOCAL);
     RemoveDir(DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
 
-    g_transactionDelegate = DistributedTestTools::GetDelegateSuccess(g_transactionManager,
-        g_kvdbParameter1, g_kvOption);
+    g_transactionDelegate =
+        DistributedTestTools::GetDelegateSuccess(g_transactionManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(g_transactionManager != nullptr && g_transactionDelegate != nullptr);
 }
 
@@ -924,7 +921,7 @@ HWTEST_F(DistributeddbKvTransactionTest, Pressure006, TestSize.Level1)
      */
     DBStatus statusPut = DistributedTestTools::Put(*g_transactionDelegate, KEY_EMPTY, VALUE_1);
     EXPECT_TRUE(statusPut != DBStatus::OK);
-     /**
+    /**
      * @tc.steps: step4. rollback transaction and get.
      * @tc.expected: step4. rollback successfully and get null of k1,k2.
      */
@@ -943,8 +940,8 @@ HWTEST_F(DistributeddbKvTransactionTest, Pressure006, TestSize.Level1)
  */
 HWTEST_F(DistributeddbKvTransactionTest, Pressure007, TestSize.Level1)
 {
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     delegate = DistributedTestTools::GetDelegateSuccess(manager, g_kvdbParameter2_1_2, g_kvOption);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
 
@@ -976,8 +973,7 @@ HWTEST_F(DistributeddbKvTransactionTest, Pressure007, TestSize.Level1)
      * @tc.steps: step4. rollback transaction and get.
      * @tc.expected: step4. rollback failed and get null of k1,k2.
      */
-    delegate = DistributedTestTools::GetDelegateSuccess(manager,
-        g_kvdbParameter2_1_2, g_kvOption);
+    delegate = DistributedTestTools::GetDelegateSuccess(manager, g_kvdbParameter2_1_2, g_kvOption);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
     DBStatus statusRollback = delegate->Rollback();
     EXPECT_TRUE(statusRollback != DBStatus::OK);
@@ -1148,14 +1144,13 @@ int g_singleThreadComplete = 0;
 bool g_singleThreadSuccess = true;
 void ConsistencyCheck(Key kLeft, Key kRight)
 {
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
-    delegate = DistributedTestTools::GetDelegateSuccess(delegateManager,
-        g_kvdbParameter1, g_kvOption);
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
+    delegate = DistributedTestTools::GetDelegateSuccess(delegateManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(delegateManager != nullptr && delegate != nullptr);
 
     while (g_singleThreadComplete < static_cast<int>(SINGLE_THREAD_NUM)) {
-        KvStoreSnapshotDelegate *snapShot = DistributedTestTools::GetKvStoreSnapshot(*delegate);
+        KvStoreSnapshotDelegate* snapShot = DistributedTestTools::GetKvStoreSnapshot(*delegate);
         if (snapShot == nullptr) {
             MST_LOG("ConsistencyCheck get snapShot failed.");
             return;
@@ -1183,10 +1178,9 @@ void ConsistencyBusiness(Key kLeft, Value vLeft, Key kRight, Value vRight)
 {
     // wait 100 ms, let ConsistencyCheck begin
     std::this_thread::sleep_for(std::chrono::duration<float, std::milli>(HUNDRED_MILLI_SECONDS));
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
-    delegate = DistributedTestTools::GetDelegateSuccess(delegateManager,
-        g_kvdbParameter1, g_kvOption);
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
+    delegate = DistributedTestTools::GetDelegateSuccess(delegateManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(delegateManager != nullptr && delegate != nullptr);
 
     MST_LOG("ConsistencyBusiness put %d,%d.", GetIntValue(vLeft), GetIntValue(vRight));
@@ -1198,8 +1192,8 @@ void ConsistencyBusiness(Key kLeft, Value vLeft, Key kRight, Value vRight)
     std::this_thread::sleep_for(std::chrono::duration<float, std::milli>(FIFTY_MILI_SECONDS));
     DBStatus statusCommit = delegate->Commit();
     std::this_thread::sleep_for(std::chrono::duration<float, std::milli>(FIFTY_MILI_SECONDS));
-    if (statusPutLeft != DBStatus::OK || statusPutRight != DBStatus::OK ||
-        statusStart != DBStatus::OK || statusCommit != DBStatus::OK) {
+    if (statusPutLeft != DBStatus::OK || statusPutRight != DBStatus::OK || statusStart != DBStatus::OK ||
+        statusCommit != DBStatus::OK) {
         MST_LOG("ConsistencyBusiness put failed.");
         g_singleThreadComplete++;
         g_singleThreadSuccess = false;
@@ -1229,8 +1223,8 @@ HWTEST_F(DistributeddbKvTransactionTest, Acid003, TestSize.Level1)
 
     Entry entry1, entry2;
     vector<Entry> entries1;
-    entry1 = {KEY_CONS_1, base};
-    entry2 = {KEY_CONS_2, base};
+    entry1 = { KEY_CONS_1, base };
+    entry2 = { KEY_CONS_2, base };
     entries1.push_back(entry1);
     entries1.push_back(entry2);
     /**
@@ -1267,15 +1261,15 @@ HWTEST_F(DistributeddbKvTransactionTest, Acid003, TestSize.Level1)
 
 bool g_batchThreadSuccess = true;
 bool g_batchThreadComplete = false;
-void ConsistencyBatchCheck(vector<Key> *kLeft, vector<Key> *kRight, int size)
+void ConsistencyBatchCheck(vector<Key>* kLeft, vector<Key>* kRight, int size)
 {
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
     delegate = DistributedTestTools::GetDelegateSuccess(delegateManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(delegateManager != nullptr && delegate != nullptr);
 
     while (!g_batchThreadComplete) {
-        KvStoreSnapshotDelegate *snapShot = DistributedTestTools::GetKvStoreSnapshot(*delegate);
+        KvStoreSnapshotDelegate* snapShot = DistributedTestTools::GetKvStoreSnapshot(*delegate);
         if (snapShot == nullptr) {
             MST_LOG("ConsistencyBatchCheck get snapShot failed.");
             return;
@@ -1300,11 +1294,11 @@ void ConsistencyBatchCheck(vector<Key> *kLeft, vector<Key> *kRight, int size)
     delegateManager = nullptr;
 }
 
-void TransactionCheckConsistency(vector<Entry> &entries1, vector<Key> &allKeys1,
-    vector<Entry> &entries2, vector<Key> &allKeys2)
+void TransactionCheckConsistency(
+    vector<Entry>& entries1, vector<Key>& allKeys1, vector<Entry>& entries2, vector<Key>& allKeys2)
 {
-    Key query1 = {'k', 'a'};
-    Key query2 = {'k', 'b'};
+    Key query1 = { 'k', 'a' };
+    Key query2 = { 'k', 'b' };
     /**
      * @tc.steps: step1. putBatch 20 items of (keys1,values1)(key2,values2).
      * @tc.expected: step1. putBatch successfully to construct exist data in db.
@@ -1420,7 +1414,7 @@ bool CheckKeyHolding(Key applyKey)
     return true;
 }
 
-Key GetKey(KvStoreDelegate *&delegate, KvStoreSnapshotDelegate *&snapShot, vector<Key> *&allKeys)
+Key GetKey(KvStoreDelegate*& delegate, KvStoreSnapshotDelegate*& snapShot, vector<Key>*& allKeys)
 {
     Key num = KEY_EMPTY;
     Value ticket;
@@ -1438,15 +1432,15 @@ Key GetKey(KvStoreDelegate *&delegate, KvStoreSnapshotDelegate *&snapShot, vecto
     return num;
 }
 
-void IsolationBussiness(vector<Key> *allKeys, Key key)
+void IsolationBussiness(vector<Key>* allKeys, Key key)
 {
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
     delegate = DistributedTestTools::GetDelegateSuccess(delegateManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(delegateManager != nullptr && delegate != nullptr);
     bool hasTickets = true;
     while (hasTickets) {
-        KvStoreSnapshotDelegate *snapShot = DistributedTestTools::GetKvStoreSnapshot(*delegate);
+        KvStoreSnapshotDelegate* snapShot = DistributedTestTools::GetKvStoreSnapshot(*delegate);
         if (snapShot == nullptr) {
             MST_LOG("IsolationBussiness get snapShot failed.");
             return;
@@ -1553,8 +1547,8 @@ HWTEST_F(DistributeddbKvTransactionTest, Acid006, TestSize.Level1)
 {
     DistributedTestTools::Clear(*g_transactionDelegate);
 
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
     delegate = DistributedTestTools::GetDelegateSuccess(delegateManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(delegateManager != nullptr && delegate != nullptr);
     vector<Entry> entries1;
@@ -1586,8 +1580,8 @@ HWTEST_F(DistributeddbKvTransactionTest, Acid006, TestSize.Level1)
     DBStatus statusClose = delegateManager->CloseKvStore(delegate);
     EXPECT_TRUE(statusClose == DBStatus::OK);
     delegate = nullptr;
-    KvStoreDelegate *delegateNew = nullptr;
-    KvStoreDelegateManager *delegateManagerNew = nullptr;
+    KvStoreDelegate* delegateNew = nullptr;
+    KvStoreDelegateManager* delegateManagerNew = nullptr;
     delegateNew = DistributedTestTools::GetDelegateSuccess(delegateManagerNew, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(delegateManagerNew != nullptr && delegateNew != nullptr) << "fail to create exist kvdb";
     /**
@@ -1632,10 +1626,10 @@ HWTEST_F(DistributeddbKvTransactionTest, ComplexAction001, TestSize.Level1)
      *    and then close the db without the transaction committed.
      * @tc.expected: step2. start the db and transaction and close the db successfully.
      */
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     KvOption option = g_kvOption;
     option.createIfNecessary = false;
-    KvStoreDelegate *delegate = DistributedTestTools::GetDelegateSuccess(manager, g_kvdbParameter1, option);
+    KvStoreDelegate* delegate = DistributedTestTools::GetDelegateSuccess(manager, g_kvdbParameter1, option);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
     EXPECT_EQ(delegate->StartTransaction(), DBStatus::OK);
     DBStatus status = DistributedTestTools::Put(*delegate, KEY_1, VALUE_1);
@@ -1648,8 +1642,8 @@ HWTEST_F(DistributeddbKvTransactionTest, ComplexAction001, TestSize.Level1)
      * @tc.steps: step3. reopen the same db again and the data on db.
      * @tc.expected: step3. can't find the data on db.
      */
-    g_transactionDelegate = DistributedTestTools::GetDelegateSuccess(g_transactionManager,
-        g_kvdbParameter1, g_kvOption);
+    g_transactionDelegate =
+        DistributedTestTools::GetDelegateSuccess(g_transactionManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(g_transactionManager != nullptr && g_transactionDelegate != nullptr);
     Value value = DistributedTestTools::Get(*g_transactionDelegate, KEY_1);
     EXPECT_TRUE(value.size() == 0);
@@ -1664,10 +1658,9 @@ HWTEST_F(DistributeddbKvTransactionTest, ComplexAction001, TestSize.Level1)
  */
 HWTEST_F(DistributeddbKvTransactionTest, ComplexAction002, TestSize.Level1)
 {
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
-    delegate = DistributedTestTools::GetDelegateSuccess(delegateManager,
-        g_kvdbParameter2_1_1, g_kvOption);
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
+    delegate = DistributedTestTools::GetDelegateSuccess(delegateManager, g_kvdbParameter2_1_1, g_kvOption);
     ASSERT_TRUE(delegateManager != nullptr && delegate != nullptr) << "fail to create exist kvdb";
     EXPECT_TRUE(delegateManager->CloseKvStore(delegate) == OK);
     delegate = nullptr;
@@ -1692,8 +1685,8 @@ HWTEST_F(DistributeddbKvTransactionTest, ComplexAction003, TestSize.Level1)
 {
     DistributedTestTools::Clear(*g_transactionDelegate);
 
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
     delegate = DistributedTestTools::GetDelegateSuccess(delegateManager, g_kvdbParameter2_1_1, g_kvOption);
     ASSERT_TRUE(delegateManager != nullptr && delegate != nullptr) << "fail to create exist kvdb";
     /**
@@ -1728,8 +1721,8 @@ HWTEST_F(DistributeddbKvTransactionTest, ComplexAction003, TestSize.Level1)
 HWTEST_F(DistributeddbKvTransactionTest, CommitHistory001, TestSize.Level2)
 {
     DistributedTestTools::Clear(*g_transactionDelegate);
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
     delegate = DistributedTestTools::GetDelegateSuccess(delegateManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(delegateManager != nullptr && delegate != nullptr) << "fail to create exist kvdb";
 
@@ -1807,10 +1800,9 @@ HWTEST_F(DistributeddbKvTransactionTest, CommitHistory003, TestSize.Level2)
 {
     DistributedTestTools::Clear(*g_transactionDelegate);
 
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
-    delegate = DistributedTestTools::GetDelegateSuccess(delegateManager,
-        g_kvdbParameter1, g_kvOption);
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
+    delegate = DistributedTestTools::GetDelegateSuccess(delegateManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(delegateManager != nullptr && delegate != nullptr) << "fail to create exist kvdb";
 
     /**
@@ -1850,8 +1842,8 @@ HWTEST_F(DistributeddbKvTransactionTest, BasicActionAcid001, TestSize.Level2)
      * @tc.expected: step1. operate successfully and get v1=2 of k1 finally.
      */
     for (int index = 0; index < BASIC_ACID_RUN_TIME; ++index) {
-        DistributedCrudTransactionTools transactionTools(*g_transactionDelegate, CrudMode::PUT_BATCH, CrudMode::PUT,
-            false, IS_LOCAL);
+        DistributedCrudTransactionTools transactionTools(
+            *g_transactionDelegate, CrudMode::PUT_BATCH, CrudMode::PUT, false, IS_LOCAL);
         EXPECT_TRUE(transactionTools.testCrudTransaction());
     }
 }
@@ -1870,8 +1862,8 @@ HWTEST_F(DistributeddbKvTransactionTest, BasicActionAcid002, TestSize.Level2)
      * @tc.expected: step1. operate successfully and no data exist in db.
      */
     for (int index = 0; index < BASIC_ACID_RUN_TIME; ++index) {
-        DistributedCrudTransactionTools transactionTools(*g_transactionDelegate, CrudMode::DELETE_BATCH,
-            CrudMode::DELETE, true, IS_LOCAL);
+        DistributedCrudTransactionTools transactionTools(
+            *g_transactionDelegate, CrudMode::DELETE_BATCH, CrudMode::DELETE, true, IS_LOCAL);
         EXPECT_TRUE(transactionTools.testCrudTransaction());
     }
 }
@@ -1890,8 +1882,8 @@ HWTEST_F(DistributeddbKvTransactionTest, BasicActionAcid003, TestSize.Level2)
      * @tc.expected: step1. operate successfully and get v1=2 of k1.
      */
     for (int index = 0; index < BASIC_ACID_RUN_TIME; ++index) {
-        DistributedCrudTransactionTools transactionTools(*g_transactionDelegate, CrudMode::DELETE_BATCH,
-            CrudMode::PUT, true, IS_LOCAL);
+        DistributedCrudTransactionTools transactionTools(
+            *g_transactionDelegate, CrudMode::DELETE_BATCH, CrudMode::PUT, true, IS_LOCAL);
         EXPECT_TRUE(transactionTools.testCrudTransaction());
     }
 }
@@ -1910,8 +1902,8 @@ HWTEST_F(DistributeddbKvTransactionTest, BasicActionAcid004, TestSize.Level2)
      * @tc.expected: step1. operate successfully and get null of k1 but the size of keys is 128.
      */
     for (int index = 0; index < BASIC_ACID_RUN_TIME; ++index) {
-        DistributedCrudTransactionTools transactionTools(*g_transactionDelegate, CrudMode::PUT_BATCH,
-            CrudMode::DELETE, false, IS_LOCAL);
+        DistributedCrudTransactionTools transactionTools(
+            *g_transactionDelegate, CrudMode::PUT_BATCH, CrudMode::DELETE, false, IS_LOCAL);
         EXPECT_TRUE(transactionTools.testCrudTransaction());
     }
 }
@@ -1930,8 +1922,8 @@ HWTEST_F(DistributeddbKvTransactionTest, BasicActionAcid005, TestSize.Level2)
      * @tc.expected: step1. operate successfully and get v1=2 of k1.
      */
     for (int index = 0; index < BASIC_ACID_RUN_TIME; ++index) {
-        DistributedCrudTransactionTools transactionTools(*g_transactionDelegate, CrudMode::CLEAR,
-            CrudMode::PUT, true, IS_LOCAL);
+        DistributedCrudTransactionTools transactionTools(
+            *g_transactionDelegate, CrudMode::CLEAR, CrudMode::PUT, true, IS_LOCAL);
         EXPECT_TRUE(transactionTools.testCrudTransaction());
     }
 }
@@ -1950,8 +1942,8 @@ HWTEST_F(DistributeddbKvTransactionTest, BasicActionAcid006, TestSize.Level2)
      * @tc.expected: step1. operate successfully and get null of db.
      */
     for (int index = 0; index < BASIC_ACID_RUN_TIME; ++index) {
-        DistributedCrudTransactionTools transactionTools(*g_transactionDelegate, CrudMode::PUT_BATCH,
-            CrudMode::CLEAR, true, IS_LOCAL);
+        DistributedCrudTransactionTools transactionTools(
+            *g_transactionDelegate, CrudMode::PUT_BATCH, CrudMode::CLEAR, true, IS_LOCAL);
         EXPECT_TRUE(transactionTools.testCrudTransaction());
     }
 }
@@ -1970,8 +1962,8 @@ HWTEST_F(DistributeddbKvTransactionTest, BasicActionAcid007, TestSize.Level2)
      * @tc.expected: step1. operate successfully and the size getEntries is 128,values=2.
      */
     for (int index = 0; index < BASIC_ACID_RUN_TIME; ++index) {
-        DistributedCrudTransactionTools transactionTools(*g_transactionDelegate,
-            CrudMode::DELETE_BATCH, CrudMode::PUT_BATCH, true, IS_LOCAL);
+        DistributedCrudTransactionTools transactionTools(
+            *g_transactionDelegate, CrudMode::DELETE_BATCH, CrudMode::PUT_BATCH, true, IS_LOCAL);
         EXPECT_TRUE(transactionTools.testCrudTransaction());
     }
 }
@@ -1990,10 +1982,10 @@ HWTEST_F(DistributeddbKvTransactionTest, BasicActionAcid008, TestSize.Level2)
      * @tc.expected: step1. operate successfully and no data exist in db finally.
      */
     for (int index = 0; index < BASIC_ACID_RUN_TIME; ++index) {
-        DistributedCrudTransactionTools transactionTools(*g_transactionDelegate, CrudMode::DELETE_BATCH,
-            CrudMode::CLEAR, true, IS_LOCAL);
+        DistributedCrudTransactionTools transactionTools(
+            *g_transactionDelegate, CrudMode::DELETE_BATCH, CrudMode::CLEAR, true, IS_LOCAL);
         EXPECT_TRUE(transactionTools.testCrudTransaction());
     }
 }
-}
+} // namespace DistributeddbKvTransaction
 #endif // OMIT_MULTI_VER

@@ -60,7 +60,7 @@ public:
      * @param quotaPolicies The list of network quota policy, {@link NetQuotaPolicy}.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies) = 0;
+    virtual int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy>& quotaPolicies) = 0;
 
     /**
      * Notify the metered ifaces change
@@ -68,7 +68,7 @@ public:
      * @param ifaces The vector of metered ifaces
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces) = 0;
+    virtual int32_t NetMeteredIfacesChange(std::vector<std::string>& ifaces) = 0;
 
     /**
      * Notify the background policy change
@@ -81,7 +81,7 @@ public:
     /**
      * @deprecated
      */
-    virtual int32_t NetStrategySwitch(const std::string &simId, bool enable) = 0;
+    virtual int32_t NetStrategySwitch(const std::string& simId, bool enable) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

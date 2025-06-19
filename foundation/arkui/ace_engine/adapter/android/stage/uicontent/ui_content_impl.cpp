@@ -194,8 +194,7 @@ void UIContentImpl::InitializeByName(OHOS::Rosen::Window* window, const std::str
     InitializeInner(window, name, true);
 }
 
-void UIContentImpl::InitializeInner(
-    OHOS::Rosen::Window* window, const std::string& url, bool isNamedRouter)
+void UIContentImpl::InitializeInner(OHOS::Rosen::Window* window, const std::string& url, bool isNamedRouter)
 {
     if (window) {
         CommonInitialize(window, url);
@@ -273,7 +272,7 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
             if (dynamicLoadFlag) {
                 auto fileAssetProvider = AceType::MakeRefPtr<FileAssetProvider>();
                 if (fileAssetProvider->Initialize(
-                    assetProvider->GetAppDataModuleDir() + "/" + moduleName, hapAssetPaths)) {
+                        assetProvider->GetAppDataModuleDir() + "/" + moduleName, hapAssetPaths)) {
                     LOGD("Push AssetProvider to queue.");
                     assetManagerImpl->PushBack(std::move(fileAssetProvider));
                 }
@@ -660,7 +659,7 @@ void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Ros
 {
     LOGI("UIContentImpl: UpdateViewportConfig %{public}s", config.ToString().c_str());
     ACE_SCOPED_TRACE("UpdateViewportConfig %s", config.ToString().c_str());
-    
+
     auto orientation = config.Height() >= config.Width() ? ORIENTATION_PORTRAIT : ORIENTATION_LANDSCAPE;
     SystemProperties::InitDeviceInfo(config.Width(), config.Height(), orientation, config.Density(), false);
     SystemProperties::SetResolution(config.Density());
@@ -775,11 +774,10 @@ void UIContentImpl::InitializeSubWindow()
     std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo;
     std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> runtimeContext;
 
-    auto frontendType = CJUtils::IsCJFrontendContext(context_.lock().get())
-        ? FrontendType::DECLARATIVE_CJ
-        : FrontendType::DECLARATIVE_JS;
-    auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType,
-        runtimeContext, abilityInfo, std::make_unique<ContentEventCallback>([] {
+    auto frontendType = CJUtils::IsCJFrontendContext(context_.lock().get()) ? FrontendType::DECLARATIVE_CJ
+                                                                            : FrontendType::DECLARATIVE_JS;
+    auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType, runtimeContext,
+        abilityInfo, std::make_unique<ContentEventCallback>([] {
             // Sub-window ,just return.
             LOGI("Content event callback");
         }),

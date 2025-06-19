@@ -29,7 +29,7 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION,
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<AVAllocator> AVAllocatorFactory::CreateSurfaceAllocator(const BufferRequestConfig &config)
+std::shared_ptr<AVAllocator> AVAllocatorFactory::CreateSurfaceAllocator(const BufferRequestConfig& config)
 {
     auto allocator = std::shared_ptr<AVSurfaceAllocator>(new AVSurfaceAllocator());
     FALSE_RETURN_V_MSG_E(allocator != nullptr, nullptr, "Create AVSurfaceAllocator failed, no memory");
@@ -49,23 +49,23 @@ AVSurfaceAllocator::AVSurfaceAllocator()
     };
 }
 
-void *AVSurfaceAllocator::Alloc(int32_t capacity)
+void* AVSurfaceAllocator::Alloc(int32_t capacity)
 {
     (void)capacity;
     sptr<SurfaceBuffer> surfaceBuffer = SurfaceBuffer::Create();
     FALSE_RETURN_V_MSG_E(surfaceBuffer != nullptr, nullptr, "No memory for new SurfaceBuffer!");
     GSError ret = surfaceBuffer->Alloc(config_);
-    FALSE_RETURN_V_MSG_E(ret == GSERROR_OK, nullptr, "Surface Buffer Alloc failed, %{public}s",
-                         GSErrorStr(ret).c_str());
+    FALSE_RETURN_V_MSG_E(
+        ret == GSERROR_OK, nullptr, "Surface Buffer Alloc failed, %{public}s", GSErrorStr(ret).c_str());
     surfaceBuffer->IncStrongRef(surfaceBuffer.GetRefPtr());
-    return static_cast<void *>(surfaceBuffer.GetRefPtr());
+    return static_cast<void*>(surfaceBuffer.GetRefPtr());
 }
 
-bool AVSurfaceAllocator::Free(void *ptr)
+bool AVSurfaceAllocator::Free(void* ptr)
 {
     FALSE_RETURN_V_MSG_E(ptr != nullptr, false, "ptr is nullptr");
 
-    sptr<SurfaceBuffer> surfaceBuffer = sptr<SurfaceBuffer>(static_cast<SurfaceBuffer *>(ptr));
+    sptr<SurfaceBuffer> surfaceBuffer = sptr<SurfaceBuffer>(static_cast<SurfaceBuffer*>(ptr));
     surfaceBuffer->DecStrongRef(surfaceBuffer.GetRefPtr());
 
     MEDIA_LOG_DD("GetSptrRefCount:%{public}d", surfaceBuffer->GetSptrRefCount());
@@ -94,27 +94,27 @@ AVSurfaceMemory::~AVSurfaceMemory()
 
 Status AVSurfaceMemory::Init()
 {
-    surfaceBuffer_ = sptr<SurfaceBuffer>(static_cast<SurfaceBuffer *>(allocator_->Alloc(0)));
+    surfaceBuffer_ = sptr<SurfaceBuffer>(static_cast<SurfaceBuffer*>(allocator_->Alloc(0)));
     FALSE_RETURN_V_MSG_E(surfaceBuffer_ != nullptr, Status::ERROR_NO_MEMORY, "surfaceBuffer_ alloc failed");
     capacity_ = static_cast<int32_t>(surfaceBuffer_->GetSize());
 
     return Status::OK;
 }
 
-Status AVSurfaceMemory::Init(MessageParcel &parcel)
+Status AVSurfaceMemory::Init(MessageParcel& parcel)
 {
     (void)parcel.ReadUint64();
     return InitSurfaceBuffer(parcel);
 }
 
-Status AVSurfaceMemory::InitSurfaceBuffer(MessageParcel &parcel)
+Status AVSurfaceMemory::InitSurfaceBuffer(MessageParcel& parcel)
 {
     surfaceBuffer_ = SurfaceBuffer::Create();
     FALSE_RETURN_V_MSG_E(surfaceBuffer_ != nullptr, Status::ERROR_NO_MEMORY, "No memory for new SurfaceBuffer!");
 
     GSError ret = surfaceBuffer_->ReadFromMessageParcel(parcel);
     FALSE_RETURN_V_MSG_E(ret == GSERROR_OK, Status::ERROR_INVALID_OPERATION, "Read message parcel failed! %{public}s",
-                         GSErrorStr(ret).c_str());
+        GSErrorStr(ret).c_str());
     capacity_ = static_cast<int32_t>(surfaceBuffer_->GetSize());
 
     return Status::OK;
@@ -128,13 +128,13 @@ Status AVSurfaceMemory::InitSurfaceBuffer(sptr<SurfaceBuffer> surfaceBuffer)
     return Status::OK;
 }
 
-bool AVSurfaceMemory::WriteToMessageParcel(MessageParcel &parcel)
+bool AVSurfaceMemory::WriteToMessageParcel(MessageParcel& parcel)
 {
 #ifdef MEDIA_OHOS
     MessageParcel bufferParcel;
     GSError gsRet = surfaceBuffer_->WriteToMessageParcel(bufferParcel);
-    FALSE_RETURN_V_MSG_E(gsRet == GSERROR_OK, false, "Write message parcel failed!, %{public}s",
-                         GSErrorStr(gsRet).c_str());
+    FALSE_RETURN_V_MSG_E(
+        gsRet == GSERROR_OK, false, "Write message parcel failed!, %{public}s", GSErrorStr(gsRet).c_str());
     size_t size = bufferParcel.GetDataSize();
     return parcel.WriteUint64(static_cast<uint64_t>(size)) && parcel.Append(bufferParcel);
 #else
@@ -142,7 +142,7 @@ bool AVSurfaceMemory::WriteToMessageParcel(MessageParcel &parcel)
 #endif
 }
 
-bool AVSurfaceMemory::ReadFromMessageParcel(MessageParcel &parcel)
+bool AVSurfaceMemory::ReadFromMessageParcel(MessageParcel& parcel)
 {
 #ifdef MEDIA_OHOS
     uint64_t size = 0;
@@ -154,10 +154,10 @@ bool AVSurfaceMemory::ReadFromMessageParcel(MessageParcel &parcel)
 #endif
 }
 
-uint8_t *AVSurfaceMemory::GetAddr()
+uint8_t* AVSurfaceMemory::GetAddr()
 {
     if (isFirstFlag_) {
-        base_ = reinterpret_cast<uint8_t *>(surfaceBuffer_->GetVirAddr());
+        base_ = reinterpret_cast<uint8_t*>(surfaceBuffer_->GetVirAddr());
         isFirstFlag_ = false;
     }
     return base_;

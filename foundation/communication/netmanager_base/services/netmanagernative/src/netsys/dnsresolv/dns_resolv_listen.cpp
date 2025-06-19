@@ -51,7 +51,7 @@ DnsResolvListen::~DnsResolvListen()
 void DnsResolvListen::ProcGetConfigCommand(int clientSockFd, uint16_t netId, uint32_t uid)
 {
     NETNATIVE_LOG_D("DnsResolvListen::ProcGetConfigCommand uid = [%{public}u]", uid);
-    ResolvConfig sendData = {0};
+    ResolvConfig sendData = { 0 };
     std::vector<std::string> servers;
     std::vector<std::string> domains;
     uint16_t baseTimeoutMsec = DEFAULT_TIMEOUT;
@@ -63,11 +63,11 @@ void DnsResolvListen::ProcGetConfigCommand(int clientSockFd, uint16_t netId, uin
 
     int status = -1;
     if (DnsParamCache::GetInstance().IsVpnOpen() && netId == 0) {
-        status = DnsParamCache::GetInstance().GetResolverConfig(static_cast<uint16_t>(netId), uid, servers,
-                                                                domains, baseTimeoutMsec, retryCount);
+        status = DnsParamCache::GetInstance().GetResolverConfig(
+            static_cast<uint16_t>(netId), uid, servers, domains, baseTimeoutMsec, retryCount);
     } else {
-        status = DnsParamCache::GetInstance().GetResolverConfig(static_cast<uint16_t>(netId), servers,
-                                                                domains, baseTimeoutMsec, retryCount);
+        status = DnsParamCache::GetInstance().GetResolverConfig(
+            static_cast<uint16_t>(netId), servers, domains, baseTimeoutMsec, retryCount);
     }
     DNS_CONFIG_PRINT("GetResolverConfig status: %{public}d", status);
     if (status < 0) {
@@ -77,24 +77,24 @@ void DnsResolvListen::ProcGetConfigCommand(int clientSockFd, uint16_t netId, uin
         sendData.timeoutMs = baseTimeoutMsec;
         for (size_t i = 0; i < std::min<size_t>(MAX_SERVER_NUM, servers.size()); i++) {
             if (memcpy_s(sendData.nameservers[i], sizeof(sendData.nameservers[i]), servers[i].c_str(),
-                         servers[i].length()) < 0) {
+                    servers[i].length()) < 0) {
                 DNS_CONFIG_PRINT("mem copy failed");
                 continue;
             }
             DNS_CONFIG_PRINT("i = %{public}d sendData.nameservers: %{public}s", i, sendData.nameservers[i]);
         }
     }
-    if (!PollSendData(clientSockFd, reinterpret_cast<char *>(&sendData), sizeof(ResolvConfig))) {
+    if (!PollSendData(clientSockFd, reinterpret_cast<char*>(&sendData), sizeof(ResolvConfig))) {
         DNS_CONFIG_PRINT("send failed");
     }
     DNS_CONFIG_PRINT("ProcGetConfigCommand end");
 }
 
-int32_t DnsResolvListen::ProcGetKeyForCache(int clientSockFd, char *name)
+int32_t DnsResolvListen::ProcGetKeyForCache(int clientSockFd, char* name)
 {
     DNS_CONFIG_PRINT("ProcGetKeyForCache");
     uint32_t nameLen = 0;
-    if (!PollRecvData(clientSockFd, reinterpret_cast<char *>(&nameLen), sizeof(nameLen))) {
+    if (!PollRecvData(clientSockFd, reinterpret_cast<char*>(&nameLen), sizeof(nameLen))) {
         DNS_CONFIG_PRINT("read errno %{public}d", errno);
         close(clientSockFd);
         return -1;
@@ -125,7 +125,7 @@ void DnsResolvListen::ProcGetCacheCommand(int clientSockFd, uint16_t netId, uint
 {
 #endif
     DNS_CONFIG_PRINT("ProcGetCacheCommand");
-    char name[MAX_HOST_NAME_LEN] = {0};
+    char name[MAX_HOST_NAME_LEN] = { 0 };
     int32_t res = ProcGetKeyForCache(clientSockFd, name);
     if (res < 0) {
         return;
@@ -137,7 +137,7 @@ void DnsResolvListen::ProcGetCacheCommand(int clientSockFd, uint16_t netId, uint
     auto cacheRes = DnsParamCache::GetInstance().GetDnsCache(netId, name);
 
     uint32_t resNum = std::min<uint32_t>(MAX_RESULTS, static_cast<uint32_t>(cacheRes.size()));
-    if (!PollSendData(clientSockFd, reinterpret_cast<char *>(&resNum), sizeof(resNum))) {
+    if (!PollSendData(clientSockFd, reinterpret_cast<char*>(&resNum), sizeof(resNum))) {
         DNS_CONFIG_PRINT("send errno %{public}d", errno);
         close(clientSockFd);
         return;
@@ -149,12 +149,12 @@ void DnsResolvListen::ProcGetCacheCommand(int clientSockFd, uint16_t netId, uint
 
     AddrInfo addrInfo[MAX_RESULTS] = {};
     for (uint32_t i = 0; i < resNum; i++) {
-        if (memcpy_s(reinterpret_cast<char *>(&addrInfo[i]), sizeof(AddrInfo),
-                     reinterpret_cast<char *>(&cacheRes[i]), sizeof(AddrInfo)) != 0) {
+        if (memcpy_s(reinterpret_cast<char*>(&addrInfo[i]), sizeof(AddrInfo), reinterpret_cast<char*>(&cacheRes[i]),
+                sizeof(AddrInfo)) != 0) {
             return;
         }
     }
-    if (!PollSendData(clientSockFd, reinterpret_cast<char *>(addrInfo), sizeof(AddrInfo) * resNum)) {
+    if (!PollSendData(clientSockFd, reinterpret_cast<char*>(addrInfo), sizeof(AddrInfo) * resNum)) {
         DNS_CONFIG_PRINT("send errno %{public}d", errno);
         close(clientSockFd);
         return;
@@ -172,14 +172,14 @@ void DnsResolvListen::ProcSetCacheCommand(int clientSockFd, uint16_t netId, uint
 {
 #endif
     DNS_CONFIG_PRINT("ProcSetCacheCommand");
-    char name[MAX_HOST_NAME_LEN] = {0};
+    char name[MAX_HOST_NAME_LEN] = { 0 };
     int32_t res = ProcGetKeyForCache(clientSockFd, name);
     if (res < 0) {
         return;
     }
 
     uint32_t resNum = 0;
-    if (!PollRecvData(clientSockFd, reinterpret_cast<char *>(&resNum), sizeof(resNum))) {
+    if (!PollRecvData(clientSockFd, reinterpret_cast<char*>(&resNum), sizeof(resNum))) {
         DNS_CONFIG_PRINT("read errno %{public}d", errno);
         close(clientSockFd);
         return;
@@ -191,7 +191,7 @@ void DnsResolvListen::ProcSetCacheCommand(int clientSockFd, uint16_t netId, uint
     }
 
     AddrInfo addrInfo[MAX_RESULTS] = {};
-    if (!PollRecvData(clientSockFd, reinterpret_cast<char *>(addrInfo), sizeof(AddrInfo) * resNum)) {
+    if (!PollRecvData(clientSockFd, reinterpret_cast<char*>(addrInfo), sizeof(AddrInfo) * resNum)) {
         DNS_CONFIG_PRINT("read errno %{public}d", errno);
         close(clientSockFd);
         return;
@@ -210,20 +210,20 @@ void DnsResolvListen::ProcSetCacheCommand(int clientSockFd, uint16_t netId, uint
 void DnsResolvListen::ProcJudgeIpv6Command(int clientSockFd, uint16_t netId)
 {
     int enable = DnsParamCache::GetInstance().IsIpv6Enable(netId) ? 1 : 0;
-    if (!PollSendData(clientSockFd, reinterpret_cast<char *>(&enable), sizeof(int))) {
+    if (!PollSendData(clientSockFd, reinterpret_cast<char*>(&enable), sizeof(int))) {
         DNS_CONFIG_PRINT("send failed");
     }
 }
 
-bool DnsResolvListen::ProcPostDnsThreadResult(int clientSockFd, uint32_t &uid, uint32_t &pid)
+bool DnsResolvListen::ProcPostDnsThreadResult(int clientSockFd, uint32_t& uid, uint32_t& pid)
 {
-    if (!PollRecvData(clientSockFd, reinterpret_cast<char *>(&uid), sizeof(uint32_t))) {
+    if (!PollRecvData(clientSockFd, reinterpret_cast<char*>(&uid), sizeof(uint32_t))) {
         NETNATIVE_LOGE("read1 errno %{public}d", errno);
         close(clientSockFd);
         return false;
     }
 
-    if (!PollRecvData(clientSockFd, reinterpret_cast<char *>(&pid), sizeof(uint32_t))) {
+    if (!PollRecvData(clientSockFd, reinterpret_cast<char*>(&pid), sizeof(uint32_t))) {
         NETNATIVE_LOGE("read2 errno %{public}d", errno);
         close(clientSockFd);
         return false;
@@ -234,7 +234,7 @@ bool DnsResolvListen::ProcPostDnsThreadResult(int clientSockFd, uint32_t &uid, u
 
 void DnsResolvListen::ProcPostDnsResultCommand(int clientSockFd, uint16_t netId)
 {
-    char name[MAX_HOST_NAME_LEN] = {0};
+    char name[MAX_HOST_NAME_LEN] = { 0 };
     uint32_t netid = netId;
     uint32_t uid;
     uint32_t pid;
@@ -242,35 +242,35 @@ void DnsResolvListen::ProcPostDnsResultCommand(int clientSockFd, uint16_t netId)
     if (!ProcPostDnsThreadResult(clientSockFd, uid, pid)) {
         return;
     }
-    
+
     int32_t res = ProcGetKeyForCache(clientSockFd, name);
     if (res < 0) {
         return;
     }
 
     uint32_t usedtime;
-    if (!PollRecvData(clientSockFd, reinterpret_cast<char *>(&usedtime), sizeof(uint32_t))) {
+    if (!PollRecvData(clientSockFd, reinterpret_cast<char*>(&usedtime), sizeof(uint32_t))) {
         NETNATIVE_LOGE("read3 errno %{public}d", errno);
         close(clientSockFd);
         return;
     }
 
     int32_t queryret;
-    if (!PollRecvData(clientSockFd, reinterpret_cast<char *>(&queryret), sizeof(int32_t))) {
+    if (!PollRecvData(clientSockFd, reinterpret_cast<char*>(&queryret), sizeof(int32_t))) {
         NETNATIVE_LOGE("read4 errno %{public}d", errno);
         close(clientSockFd);
         return;
     }
 
     uint32_t ai_size = MAX_RESULTS;
-    if (!PollRecvData(clientSockFd, reinterpret_cast<char *>(&ai_size), sizeof(ai_size))) {
+    if (!PollRecvData(clientSockFd, reinterpret_cast<char*>(&ai_size), sizeof(ai_size))) {
         NETNATIVE_LOGE("read5 errno %{public}d", errno);
         close(clientSockFd);
         return;
     }
 
     struct QueryParam param;
-    if (!PollRecvData(clientSockFd, reinterpret_cast<char *>(&param), sizeof(struct QueryParam))) {
+    if (!PollRecvData(clientSockFd, reinterpret_cast<char*>(&param), sizeof(struct QueryParam))) {
         NETNATIVE_LOGE("read6 errno %{public}d", errno);
         close(clientSockFd);
         return;
@@ -279,13 +279,13 @@ void DnsResolvListen::ProcPostDnsResultCommand(int clientSockFd, uint16_t netId)
     if ((queryret == 0) && (ai_size > 0)) {
         ai_size = std::min<uint32_t>(MAX_RESULTS, ai_size);
         AddrInfo addrInfo[MAX_RESULTS] = {};
-        if (!PollRecvData(clientSockFd, reinterpret_cast<char *>(addrInfo), sizeof(AddrInfo) * ai_size)) {
+        if (!PollRecvData(clientSockFd, reinterpret_cast<char*>(addrInfo), sizeof(AddrInfo) * ai_size)) {
             NETNATIVE_LOGE("read errno %{public}d", errno);
             close(clientSockFd);
             return;
         }
-        DnsQualityDiag::GetInstance().ReportDnsResult(netid, uid, pid, usedtime, name,
-                                                      ai_size, queryret, param, addrInfo);
+        DnsQualityDiag::GetInstance().ReportDnsResult(
+            netid, uid, pid, usedtime, name, ai_size, queryret, param, addrInfo);
     } else {
         DnsQualityDiag::GetInstance().ReportDnsResult(netid, uid, pid, usedtime, name, 0, queryret, param, nullptr);
     }
@@ -298,7 +298,7 @@ void DnsResolvListen::ProcGetDefaultNetworkCommand(int clientSockFd, uint16_t ne
     OHOS::NetManagerStandard::NetConnClient::GetInstance().GetDefaultNet(netHandle);
     int netid = netHandle.GetNetId();
     NETNATIVE_LOGE("ProcGetDefaultNetworkCommand %{public}d", netid);
-    if (!PollSendData(clientSockFd, reinterpret_cast<char *>(&netid), sizeof(int))) {
+    if (!PollSendData(clientSockFd, reinterpret_cast<char*>(&netid), sizeof(int))) {
         NETNATIVE_LOGE("send failed");
     }
 }
@@ -307,7 +307,7 @@ void DnsResolvListen::ProcBindSocketCommand(int clientSockFd, uint16_t netId)
 {
     // Todo recv data
     int32_t fd = 0;
-    if (!PollRecvData(clientSockFd, reinterpret_cast<char *>(&fd), sizeof(int32_t))) {
+    if (!PollRecvData(clientSockFd, reinterpret_cast<char*>(&fd), sizeof(int32_t))) {
         NETNATIVE_LOGE("read errno %{public}d", errno);
         close(clientSockFd);
         return;
@@ -320,19 +320,18 @@ void DnsResolvListen::ProcBindSocketCommand(int clientSockFd, uint16_t netId)
 
 void DnsResolvListen::ProcCommand(int clientSockFd)
 {
-    char buff[sizeof(RequestInfo)] = {0};
+    char buff[sizeof(RequestInfo)] = { 0 };
     if (!PollRecvData(clientSockFd, buff, sizeof(buff))) {
         DNS_CONFIG_PRINT("read errno %{public}d", errno);
         close(clientSockFd);
         return;
     }
 
-    auto info = reinterpret_cast<RequestInfo *>(buff);
+    auto info = reinterpret_cast<RequestInfo*>(buff);
     auto netId = info->netId;
     auto uid = info->uid;
 
-    NETNATIVE_LOG_D("netId = [%{public}u], uid = [%{public}u], command = [%{public}u]",
-                    netId, uid, info->command);
+    NETNATIVE_LOG_D("netId = [%{public}u], uid = [%{public}u], command = [%{public}u]", netId, uid, info->command);
 
     switch (info->command) {
         case GET_CONFIG:
@@ -392,10 +391,10 @@ void DnsResolvListen::StartListen()
     NETNATIVE_LOGE("begin listen");
 
     while (true) {
-        sockaddr_un clientAddr = {0};
+        sockaddr_un clientAddr = { 0 };
         socklen_t len = sizeof(clientAddr);
 
-        int clientSockFd = accept(serverSockFd_, (sockaddr *)&clientAddr, &len);
+        int clientSockFd = accept(serverSockFd_, (sockaddr*)&clientAddr, &len);
         if (clientSockFd < 0) {
             DNS_CONFIG_PRINT("accept errno %{public}d", errno);
             continue;

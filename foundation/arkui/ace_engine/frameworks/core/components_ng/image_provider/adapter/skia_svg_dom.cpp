@@ -94,8 +94,7 @@ void SkiaSvgDom::FitViewPort(const Size& layout)
     }
 }
 
-void SkiaSvgDom::OffScreenDraw(
-    RSCanvas& canvas, const ImageFit& imageFit, const Size& layout)
+void SkiaSvgDom::OffScreenDraw(RSCanvas& canvas, const ImageFit& imageFit, const Size& layout)
 {
     // Create bitmap and bitmapCanvas
     RSBitmap bitmap;
@@ -123,8 +122,7 @@ void SkiaSvgDom::OffScreenDraw(
     canvas.DrawImage(image, 0, 0, Rosen::Drawing::SamplingOptions());
 }
 
-void SkiaSvgDom::DrawImage(
-    RSCanvas& canvas, const ImageFit& imageFit, const Size& layout)
+void SkiaSvgDom::DrawImage(RSCanvas& canvas, const ImageFit& imageFit, const Size& layout)
 {
     OffScreenDraw(canvas, imageFit, layout);
 }

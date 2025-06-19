@@ -26,11 +26,11 @@ namespace MediaAVCodec {
 namespace Sample {
 class Demuxer : public DataProducerBase {
 public:
-    int32_t Init(const std::shared_ptr<SampleInfo> &info) override;
-    int32_t Seek(int64_t position)override;
+    int32_t Init(const std::shared_ptr<SampleInfo>& info) override;
+    int32_t Seek(int64_t position) override;
 
 private:
-    int32_t FillBuffer(CodecBufferInfo &bufferInfo) override;
+    int32_t FillBuffer(CodecBufferInfo& bufferInfo) override;
     int64_t GetFileSize(int32_t fd);
     int32_t GetVideoTrackInfo(std::shared_ptr<OH_AVFormat> sourceFormat);
     bool IsEOS() override;
@@ -40,7 +40,7 @@ private:
     std::shared_ptr<OH_AVDemuxer> demuxer_ = nullptr;
     int32_t videoTrackId_ = -1;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_DATA_PRODUCER_DEMUXER_H

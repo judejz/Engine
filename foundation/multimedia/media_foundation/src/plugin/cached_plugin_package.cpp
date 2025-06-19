@@ -44,8 +44,7 @@ std::shared_ptr<PluginDefBase> CachedPluginPackage::GetPluginDef(PluginDescripti
 {
     AutoLock lock(pluginMutex_);
     std::vector<std::shared_ptr<PluginPackage>>::iterator itPluginPackage;
-    for (itPluginPackage = pluginPackageList_.begin();
-        itPluginPackage != pluginPackageList_.end(); itPluginPackage++) {
+    for (itPluginPackage = pluginPackageList_.begin(); itPluginPackage != pluginPackageList_.end(); itPluginPackage++) {
         if (*itPluginPackage == nullptr) {
             return nullptr;
         }

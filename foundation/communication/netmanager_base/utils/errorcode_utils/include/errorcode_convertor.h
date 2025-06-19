@@ -26,7 +26,7 @@ class NetBaseErrorCodeConvertor {
 public:
     NetBaseErrorCodeConvertor() = default;
     ~NetBaseErrorCodeConvertor() = default;
-    std::string ConvertErrorCode(int32_t &errorCode);
+    std::string ConvertErrorCode(int32_t& errorCode);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

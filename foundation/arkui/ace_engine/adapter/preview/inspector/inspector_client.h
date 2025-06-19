@@ -22,26 +22,25 @@
 #include <vector>
 
 namespace OHOS::Ace::Framework {
-
-using AssembleJSONTreeCallback = std::function<bool(std::string &jsonTreeStr)>;
-using AssembleDefaultJSONTreeCallback = std::function<bool(std::string &jsonTreeStr)>;
-using OperateComponentCallback = std::function<bool(const std::string &attrsJson)>;
-using FastPreviewErrorCallback = std::function<void(const std::string &jsonStr)>;
+using AssembleJSONTreeCallback = std::function<bool(std::string& jsonTreeStr)>;
+using AssembleDefaultJSONTreeCallback = std::function<bool(std::string& jsonTreeStr)>;
+using OperateComponentCallback = std::function<bool(const std::string& attrsJson)>;
+using FastPreviewErrorCallback = std::function<void(const std::string& jsonStr)>;
 
 class InspectorClient {
 public:
-    InspectorClient &operator = (const InspectorClient &) = delete;
-    InspectorClient(const InspectorClient &) = delete;
+    InspectorClient& operator=(const InspectorClient&) = delete;
+    InspectorClient(const InspectorClient&) = delete;
     ~InspectorClient() = default;
 
-    static InspectorClient &GetInstance();
-    void RegisterJSONTreeCallback(AssembleJSONTreeCallback &&callback);
-    void RegisterDefaultJSONTreeCallback(AssembleDefaultJSONTreeCallback &&callback);
-    void RegisterOperateComponentCallback(OperateComponentCallback &&callback);
+    static InspectorClient& GetInstance();
+    void RegisterJSONTreeCallback(AssembleJSONTreeCallback&& callback);
+    void RegisterDefaultJSONTreeCallback(AssembleDefaultJSONTreeCallback&& callback);
+    void RegisterOperateComponentCallback(OperateComponentCallback&& callback);
     void RegisterFastPreviewErrorCallback(FastPreviewErrorCallback&& callback);
-    bool AssembleJSONTreeStr(std::string &jsonTreeStr);
-    bool AssembleDefaultJSONTreeStr(std::string &jsonTreeStr);
-    bool OperateComponent(const std::string &attrsJson);
+    bool AssembleJSONTreeStr(std::string& jsonTreeStr);
+    bool AssembleDefaultJSONTreeStr(std::string& jsonTreeStr);
+    bool OperateComponent(const std::string& attrsJson);
     void CallFastPreviewErrorCallback(const std::string& jsonStr)
     {
         if (onError_) {

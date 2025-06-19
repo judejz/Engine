@@ -27,9 +27,9 @@ namespace Media {
  * @version 1.0
  */
 enum class MemoryType {
-    VIRTUAL_ADDR = 0,  ///< Virtual address
-    SURFACE_BUFFER,    ///< Surface
-    SHARE_MEMORY,      ///< Share Memory fd
+    VIRTUAL_ADDR = 0, ///< Virtual address
+    SURFACE_BUFFER,   ///< Surface
+    SHARE_MEMORY,     ///< Share Memory fd
 };
 
 /**
@@ -52,44 +52,44 @@ public:
     virtual bool IsEos() = 0;
 
     /**
-    * @brief Set the EOS status.
-    *
-    * @since 1.0
-    * @version 1.0
-    */
+     * @brief Set the EOS status.
+     *
+     * @since 1.0
+     * @version 1.0
+     */
     virtual void SetEos(bool isEos) = 0;
 
     /**
-    * @brief Get the buffer address.
-    *
-    * @since 1.0
-    * @version 1.0
-    */
+     * @brief Get the buffer address.
+     *
+     * @since 1.0
+     * @version 1.0
+     */
     virtual uint8_t* GetAddress() = 0;
 
     /**
-    * @brief Get the buffer capacity.
-    *
-    * @since 1.0
-    * @version 1.0
-    */
+     * @brief Get the buffer capacity.
+     *
+     * @since 1.0
+     * @version 1.0
+     */
     virtual size_t GetCapacity() = 0;
 
     /**
-    * @brief Get the size of the valid data in this data buffer.
-    *
-    * @since 1.0
-    * @version 1.0
-    */
+     * @brief Get the size of the valid data in this data buffer.
+     *
+     * @since 1.0
+     * @version 1.0
+     */
     virtual size_t GetSize() = 0;
 
     /**
-    * @brief Set the size of the valid data in this data buffer.
-    *
-    * @param size Indicates the size of the valid data.
-    * @since 1.0
-    * @version 1.0
-    */
+     * @brief Set the size of the valid data in this data buffer.
+     *
+     * @param size Indicates the size of the valid data.
+     * @since 1.0
+     * @version 1.0
+     */
     virtual void SetSize(size_t size) = 0;
 };
 
@@ -104,22 +104,22 @@ public:
     virtual ~DataProducer() = default;
 
     /**
-    * @brief Get empty buffer.
-    *
-    * @param buffer Out parameter to obtain the buffer.
-    * @param timeout Indicates how much time (millisecond) to wait, default -1 means wait until buffer obtained.
-    * @since 1.0
-    * @version 1.0
-    */
+     * @brief Get empty buffer.
+     *
+     * @param buffer Out parameter to obtain the buffer.
+     * @param timeout Indicates how much time (millisecond) to wait, default -1 means wait until buffer obtained.
+     * @since 1.0
+     * @version 1.0
+     */
     virtual bool GetEmptyBuffer(std::shared_ptr<DataBuffer>& buffer, int timeout = -1) = 0;
 
     /**
-    * @brief Queue data buffer.
-    *
-    * @param buffer the buffer contains data.
-    * @since 1.0
-    * @version 1.0
-    */
+     * @brief Queue data buffer.
+     *
+     * @param buffer the buffer contains data.
+     * @since 1.0
+     * @version 1.0
+     */
     virtual bool QueueDataBuffer(const std::shared_ptr<DataBuffer>& buffer) = 0;
 };
 
@@ -134,31 +134,31 @@ public:
     virtual ~DataConsumer() = default;
 
     /**
-    * @brief Get data buffer.
-    *
-    * @param buffer Out parameter to obtain the buffer contains data.
-    * @param timeout Indicates how much time (millisecond) to wait, default -1 means wait until data buffer obtained.
-    * @since 1.0
-    * @version 1.0
-    */
+     * @brief Get data buffer.
+     *
+     * @param buffer Out parameter to obtain the buffer contains data.
+     * @param timeout Indicates how much time (millisecond) to wait, default -1 means wait until data buffer obtained.
+     * @since 1.0
+     * @version 1.0
+     */
     virtual bool GetDataBuffer(std::shared_ptr<DataBuffer>& buffer, int timeout = -1) = 0;
 
     /**
-    * @brief Use the shared_ptr of buffer to queue empty buffer to data stream.
-    *
-    * @param buffer Indicates the shared_ptr of the empty buffer.
-    * @since 1.0
-    * @version 1.0
-    */
+     * @brief Use the shared_ptr of buffer to queue empty buffer to data stream.
+     *
+     * @param buffer Indicates the shared_ptr of the empty buffer.
+     * @since 1.0
+     * @version 1.0
+     */
     virtual bool QueueEmptyBuffer(const std::shared_ptr<DataBuffer>& buffer) = 0;
 
     /**
-    * @brief Use the buffer address to queue empty buffer to data stream.
-    *
-    * @param address Indicates the address of the empty buffer.
-    * @since 1.0
-    * @version 1.0
-    */
+     * @brief Use the buffer address to queue empty buffer to data stream.
+     *
+     * @param address Indicates the address of the empty buffer.
+     * @since 1.0
+     * @version 1.0
+     */
     virtual bool QueueEmptyBuffer(uint8_t* address) = 0;
 };
 
@@ -168,8 +168,7 @@ public:
  * @since 1.0
  * @version 1.0
  */
-class DataStream : public DataConsumer, public DataProducer {
-};
+class DataStream : public DataConsumer, public DataProducer {};
 
 /**
  * @brief The factory function to create {@link DataStream}.
@@ -181,6 +180,6 @@ class DataStream : public DataConsumer, public DataProducer {
  * @version 1.0
  */
 std::shared_ptr<DataStream> CreateDataStream(size_t size, size_t count, MemoryType type = MemoryType::VIRTUAL_ADDR);
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // MEDIA_DATA_STREAM

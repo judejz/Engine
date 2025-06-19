@@ -33,7 +33,7 @@ typedef struct ColorCoordinate {
     uint8_t rgb[NUM_OF_RGB];
     uint8_t newColorIndex;
     long pixelNum;
-    struct ColorCoordinate *next;
+    struct ColorCoordinate* next;
 } ColorCoordinate;
 
 typedef struct ColorSubdivMap {
@@ -41,15 +41,15 @@ typedef struct ColorSubdivMap {
     uint8_t rgbWidth[NUM_OF_RGB];
     uint32_t colorNum;
     long pixelNum;
-    ColorCoordinate *coordinate;
+    ColorCoordinate* coordinate;
 } ColorSubdivMap;
 
 class GifEncoder : public AbsImageEncoder, public OHOS::MultimediaPlugin::PluginClassBase {
 public:
     GifEncoder();
     ~GifEncoder() override;
-    uint32_t StartEncode(OutputDataStream &outputStream, PlEncodeOptions &option) override;
-    uint32_t AddImage(Media::PixelMap &pixelMap) override;
+    uint32_t StartEncode(OutputDataStream& outputStream, PlEncodeOptions& option) override;
+    uint32_t AddImage(Media::PixelMap& pixelMap) override;
     uint32_t FinalizeEncode() override;
     bool Write(const uint8_t* data, size_t data_size);
 
@@ -59,25 +59,24 @@ private:
     uint32_t WriteFileInfo();
     uint32_t WriteFrameInfo(int index);
     uint32_t processFrame(int index);
-    uint32_t colorQuantize(int index, uint16_t width, uint16_t height,
-                           uint8_t *outputBuffer, ColorType *outputColorMap);
-    uint32_t separateRGB(int index, uint16_t width, uint16_t height,
-                         uint8_t *redBuffer, uint8_t *greenBuffer, uint8_t *blueBuffer);
-    uint32_t doColorQuantize(uint16_t width, uint16_t height,
-                             const uint8_t *redInput, const uint8_t *greenInput, const uint8_t *blueInput,
-                             uint8_t *outputBuffer, ColorType *outputColorMap);
-    uint32_t BuildColorSubdivMap(ColorSubdivMap *colorSubdivMap, uint32_t *colorSubdivMapSize);
-    int SortCmpRtn(const void *Entry1, const void *Entry2);
+    uint32_t colorQuantize(
+        int index, uint16_t width, uint16_t height, uint8_t* outputBuffer, ColorType* outputColorMap);
+    uint32_t separateRGB(
+        int index, uint16_t width, uint16_t height, uint8_t* redBuffer, uint8_t* greenBuffer, uint8_t* blueBuffer);
+    uint32_t doColorQuantize(uint16_t width, uint16_t height, const uint8_t* redInput, const uint8_t* greenInput,
+        const uint8_t* blueInput, uint8_t* outputBuffer, ColorType* outputColorMap);
+    uint32_t BuildColorSubdivMap(ColorSubdivMap* colorSubdivMap, uint32_t* colorSubdivMapSize);
+    int SortCmpRtn(const void* Entry1, const void* Entry2);
     void InitDictionary();
     int IsInDictionary(uint32_t Key);
     void AddToDictionary(uint32_t Key, int Code);
-    uint32_t LZWEncodeFrame(uint8_t *outputBuffer, uint16_t width, uint16_t height);
-    uint32_t LZWEncode(uint8_t *buffer, int length);
+    uint32_t LZWEncodeFrame(uint8_t* outputBuffer, uint16_t width, uint16_t height);
+    uint32_t LZWEncode(uint8_t* buffer, int length);
     uint32_t LZWWriteOut(int Code);
     uint32_t LZWBufferOutput(int c);
 
 private:
-    OutputDataStream *outputStream_ {nullptr};
+    OutputDataStream* outputStream_ { nullptr };
     std::vector<Media::PixelMap*> pixelMaps_;
     PlEncodeOptions encodeOpts_;
     int lastCode_;

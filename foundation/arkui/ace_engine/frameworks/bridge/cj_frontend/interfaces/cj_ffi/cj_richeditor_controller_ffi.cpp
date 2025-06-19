@@ -26,48 +26,22 @@ namespace {
 
 const int64_t SUB_FLAG = 2;
 
-std::vector<FontStyle> FONTSTYLE_TYPES = {
-    FontStyle::NORMAL, FontStyle::ITALIC
-};
+std::vector<FontStyle> FONTSTYLE_TYPES = { FontStyle::NORMAL, FontStyle::ITALIC };
 
-std::vector<TextDecoration> TEXTDECORATION_TYPES = {
-    TextDecoration::NONE,
-    TextDecoration::UNDERLINE,
-    TextDecoration::OVERLINE,
-    TextDecoration::LINE_THROUGH
-};
+std::vector<TextDecoration> TEXTDECORATION_TYPES = { TextDecoration::NONE, TextDecoration::UNDERLINE,
+    TextDecoration::OVERLINE, TextDecoration::LINE_THROUGH };
 
-std::vector<TextAlign> TEXT_ALIGNS = {
-    TextAlign::START,
-    TextAlign::CENTER,
-    TextAlign::END,
-    TextAlign::LEFT,
-    TextAlign::RIGHT,
-    TextAlign::JUSTIFY
-};
+std::vector<TextAlign> TEXT_ALIGNS = { TextAlign::START, TextAlign::CENTER, TextAlign::END, TextAlign::LEFT,
+    TextAlign::RIGHT, TextAlign::JUSTIFY };
 
-std::vector<VerticalAlign> VERTICAL_ALIGNS = {
-    VerticalAlign::TOP,
-    VerticalAlign::CENTER,
-    VerticalAlign::BOTTOM,
-    VerticalAlign::BASELINE
-};
+std::vector<VerticalAlign> VERTICAL_ALIGNS = { VerticalAlign::TOP, VerticalAlign::CENTER, VerticalAlign::BOTTOM,
+    VerticalAlign::BASELINE };
 
-std::vector<ImageFit> IMAGEFIT_TYPES = {
-    ImageFit::FILL,
-    ImageFit::CONTAIN,
-    ImageFit::COVER,
-    ImageFit::NONE,
-    ImageFit::SCALE_DOWN,
-    ImageFit::FITWIDTH
-};
+std::vector<ImageFit> IMAGEFIT_TYPES = { ImageFit::FILL, ImageFit::CONTAIN, ImageFit::COVER, ImageFit::NONE,
+    ImageFit::SCALE_DOWN, ImageFit::FITWIDTH };
 
-std::vector<MarginType> MARGIN_TYPES = {
-    MarginType::NONE,
-    MarginType::MARGIN_LENGTH,
-    MarginType::MARGIN_PLACEHOLDER
-};
-}
+std::vector<MarginType> MARGIN_TYPES = { MarginType::NONE, MarginType::MARGIN_LENGTH, MarginType::MARGIN_PLACEHOLDER };
+} // namespace
 
 namespace OHOS::Ace::Framework {
 void NativeRichEditorController::ParseTextStyleResult(
@@ -245,8 +219,7 @@ int32_t NativeRichEditorController::AddImageSpan(std::string value, NativeRichEd
     std::string moduleName;
     if (isCard) {
         SrcType srcType = ImageSourceInfo::ResolveURIType(image);
-        bool notSupport =
-            (srcType == SrcType::NETWORK || srcType == SrcType::FILE || srcType == SrcType::DATA_ABILITY);
+        bool notSupport = (srcType == SrcType::NETWORK || srcType == SrcType::FILE || srcType == SrcType::DATA_ABILITY);
         if (notSupport) {
             image.clear();
         }
@@ -295,17 +268,13 @@ void NativeRichEditorController::ParseImageSpanStyle(
     if (nativeStyle.width.hasValue && nativeStyle.height.hasValue) {
         ImageSpanSize imageSize;
 
-        auto imageSpanWidth = CalcDimension(
-            nativeStyle.width.value,
-            static_cast<DimensionUnit>(nativeStyle.width.unit)
-        );
+        auto imageSpanWidth =
+            CalcDimension(nativeStyle.width.value, static_cast<DimensionUnit>(nativeStyle.width.unit));
         imageSize.width = imageSpanWidth;
         updateSpanStyle_.updateImageWidth = imageSpanWidth;
 
-        auto imageSpanHeight = CalcDimension(
-            nativeStyle.height.value,
-            static_cast<DimensionUnit>(nativeStyle.height.unit)
-        );
+        auto imageSpanHeight =
+            CalcDimension(nativeStyle.height.value, static_cast<DimensionUnit>(nativeStyle.height.unit));
         imageSize.height = imageSpanHeight;
         updateSpanStyle_.updateImageHeight = imageSpanHeight;
 
@@ -354,8 +323,7 @@ void NativeRichEditorController::CloseSelectionMenu()
     }
 }
 
-void NativeRichEditorController::UpdateSpanStyleText(
-    int32_t start, int32_t end, NativeRichEditorTextStyle style)
+void NativeRichEditorController::UpdateSpanStyleText(int32_t start, int32_t end, NativeRichEditorTextStyle style)
 {
     ContainerScope scope(instanceId_ < 0 ? Container::CurrentId() : instanceId_);
 
@@ -384,8 +352,7 @@ void NativeRichEditorController::UpdateSpanStyleText(
     richEditorController->UpdateSpanStyle(start, end, textStyle, imageStyle);
 }
 
-void NativeRichEditorController::UpdateSpanStyleImage(
-    int32_t start, int32_t end, NativeRichEditorImageSpanStyle style)
+void NativeRichEditorController::UpdateSpanStyleImage(int32_t start, int32_t end, NativeRichEditorImageSpanStyle style)
 {
     auto pipelineContext = PipelineBase::GetCurrentContext();
     if (!pipelineContext) {
@@ -447,7 +414,7 @@ NativeRichEditorSpanResultList NativeRichEditorController::GetSpans(int32_t star
                 current.imageResult = imageResult;
             }
             spans[idx] = current;
-            idx ++;
+            idx++;
         }
         result.array = spans;
         result.size = static_cast<int64_t>(spanObjectList.size());
@@ -457,8 +424,7 @@ NativeRichEditorSpanResultList NativeRichEditorController::GetSpans(int32_t star
     return result;
 }
 
-void NativeRichEditorController::UpdateParagraphStyle(
-    int32_t start, int32_t end, NativeRichEditorParagraphStyle params)
+void NativeRichEditorController::UpdateParagraphStyle(int32_t start, int32_t end, NativeRichEditorParagraphStyle params)
 {
     struct UpdateParagraphStyle style;
     style.textAlign = TEXT_ALIGNS[params.textAlign];
@@ -467,31 +433,29 @@ void NativeRichEditorController::UpdateParagraphStyle(
     switch (type) {
         case MarginType::NONE:
             break;
-        case MarginType::MARGIN_LENGTH:
-            {
-                style.leadingMargin = std::make_optional<NG::LeadingMargin>();
-                Dimension resWidth(params.margin, static_cast<DimensionUnit>(params.marginUnit));
-                auto widthCalc = CalcDimension(resWidth.ConvertToPx());
-                auto heightCalc = CalcDimension(0.0);
-                style.leadingMargin->size = NG::LeadingMarginSize(widthCalc, heightCalc);
-                break;
-            }
-        case MarginType::MARGIN_PLACEHOLDER:
-            {
-                auto placeholder = params.placeholder;
-                style.leadingMargin = std::make_optional<NG::LeadingMargin>();
+        case MarginType::MARGIN_LENGTH: {
+            style.leadingMargin = std::make_optional<NG::LeadingMargin>();
+            Dimension resWidth(params.margin, static_cast<DimensionUnit>(params.marginUnit));
+            auto widthCalc = CalcDimension(resWidth.ConvertToPx());
+            auto heightCalc = CalcDimension(0.0);
+            style.leadingMargin->size = NG::LeadingMarginSize(widthCalc, heightCalc);
+            break;
+        }
+        case MarginType::MARGIN_PLACEHOLDER: {
+            auto placeholder = params.placeholder;
+            style.leadingMargin = std::make_optional<NG::LeadingMargin>();
 #if defined(PIXEL_MAP_SUPPORTED)
-                auto nativePixelMap = FFIData::GetData<Media::PixelMapImpl>(placeholder.pixelMap);
-                auto pixelMap = nativePixelMap->GetRealPixelMap();
-                style.leadingMargin->pixmap = PixelMap::CreatePixelMap(&pixelMap);
+            auto nativePixelMap = FFIData::GetData<Media::PixelMapImpl>(placeholder.pixelMap);
+            auto pixelMap = nativePixelMap->GetRealPixelMap();
+            style.leadingMargin->pixmap = PixelMap::CreatePixelMap(&pixelMap);
 #endif
-                Dimension width(placeholder.width, static_cast<DimensionUnit>(placeholder.widthUnit));
-                Dimension height(placeholder.height, static_cast<DimensionUnit>(placeholder.heightUnit));
-                auto widthCalc = CalcDimension(width.ConvertToPx());
-                auto heightCalc = CalcDimension(height.ConvertToPx());
-                style.leadingMargin->size = NG::LeadingMarginSize(widthCalc, heightCalc);
-                break;
-            }
+            Dimension width(placeholder.width, static_cast<DimensionUnit>(placeholder.widthUnit));
+            Dimension height(placeholder.height, static_cast<DimensionUnit>(placeholder.heightUnit));
+            auto widthCalc = CalcDimension(width.ConvertToPx());
+            auto heightCalc = CalcDimension(height.ConvertToPx());
+            style.leadingMargin->size = NG::LeadingMarginSize(widthCalc, heightCalc);
+            break;
+        }
         default:
             break;
     }
@@ -502,7 +466,7 @@ void NativeRichEditorController::UpdateParagraphStyle(
     }
 }
 
-}
+} // namespace OHOS::Ace::Framework
 
 extern "C" {
 int64_t FfiOHOSAceFrameworkRichEditorControllerCtor()
@@ -557,7 +521,7 @@ int32_t FfiOHOSAceFrameworkRichEditorControllerAddImageSpan(
     }
 }
 
-void FfiOHOSAceFrameworkRichEditorControllerDeleteSpans(int64_t controllerId, int32_t start,  int32_t end)
+void FfiOHOSAceFrameworkRichEditorControllerDeleteSpans(int64_t controllerId, int32_t start, int32_t end)
 {
     auto nativeController = FFIData::GetData<NativeRichEditorController>(controllerId);
     if (nativeController != nullptr) {

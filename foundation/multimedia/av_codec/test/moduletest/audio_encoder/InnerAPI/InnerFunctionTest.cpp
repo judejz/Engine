@@ -40,48 +40,48 @@ constexpr uint32_t CHANNEL_COUNT_2 = -2;
 int32_t testResult[10] = { -1 };
 
 namespace {
-    class InnerFunctionTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class InnerFunctionTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void InnerFunctionTest::SetUpTestCase() {}
-    void InnerFunctionTest::TearDownTestCase() {}
-    void InnerFunctionTest::SetUp() {}
-    void InnerFunctionTest::TearDown() {}
-    
-    void runEncode(string encoderName, string inputFile, string outputFile, int32_t threadId)
-    {
-        AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
-        if (encoderName == "OH.Media.Codec.Encoder.Audio.AAC") {
-            Format format;
-            format.PutIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, 1);
-            format.PutIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, SAMPLE_RATE_16000);
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_BITRATE, SAMPLE_RATE_128000);
-            format.PutIntValue(MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE, AudioSampleFormat::SAMPLE_F32LE);
-            format.PutIntValue(MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT, AudioSampleFormat::SAMPLE_F32LE);
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, MONO);
-            format.PutIntValue(MediaDescriptionKey::MD_KEY_AAC_IS_ADTS, 1);
-            encoderDemo->InnerRunCase(inputFile, outputFile, encoderName.c_str(), format);
-        } else if (encoderName == "OH.Media.Codec.Encoder.Audio.Flac") {
-            Format format;
-            format.PutIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, CHANNEL_COUNT);
-            format.PutIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, SAMPLE_RATE_16000);
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_BITRATE, SAMPLE_RATE_112000);
-            format.PutIntValue(MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE, AudioSampleFormat::SAMPLE_S32LE);
-            format.PutIntValue(MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT, AudioSampleFormat::SAMPLE_S32LE);
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, STEREO);
-            format.PutIntValue(MediaDescriptionKey::MD_KEY_COMPLIANCE_LEVEL, CHANNEL_COUNT_2);
+void InnerFunctionTest::SetUpTestCase() {}
+void InnerFunctionTest::TearDownTestCase() {}
+void InnerFunctionTest::SetUp() {}
+void InnerFunctionTest::TearDown() {}
 
-            encoderDemo->InnerRunCase(inputFile, outputFile, encoderName.c_str(), format);
-        }
-        testResult[threadId] = AVCS_ERR_OK;
-        delete encoderDemo;
+void runEncode(string encoderName, string inputFile, string outputFile, int32_t threadId)
+{
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    if (encoderName == "OH.Media.Codec.Encoder.Audio.AAC") {
+        Format format;
+        format.PutIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, 1);
+        format.PutIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, SAMPLE_RATE_16000);
+        format.PutLongValue(MediaDescriptionKey::MD_KEY_BITRATE, SAMPLE_RATE_128000);
+        format.PutIntValue(MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE, AudioSampleFormat::SAMPLE_F32LE);
+        format.PutIntValue(MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT, AudioSampleFormat::SAMPLE_F32LE);
+        format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, MONO);
+        format.PutIntValue(MediaDescriptionKey::MD_KEY_AAC_IS_ADTS, 1);
+        encoderDemo->InnerRunCase(inputFile, outputFile, encoderName.c_str(), format);
+    } else if (encoderName == "OH.Media.Codec.Encoder.Audio.Flac") {
+        Format format;
+        format.PutIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, CHANNEL_COUNT);
+        format.PutIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, SAMPLE_RATE_16000);
+        format.PutLongValue(MediaDescriptionKey::MD_KEY_BITRATE, SAMPLE_RATE_112000);
+        format.PutIntValue(MediaDescriptionKey::MD_KEY_BITS_PER_CODED_SAMPLE, AudioSampleFormat::SAMPLE_S32LE);
+        format.PutIntValue(MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT, AudioSampleFormat::SAMPLE_S32LE);
+        format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, STEREO);
+        format.PutIntValue(MediaDescriptionKey::MD_KEY_COMPLIANCE_LEVEL, CHANNEL_COUNT_2);
+
+        encoderDemo->InnerRunCase(inputFile, outputFile, encoderName.c_str(), format);
     }
-    }
+    testResult[threadId] = AVCS_ERR_OK;
+    delete encoderDemo;
+}
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_001
@@ -95,10 +95,9 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_001, TestSize.
 
     string encoderName = "OH.Media.Codec.Encoder.Audio.AAC";
 
-    int32_t sample_rate_List[] = {7350, 8000, 16000, 44100, 48000, 96000};
+    int32_t sample_rate_List[] = { 7350, 8000, 16000, 44100, 48000, 96000 };
 
-    for (int i = 0; i < 6; i++)
-    {
+    for (int i = 0; i < 6; i++) {
         Format format;
         int sample_rate = sample_rate_List[i];
         format.PutIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, 1);
@@ -112,12 +111,11 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_001, TestSize.
         string inputFile = "f32le_" + to_string(sample_rate) + "_1_dayuhaitang.pcm";
         string outputFile = "FUNCTION_001_" + to_string(sample_rate) + "_1_output.aac";
 
-        cout << "inputFile  " <<  inputFile << endl;
+        cout << "inputFile  " << inputFile << endl;
         encoderDemo->InnerRunCase(inputFile, outputFile, encoderName.c_str(), format);
     }
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_002
@@ -131,26 +129,24 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_002, TestSize.
 
     string encoderName = "OH.Media.Codec.Encoder.Audio.AAC";
 
-    int Channel_count_List[] = {1, 2, 8};
+    int Channel_count_List[] = { 1, 2, 8 };
 
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         Format format;
         int Channel_count = Channel_count_List[i];
-        switch (Channel_count)
-        {
-        case 1:
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, MONO);
-            break;
-        case 2:
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, STEREO);
-            break;
-        case 8:
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, CH_7POINT1);
-            break;
-        default:
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, UNKNOWN_CHANNEL_LAYOUT);
-            break;
+        switch (Channel_count) {
+            case 1:
+                format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, MONO);
+                break;
+            case 2:
+                format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, STEREO);
+                break;
+            case 8:
+                format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, CH_7POINT1);
+                break;
+            default:
+                format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, UNKNOWN_CHANNEL_LAYOUT);
+                break;
         }
 
         format.PutIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, Channel_count);
@@ -163,7 +159,7 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_002, TestSize.
         string inputFile = "f32le_16000_" + to_string(Channel_count) + "_dayuhaitang.pcm";
         string outputFile = "FUNCTION_002_16000_" + to_string(Channel_count) + "_output.aac";
 
-        cout << "inputFile  " <<  inputFile << endl;
+        cout << "inputFile  " << inputFile << endl;
         encoderDemo->InnerRunCase(inputFile, outputFile, encoderName.c_str(), format);
     }
     delete encoderDemo;
@@ -181,10 +177,9 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_003, TestSize.
 
     string encoderName = "OH.Media.Codec.Encoder.Audio.AAC";
 
-    int32_t bitrateList[] = {32000, 96000, 128000, 256000, 300000, 500000};
+    int32_t bitrateList[] = { 32000, 96000, 128000, 256000, 300000, 500000 };
 
-    for (int i = 0; i < 6; i++)
-    {
+    for (int i = 0; i < 6; i++) {
         Format format;
         int32_t bitrate = bitrateList[i];
 
@@ -197,9 +192,9 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_003, TestSize.
         format.PutIntValue(MediaDescriptionKey::MD_KEY_AAC_IS_ADTS, 1);
 
         string inputFile = "f32le_16000_1_dayuhaitang.pcm";
-        string outputFile = "FUNCTION_003_16000_1_" + to_string((int)(bitrate/1000)) + "k_output.aac";
+        string outputFile = "FUNCTION_003_16000_1_" + to_string((int)(bitrate / 1000)) + "k_output.aac";
 
-        cout << "inputFile  " <<  inputFile << endl;
+        cout << "inputFile  " << inputFile << endl;
         encoderDemo->InnerRunCase(inputFile, outputFile, encoderName.c_str(), format);
     }
     delete encoderDemo;
@@ -217,10 +212,9 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_004, TestSize.
 
     string encoderName = "OH.Media.Codec.Encoder.Audio.Flac";
 
-    int32_t sample_rate_List[] = {8000, 16000, 44100, 48000, 96000};
+    int32_t sample_rate_List[] = { 8000, 16000, 44100, 48000, 96000 };
 
-    for (int i = 0; i < 5; i++)
-    {
+    for (int i = 0; i < 5; i++) {
         Format format;
         int32_t sample_rate = sample_rate_List[i];
         format.PutIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, CHANNEL_COUNT);
@@ -234,12 +228,11 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_004, TestSize.
         string inputFile = "s16_" + to_string(sample_rate) + "_2_dayuhaitang.pcm";
         string outputFile = "FUNCTION_004_" + to_string(sample_rate) + "_2_output.flac";
 
-        cout << "inputFile  " <<  inputFile << endl;
+        cout << "inputFile  " << inputFile << endl;
         encoderDemo->InnerRunCase(inputFile, outputFile, encoderName.c_str(), format);
     }
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_005
@@ -255,11 +248,10 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_005, TestSize.
 
     string formatList[] = { "s16", "s32" };
     uint32_t sample_format;
-    for (int i = 0; i < 2; i++)
-    {
+    for (int i = 0; i < 2; i++) {
         Format format;
         string sample_Media::FORMAT_TYPE = formatList[i];
-            if (sample_Media::FORMAT_TYPE == "s16") {
+        if (sample_Media::FORMAT_TYPE == "s16") {
             sample_format = AudioSampleFormat::SAMPLE_S16LE;
         }
         if (sample_Media::FORMAT_TYPE == "s32") {
@@ -276,7 +268,7 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_005, TestSize.
         string inputFile = sample_Media::FORMAT_TYPE + "_48000_2_dayuhaitang.pcm";
         string outputFile = "FUNCTION_005_48000_2_1536k_" + sample_Media::FORMAT_TYPE + "_output.flac";
 
-        cout << "inputFile  " <<  inputFile << endl;
+        cout << "inputFile  " << inputFile << endl;
         encoderDemo->InnerRunCase(inputFile, outputFile, encoderName.c_str(), format);
     }
     delete encoderDemo;
@@ -294,27 +286,25 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_006, TestSize.
 
     string encoderName = "OH.Media.Codec.Encoder.Audio.Flac";
 
-    int Channel_count_List[] = { 1, 2, 8};
+    int Channel_count_List[] = { 1, 2, 8 };
 
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         Format format;
         int32_t Channel_count = Channel_count_List[i];
-        
-        switch (Channel_count)
-        {
-        case 1:
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, MONO);
-            break;
-        case 2:
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, STEREO);
-            break;
-        case 8:
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, CH_7POINT1);
-            break;
-        default:
-            format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, UNKNOWN_CHANNEL_LAYOUT);
-            break;
+
+        switch (Channel_count) {
+            case 1:
+                format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, MONO);
+                break;
+            case 2:
+                format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, STEREO);
+                break;
+            case 8:
+                format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, CH_7POINT1);
+                break;
+            default:
+                format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, UNKNOWN_CHANNEL_LAYOUT);
+                break;
         }
 
         format.PutIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, Channel_count);
@@ -327,7 +317,7 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_006, TestSize.
         string inputFile = "s16_48000_" + to_string(Channel_count) + "_dayuhaitang.pcm";
         string outputFile = "FUNCTION_006_48000_" + to_string(Channel_count) + "_output.flac";
 
-        cout << "inputFile  " <<  inputFile << endl;
+        cout << "inputFile  " << inputFile << endl;
         encoderDemo->InnerRunCase(inputFile, outputFile, encoderName.c_str(), format);
     }
     delete encoderDemo;
@@ -358,7 +348,7 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_007, TestSize.
     format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, MONO);
     format.PutIntValue(MediaDescriptionKey::MD_KEY_AAC_IS_ADTS, 1);
 
-    cout << "inputFile  " <<  inputFile << endl;
+    cout << "inputFile  " << inputFile << endl;
     encoderDemo->InnerRunCaseFlush(inputFile, firstOutputFile, secondOutputFile, encoderName.c_str(), format);
 
     delete encoderDemo;
@@ -389,7 +379,7 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_008, TestSize.
     format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, MONO);
     format.PutIntValue(MediaDescriptionKey::MD_KEY_AAC_IS_ADTS, 1);
 
-    cout << "inputFile  " <<  inputFile << endl;
+    cout << "inputFile  " << inputFile << endl;
     encoderDemo->InnerRunCaseReset(inputFile, firstOutputFile, secondOutputFile, encoderName.c_str(), format);
 
     delete encoderDemo;
@@ -411,7 +401,6 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_009, TestSize.
     string firstOutputFile = "FUNCTION_009_InnerFlush1.flac";
     string secondOutputFile = "FUNCTION_009_InnerFlush2.flac";
 
-
     Format format;
     format.PutIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, CHANNEL_COUNT);
     format.PutIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, 44100);
@@ -421,7 +410,7 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_009, TestSize.
     format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, STEREO);
     format.PutIntValue(MediaDescriptionKey::MD_KEY_COMPLIANCE_LEVEL, -2);
 
-    cout << "inputFile  " <<  inputFile << endl;
+    cout << "inputFile  " << inputFile << endl;
     encoderDemo->InnerRunCaseFlush(inputFile, firstOutputFile, secondOutputFile, encoderName.c_str(), format);
 
     delete encoderDemo;
@@ -452,7 +441,7 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_010, TestSize.
     format.PutLongValue(MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT, STEREO);
     format.PutIntValue(MediaDescriptionKey::MD_KEY_COMPLIANCE_LEVEL, -2);
 
-    cout << "inputFile  " <<  inputFile << endl;
+    cout << "inputFile  " << inputFile << endl;
     encoderDemo->InnerRunCaseReset(inputFile, firstOutputFile, secondOutputFile, encoderName.c_str(), format);
 
     delete encoderDemo;
@@ -470,17 +459,14 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_011, TestSize.
 
     string inputFile = "f32le_16000_1_dayuhaitang.pcm";
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         string outputFile = "FUNCTION_011_" + to_string(i) + ".aac";
         threadVec.push_back(thread(runEncode, decoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 10; i++)
-    {
+    for (int32_t i = 0; i < 10; i++) {
         ASSERT_EQ(AVCS_ERR_OK, testResult[i]);
     }
 }
@@ -497,17 +483,14 @@ HWTEST_F(InnerFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_012, TestSize.
 
     string inputFile = "s16_16000_2_dayuhaitang.pcm";
 
-    for (int i = 0; i < 16; i++)
-    {
+    for (int i = 0; i < 16; i++) {
         string outputFile = "FUNCTION_012_" + to_string(i) + ".flac";
         threadVec.push_back(thread(runEncode, decoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 10; i++)
-    {
+    for (int32_t i = 0; i < 10; i++) {
         ASSERT_EQ(AVCS_ERR_OK, testResult[i]);
     }
 }

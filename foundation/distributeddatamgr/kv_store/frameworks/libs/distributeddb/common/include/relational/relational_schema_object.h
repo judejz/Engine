@@ -37,13 +37,13 @@ public:
     std::string ToSchemaString() const override;
 
     // Should be called on an invalid SchemaObject, create new SchemaObject if need to reparse
-    int ParseFromSchemaString(const std::string &inSchemaString) override;
+    int ParseFromSchemaString(const std::string& inSchemaString) override;
 
-    void AddRelationalTable(const TableInfo &table);
+    void AddRelationalTable(const TableInfo& table);
 
-    void RemoveRelationalTable(const std::string &tableName);
+    void RemoveRelationalTable(const std::string& tableName);
 
-    const TableInfoMap &GetTables() const;
+    const TableInfoMap& GetTables() const;
 
     std::vector<std::string> GetTableNames() const;
 
@@ -54,65 +54,66 @@ public:
     DistributedTableMode GetTableMode() const;
     void SetTableMode(DistributedTableMode mode);
 
-    void InsertTrackerSchema(const TrackerSchema &schema);
-    void RemoveTrackerSchema(const TrackerSchema &schema);
-    TrackerTable GetTrackerTable(const std::string &tableName) const;
-    int ParseFromTrackerSchemaString(const std::string &inSchemaString);
-    const TableInfoMap &GetTrackerTables() const;
+    void InsertTrackerSchema(const TrackerSchema& schema);
+    void RemoveTrackerSchema(const TrackerSchema& schema);
+    TrackerTable GetTrackerTable(const std::string& tableName) const;
+    int ParseFromTrackerSchemaString(const std::string& inSchemaString);
+    const TableInfoMap& GetTrackerTables() const;
 
-    void SetReferenceProperty(const std::vector<TableReferenceProperty> &referenceProperty);
-    const std::vector<TableReferenceProperty> &GetReferenceProperty() const;
-    std::set<std::string> GetSharedTableForChangeTable(std::set<std::string> &changeTables) const;
-    std::set<std::string> CompareReferenceProperty(const std::vector<TableReferenceProperty> &others) const;
+    void SetReferenceProperty(const std::vector<TableReferenceProperty>& referenceProperty);
+    const std::vector<TableReferenceProperty>& GetReferenceProperty() const;
+    std::set<std::string> GetSharedTableForChangeTable(std::set<std::string>& changeTables) const;
+    std::set<std::string> CompareReferenceProperty(const std::vector<TableReferenceProperty>& others) const;
     std::map<std::string, std::map<std::string, bool>> GetReachableRef();
     std::map<std::string, int> GetTableWeight();
+
 private:
-    int CompareAgainstSchemaObject(const std::string &inSchemaString, std::map<std::string, int> &cmpRst) const;
+    int CompareAgainstSchemaObject(const std::string& inSchemaString, std::map<std::string, int>& cmpRst) const;
 
-    int CompareAgainstSchemaObject(const RelationalSchemaObject &inSchemaObject,
-        std::map<std::string, int> &cmpRst) const;
+    int CompareAgainstSchemaObject(
+        const RelationalSchemaObject& inSchemaObject, std::map<std::string, int>& cmpRst) const;
 
-    int ParseRelationalSchema(const JsonObject &inJsonObject);
-    int ParseCheckSchemaType(const JsonObject &inJsonObject);
-    int ParseCheckTableMode(const JsonObject &inJsonObject);
-    int ParseCheckSchemaVersion(const JsonObject &inJsonObject);
-    int ParseCheckSchemaTableDefine(const JsonObject &inJsonObject);
-    int ParseCheckTableInfo(const JsonObject &inJsonObject);
-    int ParseCheckTableName(const JsonObject &inJsonObject, TableInfo &resultTable);
-    int ParseCheckOriginTableName(const JsonObject &inJsonObject, TableInfo &resultTable);
-    int ParseCheckTableDefine(const JsonObject &inJsonObject, TableInfo &resultTable);
-    int ParseCheckTableFieldInfo(const JsonObject &inJsonObject, const FieldPath &path, FieldInfo &table);
-    int ParseCheckTableAutoInc(const JsonObject &inJsonObject, TableInfo &resultTable);
-    int ParseCheckSharedTableMark(const JsonObject &inJsonObject, TableInfo &resultTable);
-    int ParseCheckTableSyncType(const JsonObject &inJsonObject, TableInfo &resultTable);
-    int ParseCheckTableIndex(const JsonObject &inJsonObject, TableInfo &resultTable);
-    int ParseCheckTableUnique(const JsonObject &inJsonObject, TableInfo &resultTable);
-    int ParseCheckTablePrimaryKey(const JsonObject &inJsonObject, TableInfo &resultTable);
-    int ParseCheckReferenceProperty(const JsonObject &inJsonObject); // parse all reference
-    int ParseCheckReference(const JsonObject &inJsonObject); // parse one reference
+    int ParseRelationalSchema(const JsonObject& inJsonObject);
+    int ParseCheckSchemaType(const JsonObject& inJsonObject);
+    int ParseCheckTableMode(const JsonObject& inJsonObject);
+    int ParseCheckSchemaVersion(const JsonObject& inJsonObject);
+    int ParseCheckSchemaTableDefine(const JsonObject& inJsonObject);
+    int ParseCheckTableInfo(const JsonObject& inJsonObject);
+    int ParseCheckTableName(const JsonObject& inJsonObject, TableInfo& resultTable);
+    int ParseCheckOriginTableName(const JsonObject& inJsonObject, TableInfo& resultTable);
+    int ParseCheckTableDefine(const JsonObject& inJsonObject, TableInfo& resultTable);
+    int ParseCheckTableFieldInfo(const JsonObject& inJsonObject, const FieldPath& path, FieldInfo& table);
+    int ParseCheckTableAutoInc(const JsonObject& inJsonObject, TableInfo& resultTable);
+    int ParseCheckSharedTableMark(const JsonObject& inJsonObject, TableInfo& resultTable);
+    int ParseCheckTableSyncType(const JsonObject& inJsonObject, TableInfo& resultTable);
+    int ParseCheckTableIndex(const JsonObject& inJsonObject, TableInfo& resultTable);
+    int ParseCheckTableUnique(const JsonObject& inJsonObject, TableInfo& resultTable);
+    int ParseCheckTablePrimaryKey(const JsonObject& inJsonObject, TableInfo& resultTable);
+    int ParseCheckReferenceProperty(const JsonObject& inJsonObject); // parse all reference
+    int ParseCheckReference(const JsonObject& inJsonObject);         // parse one reference
     // parse reference columns
-    int ParseCheckReferenceColumns(const JsonObject &inJsonObject, TableReferenceProperty &tableReferenceProperty);
+    int ParseCheckReferenceColumns(const JsonObject& inJsonObject, TableReferenceProperty& tableReferenceProperty);
     // parse one reference column pair
-    int ParseCheckReferenceColumn(const JsonObject &inJsonObject, TableReferenceProperty &tableReferenceProperty);
+    int ParseCheckReferenceColumn(const JsonObject& inJsonObject, TableReferenceProperty& tableReferenceProperty);
 
     void GenerateSchemaString();
     void GenerateTrackerSchemaString();
     std::string GetReferencePropertyString();
-    std::string GetOneReferenceString(const TableReferenceProperty &reference);
-    int ParseTrackerSchema(const JsonObject &inJsonObject);
-    int ParseCheckTrackerTable(const JsonObject &inJsonObject);
-    int ParseCheckTrackerTableName(const JsonObject &inJsonObject, TrackerTable &resultTable);
-    int ParseCheckTrackerExtendName(const JsonObject &inJsonObject, TrackerTable &resultTable);
-    int ParseCheckTrackerName(const JsonObject &inJsonObject, TrackerTable &resultTable);
+    std::string GetOneReferenceString(const TableReferenceProperty& reference);
+    int ParseTrackerSchema(const JsonObject& inJsonObject);
+    int ParseCheckTrackerTable(const JsonObject& inJsonObject);
+    int ParseCheckTrackerTableName(const JsonObject& inJsonObject, TrackerTable& resultTable);
+    int ParseCheckTrackerExtendName(const JsonObject& inJsonObject, TrackerTable& resultTable);
+    int ParseCheckTrackerName(const JsonObject& inJsonObject, TrackerTable& resultTable);
     void GenerateReachableRef();
     void GenerateTableInfoReferenced();
-    void RefreshReachableRef(const TableReferenceProperty &referenceProperty);
-    void CalculateTableWeight(const std::set<std::string> &startNodes,
-        const std::map<std::string, std::set<std::string>> &nextNodes);
+    void RefreshReachableRef(const TableReferenceProperty& referenceProperty);
+    void CalculateTableWeight(
+        const std::set<std::string>& startNodes, const std::map<std::string, std::set<std::string>>& nextNodes);
 
     bool isValid_ = false; // set to true after parse success from string or add at least one relational table
-    SchemaType schemaType_ = SchemaType::RELATIVE; // Default RELATIVE
-    std::string schemaString_; // The minified and valid schemaString
+    SchemaType schemaType_ = SchemaType::RELATIVE;                          // Default RELATIVE
+    std::string schemaString_;                                              // The minified and valid schemaString
     std::string schemaVersion_ = SchemaConstant::SCHEMA_SUPPORT_VERSION_V2; // Default version 2.0
     TableInfoMap tables_;
     TableInfoMap trackerTables_;

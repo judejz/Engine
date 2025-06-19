@@ -32,7 +32,7 @@ struct NetRequest {
     uint32_t uid = 0;
     uint32_t requestId = 0;
     std::string ident;
-    NetRequest(const uint32_t &registerType, const std::set<NetBearType> &netBearTypes, const uint32_t uid = 0,
+    NetRequest(const uint32_t& registerType, const std::set<NetBearType>& netBearTypes, const uint32_t uid = 0,
         const uint32_t requestId = 0, const std::string ident = "")
         : registerType(registerType), bearTypes(netBearTypes), uid(uid), requestId(requestId), ident(ident)
     {}
@@ -42,11 +42,10 @@ class NetSupplierCallbackBase : public virtual RefBase {
 public:
     virtual ~NetSupplierCallbackBase() = default;
 
-    virtual int32_t RequestNetwork(const std::string &ident,
-                                   const std::set<NetCap> &netCaps,
-                                   const NetRequest &netrequest = {});
-    virtual int32_t ReleaseNetwork(const std::string &ident, const std::set<NetCap> &netCaps);
+    virtual int32_t RequestNetwork(
+        const std::string& ident, const std::set<NetCap>& netCaps, const NetRequest& netrequest = {});
+    virtual int32_t ReleaseNetwork(const std::string& ident, const std::set<NetCap>& netCaps);
 };
-} // NetManagerStandard
-} // OHOS
+} // namespace NetManagerStandard
+} // namespace OHOS
 #endif // NET_SUPPLIER_CALLBACK_BASE_H

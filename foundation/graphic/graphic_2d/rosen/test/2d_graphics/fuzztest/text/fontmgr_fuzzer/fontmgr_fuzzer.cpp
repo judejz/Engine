@@ -47,14 +47,14 @@ bool FontMgrFuzzTest001(const uint8_t* data, size_t size)
         return false;
     }
     for (size_t i = 0; i < count; i++) {
-        familyName[i] =  GetObject<char>();
+        familyName[i] = GetObject<char>();
     }
     familyName[count - 1] = '\0';
     std::string str(familyName);
     int index = GetObject<int>();
     FontMgr->GetFamilyName(index, str);
     if (familyName != nullptr) {
-        delete [] familyName;
+        delete[] familyName;
         familyName = nullptr;
     }
     return true;
@@ -95,7 +95,7 @@ bool FontMgrFuzzTest003(const uint8_t* data, size_t size)
         return false;
     }
     for (size_t i = 0; i < count; i++) {
-        familyName[i] =  GetObject<char>();
+        familyName[i] = GetObject<char>();
     }
     familyName[count - 1] = '\0';
     std::string str(familyName);
@@ -103,21 +103,21 @@ bool FontMgrFuzzTest003(const uint8_t* data, size_t size)
     uint8_t* dataText = new uint8_t[dataLength];
     if (dataText == nullptr) {
         if (familyName != nullptr) {
-            delete [] familyName;
+            delete[] familyName;
             familyName = nullptr;
         }
         return false;
     }
     for (size_t i = 0; i < dataLength; i++) {
-        dataText[i] =  GetObject<uint8_t>();
+        dataText[i] = GetObject<uint8_t>();
     }
     fontMgr->LoadDynamicFont(str, dataText, dataLength);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     if (familyName != nullptr) {
-        delete [] familyName;
+        delete[] familyName;
         familyName = nullptr;
     }
     return true;
@@ -141,7 +141,7 @@ bool FontMgrFuzzTest004(const uint8_t* data, size_t size)
         return false;
     }
     for (size_t i = 0; i < count; i++) {
-        familyName[i] =  GetObject<char>();
+        familyName[i] = GetObject<char>();
     }
     familyName[count - 1] = '\0';
     std::string str(familyName);
@@ -149,21 +149,21 @@ bool FontMgrFuzzTest004(const uint8_t* data, size_t size)
     uint8_t* dataText = new uint8_t[dataLength];
     if (dataText == nullptr) {
         if (familyName != nullptr) {
-            delete [] familyName;
+            delete[] familyName;
             familyName = nullptr;
         }
         return false;
     }
     for (size_t i = 0; i < dataLength; i++) {
-        dataText[i] =  GetObject<uint8_t>();
+        dataText[i] = GetObject<uint8_t>();
     }
     fontMgr->LoadDynamicFont(str, dataText, dataLength);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     if (familyName != nullptr) {
-        delete [] familyName;
+        delete[] familyName;
         familyName = nullptr;
     }
     return true;
@@ -187,7 +187,7 @@ bool FontMgrFuzzTest005(const uint8_t* data, size_t size)
         return false;
     }
     for (size_t i = 0; i < count; i++) {
-        familyName[i] =  GetObject<char>();
+        familyName[i] = GetObject<char>();
     }
     familyName[count - 1] = '\0';
     std::string str(familyName);
@@ -195,13 +195,13 @@ bool FontMgrFuzzTest005(const uint8_t* data, size_t size)
     char* themeName = new char[countT];
     if (themeName == nullptr) {
         if (familyName != nullptr) {
-            delete [] familyName;
+            delete[] familyName;
             familyName = nullptr;
         }
         return false;
     }
     for (size_t i = 0; i < countT; i++) {
-        themeName[i] =  GetObject<char>();
+        themeName[i] = GetObject<char>();
     }
     themeName[countT - 1] = '\0';
     std::string strTheme(themeName);
@@ -209,29 +209,29 @@ bool FontMgrFuzzTest005(const uint8_t* data, size_t size)
     uint8_t* dataText = new uint8_t[dataLength];
     if (dataText == nullptr) {
         if (themeName != nullptr) {
-            delete [] themeName;
+            delete[] themeName;
             themeName = nullptr;
         }
         if (familyName != nullptr) {
-            delete [] familyName;
+            delete[] familyName;
             familyName = nullptr;
         }
         return false;
     }
     for (size_t i = 0; i < dataLength; i++) {
-        dataText[i] =  GetObject<uint8_t>();
+        dataText[i] = GetObject<uint8_t>();
     }
     fontMgr->LoadThemeFont(str, strTheme, dataText, dataLength);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     if (themeName != nullptr) {
-        delete [] themeName;
+        delete[] themeName;
         themeName = nullptr;
     }
     if (familyName != nullptr) {
-        delete [] familyName;
+        delete[] familyName;
         familyName = nullptr;
     }
     return true;
@@ -255,7 +255,7 @@ bool FontMgrFuzzTest006(const uint8_t* data, size_t size)
         return false;
     }
     for (size_t i = 0; i < count; i++) {
-        familyName[i] =  GetObject<char>();
+        familyName[i] = GetObject<char>();
     }
     familyName[count - 1] = '\0';
     int weight = GetObject<int>() % MAX_SIZE;
@@ -263,11 +263,11 @@ bool FontMgrFuzzTest006(const uint8_t* data, size_t size)
     uint32_t slant = GetObject<uint32_t>();
     FontStyle fontStyle = FontStyle(weight, width, static_cast<FontStyle::Slant>(slant % SLANT_SIZE));
     size_t bcp47Count = GetObject<size_t>() % MAX_SIZE;
-    const char* bcp47[] = {"zh-Hans", "zh-CN"};
+    const char* bcp47[] = { "zh-Hans", "zh-CN" };
     int32_t character = GetObject<int32_t>();
     fontMgr->MatchFamilyStyleCharacter(familyName, fontStyle, bcp47, bcp47Count, character);
     if (familyName != nullptr) {
-        delete [] familyName;
+        delete[] familyName;
         familyName = nullptr;
     }
     return true;
@@ -291,12 +291,12 @@ bool FontMgrFuzzTest007(const uint8_t* data, size_t size)
         return false;
     }
     for (size_t i = 0; i < count; i++) {
-        familyName[i] =  GetObject<char>();
+        familyName[i] = GetObject<char>();
     }
     familyName[count - 1] = '\0';
     fontMgr->MatchFamily(familyName);
     if (familyName != nullptr) {
-        delete [] familyName;
+        delete[] familyName;
         familyName = nullptr;
     }
     return true;
@@ -320,7 +320,7 @@ bool FontMgrFuzzTest008(const uint8_t* data, size_t size)
         return false;
     }
     for (size_t i = 0; i < count; i++) {
-        familyName[i] =  GetObject<char>();
+        familyName[i] = GetObject<char>();
     }
     familyName[count - 1] = '\0';
     int weight = GetObject<int>() % MAX_SIZE;
@@ -330,7 +330,7 @@ bool FontMgrFuzzTest008(const uint8_t* data, size_t size)
     fontMgr->MatchFamilyStyle(familyName, fontStyle);
     fontMgr->CountFamilies();
     if (familyName != nullptr) {
-        delete [] familyName;
+        delete[] familyName;
         familyName = nullptr;
     }
     return true;

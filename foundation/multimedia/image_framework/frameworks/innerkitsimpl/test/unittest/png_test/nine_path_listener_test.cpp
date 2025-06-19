@@ -39,7 +39,7 @@ HWTEST_F(NinePathListenerTest, ReadChunk001, TestSize.Level3)
     GTEST_LOG_(INFO) << "NinePathListenerTest: ReadChunk001 start";
     ImagePlugin::NinePatchListener ninepath;
     const std::string tag = "npTc";
-    void *data = nullptr;
+    void* data = nullptr;
     ASSERT_EQ(data, nullptr);
     size_t length = 88;
     bool readck = ninepath.ReadChunk(tag, data, length);
@@ -74,9 +74,9 @@ HWTEST_F(NinePathListenerTest, ReadChunk002, TestSize.Level3)
     GTEST_LOG_(INFO) << "NinePathListenerTest: ReadChunk002 start";
     ImagePlugin::NinePatchListener ninepath;
     const std::string tag = "npTc";
-    int *p = new int;
+    int* p = new int;
     int32_t length = 33;
-    bool ret = ninepath.ReadChunk(tag, static_cast<void *>(p), length);
+    bool ret = ninepath.ReadChunk(tag, static_cast<void*>(p), length);
     ASSERT_EQ(ret, false);
     delete p;
     p = nullptr;

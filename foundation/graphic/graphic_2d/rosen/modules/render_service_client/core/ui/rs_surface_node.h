@@ -39,7 +39,6 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_node.h"
 
-
 namespace OHOS {
 namespace Rosen {
 struct RSSurfaceNodeConfig {

@@ -43,22 +43,21 @@ public:
      * @return Returns the RDB store {@link RdbStore}.
      */
     API_EXPORT static std::shared_ptr<RdbStore> GetRdbStore(
-        const RdbStoreConfig &config, int version, RdbOpenCallback &openCallback, int &errCode);
+        const RdbStoreConfig& config, int version, RdbOpenCallback& openCallback, int& errCode);
 
     /**
      * @brief Deletes the database with a specified name.
      *
      * @param path Indicates the database path.
      */
-    API_EXPORT static int DeleteRdbStore(const std::string &path);
+    API_EXPORT static int DeleteRdbStore(const std::string& path);
 
-    API_EXPORT static int DeleteRdbStore(const RdbStoreConfig &config);
+    API_EXPORT static int DeleteRdbStore(const RdbStoreConfig& config);
 
     /**
      * @brief Clear Cache.
      */
     API_EXPORT static void ClearCache();
-
 };
 } // namespace NativeRdb
 } // namespace OHOS

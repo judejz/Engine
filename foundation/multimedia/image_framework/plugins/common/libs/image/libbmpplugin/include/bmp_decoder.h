@@ -40,12 +40,12 @@ class BmpDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::Plugin
 public:
     BmpDecoder() = default;
     virtual ~BmpDecoder() override {};
-    void SetSource(InputDataStream &sourceStream) override;
+    void SetSource(InputDataStream& sourceStream) override;
     void Reset() override;
-    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info) override;
-    uint32_t Decode(uint32_t index, DecodeContext &context) override;
-    uint32_t GetImageSize(uint32_t index, Size &size) override;
-    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context) override;
+    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info) override;
+    uint32_t Decode(uint32_t index, DecodeContext& context) override;
+    uint32_t GetImageSize(uint32_t index, Size& size) override;
+    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context) override;
 #ifdef IMAGE_COLORSPACE_FLAG
     bool IsSupportICCProfile() override
     {
@@ -57,10 +57,10 @@ private:
     DISALLOW_COPY_AND_MOVE(BmpDecoder);
     bool DecodeHeader();
     AlphaType ConvertToAlphaType(SkAlphaType alphaType);
-    SkColorType ConvertToColorType(PixelFormat format, PixelFormat &outputFormat);
-    uint32_t SetContextPixelsBuffer(uint64_t byteCount, DecodeContext &context, SkImageInfo &dstInfo);
-    uint32_t SetShareMemBuffer(uint64_t byteCount, DecodeContext &context);
-    InputDataStream *stream_ = nullptr;
+    SkColorType ConvertToColorType(PixelFormat format, PixelFormat& outputFormat);
+    uint32_t SetContextPixelsBuffer(uint64_t byteCount, DecodeContext& context, SkImageInfo& dstInfo);
+    uint32_t SetShareMemBuffer(uint64_t byteCount, DecodeContext& context);
+    InputDataStream* stream_ = nullptr;
     std::unique_ptr<SkCodec> codec_ = nullptr;
     SkImageInfo info_;
     SkColorType desireColor_ = kUnknown_SkColorType;

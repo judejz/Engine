@@ -17,13 +17,9 @@
 
 namespace OHOS {
 namespace UDMF {
-Link::Link() : Link("", "")
-{
-}
+Link::Link() : Link("", "") {}
 
-Link::Link(const std::string &url) : Link(url, "")
-{
-}
+Link::Link(const std::string& url) : Link(url, "") {}
 
 Link::Link(UDType type, ValueType value) : Text(type, value)
 {
@@ -41,7 +37,7 @@ Link::Link(UDType type, ValueType value) : Text(type, value)
     }
 }
 
-Link::Link(const std::string &url, const std::string &description)
+Link::Link(const std::string& url, const std::string& description)
 {
     if (url.length() >= MAX_TEXT_LEN || description.length() >= MAX_TEXT_LEN) {
         return;
@@ -61,7 +57,7 @@ std::string Link::GetUrl() const
     return this->url_;
 }
 
-void Link::SetUrl(const std::string &url)
+void Link::SetUrl(const std::string& url)
 {
     if (url.length() >= MAX_TEXT_LEN) {
         return;
@@ -75,7 +71,7 @@ std::string Link::GetDescription() const
     return this->description_;
 }
 
-void Link::SetDescription(const std::string &description)
+void Link::SetDescription(const std::string& description)
 {
     if (description.length() >= MAX_TEXT_LEN) {
         return;

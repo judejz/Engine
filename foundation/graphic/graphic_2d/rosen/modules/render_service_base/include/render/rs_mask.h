@@ -28,13 +28,7 @@
 
 namespace OHOS {
 namespace Rosen {
-enum class MaskType {
-    NONE = 0,
-    SVG,
-    GRADIENT,
-    PATH,
-    PIXEL_MAP
-};
+enum class MaskType { NONE = 0, SVG, GRADIENT, PATH, PIXEL_MAP };
 
 class RSB_EXPORT RSMask : public std::enable_shared_from_this<RSMask> {
 public:
@@ -43,9 +37,9 @@ public:
     static std::shared_ptr<RSMask> CreateGradientMask(const Drawing::Brush& maskBrush);
     static std::shared_ptr<RSMask> CreatePathMask(const Drawing::Path& maskPath, const Drawing::Brush& maskBrush);
     static std::shared_ptr<RSMask> CreatePathMask(
-        const Drawing::Path& maskPath, const Drawing::Pen&  maskPen, const Drawing::Brush& maskBrush);
-    static std::shared_ptr<RSMask> CreateSVGMask(double x, double y, double scaleX, double scaleY,
-        const sk_sp<SkSVGDOM>& svgDom);
+        const Drawing::Path& maskPath, const Drawing::Pen& maskPen, const Drawing::Brush& maskBrush);
+    static std::shared_ptr<RSMask> CreateSVGMask(
+        double x, double y, double scaleX, double scaleY, const sk_sp<SkSVGDOM>& svgDom);
     static std::shared_ptr<RSMask> CreatePixelMapMask(const std::shared_ptr<Media::PixelMap> pixelMap);
 
     void SetSvgX(double x);
@@ -99,7 +93,6 @@ private:
     std::shared_ptr<Drawing::Path> maskPath_;
     std::shared_ptr<Media::PixelMap> pixelMap_;
     std::shared_ptr<Drawing::Image> image_;
-
 };
 } // namespace Rosen
 } // namespace OHOS

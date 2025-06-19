@@ -202,7 +202,7 @@ void MenuItemModelNG::SetFontColor(const std::optional<Color>& color)
     }
 }
 
-void MenuItemModelNG::SetFontFamily(const std::vector<std::string> &families)
+void MenuItemModelNG::SetFontFamily(const std::vector<std::string>& families)
 {
     ACE_UPDATE_LAYOUT_PROPERTY(MenuItemLayoutProperty, FontFamily, families);
 }
@@ -235,7 +235,7 @@ void MenuItemModelNG::SetLabelFontColor(const std::optional<Color>& color)
     }
 }
 
-void MenuItemModelNG::SetLabelFontFamily(const std::vector<std::string> &families)
+void MenuItemModelNG::SetLabelFontFamily(const std::vector<std::string>& families)
 {
     ACE_UPDATE_LAYOUT_PROPERTY(MenuItemLayoutProperty, LabelFontFamily, families);
 }
@@ -290,7 +290,7 @@ void MenuItemModelNG::SetLabelFontWeight(FrameNode* frameNode, FontWeight weight
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(MenuItemLayoutProperty, LabelFontWeight, weight, frameNode);
 }
 
-void MenuItemModelNG::SetLabelFontFamily(FrameNode* frameNode, const std::vector<std::string> &families)
+void MenuItemModelNG::SetLabelFontFamily(FrameNode* frameNode, const std::vector<std::string>& families)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(MenuItemLayoutProperty, LabelFontFamily, families, frameNode);
 }
@@ -314,7 +314,7 @@ void MenuItemModelNG::SetFontWeight(FrameNode* frameNode, FontWeight weight)
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(MenuItemLayoutProperty, FontWeight, weight, frameNode);
 }
 
-void MenuItemModelNG::SetFontFamily(FrameNode* frameNode, const std::vector<std::string> &families)
+void MenuItemModelNG::SetFontFamily(FrameNode* frameNode, const std::vector<std::string>& families)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(MenuItemLayoutProperty, FontFamily, families, frameNode);
 }
@@ -334,8 +334,8 @@ void MenuItemModelNG::SetSelectIconSrc(FrameNode* frameNode, const std::string& 
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(MenuItemLayoutProperty, SelectIconSrc, src, frameNode);
 }
 
-void MenuItemModelNG::SetSelectIconSymbol(FrameNode* frameNode,
-    std::function<void(WeakPtr<NG::FrameNode>)>&& symbolApply)
+void MenuItemModelNG::SetSelectIconSymbol(
+    FrameNode* frameNode, std::function<void(WeakPtr<NG::FrameNode>)>&& symbolApply)
 {
     if (symbolApply != nullptr) {
         auto menuProperty = frameNode->GetLayoutProperty<MenuItemLayoutProperty>();
