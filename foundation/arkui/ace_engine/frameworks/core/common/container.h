@@ -54,17 +54,17 @@
 namespace OHOS::Ace {
 
 using PageTask = std::function<void()>;
-using TouchEventCallback = std::function<void(const TouchEvent&, const std::function<void()>&,
-    const RefPtr<NG::FrameNode>&)>;
+using TouchEventCallback =
+    std::function<void(const TouchEvent&, const std::function<void()>&, const RefPtr<NG::FrameNode>&)>;
 using KeyEventCallback = std::function<bool(const KeyEvent&)>;
-using MouseEventCallback = std::function<void(const MouseEvent&, const std::function<void()>&,
-    const RefPtr<NG::FrameNode>&)>;
-using AxisEventCallback = std::function<void(const AxisEvent&, const std::function<void()>&,
-    const RefPtr<NG::FrameNode>&)>;
+using MouseEventCallback =
+    std::function<void(const MouseEvent&, const std::function<void()>&, const RefPtr<NG::FrameNode>&)>;
+using AxisEventCallback =
+    std::function<void(const AxisEvent&, const std::function<void()>&, const RefPtr<NG::FrameNode>&)>;
 using RotationEventCallBack = std::function<bool(const RotationEvent&)>;
 using CardViewPositionCallBack = std::function<void(int id, float offsetX, float offsetY)>;
-using DragEventCallBack = std::function<void(const PointerEvent&, const DragEventAction&,
-    const RefPtr<NG::FrameNode>&)>;
+using DragEventCallBack =
+    std::function<void(const PointerEvent&, const DragEventAction&, const RefPtr<NG::FrameNode>&)>;
 using StopDragCallback = std::function<void()>;
 
 class ACE_FORCE_EXPORT Container : public virtual AceType {
@@ -84,8 +84,8 @@ public:
     }
 
     virtual void DestroyView() {}
-    virtual bool UpdatePopupUIExtension(const RefPtr<NG::FrameNode>& node,
-        uint32_t autoFillSessionId, bool isNative = true)
+    virtual bool UpdatePopupUIExtension(
+        const RefPtr<NG::FrameNode>& node, uint32_t autoFillSessionId, bool isNative = true)
     {
         return false;
     }
@@ -253,17 +253,50 @@ public:
         return moduleName_;
     }
 
-    virtual bool IsMainWindow() const { return false; }
-    virtual bool IsSubWindow() const { return false; }
-    virtual bool IsDialogWindow() const { return false; }
-    virtual bool IsSystemWindow() const { return false; }
-    virtual bool IsHostMainWindow() const { return false; }
-    virtual bool IsHostSubWindow() const { return false; }
-    virtual bool IsHostDialogWindow() const { return false; }
-    virtual bool IsHostSystemWindow() const { return false; }
-    virtual bool IsHostScenceBoardWindow() const { return false; }
-    virtual bool IsSubContainer() const { return false; }
-    virtual bool IsFormRender() const { return false; }
+    virtual bool IsMainWindow() const
+    {
+        return false;
+    }
+    virtual bool IsSubWindow() const
+    {
+        return false;
+    }
+    virtual bool IsDialogWindow() const
+    {
+        return false;
+    }
+    virtual bool IsSystemWindow() const
+    {
+        return false;
+    }
+    virtual bool IsHostMainWindow() const
+    {
+        return false;
+    }
+    virtual bool IsHostSubWindow() const
+    {
+        return false;
+    }
+    virtual bool IsHostDialogWindow() const
+    {
+        return false;
+    }
+    virtual bool IsHostSystemWindow() const
+    {
+        return false;
+    }
+    virtual bool IsHostScenceBoardWindow() const
+    {
+        return false;
+    }
+    virtual bool IsSubContainer() const
+    {
+        return false;
+    }
+    virtual bool IsFormRender() const
+    {
+        return false;
+    }
     virtual uint32_t GetParentMainWindowId(uint32_t currentWindowId) const
     {
         return 0;
@@ -371,7 +404,8 @@ public:
         }
     }
 
-    static bool IsInFormContainer() {
+    static bool IsInFormContainer()
+    {
         auto container = Current();
         return container ? container->isFRSCardContainer_ : false;
     }
@@ -421,7 +455,10 @@ public:
         isDynamicRender_ = isDynamicRender;
     }
 
-    virtual std::vector<std::string> GetRegisterComponents() { return {}; };
+    virtual std::vector<std::string> GetRegisterComponents()
+    {
+        return {};
+    };
 
     void SetPageUrlChecker(const RefPtr<PageUrlChecker>& pageUrlChecker)
     {
@@ -498,8 +535,7 @@ public:
         return false;
     }
 
-    virtual bool GetCurPointerEventInfo(
-        int32_t& pointerId, int32_t& globalX, int32_t& globalY, int32_t& sourceType,
+    virtual bool GetCurPointerEventInfo(int32_t& pointerId, int32_t& globalX, int32_t& globalY, int32_t& sourceType,
         int32_t& sourceTool, StopDragCallback&& stopDragCallback)
     {
         return false;
@@ -510,8 +546,8 @@ public:
         return false;
     }
 
-    virtual bool RequestAutoFill(const RefPtr<NG::FrameNode>& node, AceAutoFillType autoFillType,
-        bool isNewPassWord, bool& isPopup, uint32_t& autoFillSessionId, bool isNative = true)
+    virtual bool RequestAutoFill(const RefPtr<NG::FrameNode>& node, AceAutoFillType autoFillType, bool isNewPassWord,
+        bool& isPopup, uint32_t& autoFillSessionId, bool isNative = true)
     {
         return false;
     }
@@ -527,7 +563,6 @@ public:
     {
         return false;
     }
-
 
     virtual std::shared_ptr<NavigationController> GetNavigationController(const std::string& navigationId)
     {

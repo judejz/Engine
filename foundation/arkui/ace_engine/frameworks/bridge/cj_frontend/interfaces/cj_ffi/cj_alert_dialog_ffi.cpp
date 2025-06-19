@@ -56,9 +56,7 @@ static void ParseAlertDialogConfirm(NativeAlertDialogParam alertDialog, DialogPr
     properties.autoCancel = alertDialog.autoCancel;
 
     // Parse cancel.
-    auto cancel = [lambda = CJLambda::Create(alertDialog.cancel)]() {
-        lambda();
-    };
+    auto cancel = [lambda = CJLambda::Create(alertDialog.cancel)]() { lambda(); };
     AlertDialogModel::GetInstance()->SetOnCancel(cancel, properties);
 
     // Parse alignment
@@ -92,7 +90,7 @@ static void ParseAlertDialogConfirm(NativeAlertDialogParam alertDialog, DialogPr
 
     // Parse showInSubWindowValue.
     properties.isShowInSubWindow = alertDialog.showInSubWindow;
-    
+
     // Parse isModal.
     properties.isModal = alertDialog.isModal;
 
@@ -109,9 +107,7 @@ static void ParseAlertDialogConfirm(NativeAlertDialogParam alertDialog, DialogPr
 }
 
 static void ParseButtonObj(
-    DialogProperties& properties,
-    NativeAlertDialogButtonOptions objInner,
-    const std::string& property)
+    DialogProperties& properties, NativeAlertDialogButtonOptions objInner, const std::string& property)
 {
     ButtonInfo buttonInfo;
     // Parse enabled
@@ -137,7 +133,7 @@ static void ParseButtonObj(
         Color fontColor = Color(ColorAlphaAdapt(*objInner.fontColor));
         buttonInfo.textColor = fontColor.ColorToString();
     }
-    
+
     // Parse backgroundColor
     if (objInner.backgroundColor != nullptr) {
         Color backgroundColor = Color(ColorAlphaAdapt(*objInner.backgroundColor));
@@ -146,9 +142,7 @@ static void ParseButtonObj(
     }
 
     // Parse action
-    auto action = [lambda = CJLambda::Create(objInner.action)]() {
-        lambda();
-    };
+    auto action = [lambda = CJLambda::Create(objInner.action)]() { lambda(); };
     AlertDialogModel::GetInstance()->SetParseButtonObj(action, buttonInfo, properties, property);
 
     if (buttonInfo.IsValid()) {
@@ -157,9 +151,7 @@ static void ParseButtonObj(
 }
 
 void ParseButtonArray(
-    DialogProperties& properties,
-    CArrNativeAlertDialogButtonOptions buttons,
-    const std::string& property)
+    DialogProperties& properties, CArrNativeAlertDialogButtonOptions buttons, const std::string& property)
 {
     if (buttons.size <= 0) {
         return;
@@ -173,9 +165,7 @@ void ParseButtonArray(
 #endif
 
 extern "C" {
-void FfiOHOSShowAlertDialogParamWithConfirm(
-    NativeAlertDialogParam alertDialog,
-    NativeAlertDialogButtonOptions confirm)
+void FfiOHOSShowAlertDialogParamWithConfirm(NativeAlertDialogParam alertDialog, NativeAlertDialogButtonOptions confirm)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     DialogProperties properties { .type = DialogType::ALERT_DIALOG };
@@ -189,10 +179,8 @@ void FfiOHOSShowAlertDialogParamWithConfirm(
 #endif
 }
 
-void FfiOHOSShowAlertDialogParamWithButtons(
-    NativeAlertDialogParam alertDialog,
-    NativeAlertDialogButtonOptions primaryButton,
-    NativeAlertDialogButtonOptions secondaryButton)
+void FfiOHOSShowAlertDialogParamWithButtons(NativeAlertDialogParam alertDialog,
+    NativeAlertDialogButtonOptions primaryButton, NativeAlertDialogButtonOptions secondaryButton)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     DialogProperties properties { .type = DialogType::ALERT_DIALOG };
@@ -210,9 +198,7 @@ void FfiOHOSShowAlertDialogParamWithButtons(
 }
 
 void FfiOHOSShowAlertDialogParamWithOptions(
-    NativeAlertDialogParam alertDialog,
-    CArrNativeAlertDialogButtonOptions buttons,
-    int32_t buttonDirection)
+    NativeAlertDialogParam alertDialog, CArrNativeAlertDialogButtonOptions buttons, int32_t buttonDirection)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     DialogProperties properties { .type = DialogType::ALERT_DIALOG };

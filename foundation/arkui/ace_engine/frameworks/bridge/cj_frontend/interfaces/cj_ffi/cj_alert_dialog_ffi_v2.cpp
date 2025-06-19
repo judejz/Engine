@@ -230,8 +230,7 @@ static void ParseAlertDialogConfirmV2(NativeAlertDialogParamV2& alertDialog, Dia
     // Parse onWillDismiss
     if (alertDialog.onWillDismiss.hasValue) {
         std::function<void(const int& info)> onWillDismissFunc =
-            [nativeFunc = CJLambda::Create(alertDialog.onWillDismiss.value)](
-                const int& info) { nativeFunc(info); };
+            [nativeFunc = CJLambda::Create(alertDialog.onWillDismiss.value)](const int& info) { nativeFunc(info); };
         AlertDialogModel::GetInstance()->SetOnWillDismiss(std::move(onWillDismissFunc), properties);
     }
 
@@ -306,7 +305,6 @@ static void ParseButtonObjV2(DialogProperties& properties, NativeAlertDialogButt
         properties.buttons.emplace_back(buttonInfo);
     }
 }
-
 
 void ParseButtonArrayV2(
     DialogProperties& properties, CArrNativeAlertDialogButtonOptionsV2 buttons, const std::string& property)

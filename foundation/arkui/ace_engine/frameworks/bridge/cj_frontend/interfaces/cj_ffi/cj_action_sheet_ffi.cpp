@@ -289,8 +289,7 @@ void ParseActionSheetOptions(DialogProperties& properties, NativeActionSheetOpti
     // Parse onWillDismiss
     if (options.onWillDismiss.hasValue) {
         std::function<void(const int& info)> onWillDismissFunc =
-            [nativeFunc = CJLambda::Create(options.onWillDismiss.value)](
-                const int& info) { nativeFunc(info); };
+            [nativeFunc = CJLambda::Create(options.onWillDismiss.value)](const int& info) { nativeFunc(info); };
         ActionSheetModel::GetInstance()->SetOnWillDismiss(std::move(onWillDismissFunc), properties);
     }
     // Parse transition
