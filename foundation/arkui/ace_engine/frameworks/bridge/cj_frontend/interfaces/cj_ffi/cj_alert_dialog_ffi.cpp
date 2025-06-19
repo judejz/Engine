@@ -40,190 +40,181 @@ uint32_t ColorAlphaAdapt(uint32_t origin)
     }
     return result;
 }
+
+static void ParseAlertDialogConfirm(NativeAlertDialogParam alertDialog, DialogProperties& properties)
+{
+    // Parse title.
+    properties.title = std::string(alertDialog.title);
+
+    // Parse subtitle.
+    properties.subtitle = std::string(alertDialog.subtitle);
+
+    // Parses message.
+    properties.content = std::string(alertDialog.message);
+
+    // Parse autoCancel.
+    properties.autoCancel = alertDialog.autoCancel;
+
+    // Parse cancel.
+    auto cancel = [lambda = CJLambda::Create(alertDialog.cancel)]() { lambda(); };
+    AlertDialogModel::GetInstance()->SetOnCancel(cancel, properties);
+
+    // Parse alignment
+    auto alignment = alertDialog.alignment;
+    if (alignment >= 0 && alignment <= static_cast<int32_t>(DIALOG_ALIGNMENT.size())) {
+        properties.alignment = DIALOG_ALIGNMENT[alignment];
+    }
+
+    // Parse offset
+    double dxVal = alertDialog.offset.dx.value;
+    int32_t dxType = alertDialog.offset.dx.unitType;
+    CalcDimension dx = CalcDimension(dxVal, static_cast<DimensionUnit>(dxType));
+
+    double dyVal = alertDialog.offset.dy.value;
+    int32_t dyType = alertDialog.offset.dy.unitType;
+    CalcDimension dy = CalcDimension(dyVal, static_cast<DimensionUnit>(dyType));
+    properties.offset = DimensionOffset(dx, dy);
+
+    // Parses gridCount.
+    properties.gridCount = alertDialog.gridCount;
+
+    // Parse maskRect.
+    Dimension xDimen = Dimension(alertDialog.maskRect.x, static_cast<DimensionUnit>(alertDialog.maskRect.xUnit));
+    Dimension yDimen = Dimension(alertDialog.maskRect.y, static_cast<DimensionUnit>(alertDialog.maskRect.yUnit));
+    Dimension widthDimen =
+        Dimension(alertDialog.maskRect.width, static_cast<DimensionUnit>(alertDialog.maskRect.widthUnit));
+    Dimension heightDimen =
+        Dimension(alertDialog.maskRect.height, static_cast<DimensionUnit>(alertDialog.maskRect.heightUnit));
+    DimensionOffset offsetDimen(xDimen, yDimen);
+    properties.maskRect = DimensionRect(widthDimen, heightDimen, offsetDimen);
+
+    // Parse showInSubWindowValue.
+    properties.isShowInSubWindow = alertDialog.showInSubWindow;
+
+    // Parse isModal.
+    properties.isModal = alertDialog.isModal;
+
+    // Parse backgroundColor.
+    Color backgroundColor = Color(ColorAlphaAdapt(alertDialog.backgroundColor));
+    properties.backgroundColor = backgroundColor;
+
+    // Parse backgroundColor.
+    int32_t blurStyle = alertDialog.backgroundBlurStyle;
+    if (blurStyle >= static_cast<int>(BlurStyle::NO_MATERIAL) &&
+        blurStyle <= static_cast<int>(BlurStyle::COMPONENT_ULTRA_THICK)) {
+        properties.backgroundBlurStyle = blurStyle;
+    }
+}
+
+static void ParseButtonObj(
+    DialogProperties& properties, NativeAlertDialogButtonOptions objInner, const std::string& property)
+{
+    ButtonInfo buttonInfo;
+    // Parse enabled
+    buttonInfo.enabled = objInner.enabled;
+
+    // Parse defaultFocus
+    buttonInfo.defaultFocus = objInner.defaultFocus;
+
+    // Parse style
+    if (objInner.style != nullptr) {
+        int32_t styleValue = *objInner.style;
+        if (styleValue >= static_cast<int32_t>(DialogButtonStyle::DEFAULT) &&
+            styleValue <= static_cast<int32_t>(DialogButtonStyle::HIGHTLIGHT)) {
+            buttonInfo.dlgButtonStyle = static_cast<DialogButtonStyle>(styleValue);
+        }
+    }
+
+    // Parse value
+    buttonInfo.text = std::string(objInner.value);
+
+    // Parse fontColor
+    if (objInner.fontColor != nullptr) {
+        Color fontColor = Color(ColorAlphaAdapt(*objInner.fontColor));
+        buttonInfo.textColor = fontColor.ColorToString();
+    }
+
+    // Parse backgroundColor
+    if (objInner.backgroundColor != nullptr) {
+        Color backgroundColor = Color(ColorAlphaAdapt(*objInner.backgroundColor));
+        buttonInfo.isBgColorSetted = true;
+        buttonInfo.bgColor = backgroundColor;
+    }
+
+    // Parse action
+    auto action = [lambda = CJLambda::Create(objInner.action)]() { lambda(); };
+    AlertDialogModel::GetInstance()->SetParseButtonObj(action, buttonInfo, properties, property);
+
+    if (buttonInfo.IsValid()) {
+        properties.buttons.emplace_back(buttonInfo);
+    }
+}
+
+void ParseButtonArray(
+    DialogProperties& properties, CArrNativeAlertDialogButtonOptions buttons, const std::string& property)
+{
+    if (buttons.size <= 0) {
+        return;
+    }
+    for (int32_t i = 0; i < buttons.size; i++) {
+        NativeAlertDialogButtonOptions buttonItem = buttons.head[i];
+        ParseButtonObj(properties, buttonItem, property + std::to_string(i));
+    }
+}
+} // namespace
 #endif
 
 extern "C" {
-    static void ParseAlertDialogConfirm(NativeAlertDialogParam alertDialog, DialogProperties& properties)
-    {
-        // Parse title.
-        properties.title = std::string(alertDialog.title);
+void FfiOHOSShowAlertDialogParamWithConfirm(NativeAlertDialogParam alertDialog, NativeAlertDialogButtonOptions confirm)
+{
+#ifdef DIALOG_COMPONENTS_SUPPORTED
+    DialogProperties properties { .type = DialogType::ALERT_DIALOG };
 
-        // Parse subtitle.
-        properties.subtitle = std::string(alertDialog.subtitle);
+    // Parse common Param.
+    ParseAlertDialogConfirm(alertDialog, properties);
 
-        // Parses message.
-        properties.content = std::string(alertDialog.message);
+    ParseButtonObj(properties, confirm, "confirm");
 
-        // Parse autoCancel.
-        properties.autoCancel = alertDialog.autoCancel;
+    AlertDialogModel::GetInstance()->SetShowDialog(properties);
+#endif
+}
 
-        // Parse cancel.
-        auto cancel = [lambda = CJLambda::Create(alertDialog.cancel)]() {
-            lambda();
-        };
-        AlertDialogModel::GetInstance()->SetOnCancel(cancel, properties);
+void FfiOHOSShowAlertDialogParamWithButtons(NativeAlertDialogParam alertDialog,
+    NativeAlertDialogButtonOptions primaryButton, NativeAlertDialogButtonOptions secondaryButton)
+{
+#ifdef DIALOG_COMPONENTS_SUPPORTED
+    DialogProperties properties { .type = DialogType::ALERT_DIALOG };
 
-        // Parse alignment
-        auto alignment = alertDialog.alignment;
-        if (alignment >= 0 && alignment <= static_cast<int32_t>(DIALOG_ALIGNMENT.size())) {
-            properties.alignment = DIALOG_ALIGNMENT[alignment];
-        }
+    // Parse common Param.
+    ParseAlertDialogConfirm(alertDialog, properties);
 
-        // Parse offset
-        double dxVal = alertDialog.offset.dx.value;
-        int32_t dxType = alertDialog.offset.dx.unitType;
-        CalcDimension dx = CalcDimension(dxVal, static_cast<DimensionUnit>(dxType));
+    // Parse primaryButton and secondaryButton.
+    ParseButtonObj(properties, primaryButton, "primaryButton");
 
-        double dyVal = alertDialog.offset.dy.value;
-        int32_t dyType = alertDialog.offset.dy.unitType;
-        CalcDimension dy = CalcDimension(dyVal, static_cast<DimensionUnit>(dyType));
-        properties.offset = DimensionOffset(dx, dy);
+    ParseButtonObj(properties, secondaryButton, "secondaryButton");
 
-        // Parses gridCount.
-        properties.gridCount = alertDialog.gridCount;
+    AlertDialogModel::GetInstance()->SetShowDialog(properties);
+#endif
+}
 
-        // Parse maskRect.
-        Dimension xDimen = Dimension(alertDialog.maskRect.x, static_cast<DimensionUnit>(alertDialog.maskRect.xUnit));
-        Dimension yDimen = Dimension(alertDialog.maskRect.y, static_cast<DimensionUnit>(alertDialog.maskRect.yUnit));
-        Dimension widthDimen =
-            Dimension(alertDialog.maskRect.width, static_cast<DimensionUnit>(alertDialog.maskRect.widthUnit));
-        Dimension heightDimen =
-            Dimension(alertDialog.maskRect.height, static_cast<DimensionUnit>(alertDialog.maskRect.heightUnit));
-        DimensionOffset offsetDimen(xDimen, yDimen);
-        properties.maskRect = DimensionRect(widthDimen, heightDimen, offsetDimen);
+void FfiOHOSShowAlertDialogParamWithOptions(
+    NativeAlertDialogParam alertDialog, CArrNativeAlertDialogButtonOptions buttons, int32_t buttonDirection)
+{
+#ifdef DIALOG_COMPONENTS_SUPPORTED
+    DialogProperties properties { .type = DialogType::ALERT_DIALOG };
 
-        // Parse showInSubWindowValue.
-        properties.isShowInSubWindow = alertDialog.showInSubWindow;
-        
-        // Parse isModal.
-        properties.isModal = alertDialog.isModal;
+    // Parse common Param.
+    ParseAlertDialogConfirm(alertDialog, properties);
 
-        // Parse backgroundColor.
-        Color backgroundColor = Color(ColorAlphaAdapt(alertDialog.backgroundColor));
-        properties.backgroundColor = backgroundColor;
+    // Parse buttons array.
+    ParseButtonArray(properties, buttons, "buttons");
 
-        // Parse backgroundColor.
-        int32_t blurStyle = alertDialog.backgroundBlurStyle;
-        if (blurStyle >= static_cast<int>(BlurStyle::NO_MATERIAL) &&
-            blurStyle <= static_cast<int>(BlurStyle::COMPONENT_ULTRA_THICK)) {
-            properties.backgroundBlurStyle = blurStyle;
-        }
+    // Parse buttons direction.
+    if (buttonDirection >= 0 && buttonDirection <= static_cast<int32_t>(DIALOG_BUTTONS_DIRECTION.size())) {
+        properties.buttonDirection = DIALOG_BUTTONS_DIRECTION[buttonDirection];
     }
 
-    static void ParseButtonObj(
-        DialogProperties& properties,
-        NativeAlertDialogButtonOptions objInner,
-        const std::string& property)
-    {
-        ButtonInfo buttonInfo;
-        // Parse enabled
-        buttonInfo.enabled = objInner.enabled;
-
-        // Parse defaultFocus
-        buttonInfo.defaultFocus = objInner.defaultFocus;
-
-        // Parse style
-        if (objInner.style != nullptr) {
-            int32_t styleValue = *objInner.style;
-            if (styleValue >= static_cast<int32_t>(DialogButtonStyle::DEFAULT) &&
-                styleValue <= static_cast<int32_t>(DialogButtonStyle::HIGHTLIGHT)) {
-                buttonInfo.dlgButtonStyle = static_cast<DialogButtonStyle>(styleValue);
-            }
-        }
-
-        // Parse value
-        buttonInfo.text = std::string(objInner.value);
-
-        // Parse fontColor
-        if (objInner.fontColor != nullptr) {
-            Color fontColor = Color(ColorAlphaAdapt(*objInner.fontColor));
-            buttonInfo.textColor = fontColor.ColorToString();
-        }
-        
-        // Parse backgroundColor
-        if (objInner.backgroundColor != nullptr) {
-            Color backgroundColor = Color(ColorAlphaAdapt(*objInner.backgroundColor));
-            buttonInfo.isBgColorSetted = true;
-            buttonInfo.bgColor = backgroundColor;
-        }
-
-        // Parse action
-        auto action = [lambda = CJLambda::Create(objInner.action)]() {
-            lambda();
-        };
-        AlertDialogModel::GetInstance()->SetParseButtonObj(action, buttonInfo, properties, property);
-
-        if (buttonInfo.IsValid()) {
-            properties.buttons.emplace_back(buttonInfo);
-        }
-    }
-
-    void FfiOHOSShowAlertDialogParamWithConfirm(
-        NativeAlertDialogParam alertDialog,
-        NativeAlertDialogButtonOptions confirm)
-    {
-        DialogProperties properties { .type = DialogType::ALERT_DIALOG };
-
-        // Parse common Param.
-        ParseAlertDialogConfirm(alertDialog, properties);
-
-        ParseButtonObj(properties, confirm, "confirm");
-
-        AlertDialogModel::GetInstance()->SetShowDialog(properties);
-    }
-
-    void FfiOHOSShowAlertDialogParamWithButtons(
-        NativeAlertDialogParam alertDialog,
-        NativeAlertDialogButtonOptions primaryButton,
-        NativeAlertDialogButtonOptions secondaryButton)
-    {
-        DialogProperties properties { .type = DialogType::ALERT_DIALOG };
-
-        // Parse common Param.
-        ParseAlertDialogConfirm(alertDialog, properties);
-
-        // Parse primaryButton and secondaryButton.
-        ParseButtonObj(properties, primaryButton, "primaryButton");
-
-        ParseButtonObj(properties, secondaryButton, "secondaryButton");
-
-        AlertDialogModel::GetInstance()->SetShowDialog(properties);
-    }
-
-    void ParseButtonArray(
-        DialogProperties& properties,
-        CArrNativeAlertDialogButtonOptions buttons,
-        const std::string& property)
-    {
-        if (buttons.size <= 0) {
-            return;
-        }
-        for (int32_t i = 0; i < buttons.size; i++) {
-            NativeAlertDialogButtonOptions buttonItem = buttons.head[i];
-            ParseButtonObj(properties, buttonItem, property + std::to_string(i));
-        }
-    }
-
-    void FfiOHOSShowAlertDialogParamWithOptions(
-        NativeAlertDialogParam alertDialog,
-        CArrNativeAlertDialogButtonOptions buttons,
-        int32_t buttonDirection)
-    {
-        DialogProperties properties { .type = DialogType::ALERT_DIALOG };
-
-        // Parse common Param.
-        ParseAlertDialogConfirm(alertDialog, properties);
-
-        // Parse buttons array.
-        ParseButtonArray(properties, buttons, "buttons");
-
-        // Parse buttons direction.
-        if (buttonDirection >= 0 && buttonDirection <= static_cast<int32_t>(DIALOG_BUTTONS_DIRECTION.size())) {
-            properties.buttonDirection = DIALOG_BUTTONS_DIRECTION[buttonDirection];
-        }
-
-        AlertDialogModel::GetInstance()->SetShowDialog(properties);
-    }
+    AlertDialogModel::GetInstance()->SetShowDialog(properties);
 #endif
 }
 }
