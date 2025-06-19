@@ -21,9 +21,7 @@
 #include <utility>
 #include <vector>
 
-namespace OHOS::Ace::Framework {
-
-using AssembleJSONTreeCallback = std::function<bool(std::string &jsonTreeStr)>;
+namespace OHOS::Ace::Framework {using AssembleJSONTreeCallback = std::function<bool(std::string &jsonTreeStr)>;
 using AssembleDefaultJSONTreeCallback = std::function<bool(std::string &jsonTreeStr)>;
 using OperateComponentCallback = std::function<bool(const std::string &attrsJson)>;
 using FastPreviewErrorCallback = std::function<void(const std::string &jsonStr)>;
